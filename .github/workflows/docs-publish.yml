@@ -330,29 +330,160 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Check deployment freshness
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
+      pages: read
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
     steps:
-    - name: Compare with latest Documentation run
+    - name: Look for a newer run that has published
       id: check
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
+      run: &deployment_freshness_script |
         set -euo pipefail
-        latest_run=$(gh api --method GET \
+        publication_job_outcome() {
+          local commit=$1 run_id=$2 job_id=$3 job job_run job_commit step_status outcome
+          # This fallback is used only for runs of this exact workflow SHA.
+          # Their Deploy Pages step can prove success or an explicit skip.
+          job=$(gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${job_id}" --jq '
+            [.run_id, .head_sha,
+             (.steps | map(select(.name == "Deploy Pages"))
+              | if length == 1 then (.[0].status, .[0].conclusion) else error("Missing or duplicate Pages step") end)]
+            | map(tostring) | join(" ")') || return 1
+          read -r job_run job_commit step_status outcome <<< "$job"
+          if [[ "$job" == *$'\n'* || "$job_run" != "$run_id" || "$job_commit" != "$commit" || "$step_status" != completed ]]; then
+            return 1
+          fi
+          echo "$outcome"
+        }
+
+        publication_records() {
+          local commit=$1 query
+          query=$(cat <<'GRAPHQL'
+        query($owner: String!, $name: String!, $commit: GitObjectID!) {
+          repository(owner: $owner, name: $name) {
+            object(oid: $commit) { ... on Commit {
+              deployments(first: 20, environments: ["github-pages"],
+                  orderBy: {field: CREATED_AT, direction: DESC}) {
+                pageInfo { hasNextPage }
+                nodes {
+                  statuses(first: 10) {
+                    pageInfo { hasNextPage }
+                    nodes { state logUrl environmentUrl }
+                  }
+                }
+              }
+            } }
+          }
+        }
+        GRAPHQL
+          )
+          gh api graphql \
+            -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" \
+            -f commit="$commit" -f query="$query" --jq '
+              .data.repository.object.deployments
+              | if .pageInfo.hasNextPage != false or any(.nodes[]; .statuses.pageInfo.hasNextPage != false)
+                then error("Incomplete Pages deployment history")
+                else .nodes[].statuses.nodes
+                  | if any(.[]; (.environmentUrl // "") != "")
+                    then ["published", map(select((.environmentUrl // "") != ""))[0].logUrl]
+                    elif length > 0 and all(.[]; .state == "WAITING" or .state == "QUEUED" or .state == "PENDING")
+                      then empty
+                    else ["unconfirmed", map(select((.logUrl // "") != ""))[0].logUrl]
+                    end
+                  | join(" ")
+                end'
+        }
+
+        published_run_number() {
+          local commit=$1 records proof link run_path run_id job_id run run_number run_commit outcome
+          local prefix="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/"
+          # The Pages status is keyed by commit. Walk this commit's deployment
+          # records newest first before attributing publication to an older run.
+          records=$(publication_records "$commit") || return 1
+          while read -r proof link; do
+            if [ -z "$proof" ]; then
+              break
+            fi
+            run_path=${link#"$prefix"}
+            if [[ "$run_path" == "$link" ]] || ! [[ "$run_path" =~ ^([0-9]+)/job/([0-9]+)$ ]]; then
+              echo "::error::Could not identify a Documentation deployment for $commit." >&2
+              return 1
+            fi
+            run_id=${BASH_REMATCH[1]}
+            job_id=${BASH_REMATCH[2]}
+            run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}" --jq '
+              select(.path == ".github/workflows/docs-publish.yml" and .head_branch == "main")
+              | "\(.run_number) \(.head_sha)"') || return 1
+            read -r run_number run_commit <<< "$run"
+            if ! [[ "$run_number" =~ ^[0-9]+$ ]] || [ "$run_commit" != "$commit" ]; then
+              echo "::error::Could not verify the Documentation deployment's workflow run for $commit." >&2
+              return 1
+            fi
+            if [ "$proof" = published ]; then
+              echo "$run_number"
+              return 0
+            fi
+            if (( run_number <= GITHUB_RUN_NUMBER )); then
+              continue
+            fi
+            # A runner can disappear after Pages publishes and before Actions
+            # records success. A failure or a missing outcome proves neither
+            # publication nor a skip. Stop before using older evidence.
+            if outcome=$(publication_job_outcome "$commit" "$run_id" "$job_id"); then
+              case "$outcome" in
+                success) echo "$run_number"; return 0 ;;
+                skipped) continue ;;
+              esac
+            fi
+            echo "::error::Could not determine whether Documentation run $run_number published $commit." >&2
+            return 1
+          done <<< "$records"
+          echo "::error::Could not identify the Documentation run that published $commit." >&2
+          return 1
+        }
+
+        created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
+        runs=$(gh api --paginate --method GET \
           "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
+          -f branch=main -f created=">=${created}" -F exclude_pull_requests=true -F per_page=100 \
+          --jq '.workflow_runs[] | "\(.run_number) \(.head_sha)"')
+        if ! grep -qx "${GITHUB_RUN_NUMBER} ${GITHUB_SHA}" <<< "$runs" \
+          || grep -qv '^[0-9][0-9]* [0-9a-f]\{40\}$' <<< "$runs"; then
+          echo "::error::Could not read the Documentation runs on main since this run was created."
           exit 1
         fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
-          echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
-        else
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-        fi
+        deploy=true
+        checked_current_commit=false
+        while read -r number commit; do
+          if (( number <= GITHUB_RUN_NUMBER )); then
+            continue
+          fi
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            if [ "$checked_current_commit" = true ]; then
+              continue
+            fi
+            checked_current_commit=true
+          fi
+          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq '
+            if (.status | type) == "string" then .status else error("Missing Pages deployment status") end')
+          if [ "$status" != succeed ]; then
+            continue
+          fi
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            publisher=$(published_run_number "$commit")
+            if (( publisher <= GITHUB_RUN_NUMBER )); then
+              continue
+            fi
+          fi
+          deploy=false
+          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; a newer run published commit $commit."
+          break
+        done <<< "$runs"
+        echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
   deploy:
     needs:
     - exposition
@@ -361,9 +492,16 @@ jobs:
     if: needs.deployment_freshness.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     name: Deploy documentation
+    permissions:
+      actions: write
+      contents: read
+      deployments: read
+      id-token: write
+      pages: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      # Deploy Pages sets page_url before its polling has confirmed publication.
+      url: ${{ steps.deployment.outcome == 'success' && steps.deployment.outputs.page_url || '' }}
     steps:
     - name: Download documentation artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -404,22 +542,7 @@ jobs:
       id: final-freshness
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
-        set -euo pipefail
-        latest_run=$(gh api --method GET \
-          "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
-          exit 1
-        fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
-          echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
-        else
-          echo "deploy=true" >> "$GITHUB_OUTPUT"
-        fi
+      run: *deployment_freshness_script
     - name: Deploy Pages
       id: deployment
       if: steps.final-freshness.outputs.deploy == 'true'

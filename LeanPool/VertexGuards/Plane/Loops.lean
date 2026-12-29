@@ -52,7 +52,7 @@ theorem edge_const {α : Type*} {f : Pt → α} {a b : Pt} (hab : a ≠ b)
     rintro ⟨z, hz⟩
     have h2 := gmL_spread (hg z hz)
     have h3 : Tendsto (Subtype.val : openSegment ℝ a b → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) :=
-      continuous_subtype_val.tendsto _
+      continuous_subtypeVal.tendsto _
     filter_upwards [h3.eventually h2] with ⟨w, hw⟩ h4
     have := n w hw
     exact gm_unique (hg w hw) h4

@@ -452,7 +452,7 @@ private lemma signedL2_apply
     signedL2 N σ k =
       if k < N then σ k / Real.sqrt N else 0 := by
   dsimp only [signedL2]
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   by_cases hk : k < N
   · rw [Finset.sum_eq_single k]
     · simp [lp.single_apply, hk]
@@ -1932,7 +1932,7 @@ theorem hasUpperSummableKernelBlockApproximation :
       (haCoordinateZero j).comp hκ.tendsto_atTop
     have hinv := hnormConv.inv₀ (ne_of_gt hα)
     have hmul := hinv.mul hcoordSub
-    simpa only [u, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    simpa only [u, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
       Function.comp_def, mul_zero] using hmul
   obtain ⟨θ, hθ, v, hv, huSum⟩ :=
     exists_summable_successiveBlock_subsequence_approximation
@@ -2846,7 +2846,7 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
       ContinuousLinearMap.toNormedAddCommGroup
     have hω : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         ω.toDual.toContinuousLinearMap) := continuous_const
-    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.1) := continuous_subtype_val
+    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.1) := continuous_subtypeVal
     have hQ : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T)) := continuous_const
     exact hω.add (ht.smul hQ)

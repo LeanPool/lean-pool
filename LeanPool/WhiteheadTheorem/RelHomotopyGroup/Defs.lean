@@ -122,7 +122,7 @@ def equivPi0 : π_rel 0 X A a ≃ π_ 0 X a :=
 
 /-- `iStar'` -/
 def iStar' (f : Ω^ (Fin n) A a) : π_ n X a :=
-  Quotient.mk _ ⟨ ⟨Subtype.val ∘ f.val, f.val.continuous_toFun.subtype_val⟩,
+  Quotient.mk _ ⟨ ⟨Subtype.val ∘ f.val, f.val.continuous_toFun.subtypeVal⟩,
     by intro y hy; simp only [ContinuousMap.coe_mk, Function.comp_apply, f.property y hy] ⟩
 
 /-- The inclusion map $i_*$ (of pointed sets) from πₙ(A, a) to πₙ(X, a) -/
@@ -130,7 +130,7 @@ def iStar : π_ n A a → π_ n X a :=
   Quotient.lift (iStar' n X A a) fun f g H ↦   -- if `f ≈ g` by `H`
     Quotient.sound <| Nonempty.intro   -- then `inc f ≈ inc g` by this homotopy:
       { toHomotopy := (ContinuousMap.Homotopy.refl
-          ⟨Subtype.val, continuous_subtype_val⟩).comp H.some.toHomotopy
+          ⟨Subtype.val, continuous_subtypeVal⟩).comp H.some.toHomotopy
         prop' t y hy := by
           have := H.some.prop' t y hy
           simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,

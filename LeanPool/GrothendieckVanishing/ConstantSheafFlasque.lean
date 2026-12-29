@@ -158,7 +158,7 @@ theorem sheafify_const_flasque_of_irreducible
         (TopCat.Sheaf.isTerminalOfEmpty
           ⟨_, (Opens.grothendieckTopology X).sheafify_isSheaf P⟩).isZero
     exact ⟨0, Subsingleton.elim _ _⟩
-  · have hUne : (U : Set X).Nonempty := Set.nonempty_iff_ne_empty.mpr hU
+  · have hUne : (U : Set X).Nonempty := Set.ne_empty_iff_nonempty.mp hU
     have hfac : ((Opens.grothendieckTopology X).toSheafify P).app (op V) ≫
         ((Opens.grothendieckTopology X).sheafify P).map i.op =
         ((Opens.grothendieckTopology X).toSheafify P).app (op U) := by

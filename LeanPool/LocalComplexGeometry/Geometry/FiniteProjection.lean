@@ -96,7 +96,7 @@ theorem continuous_localProjection {n : ℕ}
     (U : Set (ComplexEuclidean n)) (R : ℝ) :
     Continuous (localProjection F U R) := by
   apply Continuous.subtype_mk
-  exact (dropLastCLM n).continuous.comp continuous_subtype_val
+  exact (dropLastCLM n).continuous.comp continuous_subtypeVal
 
 /-! ## Audited geometric finite-projection predicate -/
 
@@ -280,7 +280,7 @@ theorem isProperMap_localProjection_of_inner_bound {n : ℕ}
   let K₀ : Set (ComplexEuclidean n) := Subtype.val '' K
   let C : Set (ComplexEuclidean (n + 1)) :=
     appendLastCLE n '' (K₀ ×ˢ Metric.closedBall (0 : ℂ) r)
-  have hK₀ : IsCompact K₀ := hK.image continuous_subtype_val
+  have hK₀ : IsCompact K₀ := hK.image continuous_subtypeVal
   have hC : IsCompact C :=
     (hK₀.prod (isCompact_closedBall (0 : ℂ) r)).image
       (appendLastCLE n).continuous

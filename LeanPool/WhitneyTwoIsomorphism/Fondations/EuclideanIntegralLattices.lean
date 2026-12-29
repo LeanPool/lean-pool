@@ -163,7 +163,7 @@ instance intrinsicLattice_discrete (L : Submodule ℤ (E → ℤ)) :
       := euclideanLattice_discrete L
   exact DiscreteTopology.preimage_of_continuous_injective
     (euclideanLattice L : Set (EuclideanSpace ℝ E))
-    continuous_subtype_val Subtype.val_injective
+    continuous_subtypeVal Subtype.val_injective
 
 instance intrinsicLattice_isZLattice [Fintype E] (L : Submodule ℤ (E → ℤ)) :
     IsZLattice ℝ (intrinsicLattice L) := by

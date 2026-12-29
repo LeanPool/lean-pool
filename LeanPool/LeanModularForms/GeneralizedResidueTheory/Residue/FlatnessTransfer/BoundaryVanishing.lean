@@ -445,7 +445,7 @@ lemma unit_zpow_eq_of_angle_multiple
     (h : ∃ n : ℤ, (↑k : ℝ) * (arg z₁ - arg z₂) = ↑n * (2 * Real.pi)) :
     z₁ ^ k = z₂ ^ k := by
   rw [eq_exp_arg_mul_I_of_norm_one z₁ hz₁, eq_exp_arg_mul_I_of_norm_one z₂ hz₂,
-    ← exp_int_mul, ← exp_int_mul]
+    ← exp_intCast_mul, ← exp_intCast_mul]
   rw [exp_eq_exp_iff_exists_int]
   obtain ⟨n, hn⟩ := h
   refine ⟨n, ?_⟩

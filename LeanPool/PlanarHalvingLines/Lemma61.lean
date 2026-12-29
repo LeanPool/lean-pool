@@ -434,7 +434,7 @@ theorem exists_flag (hs : π.selected l g₀) {q : {q // q ∈ π.locOf l g₀}}
       (⟨π.P g, Proc.atom_sub_loc hH l g₀ g hg⟩ : {q // q ∈ π.locOf l g₀}) = q := by
   rw [Proc.sigmaE_eq hH l g₀ hs q] at hq
   obtain ⟨g, hg⟩ : ((π.atom l g₀).filter (fun g => π.P g = q.1)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro he
     rw [he, sum_empty, zero_div] at hq
     exact lt_irrefl _ hq

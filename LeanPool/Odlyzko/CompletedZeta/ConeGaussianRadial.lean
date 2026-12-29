@@ -76,7 +76,7 @@ theorem complexPlaceRadialJacobian_expMapBasis
         2⁻¹ ^ nrComplexPlaces K * Module.finrank ℚ K *
         NumberField.Units.regulator K := by
   rw [complexPlaceRadialJacobian, norm_expMapBasis,
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   grind
 
 open Classical in

@@ -15,7 +15,7 @@ public import LeanPool.GaussianFourthMoment.Hypercontractivity
 public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 
 import TauCeti.Probability.Distributions.Gaussian.Hermite.Basis
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.RingTheory.Polynomial.Hermite.Real
 
 /-!

@@ -146,7 +146,7 @@ theorem Coalgebra.rTensor_mul_comp_lTensor_comul
   simp_rw [comp_apply, lTensor_tmul]
   obtain ⟨σ, h⟩ := h
   obtain ⟨α, β, hy⟩ := TensorProduct.eq_span (comul y : A ⊗[R] A)
-  simp_rw [← hy, tmul_sum, _root_.map_sum, sum_inner, LinearEquiv.coe_coe, assoc_symm_tmul,
+  simp_rw [← hy, tmul_sum, _root_.map_sum, sum_inner, LinearEquiv.coe_toLinearMap, assoc_symm_tmul,
     rTensor_tmul, mul'_apply, inner_tmul, h, ← inner_tmul, ← sum_inner, hy,
     comul_eq_mul_adjoint, LinearMap.adjoint_inner_left, mul'_apply, mul_assoc, h]
 

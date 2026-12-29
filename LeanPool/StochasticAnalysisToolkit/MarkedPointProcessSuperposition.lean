@@ -182,7 +182,7 @@ theorem thin [SFinite P] [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν
         (y.2.2 : ℝ) * lam ((y.1.1, y.1.2.1), y.2.1) ≤ K} := by
     let mp : MeasurableSpace (ℝ≥0∞ × (Ω × (ℕ → I))) := (markFiltration 𝓕 T).predictable
     exact _root_.measurableSet_le
-      ((measurable_subtype_coe.comp measurable_snd.snd).mul hl.coe_nnreal_real) measurable_const
+      ((measurable_subtypeVal.comp measurable_snd.snd).mul hl.coe_nnreal_real) measurable_const
   refine HM.select hD measurable_fst
     ((measurable_comp_fst_markFiltration H.measurable_intensity).min
       (@measurable_const _ _ _ (predictableMark (markFiltration 𝓕 T)) _)) fun G hG => ?_
@@ -204,7 +204,7 @@ theorem thin [SFinite P] [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν
   refine lintegral_congr fun q => ?_
   set y := lam ((ENNReal.ofReal q.1, x.1), q.2)
   have hS : MeasurableSet {v : I | (v : ℝ) * y ≤ K} :=
-    _root_.measurableSet_le (measurable_subtype_coe.mul_const _) measurable_const
+    _root_.measurableSet_le (measurable_subtypeVal.mul_const _) measurable_const
   have e : ∀ v : I, {y : (ℝ≥0∞ × (Ω × (ℕ → I))) × (E × I) |
         (y.2.2 : ℝ) * lam ((y.1.1, y.1.2.1), y.2.1) ≤ K}.indicator (fun x => G (x.1, x.2.1))
           ((ENNReal.ofReal q.1, x), (q.2, v)) * (y : ℝ≥0∞) =

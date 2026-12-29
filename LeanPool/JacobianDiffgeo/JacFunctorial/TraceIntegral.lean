@@ -283,9 +283,9 @@ theorem pathIntegral_segMap {a b : Y} {δ : Path a b} {η₂ : Form1 Y} {F : ℝ
       + ((Set.projIcc (0 : ℝ) 1 zero_le_one u : I) : ℝ) * t₁ with hψ_def
   have hψcont : Continuous ψ := by
     apply Continuous.add
-    · exact (continuous_const.sub (continuous_subtype_val.comp continuous_projIcc)).mul
+    · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_projIcc)).mul
         continuous_const
-    · exact (continuous_subtype_val.comp continuous_projIcc).mul continuous_const
+    · exact (continuous_subtypeVal.comp continuous_projIcc).mul continuous_const
   have hcomp := hF.comp (φ := ψ) (t := Set.univ) hψcont.continuousOn (mapsTo_univ _ _)
   have hKeq : Set.EqOn (δ.extend ∘ ψ) (Path.segMap δ t₀ t₁).extend Set.univ := by
     intro u _
@@ -336,7 +336,7 @@ theorem exists_traceChain {a b : Y} (δ : Path a b)
     intro τ
     refine ⟨(fun u : I => δ.extend (u : ℝ)) ⁻¹' (traceChart hf hne (δ τ)).source, ?_, ?_,
       δ τ, hδ τ, fun u hu => hu⟩
-    · exact ((δ.continuous_extend.comp continuous_subtype_val).isOpen_preimage _
+    · exact ((δ.continuous_extend.comp continuous_subtypeVal).isOpen_preimage _
         (traceChart hf hne (δ τ)).open_source)
     · change δ.extend (τ : ℝ) ∈ (traceChart hf hne (δ τ)).source
       rw [δ.extend_apply τ.2]

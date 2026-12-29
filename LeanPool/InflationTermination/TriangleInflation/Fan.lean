@@ -751,7 +751,7 @@ theorem aiFeasible_one {P : ThreeBit → ℝ} (hP : IsLaw P) : AIFeasible 1 P :=
   · push Not at hall
     obtain ⟨m₀, hm₀⟩ := hall
     have hother : ∀ m, m ≠ m₀ → S m = ∅ := fun m hm =>
-      (hshare m m₀ hm).resolve_right (Finset.ne_empty_iff_nonempty.mp hm₀)
+      (hshare m m₀ hm).resolve_right (Finset.ne_empty_iff_nonempty.mpr hm₀)
     have hcond : ∀ ω : Assign 1,
         ((fun m => restrictAssign (S m) ω) = φ) ↔ (restrictAssign (S m₀) ω = φ m₀) := by
       intro ω

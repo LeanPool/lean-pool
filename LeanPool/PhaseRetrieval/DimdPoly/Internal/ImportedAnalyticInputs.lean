@@ -509,20 +509,20 @@ theorem circleChar_mk (n : Nat) (theta : ℝ) :
   simp only [circleChar, zeta, AddCircle.toCircle, ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero,
     Real.pi_ne_zero, or_self, not_false_eq_true, div_self, one_mul, Function.Periodic.lift_coe,
     Circle.coe_exp]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   ac_rfl
 
 theorem circleChar_eq_fourier_nat (n : Nat) (x : Circle) :
-    circleChar n x = fourier (n : Int) x := by
+    circleChar n x = AddCircle.fourier (n : Int) x := by
   induction n with
   | zero =>
       simp [circleChar]
   | succ n ih =>
       rw [circleChar_eq_zeta_pow, pow_succ]
-      change circleChar n x * zeta x = fourier ((n + 1 : Nat) : Int) x
+      change circleChar n x * zeta x = AddCircle.fourier ((n + 1 : Nat) : Int) x
       rw [ih]
-      simp only [fourier_apply, Nat.cast_add, Nat.cast_one]
+      simp only [AddCircle.fourier_apply, Nat.cast_add, Nat.cast_one]
       rw [show ((↑n + 1 : ℤ) • x : AddCircle (2 * Real.pi)) =
           (n : ℤ) • x + x by
         rw [add_zsmul, one_zsmul]]
@@ -530,7 +530,7 @@ theorem circleChar_eq_fourier_nat (n : Nat) (x : Circle) :
       rfl
 
 private theorem rotational_averaging_bound_complex (q : ℂ) :
-    ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+    ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
         ∂AddCircle.haarAddCircle ≥
       ‖q‖ ^ 2 / 8 := by
   by_cases hq : q = 0
@@ -543,12 +543,12 @@ private theorem rotational_averaging_bound_complex (q : ℂ) :
         abs_of_pos hr_pos]
       exact inv_mul_cancel₀ (ne_of_gt hr_pos)
     have h_rw : ∀ t : Circle,
-        (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2 =
-        (FockSPR.rho ((r : ℂ) * ((fourier (1 : ℤ) t : ℂ) * α))) ^ 2 := by
+        (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2 =
+        (FockSPR.rho ((r : ℂ) * ((AddCircle.fourier (1 : ℤ) t : ℂ) * α))) ^ 2 := by
       intro t
       congr 2
-      show (fourier (1 : ℤ) t : ℂ) * q =
-        ↑r * ((fourier (1 : ℤ) t : ℂ) * α)
+      show (AddCircle.fourier (1 : ℤ) t : ℂ) * q =
+        ↑r * ((AddCircle.fourier (1 : ℤ) t : ℂ) * α)
       simp only [α]
       have hr_ne' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hr_pos)
       field_simp
@@ -560,17 +560,17 @@ private theorem rotational_averaging_bound_complex (q : ℂ) :
           Metric.mem_sphere, dist_zero_right]
         exact hα_norm⟩
     rw [AddCircle.homeomorphCircle_apply] at hs
-    have hα_eq : (fourier (1 : ℤ) s : ℂ) = α := by
-      simp only [fourier_apply, one_zsmul]
+    have hα_eq : (AddCircle.fourier (1 : ℤ) s : ℂ) = α := by
+      simp only [AddCircle.fourier_apply, one_zsmul]
       exact congr_arg Subtype.val hs
     have h_shift : ∀ t : Circle,
-        (fourier (1 : ℤ) t : ℂ) * α = fourier (1 : ℤ) (t + s) := by
+        (AddCircle.fourier (1 : ℤ) t : ℂ) * α = AddCircle.fourier (1 : ℤ) (t + s) := by
       intro t
       rw [← hα_eq]
-      simp only [fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
+      simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
     simp_rw [h_shift]
     set F : Circle → ℝ :=
-      fun u => (FockSPR.rho ((r : ℂ) * fourier (1 : ℤ) u)) ^ 2
+      fun u => (FockSPR.rho ((r : ℂ) * AddCircle.fourier (1 : ℤ) u)) ^ 2
     change ∫ t, F (t + s) ∂AddCircle.haarAddCircle ≥ r ^ 2 / 8
     simp_rw [show ∀ t : Circle, t + s = s + t from fun t => add_comm t s]
     rw [MeasureTheory.integral_add_left_eq_self]
@@ -581,7 +581,7 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
     ∫ t in (carrierArc N k).left..(carrierArc N k).right,
         (FockSPR.rho (circleChar N (QuotientAddGroup.mk t : Circle) * q)) ^ 2 =
       (N : ℝ)⁻¹ * ((2 * Real.pi) *
-        ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+        ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
           ∂AddCircle.haarAddCircle) := by
   have hT_pos : (0 : ℝ) < 2 * Real.pi := by positivity
   have hT_ne : (2 * Real.pi : ℝ) ≠ 0 := ne_of_gt hT_pos
@@ -589,10 +589,10 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
   have hN_ne : (↑N : ℝ) ≠ 0 := ne_of_gt hN_pos
   have fourier_rescale : ∀ s : ℝ,
       circleChar N (QuotientAddGroup.mk (s / ↑N) : Circle) =
-      fourier (1 : ℤ) (QuotientAddGroup.mk s : Circle) := by
+      AddCircle.fourier (1 : ℤ) (QuotientAddGroup.mk s : Circle) := by
     intro s
     rw [circleChar_eq_fourier_nat]
-    simp only [fourier_coe_apply]
+    simp only [AddCircle.fourier_coe_apply]
     congr 1
     have hN_complex : (↑N : ℂ) ≠ 0 := by exact_mod_cast hN_ne
     have hT_complex : (↑(2 * Real.pi) : ℂ) ≠ 0 := by exact_mod_cast hT_ne
@@ -603,7 +603,7 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
   have h_eq_haar_int :
       ∫ t in (carrierArc N k).left..(carrierArc N k).right, g t =
         (↑N : ℝ)⁻¹ * ((2 * Real.pi) *
-          ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+          ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle) := by
     have key := intervalIntegral.integral_comp_mul_left
       (fun s => g (s / ↑N)) hN_ne
@@ -630,35 +630,35 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
         ∀ s ∈ Set.uIcc ((2 * Real.pi) * ↑k.val)
             ((2 * Real.pi) * (↑k.val + 1)),
           g (s / ↑N) =
-            (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2 := by
+            (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2 := by
       intro s _
       change (FockSPR.rho (circleChar N (↑(s / ↑N) : Circle) * q)) ^ 2 = _
       rw [fourier_rescale]
     rw [intervalIntegral.integral_congr h_congr]
     set g₁ : ℝ → ℝ := fun s =>
-      (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
+      (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
     have hg₁_periodic : Function.Periodic g₁ (2 * Real.pi) := by
       intro s
       change (FockSPR.rho
-          ((fourier (1 : ℤ) (↑(s + 2 * Real.pi) : Circle) : ℂ) * q)) ^ 2 =
-        (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
+          ((AddCircle.fourier (1 : ℤ) (↑(s + 2 * Real.pi) : Circle) : ℂ) * q)) ^ 2 =
+        (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
       simp only [QuotientAddGroup.mk_add_of_mem _
         (AddSubgroup.mem_zmultiples (2 * Real.pi))]
     rw [show (2 * Real.pi) * (↑k.val + 1) =
         (2 * Real.pi) * ↑k.val + (2 * Real.pi) by ring]
     rw [hg₁_periodic.intervalIntegral_add_eq ((2 * Real.pi) * ↑k.val) 0]
     have h_preimage := AddCircle.intervalIntegral_preimage (2 * Real.pi) 0
-      (fun t : Circle => (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
+      (fun t : Circle => (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
     have h_haar := @AddCircle.integral_haarAddCircle (2 * Real.pi) _ ℝ _ _
-      (fun t : Circle => (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
+      (fun t : Circle => (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
     calc ∫ x in (0 : ℝ)..(0 + 2 * Real.pi), g₁ x
-        = ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2 :=
+        = ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2 :=
           h_preimage
       _ = (2 * Real.pi) *
-          ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+          ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle := by
         rw [h_haar, smul_eq_mul]
-        set V := ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+        set V := ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
         rw [mul_comm (2 * Real.pi) ((2 * Real.pi)⁻¹ * V), mul_assoc,
           mul_comm V (2 * Real.pi), ← mul_assoc, inv_mul_cancel₀ hT_ne, one_mul]
   exact h_eq_haar_int
@@ -678,7 +678,7 @@ private theorem carrierArc_interval_rho_sq_lower
           field_simp [hN_ne]
     _ <= (N : ℝ)⁻¹ *
         ((2 * Real.pi) *
-          ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+          ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle) := by
       refine mul_le_mul_of_nonneg_left ?_ (le_of_lt (inv_pos.mpr hN_pos))
       exact mul_le_mul_of_nonneg_left (rotational_averaging_bound_complex q).le (by positivity)

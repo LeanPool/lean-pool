@@ -308,9 +308,9 @@ private theorem qkn_eq_Pkn
 private lemma fourier_mk_eq_exp
     (n : ℤ)
     (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
       Complex.exp (Complex.I * (n : ℂ) * θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   have harg :
       2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * θ / (HermiteLEAN.T : ℂ) =
         Complex.I * (n : ℂ) * θ := by
@@ -321,7 +321,7 @@ private lemma fourier_mk_eq_exp
 private lemma circlePoint_mk_eq_polarCoord_symm
     (r θ : ℝ) :
     circlePoint r (QuotientAddGroup.mk θ : Circle) = Complex.polarCoord.symm (r, θ) := by
-  change ((r : ℂ) * (fourier (1 : ℤ) (QuotientAddGroup.mk θ : Circle) : ℂ)) = _
+  change ((r : ℂ) * (AddCircle.fourier (1 : ℤ) (QuotientAddGroup.mk θ : Circle) : ℂ)) = _
   rw [fourier_mk_eq_exp]
   have hexp :
       Complex.exp (Complex.I * (((1 : ℤ) : ℂ)) * (θ : ℂ)) =
@@ -334,7 +334,7 @@ private lemma circlePoint_mk_eq_polarCoord_symm
 private lemma fourier_mk_norm
     (n : ℤ)
     (θ : ℝ) :
-    ‖(fourier n (QuotientAddGroup.mk θ : Circle) : ℂ)‖ = 1 := by
+    ‖(AddCircle.fourier n (QuotientAddGroup.mk θ : Circle) : ℂ)‖ = 1 := by
   rw [fourier_mk_eq_exp, Complex.norm_exp]
   simp
 
@@ -355,11 +355,11 @@ private lemma normSq_finiteHermiteSum_circlePoint
   have hcircle :
       finiteHermiteSum k a (circlePoint r ((QuotientAddGroup.mk θ : Circle))) =
         circleLeadingFactor k r *
-          (fourier (-(k : ℤ)) (QuotientAddGroup.mk θ : Circle) : ℂ) *
+          (AddCircle.fourier (-(k : ℤ)) (QuotientAddGroup.mk θ : Circle) : ℂ) *
             finiteCirclePoly k r a (QuotientAddGroup.mk θ : Circle) := by
     exact
       (finiteHermiteSum_circle (k := k) (a := a) hr (QuotientAddGroup.mk θ : Circle))
-  have hfour : ‖(fourier (-(k : ℤ)) (QuotientAddGroup.mk θ : Circle) : ℂ)‖ ^ 2 = 1 := by
+  have hfour : ‖(AddCircle.fourier (-(k : ℤ)) (QuotientAddGroup.mk θ : Circle) : ℂ)‖ ^ 2 = 1 := by
     rw [fourier_mk_norm]; norm_num
   rw [hcircle, norm_mul, norm_mul, mul_pow, mul_pow, hfour, norm_sq_circleLeadingFactor]
   ring
@@ -431,7 +431,7 @@ private lemma continuous_circlePoint_mk :
   dsimp [circlePoint]
   exact
     (Complex.continuous_ofReal.comp continuous_fst).mul
-      ((fourier (1 : ℤ)).continuous.comp (continuous_mk_addCircle.comp continuous_snd))
+      ((AddCircle.fourier (1 : ℤ)).continuous.comp (continuous_mk_addCircle.comp continuous_snd))
 
 private lemma continuous_finiteHermiteSumCircle_comp
     (k : ℕ)
@@ -770,9 +770,9 @@ private lemma intervalIntegrable_basisRadialTerm
   have hrpos : 0 < r := by exact lt_of_le_of_lt h0j hr.1
   dsimp [g]
   have hphi := phi_polar (k := k) (n := n) hrpos t0
-  have hfourk : ‖(fourier (-(k : ℤ)) t0 : ℂ)‖ ^ 2 = 1 := by
+  have hfourk : ‖(AddCircle.fourier (-(k : ℤ)) t0 : ℂ)‖ ^ 2 = 1 := by
     rw [fourier_mk_norm (n := (-(k : ℤ))) (θ := (0 : ℝ))]; norm_num
-  have hfourn : ‖(fourier (n : ℤ) t0 : ℂ)‖ ^ 2 = 1 := by
+  have hfourn : ‖(AddCircle.fourier (n : ℤ) t0 : ℂ)‖ ^ 2 = 1 := by
     rw [fourier_mk_norm (n := (n : ℤ)) (θ := (0 : ℝ))]; norm_num
   rw [hphi, norm_mul, norm_mul, mul_pow, mul_pow, hfourk, norm_sq_circleLeadingFactor,
     norm_mul, mul_pow, hfourn,
@@ -892,7 +892,8 @@ private theorem phi0_support_zero (k : ℕ) :
       phi0 k = hermiteSeries k g ∧
       (∀ n : ℕ, 0 < n → g n = 0) ∧
       (∀ r : ℝ, 0 < r → ∀ t : Circle,
-        phi0 k (circlePoint r t) = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * g 0) := by
+        phi0 k (circlePoint r t) = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+            g 0) := by
   let g : ℕ → ℂ := fun n => if n = 0 then 1 else 0
   refine ⟨g, ?_, ?_, ?_⟩
   · exact (hermiteSeries_single k 0).symm
@@ -906,7 +907,8 @@ private theorem phi0_polar_norm_formula
     (k : ℕ)
     {g : ℕ → ℂ}
     (hpolar : ∀ r : ℝ, 0 < r → ∀ t : Circle,
-      phi0 k (circlePoint r t) = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * g 0)
+      phi0 k (circlePoint r t) = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+          g 0)
     {r θ : ℝ}
     (hr : 0 < r) :
     ‖phi0 k (Complex.polarCoord.symm (r, θ))‖ ^ 2 *
@@ -922,7 +924,7 @@ private theorem phi0_polar_norm_formula
     rw [hcircle, Complex.norm_polarCoord_symm, abs_of_pos hr]
   rw [hnorm]
   simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hsqrt_nonneg, abs_of_pos hr,
-    fourier_apply, Circle.norm_coe]
+    AddCircle.fourier_apply, Circle.norm_coe]
   ring
 
 private def phi0AnnulusIntegrand (k : ℕ) (g0normsq : ℝ) (r : ℝ) : ℝ :=
@@ -959,7 +961,8 @@ private theorem annulusIntegralSq_phi0_eq
     (k j : ℕ)
     {g : ℕ → ℂ}
     (hpolar : ∀ r : ℝ, 0 < r → ∀ t : Circle,
-      phi0 k (circlePoint r t) = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * g 0) :
+      phi0 k (circlePoint r t) = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+          g 0) :
     annulusIntegralSq (phi0 k) j =
       2 * ∫ r in (j : ℝ)..(((j + 1 : ℕ) : ℝ)), phi0AnnulusIntegrand k (‖g 0‖ ^ 2) r := by
   let F : ℂ → ℝ := fun z => ‖phi0 k z‖ ^ 2 * Real.exp (-‖z‖ ^ 2)
@@ -1019,7 +1022,8 @@ private theorem annulusIntegralSq_phi0_eq
             ‖Complex.polarCoord.symm (r, θ)‖ < (((j + 1 : ℕ) : ℝ)) at hz
         rw [Complex.norm_polarCoord_symm, abs_of_pos hrpos'] at hz
         exact hz
-      simp_all only [fourier_apply, neg_smul, natCast_zsmul, Set.mem_Ioi, Set.mem_Ioo, Nat.cast_add,
+      simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Set.mem_Ioi, Set.mem_Ioo,
+          Nat.cast_add,
         Nat.cast_one, Set.mem_Ico, not_and, not_lt, Complex.polarCoord_symm_apply, ofReal_cos,
         ofReal_sin, not_false_eq_true, Set.indicator_of_notMem, smul_eq_mul, mul_zero, Set.mem_prod,
         Set.mem_inter_iff, true_and, and_self, and_true, implies_true]
@@ -1042,7 +1046,7 @@ private theorem annulusIntegralSq_phi0_eq
       (Set.Ioi (0 : ℝ) ∩ Set.Ico (j : ℝ) (((j + 1 : ℕ) : ℝ))) ×ˢ
         Set.Ioo (-Real.pi) Real.pi := by
     ext p
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Complex.polarCoord_symm_apply,
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Complex.polarCoord_symm_apply,
       ofReal_cos, ofReal_sin, smul_eq_mul, Nat.cast_add, Nat.cast_one, Set.mem_inter_iff,
       Set.mem_prod, Set.mem_Ioi, Set.mem_Ico, Set.mem_Ioo, and_iff_left_iff_imp, and_self,
       implies_true]
@@ -1133,7 +1137,8 @@ private theorem annulusIntegralSq_phi0_shell_bound
     (k j : ℕ)
     {g : ℕ → ℂ}
     (hpolar : ∀ r : ℝ, 0 < r → ∀ t : Circle,
-      phi0 k (circlePoint r t) = circleLeadingFactor k r * (fourier (-(k : ℤ)) t : ℂ) * g 0) :
+      phi0 k (circlePoint r t) = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+          g 0) :
     annulusIntegralSq (phi0 k) j ≤
       (2 * (‖g 0‖ ^ 2 / (Nat.factorial k : ℝ))) *
         ((((j + 1 : ℕ) : ℝ) ^ (2 * k + 1))) * Real.exp (-(j : ℝ) ^ 2) := by
@@ -1162,7 +1167,7 @@ private theorem annulusIntegralSq_phi0_shell_bound
         =
       (‖g 0‖ ^ 2 / (Nat.factorial k : ℝ)) *
         ((((j + 1 : ℕ) : ℝ) ^ (2 * k + 1))) * Real.exp (-(j : ℝ) ^ 2) := by
-    simp_all only [fourier_apply, neg_smul, natCast_zsmul, Nat.cast_add, Nat.cast_one,
+    simp_all only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, Nat.cast_add, Nat.cast_one,
       intervalIntegral.integral_const_mul, intervalIntegral.integral_const, add_sub_cancel_left,
       smul_eq_mul, one_mul]
   calc
@@ -1878,7 +1883,7 @@ private theorem poly_times_gaussian_absorption (p : ℕ) :
         ≤ (Real.exp |t|) ^ p := by
           gcongr
           linarith only [Real.add_one_le_exp |t|]
-      _ = Real.exp ((p : ℝ) * |t|) := by rw [Real.exp_nat_mul]
+      _ = Real.exp ((p : ℝ) * |t|) := by rw [Real.exp_natCast_mul]
   have h2 : (p : ℝ) * |t| - t ^ 2 / 4 ≤ (p : ℝ) ^ 2 := by
     nlinarith only [sq_nonneg ((p : ℝ) - |t| / 2), sq_abs t, abs_nonneg t]
   calc (1 + |t|) ^ p * Real.exp (-t ^ 2 / 2)

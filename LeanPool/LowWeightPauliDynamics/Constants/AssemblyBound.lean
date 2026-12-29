@@ -289,7 +289,7 @@ lemma cZero_pow_nat {r G B : ℝ} (hB : 0 ≤ B) (m : ℕ) :
       Real.rpow_inv_natCast_pow (x := 1 + B) (n := m + 1) (by positivity) (by omega)
   have he : (Real.exp (9 / 4 * ((m : ℝ) + 1) / (r * G))) ^ (m + 1) =
       Real.exp (9 / 4 * ((m : ℝ) + 1) ^ 2 / (r * G)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

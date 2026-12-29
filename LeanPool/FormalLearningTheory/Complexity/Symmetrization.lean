@@ -1082,7 +1082,7 @@ theorem double_sample_pattern_bound {X : Type u} [MeasurableSpace X] [Infinite X
           exact MeasureTheory.measurePreserving_sumPiEquivProdPi
             (fun _ : Fin m ⊕ Fin m => D)
         exact exchangeability_chain_bound D C c hmeas_C hc_meas m hm ε hε hε2
-          (Set.nonempty_iff_ne_empty.mpr hC) hE_nullmeas
+          (Set.ne_empty_iff_nonempty.mp hC) hE_nullmeas
 
 /-- Upper-tail Hoeffding: for iid Bernoulli(p) draws, the empirical average
     overshoots the mean by ≥ t with probability ≤ exp(-2mt²).
@@ -1424,7 +1424,7 @@ private lemma growth_function_le_two_pow {X : Type u}
   · -- Range is nonempty
     have h_ne : Set.Nonempty (Set.range fun (S : { S : Finset X // S.card = n }) =>
         ({ f : ↥S.val → Bool | ∃ c ∈ C, ∀ x : ↥S.val, c ↑x = f x } : Set (↥S.val → Bool)).ncard) :=
-      Set.nonempty_iff_ne_empty.mpr h_empty
+      Set.ne_empty_iff_nonempty.mp h_empty
     apply csSup_le h_ne
     rintro _ ⟨S, rfl⟩
     let T : Finset X := (↑S : Finset X)

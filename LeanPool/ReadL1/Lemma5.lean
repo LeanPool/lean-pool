@@ -372,7 +372,7 @@ theorem lemma5 (h : GrowthHyp d) {e : L1} (he : e ≠ 0) {k : ℕ} (hk : 2 < k) 
   have H : Hyp1 h e k := hcon
   apply he
   refine lp.ext (funext fun i ↦ ?_)
-  rw [lp.coeFn_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   by_contra hi
   have hpos : 0 < ‖e i‖ := norm_pos_iff.2 hi
   obtain ⟨N, hN⟩ := exists_nat_gt (‖e i‖)⁻¹

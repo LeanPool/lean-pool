@@ -312,7 +312,7 @@ theorem sMap_sub_mem_Omega (γ γ' : E d0 d1) (g g' : GPt Qb d0 d1)
       rw [Complex.exp_sum]
       rw [← this]
       refine Finset.prod_congr rfl fun j _ => ?_
-      rw [Complex.exp_int_mul, Complex.exp_sub]
+      rw [Complex.exp_intCast_mul, Complex.exp_sub]
     obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp hC
     refine ⟨n / m, ?_⟩
     have hsum : (∑ j, (z j : ℂ) * (γ.2 j - γ'.2 j)) = (m : ℂ) * PhiC U (γ.2 - γ'.2) k := by

@@ -181,7 +181,7 @@ theorem LC.const {α : Type*} {f : Pt → α} {O : Set Pt} (h : LC f O) (hO : Is
     rw [IsLocallyConstant.iff_eventually_eq]
     rintro ⟨z, hz⟩
     have h2 := gm_spread (hg z hz)
-    have h3 : Tendsto (Subtype.val : O → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) := continuous_subtype_val.tendsto _
+    have h3 : Tendsto (Subtype.val : O → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) := continuous_subtypeVal.tendsto _
     filter_upwards [h3.eventually h2] with ⟨w, hw⟩ h4
     exact gm_unique (hg w hw) h4
   have : PreconnectedSpace O := isPreconnected_iff_preconnectedSpace.1 hO

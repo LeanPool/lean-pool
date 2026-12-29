@@ -488,7 +488,7 @@ private theorem continuous_sheetSec {V : Set X} {F : X → ℂ} (hVo : IsOpen V)
     simp only [sheetSec, mem_preimage, sheet, mem_ofPred_eq, mem_inter_iff]
     exact and_congr Iff.rfl Filter.Germ.coe_eq
   rw [heq]
-  exact (hWo.inter isOpen_eventuallyEq_nhds).preimage continuous_subtype_val
+  exact (hWo.inter isOpen_eventuallyEq_nhds).preimage continuous_subtypeVal
 
 omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 private theorem sheetSec_image_mem_nhds {W : Set X} {G : X → ℂ} (hWo : IsOpen W)
@@ -561,7 +561,7 @@ private theorem secondCountable_sheet {W : Set X} {F : X → ℂ} (hWo : IsOpen 
   let ρ : {p : ConjEtale u Y // p ∈ sheet W F} → {z : X // z ∈ W} :=
     fun p ↦ ⟨proj p.1, p.2.1⟩
   have hρcont : Continuous ρ :=
-    Continuous.subtype_mk (continuous_proj.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_proj.comp continuous_subtypeVal) _
   have hρinj : Function.Injective ρ := by
     intro p₁ p₂ h
     exact Subtype.ext (injOn_proj_sheet p₁.2 p₂.2 (congrArg Subtype.val h))
@@ -578,7 +578,7 @@ private theorem secondCountable_sheet {W : Set X} {F : X → ℂ} (hWo : IsOpen 
         exact ⟨⟨p, hpS⟩, hpT, Subtype.ext hpz⟩
     rw [himg]
     exact (isOpenMap_proj _ (hT'.inter (isOpen_of_mem_basicSets hSb))).preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   exact (Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hρcont hρinj
     hρopen).isEmbedding.secondCountableTopology
 

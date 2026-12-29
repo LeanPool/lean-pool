@@ -74,7 +74,7 @@ theorem oppositePanelNativeSpan_map (R : ℕ) :
     apply span_le.mpr
     rintro _ ⟨q, hq, rfl⟩
     rcases Set.mem_insert_iff.mp hq with rfl | ⟨p, rfl⟩
-    · rw [LinearEquiv.coe_coe, oppositePanelNormalization_center]
+    · rw [LinearEquiv.coe_toLinearMap, oppositePanelNormalization_center]
       exact hl (centerPanelNormalizedLabel_mem_lowerPanelSpan R)
     · have hp := p.property
       obtain ⟨i, _, hi⟩ := Finset.mem_image.mp hp

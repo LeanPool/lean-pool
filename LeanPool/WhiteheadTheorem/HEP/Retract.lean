@@ -200,12 +200,12 @@ noncomputable def strongDeformRetrToBoundaryJar (n : ℕ) :
         continuous_toFun := by
           refine continuous_pi fun i ↦ Continuous.subtype_mk (Continuous.add ?_ ?_) _
           · apply Continuous.mul
-            · exact Continuous.subtype_val <| unitInterval.continuous_symm.comp continuous_fst
-            · exact Continuous.subtype_val <| (continuous_apply i).comp continuous_snd
+            · exact Continuous.subtypeVal <| unitInterval.continuous_symm.comp continuous_fst
+            · exact Continuous.subtypeVal <| (continuous_apply i).comp continuous_snd
           · apply Continuous.mul
-            · exact Continuous.subtype_val continuous_fst
-            · refine Continuous.subtype_val <| (continuous_apply i).comp ?_
-              exact Continuous.subtype_val <| r'.continuous.comp continuous_snd
+            · exact Continuous.subtypeVal continuous_fst
+            · refine Continuous.subtypeVal <| (continuous_apply i).comp ?_
+              exact Continuous.subtypeVal <| r'.continuous.comp continuous_snd
         map_zero_left y := by simp only [unitInterval.symm_zero, Set.Icc.coe_one, smul_eq_mul,
           one_mul, Set.Icc.coe_zero, zero_mul, add_zero, Subtype.coe_eta, ContinuousMap.id_apply]
         map_one_left y := by

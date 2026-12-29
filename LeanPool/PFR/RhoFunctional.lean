@@ -972,7 +972,7 @@ lemma condRho_of_injective {S T : Type*}
     have : f ∘ Y ⁻¹' {y} ≠ ∅ := by
       intro h
       simp [h] at hy
-    rcases Set.nonempty_iff_ne_empty.2 this with ⟨a, ha⟩
+    rcases Set.ne_empty_iff_nonempty.1 this with ⟨a, ha⟩
     simp only [mem_preimage, Function.comp_apply, mem_singleton_iff] at ha
     rw [← ha]
     exact mem_range_self (Y a)

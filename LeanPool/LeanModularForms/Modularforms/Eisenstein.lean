@@ -937,7 +937,7 @@ theorem E₂_imag_axis_real : ResToImagAxis.Real E₂ := by
     have hpow : r ^ (n : ℕ) = cexp (2 * ↑Real.pi * Complex.I * (↑n : ℂ) * z) := by
       rw [hr]
       simpa [mul_assoc, mul_left_comm, mul_comm] using
-        (Complex.exp_nat_mul (2 * ↑Real.pi * Complex.I * z) (n : ℕ)).symm
+        (Complex.exp_natCast_mul (2 * ↑Real.pi * Complex.I * z) (n : ℕ)).symm
     simp [hpow]
   -- Step 3: The sum has zero imaginary part
   have hsum_im : (∑' (n : ℕ+), ↑n * cexp (2 * ↑Real.pi * Complex.I * n * z) /
@@ -1039,7 +1039,7 @@ lemma E₂_isBoundedAtImInfty : IsBoundedAtImInfty E₂ := by
     congr 1; ext n
     have : cexp (2 * π * Complex.I * n * z) = q ^ (n : ℕ) := by
       change _ = (cexp (2 * π * Complex.I * z)) ^ (n : ℕ)
-      rw [← Complex.exp_nat_mul]; ring_nf
+      rw [← Complex.exp_natCast_mul]; ring_nf
     simp only [this]
   calc ‖1 - 24 * ∑' n : ℕ+, ↑n * cexp (2 * π * Complex.I * ↑n * ↑z) /
           (1 - cexp (2 * π * Complex.I * ↑n * ↑z))‖

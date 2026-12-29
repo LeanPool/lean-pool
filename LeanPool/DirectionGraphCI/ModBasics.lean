@@ -475,7 +475,7 @@ end ProjectiveLineAndThreeTransitivity
 section CardinalitiesAndReductions
 
 instance instFinitePG1 (F : Type*) [Field F] [Finite F] : Finite (PG1 F) :=
-  Finite.of_surjective (fun p : {v : F × F // v ≠ 0} => Projectivization.mk F p.1 p.2)
+  Finite.of_surjective (fun p : {v : F × F // v ≠ 0} => Projectivization.mk F p.val p.property)
     (fun d => Projectivization.ind (fun v hv => ⟨⟨v, hv⟩, rfl⟩) d)
 
 /-- Over a finite field `F` of cardinality `q`, `connSet F {d}` has cardinality `q - 1`. -/

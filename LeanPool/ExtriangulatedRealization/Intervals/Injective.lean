@@ -35,7 +35,7 @@ noncomputable abbrev lowerRep (t : WithBot I) : Rep k I := intervalRep (Set.Iic 
 noncomputable def toLower (M : Rep k I) (t : WithBot I) (μ : M.obj t →ₗ[k] k) :
     M ⟶ lowerRep (k := k) t where
   app s := ModuleCat.ofHom
-    { toFun := fun m x => μ ((M.map (homOfLE (show s ≤ t from x.2))).hom m)
+    { toFun := fun m x => μ ((M.map (homOfLE (show s ≤ t from x.property))).hom m)
       map_add' := fun m m' => by funext x; simp
       map_smul' := fun r m => by funext x; simp }
   naturality s s' f := by
@@ -43,11 +43,11 @@ noncomputable def toLower (M : Rep k I) (t : WithBot I) (μ : M.obj t →ₗ[k] 
     apply LinearMap.ext
     intro m
     funext x
-    have hs : s ∈ Set.Iic t := (leOfHom f).trans x.2
+    have hs : s ∈ Set.Iic t := (leOfHom f).trans x.property
     rw [show f = homOfLE (leOfHom f) from Subsingleton.elim _ _]
     refine Eq.trans ?_ (intervalRep_map_apply (k := k) (U := Set.Iic t) (leOfHom f) _ x).symm
     refine Eq.trans ?_ (dite_eq_left hs).symm
-    change μ ((M.map (homOfLE (show s' ≤ t from x.2))).hom ((M.map (homOfLE _)).hom m)) =
+    change μ ((M.map (homOfLE (show s' ≤ t from x.property))).hom ((M.map (homOfLE _)).hom m)) =
       μ ((M.map (homOfLE (show s ≤ t from hs))).hom m)
     rw [← ModuleCat.comp_apply, ← Functor.map_comp]
     rfl
@@ -67,13 +67,13 @@ lemma toLower_fromLower (M : Rep k I) (t : WithBot I) (g : M ⟶ lowerRep (k := 
   apply LinearMap.ext
   intro m
   funext x
-  have hst : s ≤ t := x.2
+  have hst : s ≤ t := x.property
   have h := congrArg (fun φ => φ.hom m ⟨(), show t ≤ t from le_rfl⟩) (g.naturality (homOfLE hst))
   change (g.app t).hom ((M.map (homOfLE hst)).hom m) ⟨(), show t ≤ t from le_rfl⟩ =
     (g.app s).hom m x
   refine h.trans ?_
   exact (intervalRep_map_apply (k := k) (U := Set.Iic t) hst ((g.app s).hom m)
-    ⟨(), show t ≤ t from le_rfl⟩).trans (dite_eq_left x.2)
+    ⟨(), show t ≤ t from le_rfl⟩).trans (dite_eq_left x.property)
 
 lemma lowerRep_injective (t : WithBot I) : Injective (lowerRep (k := k) t) where
   factors {X Y} g f hf := by
@@ -90,7 +90,7 @@ lemma lowerRep_injective (t : WithBot I) : Injective (lowerRep (k := k) t) where
     apply LinearMap.ext
     intro m
     funext x
-    have hst : s ≤ t := x.2
+    have hst : s ≤ t := x.property
     change (fromLower X t g ∘ₗ r) ((Y.map (homOfLE hst)).hom ((f.app s).hom m)) =
       fromLower X t g ((X.map (homOfLE hst)).hom m)
     have hnat := congrArg (fun φ => φ.hom m) (f.naturality (homOfLE hst))

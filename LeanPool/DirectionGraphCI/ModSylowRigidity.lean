@@ -215,7 +215,8 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
       rw [List.map_cons, List.prod_cons, List.map_cons, List.prod_cons,
         mul_apply_eq_comp, mul_apply_eq_comp, ih p]
       simp only [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
-        L', LinearMap.comp_apply, LinearEquiv.coe_coe, B₀.apply_symm_apply, map_sub, map_smul]
+        L', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, B₀.apply_symm_apply, map_sub,
+            map_smul]
   have hL'_prod_zero : ∀ p : F × F,
       ((L_roots.map (fun β => L' - β • (1 : Module.End F (F × F)))).prod) p = 0 := fun p => by
     rw [hL'_conj L_roots p, hprod_zero (B₀ p), B₀.symm.map_zero]
@@ -435,7 +436,7 @@ private noncomputable def linearEquivEquivLinearIndependent {K V : Type*}
     invFun := fun s =>
       b₀.equiv (basisOfLinearIndependentOfCardEqFinrank' s.1 s.2 (by simp [hn])) (Equiv.refl _)
     left_inv := fun e => LinearEquiv.toLinearMap_injective (b₀.ext fun i => by
-      simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply,
+      simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
         coe_basisOfLinearIndependentOfCardEqFinrank'])
     right_inv := fun s => Subtype.ext (funext fun i => by
       simp only [Module.Basis.equiv_apply, Equiv.refl_apply,
@@ -462,7 +463,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
   have hterm_ne0 : ∀ i : Fin (2 * k), s ^ (2 * k) - s ^ i.val ≠ 0 := fun i => by
     have hlt : s ^ i.val < s ^ (2 * k) := Nat.pow_lt_pow_right (by omega) i.isLt
     omega
-  rw [hcardG, Nat.factorization_prod (fun i _ => hterm_ne0 i), Finsupp.finsetSum_apply]
+  rw [hcardG, Nat.factorization_prod (fun i _ => hterm_ne0 i), sum_apply]
   have hr_not_s : ¬ r ∣ s := hz.not_dvd_base
   have hr_ne2 : r ≠ 2 := hz.ne_two_of_two_le hk2
   have hfac_term : ∀ i : Fin (2 * k),
@@ -481,7 +482,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
       omega
     have hfac_si : (s ^ i.val).factorization r = 0 :=
       Nat.factorization_eq_zero_of_not_dvd (mt hz.prime.dvd_of_dvd_pow hr_not_s)
-    rw [hsplit, Nat.factorization_mul hs_pow_ne0 hsm1_ne0, Finsupp.add_apply, hfac_si, zero_add]
+    rw [hsplit, Nat.factorization_mul hs_pow_ne0 hsm1_ne0, add_apply, hfac_si, zero_add]
     split_ifs with hik
     · rcases hik with hi0 | hik'
       · have hm2k : m = 2 * k := by omega
@@ -501,7 +502,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
           have h2eq : (s ^ k + 1) - (s ^ k - 1) = 2 := by omega
           have hdvd2 : r ∣ 2 := h2eq ▸ Nat.dvd_sub hplus hz.dvd
           exact hr_ne2 ((Nat.prime_dvd_prime_iff_eq hz.prime Nat.prime_two).mp hdvd2)
-        rw [hsq, Nat.factorization_mul hskp1_ne0 hskm1_ne0, Finsupp.add_apply,
+        rw [hsq, Nat.factorization_mul hskp1_ne0 hskm1_ne0, add_apply,
           Nat.factorization_eq_zero_of_not_dvd hr_not_plus, zero_add]
       · have hmk : m = k := by omega
         rw [hmk]

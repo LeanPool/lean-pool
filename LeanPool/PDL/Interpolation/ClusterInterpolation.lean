@@ -1373,7 +1373,7 @@ lemma loadedProgVoc_of_proper (C : LoadedCluster tab)
     exact hg1 h.1
   -- Hence there is a box `⌈·A⌉ψ` in the left component of `t`.
   rw [hgleft] at hgne
-  obtain ⟨ψ, hψ⟩ := Finset.nonempty_iff_ne_empty.mpr hgne
+  obtain ⟨ψ, hψ⟩ := Finset.ne_empty_iff_nonempty.mp hgne
   have hbox : (⌈·A⌉ψ) ∈ t.label.left := Finset.mem_projection.mp hψ
   have htplus : t ∈ C.fineCLplus := Finset.mem_union_left _ (List.mem_toFinset.mpr ht_CL)
   have hAleft : (Sum.inr A : Sum Nat Nat) ∈ (nodeAt C.root).left.pdlFvoc := by

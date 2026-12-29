@@ -645,7 +645,7 @@ Stone spectrum; used for the clopen representation and its indicators. -/
 theorem isClopen_booleanStoneClopen (b : B) :
     IsClopen (booleanStoneClopen B b) :=
   (isClopen_discrete {true}).preimage
-    ((continuous_apply b).comp continuous_subtype_val)
+    ((continuous_apply b).comp continuous_subtypeVal)
 
 /-- Bundles a Stone point as a bounded-lattice homomorphism; used to access
 its algebraic laws uniformly. -/

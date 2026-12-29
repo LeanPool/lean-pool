@@ -7,7 +7,7 @@ module
 
 public import LeanPool.EremenkosConjecture.FunctionTheory.Conformal.RiemannMapping
 public import TauCeti.Analysis.Complex.Conformal.Inverse.Function
-public import TauCeti.Analysis.Complex.Conformal.NormalFamilies
+public import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 
 /-! # Nondegeneration of inverse Riemann maps
 

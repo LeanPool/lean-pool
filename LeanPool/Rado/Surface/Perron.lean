@@ -590,7 +590,7 @@ theorem IsPerronFamily.surfaceHarmonicOn_perronSup {𝓕 : Set (X → ℝ)} {s :
         (range (TopologicalSpace.denseSeq (ball c r))) (range zs) := by
       rintro q ⟨j, rfl⟩
       exact ⟨j, rfl⟩
-    exact map_mem_closure continuous_subtype_val h1 h2
+    exact map_mem_closure continuous_subtypeVal h1 h2
   -- near-optimal family members at the dense points
   have hopt : ∀ j n : ℕ, ∃ g ∈ 𝓕,
       perronSup 𝓕 (e.symm (zs j)) - 1 / ((n : ℝ) + 1) < g (e.symm (zs j)) := by

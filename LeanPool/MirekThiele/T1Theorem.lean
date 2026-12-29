@@ -2561,7 +2561,7 @@ theorem form_coarsen_succ_sub (T : PerfectCZForm d n) (R : DyadicCube d) (N : �
   rw [hsplit, MultilinearMap.map_add_univ, ← Finset.add_sum_erase _ _ (Finset.mem_univ ∅),
     Finset.piecewise_empty, add_sub_cancel_left, Finset.sum_comm]
   refine Finset.sum_congr rfl fun S hS => ?_
-  obtain ⟨j₀, hj₀⟩ : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
+  obtain ⟨j₀, hj₀⟩ : S.Nonempty := Finset.ne_empty_iff_nonempty.mp (Finset.ne_of_mem_erase hS)
   have e : Function.update (S.piecewise b a) j₀ (∑ Q ∈ StoppingData.level N R, mdiff Q (f j₀)) =
       S.piecewise b a := by
     rw [show (∑ Q ∈ StoppingData.level N R, mdiff Q (f j₀)) = S.piecewise b a j₀ from
@@ -4308,7 +4308,7 @@ theorem sum_para_le (hd : d ≠ 0) {p : HolderTuple n} {B : ℝ} (hB : 1 ≤ B) 
     rw [hsumJ, sub_pos, div_lt_one (hp j)]
     exact p.one_lt j
   have hJne : (Finset.univ.erase j).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     rw [h, Finset.sum_empty] at hJpos
     exact lt_irrefl _ hJpos

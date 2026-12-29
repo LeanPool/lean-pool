@@ -58,10 +58,10 @@ theorem MeasurableEmbedding.quasiMeasurePreserving_iff_comap {α β : Type*}
     rw [he.map_comap]
     exact ν.restrict_le_self.absolutelyContinuous
 
-theorem MeasureTheory.Measure.QuasiMeasurePreserving.subtypeVal_volumeIoiPow (n : ℕ) :
+theorem MeasureTheory.QuasiMeasurePreserving.subtypeVal_volumeIoiPow (n : ℕ) :
     QuasiMeasurePreserving Subtype.val (.volumeIoiPow n) volume := by
   rw [MeasurableEmbedding.quasiMeasurePreserving_iff_comap]
-  exacts [absolutelyContinuous_volumeIoiPow_left n, .subtype_coe measurableSet_Ioi]
+  exacts [absolutelyContinuous_volumeIoiPow_left n, .subtypeVal measurableSet_Ioi]
 
 theorem absolutelyContinuous_volumeIoiPow_right (n : ℕ) :
     .comap Subtype.val volume ≪ .volumeIoiPow n := by
@@ -218,7 +218,7 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
       Measure.volumeIoiPow (d - 1) (Ioi (0 : ℝ) ↓∩ s) < ↑δ → volume s < ε := by
     intro s hs hsδ
     refine lt_of_le_of_lt ?_ (hδ (Ioi (0 : ℝ) ↓∩ s) hsδ)
-    rw [(MeasurableEmbedding.subtype_coe measurableSet_Ioi).comap_preimage, Subtype.range_val]
+    rw [(MeasurableEmbedding.subtypeVal measurableSet_Ioi).comap_preimage, Subtype.range_val]
     apply measure_mono_ae
     filter_upwards [Ioi_ae_eq_Ici.symm.subset] with a ha hsa using ⟨hsa, ha (hs hsa)⟩
   set T : Set E → Set (Metric.sphere (0 : E) 1) := fun s ↦
@@ -262,14 +262,14 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
       · refine (setLIntegral_mono ?_ ?_).trans (setLIntegral_le_lintegral _ _)
         · apply measurable_measure_prodMk_left
           refine MeasurableEquiv.measurable _ ?_
-          exact hsm.preimage measurable_subtype_coe
+          exact hsm.preimage measurable_subtypeVal
         · intro x hx
           simpa [T, homeomorphUnitSphereProd_symm_apply_coe, Set.preimage, Set.mem_ofPred_eq]
             using hx
       · refine MeasurableEquiv.measurable _ ?_
-        exact hsm.preimage measurable_subtype_coe
+        exact hsm.preimage measurable_subtypeVal
     _ ≤ μ s := by
-      rw [(MeasurableEmbedding.subtype_coe <| by measurability).comap_preimage]
+      rw [(MeasurableEmbedding.subtypeVal <| by measurability).comap_preimage]
       exact measure_mono inter_subset_left
 
 theorem exists_pos_forall_measure_le_exists_mem_sphere_dist_lt_volume_smul_mem_lt

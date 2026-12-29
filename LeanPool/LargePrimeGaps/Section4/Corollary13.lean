@@ -55,7 +55,7 @@ theorem theoremA_hyps_of_asymp_range {m l : ℕ} (hℓ : 60 ≤ log (l : ℝ))
     rw [le_log_iff_exp_le hL0]
     have he : exp (5 : ℝ) ≤ 180 := by
       have := exp_one_lt_d9
-      have e5 : exp (5 : ℝ) = exp 1 ^ 5 := by rw [← exp_nat_mul]; norm_num
+      have e5 : exp (5 : ℝ) = exp 1 ^ 5 := by rw [← exp_natCast_mul]; norm_num
       rw [e5]
       calc exp 1 ^ 5 ≤ 2.7182818286 ^ 5 := pow_le_pow_left₀ (exp_pos 1).le this.le 5
         _ ≤ 180 := by norm_num

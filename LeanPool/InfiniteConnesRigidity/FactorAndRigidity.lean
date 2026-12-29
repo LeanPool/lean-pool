@@ -1546,7 +1546,7 @@ private theorem gammaCharacterEnergy_integrable (n : ℕ)
   have hcomplex : Continuous
       (fun χ : DiscreteCharacterSpace (E n) ↦
         ((χ (Multiplicative.ofAdd η) : Circle) : ℂ)) :=
-    continuous_subtype_val.comp heval
+    continuous_subtypeVal.comp heval
   have hcont : Continuous
       (fun χ : DiscreteCharacterSpace (E n) ↦
         ‖((χ (Multiplicative.ofAdd η) : Circle) : ℂ) - 1‖ ^ 2) :=

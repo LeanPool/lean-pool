@@ -71,7 +71,7 @@ omit [Fintype G] in
 theorem W_zero_bias (L : I → AddChar G ℝ) (c : AddChar G ℝ) : W L c 0 = 0 := by
   classical
   apply sum_eq_zero; intro s hs
-  have s0 : s.card ≠ 0 := card_ne_zero.mpr (nonempty_iff_ne_empty.mpr (mem_erase.mp hs).1)
+  have s0 : s.card ≠ 0 := card_ne_zero.mpr (ne_empty_iff_nonempty.mp (mem_erase.mp hs).1)
   simp [term, zero_pow s0]
 end
 end U1.Chi

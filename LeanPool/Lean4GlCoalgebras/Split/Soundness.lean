@@ -22,6 +22,406 @@ namespace Lean4GlCoalgebras
 
 namespace ExtSkip
 
+section ChainSteps
+
+variable {𝕏 : Proof} {x y z : 𝕏.X} {W : Type} {M : Model W} {w : W}
+
+/-- The premise of a skip node fails at the same world. -/
+lemma not_evaluateSSeq_of_skp
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent}
+    (r_def : r 𝕏.α x = .skp Δ) (p_def : p 𝕏.α x = [y]) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have 𝕏h_x := 𝕏.step x
+  simp_all
+
+/-- The first premise of a left cut fails at the same world if the cut formula does. -/
+lemma not_evaluateSSeq_of_cutₗ_first
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    (r_def : r 𝕏.α x = .cutₗ Δ φ) (p_def : p 𝕏.α x = [y, z]) (w_nφ : ¬evaluate (M, w) φ) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
+  suffices hseq : ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.1, w_nφ] using hseq
+  intro χ χ_in con
+  apply w_prop
+  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The second premise of a left cut fails at the same world if the cut formula holds. -/
+lemma not_evaluateSSeq_of_cutₗ_second
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    (r_def : r 𝕏.α x = .cutₗ Δ φ) (p_def : p 𝕏.α x = [y, z]) (w_φ : ¬¬evaluate (M, w) φ) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α z)) := by
+  have w_nnφ : ¬evaluate (M, w) (~φ) := by
+    simp [evaluate_neg]
+    tauto
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : ∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.2, w_nnφ, fₙ_alternate] using hseq
+  intro χ χ_in con
+  apply w_prop
+  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+
+/-- The first premise of a right cut fails at the same world if the cut formula does. -/
+lemma not_evaluateSSeq_of_cutᵣ_first
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    (r_def : r 𝕏.α x = .cutᵣ Δ φ) (p_def : p 𝕏.α x = [y, z]) (w_nφ : ¬evaluate (M, w) φ) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
+  suffices hseq : ∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.1, w_nφ] using hseq
+  intro χ χ_in con
+  apply w_prop
+  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+
+/-- The second premise of a right cut fails at the same world if the cut formula holds. -/
+lemma not_evaluateSSeq_of_cutᵣ_second
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    (r_def : r 𝕏.α x = .cutᵣ Δ φ) (p_def : p 𝕏.α x = [y, z]) (w_φ : ¬¬evaluate (M, w) φ) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α z)) := by
+  have w_nnφ : ¬evaluate (M, w) (~φ) := by
+    simp [evaluate_neg]
+    tauto
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.2, w_nnφ, fₙ_alternate] using hseq
+  intro χ χ_in con
+  apply w_prop
+  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The premise of a left weakening fails at the same world. -/
+lemma not_evaluateSSeq_of_wkₗ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inl φ ∈ Δ} (r_def : r 𝕏.α x = .wkₗ Δ φ in_Δ) (p_def : p 𝕏.α x = [y]) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
+  have w_prop := by simpa [r_def, f] using w_prop
+  simp [this]
+  tauto
+
+/-- The premise of a right weakening fails at the same world. -/
+lemma not_evaluateSSeq_of_wkᵣ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inr φ ∈ Δ} (r_def : r 𝕏.α x = .wkᵣ Δ φ in_Δ) (p_def : p 𝕏.α x = [y]) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
+  have w_prop := by simpa [r_def, f] using w_prop
+  simp [this]
+  tauto
+
+/-- A left truth axiom never fails. -/
+lemma topₗ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {in_Δ : Sum.inl ⊤ ∈ Δ}
+    (r_def : r 𝕏.α x = .topₗ Δ in_Δ) :
+    False := by
+  have hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ := by
+    simpa [r_def, f] using w_prop
+  have := hseq.1 ⊤ in_Δ
+  simp_all
+
+/-- A right truth axiom never fails. -/
+lemma topᵣ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {in_Δ : Sum.inr ⊤ ∈ Δ}
+    (r_def : r 𝕏.α x = .topᵣ Δ in_Δ) :
+    False := by
+  have hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ := by
+    simpa [r_def, f] using w_prop
+  have := hseq.2 ⊤ in_Δ
+  simp_all
+
+/-- An axiom with its atom on the left and the negated atom on the left never fails. -/
+lemma axₗₗ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {n : Nat}
+    {in_Δ : Sum.inl (at n) ∈ Δ ∧ Sum.inl (na n) ∈ Δ} (r_def : r 𝕏.α x = .axₗₗ Δ n in_Δ) :
+    False := by
+  by_cases evaluate ⟨M, w⟩ (at n)
+  case pos w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.1 (at n) in_Δ.1
+    simp_all
+  case neg not_w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.1 (na n) in_Δ.2
+    simp_all
+
+/-- An axiom with its atom on the left and the negated atom on the right never fails. -/
+lemma axₗᵣ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {n : Nat}
+    {in_Δ : Sum.inl (at n) ∈ Δ ∧ Sum.inr (na n) ∈ Δ} (r_def : r 𝕏.α x = .axₗᵣ Δ n in_Δ) :
+    False := by
+  by_cases evaluate ⟨M, w⟩ (at n)
+  case pos w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.1 (at n) in_Δ.1
+    simp_all
+  case neg not_w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.2 (na n) in_Δ.2
+    simp_all
+
+/-- An axiom with its atom on the right and the negated atom on the left never fails. -/
+lemma axᵣₗ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {n : Nat}
+    {in_Δ : Sum.inr (at n) ∈ Δ ∧ Sum.inl (na n) ∈ Δ} (r_def : r 𝕏.α x = .axᵣₗ Δ n in_Δ) :
+    False := by
+  by_cases evaluate ⟨M, w⟩ (at n)
+  case pos w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.2 (at n) in_Δ.1
+    simp_all
+  case neg not_w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.1 (na n) in_Δ.2
+    simp_all
+
+/-- An axiom with its atom on the right and the negated atom on the right never fails. -/
+lemma axᵣᵣ_absurd
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {n : Nat}
+    {in_Δ : Sum.inr (at n) ∈ Δ ∧ Sum.inr (na n) ∈ Δ} (r_def : r 𝕏.α x = .axᵣᵣ Δ n in_Δ) :
+    False := by
+  by_cases evaluate ⟨M, w⟩ (at n)
+  case pos w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.2 (at n) in_Δ.1
+    simp_all
+  case neg not_w_n =>
+    have w_prop := by simpa [r_def, f] using w_prop
+    have := w_prop.2 (na n) in_Δ.2
+    simp_all
+
+/-- The first premise of a left conjunction fails at the same world if its conjunct does. -/
+lemma not_evaluateSSeq_of_andₗ_first
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inl (φ₁&φ₂) ∈ Δ} (r_def : r 𝕏.α x = .andₗ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y, z]) (w_nφ₁ : ¬evaluate (M, w) φ₁) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.1, w_nφ₁, fₙ_alternate] using hseq
+  constructor
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The second premise of a left conjunction fails at the same world if the first conjunct
+holds. -/
+lemma not_evaluateSSeq_of_andₗ_second
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inl (φ₁&φ₂) ∈ Δ} (r_def : r 𝕏.α x = .andₗ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y, z]) (w_φ₁ : ¬¬evaluate (M, w) φ₁) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α z)) := by
+  have := not_and_or.1 <| fun x ↦
+    (not_exists.1 w_prop) (Sum.inl (φ₁ & φ₂)) ⟨(r_def ▸ in_Δ), x⟩
+  have w_nφ₂ : ¬evaluate (M, w) φ₂ := by simp_all
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.2, w_nφ₂, fₙ_alternate] using hseq
+  constructor
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The first premise of a right conjunction fails at the same world if its conjunct does. -/
+lemma not_evaluateSSeq_of_andᵣ_first
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inr (φ₁&φ₂) ∈ Δ} (r_def : r 𝕏.α x = .andᵣ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y, z]) (w_nφ₁ : ¬evaluate (M, w) φ₁) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.1, w_nφ₁, fₙ_alternate] using hseq
+  constructor
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The second premise of a right conjunction fails at the same world if the first conjunct
+holds. -/
+lemma not_evaluateSSeq_of_andᵣ_second
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inr (φ₁&φ₂) ∈ Δ} (r_def : r 𝕏.α x = .andᵣ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y, z]) (w_φ₁ : ¬¬evaluate (M, w) φ₁) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α z)) := by
+  have := not_and_or.1 <| fun x ↦
+    (not_exists.1 w_prop) (Sum.inr (φ₁ & φ₂)) ⟨(r_def ▸ in_Δ), x⟩
+  have w_nφ₂ : ¬evaluate (M, w) φ₂ := by simp_all
+  have := 𝕏.step x
+  have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, this.2, w_nφ₂, fₙ_alternate] using hseq
+  constructor
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The premise of a left disjunction fails at the same world. -/
+lemma not_evaluateSSeq_of_orₗ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inl (φ₁ v φ₂) ∈ Δ} (r_def : r 𝕏.α x = .orₗ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y]) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := not_or.1 <| fun x ↦
+    (not_exists.1 w_prop) (Sum.inl (φ₁ v φ₂)) ⟨(r_def ▸ in_Δ), x⟩
+  have 𝕏h_x := 𝕏.step x
+  have 𝕏h_x := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ v φ₂) → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, 𝕏h_x, fₙ_alternate, this] using hseq
+  constructor
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- The premise of a right disjunction fails at the same world. -/
+lemma not_evaluateSSeq_of_orᵣ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ₁ φ₂ : Formula}
+    {in_Δ : Sum.inr (φ₁ v φ₂) ∈ Δ} (r_def : r 𝕏.α x = .orᵣ Δ φ₁ φ₂ in_Δ)
+    (p_def : p 𝕏.α x = [y]) :
+    ¬evaluateSSeq (M, w) (f (r 𝕏.α y)) := by
+  have := not_or.1 <| fun x ↦
+    (not_exists.1 w_prop) (Sum.inr (φ₁ v φ₂)) ⟨(r_def ▸ in_Δ), x⟩
+  have 𝕏h_x := 𝕏.step x
+  have 𝕏h_x := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x
+  suffices hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w) χ) ∧
+      ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ v φ₂) → ¬evaluate (M, w) χ by
+    simpa [evaluateSSeq, 𝕏h_x, fₙ_alternate, this] using hseq
+  constructor
+  · intro χ χ_in con
+    apply w_prop
+    exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
+  · intro χ χ_in _ con
+    apply w_prop
+    exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
+
+/-- At a failing left box node some successor world refutes the formula under the box. -/
+lemma exists_successor_of_boxₗ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inl (□φ) ∈ Δ} (r_def : r 𝕏.α x = .boxₗ Δ φ in_Δ) :
+    ∃ u, ¬(M.R w u → evaluate (M, u) φ) := by
+  exact not_forall.1 <| fun x ↦ (not_exists.1 w_prop) (Sum.inl (□ φ)) ⟨(r_def ▸ in_Δ), x⟩
+
+/-- The premise of a left box node fails at every successor world refuting the formula under
+the box. -/
+lemma not_evaluateSSeq_of_boxₗ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inl (□φ) ∈ Δ} (r_def : r 𝕏.α x = .boxₗ Δ φ in_Δ)
+    (p_def : p 𝕏.α x = [y]) {u : W} (u_prop : ¬(M.R w u → evaluate (M, u) φ)) :
+    ¬evaluateSSeq (M, u) (f (r 𝕏.α y)) := by
+  obtain ⟨w_u, u_nφ⟩ := Classical.not_imp.1 u_prop
+  have 𝕏h_x := 𝕏.step x
+  have 𝕏h_x := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x
+  suffices hseq : ¬evaluate (M, u) φ ∧
+      ((∀ χ, Sum.inl χ ∈ (Δ \ {Sum.inl (□ φ)}).D → ¬evaluate (M, u) χ) ∧
+        ∀ χ, Sum.inr χ ∈ (Δ \ {Sum.inl (□ φ)}).D → ¬evaluate (M, u) χ) by
+    simpa [evaluateSSeq, 𝕏h_x, fₙ_alternate] using hseq
+  refine ⟨u_nφ, ⟨?_, ?_⟩⟩
+  · suffices hD : ∀ χ,
+        (((Sum.inl χ ∈ Δ ∧ χ ≠ (□ φ)) ∧ SplitFormula.isDiamond (Sum.inl χ) = true) ∨
+          Sum.inl (◇ χ) ∈ Δ) → ¬evaluate (M, u) χ by
+      simpa [SplitSequent.D] using hD
+    have w_prop := by simpa [evaluateSSeq, r_def, f] using w_prop
+    intro χ χ_in con
+    rcases χ_in with ⟨⟨χ_in, χ_not_box_φ⟩, χ_di⟩ | diχ_Δ
+    · apply w_prop.1 _ χ_in
+      cases χ <;> simp [SplitFormula.isDiamond] at χ_di
+      case diamond χ' =>
+        have ⟨t, u_t, t_χ'⟩ := con
+        exact ⟨t, M.trans w_u u_t, t_χ'⟩
+    · exact w_prop.1 _ diχ_Δ ⟨u, w_u, con⟩
+  · suffices hD : ∀ χ,
+        ((Sum.inr χ ∈ Δ ∧ SplitFormula.isDiamond (Sum.inr χ) = true) ∨
+          Sum.inr (◇ χ) ∈ Δ) → ¬evaluate (M, u) χ by
+      simpa [SplitSequent.D] using hD
+    have w_prop := by simpa [evaluateSSeq, r_def, f] using w_prop
+    intro χ χ_in con
+    rcases χ_in with ⟨χ_in, χ_di⟩ | diχ_Δ
+    · apply w_prop.2 _ χ_in
+      cases χ <;> simp [SplitFormula.isDiamond] at χ_di
+      case diamond χ' =>
+        have ⟨t, u_t, t_χ'⟩ := con
+        exact ⟨t, M.trans w_u u_t, t_χ'⟩
+    · exact w_prop.2 _ diχ_Δ ⟨u, w_u, con⟩
+
+/-- At a failing right box node some successor world refutes the formula under the box. -/
+lemma exists_successor_of_boxᵣ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inr (□φ) ∈ Δ} (r_def : r 𝕏.α x = .boxᵣ Δ φ in_Δ) :
+    ∃ u, ¬(M.R w u → evaluate (M, u) φ) := by
+  exact not_forall.1 <| fun x ↦ (not_exists.1 w_prop) (Sum.inr (□ φ)) ⟨(r_def ▸ in_Δ), x⟩
+
+/-- The premise of a right box node fails at every successor world refuting the formula under
+the box. -/
+lemma not_evaluateSSeq_of_boxᵣ
+    (w_prop : ¬evaluateSSeq (M, w) (f (r 𝕏.α x))) {Δ : SplitSequent} {φ : Formula}
+    {in_Δ : Sum.inr (□φ) ∈ Δ} (r_def : r 𝕏.α x = .boxᵣ Δ φ in_Δ)
+    (p_def : p 𝕏.α x = [y]) {u : W} (u_prop : ¬(M.R w u → evaluate (M, u) φ)) :
+    ¬evaluateSSeq (M, u) (f (r 𝕏.α y)) := by
+  obtain ⟨w_u, u_nφ⟩ := Classical.not_imp.1 u_prop
+  have 𝕏h_x := 𝕏.step x
+  have 𝕏h_x := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x
+  suffices hseq : ¬evaluate (M, u) φ ∧
+      ((∀ χ, Sum.inl χ ∈ (Δ \ {Sum.inr (□ φ)}).D → ¬evaluate (M, u) χ) ∧
+        ∀ χ, Sum.inr χ ∈ (Δ \ {Sum.inr (□ φ)}).D → ¬evaluate (M, u) χ) by
+    simpa [evaluateSSeq, 𝕏h_x, fₙ_alternate] using hseq
+  refine ⟨u_nφ, ⟨?_, ?_⟩⟩
+  · suffices hD : ∀ χ,
+        ((Sum.inl χ ∈ Δ ∧ SplitFormula.isDiamond (Sum.inl χ) = true) ∨
+          Sum.inl (◇ χ) ∈ Δ) → ¬evaluate (M, u) χ by
+      simpa [SplitSequent.D] using hD
+    have w_prop := by simpa [evaluateSSeq, r_def, f] using w_prop
+    intro χ χ_in con
+    rcases χ_in with ⟨χ_in, χ_di⟩ | diχ_Δ
+    · apply w_prop.1 _ χ_in
+      cases χ <;> simp [SplitFormula.isDiamond] at χ_di
+      case diamond χ' =>
+        have ⟨t, u_t, t_χ'⟩ := con
+        exact ⟨t, M.trans w_u u_t, t_χ'⟩
+    · exact w_prop.1 _ diχ_Δ ⟨u, w_u, con⟩
+  · suffices hD : ∀ χ,
+        (((Sum.inr χ ∈ Δ ∧ χ ≠ (□ φ)) ∧ SplitFormula.isDiamond (Sum.inr χ) = true) ∨
+          Sum.inr (◇ χ) ∈ Δ) → ¬evaluate (M, u) χ by
+      simpa [SplitSequent.D] using hD
+    have w_prop := by simpa [evaluateSSeq, r_def, f] using w_prop
+    intro χ χ_in con
+    rcases χ_in with ⟨⟨χ_in, χ_not_box_φ⟩, χ_di⟩ | diχ_Δ
+    · apply w_prop.2 _ χ_in
+      cases χ <;> simp [SplitFormula.isDiamond] at χ_di
+      case diamond χ' =>
+        have ⟨t, u_t, t_χ'⟩ := con
+        exact ⟨t, M.trans w_u u_t, t_χ'⟩
+    · exact w_prop.2 _ diχ_Δ ⟨u, w_u, con⟩
+
+end ChainSteps
+
 -- `chain` performs a large recursive case split over all split proof rules.
 open Classical in
 /-- Helper for soundness, Given a proof of `Γ` and a countermodel of `Γ`, find a path in the proof
@@ -43,377 +443,79 @@ noncomputable def chain
         | ⟨x_ih, w_ih, w_ih_prop⟩ =>
         match r_def : r 𝕏.α x_ih with
         | .skp Δ => match p_def : p 𝕏.α x_ih with
-          | [y] =>
-            have h : ¬evaluateSSeq (M, w_ih) (f (r 𝕏.α y)) := by
-              have 𝕏h_x_ih := 𝕏.step x_ih
-              simp_all
-              ⟨y, w_ih, h⟩
+          | [y] => ⟨y, w_ih, not_evaluateSSeq_of_skp w_ih_prop r_def p_def⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
           | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .cutₗ Δ φ => match p_def : p 𝕏.α x_ih with
-          | [y,z] =>
-            if w_ih_nφ : ¬evaluate (M, w_ih) φ
-            then
-              ⟨y, w_ih, by
-                have := 𝕏.step x_ih
-                have this := by
-                  simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
-                suffices hseq : ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.1, w_ih_nφ] using hseq
-                intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+          | [y, z] =>
+            if h : ¬evaluate (M, w_ih) φ then
+              ⟨y, w_ih, not_evaluateSSeq_of_cutₗ_first w_ih_prop r_def p_def h⟩
             else
-              ⟨z, w_ih, by
-                have w_ih_nnφ : ¬evaluate (M, w_ih) (~φ) := by
-                  simp [evaluate_neg]
-                  tauto
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq : ∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.2, w_ih_nnφ, fₙ_alternate] using hseq
-                intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-              ⟩
+              ⟨z, w_ih, not_evaluateSSeq_of_cutₗ_second w_ih_prop r_def p_def h⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
           | [y] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::z::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | x :: y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .cutᵣ Δ φ => match p_def : p 𝕏.α x_ih with
-          | [y,z] =>
-            if w_ih_nφ : ¬evaluate (M, w_ih) φ
-            then
-              ⟨y, w_ih, by
-                have := 𝕏.step x_ih
-                have this := by
-                  simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
-                suffices hseq : ∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.1, w_ih_nφ] using hseq
-                intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-              ⟩
+          | [y, z] =>
+            if h : ¬evaluate (M, w_ih) φ then
+              ⟨y, w_ih, not_evaluateSSeq_of_cutᵣ_first w_ih_prop r_def p_def h⟩
             else
-              ⟨z, w_ih, by
-                have w_ih_nnφ : ¬evaluate (M, w_ih) (~φ) := by
-                  simp [evaluate_neg]
-                  tauto
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq : ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.2, w_ih_nnφ, fₙ_alternate] using hseq
-                intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+              ⟨z, w_ih, not_evaluateSSeq_of_cutᵣ_second w_ih_prop r_def p_def h⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
           | [y] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::z::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | x :: y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .wkₗ Δ φ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y] =>
-            have h : ¬evaluateSSeq (M, w_ih) (f (r 𝕏.α y)) := by
-              have := 𝕏.step x_ih
-              have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              simp [this]
-              tauto
-            ⟨y, w_ih, h⟩
+          | [y] => ⟨y, w_ih, not_evaluateSSeq_of_wkₗ w_ih_prop r_def p_def⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .wkᵣ Δ φ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y] =>
-            have h : ¬evaluateSSeq (M, w_ih) (f (r 𝕏.α y)) := by
-              have := 𝕏.step x_ih
-              have this := by simpa [r_def, p_def, -Finset.union_singleton, fₙ_alternate] using this
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              simp [this]
-              tauto
-            ⟨y, w_ih, h⟩
+          | [y] => ⟨y, w_ih, not_evaluateSSeq_of_wkᵣ w_ih_prop r_def p_def⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-        | .topₗ Δ in_Δ => False.elim (by
-            have hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ) ∧
-                ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ := by
-              simpa [r_def, f] using w_ih_prop
-            have := hseq.1 ⊤ in_Δ
-            simp_all)
-        | .topᵣ Δ in_Δ => False.elim (by
-            have hseq : (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ) ∧
-                ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ := by
-              simpa [r_def, f] using w_ih_prop
-            have := hseq.2 ⊤ in_Δ
-            simp_all)
-        | .axₗₗ Δ n in_Δ =>
-          False.elim (by
-            by_cases evaluate ⟨M, w_ih⟩ (at n)
-            case pos w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.1 (at n) in_Δ.1
-              simp_all
-            case neg not_w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.1 (na n) in_Δ.2
-              simp_all)
-        | .axₗᵣ Δ n in_Δ =>
-          False.elim (by
-            by_cases evaluate ⟨M, w_ih⟩ (at n)
-            case pos w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.1 (at n) in_Δ.1
-              simp_all
-            case neg not_w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.2 (na n) in_Δ.2
-              simp_all)
-        | .axᵣₗ Δ n in_Δ =>
-          False.elim (by
-            by_cases evaluate ⟨M, w_ih⟩ (at n)
-            case pos w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.2 (at n) in_Δ.1
-              simp_all
-            case neg not_w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.1 (na n) in_Δ.2
-              simp_all)
-        | .axᵣᵣ Δ n in_Δ =>
-          False.elim (by
-            by_cases evaluate ⟨M, w_ih⟩ (at n)
-            case pos w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.2 (at n) in_Δ.1
-              simp_all
-            case neg not_w_n =>
-              have w_ih_prop := by simpa [r_def, f] using w_ih_prop
-              have := w_ih_prop.2 (na n) in_Δ.2
-              simp_all)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+        | .topₗ Δ in_Δ => False.elim (topₗ_absurd w_ih_prop r_def)
+        | .topᵣ Δ in_Δ => False.elim (topᵣ_absurd w_ih_prop r_def)
+        | .axₗₗ Δ n in_Δ => False.elim (axₗₗ_absurd w_ih_prop r_def)
+        | .axₗᵣ Δ n in_Δ => False.elim (axₗᵣ_absurd w_ih_prop r_def)
+        | .axᵣₗ Δ n in_Δ => False.elim (axᵣₗ_absurd w_ih_prop r_def)
+        | .axᵣᵣ Δ n in_Δ => False.elim (axᵣᵣ_absurd w_ih_prop r_def)
         | .andₗ Δ φ₁ φ₂ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y,z] =>
-              have := not_and_or.1 <| fun x ↦
-                (not_exists.1 w_ih_prop) (Sum.inl (φ₁ & φ₂)) ⟨(r_def ▸ in_Δ), x⟩
-            if w_ih_nφ₁ : ¬evaluate (M, w_ih) φ₁
-            then
-              ⟨y, w_ih, by
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq :
-                    (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w_ih) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.1, w_ih_nφ₁, fₙ_alternate] using hseq
-                constructor
-                · intro χ χ_in χ_not con
-                  apply w_ih_prop
-                  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-                · intro χ χ_in con
-                  apply w_ih_prop
-                  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+          | [y, z] =>
+            if h : ¬evaluate (M, w_ih) φ₁ then
+              ⟨y, w_ih, not_evaluateSSeq_of_andₗ_first w_ih_prop r_def p_def h⟩
             else
-              ⟨z, w_ih, by
-                have w_ih_nφ₂ : ¬evaluate (M, w_ih) φ₂ := by simp_all
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq :
-                    (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w_ih) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.2, w_ih_nφ₂, fₙ_alternate] using hseq
-                constructor
-                · intro χ χ_in χ_not con
-                  apply w_ih_prop
-                  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-                · intro χ χ_in con
-                  apply w_ih_prop
-                  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+              ⟨z, w_ih, not_evaluateSSeq_of_andₗ_second w_ih_prop r_def p_def h⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
           | [y] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::z::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | x :: y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .andᵣ Δ φ₁ φ₂ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y,z] =>
-              have := not_and_or.1 <| fun x ↦
-                (not_exists.1 w_ih_prop) (Sum.inr (φ₁ & φ₂)) ⟨(r_def ▸ in_Δ), x⟩
-            if w_ih_nφ₁ : ¬evaluate (M, w_ih) φ₁
-            then
-              ⟨y, w_ih, by
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq :
-                    (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.1, w_ih_nφ₁, fₙ_alternate] using hseq
-                constructor
-                · intro χ χ_in con
-                  apply w_ih_prop
-                  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-                · intro χ χ_in _ con
-                  apply w_ih_prop
-                  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+          | [y, z] =>
+            if h : ¬evaluate (M, w_ih) φ₁ then
+              ⟨y, w_ih, not_evaluateSSeq_of_andᵣ_first w_ih_prop r_def p_def h⟩
             else
-              ⟨z, w_ih, by
-                have w_ih_nφ₂ : ¬evaluate (M, w_ih) φ₂ := by simp_all
-                have := 𝕏.step x_ih
-                have this := by simpa [r_def, p_def, -Finset.union_singleton] using this
-                suffices hseq :
-                    (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ & φ₂) → ¬evaluate (M, w_ih) χ by
-                  simpa [evaluateSSeq, this.2, w_ih_nφ₂, fₙ_alternate] using hseq
-                constructor
-                · intro χ χ_in con
-                  apply w_ih_prop
-                  exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-                · intro χ χ_in _ con
-                  apply w_ih_prop
-                  exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟩
+              ⟨z, w_ih, not_evaluateSSeq_of_andᵣ_second w_ih_prop r_def p_def h⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
           | [y] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::z::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | x :: y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .orₗ Δ φ₁ φ₂ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y] =>
-              have := not_or.1 <| fun x ↦
-                (not_exists.1 w_ih_prop) (Sum.inl (φ₁ v φ₂)) ⟨(r_def ▸ in_Δ), x⟩
-            have h : ¬evaluateSSeq (M, w_ih) (f (r 𝕏.α y)) := by
-              have 𝕏h_x_ih := 𝕏.step x_ih
-              have 𝕏h_x_ih := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x_ih
-              suffices hseq :
-                  (∀ χ, Sum.inl χ ∈ Δ → χ ≠ (φ₁ v φ₂) → ¬evaluate (M, w_ih) χ) ∧
-                    ∀ χ, Sum.inr χ ∈ Δ → ¬evaluate (M, w_ih) χ by
-                simpa [evaluateSSeq, 𝕏h_x_ih, fₙ_alternate, this] using hseq
-              constructor
-              · intro χ χ_in _ con
-                apply w_ih_prop
-                exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-              · intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟨y, w_ih, h⟩
+          | [y] => ⟨y, w_ih, not_evaluateSSeq_of_orₗ w_ih_prop r_def p_def⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .orᵣ Δ φ₁ φ₂ in_Δ => match p_def : p 𝕏.α x_ih with
-          | [y] =>
-              have := not_or.1 <| fun x ↦
-                (not_exists.1 w_ih_prop) (Sum.inr (φ₁ v φ₂)) ⟨(r_def ▸ in_Δ), x⟩
-            have h : ¬evaluateSSeq (M, w_ih) (f (r 𝕏.α y)) := by
-              have 𝕏h_x_ih := 𝕏.step x_ih
-              have 𝕏h_x_ih := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x_ih
-              suffices hseq :
-                  (∀ χ, Sum.inl χ ∈ Δ → ¬evaluate (M, w_ih) χ) ∧
-                    ∀ χ, Sum.inr χ ∈ Δ → χ ≠ (φ₁ v φ₂) → ¬evaluate (M, w_ih) χ by
-                simpa [evaluateSSeq, 𝕏h_x_ih, fₙ_alternate, this] using hseq
-              constructor
-              · intro χ χ_in con
-                apply w_ih_prop
-                exact ⟨Sum.inl χ, r_def ▸ χ_in, con⟩
-              · intro χ χ_in _ con
-                apply w_ih_prop
-                exact ⟨Sum.inr χ, r_def ▸ χ_in, con⟩
-              ⟨y, w_ih, h⟩
+          | [y] => ⟨y, w_ih, not_evaluateSSeq_of_orᵣ w_ih_prop r_def p_def⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .boxₗ Δ φ in_Δ => match p_def : p 𝕏.α x_ih with
           | [y] =>
-                have := not_forall.1 <| fun x ↦
-                  (not_exists.1 w_ih_prop) (Sum.inl (□ φ)) ⟨(r_def ▸ in_Δ), x⟩
-              let w_next := this.choose
-              have w_next_prop := Classical.not_imp.1 this.choose_spec
-              have h : ¬evaluateSSeq (M, w_next) (f (r 𝕏.α y)) := by
-                have 𝕏h_x_ih := 𝕏.step x_ih
-                have 𝕏h_x_ih := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x_ih
-                suffices hseq : ¬evaluate (M, w_next) φ ∧
-                    ((∀ χ, Sum.inl χ ∈ (Δ \ {Sum.inl (□ φ)}).D →
-                        ¬evaluate (M, w_next) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ (Δ \ {Sum.inl (□ φ)}).D →
-                        ¬evaluate (M, w_next) χ) by
-                  simpa [evaluateSSeq, 𝕏h_x_ih, fₙ_alternate] using hseq
-                refine ⟨?_, ⟨?_, ?_⟩⟩
-                · exact w_next_prop.2
-                · suffices hD :
-                      ∀ χ,
-                        ((Sum.inl χ ∈ Δ ∧ χ ≠ (□ φ)) ∧
-                            SplitFormula.isDiamond (Sum.inl χ) = true ∨
-                          Sum.inl (◇ χ) ∈ Δ) →
-                          ¬evaluate (M, w_next) χ by
-                    simpa [SplitSequent.D] using hD
-                  have w_ih_prop := by simpa [evaluateSSeq, r_def, f] using w_ih_prop
-                  intro χ χ_in con
-                  rcases χ_in with ⟨⟨χ_in, χ_not_box_φ⟩, χ_di⟩ | diχ_Δ
-                  · apply w_ih_prop.1 _ χ_in
-                    cases χ <;> simp [SplitFormula.isDiamond] at χ_di
-                    case diamond χ' =>
-                      have ⟨u, w_next_u, u_χ'⟩ := con
-                      exact ⟨u, M.trans w_next_prop.1 w_next_u, u_χ'⟩
-                  · exact w_ih_prop.1 _ diχ_Δ ⟨w_next, w_next_prop.1, con⟩
-                · suffices hD :
-                      ∀ χ,
-                        (Sum.inr χ ∈ Δ ∧ SplitFormula.isDiamond (Sum.inr χ) = true ∨
-                          Sum.inr (◇ χ) ∈ Δ) →
-                          ¬evaluate (M, w_next) χ by
-                    simpa [SplitSequent.D] using hD
-                  have w_ih_prop := by simpa [evaluateSSeq, r_def, f] using w_ih_prop
-                  intro χ χ_in con
-                  rcases χ_in with ⟨χ_in, χ_di⟩ | diχ_Δ
-                  · apply w_ih_prop.2 _ χ_in
-                    cases χ <;> simp [SplitFormula.isDiamond] at χ_di
-                    case diamond χ' =>
-                      have ⟨u, w_next_u, u_χ'⟩ := con
-                      exact ⟨u, M.trans w_next_prop.1 w_next_u, u_χ'⟩
-                  · exact w_ih_prop.2 _ diχ_Δ ⟨w_next, w_next_prop.1, con⟩
-              ⟨y, w_next, h⟩
+            have h := exists_successor_of_boxₗ w_ih_prop r_def
+            ⟨y, h.choose, not_evaluateSSeq_of_boxₗ w_ih_prop r_def p_def h.choose_spec⟩
           | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-          | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
         | .boxᵣ Δ φ in_Δ => match p_def : p 𝕏.α x_ih with
           | [y] =>
-                have := not_forall.1 <| fun x ↦
-                  (not_exists.1 w_ih_prop) (Sum.inr (□ φ)) ⟨(r_def ▸ in_Δ), x⟩
-              let w_next := this.choose
-              have w_next_prop := Classical.not_imp.1 this.choose_spec
-              have h : ¬evaluateSSeq (M, w_next) (f (r 𝕏.α y)) := by
-                have 𝕏h_x_ih := 𝕏.step x_ih
-                have 𝕏h_x_ih := by simpa [r_def, p_def, -Finset.union_singleton] using 𝕏h_x_ih
-                suffices hseq : ¬evaluate (M, w_next) φ ∧
-                    ((∀ χ, Sum.inl χ ∈ (Δ \ {Sum.inr (□ φ)}).D →
-                        ¬evaluate (M, w_next) χ) ∧
-                      ∀ χ, Sum.inr χ ∈ (Δ \ {Sum.inr (□ φ)}).D →
-                        ¬evaluate (M, w_next) χ) by
-                  simpa [evaluateSSeq, 𝕏h_x_ih, fₙ_alternate] using hseq
-                refine ⟨?_, ⟨?_, ?_⟩⟩
-                · exact w_next_prop.2
-                · suffices hD :
-                      ∀ χ,
-                        (Sum.inl χ ∈ Δ ∧ SplitFormula.isDiamond (Sum.inl χ) = true ∨
-                          Sum.inl (◇ χ) ∈ Δ) →
-                          ¬evaluate (M, w_next) χ by
-                    simpa [SplitSequent.D] using hD
-                  have w_ih_prop := by simpa [evaluateSSeq, r_def, f] using w_ih_prop
-                  intro χ χ_in con
-                  rcases χ_in with ⟨χ_in, χ_di⟩ | diχ_Δ
-                  · apply w_ih_prop.1 _ χ_in
-                    cases χ <;> simp [SplitFormula.isDiamond] at χ_di
-                    case diamond χ' =>
-                      have ⟨u, w_next_u, u_χ'⟩ := con
-                      exact ⟨u, M.trans w_next_prop.1 w_next_u, u_χ'⟩
-                  · exact w_ih_prop.1 _ diχ_Δ ⟨w_next, w_next_prop.1, con⟩
-                · suffices hD :
-                      ∀ χ,
-                        ((Sum.inr χ ∈ Δ ∧ χ ≠ (□ φ)) ∧
-                            SplitFormula.isDiamond (Sum.inr χ) = true ∨
-                          Sum.inr (◇ χ) ∈ Δ) →
-                          ¬evaluate (M, w_next) χ by
-                    simpa [SplitSequent.D] using hD
-                  have w_ih_prop := by simpa [evaluateSSeq, r_def, f] using w_ih_prop
-                  intro χ χ_in con
-                  rcases χ_in with ⟨⟨χ_in, χ_not_box_φ⟩, χ_di⟩ | diχ_Δ
-                  · apply w_ih_prop.2 _ χ_in
-                    cases χ <;> simp [SplitFormula.isDiamond] at χ_di
-                    case diamond χ' =>
-                      have ⟨u, w_next_u, u_χ'⟩ := con
-                      exact ⟨u, M.trans w_next_prop.1 w_next_u, u_χ'⟩
-                  · exact w_ih_prop.2 _ diχ_Δ ⟨w_next, w_next_prop.1, con⟩
-              ⟨y, w_next, h⟩
-            | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
-            | x::y::l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+            have h := exists_successor_of_boxᵣ w_ih_prop r_def
+            ⟨y, h.choose, not_evaluateSSeq_of_boxᵣ w_ih_prop r_def p_def h.choose_spec⟩
+          | [] => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
+          | y :: z :: l => False.elim (by have := 𝕏.step x_ih; simp [r_def, p_def] at this)
 
 /-- The left projection of `chain` is a chain in the proof. -/
 lemma chain_proof_prop

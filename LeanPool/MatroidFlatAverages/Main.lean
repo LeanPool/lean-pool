@@ -388,7 +388,7 @@ private lemma pg3_rank0_flat_iff (F : Finset (PG3Pt p)) :
   constructor
   · rintro ⟨_, hrk⟩
     by_contra hne
-    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mpr hne
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mp hne
     have h1 : (1 : ℕ∞) ≤ (pg3 p).eRk (F : Set (PG3Pt p)) := by
       have hsing := (pg3_indep_singleton x).eRk_eq_encard
       rw [Set.encard_singleton] at hsing

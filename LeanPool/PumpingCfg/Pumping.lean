@@ -32,7 +32,7 @@ theorem pidgeonhole {α β : Type*} {A : Finset α} {B : Finset β} {f : A → B
   if emptiness : A = ∅ then
     simp_all
   else
-    obtain ⟨a₀, ha₀⟩ := Finset.ne_empty_iff_nonempty.mpr emptiness
+    obtain ⟨a₀, ha₀⟩ := Finset.ne_empty_iff_nonempty.mp emptiness
     clear emptiness
     classical
     let f' : α → β := fun a => f (if ha : a ∈ A then ⟨a, ha⟩ else ⟨a₀, ha₀⟩)

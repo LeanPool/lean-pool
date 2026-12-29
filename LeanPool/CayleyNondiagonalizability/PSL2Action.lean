@@ -194,61 +194,64 @@ lemma slAct_negSL (M : SL2 F) (P : PG1 F) : slAct (negSL M) P = slAct M P := by
 
 lemma slAct_mul (M N : SL2 F) (P : PG1 F) : slAct (M * N) P = slAct M (slAct N P) := by
   have hN : N.val 0 0 * N.val 1 1 - N.val 0 1 * N.val 1 0 = 1 := det_sl2 N
-  have hMN00 : (M * N).val 0 0 = M.val 0 0 * N.1 0 0 + M.1 0 1 * N.1 1 0 := by
-    change (M.1 * N.1) 0 0 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
-  have hMN01 : (M * N).1 0 1 = M.1 0 0 * N.1 0 1 + M.1 0 1 * N.1 1 1 := by
-    change (M.1 * N.1) 0 1 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
-  have hMN10 : (M * N).1 1 0 = M.1 1 0 * N.1 0 0 + M.1 1 1 * N.1 1 0 := by
-    change (M.1 * N.1) 1 0 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
-  have hMN11 : (M * N).1 1 1 = M.1 1 0 * N.1 0 1 + M.1 1 1 * N.1 1 1 := by
-    change (M.1 * N.1) 1 1 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hMN00 : (M * N).val 0 0 = M.val 0 0 * N.val 0 0 + M.val 0 1 * N.val 1 0 := by
+    change (M.val * N.val) 0 0 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hMN01 : (M * N).val 0 1 = M.val 0 0 * N.val 0 1 + M.val 0 1 * N.val 1 1 := by
+    change (M.val * N.val) 0 1 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hMN10 : (M * N).val 1 0 = M.val 1 0 * N.val 0 0 + M.val 1 1 * N.val 1 0 := by
+    change (M.val * N.val) 1 0 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hMN11 : (M * N).val 1 1 = M.val 1 0 * N.val 0 1 + M.val 1 1 * N.val 1 1 := by
+    change (M.val * N.val) 1 1 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
   cases P with
   | none =>
     simp only [slAct, hMN00, hMN10]
-    by_cases hg : N.1 1 0 = 0
-    · have he : N.1 0 0 ≠ 0 := by
+    by_cases hg : N.val 1 0 = 0
+    · have he : N.val 0 0 ≠ 0 := by
         intro he0; rw [he0, hg] at hN; simp at hN
       simp only [hg, mul_zero, add_zero, ↓reduceIte, mul_eq_zero, he, or_false]
-      by_cases hc : M.1 1 0 = 0
+      by_cases hc : M.val 1 0 = 0
       · simp [hc]
       · simp only [hc, ↓reduceIte, Option.some.injEq]
         field_simp
     · simp only [hg, ↓reduceIte]
-      have hden : M.1 1 0 * (N.1 0 0 / N.1 1 0) + M.1 1 1 =
-          (M.1 1 0 * N.1 0 0 + M.1 1 1 * N.1 1 0) / N.1 1 0 := by field_simp
+      have hden : M.val 1 0 * (N.val 0 0 / N.val 1 0) + M.val 1 1 =
+          (M.val 1 0 * N.val 0 0 + M.val 1 1 * N.val 1 0) / N.val 1 0 := by field_simp
       simp only [hden, div_eq_zero_iff, hg, or_false]
-      by_cases hce : M.1 1 0 * N.1 0 0 + M.1 1 1 * N.1 1 0 = 0
+      by_cases hce : M.val 1 0 * N.val 0 0 + M.val 1 1 * N.val 1 0 = 0
       · simp [hce]
       · simp only [hce, ↓reduceIte, Option.some.injEq]
         field_simp
   | some x =>
     simp only [slAct, hMN00, hMN01, hMN10, hMN11]
-    have hnum_eq : (M.1 0 0 * N.1 0 0 + M.1 0 1 * N.1 1 0) * x +
-        (M.1 0 0 * N.1 0 1 + M.1 0 1 * N.1 1 1) =
-        M.1 0 0 * (N.1 0 0 * x + N.1 0 1) + M.1 0 1 * (N.1 1 0 * x + N.1 1 1) := by ring
-    have hden_eq : (M.1 1 0 * N.1 0 0 + M.1 1 1 * N.1 1 0) * x +
-        (M.1 1 0 * N.1 0 1 + M.1 1 1 * N.1 1 1) =
-        M.1 1 0 * (N.1 0 0 * x + N.1 0 1) + M.1 1 1 * (N.1 1 0 * x + N.1 1 1) := by ring
+    have hnum_eq : (M.val 0 0 * N.val 0 0 + M.val 0 1 * N.val 1 0) * x +
+        (M.val 0 0 * N.val 0 1 + M.val 0 1 * N.val 1 1) =
+        M.val 0 0 * (N.val 0 0 * x + N.val 0 1) + M.val 0 1 * (N.val 1 0 * x + N.val 1 1) := by ring
+    have hden_eq : (M.val 1 0 * N.val 0 0 + M.val 1 1 * N.val 1 0) * x +
+        (M.val 1 0 * N.val 0 1 + M.val 1 1 * N.val 1 1) =
+        M.val 1 0 * (N.val 0 0 * x + N.val 0 1) + M.val 1 1 * (N.val 1 0 * x + N.val 1 1) := by ring
     rw [hnum_eq, hden_eq]
-    by_cases hgx : N.1 1 0 * x + N.1 1 1 = 0
-    · have hex : N.1 0 0 * x + N.1 0 1 ≠ 0 := by
+    by_cases hgx : N.val 1 0 * x + N.val 1 1 = 0
+    · have hex : N.val 0 0 * x + N.val 0 1 ≠ 0 := by
         intro h0
-        have : -1 = N.1 1 0 * (N.1 0 0 * x + N.1 0 1) - N.1 0 0 * (N.1 1 0 * x + N.1 1 1) := by
+        have : -1 = N.val 1 0 * (N.val 0 0 * x + N.val 0 1) - N.val 0 0 * (N.val 1 0 * x +
+            N.val 1 1) := by
           linear_combination hN
         rw [h0, hgx] at this
         simp at this
       simp only [hgx, mul_zero, add_zero, ↓reduceIte, mul_eq_zero, hex, or_false]
-      by_cases hc : M.1 1 0 = 0
+      by_cases hc : M.val 1 0 = 0
       · simp [hc]
       · simp only [hc, ↓reduceIte, Option.some.injEq]
         field_simp
     · simp only [hgx, ↓reduceIte]
-      have hden : M.1 1 0 * ((N.1 0 0 * x + N.1 0 1) / (N.1 1 0 * x + N.1 1 1)) + M.1 1 1 =
-          (M.1 1 0 * (N.1 0 0 * x + N.1 0 1) + M.1 1 1 * (N.1 1 0 * x + N.1 1 1)) /
-            (N.1 1 0 * x + N.1 1 1) := by
+      have hden : M.val 1 0 * ((N.val 0 0 * x + N.val 0 1) / (N.val 1 0 * x + N.val 1 1)) +
+          M.val 1 1 =
+          (M.val 1 0 * (N.val 0 0 * x + N.val 0 1) + M.val 1 1 * (N.val 1 0 * x + N.val 1 1)) /
+            (N.val 1 0 * x + N.val 1 1) := by
         rw [mul_div_assoc', div_add' _ _ _ hgx]
       simp only [hden, div_eq_zero_iff, hgx, or_false]
-      by_cases hcd : M.1 1 0 * (N.1 0 0 * x + N.1 0 1) + M.1 1 1 * (N.1 1 0 * x + N.1 1 1) = 0
+      by_cases hcd : M.val 1 0 * (N.val 0 0 * x + N.val 0 1) + M.val 1 1 * (N.val 1 0 * x +
+          N.1 1 1) = 0
       · simp [hcd]
       · simp only [hcd, ↓reduceIte, Option.some.injEq]
         have hnum : M.1 0 0 * ((N.1 0 0 * x + N.1 0 1) / (N.1 1 0 * x + N.1 1 1)) + M.1 0 1 =

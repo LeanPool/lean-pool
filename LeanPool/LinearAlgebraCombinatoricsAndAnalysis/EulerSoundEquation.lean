@@ -180,14 +180,14 @@ theorem hasSum_soundSum {L : ℕ} (hL : 2 ≤ L) (m : ℝ) :
   obtain ⟨ζ, hζ⟩ : ∃ ζ, ζ = Complex.exp (2 * π * Complex.I / (4 * L : ℕ)) := ⟨_, rfl⟩
   rw [← hζ] at hp
   have zk (k : ℕ) : ζ ^ k = Complex.exp ((k * π / (2 * L) : ℝ) * Complex.I) := by
-    rw [hζ, ← Complex.exp_nat_mul]
+    rw [hζ, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     field_simp
     ring
   have zr (k : ℕ) (r : ℤ) :
       (ζ ^ r) ^ k = Complex.exp ((r * (k * π / (2 * L)) : ℝ) * Complex.I) := by
-    rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, zk, ← Complex.exp_int_mul]
+    rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, zk, ← Complex.exp_intCast_mul]
     congr 1
     push_cast
     ring

@@ -231,7 +231,7 @@ private theorem annulusCoordinateRotationAveraging
         ∫⁻ z : Cd d,
             if z ∈ productAnnulus j then
               ∫⁻ x : Circle,
-                  F (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+                  F (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
                 ∂ AddCircle.haarAddCircle
             else 0
           ∂ gammaD d =
@@ -248,49 +248,49 @@ private theorem annulusCoordinateRotationAveraging
     ∫⁻ z : Cd d,
         if z ∈ productAnnulus j then
           ∫⁻ x : Circle,
-              F (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+              F (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
             ∂ AddCircle.haarAddCircle
         else 0
       ∂ gammaD d
       = ∫⁻ z : Cd d,
           ∫⁻ x : Circle,
-              G (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+              G (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
             ∂ AddCircle.haarAddCircle
           ∂ gammaD d := by
             refine lintegral_congr_ae ?_
             filter_upwards with z
             by_cases hz : z ∈ productAnnulus j
-            · simp only [hz, ↓reduceIte, fourier_apply, one_smul]
+            · simp only [hz, ↓reduceIte, AddCircle.fourier_apply, one_smul]
               refine lintegral_congr_ae ?_
               filter_upwards with x
               have hrot :=
                 (productAnnulus_rotate_one_iff_annulus (j := j) (q0 := q0)
                   (ω := AddCircle.toCircle x) (z := z)).2 hz
               have hrot' :
-                  Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0) ∈
-                    productAnnulus j := by simpa [fourier_one] using hrot
+                  Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0) ∈
+                    productAnnulus j := by simpa [AddCircle.fourier_one] using hrot
               simp only [G]
               simp_all
             · have hzero :
                 ∫⁻ x : Circle,
-                    G (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+                    G (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
                   ∂ AddCircle.haarAddCircle = 0 := by
                     calc
                       ∫⁻ x : Circle,
-                          G (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+                          G (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
                         ∂ AddCircle.haarAddCircle
                         = ∫⁻ x : Circle, (0 : ENNReal) ∂ AddCircle.haarAddCircle := by
                             refine lintegral_congr_ae ?_
                             filter_upwards with x
                             have hrot :
-                                Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0) ∉
+                                Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0) ∉
                                   productAnnulus j := by
                                     intro hz'
                                     have hz'' :
                                         Function.update z q0
                                             (((AddCircle.toCircle x : _root_.Circle) : ℂ) *
                                               z q0) ∈ productAnnulus j := by
-                                          simpa [fourier_one] using hz'
+                                          simpa [AddCircle.fourier_one] using hz'
                                     exact hz
                                       ((productAnnulus_rotate_one_iff_annulus (j := j) (q0 := q0)
                                         (ω := AddCircle.toCircle x) (z := z)).1 hz'')
@@ -300,13 +300,13 @@ private theorem annulusCoordinateRotationAveraging
               simpa [hz] using hzero.symm
     _ = ∫⁻ x : Circle,
           ∫⁻ z : Cd d,
-              G (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+              G (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
             ∂ gammaD d
         ∂ AddCircle.haarAddCircle := by
           rw [MeasureTheory.lintegral_lintegral_swap]
           have hpair :
               Measurable (fun p : Cd d × Circle =>
-                G (Function.update p.1 q0 ((fourier (1 : Int) p.2 : ℂ) * p.1 q0))) := by
+                G (Function.update p.1 q0 ((AddCircle.fourier (1 : Int) p.2 : ℂ) * p.1 q0))) := by
             refine hG.comp ?_
             fun_prop
           exact hpair.aemeasurable
@@ -315,7 +315,7 @@ private theorem annulusCoordinateRotationAveraging
         ∂ AddCircle.haarAddCircle := by
           refine lintegral_congr_ae ?_
           filter_upwards with x
-          simpa [fourier_one] using
+          simpa [AddCircle.fourier_one] using
             (gamma_lintegral_rotate_one_eq_annulus
               (d := d) (q0 := q0) (ω := AddCircle.toCircle x) (g := G))
     _ = ∫⁻ z : Cd d, G z ∂ gammaD d := by
@@ -399,11 +399,11 @@ private theorem integrable_coordFiber_evalPkappa_sq_annulus
     Integrable
       (fun x : Circle =>
         ‖evalPkappa kappa H
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
       AddCircle.haarAddCircle := by
   have hcont_update :
       Continuous (fun x : Circle =>
-        Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
+        Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
   have hcont :=
     (((continuous_evalPkappa_annulus kappa H).comp hcont_update).norm.pow 2)
   exact integrableOn_univ.mp
@@ -415,13 +415,13 @@ private theorem coordFiber_mass_lintegral_annulus
     ∫⁻ x : Circle,
         ENNReal.ofReal
           (‖evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
         ∂ AddCircle.haarAddCircle =
       ENNReal.ofReal
         (circleL2Sq
           (fun x : Circle =>
             evalPkappa kappa H
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))) := by
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)))) := by
   rw [circleL2Sq]
   exact (MeasureTheory.ofReal_integral_eq_lintegral_ofReal
     (integrable_coordFiber_evalPkappa_sq_annulus (kappa := kappa) (q0 := q0) H z)
@@ -438,7 +438,7 @@ private theorem annulusMass_eq_coordFiber_average_annulus
               (circleL2Sq
                 (fun x : Circle =>
                   evalPkappa kappa H
-                    (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))) z
+                    (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))))) z
         ∂ gammaD d := by
   classical
   have hmass_int :=
@@ -486,7 +486,7 @@ private theorem annulusMass_eq_coordFiber_average_annulus
             ∫⁻ x : Circle,
               ENNReal.ofReal
                 (‖evalPkappa kappa H
-                  (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
+                  (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2)
             ∂ AddCircle.haarAddCircle
           else 0
         ∂ gammaD d := by
@@ -498,7 +498,7 @@ private theorem annulusMass_eq_coordFiber_average_annulus
                 (circleL2Sq
                   (fun x : Circle =>
                     evalPkappa kappa H
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))) z
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))))) z
         ∂ gammaD d := by
           refine lintegral_congr_ae ?_
           filter_upwards with z
@@ -853,15 +853,15 @@ private theorem integrable_coordFiber_baseDefectSq_annulus
     Integrable
       (fun x : Circle =>
         (‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
             evalPkappa kappa H
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
           ‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
       AddCircle.haarAddCircle := by
   have hcont_update :
       Continuous (fun x : Circle =>
-        Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
+        Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
   have hcont :=
     ((((continuous_evalPkappa_annulus kappa F).comp hcont_update).add
       ((continuous_evalPkappa_annulus kappa H).comp hcont_update)).norm.sub
@@ -875,20 +875,20 @@ private theorem coordFiber_baseDefect_lintegral_annulus
     ∫⁻ x : Circle,
         ENNReal.ofReal
           ((‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
               evalPkappa kappa H
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
             ‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
         ∂ AddCircle.haarAddCircle =
       ENNReal.ofReal
         (∫ x : Circle,
           (‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
               evalPkappa kappa H
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
             ‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
           ∂ AddCircle.haarAddCircle) := (MeasureTheory.ofReal_integral_eq_lintegral_ofReal
     (integrable_coordFiber_baseDefectSq_annulus (kappa := kappa) (q0 := q0) F H z)
     (ae_of_all _ (fun _ => sq_nonneg _))).symm
@@ -903,11 +903,11 @@ private theorem baseDefectAnnulusMass_eq_coordFiber_average_annulus
             ENNReal.ofReal
               (∫ x : Circle,
                 (‖evalPkappa kappa F
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                     evalPkappa kappa H
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                   ‖evalPkappa kappa F
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                 ∂ AddCircle.haarAddCircle)) z
         ∂ gammaD d := by
   classical
@@ -975,11 +975,11 @@ private theorem baseDefectAnnulusMass_eq_coordFiber_average_annulus
             ∫⁻ x : Circle,
               ENNReal.ofReal
                 ((‖evalPkappa kappa F
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                     evalPkappa kappa H
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                   ‖evalPkappa kappa F
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2)
             ∂ AddCircle.haarAddCircle
           else 0
         ∂ gammaD d := by
@@ -990,11 +990,11 @@ private theorem baseDefectAnnulusMass_eq_coordFiber_average_annulus
               ENNReal.ofReal
                 (∫ x : Circle,
                   (‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                       evalPkappa kappa H
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                     ‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                   ∂ AddCircle.haarAddCircle)) z
         ∂ gammaD d := by
           refine lintegral_congr_ae ?_
@@ -1273,9 +1273,9 @@ private theorem baseCoordDegree_spec
 private theorem evalPkappa_rotateCoord_circle_phase_sum_annulus
     {d : Nat} (kappa : MultiIndex d) (q0 : Fin d)
     (F : Pkappa d kappa) (x : Circle) (z : Cd d) :
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+    (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
       evalPkappa kappa F
-        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
+        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) =
       ∑ alpha ∈ F.support,
         F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
   exact DimdPolyLEAN.evalPkappa_rotateCoord_circle_phase_sum kappa q0 F x z
@@ -1322,9 +1322,9 @@ private theorem corrected_base_fiber_eq_lowPoly_annulus
     (q0 : Fin d) (D : Nat) (F : Pkappa d kappa) (z : Cd d)
     (hD : ∀ alpha ∈ F.support, alpha q0 ≤ D) :
     (fun x : Circle =>
-      (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+      (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
         evalPkappa kappa F
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) =
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) =
     lowPoly (fiberCoeffLow q0 D F z) := by
   funext x
   rw [evalPkappa_rotateCoord_circle_phase_sum_annulus]
@@ -1393,9 +1393,9 @@ private theorem corrected_local_fiber_eq_bandPoly_annulus
     (H : Pkappa d kappa) (z : Cd d)
     (hband : ∀ alpha ∈ H.support, N ≤ alpha q0 ∧ alpha q0 < N + L) :
     (fun x : Circle =>
-      (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+      (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
         evalPkappa kappa H
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) =
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) =
     bandPoly N (fiberCoeffBand q0 N L hL H z) := by
   funext x
   rw [evalPkappa_rotateCoord_circle_phase_sum_annulus]
@@ -1411,19 +1411,19 @@ private theorem corrected_fiber_circle_estimate_annulus
     (hband : ∀ alpha ∈ H.support, N ≤ alpha q0 ∧ alpha q0 < N + L) :
     circleL2Sq
       (fun x : Circle =>
-        (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+        (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
           evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) ≤
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) ≤
     circleConst D *
       defectSq
         (fun x : Circle =>
-          (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+          (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
             evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)))
         (fun x : Circle =>
-          (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+          (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
             evalPkappa kappa H
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) := by
   have hF := corrected_base_fiber_eq_lowPoly_annulus
     (q0 := q0) (D := D) (F := F) (z := z) hD
   have hH := corrected_local_fiber_eq_bandPoly_annulus
@@ -1437,48 +1437,48 @@ private theorem corrected_fiber_circleL2Sq_eq_uncorrected_annulus
     (q0 : Fin d) (H : Pkappa d kappa) (z : Cd d) :
     circleL2Sq
       (fun x : Circle =>
-        (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+        (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
           evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) =
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) =
     circleL2Sq
       (fun x : Circle =>
         evalPkappa kappa H
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) := by
   unfold circleL2Sq
-  simp [fourier_apply, Circle.norm_coe]
+  simp [AddCircle.fourier_apply, Circle.norm_coe]
 
 private theorem corrected_fiber_defectSq_eq_uncorrected_annulus
     {d : Nat} {kappa : MultiIndex d}
     (q0 : Fin d) (F H : Pkappa d kappa) (z : Cd d) :
     defectSq
       (fun x : Circle =>
-        (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+        (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
           evalPkappa kappa F
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)))
       (fun x : Circle =>
-        (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+        (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
           evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) =
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) =
     ∫ x : Circle,
       (‖evalPkappa kappa F
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
           evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
         ‖evalPkappa kappa F
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
       ∂AddCircle.haarAddCircle := by
   unfold defectSq
   congr
   ext x
-  let phase : ℂ := fourier ((kappa q0 : Nat) : Int) x
+  let phase : ℂ := AddCircle.fourier ((kappa q0 : Nat) : Int) x
   let Fz : ℂ :=
     evalPkappa kappa F
-      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
   let Hz : ℂ :=
     evalPkappa kappa H
-      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))
+      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))
   have hphase_norm : ‖phase‖ = 1 := by
-    simp [phase, fourier_apply, Circle.norm_coe]
+    simp [phase, AddCircle.fourier_apply, Circle.norm_coe]
   have hadd : phase * Fz + phase * Hz = phase * (Fz + Hz) := by ring_nf
   calc
     (‖phase * Fz + phase * Hz‖ - ‖phase * Fz‖) ^ 2
@@ -1497,15 +1497,15 @@ private theorem fiber_circle_estimate_uncorrected_annulus
     circleL2Sq
       (fun x : Circle =>
         evalPkappa kappa H
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) ≤
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) ≤
     circleConst D *
       ∫ x : Circle,
         (‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
             evalPkappa kappa H
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
           ‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
         ∂AddCircle.haarAddCircle := by
   have hcorr := corrected_fiber_circle_estimate_annulus
     (q0 := q0) (D := D) (N := N) (L := L)
@@ -1526,15 +1526,15 @@ private theorem localPartPkappa_fiber_circle_estimate_annulus
     circleL2Sq
       (fun x : Circle =>
         evalPkappa kappa (localPartPkappa j M G)
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) ≤
+          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) ≤
     circleConst D *
       ∫ x : Circle,
         (‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
             evalPkappa kappa (localPartPkappa j M G)
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
           ‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
         ∂AddCircle.haarAddCircle := by
   refine fiber_circle_estimate_uncorrected_annulus
     (q0 := q0) (D := D) (N := annulusBandStart j q0 M)
@@ -1579,15 +1579,15 @@ private theorem high_localPart_annulus_estimate_annulus
       circleL2Sq
         (fun x : Circle =>
           evalPkappa kappa H
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) ≤
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) ≤
       C *
         ∫ x : Circle,
           (‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
               evalPkappa kappa H
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
             ‖evalPkappa kappa F
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
           ∂AddCircle.haarAddCircle := by
     intro z
     exact
@@ -1610,7 +1610,7 @@ private theorem high_localPart_annulus_estimate_annulus
               (circleL2Sq
                 (fun x : Circle =>
                   evalPkappa kappa H
-                    (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))) z
+                    (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))))) z
         ∂ gammaD d)
         ≤
       (∫⁻ z : Cd d,
@@ -1620,11 +1620,11 @@ private theorem high_localPart_annulus_estimate_annulus
               ENNReal.ofReal
                 (∫ x : Circle,
                   (‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                       evalPkappa kappa H
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                     ‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                   ∂ AddCircle.haarAddCircle)) z
         ∂ gammaD d) := by
     refine lintegral_mono ?_
@@ -1636,28 +1636,28 @@ private theorem high_localPart_annulus_estimate_annulus
               (circleL2Sq
                 (fun x : Circle =>
                   evalPkappa kappa H
-                    (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))
+                    (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))))
               ≤
             ENNReal.ofReal
               (C *
                 ∫ x : Circle,
                   (‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                       evalPkappa kappa H
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                     ‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                   ∂ AddCircle.haarAddCircle) := ENNReal.ofReal_le_ofReal (hpoint z)
           _ =
             ENNReal.ofReal C *
               ENNReal.ofReal
                 (∫ x : Circle,
                   (‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                       evalPkappa kappa H
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                     ‖evalPkappa kappa F
-                        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                   ∂ AddCircle.haarAddCircle) := by rw [ENNReal.ofReal_mul hCnonneg])
     · simp only [Set.indicator_of_notMem hz, mul_zero, zero_le]
   have hofReal_le :
@@ -1674,7 +1674,7 @@ private theorem high_localPart_annulus_estimate_annulus
                 (circleL2Sq
                   (fun x : Circle =>
                     evalPkappa kappa H
-                      (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))) z
+                      (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))))) z
           ∂ gammaD d := hmassAvg
       _ ≤
         ∫⁻ z : Cd d,
@@ -1684,11 +1684,11 @@ private theorem high_localPart_annulus_estimate_annulus
                 ENNReal.ofReal
                   (∫ x : Circle,
                     (‖evalPkappa kappa F
-                          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                         evalPkappa kappa H
-                          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                       ‖evalPkappa kappa F
-                          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                          (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
                     ∂ AddCircle.haarAddCircle)) z
           ∂ gammaD d := hmono
       _ =
@@ -1699,11 +1699,12 @@ private theorem high_localPart_annulus_estimate_annulus
                   ENNReal.ofReal
                     (∫ x : Circle,
                       (‖evalPkappa kappa F
-                            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
+                            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) +
                           evalPkappa kappa H
-                            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
+                            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))‖ -
                         ‖evalPkappa kappa F
-                            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
+                            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) *
+                                z q0))‖) ^ 2
                       ∂ AddCircle.haarAddCircle)) z
             ∂ gammaD d := by
             rw [MeasureTheory.lintegral_const_mul' (ENNReal.ofReal C)]
@@ -1960,7 +1961,7 @@ private theorem evalPkappa_smul_real_annulus
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq ht, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     change ((t : ℂ) * H alpha) * Phi kappa alpha z =
       (t : ℂ) * (H alpha * Phi kappa alpha z)
     ring
@@ -2051,7 +2052,7 @@ private theorem norm_smul_pkappa_real_sq_annulus
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro alpha halpha
-      simp [Finsupp.smul_apply, Real.norm_eq_abs, sq_abs, mul_pow]
+      simp [smul_apply, Real.norm_eq_abs, sq_abs, mul_pow]
     rw [hsum, Real.sq_sqrt (mul_nonneg (sq_nonneg t) (by positivity)), Real.sq_sqrt (by positivity)]
 
 private theorem finite_base_product_annulus_estimate_large_eps

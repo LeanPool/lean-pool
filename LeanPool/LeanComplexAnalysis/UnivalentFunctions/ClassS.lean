@@ -406,7 +406,7 @@ lemma exists_sqrt_f_div_z (f : ℂ → ℂ) (hf : f ∈ classS) :
   · exact DifferentiableOn.analyticOn (by exact DifferentiableOn.cexp (DifferentiableOn.div_const (
       hg.1.differentiableOn.sub_const _) _)) (isOpen_ball)
   · norm_num [hn]
-  · intro z hz hz'; rw [← exp_nat_mul] ; ring_nf
+  · intro z hz hz'; rw [← exp_natCast_mul] ; ring_nf
     have h_exp := hg.2 z hz
     simp only [dslope, Function.update_of_ne hz', slope_def_field, hf.2.2.1,
       sub_zero] at h_exp

@@ -622,7 +622,7 @@ theorem _root_.Matrix.innerAut_commutes_with_map_lid_symm (U : Matrix.unitaryGro
         (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).symm.toLinearMap =
       (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).symm.toLinearMap ∘ₗ innerAut U := by
   simp_rw [LinearMap.ext_iff, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply, TensorProduct.map_tmul,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply, TensorProduct.map_tmul,
     one_apply_eq_self]
   simp_all
 
@@ -634,7 +634,7 @@ theorem _root_.Matrix.innerAut_commutes_with_lid_comm (U : Matrix.unitaryGroup n
         (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).toLinearMap ∘ₗ
           (TensorProduct.comm 𝕜 (Matrix n n 𝕜) 𝕜).toLinearMap := by
   simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, TensorProduct.map_apply,
-    LinearEquiv.coe_coe, TensorProduct.comm_tmul, TensorProduct.lid_tmul,
+    LinearEquiv.coe_toLinearMap, TensorProduct.comm_tmul, TensorProduct.lid_tmul,
     one_apply_eq_self, _root_.map_smul, forall₂_true_iff]
 
 theorem _root_.Matrix.innerAut_comp_inj (U : Matrix.unitaryGroup n 𝕜)

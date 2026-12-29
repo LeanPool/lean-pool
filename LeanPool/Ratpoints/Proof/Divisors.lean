@@ -128,8 +128,8 @@ theorem exists_eq_mul_mul_of_sq_eq_binaryForm_of_odd {c : List ℤ} (hd : degree
   have : Fact p.Prime := ⟨hpp⟩
   have hev := even_of_sq_eq_binaryForm_of_odd hd hc hab hy
   rw [Nat.padicValNat_def, ← Nat.factorization_def _ hpp, ← hks,
-    Nat.factorization_mul (left_ne_zero_of_mul (hks ▸ hb)) hs.ne_zero, Finsupp.add_apply,
-    Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
+    Nat.factorization_mul (left_ne_zero_of_mul (hks ▸ hb)) hs.ne_zero, add_apply,
+    Nat.factorization_pow, smul_apply, smul_eq_mul,
     Nat.factorization_eq_one_of_squarefree hs hpp hps] at hev
   exact Nat.not_even_iff_odd.mpr ⟨_, rfl⟩ hev
 

@@ -651,8 +651,8 @@ theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoeff
         have htne := Finsupp.mem_support_iff.mp htw'.1
         change (w m - r m +
           (M * treeRho n (r m)) • treeBasis (TreeNode.root n)) t ≠ 0 at htne
-        simp [Finsupp.add_apply, Finsupp.sub_apply, hzero, hrzero,
-          Finsupp.smul_apply, hrootzero, smul_eq_mul] at htne
+        simp [add_apply, sub_apply, hzero, hrzero,
+          smul_apply, hrootzero, smul_eq_mul] at htne
       have hBbands : B ∈ bandsAt n (w m) := by
         rw [mem_bandsAt_iff, treeBandProjection_support_nonempty_iff]
         exact ⟨t, Finsupp.mem_support_iff.mpr hwt_ne, htBand⟩
@@ -668,8 +668,8 @@ theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoeff
       have htne := Finsupp.mem_support_iff.mp htw'.1
       change (w m - r m +
         (M * treeRho n (r m)) • treeBasis (TreeNode.root n)) t ≠ 0 at htne
-      simp [Finsupp.add_apply, Finsupp.sub_apply, hrval,
-        Finsupp.smul_apply, hrootzero, smul_eq_mul] at htne
+      simp [add_apply, sub_apply, hrval,
+        smul_apply, hrootzero, smul_eq_mul] at htne
     exact hBrec hoccFinite
 
 end OrderClosures

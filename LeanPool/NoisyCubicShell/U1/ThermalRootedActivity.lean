@@ -118,7 +118,7 @@ theorem rooted_planar_activity {V Γ : Type*} [Fintype Γ] (E : Finset V)
       a ^ (mass γ) * (fillCoverage E fills γ : ℝ) :=
     by
     unfold a
-    rw [mul_pow, ← Real.exp_nat_mul, mul_comm (mass γ : ℝ) (8 * C * B)]
+    rw [mul_pow, ← Real.exp_natCast_mul, mul_comm (mass γ : ℝ) (8 * C * B)]
     ring
   simp_rw [he]
   rw [sum_coverage_swap]

@@ -57,7 +57,7 @@ lemma Delta_eq_eta_pow (z : ℍ) : Δ z = (η z) ^ 24 := by
     hm 24]
   congr
   · rw [Periodic.qParam]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     simp only [Nat.cast_ofNat, ofReal_ofNat, fieldEq]
   · ext n

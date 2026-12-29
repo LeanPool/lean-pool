@@ -1840,7 +1840,7 @@ private theorem vertexSet_card_le_harmonic_of_noLargePartition
     have hnonneg : (0 : ℚ) ≤ (n : ℚ) * harmonic n := mul_nonneg (by positivity) hharm_nonneg
     simpa [hVempty] using hnonneg
   · have hCpos : 1 ≤ C.card := by
-      rcases Finset.nonempty_iff_ne_empty.mpr hCempty with ⟨e, he⟩
+      rcases Finset.ne_empty_iff_nonempty.mp hCempty with ⟨e, he⟩
       exact Finset.card_pos.mpr ⟨e, he⟩
     have hpartC : NoLargePartition C n := by
       intro P hP

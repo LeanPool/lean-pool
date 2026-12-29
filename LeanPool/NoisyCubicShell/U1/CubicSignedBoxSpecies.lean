@@ -184,7 +184,7 @@ theorem cubicTypedBox_compatible_iff (N R : ℕ) (hN : 2 * (R + 2) < N)
               (torusTypedBit N (torusSyndrome N w) ∘ projectTypedCheck N)).sum :=
         by exact congrArg List.sum (List.map_congr_left (fun a haa => hh a haa))
       rw [← List.map_map, torusIncidentChecks_project, torusSyndrome_actual_compatible,
-        cubic_compatibility_coeff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at hm
+        cubic_compatibility_coeff, AddMonoidAlgebra.coeff_add, add_apply] at hm
       simpa only [zero_add] using
         (ground_add_of_sum_zero
             (show 0 + (cubicLaurentG * A).coeff p + (cubicLaurentF * B).coeff p = 0 by

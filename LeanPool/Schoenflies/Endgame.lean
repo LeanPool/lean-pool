@@ -125,14 +125,14 @@ theorem exists_isHomeoOn_of_homeomorph {S T : Set Plane} (e : ↥S ≃ₜ ↥T) 
       funext z
       simp only [Set.domRestrict_apply, dite_eq_left z.2]
     rw [heq]
-    exact continuous_subtype_val.comp e.continuous
+    exact continuous_subtypeVal.comp e.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
     have heq : (T.domRestrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
         fun w : ↥T => (e.symm w : Plane) := by
       funext w
       simp only [Set.domRestrict_apply, dite_eq_left w.2]
     rw [heq]
-    exact continuous_subtype_val.comp e.symm.continuous
+    exact continuous_subtypeVal.comp e.symm.continuous
   · intro z hz
     simp only [dite_eq_left hz, dite_eq_left (e ⟨z, hz⟩).2]
     exact congrArg Subtype.val (e.symm_apply_apply ⟨z, hz⟩)

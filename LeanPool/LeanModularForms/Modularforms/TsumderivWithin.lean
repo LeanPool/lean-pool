@@ -156,7 +156,7 @@ theorem iter_deriv_comp_bound2 (K : Set ℂ) (hK1 : K ⊆ ℍ') (hK2 : IsCompact
             norm_cast
             rw [← Complex.norm_pow];
             congr;
-            rw [← exp_nat_mul];
+            rw [← exp_natCast_mul];
             ring_nf
       rw [hw1]
       norm_cast
@@ -235,7 +235,7 @@ theorem iter_deriv_comp_bound3 (K : Set ℂ) (hK1 : K ⊆ ℍ') (hK2 : IsCompact
           norm_cast
           rw [← Complex.norm_pow]
           congr
-          rw [← exp_nat_mul]
+          rw [← exp_natCast_mul]
           ring_nf
     rw [hw1]
     norm_cast

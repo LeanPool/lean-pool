@@ -78,7 +78,7 @@ theorem tangent_mem_box {n k : ℕ} (i : Fin n) {P : MvPolynomial (Vars n) ℚ}
   have h₂ : P.coeff (e + Finsupp.single (Sum.inl i) 1) = 0 := by
     by_contra h₂
     have hlt := hP _ h₂ j
-    rw [Finsupp.add_apply] at hlt
+    rw [add_apply] at hlt
     omega
   exact hne (by rw [coeff_tangent, h₁, h₂, zero_mul, mul_zero, add_zero])
 
@@ -147,7 +147,7 @@ theorem independent_tangent_multiples {n k : ℕ} (γ : AlgebraicTuple n)
       obtain ⟨s, hs, t, ht, rfl⟩ := Finset.mem_add.mp (support_mul _ _ (mem_support_iff.mpr hd))
       have hs' := hP s (mem_support_iff.mp hs) j
       have ht' := (box_monomial_mem e) t (mem_support_iff.mp ht) j
-      rw [Finsupp.add_apply]
+      rw [add_apply]
       omega
     · simp [hz]
   · have hval (e : BoxExponents n k) :

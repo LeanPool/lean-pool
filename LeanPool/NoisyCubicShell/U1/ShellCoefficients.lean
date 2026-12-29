@@ -59,7 +59,7 @@ theorem ambientW_eq_sum_weightedCount (v : I → D) (b : D) (u : ℝ) :
     by
     ext s
     simp only [S, mem_filter, mem_erase, mem_univ, and_true, true_and]
-    have hf : s ≠ ∅ ↔ 0 < s.card := nonempty_iff_ne_empty.symm.trans card_pos.symm
+    have hf : s ≠ ∅ ↔ 0 < s.card := ne_empty_iff_nonempty.trans card_pos.symm
     rw [hf]
     have hh : (0 < s.card ∧ s.card - 1 = j) ↔ s.card = j + 1 := by omega
     tauto
@@ -67,7 +67,7 @@ theorem ambientW_eq_sum_weightedCount (v : I → D) (b : D) (u : ℝ) :
     by
     intro s hs
     have hn : 0 < s.card :=
-      card_pos.mpr (nonempty_iff_ne_empty.mpr (mem_erase.mp (mem_filter.mp hs).1).1)
+      card_pos.mpr (ne_empty_iff_nonempty.mp (mem_erase.mp (mem_filter.mp hs).1).1)
     have hl := card_le_univ s
     rw [mem_range]
     omega

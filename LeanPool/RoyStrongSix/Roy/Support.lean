@@ -67,7 +67,7 @@ theorem logAlg_zero : (0 : ℂ) ∈ logAlg := by
 
 theorem logAlg_int_mul {a : ℂ} (ha : a ∈ logAlg) (m : ℤ) : (m : ℂ) * a ∈ logAlg := by
   change IsAlgebraic ℚ (exp (m * a))
-  rw [exp_int_mul]
+  rw [exp_intCast_mul]
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · simpa using ha.pow k
   · rw [zpow_neg]; simpa using (ha.pow k).inv
@@ -76,7 +76,7 @@ theorem logAlg_rat_mul {a : ℂ} (ha : a ∈ logAlg) (q : ℚ) : (q : ℂ) * a �
   change IsAlgebraic ℚ (exp (q * a))
   have hd : 0 < q.den := q.den_pos
   apply IsAlgebraic.of_pow hd
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   have : ((q.den : ℕ) : ℂ) * ((q : ℂ) * a) = ((q.num : ℤ) : ℂ) * a := by
     rw [← mul_assoc]
     congr 1

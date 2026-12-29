@@ -18,6 +18,7 @@ import Mathlib.Tactic.Basify
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.Measurability.Init
 import Mathlib.Tactic.TypeStar
+public import Mathlib.RingTheory.Localization.Integer
 
 /-! # Integral coordinates for a rational evaluation map -/
 
@@ -69,7 +70,7 @@ theorem exists_integral_presentation {J V : Type*} [Fintype J] [AddCommGroup V] 
     have h' := congrArg (fun x : G ↦ B.repr x i) hc
     simp only [map_sum, map_smul, sum_apply, smul_apply,
       B.repr_self, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, ite_true, y, mul_one] at h'
+      y, mul_one] at h'
     simpa only [Matrix.mulVec, dotProduct, A, mul_comm] using h'
   · intro j
     have h := congrArg (fun y : G ↦ G.subtype y) (B.sum_repr (v j))

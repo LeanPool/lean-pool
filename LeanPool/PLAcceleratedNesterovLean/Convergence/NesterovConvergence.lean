@@ -299,7 +299,7 @@ theorem nesterov_convergence_at_base_point_position_params {d : ℕ} (hd : 0 < d
       have h_exp_pow :
           (Real.exp (-(1 / Real.sqrt (↑L / μ)))) ^ k =
             Real.exp (-(↑k / Real.sqrt (↑L / μ))) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring_nf
       calc f (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x - fStar f

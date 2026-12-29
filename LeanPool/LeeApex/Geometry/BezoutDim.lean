@@ -62,7 +62,7 @@ theorem coordinate_jump {p q : Ideal (MvPolynomial σ K)}
   let π := Ideal.Quotient.factorₐ K hlt.le
   have hind : AlgebraicIndependent K (π ∘ x) := h
   have hx := AlgebraicIndependent.of_comp π hind
-  obtain ⟨f, hfq, hfp⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨f, hfq, hfp⟩ := exists_mem_notMem_of_lt hlt
   have hf := transcendental_of_killed π x hind
     (y := Ideal.Quotient.mk p f) (mt Ideal.Quotient.eq_zero_iff_mem.mp hfp)
     (Ideal.Quotient.eq_zero_iff_mem.mpr hfq)

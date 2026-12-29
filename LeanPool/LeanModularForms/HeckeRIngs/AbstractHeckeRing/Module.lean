@@ -236,8 +236,8 @@ private lemma smul_one_eval (T : 𝕋 P Z) (D : HeckeCoset P) (m : HeckeLeftCose
   change (∑ x ∈ T.support,
     ∑ i ∈ smulOrbit P (HeckeCoset.rep x) (HeckeLeftCoset.rep (HeckeLeftCoset.one P)),
       Finsupp.single i (T.toFun x)) m = T.toFun D
-  rw [Finsupp.finsetSum_apply]
-  simp_rw [Finsupp.finsetSum_apply, Finsupp.single_apply]
+  rw [_root_.sum_apply]
+  simp_rw [_root_.sum_apply, Finsupp.single_apply]
   rw [Finset.sum_eq_single D]
   · rw [Finset.sum_eq_single_of_mem m hm (fun b _ hb => ite_eq_right hb), ite_eq_left rfl]
   · intro D' _ hne

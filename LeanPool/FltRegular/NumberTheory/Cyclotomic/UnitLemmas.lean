@@ -57,9 +57,9 @@ theorem complexConj_zeta (hp : 2 < p) :
 
 theorem roots_of_unity_in_cyclo (hpo : Odd p) (x : K)
     (h : ∃ (n : ℕ) (_ : 0 < n), x ^ n = 1) :
-    ∃ (m k : ℕ), x = (-1) ^ k * (η.val : K) ^ m := by
+    ∃ (m k : ℕ), x = (-1) ^ k * ((η).val : K) ^ m := by
   obtain ⟨n, hn, hxn⟩ := h
-  have hη : (η.val : K) = ζ := by rw [IsUnit.unit_spec]; rfl
+  have hη : ((η).val : K) = ζ := by rw [IsUnit.unit_spec]; rfl
   simp only [hη]
   obtain ⟨r, -, hr | hr⟩ := hζ.exists_pow_or_neg_mul_pow_of_isOfFinOrder hpo
     (isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, hxn⟩)

@@ -432,7 +432,7 @@ theorem closedComplementVanishing
     exact topologicalKrullDim_lt_top_of_lt_nat (by simpa [gt_iff_lt] using hn)
   have hY_dim_lt : topologicalKrullDim Y < topologicalKrullDim X :=
     topologicalKrullDim_lt_of_isIrreducible_of_isClosed hYcl
-      (Set.compl_ne_univ.mpr (Set.nonempty_iff_ne_empty.mpr (Opens.coe_eq_empty.not.mpr hV)))
+      (Set.compl_ne_univ.mpr (Set.ne_empty_iff_nonempty.mp (Opens.coe_eq_empty.not.mpr hV)))
       hY_dim_lt_top
   let closedIncl := TopCat.closedIncl hYcl
   let CY := ((TopCat.Sheaf.pullback AddCommGrpCat.{u} closedIncl).obj Csh)
@@ -491,7 +491,7 @@ theorem zeroOutsideInt_cohomology_vanishing
   have hVcompl_lt_X : topologicalKrullDim (Set.compl (V : Set X)) < topologicalKrullDim X :=
     topologicalKrullDim_lt_of_isIrreducible_of_isClosed
       V.2.isClosed_compl
-      (Set.compl_ne_univ.mpr (Set.nonempty_iff_ne_empty.mpr
+      (Set.compl_ne_univ.mpr (Set.ne_empty_iff_nonempty.mp
         (Opens.coe_eq_empty.not.mpr hV)))
       hVcompl_lt_top
   have hVcompl_lt_m' : topologicalKrullDim (Set.compl (V : Set X)) < ↑↑(m' : ℕ) :=
@@ -544,7 +544,7 @@ theorem subsheaf_zeroOutsideInt_vanishing
           topologicalKrullDim (Set.compl (V' : Set X)) < topologicalKrullDim X :=
         topologicalKrullDim_lt_of_isIrreducible_of_isClosed
           V'.2.isClosed_compl
-          (Set.compl_ne_univ.mpr (Set.nonempty_iff_ne_empty.mpr
+          (Set.compl_ne_univ.mpr (Set.ne_empty_iff_nonempty.mp
             (Opens.coe_eq_empty.not.mpr hV'ne)))
           hV'compl_lt_top
       exact closedComplementVanishing V' hV'ne (C := C.obj) C.property m ih

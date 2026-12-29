@@ -210,7 +210,7 @@ theorem weakNakano_of_weakSequentialNakano_p
     refine ⟨0, le_rfl, by simp, ?_⟩
     rw [show p 0 = 0 from p.eq_zero_iff 0 |>.2 rfl]
     linarith [hseq.1]
-  have hAne : A.Nonempty := Set.nonempty_iff_ne_empty.mpr hAempty
+  have hAne : A.Nonempty := Set.ne_empty_iff_nonempty.mp hAempty
   let : Nonempty ↥A := ⟨⟨Classical.choose hAne, Classical.choose_spec hAne⟩⟩
   let : TopologicalSpace.SeparableSpace ↥A := inferInstance
   obtain ⟨d, hdense⟩ := TopologicalSpace.exists_dense_seq ↥A
@@ -244,7 +244,7 @@ theorem weakNakano_of_weakSequentialNakano_p
   refine ⟨y, hypos, ?_, hyp⟩
   have hd_upper : ∀ m, (d m).1 ≤ y := fun m ↦ (hd_le_z m).trans (hyupper m)
   have hclosed : IsClosed {a : ↥A | a.1 ≤ y} :=
-    isClosed_Iic.preimage continuous_subtype_val
+    isClosed_Iic.preimage continuous_subtypeVal
   have hclosure : closure (Set.range d) ⊆ {a : ↥A | a.1 ≤ y} := by
     apply closure_minimal
     · rintro _ ⟨m, rfl⟩

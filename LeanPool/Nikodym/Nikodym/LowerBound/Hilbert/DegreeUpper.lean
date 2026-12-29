@@ -171,7 +171,7 @@ theorem eq_zero_of_mem_pointIdeal_pow_of_totalDegree_lt {a : Fin k → K} {m : �
   rw [mem_pow_idealOfVars_iff] at hg'
   have h0 : g' = 0 := by
     by_contra hne
-    obtain ⟨α, hα⟩ := Finset.nonempty_iff_ne_empty.mpr (mt support_eq_empty.mp hne)
+    obtain ⟨α, hα⟩ := Finset.ne_empty_iff_nonempty.mp (mt support_eq_empty.mp hne)
     have h1 := hg' α hα
     have h2 : α.degree ≤ g'.totalDegree := le_totalDegree hα
     rw [RingHom.coe_coe] at hdeg
@@ -289,7 +289,7 @@ theorem conductorCoord_mem {I : Ideal S} {x : R} (hx : ∀ i, conductorCoord hli
     simp_rw [smul_mul_assoc]
   rw [h2, map_finsuppSum, Finsupp.sum_apply, Finsupp.sum]
   refine Ideal.sum_mem _ fun l _ ↦ ?_
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [map_smul, smul_apply, smul_eq_mul]
   exact I.mul_mem_right _ (hx l)
 
 end Coordinates
@@ -448,10 +448,10 @@ noncomputable def fiberMap [Algebra (MvPolynomial (Fin (k + 1)) K) (MvPolynomial
   toFun x i := Ideal.Quotient.mk _ (dehom (conductorCoord hli hc x i))
   map_add' x x' := by
     funext i
-    rw [map_add, Finsupp.add_apply, map_add, map_add, Pi.add_apply]
+    rw [map_add, add_apply, map_add, map_add, Pi.add_apply]
   map_smul' b x := by
     funext i
-    rw [RingHom.id_apply, Pi.smul_apply, ← C_smul_eq_smul halg, map_smul, Finsupp.smul_apply,
+    rw [RingHom.id_apply, Pi.smul_apply, ← C_smul_eq_smul halg, map_smul, smul_apply,
       smul_eq_mul, map_mul, dehom_C, map_mul, ← MvPolynomial.algebraMap_eq,
       Ideal.Quotient.mk_algebraMap, ← Algebra.smul_def]
 

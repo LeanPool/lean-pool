@@ -218,11 +218,11 @@ private theorem factorization_obstruction (a b c : Nat) (hb : b ≠ 0)
   have threeFactors : (3 : Nat).factorization 3 = 1 := by
     rw [three.factorization, Finsupp.single_eq_same]
   have leftFactors : (3 * a ^ 4).factorization 3 = 1 + 4 * a.factorization 3 := by
-    rw [Nat.factorization_mul three.ne_zero (pow_ne_zero _ ha), Finsupp.add_apply,
-      threeFactors, Nat.factorization_pow, Finsupp.smul_apply, Nat.nsmul_eq_mul]
+    rw [Nat.factorization_mul three.ne_zero (pow_ne_zero _ ha), add_apply,
+      threeFactors, Nat.factorization_pow, smul_apply, Nat.nsmul_eq_mul]
   have rightFactors : (c * b ^ 4).factorization 3 = 4 * b.factorization 3 := by
-    rw [Nat.factorization_mul hc (pow_ne_zero _ hb), Finsupp.add_apply,
-      hc3, Nat.factorization_pow, Finsupp.smul_apply, Nat.nsmul_eq_mul, zero_add]
+    rw [Nat.factorization_mul hc (pow_ne_zero _ hb), add_apply,
+      hc3, Nat.factorization_pow, smul_apply, Nat.nsmul_eq_mul, zero_add]
   have factors := leftFactors.symm.trans
     ((congrArg (fun n : Nat => n.factorization 3) equality).trans rightFactors)
   omega

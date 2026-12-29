@@ -76,7 +76,7 @@ noncomputable def Homeomorph.toOpenPartialHomeomorphOnOpens
         = fun x : A => ((h x : B) : Y) := by
       funext x; simp only [Set.domRestrict_apply, dite_eq_left x.2]
     rw [this]
-    exact continuous_subtype_val.comp h.continuous
+    exact continuous_subtypeVal.comp h.continuous
   continuousOn_invFun := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : (B.domRestrict fun y => if hy : y ∈ B then (h.symm ⟨y, hy⟩ : X) else
@@ -84,7 +84,7 @@ noncomputable def Homeomorph.toOpenPartialHomeomorphOnOpens
         = fun y : B => ((h.symm y : A) : X) := by
       funext y; simp only [Set.domRestrict_apply, dite_eq_left y.2]
     rw [this]
-    exact continuous_subtype_val.comp h.symm.continuous
+    exact continuous_subtypeVal.comp h.symm.continuous
 
 /-- An `OpenPartialHomeomorph` from a preconnected Hausdorff space onto the whole of a
 compact space, with nonempty source, is a global homeomorphism: its source is compact

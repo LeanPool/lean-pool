@@ -189,7 +189,7 @@ lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : 
     (Real.continuous_exp.measurable.comp (continuous_abs.measurable.comp (WeakDual.eval_measurable
        f))).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | hp_pos
-  · exact memLp_zero_iff_aestronglyMeasurable.mpr h_aesm
+  · exact memLp_zero_iff.mpr h_aesm
   -- For 0 < p < ∞: exp(p|x|) ≤ exp(p²/(4α)) * exp(α x²) by Young's inequality.
   have h_exp_bound : ∀ x : ℝ, Real.exp (p.toReal * |x|) ≤
       Real.exp (p.toReal^2 / (4 * α)) * Real.exp (α * x^2) := fun x => by

@@ -57,7 +57,7 @@ def TailSpace (D : RS.Divisor X) : Submodule ℂ (Tail X) where
   add_mem' {τ σ} hτ hσ := by
     intro x _ k hk
     have hk' : (τ x) k + (σ x) k ≠ 0 := by
-      have heq : (τ + σ) x = τ x + σ x := Finsupp.add_apply τ σ x
+      have heq : (τ + σ) x = τ x + σ x := add_apply τ σ x
       have hk2 : ((τ + σ) x) k ≠ 0 := Finsupp.mem_support_iff.1 hk
       rwa [heq] at hk2
     rcases eq_or_ne ((τ x) k) 0 with h1 | h1
@@ -71,10 +71,10 @@ def TailSpace (D : RS.Divisor X) : Submodule ℂ (Tail X) where
   smul_mem' c {τ} hτ := by
     intro x _ k hk
     have hkc : c * (τ x k) ≠ 0 := by
-      have hcs : (c • τ) x = c • (τ x) := Finsupp.smul_apply c τ x
+      have hcs : (c • τ) x = c • (τ x) := smul_apply c τ x
       have hk2 : ((c • τ) x) k ≠ 0 := Finsupp.mem_support_iff.1 hk
       rw [hcs] at hk2
-      have hcs2 : (c • τ x) k = c • (τ x k) := Finsupp.smul_apply c (τ x) k
+      have hcs2 : (c • τ x) k = c • (τ x k) := smul_apply c (τ x) k
       rwa [hcs2, smul_eq_mul] at hk2
     have hτxk : (τ x) k ≠ 0 := fun h0 => hkc (by rw [h0, mul_zero])
     have hxτ : x ∈ τ.support :=

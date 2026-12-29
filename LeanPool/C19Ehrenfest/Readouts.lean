@@ -36,7 +36,7 @@ theorem continuous_axisShift (a : Fin 3) (t : ℝ) : Continuous (axisShift a t) 
 
 private theorem monomial_add_point (s : CubicSite) (x y : Torus) :
     mFourier s (x + y) = mFourier s x * mFourier s y := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply, smul_add,
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply, smul_add,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 private theorem monomial_axis_lift (s : CubicSite) (a : Fin 3) (t : ℝ) :

@@ -151,6 +151,397 @@ def canonicalFinalCountTrace (binary : List Bool) :
     have hbounded := rebound (newBudget := 2 * binary.length + 4) hfull (by omega)
     simpa only [FinTM2.step, Fin.isValue, hzero, decide_false] using hbounded
 
+/-- A bounded execution of the formula machine from a body configuration to the halting
+configuration that carries the value of `canonicalBodyOutput`. -/
+abbrev CanonicalBodyExecution
+    (binaryBound : ℕ) (input : List Bool) (payload : Bool) (position : Fin 3)
+    (counterLength : ℕ) (field binary : List Bool) : Type :=
+  EvalsToInTime canonicalFormulaMachine.step
+    (canonicalConfiguration (canonicalBodyPhase payload position)
+      input (List.replicate counterLength true) field binary [] [])
+    (some (Turing.haltList canonicalFormulaMachine
+      [canonicalBodyOutput input payload position counterLength field binary]))
+    (canonicalBodyBudget binaryBound input counterLength field)
+
+/-- `canonicalBodyTrace` for exhausted input in the prefix phase. -/
+def canonicalBodyTraceNilPrefix
+    (binaryBound : ℕ) (position : Fin 3) (counterLength : ℕ) (binary : List Bool)
+    (hbinary : binary.length ≤ binaryBound) :
+    CanonicalBodyExecution binaryBound [] false position counterLength [] binary := by
+  cases counterLength with
+  | zero =>
+      by_cases hposition : position = 0
+      · subst position
+        have htrace := canonicalFinalCountTrace binary
+        have hbounded := rebound (newBudget := canonicalBodyBudget
+            binaryBound [] 0 []) htrace (by
+              simp only [canonicalBodyBudget, List.length_nil, mul_zero, add_zero,
+                  zero_add, mul_one, add_le_add_iff_right]
+              omega)
+        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
+            ↓reduceIte, List.replicate_zero,
+            canonicalBodyOutput] using hbounded
+      · have hfailure := canonicalFailFromStep
+          (canonicalConfiguration
+            (canonicalPrefixLabel position)
+            [] [] [] binary [] [])
+          [] [] [] binary []
+          (canonical_literal_prefix_incomplete
+            position hposition [] binary [] [])
+        have hbounded := rebound (newBudget := canonicalBodyBudget
+            binaryBound [] 0 []) hfailure (by
+              simp only [List.length_nil, add_zero, zero_add, canonicalBodyBudget,
+                  mul_zero, mul_one, add_le_add_iff_right]
+              omega)
+        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
+            ↓reduceIte, List.replicate_zero,
+            canonicalBodyOutput, hposition] using hbounded
+  | succ counterLength =>
+      have hfailure := canonicalFailFromStep
+        (canonicalConfiguration
+          (canonicalPrefixLabel position)
+          [] (true :: List.replicate counterLength true)
+          [] binary [] [])
+        [] (true :: List.replicate counterLength true)
+        [] binary []
+        (canonical_literal_prefix_missing_counter
+          position true (List.replicate counterLength true)
+          [] binary [] [])
+      have hbounded := rebound (newBudget := canonicalBodyBudget
+          binaryBound [] (counterLength + 1) [])
+        hfailure (by
+          simp only [List.length_nil, List.length_cons, List.length_replicate, zero_add,
+              add_zero, canonicalBodyBudget,
+              mul_zero, add_le_add_iff_right]
+          nlinarith)
+      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
+          ↓reduceIte, List.replicate_succ,
+          canonicalBodyOutput] using hbounded
+
+/-- `canonicalBodyTrace` for exhausted input in the payload phase. -/
+def canonicalBodyTraceNilPayload
+    (binaryBound : ℕ) (position : Fin 3) (counterLength : ℕ) (field binary : List Bool)
+    (hbinary : binary.length ≤ binaryBound) :
+    CanonicalBodyExecution binaryBound [] true position counterLength field binary := by
+  cases counterLength with
+  | succ counterLength =>
+      have hfailure := canonicalFailFromStep
+        (canonicalConfiguration
+          (canonicalPayloadLabel position)
+          [] (true :: List.replicate counterLength true)
+          field binary [] [])
+        [] (true :: List.replicate counterLength true)
+        field binary []
+        (canonical_literal_payload_missing position
+          (List.replicate counterLength true)
+          field binary [] [])
+      have hbounded := rebound (newBudget := canonicalBodyBudget
+          binaryBound [] (counterLength + 1) field)
+        hfailure (by
+          simp only [List.length_nil, List.length_cons, List.length_replicate, zero_add,
+              add_zero, canonicalBodyBudget,
+              mul_zero, add_le_add_iff_right]
+          nlinarith)
+      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+          List.replicate_succ,
+          canonicalBodyOutput] using hbounded
+  | zero =>
+      cases field with
+      | nil =>
+          have hfailure := canonicalFailFromStep
+            (canonicalConfiguration
+              (canonicalPayloadLabel position)
+              [] [] [] binary [] [])
+            [] [] [] binary []
+            (canonical_zero_field_missing_sign
+              position binary [] [])
+          have hbounded := rebound (newBudget := canonicalBodyBudget
+              binaryBound [] 0 []) hfailure (by
+                simp only [List.length_nil, add_zero, zero_add, canonicalBodyBudget,
+                    mul_zero, mul_one, add_le_add_iff_right]
+                omega)
+          simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+              List.replicate_zero,
+              canonicalBodyOutput] using hbounded
+      | cons fieldBit field =>
+          cases fieldBit with
+          | false =>
+              have hfailure := canonicalFailFromStep
+                (canonicalConfiguration
+                  (canonicalPayloadLabel position)
+                  [] [] (false :: field) binary [] [])
+                [] [] (false :: field) binary []
+                (canonical_literal_field_false position []
+                  field binary [] [])
+              have hbounded := rebound (newBudget := canonicalBodyBudget
+                  binaryBound [] 0 (false :: field))
+                hfailure (by
+                  simp only [List.length_nil, add_zero, List.length_cons, zero_add,
+                      canonicalBodyBudget, mul_zero,
+                      add_le_add_iff_right]
+                  nlinarith)
+              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+                  List.replicate_zero,
+                  canonicalBodyOutput] using hbounded
+          | true =>
+              have hcheck := oneStep _ _ (canonical_literal_field_true position []
+                  field binary [] [])
+              have hcleanup := canonicalClearMissingTrace
+                position (true :: field) binary
+              have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+                hcheck hcleanup
+              have hbounded := rebound (newBudget := canonicalBodyBudget
+                  binaryBound [] 0 (true :: field))
+                hfull (by
+                  simp only [List.length_cons, canonicalBodyBudget, List.length_nil,
+                      mul_zero, add_zero, zero_add,
+                      add_le_add_iff_right]
+                  nlinarith)
+              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+                  List.replicate_zero,
+                  canonicalBodyOutput] using hbounded
+
+/-- `canonicalBodyTrace` for a further input bit in the prefix phase. -/
+def canonicalBodyTraceConsPrefix
+    (binaryBound : ℕ) (bit : Bool) (input : List Bool) (position : Fin 3)
+    (counterLength : ℕ) (binary : List Bool) (hbinary : binary.length ≤ binaryBound)
+    (ih : ∀ (payload : Bool) (position : Fin 3) (counterLength : ℕ) (field binary : List Bool),
+      binary.length ≤ binaryBound → (payload = false → field = []) →
+        CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
+    CanonicalBodyExecution binaryBound (bit :: input) false position counterLength [] binary := by
+  cases bit with
+  | false =>
+      have hfirst := oneStep _ _ (canonical_literal_prefix_delimiter
+          position input
+          (List.replicate counterLength true)
+          [] binary [] [])
+      have hrest := ih true position counterLength
+        [] binary hbinary (by intro _; rfl)
+      have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _ hfirst hrest
+      have hbounded := rebound (newBudget := canonicalBodyBudget binaryBound
+          (false :: input) counterLength [])
+        hfull (by
+          simp only [canonicalBodyBudget, List.length_nil, add_zero, List.length_cons,
+              add_le_add_iff_right,
+              Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right, add_pos_iff,
+                  Order.lt_two_iff, zero_le,
+              mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
+                  Order.lt_add_one_iff, lt_add_iff_pos_right,
+              Order.lt_one_iff])
+      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
+          ↓reduceIte,
+          canonicalBodyOutput] using hbounded
+  | true =>
+      have hfirst := oneStep _ _ (canonical_literal_prefix_true
+          position input
+          (List.replicate counterLength true)
+          [] binary [] [])
+      have hrest := ih false position (counterLength + 1)
+        [] binary hbinary (by intro _; rfl)
+      have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _ hfirst hrest
+      have hbounded := rebound (newBudget := canonicalBodyBudget binaryBound
+          (true :: input) counterLength [])
+        hfull (by
+          simp only [canonicalBodyBudget, List.length_nil, add_zero, List.length_cons,
+              add_le_add_iff_right,
+              Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right, add_pos_iff,
+                  Order.lt_two_iff, zero_le,
+              mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
+                  Order.lt_add_one_iff]
+          nlinarith)
+      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
+          ↓reduceIte,
+          canonicalBodyOutput] using hbounded
+
+/-- `canonicalBodyTrace` for a further input bit in the payload phase, once the counter and the
+field are used up: the bit is the sign of the current literal. -/
+def canonicalBodyTraceConsSign
+    (binaryBound : ℕ) (bit : Bool) (input : List Bool) (position : Fin 3)
+    (binary : List Bool) (hbinary : binary.length ≤ binaryBound)
+    (ih : ∀ (payload : Bool) (position : Fin 3) (counterLength : ℕ) (field binary : List Bool),
+      binary.length ≤ binaryBound → (payload = false → field = []) →
+        CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
+    CanonicalBodyExecution binaryBound (bit :: input) true position 0 [] binary := by
+  by_cases hposition : position = 2
+  · subst position
+    have hfirst := oneStep _ _ (canonical_zero_field_completeClause
+        bit input binary [] [])
+    cases hdecrement :
+        binaryStackDecrement binary with
+    | none =>
+        have hreject :=
+          canonicalDecrementNoneFailureTrace
+            binary hdecrement input
+        have hfull :=
+          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+            hfirst hreject
+        have hbounded := rebound (newBudget := canonicalBodyBudget
+            binaryBound (bit :: input) 0 [])
+          hfull (by
+            simp only [canonicalBodyBudget, List.length_cons, add_zero,
+                List.length_nil, add_le_add_iff_right]
+            nlinarith)
+        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+            List.replicate_zero,
+            canonicalBodyOutput, hdecrement] using hbounded
+    | some remaining =>
+        have hremaining :
+            remaining.length ≤ binaryBound := by
+          rw [binaryStackDecrement_length
+            binary remaining hdecrement]
+          exact hbinary
+        have hborrow := canonicalDecrementSomeTrace
+          binary remaining hdecrement
+          input [] [] []
+        have hrest := ih false 0 0 [] remaining
+          hremaining (by intro _; rfl)
+        have hstart :=
+          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+            hfirst hborrow
+        have hfull :=
+          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+            hstart hrest
+        have hbounded := rebound (newBudget := canonicalBodyBudget
+            binaryBound (bit :: input) 0 [])
+          hfull (by
+            simp only [canonicalBodyBudget, add_zero, List.length_nil,
+                List.length_cons]
+            nlinarith)
+        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+            List.replicate_zero,
+            canonicalBodyOutput, hdecrement] using hbounded
+  · have hfirst := oneStep _ _ (canonical_zero_field_sign_step position
+        hposition bit input binary [] [])
+    have hrest := ih false
+      (nextLiteralPosition position) 0 [] binary
+      hbinary (by intro _; rfl)
+    have hfull :=
+      EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+        hfirst hrest
+    have hbounded := rebound (newBudget := canonicalBodyBudget
+        binaryBound (bit :: input) 0 [])
+      hfull (by
+        simp only [canonicalBodyBudget, add_zero, List.length_nil,
+            List.length_cons, add_le_add_iff_right,
+            Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right,
+                add_pos_iff, Order.lt_two_iff, zero_le,
+            mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
+                Order.lt_add_one_iff, lt_add_iff_pos_right,
+            Order.lt_one_iff])
+    simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+        List.replicate_zero,
+        canonicalBodyOutput, hposition] using hbounded
+
+/-- `canonicalBodyTrace` for a further input bit in the payload phase, once the counter is used
+up while the field is nonempty. -/
+def canonicalBodyTraceConsField
+    (binaryBound : ℕ) (bit : Bool) (input : List Bool) (position : Fin 3)
+    (fieldBit : Bool) (field binary : List Bool) (hbinary : binary.length ≤ binaryBound)
+    (ih : ∀ (payload : Bool) (position : Fin 3) (counterLength : ℕ) (field binary : List Bool),
+      binary.length ≤ binaryBound → (payload = false → field = []) →
+        CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
+    CanonicalBodyExecution binaryBound (bit :: input) true position 0 (fieldBit :: field)
+      binary := by
+  cases fieldBit with
+  | false =>
+      have hfailure := canonicalFailFromStep
+        (canonicalConfiguration
+          (canonicalPayloadLabel position)
+          (bit :: input) []
+          (false :: field) binary [] [])
+        (bit :: input) []
+        (false :: field) binary []
+        (canonical_literal_field_false position
+          (bit :: input) field binary [] [])
+      have hbounded := rebound (newBudget := canonicalBodyBudget
+          binaryBound (bit :: input)
+          0 (false :: field))
+        hfailure (by
+          simp only [List.length_cons, List.length_nil, add_zero,
+              canonicalBodyBudget, add_le_add_iff_right]
+          nlinarith)
+      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+          List.replicate_zero,
+          canonicalBodyOutput] using hbounded
+  | true =>
+      have hcheck := oneStep _ _ (canonical_literal_field_true position
+          (bit :: input) field binary [] [])
+      by_cases hposition : position = 2
+      · subst position
+        have hclear := canonicalClearThirdFieldTrace
+          (true :: field) bit input binary [] []
+        have hchecked :=
+          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
+            hcheck hclear
+        cases hdecrement :
+            binaryStackDecrement binary with
+        | none =>
+            have hreject :=
+              canonicalDecrementNoneFailureTrace
+                binary hdecrement input
+            have hfull :=
+              EvalsToInTime.trans canonicalFormulaMachine.step
+                _ _ _ _ _ hchecked hreject
+            have hbounded := rebound (newBudget := canonicalBodyBudget
+                binaryBound (bit :: input)
+                0 (true :: field))
+              hfull (by
+                simp only [List.length_cons, canonicalBodyBudget, add_zero]
+                nlinarith)
+            simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+                List.replicate_zero,
+                canonicalBodyOutput, hdecrement] using hbounded
+        | some remaining =>
+            have hremaining :
+                remaining.length ≤ binaryBound := by
+              rw [binaryStackDecrement_length
+                binary remaining hdecrement]
+              exact hbinary
+            have hborrow :=
+              canonicalDecrementSomeTrace
+                binary remaining hdecrement
+                input [] [] []
+            have hrest := ih false 0 0 [] remaining
+              hremaining (by intro _; rfl)
+            have hborrowed :=
+              EvalsToInTime.trans canonicalFormulaMachine.step
+                _ _ _ _ _ hchecked hborrow
+            have hfull :=
+              EvalsToInTime.trans canonicalFormulaMachine.step
+                _ _ _ _ _ hborrowed hrest
+            have hbounded := rebound (newBudget := canonicalBodyBudget
+                binaryBound (bit :: input)
+                0 (true :: field))
+              hfull (by
+                simp only [canonicalBodyBudget, add_zero, List.length_nil,
+                    List.length_cons]
+                nlinarith)
+            simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+                List.replicate_zero,
+                canonicalBodyOutput, hdecrement] using hbounded
+      · have hclear := canonicalClearFieldTrace
+          position hposition (true :: field)
+          bit input binary [] []
+        have hchecked :=
+          EvalsToInTime.trans canonicalFormulaMachine.step
+            _ _ _ _ _ hcheck hclear
+        have hrest := ih false
+          (nextLiteralPosition position) 0 [] binary
+          hbinary (by intro _; rfl)
+        have hfull :=
+          EvalsToInTime.trans canonicalFormulaMachine.step
+            _ _ _ _ _ hchecked hrest
+        have hbounded := rebound (newBudget := canonicalBodyBudget
+            binaryBound (bit :: input)
+            0 (true :: field))
+          hfull (by
+            simp only [canonicalBodyBudget, add_zero, List.length_nil,
+                List.length_cons]
+            nlinarith)
+        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
+            List.replicate_zero,
+            canonicalBodyOutput, hposition] using hbounded
+
 /-- A bounded execution matching the recursive formula-body acceptance function. -/
 def canonicalBodyTrace
     (binaryBound : ℕ)
@@ -172,181 +563,17 @@ def canonicalBodyTrace
       | false =>
           have hempty := hfield rfl
           subst field
-          cases counterLength with
-          | zero =>
-              by_cases hposition : position = 0
-              · subst position
-                have htrace := canonicalFinalCountTrace binary
-                have hbounded := rebound (newBudget := canonicalBodyBudget
-                    binaryBound [] 0 []) htrace (by
-                      simp only [canonicalBodyBudget, List.length_nil, mul_zero, add_zero,
-                          zero_add, mul_one, add_le_add_iff_right]
-                      omega)
-                simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
-                    ↓reduceIte, List.replicate_zero,
-                    canonicalBodyOutput] using hbounded
-              · have hfailure := canonicalFailFromStep
-                  (canonicalConfiguration
-                    (canonicalPrefixLabel position)
-                    [] [] [] binary [] [])
-                  [] [] [] binary []
-                  (canonical_literal_prefix_incomplete
-                    position hposition [] binary [] [])
-                have hbounded := rebound (newBudget := canonicalBodyBudget
-                    binaryBound [] 0 []) hfailure (by
-                      simp only [List.length_nil, add_zero, zero_add, canonicalBodyBudget,
-                          mul_zero, mul_one, add_le_add_iff_right]
-                      omega)
-                simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
-                    ↓reduceIte, List.replicate_zero,
-                    canonicalBodyOutput, hposition] using hbounded
-          | succ counterLength =>
-              have hfailure := canonicalFailFromStep
-                (canonicalConfiguration
-                  (canonicalPrefixLabel position)
-                  [] (true :: List.replicate counterLength true)
-                  [] binary [] [])
-                [] (true :: List.replicate counterLength true)
-                [] binary []
-                (canonical_literal_prefix_missing_counter
-                  position true (List.replicate counterLength true)
-                  [] binary [] [])
-              have hbounded := rebound (newBudget := canonicalBodyBudget
-                  binaryBound [] (counterLength + 1) [])
-                hfailure (by
-                  simp only [List.length_nil, List.length_cons, List.length_replicate, zero_add,
-                      add_zero, canonicalBodyBudget,
-                      mul_zero, add_le_add_iff_right]
-                  nlinarith)
-              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
-                  ↓reduceIte, List.replicate_succ,
-                  canonicalBodyOutput] using hbounded
+          exact canonicalBodyTraceNilPrefix binaryBound position counterLength binary hbinary
       | true =>
-          cases counterLength with
-          | succ counterLength =>
-              have hfailure := canonicalFailFromStep
-                (canonicalConfiguration
-                  (canonicalPayloadLabel position)
-                  [] (true :: List.replicate counterLength true)
-                  field binary [] [])
-                [] (true :: List.replicate counterLength true)
-                field binary []
-                (canonical_literal_payload_missing position
-                  (List.replicate counterLength true)
-                  field binary [] [])
-              have hbounded := rebound (newBudget := canonicalBodyBudget
-                  binaryBound [] (counterLength + 1) field)
-                hfailure (by
-                  simp only [List.length_nil, List.length_cons, List.length_replicate, zero_add,
-                      add_zero, canonicalBodyBudget,
-                      mul_zero, add_le_add_iff_right]
-                  nlinarith)
-              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                  List.replicate_succ,
-                  canonicalBodyOutput] using hbounded
-          | zero =>
-              cases field with
-              | nil =>
-                  have hfailure := canonicalFailFromStep
-                    (canonicalConfiguration
-                      (canonicalPayloadLabel position)
-                      [] [] [] binary [] [])
-                    [] [] [] binary []
-                    (canonical_zero_field_missing_sign
-                      position binary [] [])
-                  have hbounded := rebound (newBudget := canonicalBodyBudget
-                      binaryBound [] 0 []) hfailure (by
-                        simp only [List.length_nil, add_zero, zero_add, canonicalBodyBudget,
-                            mul_zero, mul_one, add_le_add_iff_right]
-                        omega)
-                  simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                      List.replicate_zero,
-                      canonicalBodyOutput] using hbounded
-              | cons fieldBit field =>
-                  cases fieldBit with
-                  | false =>
-                      have hfailure := canonicalFailFromStep
-                        (canonicalConfiguration
-                          (canonicalPayloadLabel position)
-                          [] [] (false :: field) binary [] [])
-                        [] [] (false :: field) binary []
-                        (canonical_literal_field_false position []
-                          field binary [] [])
-                      have hbounded := rebound (newBudget := canonicalBodyBudget
-                          binaryBound [] 0 (false :: field))
-                        hfailure (by
-                          simp only [List.length_nil, add_zero, List.length_cons, zero_add,
-                              canonicalBodyBudget, mul_zero,
-                              add_le_add_iff_right]
-                          nlinarith)
-                      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                          List.replicate_zero,
-                          canonicalBodyOutput] using hbounded
-                  | true =>
-                      have hcheck := oneStep _ _ (canonical_literal_field_true position []
-                          field binary [] [])
-                      have hcleanup := canonicalClearMissingTrace
-                        position (true :: field) binary
-                      have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                        hcheck hcleanup
-                      have hbounded := rebound (newBudget := canonicalBodyBudget
-                          binaryBound [] 0 (true :: field))
-                        hfull (by
-                          simp only [List.length_cons, canonicalBodyBudget, List.length_nil,
-                              mul_zero, add_zero, zero_add,
-                              add_le_add_iff_right]
-                          nlinarith)
-                      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                          List.replicate_zero,
-                          canonicalBodyOutput] using hbounded
+          exact canonicalBodyTraceNilPayload
+            binaryBound position counterLength field binary hbinary
   | cons bit input ih =>
       cases payload with
       | false =>
           have hempty := hfield rfl
           subst field
-          cases bit with
-          | false =>
-              have hfirst := oneStep _ _ (canonical_literal_prefix_delimiter
-                  position input
-                  (List.replicate counterLength true)
-                  [] binary [] [])
-              have hrest := ih true position counterLength
-                [] binary hbinary (by intro _; rfl)
-              have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _ hfirst hrest
-              have hbounded := rebound (newBudget := canonicalBodyBudget binaryBound
-                  (false :: input) counterLength [])
-                hfull (by
-                  simp only [canonicalBodyBudget, List.length_nil, add_zero, List.length_cons,
-                      add_le_add_iff_right,
-                      Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right, add_pos_iff,
-                          Order.lt_two_iff, zero_le,
-                      mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
-                          Order.lt_add_one_iff, lt_add_iff_pos_right,
-                      Order.lt_one_iff])
-              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
-                  ↓reduceIte,
-                  canonicalBodyOutput] using hbounded
-          | true =>
-              have hfirst := oneStep _ _ (canonical_literal_prefix_true
-                  position input
-                  (List.replicate counterLength true)
-                  [] binary [] [])
-              have hrest := ih false position (counterLength + 1)
-                [] binary hbinary (by intro _; rfl)
-              have hfull := EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _ hfirst hrest
-              have hbounded := rebound (newBudget := canonicalBodyBudget binaryBound
-                  (true :: input) counterLength [])
-                hfull (by
-                  simp only [canonicalBodyBudget, List.length_nil, add_zero, List.length_cons,
-                      add_le_add_iff_right,
-                      Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right, add_pos_iff,
-                          Order.lt_two_iff, zero_le,
-                      mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
-                          Order.lt_add_one_iff]
-                  nlinarith)
-              simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, Bool.false_eq_true,
-                  ↓reduceIte,
-                  canonicalBodyOutput] using hbounded
+          exact canonicalBodyTraceConsPrefix
+            binaryBound bit input position counterLength binary hbinary ih
       | true =>
           cases counterLength with
           | succ counterLength =>
@@ -374,175 +601,11 @@ def canonicalBodyTrace
           | zero =>
               cases field with
               | nil =>
-                  by_cases hposition : position = 2
-                  · subst position
-                    have hfirst := oneStep _ _ (canonical_zero_field_completeClause
-                        bit input binary [] [])
-                    cases hdecrement :
-                        binaryStackDecrement binary with
-                    | none =>
-                        have hreject :=
-                          canonicalDecrementNoneFailureTrace
-                            binary hdecrement input
-                        have hfull :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                            hfirst hreject
-                        have hbounded := rebound (newBudget := canonicalBodyBudget
-                            binaryBound (bit :: input) 0 [])
-                          hfull (by
-                            simp only [canonicalBodyBudget, List.length_cons, add_zero,
-                                List.length_nil, add_le_add_iff_right]
-                            nlinarith)
-                        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                            List.replicate_zero,
-                            canonicalBodyOutput, hdecrement] using hbounded
-                    | some remaining =>
-                        have hremaining :
-                            remaining.length ≤ binaryBound := by
-                          rw [binaryStackDecrement_length
-                            binary remaining hdecrement]
-                          exact hbinary
-                        have hborrow := canonicalDecrementSomeTrace
-                          binary remaining hdecrement
-                          input [] [] []
-                        have hrest := ih false 0 0 [] remaining
-                          hremaining (by intro _; rfl)
-                        have hstart :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                            hfirst hborrow
-                        have hfull :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                            hstart hrest
-                        have hbounded := rebound (newBudget := canonicalBodyBudget
-                            binaryBound (bit :: input) 0 [])
-                          hfull (by
-                            simp only [canonicalBodyBudget, add_zero, List.length_nil,
-                                List.length_cons]
-                            nlinarith)
-                        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                            List.replicate_zero,
-                            canonicalBodyOutput, hdecrement] using hbounded
-                  · have hfirst := oneStep _ _ (canonical_zero_field_sign_step position
-                        hposition bit input binary [] [])
-                    have hrest := ih false
-                      (nextLiteralPosition position) 0 [] binary
-                      hbinary (by intro _; rfl)
-                    have hfull :=
-                      EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                        hfirst hrest
-                    have hbounded := rebound (newBudget := canonicalBodyBudget
-                        binaryBound (bit :: input) 0 [])
-                      hfull (by
-                        simp only [canonicalBodyBudget, add_zero, List.length_nil,
-                            List.length_cons, add_le_add_iff_right,
-                            Nat.reduceLeDiff, Order.add_one_le_iff, add_lt_add_iff_right,
-                                add_pos_iff, Order.lt_two_iff, zero_le,
-                            mul_pos_iff_of_pos_left, Nat.ofNat_pos, or_true, mul_lt_mul_iff_right₀,
-                                Order.lt_add_one_iff, lt_add_iff_pos_right,
-                            Order.lt_one_iff])
-                    simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                        List.replicate_zero,
-                        canonicalBodyOutput, hposition] using hbounded
+                  exact canonicalBodyTraceConsSign
+                    binaryBound bit input position binary hbinary ih
               | cons fieldBit field =>
-                  cases fieldBit with
-                  | false =>
-                      have hfailure := canonicalFailFromStep
-                        (canonicalConfiguration
-                          (canonicalPayloadLabel position)
-                          (bit :: input) []
-                          (false :: field) binary [] [])
-                        (bit :: input) []
-                        (false :: field) binary []
-                        (canonical_literal_field_false position
-                          (bit :: input) field binary [] [])
-                      have hbounded := rebound (newBudget := canonicalBodyBudget
-                          binaryBound (bit :: input)
-                          0 (false :: field))
-                        hfailure (by
-                          simp only [List.length_cons, List.length_nil, add_zero,
-                              canonicalBodyBudget, add_le_add_iff_right]
-                          nlinarith)
-                      simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                          List.replicate_zero,
-                          canonicalBodyOutput] using hbounded
-                  | true =>
-                      have hcheck := oneStep _ _ (canonical_literal_field_true position
-                          (bit :: input) field binary [] [])
-                      by_cases hposition : position = 2
-                      · subst position
-                        have hclear := canonicalClearThirdFieldTrace
-                          (true :: field) bit input binary [] []
-                        have hchecked :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step _ _ _ _ _
-                            hcheck hclear
-                        cases hdecrement :
-                            binaryStackDecrement binary with
-                        | none =>
-                            have hreject :=
-                              canonicalDecrementNoneFailureTrace
-                                binary hdecrement input
-                            have hfull :=
-                              EvalsToInTime.trans canonicalFormulaMachine.step
-                                _ _ _ _ _ hchecked hreject
-                            have hbounded := rebound (newBudget := canonicalBodyBudget
-                                binaryBound (bit :: input)
-                                0 (true :: field))
-                              hfull (by
-                                simp only [List.length_cons, canonicalBodyBudget, add_zero]
-                                nlinarith)
-                            simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                                List.replicate_zero,
-                                canonicalBodyOutput, hdecrement] using hbounded
-                        | some remaining =>
-                            have hremaining :
-                                remaining.length ≤ binaryBound := by
-                              rw [binaryStackDecrement_length
-                                binary remaining hdecrement]
-                              exact hbinary
-                            have hborrow :=
-                              canonicalDecrementSomeTrace
-                                binary remaining hdecrement
-                                input [] [] []
-                            have hrest := ih false 0 0 [] remaining
-                              hremaining (by intro _; rfl)
-                            have hborrowed :=
-                              EvalsToInTime.trans canonicalFormulaMachine.step
-                                _ _ _ _ _ hchecked hborrow
-                            have hfull :=
-                              EvalsToInTime.trans canonicalFormulaMachine.step
-                                _ _ _ _ _ hborrowed hrest
-                            have hbounded := rebound (newBudget := canonicalBodyBudget
-                                binaryBound (bit :: input)
-                                0 (true :: field))
-                              hfull (by
-                                simp only [canonicalBodyBudget, add_zero, List.length_nil,
-                                    List.length_cons]
-                                nlinarith)
-                            simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                                List.replicate_zero,
-                                canonicalBodyOutput, hdecrement] using hbounded
-                      · have hclear := canonicalClearFieldTrace
-                          position hposition (true :: field)
-                          bit input binary [] []
-                        have hchecked :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step
-                            _ _ _ _ _ hcheck hclear
-                        have hrest := ih false
-                          (nextLiteralPosition position) 0 [] binary
-                          hbinary (by intro _; rfl)
-                        have hfull :=
-                          EvalsToInTime.trans canonicalFormulaMachine.step
-                            _ _ _ _ _ hchecked hrest
-                        have hbounded := rebound (newBudget := canonicalBodyBudget
-                            binaryBound (bit :: input)
-                            0 (true :: field))
-                          hfull (by
-                            simp only [canonicalBodyBudget, add_zero, List.length_nil,
-                                List.length_cons]
-                            nlinarith)
-                        simpa only [FinTM2.step, Fin.isValue, canonicalBodyPhase, ↓reduceIte,
-                            List.replicate_zero,
-                            canonicalBodyOutput, hposition] using hbounded
+                  exact canonicalBodyTraceConsField
+                    binaryBound bit input position fieldBit field binary hbinary ih
 
 /-- Detect a formula header whose length prefix has no delimiter. -/
 def canonicalHeaderMissingPrefixTrace

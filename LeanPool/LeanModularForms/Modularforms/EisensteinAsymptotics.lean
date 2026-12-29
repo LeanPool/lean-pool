@@ -84,7 +84,7 @@ lemma E₂_sub_one_isBigO_exp : (fun z : ℍ => E₂ z - 1) =O[atImInfty]
   set q : ℂ := cexp (2 * π * Complex.I * z)
   -- Rewrite sum in terms of q^n
   simp_rw [show ∀ n : ℕ, cexp (2 * π * Complex.I * n * z) = q ^ n by
-    intro n; rw [← Complex.exp_nat_mul]; congr 1; ac_rfl]
+    intro n; rw [← Complex.exp_natCast_mul]; congr 1; ac_rfl]
   -- Key bounds: ‖q‖ ≤ exp(-2π) < 1/2
   have hq_bound : ‖q‖ ≤ Real.exp (-2 * π) := norm_exp_two_pi_I_le_exp_neg_two_pi z hz
   have hexp_lt_half : Real.exp (-2 * π) < 1 / 2 := by

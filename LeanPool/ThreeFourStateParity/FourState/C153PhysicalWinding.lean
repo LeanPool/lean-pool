@@ -53,7 +53,7 @@ theorem jointPhase_matches_actual_arg {s : ℝ≥0} (hs : 6 ≤ s) {θ : ℝ} (h
     (jointPhase s θ : Real.Angle) = (Complex.arg (physicalOne s (slowZ θ)) : Real.Angle) := by
   have hc := Real.cos_nonneg_of_mem_Icc hθ
   have hr : 0 < Real.exp (-Real.pi) * (1 + Real.cos θ) / 2 := by positivity
-  rw [physicalOne_eq_phase_factor hs hθ, Complex.arg_real_mul _ hr, Complex.arg_exp,
+  rw [physicalOne_eq_phase_factor hs hθ, Complex.arg_ofReal_mul _ hr, Complex.arg_exp,
     Real.Angle.coe_toIocMod]
   rfl
 

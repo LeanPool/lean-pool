@@ -320,7 +320,7 @@ core: an invariant subspace without beat points onto which it strongly deformati
 theorem exists_invariant_core [Finite X] [T0Space X] :
     ∃ Y : Set X, (∀ g : G, ∀ y ∈ Y, g • y ∈ Y) ∧ (∀ y : Specialization Y, ¬ IsBeatPoint y) ∧
       ∃ r : C(X, Y), (∀ y : Y, r y = y) ∧
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(Y, X)).comp r).HomotopicRel
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(Y, X)).comp r).HomotopicRel
           (ContinuousMap.id X) Y := by
   obtain ⟨C, -, hC, hCb, hCr⟩ := exists_core_subset (G := G) (Set.univ : Set X)
     (fun _ _ _ => trivial) isStrongDeformationRetract_univ
@@ -332,7 +332,7 @@ theorem exists_fixedPoint_of_contractibleSpace [Finite X] [T0Space X] [Contracti
     ∃ x : X, ∀ g : G, g • x = x := by
   obtain ⟨C, hC, hCb, r, hr, hrh⟩ := exists_invariant_core (G := G) (X := X)
   let e : C ≃ₕ X :=
-    { toFun := ⟨Subtype.val, continuous_subtype_val⟩
+    { toFun := ⟨Subtype.val, continuous_subtypeVal⟩
       invFun := r
       left_inv := by
         convert ContinuousMap.Homotopic.refl (ContinuousMap.id C)

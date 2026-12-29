@@ -118,7 +118,7 @@ theorem mem_denseOrbitSetExp_iff_visit_countableBasis {z : ℂ} :
     intro U
     obtain ⟨w, hwRange, hwU⟩ := hz.exists_mem_open
       (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
-      (Set.ne_empty_iff_nonempty.mpr fun hU =>
+      (Set.ne_empty_iff_nonempty.mp fun hU =>
         TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))
     obtain ⟨n, rfl⟩ := hwRange
     exact mem_iUnion.2 ⟨n.val, hwU⟩
@@ -138,11 +138,11 @@ theorem dense_denseOrbitSet_exp : Dense denseOrbitSetExp := by
   apply (dense_iInter_of_isOpen (fun U : TopologicalSpace.countableBasis ℂ =>
     (isOpen_dense_orbitVisitSet
     (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
-    (Set.ne_empty_iff_nonempty.mpr fun hU =>
+    (Set.ne_empty_iff_nonempty.mp fun hU =>
       TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).1) fun U =>
         (isOpen_dense_orbitVisitSet
           (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
-          (Set.ne_empty_iff_nonempty.mpr fun hU =>
+          (Set.ne_empty_iff_nonempty.mp fun hU =>
             TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).2).mono
   intro z hz
   exact mem_denseOrbitSetExp_iff_visit_countableBasis.mpr hz
@@ -161,14 +161,14 @@ theorem dense_denseOrbitSet_exp_diff_countable {C : Set ℂ} (hC : C.Countable) 
     rintro (U | z)
     · exact (isOpen_dense_orbitVisitSet
         (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
-        (Set.ne_empty_iff_nonempty.mpr fun hU =>
+        (Set.ne_empty_iff_nonempty.mp fun hU =>
           TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).1
     · exact isOpen_compl_singleton
   have hGdense : ∀ a, Dense (G a) := by
     rintro (U | z)
     · exact (isOpen_dense_orbitVisitSet
         (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
-        (Set.ne_empty_iff_nonempty.mpr fun hU =>
+        (Set.ne_empty_iff_nonempty.mp fun hU =>
           TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).2
     · change Dense ({(z : ℂ)}ᶜ : Set ℂ)
       exact dense_compl_singleton (z : ℂ)

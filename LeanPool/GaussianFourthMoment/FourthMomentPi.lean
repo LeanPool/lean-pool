@@ -614,17 +614,17 @@ theorem wienerChaosSubmodule_fourthMoment_steinWeight_variance_le
       tsum_eq_sum (s := S2) fun a ha ↦ ?_]
     · rw [← Finset.add_sum_erase S2 _ h0_mem]
       have h0_term : ‖inner ℝ (B 0) (C0 - Θ)‖ ^ 2 = 0 := by
-        rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+        rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
           gaussianHermitePiBasis_repr_const, ite_eq_left_iff.mpr fun h ↦ absurd rfl h,
           hΘ_zero_eval, sub_self, norm_zero, zero_pow two_ne_zero]
       rw [h0_term, zero_add]
       refine Finset.sum_congr rfl fun a ha ↦ ?_
       have ha0 : a ≠ 0 := Finset.ne_of_mem_erase ha
-      rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+      rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
         gaussianHermitePiBasis_repr_const, ite_eq_right_iff.mpr fun h ↦ absurd h ha0,
         zero_sub, norm_neg, Real.norm_eq_abs, sq_abs, hrepr_Θ a, mul_pow]
     · have ha0 : a ≠ 0 := fun h ↦ ha (h ▸ h0_mem)
-      rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+      rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
         gaussianHermitePiBasis_repr_const, ite_eq_right_iff.mpr fun h ↦ absurd h ha0,
         zero_sub, hrepr_Θ a, hF2_zero_of_notMem a ha, mul_zero, neg_zero, norm_zero,
         zero_pow two_ne_zero]

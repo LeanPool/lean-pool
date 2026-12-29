@@ -35,7 +35,8 @@ theorem index_mulVec_range {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Module.Basis.det_apply]
   congr 1
   ext i j
-  change (Pi.basisFun ℤ ι).repr ((b j : LinearMap.range A.toLin') : ι → ℤ) i = A i j
-  simp [b, e, Matrix.mulVecLin_apply, Matrix.mulVec_single]
+  change (A.toLin' (Pi.basisFun ℤ ι j)) i = A i j
+  rw [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one,
+    Matrix.col_apply]
 
 end ExponentialGraph

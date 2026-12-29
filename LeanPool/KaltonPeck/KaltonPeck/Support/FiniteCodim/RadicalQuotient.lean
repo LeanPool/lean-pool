@@ -71,6 +71,56 @@ structure RadicalQuotientData {X : Type*} [NormedAddCommGroup X] [NormedSpace �
             Submodule.map eta.radical.mkQ (E ⊔ eta.radical)) +
         Module.finrank ℝ eta.radical
 
+/-- The restricted radical of a strong form on a closed finite-codimensional subspace is finite
+dimensional, since it embeds in the annihilator of the subspace. -/
+theorem finiteDimensional_restrictedRadical_of_strong {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [CompleteSpace V] (form : StrongSymplecticForm V) (Q : Submodule ℝ V)
+    [IsClosed (Q : Set V)] [FiniteDimensional ℝ (V ⧸ Q)] :
+    FiniteDimensional ℝ (form.toContinuousAlternatingForm.restrictedRadical Q) := by
+  let omega := form.toContinuousAlternatingForm
+  have hOrthFinite : FiniteDimensional ℝ (omega.orthogonal Q) := by
+    let orthToAnn :
+        omega.orthogonal Q →ₗ[ℝ] Forms.continuousAnnihilator Q :=
+      { toFun := fun x => ⟨form.toDual x, by
+            change (((ContinuousLinearMap.compL ℝ Q V ℝ).flip Q.subtypeL)
+              (form.toDual x)) = 0
+            exact x.property⟩
+        map_add' := by
+          intro x y
+          apply Subtype.ext
+          simp
+        map_smul' := by
+          intro a x
+          apply Subtype.ext
+          simp }
+    let : FiniteDimensional ℝ (StrongDual ℝ (V ⧸ Q)) := by
+      infer_instance
+    let hAnn : FiniteDimensional ℝ (Forms.continuousAnnihilator Q) :=
+      FiniteDimensional.of_surjective
+        (Forms.quotientDualEquivAnnihilator Q).toLinearMap
+        (Forms.quotientDualEquivAnnihilator Q).surjective
+    have hOrthToAnnInjective : Function.Injective orthToAnn := by
+      intro x y hxy
+      have hdual :
+          (orthToAnn x : StrongDual ℝ V) = orthToAnn y :=
+        congrArg (fun z : Forms.continuousAnnihilator Q =>
+          (z : StrongDual ℝ V)) hxy
+      exact Subtype.ext (form.toDual.injective hdual)
+    exact FiniteDimensional.of_injective
+      (V₂ := Forms.continuousAnnihilator Q) orthToAnn hOrthToAnnInjective
+  let targetToOrth : omega.restrictedRadical Q →ₗ[ℝ] omega.orthogonal Q :=
+    { toFun := fun r => ⟨r, r.property.2⟩
+      map_add' := by
+        intro r s
+        rfl
+      map_smul' := by
+        intro a r
+        rfl }
+  exact FiniteDimensional.of_injective targetToOrth (by
+    intro r s hrs
+    apply Subtype.ext
+    exact congrArg (fun z : omega.orthogonal Q => (z : V)) hrs)
+
 /-- The restricted radical and codimension identities after quotienting by the radical.
 
 Blueprint: `lem:radical-quotient`; audit: `AUX-RESTRICTED-RADICAL-QUOTIENT` and
@@ -94,49 +144,8 @@ def radicalQuotient {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   letI : IsClosed (Q : Set (X ⧸ eta.radical)) := package.quotientImageClosed
   letI : FiniteDimensional ℝ ((X ⧸ eta.radical) ⧸ Q) :=
     package.quotientImageFiniteCodimensional
-  have hTargetFinite : FiniteDimensional ℝ Rq := by
-    have hOrthFinite : FiniteDimensional ℝ (omega.orthogonal Q) := by
-      let orthToAnn :
-          omega.orthogonal Q →ₗ[ℝ] Forms.continuousAnnihilator Q :=
-        { toFun := fun x => ⟨quotientData.form.toDual x, by
-              change (((ContinuousLinearMap.compL ℝ Q (X ⧸ eta.radical) ℝ).flip Q.subtypeL)
-                (quotientData.form.toDual x)) = 0
-              exact x.property⟩
-          map_add' := by
-            intro x y
-            apply Subtype.ext
-            simp
-          map_smul' := by
-            intro a x
-            apply Subtype.ext
-            simp }
-      let : FiniteDimensional ℝ (StrongDual ℝ ((X ⧸ eta.radical) ⧸ Q)) := by
-        infer_instance
-      let hAnn : FiniteDimensional ℝ (Forms.continuousAnnihilator Q) :=
-        FiniteDimensional.of_surjective
-          (Forms.quotientDualEquivAnnihilator Q).toLinearMap
-          (Forms.quotientDualEquivAnnihilator Q).surjective
-      have hOrthToAnnInjective : Function.Injective orthToAnn := by
-        intro x y hxy
-        have hdual :
-            (orthToAnn x : StrongDual ℝ (X ⧸ eta.radical)) = orthToAnn y :=
-          congrArg (fun z : Forms.continuousAnnihilator Q =>
-            (z : StrongDual ℝ (X ⧸ eta.radical))) hxy
-        exact Subtype.ext (quotientData.form.toDual.injective hdual)
-      exact FiniteDimensional.of_injective
-        (V₂ := Forms.continuousAnnihilator Q) orthToAnn hOrthToAnnInjective
-    let targetToOrth : Rq →ₗ[ℝ] omega.orthogonal Q :=
-      { toFun := fun r => ⟨r, r.property.2⟩
-        map_add' := by
-          intro r s
-          rfl
-        map_smul' := by
-          intro a r
-          rfl }
-    exact FiniteDimensional.of_injective targetToOrth (by
-      intro r s hrs
-      apply Subtype.ext
-      exact congrArg (fun z : omega.orthogonal Q => (z : X ⧸ eta.radical)) hrs)
+  have hTargetFinite : FiniteDimensional ℝ Rq :=
+    finiteDimensional_restrictedRadical_of_strong quotientData.form Q
   letI : FiniteDimensional ℝ Rq := hTargetFinite
   have hInterLe : E ⊓ eta.radical ≤ R := by
     intro x hx

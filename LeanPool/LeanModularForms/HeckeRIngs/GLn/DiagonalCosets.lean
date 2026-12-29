@@ -927,7 +927,7 @@ theorem T_diag_span (f : HeckeAlgebra n) :
   have h_Tdiag : ∀ (s : { p : Fin n → ℕ // (∀ i, 0 < p i) ∧ DivChain n p })
       (t : HeckeCoset (GLPair n)), toSub t = s → TDiag s.1 = t := by
     intro s t hts; convert (hrep_fn t).symm using 2; exact (congr_arg Subtype.val hts).symm
-  apply Finsupp.ext; intro x; rw [Finsupp.finsetSum_apply]
+  apply Finsupp.ext; intro x; rw [_root_.sum_apply]
   by_cases hx : x ∈ f.support
   · have hmem : (⟨a_fn x, ha_fn x, hdiv_fn x⟩ :
         { p : Fin n → ℕ // (∀ i, 0 < p i) ∧ DivChain n p }) ∈ S :=

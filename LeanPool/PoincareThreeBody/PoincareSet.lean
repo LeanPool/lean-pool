@@ -200,7 +200,7 @@ theorem continuous_interiorDelaunayFrequency :
   intro action
   have hcoordinate : ContinuousAt
       (fun candidate : InteriorProgradeEllipticAction ↦ candidate.1 0) action :=
-    (continuous_apply 0).continuousAt.comp continuousAt_subtype_val
+    (continuous_apply 0).continuousAt.comp continuousAt_subtypeVal
   have hfirstAction : action.1 0 ≠ 0 :=
     (action.2.1.1.trans action.2.1.2).ne'
   unfold delaunayFrequency
@@ -221,7 +221,7 @@ theorem IsJointlyAnalytic.continuous_interiorLeadingActionDifferential
   rw [continuous_iff_continuousAt]
   intro action
   exact (IsJointlyAnalytic.continuousAt_leadingActionDifferential
-    hδ hanalytic action.2.1 action.2.2).comp continuousAt_subtype_val
+    hδ hanalytic action.2.1 action.2.2).comp continuousAt_subtypeVal
 
 /-- Every member of the classical Poincaré set forces the leading differential and Kepler
 frequency to have zero wedge. -/

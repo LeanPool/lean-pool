@@ -776,7 +776,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       let U := g.1 '' cyl [false]
       let p₀ : Cantor := bcons false (fun _ => false)
       have hU_ne : U ≠ ∅ := by
-        apply Set.nonempty_iff_ne_empty.mp
+        apply Set.ne_empty_iff_nonempty.mpr
         exact ⟨g.1 p₀, ⟨p₀, ⟨fun _ => false, rfl⟩, rfl⟩⟩
       have hU_pr : U ≠ Set.univ := by
         intro huniv
@@ -805,7 +805,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       · rw [h1, Set.compl_empty, hμ_univ, hμ_empty]
       · by_cases h2 : U = Set.univ
         · rw [h2, Set.compl_univ, hμ_empty, hμ_univ]
-        · obtain ⟨g, rfl⟩ := exists_V_image_cyl_false hU (Set.nonempty_iff_ne_empty.mpr h1) h2
+        · obtain ⟨g, rfl⟩ := exists_V_image_cyl_false hU (Set.ne_empty_iff_nonempty.mp h1) h2
           have hgtau : (g * τ).1 '' cyl [false] = (g.1 '' cyl [false])ᶜ := by
             change (g.1 ∘ τ.1) '' cyl [false] = _
             rw [Set.image_comp, tau_image_cyl_false, Set.image_compl_eq g.1.bijective]
@@ -831,7 +831,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
                 exact this.resolve_left hξ₁
             rw [huniv, hμ_univ, hU₂_eq, Nat.add_comm, hμ_compl h₁]
           · obtain ⟨g, hg₁, hg₂⟩ := exists_V_image_cyl_pair h₁ h₂
-              (Set.nonempty_iff_ne_empty.mpr he₁) (Set.nonempty_iff_ne_empty.mpr he₂) hdisj huniv
+              (Set.ne_empty_iff_nonempty.mp he₁) (Set.ne_empty_iff_nonempty.mp he₂) hdisj huniv
             have hga0 : (g * α₀).1 '' cyl [false] = U₁ := by
               change (g.1 ∘ α₀.1) '' cyl [false] = U₁
               rw [Set.image_comp, a0_image_cyl_false, hg₁]

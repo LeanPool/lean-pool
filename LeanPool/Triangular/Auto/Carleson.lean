@@ -805,10 +805,11 @@ section Fourier
 open Real
 
 lemma fourierCoeffOn_one_eq_integral (f : ℝ → ℂ) (n : ℤ) :
-    fourierCoeffOn zero_lt_one f n =
+    AddCircle.fourierCoeffOn zero_lt_one f n =
       ∫ t in (0 : ℝ)..1, f t * Complex.exp (-(2 * π * Complex.I * n * t)) := by
-  rw [fourierCoeffOn_eq_integral]
-  simp only [fourier_coe_apply, sub_zero, Complex.ofReal_one, div_one, one_smul, smul_eq_mul,
+  rw [AddCircle.fourierCoeffOn_eq_integral]
+  simp only [AddCircle.fourier_coe_apply, sub_zero, Complex.ofReal_one, div_one, one_smul,
+      smul_eq_mul,
     Int.cast_neg]
   refine intervalIntegral.integral_congr fun t _ => ?_
   rw [mul_comm]
@@ -817,9 +818,9 @@ lemma fourierCoeffOn_one_eq_integral (f : ℝ → ℂ) (n : ℤ) :
 lemma fourierPartialSum_eq_exponential (f : ℝ → ℂ) (N : ℕ) (x : ℝ) :
     fourierPartialSum f N x =
       ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-        fourierCoeffOn zero_lt_one f n * Complex.exp (2 * π * Complex.I * n * x) := by
+        AddCircle.fourierCoeffOn zero_lt_one f n * Complex.exp (2 * π * Complex.I * n * x) := by
   unfold fourierPartialSum
-  simp only [fourier_coe_apply, Complex.ofReal_one, div_one]
+  simp only [AddCircle.fourier_coe_apply, Complex.ofReal_one, div_one]
 
 /-- The Dirichlet kernel. -/
 def dirichletKernel (N : ℕ) (s : ℝ) : ℂ :=
@@ -882,12 +883,12 @@ lemma dirichletKernel_mul_sin (N : ℕ) (s : ℝ) :
     rw [← Complex.exp_add, ← add_mul, ← Complex.ofReal_add, add_neg_cancel, Complex.ofReal_zero,
       zero_mul, Complex.exp_zero]
   have hu : ∀ m : ℕ, Complex.exp ((m * (π * s) : ℝ) * Complex.I) = u ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
   have hv : ∀ m : ℕ, Complex.exp ((-(m * (π * s)) : ℝ) * Complex.I) = v ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -920,19 +921,21 @@ lemma dirichletKernel_mul_sin (N : ℕ) (s : ℝ) :
   linear_combination h₃
 
 lemma fourierCoeffOn_one_exp (k n : ℤ) :
-    fourierCoeffOn zero_lt_one (fun x : ℝ => Complex.exp (2 * π * Complex.I * k * x)) n =
+    AddCircle.fourierCoeffOn zero_lt_one (fun x : ℝ => Complex.exp (2 * π * Complex.I * k * x)) n =
       if n = k then 1 else 0 := by
   have agreement :
-      fourierCoeffOn zero_lt_one (fun x : ℝ => Complex.exp (2 * π * Complex.I * k * x)) n =
-        fourierCoeff (T := 1) (fourier k) n := by
-    rw [fourierCoeffOn_one_eq_integral, fourierCoeff_eq_intervalIntegral _ _ 0]
-    simp only [zero_add, div_one, one_smul, fourier_coe_apply, Complex.ofReal_one, smul_eq_mul,
+      AddCircle.fourierCoeffOn zero_lt_one (fun x : ℝ => Complex.exp (2 * π * Complex.I * k *
+          x)) n =
+        AddCircle.fourierCoeff (T := 1) (AddCircle.fourier k) n := by
+    rw [fourierCoeffOn_one_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0]
+    simp only [zero_add, div_one, one_smul, AddCircle.fourier_coe_apply, Complex.ofReal_one,
+        smul_eq_mul,
       Int.cast_neg]
     refine intervalIntegral.integral_congr fun t _ => ?_
     rw [mul_comm]
     congr 2
     ring
-  rw [agreement, fourierCoeff_fourier]
+  rw [agreement, AddCircle.fourierCoeff_fourier]
   simp [Pi.single_apply]
 
 lemma fourierPartialSum_exp {k : ℤ} {N : ℕ} (hk : k.natAbs ≤ N) (x : ℝ) :
@@ -971,18 +974,19 @@ def trigSubmodule : Submodule ℂ C(AddCircle (1 : ℝ), ℂ) where
     refine ⟨max K₁ K₂, fun N hN x => ?_⟩
     have hF : Continuous fun t : ℝ => F t := F.continuous.comp continuous_quotient_mk'
     have hG : Continuous fun t : ℝ => G t := G.continuous.comp continuous_quotient_mk'
-    simp only [ContinuousMap.add_apply]
+    simp only [add_apply]
     rw [fourierPartialSum_add hF hG, h₁ N (le_of_max_le_left hN), h₂ N (le_of_max_le_right hN)]
   smul_mem' := by
     rintro c F ⟨K, h⟩
     refine ⟨K, fun N hN x => ?_⟩
-    simp only [ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     rw [fourierPartialSum_smul, h N hN]
 
-lemma fourier_mem_trigSubmodule (k : ℤ) : fourier k ∈ trigSubmodule := by
+lemma fourier_mem_trigSubmodule (k : ℤ) : AddCircle.fourier k ∈ trigSubmodule := by
   refine ⟨k.natAbs, fun N hN x => ?_⟩
-  have he : ∀ t : ℝ, fourier k (t : AddCircle (1 : ℝ)) = Complex.exp (2 * π * Complex.I * k * t) :=
-    fun t => by rw [fourier_coe_apply, Complex.ofReal_one, div_one]
+  have he : ∀ t : ℝ, AddCircle.fourier k (t : AddCircle (1 : ℝ)) = Complex.exp (2 * π * Complex.I *
+      k * t) :=
+    fun t => by rw [AddCircle.fourier_coe_apply, Complex.ofReal_one, div_one]
   simp_rw [he]
   exact fourierPartialSum_exp hN x
 
@@ -991,8 +995,8 @@ lemma exists_trig_approx {f : ℝ → ℂ} (hf : Continuous f) (hp : Function.Pe
     (hδ : 0 < δ) : ∃ P : ℝ → ℂ, Continuous P ∧ Function.Periodic P 1 ∧
       (∃ K : ℕ, ∀ N ≥ K, ∀ x, fourierPartialSum P N x = P x) ∧ ∀ x, ‖f x - P x‖ < δ := by
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨hp.lift, continuous_coinduced_dom.mpr hf⟩
-  have hF : F ∈ (Submodule.span ℂ (range fourier)).topologicalClosure := by
-    rw [span_fourier_closure_eq_top]
+  have hF : F ∈ (Submodule.span ℂ (range AddCircle.fourier)).topologicalClosure := by
+    rw [AddCircle.span_fourier_closure_eq_top]
     trivial
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe, Metric.mem_closure_iff] at hF
   obtain ⟨Q, hQ, hd⟩ := hF δ hδ

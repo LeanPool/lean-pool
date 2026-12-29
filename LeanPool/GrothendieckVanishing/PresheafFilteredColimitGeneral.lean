@@ -321,7 +321,7 @@ theorem colimit_exists_gluing_of_compatible_finite_subcover
     (hx'' : ∀ k : ↥t,
       ConcreteCategory.hom ((c.ι.app j₁).app (op (U k.val))) (x'' k) = sf k.val) :
     ∃ s : ToType (c.pt.obj (op (iSup U))),
-      ∀ k, k ∈ t → c.pt.map (Opens.leSupr U k).op s = sf k := by
+      ∀ k, k ∈ t → c.pt.map (Opens.leISup U k).op s = sf k := by
   let W : ↥t → Opens X := fun k ↦ U k.val
   have hcov_W : iSup W = iSup U := by
     apply le_antisymm
@@ -335,26 +335,26 @@ theorem colimit_exists_gluing_of_compatible_finite_subcover
   let s₀ : ToType ((P.obj j₁).obj (op (iSup U))) :=
     ConcreteCategory.hom ((P.obj j₁).map (eqToHom hcov_W.symm).op) sW
   have hs₀ : ∀ k (hk : k ∈ t),
-      ConcreteCategory.hom ((P.obj j₁).map (Opens.leSupr U k).op) s₀ = x'' ⟨k, hk⟩ := by
+      ConcreteCategory.hom ((P.obj j₁).map (Opens.leISup U k).op) s₀ = x'' ⟨k, hk⟩ := by
     intro k hk
     dsimp [s₀]
     rw [← ConcreteCategory.comp_apply, ← (P.obj j₁).map_comp]
-    rw [show (eqToHom hcov_W.symm).op ≫ (Opens.leSupr U k).op =
-        (Opens.leSupr W ⟨k, hk⟩).op by
+    rw [show (eqToHom hcov_W.symm).op ≫ (Opens.leISup U k).op =
+        (Opens.leISup W ⟨k, hk⟩).op by
       simpa [W] using congrArg Quiver.Hom.op (Subsingleton.elim
-        (Opens.leSupr U k ≫ eqToHom hcov_W.symm) (Opens.leSupr W ⟨k, hk⟩))]
+        (Opens.leISup U k ≫ eqToHom hcov_W.symm) (Opens.leISup W ⟨k, hk⟩))]
     exact hsW ⟨k, hk⟩
   let s : ToType (c.pt.obj (op (iSup U))) :=
     ConcreteCategory.hom ((c.ι.app j₁).app (op (iSup U))) s₀
   refine ⟨s, ?_⟩
   intro k hk
   change ConcreteCategory.hom
-    ((c.ι.app j₁).app (op (iSup U)) ≫ c.pt.map (Opens.leSupr U k).op) s₀ = sf k
-  rw [show (c.ι.app j₁).app (op (iSup U)) ≫ c.pt.map (Opens.leSupr U k).op =
-    (P.obj j₁).map (Opens.leSupr U k).op ≫ (c.ι.app j₁).app (op (U k))
-    from ((c.ι.app j₁).naturality (Opens.leSupr U k).op).symm]
+    ((c.ι.app j₁).app (op (iSup U)) ≫ c.pt.map (Opens.leISup U k).op) s₀ = sf k
+  rw [show (c.ι.app j₁).app (op (iSup U)) ≫ c.pt.map (Opens.leISup U k).op =
+    (P.obj j₁).map (Opens.leISup U k).op ≫ (c.ι.app j₁).app (op (U k))
+    from ((c.ι.app j₁).naturality (Opens.leISup U k).op).symm]
   change ConcreteCategory.hom ((c.ι.app j₁).app (op (U k)))
-    (ConcreteCategory.hom ((P.obj j₁).map (Opens.leSupr U k).op) s₀) = sf k
+    (ConcreteCategory.hom ((P.obj j₁).map (Opens.leISup U k).op) s₀) = sf k
   simp_all
 
 /-- If a section on `iSup U` agrees with a compatible family on a finite subcover,
@@ -370,8 +370,8 @@ theorem colimit_restrict_eq_of_eq_on_finite_subcover
     (hcompat : Presheaf.IsCompatible c.pt U sf)
     {t : Finset ι} (hsup_le : iSup U ≤ ⨆ k ∈ t, U k)
     (s : ToType (c.pt.obj (op (iSup U))))
-    (hs_k : ∀ k, k ∈ t → c.pt.map (Opens.leSupr U k).op s = sf k) :
-    ∀ i, c.pt.map (Opens.leSupr U i).op s = sf i := by
+    (hs_k : ∀ k, k ∈ t → c.pt.map (Opens.leISup U k).op s = sf k) :
+    ∀ i, c.pt.map (Opens.leISup U i).op s = sf i := by
   intro i
   apply sub_eq_zero.mp
   refine colimit_section_zero_of_zero_on_cover
@@ -379,7 +379,7 @@ theorem colimit_restrict_eq_of_eq_on_finite_subcover
     (fun k ↦ inf_le_left (a := U i) (b := U k))
     (t := t)
     ?_
-    (c.pt.map (Opens.leSupr U i).op s - sf i)
+    (c.pt.map (Opens.leISup U i).op s - sf i)
     ?_
   · rw [IsMemLE.le_iff_mem_imp_mem]
     intro x hx
@@ -420,6 +420,6 @@ theorem colimit_existsUnique_gluing_of_compatible_finite_subcover
     exact colimit_section_zero_of_zero_on_cover
       P hP hc
       (fun k ↦ le_iSup U k) hsup_le (s' - s) (fun k hk ↦ by
-        change c.pt.map (Opens.leSupr U k).op (s' - s) = 0
+        change c.pt.map (Opens.leISup U k).op (s' - s) = 0
         rw [map_sub, sub_eq_zero]
         exact (hs' k).trans (hs_k k hk).symm)

@@ -137,7 +137,7 @@ private theorem exists_injective_fderiv_aux (n : ℕ) :
         (hasFDerivAt_const (e a) z).add K.subtypeL.hasFDerivAt
     let V := κ ⁻¹' e.target
     have hV : IsOpen V := e.open_target.preimage
-      (continuous_const.add continuous_subtype_val)
+      (continuous_const.add continuous_subtypeVal)
     have hVne : V.Nonempty := ⟨0, by simpa [V, κ] using e.map_source hae⟩
     have hGK : DifferentiableOn ℂ (G ∘ κ) V :=
       hG.comp (fun z _ => (hκ z).differentiableAt.differentiableWithinAt) (fun _ hz => hz)

@@ -335,7 +335,7 @@ theorem map_dehomEquiv_comap_homogenization (t : ℕ) :
   rw [Submodule.map_equiv_eq_comap_symm]
   ext F
   simp only [Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.subtype_apply,
-    LinearEquiv.coe_coe, coe_dehomEquiv_symm_apply]
+    LinearEquiv.coe_toLinearMap, coe_dehomEquiv_symm_apply]
   exact homogenizeTo_mem_homogenization_iff (mem_restrictTotalDegree_iff.mp F.2) I
 
 /-- Blueprint A05: **the homogeneous Hilbert function of `Iʰ` is the affine Hilbert function of

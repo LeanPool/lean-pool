@@ -187,9 +187,9 @@ private theorem mem_smul_top_iff_of_basis {R M : Type*} [CommRing R] [AddCommGro
   · intro hz
     refine Submodule.smul_induction_on hz (fun r hr m _ => fun i => ?_)
       (fun y₁ y₂ h₁ h₂ => fun i => ?_)
-    · rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+    · rw [map_smul, smul_apply, smul_eq_mul]
       exact Ideal.mul_mem_right _ _ hr
-    · rw [map_add, Finsupp.add_apply]
+    · rw [map_add, add_apply]
       exact J.add_mem (h₁ i) (h₂ i)
   · intro hz
     have h1 : z = ∑ i, b.repr z i • b i := (b.sum_repr z).symm
@@ -214,22 +214,22 @@ private theorem isPrecomplete_of_basis {R M : Type*} [CommRing R] [AddCommGroup 
     rw [SModEq.sub_mem] at h1 ⊢
     rw [← Ideal.one_eq_top, smul_eq_mul, mul_one]
     have h2 := (mem_smul_top_iff_of_basis (I ^ m) b _).mp h1 i
-    rwa [map_sub, Finsupp.sub_apply] at h2
+    rwa [map_sub, sub_apply] at h2
   choose ℓ hℓ using hcoord
   refine ⟨∑ i, ℓ i • b i, fun j => ?_⟩
   rw [SModEq.sub_mem, mem_smul_top_iff_of_basis _ b]
   intro i
-  rw [map_sub, Finsupp.sub_apply]
+  rw [map_sub, sub_apply]
   have h3 := hℓ i j
   rw [SModEq.sub_mem, ← Ideal.one_eq_top, smul_eq_mul, mul_one] at h3
   have h4 : b.repr (∑ i', ℓ i' • b i') i = ℓ i := by
     rw [map_sum]
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     rw [Finset.sum_eq_single i]
-    · rw [map_smul, Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_eq_same,
+    · rw [map_smul, smul_apply, Module.Basis.repr_self, Finsupp.single_eq_same,
         smul_eq_mul, mul_one]
     · intro i' _ hne
-      rw [map_smul, Finsupp.smul_apply, Module.Basis.repr_self]
+      rw [map_smul, smul_apply, Module.Basis.repr_self]
       simp [hne]
     · intro h
       exact absurd (Finset.mem_univ i) h

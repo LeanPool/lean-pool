@@ -78,7 +78,7 @@ theorem cubicSyndromeComponent_compatible (A B : CubicLaurent)
   let B' := syndromeRestriction K true B
   have h₂ : ∀ b : F₂, b + b = 0 := by decide
   have hSum p : (cubicLaurentG * A + cubicLaurentF * B).coeff p = 0 := by
-    rw [h, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, h₂]
+    rw [h, AddMonoidAlgebra.coeff_add, add_apply, h₂]
   have hSum' (p : Site) : (cubicLaurentG * A' + cubicLaurentF * B').coeff p = 0 :=
     by
     rw [← cubic_compatibility_coeff]
@@ -115,7 +115,7 @@ theorem cubicSyndromeComponent_compatible (A B : CubicLaurent)
   apply AddMonoidAlgebra.coeff_injective
   ext p
   have hh := hSum' p
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at hh
+  rw [AddMonoidAlgebra.coeff_add, add_apply] at hh
   simpa only [zero_add] using
     (ground_add_of_sum_zero
         (show 0 + (cubicLaurentG * A').coeff p + (cubicLaurentF * B').coeff p = 0 by

@@ -67,7 +67,7 @@ theorem pkappaInner_smul_left
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq hc, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    simp [Finsupp.smul_apply, mul_assoc]
+    simp [smul_apply, mul_assoc]
 
 theorem exists_phase_positivePhaseGauge
     {d : Nat} {kappa : MultiIndex d} (F Q : Pkappa d kappa) :

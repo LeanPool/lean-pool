@@ -225,7 +225,7 @@ private theorem continuousOn_resolvent_circle (A : B) {R : ℝ} (hR : ‖A‖ < 
   have hzNorm : ‖z‖ = R := by
     simpa only [Metric.mem_sphere, dist_zero_right] using hz
   exact (spectrum.hasDerivAt_resolvent_const_left
-    (spectrum.mem_resolventSet_of_norm_lt (hzNorm ▸ hR))).continuousAt.continuousWithinAt
+    (mem_resolventSet_of_norm_lt (hzNorm ▸ hR))).continuousAt.continuousWithinAt
 
 private theorem circleIntegrable_zpow_smul_resolvent (A : B) {R : ℝ}
     (hR : ‖A‖ < R) (n : ℕ) :
@@ -255,7 +255,7 @@ theorem normalized_circleIntegral_zpow_smul_resolvent_eq_pow_of_normOne
         have hzNorm : ‖z‖ = R := by
           simpa only [Metric.mem_sphere, dist_zero_right] using hz
         have hzRes : z ∈ resolventSet ℂ A :=
-          spectrum.mem_resolventSet_of_norm_lt (hzNorm ▸ hR)
+          mem_resolventSet_of_norm_lt (hzNorm ▸ hR)
         calc
           z ^ (n + 1) • resolvent A z = z ^ n • (z • resolvent A z) := by
             rw [pow_succ, smul_smul]

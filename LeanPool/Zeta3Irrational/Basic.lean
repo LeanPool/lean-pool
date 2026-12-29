@@ -1112,7 +1112,7 @@ lemma eventually_d_pow_three_le_exp :
       gcongr
     _ = (Real.exp (339 / 100 : ℝ)) ^ n := by
       rw [← Real.exp_natCast_mul ((113 / 100 : ℝ) * (n : ℝ)) 3,
-        ← Real.exp_nat_mul (339 / 100 : ℝ) n]
+        ← Real.exp_natCast_mul (339 / 100 : ℝ) n]
       congr 1
       ring
 

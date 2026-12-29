@@ -643,7 +643,7 @@ theorem
   rcases subsingleton_or_nontrivial E with hE | hE
   · let _ := hE
     rw [Subsingleton.elim (Polynomial.aeval A p - b • 1) 0,
-      spectrum.spectralRadius_zero]
+      spectralRadius_zero]
     exact bot_le
   let _ := hE
   exact

@@ -228,7 +228,7 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
       have : (swap a (σ a)).IsCycle := by rw [swap_comm]; exact isCycle_swap ha
       rw [this.cycleType]
       congr 1
-      rw [swap_comm]; exact card_support_swap ha
+      rw [swap_comm]; exact card_supportFinset_swap ha
     have h2_mem : 2 ∈ σ.cycleType :=
       Multiset.mem_of_le (hc_ct ▸ Equiv.Perm.cycleType_le_of_mem_cycleFactorsFinset hc_mem)
         (Multiset.mem_singleton_self 2)
@@ -242,7 +242,7 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
       · intro hx
         have ⟨hxs, hxne⟩ := Equiv.Perm.mem_supportFinset_swap_mul_imp_mem_supportFinset_ne
           (Equiv.Perm.mem_supportFinset_iff.mpr hx)
-        exact ⟨Equiv.Perm.mem_support.mp hxs,
+        exact ⟨Equiv.Perm.mem_supportFinset_iff.mp hxs,
                fun h => h.elim (fun hxa => hxne hxa)
                                (fun hxsa => hx (show τ x = x from by
                                  subst hxsa
@@ -281,10 +281,10 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
     set c' := swap a (c a) * c
     have hc'_cycle : c'.IsCycle := hc_cycle.swap_mul (by rwa [hca]) hcca
     have hc'_support : c'.support = c.support \ {a} :=
-      Equiv.Perm.support_swap_mul_eq c a (by rwa [hca, Equiv.Perm.cycleOf_apply_apply_self])
+      Equiv.Perm.supportFinset_swap_mul_eq c a (by rwa [hca, Equiv.Perm.cycleOf_apply_apply_self])
     have hswap_supp : (swap a (c a)).support ≤ c.support := by
       intro x hx
-      rw [Equiv.Perm.mem_support] at hx
+      rw [Equiv.Perm.mem_supportFinset_iff] at hx
       by_cases hxa : x = a
       · exact hxa ▸ ha_c_supp
       · by_cases hxca : x = c a
@@ -297,9 +297,9 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
       conv_lhs => rw [show σ a = c a from hca.symm]
       rw [hσ_eq, ← mul_assoc, hswap_rest_disjoint.commute.eq, mul_assoc]
     have hrest_c'_disjoint : Equiv.Perm.Disjoint rest c' := by
-      rw [Equiv.Perm.disjoint_iff_disjoint_support, hc'_support]
+      rw [Equiv.Perm.disjoint_iff_disjoint_supportFinset, hc'_support]
       exact Finset.disjoint_of_subset_right Finset.sdiff_subset
-        hrest_disjoint_c.symm.disjoint_support
+        hrest_disjoint_c.symm.disjoint_supportFinset
     have hτ_ct : τ.cycleType = rest.cycleType + c'.cycleType := by
       rw [hτ_eq]; exact hrest_c'_disjoint.cycleType_mul
     have hσ_ct : σ.cycleType = rest.cycleType + c.cycleType := by

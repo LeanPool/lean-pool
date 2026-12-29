@@ -522,7 +522,7 @@ private lemma smul_assoc_key (g₁ g₂ : P.Δ) (β₀ : P.Δ) :
         Finsupp.single i (1 * b₂) := by
   simp only [mul_one, one_mul]
   ext x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply]
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply]
   simp_rw [Finset.sum_ite_eq']
   have h_rhs : (∑ j ∈ smulOrbit P g₂ β₀, Finsupp.single j 1).sum
       (fun a₁ b ↦ if x₀ ∈ smulOrbit P g₁ (HeckeLeftCoset.rep a₁)
@@ -583,7 +583,7 @@ private lemma smul_assoc_singles (D₁ D₂ : HeckeCoset P) (a₁ a₂ : ℤ)
   rw [Finsupp.sum_single_index (by simp only [single_mul, zero_mul, single_zero,
     Finset.sum_const_zero, sum_fun_zero])]
   apply Finsupp.ext; intro x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply]
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply]
   simp_rw [Finset.sum_ite_eq']
   have h_rhs :
       (∑ j ∈ smulOrbit P (HeckeCoset.rep D₂) (HeckeLeftCoset.rep m₀),
@@ -615,7 +615,7 @@ private lemma smul_assoc_singles (D₁ D₂ : HeckeCoset P) (a₁ a₂ : ℤ)
   have key := smul_assoc_key P (HeckeCoset.rep D₁) (HeckeCoset.rep D₂) (HeckeLeftCoset.rep m₀)
   simp only [mul_one, one_mul] at key
   have key_pt := congr_fun (congr_arg DFunLike.coe key) x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply] at key_pt
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply] at key_pt
   simp_rw [Finset.sum_ite_eq'] at key_pt
   simp_rw [show ∀ (D : HeckeCoset P) (b₁ : ℤ),
       (if x₀ ∈ smulOrbit P (HeckeCoset.rep D) (HeckeLeftCoset.rep m₀)

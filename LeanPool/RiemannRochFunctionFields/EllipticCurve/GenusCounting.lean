@@ -127,7 +127,7 @@ lemma yCoord_order_at_infinity :
       refine (V.map_add _ _).trans (max_le ?_ ?_)
       · refine (V.map_add _ _).trans (max_le ?_ ?_)
         · rw [map_pow]
-          exact (pow_le_pow_left' hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
+          exact (pow_le_pow_left hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
         · rw [map_mul, map_mul, hvx]
           calc
             V (algebraMap k K W.a₁) * WithZero.exp 2 * V y
@@ -477,12 +477,12 @@ lemma ell_nsmul_infinity_ge_add (r a b : ℕ)
         convert hx using 1
         ext v
         rw [polarDivisor_XK_eq_two_infinity W K]
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         ring
       have hle : ((j : ℕ) * 2) • infinityDivisor (k := k) K ≤
           r • infinityDivisor (k := k) K := by
         intro v
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by simpa [mul_comm] using ha j))
           (hDnn v)
       simpa [f, g, basis] using
@@ -496,12 +496,12 @@ lemma ell_nsmul_infinity_ge_add (r a b : ℕ)
         ext v
         rw [polarDivisor_XK_eq_two_infinity W K,
           polarDivisor_yCoord_eq_three_infinity W K]
-        simp only [Finsupp.nsmul_apply, Finsupp.add_apply]
+        simp only [smul_apply, add_apply]
         ring
       have hle : ((j : ℕ) * 2 + 3) • infinityDivisor (k := k) K ≤
           r • infinityDivisor (k := k) K := by
         intro v
-        simp only [Finsupp.nsmul_apply]
+        simp only [smul_apply]
         exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by simpa [mul_comm] using hb j))
           (hDnn v)
       simpa [f, g, basis, mul_comm] using

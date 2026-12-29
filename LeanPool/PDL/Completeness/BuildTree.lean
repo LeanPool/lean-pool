@@ -703,7 +703,7 @@ lemma BuildTree.collect_contains_root_of_not_freeRepeat {H X} (bt : BuildTree H 
   cases bt
   case loc nbas someLT next =>
     rcases List.exists_mem_of_ne_nil _ someLT with ⟨lt, lt_in⟩
-    rcases Finset.nonempty_iff_ne_empty.mpr
+    rcases Finset.ne_empty_iff_nonempty.mp
       (LocalTableau.pathsTo_ne_nil (lt := lt.1) (Y := (next lt).4) BuildChoice.frth_mem)
       with ⟨π, π_in⟩
     refine ⟨π, ?_, ?_⟩

@@ -92,7 +92,8 @@ theorem LinearMap.mul'_real :
     (LinearMap.mul' 𝕜 A).real = LinearMap.mul' 𝕜 A ∘ₗ (TensorProduct.comm 𝕜 A A).toLinearMap :=
   TensorProduct.ext' fun a b => by
   simp only [LinearMap.real_apply, TensorProduct.star_tmul,
-    LinearEquiv.coe_coe, LinearMap.comp_apply, TensorProduct.comm_tmul, LinearMap.mul'_apply,
+    LinearEquiv.coe_toLinearMap, LinearMap.comp_apply, TensorProduct.comm_tmul,
+        LinearMap.mul'_apply,
     star_mul, star_star]
 
 variable [StarModule 𝕜 E] [StarModule 𝕜 F]
@@ -102,28 +103,28 @@ theorem TensorProduct.assoc_real :
     (TensorProduct.assoc 𝕜 E F G : (E ⊗[𝕜] F) ⊗[𝕜] G →ₗ[𝕜] E ⊗[𝕜] (F ⊗[𝕜] G)).real =
       TensorProduct.assoc 𝕜 E F G :=
   TensorProduct.ext_threefold fun a b c => by
-  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.assoc_tmul, star_star]
 
 omit [Module.Finite 𝕜 E] [Module.Finite 𝕜 F] in
 theorem TensorProduct.comm_real :
     (TensorProduct.comm 𝕜 E F : E ⊗[𝕜] F →ₗ[𝕜] F ⊗[𝕜] E).real = TensorProduct.comm 𝕜 E F :=
   TensorProduct.ext' fun a b => by
-  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, star_star]
 
 omit [Module.Finite 𝕜 E] in
 theorem TensorProduct.lid_real :
     (TensorProduct.lid 𝕜 E : 𝕜 ⊗[𝕜] E →ₗ[𝕜] E).real = TensorProduct.lid 𝕜 E :=
   TensorProduct.ext' fun a b => by
-  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_tmul, star_star, star_smul]
 
 omit [Module.Finite 𝕜 E] in
 theorem TensorProduct.rid_real :
     (TensorProduct.rid 𝕜 E : E ⊗[𝕜] 𝕜 →ₗ[𝕜] E).real = TensorProduct.rid 𝕜 E :=
   TensorProduct.ext' fun a b => by
-  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.real_apply, TensorProduct.star_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_tmul, star_star, star_smul]
 
 omit [Module.Finite 𝕜 E] in

@@ -390,7 +390,7 @@ theorem corollary_3 {K : Type*} [Field K] [Finite K] (n : ℕ)
   classical
   have : Fintype K := Fintype.ofFinite K
   let P := Projectivization K (Fin (n + 1) → K)
-  obtain ⟨α, hα⟩ : (ZeroSet (φ '' S)).Nonempty := Set.ne_empty_iff_nonempty.2 h_nonempty
+  obtain ⟨α, hα⟩ : (ZeroSet (φ '' S)).Nonempty := Set.ne_empty_iff_nonempty.1 h_nonempty
   let X' := {x : P // x ≠ α}
   let restrict : (P → K) →ₗ[K] (X' → K) := {
     toFun f x := f x.val

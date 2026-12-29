@@ -39,7 +39,7 @@ using the Vitali covering theorem. -/
 def doublingVitaliFamily
     (μ : Measure X) [IsLocallyFiniteMeasure μ] [IsUnifLocDoublingMeasure μ] :
     VitaliFamily μ :=
-  Vitali.vitaliFamily μ (IsUnifLocDoublingMeasure.scalingConstantOf μ 3) (fun x => by
+  Vitali.vitaliFamily μ (fun _ => IsUnifLocDoublingMeasure.scalingConstantOf μ 3) (fun x => by
     have hR := IsUnifLocDoublingMeasure.scalingScaleOf_pos μ (3 : ℝ)
     apply Filter.Eventually.frequently
     rw [eventually_nhdsWithin_iff]

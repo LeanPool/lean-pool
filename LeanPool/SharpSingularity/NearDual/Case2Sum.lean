@@ -388,7 +388,7 @@ theorem KfThree_le {n s : ℕ} (hn : 1 ≤ n) (h40 : 40 ≤ tt n ^ 980) (hs : sZ
   calc ((pThree n : ℝ) + 1) ^ (n / (capThree n + 1))
       ≤ Real.exp (pThree n) ^ (n / (capThree n + 1)) := by
         gcongr; linarith [Real.add_one_le_exp (pThree n : ℝ)]
-    _ = Real.exp (((n / (capThree n + 1) : ℕ) : ℝ) * pThree n) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp (((n / (capThree n + 1) : ℕ) : ℝ) * pThree n) := (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp s := by
         refine Real.exp_le_exp.mpr ?_
         have h1 : ((n / (capThree n + 1) : ℕ) : ℝ) * pThree n ≤ tt n ^ 20 * (4 * tt n ^ 980) := by

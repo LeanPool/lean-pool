@@ -129,7 +129,7 @@ private theorem evalPkappa_smul_real_wip
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq ht, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     change ((t : ℂ) * H alpha) * Phi kappa alpha z =
       (t : ℂ) * (H alpha * Phi kappa alpha z)
     ring
@@ -546,7 +546,7 @@ private theorem pkappaInner_add_left_wip
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl ?_
   intro alpha halpha
-  simp [Finsupp.add_apply, add_mul]
+  simp [add_apply, add_mul]
 
 private theorem pkappaInner_smul_left_complex_wip
     {d : Nat} {kappa : MultiIndex d} (c : ℂ) (G F : Pkappa d kappa) :
@@ -555,7 +555,7 @@ private theorem pkappaInner_smul_left_complex_wip
     Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro alpha halpha
-  simp [Finsupp.smul_apply, mul_assoc]
+  simp [smul_apply, mul_assoc]
 
 private theorem pkappaInner_smul_left_real_wip
     {d : Nat} {kappa : MultiIndex d} (t : ℝ) (G F : Pkappa d kappa) :
@@ -624,7 +624,7 @@ private theorem norm_smul_pkappa_complex_wip
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro alpha halpha
-      simp [Finsupp.smul_apply, mul_pow]
+      simp [smul_apply, mul_pow]
     simp_all
 
 private def orthogonalToSkappa_wip
