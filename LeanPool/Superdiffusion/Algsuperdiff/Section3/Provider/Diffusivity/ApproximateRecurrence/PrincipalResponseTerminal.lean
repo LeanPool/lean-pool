@@ -819,7 +819,7 @@ private theorem principalResponseTerminal_comparisonBounds1 :
           mul_le_mul_of_nonneg_left h2 h3
   exact ⟨hEgamma, hcstarinv, hsmall, hwindow, hrate, hrateEllip, hhZ, hm, hhcast, hccg⟩
 
-private abbrev principalResponseTerminal_comparisonBounds2_statement : Prop :=
+private theorem principalResponseTerminal_comparisonBounds2 :
     ∀ (d : ℕ) (_ : NeZero d) (Cload g2 : ℝ)
       (_ :
         ∀ (M : ABKModel d),
@@ -973,10 +973,7 @@ private abbrev principalResponseTerminal_comparisonBounds2_statement : Prop :=
                           - (↑hgap : ℤ)) m e e' R
                           (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ^
                       (2 : ℕ) ∂(↑(cutoffSampleLaw M) : Measure (CutoffSample d))) ≤
-                Cload ^ (4 : ℕ)
-
-private theorem principalResponseTerminal_comparisonBounds2 :
-  principalResponseTerminal_comparisonBounds2_statement := by
+                Cload ^ (4 : ℕ) := by
   intro d _ Cload _ hdisp2 _ hSqInt M m Kc hgap E hstate hhpos hh hK e e' he he' j hg2 hg3 hm wD
     wN hwD hwN
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=

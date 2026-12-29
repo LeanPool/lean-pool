@@ -94,7 +94,7 @@ private theorem perCubeMoments_admissibleExponent :
     linarith only [hid2, hid3, h6]
   linarith only [hple, hsle, hfin]
 
-private abbrev boundsEaLProviderFinal_comparisonBounds1_statement : Prop :=
+private theorem boundsEaLProviderFinal_comparisonBounds1 :
     ∀ (d : ℕ) (cstar Cd : ℝ) (_ : (0 : ℝ) < Cd) (Cr1 A1 : ℝ) (_ : (0 : ℝ) < Cr1)
       (_ : (0 : ℝ) < A1)
       (_ :
@@ -223,10 +223,7 @@ private abbrev boundsEaLProviderFinal_comparisonBounds1_statement : Prop :=
                               ENNReal.ofReal (Cd * A3 * (p / (2 : ℝ) * M.gamma)) ^ (p / (2 : ℝ)) ∧
                             (0 : ℝ) ≤ Cd * A1 * (p / (2 : ℝ) * (M.gamma * (s⁻¹ * s⁻¹))) ∧
                               (0 : ℝ) ≤ (3 : ℝ) ^ ((2 : ℝ) * (M.gamma * ((↑m : ℝ) - (↑R.scale :
-                                ℝ))))
-
-private theorem boundsEaLProviderFinal_comparisonBounds1 :
-  boundsEaLProviderFinal_comparisonBounds1_statement := by
+                                ℝ)))) := by
   intro d cstar Cd hCd Cr1 A1 hCr1 hA1 hfirst Cr2 A2 hCr2 hsecond Cr3 A3 hCr3 hthird M hcs hreg m n
     hnm s hsmem p hpmem l R hR hd2
   have hgam0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos

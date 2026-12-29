@@ -169,250 +169,232 @@ theorem rpow_neg_one_lambdaSq_le_of_lower_cap {l sigma K : ℝ} (hl : 0 < l)
 
 /-! ## 3. The boundary energy leg, priced onto the anchor's legs -/
 
-/-- Continuation of the statement `residueEnergyLegWindow_comparisonBounds1_statement`. -/
-private abbrev residueEnergyLegWindow_comparisonBounds1_tail
-    (d : ℕ) [NeZero d] (CB2 : ℝ) (CG1 : ℝ) (CG2 : ℝ) (KR : ℝ) (alpha : ℝ) (beta : ℝ) (sK : ℝ)
-    (M : ABKModel d) (s : ℝ) (L : ℤ) (m : ℤ) (n : ℤ) (x : Vec d) (z : Vec d)
-    (omega : Cutoff.CutoffSample d) (u : H1Function (openCubeSet (originCube d m)))
-    (hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)
-    (hsubc : translateSet (wellPlacedCentre x m (n + (2 : ℤ))) (openCubeSet (originCube d (n + (2 :
-        ℤ)))) ⊆
-        openCubeSet (originCube d m))
-    (v : DirichletForcedCubeSolution (originCube d (n + (2 : ℤ)))
-        (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega) fun
-          (y : Vec d) =>
-        -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) : Prop :=
-  ∀ (_ :
-    Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-        √(normalizedL2SqOnSet (openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) =>
-            (H1Function.untranslate (wellPlacedCentre x m (n + (2 : ℤ)))
-                    (u.restrict (isOpen_translateSet_openCubeSet (wellPlacedCentre x m (n + (2
-                      : ℤ))) (n + (2 : ℤ)))
-                      hsubc)).toFun
-                y -
-              v.toH1.toFun y) ≤
-      Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-              ((3 : ℝ) ^ d *
-                (eLpNorm
-                    (fun (y : Vec d) =>
-                      u.toFun y -
-                        volumeAverage
+private theorem residueEnergyLegWindow_comparisonBounds1 :
+    ∀ (d : ℕ) [NeZero d] (CB1 CB2 CG1 CG2 KP : ℝ) (_ : (0 : ℝ) < KP) (KR : ℝ) (_ : (0 : ℝ) < KR)
+      (Pcap : ℝ)
+      (_ : (0 : ℝ) ≤ Pcap) (alpha : ℝ) (_ : alpha = √((2 : ℝ) * (3 : ℝ) ^ d * (Pcap * KP)))
+      (_ : (0 : ℝ) ≤ alpha) (beta sK : ℝ) (_ : sK = √KR) (_ : (0 : ℝ) ≤ √(3 / 2 : ℝ)) (M :
+        ABKModel d)
+      (s : ℝ) (_ : (0 : ℝ) < s) (L m n : ℤ) (x z : Vec d)
+      (_ :
+        (fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet (originCube d
+          (n + (2 : ℤ))) ⊆
+          (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (3 : ℤ))) ∩ openCubeSet
+            (originCube d m))
+      (_ : s ≤ (1 : ℝ)) (_ : (0 : ℝ) < (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)) (omega :
+        Cutoff.CutoffSample d)
+      (u hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)
+      (_ :
+        caccioppoliWithRHSPrefactor CB1 (originCube d (n + (2 : ℤ)))
+            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega)
+              (1 / 2 : ℝ) (s / (3 : ℝ)) ≤
+          Pcap)
+      (_ :
+        Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
+            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega) ≤
+          KP * (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ))
+      (_ :
+        (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
+            (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
+              (Ch02.MultiscaleExponent.finite (2 : ℝ))
+                (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
+                  omega))⁻¹ ≤
+          KR)
+      (_ :
+        MemLp hdat.grad (2 : ℝ≥0∞)
+          (normalizedVolumeMeasureOn
+            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+              openCubeSet (originCube d m))))
+      (_ :
+        MemLp (Gagliardo.gagliardoKernel s (2 : ℝ≥0∞) g) (2 : ℝ≥0∞)
+          (normalizedGagliardoMeasureOn
+            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+              openCubeSet (originCube d m))))
+      (_ :
+        MemLp g (2 : ℝ≥0∞)
+          (normalizedVolumeMeasureOn
+            ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet
+              (originCube d (n + (2 : ℤ))))))
+      (_ :
+        MemLp (Gagliardo.gagliardoKernel s (2 : ℝ≥0∞) g) (2 : ℝ≥0∞)
+          (normalizedGagliardoMeasureOn
+            ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet
+              (originCube d (n + (2 : ℤ))))))
+      (_ :
+        ForceBesovRegularity (originCube d (n + (2 : ℤ))) s fun (y : Vec d) => -g (y +
+          wellPlacedCentre x m (n + (2 : ℤ))))
+      (hsubc :
+        translateSet (wellPlacedCentre x m (n + (2 : ℤ))) (openCubeSet (originCube d (n + (2 :
+          ℤ)))) ⊆
+          openCubeSet (originCube d m))
+      (v :
+        DirichletForcedCubeSolution (originCube d (n + (2 : ℤ)))
+          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega) fun
+            (y : Vec d) =>
+          -g (y + wellPlacedCentre x m (n + (2 : ℤ))))
+      (_ : dirichletBoundaryGradientField v = fun (y : Vec d) => hdat.grad (y + wellPlacedCentre x
+        m (n + (2 : ℤ))))
+      (_ :
+        (0 : ℝ) ≤
+          Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
+            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega))
+      (_ :
+        √(M.nu * normalizedSetAverage (truncatedWindow x m n) fun (y : Vec d) => vecNormSq (u.grad
+          y)) ≤
+          √((2 : ℝ) * (3 : ℝ) ^ d *
+                  (caccioppoliWithRHSPrefactor CB1 (originCube d (n + (2 : ℤ)))
+                      (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
+                        z omega) (1 / 2 : ℝ)
+                      (s / (3 : ℝ)) *
+                    Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
+                      (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
+                        z omega))) *
+              (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
+                √(normalizedL2SqOnSet (openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) =>
+                    u.toFun (y + wellPlacedCentre x m (n + (2 : ℤ))) - v.toH1.toFun y)) +
+            beta *
+              dirichletEnergyWithRHSRHS CB2 (originCube d (n + (2 : ℤ)))
+                (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
+                  omega) (s / (2 : ℝ))
+                (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v)
+      (_ :
+        Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
+            √(normalizedL2SqOnSet (openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) =>
+                (H1Function.untranslate (wellPlacedCentre x m (n + (2 : ℤ)))
+                        (u.restrict (isOpen_translateSet_openCubeSet (wellPlacedCentre x m (n + (2
+                          : ℤ))) (n + (2 : ℤ)))
+                          hsubc)).toFun
+                    y -
+                  v.toH1.toFun y) ≤
+          Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
+                  ((3 : ℝ) ^ d *
+                    (eLpNorm
+                        (fun (y : Vec d) =>
+                          u.toFun y -
+                            volumeAverage
+                              ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
+                                ℤ))) ∩
+                                openCubeSet (originCube d m))
+                              u.toFun)
+                        (2 : ℝ≥0∞)
+                        (normalizedVolumeMeasureOn
                           ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
                             ℤ))) ∩
-                            openCubeSet (originCube d m))
-                          u.toFun)
-                    (2 : ℝ≥0∞)
-                    (normalizedVolumeMeasureOn
-                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
-                        ℤ))) ∩
-                        openCubeSet (originCube d m)))).toReal) +
-            Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * S +
-          unitMeanZeroPoincareConst d *
-            ((↑d : ℝ) *
-              ((3 : ℝ) ^ d *
-                (eLpNorm hdat.grad (2 : ℝ≥0∞)
-                    (normalizedVolumeMeasureOn
-                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
-                        ℤ))) ∩
-                        openCubeSet (originCube d m)))).toReal)) +
-        CG1 *
-          (((s / (2 : ℝ)).rpow (-(3 / 2 : ℝ)) *
-                  poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
-                    (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 :
-                      ℤ))) z omega) (s / (4 : ℝ))
-                    (Ch02.MultiscaleExponent.finite (2 : ℝ)) *
-                dirichletEnergyWithRHSRHS CG2 (originCube d (n + (2 : ℤ)))
-                  (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
-                    z omega) (s / (2 : ℝ))
-                  (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v +
-              (s / (2 : ℝ)).rpow (-3 : ℝ) *
-                  (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
-                    (Ch02.MultiscaleExponent.finite (2 : ℝ))
+                            openCubeSet (originCube d m)))).toReal) +
+                Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * S +
+              unitMeanZeroPoincareConst d *
+                ((↑d : ℝ) *
+                  ((3 : ℝ) ^ d *
+                    (eLpNorm hdat.grad (2 : ℝ≥0∞)
+                        (normalizedVolumeMeasureOn
+                          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
+                            ℤ))) ∩
+                            openCubeSet (originCube d m)))).toReal)) +
+            CG1 *
+              (((s / (2 : ℝ)).rpow (-(3 / 2 : ℝ)) *
+                      poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
                         (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 :
-                          ℤ))) z omega)).rpow
-                    (-1 : ℝ) *
-                scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + (2 : ℤ))) (s
-                  / (2 : ℝ))
-                  fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) +
-            negativeToL2Factor s *
-              normalizedEuclideanL2 (originCube d (n + (2 : ℤ)))
-                (dirichletBoundaryGradientField v))),
-  poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
-        (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega)
-          (s / (4 : ℝ))
-        (Ch02.MultiscaleExponent.finite (2 : ℝ)) ≤
-      sK * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)⁻¹ ∧
-  (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ)) (Ch02.MultiscaleExponent.finite
-    (2 : ℝ))
-            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
-              omega)).rpow
-        (-1 : ℝ) ≤
-      KR * (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)⁻¹ ∧
-  (scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + (2 : ℤ))) (s / (2 :
-    ℝ)) fun (y : Vec d) =>
-        -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) ≤
-      besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
-        (gagliardoWindowConst d *
-          (normalizedGagliardoESeminormOn
-              ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                openCubeSet (originCube d m))
-              s g).toReal) ∧
-  normalizedEuclideanL2 (originCube d (n + (2 : ℤ))) (dirichletBoundaryGradientField v) ≤
-      √(↑d : ℝ) * (3 : ℝ) ^ d *
-        (eLpNorm hdat.grad (2 : ℝ≥0∞)
-            (normalizedVolumeMeasureOn
-              ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                openCubeSet (originCube d m)))).toReal ∧
-  negativeToL2Factor s ≤ √(3 / 2 : ℝ) * s.rpow (-2 : ℝ) ∧
-  √(M.nu * normalizedSetAverage (truncatedWindow x m n) fun (y : Vec d) => vecNormSq
-    (u.grad y)) ≤
-    alpha * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-        (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-                ((3 : ℝ) ^ d *
-                  (eLpNorm
-                      (fun (y : Vec d) =>
-                        u.toFun y -
-                          volumeAverage
-                            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube
-                              d (n + (3 : ℤ))) ∩
-                              openCubeSet (originCube d m))
-                            u.toFun)
-                      (2 : ℝ≥0∞)
-                      (normalizedVolumeMeasureOn
-                        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d
-                          (n + (3 : ℤ))) ∩
-                          openCubeSet (originCube d m)))).toReal) +
-              Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * S +
-            unitMeanZeroPoincareConst d *
-              ((↑d : ℝ) *
-                ((3 : ℝ) ^ d *
+                          ℤ))) z omega) (s / (4 : ℝ))
+                        (Ch02.MultiscaleExponent.finite (2 : ℝ)) *
+                    dirichletEnergyWithRHSRHS CG2 (originCube d (n + (2 : ℤ)))
+                      (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
+                        z omega) (s / (2 : ℝ))
+                      (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v +
+                  (s / (2 : ℝ)).rpow (-3 : ℝ) *
+                      (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
+                        (Ch02.MultiscaleExponent.finite (2 : ℝ))
+                            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 :
+                              ℤ))) z omega)).rpow
+                        (-1 : ℝ) *
+                    scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + (2 : ℤ))) (s
+                      / (2 : ℝ))
+                      fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) +
+                negativeToL2Factor s *
+                  normalizedEuclideanL2 (originCube d (n + (2 : ℤ)))
+                    (dirichletBoundaryGradientField v))),
+      poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
+            (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega)
+              (s / (4 : ℝ))
+            (Ch02.MultiscaleExponent.finite (2 : ℝ)) ≤
+          sK * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)⁻¹ ∧
+        (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ)) (Ch02.MultiscaleExponent.finite
+          (2 : ℝ))
+                  (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
+                    omega)).rpow
+              (-1 : ℝ) ≤
+            KR * (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)⁻¹ ∧
+          (scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + (2 : ℤ))) (s / (2 :
+            ℝ)) fun (y : Vec d) =>
+                -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) ≤
+              besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
+                (gagliardoWindowConst d *
+                  (normalizedGagliardoESeminormOn
+                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+                        openCubeSet (originCube d m))
+                      s g).toReal) ∧
+            normalizedEuclideanL2 (originCube d (n + (2 : ℤ))) (dirichletBoundaryGradientField v) ≤
+                √(↑d : ℝ) * (3 : ℝ) ^ d *
                   (eLpNorm hdat.grad (2 : ℝ≥0∞)
                       (normalizedVolumeMeasureOn
-                        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d
-                          (n + (3 : ℤ))) ∩
-                          openCubeSet (originCube d m)))).toReal)) +
-          CG1 *
-            (((s / (2 : ℝ)).rpow (-(3 / 2 : ℝ)) *
-                    poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
-                      (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m
-                        (n + (2 : ℤ))) z omega)
-                      (s / (4 : ℝ)) (Ch02.MultiscaleExponent.finite (2 : ℝ)) *
-                  dirichletEnergyWithRHSRHS CG2 (originCube d (n + (2 : ℤ)))
-                    (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n
-                      + (2 : ℤ))) z omega)
-                    (s / (2 : ℝ)) (fun (y : Vec d) => -g (y + wellPlacedCentre x m
-                      (n + (2 : ℤ)))) v +
-                (s / (2 : ℝ)).rpow (-3 : ℝ) *
-                    (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
-                          (Ch02.MultiscaleExponent.finite (2 : ℝ))
-                          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x
-                            m (n + (2 : ℤ))) z
-                            omega)).rpow
-                      (-1 : ℝ) *
-                  scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n +
-                    (2 : ℤ))) (s / (2 : ℝ))
-                    fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) +
-              negativeToL2Factor s *
-                normalizedEuclideanL2 (originCube d (n + (2 : ℤ)))
-                  (dirichletBoundaryGradientField v))) +
-      beta *
-        dirichletEnergyWithRHSRHS CB2 (originCube d (n + (2 : ℤ)))
-          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 :
-            ℤ))) z omega) (s / (2 : ℝ))
-          (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v
-
-private abbrev residueEnergyLegWindow_comparisonBounds1_statement : Prop :=
-  ∀ (d : ℕ) [NeZero d] (CB1 CB2 CG1 CG2 KP : ℝ) (_ : (0 : ℝ) < KP) (KR : ℝ) (_ : (0 : ℝ) < KR)
-    (Pcap : ℝ)
-    (_ : (0 : ℝ) ≤ Pcap) (alpha : ℝ) (_ : alpha = √((2 : ℝ) * (3 : ℝ) ^ d * (Pcap * KP)))
-    (_ : (0 : ℝ) ≤ alpha) (beta sK : ℝ) (_ : sK = √KR) (_ : (0 : ℝ) ≤ √(3 / 2 : ℝ)) (M :
-      ABKModel d)
-    (s : ℝ) (_ : (0 : ℝ) < s) (L m n : ℤ) (x z : Vec d)
-    (_ :
-      (fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet (originCube d
-        (n + (2 : ℤ))) ⊆
-        (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (3 : ℤ))) ∩ openCubeSet
-          (originCube d m))
-    (_ : s ≤ (1 : ℝ)) (_ : (0 : ℝ) < (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)) (omega :
-      Cutoff.CutoffSample d)
-    (u hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)
-    (_ :
-      caccioppoliWithRHSPrefactor CB1 (originCube d (n + (2 : ℤ)))
-          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega)
-            (1 / 2 : ℝ) (s / (3 : ℝ)) ≤
-        Pcap)
-    (_ :
-      Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
-          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega) ≤
-        KP * (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ))
-    (_ :
-      (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-          (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
-            (Ch02.MultiscaleExponent.finite (2 : ℝ))
-              (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
-                omega))⁻¹ ≤
-        KR)
-    (_ :
-      MemLp hdat.grad (2 : ℝ≥0∞)
-        (normalizedVolumeMeasureOn
-          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-            openCubeSet (originCube d m))))
-    (_ :
-      MemLp (Gagliardo.gagliardoKernel s (2 : ℝ≥0∞) g) (2 : ℝ≥0∞)
-        (normalizedGagliardoMeasureOn
-          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-            openCubeSet (originCube d m))))
-    (_ :
-      MemLp g (2 : ℝ≥0∞)
-        (normalizedVolumeMeasureOn
-          ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet
-            (originCube d (n + (2 : ℤ))))))
-    (_ :
-      MemLp (Gagliardo.gagliardoKernel s (2 : ℝ≥0∞) g) (2 : ℝ≥0∞)
-        (normalizedGagliardoMeasureOn
-          ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) '' openCubeSet
-            (originCube d (n + (2 : ℤ))))))
-    (_ :
-      ForceBesovRegularity (originCube d (n + (2 : ℤ))) s fun (y : Vec d) => -g (y +
-        wellPlacedCentre x m (n + (2 : ℤ))))
-    (hsubc :
-      translateSet (wellPlacedCentre x m (n + (2 : ℤ))) (openCubeSet (originCube d (n + (2 :
-        ℤ)))) ⊆
-        openCubeSet (originCube d m))
-    (v :
-      DirichletForcedCubeSolution (originCube d (n + (2 : ℤ)))
-        (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega) fun
-          (y : Vec d) =>
-        -g (y + wellPlacedCentre x m (n + (2 : ℤ))))
-    (_ : dirichletBoundaryGradientField v = fun (y : Vec d) => hdat.grad (y + wellPlacedCentre x
-      m (n + (2 : ℤ))))
-    (_ :
-      (0 : ℝ) ≤
-        Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
-          (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z omega))
-    (_ :
-      √(M.nu * normalizedSetAverage (truncatedWindow x m n) fun (y : Vec d) => vecNormSq (u.grad
-        y)) ≤
-        √((2 : ℝ) * (3 : ℝ) ^ d *
-                (caccioppoliWithRHSPrefactor CB1 (originCube d (n + (2 : ℤ)))
-                    (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
-                      z omega) (1 / 2 : ℝ)
-                    (s / (3 : ℝ)) *
-                  Ch02.lambdaS (originCube d (n + (2 : ℤ))) (s / (3 : ℝ))
-                    (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ)))
-                      z omega))) *
-            (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-              √(normalizedL2SqOnSet (openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) =>
-                  u.toFun (y + wellPlacedCentre x m (n + (2 : ℤ))) - v.toH1.toFun y)) +
-          beta *
-            dirichletEnergyWithRHSRHS CB2 (originCube d (n + (2 : ℤ)))
-              (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 : ℤ))) z
-                omega) (s / (2 : ℝ))
-              (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v),
-  residueEnergyLegWindow_comparisonBounds1_tail d CB2 CG1 CG2 KR alpha beta sK M s L m n x z omega u
-  hdat g S hsubc v
-private theorem residueEnergyLegWindow_comparisonBounds1 :
-  residueEnergyLegWindow_comparisonBounds1_statement := by
+                        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+                          openCubeSet (originCube d m)))).toReal ∧
+              negativeToL2Factor s ≤ √(3 / 2 : ℝ) * s.rpow (-2 : ℝ) ∧
+                √(M.nu * normalizedSetAverage (truncatedWindow x m n) fun (y : Vec d) => vecNormSq
+                  (u.grad y)) ≤
+                  alpha * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
+                      (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
+                              ((3 : ℝ) ^ d *
+                                (eLpNorm
+                                    (fun (y : Vec d) =>
+                                      u.toFun y -
+                                        volumeAverage
+                                          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube
+                                            d (n + (3 : ℤ))) ∩
+                                            openCubeSet (originCube d m))
+                                          u.toFun)
+                                    (2 : ℝ≥0∞)
+                                    (normalizedVolumeMeasureOn
+                                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d
+                                        (n + (3 : ℤ))) ∩
+                                        openCubeSet (originCube d m)))).toReal) +
+                            Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * S +
+                          unitMeanZeroPoincareConst d *
+                            ((↑d : ℝ) *
+                              ((3 : ℝ) ^ d *
+                                (eLpNorm hdat.grad (2 : ℝ≥0∞)
+                                    (normalizedVolumeMeasureOn
+                                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d
+                                        (n + (3 : ℤ))) ∩
+                                        openCubeSet (originCube d m)))).toReal)) +
+                        CG1 *
+                          (((s / (2 : ℝ)).rpow (-(3 / 2 : ℝ)) *
+                                  poincareLowerEllipticityFactor (originCube d (n + (2 : ℤ)))
+                                    (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m
+                                      (n + (2 : ℤ))) z omega)
+                                    (s / (4 : ℝ)) (Ch02.MultiscaleExponent.finite (2 : ℝ)) *
+                                dirichletEnergyWithRHSRHS CG2 (originCube d (n + (2 : ℤ)))
+                                  (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n
+                                    + (2 : ℤ))) z omega)
+                                  (s / (2 : ℝ)) (fun (y : Vec d) => -g (y + wellPlacedCentre x m
+                                    (n + (2 : ℤ)))) v +
+                              (s / (2 : ℝ)).rpow (-3 : ℝ) *
+                                  (Ch02.lambdaSq (originCube d (n + (2 : ℤ))) (s / (4 : ℝ))
+                                        (Ch02.MultiscaleExponent.finite (2 : ℝ))
+                                        (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x
+                                          m (n + (2 : ℤ))) z
+                                          omega)).rpow
+                                    (-1 : ℝ) *
+                                scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n +
+                                  (2 : ℤ))) (s / (2 : ℝ))
+                                  fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) +
+                            negativeToL2Factor s *
+                              normalizedEuclideanL2 (originCube d (n + (2 : ℤ)))
+                                (dirichletBoundaryGradientField v))) +
+                    beta *
+                      dirichletEnergyWithRHSRHS CB2 (originCube d (n + (2 : ℤ)))
+                        (parentRebasedFamily M L (n + (3 : ℤ)) (wellPlacedCentre x m (n + (2 :
+                          ℤ))) z omega) (s / (2 : ℝ))
+                        (fun (y : Vec d) => -g (y + wellPlacedCentre x m (n + (2 : ℤ)))) v := by
   intro d _ CB1 _ _ _ KP hKP KR hKR Pcap hPcap0 alpha halphadef halpha0 _ sK hsKdef hnegC0 M s hs
     L m n x z hcov hs1 hsig omega _ hdat g _ hprefcap hlamScap hlam4 hhL2W hgWW hgL2cov hgWcov
       hgreg hsubc v hbg hLam0 hsqrt hB4
