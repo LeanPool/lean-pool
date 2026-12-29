@@ -31,19 +31,19 @@ as in JR1810.03580v3, proof of Theorem 4.8 after (4.19). -/
 theorem envelope_cocycles_future_indep_past
     (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
     (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1))
+      StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val))
     (P : Measure ProcessSample)
     (hRaw : ∀ I : Set Lattice,
       let J : Set Lattice := {y | ∃ x ∈ I, x ≤ y}
       let U : ProcessSample →
           (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
         fun s a => match a with
-          | .inl x => s.1 x.1
-          | .inr (j, x, i) => s.2 j x.1 i
+          | .inl x => s.1 x.val
+          | .inr (j, x, i) => s.2 j x.val i
       IndepFun U (pastVariables I) P) :
     ∀ I : Set Lattice,
       let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -52,18 +52,18 @@ theorem envelope_cocycles_future_indep_past
       let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
         fun j x i s => s.2 j x i
       let _Q : Set ProcessSample := {s | ∀ j k x,
-        (D j).1.1 ≤ (D k).1.1 →
+        (D j).val.1 ≤ (D k).val.1 →
           X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
       let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
         fun h x i s => if i = 0 then
-          ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
+          ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
         else
-          ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+          ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
       let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
         fun h x i s => if i = 0 then
-          ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
+          ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
         else
-          ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+          ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
       let eMinus := fun h x i s => (Eminus h x i s).toReal
       let ePlus := fun h x i s => (Eplus h x i s).toReal
       let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
@@ -84,18 +84,18 @@ theorem envelope_cocycles_future_indep_past
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
     fun j x i s => s.2 j x i
   let Q : Set ProcessSample := {s | ∀ j k x,
-      (D j).1.1 ≤ (D k).1.1 →
+      (D j).val.1 ≤ (D k).val.1 →
         X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
     else
-      ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
     else
-      ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
@@ -110,8 +110,8 @@ theorem envelope_cocycles_future_indep_past
     (ℕ × {x : Lattice // x ∈ J} × Fin 2)
   let RawVector := RawIndex → ℝ
   let U : ProcessSample → RawVector := fun s a => match a with
-    | .inl x => s.1 x.1
-    | .inr (j, x, i) => s.2 j x.1 i
+    | .inl x => s.1 x.val
+    | .inr (j, x, i) => s.2 j x.val i
   let FutureIndex := Sum {x : Lattice // x ∈ I} (FutureCocycleIndex g I)
   let FutureVector := FutureIndex → ℝ
   obtain ⟨_, _, _, _, hMeasMinus, hMeasPlus, _, _, _, _, _⟩ :=

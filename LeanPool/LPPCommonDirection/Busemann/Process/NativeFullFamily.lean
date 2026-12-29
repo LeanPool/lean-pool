@@ -48,10 +48,10 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
       (∀ h : SupportTilt g, ∀ x y : Lattice,
         Integrable (Bminus h x y) P ∧ Integrable (Bplus h x y) P) ∧
       (∀ h : SupportTilt g, ∀ x : Lattice,
-        (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧
-        (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2) ∧
+        (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧
+        (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧
+        (∫ s, Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2 ∧
+        (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2) ∧
       MeasurableSet C ∧ P C = 1 ∧
       (∀ z : Lattice, ∀ s ∈ C, processShift z s ∈ C) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice,
@@ -65,15 +65,15 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
+      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.val.1 < h'.val.1 → ∀ x : Lattice,
         Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥ Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g,
-          (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+          (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g,
-          (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+          (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s →
@@ -90,9 +90,9 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
   have happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
       StrictMono (fun n => (D (a n)).1.1) ∧
       StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1) := by
+      (∀ n, (D (a n)).1.1 < h.val.1 ∧ h.val.1 < (D (b n)).1.1) ∧
+      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.val) := by
     intro h
     obtain ⟨a, b, hma, hmb, hab, hla, hlb, _⟩ := hDenseApprox h
     exact ⟨a, b, hma, hmb, hab, hla, hlb⟩
@@ -109,12 +109,12 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).1.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).1.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -161,28 +161,28 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
     integrable_lattice_coordinate_path_sum (P : Measure ProcessSample) ePlus
       (fun h x i => (hUnitData h x i).2.1)
   have hMeans : ∀ h : SupportTilt g, ∀ x : Lattice,
-      (∫ s, Rminus h x (x + (1, 0)) s ∂(P : Measure ProcessSample)) = -h.1.1 ∧
-      (∫ s, Rplus h x (x + (1, 0)) s ∂(P : Measure ProcessSample)) = -h.1.1 ∧
-      (∫ s, Rminus h x (x + (0, 1)) s ∂(P : Measure ProcessSample)) = -h.1.2 ∧
-      (∫ s, Rplus h x (x + (0, 1)) s ∂(P : Measure ProcessSample)) = -h.1.2 := by
+      (∫ s, Rminus h x (x + (1, 0)) s ∂(P : Measure ProcessSample)) = -h.val.1 ∧
+      (∫ s, Rplus h x (x + (1, 0)) s ∂(P : Measure ProcessSample)) = -h.val.1 ∧
+      (∫ s, Rminus h x (x + (0, 1)) s ∂(P : Measure ProcessSample)) = -h.val.2 ∧
+      (∫ s, Rplus h x (x + (0, 1)) s ∂(P : Measure ProcessSample)) = -h.val.2 := by
     intro h x
     refine ⟨?_, ?_, ?_, ?_⟩
     · calc
         _ = ∫ s, eMinus h x 0 s ∂(P : Measure ProcessSample) :=
           integral_congr_ae (ae_of_all _ fun s => (hUnitMinus s h x).1)
-        _ = -h.1.1 := (hUnitData h x 0).2.2.1
+        _ = -h.val.1 := (hUnitData h x 0).2.2.1
     · calc
         _ = ∫ s, ePlus h x 0 s ∂(P : Measure ProcessSample) :=
           integral_congr_ae (ae_of_all _ fun s => (hUnitPlus s h x).1)
-        _ = -h.1.1 := (hUnitData h x 0).2.2.2
+        _ = -h.val.1 := (hUnitData h x 0).2.2.2
     · calc
         _ = ∫ s, eMinus h x 1 s ∂(P : Measure ProcessSample) :=
           integral_congr_ae (ae_of_all _ fun s => (hUnitMinus s h x).2)
-        _ = -h.1.2 := (hUnitData h x 1).2.2.1
+        _ = -h.val.2 := (hUnitData h x 1).2.2.1
     · calc
         _ = ∫ s, ePlus h x 1 s ∂(P : Measure ProcessSample) :=
           integral_congr_ae (ae_of_all _ fun s => (hUnitPlus s h x).2)
-        _ = -h.1.2 := (hUnitData h x 1).2.2.2
+        _ = -h.val.2 := (hUnitData h x 1).2.2.2
   have hFuture : HasBackwardIndependence g (P : Measure ProcessSample) Rminus Rplus :=
     envelope_cocycles_future_indep_past g D happrox (P : Measure ProcessSample) hRawIndep
   obtain ⟨hBelow, hAbove, hEqual⟩ := signed_envelopes_tendsto g D happrox

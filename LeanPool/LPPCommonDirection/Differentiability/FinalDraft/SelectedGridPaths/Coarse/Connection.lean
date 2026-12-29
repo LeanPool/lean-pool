@@ -114,6 +114,20 @@ private theorem coarse_slope_bound (σ h Δ K : ℝ) (hσ : |σ| ≤ K) (hh : |h
       exact mul_le_mul hσ hh (abs_nonneg _) ((abs_nonneg σ).trans hσ)
     _ = _ := mul_comm _ _
 
+private theorem sq_le_deviationBound {K₁ K₃ : ℕ} (hK₁ : 1 ≤ K₁) :
+    K₃ ^ 2 ≤ deviationBound K₁ K₃ := by
+  have hlo : K₃ ^ 2 ≤ (2 * K₃ ^ 2 + 1) ^ 2 :=
+    le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
+  exact hlo.trans (by exact le_trans (Nat.le_mul_of_pos_left _ hK₁) (Nat.le_succ _))
+
+private theorem transverse_displacement (a : ℝ) {z z' : Lattice} {D : ℕ × ℕ}
+    (h₁ : z.1 + (D.1 : ℤ) = z'.1) (h₂ : z.2 + (D.2 : ℤ) = z'.2) :
+    (1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ) = transverse a z' - transverse a z := by
+  have e₁ : (z.1 : ℝ) + D.1 = z'.1 := by exact_mod_cast h₁
+  have e₂ : (z.2 : ℝ) + D.2 = z'.2 := by exact_mod_cast h₂
+  unfold transverse
+  linear_combination (1 - a) * e₁ - a * e₂
+
 /-- The coarse connection of the final draft, with the actual window, actual
 trial, and the weight bound for the finite family `P_k`. -/
 theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁ K₃ : ℕ} {u : Lattice} (C :
@@ -159,10 +173,7 @@ theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁
       (gammaDefined_between hγ hγend (by omega) (by omega))
   have hg₀ : g 0 = gammaPoint b a u C.I := by simp only [g, gammaStream, Nat.cast_zero, add_zero]
   have hgt : gammaPoint b a u C.I ∉ forwardTrapped ω T := by
-    have hΔ : K₃ ^ 2 ≤ Δ := by
-      have hlo : K₃ ^ 2 ≤ (2 * K₃ ^ 2 + 1) ^ 2 :=
-        le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
-      exact hlo.trans (by exact le_trans (Nat.le_mul_of_pos_left _ hK₁) (Nat.le_succ _))
+    have hΔ : K₃ ^ 2 ≤ Δ := sq_le_deviationBound hK₁
     have hlen : K₃ ^ 2 ≤ l + 1 := hΔ.trans (by
       have hi : (Δ : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by
         push_cast
@@ -219,8 +230,8 @@ theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁
   obtain ⟨hv₁, hv₂⟩ := abs_le.mp hvρ
   have hn₁ : (lev v - C.I).toNat = m' + α := by omega
   obtain ⟨s₁, hs₁, hs10, hs1end, hs1len, hs1loc⟩ := C.selected_arrival ω T (40 * P) B ha₀ ha₁ hK₁
-    hK₃ v hv hE hγ hgt (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega) hbox (by change L ≤
-    (lev v - C.I).toNat; rw [hn₁]; omega) (by
+    hK₃ v hv hE hγ hgt (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega) hbox
+    (by change L ≤ (lev v - C.I).toNat; rw [hn₁]; omega) (by
         rw [hn₁, Nat.cast_add]
         have hθα := mul_nonneg hθ.le (Nat.cast_nonneg (α := ℝ) α)
         exact abs_le.mpr ⟨by linarith only [hγ₁, hγ₂, hv₁, hv₂, hθm, hθα, hwbig, hPw, hΔ0],
@@ -287,15 +298,10 @@ theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁
   have hD₂ : z.2 + (D.2 : ℤ) = z'.2 := congrArg Prod.snd hD
   have hDl : (D.1 : ℝ) + (D.2 : ℝ) = (l : ℝ) := by exact_mod_cast
     (show (D.1 : ℤ) + (D.2 : ℤ) = (l : ℤ) by omega)
-  have hDr : (1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ) = transverse a z' - transverse a z := by
-    have e₁ : (z.1 : ℝ) + D.1 = z'.1 := by exact_mod_cast hD₁
-    have e₂ : (z.2 : ℝ) + D.2 = z'.2 := by exact_mod_cast hD₂
-    unfold transverse
-    linear_combination (1 - a) * e₁ - a * e₂
   have hz'r : |transverse a z' - ρ| ≤ (Δ : ℝ) := (hg l le_rfl).2.2
   obtain ⟨hl₁, hl₂⟩ := abs_le.mp hz'r
   have hDr' : |(1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)| ≤ 2 * (Δ : ℝ) := by
-    rw [hDr, abs_le]
+    rw [transverse_displacement a hD₁ hD₂, abs_le]
     exact ⟨by linarith only [hγ₁, hγ₂, hl₁, hl₂], by linarith only [hγ₁, hγ₂, hl₁, hl₂]⟩
   have hσ (σ : ℝ) (hσ : |σ| ≤ K) := coarse_slope_bound σ _ (Δ : ℝ) K hσ hDr'
   have hc₂m : ((l - 2 * m' : ℕ) : ℝ) = (l : ℝ) - 2 * (m' : ℝ) := by

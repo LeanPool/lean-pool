@@ -30,70 +30,70 @@ theorem exists_support_face_interval_with_contact_characterization
       (a : ℝ) * g x + (b : ℝ) * g y ≤ g (a • x + b • y))
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (h : SupportTilt g)
-    (hgap₁ : g (1, 0) < -h.1.1) (hgap₂ : g (0, 1) < -h.1.2) :
+    (hgap₁ : g (1, 0) < -h.val.1) (hgap₂ : g (0, 1) < -h.val.2) :
     ∃ left right : InteriorDirection,
       left ∈ supportFace g h ∧ right ∈ supportFace g h ∧
-      (∀ ζ ∈ supportFace g h, (left.1.1 : ℝ) ≤ (ζ.1.1 : ℝ)) ∧
-      (∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) ≤ (right.1.1 : ℝ)) ∧
+      (∀ ζ ∈ supportFace g h, (left.val.1 : ℝ) ≤ (ζ.val.1 : ℝ)) ∧
+      (∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) ≤ (right.val.1 : ℝ)) ∧
       let q : ℝ → Quadrant := fun t =>
         (Real.toNNReal t, Real.toNNReal (1 - t))
       ∀ t : ℝ, t ∈ Set.Icc 0 1 →
-        (g (q t) + h.1.1 * t + h.1.2 * (1 - t) = 0 ↔
-          (left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ)) := by
-  obtain ⟨ξ, hξ⟩ := h.2
+        (g (q t) + h.val.1 * t + h.val.2 * (1 - t) = 0 ↔
+          (left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ)) := by
+  obtain ⟨ξ, hξ⟩ := h.property
   have hmajorant : ∀ z : Quadrant,
-      g z ≤ (-h.1.1) * (z.1 : ℝ) + (-h.1.2) * (z.2 : ℝ) :=
+      g z ≤ (-h.val.1) * (z.1 : ℝ) + (-h.val.2) * (z.2 : ℝ) :=
     ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.1 hhom).mp hξ).1
   -- Reuse the compact two-face extremum theorem with equal tilts.
   have hfaces := supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
     g hgcont hhom h h hgap₁ hgap₂ hgap₁ hgap₂
   have hleftUnique : ∃! η : InteriorDirection,
       η ∈ supportFace g h ∧
-        ∀ ζ ∈ supportFace g h, (η.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+        ∀ ζ ∈ supportFace g h, (η.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
     simpa [supportFacesUnion] using hfaces.2.2.1
   have hrightUnique : ∃! η : InteriorDirection,
       η ∈ supportFace g h ∧
-        ∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) ≤ (η.1.1 : ℝ) := by
+        ∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) ≤ (η.val.1 : ℝ) := by
     simpa [supportFacesUnion] using hfaces.2.2.2
   obtain ⟨left, hleftProp, _⟩ := hleftUnique
   obtain ⟨hleftMem, hleftMin⟩ := hleftProp
   obtain ⟨right, hrightProp, _⟩ := hrightUnique
   obtain ⟨hrightMem, hrightMax⟩ := hrightProp
-  have hleftFirstPos : (0 : ℝ) < (left.1.1 : ℝ) :=
-    NNReal.coe_pos.2 left.2.1
-  have hleftSecondPos : (0 : ℝ) < (left.1.2 : ℝ) :=
-    NNReal.coe_pos.2 left.2.2.1
-  have hleftFirstLtOne : (left.1.1 : ℝ) < 1 := by
-    have hsum := left.2.2.2
+  have hleftFirstPos : (0 : ℝ) < (left.val.1 : ℝ) :=
+    NNReal.coe_pos.2 left.property.1
+  have hleftSecondPos : (0 : ℝ) < (left.val.2 : ℝ) :=
+    NNReal.coe_pos.2 left.property.2.1
+  have hleftFirstLtOne : (left.val.1 : ℝ) < 1 := by
+    have hsum := left.property.2.2
     linarith
-  have hrightFirstPos : (0 : ℝ) < (right.1.1 : ℝ) :=
-    NNReal.coe_pos.2 right.2.1
-  have hrightSecondPos : (0 : ℝ) < (right.1.2 : ℝ) :=
-    NNReal.coe_pos.2 right.2.2.1
-  have hrightFirstLtOne : (right.1.1 : ℝ) < 1 := by
-    have hsum := right.2.2.2
+  have hrightFirstPos : (0 : ℝ) < (right.val.1 : ℝ) :=
+    NNReal.coe_pos.2 right.property.1
+  have hrightSecondPos : (0 : ℝ) < (right.val.2 : ℝ) :=
+    NNReal.coe_pos.2 right.property.2.1
+  have hrightFirstLtOne : (right.val.1 : ℝ) < 1 := by
+    have hsum := right.property.2.2
     linarith
   refine ⟨left, right, hleftMem, hrightMem, hleftMin, hrightMax, ?_⟩
   dsimp only
   intro t ht
   by_cases ht0 : t = 0
   · subst t
-    have hgapZeroNegative : g (0, 1) + h.1.2 < 0 := by
+    have hgapZeroNegative : g (0, 1) + h.val.2 < 0 := by
       linarith [hgap₂]
     constructor
     · intro hzero
-      have hzero' : g (0, 1) + h.1.2 = 0 := by
+      have hzero' : g (0, 1) + h.val.2 = 0 := by
         simpa using hzero
       linarith
     · rintro ⟨hleftZero, _⟩
       linarith
   · by_cases ht1 : t = 1
     · subst t
-      have hgapOneNegative : g (1, 0) + h.1.1 < 0 := by
+      have hgapOneNegative : g (1, 0) + h.val.1 < 0 := by
         linarith [hgap₁]
       constructor
       · intro hzero
-        have hzero' : g (1, 0) + h.1.1 = 0 := by
+        have hzero' : g (1, 0) + h.val.1 = 0 := by
           simpa using hzero
         linarith
       · rintro ⟨_, hrightOne⟩
@@ -109,14 +109,14 @@ theorem exists_support_face_interval_with_contact_characterization
               rw [Real.coe_toNNReal t ht.1,
                 Real.coe_toNNReal (1 - t) hsecondNonneg]
               ring⟩⟩
-      have hηFirst : (η.1.1 : ℝ) = t := Real.coe_toNNReal t ht.1
-      have hηSecond : (η.1.2 : ℝ) = 1 - t :=
+      have hηFirst : (η.val.1 : ℝ) = t := Real.coe_toNNReal t ht.1
+      have hηSecond : (η.val.2 : ℝ) = 1 - t :=
         Real.coe_toNNReal (1 - t) hsecondNonneg
-      have hηValue : η.1 = (Real.toNNReal t, Real.toNNReal (1 - t)) := rfl
+      have hηValue : η.val = (Real.toNNReal t, Real.toNNReal (1 - t)) := rfl
       have hfaceContact : η ∈ supportFace g h ↔
-          g η.1 + h.1.1 * (η.1.1 : ℝ) + h.1.2 * (η.1.2 : ℝ) = 0 := by
-        change SupportsAt g η h.1 ↔ _
-        rw [supportsAt_iff_through_origin_majorant_and_contact g η h.1 hhom]
+          g η.val + h.val.1 * (η.val.1 : ℝ) + h.val.2 * (η.val.2 : ℝ) = 0 := by
+        change SupportsAt g η h.val ↔ _
+        rw [supportsAt_iff_through_origin_majorant_and_contact g η h.val hhom]
         constructor
         · rintro ⟨_, hcontact⟩
           linarith
@@ -125,12 +125,12 @@ theorem exists_support_face_interval_with_contact_characterization
           linarith
       have hgapIffFace :
           g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-            h.1.1 * t + h.1.2 * (1 - t) = 0 ↔ η ∈ supportFace g h := by
+            h.val.1 * t + h.val.2 * (1 - t) = 0 ↔ η ∈ supportFace g h := by
         rw [hfaceContact, hηFirst, hηSecond, hηValue]
       change
         (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-          h.1.1 * t + h.1.2 * (1 - t) = 0) ↔
-        ((left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ))
+          h.val.1 * t + h.val.2 * (1 - t) = 0) ↔
+        ((left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ))
       rw [hgapIffFace]
       constructor
       · intro hηFace
@@ -139,11 +139,11 @@ theorem exists_support_face_interval_with_contact_characterization
         rw [hηFirst] at hleftBound hrightBound
         exact ⟨hleftBound, hrightBound⟩
       · rintro ⟨hleftT, htright⟩
-        have hleftη : left.1.1 ≤ η.1.1 := by
+        have hleftη : left.val.1 ≤ η.val.1 := by
           apply NNReal.coe_le_coe.1
           rw [hηFirst]
           exact hleftT
-        have hηright : η.1.1 ≤ right.1.1 := by
+        have hηright : η.val.1 ≤ right.val.1 := by
           apply NNReal.coe_le_coe.1
           rw [hηFirst]
           exact htright

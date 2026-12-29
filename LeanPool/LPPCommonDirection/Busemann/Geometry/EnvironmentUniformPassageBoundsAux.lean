@@ -132,7 +132,7 @@ theorem ae_uniform_interior_neighbor_bounds
   have hBmInt (h : SupportTilt g) (x y : Lattice) : Integrable (Bm h x y) P :=
     (hInt h x y).1
   have hBmMean (h : SupportTilt g) (j : Fin 2) :
-      (∫ s, Bm h 0 (finiteEdgeStep j) s ∂P) = -finiteTiltCoordinate h.1 j := by
+      (∫ s, Bm h 0 (finiteEdgeStep j) s ∂P) = -finiteTiltCoordinate h.val j := by
     fin_cases j
     · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).1
     · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).2.2.1
@@ -165,11 +165,11 @@ theorem ae_uniform_interior_neighbor_bounds
       let tR := interiorDirection ((((rightEndpoint qR).1.1 : ℝ) + 1) / 2)
         (by linarith only [hr0]) (by linarith only [hr1])
       have hLeftFace : ∀ ζ ∈ supportFace g (hL qL),
-          ((leftEndpoint qL).1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+          ((leftEndpoint qL).1.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
         intro ζ hζ
         exact_mod_cast ((hInterval qL ζ).mp (Or.inl hζ)).1
       have hRightFace : ∀ ζ ∈ supportFace g (hR qR),
-          (ζ.1.1 : ℝ) ≤ ((rightEndpoint qR).1.1 : ℝ) := by
+          (ζ.val.1 : ℝ) ≤ ((rightEndpoint qR).1.1 : ℝ) := by
         intro ζ hζ
         exact_mod_cast ((hInterval qR ζ).mp (Or.inr hζ)).2
       have hGapL := support_tilt_strict_axis_gaps_of_absolute_moment

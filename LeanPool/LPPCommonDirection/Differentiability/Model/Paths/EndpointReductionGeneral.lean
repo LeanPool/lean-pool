@@ -116,6 +116,45 @@ private theorem split_three (ω : Environment) (a G0 sl : ℝ) {u : Lattice} {d 
     obtain ⟨j', hj'⟩ := suffix_vertex p i0 j
     exact ⟨j', hj.trans hj'⟩
 
+/-- A path whose defect is below `-s`, with a per-step loss of at most `B`, has more than
+`2 r + 1` steps. -/
+private theorem steps_ge_of_defect_lt {n₁ n₂ r : ℕ} {B D s : ℝ} (hr : 1 ≤ r) (hB : 0 ≤ B)
+    (hs : 0 < s) (hlow : -(((n₁ : ℝ) + (n₂ : ℝ)) * B) ≤ D) (hD : D < -s)
+    (hscale : 2 * (r : ℝ) * B ≤ s / 64) : 2 * r + 2 ≤ n₁ + n₂ := by
+  by_contra hlt
+  have hn1 : ((n₁ : ℝ) + (n₂ : ℝ)) ≤ 2 * (r : ℝ) + 1 := by
+    have : n₁ + n₂ ≤ 2 * r + 1 := by omega
+    exact_mod_cast this
+  have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have h1 := mul_le_mul_of_nonneg_right hn1 hB
+  have h2 := mul_nonneg (sub_nonneg.2 hr1) hB
+  linarith
+
+private theorem level_neg_vertex (v : Lattice) (a : ℝ) (V : Set Lattice) (I : ℤ)
+    (hI : I ≤ v.1 + v.2) :
+    (-GreedyAttachment.vertex (-v) a V (v.1 + v.2 - I).toNat).1 +
+      (-GreedyAttachment.vertex (-v) a V (v.1 + v.2 - I).toNat).2 = I := by
+  have h := GreedyAttachment.level (-v) a V (v.1 + v.2 - I).toNat
+  have ht : (((v.1 + v.2 - I).toNat : ℕ) : ℤ) = v.1 + v.2 - I := Int.toNat_of_nonneg (by omega)
+  simp only [Prod.fst_neg, Prod.snd_neg] at h ⊢
+  omega
+
+private theorem level_vertex (v : Lattice) (a : ℝ) (V : Set Lattice) (I : ℤ)
+    (hI : v.1 + v.2 ≤ I) :
+    (GreedyAttachment.vertex v a V (I - (v.1 + v.2)).toNat).1 +
+      (GreedyAttachment.vertex v a V (I - (v.1 + v.2)).toNat).2 = I := by
+  have h := GreedyAttachment.level v a V (I - (v.1 + v.2)).toNat
+  have ht : (((I - (v.1 + v.2)).toNat : ℕ) : ℤ) = I - (v.1 + v.2) :=
+    Int.toNat_of_nonneg (by omega)
+  omega
+
+private theorem abs_le_wider_strip {x y r c s : ℝ} (h : |x - y| ≤ 2 * c * s) (hy : |y| ≤ r * s) :
+    |x| ≤ (r + 2 * c) * s := by
+  have h1 := abs_le.1 h
+  have h2 := abs_le.1 hy
+  rw [add_mul, abs_le]
+  constructor <;> linarith
+
 /-- **Trimming and endpoint reduction for general weights** (Proposition 5.9, items (C2) and
 (C8) of Section B.3). In an environment on which the geometry event holds in a collar of `Q` and the
 weights in `Q` are at most `t_k`, a path in the region with a defect below `-ε s_k` for one slope
@@ -231,15 +270,8 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
       rw [hj]
       exact hxQ j)
   have hlow := hlowQ x (fun i => ⟨i, rfl⟩)
-  have hn : 2 * r0 + 2 ≤ e.1 + e.2 := by
-    by_contra hlt
-    have hn1 : ((e.1 : ℝ) + (e.2 : ℝ)) ≤ 2 * (r0 : ℝ) + 1 := by
-      have : e.1 + e.2 ≤ 2 * r0 + 1 := by omega
-      exact_mod_cast this
-    have hr1 : (1 : ℝ) ≤ r0 := by exact_mod_cast hr0pos
-    have h1 := mul_le_mul_of_nonneg_right hn1 hBd0
-    have h2 := mul_nonneg (sub_nonneg.2 hr1) hBd0
-    linarith
+  have hn : 2 * r0 + 2 ≤ e.1 + e.2 :=
+    steps_ge_of_defect_lt hr0pos hBd0 hεs hlow hxd hscal'
   -- Trimming.
   have hθ : 0 < θ₁ := div_pos (lt_min ha0 (sub_pos.2 ha1)) (by norm_num)
   have hθ' : θ₁ ≤ 1 / 10 := by
@@ -260,11 +292,9 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     split_three ω a G0 sl x i0 i1 hi01
   subst hw
   have hnP : ((dP.1 : ℝ) + (dP.2 : ℝ)) ≤ r0 := by
-    have : dP.1 + dP.2 ≤ r0 := by omega
-    exact_mod_cast this
+    exact_mod_cast (show dP.1 + dP.2 ≤ r0 by omega)
   have hnT : ((dT.1 : ℝ) + (dT.2 : ℝ)) ≤ r0 := by
-    have : dT.1 + dT.2 ≤ r0 := by omega
-    exact_mod_cast this
+    exact_mod_cast (show dT.1 + dT.2 ≤ r0 by omega)
   have hMd : Path.supportDefect a G0 sl ω xM < -(ε * 2 ^ k) + ε * 2 ^ k / 64 := by
     have h1 := mul_le_mul_of_nonneg_right hnP hBd0
     have h2 := mul_le_mul_of_nonneg_right hnT hBd0
@@ -274,21 +304,11 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
   have hPb : ∀ v : Lattice, gb v (v.1 + v.2 - (v.1 + v.2)).toNat = v := fun v => by simp [gb]
   have hPf : ∀ v : Lattice, gf v ((v.1 + v.2) - (v.1 + v.2)).toNat = v := fun v => by simp [gf]
   have hlevb : ∀ (v : Lattice) (I : ℤ), I ≤ v.1 + v.2 →
-      (gb v (v.1 + v.2 - I).toNat).1 + (gb v (v.1 + v.2 - I).toNat).2 = I := by
-    intro v I hI
-    have h := GreedyAttachment.level (-v) a {y | ω (-y) < -T ∨ (reachBack ω T (-y)).Finite}
-      (v.1 + v.2 - I).toNat
-    have ht : (((v.1 + v.2 - I).toNat : ℕ) : ℤ) = v.1 + v.2 - I := Int.toNat_of_nonneg (by omega)
-    simp only [gb, Prod.fst_neg, Prod.snd_neg] at h ⊢
-    omega
+      (gb v (v.1 + v.2 - I).toNat).1 + (gb v (v.1 + v.2 - I).toNat).2 = I :=
+    fun v I hI => level_neg_vertex v a _ I hI
   have hlevf : ∀ (v : Lattice) (I : ℤ), v.1 + v.2 ≤ I →
-      (gf v (I - (v.1 + v.2)).toNat).1 + (gf v (I - (v.1 + v.2)).toNat).2 = I := by
-    intro v I hI
-    have h := GreedyAttachment.level v a {y | (reach ω T y).Finite} (I - (v.1 + v.2)).toNat
-    have ht : (((I - (v.1 + v.2)).toNat : ℕ) : ℤ) = I - (v.1 + v.2) :=
-      Int.toNat_of_nonneg (by omega)
-    simp only [gf]
-    omega
+      (gf v (I - (v.1 + v.2)).toNat).1 + (gf v (I - (v.1 + v.2)).toNat).2 = I :=
+    fun v I hI => level_vertex v a _ I hI
   have hg0 := hgrid (x.vertex i0) (hul i0) (hreg i0).2
   have hg1 := hgrid (x.vertex i1) (hul i1) (hreg i1).2
   -- The entrance path of the trimmed start and the exit path of the trimmed end.
@@ -330,21 +350,14 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
   have hvert : ∀ i, |(1 - a) * ((x2.vertex i).1 : ℝ) - a * ((x2.vertex i).2 : ℝ)| ≤
       (R + 2 * c1) * 2 ^ k := by
     intro i
-    have e2 : (R + 2 * c1) * 2 ^ k = R * 2 ^ k + 2 * c1 * 2 ^ k := by ring
-    rw [e2]
     rcases hv2 i with ⟨j, hj⟩ | ⟨j, hj⟩ <;> rw [hj]
-    · have h1 := abs_le.1 (c1b j)
-      have h2 := abs_le.1 (hreg i0).2
-      rw [abs_le]; constructor <;> linarith
+    · exact abs_le_wider_strip (c1b j) (hreg i0).2
     · rcases hv1 j with ⟨j', hj'⟩ | ⟨j', hj'⟩ <;> rw [hj']
       · obtain ⟨j'', hj''⟩ := hMv j'
         rw [hj'']
-        have h1 := abs_le.1 (hreg j'').2
-        have h3 : 0 ≤ 2 * c1 * 2 ^ k := mul_nonneg (by linarith) hs0.le
-        rw [abs_le]; constructor <;> linarith
-      · have h1 := abs_le.1 (c2b j')
-        have h2 := abs_le.1 (hreg i1).2
-        rw [abs_le]; constructor <;> linarith
+        refine (hreg j'').2.trans (mul_le_mul_of_nonneg_right ?_ hs0.le)
+        linarith
+      · exact abs_le_wider_strip (c2b j') (hreg i1).2
   refine ⟨(Im, Ip), ⟨hdv1, hb1⟩, ⟨hdv2, hb2⟩, hgap, sl, hsl, z, hzl, E2, hlen, x2, hvert, ?_⟩
   simp only [Path.supportDefect, supportingFunctional, transverseCoordinate] at hMd ⊢
   linarith

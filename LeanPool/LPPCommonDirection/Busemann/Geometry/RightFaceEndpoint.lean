@@ -36,11 +36,11 @@ theorem exists_unique_right_face_endpoint
     ∃! right : InteriorDirection,
       ∃ hMinus hPlus : SupportTilt g,
         SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
-        (∀ k : SupportTilt g, SupportsAt g ξ k.1 →
-          hMinus.1.1 ≤ k.1.1 ∧ k.1.1 ≤ hPlus.1.1) ∧
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val →
+          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
         right ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
-          (ζ.1.1 : ℝ) ≤ (right.1.1 : ℝ) := by
+          (ζ.val.1 : ℝ) ≤ (right.val.1 : ℝ) := by
   have hgeometry := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z := by
     intro c z

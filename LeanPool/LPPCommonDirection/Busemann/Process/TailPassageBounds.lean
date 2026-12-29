@@ -96,18 +96,18 @@ theorem ae_tail_passage_bounds_left_of_support_face
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
+    (hh : SupportsAt g η h.val)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
-    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.1.1 : ℝ))
+    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.val.1 : ℝ))
     (left right : InteriorDirection)
-    (hrightθ : (right.1.1 : ℝ) < θ) :
+    (hrightθ : (right.val.1 : ℝ) < θ) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ v : ℕ → ℕ × ℕ,
       approachesFaceInterval v left right → ∀ i : Fin 2,
       ∃ (N : ℕ)
@@ -142,7 +142,7 @@ theorem ae_tail_passage_bounds_left_of_support_face
     isBoundedUnder_of_eventually_le
       (Eventually.of_forall fun n => (endpoint_ratio_bounds v n).2)
   have hRatio : ∀ᶠ n : ℕ in atTop, σ n ≤ θ :=
-    eventually_translated_ratio_le ρ σ (right.1.1 : ℝ) θ
+    eventually_translated_ratio_le ρ σ (right.val.1 : ℝ) θ
       hBoundAbove hv.2.2 hrightθ hTranslation.2
   obtain ⟨M, hM⟩ := hs x
   obtain ⟨Nreach, hNreach⟩ :=
@@ -204,18 +204,18 @@ theorem ae_tail_passage_bounds_right_of_support_face
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
+    (hh : SupportsAt g η h.val)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ ≤ 1)
-    (hθface : ∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) < θ)
+    (hθface : ∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) < θ)
     (left right : InteriorDirection)
-    (hθleft : θ < (left.1.1 : ℝ)) :
+    (hθleft : θ < (left.val.1 : ℝ)) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ v : ℕ → ℕ × ℕ,
       approachesFaceInterval v left right → ∀ i : Fin 2,
       ∃ (N : ℕ)
@@ -250,7 +250,7 @@ theorem ae_tail_passage_bounds_right_of_support_face
     isBoundedUnder_of_eventually_ge
       (Eventually.of_forall fun n => (endpoint_ratio_bounds v n).1)
   have hRatio : ∀ᶠ n : ℕ in atTop, θ ≤ σ n :=
-    eventually_translated_ratio_ge ρ σ (left.1.1 : ℝ) θ
+    eventually_translated_ratio_ge ρ σ (left.val.1 : ℝ) θ
       hBoundBelow hv.2.1 hθleft hTranslation.2
   obtain ⟨M, hM⟩ := hs x
   obtain ⟨Nreach, hNreach⟩ :=
