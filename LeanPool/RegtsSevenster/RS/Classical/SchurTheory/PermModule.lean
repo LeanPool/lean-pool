@@ -62,22 +62,22 @@ noncomputable def colourRep {n N : ℕ} (α : Fin N → ℕ) :
 
 private theorem fixed_iff_comp_eq {n N : ℕ} (α : Fin N → ℕ)
     (π : Equiv.Perm (Fin n)) (g : colourClass n α) :
-    π • g = g ↔ g.1 ∘ ⇑π = g.1 := by
+    π • g = g ↔ g.val ∘ ⇑π = g.val := by
   constructor
   · intro h
     have hv := congrArg Subtype.val h
-    -- hv : g.1 ∘ π⁻¹ = g.1
+    -- hv : g.val ∘ π⁻¹ = g.val
     funext i
     have := congrFun hv (π i)
-    change g.1 (π⁻¹ (π i)) = g.1 (π i) at this
+    change g.val (π⁻¹ (π i)) = g.val (π i) at this
     simp at this
     exact this.symm
   · intro h
     apply Subtype.ext
-    -- need: g.1 ∘ π⁻¹ = g.1
+    -- need: g.val ∘ π⁻¹ = g.val
     funext i
     have := congrFun h (π⁻¹ i)
-    change g.1 (π (π⁻¹ i)) = g.1 (π⁻¹ i) at this
+    change g.val (π (π⁻¹ i)) = g.val (π⁻¹ i) at this
     simp at this
     exact this.symm
 
@@ -91,11 +91,11 @@ private theorem fixedPoints_card_eq_colourChar {n N : ℕ}
   -- LHS: filter over colourClass n α
   -- RHS: filter over Fin n → Fin N
   -- We show they are equal by an explicit bijection
-  apply Finset.card_bij (fun (g : colourClass n α) _ => g.1)
-  · -- Maps to: g in LHS filter implies g.1 in RHS filter
+  apply Finset.card_bij (fun (g : colourClass n α) _ => g.val)
+  · -- Maps to: g in LHS filter implies g.val in RHS filter
     intro g hg
     rw [Finset.mem_filter] at hg ⊢
-    exact ⟨Finset.mem_univ _, ⟨g.2, (fixed_iff_comp_eq α π g).mp hg.2⟩⟩
+    exact ⟨Finset.mem_univ _, ⟨g.property, (fixed_iff_comp_eq α π g).mp hg.2⟩⟩
   · -- Injective
     intro g₁ _ g₂ _ heq
     exact Subtype.ext heq

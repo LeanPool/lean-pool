@@ -232,7 +232,7 @@ theorem isFiltered_subIndex [SmallCategory C] [Abelian C]
       rw [SubIndex.val_index hz]; exact h₁
     · change SubIndex.val k ≤ SubIndex.val _
       rw [SubIndex.val_index hz]; exact h₂
-  exact isFiltered_of_directed_le_nonempty _
+  infer_instance
 
 /-- The diagram of the members of a family of subobjects. -/
 noncomputable def subDiagram [SmallCategory C] [Abelian C]
@@ -534,7 +534,7 @@ noncomputable def quotMulAux
   (CokernelCofork.IsColimit.desc'
     (isColimitOfHasCokernelOfPreservesColimit (tensorLeft 𝔸) 𝔪.arrow)
     (μ[𝔸] ≫ cokernel.π 𝔪.arrow)
-    (whiskerLeft_arrow_mul_π 𝔸 𝔪 h𝔪)).1
+    (whiskerLeft_arrow_mul_π 𝔸 𝔪 h𝔪)).val
 
 /-- The defining property of `RS.quotMulAux`. -/
 theorem whiskerLeft_π_quotMulAux
@@ -547,7 +547,7 @@ theorem whiskerLeft_π_quotMulAux
   (CokernelCofork.IsColimit.desc'
     (isColimitOfHasCokernelOfPreservesColimit (tensorLeft 𝔸) 𝔪.arrow)
     (μ[𝔸] ≫ cokernel.π 𝔪.arrow)
-    (whiskerLeft_arrow_mul_π 𝔸 𝔪 h𝔪)).2
+    (whiskerLeft_arrow_mul_π 𝔸 𝔪 h𝔪)).property
 
 /-- The half-descended multiplication kills the ideal in its first
 variable as well. -/
@@ -573,7 +573,7 @@ noncomputable def quotMul
   (CokernelCofork.IsColimit.desc'
     (isColimitOfHasCokernelOfPreservesColimit
       (tensorRight (cokernel 𝔪.arrow)) 𝔪.arrow)
-    (quotMulAux 𝔸 𝔪 h𝔪) (whiskerRight_quotMulAux 𝔸 𝔪 h𝔪)).1
+    (quotMulAux 𝔸 𝔪 h𝔪) (whiskerRight_quotMulAux 𝔸 𝔪 h𝔪)).val
 
 /-- The defining property of `RS.quotMul`. -/
 theorem whiskerRight_π_quotMul
@@ -586,7 +586,7 @@ theorem whiskerRight_π_quotMul
   (CokernelCofork.IsColimit.desc'
     (isColimitOfHasCokernelOfPreservesColimit
       (tensorRight (cokernel 𝔪.arrow)) 𝔪.arrow)
-    (quotMulAux 𝔸 𝔪 h𝔪) (whiskerRight_quotMulAux 𝔸 𝔪 h𝔪)).2
+    (quotMulAux 𝔸 𝔪 h𝔪) (whiskerRight_quotMulAux 𝔸 𝔪 h𝔪)).property
 
 /-- **The projection is multiplicative.** -/
 theorem tensorHom_π_quotMul

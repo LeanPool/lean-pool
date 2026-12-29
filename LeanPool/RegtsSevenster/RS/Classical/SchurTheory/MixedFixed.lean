@@ -63,7 +63,7 @@ noncomputable def mixedFixedEquiv (h : m ≤ n) (σ : Equiv.Perm (Fin m)) :
         exact hf⟩,
       fun i => f.val i.val)
   invFun p :=
-    ⟨fun i => if hi : (i : ℕ) < m then p.1.1 ⟨i, hi⟩ else p.2 ⟨i, by omega⟩, by
+    ⟨fun i => if hi : (i : ℕ) < m then p.1.val ⟨i, hi⟩ else p.2 ⟨i, by omega⟩, by
       funext i
       simp only [Function.comp_apply]
       by_cases hi : (i : ℕ) < m
@@ -72,9 +72,9 @@ noncomputable def mixedFixedEquiv (h : m ≤ n) (σ : Equiv.Perm (Fin m)) :
           conv_lhs => rw [show i = Fin.castLE h ⟨i, hi⟩ from Fin.ext (by simp)]
           exact lift_castLE h σ ⟨i, hi⟩
         rw [heq]
-        have hσval : (Fin.castLE h (σ ⟨i, hi⟩) : ℕ) < m := (σ ⟨i, hi⟩).2
+        have hσval : (Fin.castLE h (σ ⟨i, hi⟩) : ℕ) < m := (σ ⟨i, hi⟩).isLt
         rw [dite_eq_left hσval, dite_eq_left hi]
-        have hfix := congr_fun p.1.2 ⟨i, hi⟩
+        have hfix := congr_fun p.1.property ⟨i, hi⟩
         simp only [Function.comp_apply] at hfix
         rw [show (⟨↑(Fin.castLE h (σ ⟨↑i, hi⟩)), hσval⟩ : Fin m) = σ ⟨i, hi⟩
           from Fin.ext rfl]
@@ -91,7 +91,7 @@ noncomputable def mixedFixedEquiv (h : m ≤ n) (σ : Equiv.Perm (Fin m)) :
   right_inv p := by
     apply Prod.ext
     · apply Subtype.ext; funext j; simp only [Function.comp_apply]
-      rw [dite_eq_left (show (Fin.castLE h j : ℕ) < m from j.2)]; congr 1
+      rw [dite_eq_left (show (Fin.castLE h j : ℕ) < m from j.isLt)]; congr 1
     · funext ⟨i, hi⟩; simp only
       rw [dite_eq_right (show ¬ (i : ℕ) < m by omega)]
 
@@ -100,7 +100,7 @@ theorem mixedFixedEquiv_symm_fibreCard (h : m ≤ n)
     (σ : Equiv.Perm (Fin m))
     (g : {g : Fin m → Fin N // g ∘ ⇑σ = g})
     (t : {i : Fin n // m ≤ (i : ℕ)} → Fin N) (c : Fin N) :
-    fibreCard ((mixedFixedEquiv h σ).symm (g, t)).1 c =
+    fibreCard ((mixedFixedEquiv h σ).symm (g, t)).val c =
       fibreCard g.val c +
       (Finset.univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} =>
         t i = c)).card := by
@@ -113,7 +113,7 @@ theorem mixedFixedEquiv_symm_fibreCard (h : m ≤ n)
   -- {i : Fin n // F i = c} ≃ {j : Fin m // g j = c} ⊕ {s : tail // t s = c}
   -- F = ((mixedFixedEquiv h σ).symm (g, t)).1, definitionally the dite function
   have glue_eq : ∀ (i : Fin n),
-      ((mixedFixedEquiv h σ).symm (g, t)).1 i =
+      ((mixedFixedEquiv h σ).symm (g, t)).val i =
         if hi : (i : ℕ) < m then g.val ⟨i, hi⟩
         else t ⟨i, by omega⟩ := fun _ => rfl
   refine {
@@ -125,7 +125,7 @@ theorem mixedFixedEquiv_symm_fibreCard (h : m ≤ n)
           ⟨⟨i, Nat.not_lt.mp him⟩, by rw [glue_eq, dite_eq_right him] at hi; exact hi⟩
     invFun := fun x => x.elim
       (fun ⟨j, hj⟩ => ⟨Fin.castLE h j, by
-        have : (Fin.castLE h j : ℕ) < m := j.2
+        have : (Fin.castLE h j : ℕ) < m := j.isLt
         rw [glue_eq, dite_eq_left this]; convert hj using 1; exact Fin.ext rfl⟩)
       (fun ⟨s, hs⟩ => ⟨s.val, by
         have : ¬ (s.val : ℕ) < m := Nat.not_lt.mpr s.property
@@ -140,7 +140,7 @@ theorem mixedFixedEquiv_symm_fibreCard (h : m ≤ n)
     · exact Subtype.ext rfl
   · rintro (⟨j, hj⟩ | ⟨s, hs⟩)
     · dsimp only [Sum.elim_inl]
-      rw [dite_eq_left (show (Fin.castLE h j : ℕ) < m from j.2)]
+      rw [dite_eq_left (show (Fin.castLE h j : ℕ) < m from j.isLt)]
       exact congr_arg Sum.inl (Subtype.ext (Fin.ext rfl))
     · dsimp only [Sum.elim_inr]
       simp only [dite_eq_right (show ¬ (s.val : ℕ) < m from Nat.not_lt.mpr s.property)]

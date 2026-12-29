@@ -52,7 +52,7 @@ theorem colourChar_viaEmbedding {m n N : ℕ} (h : m ≤ n)
       {f : Fin n → Fin N // (∀ j, fibreCard f j = α j) ∧ f ∘ ⇑ι = f} ≃
       {p : {g : Fin m → Fin N // g ∘ ⇑σ = g} × ({i : Fin n // m ≤ (i : ℕ)} → Fin
         N) //
-        ∀ a, fibreCard p.1.1 a +
+        ∀ a, fibreCard p.1.val a +
           (univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} => p.2 i = a)).card =
             α a} :=
     (Equiv.subtypeEquivRight (fun _ => And.comm)).trans
@@ -66,7 +66,7 @@ theorem colourChar_viaEmbedding {m n N : ℕ} (h : m ≤ n)
   have lhs_eq : colourChar α ι =
       Fintype.card {p : {g : Fin m → Fin N // g ∘ ⇑σ = g} ×
         ({i : Fin n // m ≤ (i : ℕ)} → Fin N) //
-        ∀ a, fibreCard p.1.1 a +
+        ∀ a, fibreCard p.1.val a +
           (univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} => p.2 i = a)).card =
             α a} := by
     change (univ.filter _).card = _
@@ -77,7 +77,7 @@ theorem colourChar_viaEmbedding {m n N : ℕ} (h : m ≤ n)
   set S := (univ :
       Finset ({g : Fin m → Fin N // g ∘ ⇑σ = g} × ({i : Fin n // m ≤ (i : ℕ)} →
         Fin N))).filter
-    (fun p => ∀ a, fibreCard p.1.1 a +
+    (fun p => ∀ a, fibreCard p.1.val a +
       (univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} => p.2 i = a)).card = α
         a) with S_def
   set cmap := fun (p : {g : Fin m → Fin N // g ∘ ⇑σ = g} ×

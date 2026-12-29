@@ -38,8 +38,8 @@ theorem pair_exists_content (s : Sym (Fin k × Fin k) n) :
   classical
   have hlen : s.val.toList.length = n := by
     rw [Multiset.length_toList]
-    exact s.2
-  refine ⟨fun i => s.val.toList.get ⟨i.1, by omega⟩,
+    exact s.property
+  refine ⟨fun i => s.val.toList.get ⟨i.val, by omega⟩,
     Subtype.ext ?_⟩
   rw [show (pairContentSym (fun i : Fin n =>
       s.val.toList.get ⟨i.val, by omega⟩)).val =

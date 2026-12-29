@@ -123,13 +123,13 @@ theorem sum_fixing_cycleProd (H1 : PermCongrCT) (H2 : SigmaCT)
   calc ∑ π ∈ Finset.univ.filter
         (fun π : Equiv.Perm (Fin n) => f ∘ π = f), cycleProd t π
       = ∑ πh : {π : Equiv.Perm (Fin n) // f ∘ π = f},
-          cycleProd t πh.1 :=
+          cycleProd t πh.val :=
         Finset.sum_subtype _ (fun π => by simp) _
     _ = ∑ σ : ∀ j : Fin N, Equiv.Perm {i : Fin n // f i = j},
           cycleProd t (ofFibrePerms f σ) := by
         rw [← Equiv.sum_comp (fixingEquiv f).symm
           (fun πh : {π : Equiv.Perm (Fin n) // f ∘ π = f} =>
-            cycleProd t πh.1)]
+            cycleProd t πh.val)]
         refine Finset.sum_congr rfl fun σ _ => ?_
         rw [fixingEquiv_symm_apply]
     _ = ∑ σ : ∀ j : Fin N, Equiv.Perm {i : Fin n // f i = j},
