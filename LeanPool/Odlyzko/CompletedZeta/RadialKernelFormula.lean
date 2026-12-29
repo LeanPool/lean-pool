@@ -84,7 +84,7 @@ variable [IsTotallyComplex K]
 open Classical in
 theorem prod_complexPlace_eq_prod_infinitePlace
     (f : InfinitePlace K → ℝ) :
-    (∏ w : {w : InfinitePlace K // IsComplex w}, f w.1) =
+    (∏ w : {w : InfinitePlace K // IsComplex w}, f w.val) =
       ∏ w : InfinitePlace K, f w := by
   classical
   symm
