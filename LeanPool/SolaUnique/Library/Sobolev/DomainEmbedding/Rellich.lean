@@ -196,7 +196,7 @@ theorem DC2_extension_data {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
   have hw : WithLp.toLp (ENNReal.ofReal 1) (h1.toLp (⇑u.value), h2.toLp (⇑u.grad)) ∈
       sobolevSubmodule Ω 1 := by
     change HasWeakGradient Ω _ _
-    refine hasWeakGradient_congr_ae u.2 ?_ ?_
+    refine hasWeakGradient_congr_ae u.property ?_ ?_
     · exact (MemLp.coeFn_toLp h1).symm
     · filter_upwards [MemLp.coeFn_toLp h2] with x hx
       funext i
@@ -256,7 +256,7 @@ theorem DC2_extension_data {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
     ?_, fun x hx => indicator_of_notMem hx _, ?_, ?_, ?_⟩
   · -- the weak-gradient identity on `ℝⁿ`
     intro i φ hφ hc
-    obtain ⟨-, -, h3⟩ := (E w).2 i φ hφ hc (by simp)
+    obtain ⟨-, -, h3⟩ := (E w).property i φ hφ hc (by simp)
     rw [DC2_integral_top, DC2_integral_top] at h3
     have hcongr : (fun x => V x * fderiv ℝ φ x (Pi.single i 1)) =ᵐ[volume]
         fun x => (E w).value x * fderiv ℝ φ x (Pi.single i 1) :=

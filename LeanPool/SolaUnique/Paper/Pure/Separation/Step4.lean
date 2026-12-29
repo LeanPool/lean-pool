@@ -272,7 +272,8 @@ private theorem neighborhood_integral {n : ℕ} (P : Problem)
   exact Eventually.of_forall fun x : ↥(P.carrier Ω) => by
     change (Subtype.val '' N).indicator ψ (x : Fin n → ℝ) =
       w * (closureTest P Ω φ x * r x)
-    have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) := carrier_subset_closure P Ω x.2
+    have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) :=
+        carrier_subset_closure P Ω x.property
     by_cases hi : x ∈ N
     · have hy := mem_image_of_mem Subtype.val hi
       rw [indicator_of_mem hy]
@@ -532,7 +533,7 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hWeak (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ᵛ x, closureTest P Ω φ x ∂<•(dens (fHat j))) atTop
         (𝓝 (∫ᵛ x, closureTest P Ω φ x ∂<•lamD)) := by
-    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
+    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.property⟩,
       continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
     have hFun (j : ℕ) : (∫ᵛ x, ψ x ∂<•(dens (fHat j))) =

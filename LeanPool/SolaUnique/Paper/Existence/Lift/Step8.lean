@@ -88,7 +88,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         ∀ x, |φ x - ψ x| ≤ δ := by
   let K := Subtype.val '' tsupport φ
   have hK : IsCompact K := φ.hasCompactSupport.isCompact.image continuous_subtypeVal
-  have hsub : K ⊆ (Ω : Set (Fin n → ℝ)) := by rintro _ ⟨x, -, rfl⟩; exact x.2
+  have hsub : K ⊆ (Ω : Set (Fin n → ℝ)) := by rintro _ ⟨x, -, rfl⟩; exact x.property
   let g : (Fin n → ℝ) → ℝ := fun x => if h : x ∈ Problem.dirichlet.carrier Ω then φ ⟨x,h⟩ else 0
   have hzero (x) (hx : x ∉ K) : g x = 0 := by
     unfold g
@@ -103,7 +103,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         rw [continuousOn_iff_continuous_domRestrict]
         have he : (Ω : Set (Fin n → ℝ)).domRestrict g = fun x => φ x := by
           funext y
-          exact dite_eq_left y.2
+          exact dite_eq_left y.property
         rw [he]
         exact φ.continuous
       exact h.continuousAt (Ω.isOpen.mem_nhds hx)
@@ -117,7 +117,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     ⟨C + C, fun x y => (dist_le_norm_add_norm _ _).trans (add_le_add (hC _) (hC _))⟩⟩,
     fun _ => rfl, fun x => ?_⟩
   have h := hd x
-  rw [show g x = φ x from dite_eq_left x.2, dist_comm, Real.dist_eq] at h
+  rw [show g x = φ x from dite_eq_left x.property, dist_comm, Real.dist_eq] at h
   exact h
 
 open Classical in

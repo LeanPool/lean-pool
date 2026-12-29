@@ -149,7 +149,7 @@ private theorem zero_trace_smooth_sequence (w : W₀) :
     ∃ (ψ : ℕ → (Fin n → ℝ) → ℝ) (u : ℕ → W₀),
       (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i) ∧ tsupport (ψ i) ⊆ Ω ∧
         (u i : SobolevSpace Ω p).value =ᵐ[μ] ψ i) ∧ Tendsto u atTop (𝓝 w) := by
-  have hw : w.val ∈ (Submodule.span ℝ (smoothSobolevTests Ω p)).topologicalClosure := w.2
+  have hw : w.val ∈ (Submodule.span ℝ (smoothSobolevTests Ω p)).topologicalClosure := w.property
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe] at hw
   have hclosure : w.val ∈ closure (smoothSobolevTests Ω p) :=
     closure_mono span_smoothSobolevTests_subset hw

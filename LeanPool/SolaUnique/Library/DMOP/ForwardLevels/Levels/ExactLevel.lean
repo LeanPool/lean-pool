@@ -228,11 +228,12 @@ theorem DL1_masses {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n 
           mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
       _ = _ := by push_cast; ring
   obtain ⟨K2, hK2⟩ := hh2
-  have hy₂v : y₂.1.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+  have hy₂v : y₂.val.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       (fun x => (trunc k hk (trunc k hk (u x)) * k⁻¹) * (trunc k hk (trunc k hk (u x)) * k⁻¹)) := by
     filter_upwards [hy₂.1, hy₁v] with x h1 h2
     rw [h1, h2]
-  have E2 := key _ _ hK2 (fun t ht => by rw [hM1 t ht]) (fun t ht => by rw [hm1 t ht]) y₂.1 y₂.2
+  have E2 := key _ _ hK2 (fun t ht => by rw [hM1 t ht]) (fun t ht => by rw [hm1 t ht]) y₂.val
+      y₂.property
     hy₂v
   rw [hk1, hk1'] at E2
   constructor <;> linarith

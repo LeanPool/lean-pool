@@ -104,7 +104,7 @@ theorem DE1_integral_ballDensity (m : Measure (Fin n → ℝ)) [IsFiniteMeasure 
   have h := lintegral_coe_eq_integral (de1BallDensity m δ) hi
   rw [hl] at h
   rw [measureReal_def, h]
-  exact (ENNReal.toReal_ofReal (integral_nonneg fun x => (de1BallDensity m δ x).2)).symm
+  exact (ENNReal.toReal_ofReal (integral_nonneg fun x => (de1BallDensity m δ x).val_nonneg)).symm
 
 /-- Averaging over balls of radius `δ` moves the action on a continuous compactly supported `ψ` by
 at most `η m(ℝⁿ)` when `ψ` oscillates by at most `η` at distance `< δ` (Fubini). -/
@@ -277,7 +277,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     rw [hm, Measure.map_apply measurable_subtypeVal
       (show MeasurableSet (Ω : Set (Fin n → ℝ))ᶜ from hΩm.compl)]
     convert measure_empty (μ := (μ0 : Measure ↥(Problem.dirichlet.carrier Ω)))
-    refine Set.eq_empty_iff_forall_notMem.2 fun x hx => hx x.2
+    refine Set.eq_empty_iff_forall_notMem.2 fun x hx => hx x.property
   have hmU : m (⋃ j, E j) = m Set.univ := by
     refine le_antisymm (measure_mono (Set.subset_univ _)) ?_
     calc m Set.univ ≤ m ((⋃ j, E j) ∪ (Ω : Set (Fin n → ℝ))ᶜ) := by
@@ -322,7 +322,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     have hψv : ∀ x : ↥(Problem.dirichlet.carrier Ω), ψ x = φ x := fun x =>
       Subtype.val_injective.extend_apply _ _ x
     have hψ0 : ∀ y, y ∉ (Ω : Set (Fin n → ℝ)) → ψ y = 0 := fun y hy => by
-      rw [hψ, Function.extend_apply' _ _ _ fun ⟨a, ha⟩ => hy (ha ▸ a.2)]
+      rw [hψ, Function.extend_apply' _ _ _ fun ⟨a, ha⟩ => hy (ha ▸ a.property)]
       rfl
     obtain ⟨B, hB⟩ := hψc.bounded_above_of_compact_support hψs
     have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)

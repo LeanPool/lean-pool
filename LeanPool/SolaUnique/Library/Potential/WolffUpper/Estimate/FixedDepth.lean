@@ -568,7 +568,7 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
       refine le_iInf fun y => iInf_le_of_le ⟨y, ?_⟩ le_rfl
       change len ((y : Fin n → ℝ) - x) ≤ R / 2 ^ N
       rw [hN0, pow_zero, div_one]
-      exact le_of_lt y.2
+      exact le_of_lt y.property
     · obtain ⟨y, hy, mh, hmh, hle⟩ := hreal b x R hR hb hm h m hc H hsup hRz hh0 N hN
       refine ⟨h y, iInf_le (fun z : {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N} => (h z : EReal))
         ⟨y, hy⟩, ?_⟩
