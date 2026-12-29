@@ -544,7 +544,7 @@ theorem abs_avg_vP_le_Mv {P : DyadicCube d} (hP : (D.second R hR hRs hFR).Good P
   have h2 : lpNorm (TestFun.truncateₗ P (D.vP R) : (Fin d → ℝ) → ℝ) D.r ≤
       (2 ^ d * D.B / D.ε * P.vol) ^ (1 / D.r) := by
     refine TestFun.lpNorm_le_rpow_of_integral_le _ hr0 ?_
-    rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (TestFun.truncateₗ P (D.vP R)).2 _),
+    rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (TestFun.truncateₗ P (D.vP R)).property _),
       TestFun.lpNorm_truncateₗ_rpow P _ hr0]
     refine (D.setIntegral_vP_rpow_le hR hRs hFR hP).trans (le_of_eq ?_)
     calc 2 ^ d / D.ε * (P.vol / R.vol) * (D.B * R.vol)
@@ -694,7 +694,7 @@ private theorem integral_smul_cube_difference_mul (T : DyadicCube d) (w : TestFu
   change ∫ x, (θ : (Fin d → ℝ) → ℝ) x * (w : (Fin d → ℝ) → ℝ) x = _
   have hint : ∀ P : DyadicCube d,
       Integrable (P.toSet.indicator (w : (Fin d → ℝ) → ℝ)) volume :=
-    fun P => (TestFun.integrable w.2).indicator P.measurableSet_toSet
+    fun P => (TestFun.integrable w.property).indicator P.measurableSet_toSet
   have e : ∀ x, (θ : (Fin d → ℝ) → ℝ) x * (w : (Fin d → ℝ) → ℝ) x =
       a * (c T * T.toSet.indicator (w : (Fin d → ℝ) → ℝ) x
         - ∑ T' ∈ children T, c T' *
@@ -829,7 +829,7 @@ theorem abs_fthree_le (x : Fin d → ℝ) : |(D.fthree hR hRs hFR : (Fin d → �
 
 theorem eLpNorm_fthree_le :
     eLpNorm (D.fthree hR hRs hFR : (Fin d → ℝ) → ℝ) ⊤ volume ≤ 1 := by
-  rw [eLpNorm_exponent_top (TestFun.memLp (D.fthree hR hRs hFR).2 ⊤).aestronglyMeasurable]
+  rw [eLpNorm_exponent_top (TestFun.memLp (D.fthree hR hRs hFR).property ⊤).aestronglyMeasurable]
   refine (eLpNormEssSup_le_of_ae_bound (C := 1) (Filter.Eventually.of_forall fun x => ?_)).trans
     (by rw [ENNReal.ofReal_one])
   rw [Real.norm_eq_abs]
@@ -969,7 +969,8 @@ theorem abs_integral_ThetaT_mul_le (hG : D.GBound) (w : TestFun d) :
       rw [ThetaT, Submodule.coe_sum, Finset.sum_apply, Finset.sum_mul]
     have hint : ∀ T : DyadicCube d, Integrable (fun x =>
         (D.thetaT hR hRs hFR T : (Fin d → ℝ) → ℝ) x * (w : (Fin d → ℝ) → ℝ) x) volume :=
-      fun T => (TestFun.memLp (D.thetaT hR hRs hFR T).2 2).integrable_mul (TestFun.memLp w.2 2)
+      fun T => (TestFun.memLp (D.thetaT hR hRs hFR T).property 2).integrable_mul
+          (TestFun.memLp w.property 2)
     simp_rw [e]
     rw [integral_finsetSum _ fun T _ => hint T]
     exact Finset.sum_congr rfl fun T hT => by simp only [hα, hT, ↓reduceIte]
@@ -993,14 +994,15 @@ theorem abs_integral_ThetaT_mul_le (hG : D.GBound) (w : TestFun d) :
       have h6 := T.vol_pos.le
       positivity
   have h271 := D.C271_spec (D.CφT * D.KQ * D.Cmart) R (D.prunedH hR hRs hFR) w
-    (D.fthree hR hRs hFR) α hC₀ (TestFun.memLp (D.prunedH hR hRs hFR).2 _)
-    (TestFun.memLp w.2 _) (TestFun.memLp (D.fthree hR hRs hFR).2 _)
+    (D.fthree hR hRs hFR) α hC₀ (TestFun.memLp (D.prunedH hR hRs hFR).property _)
+    (TestFun.memLp w.property _) (TestFun.memLp (D.fthree hR hRs hFR).property _)
     (D.eLpNorm_fthree_le hR hRs hFR) hα_le
   -- the right-hand side is finite
   have hE₁ : eLpNorm (truncate R (D.prunedH hR hRs hFR : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r)
-      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.prunedH hR hRs hFR)).2 _).eLpNorm_ne_top
+      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.prunedH hR hRs hFR)).property
+          _).eLpNorm_ne_top
   have hE₂ : eLpNorm (truncate R (w : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r') volume ≠ ⊤ :=
-    (TestFun.memLp (TestFun.truncateₗ R w).2 _).eLpNorm_ne_top
+    (TestFun.memLp (TestFun.truncateₗ R w).property _).eLpNorm_ne_top
   have hfin : ENNReal.ofReal (D.C271 * (D.CφT * D.KQ * D.Cmart)) *
       (eLpNorm (truncate R (D.prunedH hR hRs hFR : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r) volume *
         eLpNorm (truncate R (w : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r') volume) ≠ ⊤ :=
@@ -1109,8 +1111,8 @@ theorem integral_ThetaT_mul_wdual :
   have hr0 : 0 < D.r := zero_lt_one.trans D.hr
   rw [D.integral_eq_sum_partR hR hRs hFR (f := fun x =>
       (D.ThetaT hR hRs hFR : (Fin d → ℝ) → ℝ) x * (D.wdual hR hRs hFR : (Fin d → ℝ) → ℝ) x)
-    ((TestFun.memLp (D.ThetaT hR hRs hFR).2 2).integrable_mul
-      (TestFun.memLp (D.wdual hR hRs hFR).2 2))
+    ((TestFun.memLp (D.ThetaT hR hRs hFR).property 2).integrable_mul
+      (TestFun.memLp (D.wdual hR hRs hFR).property 2))
     (fun x hx => by
       show (D.ThetaT hR hRs hFR : (Fin d → ℝ) → ℝ) x * (D.wdual hR hRs hFR : (Fin d → ℝ) → ℝ) x = 0
       rw [D.ThetaT_supportedOn hR hRs hFR x hx, zero_mul])]
@@ -1129,7 +1131,7 @@ theorem lpNorm_ThetaT_rpow_eq :
     lpNorm (D.ThetaT hR hRs hFR : (Fin d → ℝ) → ℝ) D.r ^ D.r =
       ∑ P ∈ D.partR hR hRs hFR, |D.cT hR hRs hFR P| ^ D.r * P.vol := by
   have hr0 : 0 < D.r := zero_lt_one.trans D.hr
-  rw [lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.ThetaT hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.ThetaT hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partR hR hRs hFR (D.ThetaT_supportedOn hR hRs hFR) hr0]
   refine Finset.sum_congr rfl fun P hP => ?_
   have e : ∫ x in P.toSet, |(D.ThetaT hR hRs hFR : (Fin d → ℝ) → ℝ) x| ^ D.r =
@@ -1145,7 +1147,7 @@ theorem lpNorm_wdual_rpow_eq :
     lpNorm (D.wdual hR hRs hFR : (Fin d → ℝ) → ℝ) D.r' ^ D.r' =
       ∑ P ∈ D.partR hR hRs hFR, |D.cT hR hRs hFR P| ^ D.r * P.vol := by
   have hr'0 := D.r'_pos
-  rw [lpNorm_rpow_eq_integral hr'0 (TestFun.memLp (D.wdual hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hr'0 (TestFun.memLp (D.wdual hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partR hR hRs hFR (D.wdual_supportedOn hR hRs hFR) hr'0]
   refine Finset.sum_congr rfl fun P hP => ?_
   have e : ∫ x in P.toSet, |(D.wdual hR hRs hFR : (Fin d → ℝ) → ℝ) x| ^ D.r' =
@@ -1643,8 +1645,8 @@ theorem lpNorm_thetaG_rpow_le :
   have hq0 : 0 < D.q := by linarith [D.hq]
   have hε := D.ε_pos
   have hB : 0 ≤ D.B := by linarith [D.hB]
-  rw [lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.thetaG hR hRs hFR).2 _),
-    lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.ThetaG hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.thetaG hR hRs hFR).property _),
+    lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.ThetaG hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partRG hR hRs hFR (D.thetaG_supportedOn hR hRs hFR) hq0,
     D.integral_abs_rpow_eq_sum_partRG hR hRs hFR (D.ThetaG_supportedOn hR hRs hFR) hq0,
     Finset.mul_sum]
@@ -1686,7 +1688,7 @@ theorem lpNorm_thetaG_le :
   have hC : 0 ≤ 2 ^ d * D.B / D.ε := by positivity
   have h := TestFun.lpNorm_le_rpow_of_integral_le (D.thetaG hR hRs hFR) hq0
     (C := 2 ^ d * D.B / D.ε * lpNorm (D.ThetaG hR hRs hFR : (Fin d → ℝ) → ℝ) D.q ^ D.q) (by
-      rw [← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.thetaG hR hRs hFR).2 _)]
+      rw [← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.thetaG hR hRs hFR).property _)]
       exact D.lpNorm_thetaG_rpow_le hR hRs hFR)
   refine h.trans (le_of_eq ?_)
   rw [Real.mul_rpow hC (Real.rpow_nonneg (lpNorm_nonneg _ _) _), one_div,
@@ -2036,7 +2038,7 @@ theorem abs_fthreeG_le (x : Fin d → ℝ) : |(D.fthreeG hR hRs hFR : (Fin d →
 
 theorem eLpNorm_fthreeG_le :
     eLpNorm (D.fthreeG hR hRs hFR : (Fin d → ℝ) → ℝ) ⊤ volume ≤ 1 := by
-  rw [eLpNorm_exponent_top (TestFun.memLp (D.fthreeG hR hRs hFR).2 ⊤).aestronglyMeasurable]
+  rw [eLpNorm_exponent_top (TestFun.memLp (D.fthreeG hR hRs hFR).property ⊤).aestronglyMeasurable]
   refine (eLpNormEssSup_le_of_ae_bound (C := 1) (Filter.Eventually.of_forall fun x => ?_)).trans
     (by rw [ENNReal.ofReal_one])
   rw [Real.norm_eq_abs]
@@ -2168,7 +2170,8 @@ theorem abs_integral_ThetaGT_mul_le (w : TestFun d) :
       rw [ThetaGT, Submodule.coe_sum, Finset.sum_apply, Finset.sum_mul]
     have hint : ∀ T : DyadicCube d, Integrable (fun x =>
         (D.thetaGT hR hRs hFR T : (Fin d → ℝ) → ℝ) x * (w : (Fin d → ℝ) → ℝ) x) volume :=
-      fun T => (TestFun.memLp (D.thetaGT hR hRs hFR T).2 2).integrable_mul (TestFun.memLp w.2 2)
+      fun T => (TestFun.memLp (D.thetaGT hR hRs hFR T).property 2).integrable_mul
+          (TestFun.memLp w.property 2)
     simp_rw [e]
     rw [integral_finsetSum _ fun T _ => hint T]
     exact Finset.sum_congr rfl fun T hT => by simp only [hα, hT, ↓reduceIte]
@@ -2190,13 +2193,13 @@ theorem abs_integral_ThetaGT_mul_le (w : TestFun d) :
       have h6 := T.vol_pos.le
       positivity
   have h271 := D.C271q_spec (D.Cψ hR hRs hFR * D.CmartG) R (D.ghat R) w
-    (D.fthreeG hR hRs hFR) α hC₀ (TestFun.memLp (D.ghat R).2 _)
-    (TestFun.memLp w.2 _) (TestFun.memLp (D.fthreeG hR hRs hFR).2 _)
+    (D.fthreeG hR hRs hFR) α hC₀ (TestFun.memLp (D.ghat R).property _)
+    (TestFun.memLp w.property _) (TestFun.memLp (D.fthreeG hR hRs hFR).property _)
     (D.eLpNorm_fthreeG_le hR hRs hFR) hα_le
   have hE₁ : eLpNorm (truncate R (D.ghat R : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.q)
-      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.ghat R)).2 _).eLpNorm_ne_top
+      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.ghat R)).property _).eLpNorm_ne_top
   have hE₂ : eLpNorm (truncate R (w : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.q') volume ≠ ⊤ :=
-    (TestFun.memLp (TestFun.truncateₗ R w).2 _).eLpNorm_ne_top
+    (TestFun.memLp (TestFun.truncateₗ R w).property _).eLpNorm_ne_top
   have hfin : ENNReal.ofReal (D.C271q * (D.Cψ hR hRs hFR * D.CmartG)) *
       (eLpNorm (truncate R (D.ghat R : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.q) volume *
         eLpNorm (truncate R (w : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.q') volume) ≠ ⊤ :=
@@ -2271,8 +2274,8 @@ theorem integral_ThetaGT_mul_wdualG :
   have hq0 : 0 < D.q := zero_lt_one.trans D.hq
   rw [D.integral_eq_sum_partRG hR hRs hFR (f := fun x =>
       (D.ThetaGT hR hRs hFR : (Fin d → ℝ) → ℝ) x * (D.wdualG hR hRs hFR : (Fin d → ℝ) → ℝ) x)
-    ((TestFun.memLp (D.ThetaGT hR hRs hFR).2 2).integrable_mul
-      (TestFun.memLp (D.wdualG hR hRs hFR).2 2))
+    ((TestFun.memLp (D.ThetaGT hR hRs hFR).property 2).integrable_mul
+      (TestFun.memLp (D.wdualG hR hRs hFR).property 2))
     (fun x hx => by
       show (D.ThetaGT hR hRs hFR : (Fin d → ℝ) → ℝ) x * (D.wdualG hR hRs hFR : (Fin d → ℝ) → ℝ) x =
         0
@@ -2293,7 +2296,7 @@ theorem lpNorm_ThetaGT_rpow_eq :
     lpNorm (D.ThetaGT hR hRs hFR : (Fin d → ℝ) → ℝ) D.q ^ D.q =
       ∑ P ∈ D.partRG hR hRs hFR, |D.cTG hR hRs hFR P| ^ D.q * P.vol := by
   have hq0 : 0 < D.q := zero_lt_one.trans D.hq
-  rw [lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.ThetaGT hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hq0 (TestFun.memLp (D.ThetaGT hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partRG hR hRs hFR (D.ThetaGT_supportedOn hR hRs hFR) hq0]
   refine Finset.sum_congr rfl fun P hP => ?_
   have e : ∫ x in P.toSet, |(D.ThetaGT hR hRs hFR : (Fin d → ℝ) → ℝ) x| ^ D.q =
@@ -2308,7 +2311,7 @@ theorem lpNorm_wdualG_rpow_eq :
     lpNorm (D.wdualG hR hRs hFR : (Fin d → ℝ) → ℝ) D.q' ^ D.q' =
       ∑ P ∈ D.partRG hR hRs hFR, |D.cTG hR hRs hFR P| ^ D.q * P.vol := by
   have hq'0 := D.q'_pos
-  rw [lpNorm_rpow_eq_integral hq'0 (TestFun.memLp (D.wdualG hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hq'0 (TestFun.memLp (D.wdualG hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partRG hR hRs hFR (D.wdualG_supportedOn hR hRs hFR) hq'0]
   refine Finset.sum_congr rfl fun P hP => ?_
   have e : ∫ x in P.toSet, |(D.wdualG hR hRs hFR : (Fin d → ℝ) → ℝ) x| ^ D.q' =
@@ -2748,7 +2751,7 @@ theorem lpNorm_truncateₗ_vP_le {P : DyadicCube d} (hP : (D.second R hR hRs hFR
   have hr0 : 0 < D.r := zero_lt_one.trans D.hr
   have hR0 := R.vol_pos
   refine TestFun.lpNorm_le_rpow_of_integral_le _ hr0 ?_
-  rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (TestFun.truncateₗ P (D.vP R)).2 _),
+  rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (TestFun.truncateₗ P (D.vP R)).property _),
     TestFun.lpNorm_truncateₗ_rpow P _ hr0]
   refine (D.setIntegral_vP_rpow_le hR hRs hFR hP).trans (le_of_eq ?_)
   calc 2 ^ d / D.ε * (P.vol / R.vol) * (D.B * R.vol)
@@ -3598,9 +3601,10 @@ theorem sum_setT2_le (hG : D.GBound) (hrq : 1 / D.r + 1 / D.q ≤ 1) :
       positivity
   -- finiteness and the conversion to real numbers
   have hE₁ : eLpNorm (truncate R (D.prunedH hR hRs hFR : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r)
-      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.prunedH hR hRs hFR)).2 _).eLpNorm_ne_top
+      volume ≠ ⊤ := (TestFun.memLp (TestFun.truncateₗ R (D.prunedH hR hRs hFR)).property
+          _).eLpNorm_ne_top
   have hE₂ : eLpNorm (truncate R (D.ghat R : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.q) volume ≠ ⊤ :=
-    (TestFun.memLp (TestFun.truncateₗ R (D.ghat R)).2 _).eLpNorm_ne_top
+    (TestFun.memLp (TestFun.truncateₗ R (D.ghat R)).property _).eLpNorm_ne_top
   have hsub : ∀ T ∈ D.setT2 hR hRs hFR, T ∈ R.tree := fun T hT =>
     D.subset_R_of_mem_setF2 hR hRs hFR ((D.mem_setT2 hR hRs hFR).mp hT).1
   have h2 : ∑ T ∈ D.setT2 hR hRs hFR, ‖α T‖ₑ ≤ ∑' T : R.tree, ‖α T‖ₑ := by
@@ -3621,13 +3625,13 @@ theorem sum_setT2_le (hG : D.GBound) (hrq : 1 / D.r + 1 / D.q ≤ 1) :
       have hs'0 : 0 < s' := by linarith only [hs'1]
       have h272 := D.C272_spec hrq hlt C₀ R (D.prunedH hR hRs hFR) (D.ghat R) (TestFun.ind R)
         (D.fthreeG hR hRs hFR) (D.fthree hR hRs hFR) α hC₀
-        (TestFun.memLp (D.prunedH hR hRs hFR).2 _)
-        (TestFun.memLp (D.ghat R).2 _) (TestFun.memLp (TestFun.ind R).2 _)
-        (TestFun.memLp (D.fthreeG hR hRs hFR).2 _) (D.eLpNorm_fthreeG_le hR hRs hFR)
-        (TestFun.memLp (D.fthree hR hRs hFR).2 _) (D.eLpNorm_fthree_le hR hRs hFR) hα_le
+        (TestFun.memLp (D.prunedH hR hRs hFR).property _)
+        (TestFun.memLp (D.ghat R).property _) (TestFun.memLp (TestFun.ind R).property _)
+        (TestFun.memLp (D.fthreeG hR hRs hFR).property _) (D.eLpNorm_fthreeG_le hR hRs hFR)
+        (TestFun.memLp (D.fthree hR hRs hFR).property _) (D.eLpNorm_fthree_le hR hRs hFR) hα_le
       have hE₃ : eLpNorm (truncate R ((TestFun.ind R : TestFun d) : (Fin d → ℝ) → ℝ))
           (ENNReal.ofReal s') volume ≠ ⊤ :=
-        (TestFun.memLp (TestFun.truncateₗ R (TestFun.ind R)).2 _).eLpNorm_ne_top
+        (TestFun.memLp (TestFun.truncateₗ R (TestFun.ind R)).property _).eLpNorm_ne_top
       have hfin : ENNReal.ofReal (D.C272 hrq * C₀) *
           (eLpNorm (truncate R (D.prunedH hR hRs hFR : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r)
               volume *
@@ -3667,9 +3671,9 @@ theorem sum_setT2_le (hG : D.GBound) (hrq : 1 / D.r + 1 / D.q ≤ 1) :
         rwa [hone T hT, mul_one] at h
       have h272 := D.C272_spec_one hrq hlt C₀ R (D.prunedH hR hRs hFR) (D.ghat R)
         (D.fthreeG hR hRs hFR) (D.fthree hR hRs hFR) α hC₀
-        (TestFun.memLp (D.prunedH hR hRs hFR).2 _) (TestFun.memLp (D.ghat R).2 _)
-        (TestFun.memLp (D.fthreeG hR hRs hFR).2 _) (D.eLpNorm_fthreeG_le hR hRs hFR)
-        (TestFun.memLp (D.fthree hR hRs hFR).2 _) (D.eLpNorm_fthree_le hR hRs hFR) hα_le'
+        (TestFun.memLp (D.prunedH hR hRs hFR).property _) (TestFun.memLp (D.ghat R).property _)
+        (TestFun.memLp (D.fthreeG hR hRs hFR).property _) (D.eLpNorm_fthreeG_le hR hRs hFR)
+        (TestFun.memLp (D.fthree hR hRs hFR).property _) (D.eLpNorm_fthree_le hR hRs hFR) hα_le'
       have hfin : ENNReal.ofReal (D.C272 hrq * C₀) *
           (eLpNorm (truncate R (D.prunedH hR hRs hFR : (Fin d → ℝ) → ℝ)) (ENNReal.ofReal D.r)
               volume *
@@ -3906,7 +3910,7 @@ theorem twoSlotForm_eq_zero_of_FP_eq_zero (h : D.FP R = 0) (ρ ρ' : TestFun d) 
   apply D.T.form_eq_zero_of_ae_zero _ j
   rw [Function.update_of_ne hj.1, Function.update_of_ne hj.2]
   have hp : 0 < D.p.p j := by linarith [D.p.one_lt j]
-  have hmem := TestFun.memLp (TestFun.truncateₗ R (D.g j)).2 (ENNReal.ofReal (D.p.p j))
+  have hmem := TestFun.memLp (TestFun.truncateₗ R (D.g j)).property (ENNReal.ofReal (D.p.p j))
   have h0 : eLpNorm (TestFun.truncateₗ R (D.g j) : (Fin d → ℝ) → ℝ) (ENNReal.ofReal (D.p.p j))
       volume = 0 := by
     unfold lpNorm at hj0
@@ -4633,7 +4637,7 @@ theorem exists_kernelScale (T : PerfectCZForm d n) (p : HolderTuple n) :
   obtain ⟨K, hK, hform⟩ := T.truncation
   obtain ⟨m, c, g, hsum⟩ := Submodule.mem_span_set'.mp hK
   choose P hP using fun t => (show ∃ P : Fin n → DyadicCube d, (∀ i j, (P i).m = (P j).m) ∧
-    ((g t : (Fin n → Fin d → ℝ) → ℝ) = (DyadicCube.prodSet P).indicator 1) from (g t).2)
+    ((g t : (Fin n → Fin d → ℝ) → ℝ) = (DyadicCube.prodSet P).indicator 1) from (g t).property)
   set s : ℤ := -(∑ t, ∑ j, |(P t j).m|) with hs_def
   have hs : ∀ t j, s ≤ (P t j).m := by
     intro t j
@@ -5306,7 +5310,7 @@ theorem vol_rpow_le_lpNorm {P : DyadicCube d} {φ : TestFun d}
     (hφ : SupportedOn (φ : (Fin d → ℝ) → ℝ) P) (hmean : ∫ x, (φ : (Fin d → ℝ) → ℝ) x = P.vol)
     {q : ℝ} (hq : 1 ≤ q) : P.vol ^ (1 / q) ≤ lpNorm (φ : (Fin d → ℝ) → ℝ) q := by
   have hV := P.vol_pos
-  have hH := abs_integral_indicator_le hq (TestFun.memLp φ.2 _) P
+  have hH := abs_integral_indicator_le hq (TestFun.memLp φ.property _) P
   have e : P.toSet.indicator (φ : (Fin d → ℝ) → ℝ) = φ := by
     funext x
     by_cases hx : x ∈ P.toSet
@@ -5573,7 +5577,7 @@ theorem _root_.MirekThiele.PerfectCZForm.form_eq_zero_of_lpNorm_eq_zero (T : Per
     (f : Fin n → TestFun d) (j : Fin n) {r : ℝ} (hr : 0 < r)
     (h : lpNorm (f j : (Fin d → ℝ) → ℝ) r = 0) : T.form f = 0 := by
   apply T.form_eq_zero_of_ae_zero f j
-  have hmem := TestFun.memLp (f j).2 (ENNReal.ofReal r)
+  have hmem := TestFun.memLp (f j).property (ENNReal.ofReal r)
   have h0 : eLpNorm (f j : (Fin d → ℝ) → ℝ) (ENNReal.ofReal r) volume = 0 := by
     unfold lpNorm at h
     exact ((ENNReal.toReal_eq_zero_iff _).mp h).resolve_right hmem.eLpNorm_ne_top
@@ -5636,9 +5640,9 @@ theorem exists_resolution (f : TestFun d) (Q₀ : DyadicCube d) :
     ∃ N : ℕ, ∀ T : DyadicCube d, T.toSet ⊆ Q₀.toSet → T.m = Q₀.m - N →
       ConstOn (f : (Fin d → ℝ) → ℝ) T := by
   have hf : (f : (Fin d → ℝ) → ℝ) ∈
-      Submodule.span ℝ (Set.range (DyadicCube.indicator (d := d))) := f.2
+      Submodule.span ℝ (Set.range (DyadicCube.indicator (d := d))) := f.property
   obtain ⟨M, c, g, hsum⟩ := Submodule.mem_span_set'.mp hf
-  choose P hP using fun i => Set.mem_range.mp (g i).2
+  choose P hP using fun i => Set.mem_range.mp (g i).property
   refine ⟨∑ i, (Q₀.m - (P i).m).toNat, fun T _ hTm x hx y hy => ?_⟩
   rw [← hsum]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
