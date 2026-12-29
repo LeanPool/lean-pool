@@ -246,7 +246,7 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
     have eq : V.domRestrict (q ∘ s.h i) ⁻¹' C =
         ⋃ a, V.domRestrict (s.h a) ⁻¹' (Subtype.val '' (G.proj ⁻¹' C)) := by
       ext x
-      have hf := (hV x.2).2.2 i
+      have hf := (hV x.property).2.2 i
       rw [mem_iUnion]
       change q (s.h i x) ∈ C ↔ _
       constructor
@@ -262,7 +262,7 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
       hc.preimage (continuousOn_iff_continuous_domRestrict.mp <|
         continuousOn_of_forall_continuousAt fun _ hx => ((hV hx).2.1 a).continuousAt.tendsto)
   · intro x y h
-    exact Subtype.ext (@hW' (x, y) ⟨(hV x.2).1, (hV y.2).1⟩ h)
+    exact Subtype.ext (@hW' (x, y) ⟨(hV x.property).1, (hV y.property).1⟩ h)
   · intro S hS
     change IsOpen (G.proj ⁻¹' (V.domRestrict (q ∘ s.h i) '' S))
     have eq : G.proj ⁻¹' (V.domRestrict (q ∘ s.h i) '' S) =
@@ -271,15 +271,15 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
       rw [mem_preimage, mem_preimage, mem_iUnion]
       constructor
       · rintro ⟨x, hx, h⟩
-        obtain ⟨a, ha⟩ := ((hV x.2).2.2 i y).1 h.symm
+        obtain ⟨a, ha⟩ := ((hV x.property).2.2 i y).1 h.symm
         exact ⟨a, _, ⟨x, hx, rfl⟩, ha⟩
       · rintro ⟨a, z, ⟨x, hx, rfl⟩, ha⟩
-        exact ⟨x, hx, (((hV x.2).2.2 i y).2 ⟨a, ha⟩).symm⟩
+        exact ⟨x, hx, (((hV x.property).2.2 i y).2 ⟨a, ha⟩).symm⟩
     rw [eq]
     refine isOpen_induced (isOpen_iUnion fun a =>
       LocalHomeomorphismAt.isOpen_image (hVo.isOpenMap_subtypeVal _ hS) ?_)
     rintro _ ⟨x, _, rfl⟩
-    exact (hV x.2).2.1 a
+    exact (hV x.property).2.1 a
 
 theorem lh {x} (hx : x ∈ G.K) : LocalHomeomorphismAt q x := by
   obtain ⟨s, i, rfl⟩ := g.full x hx
@@ -305,7 +305,7 @@ theorem second [SecondCountableTopology Z] : SecondCountableTopology G.M := by
   let V := {x | LocalHomeomorphismAt q x}
   have hv : IsOpen V := isOpen_iff_mem_nhds.mpr fun _ hx => LocalHomeomorphismAt.eventually hx
   have hf : IsLocalHomeomorph (V.domRestrict q) :=
-    fun x => LocalHomeomorphismAt.comp (f := Subtype.val) x.2
+    fun x => LocalHomeomorphismAt.comp (f := Subtype.val) x.property
       (hv.isOpenEmbedding_subtypeVal.isLocalHomeomorph x)
   have hs : Function.Surjective (V.domRestrict q) := by
     intro m
