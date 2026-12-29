@@ -378,77 +378,203 @@ private theorem offDiagonalShiftBound (p0a p0b p1a p1b : B) (p0 p1 : ℝ) (hp01 
       hp0_box hp1_box)
   exact pow_le_pow_left₀ hsh_nn hsh_ub 2
 
+/-- The value `cLam` of the centered-form leaf check. -/
+private abbrev centeredCLam (b : BandSpec) (dlB : B) : B :=
+  bsel (dlB.exactEq B.zero) B.zero (b.lam.toB.mul dlB)
+
+/-- The value `cLamR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredCLamR (b : BandSpec) (dlB : B) : ℝ :=
+  if dlB.exactEq B.zero = true then 0 else b.lamR * dlB.lbOf
+
+/-- The value `bPdHi` of the centered-form leaf check. -/
+private abbrev centeredBPdHi (p0b p1b dhB : B) : B :=
+  ((B.one.sub dhB).mul p0b).add (dhB.mul p1b)
+
+/-- The value `pdHi` of the centered-form leaf check. -/
+private abbrev centeredPdHi (p0b p1b dhB : B) : B :=
+  (centeredBPdHi p0b p1b dhB).upperBall
+
+/-- The value `bP1dHi` of the centered-form leaf check. -/
+private abbrev centeredBP1dHi (p0b p1b dhB : B) : B :=
+  (dhB.mul p0b).add ((B.one.sub dhB).mul p1b)
+
+/-- The value `p1dHi` of the centered-form leaf check. -/
+private abbrev centeredP1dHi (p0b p1b dhB : B) : B :=
+  (centeredBP1dHi p0b p1b dhB).upperBall
+
+/-- The value `bPdLo` of the centered-form leaf check. -/
+private abbrev centeredBPdLo (p0a p1a dhB : B) : B :=
+  ((B.one.sub dhB).mul p0a).add (dhB.mul p1a)
+
+/-- The value `pdLo` of the centered-form leaf check. -/
+private abbrev centeredPdLo (p0a p1a dhB : B) : B :=
+  (centeredBPdLo p0a p1a dhB).lowerBall
+
+/-- The value `bP1dLo` of the centered-form leaf check. -/
+private abbrev centeredBP1dLo (p0a p1a dhB : B) : B :=
+  (dhB.mul p0a).add ((B.one.sub dhB).mul p1a)
+
+/-- The value `p1dLo` of the centered-form leaf check. -/
+private abbrev centeredP1dLo (p0a p1a dhB : B) : B :=
+  (centeredBP1dLo p0a p1a dhB).lowerBall
+
+/-- The value `fHi` of the centered-form leaf check. -/
+private abbrev centeredFHi (p0a p1b dhB : B) : B :=
+  ((((GArb (p0a.add (dhB.mul (p1b.sub p0a)))).add (GArb (p1b.sub (dhB.mul (p1b.sub p0a))))).sub
+    (GArb p0a)).sub (GArb p1b)).div (B.two.mul dhB)
+
+/-- The value `FR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredFR (dhB : B) : ℝ → ℝ → ℝ :=
+  fun x0 x1 => (GKern ((1 - dhB.ubOf) * x0 + dhB.ubOf * x1) + GKern (dhB.ubOf * x0 + (1 - dhB.ubOf)
+    * x1) - GKern x0 - GKern x1) / (2 * dhB.ubOf)
+
+/-- The value `dHiPt` of the centered-form leaf check. -/
+private abbrev centeredDHiPt (p0b p1a dhB : B) : B :=
+  ((((GArb (p0b.add (dhB.mul (p1a.sub p0b)))).add (GArb (p1a.sub (dhB.mul (p1a.sub p0b))))).sub
+    (GArb p0b)).sub (GArb p1a)).div B.two
+
+/-- The value `dOverD` of the centered-form leaf check. -/
+private abbrev centeredDOverD (p0b p1a dhB : B) : B :=
+  (centeredDHiPt p0b p1a dhB).lowerBall.div dhB
+
+/-- The value `zIv` of the centered-form leaf check. -/
+private abbrev centeredZIv (p0a p0b p1a p1b : B) : B :=
+  (p1a.sub p0b).hull (p1b.sub p0a)
+
+/-- The value `gpPd` of the centered-form leaf check. -/
+private abbrev centeredGpPd (p0a p0b p1a p1b dhB : B) : B :=
+  GDerivSafe (centeredPdLo p0a p1a dhB) (centeredPdHi p0b p1b dhB)
+
+/-- The value `gpP1d` of the centered-form leaf check. -/
+private abbrev centeredGpP1d (p0a p0b p1a p1b dhB : B) : B :=
+  GDerivSafe (centeredP1dLo p0a p1a dhB) (centeredP1dHi p0b p1b dhB)
+
+/-- The value `dF0Direct` of the centered-form leaf check. -/
+private abbrev centeredDF0Direct (p0a p0b p1a p1b dhB : B) : B :=
+  ((((B.one.sub dhB).mul (centeredGpPd p0a p0b p1a p1b dhB)).add (dhB.mul (centeredGpP1d p0a p0b p1a
+    p1b dhB))).sub (GDerivSafe p0a p0b)).div (B.two.mul dhB)
+
+/-- The value `dF0Mvt` of the centered-form leaf check. -/
+private abbrev centeredDF0Mvt (p0a p0b p1a p1b dhB gpp0 : B) : B :=
+  ((((centeredZIv p0a p0b p1a p1b).mul gpp0).add (centeredGpP1d p0a p0b p1a p1b dhB)).sub
+    (centeredGpPd p0a p0b p1a p1b dhB)).div B.two
+
+/-- The value `fIv` of the centered-form leaf check. -/
+private abbrev centeredFIv (p0a p0b p1a p1b dhB : B) : B :=
+  (centeredDOverD p0b p1a dhB).hull (centeredFHi p0a p1b dhB).upperBall
+
+/-- The value `spIv` of the centered-form leaf check. -/
+private abbrev centeredSpIv (b : BandSpec) (p0a p0b p1a p1b : B) : B :=
+  (b.al.toB.mul (GValEncl p1a p1b)).add ((B.one.sub b.al.toB).mul (GValEncl p0a p0b))
+
+/-- The value `shIv` of the centered-form leaf check. -/
+private abbrev centeredShIv (p0a p0b p1a p1b : B) : B :=
+  shEnclNonneg p0a p0b p1a p1b
+
+/-- The value `ftFac` of the centered-form leaf check. -/
+private abbrev centeredFtFac (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) : B :=
+  (centeredSpIv b p0a p0b p1a p1b).add ((B.two.mul (centeredCLam b dlB)).mul (centeredFIv p0a p0b
+    p1a p1b dhB))
+
+/-- The value `dP0` of the centered-form leaf check. -/
+private abbrev centeredDP0 (b : BandSpec) (p0a p0b p1a p1b dlB dhB dF0 : B) : B :=
+  ((dOverS2Arb dlB).mul ((dF0.mul (centeredFtFac b p0a p0b p1a p1b dlB dhB)).add ((centeredFIv p0a
+    p0b p1a p1b dhB).mul ((B.one.sub b.al.toB).mul (GDerivSafe p0a p0b))))).add ((B.two.mul
+    b.mu.toB).mul ((centeredShIv p0a p0b p1a p1b).mul (B.one.sub ((GDerivSafe p0a p0b).div fourL))))
+
+/-- The value `SpR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredSpR (b : BandSpec) : ℝ → ℝ → ℝ :=
+  fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0
+
+/-- The value `shR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredShR : ℝ → ℝ → ℝ :=
+  fun x0 x1 => fShReal x1 - fShReal x0
+
+/-- The value `dF1Direct` of the centered-form leaf check. -/
+private abbrev centeredDF1Direct (p0a p0b p1a p1b dhB : B) : B :=
+  (((dhB.mul (centeredGpPd p0a p0b p1a p1b dhB)).add ((B.one.sub dhB).mul (centeredGpP1d p0a p0b p1a
+    p1b dhB))).sub (GDerivSafe p1a p1b)).div (B.two.mul dhB)
+
+/-- The value `dF1Mvt` of the centered-form leaf check. -/
+private abbrev centeredDF1Mvt (p0a p0b p1a p1b dhB gpp1 : B) : B :=
+  ((((centeredZIv p0a p0b p1a p1b).neg.mul gpp1).add (centeredGpPd p0a p0b p1a p1b dhB)).sub
+    (centeredGpP1d p0a p0b p1a p1b dhB)).div B.two
+
+/-- The value `dP1` of the centered-form leaf check. -/
+private abbrev centeredDP1 (b : BandSpec) (p0a p0b p1a p1b dlB dhB dF1 : B) : B :=
+  ((dOverS2Arb dlB).mul ((dF1.mul (centeredFtFac b p0a p0b p1a p1b dlB dhB)).add ((centeredFIv p0a
+    p0b p1a p1b dhB).mul (b.al.toB.mul (GDerivSafe p1a p1b))))).sub ((B.two.mul b.mu.toB).mul
+    ((centeredShIv p0a p0b p1a p1b).mul (B.one.sub ((GDerivSafe p1a p1b).div fourL))))
+
+/-- The value `h0` of the centered-form leaf check. -/
+private abbrev centeredH0 (p0a p0b : B) : B :=
+  (p0b.sub (p0a.midPt p0b)).max ((p0a.midPt p0b).sub p0a)
+
+/-- The value `h1` of the centered-form leaf check. -/
+private abbrev centeredH1 (p1a p1b : B) : B :=
+  (p1b.sub (p1a.midPt p1b)).max ((p1a.midPt p1b).sub p1a)
+
+/-- The value `zm` of the centered-form leaf check. -/
+private abbrev centeredZm (p0a p0b p1a p1b : B) : B :=
+  (p1a.midPt p1b).sub (p0a.midPt p0b)
+
+/-- The value `fm` of the centered-form leaf check. -/
+private abbrev centeredFm (p0a p0b p1a p1b dhB : B) : B :=
+  ((((GArb ((p0a.midPt p0b).add (dhB.mul (centeredZm p0a p0b p1a p1b)))).add (GArb ((p1a.midPt
+    p1b).sub (dhB.mul (centeredZm p0a p0b p1a p1b))))).sub (GArb (p0a.midPt p0b))).sub (GArb
+    (p1a.midPt p1b))).div (B.two.mul dhB)
+
+/-- The value `spm` of the centered-form leaf check. -/
+private abbrev centeredSpm (b : BandSpec) (p0a p0b p1a p1b : B) : B :=
+  (b.al.toB.mul (GArb (p1a.midPt p1b))).add ((B.one.sub b.al.toB).mul (GArb (p0a.midPt p0b)))
+
+/-- The value `tm` of the centered-form leaf check. -/
+private abbrev centeredTm (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) : B :=
+  (centeredSpm b p0a p0b p1a p1b).add ((centeredCLam b dlB).mul (centeredFm p0a p0b p1a p1b dhB))
+
+/-- The value `shm` of the centered-form leaf check. -/
+private abbrev centeredShm (p0a p0b p1a p1b : B) : B :=
+  ((p1a.midPt p1b).sub ((GArb (p1a.midPt p1b)).div fourL)).sub ((p0a.midPt p0b).sub ((GArb
+    (p0a.midPt p0b)).div fourL))
+
+/-- The value `pm` of the centered-form leaf check. -/
+private abbrev centeredPm (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) : B :=
+  ((dOverS2Arb dlB).mul ((centeredFm p0a p0b p1a p1b dhB).mul (centeredTm b p0a p0b p1a p1b dlB
+    dhB))).sub (b.mu.toB.mul (centeredShm p0a p0b p1a p1b).sq)
+
+/-- The value `rad` of the centered-form leaf check. -/
+private abbrev centeredRad (b : BandSpec) (p0a p0b p1a p1b dlB dhB dF0 dF1 : B) : B :=
+  ((centeredDP0 b p0a p0b p1a p1b dlB dhB dF0).absMax.mul (centeredH0 p0a p0b)).add ((centeredDP1 b
+    p0a p0b p1a p1b dlB dhB dF1).absMax.mul (centeredH1 p1a p1b))
+
+/-- The value `h0R` of the centered-form leaf check. -/
+private noncomputable abbrev centeredH0R (p0a p0b : B) : ℝ :=
+  max (p0b.ubOf - (p0a.midPt p0b).mid) ((p0a.midPt p0b).mid - p0a.lbOf)
+
+/-- The value `h1R` of the centered-form leaf check. -/
+private noncomputable abbrev centeredH1R (p1a p1b : B) : ℝ :=
+  max (p1b.ubOf - (p1a.midPt p1b).mid) ((p1a.midPt p1b).mid - p1a.lbOf)
+
+/-- The value `TR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredTR (b : BandSpec) (dlB dhB : B) : ℝ → ℝ → ℝ :=
+  fun x0 x1 => (centeredSpR b) x0 x1 + (centeredCLamR b dlB) * (centeredFR dhB) x0 x1
+
+/-- The value `PR` of the centered-form leaf check. -/
+private noncomputable abbrev centeredPR (b : BandSpec) (dlB dhB : B) (ds2 : ℝ) : ℝ → ℝ → ℝ :=
+  fun x0 x1 => ds2 * ((centeredFR dhB) x0 x1 * (centeredTR b dlB dhB) x0 x1) - b.muR * centeredShR
+    x0 x1 ^ 2
+
 private theorem centeredMidpointEnclosure
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (hal_mem :
-      let alB : B := b.al.toB;
-      Bmem alB b.alR)
-    (hmu_mem :
-      let muB : B := b.mu.toB;
-      Bmem muB b.muR)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (hdh_mem :
-      let dhR : ℝ := dhB.ubOf;
-      Bmem dhB dhR)
-    (hp_sep :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      p0bR < p1aR)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_pos :
-      let dhR : ℝ := dhB.ubOf;
-      0 < dhR)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (ds2 : ℝ)
-    (hds2_mem : Bmem (dOverS2Arb dlB) ds2)
-    (hp0m_mem :
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      Bmem p0m p0mR)
-    (hp1m_mem :
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      Bmem p1m p1mR)
-    (hp0m_bds :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      p0aR ≤ p0mR ∧ p0mR ≤ p0bR)
-    (hp1m_bds :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      p1aR ≤ p1mR ∧ p1mR ≤ p1bR)
-    (hcLam_mem :
-      let lamB : B := b.lam.toB;
-      let dlR : ℝ := dlB.lbOf;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      Bmem cLam cLamR) :
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
+    (hmu_mem : Bmem b.mu.toB b.muR) (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf)
+    (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf) (hdh_mem : Bmem dhB dhB.ubOf)
+    (hp_sep : p0b.ubOf < p1a.lbOf) (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1)
+    (hdh_pos : 0 < dhB.ubOf) (hdh_le1 : dhB.ubOf ≤ 1) (ds2 : ℝ)
+    (hds2_mem : Bmem (dOverS2Arb dlB) ds2) (hp0m_mem : Bmem (p0a.midPt p0b) (p0a.midPt p0b).mid)
+    (hp1m_mem : Bmem (p1a.midPt p1b) (p1a.midPt p1b).mid)
+    (hp0m_bds : p0a.lbOf ≤ (p0a.midPt p0b).mid ∧ (p0a.midPt p0b).mid ≤ p0b.ubOf)
+    (hp1m_bds : p1a.lbOf ≤ (p1a.midPt p1b).mid ∧ (p1a.midPt p1b).mid ≤ p1b.ubOf)
+    (hcLam_mem : Bmem (centeredCLam b dlB) (centeredCLamR b dlB)) :
     let alB : B := b.al.toB;
     let muB : B := b.mu.toB;
     let lamB : B := b.lam.toB;
@@ -566,143 +692,26 @@ private theorem centeredMidpointEnclosure
     (Bmem_mul hmu_mem (Bmem_sq hshm_mem))
 
 private theorem centeredBoxEnclosures
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (hal_mem :
-      let alB : B := b.al.toB;
-      Bmem alB b.alR)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (hp0a_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      Bmem p0a p0aR)
-    (hp0b_mem :
-      let p0bR : ℝ := p0b.ubOf;
-      Bmem p0b p0bR)
-    (hp1a_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      Bmem p1a p1aR)
-    (hp1b_mem :
-      let p1bR : ℝ := p1b.ubOf;
-      Bmem p1b p1bR)
-    (pdHiR : ℝ)
-    (hpdHi_lt1 : pdHiR < 1)
-    (p1dHiR : ℝ)
-    (hp1dHi_lt1 : p1dHiR < 1)
-    (hpdHi_mem :
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let pdHi : B := bPdHi.upperBall;
-      Bmem pdHi pdHiR)
-    (hp1dHi_mem :
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let p1dHi : B := bP1dHi.upperBall;
-      Bmem p1dHi p1dHiR)
-    (hp_sep :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      p0bR < p1aR)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_pos :
-      let dhR : ℝ := dhB.ubOf;
-      0 < dhR)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (pdLoR : ℝ)
-    (hpdLo_nn : 0 ≤ pdLoR)
-    (hpd_lo_val :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      pdLoR ≤ (1 - dhR) * p0aR + dhR * p1aR)
-    (hpdLo_mem :
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let pdLo : B := bPdLo.lowerBall;
-      Bmem pdLo pdLoR)
-    (p1dLoR : ℝ)
-    (hp1dLo_nn : 0 ≤ p1dLoR)
-    (hp1d_lo_val :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      p1dLoR ≤ dhR * p0aR + (1 - dhR) * p1aR)
-    (hp1dLo_mem :
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let p1dLo : B := bP1dLo.lowerBall;
-      Bmem p1dLo p1dLoR)
-    (hpd_hi_val :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      (1 - dhR) * p0bR + dhR * p1bR ≤ pdHiR)
-    (hp1d_hi_val :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      dhR * p0bR + (1 - dhR) * p1bR ≤ p1dHiR)
-    (dHiLo : ℝ)
-    (fHiUb : ℝ)
-    (hfHiUb_mem :
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      Bmem fHi.upperBall fHiUb)
-    (hcLam_mem :
-      let lamB : B := b.lam.toB;
-      let dlR : ℝ := dlB.lbOf;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      Bmem cLam cLamR)
-    (hFR_eq_D :
-      let dhR : ℝ := dhB.ubOf;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      ∀ (x0 x1 : ℝ), FR x0 x1 = DTwoPt x0 x1 dhR / dhR)
-    (hdOverD_mem :
-      let dhR : ℝ := dhB.ubOf;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let dOverDR : ℝ := dHiLo / dhR;
-      Bmem dOverD dOverDR)
-    (hdHiPt_lb :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      dHiLo ≤ DTwoPt p0bR p1aR dhR)
-    (hfHi_ub :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      DTwoPt p0aR p1bR dhR / dhR ≤ fHiUb) :
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
+    (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf) (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf)
+    (hp0a_mem : Bmem p0a p0a.lbOf) (hp0b_mem : Bmem p0b p0b.ubOf) (hp1a_mem : Bmem p1a p1a.lbOf)
+    (hp1b_mem : Bmem p1b p1b.ubOf) (pdHiR : ℝ) (hpdHi_lt1 : pdHiR < 1) (p1dHiR : ℝ)
+    (hp1dHi_lt1 : p1dHiR < 1) (hpdHi_mem : Bmem (centeredPdHi p0b p1b dhB) pdHiR)
+    (hp1dHi_mem : Bmem (centeredP1dHi p0b p1b dhB) p1dHiR) (hp_sep : p0b.ubOf < p1a.lbOf)
+    (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1) (hdh_pos : 0 < dhB.ubOf)
+    (hdh_le1 : dhB.ubOf ≤ 1) (pdLoR : ℝ) (hpdLo_nn : 0 ≤ pdLoR)
+    (hpd_lo_val : pdLoR ≤ (1 - dhB.ubOf) * p0a.lbOf + dhB.ubOf * p1a.lbOf)
+    (hpdLo_mem : Bmem (centeredPdLo p0a p1a dhB) pdLoR) (p1dLoR : ℝ) (hp1dLo_nn : 0 ≤ p1dLoR)
+    (hp1d_lo_val : p1dLoR ≤ dhB.ubOf * p0a.lbOf + (1 - dhB.ubOf) * p1a.lbOf)
+    (hp1dLo_mem : Bmem (centeredP1dLo p0a p1a dhB) p1dLoR)
+    (hpd_hi_val : (1 - dhB.ubOf) * p0b.ubOf + dhB.ubOf * p1b.ubOf ≤ pdHiR)
+    (hp1d_hi_val : dhB.ubOf * p0b.ubOf + (1 - dhB.ubOf) * p1b.ubOf ≤ p1dHiR) (dHiLo fHiUb : ℝ)
+    (hfHiUb_mem : Bmem (centeredFHi p0a p1b dhB).upperBall fHiUb)
+    (hcLam_mem : Bmem (centeredCLam b dlB) (centeredCLamR b dlB))
+    (hFR_eq_D : ∀ (x0 x1 : ℝ), (centeredFR dhB) x0 x1 = DTwoPt x0 x1 dhB.ubOf / dhB.ubOf)
+    (hdOverD_mem : Bmem (centeredDOverD p0b p1a dhB) (dHiLo / dhB.ubOf))
+    (hdHiPt_lb : dHiLo ≤ DTwoPt p0b.ubOf p1a.lbOf dhB.ubOf)
+    (hfHi_ub : DTwoPt p0a.lbOf p1b.ubOf dhB.ubOf / dhB.ubOf ≤ fHiUb) :
     let alB : B := b.al.toB;
     let lamB : B := b.lam.toB;
     let p0aR : ℝ := p0a.lbOf;
@@ -912,200 +921,31 @@ private theorem centeredBoxEnclosures
   exact ⟨hF_lo, hfIv_v, hftFac_v, hshIv_v, hgp0_v, hgp1_v, hgpPd_v, hgpP1d_v⟩
 
 private theorem centeredFirstDerivativeBound
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (hal_mem :
-      let alB : B := b.al.toB;
-      Bmem alB b.alR)
-    (hmu_mem :
-      let muB : B := b.mu.toB;
-      Bmem muB b.muR)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (hp0a_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      Bmem p0a p0aR)
-    (hp0b_mem :
-      let p0bR : ℝ := p0b.ubOf;
-      Bmem p0b p0bR)
-    (hp1a_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      Bmem p1a p1aR)
-    (hp1b_mem :
-      let p1bR : ℝ := p1b.ubOf;
-      Bmem p1b p1bR)
-    (hdh_mem :
-      let dhR : ℝ := dhB.ubOf;
-      Bmem dhB dhR)
-    (gpp0 : B)
-    (dF0 : B)
-    (pdHiR : ℝ)
-    (hpdHi_mem :
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let pdHi : B := bPdHi.upperBall;
-      Bmem pdHi pdHiR)
-    (hgpp0_mem :
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let pdHi : B := bPdHi.upperBall;
-      ∀ (ξ : ℝ),
-        Bmem (p0a.hull pdHi) ξ →
-          0 < ξ → ξ < 1 → Bmem gpp0 (deriv (deriv GKern) ξ))
-    (hdF0_mem_of :
-      let zPt : B := p1a.sub p0b;
-      let zHiB : B := p1b.sub p0a;
-      let zIv : B := zPt.hull zHiB;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let dF0Direct : B := ((((B.one.sub dhB).mul gpPd).add (dhB.mul gpP1d)).sub gp0).div
-        (B.two.mul dhB);
-      let dF0Mvt : B := (((zIv.mul gpp0).add gpP1d).sub gpPd).div B.two;
-      ∀ (x : ℝ), Bmem dF0Mvt x → Bmem dF0Direct x → Bmem dF0 x)
-    (hp_sep :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      p0bR < p1aR)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_pos :
-      let dhR : ℝ := dhB.ubOf;
-      0 < dhR)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (ds2 : ℝ)
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
+    (hmu_mem : Bmem b.mu.toB b.muR) (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf)
+    (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf) (hp0a_mem : Bmem p0a p0a.lbOf)
+    (hp0b_mem : Bmem p0b p0b.ubOf) (hp1a_mem : Bmem p1a p1a.lbOf) (hp1b_mem : Bmem p1b p1b.ubOf)
+    (hdh_mem : Bmem dhB dhB.ubOf) (gpp0 dF0 : B) (pdHiR : ℝ)
+    (hpdHi_mem : Bmem (centeredPdHi p0b p1b dhB) pdHiR)
+    (hgpp0_mem : ∀ (ξ : ℝ), Bmem (p0a.hull (centeredPdHi p0b p1b dhB)) ξ → 0 < ξ → ξ < 1 → Bmem gpp0
+      (deriv (deriv GKern) ξ))
+    (hdF0_mem_of : ∀ (x : ℝ), Bmem (centeredDF0Mvt p0a p0b p1a p1b dhB gpp0) x → Bmem
+      (centeredDF0Direct p0a p0b p1a p1b dhB) x → Bmem dF0 x)
+    (hp_sep : p0b.ubOf < p1a.lbOf) (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1)
+    (hdh_pos : 0 < dhB.ubOf) (hdh_le1 : dhB.ubOf ≤ 1) (ds2 : ℝ)
     (hds2_mem : Bmem (dOverS2Arb dlB) ds2)
-    (hp1m_bds :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      p1aR ≤ p1mR ∧ p1mR ≤ p1bR)
-    (hpd_hi_val :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      (1 - dhR) * p0bR + dhR * p1bR ≤ pdHiR)
-    (dHiLo : ℝ)
-    (dP0M : ℝ)
-    (hdP0M_spec :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      ∀ (x : ℝ), Bmem dP0 x → 0 ≤ dP0M ∧ |x| ≤ dP0M)
-    (hBoxEncl :
-      let alB : B := b.al.toB;
-      let lamB : B := b.lam.toB;
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let dOverDR : ℝ := dHiLo / dhR;
-      ∀ (x0 x1 : ℝ),
-        p0aR ≤ x0 →
-          x0 ≤ p0bR →
-            p1aR ≤ x1 →
-              x1 ≤ p1bR →
-                dOverDR ≤ FR x0 x1 ∧
-                  Bmem fIv (FR x0 x1) ∧
-                    Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) ∧
-                      Bmem shIv (shR x0 x1) ∧
-                        Bmem gp0 (deriv GKern x0) ∧
-                          Bmem gp1 (deriv GKern x1) ∧
-                            Bmem gpPd
-                                (deriv GKern ((1 - dhR) * x0 + dhR * x1)) ∧
-                              Bmem gpP1d
-                                (deriv GKern (dhR * x0 + (1 - dhR) * x1))) :
+    (hp1m_bds : p1a.lbOf ≤ (p1a.midPt p1b).mid ∧ (p1a.midPt p1b).mid ≤ p1b.ubOf)
+    (hpd_hi_val : (1 - dhB.ubOf) * p0b.ubOf + dhB.ubOf * p1b.ubOf ≤ pdHiR) (dHiLo dP0M : ℝ)
+    (hdP0M_spec : ∀ (x : ℝ), Bmem (centeredDP0 b p0a p0b p1a p1b dlB dhB dF0) x → 0 ≤ dP0M ∧ |x| ≤
+      dP0M)
+    (hBoxEncl : ∀ (x0 x1 : ℝ), p0a.lbOf ≤ x0 → x0 ≤ p0b.ubOf → p1a.lbOf ≤ x1 → x1 ≤ p1b.ubOf →
+      (dHiLo / dhB.ubOf) ≤ (centeredFR dhB) x0 x1 ∧ Bmem (centeredFIv p0a p0b p1a p1b dhB)
+      ((centeredFR dhB) x0 x1) ∧ Bmem (centeredFtFac b p0a p0b p1a p1b dlB dhB) ((centeredSpR b) x0
+      x1 + 2 * (centeredCLamR b dlB) * (centeredFR dhB) x0 x1) ∧ Bmem (centeredShIv p0a p0b p1a p1b)
+      (centeredShR x0 x1) ∧ Bmem (GDerivSafe p0a p0b) (deriv GKern x0) ∧ Bmem (GDerivSafe p1a p1b)
+      (deriv GKern x1) ∧ Bmem (centeredGpPd p0a p0b p1a p1b dhB) (deriv GKern ((1 - dhB.ubOf) * x0 +
+      dhB.ubOf * x1)) ∧ Bmem (centeredGpP1d p0a p0b p1a p1b dhB) (deriv GKern (dhB.ubOf * x0 + (1 -
+      dhB.ubOf) * x1))) :
     let p0aR : ℝ := p0a.lbOf;
     let p0bR : ℝ := p0b.ubOf;
     let dlR : ℝ := dlB.lbOf;
@@ -1328,194 +1168,30 @@ private theorem centeredFirstDerivativeBound
     exact (hdP0M_spec _ hdP0_v).2
 
 private theorem centeredSecondDerivativeBound
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (hal_mem :
-      let alB : B := b.al.toB;
-      Bmem alB b.alR)
-    (hmu_mem :
-      let muB : B := b.mu.toB;
-      Bmem muB b.muR)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (hp0a_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      Bmem p0a p0aR)
-    (hp0b_mem :
-      let p0bR : ℝ := p0b.ubOf;
-      Bmem p0b p0bR)
-    (hp1a_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      Bmem p1a p1aR)
-    (hp1b_mem :
-      let p1bR : ℝ := p1b.ubOf;
-      Bmem p1b p1bR)
-    (hdh_mem :
-      let dhR : ℝ := dhB.ubOf;
-      Bmem dhB dhR)
-    (gpp1 : B)
-    (dF1 : B)
-    (hgpp1_mem :
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let p1dLo : B := bP1dLo.lowerBall;
-      ∀ (ξ : ℝ),
-        Bmem (p1dLo.hull p1b) ξ →
-          0 < ξ → ξ < 1 → Bmem gpp1 (deriv (deriv GKern) ξ))
-    (hdF1_mem_of :
-      let zPt : B := p1a.sub p0b;
-      let zHiB : B := p1b.sub p0a;
-      let zIv : B := zPt.hull zHiB;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let dF1Direct : B := (((dhB.mul gpPd).add ((B.one.sub dhB).mul gpP1d)).sub gp1).div
-        (B.two.mul dhB);
-      let dF1Mvt : B := (((zIv.neg.mul gpp1).add gpPd).sub gpP1d).div B.two;
-      ∀ (x : ℝ), Bmem dF1Mvt x → Bmem dF1Direct x → Bmem dF1 x)
-    (hp_sep :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      p0bR < p1aR)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_pos :
-      let dhR : ℝ := dhB.ubOf;
-      0 < dhR)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (ds2 : ℝ)
-    (hds2_mem : Bmem (dOverS2Arb dlB) ds2)
-    (p1dLoR : ℝ)
-    (hp1d_lo_val :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      p1dLoR ≤ dhR * p0aR + (1 - dhR) * p1aR)
-    (hp1dLo_mem :
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let p1dLo : B := bP1dLo.lowerBall;
-      Bmem p1dLo p1dLoR)
-    (dHiLo : ℝ)
-    (dP1M : ℝ)
-    (hdP1M_spec :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      ∀ (x : ℝ), Bmem dP1 x → 0 ≤ dP1M ∧ |x| ≤ dP1M)
-    (hBoxEncl :
-      let alB : B := b.al.toB;
-      let lamB : B := b.lam.toB;
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let dOverDR : ℝ := dHiLo / dhR;
-      ∀ (x0 x1 : ℝ),
-        p0aR ≤ x0 →
-          x0 ≤ p0bR →
-            p1aR ≤ x1 →
-              x1 ≤ p1bR →
-                dOverDR ≤ FR x0 x1 ∧
-                  Bmem fIv (FR x0 x1) ∧
-                    Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) ∧
-                      Bmem shIv (shR x0 x1) ∧
-                        Bmem gp0 (deriv GKern x0) ∧
-                          Bmem gp1 (deriv GKern x1) ∧
-                            Bmem gpPd
-                                (deriv GKern ((1 - dhR) * x0 + dhR * x1)) ∧
-                              Bmem gpP1d
-                                (deriv GKern (dhR * x0 + (1 - dhR) * x1))) :
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
+    (hmu_mem : Bmem b.mu.toB b.muR) (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf)
+    (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf) (hp0a_mem : Bmem p0a p0a.lbOf)
+    (hp0b_mem : Bmem p0b p0b.ubOf) (hp1a_mem : Bmem p1a p1a.lbOf) (hp1b_mem : Bmem p1b p1b.ubOf)
+    (hdh_mem : Bmem dhB dhB.ubOf) (gpp1 dF1 : B)
+    (hgpp1_mem : ∀ (ξ : ℝ), Bmem ((centeredP1dLo p0a p1a dhB).hull p1b) ξ → 0 < ξ → ξ < 1 → Bmem
+      gpp1 (deriv (deriv GKern) ξ))
+    (hdF1_mem_of : ∀ (x : ℝ), Bmem (centeredDF1Mvt p0a p0b p1a p1b dhB gpp1) x → Bmem
+      (centeredDF1Direct p0a p0b p1a p1b dhB) x → Bmem dF1 x)
+    (hp_sep : p0b.ubOf < p1a.lbOf) (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1)
+    (hdh_pos : 0 < dhB.ubOf) (hdh_le1 : dhB.ubOf ≤ 1) (ds2 : ℝ)
+    (hds2_mem : Bmem (dOverS2Arb dlB) ds2) (p1dLoR : ℝ)
+    (hp1d_lo_val : p1dLoR ≤ dhB.ubOf * p0a.lbOf + (1 - dhB.ubOf) * p1a.lbOf)
+    (hp1dLo_mem : Bmem (centeredP1dLo p0a p1a dhB) p1dLoR) (dHiLo dP1M : ℝ)
+    (hdP1M_spec : ∀ (x : ℝ), Bmem (centeredDP1 b p0a p0b p1a p1b dlB dhB dF1) x → 0 ≤ dP1M ∧ |x| ≤
+      dP1M)
+    (hBoxEncl : ∀ (x0 x1 : ℝ), p0a.lbOf ≤ x0 → x0 ≤ p0b.ubOf → p1a.lbOf ≤ x1 → x1 ≤ p1b.ubOf →
+      (dHiLo / dhB.ubOf) ≤ (centeredFR dhB) x0 x1 ∧ Bmem (centeredFIv p0a p0b p1a p1b dhB)
+      ((centeredFR dhB) x0 x1) ∧ Bmem (centeredFtFac b p0a p0b p1a p1b dlB dhB) ((centeredSpR b) x0
+      x1 + 2 * (centeredCLamR b dlB) * (centeredFR dhB) x0 x1) ∧ Bmem (centeredShIv p0a p0b p1a p1b)
+      (centeredShR x0 x1) ∧ Bmem (GDerivSafe p0a p0b) (deriv GKern x0) ∧ Bmem (GDerivSafe p1a p1b)
+      (deriv GKern x1) ∧ Bmem (centeredGpPd p0a p0b p1a p1b dhB) (deriv GKern ((1 - dhB.ubOf) * x0 +
+      dhB.ubOf * x1)) ∧ Bmem (centeredGpP1d p0a p0b p1a p1b dhB) (deriv GKern (dhB.ubOf * x0 + (1 -
+      dhB.ubOf) * x1))) :
     let p1aR : ℝ := p1a.lbOf;
     let p1bR : ℝ := p1b.ubOf;
     let dlR : ℝ := dlB.lbOf;
@@ -1890,392 +1566,42 @@ private theorem offDiagonalLeafComparison (b : BandSpec) (p0a p0b p1a p1b dlB dh
   rwa [hlhs, hrhs] at hmul
 
 private theorem centeredLeafFinalComparison
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (d : ℝ)
-    (hd0 : 0 < d)
-    (hp01 : p0 ≤ p1)
-    (hD : LeafDBounds dlB dhB d)
-    (hmu0 : 0 < b.muR)
-    (hlam0 : 0 < b.lamR)
-    (hs_pos : 0 < sReal d)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (dF0 : B)
-    (dF1 : B)
-    (hSubPos :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let h0 : B := (p0b.sub p0m).max (p0m.sub p0a);
-      let h1 : B := (p1b.sub p1m).max (p1m.sub p1a);
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      let rad : B := (dP0.absMax.mul h0).add (dP1.absMax.mul h1);
-      (pm.lowerBall.sub rad).pos = true)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (ds2 : ℝ)
-    (hds2_nn : 0 ≤ ds2)
-    (hds2_le : ds2 ≤ d / sReal d ^ 2)
-    (hp0m_bds :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      p0aR ≤ p0mR ∧ p0mR ≤ p0bR)
-    (hp1m_bds :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      p1aR ≤ p1mR ∧ p1mR ≤ p1bR)
-    (hh0_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let h0 : B := (p0b.sub p0m).max (p0m.sub p0a);
-      let p0mR : ℝ := p0m.mid;
-      let h0R : ℝ := max (p0bR - p0mR) (p0mR - p0aR);
-      Bmem h0 h0R)
-    (hh1_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let h1 : B := (p1b.sub p1m).max (p1m.sub p1a);
-      let p1mR : ℝ := p1m.mid;
-      let h1R : ℝ := max (p1bR - p1mR) (p1mR - p1aR);
-      Bmem h1 h1R)
-    (hp0_dist :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      let h0R : ℝ := max (p0bR - p0mR) (p0mR - p0aR);
-      |p0 - p0mR| ≤ h0R)
-    (hp1_dist :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      let h1R : ℝ := max (p1bR - p1mR) (p1mR - p1aR);
-      |p1 - p1mR| ≤ h1R)
-    (dHiLo : ℝ)
-    (pmLo : ℝ)
-    (hpmLo_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      Bmem pm.lowerBall pmLo)
-    (hpmLo_le :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      ∀ (x : ℝ), Bmem pm x → pmLo ≤ x)
-    (dP0M : ℝ)
-    (hdP0M_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      Bmem dP0.absMax dP0M)
-    (dP1M : ℝ)
-    (hdP1M_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      Bmem dP1.absMax dP1M)
-    (hcLamR_def :
-      let dlR : ℝ := dlB.lbOf;
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      cLamR = if dlB.exactEq B.zero = true then 0 else b.lamR * dlR)
-    (hFR_eq_D :
-      let dhR : ℝ := dhB.ubOf;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      ∀ (x0 x1 : ℝ), FR x0 x1 = DTwoPt x0 x1 dhR / dhR)
-    (hpm_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      let p0mR : ℝ := p0m.mid;
-      let p1mR : ℝ := p1m.mid;
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let TR : ℝ → ℝ → ℝ := fun x0 x1 => SpR x0 x1 + cLamR * FR x0 x1;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let PR : ℝ → ℝ → ℝ := fun x0 x1 => ds2 * (FR x0 x1 * TR x0 x1) - b.muR * shR x0 x1 ^ 2;
-      Bmem pm (PR p0mR p1mR))
-    (hdOverD_pos :
-      let dhR : ℝ := dhB.ubOf;
-      let dOverDR : ℝ := dHiLo / dhR;
-      0 < dOverDR)
-    (hBoxEncl :
-      let alB : B := b.al.toB;
-      let lamB : B := b.lam.toB;
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let dOverDR : ℝ := dHiLo / dhR;
-      ∀ (x0 x1 : ℝ),
-        p0aR ≤ x0 →
-          x0 ≤ p0bR →
-            p1aR ≤ x1 →
-              x1 ≤ p1bR →
-                dOverDR ≤ FR x0 x1 ∧
-                  Bmem fIv (FR x0 x1) ∧
-                    Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) ∧
-                      Bmem shIv (shR x0 x1) ∧
-                        Bmem gp0 (deriv GKern x0) ∧
-                          Bmem gp1 (deriv GKern x1) ∧
-                            Bmem gpPd
-                                (deriv GKern ((1 - dhR) * x0 + dhR * x1)) ∧
-                              Bmem gpP1d
-                                (deriv GKern (dhR * x0 + (1 - dhR) * x1)))
-    (hx0_partial :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let TR : ℝ → ℝ → ℝ := fun x0 x1 => SpR x0 x1 + cLamR * FR x0 x1;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let PR : ℝ → ℝ → ℝ := fun x0 x1 => ds2 * (FR x0 x1 * TR x0 x1) - b.muR * shR x0 x1 ^ 2;
-      ∀ (x0 : ℝ),
-        p0aR ≤ x0 →
-          x0 ≤ p0bR →
-            ∃ dPx0, HasDerivAt (fun t => PR t p1mR) dPx0 x0 ∧ |dPx0| ≤ dP0M)
-    (hx1_partial :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dlR : ℝ := dlB.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR;
-      let FR : ℝ → ℝ → ℝ := fun x0 x1 =>
-        (GKern ((1 - dhR) * x0 + dhR * x1) +
-                GKern (dhR * x0 + (1 - dhR) * x1) -
-              GKern x0 -
-            GKern x1) /
-          (2 * dhR);
-      let SpR : ℝ → ℝ → ℝ := fun x0 x1 => b.alR * GKern x1 + (1 - b.alR) * GKern x0;
-      let TR : ℝ → ℝ → ℝ := fun x0 x1 => SpR x0 x1 + cLamR * FR x0 x1;
-      let shR : ℝ → ℝ → ℝ := fun x0 x1 => fShReal x1 - fShReal x0;
-      let PR : ℝ → ℝ → ℝ := fun x0 x1 => ds2 * (FR x0 x1 * TR x0 x1) - b.muR * shR x0 x1 ^ 2;
-      ∀ (x1 : ℝ),
-        p1aR ≤ x1 →
-          x1 ≤ p1bR →
-            ∃ dPx1, HasDerivAt (fun t => PR p0 t) dPx1 x1 ∧ |dPx1| ≤ dP1M) :
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1)
+    (hD : LeafDBounds dlB dhB d) (hmu0 : 0 < b.muR) (hlam0 : 0 < b.lamR) (hs_pos : 0 < sReal d)
+    (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf) (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf)
+    (dF0 dF1 : B)
+    (hSubPos : ((centeredPm b p0a p0b p1a p1b dlB dhB).lowerBall.sub (centeredRad b p0a p0b p1a p1b
+      dlB dhB dF0 dF1)).pos = true)
+    (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1) (hdh_le1 : dhB.ubOf ≤ 1) (ds2 : ℝ)
+    (hds2_nn : 0 ≤ ds2) (hds2_le : ds2 ≤ d / sReal d ^ 2)
+    (hp0m_bds : p0a.lbOf ≤ (p0a.midPt p0b).mid ∧ (p0a.midPt p0b).mid ≤ p0b.ubOf)
+    (hp1m_bds : p1a.lbOf ≤ (p1a.midPt p1b).mid ∧ (p1a.midPt p1b).mid ≤ p1b.ubOf)
+    (hh0_mem : Bmem (centeredH0 p0a p0b) (centeredH0R p0a p0b))
+    (hh1_mem : Bmem (centeredH1 p1a p1b) (centeredH1R p1a p1b))
+    (hp0_dist : |p0 - (p0a.midPt p0b).mid| ≤ (centeredH0R p0a p0b))
+    (hp1_dist : |p1 - (p1a.midPt p1b).mid| ≤ (centeredH1R p1a p1b)) (dHiLo pmLo : ℝ)
+    (hpmLo_mem : Bmem (centeredPm b p0a p0b p1a p1b dlB dhB).lowerBall pmLo)
+    (hpmLo_le : ∀ (x : ℝ), Bmem (centeredPm b p0a p0b p1a p1b dlB dhB) x → pmLo ≤ x) (dP0M : ℝ)
+    (hdP0M_mem : Bmem (centeredDP0 b p0a p0b p1a p1b dlB dhB dF0).absMax dP0M) (dP1M : ℝ)
+    (hdP1M_mem : Bmem (centeredDP1 b p0a p0b p1a p1b dlB dhB dF1).absMax dP1M)
+    (hcLamR_def : (centeredCLamR b dlB) = if dlB.exactEq B.zero = true then 0 else b.lamR *
+      dlB.lbOf)
+    (hFR_eq_D : ∀ (x0 x1 : ℝ), (centeredFR dhB) x0 x1 = DTwoPt x0 x1 dhB.ubOf / dhB.ubOf)
+    (hpm_mem : Bmem (centeredPm b p0a p0b p1a p1b dlB dhB) ((centeredPR b dlB dhB ds2) (p0a.midPt
+      p0b).mid (p1a.midPt p1b).mid))
+    (hdOverD_pos : 0 < (dHiLo / dhB.ubOf))
+    (hBoxEncl : ∀ (x0 x1 : ℝ), p0a.lbOf ≤ x0 → x0 ≤ p0b.ubOf → p1a.lbOf ≤ x1 → x1 ≤ p1b.ubOf →
+      (dHiLo / dhB.ubOf) ≤ (centeredFR dhB) x0 x1 ∧ Bmem (centeredFIv p0a p0b p1a p1b dhB)
+      ((centeredFR dhB) x0 x1) ∧ Bmem (centeredFtFac b p0a p0b p1a p1b dlB dhB) ((centeredSpR b) x0
+      x1 + 2 * (centeredCLamR b dlB) * (centeredFR dhB) x0 x1) ∧ Bmem (centeredShIv p0a p0b p1a p1b)
+      (centeredShR x0 x1) ∧ Bmem (GDerivSafe p0a p0b) (deriv GKern x0) ∧ Bmem (GDerivSafe p1a p1b)
+      (deriv GKern x1) ∧ Bmem (centeredGpPd p0a p0b p1a p1b dhB) (deriv GKern ((1 - dhB.ubOf) * x0 +
+      dhB.ubOf * x1)) ∧ Bmem (centeredGpP1d p0a p0b p1a p1b dhB) (deriv GKern (dhB.ubOf * x0 + (1 -
+      dhB.ubOf) * x1)))
+    (hx0_partial : ∀ (x0 : ℝ), p0a.lbOf ≤ x0 → x0 ≤ p0b.ubOf → ∃ dPx0, HasDerivAt (fun t =>
+      (centeredPR b dlB dhB ds2) t (p1a.midPt p1b).mid) dPx0 x0 ∧ |dPx0| ≤ dP0M)
+    (hx1_partial : ∀ (x1 : ℝ), p1a.lbOf ≤ x1 → x1 ≤ p1b.ubOf → ∃ dPx1, HasDerivAt (fun t =>
+      (centeredPR b dlB dhB ds2) p0 t) dPx1 x1 ∧ |dPx1| ≤ dP1M) :
     TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   let alB : B := b.al.toB
   let muB : B := b.mu.toB
@@ -2480,467 +1806,56 @@ private theorem centeredLeafFinalComparison
   rwa [hlhs, hrhs] at hmul
 
 private theorem centeredBoxValueAndDerivativeBounds
-    (b : BandSpec)
-    (p0a : B)
-    (p0b : B)
-    (p1a : B)
-    (p1b : B)
-    (dlB : B)
-    (dhB : B)
-    (p0 : ℝ)
-    (p1 : ℝ)
-    (d : ℝ)
-    (hd0 : 0 < d)
-    (hp01 : p0 ≤ p1)
-    (hD : LeafDBounds dlB dhB d)
-    (hal_mem :
-      let alB : B := b.al.toB;
-      Bmem alB b.alR)
-    (hmu_mem :
-      let muB : B := b.mu.toB;
-      Bmem muB b.muR)
-    (hlam_mem :
-      let lamB : B := b.lam.toB;
-      Bmem lamB b.lamR)
-    (hmu0 : 0 < b.muR)
-    (hlam0 : 0 < b.lamR)
-    (hs_pos : 0 < sReal d)
-    (hp0_box :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      p0aR ≤ p0 ∧ p0 ≤ p0bR)
-    (hp1_box :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      p1aR ≤ p1 ∧ p1 ≤ p1bR)
-    (hp0a_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      Bmem p0a p0aR)
-    (hp0b_mem :
-      let p0bR : ℝ := p0b.ubOf;
-      Bmem p0b p0bR)
-    (hp1a_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      Bmem p1a p1aR)
-    (hp1b_mem :
-      let p1bR : ℝ := p1b.ubOf;
-      Bmem p1b p1bR)
-    (hdl_mem :
-      let dlR : ℝ := dlB.lbOf;
-      Bmem dlB dlR)
-    (hdh_mem :
-      let dhR : ℝ := dhB.ubOf;
-      Bmem dhB dhR)
-    (gpp0 : B)
-    (gpp1 : B)
-    (dF0 : B)
-    (dF1 : B)
-    (pdHiR : ℝ)
-    (hpdHi_lt1 : pdHiR < 1)
-    (p1dHiR : ℝ)
-    (hp1dHi_lt1 : p1dHiR < 1)
-    (hdOverD_posB :
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      dOverD.pos = true)
-    (hpdHi_mem :
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let pdHi : B := bPdHi.upperBall;
-      Bmem pdHi pdHiR)
-    (hp1dHi_mem :
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let p1dHi : B := bP1dHi.upperBall;
-      Bmem p1dHi p1dHiR)
-    (hgpp0_mem :
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let pdHi : B := bPdHi.upperBall;
-      ∀ (ξ : ℝ),
-        Bmem (p0a.hull pdHi) ξ →
-          0 < ξ → ξ < 1 → Bmem gpp0 (deriv (deriv GKern) ξ))
-    (hgpp1_mem :
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let p1dLo : B := bP1dLo.lowerBall;
-      ∀ (ξ : ℝ),
-        Bmem (p1dLo.hull p1b) ξ →
-          0 < ξ → ξ < 1 → Bmem gpp1 (deriv (deriv GKern) ξ))
-    (hdF0_mem_of :
-      let zPt : B := p1a.sub p0b;
-      let zHiB : B := p1b.sub p0a;
-      let zIv : B := zPt.hull zHiB;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let dF0Direct : B := ((((B.one.sub dhB).mul gpPd).add (dhB.mul gpP1d)).sub gp0).div
-        (B.two.mul dhB);
-      let dF0Mvt : B := (((zIv.mul gpp0).add gpP1d).sub gpPd).div B.two;
-      ∀ (x : ℝ), Bmem dF0Mvt x → Bmem dF0Direct x → Bmem dF0 x)
-    (hdF1_mem_of :
-      let zPt : B := p1a.sub p0b;
-      let zHiB : B := p1b.sub p0a;
-      let zIv : B := zPt.hull zHiB;
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b);
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b);
-      let pdLo : B := bPdLo.lowerBall;
-      let pdHi : B := bPdHi.upperBall;
-      let p1dLo : B := bP1dLo.lowerBall;
-      let p1dHi : B := bP1dHi.upperBall;
-      let gpPd : B := GDerivSafe pdLo pdHi;
-      let gpP1d : B := GDerivSafe p1dLo p1dHi;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let dF1Direct : B := (((dhB.mul gpPd).add ((B.one.sub dhB).mul gpP1d)).sub gp1).div
-        (B.two.mul dhB);
-      let dF1Mvt : B := (((zIv.neg.mul gpp1).add gpPd).sub gpP1d).div B.two;
-      ∀ (x : ℝ), Bmem dF1Mvt x → Bmem dF1Direct x → Bmem dF1 x)
-    (hSubPos :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let h0 : B := (p0b.sub p0m).max (p0m.sub p0a);
-      let h1 : B := (p1b.sub p1m).max (p1m.sub p1a);
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      let rad : B := (dP0.absMax.mul h0).add (dP1.absMax.mul h1);
-      (pm.lowerBall.sub rad).pos = true)
-    (hp_sep :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1aR : ℝ := p1a.lbOf;
-      p0bR < p1aR)
-    (hp0a_pos :
-      let p0aR : ℝ := p0a.lbOf;
-      0 < p0aR)
-    (hp1b_lt :
-      let p1bR : ℝ := p1b.ubOf;
-      p1bR < 1)
-    (hdh_pos :
-      let dhR : ℝ := dhB.ubOf;
-      0 < dhR)
-    (hdh_le1 :
-      let dhR : ℝ := dhB.ubOf;
-      dhR ≤ 1)
-    (ds2 : ℝ)
-    (hds2_mem : Bmem (dOverS2Arb dlB) ds2)
-    (hds2_nn : 0 ≤ ds2)
-    (hds2_le : ds2 ≤ d / sReal d ^ 2)
-    (hp0m_mem :
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      Bmem p0m p0mR)
-    (hp1m_mem :
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      Bmem p1m p1mR)
-    (hp0m_bds :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      p0aR ≤ p0mR ∧ p0mR ≤ p0bR)
-    (hp1m_bds :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      p1aR ≤ p1mR ∧ p1mR ≤ p1bR)
-    (hh0_mem :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let h0 : B := (p0b.sub p0m).max (p0m.sub p0a);
-      let p0mR : ℝ := p0m.mid;
-      let h0R : ℝ := max (p0bR - p0mR) (p0mR - p0aR);
-      Bmem h0 h0R)
-    (hh1_mem :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let h1 : B := (p1b.sub p1m).max (p1m.sub p1a);
-      let p1mR : ℝ := p1m.mid;
-      let h1R : ℝ := max (p1bR - p1mR) (p1mR - p1aR);
-      Bmem h1 h1R)
-    (hp0_dist :
-      let p0aR : ℝ := p0a.lbOf;
-      let p0bR : ℝ := p0b.ubOf;
-      let p0m : B := p0a.midPt p0b;
-      let p0mR : ℝ := p0m.mid;
-      let h0R : ℝ := max (p0bR - p0mR) (p0mR - p0aR);
-      |p0 - p0mR| ≤ h0R)
-    (hp1_dist :
-      let p1aR : ℝ := p1a.lbOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let p1m : B := p1a.midPt p1b;
-      let p1mR : ℝ := p1m.mid;
-      let h1R : ℝ := max (p1bR - p1mR) (p1mR - p1aR);
-      |p1 - p1mR| ≤ h1R)
-    (pdLoR : ℝ)
-    (hpdLo_nn : 0 ≤ pdLoR)
-    (hpd_lo_val :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      pdLoR ≤ (1 - dhR) * p0aR + dhR * p1aR)
-    (hpdLo_mem :
-      let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a);
-      let pdLo : B := bPdLo.lowerBall;
-      Bmem pdLo pdLoR)
-    (p1dLoR : ℝ)
-    (hp1dLo_nn : 0 ≤ p1dLoR)
-    (hp1d_lo_val :
-      let p0aR : ℝ := p0a.lbOf;
-      let p1aR : ℝ := p1a.lbOf;
-      let dhR : ℝ := dhB.ubOf;
-      p1dLoR ≤ dhR * p0aR + (1 - dhR) * p1aR)
-    (hp1dLo_mem :
-      let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a);
-      let p1dLo : B := bP1dLo.lowerBall;
-      Bmem p1dLo p1dLoR)
-    (hpd_hi_val :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      (1 - dhR) * p0bR + dhR * p1bR ≤ pdHiR)
-    (hp1d_hi_val :
-      let p0bR : ℝ := p0b.ubOf;
-      let p1bR : ℝ := p1b.ubOf;
-      let dhR : ℝ := dhB.ubOf;
-      dhR * p0bR + (1 - dhR) * p1bR ≤ p1dHiR)
-    (dHiLo : ℝ)
-    (hdHiLo_mem :
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      Bmem dHiPt.lowerBall dHiLo)
-    (hdHiLo_le :
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      ∀ (x : ℝ), Bmem dHiPt x → dHiLo ≤ x)
-    (fHiUb : ℝ)
-    (hfHiUb_mem :
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      Bmem fHi.upperBall fHiUb)
-    (hfHiUb_ge :
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      ∀ (x : ℝ), Bmem fHi x → x ≤ fHiUb)
-    (pmLo : ℝ)
-    (hpmLo_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      Bmem pm.lowerBall pmLo)
-    (hpmLo_le :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let p0m : B := p0a.midPt p0b;
-      let p1m : B := p1a.midPt p1b;
-      let zm : B := p1m.sub p0m;
-      let g0m : B := GArb p0m;
-      let g1m : B := GArb p1m;
-      let fm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
-                g0m).sub
-            g1m).div
-        (B.two.mul dhB);
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let spm : B := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-      let tm : B := spm.add (cLam.mul fm);
-      let shm : B := (p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL));
-      let ds2LoB : B := dOverS2Arb dlB;
-      let pm : B := (ds2LoB.mul (fm.mul tm)).sub (muB.mul shm.sq);
-      ∀ (x : ℝ), Bmem pm x → pmLo ≤ x)
-    (dP0M : ℝ)
-    (hdP0M_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      Bmem dP0.absMax dP0M)
-    (hdP0M_spec :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp0 : B := GDerivSafe p0a p0b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))));
-      ∀ (x : ℝ), Bmem dP0 x → 0 ≤ dP0M ∧ |x| ≤ dP0M)
-    (dP1M : ℝ)
-    (hdP1M_mem :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      Bmem dP1.absMax dP1M)
-    (hdP1M_spec :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      let lamB : B := b.lam.toB;
-      let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB);
-      let ds2LoB : B := dOverS2Arb dlB;
-      let zPt : B := p1a.sub p0b;
-      let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
-                (GArb p0b)).sub
-            (GArb p1a)).div
-        B.two;
-      let dOverD : B := dHiPt.lowerBall.div dhB;
-      let zHiB : B := p1b.sub p0a;
-      let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
-                    (GArb (p1b.sub (dhB.mul zHiB)))).sub
-                (GArb p0a)).sub
-            (GArb p1b)).div
-        (B.two.mul dhB);
-      let fIv : B := dOverD.hull fHi.upperBall;
-      let g0Iv : B := GValEncl p0a p0b;
-      let g1Iv : B := GValEncl p1a p1b;
-      let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv);
-      let shIv : B := shEnclNonneg p0a p0b p1a p1b;
-      let gp1 : B := GDerivSafe p1a p1b;
-      let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv);
-      let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))));
-      ∀ (x : ℝ), Bmem dP1 x → 0 ≤ dP1M ∧ |x| ≤ dP1M) :
+    (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1)
+    (hD : LeafDBounds dlB dhB d) (hal_mem : Bmem b.al.toB b.alR) (hmu_mem : Bmem b.mu.toB b.muR)
+    (hlam_mem : Bmem b.lam.toB b.lamR) (hmu0 : 0 < b.muR) (hlam0 : 0 < b.lamR)
+    (hs_pos : 0 < sReal d) (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf)
+    (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf) (hp0a_mem : Bmem p0a p0a.lbOf)
+    (hp0b_mem : Bmem p0b p0b.ubOf) (hp1a_mem : Bmem p1a p1a.lbOf) (hp1b_mem : Bmem p1b p1b.ubOf)
+    (hdl_mem : Bmem dlB dlB.lbOf) (hdh_mem : Bmem dhB dhB.ubOf) (gpp0 gpp1 dF0 dF1 : B) (pdHiR : ℝ)
+    (hpdHi_lt1 : pdHiR < 1) (p1dHiR : ℝ) (hp1dHi_lt1 : p1dHiR < 1)
+    (hdOverD_posB : (centeredDOverD p0b p1a dhB).pos = true)
+    (hpdHi_mem : Bmem (centeredPdHi p0b p1b dhB) pdHiR)
+    (hp1dHi_mem : Bmem (centeredP1dHi p0b p1b dhB) p1dHiR)
+    (hgpp0_mem : ∀ (ξ : ℝ), Bmem (p0a.hull (centeredPdHi p0b p1b dhB)) ξ → 0 < ξ → ξ < 1 → Bmem gpp0
+      (deriv (deriv GKern) ξ))
+    (hgpp1_mem : ∀ (ξ : ℝ), Bmem ((centeredP1dLo p0a p1a dhB).hull p1b) ξ → 0 < ξ → ξ < 1 → Bmem
+      gpp1 (deriv (deriv GKern) ξ))
+    (hdF0_mem_of : ∀ (x : ℝ), Bmem (centeredDF0Mvt p0a p0b p1a p1b dhB gpp0) x → Bmem
+      (centeredDF0Direct p0a p0b p1a p1b dhB) x → Bmem dF0 x)
+    (hdF1_mem_of : ∀ (x : ℝ), Bmem (centeredDF1Mvt p0a p0b p1a p1b dhB gpp1) x → Bmem
+      (centeredDF1Direct p0a p0b p1a p1b dhB) x → Bmem dF1 x)
+    (hSubPos : ((centeredPm b p0a p0b p1a p1b dlB dhB).lowerBall.sub (centeredRad b p0a p0b p1a p1b
+      dlB dhB dF0 dF1)).pos = true)
+    (hp_sep : p0b.ubOf < p1a.lbOf) (hp0a_pos : 0 < p0a.lbOf) (hp1b_lt : p1b.ubOf < 1)
+    (hdh_pos : 0 < dhB.ubOf) (hdh_le1 : dhB.ubOf ≤ 1) (ds2 : ℝ)
+    (hds2_mem : Bmem (dOverS2Arb dlB) ds2) (hds2_nn : 0 ≤ ds2) (hds2_le : ds2 ≤ d / sReal d ^ 2)
+    (hp0m_mem : Bmem (p0a.midPt p0b) (p0a.midPt p0b).mid)
+    (hp1m_mem : Bmem (p1a.midPt p1b) (p1a.midPt p1b).mid)
+    (hp0m_bds : p0a.lbOf ≤ (p0a.midPt p0b).mid ∧ (p0a.midPt p0b).mid ≤ p0b.ubOf)
+    (hp1m_bds : p1a.lbOf ≤ (p1a.midPt p1b).mid ∧ (p1a.midPt p1b).mid ≤ p1b.ubOf)
+    (hh0_mem : Bmem (centeredH0 p0a p0b) (centeredH0R p0a p0b))
+    (hh1_mem : Bmem (centeredH1 p1a p1b) (centeredH1R p1a p1b))
+    (hp0_dist : |p0 - (p0a.midPt p0b).mid| ≤ (centeredH0R p0a p0b))
+    (hp1_dist : |p1 - (p1a.midPt p1b).mid| ≤ (centeredH1R p1a p1b)) (pdLoR : ℝ)
+    (hpdLo_nn : 0 ≤ pdLoR) (hpd_lo_val : pdLoR ≤ (1 - dhB.ubOf) * p0a.lbOf + dhB.ubOf * p1a.lbOf)
+    (hpdLo_mem : Bmem (centeredPdLo p0a p1a dhB) pdLoR) (p1dLoR : ℝ) (hp1dLo_nn : 0 ≤ p1dLoR)
+    (hp1d_lo_val : p1dLoR ≤ dhB.ubOf * p0a.lbOf + (1 - dhB.ubOf) * p1a.lbOf)
+    (hp1dLo_mem : Bmem (centeredP1dLo p0a p1a dhB) p1dLoR)
+    (hpd_hi_val : (1 - dhB.ubOf) * p0b.ubOf + dhB.ubOf * p1b.ubOf ≤ pdHiR)
+    (hp1d_hi_val : dhB.ubOf * p0b.ubOf + (1 - dhB.ubOf) * p1b.ubOf ≤ p1dHiR) (dHiLo : ℝ)
+    (hdHiLo_mem : Bmem (centeredDHiPt p0b p1a dhB).lowerBall dHiLo)
+    (hdHiLo_le : ∀ (x : ℝ), Bmem (centeredDHiPt p0b p1a dhB) x → dHiLo ≤ x) (fHiUb : ℝ)
+    (hfHiUb_mem : Bmem (centeredFHi p0a p1b dhB).upperBall fHiUb)
+    (hfHiUb_ge : ∀ (x : ℝ), Bmem (centeredFHi p0a p1b dhB) x → x ≤ fHiUb) (pmLo : ℝ)
+    (hpmLo_mem : Bmem (centeredPm b p0a p0b p1a p1b dlB dhB).lowerBall pmLo)
+    (hpmLo_le : ∀ (x : ℝ), Bmem (centeredPm b p0a p0b p1a p1b dlB dhB) x → pmLo ≤ x) (dP0M : ℝ)
+    (hdP0M_mem : Bmem (centeredDP0 b p0a p0b p1a p1b dlB dhB dF0).absMax dP0M)
+    (hdP0M_spec : ∀ (x : ℝ), Bmem (centeredDP0 b p0a p0b p1a p1b dlB dhB dF0) x → 0 ≤ dP0M ∧ |x| ≤
+      dP0M)
+    (dP1M : ℝ) (hdP1M_mem : Bmem (centeredDP1 b p0a p0b p1a p1b dlB dhB dF1).absMax dP1M)
+    (hdP1M_spec : ∀ (x : ℝ), Bmem (centeredDP1 b p0a p0b p1a p1b dlB dhB dF1) x → 0 ≤ dP1M ∧ |x| ≤
+      dP1M) :
     TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   let alB : B := b.al.toB
   let muB : B := b.mu.toB
