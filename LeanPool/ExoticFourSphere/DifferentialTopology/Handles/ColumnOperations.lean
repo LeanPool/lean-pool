@@ -86,7 +86,8 @@ lemma closedUnderSlides (h : HasDimension M 4) (w : SphereExtensionProperty M 1)
  ext y
  obtain ⟨l|l, rfl⟩ := e.surjective y
  · change sphereClasses q (e.symm _) = _
-   rw[e.symm_apply_apply, update_of_ne (show e (.inl l) ≠ j from fun h => n (h.symm.trans l.2))]
+   rw[e.symm_apply_apply,
+       update_of_ne (show e (.inl l) ≠ j from fun h => n (h.symm.trans l.property))]
    exact congrFun w1 l
  change sphereClasses q (e.symm _) = _
  rw[e.symm_apply_apply]

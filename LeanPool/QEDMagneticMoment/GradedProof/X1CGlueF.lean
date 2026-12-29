@@ -72,12 +72,14 @@ def hatR (σ₂ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e))) :
 /-- **Gluing a self-energy `C₂` onto the incoming leg of `C₁`.** -/
 def glueIn (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e)) :
     Contraction 1 nA κ :=
-  ⟨(hatR e C₂.val.1 * hatL e C₁.val.1, gluePhotons e C₁.val.2 C₂.val.2), dsum_invol _ C₁.property C₂.property⟩
+  ⟨(hatR e C₂.val.1 * hatL e C₁.val.1, gluePhotons e C₁.val.2 C₂.val.2),
+      dsum_invol _ C₁.property C₂.property⟩
 
 /-- **Gluing a self-energy `C₂` onto the outgoing leg of `C₁`.** -/
 def glueOut (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e)) :
     Contraction 1 nA κ :=
-  ⟨(hatL e C₁.val.1 * hatR e C₂.val.1, gluePhotons e C₁.val.2 C₂.val.2), dsum_invol _ C₁.property C₂.property⟩
+  ⟨(hatL e C₁.val.1 * hatR e C₂.val.1, gluePhotons e C₁.val.2 C₂.val.2),
+      dsum_invol _ C₁.property C₂.property⟩
 
 /-! ### The fermionic sign -/
 
@@ -91,7 +93,8 @@ theorem sign_hatR (σ₂ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (rightKinds 
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
 
-theorem fermionSign_glue_aux (s : ℤˣ) (hs : s = Equiv.Perm.sign C₁.val.1 * Equiv.Perm.sign C₂.val.1) :
+theorem fermionSign_glue_aux (s : ℤˣ) (hs : s = Equiv.Perm.sign C₁.val.1 *
+    Equiv.Perm.sign C₂.val.1) :
     (-1) ^ Fintype.card (Wick.FermionVertex κ) * (s : ℤ) = fermionSign C₁ * fermionSign C₂ := by
   rw [hs, card_fermionVertex_split κ e, fermionSign, fermionSign, pow_add, Units.val_mul]
   ring
@@ -171,7 +174,8 @@ theorem glueOut_right_ext {x : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)} {
 
 /-- The pairing of `glueOut` on a vertex field of the left piece. -/
 theorem glueOut_left (t : Wick.FermionVertex (leftKinds κ e)) :
-    (glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl (C₁.val.1 (.inr t))) := by
+    (glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) =
+        fL κ e 1 (.inl (C₁.val.1 (.inr t))) := by
   change hatL e C₁.val.1 (hatR e C₂.val.1 _) = _
   rw [hatR_left, ← fL_inl_inr, hatL_left]
 

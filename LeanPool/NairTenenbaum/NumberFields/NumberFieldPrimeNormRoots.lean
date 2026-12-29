@@ -58,7 +58,8 @@ theorem zmod_hom_ext_generator (θ : 𝓞 K) {p : ℕ} (hp : p.Prime)
 /-- The residue homomorphism attached to an ideal of prime absolute norm. -/
 noncomputable def primeNormIdealHom {p : ℕ} (hp : p.Prime)
     (I : {I : Ideal (𝓞 K) // Ideal.absNorm I = p}) : 𝓞 K →+* ZMod p := by
-  letI : Finite (𝓞 K ⧸ I.val) := (Ideal.absNorm_ne_zero_iff I.val).mp (by rw [I.property]; exact hp.ne_zero)
+  letI : Finite (𝓞 K ⧸ I.val) :=
+      (Ideal.absNorm_ne_zero_iff I.val).mp (by rw [I.property]; exact hp.ne_zero)
   letI := Fintype.ofFinite (𝓞 K ⧸ I.val)
   have hcard : Fintype.card (𝓞 K ⧸ I.val) = p := by
     rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]

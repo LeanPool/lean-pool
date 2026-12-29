@@ -366,8 +366,9 @@ private theorem right : Function.RightInverse (splitB t) (splitF t) := by
   rw [splitF_apply, splitB_apply]
   simp
 
-/-- Split defined by `.equivOfInverse _ _ (left t) (right t)`. -/
-def split : TangentialTrace ≃L[ℝ] Tuple t := .equivOfInverse _ _ (left t) (right t)
+/-- Split defined by the mutually inverse maps `splitF t` and `splitB t`. -/
+def split : TangentialTrace ≃L[ℝ] Tuple t :=
+  .ofContinuousLinearMap _ _ (ContinuousLinearMap.ext (right t)) (ContinuousLinearMap.ext (left t))
 
 theorem split_apply (u : TangentialTrace) : split t u =
     (positiveProjection t u, negativeProjection t u, longitudinalProjection t u,

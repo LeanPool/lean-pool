@@ -152,8 +152,7 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
     have hC3 : C.rank = 3 := by
       by_contra hne
       have := Face.ncard_extremePoints_le_two hRpoly C (by omega)
-      change (extremePoints ℝ ((G : Set E) ∩ R)).ncard ≤ 2 at this
-      omega
+      change (extremePoints ℝ ((G : Set E) ∩ R)).ncard ≤ 2 at this; omega
     refine ⟨C, rfl, hC3, ?_⟩
     rcases h34 C hC3 with h | h
     · exact h
@@ -243,8 +242,7 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
             omega
           exact haG₀ (hG₀G ▸ haG)
         · -- `V(T) ∩ V(T') = ∅`: `a` is the only neighbour of `w` in `G`
-          have hN : {z | IsEdge (G : Set E) w z} ⊆ {a} := by
-            intro z hz
+          have hN : {z | IsEdge (G : Set E) w z} ⊆ {a} := fun z hz => by
             have hzV := IsEdge.mem_extremePoints_right hz
             have hwz := (isEdge_face_iff G hwG (mem_extremePoints_face.1 hzV).1).1 hz
             rcases hVG G hzV with h | h | h
@@ -274,12 +272,10 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
         fun v hv ↦ (hVG G hv).resolve_left fun h ↦ haG (h ▸ (mem_extremePoints_face.1 hv).1)
       have hle := (ncard_le_ncard hVG' ((hfin G).insert w)).trans (ncard_insert_le _ _)
       obtain ⟨T, hTG, -, hT3⟩ := htrace G hG hwG (by omega)
-      rw [← hTG, hT3] at hle
-      omega
+      rw [← hTG, hT3] at hle; omega
   -- Step 8: unstack `w`; the remaining polytope `Y` has seven vertices and fifteen edges
   have hns : (extremePoints ℝ X).ncard ≠ finrank ℝ (vectorSpan ℝ X) + 1 := by
-    rw [h8, h4]
-    norm_num
+    rw [h8, h4]; norm_num
   have hsimple : Nat.card {G : Face X // G.rank = 2 ∧ w ∈ (G : Set E)} =
       finrank ℝ (vectorSpan ℝ X) := by
     rw [hdeg, h4]

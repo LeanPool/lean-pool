@@ -79,7 +79,8 @@ theorem span : waves.toSubalgebra.toSubmodule = Submodule.span ℂ modes := by
 theorem separate : waves.SeparatesPoints := by
   intro x y h
   by_contra! e
-  have read {T : ℝ} (ht : 0 < T) (g : C(Pt, AddCircle T)) (k : (AddCircle.fourier 1).comp g ∈ modes) :
+  have read {T : ℝ} (ht : 0 < T) (g : C(Pt, AddCircle T)) (k : (AddCircle.fourier 1).comp g ∈
+      modes) :
     g x = g y := by
     have u := e ((AddCircle.fourier 1).comp g) ⟨_, Algebra.subset_adjoin k, rfl⟩
     change AddCircle.fourier 1 (g x) = AddCircle.fourier 1 (g y) at u

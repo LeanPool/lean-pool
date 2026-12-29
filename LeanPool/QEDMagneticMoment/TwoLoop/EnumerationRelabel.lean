@@ -71,7 +71,8 @@ def extP (π : Equiv.Perm (Fin N)) : Fin nA ⊕ Wick.PhotonSlot (gauges N) ≃
 def relabel (π : Equiv.Perm (Fin N)) (C : Contraction nf nA (gauges N)) :
     Contraction nf nA (gauges N) :=
   ⟨((extF π).permCongr C.val.1, (extP π).permCongr C.val.2), fun b => by
-    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.property _).1, Equiv.apply_symm_apply,
+    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.property _).1,
+        Equiv.apply_symm_apply,
       true_and]
     intro h
     exact (C.property _).2 ((extP π).injective (h.trans ((extP π).apply_symm_apply b).symm))⟩

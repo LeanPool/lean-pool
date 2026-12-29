@@ -98,7 +98,8 @@ def midpointGlue (a b : BasedRealPath E) : BasedRealPath E :=
         continuous_const⟩,
     by
     change a.val (clipTime (1 - 2 * 0)) + b.val (clipTime (2 * 0 - 1)) - a.val 1 = 0
-    rw [clipTime_eq 1 (by norm_num), clipTime_eq_zero (by norm_num), b.property, add_zero, sub_self]⟩
+    rw [clipTime_eq 1 (by norm_num), clipTime_eq_zero (by norm_num), b.property, add_zero,
+        sub_self]⟩
 
 theorem midpointGlue_apply_past (a b : BasedRealPath E) (r : I) (hr : (r : ℝ) ≤ 1 / 2) :
     (midpointGlue a b).val r =

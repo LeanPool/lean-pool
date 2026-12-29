@@ -480,8 +480,8 @@ theorem weakPassage_strict_rank (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din
     (G G' : GenStage D hr Dm b j₀) (hp : IsWeakPassage D P Mn rW Din G G')
     (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.val < weakComponentRank
       v.val) :
-    ∀ (v u : CompIn G'.comps), G'.fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val
-      := by
+    ∀ (v u : CompIn G'.comps), G'.fam.Γ v u → weakComponentRank u.val <
+        weakComponentRank v.val := by
   obtain ⟨_, _, _, _, _, e, _, _, _, _, _, _, _⟩ := hp
   intro v u γ
   have hs := (e v u γ).property

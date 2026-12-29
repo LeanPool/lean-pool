@@ -862,8 +862,8 @@ theorem fwd_letterBlock_exists (π : ι → ℝ) (letters : Fin Nw → CycleLett
           mul_le_mul_of_nonneg_left hsub hK0
       _ = gamCfin D n ρ M0 S / (letters l).theta * (Real.sqrt (π x' / π x) *
           ∑ o : Finset.Icc 2 D, ∑ k : Fin ((letters l).edge x x' o).length,
-          ‖(((letters l).edge x x' o).get k).map‖ * Jt o.val (((letters l).edge x x' o).get k))
-            := by
+          ‖(((letters l).edge x x' o).get k).map‖ *
+              Jt o.val (((letters l).edge x x' o).get k)) := by
           rw [hK]; field_simp
       _ ≤ gamCfin D n ρ M0 S / (letters l).theta * (letters l).majorant x x' := by
           refine mul_le_mul_of_nonneg_left ?_ (div_nonneg ?_ hθ'.le)

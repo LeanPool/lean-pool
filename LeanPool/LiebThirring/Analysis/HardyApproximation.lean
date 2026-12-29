@@ -115,7 +115,7 @@ theorem exists_schwartz_weighted_approximation (v : Lp E 2 (volume : Measure Pos
   choose g hgK hgC hg using hh
   let f : ℕ → 𝓢(Position, E) := fun n => (hgK n).toSchwartzMap (hgC n)
   have hfν (n : ℕ) : MemLp (f n) 2 ν := (hgC n).continuous.memLp_of_hasCompactSupport (hgK n)
-  have hf₀ (n : ℕ) : MemLp (f n) 2 volume := (f n).memLp 2 volume
+  have hf₀ (n : ℕ) : MemLp (f n) 2 volume := (f n).memLp 2 two_ne_zero volume
   have h₀ := tendsto_toLp_of_eLpNorm_sub_le (Lp.memLp v) hf₀ (fun n =>
     (eLpNorm_mono_measure (f := (fun x => v x) - (f n : Position → E)) (p := 2)
       (show (volume : Measure Position) ≤ μ from Measure.le_add_right le_rfl)).trans (hg n))

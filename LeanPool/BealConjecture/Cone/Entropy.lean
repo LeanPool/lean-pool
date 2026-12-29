@@ -151,7 +151,7 @@ theorem cost_taps_le [Finite X] [Nonempty X] {A : Env X} (hb : b.Sep)
   have k : (S' : Set Y) ⊆ Set.range f := by
     intro y hy
     obtain ⟨z,_,rfl⟩ := Finset.mem_image.mp hy
-    exact z.2
+    exact z.property
   have k' := hc S' k
   unfold S' at k'
   rwa [Finset.sum_image Subtype.val_injective.injOn] at k'

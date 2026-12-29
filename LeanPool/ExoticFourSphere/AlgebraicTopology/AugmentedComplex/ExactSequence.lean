@@ -73,7 +73,7 @@ lemma connectingClass_eq (a : g.f y = z) (b : B.d y = f.f x) (e : C.Cycle z) (E 
     IsBoundary.zero))
 /-- The connecting on cycles linear map of type `C.Z (n + 1) →ₗ[k] A.H n`. -/
 def connectingOnCycles : C.Z (n + 1) →ₗ[k] A.H n where
-  toFun z := S.connectingClass z z.2
+  toFun z := S.connectingClass z z.property
   map_add' := by
     rintro ⟨z, hz⟩ ⟨q, hq⟩; obtain ⟨x, e, y, ey, b⟩ := S.lift_isCycle (n := n) hz; obtain ⟨r, E,
       u, eu, B⟩ := S.lift_isCycle (n := n) hq

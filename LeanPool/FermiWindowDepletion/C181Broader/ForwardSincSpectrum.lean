@@ -78,7 +78,7 @@ theorem sincPowerSpectrum_memLp (a : ℝ) (n : ℕ) :
     let C := ‖m‖ₑ * eLpNorm f 2 volume * eLpNorm g 2 volume
     have hg := C182Rank.sincBox_L2 a
     have hC : C ≠ ⊤ :=
-      ENNReal.mul_ne_top (ENNReal.mul_ne_top (by finiteness) hn.ne) hg.ne
+      ENNReal.mul_ne_top (ENNReal.mul_ne_top (by finiteness) hn.eLpNorm_ne_top) hg.eLpNorm_ne_top
     have bound (x : ℝ) : ‖(f ⋆[m] g) x‖ ≤ C.toReal := by
       rw [← toReal_eNorm]
       exact ENNReal.toReal_mono hC

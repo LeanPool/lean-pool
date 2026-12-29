@@ -100,7 +100,8 @@ def stageData (n : ℕ) (f : C(Skel C n, Y))
 omit [CompactSpace X] [RelCWComplex.FiniteType C] in
 theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v)) :
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ =
+        f (boundarySkel n i v)) :
     Function.FactorsThrough (stageData n f g) (stageQuot n) := by
   intro a b hab
   have eqval := congrArg Subtype.val hab
@@ -152,7 +153,8 @@ theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
 /-- Extend a map to the next skeleton when the maps on the disks agree on their boundaries. -/
 def extendSkel (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v)) :
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ =
+        f (boundarySkel n i v)) :
     C(Skel C (n+1),Y) :=
   (stageQuot_isQuotientMap n).lift (stageData n f g) (stageData_factors n f g hg)
 

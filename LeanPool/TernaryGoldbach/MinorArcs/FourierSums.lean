@@ -48,7 +48,8 @@ theorem e_intCast (n : ℤ) : e n = 1 := by
 
 /-- Fourier coefficients of `x ↦ e(sx)` on `[0, 1]`. -/
 theorem fourierCoeffOn_e_mul {s : ℝ} (n : ℤ) (hs : s ≠ n) :
-    AddCircle.fourierCoeffOn zero_lt_one (fun x => e (s * x)) n = (e s - 1) / (2 * π * I * (s - n)) := by
+    AddCircle.fourierCoeffOn zero_lt_one (fun x => e (s * x)) n = (e s - 1) / (2 * π * I *
+        (s - n)) := by
   have hc : (2 * π * I * ((s : ℂ) - n)) ≠ 0 := by
     have : ((s : ℂ) - n) ≠ 0 := by
       rw [sub_ne_zero]; exact_mod_cast hs

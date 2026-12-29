@@ -58,8 +58,8 @@ abbrev JoinId := { j : Fin 3 // j ≠ 0 }
 
 /-- Select the sector at the join on the chosen side. -/
 def joinSector : Bool → JoinId → Sector
-  | false, j => ⟨⟨false, j.1⟩, 0⟩
-  | true,  j => ⟨⟨true, 0⟩, j.1⟩
+  | false, j => ⟨⟨false, j.val⟩, 0⟩
+  | true,  j => ⟨⟨true, 0⟩, j.val⟩
 
 /-- Join seam defined by `(joinSector false j).edge`. -/
 def joinSeam (j : JoinId) : Seam := (joinSector false j).edge

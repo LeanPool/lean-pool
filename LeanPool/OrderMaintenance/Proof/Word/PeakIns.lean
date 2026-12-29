@@ -82,8 +82,7 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
   -- the state after the element insertion
   obtain ⟨A, hI, hel⟩ := hC.low.inv
   obtain ⟨gh, hG0⟩ := hC.low.ginv
-  obtain ⟨s₀, -, -, -, hGP⟩ := hC.low.cinv
-  subst hel
+  obtain ⟨s₀, -, -, -, hGP⟩ := hC.low.cinv; subst hel
   have hlen := hI.len_lt
   have hxE : x < s.E.size := ((hI.eAlloc x).mp hx).2
   have hgL : LiveG s (eG s x) := hI.mem_glist_iff.mp (hI.eG_mem hx)
@@ -178,11 +177,9 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
     (by
       rw [hTS.top.1, hTS.Csize, hTC.mframe _ _ hTS]
       exact hNB) (by
-      rw [hPost.count]
-      exact hNK)
+      rw [hPost.count]; exact hNK)
     hCw hK hWK hcapC hcapT (by
-      rw [← hP1, fP]
-      exact hRm)
+      rw [← hP1, fP]; exact hRm)
     (by
       rw [fC]
       have h1 : (s.C.getX (gC s (eG s x))).size = cSz s (gC s (eG s x)) := rfl

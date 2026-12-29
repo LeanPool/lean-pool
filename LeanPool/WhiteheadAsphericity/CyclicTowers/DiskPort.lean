@@ -134,7 +134,8 @@ def bottom (n : ℕ) : C(Disk n,Corner n) :=
 /-- Embed the cylinder over the boundary sphere in the corner. -/
 def side (n : ℕ) : C(I × Boundary n,Corner n) :=
   ⟨fun z => ⟨(z.1,boundaryInclusion n z.2),Or.inr (by
-      simpa only [mem_sphere,dist_zero_right,boundaryInclusion,ContinuousMap.coe_mk] using z.2.property)⟩,
+      simpa only [mem_sphere,dist_zero_right,boundaryInclusion,ContinuousMap.coe_mk] using
+          z.2.property)⟩,
     (continuous_fst.prodMk ((boundaryInclusion n).continuous.comp continuous_snd)).subtype_mk _⟩
 
 /-- Present the corner as a quotient of the bottom and the boundary cylinder. -/

@@ -213,7 +213,8 @@ private def torusCharacter {d : ℕ} (h : ℝ) (k : Fin d → ℤ) (x : Physical
 
 private theorem torusCharacter_norm {d : ℕ} (h : ℝ) (k : Fin d → ℤ) (x : PhysicalSpace d) :
     ‖torusCharacter h k x‖ = 1 := by
-  simp only [torusCharacter, UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod,
+  simp only [torusCharacter, UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk,
+      norm_prod,
     Circle.norm_coe, Finset.prod_const_one]
 
 /-- Exact physical aperture representative for a finite Haar-band vector. -/
@@ -380,7 +381,8 @@ private theorem torusCharacter_analytic {d : ℕ} (h : ℝ) (k : Fin d → ℤ) 
   have expEq (x : PhysicalSpace d) : torusCharacter h k x =
       Complex.exp (↑(2 * Real.pi * inner ℝ (forwardCycleMode h k) x) * Complex.I) := by
     symm
-    simp only [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply,
+    simp only [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
+        AddCircle.fourier_coe_apply,
       PiLp.inner_apply, Real.inner_apply, forwardCycleMode, ← Complex.exp_sum]
     congr 1
     push_cast

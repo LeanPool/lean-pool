@@ -507,8 +507,8 @@ theorem native_input_lift_spatial_data (hi : NativeInput F) (p : OddSlot) (R : â
     apply native_stage_path_candidate_joint_contDiff hi.stage F.depth p (R + R) q hq n' m Î± v' u
     rw [hi.level]
     exact ht
-  have hAl : (nativeChain F.m p.val).slots.length = (nativeChain F.m p.val).children.length + 1
-    := by
+  have hAl : (nativeChain F.m p.val).slots.length = (nativeChain F.m p.val).children.length +
+      1 := by
     have hl := (F.G.actual p).property.2.2.1
     rw [hi.stage.natural.2.2.1 p, hi.level] at hl
     exact hl

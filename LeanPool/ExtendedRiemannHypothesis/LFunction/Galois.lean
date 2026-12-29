@@ -47,7 +47,7 @@ def gal : Gal(l/k) ≃* Gal(L/K) :=
   letI : Algebra k K := e.bot.toRingHom.toAlgebra
   letI : Algebra k L := ((algebraMap K L).comp e.bot.toRingHom).toAlgebra
   haveI : IsScalarTower k K L := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let f : l ≃ₐ[k] L := { e.top with commutes' := DFunLike.congr_fun e.comm.symm }
+  let f : l ≃ₐ[k] L := .ofCommutes e.top (DFunLike.congr_fun e.comm.symm)
   f.autCongr.trans (AlgEquiv.extendScalarsHomOfSurjective e.bot.surjective)
 
 theorem gal_apply_top (g : Gal(l/k)) (x : l) :

@@ -85,7 +85,8 @@ theorem primeIdeals_fiber_card_le (S : Finset (Ideal (𝓞 K))) (hS : ∀ P ∈ 
       exact H.symm
     rw [← HE]
     infer_instance
-  have hf : Function.Injective f := fun P Q h => Subtype.ext (show P.val = Q.val from congrArg (fun J
+  have hf : Function.Injective f := fun P Q h => Subtype.ext (show P.val =
+      Q.val from congrArg (fun J
       => J.val) h)
   let : Finite ((Ideal.span {(p : ℤ)}).primesOver (𝓞 K)) :=
     (Algebra.QuasiFinite.finite_primesOver (Ideal.span {(p : ℤ)})).to_subtype

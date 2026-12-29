@@ -112,7 +112,8 @@ theorem equiv_fiber [Finite V] (c : L.Cfg x) {f : V → L.R} (hf : Multiset.tab 
     have hp := p.matches_of h
     rw [funext hg] at hp
     rwa [hm.unique hp (c.valid.sock_inj hf)]
-  refine ⟨Equiv.ofBijective (fun g => ⟨⟨_, (hv _ g.property.1).mpr g.property.2⟩, ?_⟩) ?_, fun _ => rfl⟩
+  refine ⟨Equiv.ofBijective (fun g => ⟨⟨_, (hv _ g.property.1).mpr g.property.2⟩, ?_⟩) ?_,
+      fun _ => rfl⟩
   · rename_i g
     apply Cfg.ext
     change (Multiset.tab _).map _ = _
