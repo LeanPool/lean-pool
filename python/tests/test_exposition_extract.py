@@ -332,6 +332,12 @@ def test_time_limit_alone_fails_the_run_and_names_the_project(
 
 _NO_COMMANDS = "json.dumps({'m': module, 'c': []}) + '\\n'"
 _NO_POSITION = "json.dumps({'id': 'x', 'n': 'x', 'm': module, 'k': 'def'}) + '\\n'"
+_FIELDS = "'id': 'x', 'n': 'x', 'm': module, 'k': 'def', 'r': [1, 0, 1, 1], 's': [1, 0]"
+_DECLARATION = f"json.dumps({{{_FIELDS}}}) + '\\n'"
+_NESTED_DEPENDENCY = f"json.dumps({{{_FIELDS}, 'deps': [['x']]}}) + '\\n'"
+_NESTED_COMMAND_NAME = (
+    "json.dumps({'m': module, 'c': [{'t': 'd', 's': 0, 'e': 1, 'n': [['x']]}]}) + '\\n'"
+)
 
 
 @pytest.mark.parametrize(
@@ -349,6 +355,16 @@ _NO_POSITION = "json.dumps({'id': 'x', 'n': 'x', 'm': module, 'k': 'def'}) + '\\
         (
             f"pathlib.Path(declarations).write_text({_NO_POSITION}); "
             f"pathlib.Path(commands).write_text({_NO_COMMANDS})",
+            "Invalid extraction record",
+        ),
+        (
+            f"pathlib.Path(declarations).write_text({_NESTED_DEPENDENCY}); "
+            f"pathlib.Path(commands).write_text({_NO_COMMANDS})",
+            "Invalid extraction record",
+        ),
+        (
+            f"pathlib.Path(declarations).write_text({_DECLARATION}); "
+            f"pathlib.Path(commands).write_text({_NESTED_COMMAND_NAME})",
             "Invalid extraction record",
         ),
     ],
@@ -380,61 +396,48 @@ def test_failed_project_is_left_out_within_the_allowance(
     )
 
 
+_RECORD = {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1], "s": [1, 0]}
+
+
 @pytest.mark.parametrize(
-    ("record", "usable"),
+    ("changes", "usable"),
     [
-        (
-            {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1], "s": [1, 0]},
-            True,
-        ),
-        (
-            {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1], "s": [1, 0]},
-            False,
-        ),
-        (
-            {
-                "id": "x",
-                "n": "x",
-                "m": "M",
-                "k": "def",
-                "r": [1, 0, 1, 1],
-                "s": [True, 0],
-            },
-            False,
-        ),
-        ({"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1]}, False),
-        (
-            {
-                "id": "x",
-                "n": None,
-                "m": "M",
-                "k": "def",
-                "r": [1, 0, 1, 1],
-                "s": [1, 0],
-            },
-            False,
-        ),
+        ({}, True),
+        ({"deps": ["y"], "tdeps": [], "ext": 2, "p": True, "d": "text"}, True),
+        ({"r": [1, 0, 1]}, False),
+        ({"s": [True, 0]}, False),
+        ({"s": None}, False),
+        ({"n": None}, False),
+        ({"deps": [["y"]]}, False),
+        ({"deps": "y"}, False),
+        ({"tdeps": [1]}, False),
     ],
 )
 def test_declaration_needs_what_the_site_generator_reads(
-    record: dict, usable: bool
+    changes: dict, usable: bool
 ) -> None:
-    """Names, module, kind and both positions are read for every declaration."""
-    assert extraction.usable_declaration(record) is usable
+    """Names, module, kind, positions and dependency names are read unchecked."""
+    assert extraction.usable_declaration(_RECORD | changes) is usable
 
 
 @pytest.mark.parametrize(
     ("record", "usable"),
     [
         ({"m": "M", "c": []}, True),
-        ({"m": "M", "c": [{"t": "d", "s": 0, "e": 1, "n": ["x"]}]}, True),
+        ({"m": "M", "c": [{"t": "d", "s": 0, "e": 1, "n": ["x"], "sd": ["y"]}]}, True),
+        ({"m": "M", "c": [{"t": "c", "s": 0, "e": 1, "k": "nota", "nd": ["x"]}]}, True),
+        ({"m": "M", "c": [{"t": "d", "s": 0, "e": 1, "n": [["x"]]}]}, False),
+        ({"m": "M", "c": [{"t": "d", "s": 0, "e": 1, "n": ["x"], "sd": "y"}]}, False),
+        ({"m": "M", "c": [{"t": "c", "s": 0, "e": 1, "k": "nota", "nd": [1]}]}, False),
         ({"m": "M", "c": ["entry"]}, False),
         ({"m": "M", "c": None}, False),
         ({"c": []}, False),
     ],
 )
-def test_command_table_needs_a_module_and_entries(record: dict, usable: bool) -> None:
-    """A module's command table is a list of entries under its module name."""
+def test_command_table_needs_a_module_and_named_entries(
+    record: dict, usable: bool
+) -> None:
+    """A command table is a list of entries whose name lists hold names."""
     assert extraction.usable_commands(record) is usable
 
 

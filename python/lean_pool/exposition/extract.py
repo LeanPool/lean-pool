@@ -173,22 +173,40 @@ def positions(value: object, count: int) -> bool:
     )
 
 
+def names(value: object) -> bool:
+    """Whether a value is a list of declaration names."""
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
 def usable_declaration(record: dict) -> bool:
-    """Whether a declaration has every field the site generator always reads."""
+    """Whether the site generator can read a declaration.
+
+    It subscripts the names, module, kind and both positions of every record,
+    and looks up each name in the dependency lists a record carries.
+    """
     return (
         all(isinstance(record.get(key), str) for key in ("id", "n", "m", "k"))
         and positions(record.get("r"), 4)
         and positions(record.get("s"), 2)
+        and all(names(record[key]) for key in ("deps", "tdeps") if key in record)
     )
 
 
 def usable_commands(record: dict) -> bool:
-    """Whether a module's command table has the shape the site generator reads."""
+    """Whether the site generator can read a module's command table.
+
+    It looks up each name in the name lists an entry carries, and copies the
+    entry's other fields to the site unread.
+    """
     entries = record.get("c")
     return (
         isinstance(record.get("m"), str)
         and isinstance(entries, list)
-        and all(isinstance(entry, dict) for entry in entries)
+        and all(
+            isinstance(entry, dict)
+            and all(names(entry[key]) for key in ("n", "sd", "nd") if key in entry)
+            for entry in entries
+        )
     )
 
 
