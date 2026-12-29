@@ -22,7 +22,8 @@ source:
   notes: >-
     The seven files of arxiv/2508.02392 are Google DeepMind's, copied with new module paths and the
     namespace SteffenPolyhedron. The files in PaperLib/ come from PaperLib, google-deepmind/
-    formal-papers, release v4.36.0, commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache-2.0).
+    formal-papers, release v4.36.0, commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache-2.0),
+    trimmed to the declarations this project uses.
     The paper is CC BY 4.0, J. Geom. Graph. 29 (2025), 79-88. The flex construction is the
     paper's; the explicit parameter interval (-1/2, 1/2), the form of Lemma 1 without the
     connectedness assumption and the exact volume along the flex are additions of the Lean

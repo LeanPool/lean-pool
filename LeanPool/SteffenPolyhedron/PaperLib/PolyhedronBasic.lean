@@ -6,7 +6,8 @@ Authors: The PaperLib contributors
 /- Copied from PaperLib, https://github.com/google-deepmind/formal-papers, tag v4.36.0,
 commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86:
   `PaperLib/Geometry/Polyhedron/Basic.lean`.
-Modified for Lean Pool: module paths. -/
+Modified for Lean Pool: module paths; only the declarations used by `SteffenPolyhedron`
+are kept. -/
 module
 
 public import LeanPool.SteffenPolyhedron.PaperLib.TwoDistanceBasic
@@ -21,35 +22,6 @@ Foundational theory of barycentric polyhedral maps from the geometric realizatio
 abstract simplicial complex `K` into Euclidean space `ℝ^d`, characterizations of polyhedra and
 embedded polyhedra, rigid-motion congruence, vertex determination of diameter, and continuous
 flexes.
-
-## Main declarations
-
-* `AbstractSimplicialComplex.polyhedralMap`, `AbstractSimplicialComplex.polyhedralMap_vertex`,
-  `AbstractSimplicialComplex.polyhedralMap_eq_sum`,
-  `AbstractSimplicialComplex.continuous_polyhedralMap`,
-  `AbstractSimplicialComplex.continuous_uncurry_polyhedralMap`:
-  the barycentric polyhedral map `P_K(v)` and its continuity properties.
-* `AbstractSimplicialComplex.simplexSet`,
-  `AbstractSimplicialComplex.image_polyhedralMap_simplexSet`,
-  `AbstractSimplicialComplex.image_polyhedralMap_range_faceInclusion`,
-  `AbstractSimplicialComplex.injOn_polyhedralMap_simplexSet`,
-  `AbstractSimplicialComplex.support_subset_of_polyhedralMap_mem_convexHull`:
-  closed face sets, convex-hull images, and facewise injectivity.
-* `AbstractSimplicialComplex.IsPolyhedron`,
-  `AbstractSimplicialComplex.isPolyhedron_iff_eq_polyhedralMap`,
-  `AbstractSimplicialComplex.isPolyhedron_polyhedralMap_iff`,
-  `AbstractSimplicialComplex.IsEmbeddedPolyhedron`:
-  facewise-affine nondegenerate polyhedra and injective (embedded) polyhedra.
-* `Set.areCongruent_iff_exists_affineIsometryEquiv`, `Set.AreCongruent.diam_eq`,
-  `AbstractSimplicialComplex.areCongruent_image_polyhedralMap_simplexSet_of_dist_eq`,
-  `AbstractSimplicialComplex.range_polyhedralMap_subset_convexHull`,
-  `AbstractSimplicialComplex.isBounded_range_polyhedralMap`,
-  `AbstractSimplicialComplex.diam_range_polyhedralMap_eq_sup'`:
-  global rigid-motion congruence, diameter invariance, and vertex determination of diameter.
-* `AbstractSimplicialComplex.IsFlexOf`, `AbstractSimplicialComplex.IsFlexiblePolyhedron`,
-  `AbstractSimplicialComplex.IsFlexOf.of_vertexFamily`,
-  `AbstractSimplicialComplex.exists_isEmbeddedPolyhedron_fin3`:
-  continuous flexes, flexible polyhedra, vertex-family constructor, and an embedded `ℝ³` witness.
 -/
 
 @[expose] public section
@@ -134,35 +106,12 @@ variable {ι : Type*} {d : ℕ}
 def simplexSet (K : AbstractSimplicialComplex ι) (σ : Finset ι) : Set K.Realization :=
   {u : K.Realization | (u.1.support : Set ι) ⊆ (σ : Set ι)}
 
-/-- Definitional unfolding of `AbstractSimplicialComplex.simplexSet`. -/
-theorem simplexSet_def (K : AbstractSimplicialComplex ι) (σ : Finset ι) :
-    K.simplexSet σ = {u : K.Realization | (u.1.support : Set ι) ⊆ (σ : Set ι)} :=
-  rfl
-
 /-- Membership in `K.simplexSet σ` means support containment in `σ`. -/
 @[simp, grind =]
 theorem mem_simplexSet_iff (K : AbstractSimplicialComplex ι) (σ : Finset ι)
     (u : K.Realization) :
     u ∈ K.simplexSet σ ↔ (u.1.support : Set ι) ⊆ (σ : Set ι) :=
   Iff.rfl
-
-/-- For every face `σ ∈ K`, `K.simplexSet σ` equals the image of `K.faceInclusion ⟨σ, hσ⟩`. -/
-theorem simplexSet_eq_range_faceInclusion (K : AbstractSimplicialComplex ι) {σ : Finset ι}
-    (hσ : σ ∈ K) :
-    K.simplexSet σ = Set.range (K.faceInclusion ⟨σ, hσ⟩) := by
-  classical
-  ext u
-  rw [mem_simplexSet_iff, Finset.coe_subset, Set.mem_range]
-  constructor
-  · intro hsupp
-    have hx : u.1 ∈ convexHull ℝ
-        (σ.image (fun v ↦ Finsupp.single v (1 : ℝ)) : Set (ι →₀ ℝ)) := by
-      rw [Finset.coe_image, mem_standardSimplex_iff]
-      exact ⟨Realization.nonneg K u, Realization.sum_eq_one K u, hsupp⟩
-    exact ⟨⟨u.1, hx⟩, Subtype.ext (K.faceInclusion_val ⟨σ, hσ⟩ _)⟩
-  · rintro ⟨x, rfl⟩
-    rw [K.faceInclusion_val]
-    exact StandardSimplex.support_subset x
 
 /-- A barycentric polyhedral map sends each closed face `K.simplexSet σ` (`σ ∈ K`) onto the
 Euclidean convex hull of its vertex positions. -/
@@ -202,13 +151,6 @@ theorem image_polyhedralMap_simplexSet (K : AbstractSimplicialComplex ι)
     · rw [mem_simplexSet_iff, Finset.coe_subset]
       exact hsupp
     · simp [L, Finsupp.linearCombination_apply, polyhedralMap_def]
-
-/-- Corollary of `image_polyhedralMap_simplexSet` for the range of `K.faceInclusion`. -/
-theorem image_polyhedralMap_range_faceInclusion (K : AbstractSimplicialComplex ι)
-    (v : ι → EuclideanSpace ℝ (Fin d)) {σ : Finset ι} (hσ : σ ∈ K) :
-    K.polyhedralMap v '' Set.range (K.faceInclusion ⟨σ, hσ⟩) =
-      convexHull ℝ (v '' (σ : Set ι)) := by
-  rw [← K.simplexSet_eq_range_faceInclusion hσ, K.image_polyhedralMap_simplexSet v hσ]
 
 private lemma eq_of_polyhedralMap_eq_on_simplex {K : AbstractSimplicialComplex ι}
     {v : ι → EuclideanSpace ℝ (Fin d)} {σ : Finset ι}
@@ -307,29 +249,6 @@ def IsPolyhedron {K : AbstractSimplicialComplex ι}
         ∀ x : StandardSimplex σ.1, f (K.faceInclusion σ x) = A x.1) ∧
       AffineIndependent ℝ (fun i : σ.1 ↦ f (K.vertex i.1))
 
-/-- Definitional unfolding of `AbstractSimplicialComplex.IsPolyhedron`. -/
-theorem isPolyhedron_def {K : AbstractSimplicialComplex ι}
-    (f : K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsPolyhedron f ↔
-      Continuous f ∧
-        ∀ σ : Face K,
-          (∃ A : (ι →₀ ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin d),
-            ∀ x : StandardSimplex σ.1, f (K.faceInclusion σ x) = A x.1) ∧
-          AffineIndependent ℝ (fun i : σ.1 ↦ f (K.vertex i.1)) :=
-  Iff.rfl
-
-/-- Face-unbundled characterization of `AbstractSimplicialComplex.IsPolyhedron`. -/
-theorem isPolyhedron_iff {K : AbstractSimplicialComplex ι}
-    (f : K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsPolyhedron f ↔
-      Continuous f ∧
-        ∀ (σ : Finset ι) (hσ : σ ∈ K),
-          (∃ A : (ι →₀ ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin d),
-            ∀ x : StandardSimplex σ, f (K.faceInclusion ⟨σ, hσ⟩ x) = A x.1) ∧
-          AffineIndependent ℝ (fun i : σ ↦ f (K.vertex i.1)) := by
-  rw [isPolyhedron_def]
-  exact and_congr_right fun _ ↦ ⟨fun h σ hσ ↦ h ⟨σ, hσ⟩, fun h σ ↦ h σ.1 σ.2⟩
-
 /-- A map `f : |K| → ℝ^d` is a polyhedron if and only if its vertex images are affinely
 independent on every face and `f` equals the barycentric polyhedral map of its vertices. -/
 theorem isPolyhedron_iff_eq_polyhedralMap {K : AbstractSimplicialComplex ι}
@@ -410,12 +329,6 @@ def IsEmbeddedPolyhedron {K : AbstractSimplicialComplex ι}
     (f : K.Realization → EuclideanSpace ℝ (Fin d)) : Prop :=
   K.IsPolyhedron f ∧ Function.Injective f
 
-/-- Definitional unfolding of `AbstractSimplicialComplex.IsEmbeddedPolyhedron`. -/
-theorem isEmbeddedPolyhedron_def {K : AbstractSimplicialComplex ι}
-    (f : K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsEmbeddedPolyhedron f ↔ K.IsPolyhedron f ∧ Function.Injective f :=
-  Iff.rfl
-
 /-- Characterization of `AbstractSimplicialComplex.IsEmbeddedPolyhedron`. -/
 @[simp, grind =]
 theorem isEmbeddedPolyhedron_iff {K : AbstractSimplicialComplex ι}
@@ -428,45 +341,6 @@ end PolyhedronDef
 end AbstractSimplicialComplex
 
 section CongruenceAndDiam
-
-/-- Two subsets of `ℝ^d` are congruent if and only if a global affine isometry equivalence
-maps one onto the other. -/
-theorem Set.areCongruent_iff_exists_affineIsometryEquiv {d : ℕ}
-    {X Y : Set (EuclideanSpace ℝ (Fin d))} :
-    X.AreCongruent Y ↔
-      ∃ Φ : EuclideanSpace ℝ (Fin d) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin d), Φ '' X = Y := by
-  constructor
-  · intro h
-    rw [Set.areCongruent_def] at h
-    rcases h with ⟨e, he⟩
-    by_cases hX : X.Nonempty
-    · let : Nonempty X := hX.to_subtype
-      have hdist : ∀ x₁ x₂ : X,
-          dist (x₁ : EuclideanSpace ℝ (Fin d)) x₂ =
-            dist (e x₁ : EuclideanSpace ℝ (Fin d)) (e x₂) :=
-        Congruent.dist_eq he
-      obtain ⟨Φ, hΦ⟩ := EuclideanGeometry.exists_affineIsometryEquiv_of_dist_eq
-        (fun x : X ↦ (x : EuclideanSpace ℝ (Fin d)))
-        (fun x : X ↦ (e x : EuclideanSpace ℝ (Fin d))) hdist
-      refine ⟨Φ, ?_⟩
-      ext y
-      constructor
-      · rintro ⟨x, hx, rfl⟩
-        rw [hΦ ⟨x, hx⟩]
-        exact (e ⟨x, hx⟩).2
-      · intro hy
-        refine ⟨(e.symm ⟨y, hy⟩).1, (e.symm ⟨y, hy⟩).2, ?_⟩
-        rw [hΦ (e.symm ⟨y, hy⟩), Equiv.apply_symm_apply]
-    · rw [Set.not_nonempty_iff_eq_empty] at hX
-      subst hX
-      have hY : Y = ∅ := by
-        rw [Set.eq_empty_iff_forall_notMem]
-        intro y hy
-        exact (e.symm ⟨y, hy⟩).2
-      subst hY
-      exact ⟨AffineIsometryEquiv.refl ℝ _, Set.image_empty _⟩
-  · rintro ⟨Φ, rfl⟩
-    exact Set.AreCongruent.of_isometry Φ.isometry Φ.injective
 
 /-- Congruent subsets of pseudometric spaces have equal metric diameters. -/
 theorem Set.AreCongruent.diam_eq {E F : Type*} [PseudoMetricSpace E] [PseudoMetricSpace F]
@@ -630,56 +504,12 @@ def IsFlexOf (K : AbstractSimplicialComplex ι)
     (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 →
       ¬ (Set.range (F t)).AreCongruent (Set.range f₀))
 
-/-- Definitional unfolding of `AbstractSimplicialComplex.IsFlexOf`. -/
-theorem isFlexOf_def (K : AbstractSimplicialComplex ι)
-    (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) (ε : ℝ)
-    (F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsFlexOf f₀ ε F ↔
-      0 < ε ∧ F 0 = f₀ ∧
-        Continuous (fun p : Set.Ioo (-ε) ε × K.Realization ↦ F p.1.1 p.2) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, K.IsPolyhedron (F t)) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 → ∀ σ ∈ K,
-          (F t '' K.simplexSet σ).AreCongruent (f₀ '' K.simplexSet σ)) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 →
-          ¬ (Set.range (F t)).AreCongruent (Set.range f₀)) :=
-  Iff.rfl
-
-/-- Characterization of `AbstractSimplicialComplex.IsFlexOf`. -/
-theorem isFlexOf_iff (K : AbstractSimplicialComplex ι)
-    (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) (ε : ℝ)
-    (F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsFlexOf f₀ ε F ↔
-      0 < ε ∧ F 0 = f₀ ∧
-        Continuous (fun p : Set.Ioo (-ε) ε × K.Realization ↦ F p.1.1 p.2) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, K.IsPolyhedron (F t)) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 → ∀ σ ∈ K,
-          (F t '' K.simplexSet σ).AreCongruent (f₀ '' K.simplexSet σ)) ∧
-        (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 →
-          ¬ (Set.range (F t)).AreCongruent (Set.range f₀)) :=
-  Iff.rfl
-
 /-- A polyhedron `f₀ : |K| → ℝ^d` is **flexible** if it admits a continuous flex on some open
 interval `(-ε, ε)` (`ε > 0`). -/
 def IsFlexiblePolyhedron {K : AbstractSimplicialComplex ι}
     (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) : Prop :=
   K.IsPolyhedron f₀ ∧
     ∃ ε : ℝ, ∃ F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d), K.IsFlexOf f₀ ε F
-
-/-- Definitional unfolding of `AbstractSimplicialComplex.IsFlexiblePolyhedron`. -/
-theorem isFlexiblePolyhedron_def {K : AbstractSimplicialComplex ι}
-    (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsFlexiblePolyhedron f₀ ↔
-      K.IsPolyhedron f₀ ∧
-        ∃ ε : ℝ, ∃ F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d), K.IsFlexOf f₀ ε F :=
-  Iff.rfl
-
-/-- Characterization of `AbstractSimplicialComplex.IsFlexiblePolyhedron`. -/
-theorem isFlexiblePolyhedron_iff {K : AbstractSimplicialComplex ι}
-    (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) :
-    K.IsFlexiblePolyhedron f₀ ↔
-      K.IsPolyhedron f₀ ∧
-        ∃ ε : ℝ, ∃ F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d), K.IsFlexOf f₀ ε F :=
-  Iff.rfl
 
 /-- Constructor for a continuous flex from a vertex trajectory `V : ℝ → ι → ℝ^d` preserving
 facewise edge lengths and changing the global diameter for `t ≠ 0`. -/
@@ -708,28 +538,6 @@ theorem IsFlexOf.of_vertexFamily [Finite ι]
 end Flexes
 
 section Witness
-
-/-- Non-vacuity witness: there exists an embedded polyhedron in `ℝ³` on the `3`-simplex
-complex `⊤` over `Fin 4`. -/
-theorem exists_isEmbeddedPolyhedron_fin3 :
-    ∃ (K : AbstractSimplicialComplex (Fin 4))
-      (f : K.Realization → EuclideanSpace ℝ (Fin 3)),
-      K.IsEmbeddedPolyhedron f := by
-  let K : AbstractSimplicialComplex (Fin 4) := ⊤
-  let v : Fin 4 → EuclideanSpace ℝ (Fin 3) :=
-    EuclideanGeometry.orthogonalCornerTetrahedronVertices
-  refine ⟨K, K.polyhedralMap v, ?_, ?_⟩
-  · rw [K.isPolyhedron_polyhedralMap_iff]
-    intro σ _
-    exact EuclideanGeometry.affineIndependent_orthogonalCornerTetrahedronVertices.comp_embedding
-      ⟨Subtype.val, Subtype.val_injective⟩
-  · intro u₁ u₂ heq
-    have haff : AffineIndependent ℝ (fun i : (Finset.univ : Finset (Fin 4)) ↦ v i.1) :=
-      EuclideanGeometry.affineIndependent_orthogonalCornerTetrahedronVertices.comp_embedding
-        ⟨Subtype.val, Subtype.val_injective⟩
-    have hu₁ : u₁ ∈ K.simplexSet Finset.univ := by simp
-    have hu₂ : u₂ ∈ K.simplexSet Finset.univ := by simp
-    exact K.injOn_polyhedralMap_simplexSet haff hu₁ hu₂ heq
 
 end Witness
 

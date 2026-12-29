@@ -46,7 +46,7 @@ computations*, J. Geom. Graph. 29 (2025), 79–88, arXiv:2508.02392 (CC BY 4.0).
 The formalization is Google DeepMind's, copied from google-deepmind/formal-papers-2025
 (Apache-2.0), commit 2b76adaaed316373e74e4d8467083fc1f8d8b6c7, `arxiv/2508.02392`. The files in
 `PaperLib/` come from PaperLib, google-deepmind/formal-papers, release v4.36.0, commit
-73c76b4ba5589d4214cc55baeacc7d3984d29c86.
+73c76b4ba5589d4214cc55baeacc7d3984d29c86, trimmed to the declarations this project uses.
 
 The flex construction is the paper's (Section 2). The Lean development adds the explicit
 parameter interval `(-1/2, 1/2)` of the flex, a form of Lemma 1 without the connectedness
