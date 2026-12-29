@@ -282,7 +282,12 @@ theorem selberg_bound_simple_mainSum :
       rw [moebius_sq_eq_one_of_squarefree <| s.squarefree_of_mem_divisors_prodPrimes hl]
       simp_all
     · linarith
-  conv => {lhs; congr; {skip}; {ext i; rw [← ite_zero_mul]}}
+  conv =>
+    lhs
+    congr
+    · skip
+    · ext i
+      rw [← ite_zero_mul]
   dsimp only [selbergBoundingSum]
   rw [←sum_mul, sq, ←mul_assoc]
   have hS : (∑ l ∈ divisors P, if ↑(l ^ 2) ≤ y then g l else 0) ≠ 0 := by
