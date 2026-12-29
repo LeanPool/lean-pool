@@ -35,7 +35,8 @@ lemma nat_cube_le_exp_two (q : ℕ) : (q : ℝ) ^ 3 ≤ 48 * (2 : ℝ) ^ q := by
     linarith
   have h := Real.pow_div_factorial_le_exp (Real.log 2 * (q : ℝ))
     (show 0 ≤ Real.log 2 * (q : ℝ) by positivity) 3
-  norm_num [mul_comm (Real.log 2), Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)] at h
+  norm_num [mul_comm (Real.log 2), Real.exp_natCast_mul,
+      Real.exp_log (by norm_num : (0 : ℝ) < 2)] at h
   have hp := pow_le_pow_left₀ (show (0 : ℝ) ≤ 1 / 2 * (q : ℝ) by positivity)
     (mul_le_mul_of_nonneg_right hlog (Nat.cast_nonneg q)) 3
   nlinarith

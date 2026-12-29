@@ -384,7 +384,7 @@ theorem interpolation_det_bound {r0 r1 κ m δ vlo vhi : ℕ} (hr0 : 1 ≤ r0) (
   have hexp : (1 + w) ^ r1 ≤ exp z := by
     calc (1 + w) ^ r1 ≤ (exp w) ^ r1 :=
           pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp w]) r1
-      _ = exp z := (exp_natCast_mul w r1).symm
+      _ = exp z := (exp_natCast_mul r1 w).symm
   have hz : (1 + τ) * z < 1 := by
     have : (1 + τ) * z = (1 + τ) * r1 * ((r0 + r1 : ℕ) : ℝ) * ((r0 + r1 - 1 : ℕ) : ℝ) ^ (r1 - 1) *
         δ * (vhi : ℝ) ^ (r0 + r1 - 1) / m := by

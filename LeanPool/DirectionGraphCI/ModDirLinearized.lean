@@ -499,7 +499,7 @@ theorem uniform_lineIntersectionCount_of_one_lt_pow {e : ℕ} {f : F → F}
       (redeiPoly f).coeff 1 := by
     intro b
     rw [redeiPoly_shift]
-    have : CharP (Polynomial F) p := Polynomial.charP
+    have : CharP (Polynomial F) p := inferInstance
     exact coeff_one_comp_X_add_C_eq hp he1 (redeiPoly f) hH_coeff _
   have hcount_shift : ∀ b : F,
       lineIntersectionCount (fun x ↦ f (x + b) - f b) d 0 =
@@ -700,8 +700,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultip
     rw [hqt, Nat.mul_div_cancel_left _ hs_pos]
     have h1 : (s - 1) * (s * m) ≤ s * t - s := by simpa [hqt] using hm_bound
     have ht_pos : 0 < t := by
-      rw [hqt, Nat.mul_div_cancel_left _ hs_pos] at hqs_ge2
-      omega
+      rw [hqt, Nat.mul_div_cancel_left _ hs_pos] at hqs_ge2; omega
     have hts : s * t - s = s * (t - 1) := by rw [Nat.mul_sub_left_distrib, mul_one]
     rw [hts] at h1
     have hle1 : (s - 1) * m ≤ t - 1 :=
@@ -752,7 +751,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultip
         simp [huk0, hkq]
   have hus_eq : u ^ s = Polynomial.X ^ q + w ^ s := by
     have : Fact p.Prime := ⟨hp⟩
-    have : CharP (Polynomial F) p := Polynomial.charP
+    have : CharP (Polynomial F) p := inferInstance
     have hu_eq : u = Polynomial.X ^ (q / s) + w := by simp [w]
     rw [hu_eq, add_pow_char_pow (R := Polynomial F) _ _ p e, ← pow_mul, Nat.div_mul_cancel hsdvdq]
   have hu_dvd_X_add_ws : u ∣ (Polynomial.X + w ^ s : Polynomial F) := by
@@ -820,8 +819,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultip
           rw [map_add, Polynomial.derivative_X, hderiv_ws, add_zero, Polynomial.derivative_mul,
             hderiv_u, hwd0, zero_mul, zero_add] at hd1
           have hdeg0 := Polynomial.natDegree_mul hu_monic.ne_zero hQd0
-          rw [← hd1, Polynomial.natDegree_one, hu_deg] at hdeg0
-          omega
+          rw [← hd1, Polynomial.natDegree_one, hu_deg] at hdeg0; omega
         have hnum : s * m + m < 2 * (q / s) := by
           have h1 : (s - 1) * s * ((s + 1) * m) ≤ (s + 1) * (q - s) := by
             calc (s - 1) * s * ((s + 1) * m) = (s + 1) * ((s - 1) * (s * m)) := by ring
@@ -838,8 +836,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultip
           linarith
         rw [hu_deg]; omega
     have hdeg_eq := Polynomial.natDegree_mul hu_monic.ne_zero hQd0
-    rw [hrel] at hdeg_eq
-    omega
+    rw [hrel] at hdeg_eq; omega
   have hunit : Polynomial.derivative w * Q = 1 := by
     have hd := congrArg Polynomial.derivative hQ
     rw [map_add, Polynomial.derivative_X, hderiv_ws, add_zero, Polynomial.derivative_mul,

@@ -19,6 +19,7 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-! # Explanatory and cited source statements
 
@@ -39,7 +40,7 @@ open MvPolynomial
 private lemma bind_affine_sub_const_dvd {σ : Type*}
     (P : MvPolynomial σ ℤ) (D : ℤ) (r : σ → ℤ) :
     ∃ H : MvPolynomial σ ℤ,
-      bind₁ (fun i => C (r i) + C D * X i) P =
+      aeval (fun i => C (r i) + C D * X i) P =
         C (eval₂ (RingHom.id ℤ) r P) + C D * H := by
   induction P using MvPolynomial.induction_on with
   | C a =>
@@ -53,7 +54,7 @@ private lemma bind_affine_sub_const_dvd {σ : Type*}
   | mul_X P i hP =>
       rcases hP with ⟨HP, hHP⟩
       refine ⟨C (eval₂ (RingHom.id ℤ) r P) * X i + C (r i) * HP + C D * HP * X i, ?_⟩
-      rw [map_mul, bind₁_X_right, hHP, eval₂_mul, eval₂_X, C_mul]
+      rw [map_mul, aeval_X, hHP, eval₂_mul, eval₂_X, C_mul]
       ring
 
 private lemma rat_scaled_num_den_cast_eq (N : ℕ) (q : ℚ) (hdiv : q.den ∣ N) :
@@ -150,7 +151,7 @@ private lemma ratPolyEval_eq_intPolyEval_on_residue {n : ℕ}
     (hP_eval : ∀ a : Fin n → ℤ, (eval a P : ℚ) = D * ratPolyEval F a)
     (r b a : Fin n → ℤ)
     (ha : a = fun j => (D : ℤ) * b j + r j)
-    (hH : bind₁ (fun j => C (r j) + C (D : ℤ) * X j) P =
+    (hH : aeval (fun j => C (r j) + C (D : ℤ) * X j) P =
       C (eval₂ (RingHom.id ℤ) r P) + C (D : ℤ) * H)
     (hQ : Q = C (eval r P / (D : ℤ)) + H) :
     ratPolyEval F a = (intPolyEval Q b : ℚ) := by
@@ -159,8 +160,8 @@ private lemma ratPolyEval_eq_intPolyEval_on_residue {n : ℕ}
     have h3 := eval_bind1_affine_int P D r b
     rw [← h3]
     have h4 :
-        bind₁ (fun j => C (D : ℤ) * X j + C (r j)) P =
-          bind₁ (fun j => C (r j) + C (D : ℤ) * X j) P := by
+        aeval (fun j => C (D : ℤ) * X j + C (r j)) P =
+          aeval (fun j => C (r j) + C (D : ℤ) * X j) P := by
       congr
       funext j
       ring

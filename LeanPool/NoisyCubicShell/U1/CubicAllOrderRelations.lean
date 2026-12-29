@@ -26,7 +26,7 @@ theorem ticket_factorial_exp_bound (k : ℕ) (C L : ℝ) (hC : 0 ≤ C) (hL : 0 
     (C*(k:ℝ)*L)^k/(k.factorial:ℝ) ≤ (C*Real.exp 1*L)^k := by
   have h := Real.pow_div_factorial_le_exp (k:ℝ) (show 0≤(k:ℝ) by positivity) k
   have he : Real.exp (k:ℝ) = Real.exp 1 ^ k := by
-    simpa only [mul_one] using Real.exp_natCast_mul 1 k
+    simpa only [mul_one] using Real.exp_natCast_mul k 1
   rw [he] at h
   calc
     _ = (C*L)^k * ((k:ℝ)^k/(k.factorial:ℝ)) := by

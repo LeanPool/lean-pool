@@ -70,7 +70,8 @@ lemma yCoord_order_at_infinity :
     have h := placeValuation_eq_exp_neg_principalDivisor k K
       (Additive.ofMul (Units.mk0 x (XK_ne_zero k K))) (Sum.inr w)
     rw [principalDivisorA_XK_at_infinite k K w] at h
-    have he : ramIdxInfty k K w.asIdeal = 2 := infinity_ramificationIdx_eq_two W K w
+    have he : ramIdxInfty k K w.asIdeal = 2 :=
+      (ramIdxInfty_eq_ramificationIdx k K w).trans (infinity_ramificationIdx_eq_two W K w)
     rw [he] at h
     simpa [V, x] using h
   have hconst (a : k) : V (algebraMap k K a) ≤ 1 :=
@@ -212,7 +213,7 @@ lemma polarDivisor_XK_eq_two_infinity :
     subst v
     rw [polarDivisor_XK_at_infinite]
     have he : ramIdxInfty k K (infinityHeightOne (k := k) K).asIdeal = 2 :=
-      infinity_ramificationIdx_eq_two W K _
+      (ramIdxInfty_eq_ramificationIdx k K _).trans (infinity_ramificationIdx_eq_two W K _)
     rw [he]
     simp [infinityDivisor, infinityPlace]
 
@@ -286,7 +287,8 @@ lemma valuation_aeval_XK (p : k[X]) (hp : p ≠ 0) :
     rw [show infinityPlace K = Sum.inr (infinityHeightOne (k := k) K) from rfl,
       principalDivisorA_XK_at_infinite,
       show ramIdxInfty k K (infinityHeightOne (k := k) K).asIdeal = 2 by
-        exact infinity_ramificationIdx_eq_two W K _] at h
+        exact (ramIdxInfty_eq_ramificationIdx k K _).trans
+          (infinity_ramificationIdx_eq_two W K _)] at h
     change placeValuation k K (Sum.inr (infinityHeightOne (k := k) K)) (XK k K) =
       WithZero.exp (-(-((2 : ℕ) : ℤ))) at h
     norm_num at h

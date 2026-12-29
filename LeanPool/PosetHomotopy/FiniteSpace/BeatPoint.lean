@@ -78,7 +78,8 @@ theorem IsStrongDeformationRetract.exists_retraction {Y : Set X}
       ((⟨Subtype.val, continuous_subtypeVal⟩ : C(Y, X)).comp r).HomotopicRel
         (ContinuousMap.id X) Y := by
   obtain ⟨r, hrY, hrfix, hr⟩ := hY
-  exact ⟨⟨fun z => ⟨r z, hrY z⟩, r.continuous.subtype_mk _⟩, fun y => Subtype.ext (hrfix y y.property), hr⟩
+  exact ⟨⟨fun z => ⟨r z, hrY z⟩, r.continuous.subtype_mk _⟩,
+      fun y => Subtype.ext (hrfix y y.property), hr⟩
 
 /-- Specialization, read in the order of `Specialization X`. -/
 theorem specializes_iff_toEquiv_le {a b : X} :

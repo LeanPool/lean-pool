@@ -43,7 +43,7 @@ private theorem colimit_cokernel_stage_comparison {J A : Type*} [Category J] [Ca
     (PreservesCokernel.iso ((evaluation J A).obj j) α).inv ≫
         colimit.ι (cokernel α) j ≫ (PreservesCokernel.iso colim α).hom ≫
           (cokernel.mapIso (f := colim.map α) g eF eG comm).hom =
-      cokernel.map (α.app j) g fStage gStage stageComm := by
+      cokernel.map (α.app j) g fStage gStage stageComm.symm := by
   have evaluationπ :
       cokernel.π (α.app j) ≫ (PreservesCokernel.iso ((evaluation J A).obj j) α).inv =
         (cokernel.π α).app j := by
@@ -110,7 +110,7 @@ noncomputable def sheafHFilteredColimitH1CokernelFunctor :
                   cokernel.π ((sheafHFilteredColimitSuccEta Y').app j') := by
             dsimp [sheafHFilteredColimitSuccQuotient]
             exact cokernel.π_desc _ _ _
-          exact congrArg (fun β ↦ β.hom.app (op ⊤)) hπ)
+          exact congrArg (fun β ↦ β.hom.app (op ⊤)) hπ.symm)
     map_id := fun j ↦ by
       apply (cancel_epi (cokernel.π ((sheafHFilteredColimitH1GTopNat Y').app j))).mp
       rw [cokernel.π_desc]
@@ -197,7 +197,7 @@ noncomputable def sheafHFilteredColimitH1StageNatIso
               ((cokernel.π ((sheafHFilteredColimitSuccEta Y').app j)).hom.app (op ⊤))
               ((cokernel.π ((sheafHFilteredColimitSuccEta Y').app j')).hom.app (op ⊤))
               (φ.τ₂.hom.app (op ⊤)) (φ.τ₃.hom.app (op ⊤))
-              (congrArg (fun β => β.hom.app (op ⊤)) φ.comm₂₃.symm) ≫
+              (congrArg (fun β => β.hom.app (op ⊤)) φ.comm₂₃) ≫
             (sheafH1CokernelIsoOfSubsingletonMiddle
               (sheafH_filtered_colimit_succ_stage_shortExact (Y' := Y') j') (h_mid j')).hom)
             y =
@@ -441,7 +441,7 @@ noncomputable def sheafHFilteredColimitComparisonOneIso :
   let appTop {F G : TopCat.Sheaf AddCommGrpCat.{u} X} (f : F ⟶ G) := f.hom.app (op ⊤)
   let stageCokMap :=
     cokernel.map (α.app j) (sectionsFunctor.map (cokernel.π ι'))
-      (appTop stageHom.τ₂) (appTop stageHom.τ₃) (congrArg appTop stageHom.comm₂₃.symm)
+      (appTop stageHom.τ₂) (appTop stageHom.τ₃) (congrArg appTop stageHom.comm₂₃)
   have hnat : stageCokMap ≫ globalIso.hom =
       stageNat.hom.app j ≫ (sheafCohomologyFunctor X 1).map (csh.ι.app j) := by
     change stageCokMap ≫ globalIso.hom =

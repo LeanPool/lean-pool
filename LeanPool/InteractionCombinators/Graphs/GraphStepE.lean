@@ -790,8 +790,8 @@ theorem Net.Linear.stepE_interact
   have hL₁ : s(Term.app α xs, Term.app β ys) ::ₘ Γ =
       Net.ofList ((Term.app α xs, Term.app β ys) :: LΓ) := by
     rw [Net.ofList_cons, ← hLΓ]
-  have hG₁ : Net.HasGraph (s(Term.app α xs, Term.app β ys) ::ₘ Γ) G₁ := ⟨_, 0, hL₁, by rw [hraw₁,
-    ← hZK]; exact Graph.contracts_union_left Z hKc, fun x => (hG₁c x).trans_le (hK1 x)⟩
+  have hG₁ : Net.HasGraph (s(Term.app α xs, Term.app β ys) ::ₘ Γ) G₁ := ⟨_, 0, hL₁, by
+    rw [hraw₁, ← hZK]; exact Graph.contracts_union_left Z hKc, fun x => (hG₁c x).trans_le (hK1 x)⟩
   have hG₁wf := hG₁.wf
   -- the names of `K` are names of the expanded net
   have hKn : ∀ y, End.name y ∈ K.wires.bind Graph.wireEnds →

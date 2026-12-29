@@ -702,7 +702,7 @@ private lemma hamming_hsum_choose (r d : ℕ) (hr : 4 ≤ r) :
     calc
       (α + 1) ^ d ≤ (Real.exp α) ^ d :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp α) d
-      _ = Real.exp ((d : ℝ) * α) := (Real.exp_natCast_mul α d).symm
+      _ = Real.exp ((d : ℝ) * α) := (Real.exp_natCast_mul d α).symm
       _ = (Real.exp 1) ^ (α * (d : ℝ)) := by
         rw [Real.rpow_def_of_pos (Real.exp_pos 1), Real.log_exp, one_mul, mul_comm]
   have hdiv_αk : (∑ j ∈ Finset.Icc 1 k, (d.choose j : ℝ)) ≤
@@ -908,7 +908,8 @@ lemma lem_3_3_proof : ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d → ∀ (p : ℝ), 1 
     have hP_sub : P ⊆ P ∪ S_r := Finset.subset_union_left
     have hC_sub : C_r ⊆ P ∪ S_r := h_union_eq ▸ Finset.subset_union_right
     let k : ℕ := ⌊(27 : ℝ) / 4 * ρ_r * (d : ℝ)⌋₊
-    let H_r : SimpleGraph ↥(P ∪ S_r) := { Adj := fun u v =>
+    let H_r : SimpleGraph ↥(P ∪ S_r) := {
+        Adj := fun u v =>
           u ≠ v ∧
           ((u.val ∈ P ∧ v.val = ψ_r u.val) ∨ (v.val ∈ P ∧ u.val = ψ_r v.val) ∨
            (u.val ∈ C_r ∧ v.val ∈ C_r ∧ hammingDist u.val v.val ≤ k))
@@ -925,7 +926,8 @@ lemma lem_3_3_proof : ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d → ∀ (p : ℝ), 1 
     refine ⟨?_, ?_, ?_⟩
     · -- Edge count bound `Nat.card H_r.edgeSet ≤ 2 * P.card`
       let E₁ : Finset (Sym2 ↥(P ∪ S_r)) :=
-        P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨ψ_r x.val, hC_sub (blockDecode_mem r d x.val)⟩))
+        P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨ψ_r x.val,
+            hC_sub (blockDecode_mem r d x.val)⟩))
       let pairs_C := (C_r ×ˢ C_r).filter
         (fun cc' => 1 ≤ hammingDist cc'.1 cc'.2 ∧ hammingDist cc'.1 cc'.2 ≤ k)
       let toSym2 : ↥pairs_C → Sym2 ↥(P ∪ S_r) := fun p =>

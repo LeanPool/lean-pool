@@ -494,7 +494,8 @@ theorem thm_2_1b_proof : ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1
       push_cast
       linarith
     exact_mod_cast h2
-  let G_hat : SimpleGraph ↥X := { Adj := fun a b => G_fin.Adj (e.symm a) (e.symm b)
+  let G_hat : SimpleGraph ↥X := {
+      Adj := fun a b => G_fin.Adj (e.symm a) (e.symm b)
       symm := ⟨fun _ _ h => G_fin.adj_symm h⟩
       loopless := ⟨fun a h => G_fin.irrefl h⟩ }
   have hGhat_card : Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet := by
@@ -528,7 +529,8 @@ theorem thm_2_1b_proof : ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1
       rw [h_onehot_lp, e.apply_symm_apply, e.apply_symm_apply, hxy_ham]
     obtain ⟨q_fin, _, hq_supp⟩ :=
       hG_path (e.symm x) (e.symm y) (by rw [hdist_xy]; exact hr_pos) (by rw [hdist_xy])
-    let φ : G_fin →g G_hat := { toFun := e
+    let φ : G_fin →g G_hat := {
+        toFun := e
         map_rel' := fun {u v} h => by
           dsimp [G_hat]
           rwa [e.symm_apply_apply, e.symm_apply_apply] }

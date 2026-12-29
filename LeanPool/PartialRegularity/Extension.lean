@@ -254,7 +254,7 @@ lemma term_j_zero_den_dvd (k : ℕ) (_hk : 2 ≤ k) :
 
 lemma term_j_one_den_dvd (k : ℕ) (hk : 2 ≤ k) :
     ((↑((2 * k + 1).choose 1) : ℚ) * bernoulli 1).den ∣ (2 * k).factorial := by
-  simp only [Nat.choose_one_right, bernoulli_one]
+  rw [Nat.choose_one_right, bernoulli_one, show (-2⁻¹ : ℚ) = -1 / 2 by norm_num]
   have hden : ((↑(2 * k + 1) : ℚ) * (-1 / 2)).den ∣ 2 := by
     have h := Rat.mul_den_dvd (↑(2 * k + 1) : ℚ) (-1 / 2)
     simpa only [Rat.den_natCast, one_mul, show ((-1 : ℚ) / 2).den = 2 from by

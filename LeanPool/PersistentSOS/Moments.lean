@@ -183,7 +183,7 @@ theorem moment_square_nonneg (h : Poly) (hd : h.totalDegree ≤ 2) :
 theorem moment_one : sphereFunctional 1 = 1 := by
   change sphereFunctional (MvPolynomial.monomial 0 1) = 1
   rw [sphereFunctional_monomial, exponentKey_zero]
-  norm_num [momentNumerator]
+  norm_num [momentNumerator, momentNumeratorPart1, momentNumeratorPart2]
 
 theorem moment_q : sphereFunctional qPoly = 1 := by
   simp only [qPoly, map_sum, MvPolynomial.X_pow_eq_monomial,
@@ -212,6 +212,6 @@ theorem moment_cubic : sphereFunctional cubicPoly = 500753357629 / 500000000000 
   simp only [h3, MvPolynomial.X, MvPolynomial.C_mul_monomial,
     MvPolynomial.monomial_mul_monomial]
   simp only [sphereFunctional_monomial, exponentKey_add, exponentKey_single]
-  norm_num [momentNumerator]
+  norm_num [momentNumerator, momentNumeratorPart1, momentNumeratorPart2]
 
 end PersistentSOS

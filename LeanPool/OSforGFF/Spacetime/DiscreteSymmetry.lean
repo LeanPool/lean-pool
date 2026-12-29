@@ -89,7 +89,7 @@ lemma timeReflection_inner_map (x y : SpaceTime) :
 @[simp] lemma timeReflection_involutive (x : SpaceTime) :
     timeReflection (timeReflection x) = x := by
   refine PiLp.ext fun i => ?_
-  simp_all only [WithLp.equiv_symm_apply_ofLp, Fin.isValue, Function.update_self, neg_neg,
+  simp_all only [Fin.isValue, Function.update_self, neg_neg,
     Function.update_idem, Function.update_eq_self]
 
 /-- The `timeReflectionLE` declaration. -/

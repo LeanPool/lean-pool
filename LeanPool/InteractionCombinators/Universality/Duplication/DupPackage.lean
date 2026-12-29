@@ -327,19 +327,16 @@ theorem dup_package
     simp [hL, Multiset.bind_singleton]
   -- the two leaves of each wire of `π`
   set D := π.vars.dedup with hD
-  have hcard : ∀ x ∈ D, (L.filter (fun y => x = σ y)).card = 2 := by
-    intro x hx
+  have hcard : ∀ x ∈ D, (L.filter (fun y => x = σ y)).card = 2 := fun x hx => by
     rw [← Multiset.count_map, ← hπv]
     exact hπ x (Multiset.mem_dedup.1 hx)
-  have hpair : ∀ x, ∃ a b, x ∈ D → L.filter (fun y => x = σ y) = {a, b} := by
-    intro x
+  have hpair : ∀ x, ∃ a b, x ∈ D → L.filter (fun y => x = σ y) = {a, b} := fun x => by
     by_cases hx : x ∈ D
     · obtain ⟨a, b, hab⟩ := Multiset.card_eq_two.1 (hcard x hx)
       exact ⟨a, b, fun _ => hab⟩
     · exact ⟨0, 0, fun h => absurd h hx⟩
   choose p q hpq using hpair
-  have hmem : ∀ x ∈ D, ∀ y, (y ∈ L ∧ x = σ y) ↔ (y = p x ∨ y = q x) := by
-    intro x hx y
+  have hmem : ∀ x ∈ D, ∀ y, (y ∈ L ∧ x = σ y) ↔ (y = p x ∨ y = q x) := fun x hx y => by
     have h := (Multiset.mem_filter (p := fun y => x = σ y) (s := L) (a := y)).symm
     rw [hpq x hx] at h
     refine h.trans ?_
@@ -350,13 +347,11 @@ theorem dup_package
   have hqL : ∀ x ∈ D, q x ∈ L ∧ σ (q x) = x := fun x hx => by
     have := (hmem x hx (q x)).2 (Or.inr rfl)
     exact ⟨this.1, this.2.symm⟩
-  have hpq_ne : ∀ x ∈ D, p x ≠ q x := by
-    intro x hx h
+  have hpq_ne : ∀ x ∈ D, p x ≠ q x := fun x hx h => by
     have hnd : (L.filter (fun y => x = σ y)).Nodup := hLnd.filter _
     rw [hpq x hx, h] at hnd
     simp at hnd
-  have hpq' : ∀ x ∈ D, ∀ x' ∈ D, p x ≠ q x' := by
-    intro x hx x' hx' h
+  have hpq' : ∀ x ∈ D, ∀ x' ∈ D, p x ≠ q x' := fun x hx x' hx' h => by
     have : x' = x := by rw [← (hqL x' hx').2, ← h, (hpL x hx).2]
     subst this
     exact hpq_ne x' hx h

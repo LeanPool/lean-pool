@@ -79,7 +79,7 @@ private lemma integrable_hermite_triple_gaussianReal (m n k : ℕ) :
     ext x
     simp [Polynomial.aeval_def, Polynomial.eval_map]
   rw [heq]
-  exact (TauCeti.memLp_two_eval_gaussianReal 0 1 _).integrable one_le_two
+  exact (TauCeti.memLp_eval_gaussianReal 0 1 _ ENNReal.ofNat_ne_top).integrable one_le_two
 
 private lemma integral_hermite_triple_step (m n k : ℕ) :
     (∫ x : ℝ, aeval x (hermite m) * aeval x (hermite n) * aeval x (hermite (k + 1))

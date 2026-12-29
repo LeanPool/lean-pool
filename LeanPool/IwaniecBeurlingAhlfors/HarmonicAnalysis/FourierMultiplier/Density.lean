@@ -298,7 +298,7 @@ theorem tendsto_eLpNorm_translate_sub (f : 𝓢(V, ℂ)) {p : ℝ} (hp : 1 ≤ p
   have hmp : ∀ h : V, MeasurePreserving (fun x : V => x - h) volume volume := fun h =>
     measurePreserving_sub_right volume h
   let g : C(V, C(V, V)) := ContinuousMap.curry ⟨fun z : V × V => z.2 - z.1, by fun_prop⟩
-  have hf := f.memLp (ENNReal.ofReal p) volume
+  have hf := f.memLp (ENNReal.ofReal p) (by simpa using zero_lt_one.trans_le hp) volume
   have h : Tendsto (fun h => (hf.comp_measurePreserving (hmp h)).toLp _) (𝓝 0)
       (𝓝 ((hf.comp_measurePreserving (hmp 0)).toLp _)) :=
     Filter.Tendsto.compMeasurePreservingLp (l := 𝓝 (0 : V)) (g := fun h => g h)
@@ -324,7 +324,7 @@ theorem tendsto_eLpNorm_mollify_sub {ϕ : 𝓢(V, ℂ)} (hϕ : ∫ y, ϕ y = 1) 
   have hϕ1 : ∫⁻ y, ‖ϕ y‖ₑ ≠ ⊤ := ϕ.integrable.2.ne
   set N : V → ℝ≥0∞ := fun h => eLpNorm (fun x => f (x - h) - f x) (ENNReal.ofReal p) volume
   set M : ℝ≥0∞ := 2 * eLpNorm f (ENNReal.ofReal p) volume
-  have hM : M ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofNat_ne_top (f.memLp _).eLpNorm_lt_top.ne
+  have hM : M ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofNat_ne_top (f.eLpNorm_lt_top _).ne
   have hNM : ∀ h, N h ≤ M := by
     intro h
     refine (eLpNorm_sub_le hP (f := fun x => f (x - h)) (g := f)).trans_eq ?_
@@ -419,7 +419,7 @@ theorem tendsto_eLpNorm_mollify_atTop [Nontrivial V] (ϕ f : 𝓢(V, ℂ)) {p : 
   have hf1 : ∫⁻ y, ‖f y‖ₑ ≠ ⊤ := f.integrable.2.ne
   have hϕp : ∫⁻ x, ‖ϕ x‖ₑ ^ p ≠ ⊤ := by
     rw [← eLpNorm_ofReal_rpow_eq_lintegral hp0 ϕ.continuous.aestronglyMeasurable]
-    exact ENNReal.rpow_ne_top_of_nonneg hp0.le (ϕ.memLp _).eLpNorm_lt_top.ne
+    exact ENNReal.rpow_ne_top_of_nonneg hp0.le (ϕ.eLpNorm_lt_top _).ne
   set A : ℝ≥0∞ := (∫⁻ y, ‖f y‖ₑ) ^ (p - 1) * ((∫⁻ y, ‖f y‖ₑ) * ∫⁻ x, ‖ϕ x‖ₑ ^ p)
   have hA : A ≠ ⊤ := ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg (by linarith) hf1)
     (ENNReal.mul_ne_top hf1 hϕp)

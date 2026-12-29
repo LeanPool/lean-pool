@@ -134,7 +134,8 @@ lemma isCompleteCode_leaves (t : BinTree) : IsCompleteCode t.leaves := by
     · obtain ⟨i₀, hi₀, huniq⟩ := ihl (btail ξ)
       let idx : Fin (BinTree.node l r).leaves.length :=
         ⟨i₀.val, by simp [BinTree.leaves]; omega⟩
-      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt = false :: (l.leaves[i₀.val]'i₀.isLt) :=
+      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt =
+          false :: (l.leaves[i₀.val]'i₀.isLt) :=
         BinTree.getElem_leaves_node_left l r i₀.isLt idx.isLt
       refine ⟨idx, ?_, ?_⟩
       · change matchPrefix ((BinTree.node l r).leaves[idx.val]'idx.isLt) ξ ≠ none
@@ -152,7 +153,8 @@ lemma isCompleteCode_leaves (t : BinTree) : IsCompleteCode t.leaves := by
     · obtain ⟨i₁, hi₁, huniq⟩ := ihr (btail ξ)
       let idx : Fin (BinTree.node l r).leaves.length :=
         ⟨l.leaves.length + i₁.val, by simp [BinTree.leaves]⟩
-      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt = true :: (r.leaves[i₁.val]'i₁.isLt) := by
+      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt =
+          true :: (r.leaves[i₁.val]'i₁.isLt) := by
         rw [BinTree.getElem_leaves_node_right l r (Nat.le_add_right _ _) idx.isLt]
         congr 1
         exact getElem_congr_idx r.leaves (Nat.add_sub_cancel_left _ _) _ i₁.isLt
@@ -205,7 +207,8 @@ noncomputable def mkV (A B : List (List Bool)) (hA : IsCompleteCode A) (hB : IsC
       have hξ : prepend (A[i.val]'i.isLt) (dropPrefixN (A[i.val]'i.isLt).length ξ) = ξ :=
         matchPrefix_eq_some_dropPrefixN hi
       conv_lhs => rw [← hξ]
-      rw [mkVFun_prepend A B hA hLen i.val i.isLt, mkVFun_prepend B A hB hLen.symm i.val (hLen ▸ i.isLt)]
+      rw [mkVFun_prepend A B hA hLen i.val i.isLt,
+          mkVFun_prepend B A hB hLen.symm i.val (hLen ▸ i.isLt)]
       exact hξ
     right_inv := fun ξ => by
       let j : Fin B.length := Classical.choose (hB ξ).exists
@@ -213,7 +216,8 @@ noncomputable def mkV (A B : List (List Bool)) (hA : IsCompleteCode A) (hB : IsC
       have hξ : prepend (B[j.val]'j.isLt) (dropPrefixN (B[j.val]'j.isLt).length ξ) = ξ :=
         matchPrefix_eq_some_dropPrefixN hj
       conv_lhs => rw [← hξ]
-      rw [mkVFun_prepend B A hB hLen.symm j.val j.isLt, mkVFun_prepend A B hA hLen j.val (hLen.symm ▸ j.isLt)]
+      rw [mkVFun_prepend B A hB hLen.symm j.val j.isLt,
+          mkVFun_prepend A B hA hLen j.val (hLen.symm ▸ j.isLt)]
       exact hξ
   }, ?_⟩
   let N : ℕ := (A.map List.length).foldr max 0
@@ -728,7 +732,8 @@ lemma equiv_of_completeCode_inj {A B : List (List Bool)}
     (hA : IsCompleteCode A) (hB : IsCompleteCode B)
     (f : Fin A.length → Fin B.length) (hf_inj : Function.Injective f)
     (hf_eq : ∀ i : Fin A.length, A[i.val]'i.isLt = B[(f i).val]'(f i).isLt) :
-    ∃ e : Fin A.length ≃ Fin B.length, ∀ i : Fin A.length, A[i.val]'i.isLt = B[(e i).val]'(e i).isLt := by
+    ∃ e : Fin A.length ≃ Fin B.length, ∀ i : Fin A.length, A[i.val]'i.isLt =
+        B[(e i).val]'(e i).isLt := by
   have hf_surj : Function.Surjective f := by
     intro j
     let ξ := prepend (B[j.val]'j.isLt) (fun _ => false)

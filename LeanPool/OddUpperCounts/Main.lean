@@ -3258,7 +3258,7 @@ lemma rank_transpose [Finite α] (R V : Finset α) :
   have he : Set.range A.row = row M V '' (R : Set α) := range_row M R V
   have he' : Set.range A.col = row (fun j i => M i j) R '' (V : Set α) :=
     range_row (fun j i => M i j) V R
-  have h := A.rank_eq_finrank_span_row.symm.trans A.finrank_span_range_col
+  have h := A.finrank_span_range_row.trans A.finrank_span_range_col.symm
   rw [he, he'] at h
   exact h
 

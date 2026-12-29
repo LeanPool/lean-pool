@@ -250,7 +250,8 @@ theorem siegel_aux
       intro μ ν
       rw [norm_mul, norm_mul, norm_pow, norm_pow, Complex.norm_intCast]
       have hω : ‖ω‖ ^ (μ : ℕ) ≤ W ^ M :=
-        (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans (pow_le_pow_right₀ hW1 μ.isLt.le)
+        (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans
+            (pow_le_pow_right₀ hW1 μ.isLt.le)
       have hω₁ : ‖ω₁‖ ^ (ν : ℕ) ≤ W₁ ^ Q.natDegree :=
         (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans (pow_le_pow_right₀ hW₁1
             ν.isLt.le)

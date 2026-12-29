@@ -263,7 +263,8 @@ theorem prob_le {p : ℝ} (h4 : Prop_eq2_1 p) {q : ℝ} (hq : p < q) (hq0 : 0 < 
       have hb := (Finset.mem_filter.mp t.property).2.1
       have hsub := Finset.card_le_card (F.L_inter_sub_active (htm t) U)
       have : (F.c : ℝ) ≤ 2 * (F.L t.val ∩ U).card := by exact_mod_cast hb
-      have : ((F.L t.val ∩ U).card : ℝ) ≤ (F.active (F.itv t.val) ∩ U).card := by exact_mod_cast hsub
+      have : ((F.L t.val ∩ U).card : ℝ) ≤ (F.active (F.itv t.val) ∩ U).card := by
+          exact_mod_cast hsub
       unfold StepSys.Xc
       have : (0 : ℝ) ≤ (F.crossSteps (F.itv t.val) U).card := Nat.cast_nonneg _
       linarith

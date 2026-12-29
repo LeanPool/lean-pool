@@ -778,8 +778,7 @@ private noncomputable def nonnegativeSchwartzDensity {d : ℕ} (g : TestFunction
 private theorem nonnegativeSchwartzDensity_continuous {d : ℕ}
     (g : TestFunction d) (hg : ∀ x : Euclidean d, 0 ≤ (g x).re) :
     Continuous (nonnegativeSchwartzDensity g hg) := by
-  simpa only [nonnegativeSchwartzDensity, Function.comp_apply] using!
-    (Complex.continuous_re.comp g.continuous).subtype_mk hg
+  exact (Complex.continuous_re.comp g.continuous).nonnegMk hg
 
 private noncomputable def nonnegativeSchwartzMeasure {d : ℕ} (g : TestFunction d)
     (hg : ∀ x : Euclidean d, 0 ≤ (g x).re) :

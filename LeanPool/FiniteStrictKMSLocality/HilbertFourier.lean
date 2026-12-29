@@ -87,8 +87,8 @@ lemma saw_coeff_zero : AddCircle.fourierCoeff saw 0 = 0 := by
   · exact continuous_id.intervalIntegrable _ _
   · exact intervalIntegrable_const
 
-lemma saw_coeff (n : ℤ) : AddCircle.fourierCoeff saw n = if n = 0 then 0 else Complex.I / (n : ℂ) :=
-    by
+lemma saw_coeff (n : ℤ) : AddCircle.fourierCoeff saw n = if n =
+    0 then 0 else Complex.I / (n : ℂ) := by
   split_ifs with hn
   · subst n; exact saw_coeff_zero
   · exact saw_coeff_nonzero n hn

@@ -155,8 +155,8 @@ lemma pq_factorization {b D u : ℕ} (hb : 0 < b) (hbp : ¬ p ∣ b) (hbq : ¬ q
     Nat.factorization_eq_zero_of_not_dvd hbp, Nat.factorization_eq_zero_of_not_dvd hbq,
     hp.factorization, hq.factorization, Finsupp.single_apply, smul_eq_mul]
   refine ⟨?_, ?_⟩
-  · simp [hpq'.symm]
   · simp [hpq']
+  · simp [hpq'.symm]
 
 /-- Chains along a pair of primes `p < q` (fixed total exponent). -/
 noncomputable def pqChain : ChainSys (ℕ × ℕ) where

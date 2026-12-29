@@ -37,7 +37,7 @@ theorem one_sub_pow_le_exp_neg {r : ℝ} (_hr0 : 0 ≤ r) (hr1 : r ≤ 1) (n : �
   calc (1 - r) ^ n
       ≤ (Real.exp (-r)) ^ n :=
         pow_le_pow_left₀ h1r (Real.one_sub_le_exp_neg r) n
-    _ = Real.exp (↑n * (-r)) := (Real.exp_natCast_mul (-r) n).symm
+    _ = Real.exp (↑n * (-r)) := (Real.exp_natCast_mul n (-r)).symm
     _ = Real.exp (-(↑n * r)) := by ring_nf
 
 /-! ## Product bounds for jump factors -/

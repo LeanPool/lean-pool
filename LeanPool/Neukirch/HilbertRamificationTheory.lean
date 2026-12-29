@@ -35,8 +35,8 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 def IntermediateField.subgroupEquivAut (H : Subgroup (L ≃ₐ[K] L)) :
     (L ≃ₐ[fixedField H] L) ≃* H where
   toFun ϕ := ⟨ϕ.restrictScalars _, le_of_eq (fixingSubgroup_fixedField H) ϕ.commutes⟩
-  invFun ϕ := { toRingEquiv (ϕ : L ≃ₐ[K] L) with
-    commutes' := (ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem }
+  invFun ϕ := .ofCommutes (toRingEquiv (ϕ : L ≃ₐ[K] L))
+    ((ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem)
   left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -52,7 +52,7 @@ noncomputable def AlgHom.fieldRangeToAlgEquiv {E : IntermediateField K L} (σ : 
   right_inv y := Subtype.val_inj.mp (Classical.choose_spec (mem_fieldRange.mp y.2))
   map_mul' x y := Subtype.val_inj.mp (σ.toRingHom.map_mul x y)
   map_add' x y := Subtype.val_inj.mp (σ.toRingHom.map_add x y)
-  commutes' x := Subtype.val_inj.mp (commutes σ x)
+  map_smul' r x := Subtype.val_inj.mp (_root_.map_smul σ r x)
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {E : IntermediateField K L}
 
@@ -647,23 +647,19 @@ variable [Algebra K L] (p : Ideal (𝓞 K)) (P : Ideal (𝓞 L)) [p.IsMaximal]
 
 /-- In the case of Galois extension, all the `ramificationIdx` are the same. -/
 theorem ramificationIdx_eq_of_isGalois (Q : Ideal (𝓞 L)) [hqm : Q.IsMaximal] [Q lies_over p]
-    [IsGalois K L] : ramificationIdx' p P =
-    ramificationIdx' p Q := by
+    [IsGalois K L] : P.ramificationIdx (𝓞 K) = Q.ramificationIdx (𝓞 K) := by
   classical
   rcases IsMaximal_conjugates p P Q with ⟨σ, hs⟩
-  rw [ramificationIdx'_eq_normalizedFactors_count (map_isMaximal_ne_bot p L) inferInstance
-    (ne_bot_ofIsMaximal P), ramificationIdx'_eq_normalizedFactors_count
-      (map_isMaximal_ne_bot p L) (IsMaximal.isPrime hqm) (ne_bot_ofIsMaximal Q), ← hs]
+  rw [ramificationIdx_eq_normalizedFactors_count p P (map_isMaximal_ne_bot p L),
+    ramificationIdx_eq_normalizedFactors_count p Q (map_isMaximal_ne_bot p L), ← hs]
   nth_rw 2 [← Ideal_map_invariant_under_GalRingHom p σ]
   rw [normalizedFactors_map_GalRingHom_commutes (map_isMaximal_ne_bot p L) σ,
     Multiset.count_map_eq_count' _ _ (GalRingHom_IdealMap_injective σ) _]
 
 theorem ramificationIdx_eq_of_isGalois' [IsGalois K L] {P : Ideal (𝓞 L)} [P.IsMaximal]
     {Q : Ideal (𝓞 L)} [hqm : Q.IsMaximal] (h : IdealBelow K P = IdealBelow K Q) :
-    ramificationIdx' (IdealBelow K P) P =
-    ramificationIdx' (IdealBelow K Q) Q := by
+    P.ramificationIdx (𝓞 K) = Q.ramificationIdx (𝓞 K) := by
   let := over_def h
-  rw [← h]
   exact ramificationIdx_eq_of_isGalois (IdealBelow K P) P Q
 
 theorem IdealBelow_invariant_under_GalRingHom {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -684,12 +680,10 @@ instance GalRingHom_map_lies_over (σ : L ≃ₐ[K] L) : (map (GalRingHom σ) P)
 induced by an algebra equiv `σ : L ≃ₐ[K] L`. -/
 def residueFieldGalAlgEquiv {P : Ideal (𝓞 L)} [P lies_over p] {Q : Ideal (𝓞 L)}
     [Q lies_over p] {σ : L ≃ₐ[K] L} (hs : map (GalRingHom σ) P = Q) :
-    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) := {
-  quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl) with
-  commutes' := by
+    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) :=
+  .ofCommutes (quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl)) (by
     rintro ⟨x⟩
-    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x)
-}
+    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x))
 
 omit [p.IsMaximal] in
 /-- In the case of Galois extension, all the `inertiaDeg` are the same. -/
@@ -705,8 +699,7 @@ theorem inertiaDeg_eq_of_isGalois (Q : Ideal (𝓞 L)) [Q.IsMaximal] [Q lies_ove
 `ramificationIdxOfIsGalois`. -/
 noncomputable def ramificationIdxOfIsGalois (p : Ideal (𝓞 K)) [p.IsMaximal]
     (L : Type*) [Field L] [NumberField L] [Algebra K L] : ℕ :=
-  ramificationIdx' p <|
-    Classical.choose (exists_ideal_over_maximal_of_ringOfIntegers p L)
+  Ideal.ramificationIdx (Classical.choose (exists_ideal_over_maximal_of_ringOfIntegers p L)) (𝓞 K)
 
 /-- In the case of Galois extension, it can be seen from the Theorem `inertiaDeg_eq_of_IsGalois`
 that all `inertiaDeg` are the same, which we define as the `inertiaDegOfIsGalois`. -/
@@ -717,7 +710,7 @@ noncomputable def inertiaDegOfIsGalois (p : Ideal (𝓞 K)) [p.IsMaximal]
 /-- In the case of Galois extension, all ramification indices are equal to the
 `ramificationIdxOfIsGalois`. This completes the property mentioned in our previous definition. -/
 theorem ramificationIdx_eq_ramificationIdxOfIsGalois [IsGalois K L] :
-    ramificationIdx' p P = ramificationIdxOfIsGalois p L := by
+    P.ramificationIdx (𝓞 K) = ramificationIdxOfIsGalois p L := by
   rcases Classical.choose_spec (exists_ideal_over_maximal_of_ringOfIntegers p L) with ⟨_, _⟩
   rw [ramificationIdxOfIsGalois]
   exact ramificationIdx_eq_of_isGalois p P _
@@ -735,7 +728,7 @@ in the Galois case. Restates the retired `Ideal.sum_ramification_inertia` via th
 Mathlib form `Ideal.sum_ramification_inertia_eq_card` applied to the Galois group. -/
 private theorem sum_ramification_inertia_of_isGalois (L : Type*) [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] (hp0 : p ≠ ⊥) :
-    ∑ P ∈ primesOver p L, ramificationIdx' p P * P.inertiaDeg (𝓞 K) = Module.finrank K L := by
+    ∑ P ∈ primesOver p L, P.ramificationIdx (𝓞 K) * P.inertiaDeg (𝓞 K) = Module.finrank K L := by
   classical
   have : Fintype (p.primesOver (𝓞 L)) := (Algebra.QuasiFinite.finite_primesOver p).fintype
   rw [← IsGaloisGroup.card_eq_finrank (L ≃ₐ[K] L) K L,
@@ -746,7 +739,6 @@ private theorem sum_ramification_inertia_of_isGalois (L : Type*) [Field L] [Numb
   · obtain ⟨Q, hQ⟩ := Q
     have h1 : Q.IsMaximal := ((primesOver_mem p Q).mp hQ).1
     have h2 : Q lies_over p := ((primesOver_mem p Q).mp hQ).2
-    rw [ramificationIdx'_eq_ramificationIdx p Q hp0]
     rfl
 
 /-- The form of the **fundamental identity** in the case of Galois extension. -/
@@ -872,19 +864,17 @@ theorem ramificationIdx_and_inertiaDeg_of_DecompositionIdeal [IsGalois K L] :
   have h := ramificationIdx_mul_inertiaDegOfIsGalois Pz L
   rw [primesOver_DecompositionIdeal_card_eq_one p P, one_mul,
     Extension_degree_over_DecompositionField_eq_ramificationIdx_mul_inertiaDeg p P] at h
-  have h0 := Nat.pos_of_ne_zero <| IsDedekindDomain.ramificationIdx'_ne_zero
-    (map_isMaximal_ne_bot p L) inferInstance (map_le_of_le_comap (le_of_eq hp.liesOver_eq))
+  have h0 := ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)
   have hr := Nat.le_of_dvd h0 <| Dvd.intro_left _ <| Eq.symm <|
-    ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E) (map_isMaximal_ne_bot Pz L)
-      (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pz) (ne_bot_ofIsMaximal P) rfl
+    ramificationIdx_algebra_tower_of_liesOver p Pz P (map_isMaximal_ne_bot p E)
+      (map_isMaximal_ne_bot p L)
   have h0 : P.inertiaDeg (𝓞 K) > 0 := inertiaDeg_pos p P
   have hi := Nat.le_of_dvd h0 <| Dvd.intro_left _  <| Eq.symm <|
     inertiaDeg_algebra_tower_of_eq (𝓞 K) (IdealBelow_def E P)
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P,
     ramificationIdx_eq_ramificationIdxOfIsGalois p P] at hr
   rw [inertiaDeg_eq_inertiaDegOfIsGalois Pz P, inertiaDeg_eq_inertiaDegOfIsGalois p P] at hi
-  have hr0 := Nat.pos_of_ne_zero <| IsDedekindDomain.ramificationIdx'_ne_zero
-    (map_isMaximal_ne_bot Pz L) inferInstance (map_le_of_le_comap (le_of_eq rfl))
+  have hr0 := ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot Pz L)
   rw [inertiaDeg_eq_inertiaDegOfIsGalois p P] at h0
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P] at hr0
   exact (mul_eq_mul_iff_eq_and_eq_of_pos hr hi hr0 h0).mp h
@@ -898,18 +888,17 @@ theorem inertiaDeg_of_DecompositionIdeal [IsGalois K L] :
     (ramificationIdx_and_inertiaDeg_of_DecompositionIdeal p P).2
 
 theorem ramificationIdx_of_DecompositionIdeal_over_bot_eq_one [IsGalois K L] :
-    ramificationIdx' p (DecompositionIdeal p P) = 1 := by
+    (DecompositionIdeal p P).ramificationIdx (𝓞 K) = 1 := by
   let Pz := IdealBelow (DecompositionField p P) P
   let E := { x // x ∈ DecompositionField p P }
-  have h := ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E)
-    (map_isMaximal_ne_bot Pz L)
-    (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pz) (ne_bot_ofIsMaximal P) rfl
+  have h := ramificationIdx_algebra_tower_of_liesOver p Pz P (map_isMaximal_ne_bot p E)
+    (map_isMaximal_ne_bot p L)
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P,
     ramificationIdx_of_DecompositionIdeal p P,
     ← ramificationIdx_eq_ramificationIdxOfIsGalois p P] at h
-  nth_rw 1 [← one_mul (ramificationIdx' p P)] at h
-  exact mul_right_cancel₀ (IsDedekindDomain.ramificationIdx'_ne_zero (map_isMaximal_ne_bot p L)
-    inferInstance (map_le_of_le_comap (le_of_eq hp.liesOver_eq))) h.symm
+  nth_rw 1 [← one_mul (P.ramificationIdx (𝓞 K))] at h
+  exact mul_right_cancel₀
+    (ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)).ne' h.symm
 
 /-- The residue class field corresponding to `DecompositionField p P` is isomorphic to
 residue class field corresponding to `p`. -/
@@ -1205,16 +1194,15 @@ theorem ramificationIdx_below_InertiaIdeal_eq_one_of_unique :
   let Pt := IdealBelow (InertiaField' K P) P
   let E := { x // x ∈ InertiaField' K P }
   let := InertiaField_isGalois_of_unique p P
-  have h := ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E)
-    (map_isMaximal_ne_bot Pt L)
-    (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pt) (ne_bot_ofIsMaximal P) rfl
+  have h := ramificationIdx_algebra_tower_of_liesOver p Pt P (map_isMaximal_ne_bot p E)
+    (map_isMaximal_ne_bot p L)
   nth_rw 1 [ramificationIdx_eq_ramificationIdxOfIsGalois Pt P,
     ramificationIdx_over_InertiaIdeal_eq_ramificationIdx_of_unique p P,
     ← ramificationIdx_eq_ramificationIdxOfIsGalois p P,
-    ← one_mul (ramificationIdx' p P),
+    ← one_mul (P.ramificationIdx (𝓞 K)),
     ramificationIdx_eq_ramificationIdxOfIsGalois p Pt] at h
-  exact mul_right_cancel₀ (IsDedekindDomain.ramificationIdx'_ne_zero (map_isMaximal_ne_bot p L)
-    (IsMaximal.isPrime inferInstance) (map_le_of_le_comap (le_of_eq hp.liesOver_eq))) h.symm
+  exact mul_right_cancel₀
+    (ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)).ne' h.symm
 
 theorem InertiaDeg_below_InertiaIdeal_eq_inertiaDeg_of_unique :
     inertiaDegOfIsGalois p (InertiaField' K P) = inertiaDegOfIsGalois p L := by

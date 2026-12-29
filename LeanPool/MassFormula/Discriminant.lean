@@ -219,15 +219,18 @@ private theorem exists_ramified_ideal_element (n : ℕ) (hn : 0 < n)
     rw [← hcom]
     exact Ideal.map_comap_le
   -- total ramifiedness: the extension of `𝓂[K]` to `integers L` lies in `Q ^ n`
-  have hram : Ideal.ramificationIdx' 𝓂[K] (maximalIdealAbove L) = n := by
-    have he : MassFormula.ramificationIdx L = n := by
-      rw [← hLn]
-      exact hLram
-    exact he
+  have hram : MassFormula.ramificationIdx L = n := by
+    rw [← hLn]
+    exact hLram
   have hpow : Ideal.map (algebraMap ↥𝒪[K] ↥(integers L)) 𝓂[K] ≤ Q ^ n := by
     have h1 : Ideal.map (algebraMap ↥𝒪[K] ↥(integers L)) 𝓂[K]
         ≤ maximalIdealAbove L ^ n := by
-      have h2 := Ideal.le_pow_ramificationIdx' (p := 𝓂[K]) (P := maximalIdealAbove L)
+      have hbdd : BddAbove {k : ℕ | Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K] ≤
+          maximalIdealAbove L ^ k} := by
+        by_contra hunbounded
+        exact hn.ne' (hram.symm.trans (Nat.sSup_of_not_bddAbove hunbounded))
+      have h2 : Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K] ≤
+          maximalIdealAbove L ^ MassFormula.ramificationIdx L := Nat.sSup_mem ⟨0, by simp⟩ hbdd
       rwa [hram] at h2
     have h3 : maximalIdealAbove L ≤ Q :=
       hQmax.isPrime.radical_le_iff.mpr hmapQ

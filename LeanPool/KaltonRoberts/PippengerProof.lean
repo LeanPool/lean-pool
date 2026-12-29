@@ -21,6 +21,7 @@ import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Data.Sym.Sym2.Init
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Pippenger expander construction proof

@@ -7,6 +7,7 @@ module
 
 public import LeanPool.Malliavin.Malliavin.CameronMartinTheorem
 public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.LinearAlgebra.LinearPMap
 
 /-!
 # The Malliavin derivative and its closability
@@ -1137,9 +1138,11 @@ theorem InGraphClosure.unique {F : Lp ℝ 2 μ} {η η' : Lp (Space μ) 2 μ}
   have hH : Tendsto (fun k ↦ (Hk k).property.toLp μ) atTop (𝓝 0) := by
     have h := hF1.sub hF2
     rw [sub_self] at h
-    exact Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.toLp_sub μ (Fk k).property (Gk k).property).symm) h
+    exact Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.toLp_sub μ (Fk k).property
+        (Gk k).property).symm) h
   have hDH : Tendsto (fun k ↦ (Hk k).property.mderivLp μ) atTop (𝓝 (η - η')) :=
-    Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.mderivLp_sub μ (Fk k).property (Gk k).property).symm)
+    Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.mderivLp_sub μ (Fk k).property
+        (Gk k).property).symm)
       (hD1.sub hD2)
   exact sub_eq_zero.mp (mderiv_closable μ Hk hH hDH)
 
@@ -1172,7 +1175,8 @@ theorem InGraphClosure.add {F G : Lp ℝ 2 μ} {η ζ : Lp (Space μ) 2 μ}
     InGraphClosure μ (F + G) (η + ζ) := by
   obtain ⟨Fk, hF1, hD1⟩ := hF
   obtain ⟨Gk, hF2, hD2⟩ := hG
-  refine ⟨fun k ↦ ⟨fun y ↦ (Fk k).val y + (Gk k).val y, (Fk k).property.add (Gk k).property⟩, ?_, ?_⟩
+  refine ⟨fun k ↦ ⟨fun y ↦ (Fk k).val y + (Gk k).val y, (Fk k).property.add (Gk k).property⟩, ?_,
+      ?_⟩
   · exact Filter.Tendsto.congr
       (fun k ↦ (IsSmoothBounded.toLp_add μ (Fk k).property (Gk k).property).symm) (hF1.add hF2)
   · exact Filter.Tendsto.congr

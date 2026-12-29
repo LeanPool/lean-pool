@@ -595,7 +595,7 @@ theorem restriction_pattern_count {X : Type u} [Infinite X]
       _ = Nat.card (↥T.val → Bool) := Set.ncard_univ _
       _ = Fintype.card (↥T.val → Bool) := Nat.card_eq_fintype_card
       _ = 2 ^ T.val.card := by simp [Fintype.card_pi, Fintype.card_bool]
-      _ = 2 ^ n := by rw [T.2]
+      _ = 2 ^ n := by rw [T.property]
   exact hR_le_RS.trans (hR_S_eq ▸ le_csSup hbdd ⟨⟨S, hS_card⟩, rfl⟩)
 
 private theorem rademacher_markov_filter_bound {m : ℕ} (hm : 0 < m) {ε : ℝ}
@@ -1420,7 +1420,7 @@ private lemma growth_function_le_two_pow {X : Type u}
   unfold GrowthFunction
   by_cases h_empty : (Set.range fun (S : { S : Finset X // S.card = n }) =>
     ({ f : ↥S.val → Bool | ∃ c ∈ C, ∀ x : ↥S.val, c ↑x = f x } : Set (↥S.val → Bool)).ncard) = ∅
-  · simp only [h_empty, csSup_empty]; exact Nat.zero_le _
+  · simp only [h_empty, sSup_empty]; exact Nat.zero_le _
   · -- Range is nonempty
     have h_ne : Set.Nonempty (Set.range fun (S : { S : Finset X // S.card = n }) =>
         ({ f : ↥S.val → Bool | ∃ c ∈ C, ∀ x : ↥S.val, c ↑x = f x } : Set (↥S.val → Bool)).ncard) :=

@@ -131,7 +131,7 @@ noncomputable def sheafHFilteredColimitSuccQuotient :
     map := fun {j j'} f ↦
       cokernel.map _ _
         (Y'.map f) ((sheafHFilteredColimitSuccInj Y').map f)
-        ((sheafHFilteredColimitSuccEta Y').naturality f).symm
+        ((sheafHFilteredColimitSuccEta Y').naturality f)
     map_id := fun j ↦ by aesop_cat
     map_comp := fun {j j' j''} f g ↦ by
       apply (cancel_epi (cokernel.π ((sheafHFilteredColimitSuccEta Y').app j))).mp
@@ -149,7 +149,7 @@ noncomputable def sheafHFilteredColimitSuccQuotientCocone
     { app := fun j ↦
         cokernel.map ((sheafHFilteredColimitSuccEta Y').app j) ι'
           (c'.ι.app j) ((sheafHFilteredColimitSuccInjCocone Y').ι.app j)
-          (sheafH_filtered_colimit_succ_iota_fac Y' c' hc' j).symm
+          (sheafH_filtered_colimit_succ_iota_fac Y' c' hc' j)
       naturality := fun j j' f ↦ by
         apply (cancel_epi (cokernel.π ((sheafHFilteredColimitSuccEta Y').app j))).mp
         conv_lhs =>

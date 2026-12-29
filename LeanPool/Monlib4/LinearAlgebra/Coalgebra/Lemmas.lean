@@ -240,7 +240,8 @@ theorem lTensor_mul_comp_rTensor_comul_of
         rw [rTensor_counit_comp_comul, lTensor]
         congr
         ext
-        simp only [id_coe, id_eq, coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, mk_apply,
+        simp only [id_coe, id_eq, coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+            mk_apply,
           lid_tmul, one_smul]
     _ = (rT _ (m A))
       ∘ₗ (ϰ _ _ _).symm.toLinearMap

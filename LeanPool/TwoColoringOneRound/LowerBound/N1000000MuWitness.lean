@@ -303,7 +303,8 @@ abbrev muTriVars : Array (Nat × Nat × Nat) := #[
 
 -- For triangle constraints: PairMap data for the three pairs (uv,uw,vw). Dummy otherwise.
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev muMapUv : Array PairMapData := #[ { swap := false,
+abbrev muMapUv : Array PairMapData := #[ {
+    swap := false,
     srcU := (0,0,0),
     srcV := (0,0,0),
     tgtU := (0,0,0),
@@ -498,7 +499,8 @@ abbrev muMapUv : Array PairMapData := #[ { swap := false,
 ]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev muMapUw : Array PairMapData := #[ { swap := false,
+abbrev muMapUw : Array PairMapData := #[ {
+    swap := false,
     srcU := (0,0,0),
     srcV := (0,0,0),
     tgtU := (0,0,0),
@@ -693,7 +695,8 @@ abbrev muMapUw : Array PairMapData := #[ { swap := false,
 ]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev muMapVw : Array PairMapData := #[ { swap := false,
+abbrev muMapVw : Array PairMapData := #[ {
+    swap := false,
     srcU := (0,0,0),
     srcV := (0,0,0),
     tgtU := (0,0,0),

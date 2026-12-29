@@ -2008,8 +2008,8 @@ theorem finiteHermiteSum_circle :
     _ = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
         ∑ n : Fin D, a n * ((qkn k n.1 r : ℂ) * AddCircle.fourier (n.1 : ℤ) t) := by
             rw [← Finset.mul_sum]
-    _ = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) * finiteCirclePoly k r a t :=
-        by
+    _ = circleLeadingFactor k r * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
+        finiteCirclePoly k r a t := by
         rw [hpoly]
 
 /-- The finite circle coefficient map vanishes outside the finite frequency range. -/
@@ -2063,8 +2063,8 @@ theorem finiteCirclePoly_l2_identity :
   · have hDpos : 1 ≤ D := Nat.succ_le_iff.mpr (Nat.pos_of_ne_zero hD)
     have hpoly :
         finiteCirclePoly k r a =
-          fun t : Circle => ∑ n : Fin D, a n * (qkn k n.1 r : ℂ) * AddCircle.fourier (n.1 : ℤ) t :=
-              by
+          fun t : Circle => ∑ n : Fin D, a n * (qkn k n.1 r : ℂ) *
+              AddCircle.fourier (n.1 : ℤ) t := by
       ext t
       change
         Finset.sum (Finset.Icc 0 (0 + D - 1))
@@ -3406,8 +3406,8 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
           AddCircle.haarAddCircle := by
     intro m
     have hcm :
-        Integrable (fun t : Circle => c m * AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle :=
-            by
+        Integrable (fun t : Circle => c m *
+            AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle := by
       simpa only [AddCircle.fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
         ((MeasureTheory.integrable_const (c m)).fourier_smul (T := T) (m : ℤ))
     simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,
@@ -3465,14 +3465,14 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
                   by_cases hm : m = n
                   · subst m
                     have hfour :
-                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (n : ℤ)) (n : ℤ) = 1 :=
-                            by
+                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (n : ℤ)) (n : ℤ) =
+                            1 := by
                       simpa only [Pi.single_eq_same, Pi.single_apply] using
                         congrFun (AddCircle.fourierCoeff_fourier (T := T) (n : ℤ)) (n : ℤ)
                     simp [hfour]
                   · have hfour :
-                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (m : ℤ)) (n : ℤ) = 0 :=
-                            by
+                        AddCircle.fourierCoeff (T := T) (AddCircle.fourier (m : ℤ)) (n : ℤ) =
+                            0 := by
                       simpa only [ne_eq, Nat.cast_inj, hm, not_false_eq_true, Pi.single_eq_of_ne',
                         Pi.single_apply] using
                         congrFun (AddCircle.fourierCoeff_fourier (T := T) (m : ℤ)) (n : ℤ)
@@ -3973,8 +3973,8 @@ private theorem circleSeries_fourierCoeff_of_summable :
           AddCircle.haarAddCircle := by
     intro m
     have hcm :
-        Integrable (fun t : Circle => c m * AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle :=
-            by
+        Integrable (fun t : Circle => c m *
+            AddCircle.fourier (m : ℤ) t) AddCircle.haarAddCircle := by
       simpa only [AddCircle.fourier_apply, natCast_zsmul, mul_comm, smul_eq_mul] using
         ((MeasureTheory.integrable_const (c m)).fourier_smul (T := T) (m : ℤ))
     simpa only [AddCircle.fourier_apply, neg_smul, natCast_zsmul, mul_comm, mul_assoc, smul_eq_mul,

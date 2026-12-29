@@ -83,7 +83,7 @@ theorem le_add_principal_of_memRRspace {D₀ D₁ : DivisorA k K} {f : K} (hf : 
     D₀ ≤ D₁ + principalDivisorA k K (Additive.ofMul (Units.mk0 f hf)) := by
   rw [le_iff_sub_effective]
   intro v
-  dsimp only [add_apply, sub_apply]
+  simp only [add_apply, sub_apply]
   have hv := hmem v
   have hxval := placeValuation_eq_exp_neg_principalDivisor k K (Additive.ofMul (Units.mk0 f hf)) v
   change placeValuation k K v f ≤ WithZero.exp ((D₁ - D₀) v) at hv

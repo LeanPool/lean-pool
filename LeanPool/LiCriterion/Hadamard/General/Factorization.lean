@@ -1005,7 +1005,7 @@ theorem analyticOrderNatAt_canonicalProductZeroSetMultiplicityRank
       (m := fun ρ' => Z.mult ρ'.val) (p := p)
       (fun ρ' => h_z_ne_zero ρ'.val)
       (hsum.comp_injective Subtype.val_injective) (Z.z ρ)
-      (fun ρ' hEq => ρ'.2 (h_inj hEq).symm)
+      (fun ρ' hEq => ρ'.property (h_inj hEq).symm)
   -- `Q` is analytic at `Z.z ρ` (from the power-form differentiability on the complement subtype).
   have hQ_analytic : AnalyticAt ℂ Q (Z.z ρ) := by
     change ∃ _, _

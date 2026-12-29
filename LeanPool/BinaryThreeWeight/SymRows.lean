@@ -129,7 +129,8 @@ theorem row_move (D : Generator) (z : K) (b : Tag) :
   · rename_i hit
     have val : g.lift a D (low z) i = D (low (g.E z)) i + g.delta a b z := by
       simp only [lift,LinearMap.coe_mk,AddHom.coe_mk,fst_low,snd_low,map_zero,
-        map_add,Pi.add_apply,delta,LinearMap.add_apply,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap]
+        map_add,Pi.add_apply,delta,LinearMap.add_apply,LinearMap.comp_apply,
+        LinearEquiv.coe_toLinearMap]
       rw [hit]
       rw [add_assoc, add_assoc, add_comm (g.back b (g.S z))]
       simp

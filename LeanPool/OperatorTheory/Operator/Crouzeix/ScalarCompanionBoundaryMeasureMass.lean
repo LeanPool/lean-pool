@@ -145,7 +145,7 @@ private lemma chord_angle_limit_right
     rw [htheta_eq t ⟨hst, htb⟩]
     change Complex.arg (w t) + Real.pi / 2 = _
     rw [hwFactorS t, ← Complex.ofReal_sub,
-      Complex.arg_ofReal_mul (vS t) (sub_pos.mpr hst)]
+      Complex.arg_ofReal_mul (sub_pos.mpr hst) (vS t)]
   have hvSTend : Tendsto vS (nhds s) (nhds (-I)) := by
     rw [← hvSVal]
     exact hvSContinuous
@@ -201,7 +201,7 @@ private lemma chord_angle_limit_left
     rw [htheta_eq t ⟨hst, htb⟩]
     change Complex.arg (w t) + Real.pi / 2 = _
     rw [hwFactorB t, ← Complex.ofReal_sub,
-      Complex.arg_ofReal_mul (vB t) (sub_pos.mpr htb)]
+      Complex.arg_ofReal_mul (sub_pos.mpr htb) (vB t)]
   have hvBTend : Tendsto vB (nhds b) (nhds I) := by
     rw [← hvBVal]
     exact hvBContinuous

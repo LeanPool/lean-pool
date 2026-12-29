@@ -392,7 +392,7 @@ lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction)
       fun k => (momentumWeightSqrtMathlib m k : ℂ) * A k := by
     simpa [h_eval]
   have h_A : (fun k => A k) =ᵐ[volume] fun k => g k := by
-    filter_upwards [g.coeFn_toLp 2 (volume : Measure SpaceTime)] with k hk
+    filter_upwards [g.coeFn_toLp (p := 2) two_ne_zero (volume : Measure SpaceTime)] with k hk
     simpa [A, g, hA, hg] using hk
   have h_weight : (fun k => (momentumWeightSqrtMathlib m k : ℂ) * A k)
       =ᵐ[volume] fun k => (momentumWeightSqrtMathlib m k : ℂ) * g k := by

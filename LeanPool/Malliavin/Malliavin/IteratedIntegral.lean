@@ -963,7 +963,7 @@ private theorem integral_unitIncrement_sq (hB : IsPreBrownianReal B P) (k : ℕ)
         ∫ ω, (unitIncrement B k * unitIncrement B k) ω ∂P := rfl
     _ = cov[unitIncrement B k, unitIncrement B k; P] := hc.symm
     _ = Var[unitIncrement B k; P] := covariance_self hm.aemeasurable
-    _ = Var[id; gaussianReal 0 (nndist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
+    _ = Var[id; gaussianReal 0 (nnDist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
       (hB.hasLaw_sub (k + 1) k).variance_eq
     _ = 1 := by
       rw [variance_id_gaussianReal]
@@ -1156,8 +1156,7 @@ private theorem globalBasisVector_orthogonal_eq_bot :
     (Submodule.subset_span ⟨⟨n, i⟩, rfl⟩)
   change inner ℝ x (lp.single 2 n (simplexBasis n i)) = 0 at hinner
   rw [lp.inner_single_right] at hinner
-  simpa only [real_inner_comm, Pi.zero_apply, map_zero, ZeroMemClass.coe_zero,
-    PreLp.zero_apply] using hinner
+  simpa only [real_inner_comm, Pi.zero_apply, map_zero, FunLike.coe_zero] using hinner
 
 /-- The Hilbert basis of the positive kernel sum obtained from the simplex bases. -/
 noncomputable def positiveKernelHilbertBasis :

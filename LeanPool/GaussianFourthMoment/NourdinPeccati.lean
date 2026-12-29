@@ -96,7 +96,7 @@ private lemma summable_degree_mul_norm_repr_pseudoInvOU_sq (F : Lp ℝ 2 γ^[ι]
         ‖(TauCeti.gaussianHermitePiBasis ℝ ι).repr (pseudoInvOU ι F) a‖ ^ 2) := by
   let B := TauCeti.gaussianHermitePiBasis ℝ ι
   have hparseval : Summable (fun a : ι → ℕ ↦ ‖B.repr F a‖ ^ 2) := by
-    simpa only [B.repr_apply_apply] using (B.hasSum_norm_sq_inner F).summable
+    simpa only [B.repr_apply_apply] using (B.hasSum_norm_inner_sq F).summable
   refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun a ↦ ?_) hparseval
   dsimp only [B]
   rw [gaussianHermitePiBasis_repr_pseudoInvOU]

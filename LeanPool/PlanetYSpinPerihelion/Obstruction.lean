@@ -42,7 +42,7 @@ theorem witnessState_valid : Valid witnessState := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [witnessState, exampleMass, exampleSemi,
       normSq]
-  grind
+  all_goals norm_num
 
 theorem witnessState_inWindow :
     InWindow witnessState := by

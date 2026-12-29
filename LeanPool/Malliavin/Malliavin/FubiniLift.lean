@@ -147,7 +147,8 @@ theorem inner_indicatorLp (A A' : FiniteMeasurableSet μ) (g g' : Lp ℝ 2 ν) :
     ⟪indicatorLp A g, indicatorLp A' g'⟫_ℝ = μ.real (A.val ∩ A'.val) * ⟪g, g'⟫_ℝ := by
   unfold indicatorLp
   rw [L2.inner_indicatorConstLp_eq_inner_setIntegral ℝ A.property.1 A.property.2 g,
-    setIntegral_indicatorConstLp A.property.1 A'.property.1 A'.property.2, real_inner_smul_right, Set.inter_comm]
+    setIntegral_indicatorConstLp A.property.1 A'.property.1 A'.property.2, real_inner_smul_right,
+        Set.inter_comm]
 
 /-! ### The lift on formal combinations of simple tensors -/
 

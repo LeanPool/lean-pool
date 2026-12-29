@@ -184,7 +184,7 @@ lemma exp_neg_four_le_one_div_five : Real.exp (-4) ≤ 1 / 5 := by
     have hsq : (2 : ℝ) ^ 2 = 4 := by norm_num
     rwa [hsq, ← hexp2] at hpow
   have hexp4 : Real.exp 4 = Real.exp 2 ^ 2 := by
-    have h := Real.exp_natCast_mul (2 : ℝ) 2
+    have h := Real.exp_natCast_mul 2 (2 : ℝ)
     have hmul : ((2 : ℕ) : ℝ) * 2 = (4 : ℝ) := by norm_num
     rw [hmul] at h
     exact h
@@ -211,7 +211,7 @@ lemma binom_left_tail_of_mean {N m : ℕ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤
   have hpow : (1 - p / 2) ^ N ≤ Real.exp (-(p / 2)) ^ N :=
     pow_le_pow_left₀ hnn hbase N
   have hexp : Real.exp (-(p / 2)) ^ N = Real.exp (-(N * p / 2)) := by
-    have h := (Real.exp_natCast_mul (-(p / 2)) N).symm
+    have h := (Real.exp_natCast_mul N (-(p / 2))).symm
     have : (N : ℝ) * (-(p / 2)) = -(N * p / 2) := by ring
     simpa [this] using h
   have h2 := two_pow_le_exp m

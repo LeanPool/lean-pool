@@ -28,7 +28,7 @@ We let $V$ be an inner product space over $\mathbb{k}$.
 
 variable {V 𝕜 : Type _} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-local notation "P" => Submodule.orthogonalProjection
+local notation "P" => Submodule.orthogonalProjectionOnto
 
 
 open LinearMap in

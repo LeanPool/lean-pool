@@ -196,7 +196,8 @@ theorem translatedSpan_finrank_add (d : Configuration ℚ) (Φ : Laurent) (hΦ :
 Defined in Theorem 2.2 (`thm:descent`); `hS` ensures every sampled input lies in `R`. -/
 noncomputable def localFilter (Φ : Laurent) (R S : Finset Lattice)
     (hS : ∀ z ∈ S, ∀ a ∈ Φ.coeff.support, z + a ∈ R) : (R → ℚ) →ₗ[ℚ] (S → ℚ) where
-  toFun p z := ∑ a : Φ.coeff.support, Φ.coeff a * p ⟨z.val + a.val, hS z.val z.property a.val a.property⟩
+  toFun p z := ∑ a : Φ.coeff.support, Φ.coeff a * p ⟨z.val + a.val,
+      hS z.val z.property a.val a.property⟩
   map_add' p q := by
     classical
     funext z

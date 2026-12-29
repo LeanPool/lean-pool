@@ -1152,7 +1152,8 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
   let tr : Equiv.Perm (F × F) := affHomothety 1 (-iso₀ 0)
   have htr_inv : (directionGraph F D').comap tr.symm = directionGraph F D' :=
     directionGraph_isGInvariant F D' tr (affHomothety_mem 1 (-iso₀ 0))
-  let iso : directionGraph F D ≃g directionGraph F D' := { toEquiv := iso₀.toEquiv.trans tr
+  let iso : directionGraph F D ≃g directionGraph F D' := {
+      toEquiv := iso₀.toEquiv.trans tr
       map_rel_iff' := @fun a b => by
         simp only [Equiv.trans_apply]
         have h : (directionGraph F D').Adj (tr (iso₀ a)) (tr (iso₀ b)) ↔
@@ -1188,7 +1189,8 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
       rw [iso.apply_symm_apply, iso.apply_symm_apply]
       exact hline_clq' d' hd' a ha b hb hab
     have hsubS := (q_clique_zero_structure h2D h0S hcardS hclqS).1
-    let U : AddSubgroup (F × F) := { carrier := S
+    let U : AddSubgroup (F × F) := {
+        carrier := S
         add_mem' := @fun a b ha hb => by
           have hneg : -b ∈ S := by simpa using hsubS 0 h0S b hb
           simpa [sub_neg_eq_add] using hsubS a ha (-b) hneg
@@ -1338,7 +1340,8 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     map_add_of_three_cosets U₁ U₂ U₃ L₁ L₂ L₃ hU12i hU12s hU13i hU13s hU23i hU23s
       (hL_inf h12) (hL_sup h12) (hL_inf h13) (hL_sup h13) (hL_inf h23) (hL_sup h23)
       iso hiso0 hcos₁ hcos₂ hcos₃
-  let M : (F × F) ≃+ (F × F) := { toEquiv := iso.toEquiv
+  let M : (F × F) ≃+ (F × F) := {
+      toEquiv := iso.toEquiv
       map_add' := hiso_add }
   refine ⟨M, fun w => ?_⟩
   rw [← directionGraph_adj_zero_iff, ← directionGraph_adj_zero_iff]

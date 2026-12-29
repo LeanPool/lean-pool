@@ -206,7 +206,8 @@ theorem wd_le_aux (X : M.Ob) :
     apply le_antisymm
     · exact le_inf (inf_le_left.trans inf_le_left) (inf_le_right.trans inf_le_right)
     · exact le_inf (inf_le_inf_left _ hST) (inf_le_inf_right _ M.hWV)
-  have h3 : finrank ℂ ↥((M.W ⊓ X.val.2.sub) ⊔ (M.V ⊓ X.val.1.sub)) ≤ finrank ℂ ↥(M.V ⊓ X.val.2.sub) :=
+  have h3 : finrank ℂ ↥((M.W ⊓ X.val.2.sub) ⊔ (M.V ⊓ X.val.1.sub)) ≤
+      finrank ℂ ↥(M.V ⊓ X.val.2.sub) :=
     Submodule.finrank_mono (sup_le (inf_le_inf_right _ M.hWV) (inf_le_inf_left _ hST))
   rw [h2] at h1
   omega
@@ -435,7 +436,8 @@ theorem d1f_prop3_add_e (X : M.Ob) : d1f (prop3Ob X) + e X ≤ d1f X := by
   obtain ⟨A1, hA1, hS1⟩ := X.val.1.h1
   have hk := e_le_R hA1 hS1
   have hf := finrank_S'1 hA1 hS1
-  have hT : finrank ℂ (S' X).S1 ≤ finrank ℂ X.val.2.S1 := Submodule.finrank_mono (prop3Ob X).property.2
+  have hT : finrank ℂ (S' X).S1 ≤ finrank ℂ X.val.2.S1 :=
+      Submodule.finrank_mono (prop3Ob X).property.2
   have hd1 : d1f (prop3Ob X) = finrank ℂ X.val.2.S1 - finrank ℂ (S' X).S1 := rfl
   have hd2 : d1f X = finrank ℂ X.val.2.S1 - finrank ℂ X.val.1.S1 := rfl
   omega

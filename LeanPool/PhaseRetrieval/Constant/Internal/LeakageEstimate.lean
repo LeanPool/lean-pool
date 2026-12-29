@@ -225,8 +225,8 @@ private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
     have hfconj : ∀ t : AddCircle T,
         (‖∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)‖ ^ 2 : ℝ) =
         ((∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-         (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))).re :=
-             by
+         (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val +
+             1 : ℕ) : ℤ) t : ℂ))).re := by
       intro t; rw [Complex.mul_conj']; norm_cast
     conv_lhs => arg 2; ext t; rw [hfconj t]
     have hfci : Integrable (fun t : AddCircle T =>

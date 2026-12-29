@@ -96,7 +96,7 @@ private lemma fderiv_eq_zero_of_locally_const_comp
     fderiv ℝ φ 0 = 0 := by
   have hcomp_fderiv : fderiv ℝ (fun t => F (t, φ t)) 0 = 0 := by
     have h : (fun t => F (t, φ t)) =ᶠ[𝓝 0] fun _ => (0 : C) := hcomp_eq
-    rw [h.fderiv_eq]; simp only [fderiv_fun_const, Pi.zero_apply]
+    rw [h.fderiv_eq]; simp only [fderiv_fun_const]
   have hpair : HasFDerivAt (fun t => (t, φ t))
       ((ContinuousLinearMap.id ℝ A).prod (fderiv ℝ φ 0)) 0 :=
     (hasFDerivAt_id (0 : A)).prodMk hφ_diff.hasFDerivAt

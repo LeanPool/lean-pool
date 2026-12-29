@@ -6755,7 +6755,8 @@ private theorem permutationMarkovLinear_apply
     {ι V : Type*} [Fintype ι] [Fintype V]
     (p : ι → Equiv.Perm V) (x : EuclideanSpace ℂ V) :
     permutationMarkovLinear p x = permutationMarkov p x := by
-  simp only [permutationMarkovLinear, LinearMap.smul_apply, LinearMap.coe_sum, LinearEquiv.coe_toLinearMap,
+  simp only [permutationMarkovLinear, LinearMap.smul_apply, LinearMap.coe_sum,
+      LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply, permutationMarkov]
 
 private theorem permutationMarkovLinear_pow_apply
@@ -6977,7 +6978,8 @@ private theorem representationFamilyMarkovLinear_subtype_apply
       unitaryFinsetMarkov π S x := by
   simp only [representationFamilyMarkovLinear, Fintype.card_coe, Finset.univ_eq_attach,
     LinearMap.smul_apply,
-    LinearMap.coe_sum, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply,
+    LinearMap.coe_sum, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
+        Finset.sum_apply,
     unitaryFinsetMarkov, ← Finset.sum_coe_sort S]
 
 private theorem representationFamilyMarkovLinear_subtype_pow_apply

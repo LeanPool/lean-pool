@@ -2267,8 +2267,8 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous [Stan
     (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le)) : (mppLaw
     (poissonMPPKernel ν z₀) μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E))
     measurable_seqMark).le) ≪ (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n))
-    μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le)
-    := by
+    μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E :=
+        E)) measurable_seqMark).le) := by
   set P := mppLaw (poissonMPPKernel ν z₀) μ₀ with hPdef
   set Q := mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀ with hQdef
   set 𝒢 := mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark with h𝒢

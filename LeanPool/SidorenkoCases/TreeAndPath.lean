@@ -130,7 +130,7 @@ def treeLeafExtend (f : H.induce ({v} : Set V)ᶜ →g G)
     · subst a
       have hb : b = ↑u := huniq b hab
       subst b
-      simpa [show (↑u : V) ≠ v from u.2] using
+      simpa [show (↑u : V) ≠ v from u.property] using
         (show G.Adj (f u) y from y.property).symm
     · by_cases hb : b = v
       · subst b

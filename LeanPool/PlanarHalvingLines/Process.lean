@@ -940,7 +940,8 @@ theorem rr_ang_eq5_1 (hH : π.Hyp) {q Cq : ℝ} (h10 : R_eq5_1 π.r q Cq) (l : �
         fun e => hne (hinj i.property i'.property e)
       have hc : π.cOf l i.val ≠ π.cOf l i'.val := by
         intro e; apply hobs
-        exact (π.obs31_eq l i.val i'.val).2 ⟨(hh i.val i.property).trans (hh i'.val i'.property).symm, e⟩
+        exact (π.obs31_eq l i.val i'.val).2 ⟨(hh i.val i.property).trans
+            (hh i'.val i'.property).symm, e⟩
       exact hH.cell_disj (l + 1) i.val i'.val hc
   rw [← Finset.sum_coe_sort R, rr_three]
   refine le_trans (le_of_eq (Finset.sum_congr rfl fun i _ => ?_)) key
@@ -1464,7 +1465,8 @@ theorem card_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (hC : 1 ≤ π.Cc) (hb :
   set D := π.scale l (π.hist l g) with hD
   have hD0 : 0 ≤ D := π.Dsc_nonneg hδ l g
   let X := {q // q ∈ π.locSet (π.hist l g) (π.cOf l g) (π.vOf l g)}
-  let gq : ∀ q : X, π.Good (π.hist l g) (π.cOf l g) (π.vOf l g) q.val := fun q => ⟨q.property, hg0.2⟩
+  let gq : ∀ q : X, π.Good (π.hist l g) (π.cOf l g) (π.vOf l g) q.val := fun q => ⟨q.property,
+      hg0.2⟩
   let recq : X → SegRec N := fun q =>
     π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
   let RS : Finset (SegRec N) :=

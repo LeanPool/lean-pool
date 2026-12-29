@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
 public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Group.TypeTags.Finite
 public import Mathlib.GroupTheory.Perm.Support.Basic
 public import Mathlib.Topology.Constructions
 public import Mathlib.GroupTheory.FreeGroup.Basic
