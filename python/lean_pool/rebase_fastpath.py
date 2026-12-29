@@ -19,12 +19,12 @@ import sys
 import tarfile
 import tempfile
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlencode
 
 from lean_pool.challenges import PAIR_CACHE
-from lean_pool.ci_artifacts import project_build_files
 from lean_pool.indexes import requires_project_roots, structure_errors
 from lean_pool.registry import card_path, read_revision
 from lean_pool.validation_cache import read_receipts, write_receipts
@@ -306,6 +306,22 @@ def _build_file_for_project(relative: PurePosixPath, projects: set[str]) -> bool
     )
 
 
+def project_build_files(root: Path, projects: set[str]) -> Iterator[Path]:
+    """Yield the projects' build files without walking the rest of the pool."""
+    for directory in (
+        root / ".lake/build/ir/LeanPool",
+        root / ".lake/build/lib/lean/LeanPool",
+    ):
+        if not directory.is_dir():
+            continue
+        for entry in sorted(directory.iterdir()):
+            relative = PurePosixPath(entry.relative_to(root).as_posix())
+            if not _build_file_for_project(relative, projects):
+                continue
+            files = sorted(entry.rglob("*")) if entry.is_dir() else [entry]
+            yield from (path for path in files if path.is_file())
+
+
 def _challenge_candidates(value: object) -> dict[str, dict[str, Any]]:
     """Keep pass candidates whose module and fingerprint agree with their key."""
     if not isinstance(value, dict):
@@ -350,7 +366,7 @@ def pack(root: Path, base: str, head: str, output: Path) -> None:
         entry = tarfile.TarInfo(MANIFEST)
         entry.size = len(payload)
         archive.addfile(entry, io.BytesIO(payload))
-        for path in project_build_files(root, projects):
+        for path in project_build_files(root, set(projects)):
             name = path.relative_to(root).as_posix()
             archive.add(path, arcname=name, recursive=False)
 

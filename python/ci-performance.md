@@ -155,8 +155,8 @@ took 826 and 1103 seconds one after the other, and 709 and 988 seconds side by
 side. The restores alone vary more than that between runners, by 300 seconds in
 these four jobs, so the time of the deletions themselves is the better estimate.
 
-Packing the projects of a pull request or a documentation build walked the whole
-build output, for 80 to 96 seconds. It now visits only those projects.
+Packing the projects of a pull request walked the whole build output, for 80 to
+96 seconds. It now visits only those projects.
 
 Fetching less Git history does not help. On the same day a full fetch took 40 to
 54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents

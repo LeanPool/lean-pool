@@ -32,7 +32,6 @@ import tarfile
 import tempfile
 import time
 import zipfile
-from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path, PurePosixPath
@@ -68,22 +67,6 @@ def _project_output(path: PurePosixPath, projects: list[str]) -> bool:
                 module == name or module.startswith(name + ".") for name in projects
             )
     return False
-
-
-def project_build_files(root: Path, projects: list[str]) -> Iterator[Path]:
-    """Yield the projects' build files without walking the rest of the pool."""
-    for directory in (
-        root / ".lake/build/ir/LeanPool",
-        root / ".lake/build/lib/lean/LeanPool",
-    ):
-        if not directory.is_dir():
-            continue
-        for entry in sorted(directory.iterdir()):
-            relative = PurePosixPath(entry.relative_to(root).as_posix())
-            if not _project_output(relative, projects):
-                continue
-            files = sorted(entry.rglob("*")) if entry.is_dir() else [entry]
-            yield from (path for path in files if path.is_file())
 
 
 def _changed_projects(root: Path, base: str, head: str) -> list[str]:
@@ -184,9 +167,12 @@ def pack_build(
             if "projects" not in identity:
                 archive.add(root / ".lake/build", arcname=".lake/build")
             else:
-                for path in project_build_files(root, identity["projects"]):
-                    name = path.relative_to(root).as_posix()
-                    archive.add(path, arcname=name, recursive=False)
+                for path in sorted((root / ".lake/build").rglob("*")):
+                    relative = PurePosixPath(path.relative_to(root).as_posix())
+                    if path.is_file() and _project_output(
+                        relative, identity["projects"]
+                    ):
+                        archive.add(path, arcname=str(relative), recursive=False)
 
 
 def _reuse_unchanged_file(
