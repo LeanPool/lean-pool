@@ -142,7 +142,7 @@ namespace Sun273568.Quad.Geo2
 open Sun273568.Quad Sun273568.Field
 
 /-- Indexed geometric entry pool `pool` for the quad geo pool2 case. -/
-def pool : BasePool :=
+noncomputable def pool : BasePool :=
   (.node (.node (.node (.node (.node (.node (.node pool0 pool1) (.node pool2 pool3)) (.node (.node
     pool4 pool5) (.node pool6 pool7))) (.node (.node (.node pool8 pool9) (.node pool10 pool11))
     (.node (.node pool12 pool13) (.node pool14 pool15)))) (.node (.node (.node (.node pool16

@@ -17,7 +17,7 @@ open Sun273568.Quad Sun273568.Field
 
 
 /-- Indexed geometric entry pool `pool21` for the quad geo pool1p21 case. -/
-def pool21 : BasePool :=
+noncomputable def pool21 : BasePool :=
   (.node (.node (.node (.node (.node (.node (.node (.node (.leaf ⟨((3475, -2000, -2720), (2608,
     4069, 340), (2144, -1708, 3995)), 1, 1, 1, 16⟩) (.leaf ⟨((4195, 1340, 2020), (1108, 2531,
     -3980), (-2156, 3908, 1885)), 3, 4, 8, 13⟩)) (.node (.leaf ⟨((4435, 1720, 920), (520, -3245,
