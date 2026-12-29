@@ -638,7 +638,7 @@ instance instConditionallyCompleteLatticeM : ConditionallyCompleteLattice M :=
       conv_lhs => rw [show s = {x | x ∈ s} by simp]
       simpa only [isGLB_iff, Set.mem_ofPred_eq, mem_separate_iff, and_iff_right_iff_imp]
         using fun y hy => hy _ hs.some_mem)
-    (fun ⟨a, ha⟩ => absurd (le_iff.1 (ha {a}) a (by simp)) not_mem_self)
+    (fun ⟨a, ha⟩ => absurd (le_iff.1 (ha {a}) (show a ∈ ({a} : M) by simp)) not_mem_self)
 
 instance instOrderBotM : OrderBot M where
   bot := ∅
