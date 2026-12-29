@@ -78,7 +78,7 @@ theorem initialRealPrimitive_norm_le (T : ℝ) (u : TimeLp T E) (t : ℝ)
   exact initialRealPrimitive_norm_sq_le T u t ht
 
 /-- Initial path, given by `⟨fun t => initialRealPrimitive T u t,
-(initialRealPrimitive_continuous T u).comp continuous_subtype_val⟩`. -/
+(initialRealPrimitive_continuous T u).comp continuous_subtypeVal⟩`. -/
 def initialPath (T : ℝ) (u : TimeLp T E) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t => initialRealPrimitive T u t,
     (initialRealPrimitive_continuous T u).comp continuous_subtypeVal⟩

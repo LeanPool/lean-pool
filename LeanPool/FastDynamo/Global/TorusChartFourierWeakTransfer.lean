@@ -73,7 +73,7 @@ theorem euclideanMonomial_eq_mFourier
       UnitAddTorus.mFourier frequency
         (fun k ↦ (x k : UnitAddCircle)) := by
   simp only [euclideanMonomial, UnitAddTorus.mFourier,
-    ContinuousMap.coe_mk, Fin.prod_univ_two, fourier_coe_apply]
+    ContinuousMap.coe_mk, Fin.prod_univ_two, AddCircle.fourier_coe_apply]
   congr 1 <;> norm_num
 
 /-- A pulled-back torus Fourier monomial is unimodular: `‖e^{2πi m·x}‖ = 1` at every point of the
@@ -99,7 +99,7 @@ theorem euclideanMonomial_hasLineDerivAt
         fourier (frequency 0) (y : UnitAddCircle))
         (2 * Real.pi * Complex.I * (frequency 0 : ℂ) / (1 : ℂ) *
           fourier (frequency 0) (x 0 : UnitAddCircle)) (x 0 + 0) := by
-      simpa using hasDerivAt_fourier (1 : ℝ) (frequency 0) (x 0)
+      simpa using AddCircle.hasDerivAt_fourier (1 : ℝ) (frequency 0) (x 0)
     have hcomp := hbase.scomp (0 : ℝ) hadd
     have hzero : HasDerivAt
         (fun t : ℝ ↦ Complex.exp
@@ -108,7 +108,7 @@ theorem euclideanMonomial_hasLineDerivAt
         ((2 * Real.pi * Complex.I * (frequency 0 : ℂ)) *
           Complex.exp (2 * Real.pi * Complex.I *
             (frequency 0 : ℂ) * (x 0 : ℂ))) 0 := by
-      simpa [Function.comp_def, fourier_coe_apply] using hcomp
+      simpa [Function.comp_def, AddCircle.fourier_coe_apply] using hcomp
     have hmul := hzero.mul_const
       (Complex.exp (2 * Real.pi * Complex.I *
         (frequency 1 : ℂ) * (x 1 : ℂ)))
@@ -131,7 +131,7 @@ theorem euclideanMonomial_hasLineDerivAt
         fourier (frequency 1) (y : UnitAddCircle))
         (2 * Real.pi * Complex.I * (frequency 1 : ℂ) / (1 : ℂ) *
           fourier (frequency 1) (x 1 : UnitAddCircle)) (x 1 + 0) := by
-      simpa using hasDerivAt_fourier (1 : ℝ) (frequency 1) (x 1)
+      simpa using AddCircle.hasDerivAt_fourier (1 : ℝ) (frequency 1) (x 1)
     have hcomp := hbase.scomp (0 : ℝ) hadd
     have hone : HasDerivAt
         (fun t : ℝ ↦ Complex.exp
@@ -140,7 +140,7 @@ theorem euclideanMonomial_hasLineDerivAt
         ((2 * Real.pi * Complex.I * (frequency 1 : ℂ)) *
           Complex.exp (2 * Real.pi * Complex.I *
             (frequency 1 : ℂ) * (x 1 : ℂ))) 0 := by
-      simpa [Function.comp_def, fourier_coe_apply] using hcomp
+      simpa [Function.comp_def, AddCircle.fourier_coe_apply] using hcomp
     have hmul :=
       (hasDerivAt_const (x := (0 : ℝ))
         (Complex.exp (2 * Real.pi * Complex.I *

@@ -99,7 +99,7 @@ theorem differentiate (hc : NonzeroSupported K c) (hK : IsClosed K)
   intro j hj x hx
   have he := hc.coefficient_germ hK hj hx
   simp only [differentiate_apply, derivativeCoefficient, along, he.fderiv_eq,
-    fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, hc j hj x hx, mul_zero, add_zero]
+    fderiv_fun_const, _root_.zero_apply, hc j hj x hx, mul_zero, add_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 theorem angular (hc : NonzeroSupported K c) (kp : ℤ) :
@@ -238,7 +238,7 @@ theorem residualSource_apply_ne_zero (c : CorrectionState.Context D) (u : Correc
   change nonconstant (realCoefficients (_ - _ - _)) j x = _
   simp only [HarmonicResidual.nonconstant, AddMonoidAlgebra.coeff_erase, Finsupp.erase_ne hj,
       realCoefficients_sub,
-    AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, Pi.sub_apply]
+    AddMonoidAlgebra.coeff_sub, sub_apply, Pi.sub_apply]
   rfl
 
 /-- Outside the wave and pressure cells, the literal residual source is
@@ -545,8 +545,7 @@ theorem transport_zero_of_product_germ (R : D → ℝ) (Vr Vθ Vz : D → D)
     have hd (j : Fin 3) (V : D → D) : along V (fun y => v y j) x = 0 := by
       have hej : (fun y => v y j) =ᶠ[𝓝 x] fun _ => (0 : ℂ) :=
         he.mono (fun _ hy => congrFun hy j)
-      simp only [along, hej.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        _root_.zero_apply]
+      simp only [along, hej.fderiv_eq, fderiv_fun_const, _root_.zero_apply]
     ext j
     fin_cases j <;> simp only [LinearWaveResidual.transport, Fin.isValue, Fin.zero_eta, hd,
         mul_zero, angularGenerator, hv, Pi.zero_apply, neg_zero, Matrix.cons_val_zero, add_zero,
@@ -787,7 +786,7 @@ theorem zero_complementJets_of_germs
     refine ⟨0, le_rfl, 0, ?_⟩
     intro n x hx hn j hj
     rw [PeriodizedWaveBounds.jets_eq_of_germ (hg n x hx hn) j]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, WeightedClasses.majorant,
+    simp only [iteratedFDeriv_fun_zero, norm_zero, WeightedClasses.majorant,
         zero_mul, pow_zero, mul_one, Std.le_refl]
 
 theorem residualSource_zero_complementJets

@@ -1970,14 +1970,14 @@ abbrev SymmetricPath (R : ℝ) (E : Type*) [TopologicalSpace E] := C(Icc (-R) R,
 abbrev SymmetricCoefficientPath (R : ℝ) := SymmetricPath R (Vec →L[ℂ] Vec)
 
 /-- Positive embedding, given by `⟨fun x => ⟨x.1, ⟨(neg_nonpos.mpr hR).trans x.2.1, x.2.2⟩⟩,
-continuous_subtype_val.subtype_mk _⟩`. -/
+continuous_subtypeVal.subtype_mk _⟩`. -/
 noncomputable def positiveEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
   ⟨fun x => ⟨x.val, ⟨(neg_nonpos.mpr hR).trans x.property.1, x.property.2⟩⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
 /-- Negative embedding, given by `⟨fun x => ⟨-x.1, ⟨neg_le_neg x.2.2, (neg_nonpos.mpr
-x.2.1).trans hR⟩⟩, continuous_subtype_val.neg.subtype_mk _⟩`. -/
+x.2.1).trans hR⟩⟩, continuous_subtypeVal.neg.subtype_mk _⟩`. -/
 noncomputable def negativeEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
   ⟨fun x => ⟨-x.val, ⟨neg_le_neg x.property.2, (neg_nonpos.mpr x.property.1).trans hR⟩⟩,
@@ -2029,7 +2029,7 @@ noncomputable def sideData {R : ℝ} {E : Type*}
     sideData hR true F z x = -F z (negativeEmbedding hR x) := by
   simp only [sideData, signedRestriction, ↓reduceIte, sideRestriction, sideEmbedding, neg_smul,
       one_smul, neg_apply, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
-      neg_apply, ContinuousMap.comp_apply]
+      ContinuousMap.comp_apply]
 
 theorem sideData_holomorphic {R : ℝ} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] (hR : 0 ≤ R) (b : Bool)

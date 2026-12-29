@@ -299,10 +299,10 @@ theorem heatGain_continuous {q : ℕ} (u : SobolevSpace period q) :
   have hc : Continuous (fun w : {v : ℝ≥0 // 0 < v} =>
       heatGain period q ε hε (heatOperator period q (w.val - ε) u)) :=
     (heatGain period q ε hε).continuous.comp
-      ((heatOperator_continuous period u).comp (continuous_subtype_val.sub continuous_const))
+      ((heatOperator_continuous period u).comp (continuous_subtypeVal.sub continuous_const))
   apply hc.continuousAt.congr_of_eventuallyEq
   have he : ∀ᶠ w : {v : ℝ≥0 // 0 < v} in 𝓝 v, ε < w.val :=
-    (continuous_subtype_val.tendsto v).eventually (Ioi_mem_nhds hεv)
+    (continuous_subtypeVal.tendsto v).eventually (Ioi_mem_nhds hεv)
   filter_upwards [he] with w hw
   apply value_injective period
   simp only [heatGain_value, heatOperator_value, cylinderHeat_semigroup]

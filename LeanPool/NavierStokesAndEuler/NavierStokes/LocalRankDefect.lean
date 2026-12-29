@@ -98,7 +98,7 @@ theorem directional (hf : LocalShell a b U f) (hU : IsOpen U) (v : Point P) :
       (isClosed_Icc.preimage continuous_fst).isOpen_compl.mem_nhds hr] with y hy hyr
     exact hf.zero_of_not_mem n y hy hyr
   exact hn (by change fderiv ℝ (f n) x v = 0; rw [he.fderiv_eq]; simp only [fderiv_fun_const,
-      Pi.zero_apply, zero_apply])
+      zero_apply])
 
 theorem coefficient_mul (hf : LocalShell a b U f) (ha : 0 < a) (hU : IsOpen U)
     (hg : SmoothOn (positiveDomain U) g) : LocalShell a b U (g * f) := by
@@ -1021,7 +1021,7 @@ theorem supportedGauge_directional {a b : ℝ} {ell : P → ℝ} {U : Set P}
     · exact (not_lt_of_ge hsz.1) hlo
     · exact (not_lt_of_ge hsz.2) hhi
   exact hn (by change fderiv ℝ f p v = 0; rw [hzero.fderiv_eq]; simp only [fderiv_fun_const,
-      Pi.zero_apply, zero_apply])
+      zero_apply])
 
 namespace RankGeometry
 

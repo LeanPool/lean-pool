@@ -61,7 +61,7 @@ theorem hasZeroMean_productInductionAction (u : TransverseRealW1Inf)
     rw [productL2ToHMinus2_apply, hlap, zero_div]
   have e2 : productWeakCurl (productCrossWithVelocity u (productH2Embedding B)) i 0 0 = 0 := by
     fin_cases i <;> simp
-  simp only [lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply, e1, e2, smul_zero,
+  simp only [FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply, e1, e2, smul_zero,
     add_zero]
 
 /-- The constant field `e₀ = (1, 0, 0)` on the product torus. -/
@@ -222,7 +222,7 @@ theorem one_le_norm_solenoidalInductionSemigroup (t : NNReal) :
       exact congrArg (productCoeffCLM 0 0 0) (R.semigroup_eq_embedding_domainOrbit c y hy0)
     · exact congrArg (productCoeffCLM 0 0 0) (R.semigroup_eq_embedding_domainOrbit c s h0)
   have hconst := constant_of_has_deriv_right_zero hgcont.continuousOn hderiv (t : ℝ)
-    ⟨t.2, le_rfl⟩
+    ⟨t.coe_nonneg, le_rfl⟩
   have hg0 : g 0 = 1 := by
     simp only [g, Real.toNNReal_zero, StronglyContinuousSemigroup.apply_zero]
     exact hmean

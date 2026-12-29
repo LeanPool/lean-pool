@@ -444,9 +444,6 @@ theorem productCoeffCLM_productTransverseDerivFromH2
   rw [← productScalarFourierAnalysisNested_coord_eq_productCoeffCLM,
     productCoordL2_productC3OfCoordsL2,
     mapWeightedProductCoords_apply, ContinuousLinearMap.comp_apply]
-  change productScalarFourierAnalysisNested
-    (productScalarFourierSynthesisNested
-      (productTransverseDerivCoeffMap j (productH2WeightedCoeffs V i))) k n = _
   rw [show productScalarFourierAnalysisNested
       (productScalarFourierSynthesisNested
         (productTransverseDerivCoeffMap j (productH2WeightedCoeffs V i))) k n =
@@ -477,9 +474,6 @@ theorem productCoeffCLM_productAxialDerivFromH2
   rw [← productScalarFourierAnalysisNested_coord_eq_productCoeffCLM,
     productCoordL2_productC3OfCoordsL2,
     mapWeightedProductCoords_apply, ContinuousLinearMap.comp_apply]
-  change productScalarFourierAnalysisNested
-    (productScalarFourierSynthesisNested
-      (productAxialDerivCoeffMap (productH2WeightedCoeffs V i))) k n = _
   rw [show productScalarFourierAnalysisNested
       (productScalarFourierSynthesisNested
         (productAxialDerivCoeffMap (productH2WeightedCoeffs V i))) k n =
@@ -510,9 +504,6 @@ theorem productCoeffCLM_productLaplacianFromH2
   rw [← productScalarFourierAnalysisNested_coord_eq_productCoeffCLM,
     productCoordL2_productC3OfCoordsL2,
     mapWeightedProductCoords_apply, ContinuousLinearMap.comp_apply]
-  change productScalarFourierAnalysisNested
-    (productScalarFourierSynthesisNested
-      (productLaplacianCoeffMap (productH2WeightedCoeffs V i))) k n = _
   rw [show productScalarFourierAnalysisNested
       (productScalarFourierSynthesisNested
         (productLaplacianCoeffMap (productH2WeightedCoeffs V i))) k n =

@@ -250,7 +250,7 @@ omit [CompleteSpace E] in
     operatorEvaluation T A Y t = A t Y := rfl
 
 /-- Trial frame, given by `⟨fun t => ramp T L t • P t, ((ramp_continuous T L).comp
-continuous_subtype_val).smul P.continuous⟩`. -/
+continuous_subtypeVal).smul P.continuous⟩`. -/
 def trialFrame : C(Icc (0 : ℝ) T, U →L[ℝ] E) :=
   ⟨fun t => ramp T L t • P t,
     ((ramp_continuous T L).comp continuous_subtypeVal).smul (X := U →L[ℝ] E) P.continuous⟩

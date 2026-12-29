@@ -75,9 +75,9 @@ theorem parameterizedRadialProfile_slope_zero
     right
     constructor
     · have hsquare : (1 + (h : ℝ)) ^ 2 ≤ ‖y‖ ^ 2 :=
-        (sq_le_sq₀ (by linarith [h.2.1]) (norm_nonneg y)).2 hy
+        (sq_le_sq₀ (by linarith [h.property.1]) (norm_nonneg y)).2 hy
       linarith
-    · exact mul_nonneg (by norm_num) h.2.1.le
+    · exact mul_nonneg (by norm_num) h.property.1.le
   simp [parameterizedRadialProfile, parameterizedRadialSlope,
     smoothTransition_deriv_eq_zero_of_nonpos harg]
 
@@ -99,7 +99,7 @@ def parameterizedSmoothedHelicalProfile (h : PonomarenkoSmoothingWidth)
   axialSpeed := axialSpeed
   velocity_eq := rfl
   supportRadius := 1 + (h : ℝ)
-  supportRadius_pos := by linarith [h.2.1]
+  supportRadius_pos := by linarith [h.property.1]
   value_eq_zero_of_supportRadius_le_norm := by
     intro y hy
     exact parameterizedRadialProfile_value_zero h hy

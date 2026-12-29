@@ -62,7 +62,7 @@ what makes derivatives read at the representative measurable functions on the to
 theorem measurable_literalIocRepresentative : Measurable literalIocRepresentative := by
   apply (WithLp.measurable_toLp 2 (Fin 3 → ℝ)).comp
   refine Measurable.of_eval fun j ↦ ?_
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIoc 1 0).measurable.comp (measurable_pi_apply j))
 
 /-- The canonical representative is a representative: it projects back to the point. -/

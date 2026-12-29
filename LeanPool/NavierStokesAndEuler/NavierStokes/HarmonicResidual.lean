@@ -383,7 +383,7 @@ theorem field_nonlinearResidual {U : Set D} (hU : IsOpen U) (g : Frame D)
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 theorem band_zero (N : ℕ) : BandLimited (0 : Coefficients D) N := by
   intro j hj
-  simp only [Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply,
+  simp only [Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply,
       ne_eq, not_true_eq_false] at hj
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
@@ -792,7 +792,7 @@ theorem transport_zero_of_disjoint (R : D → ℝ) (Vr Vθ Vz : D → D)
     have hvd (i : Fin 3) (V : D → D) : along V (fun y => v y i) x = 0 := by
       have hei : (fun y => v y i) =ᶠ[𝓝 x] (fun _ : D => (0 : ℂ)) :=
         he.mono (fun _ hy => congrFun hy i)
-      simp only [along, hei.fderiv_eq, fderiv_fun_const, Pi.zero_apply, _root_.zero_apply]
+      simp only [along, hei.fderiv_eq, fderiv_fun_const, _root_.zero_apply]
     ext i
     fin_cases i <;> simp only [LinearWaveResidual.transport, Fin.isValue, Fin.zero_eta, hvd,
         mul_zero, angularGenerator, hv, Pi.zero_apply, neg_zero, Matrix.cons_val_zero, add_zero,
@@ -821,7 +821,7 @@ theorem transport_sum_right {ι : Type*} (s : Finset ι) (R : D → ℝ) (Vr Vθ
   | empty =>
       ext i
       fin_cases i <;> simp only [LinearWaveResidual.transport, Fin.isValue, along, Fin.zero_eta,
-          Finset.sum_apply, Finset.sum_empty, fderiv_fun_const, Pi.zero_apply, zero_apply, mul_zero,
+          Finset.sum_apply, Finset.sum_empty, fderiv_fun_const, zero_apply, mul_zero,
           angularGenerator, neg_zero, Matrix.cons_val_zero, add_zero, Fin.mk_one,
           Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val]
   | @insert l s hl ih =>

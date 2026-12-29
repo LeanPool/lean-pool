@@ -564,10 +564,10 @@ theorem nModel_continuous (h j : ℝ) {P0 : ℝ → ℝ} (hP0 : ContDiff ℝ ∞
   have hp := hP0.continuous
   have hd : Continuous (deriv P0) := hP0.continuous_deriv (by simp)
   have he : Continuous (fun p : AxialSourceParameter B × (Fin 4 → ℝ) => p.1.1.val) :=
-    continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
+    continuous_subtypeVal.comp (continuous_fst.comp continuous_fst)
   have hv : ∀ i : Fin 5, Continuous (fun p : AxialSourceParameter B × (Fin 4 → ℝ) => p.1.2.val i) :=
     fun i => (continuous_apply i).comp
-      (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))
+      (continuous_subtypeVal.comp (continuous_snd.comp continuous_fst))
   have hz : ∀ i : Fin 4, Continuous (fun p : AxialSourceParameter B × (Fin 4 → ℝ) => p.2 i) :=
     fun i => (continuous_apply i).comp continuous_snd
   have hp' := hp.comp he
@@ -1590,7 +1590,7 @@ theorem holdModel_continuous (h j B : ℝ) {σ : ℝ} (hσ : 0 < σ) :
   let m : HoldParameter B × ℝ → ((Point × ℝ) × (Fin 5 → ℝ)) × (ℝ × ℝ) :=
     fun p => ((((1, p.1.1.val), 1), holdVector p.1.2.val), (p.2, -2 / 5))
   have hvj (i : Fin 5) : Continuous (fun p : HoldParameter B × ℝ => p.1.2.val i) :=
-    (continuous_apply i).comp (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))
+    (continuous_apply i).comp (continuous_subtypeVal.comp (continuous_snd.comp continuous_fst))
   have hv : Continuous (fun p : HoldParameter B × ℝ => holdVector p.1.2.val) := by
     apply continuous_pi
     intro i
@@ -1789,7 +1789,7 @@ theorem clippedStockMap_continuous {h j μ B : ℝ}
   have hs : ∀ q : (S × StockBall B) × StockJet, Real.sqrt (2 * q.1.1.val.1) ≠ 0 :=
     fun q => (Real.sqrt_pos.mpr (mul_pos (by norm_num) (hX q.1.1.val q.1.1.property))).ne'
   have hz : Continuous (fun q : (S × StockBall B) × StockJet => q.1.2.val) :=
-    continuous_subtype_val.comp (continuous_snd.comp continuous_fst)
+    continuous_subtypeVal.comp (continuous_snd.comp continuous_fst)
   have hw := hz.add (continuous_snd : Continuous (fun q : (S × StockBall B) × StockJet => q.2))
   have hj (i : Fin 12) : Continuous (fun q : (S × StockBall B) × StockJet => (q.1.2.val + q.2) i) :=
     (continuous_apply i).comp hw
@@ -2196,7 +2196,7 @@ theorem expJet_uniform (B : ℝ) {ε : ℝ} (hε : 0 < ε) :
     isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   have hc : Continuous (fun q : Metric.closedBall (0 : ℝ × ℝ) B × (ℝ × ℝ) => expJet (q.1.val +
       q.2)) :=
-    expJet_continuous.comp ((continuous_subtype_val.comp continuous_fst).add continuous_snd)
+    expJet_continuous.comp ((continuous_subtypeVal.comp continuous_fst).add continuous_snd)
   obtain ⟨τ, hτ, hb⟩ := compact_vector_perturbation _ hc hε
   refine ⟨τ, hτ, ?_⟩
   intro z w hz he

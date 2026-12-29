@@ -349,7 +349,7 @@ def compDisplacement (A : SmoothTimeField K E V) (D : SmoothTimeField K E E) :
       contDiff_id.add (D.smooth t)
     rw [iteratedFDeriv_comp (i := n) (f := fun y : E => y+D.field t y)
       (g := (A.field t : E → V)) (A.smooth t).contDiffAt hinner.contDiffAt (by simp)]
-    simp only [ContinuousMap.sum_apply, _root_.sum_apply,
+    simp only [_root_.sum_apply,
       FormalMultilinearSeries.taylorComp, FormalMultilinearSeries.compAlongOrderedFinpartition]
     apply Finset.sum_congr rfl
     intro c _

@@ -342,8 +342,7 @@ theorem transport_zero_of_disjoint_on (R : D → ℝ) (Vr Vθ Vz : D → D)
     have hvd (i : Fin 3) (V : D → D) : along V (fun y => v y i) x = 0 := by
       have hei : (fun y => v y i) =ᶠ[𝓝 x] (fun _ : D => (0 : ℂ)) :=
         he.mono (fun _ hy => congrFun hy i)
-      simp only [along, hei.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        _root_.zero_apply]
+      simp only [along, hei.fderiv_eq, fderiv_fun_const, _root_.zero_apply]
     ext i
     fin_cases i <;> simp [LinearWaveResidual.transport, hv, hvd, angularGenerator]
 

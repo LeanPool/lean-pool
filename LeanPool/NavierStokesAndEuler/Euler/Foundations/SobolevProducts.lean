@@ -42,8 +42,8 @@ theorem sobolevNorm_mono (d : ℕ) {s t : ℝ} (hst : s ≤ t) (f : 𝓢(Domain 
     sobolevNorm d s f ≤ sobolevNorm d t f := by
   unfold sobolevNorm
   apply Lp.norm_le_norm_of_ae_le
-  filter_upwards [(weightedFourier d s f).coeFn_toLp 2 volume,
-    (weightedFourier d t f).coeFn_toLp 2 volume] with ξ hs ht
+  filter_upwards [(weightedFourier d s f).coeFn_toLp (p := 2) (by norm_num) volume,
+    (weightedFourier d t f).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hs ht
   rw [hs, ht, weightedFourier_apply, weightedFourier_apply, norm_smul, norm_smul,
     Real.norm_of_nonneg (besselWeight_pos d s ξ).le,
     Real.norm_of_nonneg (besselWeight_pos d t ξ).le]
@@ -134,7 +134,7 @@ theorem fourier_directional_norm (d n : ℕ) (v : Domain d)
 /-- The pointwise norm of a Schwartz function, represented in the real `L²` space. -/
 noncomputable def normLp (d : ℕ) (f : 𝓢(Domain d, ℂ)) :
     Lp ℝ 2 (volume : Measure (Domain d)) :=
-  (f.memLp 2 volume).norm.toLp (fun x => ‖f x‖)
+  (f.memLp 2 (by norm_num) volume).norm.toLp (fun x => ‖f x‖)
 
 theorem norm_normLp (d : ℕ) (f : 𝓢(Domain d, ℂ)) :
     ‖normLp d f‖ = ‖(f.toLp 2 :)‖ := by
@@ -143,7 +143,7 @@ theorem norm_normLp (d : ℕ) (f : 𝓢(Domain d, ℂ)) :
 
 theorem coe_normLp (d : ℕ) (f : 𝓢(Domain d, ℂ)) :
     (normLp d f : Domain d → ℝ) =ᵐ[volume] (fun x => ‖f x‖) :=
-  (f.memLp 2 volume).norm.coeFn_toLp
+  (f.memLp 2 (by norm_num) volume).norm.coeFn_toLp
 
 theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(Domain d, ℂ))
     (g : ι → 𝓢(Domain d, ℂ)) (C : ℝ) (hC : 0 ≤ C)
@@ -153,7 +153,7 @@ theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(Domain d, �
     Filter.eventually_all.2 (fun i => coe_normLp d (g i))
   have hb : ‖f.toLp 2 volume‖ ≤ C * ‖∑ i, normLp d (g i)‖ := by
     apply Lp.norm_le_mul_norm_of_ae_le_mul
-    filter_upwards [f.coeFn_toLp 2 volume,
+    filter_upwards [f.coeFn_toLp (p := 2) (by norm_num) volume,
       Lp.coeFn_finsetSum Finset.univ (fun i => normLp d (g i)), hs] with x hf hsum hx
     rw [hf, hsum]
     simp only [Finset.sum_apply, hx, Real.norm_eq_abs,
@@ -208,7 +208,8 @@ theorem sobolevNorm_six_le_pure_derivatives (d : ℕ) (f : 𝓢(Domain d, ℂ)) 
 theorem product_L2_le_of_sup (d : ℕ) (f g : 𝓢(Domain d, ℂ)) (A : ℝ)
     (hA : ∀ x, ‖f x‖ ≤ A) : ‖((product d f g).toLp 2 :)‖ ≤ A * ‖(g.toLp 2 :)‖ := by
   apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [(product d f g).coeFn_toLp 2 volume, g.coeFn_toLp 2 volume] with x hp hg
+  filter_upwards [(product d f g).coeFn_toLp (p := 2) (by norm_num) volume,
+    g.coeFn_toLp (p := 2) (by norm_num) volume] with x hp hg
   rw [hp, hg, product_apply, norm_mul]
   exact mul_le_mul_of_nonneg_right (hA x) (norm_nonneg _)
 

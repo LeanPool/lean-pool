@@ -1308,7 +1308,7 @@ theorem velocityAverage_pairing {T : ℝ} {u v : VelocityField} {p q : PressureF
   have h := timeAverage_complex_pairing_of_memLp_two
     (f := fun z => (u - v) z k) (ψ := (realTest ψ hψ hcψ : Space → ℂ)) ha hf
     (fun t ht => (hM t ht).1) (fun t ht => (hM t ht).2)
-    (realTest ψ hψ hcψ).continuous ((realTest ψ hψ hcψ).memLp 2 volume)
+    (realTest ψ hψ hcψ).continuous ((realTest ψ hψ hcψ).memLp 2 (by norm_num) volume)
   apply Complex.ofReal_injective
   simpa only [velocityAverage, realTest_apply, ← Complex.ofReal_mul, integral_complex_ofReal] using
       h
@@ -2991,7 +2991,7 @@ theorem cutoff_commutator_bound {R : ℝ} (hR : 0 < R) {w : Space → Space}
     (ComparisonCutoffs.cutoff_smooth R).continuous.measurable
     (ComparisonCutoffs.cutoff_mem_Icc R) (cutoff_lipschitz hR) hg
     (rTest R hR w hw) (fluxTest R hR w hw)
-    (fluxTest_eq_multiplier_rTest R hR w hw) ((rTest R hR w hw).memLp 4 volume)
+    (fluxTest_eq_multiplier_rTest R hR w hw) ((rTest R hR w hw).memLp 4 (by norm_num) volume)
   have hH := Comparison.rieszCommutatorConstant_pos.le
   have hD := (ComparisonCutoffs.derivativeConstant_pos 1).le
   have hm : 0 ≤ max (2 * ComparisonCutoffs.derivativeConstant 1) 1 :=

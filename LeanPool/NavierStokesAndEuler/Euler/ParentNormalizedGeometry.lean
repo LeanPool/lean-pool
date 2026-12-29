@@ -531,11 +531,11 @@ theorem packetInverse_joint_continuous (Y : Icc (0 : ℝ) A.T → Space → Spac
       continuous_fst).prodMk
     (continuous_snd.const_smul A.ell))).const_smul A.ell⁻¹
 
-/-- Frame equiv, given by `ContinuousLinearEquiv.equivOfInverse (A.frame.field t x)
-(A.inverse.field t x) (A.inverse_left t x) (A.inverse_right t x)`. -/
+/-- Frame equiv, given by `ContinuousLinearEquiv.ofContinuousLinearMap (A.frame.field t x)
+(A.inverse.field t x)`, with the inverse laws `A.inverse_right t x` and `A.inverse_left t x`. -/
 def frameEquiv (t : Icc (0 : ℝ) A.T) (x : Space) : Space ≃L[ℝ] Space :=
-  ContinuousLinearEquiv.equivOfInverse (A.frame.field t x) (A.inverse.field t x)
-    (A.inverse_left t x) (A.inverse_right t x)
+  ContinuousLinearEquiv.ofContinuousLinearMap (A.frame.field t x) (A.inverse.field t x)
+    (ContinuousLinearMap.ext (A.inverse_right t x)) (ContinuousLinearMap.ext (A.inverse_left t x))
 
 /-- Packet lift, given by `(q.1,A.packetPosition q)`. -/
 def packetLift (q : ℝ × Space) : ℝ × Space := (q.1,A.packetPosition q)

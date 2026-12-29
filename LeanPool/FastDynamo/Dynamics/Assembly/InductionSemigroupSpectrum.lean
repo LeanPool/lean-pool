@@ -76,7 +76,7 @@ theorem exists_isResolvent_generator_solenoidalInductionSemigroup :
       productSolenoidalSubspace.subtypeL)
   have hmem : ∀ x, T x ∈ productSolenoidalSubspace := fun x ↦
     stateResolvent_productHilleYosidaRay_mem_productSolenoidalSubspace u hu hε _
-      (by linarith) x x.2
+      (by linarith) x x.property
   have hfun : (R : productSolenoidalSubspace → productSolenoidalSubspace) =
       Set.codRestrict T productSolenoidalSubspace hmem :=
     funext fun x ↦ Subtype.ext (hRx x)
