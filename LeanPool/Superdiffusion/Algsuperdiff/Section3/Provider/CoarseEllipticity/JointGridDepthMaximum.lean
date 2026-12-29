@@ -73,7 +73,7 @@ countable supremum measurable without first assuming that it is finite. -/
 def gradedFiniteEnvelopeENNReal (I : ℕ → Finset ι)
     (X : ℕ → ι → Omega → ℝ) (a : ℕ → ℝ) (growth : ℝ) (omega : Omega) : ENNReal :=
   ⨆ k : ℕ, ⨆ i : {i // i ∈ I k},
-    ENNReal.ofReal (X k i.1 omega / gradedFiniteEnvelopeScale growth a k)
+    ENNReal.ofReal (X k i.val omega / gradedFiniteEnvelopeScale growth a k)
 
 /-- The real-valued common envelope.  Its almost-everywhere finiteness is a
 theorem below, not an implicit pointwise consequence of the marginal tails. -/
@@ -96,7 +96,7 @@ theorem measurable_gradedFiniteEnvelope (I : ℕ → Finset ι)
   intro k
   apply Measurable.iSup
   intro i
-  exact ((hXmeas k i.1 i.2).div_const _).ennreal_ofReal
+  exact ((hXmeas k i.val i.property).div_const _).ennreal_ofReal
 
 /-- The bad event in one finite row at threshold `t`. -/
 def gradedFiniteRowEvent (I : ℕ → Finset ι) (X : ℕ → ι → Omega → ℝ)
@@ -299,10 +299,10 @@ theorem isBigOWith_gammaSigma_one_gradedFiniteEnvelope
     obtain ⟨k, hk⟩ := hsup
     rw [lt_iSup_iff] at hk
     obtain ⟨i, hi⟩ := hk
-    have hreal : t < X k i.1 omega / gradedFiniteEnvelopeScale growth a k :=
+    have hreal : t < X k i.val omega / gradedFiniteEnvelopeScale growth a k :=
       (ENNReal.ofReal_lt_ofReal_iff'.mp hi).1
     refine Set.mem_iUnion.2 ⟨k, ?_⟩
-    refine Set.mem_iUnion.2 ⟨i.1, Set.mem_iUnion.2 ⟨i.2, ?_⟩⟩
+    refine Set.mem_iUnion.2 ⟨i.val, Set.mem_iUnion.2 ⟨i.property, ?_⟩⟩
     rw [mem_upperTailEvent]
     have hscale := gradedFiniteEnvelopeScale_pos hgrowth ha k
     have hmul := (lt_div_iff₀ hscale).mp hreal
@@ -369,11 +369,11 @@ theorem ae_gradedFiniteEnvelopeENNReal_ne_top
   rw [gradedFiniteEnvelopeENNReal, iSup₂_eq_top] at htop
   obtain ⟨k, i, hi⟩ := htop (ENNReal.ofReal ((N : ℝ) + 1)) ENNReal.ofReal_lt_top
   have hreal : (N : ℝ) + 1 <
-      X k i.1 omega / gradedFiniteEnvelopeScale growth a k :=
+      X k i.val omega / gradedFiniteEnvelopeScale growth a k :=
     (ENNReal.ofReal_lt_ofReal_iff'.mp hi).1
   change omega ∈ gradedFiniteAllRowsEvent I X a growth ((N : ℝ) + 1)
   refine Set.mem_iUnion.2 ⟨k, ?_⟩
-  refine Set.mem_iUnion.2 ⟨i.1, Set.mem_iUnion.2 ⟨i.2, ?_⟩⟩
+  refine Set.mem_iUnion.2 ⟨i.val, Set.mem_iUnion.2 ⟨i.property, ?_⟩⟩
   rw [mem_upperTailEvent]
   have hscale := gradedFiniteEnvelopeScale_pos hgrowth ha k
   have hmul := (lt_div_iff₀ hscale).mp hreal
@@ -400,10 +400,10 @@ theorem ae_le_gradedFiniteEnvelope
       gradedFiniteEnvelopeENNReal I X a growth omega := by
     unfold gradedFiniteEnvelopeENNReal
     exact (le_iSup (fun j : {j // j ∈ I k} =>
-      ENNReal.ofReal (X k j.1 omega / gradedFiniteEnvelopeScale growth a k))
+      ENNReal.ofReal (X k j.val omega / gradedFiniteEnvelopeScale growth a k))
         ⟨i, hi⟩).trans (le_iSup (fun n : ℕ =>
           ⨆ j : {j // j ∈ I n},
-            ENNReal.ofReal (X n j.1 omega /
+            ENNReal.ofReal (X n j.val omega /
               gradedFiniteEnvelopeScale growth a n)) k)
   have hreal : X k i omega / gradedFiniteEnvelopeScale growth a k ≤
       gradedFiniteEnvelope I X a growth omega := by

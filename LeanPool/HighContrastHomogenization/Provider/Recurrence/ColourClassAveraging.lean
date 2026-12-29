@@ -87,14 +87,15 @@ theorem lqNorm_normalizedBlock_le_lqSchattenSize (P : Measure (CoeffSpace d)) {Q
 /-! ## The integrability binder -/
 
 /-- **An entry of the normalized centred response lies in `L^Q`** as soon as its
-`L^Q` norm is finite. -/
+`L^Q` norm is finite.  The conclusion is stated through `eLpNorm`, which also covers the
+exponent `0` reached for `Q ≤ 0`; `memLp_iff_eLpNorm_of_ne_zero` turns it into `MemLp`. -/
 theorem memLp_toFullBlockMat_normalizedBlock_blockSub {P : Measure (CoeffSpace d)} {Q : ℝ}
     {U : Set (Vec d)} (E F : BlockMat d)
     (α β : BlockCoord d)
     (hfin : lqNorm P Q
       (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β) ≠ ⊤) :
-    MemLp (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β)
-      (ENNReal.ofReal Q) P :=
+    eLpNorm (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β)
+      (ENNReal.ofReal Q) P < ⊤ :=
   hfin.lt_top
 
 /-- **The `Q`-th power of the absolute value of an `L^Q` variable is
@@ -277,9 +278,10 @@ theorem lqNorm_sum_colourClass_le {P : Measure (CoeffSpace d)} [IsProbabilityMea
       (adaptedMean P q j) F α β)
     (fun w => measurable_toFullBlockMat_normalizedBlock_adaptedCellAt
       (posDef_of_isRoundedGrid hq) j w (adaptedMean P q j) F α β)
-    (fun w hw => memLp_toFullBlockMat_normalizedBlock_blockSub
-      (U := adaptedCellAt q j w) _ F α β
-      (lt_of_le_of_lt (hbd w (hmem w hw)) hv.lt_top).ne)
+    (fun w hw => memLp_iff_eLpNorm_of_isFiniteMeasure.mpr
+      (memLp_toFullBlockMat_normalizedBlock_blockSub
+        (U := adaptedCellAt q j w) _ F α β
+        (lt_of_le_of_lt (hbd w (hmem w hw)) hv.lt_top).ne))
     (fun w hw => integral_toFullBlockMat_normalizedBlock_adaptedCellAt_eq_zero hPs hq hj hint
       F w α β)
     (fun w hw => hbd w (hmem w hw))

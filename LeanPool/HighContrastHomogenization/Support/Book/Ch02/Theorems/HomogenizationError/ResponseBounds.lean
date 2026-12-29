@@ -46,9 +46,9 @@ noncomputable def descendantsDomainPartition {d : ℕ}
     (Q : TriadicCube d) (j : ℕ) : DomainPartition (cubeDomain Q) where
   Cell := {R : TriadicCube d // R ∈ descendantsAtDepth Q j}
   instFintype := inferInstance
-  cell i := cubeDomain i.1
+  cell i := cubeDomain i.val
   cell_subset_parent i := by
-    simpa [cubeDomain_coe] using openCubeSet_subset_of_mem_descendantsAtDepth i.2
+    simpa [cubeDomain_coe] using openCubeSet_subset_of_mem_descendantsAtDepth i.property
   weight _ := ((Fintype.card {R : TriadicCube d // R ∈ descendantsAtDepth Q j} : ℝ)⁻¹)
   weight_nonneg _ := by positivity
   weight_sum_one := by
@@ -67,12 +67,12 @@ noncomputable def descendantsDomainPartition {d : ℕ}
 
 theorem descendantsDomainPartition_weightedAverage {d : ℕ}
     (Q : TriadicCube d) (j : ℕ) (F : TriadicCube d → ℝ) :
-    (descendantsDomainPartition Q j).weightedAverage (fun i => F i.1) =
+    (descendantsDomainPartition Q j).weightedAverage (fun i => F i.val) =
       descendantsAverage Q j F := by
   classical
   let D := descendantsAtDepth Q j
   have hsumSubtype :
-      (∑ s : {R : TriadicCube d // R ∈ D}, F s.1) = D.sum F := by
+      (∑ s : {R : TriadicCube d // R ∈ D}, F s.val) = D.sum F := by
     simpa using Finset.sum_attach D F
   unfold DomainPartition.weightedAverage descendantsAverage descendantsDomainPartition
   dsimp [D] at hsumSubtype ⊢
@@ -83,7 +83,7 @@ theorem descendantsDomainPartition_weightedAverage {d : ℕ}
 entrywise descendant average. -/
 theorem descendantsDomainPartition_weightedMatAverage {d : ℕ}
     (Q : TriadicCube d) (j : ℕ) (F : TriadicCube d → Mat d) :
-    (descendantsDomainPartition Q j).weightedMatAverage (fun i => F i.1) =
+    (descendantsDomainPartition Q j).weightedMatAverage (fun i => F i.val) =
       descendantsAverageMat Q j F := by
   ext i k
   simp [DomainPartition.weightedMatAverage, descendantsAverageMat,
@@ -93,16 +93,16 @@ theorem descendantsDomainPartition_weightedMatAverage {d : ℕ}
 entrywise descendant average. -/
 theorem descendantsDomainPartition_weightedBlockAverage {d : ℕ}
     (Q : TriadicCube d) (j : ℕ) (F : TriadicCube d → BlockMat d) :
-    (descendantsDomainPartition Q j).weightedBlockAverage (fun i => F i.1) =
+    (descendantsDomainPartition Q j).weightedBlockAverage (fun i => F i.val) =
       descendantsAverageBlockMat Q j F := by
   suffices
-      (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.1).upperLeft) =
+      (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.val).upperLeft) =
           descendantsAverageMat Q j (fun R => (F R).upperLeft) ∧
-        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.1).upperRight) =
+        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.val).upperRight) =
           descendantsAverageMat Q j (fun R => (F R).upperRight) ∧
-        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.1).lowerLeft) =
+        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.val).lowerLeft) =
           descendantsAverageMat Q j (fun R => (F R).lowerLeft) ∧
-        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.1).lowerRight) =
+        (descendantsDomainPartition Q j).weightedMatAverage (fun i => (F i.val).lowerRight) =
           descendantsAverageMat Q j (fun R => (F R).lowerRight) by
     simpa [DomainPartition.weightedBlockAverage, descendantsAverageBlockMat] using this
   exact
@@ -438,12 +438,12 @@ theorem normalizedBlockResponseMax_le_maxDescendantNormalizedBlockResponseAtScal
     dsimp [j]
     exact Int.toNat_of_nonneg (sub_nonneg.mpr hk)
   have hcell :
-      ∀ i : Pcell.Cell, CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.val) := by
     intro i
-    have hiScale : i.1 ∈ descendantsAtScale Q k := by
+    have hiScale : i.val ∈ descendantsAtScale Q k := by
       rw [descendantsAtScale_eq_descendantsAtDepth Q hk]
-      change i.1 ∈ descendantsAtDepth Q j
-      exact i.2
+      change i.val ∈ descendantsAtDepth Q j
+      exact i.property
     exact a.restrictsTo_descendant hk hiScale
   unfold normalizedBlockResponseMax
   refine csSup_le (normalizedBlockResponseValueSet_nonempty Q a a0) ?_
@@ -459,13 +459,13 @@ theorem normalizedBlockResponseMax_le_maxDescendantNormalizedBlockResponseAtScal
         descendantsAverage Q j F := by
     have hsub :=
       (responseSubadditivityAndScalingTheory (cubeDomain Q) (a.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => a.coeffOn i.1) hcell
+        Pcell (fun i : Pcell.Cell => a.coeffOn i.val) hcell
         (P.1 - Q'.2) (Q'.1 - P.2)
     calc
       responseJ (cubeDomain Q) (a.coeffOn Q) (P.1 - Q'.2) (Q'.1 - P.2)
           ≤ Pcell.weightedAverage
               (fun i : Pcell.Cell =>
-                responseJ (cubeDomain i.1) (a.coeffOn i.1)
+                responseJ (cubeDomain i.val) (a.coeffOn i.val)
                   (P.1 - Q'.2) (Q'.1 - P.2)) := by
             simpa [Pcell, descendantsDomainPartition] using hsub
       _ = descendantsAverage Q j F := by
@@ -476,18 +476,18 @@ theorem normalizedBlockResponseMax_le_maxDescendantNormalizedBlockResponseAtScal
         descendantsAverage Q j G := by
     have hcellT :
         ∀ i : Pcell.Cell,
-          CoeffOn.RestrictsTo (a.coeffOn Q).transpose (a.coeffOn i.1).transpose :=
+          CoeffOn.RestrictsTo (a.coeffOn Q).transpose (a.coeffOn i.val).transpose :=
       fun i => (hcell i).transpose
     have hsub :=
       (responseSubadditivityAndScalingTheory (cubeDomain Q)
           (a.coeffOn Q).transpose).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => (a.coeffOn i.1).transpose) hcellT
+        Pcell (fun i : Pcell.Cell => (a.coeffOn i.val).transpose) hcellT
         (Q'.2 + P.1) (Q'.1 + P.2)
     calc
       responseJ (cubeDomain Q) (a.coeffOn Q).transpose (Q'.2 + P.1) (Q'.1 + P.2)
           ≤ Pcell.weightedAverage
               (fun i : Pcell.Cell =>
-                responseJ (cubeDomain i.1) (a.coeffOn i.1).transpose
+                responseJ (cubeDomain i.val) (a.coeffOn i.val).transpose
                   (Q'.2 + P.1) (Q'.1 + P.2)) := by
             simpa [Pcell, descendantsDomainPartition] using hsub
       _ = descendantsAverage Q j G := by

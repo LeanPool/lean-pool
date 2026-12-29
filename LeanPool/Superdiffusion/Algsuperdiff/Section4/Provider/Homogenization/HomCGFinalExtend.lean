@@ -102,7 +102,7 @@ private theorem bddBelow_mcShane {A : Set (Vec d)} {K alpha B : ℝ} {f : Vec d 
     BddBelow (Set.range fun y : A => f (y : Vec d) + K * ‖x - (y : Vec d)‖ ^ alpha) := by
   refine ⟨-B, ?_⟩
   rintro z ⟨y, rfl⟩
-  have h1 : -B ≤ f (y : Vec d) := neg_le_of_abs_le (hf (y : Vec d) y.2)
+  have h1 : -B ≤ f (y : Vec d) := neg_le_of_abs_le (hf (y : Vec d) y.property)
   have h2 : 0 ≤ K * ‖x - (y : Vec d)‖ ^ alpha :=
     mul_nonneg hK (Real.rpow_nonneg (norm_nonneg _) alpha)
   linarith only [h1, h2]
@@ -119,7 +119,7 @@ theorem le_mcShaneInf {A : Set (Vec d)} {K alpha c : ℝ} {f : Vec d → ℝ}
     (h : ∀ y ∈ A, c ≤ f y + K * ‖x - y‖ ^ alpha) :
     c ≤ mcShaneInf A K alpha f x := by
   have : Nonempty (A : Type _) := hA.to_subtype
-  exact le_ciInf fun y => h (y : Vec d) y.2
+  exact le_ciInf fun y => h (y : Vec d) y.property
 
 /-- **The extension is an extension**: on `A` the McShane infimum returns `f`. -/
 theorem mcShaneInf_eq_of_mem {A : Set (Vec d)} {K alpha B : ℝ} {f : Vec d → ℝ}

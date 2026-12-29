@@ -577,7 +577,7 @@ theorem memH10_localizedMul_of_contDiff_hasCompactSupport_tsupport_subset
   by_cases hts : tsupport φ = ∅
   · have hφ_zero : φ = 0 := tsupport_eq_empty_iff.mp hts
     simpa [hφ_zero] using! (memH10_zero (U := U))
-  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.nonempty_iff_ne_empty.mpr hts
+  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.ne_empty_iff_nonempty.mp hts
     have hx0V : x0 ∈ V := hφ_sub hx0
     rcases Metric.mem_nhds_iff.mp (hV.isOpen.mem_nhds hx0V) with ⟨r, hr_pos, hr_sub⟩
     let r0 : ℝ := r / 2
