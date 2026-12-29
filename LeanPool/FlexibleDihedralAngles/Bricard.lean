@@ -464,16 +464,16 @@ theorem bricardType1Pos_opp_edges_eq {a₁ a₂ b₁ b₂ c₂ : EuclideanSpace 
 $0 \leftrightarrow 1$ ($A_1 \leftrightarrow A_2$), $2 \leftrightarrow 3$
 ($B_1 \leftrightarrow B_2$), and $4 \leftrightarrow 5$ ($C_1 \leftrightarrow C_2$). -/
 def octBricardSymmIdx : Fin 6 ≃ Fin 6 where
-  toFun i := match i.1 with
+  toFun i := match i.val with
     | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4 | _ => 0
-  invFun i := match i.1 with
+  invFun i := match i.val with
     | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4 | _ => 0
   left_inv := fun i ↦ by revert i; decide
   right_inv := fun i ↦ by revert i; decide
 
 /-- Explicit piecewise formula for `octBricardSymmIdx`. -/
 theorem octBricardSymmIdx_def (i : Fin 6) :
-    octBricardSymmIdx i = match i.1 with
+    octBricardSymmIdx i = match i.val with
       | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4 | _ => 0 := rfl
 
 @[simp, grind =] theorem octBricardSymmIdx_symm : octBricardSymmIdx.symm = octBricardSymmIdx := rfl
@@ -541,7 +541,7 @@ theorem eq_of_forall_dist_eq_of_affineIndependent {q : Fin 4 → EuclideanSpace 
     {x y : EuclideanSpace ℝ (Fin 3)} (haff : AffineIndependent ℝ q)
     (hd : ∀ i : Fin 4, dist x (q i) = dist y (q i)) : x = y := by
   let v : Fin 3 → EuclideanSpace ℝ (Fin 3) := fun j ↦ q j.succ - q 0
-  have hli_sub : LinearIndependent ℝ (fun i : {i : Fin 4 // i ≠ 0} ↦ q i.1 -ᵥ q 0) :=
+  have hli_sub : LinearIndependent ℝ (fun i : {i : Fin 4 // i ≠ 0} ↦ q i.val -ᵥ q 0) :=
     (affineIndependent_iff_linearIndependent_vsub ℝ q 0).mp haff
   have hv_li : LinearIndependent ℝ v := by
     exact (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 4)) (g := v) rfl).mpr hli_sub
@@ -706,11 +706,11 @@ theorem dist_const_of_dist_to_affIndep_triangle_const {α β : ℝ}
     (hyc : ∀ t ∈ Set.Ico α β, dist (y t) (c t) = dist (y α) (c α)) :
     ∀ t ∈ Set.Ico α β, dist (x t) (y t) = dist (x α) (y α) := by
   have hli_sub : LinearIndependent ℝ
-      (fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.1 -ᵥ ![a α, b α, c α] 0) :=
+      (fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.val -ᵥ ![a α, b α, c α] 0) :=
     (affineIndependent_iff_linearIndependent_vsub ℝ ![a α, b α, c α] 0).mp haff
   have hli : LinearIndependent ℝ ![b α - a α, c α - a α] := by
     apply (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 3))
-      (f := fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.1 -ᵥ ![a α, b α, c α] 0)
+      (f := fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.val -ᵥ ![a α, b α, c α] 0)
       ?_).mpr hli_sub
     funext i
     fin_cases i <;> rfl
@@ -961,7 +961,7 @@ theorem bricard_all_diagonals_change
       · exact pair_dist_eq_of_finset_eq hij h45 (hall_diag.2.2 t_mid ht_ico)
 
 private def octPart (v : Fin 6) : Fin 3 :=
-  match v.1 with | 0 | 1 => 0 | 2 | 3 => 1 | _ => 2
+  match v.val with | 0 | 1 => 0 | 2 | 3 => 1 | _ => 2
 
 private lemma octPart_inj_on_octTriangle :
     ∀ t ∈ octTriangles, ∀ x ∈ t, ∀ y ∈ t, x ≠ y → octPart x ≠ octPart y := by

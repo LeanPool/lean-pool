@@ -682,7 +682,7 @@ private lemma steffenEdgeData_sixVol_ok :
 /-- Every triangular face of the unmodified Steffen polyhedron $\mathscr{S}$ has affinely
 independent vertices in $\mathbb{R}^3$. -/
 theorem affineIndependent_face_steffen :
-    ∀ t ∈ modSteffenTriangles, AffineIndependent ℝ (fun v : t ↦ steffenPos v.1) := by
+    ∀ t ∈ modSteffenTriangles, AffineIndependent ℝ (fun v : t ↦ steffenPos v.val) := by
   intro t ht
   obtain ⟨y₁, y₂, y₃, hy12, hy13, hy23, ht_eq⟩ :=
     Finset.card_eq_three.mp (card_eq_three_of_mem_modSteffenTriangles ht)
@@ -1317,7 +1317,7 @@ private def copyToPolyP : Fin 4 → Fin 9 → Fin 26
 private def polyPSrcFin4 (v : Fin 26) : Fin 4 := ⟨(polyPSource v).1, polyPSource_fst_lt_four v⟩
 
 private lemma polyPFourParamFlex_copyToPolyP (τ : Fin 4 → ℝ) (k : Fin 4) (w : Fin 9) :
-    polyPFourParamFlex τ (copyToPolyP k w) = (rotK^[k.1]) (modSteffenFlex (τ k) w) := by
+    polyPFourParamFlex τ (copyToPolyP k w) = (rotK^[k.val]) (modSteffenFlex (τ k) w) := by
   rw [show polyPFourParamFlex τ (copyToPolyP k w) =
     polyPFlex (τ (polyPSrcFin4 (copyToPolyP k w))) (copyToPolyP k w) by
       rw [polyPFourParamFlex_def, polyPFlex_def]; rfl]
@@ -1357,7 +1357,7 @@ theorem dist_polyPFourParamFlex_eq_of_mem {τ : Fin 4 → ℝ}
       ⟨⟨u', Finset.mem_insert_self u' {v'}⟩, m, modSteffenNonGluedTris_subset hm, fun z hz ↦ ?_⟩
     simp only [Finset.mem_insert, Finset.mem_singleton] at hz
     rcases hz with rfl | rfl <;> assumption
-  have hpos0 (w : Fin 9) : polyPPos (copyToPolyP k w) = (rotK^[k.1]) (modSteffenPos w) := by
+  have hpos0 (w : Fin 9) : polyPPos (copyToPolyP k w) = (rotK^[k.val]) (modSteffenPos w) := by
     rw [← congrFun polyPFourParamFlex_zero (copyToPolyP k w),
       polyPFourParamFlex_copyToPolyP 0 k w, Pi.zero_apply, modSteffenFlex_zero_apply]
   rw [polyPFourParamFlex_copyToPolyP, polyPFourParamFlex_copyToPolyP, hpos0, hpos0,

@@ -77,9 +77,9 @@ section Permutations
 $T_1 \leftrightarrow T_4$, $T_2 \leftrightarrow T_3$, $C_2 \leftrightarrow C_2$,
 $A_2 \leftrightarrow \overline{B}_1$, $B_1 \leftrightarrow \overline{A}_2$. -/
 @[expose] def modSteffenLIdx : Fin 9 ≃ Fin 9 where
-  toFun i := match i.1 with
+  toFun i := match i.val with
     | 0 => 3 | 1 => 2 | 2 => 1 | 3 => 0 | 4 => 4 | 5 => 8 | 6 => 7 | 7 => 6 | 8 => 5 | _ => 0
-  invFun i := match i.1 with
+  invFun i := match i.val with
     | 0 => 3 | 1 => 2 | 2 => 1 | 3 => 0 | 4 => 4 | 5 => 8 | 6 => 7 | 7 => 6 | 8 => 5 | _ => 0
   left_inv := fun i ↦ by revert i; decide
   right_inv := fun i ↦ by revert i; decide
@@ -90,12 +90,12 @@ $A_2 \leftrightarrow \overline{B}_1$, $B_1 \leftrightarrow \overline{A}_2$. -/
 /-- Order-$4$ permutation on the $26$ vertices of $\mathscr{P}$ induced by the $90^{\circ}$
 rotation $K(x, y, z) = (-y, x, z)$ around the $z$-axis. -/
 @[expose] def rotKIdx : Fin 26 ≃ Fin 26 where
-  toFun i := match i.1 with
+  toFun i := match i.val with
     | 0 => 0 | 3 => 3 | 2 => 1 | 1 => 9 | 9 => 15 | 15 => 2
     | 4 => 10 | 10 => 16 | 16 => 21 | 21 => 4 | 5 => 11 | 11 => 17 | 17 => 22 | 22 => 5
     | 6 => 12 | 12 => 18 | 18 => 23 | 23 => 6 | 7 => 13 | 13 => 19 | 19 => 24 | 24 => 7
     | 8 => 14 | 14 => 20 | 20 => 25 | 25 => 8 | _ => 0
-  invFun i := match i.1 with
+  invFun i := match i.val with
     | 0 => 0 | 3 => 3 | 1 => 2 | 9 => 1 | 15 => 9 | 2 => 15
     | 10 => 4 | 16 => 10 | 21 => 16 | 4 => 21 | 11 => 5 | 17 => 11 | 22 => 17 | 5 => 22
     | 12 => 6 | 18 => 12 | 23 => 18 | 6 => 23 | 13 => 7 | 19 => 13 | 24 => 19 | 7 => 24
@@ -109,12 +109,12 @@ rotation $K(x, y, z) = (-y, x, z)$ around the $z$-axis. -/
 
 /-- Involution on the $26$ vertices of $\mathscr{P}$ induced by $L(x, y, z) = (y, x, -z)$. -/
 @[expose] def rotLIdx : Fin 26 ≃ Fin 26 where
-  toFun i := match i.1 with
+  toFun i := match i.val with
     | 0 => 3 | 3 => 0 | 1 => 2 | 2 => 1 | 9 => 15 | 15 => 9 | 4 => 4
     | 10 => 21 | 21 => 10 | 16 => 16 | 5 => 8 | 8 => 5 | 6 => 7 | 7 => 6
     | 11 => 25 | 25 => 11 | 12 => 24 | 24 => 12 | 13 => 23 | 23 => 13
     | 14 => 22 | 22 => 14 | 17 => 20 | 20 => 17 | 18 => 19 | 19 => 18 | _ => 0
-  invFun i := match i.1 with
+  invFun i := match i.val with
     | 0 => 3 | 3 => 0 | 1 => 2 | 2 => 1 | 9 => 15 | 15 => 9 | 4 => 4
     | 10 => 21 | 21 => 10 | 16 => 16 | 5 => 8 | 8 => 5 | 6 => 7 | 7 => 6
     | 11 => 25 | 25 => 11 | 12 => 24 | 24 => 12 | 13 => 23 | 23 => 13
@@ -866,7 +866,7 @@ private lemma isCombinatorialSphere_of_runChainValid {n : ℕ}
   have hse := (stellarEquivalent_of_runChainValid hchain).symm; rw [hbdry] at hse
   exact PreAbstractSimplicialComplex.isCombinatorialSphere_iff.mpr
     ⟨{a, b, c, d}, hcard, hse.stellarEquivalentUpToRelabeling⟩
-private lemma fin4_to_0123 (k : Fin 4) : k.1 = 0 ∨ k.1 = 1 ∨ k.1 = 2 ∨ k.1 = 3 := by
+private lemma fin4_to_0123 (k : Fin 4) : k.val = 0 ∨ k.val = 1 ∨ k.val = 2 ∨ k.val = 3 := by
   fin_cases k <;> simp
 private lemma fin4_mem_0123 {k : ℕ} (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3) : k < 4 := by
   rcases hk with rfl | rfl | rfl | rfl <;> omega
@@ -878,13 +878,13 @@ private lemma image_tri_sortTri {n : ℕ} (f : Fin n → Fin n) (x y z : Fin n) 
   rw [triSet_sortTri]; simp [triSet, Finset.image_insert, Finset.image_singleton]
 private lemma biUnion_rotK_eq_listToEdges {n : ℕ} (g : Fin n ≃ Fin n) (ps : List (Fin n × Fin n)) :
     ((listToEdges ps).biUnion fun e ↦
-      (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (g^[k.1])) =
+      (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (g^[k.val])) =
     listToEdges (ps.flatMap fun p ↦ [0, 1, 2, 3].map fun k ↦ sortPair (g^[k] p.1) (g^[k] p.2)) := by
   ext e; simp only [Finset.mem_biUnion, Finset.mem_image, Finset.mem_univ, true_and, listToEdges,
     List.mem_toFinset, List.mem_map, List.mem_flatMap, List.mem_cons, List.not_mem_nil, or_false]
   constructor
   · rintro ⟨_, ⟨p, hp, rfl⟩, k, rfl⟩
-    exact ⟨_, ⟨p, hp, k.1, fin4_to_0123 k, rfl⟩, image_pair_sortPair (g^[k.1]) p.1 p.2⟩
+    exact ⟨_, ⟨p, hp, k.val, fin4_to_0123 k, rfl⟩, image_pair_sortPair (g^[k.val]) p.1 p.2⟩
   · rintro ⟨_, ⟨p, hp, k, hk, rfl⟩, rfl⟩
     exact ⟨pairSet p, ⟨p, hp, rfl⟩, ⟨k, fin4_mem_0123 hk⟩,
       (image_pair_sortPair (g^[k]) p.1 p.2).symm⟩
@@ -892,7 +892,7 @@ private lemma biUnion_dihedral_eq_gen {α : Type*} {n : ℕ} (toSet : α → Fin
     (lift : (Fin n → Fin n) → α → α) (hlift : ∀ f x, toSet (lift f x) = (toSet x).image f)
     (g h : Fin n ≃ Fin n) (xs : List α) :
     (((xs.map toSet).toFinset).biUnion fun s ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-      {s.image (g^[k.1]), (s.image (g^[k.1])).image h}) =
+      {s.image (g^[k.val]), (s.image (g^[k.val])).image h}) =
     ((xs.flatMap fun x ↦ [0, 1, 2, 3].flatMap fun k ↦
       [lift (g^[k]) x, lift (h ∘ g^[k]) x]).map toSet).toFinset := by
   ext s; simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_insert,
@@ -900,9 +900,9 @@ private lemma biUnion_dihedral_eq_gen {α : Type*} {n : ℕ} (toSet : α → Fin
     List.not_mem_nil, or_false]
   constructor
   · rintro ⟨_, ⟨x, hx, rfl⟩, k, rfl | rfl⟩
-    · exact ⟨_, ⟨x, hx, k.1, fin4_to_0123 k, Or.inl rfl⟩, hlift (g^[k.1]) x⟩
-    · exact ⟨_, ⟨x, hx, k.1, fin4_to_0123 k, Or.inr rfl⟩, by
-        simpa [Finset.image_image] using hlift (h ∘ g^[k.1]) x⟩
+    · exact ⟨_, ⟨x, hx, k.val, fin4_to_0123 k, Or.inl rfl⟩, hlift (g^[k.val]) x⟩
+    · exact ⟨_, ⟨x, hx, k.val, fin4_to_0123 k, Or.inr rfl⟩, by
+        simpa [Finset.image_image] using hlift (h ∘ g^[k.val]) x⟩
   · rintro ⟨_, ⟨x, hx, k, hk, rfl | rfl⟩, rfl⟩
     · exact ⟨toSet x, ⟨x, hx, rfl⟩, ⟨k, fin4_mem_0123 hk⟩, Or.inl (hlift (g^[k]) x)⟩
     · exact ⟨toSet x, ⟨x, hx, rfl⟩, ⟨k, fin4_mem_0123 hk⟩, Or.inr (by
@@ -910,7 +910,7 @@ private lemma biUnion_dihedral_eq_gen {α : Type*} {n : ℕ} (toSet : α → Fin
 private lemma biUnion_dihedral_eq_listToEdges {n : ℕ} (g h : Fin n ≃ Fin n)
     (ps : List (Fin n × Fin n)) :
     ((listToEdges ps).biUnion fun e ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-      {e.image (g^[k.1]), (e.image (g^[k.1])).image h}) =
+      {e.image (g^[k.val]), (e.image (g^[k.val])).image h}) =
     listToEdges (ps.flatMap fun p ↦ [0, 1, 2, 3].flatMap fun k ↦
       [sortPair (g^[k] p.1) (g^[k] p.2), sortPair (h (g^[k] p.1)) (h (g^[k] p.2))]) :=
   biUnion_dihedral_eq_gen pairSet (fun f p ↦ sortPair (f p.1) (f p.2))
@@ -918,7 +918,7 @@ private lemma biUnion_dihedral_eq_listToEdges {n : ℕ} (g h : Fin n ≃ Fin n)
 private lemma biUnion_dihedral_eq_listToTris {n : ℕ} (g h : Fin n ≃ Fin n)
     (rs : List (Fin n × Fin n × Fin n)) :
     ((listToTris rs).biUnion fun r ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-      {r.image (g^[k.1]), (r.image (g^[k.1])).image h}) =
+      {r.image (g^[k.val]), (r.image (g^[k.val])).image h}) =
     listToTris (rs.flatMap fun r ↦ [0, 1, 2, 3].flatMap fun k ↦
       [ sortTri (g^[k] r.1) (g^[k] r.2.1) (g^[k] r.2.2),
         sortTri (h (g^[k] r.1)) (h (g^[k] r.2.1)) (h (g^[k] r.2.2)) ]) :=
@@ -1319,7 +1319,7 @@ private def orbitTrisExpanded : List (Fin 26 × Fin 26 × Fin 26) :=
         (rotLIdx (rotKIdx^[k] r.2.2)) ]
 private lemma orbitTrisExpanded_eq_polyPTriangles :
     (polyPOrbitFaceReps.biUnion fun r ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-      {r.image (rotKIdx^[k.1]), (r.image (rotKIdx^[k.1])).image rotLIdx}) = polyPTriangles := by
+      {r.image (rotKIdx^[k.val]), (r.image (rotKIdx^[k.val])).image rotLIdx}) = polyPTriangles := by
   have hsame : sameTris orbitTrisExpanded polyPTriList = true := by decide
   rw [polyPOrbitFaceReps, biUnion_dihedral_eq_listToTris, ← orbitTrisExpanded,
     listToTris_eq_of_sameTris hsame, polyPTriangles]
@@ -1328,7 +1328,7 @@ private lemma orbitTrisExpanded_eq_polyPTriangles :
 `polyPOrbitFaceReps` under $K^k$ or $L \circ K^k$ ($k \in \mathrm{Fin}\ 4$). -/
 theorem mem_polyPTriangles_iff_orbit {t : Finset (Fin 26)} :
     t ∈ polyPTriangles ↔ ∃ r ∈ polyPOrbitFaceReps, ∃ k : Fin 4,
-      t = r.image (rotKIdx^[k.1]) ∨ t = (r.image (rotKIdx^[k.1])).image rotLIdx := by
+      t = r.image (rotKIdx^[k.val]) ∨ t = (r.image (rotKIdx^[k.val])).image rotLIdx := by
   rw [← orbitTrisExpanded_eq_polyPTriangles]
   simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
 
@@ -1386,7 +1386,7 @@ theorem bricardBaseEdges_def : bricardBaseEdges =
 /-- All $56$ Bricard edges of $\mathscr{P}$ (images under `rotKIdx` and `rotLIdx`). -/
 @[expose] def bricardEdges : Finset (Finset (Fin 26)) :=
   bricardBaseEdges.biUnion fun e ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-    {e.image (rotKIdx^[k.1]), (e.image (rotKIdx^[k.1])).image rotLIdx}
+    {e.image (rotKIdx^[k.val]), (e.image (rotKIdx^[k.val])).image rotLIdx}
 
 /-- The $2$ base edges $T_2 C_2$ and $T_3 C_2$ of the first non-Bricard orbit of $\mathscr{P}$. -/
 @[expose] def lemma6BaseEdges : Finset (Finset (Fin 26)) := {{1, 4}, {2, 4}}
@@ -1395,7 +1395,7 @@ theorem lemma6BaseEdges_def : lemma6BaseEdges = {{1, 4}, {2, 4}} := rfl
 /-- All $8$ edges in the `rotKIdx`-orbit of `lemma6BaseEdges`. -/
 @[expose] def lemma6Edges : Finset (Finset (Fin 26)) :=
   lemma6BaseEdges.biUnion fun e ↦
-    (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (rotKIdx^[k.1])
+    (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (rotKIdx^[k.val])
 
 /-- The $2$ base edges $T_1 T_3$ and $T_2 T_4$ of the second non-Bricard orbit of $\mathscr{P}$. -/
 @[expose] def lemma7BaseEdges : Finset (Finset (Fin 26)) := {{0, 2}, {1, 3}}
@@ -1404,7 +1404,7 @@ theorem lemma7BaseEdges_def : lemma7BaseEdges = {{0, 2}, {1, 3}} := rfl
 /-- All $8$ edges in the `rotKIdx`-orbit of `lemma7BaseEdges`. -/
 @[expose] def lemma7Edges : Finset (Finset (Fin 26)) :=
   lemma7BaseEdges.biUnion fun e ↦
-    (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (rotKIdx^[k.1])
+    (Finset.univ : Finset (Fin 4)).image fun k ↦ e.image (rotKIdx^[k.val])
 private def bricardPairList : List (Fin 26 × Fin 26) :=
   [(0, 5), (0, 6), (1, 5), (2, 6), (4, 5), (4, 6), (5, 6)].flatMap fun p ↦
     [0, 1, 2, 3].flatMap fun k ↦ [sortPair (rotKIdx^[k] p.1) (rotKIdx^[k] p.2),
