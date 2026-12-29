@@ -483,7 +483,7 @@ theorem prop_neumann.load_transfer {n : ℕ} [NeZero n]
   let h : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   have hlim : Tendsto h atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 .neumann μ
+  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val .neumann μ
   let μs (j : ℕ) : SignedMeasure ↥(Problem.neumann.carrier Ω) :=
     (volume.comap Subtype.val).withDensityᵥ (fun x => J j x)
   have hJh := lem_Jh Ω hΩb hΩc hΩL .neumann μ

@@ -81,7 +81,7 @@ private theorem restrict_neumann_rep {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
   exact ⟨U, hU, hcap, hcont.mono (sdiff_subset_sdiff_left hsub)⟩
 
 /-- `defsol#diffuse-test`: the compact-value test has quasi continuous
-representative `f(ũ)η̃` on the carrier. It is bounded quasi everywhere, and its integral against
+representative `f(u~)η~` on the carrier. It is bounded quasi everywhere, and its integral against
 the diffuse part of the data exists and is invariant under quasi-everywhere changes. -/
 theorem defsol.diffuse_test {n : ℕ} (P : Problem) (Ω : Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

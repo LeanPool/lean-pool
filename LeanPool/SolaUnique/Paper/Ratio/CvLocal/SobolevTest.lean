@@ -104,7 +104,7 @@ private theorem bounded_mollification {n : ℕ} {Q : TopologicalSpace.Opens (Fin
     (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp' (X9_memLp_top (Lp.memLp
         z.grad))
   have hW : HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) a G :=
-    hasWeakGradient_congr_ae z.2 (X9_ae_eq_top' haz) (EventuallyEq.refl _ _)
+    hasWeakGradient_congr_ae z.property (X9_ae_eq_top' haz) (EventuallyEq.refl _ _)
   obtain ⟨δ, hδ, hδQ⟩ := hK.exists_cthickening_subset_open Q.isOpen hKQ
   let S := Metric.cthickening δ K
   have hr : Tendsto (fun j => (mollifierBumpAtLevel n j).rOut) atTop (𝓝 0) :=
@@ -265,8 +265,8 @@ private theorem memLp_of_integrable_length_power {n : ℕ} {μ : Measure (Fin n 
 private theorem memSobolevLoc_of_memSobolev {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {p : ℝ} {hp1 : 1 ≤ p} {a : (Fin n → ℝ) → ℝ} {Y : (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : MemSobolev Q p hp1 a Y) : MemSobolevLoc Q p hp1 a Y :=
-  ⟨fun V _ hV => ha.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
-    fun V _ hV => ha.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
+  ⟨fun _ _ hV => ha.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
+    fun _ _ hV => ha.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
     ha.2.2⟩
 
 private theorem dot_indicator_eq {n : ℕ} {S : Set (Fin n → ℝ)} {F G : (Fin n → ℝ) → (Fin n → ℝ)}

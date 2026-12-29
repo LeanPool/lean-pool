@@ -68,7 +68,7 @@ private theorem limit_band
     (hk : HasCompactSupport η) (hsupp : tsupport η ⊆ (Q' : Set (Fin n → ℝ))) :
     Integrable (fun z => η z.1 * ratioJ p hp t₀ z.2) P ∧
     Tendsto (fun j => 1 / (s j : ℝ) *
-      ∫ x in ratioBand Q' v₁ v₂ cStar (s j) (s j).2,
+      ∫ x in ratioBand Q' v₁ v₂ cStar (s j) (s j).property,
         η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (H₁ x + H₂ x))
       atTop (𝓝 (∫ z, η z.1 * ratioJ p hp t₀ z.2 ∂P)) := by
   obtain ⟨hg, hh, hj⟩ := continuous_weights hp t₀
@@ -91,7 +91,8 @@ private theorem limit_band
     by_cases h : x ∈ tsupport η
     · rw [Set.indicator_of_mem h, abs_mul]
       have h1 : |w (τ x)| ≤ 1 := (hw _).trans (abs_le.mpr
-        ⟨by linarith [(τ x).2.1, t₀.2.2], by linarith [(τ x).2.2, t₀.2.1]⟩)
+        ⟨by linarith [(τ x).property.1, t₀.property.2], by linarith [(τ x).property.2,
+                                                             t₀.property.1]⟩)
       exact (mul_le_of_le_one_right (abs_nonneg _) h1).trans (by simpa using hM x)
     · simp [h, image_eq_zero_of_notMem_tsupport h]
   obtain ⟨_, _, _, _, _, _, _, _, _, hA, _⟩ := id hAE
@@ -107,7 +108,7 @@ private theorem limit_band
   rw [add_zero, add_zero] at ht
   apply ht.congr'
   filter_upwards [hs.eventually hi₁, hs.eventually hi₂] with j hi₁j hi₂j
-  have hd : volume.restrict (ratioBand Q' v₁ v₂ cStar (s j) (s j).2) ≤
+  have hd : volume.restrict (ratioBand Q' v₁ v₂ cStar (s j) (s j).property) ≤
       volume.restrict (Q' : Set (Fin n → ℝ)) :=
     Measure.restrict_mono_set _ (fun _ h => h.1)
   dsimp only [Function.comp_apply]
@@ -146,7 +147,8 @@ private theorem flux_integrable
   have hf' := ((hc _ _ _ hset.limit₂).2.1 η hlip hk (hsupp.trans hq)).1.mono_set hq
   obtain ⟨hg, hh, _⟩ := continuous_weights hp t₀
   have h1 (t : unitInterval) : |(t : ℝ) - t₀| ≤ 1 :=
-    abs_le.mpr ⟨by linarith [t.2.1, t₀.2.2], by linarith [t.2.2, t₀.2.1]⟩
+    abs_le.mpr ⟨by linarith [t.property.1, t₀.property.2], by linarith [t.property.2,
+                                                                t₀.property.1]⟩
   have h₁ := Integrable.bdd_mul hf (hg.measurable.comp_aemeasurable hτ).aestronglyMeasurable
     (c := 1) (Eventually.of_forall fun x => by
       rw [Real.norm_eq_abs]; exact (lem_jc p hp t₀ (τ x)).1.1.trans (h1 _))
@@ -197,7 +199,7 @@ theorem limit_test
   obtain ⟨ν, Λ, hν, hνΛ, hb, _, _, _, _, hA, _⟩ := id hAE
   obtain ⟨_, hr⟩ := lem_ratio_id p hp ν hν
   have hid (j : ℕ) := (hr hpn Q Λ hνΛ b A E I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
-    hset hb hA hAE m hm hpol).1 (s j) (s j).2 t₀ η ⟨L, hlip⟩ hk hsupp
+    hset hb hA hAE m hm hpol).1 (s j) (s j).property t₀ η ⟨L, hlip⟩ hk hsupp
   have eLim := cutoff_limit (S := ratioS v₁ v₂ cStar) hs he (fun j => by
     refine (hid j).1.aestronglyMeasurable.congr (Eventually.of_forall fun x => ?_)
     dsimp only

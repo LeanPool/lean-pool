@@ -51,7 +51,7 @@ private theorem KB2_smul_deriv_ramp_indicator {M : ℝ} (hM : 0 < M) (h2M : 0 < 
 
 /-- The zero-trace exterior maximum argument: if `u ≤ M` a.e. on the shell
 `3R/2 < |y - x₀| < 2R`, then `u ≤ M` a.e. on `|y - x₀| > 7R/4`. Test the product identity with
-the ramp `(min(u, 2M) - M)₊` and `φ = 1 - ψ`, `ψ` a radial cutoff equal to `1` on `B̄(x₀, 13R/8)`
+the ramp `(min(u, 2M) - M)₊` and `φ = 1 - ψ`, `ψ` a radial cutoff equal to `1` on `B‾(x₀, 13R/8)`
 and to `0` off `B(x₀, 7R/4)`: the right side vanishes (`φ = 0` on the support of `μ`), the
 cross term vanishes (`Dψ` lives in the shell), so `G = 0` on `{M < u < 2M, φ > 0}`; the
 zero-trace function `(min(u, 2M) - M)₊ φ` then has zero gradient and vanishes by Poincaré. -/

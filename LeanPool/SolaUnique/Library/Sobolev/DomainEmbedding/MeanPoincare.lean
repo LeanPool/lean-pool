@@ -271,7 +271,7 @@ theorem DC3_ae_const {n : ℕ} {U : Set (Fin n → ℝ)} (hU : IsOpen U) (hUc : 
     intro x hx
     exact mem_iUnion.2 ⟨⟨x, hx⟩, mem_ball_self (hr x hx)⟩
   exact ⟨c₀, ae_restrict_of_ae_restrict_of_subset hsub
-    ((ae_restrict_biUnion_iff _ hT _).2 fun i _ => hae i i.2)⟩
+    ((ae_restrict_biUnion_iff _ hT _).2 fun i _ => hae i i.property)⟩
 
 end DC3Helpers
 
@@ -383,7 +383,7 @@ theorem poincare_zero_mean_domain {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpac
           -∫ x in (Ω : Set (Fin n → ℝ)), (v (k j)).grad x i * φ x := by
       intro j
       have hw : HasWeakGradient Ω (⇑(v (k j)).value) (fun x i => (v (k j)).grad x i) :=
-        (v (k j)).2
+        (v (k j)).property
       exact (hw i φ hφ hφc hφs).2.2
     refine tendsto_nhds_unique hL ?_
     have hR' := hR.neg

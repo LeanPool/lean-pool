@@ -26,7 +26,7 @@ public import LeanPool.SolaUnique.Library.Common.CoordinateGeometry
 # Differentiation of measures on relative round balls
 
 For an open `Q ⊆ ℝⁿ` and locally finite measures `m, ν` on `↥Q`, this file proves that the
-relative closed-ball ratio `ν(B̄(x,r) ∩ Q) / m(B̄(x,r) ∩ Q)` converges `m`-a.e. as good radii
+relative closed-ball ratio `ν(B‾(x,r) ∩ Q) / m(B‾(x,r) ∩ Q)` converges `m`-a.e. as good radii
 `r ↓ 0`: to `0` when `ν ⟂ m` (`ratio_zero_of_singular`), and to a Borel density `f` of `ν` with
 `0 ≤ f ≤ C` when `ν ≤ C • m` (`exists_density_ratio_of_le`).
 

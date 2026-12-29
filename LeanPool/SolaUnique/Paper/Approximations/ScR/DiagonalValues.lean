@@ -60,7 +60,7 @@ theorem eq_sc_R.diagonal_values {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
   have hev (l : ℕ) :
       eLpNorm (fun x => (d l).value x) (ENNReal.ofReal p) μ ≤ ENNReal.ofReal ‖d l‖ := by
     rw [← Lp.eNorm_def, ← ofReal_norm]
-    exact ENNReal.ofReal_le_ofReal (WithLp.norm_fst_le (x := (d l).1))
+    exact ENNReal.ofReal_le_ofReal (WithLp.norm_fst_le (x := (d l).val))
   have hof : Tendsto ENNReal.ofReal (𝓝 (0 : ℝ)) (𝓝 0) := by
     simpa only [ENNReal.ofReal_zero] using ENNReal.continuous_ofReal.tendsto (0 : ℝ)
   have hdp' : Tendsto (fun l => eLpNorm (fun x => (d l).value x) (ENNReal.ofReal p) μ)

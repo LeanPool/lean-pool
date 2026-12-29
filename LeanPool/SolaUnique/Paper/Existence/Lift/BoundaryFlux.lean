@@ -508,7 +508,7 @@ theorem boundary_flux
   intro ε hε
   obtain ⟨K, hK, htail⟩ := htight ε hε
   obtain ⟨θ, hθ, hc, hs, hb, T, -, hKT, -, hθT⟩ := exists_smooth_cutoff_eq_one Ω.isOpen
-    (hK.image continuous_subtypeVal) (by rintro x ⟨y, -, rfl⟩; exact y.2)
+    (hK.image continuous_subtypeVal) (by rintro x ⟨y, -, rfl⟩; exact y.property)
   have he (x : ↥(Problem.dirichlet.carrier Ω)) (hx : x ∈ K) : θ x = 1 :=
     hθT x (hKT (Set.mem_image_of_mem _ hx))
   let S := {x : ↥(Problem.dirichlet.carrier Ω) | (x : Fin n → ℝ) ∈ tsupport θ}

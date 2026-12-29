@@ -36,9 +36,9 @@ Step 2 of the proof of Lemma `lem:level`, in the setting of
 Section 7 under Assumption (T), for an integer `ℓ ≥ 1`.
 
 The data fixed before the lemma are arguments, in the form of `lem_level`: (T) with its constant
-`M₀`; the measures `m_k`; the real Borel `ū̃` (`ut`, with `T_k ut` the quasi
+`M₀`; the measures `m_k`; the real Borel `ū~` (`ut`, with `T_k ut` the quasi
 continuous representative of `T_k ū` on `𝓜`); `m_*` of `lem_trunc` (ts2). `β_k^+` is
-`m_k ⌞ {ū̃ ≥ k}`. `Dū` is not used.
+`m_k ⌞ {ū~ ≥ k}`. `Dū` is not used.
 
 What Step 1 provides and Step 2 uses: a real `k > ℓ` (the arbitrary `k` of Step 1) and a finite
 nonnegative measure `ς_ℓ` on `𝓜` with `ς_ℓ(𝓜) ≤ M₀` such that `(eq:Y-eq)` holds for every
@@ -46,12 +46,12 @@ admissible `φ` (`P.IsSmoothTest Ω`) and every Sobolev class `Y` with value
 `Y_{ℓ,k} = (min{ū, k} - ℓ)_+` a.e., the integrand being integrable.
 
 The conclusion, in the manuscript's order, for every such class `Y` (`DY_{ℓ,k}` is its gradient):
-* `𝒯 : φ ↦ ∫_Ω a(x, DY_{ℓ,k})·Dφ` is the finite signed measure `m_k ⌞ {ū̃ > ℓ} - ς_ℓ` on `𝓜`
+* `𝒯 : φ ↦ ∫_Ω a(x, DY_{ℓ,k})·Dφ` is the finite signed measure `m_k ⌞ {ū~ > ℓ} - ς_ℓ` on `𝓜`
   (the identity for admissible `φ`), and this measure is an energy measure;
 * `ς_ℓ` does not charge polar sets (Borel subsets of `𝓜` with polar image);
-* `∫_𝓜 w̃ dς_ℓ = ∫_{ū̃ > ℓ} w̃ dm_k - ∫_Ω a(x, DY_{ℓ,k})·Dw` for all `w ∈ V ∩ L^∞(Ω)` and every
-  quasi continuous representative `w̃` of `w` on `𝓜`, all integrands integrable;
-* `ς_ℓ({ū̃ ≤ ℓ - δ}) = 0` for every `δ ∈ (0, k]`, hence `ς_ℓ({ū̃ < ℓ}) = 0`.
+* `∫_𝓜 w~ dς_ℓ = ∫_{ū~ > ℓ} w~ dm_k - ∫_Ω a(x, DY_{ℓ,k})·Dw` for all `w ∈ V ∩ L^∞(Ω)` and every
+  quasi continuous representative `w~` of `w` on `𝓜`, all integrands integrable;
+* `ς_ℓ({ū~ ≤ ℓ - δ}) = 0` for every `δ ∈ (0, k]`, hence `ς_ℓ({ū~ < ℓ}) = 0`.
 -/
 
 public section
@@ -411,7 +411,7 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (_ha : IsCaratheodory Ω a) (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
     (_ha0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), a x 0 = 0)
     -- Assumption (T), with its constant `M₀`
-    (u : (Fin n → ℝ) → ℝ) (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (u : (Fin n → ℝ) → ℝ)
     (M₀ : ℝ)
     (_hT : ∀ (k : ℝ) (hk : 0 < k), ∃ w : ↥(P.testSubmodule Ω p),
       (w : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -431,17 +431,18 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
 
-include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm ut _hutm _hut
+include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u M₀ _hT m _hm ut _hutm _hut
 
-/-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
-`ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
+/-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū~ > ℓ} - ς_ℓ` is an energy measure,
+`ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū~ < ℓ}) = 0`. -/
 theorem lem_level.step2
+    (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
     -- `m_*` (lem:trunc, (ts2))
     (mstar : SignedMeasure ↥(P.carrier Ω))
     (_hmstar : ∀ k : ℝ, 0 < k →
@@ -468,7 +469,7 @@ theorem lem_level.step2
     ∀ Y : SobolevSpace Ω p,
       Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         (fun x => max (min (u x) k - ℓ) 0) →
-      -- `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` on admissible tests
+      -- `𝒯 = m_k ⌞ {ū~ > ℓ} - ς_ℓ` on admissible tests
       (∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
@@ -493,7 +494,7 @@ theorem lem_level.step2
             (∫ᵛ x, f (x : Fin n → ℝ) ∂<•((m k).restrict {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)})) -
               ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
                 (WithLp.ofLp ((w : SobolevSpace Ω p).grad x))) ∧
-      -- `ς_ℓ({ū̃ ≤ ℓ - δ}) = 0` for `0 < δ ≤ k`, hence `ς_ℓ({ū̃ < ℓ}) = 0`
+      -- `ς_ℓ({ū~ ≤ ℓ - δ}) = 0` for `0 < δ ≤ k`, hence `ς_ℓ({ū~ < ℓ}) = 0`
       (∀ δ : ℝ, 0 < δ → δ ≤ k → ς {x | ut (x : Fin n → ℝ) ≤ ℓ - δ} = 0) ∧
       ς {x | ut (x : Fin n → ℝ) < ℓ} = 0 := by
   classical

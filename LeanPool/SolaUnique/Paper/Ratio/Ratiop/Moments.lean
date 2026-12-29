@@ -62,8 +62,8 @@ theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
 
 /-- The scalar cutoffs at admissible heights take values between zero and one. -/
 theorem cutoff_bound (N : Set.Ici (1 : ℝ)) (s : ℝ) :
-    ‖evenCutoffN N (zero_lt_one.trans_le N.2) s‖ ≤ 1 := by
-  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    ‖evenCutoffN N (zero_lt_one.trans_le N.property) s‖ ≤ 1 := by
+  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
   have h (x : ℝ) : 0 ≤ ramp N N hN x ∧ ramp N N hN x ≤ 1 :=
     ⟨le_min zero_le_one (div_nonneg (le_max_right _ _) hN.le), min_le_left _ _⟩
   rw [Real.norm_eq_abs, abs_le]
@@ -75,8 +75,8 @@ theorem cutoff_limit {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {f S : α → ℝ} (hi : Integrable f μ)
     (hχ : ∀ j, AEStronglyMeasurable
-      (fun x => evenCutoffN (s j) (zero_lt_one.trans_le (s j).2) (S x) * f x) μ) :
-    Tendsto (fun j => ∫ x, evenCutoffN (s j) (zero_lt_one.trans_le (s j).2) (S x) * f x ∂μ)
+      (fun x => evenCutoffN (s j) (zero_lt_one.trans_le (s j).property) (S x) * f x) μ) :
+    Tendsto (fun j => ∫ x, evenCutoffN (s j) (zero_lt_one.trans_le (s j).property) (S x) * f x ∂μ)
       atTop (𝓝 (∫ x, f x ∂μ)) := by
   apply tendsto_integral_filter_of_dominated_convergence (fun x => ‖f x‖)
     (Eventually.of_forall hχ) _ hi.norm
@@ -151,7 +151,7 @@ private theorem flux_band
     (hk : HasCompactSupport η) (hsupp : tsupport η ⊆ (Q' : Set (Fin n → ℝ)))
     {H : (Fin n → ℝ) → (Fin n → ℝ)} (hH : H = H₁ ∨ H = H₂) :
     Tendsto (fun j => 1 / (s j : ℝ) *
-      ∫ x in ratioBand Q' v₁ v₂ cStar (s j) (s j).2,
+      ∫ x in ratioBand Q' v₁ v₂ cStar (s j) (s j).property,
         η x * dot (b x (H x)) (H₁ x + H₂ x)) atTop
       (𝓝 ((∫ x : Q, η x ∂m.pos) - ∫ x : Q, η x ∂m.neg)) := by
   let μ := volume.restrict (Q' : Set (Fin n → ℝ))
@@ -179,9 +179,9 @@ private theorem flux_band
   have hS : AEMeasurable S μ :=
     (hu.1 Q' hset.compact_closure hset.closure_subset).aemeasurable.add
       (hv.1 Q' hset.compact_closure hset.closure_subset).aemeasurable
-  let χ := fun (N : Set.Ici (1 : ℝ)) x => evenCutoffN N (zero_lt_one.trans_le N.2) (S x)
+  let χ := fun (N : Set.Ici (1 : ℝ)) x => evenCutoffN N (zero_lt_one.trans_le N.property) (S x)
   have hχ (N) : Integrable (fun x => χ N x * f x) μ := by
-    have hc : Continuous (evenCutoffN N (zero_lt_one.trans_le N.2)) := by
+    have hc : Continuous (evenCutoffN N (zero_lt_one.trans_le N.property)) := by
       unfold evenCutoffN evenCutoff ramp
       fun_prop
     exact hi.bdd_mul (hc.measurable.comp_aemeasurable hS).aestronglyMeasurable
@@ -321,9 +321,9 @@ theorem moments
     rw [Set.projIcc_of_mem _ ⟨hx.2.2.2.1.le, hx.2.2.2.2.le⟩]
   have hc : Continuous (fun x : ℝ => x ^ (p - 1)) := Real.continuous_rpow_const (by linarith)
   refine ⟨marginal_ext (hc.comp continuous_subtypeVal)
-    (fun t => Real.rpow_nonneg t.2.1 _) ?_, Eq.symm (marginal_ext
+    (fun t => Real.rpow_nonneg t.property.1 _) ?_, Eq.symm (marginal_ext
       (hc.comp (continuous_const.sub continuous_subtypeVal))
-      (fun t => Real.rpow_nonneg (sub_nonneg.mpr t.2.2) _) ?_), hn⟩
+      (fun t => Real.rpow_nonneg (sub_nonneg.mpr t.property.2) _) ?_), hn⟩
   · intro η hl hk hη
     rw [href η hη]
     exact moment_test hset hAE hm hpol hPi hs hv H₁ _ (.inl ⟨rfl, rfl⟩)

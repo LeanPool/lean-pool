@@ -281,7 +281,7 @@ theorem PC1_isRieszMeasure_restrict {n : ℕ} {Q T : TopologicalSpace.Opens (Fin
       hK'.isClosed.measurableSet]
     refine (PC1_isCompact_preimage hK' ?_).measure_lt_top
     rintro _ ⟨z, -, rfl⟩
-    exact hs z.2
+    exact hs z.property
   refine ⟨?_, inferInstance, inferInstance, G, ?_, PC1_memLpLoc_mono hTQ hflux, ?_⟩
   · filter_upwards [ae_restrict_of_ae_restrict_of_subset hs hfin] with x hx
     exact ⟨PC1_sub_ne_bot hx.1 c, PC1_sub_ne_top hx.2 c⟩

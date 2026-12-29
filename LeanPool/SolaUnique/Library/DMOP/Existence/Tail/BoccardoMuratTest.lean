@@ -105,9 +105,9 @@ theorem DE1_Hcut {L M : ℝ} (hM : 0 < M) (hML : M ≤ L) :
           ring
 
 /-- The scalar inequality behind the Boccardo–Murat step, at one point: with `Y = A_D - G_D + E`,
-`0 ≤ Y`, `0 ≤ E`, `|d| ≤ 2M`, `|φ₂| ≤ M ψ̄`, `0 ≤ ψ̄ ≤ 1`, the strip term `s ∈ {0, A_D - G_D}`
+`0 ≤ Y`, `0 ≤ E`, `|d| ≤ 2M`, `|φ₂| ≤ M ψ‾`, `0 ≤ ψ‾ ≤ 1`, the strip term `s ∈ {0, A_D - G_D}`
 (nonzero only on the strip, where `ζ' = m = 1`) and `|k'| ≤ 1` (nonzero only on the strip),
-`(ρP - ρM) ψ̄ d + M ψ̄ s + φ₂ k' (A_D - G_D) ≤ 2M (ρP + ρM) ψ̄ + 2M ψ̄ ζ' Y + 2M m E`. -/
+`(ρP - ρM) ψ‾ d + M ψ‾ s + φ₂ k' (A_D - G_D) ≤ 2M (ρP + ρM) ψ‾ + 2M ψ‾ ζ' Y + 2M m E`. -/
 theorem DE1_bm_scalar {M ψb d φ₂ k' rP rM AD GD E ζ' m s : ℝ} (hM : 0 < M)
     (hψ0 : 0 ≤ ψb) (hψ1 : ψb ≤ 1) (hd : |d| ≤ 2 * M) (hφ : |φ₂| ≤ M * ψb) (hk : |k'| ≤ 1)
     (hrP : 0 ≤ rP) (hrM : 0 ≤ rM) (hE : 0 ≤ E) (hY : 0 ≤ AD - GD + E) (hζ0 : 0 ≤ ζ')
@@ -429,7 +429,7 @@ include hΩ hp ha hk₀ hgrow hg hEg hEg0 hY hfj hρP hρM w hw0 hw hT hM hML hL
 `H = T_M - M (T_{L+1} - T_L) = h_L T_M`, gives
 `∫ (1 - Ψ) a(x, Dw)·DT_M w ≤ ∫ (1 - Ψ) g·DT_M w + ∫ h_L(w) (1 - Ψ) (a(x, Dw) - g)·DV +
 ∫ (H(w) - h_L(w) V) (a(x, Dw) - g)·DΨ + ∫ fj (1 - Ψ) (H(w) - h_L(w) V) + 2M ∫ (ρP + ρM) (1 - Ψ) +
-2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m̃(w) E_g` (`DE1_bm_scalar` pointwise). -/
+2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m~(w) E_g` (`DE1_bm_scalar` pointwise). -/
 theorem DE1_bm_le
     (hvMv : vM.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc M hM (w.value x)))
     (V : SobolevSpace Ω p) (hV0 : V ∈ zeroTraceSubspace Ω p)
@@ -629,9 +629,9 @@ theorem DE1_bm_le
     have hφ : |(1 - Ψ x) * V.value x| ≤ M * (1 - Ψ x) := by
       rw [abs_mul, abs_of_nonneg (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)]
       nlinarith [hΨ01 x]
-    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)
-      (by linarith [hΨ01 x] : 1 - Ψ x ≤ 1) hdbx hφ (hcd (w.value x)) (ρP x).2 (ρM x).2 (hEg0 x)
-      (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
+    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x) (by linarith [hΨ01 x])
+      hdbx hφ (hcd (w.value x)) (ρP x).val_nonneg (ρM x).val_nonneg
+      (hEg0 x) (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
   -- integrate
   obtain ⟨hi, he⟩ := DE1_integral_bound_terms (c := 2 * M) j1 j2 j3 j4 j5 j6 j7 hC' hC'0
   exact (integral_mono_ae jL hi hpt).trans he.le

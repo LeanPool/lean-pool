@@ -102,7 +102,7 @@ private theorem pairing_zero_on_neighborhood
       simp [ψ, hzero]
   obtain ⟨ζ, z, hz, hzlim⟩ := Capacity.exists_smooth_approx_zero hp Ω φ
   let w (j : ℕ) : ↥(zeroTraceSubspace Ω p) :=
-    ⟨M (z j), P5_map_mem M (fun v => (hM v).1) (z j).2⟩
+    ⟨M (z j), P5_map_mem M (fun v => (hM v).1) (z j).property⟩
   have hwlim : Tendsto w atTop (𝓝 φ) := by
     apply tendsto_subtype_rng.2
     change Tendsto (fun j => M (z j)) atTop (𝓝 (φ : SobolevSpace Ω p))
@@ -339,7 +339,7 @@ private theorem energy_from_test
       rwa [Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top f)] at h
     have hJb : eLpNorm J P μ ≤ C := by
       have hg : eLpNorm (⇑(G j).grad) P μ ≤ ENNReal.ofReal M :=
-        hnG ((WithLp.norm_snd_le (x := (G j).1)).trans (hG j))
+        hnG ((WithLp.norm_snd_le (x := (G j).val)).trans (hG j))
       have hv := hnG ((sobolev_norm_value_le (G j)).trans (hG j))
       change eLpNorm (Λ • ((fun x => ‖(G j).grad x‖) +
         (a • (fun x => ‖(G j).value x‖) + fun _ => a * D))) P μ ≤ C

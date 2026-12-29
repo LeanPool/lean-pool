@@ -456,7 +456,7 @@ theorem stablem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       refine Eq.trans ?_
         (integral_rpow_eq_average hV (fun x => Real.rpow_nonneg (len_nonneg (G x)) s) s)
       simp only [G, m, norm_ofLp_eq_len]
-    refine (mul_le_mul_of_nonneg_left hmoment (by positivity)).trans_eq ?_
+    refine habs.trans_le ((mul_le_mul_of_nonneg_left hmoment (by positivity)).trans_eq ?_)
     dsimp [C_g, β, r]
     ring
   have hvalue : eLpNorm (⇑w.value) (ENNReal.ofReal s) m ≤

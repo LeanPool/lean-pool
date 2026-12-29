@@ -34,7 +34,7 @@ in `Ω`."
   restricted Hausdorff measure because it is continuous with compact support and the slice of a
   compact set has finite `ℋ^{n-1}` measure, so the integrability fallback of `withDensityᵥ` is
   never reached on the carrier fixed by the three hypotheses on `φ₀`, which do not enter the body.
-* Measures on `Ω` are extended by zero to `Ω̄` (graph conventions), so the slice measure is a
+* Measures on `Ω` are extended by zero to `Ω‾` (graph conventions), so the slice measure is a
   finite signed measure on the frozen carrier `↥(P.carrier Ω)` of either problem: the Hausdorff
   measure restricted to `Ω ∩ {x₁ = t}`, pulled back to the subtype (which contains `Ω`).
 -/

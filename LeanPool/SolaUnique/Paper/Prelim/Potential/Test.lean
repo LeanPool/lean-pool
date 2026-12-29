@@ -66,7 +66,7 @@ private theorem ae_of_diffuse_qe {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < 
     (P₀ := fun x => P x) ?_
   refine isPolar_mono ?_ hq
   rintro x ⟨y, hy, rfl⟩
-  exact ⟨y.2, hy⟩
+  exact ⟨y.property, hy⟩
 
 /-- `thm:potential#test`. The KKT testing identity splits
 into the diffuse integral and the upper tail of the test profile on the polar carrier. The

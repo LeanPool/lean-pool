@@ -69,7 +69,7 @@ theorem thm_potential.polar_carrier {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
     apply hdiff _ (measurable_subtypeVal hA)
     rwa [himage]
   · obtain ⟨N, hN, hpN, hNull⟩ := hcar
-    refine ⟨Subtype.val '' N, Set.image_subset_iff.mpr (fun x _ => x.2),
+    refine ⟨Subtype.val '' N, Set.image_subset_iff.mpr (fun x _ => x.property),
       (MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet).measurableSet_image.mpr hN, hpN, ?_⟩
     have hmA : MeasurableSet ((Q : Set (Fin n → ℝ)) \ (Subtype.val : Q → Fin n → ℝ) '' N) :=
       Q.isOpen.measurableSet.diff
@@ -79,7 +79,7 @@ theorem thm_potential.polar_carrier {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
         ((Q : Set (Fin n → ℝ)) \ (Subtype.val : Q → Fin n → ℝ) '' N) = Nᶜ := by
       rw [Set.preimage_sdiff, Set.preimage_image_eq _ Subtype.val_injective]
       ext x
-      exact ⟨fun h => h.2, fun h => ⟨x.2, h⟩⟩
+      exact ⟨fun h => h.2, fun h => ⟨x.property, h⟩⟩
     rwa [he]
 
 

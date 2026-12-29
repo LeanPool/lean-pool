@@ -276,7 +276,7 @@ theorem domA_col1D_none_iff (W : Array ℕ) (x : List (Fin m)) {t : ℕ} :
   rw [domA_eq_none, length_col1D]
   constructor
   · intro h u
-    have := h u u.property
+    have := h u u.isLt
     unfold col1D at this
     rwa [List.length_map, cntA_eq] at this
   · intro h u hu

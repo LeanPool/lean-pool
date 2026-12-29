@@ -26,11 +26,11 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # A weak metric with mass control (`lem:separation#weak-metric`)
 
-On the finite signed measures on `Ω̄` (`Ω` bounded) this file builds one function
-`d(α, β) = |α(Ω̄) - β(Ω̄)| + ∑ₖ 2⁻ᵏ (1 + ‖gₖ‖)⁻¹ |∫ gₖ dα - ∫ gₖ dβ|`, where `(gₖ)` is a dense
-sequence in the separable space `C(Ω̄, ℝ)`, and proves `PLaplace.Paper.lemSeparation.weak_metric`:
+On the finite signed measures on `Ω‾` (`Ω` bounded) this file builds one function
+`d(α, β) = |α(Ω‾) - β(Ω‾)| + ∑ₖ 2⁻ᵏ (1 + ‖gₖ‖)⁻¹ |∫ gₖ dα - ∫ gₖ dβ|`, where `(gₖ)` is a dense
+sequence in the separable space `C(Ω‾, ℝ)`, and proves `PLaplace.Paper.lemSeparation.weak_metric`:
 `d` is a metric dominating the difference of the total masses, and on every variation ball
-`{|s|(Ω̄) ≤ M}` convergence in `d` along any filter is weak convergence against `C(Ω̄, ℝ)`.
+`{|s|(Ω‾) ≤ M}` convergence in `d` along any filter is weak convergence against `C(Ω‾, ℝ)`.
 
 The work is done on a general compact metric space `X` with its Borel σ-algebra
 (`PLaplace.Paper.A18_weak_metric`):
@@ -311,7 +311,7 @@ theorem A18_weak_metric :
 end A18
 
 /-- `lem:separation#weak-metric`: a metric on the finite signed measures on
-`Ω̄` that induces the weak topology on every variation ball (convergence along every filter on the
+`Ω‾` that induces the weak topology on every variation ball (convergence along every filter on the
 ball) and dominates the difference of the total masses. -/
 theorem lemSeparation.weak_metric {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) :

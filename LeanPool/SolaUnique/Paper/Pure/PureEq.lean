@@ -31,7 +31,7 @@ problem `λ` is an energy measure on `closure Ω` with `λ(closure Ω) = 0`, and
 * The side condition is `Tr U = g` (Dirichlet) or `∫_Ω U dx = 0` (Neumann); the latter integrates
   the `Lᵖ` class of the value of `U` over the bounded `Ω`, which is integrable.
 
-The recalled identity "the pairing is `∫_𝓜 φ̃ dλ` when `φ` is bounded" is
+The recalled identity "the pairing is `∫_𝓜 φ~ dλ` when `φ` is bounded" is
 Lemma `energylem-measure`, a fact and not part of the notion.
 -/
 

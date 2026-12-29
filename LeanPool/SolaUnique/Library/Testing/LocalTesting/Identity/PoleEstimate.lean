@@ -275,7 +275,7 @@ private theorem KT3_profile_data {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
     · have e : Set.domRestrict (Q : Set (Fin n → ℝ))ᶜ F = fun _ => 0 := by
         funext y
         change g ((min (u y) (k : EReal)).toReal) * φ y = 0
-        rw [hφ0 y fun h => y.2 (hφQ h), mul_zero]
+        rw [hφ0 y fun h => y.property (hφQ h), mul_zero]
       rw [e]
       exact measurable_const
   have hFB : ∀ x, |F x| ≤ Bg * Cφ := fun x => by
@@ -346,12 +346,13 @@ private theorem KT3_measurable_zero_extension {X : Type*} [MeasurableSpace X]
   classical
   refine measurable_of_restrict_of_restrict_compl hB ?_ ?_
   · have e : Set.domRestrict B (fun x => if x ∈ B then w x else 0) =
-        fun y : B => w y := funext fun y => by simp only [Set.domRestrict_apply, y.2, ↓reduceIte]
+        fun y : B => w y := funext fun y => by simp only [Set.domRestrict_apply, y.property,
+                                                 ↓reduceIte]
     rw [e]
     exact hwm
   · have e : Set.domRestrict Bᶜ (fun x => if x ∈ B then w x else 0) = fun _ => 0 := by
       funext y
-      have hy : (y : X) ∉ B := y.2
+      have hy : (y : X) ∉ B := y.property
       simp only [Set.domRestrict_apply, hy, ↓reduceIte]
     rw [e]
     exact measurable_const
@@ -680,13 +681,13 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     {C₁ : ℝ} (hC₁ : 1 ≤ C₁) (hWL : ∀ (x : Fin n → ℝ) (r m : ℝ), 0 < r →
       closure (euclidBall x (3 * r) : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
       (∀ y ∈ (euclidBall x (3 * r) : Set (Fin n → ℝ)), (m : EReal) ≤ u y) →
-      (PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r : EReal) ≤
+      (PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r : EReal) ≤
         (C₁ : EReal) * (u x - m))
     {C₂ : ℝ} (hC₂ : 1 ≤ C₂) (hWU : ∀ (x : Fin n → ℝ) (R m : ℝ), 0 < R →
       closure (euclidBall x (3 * R) : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
       (∀ y ∈ (euclidBall x (3 * R) : Set (Fin n → ℝ)), (m : EReal) ≤ u y) →
       u x - m ≤ (C₂ : EReal) * ((⨅ y : (euclidBall x R : Set (Fin n → ℝ)), u y - m) +
-        (PLaplace.wolff p (by linarith) (μ.map Subtype.val) x (2 * R) : EReal)))
+        (PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x (2 * R) : EReal)))
     {C₃ : ℝ} (hC₃ : 1 ≤ C₃) (hKB : ∀ (x₀ : Fin n → ℝ) (R : ℝ), 0 < R →
       ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (μ : Measure (euclidBall x₀ (4 * R))),
         Positive.StructureOn (euclidBall x₀ (4 * R)) p ν (max Λ ν) b →
@@ -705,10 +706,10 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
           ∀ r : ℝ, 0 < r → r < R →
             ∃ L : ℝ, 0 < L ∧
               (∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-                ((PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r /
+                ((PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r /
                     ENNReal.ofReal C₃ : ENNReal) : EReal) ≤ w x ∧
-                w x ≤ ((ENNReal.ofReal L +
-                    ENNReal.ofReal C₃ * PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r :
+                w x ≤ ((ENNReal.ofReal L + ENNReal.ofReal C₃ *
+                    PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r :
                     ENNReal) : EReal)) ∧
               ∀ lam : ℝ, L < lam →
                 ENNReal.ofReal ν *
@@ -716,7 +717,7 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
                       ENNReal.ofReal (len (G x)) ^ p
                       ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
                   ENNReal.ofReal lam * μ {y | ENNReal.ofReal (lam / L) <
-                    PLaplace.wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r})
+                    PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) (y : Fin n → ℝ) r})
 
 include Q p ν Λ b u G μ hp hpn hν hΛ hb hm hu hμ hφ hφc hφQ hCφ hg hgB hgM hδ hδQ hm₀ hη₀ hη₀c
   hη₀Q hη₀0 hη₀D hη₁ hη₁c hη₁D hη₁0 hη₁1 hη₁D0 hC₁ hWL hC₂ hWU hC₃ hKB
@@ -780,7 +781,7 @@ theorem KT3_eps_core
     exact D'.isOpen.inter (Q.isOpen.inter hVo)
   have hKaU : Ka ⊆ U := by
     rintro _ ⟨y, hy, rfl⟩
-    refine ⟨(hKsub hy).1, y.2, ?_⟩
+    refine ⟨(hKsub hy).1, y.property, ?_⟩
     rw [(hKsub hy).2]
     exact EReal.coe_lt_top M
   obtain ⟨θ, hθ, _, hθU, hθ0, hθ1, r₁, hr₁, hθ1'⟩ := KT3_exists_cutoff hKa hUo hKaU
@@ -819,7 +820,7 @@ theorem KT3_eps_core
         (Q : Set (Fin n → ℝ)) := by
       intro y hy
       have h1 : y ∈ cthickening (r / 4) (cthickening (2 * δ) Kφ) :=
-        mem_cthickening_of_dist_le y z _ _ (hclD z.2) (by
+        mem_cthickening_of_dist_le y z _ _ (hclD z.property) (by
           rw [dist_eq_norm]; exact (PLaplace.norm_le_len _).trans (le_of_lt hy))
       exact hcth _ (by linarith)
         (cthickening_cthickening_subset (by positivity) (by positivity) _ h1)

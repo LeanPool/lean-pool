@@ -162,7 +162,7 @@ theorem concentrated_measure_finite_value_eq_zero {n : ℕ} (p : ℝ) [Fact (1 �
   have hcar' : μc {y : Q | (y : Fin n → ℝ) ∉ A} = 0 := by
     rw [Measure.map_apply measurable_subtypeVal (Q.isOpen.measurableSet.diff hA)] at hcar
     have hsub : {y : Q | (y : Fin n → ℝ) ∉ A} ⊆
-        ((↑) : Q → Fin n → ℝ) ⁻¹' ((Q : Set (Fin n → ℝ)) \ A) := fun y hy => ⟨y.2, hy⟩
+        ((↑) : Q → Fin n → ℝ) ⁻¹' ((Q : Set (Fin n → ℝ)) \ A) := fun y hy => ⟨y.property, hy⟩
     exact measure_mono_null hsub hcar
   -- The poles where `u` is finite carry no `μ`-mass.
   have hpole : μ {y : Q | u (y : Fin n → ℝ) < ⊤ ∧ (y : Fin n → ℝ) ∈ A} = 0 := by
@@ -182,7 +182,7 @@ theorem concentrated_measure_finite_value_eq_zero {n : ℕ} (p : ℝ) [Fact (1 �
     have hCj : IsCompact (((↑) : Q → Fin n → ℝ) '' compactCovering Q j) :=
       (isCompact_compactCovering Q j).image continuous_subtypeVal
     have hCQ : ((↑) : Q → Fin n → ℝ) '' compactCovering Q j ⊆ (Q : Set (Fin n → ℝ)) :=
-      Set.image_subset_iff.2 fun z _ => z.2
+      Set.image_subset_iff.2 fun z _ => z.property
     have hK := (hu.2.2.2.1.mono hCQ).isCompact_inter_preimage_Iic hCj ((k : ℝ) : EReal)
     have h := PC2_map_inter_eq_zero p hp hpn ν Λ hν hΛ Q b hb hm u μ hu hμ _ hK
       (Set.inter_subset_left.trans hCQ) (k : ℝ) (fun y hy => hy.2) A hA hApol

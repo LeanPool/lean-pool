@@ -33,7 +33,7 @@ In the Dirichlet setting of Subsection
 `dirichletsec`: "Let `a` satisfy (growth), and let `g`, `ℒ`, `μ`, `u₀`, `a₀` be
 as above. Let `v` be a renormalized solution of (eq:shifted) in the sense of Definition `def:DMOP`,
 and `u := u₀ + v`. Then `u` is an absolute renormalized solution for `(a, μ, ℒ)` with trace `g`,
-in the sense of Definition `defsol`, and `ũ = ũ₀ + ṽ` holds quasi everywhere in `Ω`. In
+in the sense of Definition `defsol`, and `u~ = u~₀ + v~` holds quasi everywhere in `Ω`. In
 particular, by Lemma `lem:shifted`, for all data `(μ, g, ℒ)` there exists an absolute renormalized
 solution for `(a, μ, ℒ)` with trace `g`."
 
@@ -42,10 +42,10 @@ solution for `(a, μ, ℒ)` with trace `g`."
 * The "in particular" clause concerns only the data, so it is stated first, without `u₀`, `a₀`, `v`.
 * `u₀` and `a₀` are arguments with the defining properties of `lift2`: trace `g`, the energy
   equation of (lift2), and the shift `IsEnergyLiftShift`.
-* `ũ` is the function of (R2) for `u`: any real function whose truncations `T_k ũ` are the quasi
-  continuous representatives on `Ω` of the classes of `T_k u`, for every `k > 0`. `ṽ` is the
+* `u~` is the function of (R2) for `u`: any real function whose truncations `T_k u~` are the quasi
+  continuous representatives on `Ω` of the classes of `T_k u`, for every `k > 0`. `v~` is the
   function of Lemma `lem:finite` for `v` (used in (D-b)), characterized in the same way by the
-  truncations `T_k v`; `ũ₀` is a quasi continuous representative of `u₀` on `Ω`. Each is unique up
+  truncations `T_k v`; `u~₀` is a quasi continuous representative of `u₀` on `Ω`. Each is unique up
   to polar sets, and the identity is stated for every choice.
 -/
 
@@ -158,7 +158,7 @@ end prop_lift
 open prop_lift
 
 /-- `prop:lift`: every lifted solution `u = u₀ + v` is an absolute
-renormalized solution with trace `g`, with `ũ = ũ₀ + ṽ` quasi everywhere in `Ω`; in particular an
+renormalized solution with trace `g`, with `u~ = u~₀ + v~` quasi everywhere in `Ω`; in particular an
 absolute renormalized solution exists for all Dirichlet data. -/
 theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
@@ -170,7 +170,7 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (μ : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) :
     -- In particular: existence for the data `(μ, g, ℒ)`
     (∃ u : (Fin n → ℝ) → ℝ, IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn a μ ℒ g u) ∧
-    -- Every lifted solution is an absolute renormalized solution, with `ũ = ũ₀ + ṽ` q.e.
+    -- Every lifted solution is an absolute renormalized solution, with `u~ = u~₀ + v~` q.e.
     ∀ (u₀ : SobolevSpace Ω p), Submodule.Quotient.mk u₀ = g → (∀ φ :
       ↥(Problem.dirichlet.testSubmodule Ω p), Integrable (fun x => dot
       (a x (WithLp.ofLp (u₀.grad x))) (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)))

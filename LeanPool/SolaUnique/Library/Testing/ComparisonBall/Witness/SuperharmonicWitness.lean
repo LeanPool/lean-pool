@@ -111,8 +111,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   obtain ⟨hμp, hμd⟩ := KB2_split μ μd μp μm hd.1 hμm hE (hd.2.1 E hE hEpol) hEp
   have hvi : ∀ f : ↥(Problem.dirichlet.carrier Ω) → ℝ,
       ∫ᵛ x, f x ∂<•μd = ∫ x, f x ∂(μ.restrict Eᶜ) := fun f => by
-    rw [hμd]
-    exact VectorMeasure.integral_toSignedMeasure
+    simpa only [hμd] using VectorMeasure.integral_toSignedMeasure
   have hrep := hT.1
   set r : ℝ := (n : ℝ) + 1 with hrdef
   have hr : (n : ℝ) < r := by rw [hrdef]; linarith
@@ -137,7 +136,8 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hc
     have hφi : Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => φ y) μ :=
       (memLp_top_of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable C
-        (Eventually.of_forall fun y => by simpa only [Function.comp_apply] using hC y.1)).integrable
+        (Eventually.of_forall fun y => by simpa only [Function.comp_apply] using hC
+                                            y.val)).integrable
         le_top
     exact (add_comm _ _).trans (integral_add_compl hE hφi)
   -- Step 2: the sign of the product identity with the decreasing height cutoffs.

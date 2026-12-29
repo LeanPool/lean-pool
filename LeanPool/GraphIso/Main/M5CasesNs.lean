@@ -64,9 +64,9 @@ theorem m5_fix_iff_supp (hφ : IsPhi hC φ) (k : ℕ) (x : Fin N → ℕ)
   constructor
   · rintro h ⟨c, hc, hne⟩
     obtain ⟨g, rfl⟩ := strR_surjective hC c
-    have hgF : g.1 ∈ m5Fmap hC φ k x := Giant.ag_mem_agPre.2 ⟨g.2, hc⟩
+    have hgF : g.val ∈ m5Fmap hC φ k x := Giant.ag_mem_agPre.2 ⟨g.property, hc⟩
     apply hne
-    rw [hφ g, m5_baseHom_eq (hH := hFi) g ⟨g.1, hgF⟩ rfl]
+    rw [hφ g, m5_baseHom_eq (hH := hFi) g ⟨g.val, hgF⟩ rfl]
     exact h _ ⟨_, rfl⟩
   · rintro h f ⟨⟨g, hgF⟩, rfl⟩
     obtain ⟨hgG, hc⟩ := Giant.ag_mem_agPre.1 hgF

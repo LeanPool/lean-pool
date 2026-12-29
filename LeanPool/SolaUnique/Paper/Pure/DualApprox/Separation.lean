@@ -115,7 +115,7 @@ private theorem pairing_le_of_ae_bound {n : ℕ} (Ω : TopologicalSpace.Opens (F
     · exact isClosed_closure.measurableSet
   have hae := PLaplace.Capacity.ae_of_qe_of_diffuse hp₁ (P.carrier Ω) hS hdiffuse
     (P₀ := fun x => |g x| ≤ (eLpNorm w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal)
-    (isPolar_mono (by rintro _ ⟨x, hx, rfl⟩; exact ⟨hsub x.2, hx⟩) hqe)
+    (isPolar_mono (by rintro _ ⟨x, hx, rfl⟩; exact ⟨hsub x.property, hx⟩) hqe)
   obtain ⟨_, heq⟩ := hpair Lα hLα v hmem g hgP
   rw [heq]
   have hbound : ∀ᵐ x : ↥(P.carrier Ω) ∂α.variation, ‖g (x : Fin n → ℝ)‖ ≤ A := by

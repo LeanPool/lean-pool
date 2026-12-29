@@ -203,13 +203,13 @@ theorem qpb' {d : ℕ} (h : PLB L e f) (hd : 1 ≤ d) : QPB L d f := h.qpb.lift 
 
 /-- **The bound variable of `supTo`** is polylogarithmic when its bound is. -/
 theorem bvar_le {b : ι → ℕ} (hb : PLB L e b) :
-    PLB (fun p : {p : ι × ℕ // p.2 ≤ b p.1} => L p.1.1) e (fun p => p.1.2) :=
-  let ⟨c, hc⟩ := hb; ⟨c, fun p => p.2.trans (hc p.1.1)⟩
+    PLB (fun p : {p : ι × ℕ // p.2 ≤ b p.1} => L p.val.1) e (fun p => p.val.2) :=
+  let ⟨c, hc⟩ := hb; ⟨c, fun p => p.property.trans (hc p.val.1)⟩
 
 /-- **The bound variable of a sum over `List.range`** is polylogarithmic when its length is. -/
 theorem bvar_lt {b : ι → ℕ} (hb : PLB L e b) :
-    PLB (fun p : {p : ι × ℕ // p.2 < b p.1} => L p.1.1) e (fun p => p.1.2) :=
-  let ⟨c, hc⟩ := hb; ⟨c, fun p => p.2.le.trans (hc p.1.1)⟩
+    PLB (fun p : {p : ι × ℕ // p.2 < b p.1} => L p.val.1) e (fun p => p.val.2) :=
+  let ⟨c, hc⟩ := hb; ⟨c, fun p => p.property.le.trans (hc p.val.1)⟩
 
 end PLB
 
@@ -243,7 +243,7 @@ theorem two_pow (hg : PLB L e g) : QPB L e (fun i => 2 ^ g i) :=
 
 /-- **`supTo`**, bounded over the pairs `(i, j)` with `j ≤ b i`. -/
 theorem supTo {d : ℕ} {g : ι → ℕ → ℕ} {b : ι → ℕ}
-    (h : QPB (fun p : {p : ι × ℕ // p.2 ≤ b p.1} => L p.1.1) d (fun p => g p.1.1 p.1.2)) :
+    (h : QPB (fun p : {p : ι × ℕ // p.2 ≤ b p.1} => L p.val.1) d (fun p => g p.val.1 p.val.2)) :
     QPB L d (fun i => Main.supTo (g i) (b i)) :=
   let ⟨c, hc⟩ := h
   ⟨c, fun i => supTo_le fun j hj => hc ⟨(i, j), hj⟩⟩
@@ -261,7 +261,7 @@ theorem sum_range_le {g : ℕ → ℕ} {B : ℕ} :
 
 /-- **A sum over `List.range`**, bounded over the pairs `(i, j)` with `j < b i`. -/
 theorem sum_range {d : ℕ} {g : ι → ℕ → ℕ} {b : ι → ℕ} (hb : QPB L d b)
-    (h : QPB (fun p : {p : ι × ℕ // p.2 < b p.1} => L p.1.1) d (fun p => g p.1.1 p.1.2)) :
+    (h : QPB (fun p : {p : ι × ℕ // p.2 < b p.1} => L p.val.1) d (fun p => g p.val.1 p.val.2)) :
     QPB L d (fun i => ((List.range (b i)).map (g i)).sum) := by
   obtain ⟨c, hc⟩ := h
   refine (hb.mul (⟨c, fun i => le_rfl⟩ : QPB L d fun i => 2 ^ (c * (L i + 1) ^ d))).mono

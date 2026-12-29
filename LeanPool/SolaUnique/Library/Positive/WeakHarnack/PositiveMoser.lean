@@ -405,7 +405,7 @@ private theorem Z5_len_fderiv_rpow_eq_zero {n : ℕ} {η : (Fin n → ℝ) → �
   simp [h0, len, dot, Real.zero_rpow hp]
 
 /-- One step of the Moser iteration for a positive power `0 < d < p - 1`: between radii
-`ρ' < ρ` with `ρ - ρ' ≥ l r` and `B̄(x, ρ) ⊆ Ω`, `U^(dχ)` is integrable on `B(x, ρ')` and
+`ρ' < ρ` with `ρ - ρ' ≥ l r` and `B‾(x, ρ) ⊆ Ω`, `U^(dχ)` is integrable on `B(x, ρ')` and
 `(r^{-n} ∫_{B(x,ρ')} U^(dχ))^(1/(dχ)) ≤ K (r^{-n} ∫_{B(x,ρ)} U^d)^(1/d)`, `χ = n/(n-p)`.
 Caccioppoli (`Z5_core` with `a = p - 1 - d`) bounds the gradient of `η U^(d/p)`, and the
 Sobolev inequality (`Z5_sobolev_mul`) raises the moment. -/

@@ -25,8 +25,8 @@ In the Dirichlet setting of Subsection `dirichletsec`
 (`𝓜 = Ω`, `V = W^{1,p}_0(Ω)`, `a` Carathéodory with (growth), `ℒ ∈ W^{-1,p'}`).
 "We fix such a `G_ℒ`. Let `U` be an energy solution for `(a, α, ℒ)`, where `α` is an energy measure
 on `Ω`. Its boundary action is the functional defined by
-`D_U(φ) := ∫_Ω (a(x, DU) − G_ℒ) · Dφ dx − ∫_Ω φ̃ dα`, `φ ∈ W^{1,p}(Ω) ∩ L^∞(Ω)`.
-The last integral is well defined since `φ̃` is bounded and `α` is a finite measure which does not
+`D_U(φ) := ∫_Ω (a(x, DU) − G_ℒ) · Dφ dx − ∫_Ω φ~ dα`, `φ ∈ W^{1,p}(Ω) ∩ L^∞(Ω)`.
+The last integral is well defined since `φ~` is bounded and `α` is a finite measure which does not
 charge polar sets, see Lemma `energylem-measure`. The functional `D_U` depends on the choice of
 `G_ℒ`, which is fixed."
 
@@ -35,13 +35,13 @@ charge polar sets, see Lemma `energylem-measure`. The functional `D_U` depends o
   hypotheses (the existence is the separate statement `eq:GL`).
 * `U` satisfies the frozen energy equation for `(a, α, ℒ)` in the Dirichlet problem (the trace of
   `U` plays no role in the definition), and `α` is an energy measure on `Ω`; hypotheses.
-* `φ̃` is a quasi continuous representative of `φ` on `𝓜 = Ω` (`IsQuasiRepOn`). The manuscript does
+* `φ~` is a quasi continuous representative of `φ` on `𝓜 = Ω` (`IsQuasiRepOn`). The manuscript does
   not choose one, so the predicate quantifies over every such representative, and it records that
   one exists.
 
 The definition is the relation `IsBoundaryAction … φ hφ d`, "`d = D_U(φ)`". It states that the
-first integrand is integrable on `Ω`, and that for every quasi continuous representative `φ̃` the
-function `φ̃` is `α`-integrable and `d` equals the formula. At most one `d` satisfies it
+first integrand is integrable on `Ω`, and that for every quasi continuous representative `φ~` the
+function `φ~` is `α`-integrable and `d` equals the formula. At most one `d` satisfies it
 (`eq_DU.unique`); that one exists (the "well defined" after (eq:DU), through Lemma
 `energylem-measure` and Lemma `lem:qc`) is a fact proved elsewhere.
 -/
@@ -54,7 +54,7 @@ namespace PLaplace.Paper
 
 /-- `eq:DU`: `d` is the boundary action `D_U(φ)` of the energy solution
 `U` for `(a, α, ℒ)`, for the fixed `G_ℒ` of (eq:GL) and a test `φ ∈ W^{1,p}(Ω) ∩ L^∞(Ω)`:
-`d = ∫_Ω (a(x, DU) − G_ℒ) · Dφ dx − ∫_Ω φ̃ dα` for every quasi continuous representative `φ̃`. -/
+`d = ∫_Ω (a(x, DU) − G_ℒ) · Dφ dx − ∫_Ω φ~ dα` for every quasi continuous representative `φ~`. -/
 def IsBoundaryAction {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))

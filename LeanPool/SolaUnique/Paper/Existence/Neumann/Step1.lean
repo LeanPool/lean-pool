@@ -127,7 +127,7 @@ theorem prop_neumann.step1 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
         Selects Ω hΩb p hp hpn b U u) :
     let Sequences :=
       ∀ (h : ℕ → ℝ) (hh : ∀ j, 0 < h j), Tendsto h atTop (𝓝 0) →
-        let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 .neumann μ
+        let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val .neumann μ
         let μs (j : ℕ) : SignedMeasure ↥(Problem.neumann.carrier Ω) :=
           (volume.comap (Subtype.val : ↥(Problem.neumann.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
             (fun x => J j (x : Fin n → ℝ))

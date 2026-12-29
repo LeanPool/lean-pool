@@ -57,7 +57,7 @@ theorem lem_zero_limits.strong_values {n : ℕ} (Ω : TopologicalSpace.Opens (Fi
     filter_upwards [ae_all_iff.2 heq, hae] with x hx hWx
     simpa only [hx] using hWx
   have hUI : UnifIntegrable (fun j x => V j x) (ENNReal.ofReal s) μ :=
-    DC2_unifIntegrable hs hsr (fun j => Lp.stronglyMeasurable (V j)) C.2
+    DC2_unifIntegrable hs hsr (fun j => Lp.stronglyMeasurable (V j)) C.val_nonneg
       (by simpa using hVr)
   have hc : TendstoInMeasure μ (fun j x => V j x) atTop W :=
     tendstoInMeasure_of_tendsto_ae (fun j => (hVs j).aestronglyMeasurable) hVae

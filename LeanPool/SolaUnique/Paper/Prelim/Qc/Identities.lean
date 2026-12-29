@@ -28,7 +28,7 @@ From the paper's proof: clause (q4) of `lem:qc`, taken over word for
 word from `PLaplace.Paper.lem_qc`. `F(w)` and `w v` are Sobolev functions again (Lemma
 `lem:chain`), which the paper uses silently; the statement asserts it. The vanishing clause holds
 without boundedness (by truncation); the product rule assumes `w, v ∈ L^∞(Ω)`, resp.
-`w, v ∈ L^∞_loc(Q)`, and the bound `|w̃| ≤ ‖w‖_∞` assumes only `w ∈ L^∞`. The standing
+`w, v ∈ L^∞_loc(Q)`, and the bound `|w~| ≤ ‖w‖_∞` assumes only `w ∈ L^∞`. The standing
 assumptions on `Ω` are hypotheses of the clause on `closure Ω` only.
 -/
 

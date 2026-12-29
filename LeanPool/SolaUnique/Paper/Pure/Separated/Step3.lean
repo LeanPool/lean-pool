@@ -77,7 +77,7 @@ private theorem collar_geometry {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
       rw [hempty] at hmem
       exact hmem.elim
     · have hcont : Continuous fun yz : ↥(Problem.dirichlet.carrier Ω) × (Fin n → ℝ) =>
-          len ((yz.val : Fin n → ℝ) - yz.property) :=
+          len ((yz.1 : Fin n → ℝ) - yz.2) :=
         A17_continuous_len_sub (continuous_subtypeVal.comp continuous_fst) continuous_snd
       obtain ⟨yz, hyz, hmin⟩ := ((hK i).prod hf).exists_isMinOn hne hcont.continuousOn
       have hy : (yz.1 : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ)) := yz.1.property
@@ -113,8 +113,8 @@ private theorem collar_geometry {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
     obtain ⟨i, y, hy, hxy⟩ := hx
     have hxy' : len (x - (y : Fin n → ℝ)) < r :=
       (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (Real.sqrt_nonneg _)).mp hxy
-    have hball : (euclidBall (y : Fin n → ℝ) δ).1 ⊆ (Ω : Set (Fin n → ℝ)) := by
-      have hpre : IsPreconnected (euclidBall (y : Fin n → ℝ) δ).1 := by
+    have hball : (euclidBall (y : Fin n → ℝ) δ).carrier ⊆ (Ω : Set (Fin n → ℝ)) := by
+      have hpre : IsPreconnected (euclidBall (y : Fin n → ℝ) δ).carrier := by
         change IsPreconnected (euclidBall (y : Fin n → ℝ) δ : Set (Fin n → ℝ))
         rw [euclidBall_eq_preimage]
         let e := (EuclideanSpace.equiv (Fin n) ℝ).symm
