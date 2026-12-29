@@ -38,8 +38,8 @@ Formalization of Section 5 of Alexandrov and Volokitin (`arXiv:2508.02392v1`):
    embedded if and only if $S_t$ is embedded.
 3. **Symbolic embeddedness at $t = \pm \arcsin(9/40)$** (`steffenFlex_isEmbedded_at_arcsin_9_40`,
    `steffenFlex_isEmbedded_at_neg_arcsin_9_40`, `thirteen_deg_lt_arcsin_9_40`): verified
-   symbolically using integer-scaled interval arithmetic (`S = 1000`), confirming embeddedness for
-   angles exceeding $13^\circ$ in both directions.
+   symbolically using integer-scaled interval arithmetic (`S = 1000`). These two configurations
+   have angle magnitude greater than $13^\circ$.
 4. **Self-intersection at $t = \arcsin(19/80)$** (`steffenFlex_intersectBeta_edge12_tri678`,
    `steffenFlex_intersectBeta_edge67_tri012`, `steffenFlex_not_isEmbedded_at_arcsin_19_80`):
    verified symbolically using integer-scaled interval arithmetic (`S = 10000`), proving that
@@ -76,8 +76,9 @@ Formalization of Section 5 of Alexandrov and Volokitin (`arXiv:2508.02392v1`):
 
 ## Formalization Notes
 
-None for the statements formalized here; see `README.md#formalization-notes` for the chordal
-displacement figure at the end of Section 5.
+Section 5 tests the sample configurations numerically. The upstream Lean development certifies
+those configurations exactly and proves embeddedness on an unspecified open neighborhood of
+zero. See `Errata.lean` for the displacement calculation at the smaller sample angle.
 -/
 
 namespace SteffenPolyhedron

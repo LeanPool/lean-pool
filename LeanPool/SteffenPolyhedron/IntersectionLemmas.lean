@@ -70,15 +70,17 @@ shared-vertex disjointness test from Sections 2 and 3 of Alexandrov and Volokiti
   - `\label{sec2}`: `steffenPolyhedron`, `steffenPolyhedron_isPolyhedron`.
   - Section 3 determinant formulas ($g = 6\mathrm{Vol}$): `tetDet3`, `tetDet3_eq_cross_dot`,
     `tetDet3_eq_det3`, `tetDet3_eq_det4`.
-  - `\label{lemma1}`: `lemma1_not_injective_iff`, `lemma1_not_embedded_iff`,
-    `not_injective_iff_edge_triangle_of_isPure_two`.
+  - `\label{lemma1}`: `lemma1_not_injective_iff` and `lemma1_not_embedded_iff` generalize
+    Lemma 1 to complexes of dimension at most two, with no connectedness assumption.
+    `not_injective_iff_edge_triangle_of_isPure_two` gives the edge–triangle form for pure
+    two-dimensional complexes.
   - `\label{lemma2}`: `lemma2_alpha`, `lemma2_beta`, `lemma2_gamma`, and `*_paper` variants.
   - Section 3 step `<3>`: `shared_vertex_disjoint_of_tetDet3_ne_zero`.
 
 ## Formalization Notes
 
-None for the statements formalized here; see `README.md#formalization-notes` for a note on the
-choice of $u_2$ in the compiled proof of Lemma 1.
+The upstream Lean development generalizes both forms of Lemma 1. See `Errata.lean` for
+the corrected choice of $u_2$ in the proof.
 -/
 
 namespace SteffenPolyhedron
@@ -666,10 +668,9 @@ theorem lemma1_not_injective_iff {ι : Type*} (K : AbstractSimplicialComplex ι)
   · rintro ⟨_, _, _, _, _, u₁, _, u₂, _, hne, heq⟩ hinj
     exact hne (hinj heq)
 
-/-- **Lemma 1 (embeddedness form)**: a polyhedron `f : |K| → ℝ³` on a complex `K` of dimension
-`≤ 2` is not embedded (`¬ K.IsEmbeddedPolyhedron f`) if and only if there exist simplices
-`σ₁, σ₂ ∈ K` with `σ₁.card ≤ 2` and distinct `u₁ ∈ Δ_{σ₁}`, `u₂ ∈ Δ_{σ₂}` having
-`f u₁ = f u₂`. -/
+/-- Embeddedness form of Lemma 1 for complexes of dimension at most two, with no
+connectedness assumption. Non-embeddedness is equivalent to two distinct points with the
+same image, one on a simplex with at most two vertices. -/
 theorem lemma1_not_embedded_iff {ι : Type*} (K : AbstractSimplicialComplex ι)
     (hdim : K.dimension ≤ 2) {f : K.Realization → EuclideanSpace ℝ (Fin 3)}
     (hf : K.IsPolyhedron f) :

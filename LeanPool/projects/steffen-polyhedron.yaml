@@ -6,8 +6,9 @@ summary: >-
   after Alexandrov and Volokitin, that it is embedded, that it carries a continuous nontrivial
   flex, and that the flexed polyhedron stays embedded for small parameters. At t = arcsin(9/40),
   about 13.0 degrees, it is still embedded; at t = arcsin(19/80), about 13.7 degrees, two faces
-  meet. Every pair of an edge and a triangle is checked by the signs of determinants, bounded
-  by interval arithmetic. Three points where the paper must be corrected are proved separately.
+  meet. Determinant signs bounded by interval arithmetic certify these configurations, which the
+  paper tests numerically. The Lean development also gives exact formulas for the displacement
+  of the moving vertex at the smaller sample angle.
 branch: geometry
 entry_module: LeanPool.SteffenPolyhedron
 authors:
@@ -25,9 +26,9 @@ source:
     formal-papers, release v4.36.0, commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache-2.0),
     trimmed to the declarations this project uses.
     The paper is CC BY 4.0, J. Geom. Graph. 29 (2025), 79-88. The flex construction is the
-    paper's; the explicit parameter interval (-1/2, 1/2), the form of Lemma 1 without the
-    connectedness assumption and the exact volume along the flex are additions of the Lean
-    development.
+    paper's. The Lean development adds the explicit parameter interval (-1/2, 1/2), versions of
+    Lemma 1 for possibly disconnected complexes of dimension at most two, and the exact volume
+    along this flex.
 license: Apache-2.0
 status: verified
 provenance: AI

@@ -27,16 +27,17 @@ MSC: 52B10, 52C25, 57Q15
 
 Steffen's polyhedron is a triangulated sphere in `ℝ³` with nine vertices and fourteen triangles
 which flexes: it moves continuously while every face stays rigid. Alexandrov and Volokitin prove
-that it is embedded, that is, has no self-intersection, both at rest and for a range of positions
-of the flex.
+embeddedness at rest and infer embeddedness for sufficiently small flex parameters. The Lean
+development certifies those claims and the two flex configurations that Section 5 tests
+numerically.
 
 # The proof
 
-The coordinates are exact. For each pair of an edge and a triangle, intersection is excluded by
-signs of determinants of the vertices, bounded by interval arithmetic in the kernel. The same check
-proves the flexed polyhedron embedded at `t = arcsin (9/40)`, about 13.0°, and finds a
-self-intersection at `t = arcsin (19/80)`, about 13.7°. `Errata.lean` records three points where the
-paper must be corrected and proves the corrected statements.
+The coordinates are exact. The certificate checks edge–triangle pairs using determinant signs
+bounded by interval arithmetic. It proves embeddedness at rest and at `t = arcsin (9/40)`,
+about 13.0°, and finds intersections at `t = arcsin (19/80)`, about 13.7°. Continuity establishes
+embeddedness on some open neighborhood of zero. `Errata.lean` gives source corrections, including
+the displacement calculation for the smaller sample angle.
 
 # Sources
 
@@ -49,6 +50,6 @@ The formalization is Google DeepMind's, copied from google-deepmind/formal-paper
 73c76b4ba5589d4214cc55baeacc7d3984d29c86, trimmed to the declarations this project uses.
 
 The flex construction is the paper's (Section 2). The Lean development adds the explicit
-parameter interval `(-1/2, 1/2)` of the flex, a form of Lemma 1 without the connectedness
-assumption (`lemma1_not_injective_iff`), and the exact volume along the flex.
+parameter interval `(-1/2, 1/2)` of the flex, versions of Lemma 1 for possibly disconnected
+complexes of dimension at most two, and an exact volume calculation along this flex.
 -/

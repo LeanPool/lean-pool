@@ -38,12 +38,12 @@ Formal counterexamples and sharp repairs for three mathematical discrepancies id
    the compiled proof sets $u_1 = (f\vert_{\sigma_1})^{-1}(v)$ and $u_2 = \widetilde{u}_2$, which
    fails $f(u_1) = f(u_2)$ because $f(\widetilde{u}_2)$ is interior to $f(\widetilde{\sigma}_1)$
    whereas $v$ is on the boundary. The repair is $u_2 = (f\vert_{\widetilde{\sigma}_2})^{-1}(v)$.
-3. **Section 5 displacement bound for $v_9(t)$** (`av_steffen.tex`, lines 1090–1097): for
-   $t \in [-\arcsin(9/40), \arcsin(9/40)]$ on the circle $\gamma$ of radius $3\sqrt{31}/2$, the
-   one-sided chordal displacement $\|v_9(t) - v_9(0)\| \approx 1.89128$, the two-sided chordal
-   span $\|v_9(t) - v_9(-t)\| = 27\sqrt{31}/40 \approx 3.75824$, and the two-sided arc length
-   $3\sqrt{31}\arcsin(9/40) \approx 3.79070$ are all strictly smaller than the stated bound
-   $9\sqrt{2621}/100 \approx 4.60761$.
+3. **Section 5 displacement calculation for $v_9(t)$** (`av_steffen.tex`, lines 1090–1097):
+   at the smaller sample angle $t = \arcsin(9/40)$, the one-sided chord from rest, the
+   two-sided chordal span, and the two-sided arc length are smaller than the displacement
+   figure $9\sqrt{2621}/100$ reported for the corresponding sweep. These calculations follow
+   the vertex trajectory on its hinge circle. Embeddedness is verified for the two sampled
+   configurations at $\pm\arcsin(9/40)$ and for some open neighborhood of zero.
 
 ## Main declarations
 
@@ -57,8 +57,8 @@ Formal counterexamples and sharp repairs for three mathematical discrepancies id
 - `SteffenPolyhedron.erratum3_chord_disp_lt_claimed`,
   `SteffenPolyhedron.erratum3_two_sided_span_lt_claimed`,
   `SteffenPolyhedron.erratum3_repair_exact_chord_and_span`:
-  along the verified sweep, the displacement of $v_9$ is smaller than the stated
-  $9\sqrt{2621}/100$; exact formulas for the chord and the span.
+  exact chord formulas and bounds for $v_9$ at the smaller sample angle, correcting
+  the displacement calculation for the sweep reported in the paper.
 
 ## Source correspondence
 
@@ -168,7 +168,7 @@ theorem erratum2_lemma1_proof_repair {ι : Type*} (K : AbstractSimplicialComplex
   rw [K.mem_simplexSet_iff, Finset.coe_subset, hsupp₁] at hu₂
   exact hne_σ hu₂
 
-/-! ### Erratum 3: Section 5 Displacement Bound for $v_9(t)$ -/
+/-! ### Erratum 3: Section 5 Displacement at the Smaller Sample Angle for $v_9(t)$ -/
 
 private lemma sqrt_31_errata_bounds :
     (5567 / 1000 : ℝ) ≤ Real.sqrt 31 ∧ Real.sqrt 31 ≤ 5568 / 1000 := by
@@ -221,7 +221,7 @@ theorem erratum3_repair_exact_chord_and_span :
     have hr_nn : 0 ≤ 27 * Real.sqrt 31 / 40 := by positivity
     nlinarith
 
-/-- **Erratum 3 Counterexample (One-Sided Displacement)** (`av_steffen.tex`, lines 1090–1097):
+/-- **Erratum 3 (One-Sided Chord at the Sample Angle)** (`av_steffen.tex`, lines 1090–1097):
 for $t = \arcsin(9/40)$, $\|v_9(t) - v_9(0)\| < 19/10 < 46/10 < 9\sqrt{2621}/100$. -/
 theorem erratum3_chord_disp_lt_claimed :
     dist (steffenFlexVertex (Real.arcsin (9 / 40)) 8) (steffenVertex 8) <
@@ -238,10 +238,9 @@ theorem erratum3_chord_disp_lt_claimed :
     nlinarith
   linarith
 
-/-- **Erratum 3 Counterexample (Two-Sided Chordal Span and Arc Length)**: even across the entire
-symmetric range $[-\arcsin(9/40), \arcsin(9/40)]$, both the two-sided chordal span
-$\|v_9(t) - v_9(-t)\|$ and the two-sided circular arc length $3\sqrt{31}\arcsin(9/40)$ are
-strictly less than $9\sqrt{2621}/100$. -/
+/-- **Erratum 3 (Distance Between the Sample Positions and Arc Length)**: for
+$t = \arcsin(9/40)$, both the chordal span $\|v_9(t) - v_9(-t)\|$ and the arc length
+$3\sqrt{31}\arcsin(9/40)$ between the two positions are less than $9\sqrt{2621}/100$. -/
 theorem erratum3_two_sided_span_lt_claimed :
     let t := Real.arcsin (9 / 40)
     dist (steffenFlexVertex t 8) (steffenFlexVertex (-t) 8) < 9 * Real.sqrt 2621 / 100 ∧

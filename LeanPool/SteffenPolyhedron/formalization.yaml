@@ -20,8 +20,9 @@ sources:
     Alexandrov, E. Volokitin)
   relationship: formalizes
   id: https://arxiv.org/abs/2508.02392
-  note: Version v1; J. Geom. Graph. 29 (2025), 79-88; CC BY 4.0. Errata.lean proves three
-    corrections to the paper.
+  note: Version v1; J. Geom. Graph. 29 (2025), 79-88; CC BY 4.0. The upstream Lean development
+    gives an explicit flex interval, generalizes Lemma 1, and computes volume along this flex.
+    It certifies the sampled configurations exactly and corrects the displacement calculation.
 related_formalizations:
 - name: google-deepmind/formal-papers-2025
   id: https://github.com/google-deepmind/formal-papers-2025

@@ -26,13 +26,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 /-!
 # Continuous Flex of Steffen's Polyhedron and Constant Volume (`arXiv:2508.02392`)
 
-Formalization of the one-parameter continuous flex $\{S_t\}_{t \in (-1/2, 1/2)}$ of Steffen's
-polyhedron $S_0$ from Section 2 (`steffenFlexVertex`, `steffenFlex`), exact verification of all $21$
-edge lengths and facewise affine independence on `[-1/2, 1/2]`, continuity, initial coincidence
-$S_0 = \mathrm{steffenPolyhedron}$, diameter-based non-congruence for $t \neq 0$, the Section 1/2
-theorems `steffenFlex_isFlexOf` and `steffenPolyhedron_isFlexible`, reflection symmetry
-$S_{-t} \cong S_t$, and the Section 6 constant-volume identity
-$\mathrm{Vol}(S_t) = 187\sqrt{83}/(6\sqrt{2})$.
+Section 2 constructs a one-parameter flex $\{S_t\}$ of Steffen's polyhedron near zero.
+The Lean development supplies the explicit open interval $(-1/2,1/2)$ for a continuous nontrivial
+flex and checks the edge lengths and facewise affine independence on $[-1/2,1/2]$. It also proves
+congruence of $S_t$ and $S_{-t}$ and computes the exact volume
+$\mathrm{Vol}(S_t) = 187\sqrt{83}/(6\sqrt{2})$ throughout the closed interval.
 
 ## Main declarations
 
@@ -70,19 +68,21 @@ $\mathrm{Vol}(S_t) = 187\sqrt{83}/(6\sqrt{2})$.
   `SteffenPolyhedron.steffenSignedVolume_steffenFlexVertex`,
   `SteffenPolyhedron.steffenVolume_steffenFlexVertex`,
   `SteffenPolyhedron.steffenVolume_steffenFlexVertex_eq_const`:
-  $\pm t$ symmetry and Section 6 Bellows-constant-volume identity along $\{S_t\}$.
+  $\pm t$ symmetry and the Lean development's exact volume calculation along $\{S_t\}$.
 
 ## Source correspondence
 
-- `av_steffen.tex` (`arXiv:2508.02392v1`):
-  - `\label{sec1}` and `\label{sec2}` (flex definition): `steffenFlexVertex`, `steffenFlex`,
-    `steffenFlexVertex_eight_orientedAngle`, `steffenFlex_isFlexOf`, `steffenPolyhedron_isFlexible`.
-  - `\label{sec6}` (volume invariance along the flex): `steffenSignedVolume_steffenFlexVertex`,
-    `steffenVolume_steffenFlexVertex`, `steffenVolume_steffenFlexVertex_eq_const`.
+Section 1 of arXiv:2508.02392v1 defines a flex. Section 2 gives the construction used in
+`steffenFlexVertex`, `steffenFlex`, and `steffenFlexVertex_eight_orientedAngle`.
+Section 4 calculates the volume at rest, and Section 6 recalls the general constant-volume
+theorem for flexible polyhedra.
 
 ## Formalization Notes
 
-None for the statements formalized here.
+The upstream Lean development proves `steffenFlex_isFlexOf` on an explicit half-unit interval
+and derives `steffenPolyhedron_isFlexible`. It computes signed and unsigned volumes for this
+specific flex in `steffenSignedVolume_steffenFlexVertex`, `steffenVolume_steffenFlexVertex`, and
+`steffenVolume_steffenFlexVertex_eq_const`.
 -/
 
 namespace SteffenPolyhedron
@@ -1258,7 +1258,7 @@ theorem steffenPolyhedron_isFlexible :
     steffenComplex.IsFlexiblePolyhedron steffenPolyhedron :=
   ⟨steffenPolyhedron_isPolyhedron, 1 / 2, steffenFlex, steffenFlex_isFlexOf⟩
 
-/-! ### Section 6 Constant Volume Along the Flex $\{S_t\}$ -/
+/-! ### Exact Volume Along the Flex $\{S_t\}$ -/
 
 private lemma det3_of_fn_flex (a b c : Fin 3 → ℝ) :
     Matrix.det ![a, b, c] = a 0 * b 1 * c 2 - a 0 * b 2 * c 1 - a 1 * b 0 * c 2
