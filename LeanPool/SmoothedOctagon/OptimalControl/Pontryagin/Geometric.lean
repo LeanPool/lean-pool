@@ -281,7 +281,7 @@ private theorem select_needle_generators (hU : IsCompact U) (hf : IsC1On f Ω U)
     ∧ IsLebesguePointWithin uTilde (Icc 0 t₁) τ₀) ∧
       w ∈ U ∧ Φ' (needleVector f uTilde q t₁ τ₀ w) = (e i : Q) := by
     intro i
-    have h1 : (e i : Q) ∈ s ∧ (e i : Q) ∉ Lin := Finset.mem_filter.1 (e i).2
+    have h1 : (e i : Q) ∈ s ∧ (e i : Q) ∉ Lin := Finset.mem_filter.1 (e i).property
     rcases hsS h1.1 with h | ⟨⟨τ₀, w⟩, ⟨hτ₀, hw⟩, heq⟩
     · exact absurd h h1.2
     · exact ⟨τ₀, w, hτ₀, hw, heq⟩
@@ -293,7 +293,7 @@ private theorem select_needle_generators (hU : IsCompact U) (hf : IsC1On f Ω U)
       ext x
       constructor
       · rintro ⟨j, rfl⟩
-        exact (s.equivFin.symm j).2
+        exact (s.equivFin.symm j).property
       · intro hx
         exact ⟨s.equivFin ⟨x, hx⟩, by simp [v]⟩
     rw [this, hs]
@@ -380,7 +380,7 @@ private theorem select_needle_generators (hU : IsCompact U) (hf : IsC1On f Ω U)
     · simp only [v', h, dite_true]
       exact Or.inr ⟨_, rfl⟩
     · simp only [v', h, dite_false]
-      have hjs : v j ∈ s := (s.equivFin.symm j).2
+      have hjs : v j ∈ s := (s.equivFin.symm j).property
       left
       by_contra hL
       exact h (Finset.mem_filter.2 ⟨hjs, hL⟩)
@@ -598,7 +598,7 @@ theorem lemma12_2_local (hΩ : IsOpen Ω) (hU : IsCompact U) (hf : IsC1On f Ω U
       exact ⟨p + p', ⟨trivial, fun i ↦ add_nonneg (hp.2 i) (hp'.2 i)⟩, map_add _ _ _⟩
     | smul c x _ hx =>
       obtain ⟨p, hp, rfl⟩ := hx
-      exact ⟨(c : ℝ) • p, hCcone p hp c c.2, by rw [map_smul, Nonneg.coe_smul]⟩
+      exact ⟨(c : ℝ) • p, hCcone p hp c c.val_nonneg, by rw [map_smul, Nonneg.coe_smul]⟩
   /- Step 5: Lemma 12.1 on the cone `P × ℝᵏ₊` (Remark (1)); the varied trajectories are
   admissible for the original system and near the reference. -/
   have hint := HasFDerivWithinAt.zero_mem_interior_image_inter_cone hFm hCconv hCcone hFm0

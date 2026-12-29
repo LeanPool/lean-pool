@@ -231,16 +231,17 @@ theorem ft_card_mul_le_volume {K : Set (Fin 2 → ℝ)} (hK : IsConvexDisk K) {m
   have hn : 1 ≤ n := Finset.card_pos.2 hFne
   let e : Fin n ≃ F := F.equivFin.symm
   let Ks : Fin n → Set (Fin 2 → ℝ) := fun i ↦ (e i : Set (Fin 2 → ℝ))
-  have hKs : ∀ i, IsConvexDisk (Ks i) := fun i ↦ ft_isConvexDisk_of_congruent hK (hF _ (e i).2)
-  have hsub : ∀ i, Ks i ⊆ halfPlanesInter b d := fun i ↦ hFQ _ (e i).2
+  have hKs : ∀ i, IsConvexDisk (Ks i) := fun i ↦
+    ft_isConvexDisk_of_congruent hK (hF _ (e i).property)
+  have hsub : ∀ i, Ks i ⊆ halfPlanesInter b d := fun i ↦ hFQ _ (e i).property
   have hdisj : Pairwise fun i j ↦ Disjoint (interior (Ks i)) (interior (Ks j)) := by
     intro i j hij
-    refine hpack (e i).2 (e j).2 fun h ↦ hij (e.injective (Subtype.ext h))
+    refine hpack (e i).property (e j).property fun h ↦ hij (e.injective (Subtype.ext h))
   obtain ⟨s, a, c, hs3, hKC, hCQ, hCdisj, hcount⟩ :=
     exists_cell_decomposition hn b d hQ Ks hKs hsub hdisj
   have harea : ∀ i, minCircumscribedArea K (s i) ≤ volume (halfPlanesInter (a i) (c i)) := by
     intro i
-    rw [← ft_minCircumscribedArea_of_congruent (hF _ (e i).2)]
+    rw [← ft_minCircumscribedArea_of_congruent (hF _ (e i).property)]
     exact minCircumscribedArea_le (hKC i)
   have hsum : ∑ i, volume (halfPlanesInter (a i) (c i)) ≤ volume (halfPlanesInter b d) :=
     sum_volume_le_of_pairwise_disjoint_interior _ (fun i ↦ convex_halfPlanesInter _ _) hCdisj
@@ -507,7 +508,7 @@ theorem ft_upperDensity_le {K : Set (Fin 2 → ℝ)} (hK : IsConvexDisk K)
         rw [Finset.sum_filter]
         refine Finset.sum_le_sum fun A _ ↦ ?_
         split_ifs with h
-        · rw [← ft_volume_of_congruent (hcong A A.2)]
+        · rw [← ft_volume_of_congruent (hcong A A.property)]
           exact measure_mono inter_subset_left
         · rw [Set.not_nonempty_iff_eq_empty.1 h, measure_empty]
       have h2 : (Sz.card : ℝ≥0∞) * t6 ≤ ENNReal.ofReal ((L + 2 * D) ^ 2) := by
@@ -520,15 +521,15 @@ theorem ft_upperDensity_le {K : Set (Fin 2 → ℝ)} (hK : IsConvexDisk K)
           ring
         · intro A hA
           obtain ⟨A', _, rfl⟩ := Finset.mem_map.1 hA
-          exact hcong _ A'.2
+          exact hcong _ A'.property
         · intro A hA B hB hAB
           obtain ⟨A', _, rfl⟩ := Finset.mem_map.1 hA
           obtain ⟨B', _, rfl⟩ := Finset.mem_map.1 hB
-          exact hpack A'.2 B'.2 hAB
+          exact hpack A'.property B'.property hAB
         · intro A hA x hx
           obtain ⟨A', hA', rfl⟩ := Finset.mem_map.1 hA
           obtain ⟨y, hyA, hyc⟩ := (Finset.mem_filter.1 hA').2
-          have hxy := hD _ (hcong _ A'.2) x hx y hyA
+          have hxy := hD _ (hcong _ A'.property) x hx y hyA
           refine ⟨fun i ↦ ?_, fun i ↦ ?_⟩
           · have h1 := hyc i (mem_univ _)
             have h2 := abs_le.1 (hxy i)
@@ -665,7 +666,7 @@ theorem ft_hexagon_lattice {K : Set (Fin 2 → ℝ)} (hK : IsConvexDisk K)
     have hint' := interior_mono hKP
     obtain ⟨a1, a2, a3⟩ := interior_symmHexagon_subset u v α β (hint' hk)
     obtain ⟨b1, b2, b3⟩ := interior_symmHexagon_subset u v α β (hint' hk')
-    have hd : (l' : Fin 2 → ℝ) - l ∈ L := sub_mem l'.2 l.2
+    have hd : (l' : Fin 2 → ℝ) - l ∈ L := sub_mem l'.property l.property
     obtain ⟨m, n, hmn⟩ := (hmem _).1 hd
     have hdk : (l' : Fin 2 → ℝ) - l = k - k' := by
       simp only at hkk'

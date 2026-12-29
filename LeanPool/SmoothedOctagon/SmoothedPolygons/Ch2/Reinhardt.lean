@@ -1408,7 +1408,7 @@ lemma rein_latticeDet_eq_of_tiling {H : Set (Fin 2 → ℝ)} (hHc : Convex ℝ H
   · intro g g' hgg'
     change volume ((g +ᵥ H) ∩ (g' +ᵥ H)) = 0
     rw [himg, himg]
-    have hdisj := hT.2 g g.2 g' g'.2 (fun h ↦ hgg' (Subtype.ext h))
+    have hdisj := hT.2 g g.property g' g'.property (fun h ↦ hgg' (Subtype.ext h))
     have hconv : ∀ l : Fin 2 → ℝ, Convex ℝ ((fun x ↦ x + l) '' H) := fun l ↦ by
       have := hHc.translate l
       convert this using 1
