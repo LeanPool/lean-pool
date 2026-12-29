@@ -137,7 +137,7 @@ theorem sum_sq_le_sq_sum {iota : Type*} (S : Finset iota) (f : iota → ℝ≥0�
 supremum. -/
 theorem iSup_sq_le_sq_iSup {iota : Type*} (f : iota → ℝ≥0∞) :
     (⨆ i, f i ^ 2) ≤ (⨆ i, f i) ^ 2 :=
-  iSup_le fun i => ENNReal.pow_le_pow_left (le_iSup f i)
+  iSup_le fun i => pow_le_pow_left (le_iSup f i) _
 
 /-- **The four-term square root**, in the form the decomposition uses: the sum of
 four squares is below the square of the sum. -/

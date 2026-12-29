@@ -93,8 +93,8 @@ theorem pushforwardCarrier_gradient_translate_ae [NeZero d]
   set aS : CoeffSpace d := normalizedSample abar hS a with haS
   set aT : CoeffSpace d :=
     normalizedSample abar hS (translateCoeff z a) with haT
-  have hellT : IsAELocallyUniformlyElliptic (⇑aT.1 : CoeffField d) := aT.2
-  have hellS : IsAELocallyUniformlyElliptic (⇑aS.1 : CoeffField d) := aS.2
+  have hellT : IsAELocallyUniformlyElliptic (⇑aT.val : CoeffField d) := aT.property
+  have hellS : IsAELocallyUniformlyElliptic (⇑aS.val : CoeffField d) := aS.property
   obtain ⟨qGrad, Nrow, _hNrow, hRowTail⟩ :=
     (selectedRootCorrectorData aS hsrc).gradientGrowth Le
   obtain ⟨qVal, C, hC, hValTail⟩ :=
@@ -106,7 +106,7 @@ theorem pushforwardCarrier_gradient_translate_ae [NeZero d]
     finiteAffineCorrectionJointLocalLimit
       (selectedRootCorrectorData aT htgt).aFin
       (selectedRootCorrectorData aT htgt).hCauchy with hPhiTarget
-  have hEquationSource : IsWeakSolutionOn (fun x ↦ aS.1 x) Set.univ
+  have hEquationSource : IsWeakSolutionOn (fun x ↦ aS.val x) Set.univ
       (fun x ↦ Le + PhiSource.globalGradientRepresentative x) :=
     (finiteAffineCorrectionJointLocalLimit_isJointLocalEquation
       (selectedRootCorrectorData aS hsrc).aFin
@@ -121,7 +121,7 @@ theorem pushforwardCarrier_gradient_translate_ae [NeZero d]
       hellS (isAELocallyUniformlyElliptic_gaugeCoeff a abar hS)).mp hLiouSample
   have hEngine := engine_liouville_input a abar hS PhiSource e
     rootCorrectorGrowth_pos hLiouGauge z
-  have hLiouTarget : MemLiouvilleClass (fun y ↦ aT.1 y) rootCorrectorGrowth
+  have hLiouTarget : MemLiouvilleClass (fun y ↦ aT.val y) rootCorrectorGrowth
       (fun y ↦ vecDot Le y + PhiSource.globalValueRepresentative (y + t))
       (fun y ↦ Le + PhiSource.globalGradientRepresentative (y + t)) :=
     (memLiouvilleClass_congr_coefficient

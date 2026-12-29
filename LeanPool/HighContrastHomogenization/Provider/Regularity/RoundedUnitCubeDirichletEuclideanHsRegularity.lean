@@ -82,10 +82,10 @@ theorem unitCubeNormalizedContinuousKEnergy_le_two_mul_continuousKFullENorm_sq
   have hKsq : K ^ 2 = I := by
     simpa only [K, I] using continuousKIntegral_rpow_half_sq s F
   have hLsq : L ^ 2 ≤ (L + K) ^ 2 := by
-    exact pow_le_pow_left' (le_add_of_nonneg_right zero_le) 2
+    exact pow_le_pow_left (le_add_of_nonneg_right zero_le) 2
   have hI : I ≤ (L + K) ^ 2 := by
     rw [← hKsq]
-    exact pow_le_pow_left' (le_add_of_nonneg_left zero_le) 2
+    exact pow_le_pow_left (le_add_of_nonneg_left zero_le) 2
   have hweightedI : ENNReal.ofReal (2 * s.val) * I ≤ (L + K) ^ 2 := by
     calc
       ENNReal.ofReal (2 * s.val) * I ≤ 1 * I := by

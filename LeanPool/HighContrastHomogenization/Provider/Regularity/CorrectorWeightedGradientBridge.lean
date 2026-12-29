@@ -147,7 +147,7 @@ theorem cubeLpNorm_euclideanGrad_le_div_sqrt_of_weightedGradNorm_le
     simpa only [E, H1Function.gradToHilbertVectorL2] using
       ofReal_normalizedLocalSymmetricEnergy_eq_weightedGradNorm_sq
         hEll u.grad_memVectorL2
-  have hweightedSq := ENNReal.pow_le_pow_left hweighted (n := 2)
+  have hweightedSq := pow_le_pow_left hweighted 2
   have hBpow : ENNReal.ofReal B ^ 2 = ENNReal.ofReal (B ^ 2) := by
     rw [ENNReal.ofReal_pow hB]
   have hE_le : E ≤ B ^ 2 := by

@@ -155,7 +155,7 @@ theorem one_lt_cubeHomogenizationErrorLiteral_of_mem_badLoc [NeZero d]
     1 < cubeHomogenizationErrorLiteral M Q omega := by
   set sigma : Algsuperdiff.Section3.Observable.PositiveScalar :=
     Annealed.sigmaBar M Q.scale with hsigma
-  have hpos : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hpos : (0 : ℝ) < (sigma : ℝ) := sigma.property
   set F : Ch02.TriadicCoeffFamily d :=
     Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
       (coefficientCutoff M.nu Q.scale omega)

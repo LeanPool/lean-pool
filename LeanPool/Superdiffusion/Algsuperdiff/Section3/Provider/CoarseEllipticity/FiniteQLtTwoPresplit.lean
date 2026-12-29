@@ -606,7 +606,7 @@ theorem coarse_ellipticity_lower_branchPayload_lt_two_of_finiteQPresplit
                                 (div_pos M.shellPrefix.gamma_pos (by norm_num))
                               (Real.exp_pos
                                 (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
-                                    M.gamma⁻¹)))).trans_le hsWindow.val)
+                                    M.gamma⁻¹)))).trans_le hsWindow.1)
                           (CoarseEllipticityExponent.finite r) omega *
                         (Annealed.sigmaBar M (m - 1) : ℝ) ≤
                       Ydet omega + Y omega) ∧
@@ -627,7 +627,7 @@ theorem coarse_ellipticity_lower_branchPayload_lt_two_of_finiteQPresplit
     Real.exp_pos _
   have hwin : M.gamma / 2 +
       Real.exp (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ s :=
-    hsWindow.val
+    hsWindow.1
   have hs : (0 : ℝ) < s := by
     linarith [M.shellPrefix.gamma_pos]
   have hgap : (0 : ℝ) < 2 * s - M.gamma := by
@@ -636,7 +636,7 @@ theorem coarse_ellipticity_lower_branchPayload_lt_two_of_finiteQPresplit
     linarith [hsigma.2]
   obtain ⟨Ydet, Y, hdom, hdet, hYmeas, htail⟩ :=
     twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
-      M m r hr hs hgap hCprof (Annealed.sigmaBar M (m - 1)).2.le
+      M m r hr hs hgap hCprof (Annealed.sigmaBar M (m - 1)).property.le
       hsigmaTail hVnonneg hVmeas ha hasum hVlinsum hVO hbudget hdepth
   refine ⟨Ydet, Y, hdom, ?_, hYmeas, htail⟩
   intro omega

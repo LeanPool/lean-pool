@@ -247,7 +247,7 @@ theorem w1Infinity_incrementUnitCube₂_le (Q : TriadicCube d) (n L : ℤ)
     exact le_max_right _ _
   · refine le_trans ?_ (le_max_right _ _)
     refine toReal_eLpNorm_le' (cubeSupBound_nonneg Q n L omega.val) fun y hy => ?_
-    have hval : (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y =
+    have hval : (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y =
         shellIncrement omega.val n L (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) := rfl
     rw [Real.norm_eq_abs, hval, abs_of_nonneg (matrixNorm_nonneg _),
       matrixNorm_eq_matrixOperatorNorm, shellIncrement_apply]

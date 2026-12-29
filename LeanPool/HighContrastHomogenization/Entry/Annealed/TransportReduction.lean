@@ -379,7 +379,7 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
     let row := fun t => ofFullBlockMat (∑ z ∈ Z t,
       ((volume (adaptedCell q t)).toReal / (volume W).toReal) •
         toFullBlockMat (coarseBlock (adaptedCellTranslate q t z) a))
-    let fine := ofFullBlockMat (∑' p : {p : I // p.1.1 < J}, f p)
+    let fine := ofFullBlockMat (∑' p : {p : I // p.val.1 < J}, f p)
     Summable f →
       toFullBlockMat (normalizedBlock (ofFullBlockMat (∑' p, f p)) R) =
         toFullBlockMat (normalizedBlock (row cap) R) +
@@ -389,7 +389,7 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
   have hvol (t : ℤ) (v : Fin d → ℤ) : volume (adaptedCellAtCenter q t v) = volume (adaptedCell q
     t) := by
     rw [volume_adaptedCellAtCenter, ← adaptedCellTranslate_zero q t, volume_adaptedCellTranslate]
-  have hrow (t : ℤ) (ht : t ≤ cap) : (∑' p : {p : I // p.1.1 = t}, f p) = toFullBlockMat (row t)
+  have hrow (t : ℤ) (ht : t ≤ cap) : (∑' p : {p : I // p.val.1 = t}, f p) = toFullBlockMat (row t)
     := by
     have hz : Z t = (hfin t ht).toFinset := dite_eq_left ht
     simp only [row, hz, toFullBlockMat_ofFullBlockMat]
@@ -399,11 +399,11 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
     apply tsum_congr
     intro p
     dsimp only [f, adaptedCellAtCenter]
-    have hp := p.2
-    change p.1.1.1 = t at hp
+    have hp := p.property
+    change p.val.val.1 = t at hp
     rw [hp]
-    rw [show volume (adaptedCellTranslate q t (adaptedCellCenter q t p.1.1.2)) =
-      volume (adaptedCell q t) from hvol t p.1.1.2]
+    rw [show volume (adaptedCellTranslate q t (adaptedCellCenter q t p.val.val.2)) =
+      volume (adaptedCell q t) from hvol t p.val.val.2]
   have hthree := transport_series_three_parts f hsum (fun p : I => p.val.1) J cap hJ (fun p =>
     p.property.1.1)
   have hraw : (∑' p, f p) = toFullBlockMat (row cap) +

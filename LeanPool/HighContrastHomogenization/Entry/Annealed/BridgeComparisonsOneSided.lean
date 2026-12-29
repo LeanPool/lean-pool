@@ -133,28 +133,30 @@ private theorem bridge_forward_rows {d : ℕ}
         Cw * (3 : ℝ) ^ ((t : ℝ) - j)) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
     ∀ (t : ℤ), t ≤ cap →
-      (∑' i : {i : {i : I // i.1.1 < cap} // i.1.1.1 = t},
-        (volume (adaptedCellAtCenter q i.1.1.1.1 i.1.1.1.2)).toReal / (volume W).toReal) ≤
+      (∑' i : {i : {i : I // i.val.1 < cap} // i.val.val.1 = t},
+        (volume (adaptedCellAtCenter q i.val.val.val.1 i.val.val.val.2)).toReal / (volume W).toReal)
+            ≤
         Cw * (3 : ℝ) ^ ((t : ℝ) - j) := by
   intro I t ht
   by_cases htn : t < cap
-  · let e : {i : {i : I // i.1.1 < cap} // i.1.1.1 = t} ≃
-        {i : I // i.1.1 = t} :=
-      { toFun := fun i => ⟨i.1.1, i.2⟩
-        invFun := fun i => ⟨⟨i.1, by rw [i.2]; exact htn⟩, i.2⟩
+  · let e : {i : {i : I // i.val.1 < cap} // i.val.val.1 = t} ≃
+        {i : I // i.val.1 = t} :=
+      { toFun := fun i => ⟨i.val.val, i.property⟩
+        invFun := fun i => ⟨⟨i.val, by rw [i.property]; exact htn⟩, i.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
     have hr := (bridge_maximal_row_mass W q hq cap t (hfin t ht) (volume W).toReal).2
-    have he := e.tsum_eq (fun i => (volume (adaptedCellAtCenter q i.1.1.1 i.1.1.2)).toReal /
+    have he := e.tsum_eq (fun i => (volume (adaptedCellAtCenter q i.val.val.1 i.val.val.2)).toReal /
       (volume W).toReal)
-    change (∑' i : {i : {i : I // i.1.1 < cap} // i.1.1.1 = t},
-      (volume (adaptedCellAtCenter q i.1.1.1.1 i.1.1.1.2)).toReal / (volume W).toReal) = _ at he
+    change (∑' i : {i : {i : I // i.val.1 < cap} // i.val.val.1 = t},
+      (volume (adaptedCellAtCenter q i.val.val.val.1 i.val.val.val.2)).toReal / (volume W).toReal) =
+          _ at he
     rw [he, hr]
     exact hrow t htn
   · have he : t = cap := by omega
-    have hempty : IsEmpty {i : {i : I // i.1.1 < cap} // i.1.1.1 = t} := ⟨fun i => by
-      have hi := i.1.2
-      have hit := i.2
+    have hempty : IsEmpty {i : {i : I // i.val.1 < cap} // i.val.val.1 = t} := ⟨fun i => by
+      have hi := i.val.property
+      have hit := i.property
       omega⟩
     simp only [tsum_empty]
     positivity
@@ -375,31 +377,32 @@ theorem bridge_lower_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     | inl w => exact False.elim hoi
     | inr p => exact hi.1.1
   have hrows (t : ℤ) (ht : t ≤ cap) :
-      (∑' i : {i : {i : I // old i} // r i.1 = t},
-        (volume (U i.1.1)).toReal / (volume W).toReal) ≤
+      (∑' i : {i : {i : I // old i} // r i.val = t},
+        (volume (U i.val.val)).toReal / (volume W).toReal) ≤
         Cw * (3 : ℝ) ^ ((t : ℝ) - ((n + 2 * (L : ℤ) : ℤ) : ℝ)) := by
-    let F := {i : {i : I // old i} // r i.1 = t}
-    have hid (i : F) : i.1.1.1 = Sum.inr (r i.1.1, z i.1.1) := by
-      cases he : i.1.1.1 with
-      | inl w => have hi := i.1.2; simp only [old, he, Sum.elim_inl] at hi
+    let F := {i : {i : I // old i} // r i.val = t}
+    have hid (i : F) : i.val.val.val = Sum.inr (r i.val.val, z i.val.val) := by
+      cases he : i.val.val.val with
+      | inl w => have hi := i.val.property; simp only [old, he, Sum.elim_inl] at hi
       | inr p => simp only [r, z, Sum.elim_inr, Prod.mk.eta]
-    let e : F → {p : O // p.1.1 = t} := fun i =>
-      ⟨⟨(r i.1.1, z i.1.1), by
-        have hi := i.1.1.2
+    let e : F → {p : O // p.val.1 = t} := fun i =>
+      ⟨⟨(r i.val.val, z i.val.val), by
+        have hi := i.val.val.property
         rw [hid i] at hi
-        exact hi⟩, i.2⟩
+        exact hi⟩, i.property⟩
     have he : Function.Injective e := by
       intro i k h
       apply Subtype.ext
       apply Subtype.ext
       apply Subtype.ext
       rw [hid i, hid k]
-      exact congrArg Sum.inr (congrArg (fun x : {p : O // p.1.1 = t} => x.1.1) h)
-    have hweight (i : F) : (volume (U i.1.1)).toReal / (volume W).toReal =
-        (volume (adaptedCellAtCenter q (e i).1.1.1 (e i).1.1.2)).toReal / (volume W).toReal := by
-      rw [hold i.1.1 i.1.1.2 i.1.2]
+      exact congrArg Sum.inr (congrArg (fun x : {p : O // p.val.1 = t} => x.val.val) h)
+    have hweight (i : F) : (volume (U i.val.val)).toReal / (volume W).toReal =
+        (volume (adaptedCellAtCenter q (e i).val.val.1 (e i).val.val.2)).toReal /
+            (volume W).toReal := by
+      rw [hold i.val.val i.val.val.property i.val.property]
     have hr := bridge_maximal_row_mass V q hq cap t (hfin t ht) (volume W).toReal
-    have hs : Summable (fun i : F => (volume (U i.1.1)).toReal / (volume W).toReal) := by
+    have hs : Summable (fun i : F => (volume (U i.val.val)).toReal / (volume W).toReal) := by
       simp_rw [hweight]
       exact hr.1.comp_injective he
     have hb := Summable.tsum_le_tsum_of_inj e he (fun _ _ => by positivity)

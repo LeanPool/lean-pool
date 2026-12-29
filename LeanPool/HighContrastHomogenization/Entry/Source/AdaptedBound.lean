@@ -186,9 +186,9 @@ theorem source_whitney_weighted_sum {d : ℕ} [NeZero d]
         (1 - (3 : ℝ) ^ (-(1 - γ))) := by
   classical
   intro W s
-  let f : s → ℝ := fun t => (volume (standardCell d t.1.1 t.1.2)).toReal / (volume W).toReal *
-    (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.1.1 : ℝ)) 0)
-  let deficit : s → ℕ := fun t => (j - t.1.1).toNat
+  let f : s → ℝ := fun t => (volume (standardCell d t.val.1 t.val.2)).toReal / (volume W).toReal *
+    (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.val.1 : ℝ)) 0)
+  let deficit : s → ℕ := fun t => (j - t.val.1).toNat
   let F : ℕ → Set s := fun n => {t | deficit t = n}
   let D : ℝ := 12 * (d : ℝ) ^ ((3 : ℝ) / 2) * (3 : ℝ) ^ (γ * max ((J : ℝ) - (j : ℝ)) 0)
   let ρ : ℝ := (3 : ℝ) ^ (-(1 - γ))
@@ -208,18 +208,18 @@ theorem source_whitney_weighted_sum {d : ℕ} [NeZero d]
     obtain ⟨hfin, hrow⟩ := (source_whitney hq j y).2.2.2 r (by dsimp [r]; omega)
     let := hfin.fintype
     let e : F n ≃ maximalCellIndices W j r :=
-      { toFun := fun t => ⟨t.1.1.2, by
-          have ht := t.1.2
-          change IsMaximalCellIn W j t.1.1.1 t.1.1.2 at ht
-          rw [hgen t.1 n t.2] at ht
+      { toFun := fun t => ⟨t.val.val.2, by
+          have ht := t.val.property
+          change IsMaximalCellIn W j t.val.val.1 t.val.val.2 at ht
+          rw [hgen t.val n t.property] at ht
           exact ht⟩
-        invFun := fun w => ⟨⟨(r, w.1), w.2⟩, by simp [F, deficit, r]⟩
+        invFun := fun w => ⟨⟨(r, w.val), w.property⟩, by simp [F, deficit, r]⟩
         left_inv := by
           intro t
           apply Subtype.ext
           apply Subtype.ext
           apply Prod.ext
-          · exact (hgen t.1 n t.2).symm
+          · exact (hgen t.val n t.property).symm
           · rfl
         right_inv := fun _ => rfl }
     let : Fintype (F n) := Fintype.ofEquiv (maximalCellIndices W j r) e.symm
@@ -317,7 +317,7 @@ theorem adapted_bound_of_standard {d : ℕ} [NeZero d]
   simp only [← standardCell_eq_adapted_identity] at hb
   have hb' := hb hsub hdisj hnull hs (fun t ht => hstd t.1 t.2 ((hsub t ht).trans hcell))
   have hscalar : (∑' t : s,
-      (volume (standardCell d t.1.1 t.1.2)).toReal / (volume W).toReal * c t) ≤
+      (volume (standardCell d t.val.1 t.val.2)).toReal / (volume W).toReal * c t) ≤
       (12 * (d : ℝ) ^ ((3 : ℝ) / 2) / (1 - (3 : ℝ) ^ (-(1 - γ)))) *
         X * (3 : ℝ) ^ (γ * max ((J : ℝ) - (j : ℝ)) 0) := by
     simp only [c, mul_left_comm]

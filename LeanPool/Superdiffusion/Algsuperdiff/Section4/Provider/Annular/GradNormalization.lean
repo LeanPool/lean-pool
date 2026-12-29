@@ -239,8 +239,8 @@ theorem exists_responseJ_ugly_estimate_of_grad_le (d : ℕ) (dimension : 2 ≤ d
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hcs0 : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hsn0 : (0 : ℝ) < (Annealed.sigmaBar M (n - 2) : ℝ) :=
-    (Annealed.sigmaBar M (n - 2)).2
-  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+    (Annealed.sigmaBar M (n - 2)).property
+  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hGnn : (0 : ℝ) ≤ h.gradientW1Infinity := gradientW1Infinity_nonneg h
   have h3n : (0 : ℝ) < (3 : ℝ) ^ (2 * (n : ℝ)) := Real.rpow_pos_of_pos (by norm_num) _
   -- the exact witness

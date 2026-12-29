@@ -109,7 +109,7 @@ theorem measurable_subSkew (g : Mat d) (hg : IsSkewMat g) :
 sample with its two directions exchanged. -/
 theorem coeffPairing_transpose (e e' : Vec d) (φ : Vec d → ℝ) (a : CoeffSpace d) :
     coeffPairing e e' φ a.transpose = coeffPairing e' e φ a := by
-  have hcoe : ((a.transpose).1 : Vec d → Mat d) =ᵐ[volume]
+  have hcoe : ((a.transpose).val : Vec d → Mat d) =ᵐ[volume]
       fun x => matTranspose (a.val x) :=
     MeasureTheory.AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.val
   have hswap : ∀ A : Mat d,

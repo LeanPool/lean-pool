@@ -187,7 +187,7 @@ square root is the fluctuation gain of the printed proof. -/
 theorem lqNorm_finsetSum_le_of_iIndepFun {ι : Type*} {P : Measure (CoeffSpace d)}
     [IsProbabilityMeasure P] {Q : ℝ} (hQ : 2 ≤ Q) {v : ℝ≥0∞} (hv : v ≠ ⊤) (s : Finset ι)
     {Y : ι → CoeffSpace d → ℝ}
-    (hindep : ProbabilityTheory.iIndepFun (fun u : {i : ι // i ∈ s} => Y u.1) P)
+    (hindep : ProbabilityTheory.iIndepFun (fun u : {i : ι // i ∈ s} => Y u.val) P)
     (hmeas : ∀ i, Measurable (Y i)) (hmemLp : ∀ i ∈ s, MemLp (Y i) (ENNReal.ofReal Q) P)
     (hmean : ∀ i ∈ s, ∫ a, Y i a ∂P = 0) (hbd : ∀ i ∈ s, lqNorm P Q (Y i) ≤ v) :
     lqNorm P Q (fun a => ∑ i ∈ s, Y i a)
@@ -205,15 +205,16 @@ theorem lqNorm_finsetSum_le_of_iIndepFun {ι : Type*} {P : Measure (CoeffSpace d
   have : Nonempty {i : ι // i ∈ s} := ⟨⟨hs.choose, hs.choose_spec⟩⟩
   have hcard : (Finset.univ : Finset {i : ι // i ∈ s}).card = s.card := by
     rw [Finset.card_univ, Fintype.card_coe]
-  have hsum : ∀ a : CoeffSpace d, ∑ u : {i : ι // i ∈ s}, Y u.1 a = ∑ i ∈ s, Y i a :=
+  have hsum : ∀ a : CoeffSpace d, ∑ u : {i : ι // i ∈ s}, Y u.val a = ∑ i ∈ s, Y i a :=
     fun a => Finset.sum_coe_sort s fun i => Y i a
   have hros :=
     IndependentSums.integral_abs_finiteSum_rpow_rpow_inv_le_rosenthal_uniform_polynomial
-      (μ := P) (X := fun u : {i : ι // i ∈ s} => Y u.1) Finset.univ_nonempty hQ hK0 hindep
-      (fun u => hmeas u.1)
-      (fun u _ => integrable_abs_rpow_of_memLp hQ0 (hmemLp u.1 u.2))
-      (fun u _ => hmean u.1 u.2)
-      (fun u _ => rpow_inv_integral_abs_rpow_le_toReal hQ0 (hmemLp u.1 u.2) hv (hbd u.1 u.2))
+      (μ := P) (X := fun u : {i : ι // i ∈ s} => Y u.val) Finset.univ_nonempty hQ hK0 hindep
+      (fun u => hmeas u.val)
+      (fun u _ => integrable_abs_rpow_of_memLp hQ0 (hmemLp u.val u.property))
+      (fun u _ => hmean u.val u.property)
+      (fun u _ => rpow_inv_integral_abs_rpow_le_toReal hQ0 (hmemLp u.val u.property) hv
+          (hbd u.val u.property))
   rw [hcard] at hros
   simp only [hsum] at hros
   have hmemsum : MemLp (fun a => ∑ i ∈ s, Y i a) (ENNReal.ofReal Q) P :=

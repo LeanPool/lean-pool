@@ -88,7 +88,7 @@ theorem sigmaBar_weighted_plateau_le_cutoffPlateauAmplitude
         (Annealed.sigmaBar M m : ℝ) * M.nu⁻¹ - 2 ≤
       cutoffPlateauAmplitude M m := by
   obtain ⟨hlower, hupper⟩ := annealedPlateau M m
-  exact weighted_ratio_sub_two_le M.nu_pos (Annealed.sigmaBar M m).2 hlower
+  exact weighted_ratio_sub_two_le M.nu_pos (Annealed.sigmaBar M m).property hlower
     (by simpa only [cutoffPlateauAmplitude] using hupper)
 
 private theorem cutoffFrobeniusMass_le_root_control
@@ -129,7 +129,7 @@ private theorem summable_geometricWeight_two_mul_cutoffFrobeniusMassMaximum
     (s : {s : ℝ // s ∈ Set.Ioo 0 1}) (omega : CutoffSample d) :
     Summable (fun n : ℕ => Ch02.geometricWeight (s : ℝ) 2 n *
       (M.nu⁻¹ ^ 2 * Stream.cutoffFrobeniusMassMaximum Q m n omega)) := by
-  have hs : 0 < (s : ℝ) := (Set.mem_Ioo.mp s.2).1
+  have hs : 0 < (s : ℝ) := (Set.mem_Ioo.mp s.property).1
   have hsum := HCPolySupport.summable_geometricWeight_mul_of_nonneg_of_le
     (s := (s : ℝ)) (q := 2)
     (C := M.nu⁻¹ ^ 2 *
@@ -158,14 +158,14 @@ theorem maxDescendantNormalizedBlockResponseAtScale_coefficientCutoff_le
   have hresponse :=
     ErrorComparison.maxDescendantNormalizedBlockResponseAtScale_scalarMatrix_le_sub_two
       Q hk (coefficientCutoffTriadicCoeffFamily M m omega)
-        (Annealed.sigmaBar M m).2
+        (Annealed.sigmaBar M m).property
   have hb := maxDescendantBMatrixNormAtScale_coefficientCutoff_le M Q m n omega
   have hsigma :=
     maxDescendantSigmaStarInvMatrixNormAtScale_coefficientCutoff_le M Q m n omega
   have hmass : 0 ≤ Stream.cutoffFrobeniusMassMaximum Q m n omega :=
     Stream.cutoffFrobeniusMassMaximum_nonneg Q m n omega
   have hsigmaInv : (Annealed.sigmaBar M m : ℝ)⁻¹ ≤ M.nu⁻¹ :=
-    (inv_le_inv₀ (Annealed.sigmaBar M m).2 M.nu_pos).2 (annealedPlateau M m).1
+    (inv_le_inv₀ (Annealed.sigmaBar M m).property M.nu_pos).2 (annealedPlateau M m).1
   have hmassTerm :
       (Annealed.sigmaBar M m : ℝ)⁻¹ *
           (M.nu⁻¹ * Stream.cutoffFrobeniusMassMaximum Q m n omega) ≤
@@ -196,8 +196,8 @@ theorem maxDescendantNormalizedBlockResponseAtScale_coefficientCutoff_le
       exact sub_le_sub_right
         (add_le_add
           (mul_le_mul_of_nonneg_left hb
-            (inv_pos.mpr (Annealed.sigmaBar M m).2).le)
-          (mul_le_mul_of_nonneg_left hsigma (Annealed.sigmaBar M m).2.le)) 2
+            (inv_pos.mpr (Annealed.sigmaBar M m).property).le)
+          (mul_le_mul_of_nonneg_left hsigma (Annealed.sigmaBar M m).property.le)) 2
     _ = ((Annealed.sigmaBar M m : ℝ)⁻¹ * M.nu +
           (Annealed.sigmaBar M m : ℝ) * M.nu⁻¹ - 2) +
         (Annealed.sigmaBar M m : ℝ)⁻¹ *
@@ -217,7 +217,7 @@ theorem homogenizationErrorOnCube_coefficientCutoff_sq_le
       cutoffPlateauAmplitude M m +
         cutoffMassLinearWeightedSum M Q m s omega := by
   let : NeZero d := neZero_of_model_response M
-  have hs : 0 < (s : ℝ) := (Set.mem_Ioo.mp s.2).1
+  have hs : 0 < (s : ℝ) := (Set.mem_Ioo.mp s.property).1
   have hsq : 0 < (s : ℝ) * (2 : ℝ) := mul_pos hs (by norm_num)
   have hresponseSummable :=
     Ch02.summable_geometricWeight_two_mul_maxDescendantNormalizedBlockResponseAtScale
@@ -286,12 +286,12 @@ theorem ae_cutoffHomogenizationError_sq_le_cutoffPlateauAmplitude_add_mass
     (M : ABKModel d) (m : ℤ) (s : {s : ℝ // s ∈ Set.Ioo 0 1}) :
     ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
       Observable.cutoffHomogenizationError M m
-          ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩ omega ^ 2 ≤
+          ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩ omega ^ 2 ≤
         cutoffPlateauAmplitude M m +
           cutoffMassLinearWeightedSum M (originCube d m) m s omega := by
   have hrepresentative :=
     Observable.cutoffHomogenizationError_ae_eq_homogenizationErrorOnCube M m
-      ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩
+      ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩
   filter_upwards [hrepresentative] with omega homega
   rw [homega]
   simpa only [Observable.isotropicComparatorMatrix] using

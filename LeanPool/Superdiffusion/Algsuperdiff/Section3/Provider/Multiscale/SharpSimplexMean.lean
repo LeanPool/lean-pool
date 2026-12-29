@@ -315,7 +315,7 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
               Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.val n L)) := rfl
   · have hvalue :
         (eLpNorm (fun y => matrixNorm
-            ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y)) ∞
+            ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y)) ∞
           (volumeMeasureOn
             ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))).toReal ≤ V := by
       refine probe_toReal_eLpNorm_le hV ?_
@@ -331,7 +331,7 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
         Q n L omega.val T hTQ hxy
     calc
       (eLpNorm (fun y => matrixNorm
-            ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y)) ∞
+            ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y)) ∞
           (volumeMeasureOn
             ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))).toReal
           ≤ V := hvalue

@@ -231,7 +231,7 @@ theorem eventG1b_inner_le (M : ABKModel d) {m k : ℤ} (hk : k ≤ m)
             (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k (omega.val k))) ^ 2 ≤
       ENNReal.ofReal (scoreG1b M m k omega ^ 2) := by
   rw [ENNReal.ofReal_pow (scoreG1b_nonneg M m k omega)]
-  exact pow_le_pow_left' (inner_le_score M hk omega) 2
+  exact pow_le_pow_left (inner_le_score M hk omega) 2
 
 private theorem wt_mul_arrayG1b (M : ABKModel d) (s : ℝ) {m k : ℤ} (hk : k ≤ m)
     (omega : Cutoff.CutoffSample d) :

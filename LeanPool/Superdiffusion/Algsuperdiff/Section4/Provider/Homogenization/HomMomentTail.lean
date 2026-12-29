@@ -260,7 +260,7 @@ theorem tsum_ofReal_pow_le_two {rho : ℝ} (h : rho ≤ 1 / 2) :
       rw [ENNReal.inv_two_add_inv_two]
     rw [hsub, inv_inv]
   calc ∑' _N : ℕ, ENNReal.ofReal rho ^ _N ≤ ∑' _N : ℕ, ((2 : ℝ≥0∞)⁻¹) ^ _N :=
-        tsum_le_tsum fun N => pow_le_pow_left' hle N
+        tsum_le_tsum fun N => pow_le_pow_left hle N
     _ = ((1 : ℝ≥0∞) - (2 : ℝ≥0∞)⁻¹)⁻¹ := ENNReal.tsum_geometric _
     _ = 2 := hgeom
 

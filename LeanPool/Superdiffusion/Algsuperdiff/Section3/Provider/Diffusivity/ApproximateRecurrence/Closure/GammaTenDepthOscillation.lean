@@ -621,7 +621,7 @@ theorem exists_gamma0_freshShellDirichlet_meshOscillationDepth_le_gamma_pow_sixt
   · intro n N hdim hlt hsame W hW hcoarse hcellInt
     exact hdisp M K n N hdim m hlt
       ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹
-      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).2.le)
+      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).property.le)
       e z₀ wD (by rw [hsame]; exact hsol) W hW hcoarse hcellInt
 
 /-- The shared depth budget for the Neumann corrector. -/
@@ -694,7 +694,7 @@ theorem exists_gamma0_freshShellNeumann_meshOscillationDepth_le_gamma_pow_sixtee
   · intro n N hdim hlt hsame W hW hcoarse hcellInt
     exact hdisp M K n N hdim m hlt
       ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹
-      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).2.le)
+      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).property.le)
       e' z₀ wN (by rw [hsame]; exact hsol) W hW hcoarse hcellInt
 
 end

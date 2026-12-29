@@ -66,7 +66,7 @@ noncomputable def transpose (a : CoeffSpace d) : CoeffSpace d where
 /-- The adjoint sample is represented almost everywhere by the pointwise
 transpose of the original sample. -/
 theorem transpose_ae (a : CoeffSpace d) :
-    (⇑(a.transpose.1) : CoeffField d) =ᵐ[volume]
+    (⇑(a.transpose.val) : CoeffField d) =ᵐ[volume]
       fun x => matTranspose ((⇑a.val : CoeffField d) x) :=
   AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.val
 

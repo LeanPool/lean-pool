@@ -372,18 +372,18 @@ theorem fine_weight_bound {ι : Type*}
   let L := {i // r i < cap}
   have hwL : Summable (fun i : L => w i) := hw.subtype _
   apply Annealed.bridge_fine_weighted_sum (fun i : L => w i) (fun i => r i)
-    (fun i => hw0 i) hwL cap n (fun i => i.2) D hD _ γ hγ
+    (fun i => hw0 i) hwL cap n (fun i => i.property) D hD _ γ hγ
   intro t
   by_cases ht : t < cap
-  · let e : {i : L // r i = t} → {i // r i = t} := fun i => ⟨i.1.1, i.2⟩
+  · let e : {i : L // r i = t} → {i // r i = t} := fun i => ⟨i.val.val, i.property⟩
     have he : Function.Injective e := by
       intro i k h
       apply Subtype.ext
       apply Subtype.ext
-      exact congrArg (fun x : {i // r i = t} => x.1) h
+      exact congrArg (fun x : {i // r i = t} => x.val) h
     exact (Summable.tsum_le_tsum_of_inj e he (fun i _ => hw0 i)
       (fun _ => le_rfl) (hwL.subtype _) (hw.subtype _)).trans (hrow t ht)
-  · have : IsEmpty {i : L // r i = t} := ⟨fun i => ht (i.2 ▸ i.1.2)⟩
+  · have : IsEmpty {i : L // r i = t} := ⟨fun i => ht (i.property ▸ i.val.property)⟩
     simp only [tsum_empty]
     positivity
 

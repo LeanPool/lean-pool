@@ -766,7 +766,7 @@ theorem exists_cutoffGoodEvent_cutoffResponseJ_le_preVarianceSplitDisplay (d : �
   rw [Ch02.lambdaSq_eq_ofAEEq haeeq] at hlow
   rw [Ch02.LambdaSq_eq_ofAEEq haeeq] at hup
   have hmain := hbound (Cutoff.coefficientCutoff M.nu L omega) hcut m L hLm1 hcons
-    ((Annealed.sigmaBar M L : ℝ)) (Annealed.sigmaBar M L).2 hlow hup
+    ((Annealed.sigmaBar M L : ℝ)) (Annealed.sigmaBar M L).property hlow hup
     (Observable.inverseSqrtLoad (Annealed.sigmaBar M L) e)
     (Observable.sqrtLoad (Annealed.sigmaBar M L) e)
   rw [hlit1 e, hlit2 e]

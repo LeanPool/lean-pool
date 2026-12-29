@@ -172,12 +172,12 @@ the almost-everywhere agreement of the two value fields.  It is a provider A,
 not a source-facing frozen declaration. -/
 def unitCubeSkewW2InfinityOfAEEq (h : UnitCubeSkewW2Infinity d) (w : CoeffField d)
     (hw : w =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
-      h.toLInfSkewMatrixFieldOn.1.1) :
+      h.toLInfSkewMatrixFieldOn.val.val) :
     UnitCubeSkewW2Infinity d where
   toLInfSkewMatrixFieldOn :=
-    ⟨⟨w, fun i j => (h.toLInfSkewMatrixFieldOn.1.2 i j).ae_eq
+    ⟨⟨w, fun i j => (h.toLInfSkewMatrixFieldOn.val.property i j).ae_eq
         (by filter_upwards [hw] with x hx; rw [hx])⟩, by
-      filter_upwards [hw, h.toLInfSkewMatrixFieldOn.2] with x hx hskew
+      filter_upwards [hw, h.toLInfSkewMatrixFieldOn.property] with x hx hskew
       rw [hx]
       exact hskew⟩
   firstDeriv := h.firstDeriv
@@ -186,7 +186,7 @@ def unitCubeSkewW2InfinityOfAEEq (h : UnitCubeSkewW2Infinity d) (w : CoeffField 
   secondDeriv_memLp := h.secondDeriv_memLp
   hasWeakPartialDeriv_value := fun k i j =>
     hasWeakPartialDerivOn_congr_ae
-      (u := fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j)
+      (u := fun x => h.toLInfSkewMatrixFieldOn.val.val x i j)
       (by filter_upwards [hw] with x hx; rw [hx])
       (h.hasWeakPartialDeriv_value k i j)
   hasWeakPartialDeriv_firstDeriv := h.hasWeakPartialDeriv_firstDeriv
@@ -196,13 +196,13 @@ def unitCubeSkewW2InfinityOfAEEq (h : UnitCubeSkewW2Infinity d) (w : CoeffField 
 theorem unitCubeSkewW2InfinityOfAEEq_w1Infinity (h : UnitCubeSkewW2Infinity d)
     (w : CoeffField d)
     (hw : w =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
-      h.toLInfSkewMatrixFieldOn.1.1) :
+      h.toLInfSkewMatrixFieldOn.val.val) :
     (unitCubeSkewW2InfinityOfAEEq h w hw).w1Infinity = h.w1Infinity := by
   simp only [UnitCubeSkewW2Infinity.w1Infinity]
   refine congrArg₂ max rfl (congrArg ENNReal.toReal ?_)
   refine MeasureTheory.eLpNorm_congr_ae ?_
   filter_upwards [hw] with x hx
-  change matrixNorm (w x) = matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)
+  change matrixNorm (w x) = matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)
   rw [hx]
 
 /-! ## Subtracting a constant antisymmetric matrix from a shell field -/
@@ -217,10 +217,10 @@ the antisymmetry of the constant.  It is a provider A, not a source-facing
 frozen declaration. -/
 def subConstShell (c : Mat d) (hc : matTranspose c = -c) (g : ShellField d) :
     ShellField d :=
-  ⟨(g.1.1 - ContinuousMap.const (Vec d) c, g.1.2), by
-    refine ⟨?_, g.2.2.1, ?_⟩
+  ⟨(g.val.1 - ContinuousMap.const (Vec d) c, g.val.2), by
+    refine ⟨?_, g.property.2.1, ?_⟩
     · intro x
-      have hfun : (⇑(g.1.1 - ContinuousMap.const (Vec d) c) : Vec d → Mat d) =
+      have hfun : (⇑(g.val.1 - ContinuousMap.const (Vec d) c) : Vec d → Mat d) =
           fun y => g y - c := by
         funext y
         simp
@@ -268,7 +268,7 @@ theorem centeredShellField_value (Q : TriadicCube d) (lowScale highScale : ℤ)
     (omega : CutoffSample d) (hbar : Mat d) (hskew : matTranspose hbar = -hbar)
     (y : Vec d) :
     (centeredShellField Q lowScale highScale omega hbar
-      hskew).toLInfSkewMatrixFieldOn.1.1 y =
+      hskew).toLInfSkewMatrixFieldOn.val.val y =
       shellIncrement omega.val lowScale highScale
           (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) - hbar :=
   rfl
@@ -292,7 +292,7 @@ theorem centeredShellField_toCoeffField_sub_ae_eq (M : ABKModel d)
           (unitRescaledCutoffCoeff M Q lowScale omega).toCoeffField x - hbar)
       =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
     (centeredShellField Q lowScale highScale omega hbar
-      hskew).toLInfSkewMatrixFieldOn.1.1 := by
+      hskew).toLInfSkewMatrixFieldOn.val.val := by
   filter_upwards [unitRescaledCutoffCoeff_toCoeffField_ae_eq M Q highScale omega,
     unitRescaledCutoffCoeff_toCoeffField_ae_eq M Q lowScale omega] with x hhi hlo
   rw [centeredShellField_value, hhi, hlo,

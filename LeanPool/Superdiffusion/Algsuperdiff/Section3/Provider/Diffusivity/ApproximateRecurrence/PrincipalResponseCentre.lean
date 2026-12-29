@@ -224,7 +224,7 @@ def matEntryCLM (i j : Fin d) : Mat d →L[ℝ] ℝ :=
 
 private theorem continuous_shell_entry (g : ShellField d) (i j : Fin d) :
     Continuous fun x : Vec d => g x i j :=
-  (matEntryCLM i j).continuous.comp g.1.1.continuous
+  (matEntryCLM i j).continuous.comp g.val.1.continuous
 
 private theorem integrableOn_cubeSet_shell_entry (R : TriadicCube d)
     (g : ShellField d) (i j : Fin d) :

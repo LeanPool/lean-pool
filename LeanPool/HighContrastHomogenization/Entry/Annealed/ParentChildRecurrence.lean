@@ -118,7 +118,7 @@ theorem coarseBlock_aligned_children_le [NeZero d] (q : Mat d) (hq : IsUnit q) (
   have hsum : ∑ z ∈ alignedChildren q j hn,
       ((3 : ℝ) ^ (d * hn))⁻¹ • toFullBlockMat (coarseBlock (adaptedCellTranslate q j z) a) =
         ∑ w : ↥{w : Fin d → ℤ | standardCellCenter j w ∈ centeredCube d (j + (hn : ℤ))},
-          ((3 : ℝ) ^ (d * hn))⁻¹ • toFullBlockMat (coarseBlock (adaptedCellAtCenter q j w.1) a)
+          ((3 : ℝ) ^ (d * hn))⁻¹ • toFullBlockMat (coarseBlock (adaptedCellAtCenter q j w.val) a)
             := by
     unfold alignedChildren
     rw [Finset.sum_image (fun w1 _ w2 _ h => adaptedCellCenter_injective q j hq h)]

@@ -149,13 +149,13 @@ theorem bridge_annealed_partition_bound {d : ℕ} [NeZero d]
     (fun i hi => (hopen i hi).measurableSet) hsub hdis hnull
   have hf0 (i : s) (a) : 0 ≤ f i a := mul_nonneg (hw0 i)
     (bridge_quadratic_nonneg (blockPosDef_coarseBlock_adapted (qi i)
-      (hqi i i.2) (ji i) (yi i) a) v)
+      (hqi i i.property) (ji i) (yi i) a) v)
   have hf (i : s) : Integrable (f i) P :=
-    (bridge_integrable_quadratic (hUint i i.2) v).const_mul _
+    (bridge_integrable_quadratic (hUint i i.property) v).const_mul _
   have hEf (i : s) : (∫ a, f i a ∂P) = w i * ((1 / 2 : ℝ) *
       blockVecDot v (blockMatVecMul (annealedBlock P (U i)) v)) := by
     dsimp [f]
-    rw [integral_const_mul, bridge_integral_quadratic (hUint i i.2)]
+    rw [integral_const_mul, bridge_integral_quadratic (hUint i i.property)]
     rfl
   have hEfin (F : Finset s) : (∑ i ∈ F, ∫ a, f i a ∂P) ≤
       (1 / 2 : ℝ) * blockVecDot v (blockMatVecMul B v) := by
@@ -175,7 +175,7 @@ theorem bridge_annealed_partition_bound {d : ℕ} [NeZero d]
     let b := vecDot (-v.1) v.2
     have heq (i : s) : w i * ResponseJ (U i) (-v.1) v.2 g = f i a - w i * b := by
       rw [← responseJ_congr_of_ae_eq (ae_restrict_of_ae hae),
-        responseJ_eq_coarseBlock_adapted (qi i) (hqi i i.2) (ji i) (yi i) a]
+        responseJ_eq_coarseBlock_adapted (qi i) (hqi i i.property) (ji i) (yi i) a]
       simp only [neg_neg, Prod.mk.eta]
       dsimp [f, b]
       ring
@@ -214,29 +214,29 @@ theorem bridge_maximal_row_mass {d : ℕ}
     (W : Set (Vec d)) (q : Mat d) (hq : IsUnit q) (cap t : ℤ)
     (hfin : (maximalAdaptedCellCenters W q cap t).Finite) (V : ℝ) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    Summable (fun i : {i : I // i.1.1 = t} =>
-      (volume (adaptedCellAtCenter q i.1.1.1 i.1.1.2)).toReal / V) ∧
-    (∑' i : {i : I // i.1.1 = t},
-      (volume (adaptedCellAtCenter q i.1.1.1 i.1.1.2)).toReal / V) =
+    Summable (fun i : {i : I // i.val.1 = t} =>
+      (volume (adaptedCellAtCenter q i.val.val.1 i.val.val.2)).toReal / V) ∧
+    (∑' i : {i : I // i.val.1 = t},
+      (volume (adaptedCellAtCenter q i.val.val.1 i.val.val.2)).toReal / V) =
       ∑ _z ∈ hfin.toFinset, (volume (adaptedCell q t)).toReal / V := by
   intro I
   classical
   let hI : (maximalAdaptedCellIndices W q cap t).Finite :=
     hfin.of_finite_image (adaptedCellCenter_injective q t hq).injOn
-  let e : {i : I // i.1.1 = t} ≃ maximalAdaptedCellIndices W q cap t :=
-    { toFun := fun i => ⟨i.1.1.2, by have h := i.1.2; rwa [i.2] at h⟩
-      invFun := fun w => ⟨⟨(t, w), w.2⟩, rfl⟩
+  let e : {i : I // i.val.1 = t} ≃ maximalAdaptedCellIndices W q cap t :=
+    { toFun := fun i => ⟨i.val.val.2, by have h := i.val.property; rwa [i.property] at h⟩
+      invFun := fun w => ⟨⟨(t, w), w.property⟩, rfl⟩
       left_inv := by
         intro i
         apply Subtype.ext
         apply Subtype.ext
-        exact Prod.ext i.2.symm rfl
+        exact Prod.ext i.property.symm rfl
       right_inv := fun _ => rfl }
   let := hI.fintype
   constructor
   · exact e.symm.summable_iff.mp (hasSum_fintype _).summable
-  · have he := e.symm.tsum_eq (fun i : {i : I // i.1.1 = t} =>
-      (volume (adaptedCellAtCenter q i.1.1.1 i.1.1.2)).toReal / V)
+  · have he := e.symm.tsum_eq (fun i : {i : I // i.val.1 = t} =>
+      (volume (adaptedCellAtCenter q i.val.val.1 i.val.val.2)).toReal / V)
     rw [← he]
     change (∑' w : maximalAdaptedCellIndices W q cap t,
       (volume (adaptedCellAtCenter q t w)).toReal / V) = _
@@ -316,13 +316,13 @@ private theorem bridge_split_weighted_sum {ι : Type*}
     (hw0 : ∀ i, 0 ≤ w i) (hw : Summable w) (hwt : (∑' i, w i) ≤ 1)
     (J cap j : ℤ) (C : ℝ) (hcap : ∀ i, old i → r i ≤ cap)
     (hrow : ∀ t ∈ Finset.Icc J cap,
-      (∑' i : {i : {i // old i} // r i = t}, w i.1) ≤ C * (3 : ℝ) ^ ((t : ℝ) - j))
+      (∑' i : {i : {i // old i} // r i = t}, w i.val) ≤ C * (3 : ℝ) ^ ((t : ℝ) - j))
     (g : ι → ℝ) (b : ℤ → ℝ) (base tail : ℝ)
     (hbase0 : 0 ≤ base) (hb : ∀ t ∈ Finset.Icc J cap, 0 ≤ b t)
     (hbase : ∀ i, ¬old i → g i = base)
     (hmid : ∀ i, old i → J ≤ r i → g i = b (r i))
     (hfine : ∀ F : Finset {i : {i // old i} // r i < J},
-      (∑ i ∈ F, w i.1 * g i.1) ≤ tail) (F : Finset ι) :
+      (∑ i ∈ F, w i.val * g i.val) ≤ tail) (F : Finset ι) :
     (∑ i ∈ F, w i * g i) ≤ base + C *
       (∑ t ∈ Finset.Icc J cap, (3 : ℝ) ^ ((t : ℝ) - j) * b t) + tail := by
   classical
@@ -338,12 +338,12 @@ private theorem bridge_split_weighted_sum {ι : Type*}
       (fun i => hw0 i) (hw.subtype old) J cap j C hrow b hb
       (FO.filter (fun i => ¬r i < J)) (fun i hi =>
         Finset.mem_Icc.mpr ⟨by change J ≤ r i; have := (Finset.mem_filter.mp hi).2; omega, hcap
-          i i.2⟩)
+          i i.property⟩)
     have hheq : (∑ i ∈ FO with ¬r (i : O) < J, w i * g i) =
         ∑ i ∈ FO with ¬r (i : O) < J, w i * b (r i) := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [hmid i i.2 (by have := (Finset.mem_filter.mp hi).2; omega)]
+      rw [hmid i i.property (by have := (Finset.mem_filter.mp hi).2; omega)]
     have hsplit := Finset.sum_filter_add_sum_filter_not FO (fun i => r i < J)
       (fun i => w i * g i)
     linarith only [hlow, hhigh, hheq, hsplit]
@@ -392,8 +392,8 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
               (∀ i ∈ I, ¬old i → U i = adaptedCellAtCenter (explicitRoundedGrid jStar mBase) b
                 (z i)) →
               (∀ i ∈ I, old i → r i ≤ cap) →
-              ∀ Cw : ℝ, 0 ≤ Cw → (∀ t : ℤ, t ≤ cap → (∑' i : {i : {i : I // old i} // r i.1 = t},
-                    (volume (U i.1.1)).toReal / (volume W).toReal) ≤
+              ∀ Cw : ℝ, 0 ≤ Cw → (∀ t : ℤ, t ≤ cap → (∑' i : {i : {i : I // old i} // r i.val = t},
+                    (volume (U i.val.val)).toReal / (volume W).toReal) ≤
                     Cw * (3 : ℝ) ^ ((t : ℝ) - j)) →
                 BlockMatLoewnerLE (blockSub (adaptedMean P (explicitRoundedGrid jStar mParent) j)
                     (adaptedMean P (explicitRoundedGrid jStar mBase) b))
@@ -417,11 +417,11 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
   have hsrcn := (Int.ceil_mono (mul_le_mul_of_nonneg_right (le_max_right Cs Cn) hlog)).trans hsrc
   obtain ⟨X, _hX0, _hX, _hXi, _hEX, hfine⟩ := hsource P E Ψ K S hstat hdag jStar hj hsrcs
   let O := {i : I // old i}
-  let F := {i : O // r i.1 < (jStar : ℤ)}
+  let F := {i : O // r i.val < (jStar : ℤ)}
   let w := fun i : I => (volume (U i)).toReal / (volume W).toReal
   let A := fun i : I => annealedBlock P (U i)
-  let M := fun a => ofFullBlockMat (∑' i : F, w i.1.1 • toFullBlockMat
-    (coarseBlock (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.1.1) (z i.1.1)) a))
+  let M := fun a => ofFullBlockMat (∑' i : F, w i.val.val • toFullBlockMat
+    (coarseBlock (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.val.val) (z i.val.val)) a))
   let T := blockScale ((2 * Ca * Cb) * Cw * aspectRatio E *
     (Real.sqrt (‖m‖ * ‖m⁻¹‖)) ^ 2 * (3 : ℝ) ^ (-((j : ℝ) - jStar)))
     (adaptedMean P (explicitRoundedGrid jStar m) terminal)
@@ -435,31 +435,33 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
   have hw : Summable w := summable_volumeRatio
     (fun i hi => (isOpen_adaptedCellTranslate (hqi i hi) (ji i) (yi i)).measurableSet) hsub hdis
   have hwO : Summable (fun i : O => w i) := hw.subtype _
-  have hwF : Summable (fun i : F => w i.1.1) := hwO.subtype _
-  have hrowF (t : ℤ) : (∑' i : {i : F // r i.1.1 = t}, w i.1.1.1) ≤
+  have hwF : Summable (fun i : F => w i.val.val) := hwO.subtype _
+  have hrowF (t : ℤ) : (∑' i : {i : F // r i.val.val = t}, w i.val.val.val) ≤
       Cw * (3 : ℝ) ^ ((t : ℝ) - j) := by
     by_cases ht : t < (jStar : ℤ)
-    · let e : {i : F // r i.1.1 = t} → {i : O // r i.1 = t} := fun i => ⟨i.1.1, i.2⟩
+    · let e : {i : F // r i.val.val = t} → {i : O // r i.val = t} := fun i => ⟨i.val.val,
+          i.property⟩
       have he : Function.Injective e := by
         intro i k h
         apply Subtype.ext
         apply Subtype.ext
-        exact congrArg (fun x : {i : O // r i.1 = t} => x.1) h
-      have hle := Summable.tsum_le_tsum_of_inj e he (fun i _ => hw0 i.1)
+        exact congrArg (fun x : {i : O // r i.val = t} => x.val) h
+      have hle := Summable.tsum_le_tsum_of_inj e he (fun i _ => hw0 i.val)
         (fun _ => le_rfl) (hwF.subtype _) (hwO.subtype _)
       exact hle.trans (hrow t (ht.le.trans hcapJ))
-    · have hempty : IsEmpty {i : F // r i.1.1 = t} := ⟨fun i => by
-        have hi := i.1.2
-        have he := i.2
+    · have hempty : IsEmpty {i : F // r i.val.val = t} := ⟨fun i => by
+        have hi := i.val.property
+        have he := i.property
         exact ht (he ▸ hi)⟩
       simp only [tsum_empty]
       exact mul_nonneg hCw (Real.rpow_nonneg (by norm_num) _)
-  have hcF (i : F) : adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.1.1) (z i.1.1) ⊆ W := by
-    rw [← hold i.1.1 i.1.1.2 i.1.2]
-    exact hsub i.1.1 i.1.1.2
-  have htail := hfine m hm W hWcube F (fun i => r i.1.1)
-    (fun i => adaptedCellCenter (explicitRoundedGrid jStar m) (r i.1.1) (z i.1.1))
-    (fun i => w i.1.1) (fun i => i.2) (fun i => hw0 i.1.1) hwF hcF j Cw hCw hrowF
+  have hcF (i : F) : adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.val.val)
+      (z i.val.val) ⊆ W := by
+    rw [← hold i.val.val i.val.val.property i.val.property]
+    exact hsub i.val.val i.val.val.property
+  have htail := hfine m hm W hWcube F (fun i => r i.val.val)
+    (fun i => adaptedCellCenter (explicitRoundedGrid jStar m) (r i.val.val) (z i.val.val))
+    (fun i => w i.val.val) (fun i => i.property) (fun i => hw0 i.val.val) hwF hcF j Cw hCw hrowF
   have hQ : 1 ≤ (bigQ d γ : ℝ) := by
     exact_mod_cast (Multiscale.bigQ_two_le d γ hγ).trans' (by norm_num)
   have hM : ∀ α β, Integrable (fun a => blockMatEntry (M a) α β) P := htail.1.integrable_entry hQ
@@ -475,10 +477,10 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
     ring
   have hAi (i : I) : HasIntegrableCoarseBlock P (U i) := by
     by_cases hi : old i
-    · rw [hold i i.2 hi]
+    · rw [hold i i.property hi]
       exact hasIntegrableCoarseBlock_adapted d hd P γ E Ψ K S hstat hdag
         jStar hj m hm _ _
-    · rw [hbase i i.2 hi]
+    · rw [hbase i i.property hi]
       exact hasIntegrableCoarseBlock_adapted d hd P γ E Ψ K S hstat hdag
         jStar hj mBase hmBase _ _
   have hWint : HasIntegrableCoarseBlock P W := by
@@ -519,21 +521,21 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
         exact le_of_eq (Source.tsum_volumeRatio_eq_one (Set.to_countable I) hWvol
           (fun i hi => (isOpen_adaptedCellTranslate (hqi i hi) _ _).measurableSet) hsub hdis hnull)
       have hf (FF : Finset F) : BlockMatLoewnerLE
-          (ofFullBlockMat (∑ i ∈ FF, w i.1.1 • toFullBlockMat (A i.1.1))) T := by
+          (ofFullBlockMat (∑ i ∈ FF, w i.val.val • toFullBlockMat (A i.val.val))) T := by
         have h := bridge_finite_mean_le_series P
           (fun i : F => fun a => coarseBlock
-            (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.1.1) (z i.1.1)) a)
-          (fun i => w i.1.1) (fun i => hw0 i.1.1)
+            (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.val.val) (z i.val.val)) a)
+          (fun i => w i.val.val) (fun i => hw0 i.val.val)
           (fun i a => blockPosDef_coarseBlock_adapted _ (isUnit_roundedGrid hj hm) _ _ a)
           (fun _ => hasIntegrableCoarseBlock_adapted d hd P γ E Ψ K S hstat hdag jStar hj m hm _ _)
           (htail.2.1.mono (fun _ ha => ha.1)) hM FF
-        have he (i : F) : A i.1.1 = annealedBlock P
-            (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.1.1) (z i.1.1)) := by
+        have he (i : F) : A i.val.val = annealedBlock P
+            (adaptedCellAtCenter (explicitRoundedGrid jStar m) (r i.val.val) (z i.val.val)) := by
           dsimp [A]
-          rw [hold i.1.1 i.1.1.2 i.1.2]
+          rw [hold i.val.val i.val.val.property i.val.property]
         simpa only [he] using! h.trans hT
       have hs := bridge_split_weighted_sum w (fun i : I => r i) (fun i => old i)
-        hw0 hw hwt jStar cap j Cw (fun i hi => hcap i i.2 hi)
+        hw0 hw hwt jStar cap j Cw (fun i hi => hcap i i.property hi)
         (fun t ht => hrow t (Finset.mem_Icc.mp ht).2)
         (fun i => (1 / 2 : ℝ) * blockVecDot v (blockMatVecMul (A i) v))
         (fun t => (1 / 2 : ℝ) * blockVecDot v
@@ -542,9 +544,9 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : �
           mBase) b) v))
         ((1 / 2 : ℝ) * blockVecDot v (blockMatVecMul T v))
         (hquad0 mBase hmBase b v) (fun t _ => hquad0 m hm t v)
-        (fun i hi => by dsimp [A]; rw [hbase i i.2 hi,
+        (fun i hi => by dsimp [A]; rw [hbase i i.property hi,
           annealedBlock_adaptedCellAtCenter P hstat jStar hj mBase hmBase b hbJ])
-        (fun i hi hri => by dsimp [A]; rw [hold i i.2 hi,
+        (fun i hi hri => by dsimp [A]; rw [hold i i.property hi,
           annealedBlock_adaptedCellAtCenter P hstat jStar hj m hm (r i) hri])
         (fun FF => by
           have h := hf FF v

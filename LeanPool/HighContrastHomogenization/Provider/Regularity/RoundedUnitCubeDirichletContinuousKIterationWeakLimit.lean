@@ -150,11 +150,11 @@ theorem exists_h10Function_of_tendsto_roundedIterationGradientHilbertL2
       Set.range (H10GraphClosed.gradientCLM (d := d) (U := U)) :=
     hclosed.mem_of_tendsto hG (_root_.Filter.Eventually.of_forall hrange)
   rcases hGmem with ⟨z, hzG⟩
-  rcases exists_h10Function_of_mem_h10GraphClosedSubmodule (U := U) hU z.2 with
+  rcases exists_h10Function_of_mem_h10GraphClosedSubmodule (U := U) hU z.property with
     ⟨u, _huVal, huGrad⟩
   refine ⟨u, ?_⟩
   calc
-    u.toH1Function.gradToHilbertVectorL2 = z.1.2 := huGrad
+    u.toH1Function.gradToHilbertVectorL2 = z.val.2 := huGrad
     _ = H10GraphClosed.gradientCLM (d := d) (U := U) z := rfl
     _ = G := hzG
 

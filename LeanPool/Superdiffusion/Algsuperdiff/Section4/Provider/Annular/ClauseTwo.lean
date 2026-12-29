@@ -176,7 +176,7 @@ theorem clauseOneTermThree_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (homega : omega ∈ Support.eventG1 M m s T) :
     clauseOneTermThree M m omega ≤ ENNReal.ofReal (T ^ 2) := by
   rw [ENNReal.ofReal_pow hT]
-  exact ENNReal.pow_le_pow_left homega.1
+  exact pow_le_pow_left homega.1 _
 
 /-- **The fourth term, from `𝒢₁`'s second condition.**  The display weight
 `3^{−(s/2)(m−n)}` sits below the event weight `3^{−(s/4)(m−n)}` slot by slot;

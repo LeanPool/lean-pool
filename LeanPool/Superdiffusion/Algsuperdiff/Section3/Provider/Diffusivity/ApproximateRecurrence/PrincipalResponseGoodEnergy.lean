@@ -86,7 +86,7 @@ private theorem transport_shellSeq_integral (M : ABKModel d) (f : ShellSeq d →
   exact (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).integral_map f
 
 private theorem gaugeRatio_self' (sigma : PositiveScalar) : gaugeRatio sigma sigma = 1 := by
-  rw [gaugeRatio, div_self (ne_of_gt sigma.2), max_self]
+  rw [gaugeRatio, div_self (ne_of_gt sigma.property), max_self]
 
 private theorem annealedSqrtNormSq_eq_switchEllipLoad' (sigma : PositiveScalar)
     (X : BlockVec d) : annealedSqrtNormSq sigma X = switchEllipLoad ((sigma : ℝ)) X := rfl
@@ -125,7 +125,7 @@ private theorem exists_kappa_switchEllipLoad_sq_le (K : ℤ) (jd : ℕ)
               cubeEuclideanLpNorm (originCube d K) 8 wN.toH1Function.grad ^ (2 : ℕ) +
               Provider.Stream.streamIncrementLpNorm 8 K L Hi omega ^ (2 : ℕ)) ^ (2 : ℕ) := by
   classical
-  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.property
   have hsiInv : (0 : ℝ) < ((sigma : ℝ))⁻¹ := inv_pos.2 hsi
   set crd : ℝ := ((descendantsAtDepth (originCube d K) jd).card : ℝ) with hcrd
   have hcrd0 : (0 : ℝ) ≤ crd := by rw [hcrd]; positivity
@@ -783,7 +783,7 @@ theorem exists_smallCoupling_principalEnergy_bound_of_gate (d : ℕ) (hd : 2 ≤
     have h0 : (0 : ℝ) ≤ switchEllipLoad ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))
         (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
           (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val)) :=
-      switchEllipLoad_nonneg (Annealed.sigmaBar M (m - (hgap : ℤ))).2 _
+      switchEllipLoad_nonneg (Annealed.sigmaBar M (m - (hgap : ℤ))).property _
     simp only [Pi.add_apply]
     rw [Real.norm_of_nonneg h0]
     nlinarith [sq_nonneg (switchEllipLoad ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))
@@ -823,7 +823,7 @@ theorem exists_smallCoupling_principalEnergy_bound_of_gate (d : ℕ) (hd : 2 ≤
   have hdom := switchCubeEnergy_indicator_le_ae_of_shell_ae hd M Ccg (originCube d K) j hle
     (fun R z => principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
       (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val))
-    (Annealed.sigmaBar M (m - (hgap : ℤ))).2 hshell
+    (Annealed.sigmaBar M (m - (hgap : ℤ))).property hshell
   have hgoodInt : ∀ R ∈ descendantsAtDepth (originCube d K) j,
       Integrable (fun omega : Cutoff.CutoffSample d =>
         switchCubeEnergy M m R (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) omega.val

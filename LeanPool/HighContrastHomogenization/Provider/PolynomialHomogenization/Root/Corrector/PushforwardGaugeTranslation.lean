@@ -61,7 +61,7 @@ theorem translateCoeff_positiveScale_comm (z : Fin d → ℤ) (a : CoeffSpace d)
     hshift, CoeffSpace.positiveScale_ae c hc (translateCoeff z a),
     Source.AKL.translateField_ae z a.val] with x hleft hscale hright hraw
   change (Source.AKL.translateField z (a.positiveScale c hc).val) x =
-    ((translateCoeff z a).positiveScale c hc).1 x
+    ((translateCoeff z a).positiveScale c hc).val x
   change (a.positiveScale c hc).val (x + Source.AKL.intTranslation z) =
     c • a.val (x + Source.AKL.intTranslation z) at hscale
   change (translateCoeff z a).val x =

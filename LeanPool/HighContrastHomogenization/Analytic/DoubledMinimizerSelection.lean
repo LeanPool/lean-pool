@@ -130,7 +130,7 @@ theorem cellMuCandidate_sub_constantField_mem (hvol : 0 < (volume U).toReal)
       (cellMuHilbert hvol a).correctionSpace.correctionSpace := by
   rw [correctionSpace_cellMuHilbert, constantField_cellMuHilbert, cellMuCandidate,
     add_sub_cancel_left]
-  exact (canonicalMuCorrectionGeneratorEmbedding U Y).2
+  exact (canonicalMuCorrectionGeneratorEmbedding U Y).property
 
 /-- The quadratic energy of a generator competitor is the block energy average
 of its pointwise representative. -/

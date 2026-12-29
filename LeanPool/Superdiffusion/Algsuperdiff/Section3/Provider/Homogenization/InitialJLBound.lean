@@ -519,7 +519,7 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
     ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1, Probability.IsTwoTermBigOWith
     (Cutoff.cutoffSampleLaw M).toMeasure (IndependentSums.gammaSigma 2)
     (IndependentSums.gammaSigma (1 / 2)) (Observable.cutoffHomogenizationError M k ⟨s, (mul_pos
-    (by norm_num : (0 : ℝ) < 8) M.shellPrefix.gamma_pos).trans_le hsWindow.val⟩) ((E : ℝ) * s⁻¹ *
+    (by norm_num : (0 : ℝ) < 8) M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩) ((E : ℝ) * s⁻¹ *
     Real.sqrt M.gamma) ((s⁻¹) ^ 2 * Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) → ∀ epsilon : ℝ,
     epsilon ∈ Set.Ioc 0 (1 / 2) → M.gamma ≤ Chom⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon → ∀ L : ℤ, L ≤ m -
     2 → C * (3 : ℝ) ^ (-(3 / 4 : ℝ) * ((m - L : ℤ) : ℝ)) ≤ 1 / 4 → ∀ e : Vec d, Ch02.vecNorm e = 1

@@ -347,7 +347,7 @@ theorem ofReal_one_add_sq_le_of_const {E K : ℝ} {Ecar : ℝ≥0∞} (hE : 0 �
     rw [ENNReal.ofReal_add (by norm_num) hsq, ENNReal.ofReal_one, ENNReal.ofReal_pow hE]
   have hpow : ENNReal.ofReal E ^ (2 : ℕ) ≤ ENNReal.ofReal (K ^ (2 : ℕ)) * Ecar ^ (2 : ℕ) := by
     calc ENNReal.ofReal E ^ (2 : ℕ) ≤ (ENNReal.ofReal K * Ecar) ^ (2 : ℕ) :=
-          pow_le_pow_left' hdom 2
+          pow_le_pow_left hdom 2
       _ = ENNReal.ofReal (K ^ (2 : ℕ)) * Ecar ^ (2 : ℕ) := by
           rw [mul_pow, ← ENNReal.ofReal_pow hK0]
   have hone : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (K ^ (2 : ℕ)) := by
