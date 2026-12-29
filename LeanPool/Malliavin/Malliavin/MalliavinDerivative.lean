@@ -179,9 +179,9 @@ recall HasDerivAt.congr_deriv {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
     (h' : f' = g') : HasDerivAt f g' x
 
 recall HasDerivAt.unique {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
-    {F : Type u_2} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {f : 𝕜 → F} {f₀' f₁' : F} {x : 𝕜} (h₀ : HasDerivAt f f₀' x)
-    (h₁ : HasDerivAt f f₁' x) : f₀' = f₁'
+    {F : Type u_2} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+    {f : 𝕜 → F} {f₁' : F} {x : 𝕜} [ContinuousSMul 𝕜 F] [ContinuousAdd F] [T2Space F]
+    {f₀' : F} (h₀ : HasDerivAt f f₀' x) (h₁ : HasDerivAt f f₁' x) : f₀' = f₁'
 
 recall Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left
     {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
@@ -1345,7 +1345,7 @@ theorem mem_mderivPMap_graph_iff {z : Lp ℝ 2 μ × Lp (Space μ) 2 μ} :
   · rintro ⟨F, hfst, hsnd⟩
     constructor
     · rw [← hfst]
-      exact F.2
+      exact F.property
     · rw [← hfst, ← hsnd]
       exact mderivPMap_apply μ F
   · rintro ⟨hF, hD⟩

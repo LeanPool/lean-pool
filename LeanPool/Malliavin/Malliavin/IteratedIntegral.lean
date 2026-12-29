@@ -967,7 +967,7 @@ private theorem integral_unitIncrement_sq (hB : IsPreBrownianReal B P) (k : ℕ)
       (hB.hasLaw_sub (k + 1) k).variance_eq
     _ = 1 := by
       rw [variance_id_gaussianReal]
-      norm_num [nndist]
+      norm_num [nnDist]
       rfl
 
 private theorem iIndepFun_unitIncrement (hB : IsPreBrownianReal B P) :
@@ -1177,17 +1177,21 @@ private noncomputable def l2CongrLeft {ι κ : Type*} (e : ι ≃ κ) :
     rw [memℓp_gen_iff (p := (2 : ℝ≥0∞)) (by norm_num)]
     exact (e.summable_iff (f := fun j ↦ ‖g j‖ ^ (2 : ℝ≥0∞).toReal)).mpr
       ((memℓp_gen_iff (p := (2 : ℝ≥0∞)) (by norm_num)).mp (lp.memℓp g))⟩
-  left_inv f := by ext i; simp only [Equiv.symm_apply_apply]
-  right_inv g := by ext j; simp only [Equiv.apply_symm_apply]
+  left_inv f := by
+    ext i
+    change f (e.symm (e i)) = f i
+    rw [Equiv.symm_apply_apply]
+  right_inv g := by
+    ext j
+    change g (e (e.symm j)) = g j
+    rw [Equiv.apply_symm_apply]
   map_add' f g := by ext j; rfl
   map_smul' c f := by ext j; rfl
   norm_map' f := by
     rw [lp.norm_eq_tsum_rpow (p := (2 : ℝ≥0∞)) (by norm_num),
       lp.norm_eq_tsum_rpow (p := (2 : ℝ≥0∞)) (by norm_num)]
     congr 1
-    simpa only [LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Real.norm_eq_abs,
-      ENNReal.toReal_ofNat, Real.rpow_ofNat, sq_abs] using
-      (e.symm.tsum_eq (fun i ↦ ‖f i‖ ^ (2 : ℝ≥0∞).toReal))
+    exact e.symm.tsum_eq (fun i ↦ ‖f i‖ ^ (2 : ℝ≥0∞).toReal)
 
 /-- The constant-one vector in `L²(P)` for the probability measure supplied by `hB`. -/
 noncomputable def probabilityOne (hB : IsPreBrownianReal B P) : RandomL2 P := by
