@@ -29,7 +29,6 @@ entry_module: LeanPool.PreparedStability
 
 authors:
   - Joseph Bolle
-  - Kai
 
 license: Apache-2.0
 
@@ -45,10 +44,10 @@ source:
 
 status: verified
 
-provenance: mix
+provenance: AI
 
 provenance_evidence: >-
-  Original Lean formalization by Joe Bolle with Kai (AI);
+  Original Lean formalization by Joe Bolle with Kai (AI), who wrote most of the Lean proofs;
   Joe Bolle directed the research, selected the model, and
   is responsible for the submission. This Apache-2.0 Lean
   source is distinct from the CC BY 4.0 Zenodo background

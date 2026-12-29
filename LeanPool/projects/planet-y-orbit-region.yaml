@@ -21,7 +21,6 @@ entry_module: LeanPool.PlanetYOrbitRegion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original PlanetYOrbitRegion Lean formalization

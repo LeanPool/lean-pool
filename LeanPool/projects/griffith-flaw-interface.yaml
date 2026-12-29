@@ -23,7 +23,6 @@ entry_module: LeanPool.GriffithFlawInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: GriffithFlawInterface original Lean formalization by Joe Bolle with Kai

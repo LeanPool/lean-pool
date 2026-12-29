@@ -22,7 +22,6 @@ entry_module: LeanPool.BuoyancyDraftInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: BuoyancyDraftInterface original contributor Lean formalization by Joseph Bolle with Kai

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.DesiSigmaDensity.WidthSector
 # Exact moving-target width relaxation and a separate rational phase clock
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/d35062bedd16289789d765118d54aa8d2ed9de3b/LeanPool/DesiSigmaDensity
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.DesiSigmaDensity.iterState_width_tracking_error`,
   `LeanPool.DesiSigmaDensity.moving_target_unique_first_crossing`,

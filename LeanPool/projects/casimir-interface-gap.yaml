@@ -24,7 +24,6 @@ entry_module: LeanPool.CasimirInterfaceGap
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CasimirInterfaceGap original Lean formalization by Joe Bolle with Kai

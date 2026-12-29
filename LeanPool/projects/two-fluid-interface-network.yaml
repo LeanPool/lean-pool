@@ -17,7 +17,6 @@ entry_module: LeanPool.TwoFluidInterfaceNetwork
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: TwoFluidInterfaceNetwork original Lean formalization by Joe Bolle with Kai

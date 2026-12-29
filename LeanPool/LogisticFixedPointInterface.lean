@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.LogisticFixedPointInterface.Regimes
 # Fixed-point tracking for a width-driven logistic map
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/faf4b7f8f475cdb10dc16d7cda4e1b8e0793f53c/LeanPool/LogisticFixedPointInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.LogisticFixedPointInterface.logistic_profile_exact`,
   `LeanPool.LogisticFixedPointInterface.regime_exact`,

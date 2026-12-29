@@ -22,7 +22,6 @@ entry_module: LeanPool.EddingtonLimitInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: EddingtonLimitInterface original Lean formalization by Joe Bolle with Kai

@@ -261,8 +261,9 @@ def check_changes(
     if author.casefold() != MAINTAINER and not contributes_lean(files):
         raise SystemExit(
             "::error::PRs must add or modify a Lean file. "
-            "Open an issue to suggest a project: "
-            "https://github.com/LeanPool/lean-pool/issues/new"
+            "To add a project, please open a PR with its Lean code yourself. "
+            "If you are unable to, propose the project in "
+            "https://github.com/LeanPool/lean-pool/issues/1209"
         )
     errors = separation_errors(
         list(files), legacy=legacy, base_has_marker=base_has_marker

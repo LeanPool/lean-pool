@@ -21,7 +21,6 @@ entry_module: LeanPool.NeutrinoDensityResonance
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: NeutrinoDensityResonance original Lean formalization by Joe Bolle with Kai

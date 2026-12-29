@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.NeutrinoDensityResonance.WidthDynamics
 # Neutrino density resonance: maximal mixing at exact density, antineutrino sign obstruction, interface width adiabatic threshold
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/0f1b550b4cc4ceefa64ffa3be54352655814b4fc/LeanPool/NeutrinoDensityResonance
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.NeutrinoDensityResonance.known_msw_relations`,
   `LeanPool.NeutrinoDensityResonance.resonance_maximal_mixing`,
