@@ -290,7 +290,7 @@ theorem eLpNorm_one_indicator_closedBall_le (h : Lp ℂ 2 (volume : Measure V)) 
 /-- A function `h ∈ L_2(V)` cut off to a ball is integrable. -/
 theorem integrable_indicator_closedBall (h : Lp ℂ 2 (volume : Measure V)) (K : ℝ) :
     Integrable ((closedBall (0 : V) K).indicator h) := by
-  refine memLp_one_iff_integrable.1 (memLp_iff.2 ?_)
+  refine memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_)
   refine (eLpNorm_one_indicator_closedBall_le h K).trans_lt (ENNReal.mul_lt_top ?_ eNorm_lt_top)
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) measure_closedBall_lt_top.ne
 
@@ -342,11 +342,11 @@ equicontinuous and takes values in the compact disc of radius `C`). -/
 theorem totallyBounded_setOf_lipschitzWith {X : Type*} [PseudoMetricSpace X] [CompactSpace X]
     (C : ℝ) (L : ℝ≥0) :
     TotallyBounded {g : X →ᵇ ℂ | (∀ x, ‖g x‖ ≤ C) ∧ LipschitzWith L g} :=
-  (BoundedContinuousFunction.arzela_ascoli (closedBall (0 : ℂ) C) (isCompact_closedBall 0 C)
-    {g : X →ᵇ ℂ | (∀ x, ‖g x‖ ≤ C) ∧ LipschitzWith L g}
-    (fun _ x hg => mem_closedBall_zero_iff.2 (hg.1 x))
-    (LipschitzWith.uniformEquicontinuous _ L fun g => g.2.2).equicontinuous).totallyBounded.subset
-    subset_closure
+  TotallyBounded.subset subset_closure
+    (BoundedContinuousFunction.arzela_ascoli (closedBall (0 : ℂ) C) (isCompact_closedBall 0 C)
+      {g : X →ᵇ ℂ | (∀ x, ‖g x‖ ≤ C) ∧ LipschitzWith L g}
+      (fun _ x hg => mem_closedBall_zero_iff.2 (hg.1 x))
+      (LipschitzWith.uniformEquicontinuous _ L fun g => g.property.2).equicontinuous).totallyBounded
 
 variable {Ω : Set V}
 
@@ -468,7 +468,7 @@ theorem restr_truncL2_mem_closureToLp_image (hΩ : Bornology.IsBounded Ω) (K : 
       (𝓕 (toL2 F) : Lp ℂ 2 (volume : Measure V))) x,
       hGL.continuous.comp continuous_subtypeVal⟩
   refine ⟨g, ⟨fun x => ?_, LipschitzWith.of_dist_le_mul fun a b => ?_⟩, ?_⟩
-  · exact (norm_fourierInv_indicator_le _ K x.1).trans (mul_le_of_le_one_right hC hy)
+  · exact (norm_fourierInv_indicator_le _ K x.val).trans (mul_le_of_le_one_right hC hy)
   · exact (hGL.weaken hle).dist_le_mul a b
   · refine Lp.ext ?_
     have h4 : ∀ᵐ x ∂(volume.restrict Ω), x ∈ closure Ω :=

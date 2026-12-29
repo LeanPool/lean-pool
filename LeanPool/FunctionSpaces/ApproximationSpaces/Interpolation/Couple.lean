@@ -669,7 +669,7 @@ theorem norm1_ofMap_le {y : Y} {f : X} (hy : ι y = f) : (ofMap ι).norm1 f ≤ 
 
 /-- The quotient norm of `-f` is at most that of `f`. -/
 theorem norm1_ofMap_neg_le (f : X) : (ofMap ι).norm1 (-f) ≤ (ofMap ι).norm1 f :=
-  le_iInf fun y => (norm1_ofMap_le (by rw [map_neg, y.2])).trans_eq (eNorm_neg _)
+  le_iInf fun y => (norm1_ofMap_le (by rw [map_neg, y.property])).trans_eq (eNorm_neg _)
 
 /-- The couple of a bounded linear map is quasi-normed with constant `1`. -/
 theorem isQuasiNormed_ofMap : (ofMap ι).IsQuasiNormed 1 where
@@ -685,7 +685,7 @@ theorem isQuasiNormed_ofMap : (ofMap ι).IsQuasiNormed 1 where
   norm1_add_le f g := by
     rw [one_mul]
     exact ENNReal.le_iInf_add_iInf fun y z =>
-      (norm1_ofMap_le (by rw [map_add, y.2, z.2])).trans (eNorm_add_le _ _)
+      (norm1_ofMap_le (by rw [map_add, y.property, z.property])).trans (eNorm_add_le _ _)
 
 /-- The couple of a bounded linear map is homogeneous. -/
 theorem isHomogeneous_ofMap : (ofMap ι).IsHomogeneous where
@@ -696,7 +696,7 @@ theorem isHomogeneous_ofMap : (ofMap ι).IsHomogeneous where
       exact zero_le
     rw [ofMap_norm1 f, ENNReal.mul_iInf_of_ne (eNorm_ne_zero.2 hc) eNorm_ne_top]
     exact le_iInf fun y =>
-      (norm1_ofMap_le (by rw [map_smul, y.2])).trans_eq (eNorm_smul _ _)
+      (norm1_ofMap_le (by rw [map_smul, y.property])).trans_eq (eNorm_smul _ _)
 
 /-- **The couple of a bounded linear map is ordered**: `‖f‖ ≤ max(1, ‖ι‖) N₁(f)`, since
 `‖ι y‖ ≤ ‖ι‖ ‖y‖`; the factor `max(1, ‖ι‖) ≥ 1` keeps the bound true for `ι = 0`, where
@@ -708,7 +708,7 @@ theorem norm0_ofMap_le (f : X) : (ofMap ι).norm0 f ≤ max 1 ‖ι‖ₑ * (ofM
   · rw [ofMap_norm1, ENNReal.mul_iInf fun h =>
       absurd h (max_ne_top ENNReal.one_ne_top eNorm_ne_top)]
     refine le_iInf fun y => ?_
-    calc (ofMap ι).norm0 f = ‖ι y‖ₑ := by rw [ofMap_norm0, y.2]
+    calc (ofMap ι).norm0 f = ‖ι y‖ₑ := by rw [ofMap_norm0, y.property]
       _ ≤ ‖ι‖ₑ * ‖(y : Y)‖ₑ := ι.le_opENorm y
       _ ≤ max 1 ‖ι‖ₑ * ‖(y : Y)‖ₑ := by gcongr; exact le_max_right _ _
 
@@ -722,7 +722,7 @@ theorem kFunctional_ofMap (ht0 : t ≠ 0) (ht : t ≠ ∞) (f : X) :
   · change _ ≤ ‖f - b‖ₑ + t * ⨅ y : {y : Y // ι y = b}, ‖(y : Y)‖ₑ
     rw [ENNReal.mul_iInf_of_ne ht0 ht, ENNReal.add_iInf]
     exact le_iInf fun y =>
-      (ApproximationScheme.kFunctional_le (y : Y) f).trans_eq (by rw [y.2])
+      (ApproximationScheme.kFunctional_le (y : Y) f).trans_eq (by rw [y.property])
 
 /-- The continuous K-norm of `ofMap ι` is `ApproximationScheme.kMethodNorm ι`. -/
 theorem kMethodNorm_ofMap (f : X) :

@@ -222,24 +222,26 @@ theorem IsCZFamily.eLpNorm_sum_conv_le_of_lt_of_measurable [Nontrivial V] (h : I
   have hp0 : p ≠ 0 := (zero_lt_one.trans hp1).ne'
   let X := {g : ℕ → V → ℂ // ∀ j, Measurable (g j)}
   let res : X → Set V → X := fun g S =>
-    if hS : MeasurableSet S then ⟨fun j => S.indicator (g.1 j), fun j => (g.2 j).indicator hS⟩
+    if hS : MeasurableSet S then
+      ⟨fun j => S.indicator (g.val j), fun j => (g.property j).indicator hS⟩
     else g
-  have hres : ∀ (g : X) (S : Set V), MeasurableSet S → (res g S).1 = fun j => S.indicator (g.1 j) :=
+  have hres : ∀ (g : X) (S : Set V), MeasurableSet S →
+      (res g S).val = fun j => S.indicator (g.val j) :=
     fun g S hS => by simp only [res, hS, ↓reduceDIte]
   have h1 := eLpNorm_le_of_weak_one_strong_two (μ := volume) (ν := volume)
     (C₁ := vectorWeakConst V B H) (C₂ := B) (p := p)
-    (fun g : X => fun x => lqNorm 2 fun j => ‖g.1 j x‖ₑ)
-    (fun g : X => fun x => ‖∑ j ∈ s, conv (θ j) (g.1 j) volume x‖ₑ) res
-    (fun g => measurable_lqNorm_comp (fun j => (g.2 j).eNorm) 2)
+    (fun g : X => fun x => lqNorm 2 fun j => ‖g.val j x‖ₑ)
+    (fun g : X => fun x => ‖∑ j ∈ s, conv (θ j) (g.val j) volume x‖ₑ) res
+    (fun g => measurable_lqNorm_comp (fun j => (g.property j).eNorm) 2)
     (fun g => (Finset.aestronglyMeasurable_fun_sum s fun j _ => aestronglyMeasurable_conv
-      (h.integrable j).1 (g.2 j).aestronglyMeasurable).eNorm)
+      (h.integrable j).1 (g.property j).aestronglyMeasurable).eNorm)
     (fun g S hS => by
       funext x
       simp only [hres g S hS, eNorm_indicator_eq_indicator_eNorm]
-      exact ENNReal.lqNorm_indicator 2 S (fun j y => ‖g.1 j y‖ₑ) x)
+      exact ENNReal.lqNorm_indicator 2 S (fun j y => ‖g.val j y‖ₑ) x)
     (fun g S hS hfin => by
-      have hgp : ∀ j, MemLp (g.1 j) p volume := fun j =>
-        memLp_of_lintegral_lqNorm_rpow_ne_top hp0 hp (g.2 j).aestronglyMeasurable hfin
+      have hgp : ∀ j, MemLp (g.val j) p volume := fun j =>
+        memLp_of_lintegral_lqNorm_rpow_ne_top hp0 hp (g.property j).aestronglyMeasurable hfin
       filter_upwards [ae_all_iff.2 fun j => conv_add_ae hp1.le hp (h.integrable j)
         ((hgp j).indicator hS.nullMeasurableSet)
         ((hgp j).indicator hS.compl.nullMeasurableSet)] with x hx
@@ -247,13 +249,13 @@ theorem IsCZFamily.eLpNorm_sum_conv_le_of_lt_of_measurable [Nontrivial V] (h : I
       refine le_of_eq_of_le ?_ (eNorm_add_le _ _)
       rw [← Finset.sum_add_distrib]
       refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
-      rw [← Pi.add_apply (conv (θ j) (S.indicator (g.1 j)) volume), ← hx j,
+      rw [← Pi.add_apply (conv (θ j) (S.indicator (g.val j)) volume), ← hx j,
         Set.indicator_self_add_compl])
     (fun g hfin t ht0 ht => h.volume_enorm_sum_conv_gt_le s
-      (fun j => (g.2 j).aestronglyMeasurable) hfin ht0 ht)
+      (fun j => (g.property j).aestronglyMeasurable) hfin ht0 ht)
     (fun g hfin => h.lintegral_enorm_sum_conv_sq_le s fun j =>
       memLp_of_lintegral_lqNorm_rpow_ne_top two_ne_zero ENNReal.ofNat_ne_top
-        (g.2 j).aestronglyMeasurable (by
+        (g.property j).aestronglyMeasurable (by
           simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using hfin))
     hp1 hp2 ⟨g, hg⟩ hG
   rwa [eLpNorm_eNorm _ (Finset.aestronglyMeasurable_fun_sum s fun j _ =>

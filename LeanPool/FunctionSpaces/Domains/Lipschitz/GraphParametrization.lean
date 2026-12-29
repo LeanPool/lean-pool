@@ -87,7 +87,7 @@ theorem inner_e_self : inner ℝ Ω.e Ω.e = 1 := by
 /-- The points of `H` are orthogonal to `e`. -/
 theorem inner_coe_e (x' : Ω.hyperplane) : inner ℝ (x' : V) Ω.e = 0 := by
   rw [real_inner_comm]
-  exact Submodule.mem_orthogonal_singleton_iff_inner_right.1 x'.2
+  exact Submodule.mem_orthogonal_singleton_iff_inner_right.1 x'.property
 
 /-- `x - ⟪x, e⟫ e ∈ H`. -/
 theorem sub_inner_smul_mem (x : V) : x - inner ℝ x Ω.e • Ω.e ∈ Ω.hyperplane := by

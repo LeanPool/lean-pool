@@ -373,7 +373,7 @@ theorem finite_setOf_le_singularValue {ε : ℝ} (hε : 0 < ε) :
   rw [Function.comp_apply, Function.comp_apply, dist_eq_norm] at h1
   have hne : (e (φ (N + 1)) : J.index) ≠ e (φ N) := fun h =>
     Nat.succ_ne_self N (hφ.injective (e.injective (Subtype.ext h)))
-  exact absurd ((e (φ (N + 1))).2.trans (J.singularValue_le_norm_sub hne)) (not_le.2 h1)
+  exact absurd ((e (φ (N + 1))).property.trans (J.singularValue_le_norm_sub hne)) (not_le.2 h1)
 
 /-! ### The spectral scheme of the embedding -/
 

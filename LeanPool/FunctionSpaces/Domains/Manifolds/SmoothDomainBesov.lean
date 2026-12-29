@@ -121,7 +121,7 @@ noncomputable def GlobalAtlas.toBesovAtlas (G : Ω.GlobalAtlas) :
   tsupport_psi_subset i :=
     (tsupport_comp_subset_preimage (G.psi i) continuous_subtypeVal).trans
       (preimage_mono (G.tsupport_psi_subset i))
-  sum_psi x := G.sum_psi x x.2
+  sum_psi x := G.sum_psi x x.property
   theta i x := G.theta i x
   contMDiff_theta i :=
     (contMDiff_iff_contDiff.2 (G.contDiff_theta i)).comp Ω.contMDiff_subtype_val
@@ -294,7 +294,7 @@ include hp in
 /-- The extension of `f ∈ L_p(closure Ω)` is in `L_p(ℝ^n)`. -/
 theorem memLp_extend (f : Lp ℂ p Ω.volumeOn) : MemLp (Ω.extend f) p volume := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
-  rw [memLp_iff, eLpNorm_extend (Lp.stronglyMeasurable f) hp0 hp]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_extend (Lp.stronglyMeasurable f) hp0 hp]
   exact Lp.eLpNorm_lt_top f
 
 variable (Ω) in

@@ -89,18 +89,18 @@ derivatives `G_i` on `V`, agrees with `f` on `U`, and
 theorem exists_hasWeakLineDeriv_jet (hE : IsSobolevExtensionMap p O U C E)
     (u : weakSobolevJet p O) :
     ∃ G : Fin (finrank ℝ V) → V → ℂ,
-      (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (E u.1.1) (G i)) ∧
-      (∀ᵐ x ∂volume, x ∈ U → E u.1.1 x = u.1.1 x) ∧
-      eLpNorm (E u.1.1) p volume + ∑ i, eLpNorm (G i) p volume ≤
-        C * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) := by
-  obtain ⟨G, hG, hU, hb⟩ := hE.exists_hasWeakLineDeriv u.1.1 (fun i => u.1.2 i) (Lp.memLp _)
-    (fun i => Lp.memLp _) u.2
+      (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (E u.val.1) (G i)) ∧
+      (∀ᵐ x ∂volume, x ∈ U → E u.val.1 x = u.val.1 x) ∧
+      eLpNorm (E u.val.1) p volume + ∑ i, eLpNorm (G i) p volume ≤
+        C * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) := by
+  obtain ⟨G, hG, hU, hb⟩ := hE.exists_hasWeakLineDeriv u.val.1 (fun i => u.val.2 i) (Lp.memLp _)
+    (fun i => Lp.memLp _) u.property
   exact ⟨G, hG, hU, by simpa only [Lp.eNorm_def] using hb⟩
 
 /-- The linear extension of the value of a jet lies in `L_p(V)` for finite `C`
 (`Rd.memLp_of_eLpNorm_add_sum_le_of_pos`). -/
 theorem memLp_apply (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞)
-    (u : weakSobolevJet p O) : MemLp (E u.1.1) p volume := by
+    (u : weakSobolevJet p O) : MemLp (E u.val.1) p volume := by
   obtain ⟨G, -, -, hb⟩ := hE.exists_hasWeakLineDeriv_jet u
   exact (memLp_of_eLpNorm_add_sum_le_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) hC
     (ENNReal.add_ne_top.2 ⟨eNorm_ne_top, ENNReal.sum_ne_top.2 fun _ _ => eNorm_ne_top⟩) hb).1
@@ -114,13 +114,13 @@ noncomputable def valueMap (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ �
   map_add' u v := by
     rw [← MemLp.toLp_add]
     refine MemLp.toLp_congr _ _ ?_
-    have h := hE.ae_eq_of_ae_eq _ _ (Lp.coeFn_add u.1.1 v.1.1)
+    have h := hE.ae_eq_of_ae_eq _ _ (Lp.coeFn_add u.val.1 v.val.1)
     rw [map_add] at h
     exact h
   map_smul' c u := by
     rw [RingHom.id_apply, ← MemLp.toLp_const_smul]
     refine MemLp.toLp_congr _ _ ?_
-    have h := hE.ae_eq_of_ae_eq _ _ (Lp.coeFn_smul c u.1.1)
+    have h := hE.ae_eq_of_ae_eq _ _ (Lp.coeFn_smul c u.val.1)
     rw [map_smul] at h
     exact h
 
@@ -138,7 +138,7 @@ theorem exists_hasWeakLineDeriv_valueMap (hE : IsSobolevExtensionMap p O U C E) 
     (u : weakSobolevJet p O) :
     ∃ G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V),
       (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (hE.valueMap hC u) (G i)) ∧
-      ‖hE.valueMap hC u‖ₑ + ∑ i, ‖G i‖ₑ ≤ C * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) := by
+      ‖hE.valueMap hC u‖ₑ + ∑ i, ‖G i‖ₑ ≤ C * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) := by
   obtain ⟨G, hG, -, hb⟩ := hE.exists_hasWeakLineDeriv_jet u
   have hm := memLp_of_eLpNorm_add_sum_le_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) hC
     (ENNReal.add_ne_top.2 ⟨eNorm_ne_top, ENNReal.sum_ne_top.2 fun _ _ => eNorm_ne_top⟩) hb
@@ -152,7 +152,7 @@ theorem exists_hasWeakLineDeriv_valueMap (hE : IsSobolevExtensionMap p O U C E) 
 /-- The value map of a linear extension agrees with the value of the jet almost everywhere on
 `U`. -/
 theorem ae_valueMap_eq (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞)
-    (u : weakSobolevJet p O) : ∀ᵐ x ∂volume, x ∈ U → hE.valueMap hC u x = u.1.1 x := by
+    (u : weakSobolevJet p O) : ∀ᵐ x ∂volume, x ∈ U → hE.valueMap hC u x = u.val.1 x := by
   obtain ⟨G, -, hU, -⟩ := hE.exists_hasWeakLineDeriv_jet u
   filter_upwards [(hE.memLp_apply hC u).coeFn_toLp, hU] with x h1 h2 hx
   rw [valueMap_apply, h1, h2 hx]
@@ -164,7 +164,7 @@ value `F` of the extension of a jet `u = (f, (g_i)_i)`,
 theorem enorm_valueMap_add_le (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞)
     (u : weakSobolevJet p O) {G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V)}
     (hG : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (hE.valueMap hC u) (G i)) :
-    ‖hE.valueMap hC u‖ₑ + ∑ i, ‖G i‖ₑ ≤ C * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) := by
+    ‖hE.valueMap hC u‖ₑ + ∑ i, ‖G i‖ₑ ≤ C * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) := by
   obtain ⟨G', hG', hb⟩ := hE.exists_hasWeakLineDeriv_valueMap hC u
   have hGG : G = G' := funext fun i => (hG i).eq_of_top (hG' i)
   rw [hGG]
@@ -178,9 +178,9 @@ noncomputable def toSobolevExtensionOp (hE : IsSobolevExtensionMap p O U C E) (h
   let L := sobolevJet.lift (hE.valueMap hC) fun u i =>
     (hE.exists_hasWeakLineDeriv_valueMap hC u).elim fun G hG => ⟨G i, hG.1 i⟩
   { toLinearMap := L
-    memSobolev := fun u => memSobolev_one_of_forall_gridBasis (L u).2
+    memSobolev := fun u => memSobolev_one_of_forall_gridBasis (L u).property
     ae_eq := hE.ae_valueMap_eq hC
-    bound := fun u => hE.enorm_valueMap_add_le hC u fun i => (L u).2 i }
+    bound := fun u => hE.enorm_valueMap_add_le hC u fun i => (L u).property i }
 
 end IsSobolevExtensionMap
 
@@ -335,7 +335,7 @@ everywhere on `Ω` with some `F ∈ W^1_p(V)`
 `Rd.exists_memSobolev_of_memWeakSobolev_of_subsingleton` in dimension `0`). -/
 theorem exists_memSobolev_of_memWeakSobolev (hp : 1 ≤ p) {f : V → ℂ}
     (hf : MemWeakSobolev Ω.toOpens 1 p f) :
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 F ∧
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) ∧
       (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
   rcases subsingleton_or_nontrivial V with hV | hV
   · exact exists_memSobolev_of_memWeakSobolev_of_subsingleton hf
@@ -351,8 +351,9 @@ Lipschitz domain `Ω`, `f` lies in `W^1_p(Ω)` iff it agrees almost everywhere o
 `F ∈ W^1_p(V)` (`Rd.BoundedLipschitzDomain.exists_memSobolev_of_memWeakSobolev`; the
 converse restricts the weak derivatives, `Rd.MemWeakSobolev.mono_set`). -/
 theorem memWeakSobolev_iff_exists_memSobolev (hp : 1 ≤ p) (f : V → ℂ) :
-    MemWeakSobolev Ω.toOpens 1 p f ↔ ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 F ∧
-      (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
+    MemWeakSobolev Ω.toOpens 1 p f ↔
+      ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) ∧
+        (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
   refine ⟨Ω.exists_memSobolev_of_memWeakSobolev hp, ?_⟩
   rintro ⟨F, hF, hFf⟩
   exact (MemWeakSobolev.mono_set hF le_top).congr_ae hFf
@@ -370,14 +371,15 @@ noncomputable def sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V] :
 
 /-- The values of the extension operator lie in `W^1_p(V)`. -/
 theorem memSobolev_sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V]
-    (u : weakSobolevJet p Ω.toOpens) : MemSobolev 1 (Ω.sobolevExtensionL p u).1.1 :=
+    (u : weakSobolevJet p Ω.toOpens) :
+    MemSobolev 1 (SeminormLp.ofLp (Ω.sobolevExtensionL p u).val.1) :=
   (Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).memSobolev u
 
 /-- **The extension operator extends**: the value of `E u` agrees with the value of `u` almost
 everywhere on `Ω`. -/
 theorem sobolevExtensionL_fst_ae_eq [Fact (1 ≤ p)] [Nontrivial V]
     (u : weakSobolevJet p Ω.toOpens) :
-    ⇑(Ω.sobolevExtensionL p u).1.1 =ᵐ[volume.restrict Ω.carrier] ⇑u.1.1 :=
+    ⇑(Ω.sobolevExtensionL p u).val.1 =ᵐ[volume.restrict Ω.carrier] ⇑u.val.1 :=
   (ae_restrict_iff' Ω.measurableSet).2
     ((Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).ae_eq u)
 
@@ -388,15 +390,15 @@ with the value of `E u ∈ W^1_p(V)` (`Rd.BoundedLipschitzDomain.memSobolev_sobo
 the functions of `W^1_p(Ω)`. On every open set the same follows from the weak derivatives along
 the basis (`Rd.hasWeakLineDeriv_of_forall_gridBasis`). -/
 theorem memWeakSobolev_of_mem_weakSobolevJet [Fact (1 ≤ p)] [Nontrivial V]
-    (u : weakSobolevJet p Ω.toOpens) : MemWeakSobolev Ω.toOpens 1 p u.1.1 :=
+    (u : weakSobolevJet p Ω.toOpens) : MemWeakSobolev Ω.toOpens 1 p u.val.1 :=
   ((Ω.memSobolev_sobolevExtensionL u).mono_set le_top).congr_ae (Ω.sobolevExtensionL_fst_ae_eq u)
 
 /-- **The bound of the extension operator** in the norm `‖f‖_p + ∑_i ‖g_i‖_p`: there is a finite
 `C` with `‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(Ω)} + ∑_i ‖g_i‖_{L_p(Ω)})` for `E (f, g) = (F, G)`. -/
 theorem exists_enorm_sobolevExtensionL_le [Fact (1 ≤ p)] [Nontrivial V] :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u : weakSobolevJet p Ω.toOpens,
-      ‖(Ω.sobolevExtensionL p u).1.1‖ₑ + ∑ i, ‖(Ω.sobolevExtensionL p u).1.2 i‖ₑ ≤
-        C * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) :=
+      ‖(Ω.sobolevExtensionL p u).val.1‖ₑ + ∑ i, ‖(Ω.sobolevExtensionL p u).val.2 i‖ₑ ≤
+        C * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) :=
   ⟨_, (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.1,
     (Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).bound⟩
 
@@ -414,7 +416,7 @@ jets of `W^1_p(V)` that is a right inverse of the restriction and has values in 
 theorem exists_extensionL [Fact (1 ≤ p)] [Nontrivial V] :
     ∃ E : weakSobolevJet p Ω.toOpens →L[ℂ] sobolevJet (V := V) p,
       (sobolevJet.restrictL Ω.toOpens).comp E = ContinuousLinearMap.id ℂ _ ∧
-        ∀ u, MemSobolev 1 (E u).1.1 :=
+        ∀ u, MemSobolev 1 (SeminormLp.ofLp (E u).val.1) :=
   ⟨Ω.sobolevExtensionL p, Ω.restrictL_comp_sobolevExtensionL, Ω.memSobolev_sobolevExtensionL⟩
 
 end BoundedLipschitzDomain
@@ -428,7 +430,7 @@ theorem exists_extensionL_of_isBoundedLipschitzDomain [Fact (1 ≤ p)] [Nontrivi
     {Ω : Set V} (h : IsBoundedLipschitzDomain Ω) :
     ∃ E : weakSobolevJet p ⟨Ω, h.1⟩ →L[ℂ] sobolevJet (V := V) p,
       (sobolevJet.restrictL ⟨Ω, h.1⟩).comp E = ContinuousLinearMap.id ℂ _ ∧
-        ∀ u, MemSobolev 1 (E u).1.1 :=
+        ∀ u, MemSobolev 1 (SeminormLp.ofLp (E u).val.1) :=
   (BoundedLipschitzDomain.ofIsBoundedLipschitzDomain h).exists_extensionL
 
 end BoundedDomains

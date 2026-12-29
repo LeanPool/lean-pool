@@ -486,7 +486,8 @@ def ExtendsSobolevLp (O : Opens V) (U : Set V) (C : ℝ≥0∞) : Prop :=
   ∀ (f : V → ℂ) (g : Fin (finrank ℝ V) → V → ℂ), MemLp f p (volume.restrict O) →
     (∀ i, MemLp (g i) p (volume.restrict O)) →
     (∀ i, HasWeakLineDeriv O (fun _ : Fin 1 => gridBasis V i) f (g i)) →
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 F ∧ (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) ∧
+      (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
       ∃ G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V),
         (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) F (G i)) ∧
         ‖F‖ₑ + ∑ i, ‖G i‖ₑ ≤
@@ -742,7 +743,7 @@ theorem extendsSobolev_of_cover [Fact (1 ≤ p)] {ι : Type*} [Finite ι] {O : O
       ⟨ENNReal.ofReal_ne_top, ENNReal.sum_ne_top.2 fun _ _ => ENNReal.ofReal_ne_top⟩) (hC k), ?_⟩
   intro f g hf hg hfg
   choose F hF hFf G hG hb using fun k => hext k f g hf hg hfg
-  refine ⟨∑ k, mulLp (hc k) (ha k) (F k), MemSobolev.sum _ fun k _ =>
+  refine ⟨∑ k, mulLp (hc k) (ha k) (F k), MemSobolev.sum_ofLp _ fun k _ =>
     (hF k).mulLp (hψ k) (hcs k) (hc k) (ha k), ?_,
     fun i => ∑ k, (mulLp (hc k) (ha k) (G k i) + mulLp (hc' k i) (hd k i) (F k)), fun i => ?_, ?_⟩
   · filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ fun k => mulLp (hc k) (ha k) (F k),
@@ -843,7 +844,8 @@ empty, and `F = 0` serves, or `O = V`, and `F = f` serves (Mathlib's
 `Subsingleton.eq_univ_of_nonempty`). -/
 theorem exists_memSobolev_of_memWeakSobolev_of_subsingleton [Subsingleton V] {O : Opens V}
     {m : ℕ} {f : V → ℂ} (hf : MemWeakSobolev O m p f) :
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧ (F : V → ℂ) =ᵐ[volume.restrict O] f := by
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m (SeminormLp.ofLp F) ∧
+      (F : V → ℂ) =ᵐ[volume.restrict O] f := by
   rcases (O : Set V).eq_empty_or_nonempty with h | h
   · refine ⟨0, zero_memSobolev, ?_⟩
     rw [h, Measure.restrict_empty, ae_zero]

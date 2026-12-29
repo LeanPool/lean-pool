@@ -158,7 +158,8 @@ theorem norm_exp_I_mul_sub_one_sq (x : ℝ) :
 
 /-- The character `e_a` at the point `u ∈ ℝ` of the circle is `exp(2πi a u)`. -/
 theorem fourier_coe_eq_exp (a : ℤ) (u : ℝ) :
-    AddCircle.fourier a (u : UnitAddCircle) = Complex.exp (Complex.I * ((2 * π * a * u : ℝ) : ℂ)) := by
+    AddCircle.fourier a (u : UnitAddCircle) =
+      Complex.exp (Complex.I * ((2 * π * a * u : ℝ) : ℂ)) := by
   rw [AddCircle.fourier_coe_apply]; congr 1; push_cast; ring
 
 /-- `|e_a(u) - 1|² = 2 - 2 cos(2π a u)`. -/
@@ -200,8 +201,10 @@ theorem ofReal_le_lintegral_enorm_fourier_sub_one_sq (a : ℤ) {t : ℝ} (ht : 0
     (hat : 1 ≤ |(a : ℝ)| * t) :
     ENNReal.ofReal t ≤ ∫⁻ u in Ioc 0 t, ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2 := by
   have hcont : Continuous fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2 :=
-    (((AddCircle.fourier a).continuous.comp continuous_quotient_mk').sub continuous_const).norm.pow 2
-  have hint : IntegrableOn (fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2) (Ioc 0 t) :=
+    (((AddCircle.fourier a).continuous.comp continuous_quotient_mk').sub
+      continuous_const).norm.pow 2
+  have hint : IntegrableOn (fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2)
+      (Ioc 0 t) :=
     (hcont.integrableOn_Icc).mono_set Ioc_subset_Icc_self
   have heq : (fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2) =
       fun u : ℝ => ENNReal.ofReal (‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2) := by
@@ -257,8 +260,9 @@ theorem approxError_sq_le_card_mul_modulus_sq {n : ℕ} (hn : 1 ≤ n)
     have hmeas : ∀ k, AEMeasurable
         (fun u : ℝ => ‖AddCircle.fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k)
         (volume.restrict (Ioc 0 t)) := fun k =>
-      (Measurable.mul_const ((((AddCircle.fourier (k i)).continuous.comp continuous_quotient_mk').sub
-        continuous_const).measurable.eNorm.pow_const 2) _).aemeasurable
+      (Measurable.mul_const
+        ((((AddCircle.fourier (k i)).continuous.comp continuous_quotient_mk').sub
+          continuous_const).measurable.eNorm.pow_const 2) _).aemeasurable
     calc ∑' k, c k * I i k
         = ∫⁻ u in Ioc 0 t, ∑' k, ‖AddCircle.fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k := by
           rw [lintegral_tsum hmeas]

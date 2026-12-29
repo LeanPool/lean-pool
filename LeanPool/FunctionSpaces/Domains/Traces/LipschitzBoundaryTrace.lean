@@ -635,7 +635,7 @@ theorem hasBoundaryTrace_iff {ψ : Ω.BoundaryPartition} {hp : p ≠ ∞} {L : �
     Ω.HasBoundaryTrace ψ hp L σ q f g ↔
       modNormOn Ω.measurableSet L σ q f < ∞ ∧
       Ω.IsBoundaryTrace ψ hp L σ q f g :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.modNormOn_lt_top, h.isBoundaryTrace⟩, fun h => ⟨h.1, h.2⟩⟩
 
 /-- **The trace space of `B^{s+1/p}_{p,q}(Ω)`**, with `Rd.BoundedLipschitzDomain.HasBoundaryTrace`:
 for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞` and `L ≥ 2`, `g ∈ B^s_{p,q}(Γ)` iff some `f` with a

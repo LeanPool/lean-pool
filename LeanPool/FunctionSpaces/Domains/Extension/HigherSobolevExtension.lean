@@ -259,7 +259,8 @@ def ExtendsSobolevOrderLp (m : ℕ) (O : Opens V) (U : Set V) (C : ℝ≥0∞) :
   ∀ (f : V → ℂ) (g : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → V → ℂ),
     (∀ k ≤ m, ∀ w, MemLp (g k w) p (volume.restrict O)) →
     (∀ k ≤ m, ∀ w, HasWeakLineDeriv O (fun l => gridBasis V (w l)) f (g k w)) →
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧ (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m (SeminormLp.ofLp F) ∧
+      (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
       ∃ G : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → Lp ℂ p (volume : Measure V),
         (∀ k ≤ m, ∀ w, HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F (G k w)) ∧
         ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V), ‖G k w‖ₑ ≤
@@ -323,7 +324,7 @@ theorem extendsSobolevOrder_of_eLpNorm_le [Fact (1 ≤ p)] {m : ℕ} {O : Opens 
     (((le_sum_range_sum_words (fun k w => eLpNorm (G k w) p volume) hk w).trans hb).trans_lt hfin)
   have hG0 := hG 0 (Nat.zero_le m) Fin.elim0
   have hF0 : F =ᵐ[volume] G 0 Fin.elim0 := by
-    have h0 := (hasWeakLineDeriv_fin_zero _ hG0.1).unique hG0
+    have h0 := (hasWeakLineDeriv_fin_zero _ hG0.locallyIntegrableOn).unique hG0
     rwa [volume_restrict_top] at h0
   have hFm : MemLp F p volume := (hGm 0 (Nat.zero_le m) Fin.elim0).ae_eq hF0.symm
   let GLp : (k : ℕ) → (Fin k → Fin (finrank ℝ V)) → Lp ℂ p (volume : Measure V) := fun k w =>
@@ -349,7 +350,8 @@ theorem extendsSobolevOrder_zero [Fact (1 ≤ p)] (O : Opens V) : ExtendsSobolev
   refine extendsSobolevOrder_of_eLpNorm_le ENNReal.one_ne_top fun f g hg hfg => ?_
   have hO := O.isOpen.measurableSet
   have h0 := hfg 0 le_rfl Fin.elim0
-  have hfg0 : f =ᵐ[volume.restrict O] g 0 Fin.elim0 := (hasWeakLineDeriv_fin_zero _ h0.1).unique h0
+  have hfg0 : f =ᵐ[volume.restrict O] g 0 Fin.elim0 :=
+    (hasWeakLineDeriv_fin_zero _ h0.locallyIntegrableOn).unique h0
   have hf : MemLp ((O : Set V).indicator f) p volume :=
     (memLp_indicator_iff_restrict hO.nullMeasurableSet).2 ((hg 0 le_rfl Fin.elim0).ae_eq hfg0.symm)
   refine ⟨(O : Set V).indicator f, fun _ _ => (O : Set V).indicator f, fun k hk w => ?_,
@@ -373,7 +375,7 @@ theorem eLpNorm_add_sum_le_sum_words {O : Opens V} {m : ℕ} (hm : 0 < m) {f : V
     eLpNorm f p (volume.restrict O) + ∑ i, eLpNorm (g m i) p (volume.restrict O) ≤
       ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
         eLpNorm (g k w) p (volume.restrict O) := by
-  rw [eLpNorm_congr_ae ((hasWeakLineDeriv_fin_zero _ h0.1).unique h0)]
+  rw [eLpNorm_congr_ae ((hasWeakLineDeriv_fin_zero _ h0.locallyIntegrableOn).unique h0)]
   have hsub : ({0, m} : Finset ℕ) ⊆ Finset.range (m + 1) := by
     intro k hk
     rw [Finset.mem_insert, Finset.mem_singleton] at hk
@@ -426,10 +428,12 @@ theorem extendsSobolevOrder [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : �
       x - y ∈ T) :
     ExtendsSobolevOrder p m T U (b.higherExtensionConst m p) := by
   have : Fact (1 ≤ p) := ⟨hp1.le⟩
+  rw [extendsSobolevOrder_iff_lp (zero_lt_one.trans hp1).ne']
   intro f g hg hfg
   have h0 := hfg 0 (Nat.zero_le m) Fin.elim0
   have hf : MemLp f p (volume.restrict T) :=
-    (hg 0 (Nat.zero_le m) Fin.elim0).ae_eq ((hasWeakLineDeriv_fin_zero _ h0.1).unique h0).symm
+    (hg 0 (Nat.zero_le m) Fin.elim0).ae_eq
+      ((hasWeakLineDeriv_fin_zero _ h0.locallyIntegrableOn).unique h0).symm
   have hf₀ := (memLp_indicator_iff_restrict T.isOpen.measurableSet.nullMeasurableSet).2 hf
   have hY : ∑ k ∈ Finset.range (m + 1), ∑ w : Fin k → Fin (finrank ℝ V),
       eLpNorm (g k w) p (volume.restrict T) ≠ ∞ :=
@@ -673,7 +677,7 @@ everywhere on `Ω` with some `F ∈ W^m_p(V)`
 `Rd.exists_memSobolev_of_memWeakSobolev_of_subsingleton` in dimension `0`). -/
 theorem exists_memSobolev_of_memWeakSobolev_order (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
     {f : V → ℂ} (hf : MemWeakSobolev Ω.toOpens m p f) :
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m (SeminormLp.ofLp F) ∧
       (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
   rcases subsingleton_or_nontrivial V with hV | hV
   · exact exists_memSobolev_of_memWeakSobolev_of_subsingleton hf
@@ -695,8 +699,9 @@ theorem exists_memSobolev_of_memWeakSobolev_order (hp1 : 1 < p) (hp : p ≠ ∞)
 restricts the weak derivatives, `Rd.MemWeakSobolev.mono_set`). -/
 theorem memWeakSobolev_iff_exists_memSobolev_order (hp1 : 1 < p) (hp : p ≠ ∞) (m : ℕ)
     (f : V → ℂ) :
-    MemWeakSobolev Ω.toOpens m p f ↔ ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧
-      (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
+    MemWeakSobolev Ω.toOpens m p f ↔
+      ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m (SeminormLp.ofLp F) ∧
+        (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f := by
   refine ⟨Ω.exists_memSobolev_of_memWeakSobolev_order hp1 hp, ?_⟩
   rintro ⟨F, hF, hFf⟩
   exact (MemWeakSobolev.mono_set hF le_top).congr_ae hFf

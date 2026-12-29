@@ -217,7 +217,8 @@ theorem eLpNorm_econv_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {Φ :
 theorem memLp_econv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {Φ : EuclideanSpace ℝ d → ℂ}
     (hΦ : Integrable Φ) {f : UnitAddTorus d → ℂ} (hf : Measurable f)
     (hfp : MemLp f p volume) : MemLp (econv Φ f) p volume :=
-  (eLpNorm_econv_le hp1 hp hΦ hf).trans_lt (ENNReal.mul_lt_top hΦ.2 hfp)
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 <|
+    (eLpNorm_econv_le hp1 hp hΦ hf).trans_lt (ENNReal.mul_lt_top hΦ.2 hfp.eLpNorm_lt_top)
 
 /-- **The convolution integral converges absolutely almost everywhere** for `f ∈ L_1(𝕋)`:
 `∫∫ |Φ(y)| |f(t - π y)| dy dt = ‖Φ‖_1 ‖f‖_1` by Tonelli's theorem. -/

@@ -212,7 +212,8 @@ theorem exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top [Nontrivial V] (hp₀�
   have hbound : eLpNorm f p₁ volume ≤ criticalEmbeddingConst V p₀ p₁ * triebelLizorkinNorm s ∞ f :=
     (eLpNorm_mono_eNorm_ae (Lp.aestronglyMeasurable f) hae).trans
       (eLpNorm_tsum_dyadicWeight_enorm_blockFun_le hp₀₁ hp₁ (by rw [sub_zero, hs]) f)
-  have hmem : MemLp f p₁ volume := memLp_iff.2 (hbound.trans_lt
+  have hp₁0 : 0 < p₁ := zero_lt_one.trans_le (Fact.out : 1 ≤ p₁)
+  have hmem : MemLp f p₁ volume := (memLp_iff_eLpNorm_of_pos hp₁0).2 (hbound.trans_lt
     (ENNReal.mul_lt_top (criticalEmbeddingConst_ne_top hp₀₁ hp₁).lt_top hf))
   exact ⟨hmem.toLp f, hmem.coeFn_toLp, by rw [Lp.eNorm_toLp]; exact hbound⟩
 
@@ -275,15 +276,17 @@ theorem exists_triebelLizorkinNorm_le_of_nikolskiiExponent [Nontrivial V] (hp₀
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {r : ℝ≥0∞}
 
 omit [Fact (1 ≤ p)] in
-/-- **The exponent `0`**: every `f ∈ L_p(V)` is a class `u` of `L_0(V)` with the same
-representative, and `‖u‖_0 = 0`. With Lean's convention `0⁻¹ = 0`, the exponent `r = 0`
-satisfies `n(1/p - 1/r) = n/p`, so the critical embeddings below treat it by this lemma. -/
-theorem exists_lp_zero_ae_eq (f : Lp ℂ p (volume : Measure V)) :
-    ∃ u : Lp ℂ 0 (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧ ‖u‖ₑ = 0 := by
-  have hmem : MemLp (f : V → ℂ) 0 volume :=
-    memLp_zero_iff.2 (Lp.aestronglyMeasurable f)
-  exact ⟨hmem.toLp f, hmem.coeFn_toLp,
-    by rw [Lp.eNorm_toLp, eLpNorm_exponent_zero (Lp.aestronglyMeasurable f)]⟩
+/-- **The exponent `0`**: every finite-seminorm class at exponent `p`, including `p = 0`,
+determines a class `u` at exponent zero with the same representative and
+`eLpNorm u 0 volume = 0`. With Lean's convention
+`0⁻¹ = 0`, the exponent `r = 0` satisfies `n(1/p - 1/r) = n/p`. -/
+theorem exists_lp_zero_ae_eq (f : SeminormLp ℂ p (volume : Measure V)) :
+    ∃ u : SeminormLp ℂ 0 (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
+      eLpNorm u 0 volume = 0 := by
+  have hzero := eLpNorm_exponent_zero (aestronglyMeasurable_of_eLpNorm_lt_top f.eLpNorm_lt_top)
+  have hfin : eLpNorm f 0 volume < ∞ := hzero.trans_lt ENNReal.zero_lt_top
+  have hae := SeminormLp.coeFn_mkOfNorm f hfin
+  exact ⟨SeminormLp.mkOfNorm f hfin, hae, (eLpNorm_congr_ae hae).trans hzero⟩
 
 /-- **The critical Sobolev embedding with named constants**: let `n ≥ 1`, `1 < p < ∞`, `r < ∞`,
 `m ≥ 1` and `m = n(1/p - 1/r)`, that is `1/r = 1/p - m/n`, and let `f ∈ L_p(V)` have weak
@@ -298,11 +301,12 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv_of_eq [Nontrivial V] (hp1 : 1 < p
     {f : Lp ℂ p (volume : Measure V)}
     {g : (Fin m → Fin (finrank ℝ V)) → Lp ℂ p (volume : Measure V)}
     (hg : ∀ i, HasWeakLineDeriv ⊤ (fun k => gridBasis V (i k)) f (g i)) :
-    ∃ u : Lp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
-      ‖u‖ₑ ≤ criticalEmbeddingConst V p r * (eLpNorm (lpKernel (V := V)) 1 volume * ‖f‖ₑ +
-        2 ^ m * ∑ i, sobolevToTLConst V p i * ‖g i‖ₑ) := by
+    ∃ u : SeminormLp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
+      eLpNorm u r volume ≤ criticalEmbeddingConst V p r *
+        (eLpNorm (lpKernel (V := V)) 1 volume * ‖f‖ₑ +
+          2 ^ m * ∑ i, sobolevToTLConst V p i * ‖g i‖ₑ) := by
   rcases eq_or_ne r 0 with rfl | hr0
-  · obtain ⟨u, hu, hn⟩ := exists_lp_zero_ae_eq f
+  · obtain ⟨u, hu, hn⟩ := exists_lp_zero_ae_eq (SeminormLp.ofLp f)
     exact ⟨u, hu, hn.trans_le zero_le⟩
   have hpr : p < r := lt_of_nikolskiiExponent_pos (Nat.cast_nonneg _) hp
     (pos_iff_ne_zero.2 hr0) (by rw [hs]; exact Nat.cast_pos.2 hm)
@@ -313,7 +317,10 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv_of_eq [Nontrivial V] (hp1 : 1 < p
   obtain ⟨u, hu, hn⟩ := exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top hpr hr hs
     ((triebelLizorkinNorm_mono_exponent one_le_two le_top f).trans_lt
       (memTriebelLizorkin_of_hasWeakLineDeriv hp1 hp hg))
-  exact ⟨u, hu, hn.trans (mul_le_mul' le_rfl hle)⟩
+  refine ⟨SeminormLp.ofLp u, hu, ?_⟩
+  change eLpNorm u r volume ≤ _
+  rw [← Lp.eNorm_def]
+  exact hn.trans (mul_le_mul' le_rfl hle)
 
 /-- **The Sobolev embedding `W^m_p ↪ L_r` for `p ≤ r < ∞`**: let `n ≥ 1`, `1 < p < ∞`,
 `p ≤ r < ∞` and `n(1/p - 1/r) ≤ m`. Every `f ∈ W^m_p(V)` has a representative in `L_r(V)`. For
@@ -321,25 +328,27 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv_of_eq [Nontrivial V] (hp1 : 1 < p
 and `F^m_{p,2} ↪ L_r` (`Rd.exists_memLp_ae_eq_of_memTriebelLizorkin_of_le`). -/
 theorem exists_memLp_ae_eq_of_memSobolev_of_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     (hpr : p ≤ r) (hr : r ≠ ∞) {m : ℕ} (hs : nikolskiiExponent (finrank ℝ V) p r ≤ m)
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m f) :
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) :
     ∃ g : Lp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f :=
   exists_memLp_ae_eq_of_memTriebelLizorkin_of_le hpr hr hs one_le_two
     (memTriebelLizorkin_of_memSobolev hp1 hp hf)
 
 /-- **The critical Sobolev embedding** (Sobolev's inequality for `1 < p < n/m`): let `n ≥ 1`,
 `1 < p < ∞`, `r < ∞` and `m = n(1/p - 1/r)`, that is `1/r = 1/p - m/n`. Every `f ∈ W^m_p(V)` has
-a representative in `L_r(V)`. Here `p ≤ r` (`le_of_nikolskiiExponent_nonneg`), so
+a finite-seminorm representative at exponent `r`. For nonzero `r`,
+`p ≤ r` (`le_of_nikolskiiExponent_nonneg`), so
 `Rd.exists_memLp_ae_eq_of_memSobolev_of_le` applies;
 `Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv_of_eq` adds the norm bound. -/
 theorem exists_memLp_ae_eq_of_memSobolev_of_eq [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     (hr : r ≠ ∞) {m : ℕ} (hs : nikolskiiExponent (finrank ℝ V) p r = m)
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m f) :
-    ∃ g : Lp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) :
+    ∃ g : SeminormLp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
   rcases eq_or_ne r 0 with rfl | hr0
-  · obtain ⟨u, hu, -⟩ := exists_lp_zero_ae_eq f
+  · obtain ⟨u, hu, -⟩ := exists_lp_zero_ae_eq (SeminormLp.ofLp f)
     exact ⟨u, hu⟩
   have hpr : p ≤ r := le_of_nikolskiiExponent_nonneg (Nat.cast_pos.2 finrank_pos) hp
     (pos_iff_ne_zero.2 hr0) (by rw [hs]; exact Nat.cast_nonneg m)
-  exact exists_memLp_ae_eq_of_memSobolev_of_le hp1 hp hpr hr hs.le hf
+  obtain ⟨g, hg⟩ := exists_memLp_ae_eq_of_memSobolev_of_le hp1 hp hpr hr hs.le hf
+  exact ⟨SeminormLp.ofLp g, hg⟩
 
 end Rd

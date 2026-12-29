@@ -118,7 +118,7 @@ noncomputable def toMap (x : closure Ω.carrier) : EuclideanHalfSpace n := (𝓡
 /-- On `B` the chart map is `σ`, read in `ℝ^n`. -/
 theorem coe_toMap {x : closure Ω.carrier} (hx : (x : EuclideanSpace ℝ (Fin n)) ∈ S.B) :
     (𝓡∂ n) (S.toMap x) = S.sigma x := by
-  have h0 : 0 ≤ S.sigma x 0 := (S.mem_closure_iff _ hx).1 x.2
+  have h0 : 0 ≤ S.sigma x 0 := (S.mem_closure_iff _ hx).1 x.property
   rw [toMap, modelWithCornersEuclideanHalfSpace_symm_apply_of_le h0,
     modelWithCornersEuclideanHalfSpace_apply]
 
@@ -130,7 +130,7 @@ noncomputable def invMap (y : EuclideanHalfSpace n) : closure Ω.carrier :=
 /-- On the half-space part of `σ(B)` the inverse chart map is `τ`. -/
 theorem coe_invMap {y : EuclideanHalfSpace n} (hy : S.tau ((𝓡∂ n) y) ∈ S.B) :
     (S.invMap y : EuclideanSpace ℝ (Fin n)) = S.tau ((𝓡∂ n) y) := by
-  have hcl : S.tau ((𝓡∂ n) y) ∈ closure Ω.carrier := S.tau_mem_closure y.2 hy
+  have hcl : S.tau ((𝓡∂ n) y) ∈ closure Ω.carrier := S.tau_mem_closure y.property hy
   rw [invMap, dite_eq_left hcl]
 
 /-- The **chart** of the closure given by a straightener: `x ↦ σ(x)` on `closure Ω ∩ B`, with
@@ -300,7 +300,7 @@ open Classical in
 /-- The straightener at a point of the closure: interior or boundary. -/
 noncomputable def straightenerAt (x : closure Ω.carrier) : Ω.Straightener :=
   if h : (x : EuclideanSpace ℝ (Fin n)) ∈ Ω.carrier then Ω.interiorStraightener h
-  else Ω.boundaryStraightener (Ω.boundaryIndex x.2 h)
+  else Ω.boundaryStraightener (Ω.boundaryIndex x.property h)
 
 /-- A point lies in the set of its straightener. -/
 theorem mem_straightenerAt (x : closure Ω.carrier) :
@@ -309,7 +309,7 @@ theorem mem_straightenerAt (x : closure Ω.carrier) :
   · rw [straightenerAt, dite_eq_left h]
     exact mem_ball_self (Ω.interiorRadius_pos h)
   · rw [straightenerAt, dite_eq_right h]
-    exact Ω.mem_ball_boundaryIndex x.2 h
+    exact Ω.mem_ball_boundaryIndex x.property h
 
 /-! ### The closure as a manifold with boundary -/
 
@@ -383,7 +383,7 @@ theorem Straightener.extend_target (S : Ω.Straightener) :
   constructor
   · rintro ⟨y, hy, rfl⟩
     have hτ : S.tau ((𝓡∂ n) y) ∈ S.B := hy
-    exact ⟨S.tau ((𝓡∂ n) y), ⟨S.tau_mem_closure y.2 hτ, hτ⟩, S.sigma_tau _⟩
+    exact ⟨S.tau ((𝓡∂ n) y), ⟨S.tau_mem_closure y.property hτ, hτ⟩, S.sigma_tau _⟩
   · rintro ⟨x, ⟨hxcl, hxB⟩, rfl⟩
     refine ⟨S.chart ⟨x, hxcl⟩, S.chart.map_source hxB, ?_⟩
     exact S.chart_apply_coe (x := ⟨x, hxcl⟩) hxB

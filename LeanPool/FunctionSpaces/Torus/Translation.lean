@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FunctionSpaces.Torus.Coefficients
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.MeasureTheory.Group.Integral
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -76,7 +77,7 @@ theorem norm_prod_sub_one_le {ι : Type*} (s : Finset ι) (a : ι → ℂ) (ha :
 theorem norm_mFourier_sub_one_le (k : d → ℤ) (h : UnitAddTorus d) :
     ‖mFourier k h - 1‖ ≤ 2 * π * Fintype.card d * deg k * ‖h‖ := by
   have h1 : ‖mFourier k h - 1‖ ≤ ∑ i, ‖AddCircle.fourier (k i) (h i) - 1‖ :=
-    norm_prod_sub_one_le Finset.univ _ fun i => by simp [AddCircle.fourier_apply, Circle.norm_coe]
+    norm_prod_sub_one_le Finset.univ _ fun i => by simp [Circle.norm_coe]
   refine h1.trans ?_
   calc ∑ i, ‖AddCircle.fourier (k i) (h i) - 1‖ ≤ ∑ _i : d, 2 * π * (deg k : ℝ) * ‖h‖ := by
         refine Finset.sum_le_sum fun i _ => (norm_fourier_sub_one_le (k i) (h i)).trans ?_

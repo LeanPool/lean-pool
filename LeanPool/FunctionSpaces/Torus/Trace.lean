@@ -91,7 +91,8 @@ theorem restrictFace_trigMonomial (k : Fin (n + 1) → ℤ) :
     restrictFace n (trigMonomial k) = trigMonomial (Fin.tail k) := by
   ext x'
   simp only [compLinear_apply, face_apply, trigMonomial_apply, mFourier, ContinuousMap.coe_mk,
-    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, AddCircle.fourier_eval_zero, one_mul, Fin.tail]
+    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, AddCircle.fourier_eval_zero, one_mul,
+    Fin.tail]
 
 /-- A monomial on a line is a multiple of a one-variable monomial:
 `e_k(t, x') = e_{k'}(x') e_{k_0}(t)`. -/
@@ -247,7 +248,8 @@ theorem star_trigMonomial {d : Type*} [Fintype d] (k : d → ℤ) :
   ext x
   simp only [BoundedContinuousFunction.star_apply, trigMonomial_apply, mFourier,
     ContinuousMap.coe_mk, Pi.neg_apply, AddCircle.fourier_neg]
-  rw [show star (∏ i, (AddCircle.fourier (k i)) (x i)) = (starRingEnd ℂ) (∏ i, (AddCircle.fourier (k i)) (x i)) from
+  rw [show star (∏ i, (AddCircle.fourier (k i)) (x i)) =
+    (starRingEnd ℂ) (∏ i, (AddCircle.fourier (k i)) (x i)) from
     rfl, map_prod]
 
 /-- The conjugate of a trigonometric polynomial of degree `< m` has degree `< m`. -/
@@ -344,11 +346,10 @@ theorem fejerFace_cons_zero {m : ℕ} (hm : 1 ≤ m) (x' : UnitAddTorus (Fin n))
     fejerFace n m (Fin.cons 0 x') = 1 := by
   have hm' : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.one_le_iff_ne_zero.1 hm)
   rw [fejerFace_apply, dirichletSum_cons]
-  simp only [AddCircle.fourier_eval_zero, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one,
-    Complex.norm_natCast]
+  simp only [AddCircle.fourier_eval_zero, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    mul_one, Complex.norm_natCast]
   push_cast
   field_simp
-  exact div_self (by exact_mod_cast hm')
 
 /-- `∫ φ_m = 1/m`. -/
 theorem lintegral_enorm_fejerFace {m : ℕ} (hm : 1 ≤ m) :
@@ -474,8 +475,7 @@ theorem traceOnApprox_apply (a : UnitAddTorus (Fin (n + 1)) →ᵇ ℂ)
         LinearEquiv.ofInjective (toLpR p (Fin (n + 1))) (toLpR_injective p _) a :=
     Subtype.ext (by rw [LinearEquiv.ofInjective_apply]; rfl)
   simp only [traceOnApprox, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
-      he,
-    LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply]
+    he, LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply]
 
 /-- The constant `(2⌈p/2⌉)^(1/p)` of the trace inequality. -/
 noncomputable def traceConstTorus : ℝ≥0∞ := ((2 * ⌈p.toReal / 2⌉₊ : ℕ) : ℝ≥0∞) ^ p.toReal⁻¹
@@ -488,13 +488,13 @@ noncomputable def traceBound (n : ℕ) (hp : p ≠ ∞) :
   ApproximationScheme.TraceBound.ofSubmodule (traceOnApprox p n)
     (fun m g hg => by
       obtain ⟨a, ha, hag⟩ := hg
-      have hg' : g = ⟨toLpR p (Fin (n + 1)) a, hag ▸ g.2⟩ := Subtype.ext hag.symm
+      have hg' : g = ⟨toLpR p (Fin (n + 1)) a, hag ▸ g.property⟩ := Subtype.ext hag.symm
       rw [hg', traceOnApprox_apply]
       exact FunctionScheme.toLp_mem_toLp (restrictFace_mem_trigPoly ha))
     (traceConstTorus p) (ENNReal.rpow_ne_top_of_nonneg (by positivity) (ENNReal.natCast_ne_top _))
     (fun m hm g hg => by
       obtain ⟨a, ha, hag⟩ := hg
-      have hg' : g = ⟨toLpR p (Fin (n + 1)) a, hag ▸ g.2⟩ := Subtype.ext hag.symm
+      have hg' : g = ⟨toLpR p (Fin (n + 1)) a, hag ▸ g.property⟩ := Subtype.ext hag.symm
       rw [hg', traceOnApprox_apply, enorm_toLpR, enorm_toLpR]
       refine (eLpNorm_restrictFace_le ha (Fact.out) hp).trans_eq ?_
       rw [traceConstTorus, one_div, Nat.cast_mul, Nat.cast_mul, ← mul_assoc, Nat.cast_mul,
