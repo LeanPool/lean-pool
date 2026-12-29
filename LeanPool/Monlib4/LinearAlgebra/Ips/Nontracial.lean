@@ -169,7 +169,7 @@ omit [DecidableEq k] [(i : k) → DecidableEq (s i)] in
 theorem Module.Dual.pi.IsFaithfulPosMap.map_star (hψ : ∀ i,
   (ψ i).IsFaithfulPosMap) (x : PiMat ℂ k s) :
     pi ψ (star x) = star (pi ψ x) :=
-  pi.IsPosMap.isReal (fun i => (hψ i).1) x
+  pi.IsPosMap.isReal (fun i => (hψ i).toIsPosMap) x
 
 omit [DecidableEq k] in
 theorem Nontracial.Pi.unit_adjoint_eq [hψ : ∀ i, (ψ i).IsFaithfulPosMap] :
@@ -685,15 +685,19 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.psi (hψ : ∀ i, (ψ i).IsFai
   { toFun := fun x => Module.Dual.pi.IsFaithfulPosMap.psiToFun' hψ hψ₂ t r x
     invFun := fun x => Module.Dual.pi.IsFaithfulPosMap.psiInvFun' hψ₂ hψ t r x
     left_inv := fun x => by
-      withPiInnerTac[ψ]
-      withPiInnerTac[ψ₂]
-      obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne x
-      simp only [map_sum, Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv]
+      dsimp only
+      obtain ⟨α, β, h⟩ := withPiInner[ψ] (withPiInner[ψ₂] (LinearMap.exists_sum_rankOne x))
+      rw [h, map_sum, map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      exact withPiInner[ψ] (withPiInner[ψ₂]
+        (Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv t r (α i) (β i)))
     right_inv := fun x => by
-      withPiInnerTac[ψ]
-      withPiInnerTac[ψ₂]
+      dsimp only
       obtain ⟨α, β, rfl⟩ := x.eq_span
-      simp only [Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv, map_sum]
+      rw [map_sum, map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      exact withPiInner[ψ] (withPiInner[ψ₂]
+        (Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv t r (α i) (β i)))
     map_add' := fun x y => by simp_rw [map_add]
     map_smul' := fun r x => by
       simp_all }

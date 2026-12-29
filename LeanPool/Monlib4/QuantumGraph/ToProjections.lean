@@ -443,7 +443,7 @@ theorem Qam.fdOrthogonalProjection_eq_sum_rankOne [hφ : φ.IsFaithfulPosMap]
     withMatrixQuantum[φ]
       (∀ b : OrthonormalBasis ι ℂ U,
         Qam.fdOrthogonalProjection (φ := φ) U =
-          ∑ i : ι, ((rankOne ℂ (b i).1 (b i).1 : L(ℍ)) : l(ℍ))) := by
+          ∑ i : ι, ((rankOne ℂ (b i).val (b i).val : L(ℍ)) : l(ℍ))) := by
   withMatrixQuantumCtx[φ]
   intro b
   let : AddCommGroup U := Submodule.addCommGroup U
@@ -457,7 +457,7 @@ theorem Qam.fdOrthogonalProjection_eq_sum_rankOne [hφ : φ.IsFaithfulPosMap]
     @Submodule.HasOrthogonalProjection.ofCompleteSpace ℂ ℍ _ _ _ U completeU
   unfold Qam.fdOrthogonalProjection
   change ((orthogonalProjection' U : L(ℍ)) : l(ℍ)) =
-    ∑ i : ι, ((rankOne ℂ (b i).1 (b i).1 : L(ℍ)) : l(ℍ))
+    ∑ i : ι, ((rankOne ℂ (b i).val (b i).val : L(ℍ)) : l(ℍ))
   rw [← ContinuousLinearMap.toLinearMap_sum,
     @OrthonormalBasis.orthogonalProjection'_eq_sum_rankOne ι ℂ _ ℍ _ _ _ U completeU b]
 
@@ -513,11 +513,11 @@ theorem Qam.IdempotentAndReal.eq [hφ : φ.IsFaithfulPosMap]
     (A =
       ∑ i,
         LinearMap.mulLeft ℂ
-          (((Qam.onbOfIdempotentAndReal hA1 hA2 i).1 * φ.matrix)) *
+          (((Qam.onbOfIdempotentAndReal hA1 hA2 i).val * φ.matrix)) *
           (LinearMap.adjoint
             (LinearMap.mulRight ℂ
               (φ.matrix *
-                (Qam.onbOfIdempotentAndReal hA1 hA2 i).1)))) := by
+                (Qam.onbOfIdempotentAndReal hA1 hA2 i).val)))) := by
   withMatrixQuantumCtx[φ]
   let U := Qam.submoduleOfIdempotentAndReal hA1 hA2
   let : AddCommGroup U := Submodule.addCommGroup U
@@ -573,15 +573,15 @@ theorem Qam.zero_reflIdempotent [hφ : φ.IsFaithfulPosMap] (a : l(ℍ)) : Qam.r
 /-- Number of edges of a real QAM, computed as the rank of its associated submodule. -/
 @[reducible]
 noncomputable def RealQam.edges [hφ : φ.IsFaithfulPosMap] {x : l(ℍ)} (hx : RealQam hφ x) : ℕ :=
-  FiniteDimensional.finrank ℂ (Qam.submoduleOfIdempotentAndReal hx.1 hx.2)
+  FiniteDimensional.finrank ℂ (Qam.submoduleOfIdempotentAndReal hx.toIdempotent hx.toIsReal)
 
 /-- Edge-count function on the subtype of real QAMs. -/
 @[reducible]
 noncomputable def RealQam.edges' [hφ : φ.IsFaithfulPosMap] : { x :
     ℍ →ₗ[ℂ] ℍ // RealQam hφ x } → ℕ := fun x =>
   FiniteDimensional.finrank ℂ
-    (Qam.submoduleOfIdempotentAndReal (Set.mem_ofPred.mp (Subtype.mem x)).1
-      (Set.mem_ofPred.mp (Subtype.mem x)).2)
+    (Qam.submoduleOfIdempotentAndReal (Set.mem_ofPred.mp (Subtype.mem x)).toIdempotent
+      (Set.mem_ofPred.mp (Subtype.mem x)).toIsReal)
 
 theorem RealQam.edges_eq [hφ : φ.IsFaithfulPosMap] {A : l(ℍ)} (hA : RealQam hφ A) :
     withMatrixQuantum[φ]
@@ -596,30 +596,30 @@ theorem RealQam.edges_eq [hφ : φ.IsFaithfulPosMap] {A : l(ℍ)} (hA : RealQam 
     hφ.matrixIsPosDef.1.eq, ← Matrix.mul_assoc, sig_apply_matrix_hMul_posDef']
   have :
     ∀ x : Fin (FiniteDimensional.finrank ℂ ↥U),
-      ((Qam.onbOfIdempotentAndReal hA1 hA2 x).1 * φ.matrix * φ.matrix⁻¹ * φ.matrix *
-            (Qam.onbOfIdempotentAndReal hA1 hA2 x).1ᴴ).trace =
+      ((Qam.onbOfIdempotentAndReal hA1 hA2 x).val * φ.matrix * φ.matrix⁻¹ * φ.matrix *
+            (Qam.onbOfIdempotentAndReal hA1 hA2 x).valᴴ).trace =
         1 := by
     intro x
     calc
-      ((Qam.onbOfIdempotentAndReal hA1 hA2 x).1 * φ.matrix * φ.matrix⁻¹ * φ.matrix *
-              (Qam.onbOfIdempotentAndReal hA1 hA2 x).1ᴴ).trace =
-          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).1 * hφ.matrixIsPosDef.rpow 1 *
+      ((Qam.onbOfIdempotentAndReal hA1 hA2 x).val * φ.matrix * φ.matrix⁻¹ * φ.matrix *
+              (Qam.onbOfIdempotentAndReal hA1 hA2 x).valᴴ).trace =
+          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).val * hφ.matrixIsPosDef.rpow 1 *
                   hφ.matrixIsPosDef.rpow (-1) *
                 φ.matrix *
-              (Qam.onbOfIdempotentAndReal hA1 hA2 x).1ᴴ).trace :=
+              (Qam.onbOfIdempotentAndReal hA1 hA2 x).valᴴ).trace :=
         by simp_rw [PosDef.rpow_one_eq_self, PosDef.rpow_neg_one_eq_inv_self]
       _ =
-          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).1 *
+          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).val *
                   (hφ.matrixIsPosDef.rpow 1 * hφ.matrixIsPosDef.rpow (-1)) *
                 φ.matrix *
-              (Qam.onbOfIdempotentAndReal hA1 hA2 x).1ᴴ).trace :=
+              (Qam.onbOfIdempotentAndReal hA1 hA2 x).valᴴ).trace :=
         by simp_rw [Matrix.mul_assoc]
       _ =
-          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).1 * φ.matrix *
-              (Qam.onbOfIdempotentAndReal hA1 hA2 x).1ᴴ).trace :=
+          ((Qam.onbOfIdempotentAndReal hA1 hA2 x).val * φ.matrix *
+              (Qam.onbOfIdempotentAndReal hA1 hA2 x).valᴴ).trace :=
         by simp_rw [PosDef.rpow_mul_rpow, add_neg_cancel, PosDef.rpow_zero, Matrix.mul_one]
-      _ = inner ℂ (Qam.onbOfIdempotentAndReal hA1 hA2 x).1
-          (Qam.onbOfIdempotentAndReal hA1 hA2 x).1 := by
+      _ = inner ℂ (Qam.onbOfIdempotentAndReal hA1 hA2 x).val
+          (Qam.onbOfIdempotentAndReal hA1 hA2 x).val := by
           rw [Module.Dual.IsFaithfulPosMap.inner_eq' hφ, ← trace_mul_cycle]
       _ = inner ℂ (Qam.onbOfIdempotentAndReal hA1 hA2 x)
           (Qam.onbOfIdempotentAndReal hA1 hA2 x) := rfl
@@ -679,8 +679,8 @@ theorem RealQam.edges_eq_zero_iff [hφ : φ.IsFaithfulPosMap] {A : l(ℍ)} (hA :
     rw [RealQam.edges] at h
     have h' := h
     simp only [Submodule.finrank_eq_zero] at h
-    rw [Qam.IdempotentAndReal.eq hA.1 hA.2]
-    let u := Qam.onbOfIdempotentAndReal hA.1 hA.2
+    rw [Qam.IdempotentAndReal.eq hA.toIdempotent hA.toIsReal]
+    let u := Qam.onbOfIdempotentAndReal hA.toIdempotent hA.toIsReal
     apply Finset.sum_eq_zero
     intro i _
     rw [finrank_zero_iff_forall_zero.mp h' (u i)]
@@ -718,11 +718,11 @@ theorem RealQam.edges_eq_dim_iff [hφ : φ.IsFaithfulPosMap] {A : l(ℍ)} (hA : 
   · intro h
     rw [RealQam.edges] at h
     simp only [finrank_top] at h
-    let U := Qam.submoduleOfIdempotentAndReal hA.1 hA.2
+    let U := Qam.submoduleOfIdempotentAndReal hA.toIdempotent hA.toIsReal
     have hU : U = (⊤ : Submodule ℂ ℍ) := Submodule.eq_top_of_finrank_eq h
     rw [← Function.Injective.eq_iff (LinearEquiv.injective (hφ.psi (ψ := φ) 0 (1 / 2))),
       psi_apply_complete_graph]
-    have t1 := Qam.orthogonalProjection'_eq hA.1 hA.2
+    have t1 := Qam.orthogonalProjection'_eq hA.toIdempotent hA.toIsReal
     have : Qam.fdOrthogonalProjection (φ := φ) U = 1 := by
       rw [hU]
       unfold Qam.fdOrthogonalProjection
@@ -780,9 +780,9 @@ theorem RealQam.edges_eq_one_iff [hφ : φ.IsFaithfulPosMap] {A : l(ℍ)} (hA : 
     (hA.edges = 1 ↔
       ∃ x : { x : ℍ // x ≠ 0 },
         A =
-          (1 / (‖x.1‖ ^ 2 : ℂ)) •
-            (LinearMap.mulLeft ℂ (x.1 * φ.matrix) *
-              LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.1)))) := by
+          (1 / (‖x.val‖ ^ 2 : ℂ)) •
+            (LinearMap.mulLeft ℂ (x.val * φ.matrix) *
+              LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.val)))) := by
   withMatrixQuantumCtx[φ]
   constructor
   · intro h

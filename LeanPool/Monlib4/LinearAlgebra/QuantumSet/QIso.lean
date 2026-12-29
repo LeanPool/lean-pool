@@ -255,7 +255,7 @@ theorem QFun.self_comp_adjoint_eq_id_of_map_comul
   simp only [LinearMap.comp_assoc, ← LinearMap.rTensor_comp]
   simp only [← LinearMap.comp_assoc] at h ⊢
   rw [h]
-  simp only [LinearMap.comp_assoc, hp.1]
+  simp only [LinearMap.comp_assoc, hp.map_unit]
   rw [← LinearMap.comp_assoc _ _ (lT (H ⊗[ℂ] B₂) _),
     ← LinearMap.lTensor_comp, ← LinearMap.comp_assoc _ _ (lT H _),
     ← LinearMap.lTensor_comp, ← LinearMap.comp_assoc _ _ (lT _ _)]
@@ -460,8 +460,8 @@ theorem QFun.map_comul_of_inv_eq_adjoint
 theorem QFun.qBijective_iff_inv_eq_adjoint
   {P : (B₁ ⊗[ℂ] H) →ₗ[ℂ] (H ⊗[ℂ] B₂)} (hp : QFun H P) :
   hp.qBijective ↔ P ∘ₗ LinearMap.adjoint P = 1 ∧ LinearMap.adjoint P ∘ₗ P = 1 :=
-⟨fun h => ⟨hp.self_comp_adjoint_eq_id_of_map_comul h.2,
-  hp.adjoint_comp_self_eq_id_of_map_counit h.1⟩,
+⟨fun h => ⟨hp.self_comp_adjoint_eq_id_of_map_comul h.map_comul,
+  hp.adjoint_comp_self_eq_id_of_map_counit h.map_counit⟩,
   fun ⟨h1, h2⟩ => ⟨hp.map_counit_of_adjoint_comp_self_eq_id h2,
   hp.map_comul_of_inv_eq_adjoint h1 h2⟩⟩
 

@@ -142,10 +142,16 @@ theorem _root_.Matrix.smulPosDef_isPosDef_iff {𝕜 : Type*} [RCLike 𝕜] {n :
     have := congrFun h j
     simp [a] at this
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have h2' := (Matrix.posDef_iff_dotProduct_mulVec.mp h).2
-    simp_rw [smul_mulVec_assoc, dotProduct_smul, smul_eq_mul] at h2'
-    specialize h2' (x := a) ha2
-    simp_all
+  · have h2' := (Matrix.posDef_iff_dotProduct_mulVec.mp h).2 ha2
+    have hq' := (Matrix.posDef_iff_dotProduct_mulVec.mp hQ).2 ha2
+    rw [smul_mulVec_assoc, dotProduct_smul, smul_eq_mul] at h2'
+    obtain ⟨s, hs⟩ := (RCLike.pos_toNNReal_units _).mp hq'
+    rw [hs, RCLike.pos_def, RCLike.mul_re, RCLike.ofReal_re, RCLike.ofReal_im,
+      mul_zero, sub_zero, RCLike.mul_im, RCLike.ofReal_re, RCLike.ofReal_im,
+      mul_zero, zero_add] at h2'
+    exact RCLike.pos_def.mpr
+      ⟨pos_of_mul_pos_left h2'.1 (NNReal.coe_nonneg _),
+        (mul_eq_zero.mp h2'.2).resolve_right (NNReal.coe_ne_zero.mpr s.ne_zero)⟩
   · obtain ⟨s, rfl⟩ := (RCLike.pos_toNNReal_units r).mp h
     exact PosDef.smul hQ _
 
@@ -252,7 +258,8 @@ theorem _root_.Matrix.PosDef.commutes_iff_rpow_commutes {𝕜 : Type*} [RCLike �
       rw [IsHermitian.spectral_theorem'' hQ.1]
       rw [innerAut_eq_iff, _root_.map_smul, innerAut_apply_one, smul_one_eq_diagonal,
         diagonal_eq_diagonal_iff]
-      simp_all
+      intro i
+      simp only [Function.comp_apply, this i, RCLike.ofReal_re]
     · rintro ⟨α, hα⟩
       use ((RCLike.re α ^ (r : ℝ) : ℝ) : 𝕜)
       rw [PosDef.rpow_cast hQ _ hα, smul_onePosDef_rpow_eq]
@@ -288,13 +295,13 @@ theorem sig_eq_id_iff [hφ : φ.IsFaithfulPosMap] (k : ℝ) :
   · by_cases H : IsEmpty n
     · simp only [Module.Dual.IsTracial, Module.Dual.apply,
         trace_iff, AlgEquiv.ext_iff, sig_apply,
-        ← Matrix.ext_iff]
-      simp_all
+        ← Matrix.ext_iff, IsEmpty.forall_iff, implies_true,
+        Fintype.sum_empty, or_true]
     · rw [not_isEmpty_iff] at H
       let nk : ℝˣ := Units.mk0 k hk
       have nk2 : k = (nk : ℝ) := rfl
       simp_rw [hk, false_or, nk2]
-      rw [(Module.Dual.IsPosMap.isTracial_iff hφ.1)]
+      rw [(Module.Dual.IsPosMap.isTracial_iff hφ.toIsPosMap)]
       refine ⟨fun h => ?_, ?_⟩
       on_goal 2 =>
         rintro ⟨α, hα⟩
@@ -338,16 +345,19 @@ theorem Module.Dual.pi_isTracial_iff {k : Type*} [Fintype k]
   · intro h x y
     simp [h _ _]
 
+theorem matrix_isStarAlgebra_modAut_star [hφ : φ.IsFaithfulPosMap] (r : ℝ) (x : Matrix n n ℂ) :
+    star (sig hφ r x) = sig hφ (-r) (star x) := by
+  simp_rw [sig_apply, star_mul, star_eq_conjTranspose,
+    neg_neg, (Matrix.PosDef.rpow.isPosDef _ _).1.eq,
+    mul_assoc]
+
 /-- The modular star-algebra structure on matrices induced by a faithful positive functional. -/
 @[reducible]
 noncomputable def Matrix.isStarAlgebra [hφ : φ.IsFaithfulPosMap] :
     starAlgebra (Matrix n n ℂ) where
   modAut := sig hφ
   modAut_trans := Module.Dual.IsFaithfulPosMap.sig_trans_sig
-  modAut_star r x := by
-    simp_rw [sig_apply, star_mul, star_eq_conjTranspose,
-      neg_neg, (Matrix.PosDef.rpow.isPosDef _ _).1.eq,
-      mul_assoc]
+  modAut_star := matrix_isStarAlgebra_modAut_star
 
 @[reducible, instance]
 noncomputable def Module.Dual.IsFaithfulPosMap.innerProductAlgebra [hφ : φ.IsFaithfulPosMap] :
@@ -468,7 +478,7 @@ private theorem piSig_apply (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
   rfl
 
 omit [Fintype k] [DecidableEq k] in
-private theorem piSig_trans_sig [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x y : ℝ) :
+theorem piSig_trans_sig [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x y : ℝ) :
     (piSig hψ x).trans (piSig hψ y) = piSig hψ (x + y) := by
   ext a i j l
   change sig (hψ i) y (sig (hψ i) x (a i)) j l =
@@ -476,7 +486,7 @@ private theorem piSig_trans_sig [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x y : �
   rw [← AlgEquiv.trans_apply, Module.Dual.IsFaithfulPosMap.sig_trans_sig]
 
 omit [Fintype k] [DecidableEq k] in
-private theorem piSig_star (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
+theorem piSig_star (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
     (z : ℝ) (x : PiMat ℂ k s) :
     star (piSig hψ z x) = piSig hψ (-z) (star x) := by
   funext i
@@ -491,8 +501,8 @@ private theorem piSig_star (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
 noncomputable def PiMat.isStarAlgebra [_hψ : ∀ i, (ψ i).IsFaithfulPosMap] :
     starAlgebra (PiMat ℂ k s) where
   modAut := piSig _hψ
-  modAut_trans := by exact piSig_trans_sig
-  modAut_star := by exact piSig_star _hψ
+  modAut_trans := piSig_trans_sig
+  modAut_star := piSig_star _hψ
 
 
 -- attribute [-instance] Pi.module.Dual.isNormedAddCommGroupOfRing
@@ -532,40 +542,64 @@ def Module.Dual.pi.IsFaithfulPosMap.innerProductAlgebra
       add_left := inner_add_left
       smul_left := inner_smul_left }
 
+omit [DecidableEq k] in
+theorem pi_quantumSet_modAut_isSymmetric [hψ : Π i, (ψ i).IsFaithfulPosMap]
+    (r : ℝ) (x y : PiMat ℂ k s) :
+    letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+    withPiInner[ψ] (inner ℂ (modAut r x) y = inner ℂ x (modAut r y)) :=
+  letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+  withPiInner[ψ] (by
+    rw [inner_pi_eq_sum, inner_pi_eq_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    let : starAlgebra (Matrix (s i) (s i) ℂ) := Matrix.isStarAlgebra (φ := ψ i)
+    let : QuantumSet (Matrix (s i) (s i) ℂ) :=
+      Module.Dual.IsFaithfulPosMap.quantumSet (φ := ψ i)
+    exact QuantumSet.modAut_isSymmetric (A := Matrix (s i) (s i) ℂ) r (x i) (y i))
+
+omit [DecidableEq k] in
+theorem pi_quantumSet_inner_star_left [hψ : Π i, (ψ i).IsFaithfulPosMap]
+    (x y z : PiMat ℂ k s) :
+    letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+    withPiInner[ψ] (inner ℂ (x * y) z = inner ℂ y (modAut (-0) (star x) * z)) :=
+  letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+  withPiInner[ψ] (by
+    rw [inner_pi_eq_sum, inner_pi_eq_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    change inner ℂ ((x i) * (y i)) (z i) =
+      inner ℂ (y i) ((piSig hψ (-0) (star x)) i * z i)
+    simp only [neg_zero, piSig_apply, Pi.star_apply, sig_apply,
+      PosDef.rpow_zero, one_mul, mul_one, star_eq_conjTranspose]
+    exact Module.Dual.IsFaithfulPosMap.inner_left_hMul (φ := ψ i) (x i) (y i) (z i))
+
+omit [DecidableEq k] in
+theorem pi_quantumSet_inner_conj_left [hψ : Π i, (ψ i).IsFaithfulPosMap]
+    (x y z : PiMat ℂ k s) :
+    letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+    withPiInner[ψ] (inner ℂ (x * y) z = inner ℂ x (z * modAut (-0 - 1) (star y))) :=
+  letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ);
+  withPiInner[ψ] (by
+    rw [inner_pi_eq_sum, inner_pi_eq_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    change inner ℂ ((x i) * (y i)) (z i) =
+      inner ℂ (x i) (z i * (piSig hψ (-0 - 1) (star y)) i)
+    simp only [neg_zero, zero_sub, piSig_apply, Pi.star_apply, sig_apply,
+      neg_neg, PosDef.rpow_one_eq_self, PosDef.rpow_neg_one_eq_inv_self,
+      star_eq_conjTranspose]
+    exact Module.Dual.IsFaithfulPosMap.inner_right_conj (hψ i) (x i) (y i) (z i))
+
 @[reducible, instance]
 noncomputable instance Module.Dual.pi.IsFaithfulPosMap.quantumSet
   [hψ : Π i, (ψ i).IsFaithfulPosMap] :
-    @QuantumSet (PiMat ℂ k s) (PiMat.isStarAlgebra (ψ := ψ)) := by
+    @QuantumSet (PiMat ℂ k s) (PiMat.isStarAlgebra (ψ := ψ)) :=
   letI : starAlgebra (PiMat ℂ k s) := PiMat.isStarAlgebra (ψ := ψ)
-  exact withPiInner[ψ]
+  withPiInner[ψ]
   { k := 0
-    modAut_isSymmetric r x y := by
-      rw [inner_pi_eq_sum, inner_pi_eq_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      let : starAlgebra (Matrix (s i) (s i) ℂ) := Matrix.isStarAlgebra (φ := ψ i)
-      let : QuantumSet (Matrix (s i) (s i) ℂ) :=
-        Module.Dual.IsFaithfulPosMap.quantumSet (φ := ψ i)
-      exact QuantumSet.modAut_isSymmetric (A := Matrix (s i) (s i) ℂ) r (x i) (y i)
-    inner_star_left x y z := by
-      rw [inner_pi_eq_sum, inner_pi_eq_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      change inner ℂ ((x i) * (y i)) (z i) =
-        inner ℂ (y i) ((piSig hψ (-0) (star x)) i * z i)
-      simp only [neg_zero, piSig_apply, Pi.star_apply, sig_apply,
-        PosDef.rpow_zero, one_mul, mul_one, star_eq_conjTranspose]
-      exact Module.Dual.IsFaithfulPosMap.inner_left_hMul (φ := ψ i) (x i) (y i) (z i)
-    inner_conj_left x y z := by
-      rw [inner_pi_eq_sum, inner_pi_eq_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      change inner ℂ ((x i) * (y i)) (z i) =
-        inner ℂ (x i) (z i * (piSig hψ (-0 - 1) (star y)) i)
-      simp only [neg_zero, zero_sub, piSig_apply, Pi.star_apply, sig_apply,
-        neg_neg, PosDef.rpow_one_eq_self, PosDef.rpow_neg_one_eq_inv_self,
-        star_eq_conjTranspose]
-      exact Module.Dual.IsFaithfulPosMap.inner_right_conj (hψ i) (x i) (y i) (z i)
+    modAut_isSymmetric := pi_quantumSet_modAut_isSymmetric
+    inner_star_left := pi_quantumSet_inner_star_left
+    inner_conj_left := pi_quantumSet_inner_conj_left
     n := Σ i, (s i) × (s i)
     nIsFintype := inferInstance
     nIsDecidableEq := inferInstance
@@ -655,7 +689,7 @@ theorem LinearMap.pi_mul'_comp_mul'_adjoint_of_delta_form {δ : ℂ}
     rw [← LinearMap.comp_apply, LinearMap.mul'_comp_mul'_adjoint_of_delta_form (φ := φ i),
       hφ₂ i]
     rfl]
-  simp [Matrix.includeBlock_apply, Pi.smul_apply]
+  rw [map_smul]
 
 theorem Qam.Nontracial.delta_pos [Nonempty n] {φ : Module.Dual ℂ (Matrix n n ℂ)}
     [hφ : φ.IsFaithfulPosMap] : 0 < φ.matrix⁻¹.trace :=
