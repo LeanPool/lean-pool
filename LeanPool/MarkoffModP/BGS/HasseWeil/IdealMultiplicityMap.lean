@@ -38,9 +38,9 @@ theorem multiplicity_map_eq_ramificationIdx_mul
     multiplicity w.asIdeal (I.map (algebraMap R S)) =
       w.asIdeal.ramificationIdx R * multiplicity v.asIdeal I := by
   refine multiplicity_eq_of_emultiplicity_eq_some ?_
-  rw [Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul
+  rw [ramificationIdx'
       hI v.irreducible w.irreducible w.ne_bot,
-    Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
+    Ideal.ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
     Nat.cast_mul,
     (FiniteMultiplicity.of_prime_left v.prime hI).emultiplicity_eq_multiplicity]
 
