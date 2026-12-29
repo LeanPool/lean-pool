@@ -93,7 +93,7 @@ def RecutCoreSupplyFluxAtSupGrad (M : ABKModel d)
           (∀ x ∈ openCubeSet (originCube d m), G x = u.grad x - v.grad x) →
           CoarseGrainingSupMultiscale (originCube d m) (homK M)
             Ccg (homS M) (homS M / 4)
-            (recutOrderTop : FractionalOrder).1 (recutExponent d hd1).exponent.toReal
+            (recutOrderTop : FractionalOrder).val (recutExponent d hd1).exponent.toReal
             ((Annealed.sigmaBar M m : ℝ))
             (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
               (recutOrderBase M hlog))
@@ -308,7 +308,7 @@ theorem spineDatumRecutCoreFluxAtHalfSupGrad_of_supply [NeZero d] (hd1 : 1 ≤ d
     recutExponent_quotient d hd1
   have hguard : homS M + (d : ℝ) / (recutExponent d hd1).exponent.toReal ≤ 1 / 2 := by
     rw [hquot]; linarith only [hquarter]
-  have hss2 : homS M < (recutOrderTop : FractionalOrder).1 := by
+  have hss2 : homS M < (recutOrderTop : FractionalOrder).val := by
     rw [recutOrderTop_val]; linarith only [hquarter]
   obtain ⟨hs2lt, hs2gt⟩ := recutOrderTop_window d hd1
   have hgapexp := recutOrderTop_gapExponent

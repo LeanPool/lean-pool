@@ -45,7 +45,7 @@ variable {d : ℕ}
 
 private theorem shellIncrement_translateCutoffSample (z : Vec d)
     (omega : CutoffSample d) (n L : ℤ) :
-    shellIncrement (translateCutoffSample z omega).1 n L =
+    shellIncrement (translateCutoffSample z omega).val n L =
       ShellField.translate z (shellIncrement omega.val n L) := by
   rw [translateCutoffSample_val]
   unfold shellIncrement

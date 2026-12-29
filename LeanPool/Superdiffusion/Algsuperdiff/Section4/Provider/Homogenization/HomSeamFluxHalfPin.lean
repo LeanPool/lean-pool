@@ -288,14 +288,14 @@ the printed exponent, `C_gap` and `C_en⁰` — no `M`, hence no `γ`. -/
 def recutCwHalfEnvelope (d : ℕ) (hd1 : 1 ≤ d) (Ccg Cgap Cen0 : ℝ) : ℝ :=
   2 * ((1 * Ccg * (1 : ℝ)⁻¹ * Cen0 +
         1 * Ccg * (1 : ℝ) ^ (-(9 / 2) : ℝ) *
-          ((recutOrderTop : FractionalOrder).1 - 1 * (1 / 4))⁻¹ *
+          ((recutOrderTop : FractionalOrder).val - 1 * (1 / 4))⁻¹ *
           cgOverlapDataConst d recutOrderTop (recutExponent d hd1) *
-          homGapConstAt (recutOrderTop : FractionalOrder).1 / Cgap) +
+          homGapConstAt (recutOrderTop : FractionalOrder).val / Cgap) +
       (recutKtestHalfBound d hd1 * Ccg * (7 / 8 : ℝ)⁻¹ * Cen0 +
         recutKtestHalfBound d hd1 * Ccg * (7 / 8 : ℝ) ^ (-(9 / 2) : ℝ) *
-          ((recutOrderTop : FractionalOrder).1 - 7 / 8 * (1 / 4))⁻¹ *
+          ((recutOrderTop : FractionalOrder).val - 7 / 8 * (1 / 4))⁻¹ *
           cgOverlapDataConst d recutOrderTop (recutExponent d hd1) *
-          homGapConstAt (recutOrderTop : FractionalOrder).1 / Cgap))
+          homGapConstAt (recutOrderTop : FractionalOrder).val / Cgap))
 
 /-- **THE ENVELOPE LEMMA.**
 
@@ -340,28 +340,28 @@ theorem recutCwHalfEnvelope_nonneg (d : ℕ) (hd1 : 1 ≤ d) {Ccg Cgap Cen0 : �
     have hCdata0 : (0 : ℝ) ≤ cgOverlapDataConst d recutOrderTop (recutExponent d hd1) :=
       cgOverlapDataConst_nonneg d recutOrderTop (recutExponent d hd1)
         (holderHalf_window (p := recutExponent d hd1) hs2lt hs2gt).1
-    have hG0 : (0 : ℝ) ≤ homGapConstAt (recutOrderTop : FractionalOrder).1 :=
+    have hG0 : (0 : ℝ) ≤ homGapConstAt (recutOrderTop : FractionalOrder).val :=
       homGapConstAt_nonneg recutOrderTop_gapExponent
-    have hw1 : (0 : ℝ) ≤ ((recutOrderTop : FractionalOrder).1 - 1 * (1 / 4))⁻¹ := by
+    have hw1 : (0 : ℝ) ≤ ((recutOrderTop : FractionalOrder).val - 1 * (1 / 4))⁻¹ := by
       rw [recutOrderTop_val]; norm_num
-    have hw2 : (0 : ℝ) ≤ ((recutOrderTop : FractionalOrder).1 - 7 / 8 * (1 / 4))⁻¹ := by
+    have hw2 : (0 : ℝ) ≤ ((recutOrderTop : FractionalOrder).val - 7 / 8 * (1 / 4))⁻¹ := by
       rw [recutOrderTop_val]; norm_num
     have hp1 : (0 : ℝ) ≤ (1 : ℝ) ^ (-(9 / 2) : ℝ) := Real.rpow_nonneg zero_le_one _
     have hp2 : (0 : ℝ) ≤ (7 / 8 : ℝ) ^ (-(9 / 2) : ℝ) := Real.rpow_nonneg (by norm_num) _
     have hA : (0 : ℝ) ≤ 1 * Ccg * (1 : ℝ)⁻¹ * Cen0 :=
       mul_nonneg (mul_nonneg (by linarith only [hCcg0]) (by norm_num)) hCen0
     have hB : (0 : ℝ) ≤ 1 * Ccg * (1 : ℝ) ^ (-(9 / 2) : ℝ) *
-        ((recutOrderTop : FractionalOrder).1 - 1 * (1 / 4))⁻¹ *
+        ((recutOrderTop : FractionalOrder).val - 1 * (1 / 4))⁻¹ *
         cgOverlapDataConst d recutOrderTop (recutExponent d hd1) *
-        homGapConstAt (recutOrderTop : FractionalOrder).1 / Cgap :=
+        homGapConstAt (recutOrderTop : FractionalOrder).val / Cgap :=
       div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg
         (by linarith only [hCcg0]) hp1) hw1) hCdata0) hG0) hCgap.le
     have hC : (0 : ℝ) ≤ recutKtestHalfBound d hd1 * Ccg * (7 / 8 : ℝ)⁻¹ * Cen0 :=
       mul_nonneg (mul_nonneg (mul_nonneg hKB0 hCcg0) (by norm_num)) hCen0
     have hD : (0 : ℝ) ≤ recutKtestHalfBound d hd1 * Ccg * (7 / 8 : ℝ) ^ (-(9 / 2) : ℝ) *
-        ((recutOrderTop : FractionalOrder).1 - 7 / 8 * (1 / 4))⁻¹ *
+        ((recutOrderTop : FractionalOrder).val - 7 / 8 * (1 / 4))⁻¹ *
         cgOverlapDataConst d recutOrderTop (recutExponent d hd1) *
-        homGapConstAt (recutOrderTop : FractionalOrder).1 / Cgap :=
+        homGapConstAt (recutOrderTop : FractionalOrder).val / Cgap :=
       div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg
         (mul_nonneg hKB0 hCcg0) hp2) hw2) hCdata0) hG0) hCgap.le
     rw [recutCwHalfEnvelope]
@@ -390,7 +390,7 @@ theorem spineClauseConst_le_abs_half (d : ℕ) (hd1 : 1 ≤ d) (M : ABKModel d)
     cgOverlapDataConst_nonneg d recutOrderTop (recutExponent d hd1)
       (holderHalf_window (p := recutExponent d hd1) hs2lt hs2gt).1
   have hgapexp := recutOrderTop_gapExponent
-  have hss2 : homS M < (recutOrderTop : FractionalOrder).1 := by
+  have hss2 : homS M < (recutOrderTop : FractionalOrder).val := by
     rw [recutOrderTop_val]; linarith only [hquarter]
   have h1 := pairCwLegOf_nonneg d (recutExponent d hd1) recutOrderTop (Ccg := Ccg)
     (Cgap := Cgap) (Cen0 := Cen0) (sbase := homS M) (kappa := 1) (theta := 1)

@@ -101,7 +101,7 @@ theorem hlevelFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
         fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
           (homQuarterOf (homSeamBase M hs)) omega)
     (hfin : ethmB M Cgap Y m (homN M m) (homSeamBase M hs) omega ≠ ⊤) :
-    coarseGrainingFinitePRHS Ccg (recutOrderBase M hlog).1 s2.val
+    coarseGrainingFinitePRHS Ccg (recutOrderBase M hlog).val s2.val
         sigmaBarM (recutPinnedE1Flux M L omega m jn hsig (recutOrderBase M hlog))
         (recutPinnedE2Flux M L omega m jn hsig (recutOrderBase M hlog))
         (recutPinnedDg m s2 p g) S ((originCube d m).scale - (jn : ℤ)) ≤
@@ -121,7 +121,7 @@ theorem hlevelFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
     (Cen := Cen0 * recutEnergyFactor M Y m omega)
     (Cw := 2 * pairCwOf d Ccg p s2 Cgap Cen0 (homS M) Ktest)
     (EB := (ethmB M Cgap Y m (homN M m) (homSeamBase M hs) omega).toReal)
-    hsig (recutOrderBase M hlog).2.1 (by simpa only [recutOrderBase_val] using hss2)
+    hsig (recutOrderBase M hlog).property.1 (by simpa only [recutOrderBase_val] using hss2)
     hCcg0 hE10 hE20 hKg0 hKhInf0 hKh0
     (mul_nonneg hCen0 (recutEnergyFactor_nonneg M Y m omega)) hCdata0 hSbound
     (overlapSeminorm_toReal_le m s2 p hKg0 hs2lt hs2gt hKg) le_rfl le_rfl ?_

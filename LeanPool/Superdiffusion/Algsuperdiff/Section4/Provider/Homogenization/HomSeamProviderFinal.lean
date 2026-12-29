@@ -159,7 +159,7 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
     have hdpos : (0 : ℝ) < (d : ℝ) := by linarith only [hdR]
     have hquot : (d : ℝ) / (4 * (d : ℝ)) = 1 / 4 := by field_simp
     have hgt : 1 / 2 - (d : ℝ) / (recutExponent d hd1).exponent.toReal <
-        (recutOrderTop : FractionalOrder).1 := by
+        (recutOrderTop : FractionalOrder).val := by
       rw [recutExponent_toReal, recutOrderTop_val, hquot]
       norm_num
     have hg2 : MemCubeEuclideanFullWsp (originCube d m) recutOrderTop
@@ -167,10 +167,10 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       memCubeEuclideanFullWsp_of_holderHalf hKg0
         (by rw [recutOrderTop_val]; norm_num) hgt hKg
     /- the order pi -/
-    have hs1s : (recutOrderLow (recutOrderBase M hlog)).1 < (recutOrderBase M hlog).1 := by
+    have hs1s : (recutOrderLow (recutOrderBase M hlog)).val < (recutOrderBase M hlog).val := by
       rw [recutOrderLow_val, recutOrderBase_val]
       linarith only [hs]
-    have hss2 : (recutOrderBase M hlog).1 < (recutOrderTop : FractionalOrder).1 := by
+    have hss2 : (recutOrderBase M hlog).val < (recutOrderTop : FractionalOrder).val := by
       rw [recutOrderBase_val, recutOrderTop_val]
       have hq := homS_le_quarter hlog
       linarith only [hq]
@@ -218,7 +218,7 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       (fun R => printedLocalEnergy_nonneg _ _ R) (fun _ => le_rfl)
       hE1 hE2 hDg rfl rfl
     /- transport to the lane's slots: `s₁` up to `s/4`, `Ccg` up to the maximum -/
-    have hle : (recutOrderLow (recutOrderBase M hlog)).1 ≤ homS M / 4 := by
+    have hle : (recutOrderLow (recutOrderBase M hlog)).val ≤ homS M / 4 := by
       rw [recutOrderLow_val, recutOrderBase_val]
       linarith only [hs]
     have hstep1 := hclause.mono_s1 hppos.le

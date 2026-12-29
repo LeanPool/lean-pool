@@ -286,7 +286,7 @@ theorem incrementOscGauge₂_negateCutoffSample (Q : TriadicCube d) (n L : ℤ)
 `(J3)` negation action on the cutoff carrier. -/
 theorem underlineW2Gauge_shellIncrement_negateCutoffSample (Q : TriadicCube d)
     (n L : ℤ) (omega : CutoffSample d) :
-    underlineW2Gauge Q (shellIncrement (negateCutoffSample omega).1 n L) =
+    underlineW2Gauge Q (shellIncrement (negateCutoffSample omega).val n L) =
       underlineW2Gauge Q (shellIncrement omega.val n L) := by
   rw [negateCutoffSample_val, shellIncrement_negateSequence,
     underlineW2Gauge_negate]

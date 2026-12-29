@@ -79,7 +79,7 @@ def RecutCoreSupplyFluxSupClauseAt (M : ABKModel d) (m : ℤ)
           (∀ x ∈ openCubeSet (originCube d m), G x = u.grad x - v.grad x) →
           CoarseGrainingSupMultiscale (originCube d m) (homK M)
             Ccg (homS M) (homS M / 4)
-            (recutOrderTop : FractionalOrder).1 (recutExponent d hd1).exponent.toReal
+            (recutOrderTop : FractionalOrder).val (recutExponent d hd1).exponent.toReal
             ((Annealed.sigmaBar M m : ℝ))
             (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
               (recutOrderBase M hlog))

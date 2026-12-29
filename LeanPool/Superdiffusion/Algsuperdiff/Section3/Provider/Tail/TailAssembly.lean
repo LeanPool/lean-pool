@@ -200,7 +200,7 @@ theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}
     with omega hE hU hL
   have hcomp : Observable.isotropicComparatorMatrix (Annealed.sigmaBar M r) =
       scalarMatrix (d := d) ((Annealed.sigmaBar M r : ℝ)) := rfl
-  have hq : (exponentTwo : CoarseEllipticityExponent).1 =
+  have hq : (exponentTwo : CoarseEllipticityExponent).val =
       (Ch02.MultiscaleExponent.finite 2) := rfl
   rw [hE, hcomp, hU, hL, cutoffUpperEllipticityLiteral_eq,
     cutoffLowerEllipticityInvLiteral_eq, hq]
