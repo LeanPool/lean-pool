@@ -35,8 +35,9 @@ step of the proof that reduction `SL(n, ℤ) → SL(n, ℤ/N)` is surjective.
 * `card_isUnimodular_zmod_prime_pow`, `card_isUnimodular_zmod_mul`: prime powers and coprime
   moduli.
 * `card_isUnimodular_zmod`: Jordan's totient formula.
-* `exists_col_eq_of_isUnimodular`: unimodular vectors are first columns of reductions of
-  matrices of `SL(n, ℤ)`.
+* `exists_col_eq_of_surjective`: along a surjective homomorphism `A → B`, `B` with finitely many
+  maximal ideals, unimodular vectors over `B` are images of columns of matrices of `SL(n, A)`.
+* `exists_col_eq_of_isUnimodular`: the case `ℤ → ℤ/N`.
 -/
 
 @[expose] public section
@@ -47,7 +48,8 @@ open Matrix
 
 variable {ι : Type*}
 
-private theorem isUnimodular_iff_dotProduct [Fintype ι] {R : Type*} [CommRing R] (v : ι → R) :
+/-- A vector is unimodular when its scalar product with some vector is one. -/
+theorem isUnimodular_iff_dotProduct [Fintype ι] {R : Type*} [CommRing R] (v : ι → R) :
     Module.IsUnimodular R v ↔ ∃ w : ι → R, w ⬝ᵥ v = 1 := by
   classical
   rw [Module.isUnimodular_iff]
@@ -210,17 +212,18 @@ end ZMod
 
 section Columns
 
-/-- **Unimodular vectors are columns of `SL(n, ℤ)` modulo `N`.** For at least two coordinates
-and `N ≠ 0`, every unimodular vector of `(ℤ/N)^ι` is the reduction of the column `s` of a
-matrix of `SL(ι, ℤ)`. -/
-theorem exists_col_eq_of_isUnimodular [Fintype ι] [DecidableEq ι] {N : ℕ} (hN : N ≠ 0) {s j : ι}
-    (hj : j ≠ s) {c : ι → ZMod N} (hc : Module.IsUnimodular (ZMod N) c) :
-    ∃ γ : SpecialLinearGroup ι ℤ, ∀ i, (((γ : Matrix ι ι ℤ) i s : ℤ) : ZMod N) = c i := by
+/-- **Unimodular vectors are columns of matrices of determinant one.** Let `φ : A → B` be a
+surjective homomorphism of commutative rings, `B` with finitely many maximal ideals. For at least
+two coordinates, every unimodular vector of `B^ι` is the image of the column `s` of a matrix of
+`SL(ι, A)`. -/
+theorem exists_col_eq_of_surjective [Fintype ι] [DecidableEq ι] {A B : Type*} [CommRing A]
+    [CommRing B] [Finite (MaximalSpectrum B)] {φ : A →+* B} (hφ : Function.Surjective φ) {s j : ι}
+    (hj : j ≠ s) {c : ι → B} (hc : Module.IsUnimodular B c) :
+    ∃ γ : SpecialLinearGroup ι A, ∀ i, φ ((γ : Matrix ι ι A) i s) = c i := by
   obtain ⟨w, hw⟩ := (isUnimodular_iff_dotProduct c).mp hc
-  obtain ⟨g, ⟨γ, hγ⟩, hgc⟩ := reach_single hN hj hw
+  obtain ⟨g, ⟨γ, hγ⟩, hgc⟩ := reach_single hφ hj hw
   refine ⟨γ⁻¹, fun i ↦ ?_⟩
-  have h : ((g⁻¹ : SpecialLinearGroup ι (ZMod N)) : Matrix ι ι (ZMod N)) *ᵥ
-      (Pi.single s 1) = c := by
+  have h : ((g⁻¹ : SpecialLinearGroup ι B) : Matrix ι ι B) *ᵥ (Pi.single s 1) = c := by
     rw [← hgc, mulVec_mulVec, ← SpecialLinearGroup.coe_mul, inv_mul_cancel,
       SpecialLinearGroup.coe_one, one_mulVec]
   rw [← hγ, ← map_inv] at h
@@ -228,6 +231,15 @@ theorem exists_col_eq_of_isUnimodular [Fintype ι] [DecidableEq ι] {N : ℕ} (h
   rw [mulVec_single_one] at h'
   rw [← h']
   rfl
+
+/-- **Unimodular vectors are columns of `SL(n, ℤ)` modulo `N`.** For at least two coordinates
+and `N ≠ 0`, every unimodular vector of `(ℤ/N)^ι` is the reduction of the column `s` of a
+matrix of `SL(ι, ℤ)`. -/
+theorem exists_col_eq_of_isUnimodular [Fintype ι] [DecidableEq ι] {N : ℕ} (hN : N ≠ 0) {s j : ι}
+    (hj : j ≠ s) {c : ι → ZMod N} (hc : Module.IsUnimodular (ZMod N) c) :
+    ∃ γ : SpecialLinearGroup ι ℤ, ∀ i, (((γ : Matrix ι ι ℤ) i s : ℤ) : ZMod N) = c i := by
+  have : NeZero N := ⟨hN⟩
+  exact exists_col_eq_of_surjective (φ := Int.castRingHom (ZMod N)) ZMod.intCast_surjective hj hc
 
 end Columns
 

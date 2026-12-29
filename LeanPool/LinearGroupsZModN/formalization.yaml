@@ -1,8 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
-  description: For each positive modulus N, this project computes the orders of GL(n, Z/N) and,
+  name: The orders of GL(n) and SL(n) over finite commutative rings and strong approximation for SL(n, Z)
+  description: For a finite commutative ring R, with q_m the order of R/m for a maximal ideal m, this
+    project proves that GL(n, R) has order |R|^(n^2) prod_m prod_{i=1}^n (1 - q_m^-i), that for
+    positive n SL(n, R) has order |R|^(n^2 - 1) prod_m prod_{i=2}^n (1 - q_m^-i), and that R^n has
+    |R|^n prod_m (1 - q_m^-n) unimodular vectors, with products over all maximal ideals. For a
+    surjective homomorphism from A to B of commutative rings, B with finitely many maximal
+    ideals, SL(n, A) -> SL(n, B) is surjective for every n. The project also states the case of
+    Z -> Z/N. For each positive modulus N, it computes the orders of GL(n, Z/N) and,
     for positive n, SL(n, Z/N). The formulas are N^(n^2) prod_{p | N} prod_{i=1}^n
     (1 - p^-i) and N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1 - p^-i), respectively.
     The proof uses finite-ring counts along surjections that reflect units, prime-power reduction,
@@ -41,11 +47,18 @@ sources:
   type: software
   relationship: adapts
   license: Apache-2.0
-  note: The reduction proof specializes IsCoprime.exists_isUnit_add_mul to positive-modulus residue rings.
+  note: The lifting proof applies IsCoprime.exists_isUnit_add_mul to the target ring, which has finitely
+    many maximal ideals.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
+  - declaration: LeanPool.LinearGroupsZModN.card_GL_finite
+  - declaration: LeanPool.LinearGroupsZModN.card_SL_finite
+  - declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_finite
+  - declaration: LeanPool.LinearGroupsZModN.map_surjective_of_surjective
+  - declaration: LeanPool.LinearGroupsZModN.index_ker_map_eq
+  - declaration: LeanPool.LinearGroupsZModN.exists_col_eq_of_surjective
   - declaration: LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
   - declaration: LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
   - declaration: LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
