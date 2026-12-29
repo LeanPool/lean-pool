@@ -178,17 +178,17 @@ theorem eq_and_dvd_of_infinite (n : ℕ) (hn : 0 < n) (h : (sigma K n).Infinite)
   -- an infinite family of terms `≥ q^{-n t}` would push the sum of Theorem 1 past its value `n`
   have := h.to_subtype
   have hbound : ∀ L : sigma K n,
-      1 / (q K : ℝ≥0∞) ^ (n * t) ≤ 1 / (q K : ℝ≥0∞) ^ c L.1 := fun L => by
+      1 / (q K : ℝ≥0∞) ^ (n * t) ≤ 1 / (q K : ℝ≥0∞) ^ c L.val := fun L => by
     rw [one_div, one_div]
     exact ENNReal.inv_le_inv.mpr (pow_le_pow_right
-      (by exact_mod_cast (one_lt_q K).le) (c_le_of_mem_sigma K n t hn ht.symm L.1 L.2))
+      (by exact_mod_cast (one_lt_q K).le) (c_le_of_mem_sigma K n t hn ht.symm L.val L.property))
   have htop : ∑' _ : sigma K n, 1 / (q K : ℝ≥0∞) ^ (n * t) = ⊤ :=
     ENNReal.tsum_const_eq_top_of_ne_zero (by
       rw [one_div, Ne, ENNReal.inv_eq_zero]
       exact ENNReal.pow_ne_top (ENNReal.natCast_ne_top (q K)))
   have hle : (⊤ : ℝ≥0∞) ≤ (n : ℝ≥0∞) :=
     calc (⊤ : ℝ≥0∞) = ∑' _ : sigma K n, 1 / (q K : ℝ≥0∞) ^ (n * t) := htop.symm
-      _ ≤ ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.1 := tsum_le_tsum hbound
+      _ ≤ ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.val := tsum_le_tsum hbound
       _ = n := tsum_one_div_q_pow_c K n hn
   exact ENNReal.natCast_ne_top n (top_le_iff.mp hle)
 
@@ -227,7 +227,7 @@ private theorem exists_mem_sigma_d_eq (n : ℕ) (hn2 : 2 ≤ n) (h0 : (n : ↥�
     intro k hk2 hkn
     rw [hgdef, hr, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_X_pow,
       ite_eq_right hkn, Polynomial.coeff_C_mul, Polynomial.coeff_X,
-      ite_eq_right (by omega : ¬(1 = k)), Polynomial.coeff_C, ite_eq_right (by omega : ¬(k = 0)),
+      ite_eq_right (by omega : ¬(k = 1)), Polynomial.coeff_C, ite_eq_right (by omega : ¬(k = 0)),
       mul_zero, add_zero, zero_add]
   -- the model is Eisenstein at `π`, hence irreducible over `𝒪[K]` and over `K`
   have hEis : g.IsEisensteinAt (Submodule.span ↥𝒪[K] {π}) := by

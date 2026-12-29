@@ -124,7 +124,7 @@ theorem isAdicComplete_integer : IsAdicComplete 𝓂[K] 𝒪[K] := by
         simpa [h2] using (valuation K).map_add (z - (s (j + 1) : K)) ((s (j + 1) : K) - (s j : K))
       have h3 : valuation K ((π : K) ^ (j + 1)) ≤ valuation K ((π : K) ^ j) := by
         rw [map_pow, map_pow, pow_succ]
-        exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp π.2)
+        exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp π.property)
       exact h1.trans (max_le (le_trans hz h3) (hdist (Nat.le_succ j)))
     have hne : ∀ j, (C j).Nonempty := fun j => ⟨(s j : K), by simp [hC]⟩
     have hclosed : ∀ j, IsClosed (C j) := by
@@ -160,7 +160,7 @@ theorem isAdicComplete_integer : IsAdicComplete 𝓂[K] 𝒪[K] := by
         have h2 : (ℓ - (s 0 : K)) + (s 0 : K) = ℓ := by ring
         simpa [h2] using (valuation K).map_add (ℓ - (s 0 : K)) ((s 0 : K))
       exact ((valuation K).mem_integer_iff ℓ).mpr
-        (h1.trans (max_le h0 (((valuation K).mem_integer_iff _).mp (s 0).2)))
+        (h1.trans (max_le h0 (((valuation K).mem_integer_iff _).mp (s 0).property)))
     refine ⟨⟨ℓ, hℓO⟩, fun j => ?_⟩
     rw [← Ideal.one_eq_top, smul_eq_mul, mul_one, SModEq.sub_mem, hmem_iff]
     refine Valuation.Integers.dvd_of_le (Valuation.integer.integers (valuation K)) ?_
@@ -306,7 +306,7 @@ private lemma aeval_integralGen_surjective (hπ : Irreducible π) (hint : IsInte
   set x' : ↥L' := IntermediateField.AdjoinSimple.gen K x with hx'
   intro z
   have h1 : (z : ↥L') ∈ Algebra.adjoin 𝒪[K] {x'} :=
-    (integers_eq_adjoin hπ hint hei).le z.2
+    (integers_eq_adjoin hπ hint hei).le z.property
   have h1' : (z : ↥L') ∈ (Polynomial.aeval x' : Polynomial 𝒪[K] →ₐ[𝒪[K]] ↥L').range := by
     rw [← Algebra.adjoin_singleton_eq_range_aeval]
     exact h1
@@ -796,7 +796,7 @@ theorem exists_isRoot (hc : IsAdicComplete (IsLocalRing.maximalIdeal A) A)
       rw [hstepy, sub_sub_cancel_left, addVal_neg]
       exact hvt
     -- Taylor expansion around `y` with increment `-t`
-    obtain ⟨k, hk⟩ := F.binomExpansion y (-t)
+    obtain ⟨k, hk⟩ := F.binom_expansion y (-t)
     have heval : Polynomial.eval (step y) F = k * (t * t) := by
       rw [hstepy, sub_eq_add_neg, hk, ht]
       ring
@@ -1154,10 +1154,10 @@ private theorem card_aroots_eq_of_bounds (L : IntermediateField K (SeparableClos
       rwa [hY0, sub_zero] at h1
     have hders := hbound ⟨y, hyint⟩ (by rw [hY0, addVal_zero]; exact le_top)
     obtain ⟨Z, hZroot, hZdist⟩ := exists_isRoot_near hAC hgval hders.2
-    refine ⟨(Z : ↥L), ?_, hyint, Z.2, ?_⟩
+    refine ⟨(Z : ↥L), ?_, hyint, Z.property, ?_⟩
     · rw [hmemG]
       have h1 : Polynomial.eval Z (g.map (algebraMap 𝒪[K] _)) = 0 := hZroot
-      rw [← hzero_iff Z.2 g]
+      rw [← hzero_iff Z.property g]
       exact h1
     · exact hZdist
   -- the lifting: from the roots of `g` to the roots of `f`
@@ -1181,10 +1181,10 @@ private theorem card_aroots_eq_of_bounds (L : IntermediateField K (SeparableClos
       exact h1
     have hders := hbound ⟨y, hyint⟩ (le_trans (by rw [Nat.cast_le]; omega) hfval)
     obtain ⟨Z, hZroot, hZdist⟩ := exists_isRoot_near hAC hfval hders.1
-    refine ⟨(Z : ↥L), ?_, hyint, Z.2, ?_⟩
+    refine ⟨(Z : ↥L), ?_, hyint, Z.property, ?_⟩
     · rw [hmemF]
       have h1 : Polynomial.eval Z (f.map (algebraMap 𝒪[K] _)) = 0 := hZroot
-      rw [← hzero_iff Z.2 f]
+      rw [← hzero_iff Z.property f]
       exact h1
     · exact hZdist
   -- the separations
