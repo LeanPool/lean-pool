@@ -4,9 +4,10 @@ title: "Rational stationary DNLS branches, finite tail bounds, and prescribed-pr
 
 summary: >-
   The specified stationary discrete nonlinear Schrödinger model uses signed
-  rational amplitudes. On the symmetric and antisymmetric dimer branches,
-  the equation determines a squared-amplitude parameter. Realizing the
-  parameter by a rational amplitude requires a rational square witness.
+  rational amplitudes. The dimer identities apply to nonzero amplitudes.
+  For nonzero gamma the symmetric branch has a squared-amplitude formula.
+  Realizing that parameter by a rational amplitude requires a rational
+  square witness.
   The asymmetric branch requires separate nonzero rational sum and difference
   witnesses. Positive coupling and nonlinearity give the necessary frequency
   inequality mu > 2*C.
@@ -17,7 +18,7 @@ summary: >-
   Prescribed site and bond profiles have a calculable energy difference
   at equal total squared weight, stated directly for positive rational weights.
   A nonzero site profile fails the stationary dimer equation at nonzero
-  coupling. The defined branch norm expression has slope 2/gamma.
+  coupling. For nonzero gamma the defined branch norm expression has slope 2/gamma.
   Bolle's background paper and Partin's C19 lattice provide context for the
   independently specified equations.
 
@@ -68,20 +69,22 @@ main_declarations:
 main_results:
   - declaration: LeanPool.DiscreteSoliton.amplitude_width_sym
     informal: >-
-      A nonzero symmetric stationary amplitude satisfies gamma*A^2 = mu + C, and the theorem
-      gives its squared-amplitude formula and dependence on coupling.
+      For gamma ≠ 0, a nonzero symmetric stationary amplitude satisfies gamma*A^2 = mu + C
+      and has squared amplitude (mu + C)/gamma. The theorem also gives its dependence on
+      coupling.
   - declaration: LeanPool.DiscreteSoliton.antisym_branch
     informal: >-
-      The antisymmetric dimer satisfies gamma*A^2 = mu - C. At fixed amplitude, the two
-      branch frequencies differ by 2*C.
+      A nonzero antisymmetric stationary amplitude satisfies gamma*A^2 = mu - C.
+      At fixed nonzero amplitude, the two branch frequencies differ by 2*C.
   - declaration: LeanPool.DiscreteSoliton.focusing_existence_regime
     informal: >-
-      A positive squared-amplitude parameter exists when gamma and mu + C have the same
-      strict sign. Rational amplitude realizability is a separate condition.
+      For gamma ≠ 0, a positive squared-amplitude parameter exists exactly when gamma and
+      mu + C have the same strict sign. Rational amplitude realizability is a separate
+      condition.
   - declaration: LeanPool.DiscreteSoliton.rational_symmetric_dimer_iff
     informal: >-
-      A nonzero rational symmetric stationary profile exists exactly when the squared-
-      amplitude parameter is the square of a nonzero rational.
+      For gamma ≠ 0, a nonzero rational symmetric stationary profile exists exactly when
+      the squared-amplitude parameter is the square of a nonzero rational.
   - declaration: LeanPool.DiscreteSoliton.asymmetric_dimer_characterization
     informal: >-
       An asymmetric dimer solution with nonzero sum has gamma*u*v = -C and gamma*(u^2+v^2) =
@@ -92,8 +95,8 @@ main_results:
       difference witnesses satisfying the two specified square equations.
   - declaration: LeanPool.DiscreteSoliton.geometric_tail_linear
     informal: >-
-      The nonzero geometric profile solves the linear equation exactly when its ratio obeys
-      mu*r = -C*(1+r^2).
+      For nonzero initial amplitude, the geometric profile solves the linear equation
+      exactly when its ratio obeys mu*r = -C*(1+r^2). At zero ratio this requires zero coupling.
   - declaration: LeanPool.DiscreteSoliton.tail_band_exclusion
     informal: >-
       For positive coupling, a decaying solution to the linear ratio equation forces the
@@ -129,8 +132,8 @@ main_results:
       both coupling and the occupied amplitude are nonzero.
   - declaration: LeanPool.DiscreteSoliton.stability_slope_criterion
     informal: >-
-      The defined symmetric branch norm expression has difference quotient 2/gamma and the
-      corresponding monotonicity in frequency.
+      For gamma ≠ 0, the defined symmetric branch norm expression has difference quotient
+      2/gamma at distinct frequencies and the corresponding monotonicity in frequency.
 
 tags:
   - mathematical-physics

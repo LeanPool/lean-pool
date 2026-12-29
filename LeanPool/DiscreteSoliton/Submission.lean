@@ -71,7 +71,7 @@ public theorem rational_asymmetric_dimer_iff_challenge :
   _root_.LeanPool.DiscreteSoliton.rational_asymmetric_dimer_iff
 
 public theorem geometric_tail_linear_challenge :
-    ∀ {C mu A r : Rat}, A ≠ 0 → r ≠ 0 →
+    ∀ {C mu A r : Rat}, A ≠ 0 →
       (linEq C mu (geom A r)
         ↔ mu * r = -C * (1 + sq r)) :=
   _root_.LeanPool.DiscreteSoliton.geometric_tail_linear

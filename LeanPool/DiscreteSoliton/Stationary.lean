@@ -430,10 +430,6 @@ theorem trimer_centre_peaked_regime
       ∧ (sq k < 1 -> 2 < sq k -> False)
       ∧ sq k ≠ 1 := by
   have hapos := sq_pos_of_ne ha
-  have hrhs_sign : 0 < gamma * sq a * k
-      ∨ gamma * sq a * k = 0 := by
-    left
-    exact Rat.mul_pos (Rat.mul_pos hgamma hapos) hk
   refine ⟨?_, ?_, ?_⟩
   · intro hk1
     by_cases hlt : sq k < 2

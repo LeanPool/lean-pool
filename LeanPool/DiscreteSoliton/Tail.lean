@@ -186,11 +186,10 @@ theorem normUpTo_geom (A r : Rat) :
 /-! ## Linear tail: ratio determines frequency -/
 
 /-- Main: a nonzero geometric profile solves the
-linear equation iff `mu * r = -C * (1 + r^2)`. The
-tail ratio and the frequency determine each other;
-there is no free width parameter in the tail. -/
+linear equation iff `mu * r = -C * (1 + r^2)`.
+At zero ratio the condition reduces to zero coupling. -/
 theorem geometric_tail_linear {C mu A r : Rat}
-    (hA : A ≠ 0) (hr : r ≠ 0) :
+    (hA : A ≠ 0) :
     linEq C mu (geom A r)
       ↔ mu * r = -C * (1 + sq r) := by
   constructor
@@ -219,7 +218,7 @@ theorem geometric_tail_linear {C mu A r : Rat}
 
 theorem geom_band_edge_pos {C mu A : Rat} (hA : A ≠ 0) :
     linEq C mu (geom A 1) ↔ mu = -2 * C := by
-  have h := geometric_tail_linear (C := C) (mu := mu) hA (r := 1) (by grind)
+  have h := geometric_tail_linear (C := C) (mu := mu) hA (r := 1)
   unfold sq at h
   constructor
   · intro hl; rw [h] at hl; grind
@@ -227,7 +226,7 @@ theorem geom_band_edge_pos {C mu A : Rat} (hA : A ≠ 0) :
 
 theorem geom_band_edge_neg {C mu A : Rat} (hA : A ≠ 0) :
     linEq C mu (geom A (-1)) ↔ mu = 2 * C := by
-  have h := geometric_tail_linear (C := C) (mu := mu) hA (r := -1) (by grind)
+  have h := geometric_tail_linear (C := C) (mu := mu) hA (r := -1)
   unfold sq at h
   constructor
   · intro hl; rw [h] at hl; grind

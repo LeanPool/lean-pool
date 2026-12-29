@@ -16,7 +16,7 @@ public import LeanPool.DiscreteSoliton.Tail
 # Rational stationary DNLS branches, finite tail bounds, and prescribed-profile energies
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/b2f96cde2973af6633306dde2b18293c4151b3e2/LeanPool/DiscreteSoliton
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.DiscreteSoliton.amplitude_width_sym`,
   `LeanPool.DiscreteSoliton.antisym_branch`, `LeanPool.DiscreteSoliton.focusing_existence_regime`,

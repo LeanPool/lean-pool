@@ -71,7 +71,7 @@ public theorem rational_asymmetric_dimer_iff_challenge :
   sorry
 
 public theorem geometric_tail_linear_challenge :
-    ∀ {C mu A r : Rat}, A ≠ 0 → r ≠ 0 →
+    ∀ {C mu A r : Rat}, A ≠ 0 →
       (linEq C mu (geom A r)
         ↔ mu * r = -C * (1 + sq r)) :=
   sorry
