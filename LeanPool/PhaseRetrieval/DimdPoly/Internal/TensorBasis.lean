@@ -64,7 +64,7 @@ theorem evalPkappa_smul
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq hc, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     simp [mul_left_comm, mul_comm]
 
 theorem evalPkappa_sub
@@ -1330,7 +1330,7 @@ theorem coeff_recovery
             exact (finite_coeff_recovery hd kappa (truncateFinset (box J) U) beta).symm
       _ = coeffSkappa U beta := by
             simp only [coeffPkappa, coeffSkappa, truncateFinset]
-            rw [Finsupp.finsetSum_apply, Finset.sum_eq_single beta]
+            rw [sum_apply, Finset.sum_eq_single beta]
             · simp
             · simp_all
             · simp_all

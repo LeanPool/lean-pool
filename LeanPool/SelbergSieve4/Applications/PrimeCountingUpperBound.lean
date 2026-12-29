@@ -268,7 +268,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
     intro a ha p
     by_cases hp : p ∈ d.primeFactors
     · rw [dite_eq_left hp, Nat.factorization_prod, Finset.sum_apply',
-        Finset.sum_eq_single ⟨p, hp⟩, Nat.factorization_pow, Finsupp.smul_apply,
+        Finset.sum_eq_single ⟨p, hp⟩, Nat.factorization_pow, _root_.smul_apply,
           Nat.Prime.factorization_self (Nat.prime_of_mem_primeFactors hp)]
       · ring
       · simp_all
@@ -305,7 +305,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
       rw [hfact_i a ha]
       by_cases hp : p ∈ d.primeFactors
       · rw [dite_eq_left hp]
-        rw [Nat.factorization_pow, Finsupp.smul_apply]
+        rw [Nat.factorization_pow, _root_.smul_apply]
         simp_rw [Finset.mem_pi, Finset.mem_Icc] at ha
         trans (M • 1)
         · norm_num
@@ -360,7 +360,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
       · rw [Nat.mem_divisors] at hb
         trans Nat.factorization (d^M) p
         · exact (Nat.factorization_le_iff_dvd hb_ne_zero hb.left.right).mpr hb.left.left p
-        rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+        rw [Nat.factorization_pow, _root_.smul_apply, smul_eq_mul]
         have : d.factorization p ≤ 1 := by
           apply hd.natFactorization_le_one
         exact (mul_le_iff_le_one_right (Nat.pos_of_ne_zero hM)).mpr this

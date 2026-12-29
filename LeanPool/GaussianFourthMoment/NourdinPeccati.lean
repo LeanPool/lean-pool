@@ -68,7 +68,7 @@ theorem pseudoInvOU_wienerChaosProj (n : ℕ) (F : Lp ℝ 2 γ^[ι]) :
   by_cases hn : n = 0
   · subst hn
     rw [ite_eq_left rfl, gaussianHermitePiBasis_repr_pseudoInvOU,
-      gaussianHermitePiBasis_repr_wienerChaosProj, map_zero, lp.coeFn_zero, Pi.zero_apply]
+      gaussianHermitePiBasis_repr_wienerChaosProj, map_zero, FunLike.coe_zero, Pi.zero_apply]
     by_cases h0 : multiIndexDeg a = 0
     · rw [ite_eq_left h0]
     · have ha : a ∉ multiIndexFiber ι 0 := by

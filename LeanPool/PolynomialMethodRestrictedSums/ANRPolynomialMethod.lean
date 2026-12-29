@@ -590,7 +590,7 @@ private lemma elimination_polynomial_coeff_top_eq_one
               totalDegree_prod_X_sub_C_le i s
             rw [MvPolynomial.coeff_eq_zero_of_totalDegree_lt] at right
             · simp_all only [not_true_eq_false]
-            simp_all only [Finsupp.coe_add, Pi.add_apply]
+            simp_all only [FunLike.coe_add, Pi.add_apply]
             refine lt_of_le_of_lt h_deg ?_
             rw [Finset.sum_eq_single i] <;> aesop
       rw [Finset.sum_congr rfl fun x hx => h_nonzero_term _ _ <| by simpa using hx]
@@ -656,7 +656,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
           obtain ⟨left_1, right_1⟩ := hy
           obtain ⟨left_2, right_1⟩ := right_1
           subst left_1
-          simp_all only [Finsupp.coe_add, Pi.add_apply, Nat.add_eq_zero_iff]
+          simp_all only [FunLike.coe_add, Pi.add_apply, Nat.add_eq_zero_iff]
           apply And.intro
           · rw [MvPolynomial.coeff_X_pow] at left_2
             simp_all only [ite_eq_right_iff, one_ne_zero, imp_false, Decidable.not_not]

@@ -67,7 +67,7 @@ theorem IsGood.exists_mono_injective {E : Finset I} {M : Rep k I} (hM : IsGood E
     apply (b t).ext_elem
     intro c
     refine (congrFun (hcomp ⟨t, c⟩) ⟨(), hst⟩).trans ?_
-    rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    rw [map_zero, FunLike.coe_zero, Pi.zero_apply]
     rfl
   by_contra hm0
   induction s using WithBot.recBotCoe with

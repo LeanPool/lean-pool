@@ -24,7 +24,7 @@ one scaled parity class. -/
 theorem ordinary_binomial_atoms (n : ℕ) (p : ℝ) :
     (∑ k ∈ Finset.range (n + 1), binMass n p k • atom (k : ℤ)) = integerBinomial n p := by
   ext x
-  simp only [lp.coeFn_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
+  simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
     atom_apply, mul_ite, mul_one, mul_zero]
   change (∑ k ∈ Finset.range (n + 1), if x = (k : ℤ) then binMass n p k else 0) =
     onInteger (binMass n p) x

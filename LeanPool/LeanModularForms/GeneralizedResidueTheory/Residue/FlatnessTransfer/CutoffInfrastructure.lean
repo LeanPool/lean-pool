@@ -561,11 +561,11 @@ lemma cutoff_zpow_infrastructure
   · have h_arg_uR : uR.arg = L_R.arg := by
       change (L_R / ↑‖L_R‖).arg = L_R.arg
       rw [div_eq_inv_mul, ← Complex.ofReal_inv,
-        Complex.arg_real_mul L_R (inv_pos.mpr (norm_pos_iff.mpr hL_R_ne))]
+        Complex.arg_ofReal_mul L_R (inv_pos.mpr (norm_pos_iff.mpr hL_R_ne))]
     have h_arg_uL : uL.arg = (-L_L).arg := by
       change (-L_L / ↑‖L_L‖).arg = (-L_L).arg
       rw [div_eq_inv_mul, ← Complex.ofReal_inv,
-        Complex.arg_real_mul (-L_L) (inv_pos.mpr (norm_pos_iff.mpr hL_L_ne))]
+        Complex.arg_ofReal_mul (-L_L) (inv_pos.mpr (norm_pos_iff.mpr hL_L_ne))]
     rw [h_arg_uR, h_arg_uL]
     exact angle_at_crossing_arg_relation γ t₀ ht₀ L_R L_L hL_R_ne hL_L_ne htend_R htend_L
 

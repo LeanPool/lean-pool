@@ -397,9 +397,9 @@ noncomputable def PsiInvFun [hA : QuantumSet A] [hB : QuantumSet B]
     ∑ a, ∑ b,
       (hA.onb.toBasis.tensorProduct hB.onb.toBasis.mulOpposite).repr x (a, b) •
         (↑|ha.modAut (-t) (hA.onb a)⟩⟨hb.modAut (-r) (star (hB.onb b))|)
-  map_add' x y := by simp_rw [_root_.map_add, Finsupp.add_apply, add_smul, Finset.sum_add_distrib]
+  map_add' x y := by simp_rw [_root_.map_add, _root_.add_apply, add_smul, Finset.sum_add_distrib]
   map_smul' r x := by
-    simp_rw [_root_.map_smul, Finsupp.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
+    simp_rw [_root_.map_smul, _root_.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
       RingHom.id_apply]
 
 theorem PsiInvFun_apply [hA : QuantumSet A] [hB : QuantumSet B]

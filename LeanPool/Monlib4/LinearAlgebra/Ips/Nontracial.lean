@@ -626,9 +626,9 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.psiInvFun'
                 a)⟩⟨Module.Dual.pi.IsFaithfulPosMap.sig hψ₂ (-r)
               (star (pi.IsFaithfulPosMap.basis hψ₂ b))|))
   map_add' x y := by
-    simp_rw [LinearEquiv.map_add, Finsupp.add_apply, add_smul, Finset.sum_add_distrib]
+    simp_rw [LinearEquiv.map_add, _root_.add_apply, add_smul, Finset.sum_add_distrib]
   map_smul' r x := by
-    simp_rw [LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
+    simp_rw [LinearEquiv.map_smul, _root_.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
       RingHom.id_apply]
 
 omit [DecidableEq k] [DecidableEq k₂] in

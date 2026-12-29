@@ -119,7 +119,7 @@ theorem tree_transient
   have hv_apply (m : ℕ) (t : TreeNode n) :
       v m t = if treeBandOfNode n t ∈ Λ then 0 else w m t := by
     change (w m - finiteBandProjection n Λ (w m)) t = _
-    rw [Finsupp.sub_apply]
+    rw [sub_apply]
     by_cases hB : treeBandOfNode n t ∈ Λ
     · rw [(finiteBandProjection_apply n Λ (w m) t).1 hB]
       simp [hB]

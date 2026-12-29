@@ -24,7 +24,7 @@ private def exponentWeight {n : ℕ} (e : Vars n →₀ ℕ) : ℕ := ∑ j, e j
 private theorem weight_add_single {n : ℕ} (e : Vars n →₀ ℕ) (j : Vars n) :
     exponentWeight (e + Finsupp.single j 1) = exponentWeight e + 1 := by
   classical
-  simp [exponentWeight, Finsupp.add_apply, Finset.sum_add_distrib, Finsupp.single_apply]
+  simp [exponentWeight, add_apply, Finset.sum_add_distrib, Finsupp.single_apply]
 
 private theorem coeff_add_single_eq_zero_of_eigen {n : ℕ} (i : Fin n)
     (P : MvPolynomial (Vars n) ℚ) (b : ℕ) (h : tangent i P = C (b : ℚ) * P)

@@ -38,7 +38,7 @@ theorem cubicLaurentShort_add (R : ℕ) {a b : CubicLaurent} (ha : cubicLaurentS
   by
   intro x hx
   have h := Finsupp.mem_support_iff.mp hx
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at h
+  rw [AddMonoidAlgebra.coeff_add, add_apply] at h
   by_cases hx₁ : a.coeff x = 0
   · exact hb x (Finsupp.mem_support_iff.mpr (by rwa [hx₁, zero_add] at h))
   · exact ha x (Finsupp.mem_support_iff.mpr hx₁)
@@ -112,7 +112,7 @@ theorem cubicLaurentProject_eq_zero_cubicShort (N R : ℕ) (hN : 2 * R < N) (a :
   ext x
   by_cases h : x ∈ a.coeff.support
   · rw [← cubicLaurentProject_coeff_cubicShort N R hN a ha x (ha x h), hz]
-    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
   · exact Finsupp.notMem_support_iff.mp h
 
 /-- Finite signed lattice sites in the centered cubic box. -/
@@ -194,7 +194,7 @@ theorem torusSpinShort_ground_zero (N R : ℕ) (hN : 2 * (R + 1) < N) (w : Torus
     ext x
     have hh := congrFun hF (-x)
     simpa only [cubicLaurentPhysical, neg_neg, Pi.zero_apply, AddMonoidAlgebra.coeff_zero,
-      Finsupp.zero_apply] using hh
+      zero_apply] using hh
   have hz :=
     cubicLaurentProject_eq_zero_cubicShort N (R + 1) hN (cubicLaurentF * a)
       (cubicLaurentShort_mul_F ha) hP

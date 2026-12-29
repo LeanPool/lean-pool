@@ -290,7 +290,7 @@ lemma emb1_coord (m : ℕ) (v : EuclideanSpace 𝕜 (Fin m)) (j : Fin m) :
     (emb1 m v) (j : ℕ) = v j := by
   have h := congrArg (fun x : L1 𝕜 => x (j : ℕ)) (emb1_apply m v)
   refine h.trans ?_
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   simp [lp.single_apply, Pi.single_apply, Finset.sum_ite_eq, Fin.val_inj]
 
 /-- The factorization `id_{ℓ₂ᵐ} = proj∞ ∘ I ∘ emb1`. -/
@@ -340,7 +340,7 @@ lemma emb1_coord_of_le (m : ℕ) (v : EuclideanSpace 𝕜 (Fin m)) {j : ℕ} (hj
     (emb1 m v) j = 0 := by
   have h := congrArg (fun x : L1 𝕜 => x j) (emb1_apply m v)
   refine h.trans ?_
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_eq_zero fun i _ => ?_
   have hij : j ≠ (i : ℕ) := by have := i.isLt; omega
   simp [lp.single_apply, hij]

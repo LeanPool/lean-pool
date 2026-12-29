@@ -145,10 +145,10 @@ theorem quotDim_map (I : Ideal (MvPolynomial (Fin d) K)) :
       exact coeffProj_mem_of_mem_map π I hq'
     let b := Module.Basis.ofVectorSpace K K'
     ext m
-    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [AddMonoidAlgebra.coeff_zero, zero_apply]
     refine b.ext_elem_iff.mpr fun j ↦ ?_
-    rw [map_zero, Finsupp.zero_apply, ← b.coord_apply, ← coeff_coeffProj, key,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [map_zero, zero_apply, ← b.coord_apply, ← coeff_coeffProj, key,
+      AddMonoidAlgebra.coeff_zero, zero_apply]
   -- `g'` is integral
   have hg'int :
       (g' : MvPolynomial (Fin s) K' →+* MvPolynomial (Fin d) K' ⧸ I.map ι).IsIntegral := by

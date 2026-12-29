@@ -89,7 +89,7 @@ private theorem explicitPkappaNorm_smul
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro α halpha
-      simp [Finsupp.smul_apply, mul_pow]
+      simp [smul_apply, mul_pow]
     simp_all
 
 private theorem explicitPkappaNorm_pos_of_ne_zero
@@ -197,7 +197,7 @@ private theorem phase_stability_coefficients_of_ne_zero
   have hcoeff :
       phase • Qn - Fn = (a : ℂ) • (phase • Q - F) := by
     ext α
-    simp only [Qn, Fn, Finsupp.sub_apply, Finsupp.smul_apply]
+    simp only [Qn, Fn, sub_apply, smul_apply]
     change phase * ((a : ℂ) * Q α) - (a : ℂ) * F α =
       (a : ℂ) * (phase * Q α - F α)
     ring

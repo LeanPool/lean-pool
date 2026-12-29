@@ -207,7 +207,7 @@ lemma xPow_apply_gap (h : PartitionHyp d) {n : ℕ} (hn : 2 ≤ n) {i : ℕ}
     obtain ⟨hr1, hrn, hlo, hhi⟩ := id hB
     dsimp only at hr1 hrn hlo hhi
     rw [xPow_of_I h hB rfl]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply,
+    simp only [add_apply, smul_apply, Finsupp.single_apply,
       ite_eq_right (show ¬ j = i by omega), smul_zero, zero_add]
     obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
     have hr' : (r' + 1) * seqA d n = r' * seqA d n + seqA d n := add_one_mul _ _

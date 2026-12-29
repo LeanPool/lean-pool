@@ -452,7 +452,7 @@ private lemma signedL2_apply
     signedL2 N σ k =
       if k < N then σ k / Real.sqrt N else 0 := by
   dsimp only [signedL2]
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   by_cases hk : k < N
   · rw [Finset.sum_eq_single k]
     · simp [lp.single_apply, hk]

@@ -254,7 +254,7 @@ theorem hermiteEvenEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fi
   apply Subtype.ext
   funext j
   change (hermiteEvenEmbedding b s).adjoint (b n) j = (0 : HermiteCoords) j
-  rw [hermiteEvenEmbedding_adjoint_basis, lp.coeFn_zero]
+  rw [hermiteEvenEmbedding_adjoint_basis, FunLike.coe_zero]
   simp only [Pi.zero_apply]
   by_cases hj : hermiteEvenPhysical s j ∧ hermiteFullEvenIndex s j = n
   · exact (h j hj.1 hj.2).elim
@@ -266,7 +266,7 @@ theorem hermiteOddEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fin
   apply Subtype.ext
   funext j
   change (hermiteOddEmbedding b s).adjoint (b n) j = (0 : HermiteCoords) j
-  rw [hermiteOddEmbedding_adjoint_basis, lp.coeFn_zero]
+  rw [hermiteOddEmbedding_adjoint_basis, FunLike.coe_zero]
   simp [h j]
 
 /-- The coordinate Hilbert basis, with one in precisely the selected entry. -/

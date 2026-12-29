@@ -2385,7 +2385,7 @@ theorem lintegral_rootCount (n : ℕ) (hn : 0 < n)
           (basisOfEisenstein hπ hint hei).repr (rep t) -
             (basisOfEisenstein hπ hint hei).repr (rep t') :=
         (basisOfEisenstein hπ hint hei).repr.toLinearMap.map_sub _ _
-      rw [hrsub, Finsupp.sub_apply]
+      rw [hrsub, sub_apply]
       rwa [Ideal.mem_span_singleton, ← addVal_le_iff_dvd, hπ.addVal_pow] at h2
     have h3 : rep t - rep t' ∈ I := by
       rw [hImem, le_addVal_mul_iff_coords hπ hint hei ρ]

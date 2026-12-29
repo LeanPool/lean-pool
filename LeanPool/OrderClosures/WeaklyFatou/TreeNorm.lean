@@ -69,7 +69,7 @@ theorem treeRho_smul (n : ℕ) (a : ℝ) (w : TreeCoefficients n) :
   classical
   unfold treeRho
   rw [Finsupp.sum_of_support_subset (a • w) Finsupp.support_smul _ (by simp)]
-  simp only [Finsupp.sum, Finsupp.smul_apply, smul_eq_mul, abs_mul, Finset.mul_sum]
+  simp only [Finsupp.sum, smul_apply, smul_eq_mul, abs_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro t _
   ring
@@ -85,7 +85,7 @@ theorem treeRho_add_le (n : ℕ) (u v : TreeCoefficients n) :
     (show u.support ⊆ u.support ∪ v.support from Finset.subset_union_left) _ (by simp)]
   rw [Finsupp.sum_of_support_subset v
     (show v.support ⊆ u.support ∪ v.support from Finset.subset_union_right) _ (by simp)]
-  simp only [Finsupp.add_apply, ← Finset.sum_add_distrib]
+  simp only [add_apply, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro t _
   simpa [mul_add] using

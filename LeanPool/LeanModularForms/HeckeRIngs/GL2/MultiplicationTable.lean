@@ -573,7 +573,7 @@ theorem T_sum_prime_mul_T_ad (k : ℕ) (hk : 0 < k) :
   change HeckeRing.heckeMultiplicity (GLPair 2) (HeckeCoset.rep D1) (HeckeCoset.rep D2)
     (HeckeCoset.rep A) =
     (Finsupp.single D_out1 (1 : ℤ) + Finsupp.single D_out2 c) A
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   by_cases h1 : A = D_out1
   · subst h1
     rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne h_ne, add_zero]
@@ -1044,7 +1044,7 @@ lemma gcd_factor_prime_pow (q : ℕ) (hq : q.Prime) (a b : ℕ) (m' n' : ℕ+)
     Nat.factorization_mul_of_coprime hcop_qm, Nat.factorization_mul_of_coprime hcop_qn,
     Nat.factorization_mul_of_coprime hcop_rg,
     Nat.factorization_gcd m'.pos.ne' n'.pos.ne']
-  simp only [Finsupp.inf_apply, Finsupp.add_apply]
+  simp only [Finsupp.inf_apply, add_apply]
   by_cases hpq : p' = q
   · subst hpq
     rw [Nat.Prime.factorization_pow hq, Nat.Prime.factorization_pow hq,

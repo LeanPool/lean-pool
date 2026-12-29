@@ -165,7 +165,7 @@ theorem exists_minimal_RRspace (A : DivisorA k K) (hA : 0 < ell k K A) :
   refine ⟨D₀, hD₀A, hspace, fun v => ?_⟩
   have hle : D₀ - Finsupp.single v 1 ≤ D₀ := by
     intro w
-    simp only [Finsupp.sub_apply]
+    simp only [sub_apply]
     exact sub_le_self _ (Finsupp.single_nonneg.mpr (by omega) w)
   have hell_le : ell k K (D₀ - Finsupp.single v 1) ≤ ell k K D₀ :=
     Submodule.finrank_mono (RRspace_mono k K hle)
@@ -216,7 +216,7 @@ theorem exists_RRspace_avoiding [Infinite k] (D₀ : DivisorA k K)
       Submodule.comap_subtype_eq_top.mp hv
     have hle : D₀ - Finsupp.single v.1 1 ≤ D₀ := by
       intro w
-      simp only [Finsupp.sub_apply]
+      simp only [sub_apply]
       exact sub_le_self _ (Finsupp.single_nonneg.mpr (by omega) w)
     have heq : RRspace k K (D₀ - Finsupp.single v.1 1) = RRspace k K D₀ :=
       le_antisymm (RRspace_mono k K hle) hrev
@@ -303,7 +303,7 @@ theorem eq_algebraMap_of_mul_mem {D₀ B : DivisorA k K} (hB0 : B ≠ 0) {z x : 
           have hu : uxz = ux * uz := by
             apply Units.ext
             rfl
-          rw [hu, ofMul_mul, (principalDivisorA k K).map_add, Finsupp.add_apply]
+          rw [hu, ofMul_mul, (principalDivisorA k K).map_add, add_apply]
         have hp := hmuldiv v
         rw [hdivmul] at hp
         omega
@@ -379,7 +379,7 @@ theorem ell_add_ell_le_of_effective_minimal [Infinite k]
   have hDle : RRspace k K D₀ ≤ T := by
     exact RRspace_mono k K (show D₀ ≤ D₀ + B by
       intro v
-      simp only [Finsupp.add_apply]
+      simp only [add_apply]
       linarith [hB v])
   have hmapP : P.map T.subtype = RRspace k K D₀ := by
     dsimp only [P]
@@ -419,7 +419,7 @@ theorem ell_add_ell_le_infinite [Infinite k]
     rw [hspace]
   have hle : D₀ + B₀ ≤ A₀ + B₀ := by
     intro v
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     linarith [hD₀le v]
   have hell_mono : ell k K (D₀ + B₀) ≤ ell k K (A₀ + B₀) :=
     Submodule.finrank_mono (RRspace_mono k K hle)

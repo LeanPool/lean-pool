@@ -7990,7 +7990,7 @@ private theorem blockCoefficients_map_mulLeft (f : R) (w : TensorProduct F R R)
       simp only [TensorProduct.map_tmul, LinearMap.mulLeft_apply, LinearMap.id_coe, id_eq,
         blockCoefficients_tmul, Algebra.mul_smul_comm]
   | add u v hu hv =>
-      simp only [map_add, Finsupp.add_apply]
+      simp only [map_add, _root_.add_apply]
       rw [hu, hv, mul_add]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
@@ -8191,7 +8191,7 @@ private theorem k_tensor_orbit_infinite (w : T) (hw : w ≠ 0) :
   obtain ⟨j, k, r, hr⟩ := exists_tensor_blockCoefficient_ne_zero hw
   have hz : tensorCoords w j k ≠ 0 := by
     intro hzero
-    simp only [hzero, map_zero, Finsupp.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false] at hr
+    simp only [hzero, map_zero, FunLike.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false] at hr
   obtain ⟨i, hij, hik⟩ :=
     Fin.exists_ne_and_ne_of_two_lt j k (by decide : 2 < 4)
   have hinjective :

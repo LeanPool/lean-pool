@@ -24,7 +24,7 @@ def cubicBitmap (S : Finset Site) : CubicLaurent :=
 theorem cubicBitmap_coeff (S : Finset Site) (p : Site) :
     (cubicBitmap S).coeff p = if p ∈ S then 1 else 0 := by
   classical
-  simp only [cubicBitmap, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, cubicShift,
+  simp only [cubicBitmap, AddMonoidAlgebra.coeff_sum, _root_.sum_apply, cubicShift,
     AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   by_cases h : p ∈ S
   · rw [ite_eq_left h, sum_eq_single p]
@@ -127,7 +127,7 @@ theorem liftedSmallSupport_compatible (N : ℕ) [NeZero N] (q : TorusSpin N)
   apply AddMonoidAlgebra.coeff_injective
   ext p
   have hh := hb' p
-  rw [cubic_compatibility_coeff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at hh
+  rw [cubic_compatibility_coeff, AddMonoidAlgebra.coeff_add, add_apply] at hh
   simpa only [zero_add] using
     (ground_add_of_sum_zero
         (show 0 + (cubicLaurentG * A).coeff p + (cubicLaurentF * B).coeff p = 0 by
@@ -180,7 +180,7 @@ theorem smallBitmap_project (N : ℕ) [NeZero N] (s : TorusCheckPair N)
           ⟨x, (mem_typed_sites S c x).mpr hm,
             congrArg Prod.snd (smallComponentChart_project N s root hr hN a)⟩
   change (cubicLaurentProject N (cubicBitmap A)).coeff (-p) = _
-  rw [cubicBitmap, map_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [cubicBitmap, map_sum, AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
   simp only [cubicLaurentProject_shift]
   rw [←
     sum_image (f := fun t : TorusSite N => (AddMonoidAlgebra.single t (1 : F₂)).coeff (-p))

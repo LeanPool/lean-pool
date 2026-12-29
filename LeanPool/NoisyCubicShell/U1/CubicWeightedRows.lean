@@ -94,7 +94,7 @@ theorem weighted_low_rows {I : Type*} [Fintype I] (v : I → RF) {a b : I} (ha :
         have h := coeff (E j)
         rw [hs, E.symm_apply_apply, ← map_zero squareIso.symm] at h
         have h' := squareIso.symm.injective h
-        simpa only [Basis.coord_apply, map_zero, Finsupp.zero_apply] using h'
+        simpa only [Basis.coord_apply, map_zero, zero_apply] using h'
       rw [← emb, zv, map_zero]
 
 end

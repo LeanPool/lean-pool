@@ -818,7 +818,7 @@ theorem canonicalL2Inclusion_range :
         (canonicalRealKaltonPeckPresentation.coordinates z).2 = 0 := by
       funext n
       have hn := congrArg (fun y : CanonicalL2 ↦ y n) hz
-      simpa only [canonicalL2Quotient_apply, lp.coeFn_zero, Pi.zero_apply] using hn
+      simpa only [canonicalL2Quotient_apply, FunLike.coe_zero, Pi.zero_apply] using hn
     obtain ⟨x, hx⟩ := vector_eq_kernelVector_of_second_eq_zero z hsecond
     refine ⟨x, ?_⟩
     exact hx.symm

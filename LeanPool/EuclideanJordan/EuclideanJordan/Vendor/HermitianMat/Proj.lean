@@ -64,7 +64,7 @@ theorem projector_add_orthogonal : projector S + projector Sᗮ = 1 := by
     ContinuousLinearMap.coe_coe, Function.comp_apply,
     Submodule.coe_orthogonalProjectionOnto_apply, OrthonormalBasis.coe_toBasis_repr_apply,
     EuclideanSpace.basisFun_repr, Submodule.starProjection_orthogonal_val, map_sub,
-    Finsupp.coe_sub, Pi.sub_apply, PiLp.single_apply, add_sub_cancel, Matrix.one_apply];
+    FunLike.coe_sub, Pi.sub_apply, PiLp.single_apply, add_sub_cancel, Matrix.one_apply];
 
 theorem projector_nonneg : 0 ≤ projector S := by
   rw [zero_le_iff]

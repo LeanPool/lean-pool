@@ -314,7 +314,7 @@ theorem volume_open_triangle' (T : Triangle)
   simp only [Fin.isValue, PiLp.basisFun_apply, Module.Basis.constr_apply_fintype,
     PiLp.basisFun_equivFun, WithLp.linearEquiv_apply, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
     EquivLike.coe_coe, WithLp.addEquiv_apply, PiLp.single_apply, ite_smul, one_smul, zero_smul,
-    sum_ite_eq', mem_univ, ↓reduceIte, map_sub, Finsupp.coe_sub, Pi.sub_apply, PiLp.basisFun_repr,
+    sum_ite_eq', mem_univ, ↓reduceIte, map_sub, FunLike.coe_sub, Pi.sub_apply, PiLp.basisFun_repr,
     one_div]
   rw[half_is_half]
   have h2 : ((0:ℝ) ≤ 2⁻¹ ) := by

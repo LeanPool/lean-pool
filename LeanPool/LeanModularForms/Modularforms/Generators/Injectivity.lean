@@ -199,7 +199,7 @@ private lemma delta_piece_eq_monomial_sub
     MvPolynomial.X (0 : Fin 2) ^ 3 - MvPolynomial.X (1 : Fin 2) ^ 2 := by
     simp only [DeltaPoly, smul_smul]; norm_num
   have hd_fin : d = Finsupp.single (0 : Fin 2) (d 0) +
-      Finsupp.single (1 : Fin 2) (d 1) := by ext i; fin_cases i <;> simp [Finsupp.add_apply]
+      Finsupp.single (1 : Fin 2) (d 1) := by ext i; fin_cases i <;> simp [add_apply]
   have hdp_simp : MvPolynomial.C c * ((1728 : ℂ) • DeltaPoly *
       (MvPolynomial.X (0 : Fin 2) ^ (d 0 - 3) * MvPolynomial.X (1 : Fin 2) ^ (d 1))) =
     MvPolynomial.C c *
@@ -284,14 +284,14 @@ private lemma mvpoly_support_after_reduction {σ R : Type*} [CommRing R] [Decida
     · exact absurd (hxd ▸ hx) hd_not
     · exact Finset.mem_union_left _ (Finset.mem_erase.mpr ⟨hxd, hp⟩)
   · rcases Finset.mem_union.mp (MvPolynomial.support_sub σ _ _ hdelta) with h1 | h2
-    · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply,
+    · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
       MvPolynomial.coeff_monomial,
           ↓reduceIte, sub_sub_cancel, ite_eq_right_iff, MvPolynomial.mem_support_iff, ite_self,
             sub_zero, sub_self,
           not_true_eq_false, not_false_eq_true, not_imp, Finset.union_singleton,
             Finset.mem_insert, Finset.mem_erase,
           false_and, or_false, imp_false]
-    · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply,
+    · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
       MvPolynomial.coeff_monomial,
           ↓reduceIte, sub_sub_cancel, ite_eq_right_iff, MvPolynomial.mem_support_iff, ite_self,
             sub_zero, sub_self,
@@ -348,7 +348,7 @@ private lemma whomog_poly_Delta_decomp {n : ℕ} (hn12 : 12 ≤ n)
         with hd'_def
       have hdd' : d ≠ d' := by
         intro heq; have h0 := Finsupp.ext_iff.mp heq (0 : Fin 2)
-        simp only [Fin.isValue, hd'_def, Finsupp.add_apply, Finsupp.single_eq_same,
+        simp only [Fin.isValue, hd'_def, add_apply, Finsupp.single_eq_same,
           ne_eq, zero_ne_one, not_false_eq_true, Finsupp.single_eq_of_ne, add_zero] at h0
         omega
       have hdp_mono : delta_piece =
@@ -356,7 +356,7 @@ private lemma whomog_poly_Delta_decomp {n : ℕ} (hn12 : 12 ≤ n)
         delta_piece_eq_monomial_sub d hd_ge c d' hd'_def
       obtain ⟨hd_not, hsupp⟩ := hdp_mono ▸ mvpoly_support_after_reduction p d d' c hdd' rfl
       exact Finset.sum_lt_sum_of_replace p.support p'.support
-        (· 0) d d' hd_mem hd_not hsupp (by simp [hd'_def, Finsupp.add_apply]; omega)
+        (· 0) d d' hd_mem hd_not hsupp (by simp [hd'_def, add_apply]; omega)
     obtain ⟨r, s', hr_wh, hs'_wh, hp'_eq, hr_red⟩ :=
       ih (∑ d' ∈ p'.support, d' 0) (by omega) p' hp'_wh le_rfl
     refine ⟨r, s' + q₁, hr_wh, hs'_wh.add (.C_mul
@@ -542,7 +542,7 @@ private lemma per_weight_injective_zero
     · rw [ite_eq_right hd']
       exact hp.coeff_eq_zero d' (fun hw => hd' (by
         have h46' := weight_eq_4a_6b d'; rw [hw] at h46'
-        symm; ext i; fin_cases i <;> simp [Finsupp.coe_zero] <;> omega))
+        symm; ext i; fin_cases i <;> simp [FunLike.coe_zero] <;> omega))
   rw [hpc] at heval ⊢
   rw [evalE₄E₆_C, Algebra.algebraMap_eq_smul_one, DirectSum.smul_apply] at heval
   have h1eq : (1 : DirectSum ℤ (fun k => ModularForm Γ(1) k)) (0 : ℤ) =

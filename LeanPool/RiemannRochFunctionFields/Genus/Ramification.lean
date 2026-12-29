@@ -226,7 +226,7 @@ theorem principalDivisorA_XK_at_infinite
       ofMul_mul, (principalDivisorA k K).map_add]
   have hone : principalDivisorA k K (Additive.ofMul hunit) = 0 := by
     ext w
-    simp only [Finsupp.zero_apply]
+    simp only [zero_apply]
     have hv := placeValuation_eq_exp_neg_principalDivisor k K (Additive.ofMul hunit) w
     have hval' : placeValuation k K w ↑(Additive.toMul (Additive.ofMul hunit)) = 1 := by
       rw [toMul_ofMul, show (↑hunit : K) = 1 by simp [hunit, XK_mul_tK k K]]

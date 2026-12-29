@@ -42,14 +42,14 @@ theorem cubicLaurentPhysical_syndrome (N : ℕ) (q : CubicLaurent) :
           cubicLaurentPhysical N q (p + torusProject N (0, 1, 0)) =
         cubicLaurentPhysical N (cubicLaurentF * q) p
     simp [cubicLaurentPhysical, cubicLaurent_symbols.1, add_mul, map_add, map_mul,
-      cubicLaurentProject_shift, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      cubicLaurentProject_shift, AddMonoidAlgebra.coeff_add, add_apply,
       AddMonoidAlgebra.coeff_single_mul_apply, neg_add_rev, add_comm]
   · change
       cubicLaurentPhysical N q p + cubicLaurentPhysical N q (p + torusProject N (1, 1, 0)) +
           cubicLaurentPhysical N q (p + torusProject N (0, 0, 1)) =
         cubicLaurentPhysical N (cubicLaurentG * q) p
     simp [cubicLaurentPhysical, cubicLaurent_symbols.2, add_mul, map_add, map_mul,
-      cubicLaurentProject_shift, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      cubicLaurentProject_shift, AddMonoidAlgebra.coeff_add, add_apply,
       AddMonoidAlgebra.coeff_single_mul_apply, neg_add_rev, add_comm]
 
 /-- A genuine compatible finite Laurent pair always transports to a realizable

@@ -132,7 +132,7 @@ private theorem positive_neumann {X : Op 𝕜 (Seq 𝕜 p)} (hX : PositiveSeq X)
   apply positive_closed.mem_of_tendsto hh
   filter_upwards with I
   intro x hx i
-  simpa only [sum_apply, lp.coeFn_sum, Finset.sum_apply] using
+  simpa only [sum_apply, FunLike.coe_sum, Finset.sum_apply] using
     Finset.sum_nonneg (s := I) (fun n _ => power_positive hX n x hx i)
 
 /-- Positivity of the inverse propagates along the regular real interval by a local Neumann

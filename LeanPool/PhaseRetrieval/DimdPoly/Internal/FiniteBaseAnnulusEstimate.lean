@@ -1961,7 +1961,7 @@ private theorem evalPkappa_smul_real_annulus
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq ht, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     change ((t : ℂ) * H alpha) * Phi kappa alpha z =
       (t : ℂ) * (H alpha * Phi kappa alpha z)
     ring
@@ -2052,7 +2052,7 @@ private theorem norm_smul_pkappa_real_sq_annulus
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro alpha halpha
-      simp [Finsupp.smul_apply, Real.norm_eq_abs, sq_abs, mul_pow]
+      simp [smul_apply, Real.norm_eq_abs, sq_abs, mul_pow]
     rw [hsum, Real.sq_sqrt (mul_nonneg (sq_nonneg t) (by positivity)), Real.sq_sqrt (by positivity)]
 
 private theorem finite_base_product_annulus_estimate_large_eps

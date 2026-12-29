@@ -463,7 +463,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
   have hterm_ne0 : ∀ i : Fin (2 * k), s ^ (2 * k) - s ^ i.val ≠ 0 := fun i => by
     have hlt : s ^ i.val < s ^ (2 * k) := Nat.pow_lt_pow_right (by omega) i.isLt
     omega
-  rw [hcardG, Nat.factorization_prod (fun i _ => hterm_ne0 i), Finsupp.finsetSum_apply]
+  rw [hcardG, Nat.factorization_prod (fun i _ => hterm_ne0 i), sum_apply]
   have hr_not_s : ¬ r ∣ s := hz.not_dvd_base
   have hr_ne2 : r ≠ 2 := hz.ne_two_of_two_le hk2
   have hfac_term : ∀ i : Fin (2 * k),
@@ -482,7 +482,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
       omega
     have hfac_si : (s ^ i.val).factorization r = 0 :=
       Nat.factorization_eq_zero_of_not_dvd (mt hz.prime.dvd_of_dvd_pow hr_not_s)
-    rw [hsplit, Nat.factorization_mul hs_pow_ne0 hsm1_ne0, Finsupp.add_apply, hfac_si, zero_add]
+    rw [hsplit, Nat.factorization_mul hs_pow_ne0 hsm1_ne0, add_apply, hfac_si, zero_add]
     split_ifs with hik
     · rcases hik with hi0 | hik'
       · have hm2k : m = 2 * k := by omega
@@ -502,7 +502,7 @@ private theorem factorization_card_gl2_subfield {F : Type*} [Field F] [Finite F]
           have h2eq : (s ^ k + 1) - (s ^ k - 1) = 2 := by omega
           have hdvd2 : r ∣ 2 := h2eq ▸ Nat.dvd_sub hplus hz.dvd
           exact hr_ne2 ((Nat.prime_dvd_prime_iff_eq hz.prime Nat.prime_two).mp hdvd2)
-        rw [hsq, Nat.factorization_mul hskp1_ne0 hskm1_ne0, Finsupp.add_apply,
+        rw [hsq, Nat.factorization_mul hskp1_ne0 hskm1_ne0, add_apply,
           Nat.factorization_eq_zero_of_not_dvd hr_not_plus, zero_add]
       · have hmk : m = k := by omega
         rw [hmk]
