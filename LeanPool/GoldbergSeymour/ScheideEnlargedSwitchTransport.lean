@@ -367,17 +367,17 @@ private theorem helper_htreePsi_415.{u_1, u_2} :
             exact hrlast
           rw [hri]
           simpa [(R d).replacement_length] using hredge
-        have hf2 : phiD ((R d).f2) = some d.1 := by
+        have hf2 : phiD ((R d).f2) = some d.val := by
           have hh := heffect.2.2.2.2.1 (R d).f2
             ⟨(R d).v2, (Finset.mem_sdiff.mp (R d).v2_in_remainder).1,
               by unfold Incident; rw [(R d).f2_ends]; simp⟩ (R d).f0_ne_f2.symm
           have hh' : phiD (R d).f2 = phi ((R d).f2) := by
             simpa [phiD, gamma] using hh
           rw [hh', (R d).f2_color]
-        have hcf : c = d.1 := by
+        have hcf : c = d.val := by
           rw [her] at hc
           exact Option.some.inj (hc.symm.trans hf2)
-        have hf1 : phiD ((R d).f1) = some d.1 := by
+        have hf1 : phiD ((R d).f1) = some d.val := by
           have hh := heffect.2.2.2.2.1 (R d).f1
             ⟨(R d).v1, (Finset.mem_sdiff.mp (R d).v1_in_remainder).1,
               by unfold Incident; rw [(R d).f1_ends]; simp⟩ (R d).f0_ne_f1.symm
@@ -385,11 +385,11 @@ private theorem helper_htreePsi_415.{u_1, u_2} :
             simpa [phiD, gamma] using hh
           rw [hh', (R d).f1_color]
         exfalso
-        have hpresent : d.1 ∈ PresentColors G phiD (R d).u1 := by
+        have hpresent : d.val ∈ PresentColors G phiD (R d).u1 := by
           unfold PresentColors
           simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           exact ⟨(R d).f1, by unfold Incident; rw [(R d).f1_ends]; simp, hf1⟩
-        have hnotmiss : d.1 ∉ MissingColors G phiD (R d).u1 := by
+        have hnotmiss : d.val ∉ MissingColors G phiD (R d).u1 := by
           simpa [MissingColors] using hpresent
         have hm' : c ∈ MissingColors G phiD (R d).u1 := by
           simpa [hi1] using hm
@@ -530,7 +530,7 @@ private theorem helper_continuation_593.{u_1, u_2} :
     by_cases hy : y0 = D.v0 d
     · rw [hy]
       change D.alpha0 ∈ MissingColors G
-        (TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))) (D.v0 d)
+        (TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))) (D.v0 d)
       rw [heffect.2.2.2.1]
       apply Finset.mem_insert_of_mem
       exact Finset.mem_erase.mpr ⟨h0gamma, hy ▸ D.alpha0_missing_at_y0⟩
@@ -582,7 +582,7 @@ theorem ScheideEnlargedSwitchTransport {V E : Type*}
       { delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T) }) (f : E) (w u :
       V),
     let phiD :=
-      TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+      TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
     let Q := TwoColorComponent G phiD D.alpha0 alpha (Sum.inl u)
     let psi := TwoColorComponentSwap G phiD D.alpha0 alpha (Sum.inl u)
     alpha ≠ D.alpha0 ∧
@@ -607,7 +607,7 @@ theorem ScheideEnlargedSwitchTransport {V E : Type*}
   let X := ScheideEnlargedVertexSet R
   let y0 : V := C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let K := TwoColorComponent G phi D.alpha0 alpha (Sum.inl u)
   have hclosed : ColoredVertexSetClosed G phi X :=
     ScheideEnlargedClosed G k e0 phi T C D R
@@ -627,23 +627,23 @@ theorem ScheideEnlargedSwitchTransport {V E : Type*}
     unfold BoundaryEdges
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨w, hwX, u, huX, hfends⟩
-  have hα0δ : D.alpha0 ≠ d.1 := by
+  have hα0δ : D.alpha0 ≠ d.val := by
     intro he
     have htclosed : ColoredVertexSetClosed G phi VT :=
       (ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum).2.2.2.2
-    have hdcard : 2 ≤ (BoundaryColorEdges G phi VT d.1).card := by
-      have hd : DefectiveColor G phi VT d.1 := by
+    have hdcard : 2 ≤ (BoundaryColorEdges G phi VT d.val).card := by
+      have hd : DefectiveColor G phi VT d.val := by
         simpa [DefectiveColors] using d.property
       exact hd
     obtain ⟨q, hq⟩ := Finset.card_pos.mp
       (lt_of_lt_of_le Nat.zero_lt_two hdcard)
     have hq' : q ∈ BoundaryEdges G VT := (Finset.mem_filter.mp hq).1
-    have hqc : phi q = some d.1 := (Finset.mem_filter.mp hq).2
-    have hδmiss : d.1 ∉ MissingColors G phi y0 := by
+    have hqc : phi q = some d.val := (Finset.mem_filter.mp hq).2
+    have hδmiss : d.val ∉ MissingColors G phi y0 := by
       intro hm
       exact (htclosed hq' hy0T hqc) hm
     exact hδmiss (he ▸ D.alpha0_missing_at_y0)
-  have hαδ : alpha ≠ d.1 := by
+  have hαδ : alpha ≠ d.val := by
     exact @helper_hαδ_129 V E inferInstance inferInstance inferInstance inferInstance G k e0 phi
         T C D R alpha d f w u hfα hfends huX hwpair hproper
   have hαgamma : alpha ≠ gamma := by
@@ -652,17 +652,17 @@ theorem ScheideEnlargedSwitchTransport {V E : Type*}
   have h0gamma : D.alpha0 ≠ gamma := D.alpha0_not_block _
   have heffect := ScheideDefectiveSwitchEffect G k e0 phi T C D d
   dsimp [phiD, gamma] at heffect
-  have hfirst : ∀ (e : E) (c : Fin k), c ≠ gamma → c ≠ d.1 →
+  have hfirst : ∀ (e : E) (c : Fin k), c ≠ gamma → c ≠ d.val →
       (phiD e = some c ↔ phi e = some c) := by
     intro e c hc hd
-    by_cases he : Sum.inr e ∈ TwoColorComponent G phi gamma d.1
+    by_cases he : Sum.inr e ∈ TwoColorComponent G phi gamma d.val
         (Sum.inl (D.v0 d))
     · by_cases hcg : phi e = some gamma
-      · have hv : phiD e = some d.1 := by
+      · have hv : phiD e = some d.val := by
           simp [phiD, TwoColorComponentSwap, he, hcg]
         rw [hv, hcg]
         simp [hc.symm, hd.symm]
-      · by_cases hcd : phi e = some d.1
+      · by_cases hcd : phi e = some d.val
         · have hv : phiD e = some gamma := by
             simp [phiD, TwoColorComponentSwap, he, hcd]
           rw [hv, hcd]

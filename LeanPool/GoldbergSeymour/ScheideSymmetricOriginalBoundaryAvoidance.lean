@@ -351,7 +351,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
     omega
   obtain ⟨f, hqeNode, hwf, hfColors⟩ : ∃ f : E,
       p.getVert qe.val = Sum.inr f ∧ Incident G w f ∧
-        (phi f = some d.1 ∨ phi f = some beta) := by
+        (phi f = some d.val ∨ phi f = some beta) := by
     cases hn : p.getVert qe.val with
     | inl a =>
         exfalso
@@ -374,7 +374,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
         have hadj : H.Adj (Sum.inr f) (Sum.inl a) := by
           simpa [hn] using hqeAdj'
         have hpair : Incident G a f ∧
-            (phi f = some d.1 ∨ phi f = some beta) := by
+            (phi f = some d.val ∨ phi f = some beta) := by
           simpa [H, TwoColorIncidenceGraph] using hadj
         exact hpair.1
     | inr e =>
@@ -392,7 +392,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
   have hfEnds := @helper_hfEnds_509 V E inferInstance inferInstance inferInstance inferInstance G k
       e0 phi T C D d beta v z p i0 i1 i2 i3 i4 qv qf hpath fin_le hblockIndices hzIndices hqzt w hqw
       hqet f hwf x hqxNode hxf
-  have hfBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.1 := by
+  have hfBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.val := by
     simp only [BoundaryColorEdges, Finset.mem_filter]
     refine ⟨?_, hfdelta⟩
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -453,17 +453,17 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     ∀ (beta : Fin k) (v z : V)
-      (p : (TwoColorIncidenceGraph G phi d.1 beta).Walk (Sum.inl v) (Sum.inl z)),
+      (p : (TwoColorIncidenceGraph G phi d.val beta).Walk (Sum.inl v) (Sum.inl z)),
     v ∈
         TreeSequenceVertexSet T \
           {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} →
     beta ∈ MissingColors G phi v →
     beta ∈ TreeFreeColors phi T →
     beta ≠ C.gamma (D.gammaIndex d) →
-    ScheideDefectiveChainPath T phi d.1 beta v z p →
+    ScheideDefectiveChainPath T phi d.val beta v z p →
     (∀ j : Fin 2, Sum.inl (C.blockVertex (D.gammaIndex d) j) ∉ p.support) ∧
       ∀ f : E,
-        f ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1 →
+        f ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val →
           ∀ j : Fin 2, ¬Incident G (C.blockVertex (D.gammaIndex d) j) f := by
   classical
   intro beta v z p hv hbeta hfree hbetaGamma hp
@@ -471,7 +471,7 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
   let U := ({C.blockVertex (D.gammaIndex d) 0,
     C.blockVertex (D.gammaIndex d) 1} : Finset V)
   let Z := X \ U
-  let H := TwoColorIncidenceGraph G phi d.1 beta
+  let H := TwoColorIncidenceGraph G phi d.val beta
   have hvZ : v ∈ Z := by simpa [X, U, Z] using hv
   have hvX : v ∈ X := (Finset.mem_sdiff.mp hvZ).1
   have hglobal : GlobalMaximumTriple G k e0 phi T := C.globally_maximum
@@ -546,17 +546,17 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
   intro f hfBoundary j hjf
   have hfSupport : Sum.inr f ∈ p.support :=
     ((ScheideDefectiveChainBoundaryEdges G k e0 phi T hglobal
-      d.1 beta d.2 hfree v hvX hbeta z p hp) f).mp hfBoundary |>.2
-  have hfColor : phi f = some d.1 := (Finset.mem_filter.mp hfBoundary).2
+      d.val beta d.property hfree v hvX hbeta z p hp) f).mp hfBoundary |>.2
+  have hfColor : phi f = some d.val := (Finset.mem_filter.mp hfBoundary).2
   have hadj : H.Adj
       (Sum.inl (C.blockVertex (D.gammaIndex d) j)) (Sum.inr f) := by
     simpa [H, TwoColorIncidenceGraph] using
       (show Incident G (C.blockVertex (D.gammaIndex d) j) f ∧
-          (phi f = some d.1 ∨ phi f = some beta) from
+          (phi f = some d.val ∨ phi f = some beta) from
         ⟨hjf, Or.inl hfColor⟩)
   have hfComponent : H.connectedComponentMk (Sum.inr f) =
       H.connectedComponentMk (Sum.inl v) := by
-    change Sum.inr f ∈ TwoColorComponent G phi d.1 beta (Sum.inl v)
+    change Sum.inr f ∈ TwoColorComponent G phi d.val beta (Sum.inl v)
     rw [← hp.2.2.2]
     exact hfSupport
   have hjComponent : H.connectedComponentMk
@@ -566,7 +566,7 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
       hfComponent
   apply havoid j
   have hjComp : Sum.inl (C.blockVertex (D.gammaIndex d) j) ∈
-      TwoColorComponent G phi d.1 beta (Sum.inl v) := hjComponent
+      TwoColorComponent G phi d.val beta (Sum.inl v) := hjComponent
   rw [← hp.2.2.2] at hjComp
   exact hjComp
 

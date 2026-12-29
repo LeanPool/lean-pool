@@ -21,8 +21,7 @@ Adapted from Wesley Pegden’s Trellis formalization at
 namespace GoldbergSeymour
 
 private theorem ScheideGlobalMaximumFourFree_hJ.{u_1, u_2} {V : Type u_1} {E : Type u_2}
-    [Fintype V] [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (phi : PartialEdgeColoring E k) (T : TreeSequence G e0) :
+    (G : LooplessMultigraph V E) (e0 : E) (T : TreeSequence G e0) :
     let J : Finset (Fin T.length) := {j : Fin T.length | (1 : ℕ) ≤ ↑j}
     J.card = T.length - (1 : ℕ) := by
   intro J
@@ -204,7 +203,7 @@ theorem ScheideGlobalMaximumFourFree {V E : Type*}
       apply Finset.mem_image.mpr
       exact ⟨⟨j, by exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj'⟩⟩, by simp [he]⟩
     have hJ : J.card = T.length - 1 := by
-      exact ScheideGlobalMaximumFourFree_hJ G k e0 phi T
+      exact ScheideGlobalMaximumFourFree_hJ G e0 T
     have hX : X.card = T.length + 1 := by
       dsimp [X, TreeSequenceVertexSet]
       rw [Finset.card_image_iff.mpr (by

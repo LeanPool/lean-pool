@@ -453,8 +453,8 @@ private abbrev helperContinuation5379Conditions.{u_1, u_2} : Prop :=
            rho (T.vertex (HierarchyFirstMissingPosition rho T c)), c ∉ TreeMissingColors rho A →
            A.length < (↑(HierarchyFirstMissingPosition rho T c) : ℕ)) → (beta ∉ TreeMissingColors
            phi A → beta ∉ TashkinovStoredColors ett.series.data (Fin.last ett.rounds)) → beta ∈
-           TreeMissingColors phi B ∧ D.alpha ∈ TreeMissingColors phi B → (let H :
-           TashkinovHierarchy ett base := C.hierarchy;
+           TreeMissingColors phi B ∧ D.alpha ∈ TreeMissingColors phi B →
+                  (let H : TashkinovHierarchy ett base := C.hierarchy;
                     have q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
                     have n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
                     have A : TreeSequence G e0 := HierarchyStarredStage H q;

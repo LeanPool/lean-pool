@@ -23,29 +23,11 @@ Adapted from Wesley Pegden’s Trellis formalization at
 namespace GoldbergSeymour
 
 private theorem Step1CaseTwoOutsideRestrictedAugmentation_terminalTreeEq.{u_1, u_2} {V : Type u_1}
-    {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
     (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
     (ett : ExtendedTashkinovTree G k e0 input T phi) (hpositive : 0 < ett.rounds)
-    (base : HierarchyBase ett phi) (H : TashkinovHierarchy ett base) (q : ℕ) (alpha beta : Fin k)
-    (a₁ b₁ a₂ b₂ a₃ b₃ : V)
-    (P₁ : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl a₁) (Sum.inl b₁))
-    (P₂ : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl a₂) (Sum.inl b₂))
-    (P₃ : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl a₃) (Sum.inl b₃))
-    (gamma : Fin k) (mu : PartialEdgeColoring E k) (J : TreeSequence G e0)
-    (corrJ : CorrespondingExtendedTashkinovTree G k e0 ett mu J)
-    (baseJ : HierarchyBase corrJ.replacementETT mu)
-    (KJ : TashkinovHierarchy corrJ.replacementETT baseJ)
-    (R₁ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₁) (Sum.inl b₁))
-    (R₂ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₂) (Sum.inl b₂))
-    (R₃ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₃) (Sum.inl b₃))
-    (U : TreeSequence G e0) (corrU : CorrespondingExtendedTashkinovTree G k e0 ett mu U)
-    (baseU : HierarchyBase corrU.replacementETT mu)
-    (KU : TashkinovHierarchy corrU.replacementETT baseU)
-    (hcount : KU.dividerCount = KJ.dividerCount) (v₁ : V)
-    (L₁ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₁) (Sum.inl v₁)) (v₂ : V)
-    (L₂ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₂) (Sum.inl v₂)) (v₃ : V)
-    (L₃ : (TwoColorIncidenceGraph G mu gamma beta).Walk (Sum.inl a₃) (Sum.inl v₃))
+    (mu : PartialEdgeColoring E k)
     {W : TreeSequence G e0} (corr : CorrespondingExtendedTashkinovTree G k e0 ett mu W) :
     corr.replacementETT.series.data.tree (Fin.last corr.replacementETT.rounds).castSucc =
       ett.series.data.tree (Fin.last ett.rounds).castSucc := by
@@ -225,8 +207,7 @@ lemma Step1CaseTwoOutsideRestrictedAugmentation {V E : Type*} [Fintype V] [Finty
       corr.replacementETT.series.data.tree (Fin.last corr.replacementETT.rounds).castSucc =
         ett.series.data.tree (Fin.last ett.rounds).castSucc := by
     exact Step1CaseTwoOutsideRestrictedAugmentation_terminalTreeEq G k e0 input T phi ett
-      hpositive base H q alpha beta a₁ b₁ a₂ b₂ a₃ b₃ P₁ P₂ P₃ gamma mu J corrJ baseJ KJ R₁ R₂ R₃
-      U corrU baseU KU hcount v₁ L₁ v₂ L₂ v₃ L₃ corr
+      hpositive mu corr
   have hlargeU : 2 * corrU.replacementETT.rounds + 11 ≤
       (TreeMissingColors mu (corrU.replacementETT.series.data.tree
         (Fin.last corrU.replacementETT.rounds).castSucc)).card := by

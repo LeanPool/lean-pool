@@ -174,49 +174,14 @@ theorem AlgorithmFiveSixFixedRootRefresh {V E : Type*} [Fintype V] [Fintype E] [
     goodV, hgammaV, hterminalStoredV, hminusV⟩ := GoodHierarchyRestrictedAugmentation G k e0 input
     T phi phi ett hmod hMP W corrW baseW HW goodW
   have hcountV : K.dividerCount = H.dividerCount + 1 := hcount.trans hcountW
-  have hcarry (j : Fin (HW.dividerCount + 1)) : K.stage ⟨j.val, by omega⟩ = HW.stage j.castSucc ∧
-      HierarchyStarredStage K ⟨j.val, by omega⟩ = HierarchyStarredStage HW j ∧
-      HierarchyStoredColorsAt K ⟨j.val, by omega⟩ = HierarchyStoredColorsAt HW j := by
-    have hh := hstagesV (⟨j.val, by omega⟩ : Fin (K.dividerCount + 1))
-    dsimp only at hh
-    have hi : Fin.cast (congrArg (fun n : Nat => n + 1) hcount)
-        (⟨j.val, by omega⟩ : Fin (K.dividerCount + 1)) = j := Fin.ext rfl
-    rw [hi] at hh
-    exact ⟨hh.1, hh.2.1, hh.2.2.1⟩
-  have hcarryGamma (j : Fin (HW.dividerCount + 1)) (theta : Fin k) :
-      goodV.gamma ⟨j.val, by omega⟩ theta = goodW.gamma j theta := by
-    have hh := hgammaV (⟨j.val, by omega⟩ : Fin (K.dividerCount + 1)) theta
-    have hi : Fin.cast (congrArg (fun n : Nat => n + 1) hcount)
-        (⟨j.val, by omega⟩ : Fin (K.dividerCount + 1)) = j := Fin.ext rfl
-    rwa [hi] at hh
-  have hlastIndex : (⟨HW.dividerCount, by omega⟩ : Fin (K.dividerCount + 1)) =
-      Fin.last K.dividerCount := Fin.ext (by simpa using hcount.symm)
-  have hlastStageIndex : (⟨HW.dividerCount, by omega⟩ : Fin (K.dividerCount + 2)) =
-      (Fin.last K.dividerCount).castSucc := Fin.ext (by simpa using hcount.symm)
-  have hprecedingV : K.stage (Fin.last K.dividerCount).castSucc = U := by
-    have hh := (hcarry (Fin.last HW.dividerCount)).1
-    change K.stage ⟨HW.dividerCount, by omega⟩ =
-      HW.stage (Fin.last HW.dividerCount).castSucc at hh
-    rw [hlastStageIndex] at hh
-    exact hh.trans hprecedingW
-  have hstarV : HierarchyStarredStage K (Fin.last K.dividerCount) = U := by
-    have hh := (hcarry (Fin.last HW.dividerCount)).2.1
-    change HierarchyStarredStage K ⟨HW.dividerCount, by omega⟩ =
-      HierarchyStarredStage HW (Fin.last HW.dividerCount) at hh
-    rw [hlastIndex] at hh
-    exact hh.trans hstarW
-  have hnewStoredV : HierarchyStoredColorsAt K (Fin.last K.dividerCount) =
-      HierarchyTerminalStoredColors H := by
-    have hh := (hcarry (Fin.last HW.dividerCount)).2.2
-    change HierarchyStoredColorsAt K ⟨HW.dividerCount, by omega⟩ =
-      HierarchyStoredColorsAt HW (Fin.last HW.dividerCount) at hh
-    rw [hlastIndex] at hh
-    exact hh.trans hnewStoredW
+  have hlastIndex : Fin.cast (congrArg (fun n : ℕ => n + 1) hcount) (Fin.last K.dividerCount) =
+      Fin.last HW.dividerCount := Fin.ext (by simp)
+  have hlastV := hstagesV (Fin.last K.dividerCount)
+  dsimp only at hlastV
+  rw [hlastIndex] at hlastV
   have hlastGamma (theta : Fin k) : goodV.gamma (Fin.last K.dividerCount) theta =
       goodW.gamma (Fin.last HW.dividerCount) theta := by
-    have hh := hcarryGamma (Fin.last HW.dividerCount) theta
-    change goodV.gamma ⟨HW.dividerCount, by omega⟩ theta =
-      goodW.gamma (Fin.last HW.dividerCount) theta at hh
+    have hh := hgammaV (Fin.last K.dividerCount) theta
     rwa [hlastIndex] at hh
   have hstrictV : U.length < V'.length := by
     have hlen := hadjoin.1
@@ -229,32 +194,16 @@ theorem AlgorithmFiveSixFixedRootRefresh {V E : Type*} [Fintype V] [Fintype E] [
     hcountW, hstagesW, hprecedingW, hstarW, hterminalW, hdividersW, hnewDividerW, hstoredW,
     hnewStoredW, goodW, hgammaW, hrefreshW, ?_, V', corrV, hMPV, hstrictV, hJW.trans hWV, baseV,
     hcoreV.trans hcoreW, hclosureV.trans hclosureW, hsupportV.trans hsupportW, K, hcountV, ?_,
-    hprecedingV, hstarV, K.terminalStage, ?_, ?_, ?_, hnewStoredV, goodV, ?_, (hlastGamma
-    eta).trans hrefreshW, ?_, hminusV⟩
+    hlastV.1.trans hprecedingW, hlastV.2.1.trans hstarW, K.terminalStage, ?_, ?_, ?_,
+    hlastV.2.2.1.trans hnewStoredW, goodV, ?_, (hlastGamma eta).trans hrefreshW, ?_, hminusV⟩
   · simpa only [bne_iff_ne] using hne
   · intro theta htheta hthetaNe
     exact hcopiedW theta htheta (by simpa only [bne_iff_ne] using hthetaNe)
-  · intro j
-    have hh := (hcarry (⟨j.val, by omega⟩ : Fin (HW.dividerCount + 1))).1
-    calc
-      K.stage (Fin.castLE (by omega) j) = HW.stage (Fin.castLE (by omega) j) := by
-        convert hh using 1 <;> congr 1
-      _ = H.stage j := hstagesW j
-  · intro i
-    have hh := hdividersV (Fin.castLE (by omega) i)
-    have hi : Fin.cast hcount (Fin.castLE (by omega) i) = Fin.castLE (by omega) i := Fin.ext rfl
-    rw [hi] at hh
-    exact hh.trans (hdividersW i)
-  · have hh := hdividersV (Fin.cast hcountV.symm (Fin.last H.dividerCount))
-    have hi : Fin.cast hcount (Fin.cast hcountV.symm (Fin.last H.dividerCount)) =
-        Fin.cast hcountW.symm (Fin.last H.dividerCount) := Fin.ext rfl
-    rw [hi] at hh
-    exact hh.trans hnewDividerW
-  · intro j
-    have hh := (hcarry (Fin.castLE (by omega) j)).2.2
-    exact hh.trans (hstoredW j)
-  · intro j theta
-    exact (hcarryGamma (Fin.castLE (by omega) j) theta).trans (hgammaW j theta)
+  · exact fun j => (hstagesV ⟨j.val, by omega⟩).1.trans (hstagesW j)
+  · exact fun i => (hdividersV (Fin.castLE (by omega) i)).trans (hdividersW i)
+  · exact (hdividersV (Fin.cast hcountV.symm (Fin.last H.dividerCount))).trans hnewDividerW
+  · exact fun j => (hstagesV (Fin.castLE (by omega) j)).2.2.1.trans (hstoredW j)
+  · exact fun j theta => (hgammaV (Fin.castLE (by omega) j) theta).trans (hgammaW j theta)
   · intro theta htheta hthetaNe
     exact (hlastGamma theta).trans
       (hcopiedW theta htheta (by simpa only [bne_iff_ne] using hthetaNe))

@@ -253,8 +253,9 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
           original.series.data.connectingEdges (Fin.last original.rounds)),
       let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute := id (have htree :
-           A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
+        terminalRoute := id (
+          have htree : A40.replacementETT.series.data.tree
+            (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
           have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
@@ -459,8 +460,9 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
           original.series.data.connectingEdges (Fin.last original.rounds)),
       let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute := id (have htree :
-           A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
+        terminalRoute := id (
+          have htree : A40.replacementETT.series.data.tree
+            (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
           have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
@@ -647,8 +649,9 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
           original.series.data.connectingEdges (Fin.last original.rounds)),
       let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute := id (have htree :
-           A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
+        terminalRoute := id (
+          have htree : A40.replacementETT.series.data.tree
+            (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
           have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
@@ -853,8 +856,9 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
           original.series.data.connectingEdges (Fin.last original.rounds)),
       let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute := id (have htree :
-           A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
+        terminalRoute := id (
+          have htree : A40.replacementETT.series.data.tree
+            (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
           have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=

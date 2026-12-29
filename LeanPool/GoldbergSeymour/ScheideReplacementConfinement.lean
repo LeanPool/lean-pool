@@ -84,25 +84,25 @@ theorem ScheideReplacementConfinement {V E : Type*}
     (hlast : L.lastInside ∉ TreeSequenceVertexSet T) :
     ∃ d : { delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T) },
     L.lastInside ∈ ({(R d).u1, (R d).u2} : Finset V) ∧ TwoColorIncidenceGraph G
-            (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d)))
+            (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d)))
             D.alpha0 alpha =
           TwoColorIncidenceGraph G phi D.alpha0 alpha ∧
-        (∀ c ∈ TreeUsedColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+        (∀ c ∈ TreeUsedColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
                   (Sum.inl (D.v0 d)))
                 (R d).replacementTree,
             ∃ z ∈ TreeSequenceVertexSet T \
                   {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1},
-              c ∈ MissingColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+              c ∈ MissingColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
                     (Sum.inl (D.v0 d)))
                   z) ∧
           (∃ beta, beta ∈ MissingColors G
-                    (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+                    (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
                       (Sum.inl (D.v0 d)))
                     L.lastInside ∧
-                beta ∈ TreeFreeColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+                beta ∈ TreeFreeColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
                       (Sum.inl (D.v0 d)))
                     (R d).replacementTree) ∧
-            alpha ∉ DefectiveColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+            alpha ∉ DefectiveColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
                     (Sum.inl (D.v0 d)))
                   (TreeSequenceVertexSet (R d).replacementTree) ∧
               (∀ (j : Fin (L.path.length + 1)), j.val ≤ L.lastIndex.val → ∀ x : V,
@@ -149,7 +149,7 @@ theorem ScheideReplacementConfinement {V E : Type*}
     rw [L.lastInsideAt, L.crossingAt] at hadj
     simpa only [TwoColorIncidenceGraph] using hadj.1
   obtain ⟨fDelta, hfDeltaColor, hfDeltaIncident, hfDeltaNe⟩ :
-      ∃ f : E, phi f = some d.1 ∧ Incident G L.lastInside f ∧ f ≠ L.crossing := by
+      ∃ f : E, phi f = some d.val ∧ Incident G L.lastInside f ∧ f ≠ L.crossing := by
     have hp := hpair
     simp only [Finset.mem_insert, Finset.mem_singleton] at hp
     rcases hp with hv | hv
@@ -193,7 +193,7 @@ theorem ScheideReplacementConfinement {V E : Type*}
       internalNotBoundary fGamma (R d).u1 (R d).u2 hfGammaEnds hu1X hu2X
     exact hinter (heq ▸ (by simpa only [X] using L.crossingBoundary))
   have hproper : IsProperEdgeColoring G phi := C.globally_maximum.1.2.2.2.1
-  have hAlphaDelta : alpha ≠ d.1 := by
+  have hAlphaDelta : alpha ≠ d.val := by
     intro h
     have hnot := hproper hfDeltaNe.symm
       ⟨L.lastInside, hcrossIncident, hfDeltaIncident⟩ L.crossingColor
@@ -210,18 +210,18 @@ theorem ScheideReplacementConfinement {V E : Type*}
       TreeSequenceVertexSet T := by
     rw [← C.base_vertex_position ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩]
     simp [TreeSequenceVertexSet]
-  have hdcard : 2 ≤ (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1).card := by
-    have hd := (Finset.mem_filter.mp d.2).2
+  have hdcard : 2 ≤ (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val).card := by
+    have hd := (Finset.mem_filter.mp d.property).2
     simpa only [DefectiveColor] using hd
   obtain ⟨bDelta, hbDelta⟩ := Finset.card_pos.mp (lt_of_lt_of_le Nat.zero_lt_two hdcard)
   have hbDeltaBoundary : bDelta ∈ BoundaryEdges G (TreeSequenceVertexSet T) :=
     (Finset.mem_filter.mp hbDelta).1
-  have hbDeltaColor : phi bDelta = some d.1 := (Finset.mem_filter.mp hbDelta).2
-  have hAlpha0Delta : D.alpha0 ≠ d.1 := by
+  have hbDeltaColor : phi bDelta = some d.val := (Finset.mem_filter.mp hbDelta).2
+  have hAlpha0Delta : D.alpha0 ≠ d.val := by
     intro h
     have hnot := hclosed hbDeltaBoundary hy0 hbDeltaColor
     exact hnot (by simpa [h] using D.alpha0_missing_at_y0)
-  have hGammaDelta : C.gamma (D.gammaIndex d) ≠ d.1 := by
+  have hGammaDelta : C.gamma (D.gammaIndex d) ≠ d.val := by
     intro h
     have hmissing := D.gamma_missing_at_v0 d
     have hinc : Incident G (D.v0 d) (D.f0 d) := by
@@ -232,12 +232,12 @@ theorem ScheideReplacementConfinement {V E : Type*}
       simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨D.f0 d, hinc, by simpa [h] using D.f0_color d⟩
     exact (Finset.mem_sdiff.mp hmissing).2 hpresent
-  have colorFixed (c : Fin k) (hcGamma : c ≠ C.gamma (D.gammaIndex d)) (hcDelta : c ≠ d.1)
-      (f : E) : TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+  have colorFixed (c : Fin k) (hcGamma : c ≠ C.gamma (D.gammaIndex d)) (hcDelta : c ≠ d.val)
+      (f : E) : TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d)) f = some c ↔ phi f = some c := by
     simp only [TwoColorComponentSwap]
     by_cases hf : Sum.inr f ∈ TwoColorComponent G phi
-        (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+        (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
     · simp only [hf, ite_eq_left]
       by_cases hfg : phi f = some (C.gamma (D.gammaIndex d))
       · rw [hfg]
@@ -247,7 +247,7 @@ theorem ScheideReplacementConfinement {V E : Type*}
           exact False.elim (hcDelta (Option.some.inj hnew).symm)
         · intro hold
           exact False.elim (hcGamma (Option.some.inj hold).symm)
-      · by_cases hfd : phi f = some d.1
+      · by_cases hfd : phi f = some d.val
         · rw [hfd]
           simp only [Option.some.injEq, hGammaDelta.symm, ite_false, ite_eq_left]
           constructor
@@ -258,7 +258,7 @@ theorem ScheideReplacementConfinement {V E : Type*}
         · simp [hfg, hfd]
     · simp [hf]
   have hgraph : TwoColorIncidenceGraph G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) D.alpha0 alpha =
       TwoColorIncidenceGraph G phi D.alpha0 alpha := by
     exact @ScheideReplacementConfinement_hgraph_272 V E inferInstance inferInstance inferInstance

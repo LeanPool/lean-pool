@@ -41,9 +41,9 @@ private theorem helper_hout_ne_132.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 phi T C D d X U Z g1 g2 hg2g1 hg1data hg2data w1 hw1g w2 hw2g hproper h
   have hadj : AdjacentEdges G g1 g2 := ⟨w1, hw1g, by simpa [h] using hw2g⟩
-  have hfc : phi g1 = some d.1 := by
+  have hfc : phi g1 = some d.val := by
     exact (Finset.mem_filter.mp hg1data.1).2
-  have hgc : phi g2 = some d.1 := by
+  have hgc : phi g2 = some d.val := by
     exact (Finset.mem_filter.mp hg2data.1).2
   exact hproper (Ne.symm hg2g1) hadj hfc hgc
 
@@ -60,11 +60,11 @@ private theorem helper_hdeltaNotMissing_146.{u_1, u_2} :
   intro V E _ _ _ G k e0 phi T C D d X g1 g2 S v hv hm
   have hclosed : ColoredVertexSetClosed G phi X :=
     (ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum).2.2.2.2
-  obtain ⟨b, hb⟩ := Finset.card_pos.mp (show 0 < (BoundaryColorEdges G phi X d.1).card by
-    have hd := d.2
-    change d.1 ∈ Finset.univ.filter (fun c => DefectiveColor G phi X c) at hd
+  obtain ⟨b, hb⟩ := Finset.card_pos.mp (show 0 < (BoundaryColorEdges G phi X d.val).card by
+    have hd := d.property
+    change d.val ∈ Finset.univ.filter (fun c => DefectiveColor G phi X c) at hd
     have := (Finset.mem_filter.mp hd).2
-    change 2 ≤ (BoundaryColorEdges G phi X d.1).card at this
+    change 2 ≤ (BoundaryColorEdges G phi X d.val).card at this
     omega)
   exact hclosed (Finset.mem_filter.mp hb).1 hv (Finset.mem_filter.mp hb).2 hm
 
@@ -184,9 +184,9 @@ private theorem helper_htreeS_191.{u_1, u_2} :
     have hcbase : phi (C.baseEdge a) = some c := holdedge ▸ hc
     have hcGamma : c ≠ C.gamma (D.gammaIndex d) := by
       simpa using C.initial_nonfirst_avoids_blocks a haPos c hcbase (D.gammaIndex d)
-    have hcDelta : c ≠ d.1 := by
+    have hcDelta : c ≠ d.val := by
       intro heq
-      exact (Finset.disjoint_left.mp hunused.1) d.2 (heq ▸ (by
+      exact (Finset.disjoint_left.mp hunused.1) d.property (heq ▸ (by
         simp only [TreeUsedColors, Finset.mem_filter, Finset.mem_univ, true_and]
         exact ⟨oldq, haPos, hc⟩))
     refine ⟨bn, c, ?_, ?_⟩
@@ -213,7 +213,7 @@ private theorem helper_htreeS_191.{u_1, u_2} :
     have hrgamma : C.gamma r ≠ C.gamma (D.gammaIndex d) := by
       intro h
       exact hri (C.gamma_injective (by simpa using h))
-    have hrdelta : C.gamma r ≠ d.1 := by
+    have hrdelta : C.gamma r ≠ d.val := by
       intro h
       apply hdeltaNotMissing (C.y b)
       · rw [← C.base_vertex_position b]
@@ -302,7 +302,7 @@ private theorem helper_htreeS2_381.{u_1, u_2} :
       htreeS1 S2 hS2 d_missing_S1
   apply TashkinovAugmentationSequencePreservesTashkinovTree G e0 phiD S1 S2 htreeS1
   rcases hS2 with ⟨hlen, hinit, hlast⟩
-  exact Relation.ReflTransGen.single ⟨hlen, hinit, d.1,
+  exact Relation.ReflTransGen.single ⟨hlen, hinit, d.val,
     (congrArg phiD hlast).trans (by
       have hf := hfixD g2
         (show ∃ v ∈ TreeSequenceVertexSet T, Incident G v g2 from
@@ -312,7 +312,7 @@ private theorem helper_htreeS2_381.{u_1, u_2} :
             simp⟩) hg2f0
       calc
         phiD g2 = phi g2 := by simpa [phiD] using hf
-        _ = some d.1 := (Finset.mem_filter.mp hg2data.1).2),
+        _ = some d.val := (Finset.mem_filter.mp hg2data.1).2),
     d_missing_S1⟩
 
 private theorem helper_hw3S2_399.{u_1, u_2} :
@@ -360,7 +360,7 @@ private theorem helper_htreeS3_424.{u_1, u_2} :
       htreeS2 d_missing_S2 S3 hS3
   apply TashkinovAugmentationSequencePreservesTashkinovTree G e0 phiD S2 S3 htreeS2
   rcases hS3 with ⟨hlen, hinit, hlast⟩
-  exact Relation.ReflTransGen.single ⟨hlen, hinit, d.1,
+  exact Relation.ReflTransGen.single ⟨hlen, hinit, d.val,
     (congrArg phiD hlast).trans (by
       have hf := hfixD g3
         (show ∃ v ∈ TreeSequenceVertexSet T, Incident G v g3 from
@@ -370,7 +370,7 @@ private theorem helper_htreeS3_424.{u_1, u_2} :
             simp⟩) hg3f0
       calc
         phiD g3 = phi g3 := by simpa [phiD] using hf
-        _ = some d.1 := (Finset.mem_filter.mp hg3data.1).2),
+        _ = some d.val := (Finset.mem_filter.mp hg3data.1).2),
     d_missing_S2⟩
 
 private theorem helper_hle_439.{u_1, u_2} :
@@ -495,7 +495,7 @@ private theorem helper_continuation_668.{u_1, u_2} :
       exact Finset.mem_insert_of_mem hz2S) (by
       rw [hS1set]
       simp [hw2S, hout_ne.symm]) hS2
-  have d_missing_S1 : d.1 ∈ TreeMissingColors phiD S1 := by
+  have d_missing_S1 : d.val ∈ TreeMissingColors phiD S1 := by
     rw [TreeMissingColors]
     refine Finset.mem_biUnion.mpr ⟨D.v0 d, ?_, ?_⟩
     · rw [hS1set]
@@ -515,7 +515,7 @@ private theorem helper_continuation_668.{u_1, u_2} :
     exact Finset.mem_insert_of_mem (by
       rw [hS1set]
       exact Finset.mem_insert_of_mem hz3S)
-  have d_missing_S2 : d.1 ∈ TreeMissingColors phiD S2 := by
+  have d_missing_S2 : d.val ∈ TreeMissingColors phiD S2 := by
     rw [TreeMissingColors]
     refine Finset.mem_biUnion.mpr ⟨D.v0 d, ?_, ?_⟩
     · rw [hS2set, hS1set]
@@ -558,7 +558,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
       let Z := X \ {C.blockVertex (D.gammaIndex d) 0,
         C.blockVertex (D.gammaIndex d) 1}
       let B := @Finset.filter E (fun f => ∃ w, w ∉ X ∧ Incident G w f)
-        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.1)
+        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.val)
       B.card ≤ 3 := by
   classical
   intro d
@@ -568,7 +568,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
     C.blockVertex (D.gammaIndex d) 1} : Finset V)
   let Z := X \ U
   let B := @Finset.filter E (fun f => ∃ w, w ∉ X ∧ Incident G w f)
-    (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.1)
+    (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.val)
   have hp := ScheideReplacementBoundaryParity G k e0 phi T C D d
   change D.v0 d ∈ Z ∧ _ ∧ _ ∧ D.f0 d ∈ B ∧ Odd B.card at hp
   by_contra hbad
@@ -609,13 +609,13 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
   have hg3g2 : g3 ≠ g2 := (Finset.mem_erase.mp hg3).1
   have hswitch := ScheideDefectiveSwitchEffect G k e0 phi T C D d
   rcases hswitch with ⟨hproperD, honeD, hf0D, hmissD, hfixD, htreeD, hcompD⟩
-  let phiD := TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+  let phiD := TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
     (Sum.inl (D.v0 d))
-  have hg1data : g1 ∈ BoundaryColorEdges G phi Z d.1 ∧ ∃ w, w ∉ X ∧ Incident G w g1 := by simpa
+  have hg1data : g1 ∈ BoundaryColorEdges G phi Z d.val ∧ ∃ w, w ∉ X ∧ Incident G w g1 := by simpa
       [B] using hg1B
-  have hg2data : g2 ∈ BoundaryColorEdges G phi Z d.1 ∧ ∃ w, w ∉ X ∧ Incident G w g2 := by simpa
+  have hg2data : g2 ∈ BoundaryColorEdges G phi Z d.val ∧ ∃ w, w ∉ X ∧ Incident G w g2 := by simpa
       [B] using hg2B
-  have hg3data : g3 ∈ BoundaryColorEdges G phi Z d.1 ∧ ∃ w, w ∉ X ∧ Incident G w g3 := by simpa
+  have hg3data : g3 ∈ BoundaryColorEdges G phi Z d.val ∧ ∃ w, w ∉ X ∧ Incident G w g3 := by simpa
       [B] using hg3B
   have hB1 : g1 ∈ BoundaryEdges G Z := (Finset.mem_filter.mp hg1data.1).1
   have hB2 : g2 ∈ BoundaryEdges G Z := (Finset.mem_filter.mp hg2data.1).1
@@ -655,7 +655,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
     hnotIncident⟩
   have htreeOld : TashkinovTree G e0 phi T := C.globally_maximum.2.1
   have hunused := ScheideGlobalMaximumUnused G k e0 phi T C.globally_maximum
-  have hdeltaNotMissing : ∀ v, v ∈ X → d.1 ∉ MissingColors G phi v := by
+  have hdeltaNotMissing : ∀ v, v ∈ X → d.val ∉ MissingColors G phi v := by
     apply helper_hdeltaNotMissing_146 <;> assumption
   have tree_edge_incident : ∀ q : Fin T.length, TreeIncidentEdge T (T.edge q) := by
     apply SharedFacts.ScheideDefectiveNoCross.tree_edge_incident
@@ -663,7 +663,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
       (hc : phi (T.edge q) = some c) : phiD (T.edge q) = some c := by
     apply helper_edge_color_D_163 <;> assumption
   have missing_unaffected (v : V) (hv : v ∈ X) (c : Fin k)
-      (hc : c ≠ C.gamma (D.gammaIndex d)) (hd : c ≠ d.1) :
+      (hc : c ≠ C.gamma (D.gammaIndex d)) (hd : c ≠ d.val) :
       (c ∈ MissingColors G phiD v ↔ c ∈ MissingColors G phi v) := by
     apply helper_missing_unaffected_183 <;> assumption
   have htreeS : TashkinovTree G e0 phiD S := by
@@ -680,7 +680,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
       rw [hSvertices]
       intro hw
       exact hw1X (Finset.mem_sdiff.mp hw).1
-    have d_missing_S : d.1 ∈ TreeMissingColors phiD S := by
+    have d_missing_S : d.val ∈ TreeMissingColors phiD S := by
       rw [TreeMissingColors]
       refine Finset.mem_biUnion.mpr ⟨D.v0 d, ?_, ?_⟩
       · rw [hSvertices]
@@ -694,7 +694,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
     refine ⟨S1, hS1, ?_⟩
     apply TashkinovAugmentationSequencePreservesTashkinovTree G e0 phiD S S1 htreeS
     rcases hS1 with ⟨hlen, hinit, hlast⟩
-    exact Relation.ReflTransGen.single ⟨hlen, hinit, d.1,
+    exact Relation.ReflTransGen.single ⟨hlen, hinit, d.val,
       (congrArg phiD hlast).trans (by
         have hf := hfixD g1
           (show ∃ v ∈ TreeSequenceVertexSet T, Incident G v g1 from
@@ -704,7 +704,7 @@ theorem ScheideReplacementBoundaryAtMostThree {V E : Type*}
               simp⟩) hg1f0
         calc
           phiD g1 = phi g1 := by simpa [phiD] using hf
-          _ = some d.1 := (Finset.mem_filter.mp hg1data.1).2), d_missing_S⟩
+          _ = some d.val := (Finset.mem_filter.mp hg1data.1).2), d_missing_S⟩
   exact @helper_continuation_668 (@V) (@E) vertexFinite edgeFinite vertexEquality edgeEquality
       (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (by
     simpa only [X, U, Z, B] using hp) (@g1) (@g2) (@hg2f0) (@g3) (@hg3f0) (@hg3g1) (@hg3g2)
