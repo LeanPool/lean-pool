@@ -8,9 +8,10 @@ holds the build archive it packed for other workflows dies the same way. The
 toolchain and the compiled dependencies take about 15 GiB more, so a job
 restores the pool build before them and deletes them before it saves the pool
 build. The build itself outgrows the disk, so a job keeps `.lake` on a
-compressed filesystem that the shared action creates. This check fails
-Workflow Lint when a job skips the cleanup or the compressed filesystem, keeps
-that archive, restores in the other order or saves beside the dependencies.
+compressed filesystem that the shared action creates. Main saves that filesystem
+as one file with `save-pool-build`, and `restore-pool-build` mounts it. This check
+fails Workflow Lint when a job skips the cleanup or the compressed filesystem,
+keeps that archive, restores in the other order or saves beside the dependencies.
 """
 
 from __future__ import annotations
@@ -27,6 +28,12 @@ from lean_pool.ci_artifacts import ARCHIVE_NAME
 ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
+POOL_RESTORE_REFERENCE = "./.github/actions/restore-pool-build"
+POOL_SAVE_REFERENCE = "./.github/actions/save-pool-build"
+# The cache entry with this path is a few bytes that name the image; this
+# command, in the proof profile's copy of the action, downloads it.
+POOL_POINTER = "/pool-build-image"
+POOL_DOWNLOAD = '/fetch.py" fetch '
 DEPENDENCY_CACHE_PREFIX = "LeanDependencies-"
 CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
@@ -142,6 +149,11 @@ def cleanup_errors(step: dict[str, Any]) -> list[str]:
     return errors
 
 
+def step_name(step: dict[str, Any]) -> str:
+    """Name a step in an error; one that runs a script may only have its text."""
+    return step.get("name") or step.get("uses") or str(step.get("run"))
+
+
 def restores(step: dict[str, Any], prefix: str) -> bool:
     """Whether a step downloads a cache with this key prefix onto the runner."""
     if not str(step.get("uses", "")).startswith(RESTORING_ACTIONS):
@@ -155,6 +167,13 @@ def restores(step: dict[str, Any], prefix: str) -> bool:
 
 def restores_pool_build(step: dict[str, Any]) -> bool:
     """Whether a step downloads the whole-pool build cache onto the runner."""
+    settings = step.get("with") or {}
+    if step.get("uses") == POOL_RESTORE_REFERENCE:
+        return settings.get("lookup-only") not in (True, "true")
+    if POOL_DOWNLOAD in str(step.get("run", "")):
+        return True
+    if str(settings.get("path", "")).endswith(POOL_POINTER):
+        return False
     return restores(step, POOL_BUILD_CACHE_PREFIX)
 
 
@@ -167,7 +186,7 @@ def order_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
             dependencies_restored = True
         elif dependencies_restored and restores_pool_build(step):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} restores "
+                f"{location}: step {step_name(step)!r} restores "
                 f"the pool build cache after the Lean dependencies; restore it "
                 f"before them, while their 15 GiB are not on the disk"
             )
@@ -238,6 +257,8 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
 
 def caches_pool_build(step: dict[str, Any], action: str) -> bool:
     """Whether a step is the given cache action applied to the whole-pool build."""
+    if step.get("uses") == POOL_SAVE_REFERENCE:
+        return action == SAVING_ACTION
     if not str(step.get("uses", "")).startswith(action):
         return False
     return POOL_BUILD_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
@@ -351,14 +372,14 @@ def job_errors(
         covering = {None, step.get("if")}
         if not covering & set(cleanup_conditions):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"{location}: step {step_name(step)!r} "
                 f"restores the pool build cache without an earlier cleanup "
                 f"that always runs with it; add `uses: {ACTION_REFERENCE}` "
                 f"after checkout"
             )
         elif not covering & set(compression_conditions):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"{location}: step {step_name(step)!r} "
                 f"restores the pool build cache onto the plain disk; add "
                 f"`uses: {ACTION_REFERENCE}` after checkout, which keeps .lake "
                 "on a compressed filesystem"
