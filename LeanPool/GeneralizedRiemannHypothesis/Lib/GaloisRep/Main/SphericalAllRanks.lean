@@ -70,7 +70,8 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
   have c i : Attached (P * R i) (ρ i) := (s i).imp (fun _ ↦ .of_coeHom_comp (.smul (by fun_prop) (by
     fun_prop))) (.imp (·.twist _) (.imp_right (· · · |>.mp <| N.mono fun y ⟨⟨_, p⟩, a⟩ ↦ by simp [R,
     θ, ← e' p.1 p, ρ, Units.smul_def, charpoly_smul_coeff, ← (a i).1, ← mul_sub, ((q p.1
-    p).isMonicOfDegree o).1, mul_comm (ιℓ _), norm_eq_one_of_continuous, continuous_avatar])))
+    p).isMonicOfDegree o).natDegree_eq, mul_comm (ιℓ _), norm_eq_one_of_continuous,
+        continuous_avatar])))
   have K {g} i := (ρ i g).val.trace_eq_neg_charpoly_coeff ▸
       (((c i).tendsto_charpoly_coeff ..).neg.sub
     (tendsto_mostFrobeniiAt fun g ↦ ∑ l, ((θ i l).avatar g).val)).congr' (mem_inf_of_left (N.mono

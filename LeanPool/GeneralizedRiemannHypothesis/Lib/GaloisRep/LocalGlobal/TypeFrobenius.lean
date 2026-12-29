@@ -84,7 +84,7 @@ lemma hecke_eq_frob_on_parahoricEigenspace χ (o : χ u.val ≠ (0 : ℂ)) (hζ 
   let q := ∏ i ∈ univ.erase 0, (X - C (ιℓ (θ i ϖ)))
   have M : F * T = ιℓ (θ 0 ϖ) • T := by
     ext r c; simpa [q, sub_mul, coeff_zero_prod] using congrFun
-      (@eq_zero_of_forall_index_sum_pow_mul_eq_zero _ _ (card n) _ (ιℓ (χ u) ^ ·.1) (fun i ↦
+      (@eq_zero_of_forall_index_sum_pow_mul_eq_zero _ _ (card n) _ (ιℓ (χ u) ^ ·.val) (fun i ↦
       (q.coeff i • F ^ i.val * (F - ιℓ (θ 0 ϖ) • 1) * T) r c) (.of_lt_imp_ne fun i j l e ↦ hζ <|
       (dvd_factorial (zero_lt_sub_of_lt l) (sub_lt_of_lt j.isLt).le).elim (by simp_all [← map_pow,
       pow_mul, pow_sub₀, l.le])) fun b ↦ by

@@ -87,17 +87,17 @@ lemma IsPointSum.cup_pointClass {k : Type} [Field k] [CharZero k] {d : ℕ}
     have hz₁ := hx.1 C (left ≫ α)
     rw [Ideal.span_le, Set.range_subset_iff, Fin.forall_fin_succ']
     rw [tail_eq]
-    simp only [head_eq]
-    change ((∀ i, g i ∈ (RingHom.ker (left ≫ α).hom : Set a.R)) ∧
-        g' 0 ∈ (RingHom.ker (right ≫ α).hom : Set b.R)) ↔
+    simp only [head_eq, SetLike.mem_coe]
+    change ((∀ i, g i ∈ RingHom.ker (left ≫ α).hom.toRingHom) ∧
+        g' 0 ∈ RingHom.ker (right ≫ α).hom.toRingHom) ↔
       ComesFromPoints {z} C ((X ⊗ Y).map α (X.map left a.point, Y.map right b.point))
-    have hr : (g' 0 ∈ (RingHom.ker (right ≫ α).hom : Set b.R)) ↔ ComesFromPoints {z.2} C
+    have hr : g' 0 ∈ RingHom.ker (right ≫ α).hom.toRingHom ↔ ComesFromPoints {z.2} C
         (Y.map (right ≫ α) b.point) := by
-      simpa only [Ideal.span_le, Set.range_subset_iff, Fin.forall_fin_one] using
-        hy.1 C (right ≫ α)
-    have hl : (∀ i, g i ∈ (RingHom.ker (left ≫ α).hom : Set a.R)) ↔ ComesFromPoints {z.1} C
+      simpa only [Ideal.span_le, Set.range_subset_iff, Fin.forall_fin_one,
+          SetLike.mem_coe] using hy.1 C (right ≫ α)
+    have hl : (∀ i, g i ∈ RingHom.ker (left ≫ α).hom.toRingHom) ↔ ComesFromPoints {z.1} C
         (X.map (left ≫ α) a.point) := by
-      simpa only [Ideal.span_le, Set.range_subset_iff] using hz₁
+      simpa only [Ideal.span_le, Set.range_subset_iff, SetLike.mem_coe] using hz₁
     rw [hl, hr]
     simp only [ComesFromPoints, Set.mem_singleton_iff, exists_eq_left]
     refine (Prod.ext_iff.trans ?_).symm

@@ -142,7 +142,8 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
       rw [d, map_finsuppSum, Finsupp.sum_congr fun t e ↦ ?_]
       simp [finHeisOp_comm, finHeisOp_vacElem
         (smul_mem_stdLattice 𝔪.generator_spec.1 o), by simpa using (mem_stdLattice_iff_psi₀.1
-        o (star 𝔪.generator.val • t) fun i ↦ mem_Ô.2 (a.1 t e i · (mod_cast Ideal.one_notMem _)))]
+        o (star 𝔪.generator.val • t) fun i ↦ mem_Ô.2 (a.support_subset t e i ·
+            (mod_cast Ideal.one_notMem _)))]
     obtain ⟨⟨j, rfl⟩ : Odd k, ⟨u, hu, a, d⟩, ψ, f⟩ := ⟨k / 2, o.elim (by omega)⟩,
       exists_unipotent_mul_inclX _ (inv_mem (x := (1, n)) m),
           D.exists_eq_sub_centralGen w φ.property

@@ -380,7 +380,8 @@ variable {P : _} {D : Data P} {j : D.LiftIndex} (F : D.goodForms (D.spaceW j))
 lemma goodForms_mem_rapidOfLevel {a} (d : D.piGBar ∣ a := by simp) :
   F.val.val.val ∈ rapidOfLevel (D.spaceW j) a :=
       ⟨F.val.val.property.mem_rapidFunctions D.isCuspKernel_paramW,
-  (funext <| Space.mem_levelSpace_formRep_iff.1 F.val.2 _ <| D.principalLevel_le_chosenLevel d ·.2)⟩
+  (funext <| Space.mem_levelSpace_formRep_iff.1 F.val.property _ <| D.principalLevel_le_chosenLevel
+      d ·.property)⟩
 
 /-- For a good form F on U(W_j), F·F♮_i is rapidly decreasing of level πBar², where πBar is
 `Data.piGBar`. The form F♮_i = `Data.fNatural` is holomorphic of weight
@@ -421,9 +422,10 @@ private lemma goodForm_star_isAdelicHol {P} {D : Data P} {j : D.LiftIndex}
     G.exists_isJointHarmonic
   erw [← e', (exists_theta_to_principalForms ..).choose_spec j.property]
   simpa [θ, AuxPair.conjKernel, classSum, Rat.smul_def] using! (.sum _ fun _ ↦
-    isAdelicHol_pairTheta (mem_holomorphicData_of_highestVector (_ ∘ₗ _) (J · |>.gap.1)
+    isAdelicHol_pairTheta (mem_holomorphicData_of_highestVector (_ ∘ₗ _) (J · |>.gap.injective)
     (realPairWeil_harmonicPoly _) (congr(polyVector _
-    $k).substr (prod_mem_holomorphicData o paramW_lt_of_orderW_lt (J · |>.2) rfl).2)) ·)
+    $k).substr (prod_mem_holomorphicData o paramW_lt_of_orderW_lt (J · |>.isJointHighest) rfl).2))
+        ·)
 
 /-- For 1 ≤ j ≤ m, a good form F on U(W_j) vanishes if ∫ conj(F·F♮_i)·θo(ζ) = 0 over [U(W_j)] for
 all choices i and all ζ, where F♮ = `Data.fNatural` and θo = `Data.tableTheta`.

@@ -81,7 +81,7 @@ lemma diagonalPeriodForm_formRep {j h g} u y φ : diagonalPeriodForm ϑ h g (for
   simp only [_root_.one_apply, one_mul, ContinuousMap.coe_mk]
   rw [y.property.rat_mul _ b, ← one_mul (1, _), ← Prod.mk_mul_mk, map_mul, map_mul,
     mul_assoc, φ.property.rat_mul] <;> simp_all [gridSpace_diag h, mem_Γ_iff_range, Space.reindex,
-    sum, ← map_inv, reindex_equiv (D.gridDiagEquiv j), -coe_units_inv, -RingHom.mem_range]
+    sum, ← map_inv, reindex_equiv (D.gridDiagEquiv j), -coe_units_inv, -RingHom.mem_range']
 
 /-- For g real, some linear r from `Data.gridLevelForms` 0 (forms on Y₀ ⊕ ⟨1⟩) to forms of level
 K(g₀g₁) = `Data.chosenLevel` on Y₀ has ⟨y, rφ⟩ = ∫ yBar(x) φ((x ⊕ 1)g) dx for all φ, ϑ and y of
@@ -91,7 +91,8 @@ lemma exists_restrict_bordered g : ∃ r : D.gridLevelForms 0 →ₗ[ℂ] levelS
   (levelOf (D.levelPlaces ϑ).placeAt ⊥), (gridSpace ..).petersson y (r φ) = diagonalPeriodForm ϑ
   zero_le g (conjForm (isConjKernelPair_gridKernel (by simp) false).2 y) φ := by
   have he := @isConjKernelPair_gridKernel _ D false 0 0 (by simp) false
-  rcases (⟨(·.2.exists_level.elim fun K h ↦ .mono K.mem_nhds_one (Subtype.ext ∘ funext ∘ h ·))⟩ :
+  rcases (⟨(·.property.exists_level.elim fun K h ↦ .mono K.mem_nhds_one (Subtype.ext ∘ funext ∘
+      h ·))⟩ :
     IsSmoothRep ((gridSpace ..).formRep (D.gridKernel false 0 0 false))),
     (gridSpace ..).finite_levelSpace he.1 ⟨D.chosenLevel, isOpen_levelOf⟩
   refine let A :=
@@ -218,7 +219,7 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
     (β β' : _ →ₗ[ℂ] _) : let F Φ := Λ fun x ↦ D.endPairing (β
       (TensorChain.pure (Φ x false) D.m)) (β' (TensorChain.pure (Φ x true) D.m))
     F (fun x z j ↦ (endKernel ϑ z j).ω (a z j, (a z _).val) (endDatum x z j)) = F endDatum := by
-    choose u k f using (a · · |>.2)
+    choose u k f using (a · · |>.property)
     simp_rw [← f] at *
     let g (p : Node) := Pi.mulSingle (M := fun b ↦ GL (D.GridIndex p.1 p.2.1 b) _) _
       ((gridModulus ϑ).reductionK₀ (u ..)) p.2.2
@@ -403,7 +404,7 @@ lemma exists_isTidy_diagonalPeriodForm_eq : ∃ C Λ, ∀ ϑ, IsTidy (4 * D.m) (
         Units.val_injective.comp Quotient.out_injective⟩).trans
           (by simp [card_matrix_le_tupleBound]))
     fun S x _ n ↦ ⟨(CommMonoid.torsion ℂ).prod_mem fun _ _ ↦ (edgeChar ..).isOfFinOrder
-    (Units.isUnit _).isOfFinOrder, fun e a b ↦ (n e a b).imp' ((t x e.1).1 * · * (t x e.2)⁻¹.1)
+    (Units.isUnit _).isOfFinOrder, fun e a b ↦ (n e a b).imp' ((t x e.1).val * · * (t x e.2)⁻¹.val)
     fun L h ↦ by simp [tupleAction, ← L.mul_assoc, h]⟩⟩, fun r Ξ φ ↦ ?_⟩⟩
   · simp only [LinearMap.coe_comp, LinearMap.pi, LinearMap.coe_sum, LinearMap.coe_smul,
       LinearMap.coe_proj, Finset.sum_apply, Pi.smul_apply, eval, LinearMap.coe_mk, AddHom.coe_mk,

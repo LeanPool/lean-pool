@@ -120,7 +120,7 @@ lemma Filling.Fits.poincare_bessel_normal_form ψ [S.IsAdmissible] {n} (hn :
         (by simpa [termPosition] using mul_mem integral (inv_mem k)))
     rw [poincare, Fintype.sum_prod_type,
       Fintype.sum_eq_single d (by simp +contextual [Not.imp_symm (key _ _)]), dotProduct]; congr! 2
-    rw [← Function.Injective.tsum_eq (by simp [Function.Injective]) (key _ ·.2 · |>.2),
+    rw [← Function.Injective.tsum_eq (by simp [Function.Injective]) (key _ ·.property · |>.2),
       tsum_cutBessel_classUnip (d, _), ite_eq_left k]
   obtain ⟨r, _⟩ := U _ (inv_mem hu), levelSpace_smoothFormRep_apply ψ.property γ d.out k
   rw [← poincare_rat_mul (o := Subgroup.mem_inf.2 ⟨(h.ratEquiv _).property,
@@ -158,7 +158,7 @@ lemma Filling.Fits.isGeneric_poincare ψ [S.IsAdmissible] (hjc : WeilData.j * Y.
     stdAddChar E (toAdele (-(S.g * S.ϖ : E)⁻¹) * simpleRootSum (h.adelicEquiv n)) * F x) ∧
     Continuous F)
   have K g x := by simpa [simpleRootSum_eq_zero_of_mem_besselH] using L g 1 x
-  use continuous_of_cover_nhds (⟨·, S.stdPrincipalLevel.2.preimage_of_continuous.mem_nhds
+  use continuous_of_cover_nhds (⟨·, S.stdPrincipalLevel.isOpen'.preimage_of_continuous.mem_nhds
     (by simp)⟩) (C · |>.continuousOn.congr (K _)), h.poincare_rat_mul _, fun g n hn _ ↦ ?_
   erw [L g ⟨n, hn⟩, K g, (?_ : Y.shift = toAdele Y.c.val • besselCharMatrix _), smul_mul_assoc,
     Matrix.trace_smul, trace_besselCharMatrix_mul (h.adelicEquiv n), simpleRootSum_inv,

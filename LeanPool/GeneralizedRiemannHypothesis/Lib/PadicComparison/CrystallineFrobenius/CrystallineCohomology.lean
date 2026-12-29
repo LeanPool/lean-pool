@@ -121,9 +121,9 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p} [ThePrime p] {R :
     crysThickening.whiskerLeft (reductionMap a hf)
   let N := freeAb V.toFunctor
   let v a hf := Functor.whiskerRight (pointAlgebra a hf) N
-  choose J Jn Js JY using (exists_period_map hσ Bcris (.refl _) · hj hP.2)
+  choose J Jn Js JY using (exists_period_map hσ Bcris (.refl _) · hj hP.toIsPeriodRingPair)
   have A := (hasPartitions_periodAlg (S :=
-    Amax) Bcris (.refl _)).hasZariskiDescent (𝟙 _) (by simp) (·.isTest.2)
+    Amax) Bcris (.refl _)).hasZariskiDescent (𝟙 _) (by simp) (·.isTest.isComparableRing)
   have U := A (hV.1.whisker (algFunctor ⋙ restrictAlg R _))
   let E n := LinearEquiv.ofBijective (H.mapₗ .. ∘ₗ J n Y) ((U.isCohomEquiv n).comp (JY ..))
   let P a hf := (crysComparison (S := WittVector p k)).pull

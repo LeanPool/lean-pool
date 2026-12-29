@@ -59,7 +59,7 @@ lemma finiteEquiv_inclX a : h.finiteEquiv (Y.inclX a).2 = S.inclHFin a.2 := by
       ((h.central _).map _).inv_mul_cancel]
 
 lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesselH 𝔰 1 ⟨a.1 ·,
-  @signMatrix_one .. ▸ (a.1 _).2⟩) := by
+  @signMatrix_one .. ▸ (a.1 _).property⟩) := by
   ext _ (_ | (_ | _) | _) (_ | (_ | _) | _) <;>
     simp only [adelicEquiv, inclX, U.reindex, h.index_eq, Shape.besselIndexEquiv,
       MulEquiv.toEquiv_eq_coe, MulEquiv.toMonoidHom_eq_coe, MulEquiv.toMonoidHom_trans,
@@ -87,9 +87,10 @@ lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesse
 = A(S_kw(gᵀ)v)·W(y) for g in ∏_v U(X₀), W the Bessel function, S_kw the Schur matrix. -/
 noncomputable def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.besselFn (σ :=
   .full)
-  ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (fun w ↦ (g w).val.valᵀ) *ᵥ v) ⬝ᵥ S.besselFn (σ := .full) y}
+  ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (fun w ↦ (g w).val.valᵀ) *ᵥ v) ⬝ᵥ S.besselFn (σ :=
+      .full) y}
     := by
-  choose A A' _ _ t using (h.1 · |>.2)
+  choose A A' _ _ t using (h.isBessel · |>.equiv_schur)
   let e := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
   use toLinearEquivRight'OfInv (?_ : (kroneckerPi A').submatrix id e * (kroneckerPi A).submatrix e
     id = 1) ?_

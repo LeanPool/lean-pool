@@ -124,7 +124,7 @@ end Data.Pair
 lemma coprime_q_of_isAuxiliary {I} (c : IsAuxiliary (badPlaces D ℓ) I) :
     ℓ.Coprime (∏ w ∈ I, w.q) ∧ (D.gProd * D.N).Coprime (∏ w ∈ I, w.q) := Nat.coprime_mul_iff_left.1
     (.symm (.prod_left fun w h ↦ (c w h).2.1.coprime_iff_not_dvd.2 ((c w h).1 <| by
-    simpa [badPlaces] using w.1.mem_of_dvd ·.natCast w.1.absNorm_mem)))
+    simpa [badPlaces] using w.asIdeal.mem_of_dvd ·.natCast w.asIdeal.absNorm_mem)))
 
 /-- A weight-zero character χ whose tame part is trivial off an auxiliary set I, regarded as a
 tame character (`Data.TameChar`) for D with set of places Q = I. -/

@@ -161,8 +161,7 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
     (.of_restrict_scalars_finitePresentation k ..) ⊥ _ (by
     let _ : IsDomain c.R := I.isDomain
     exact isEtaleAt_bot_of_algebraic faithful G)
-  let U := { c.away δ with
-      coordinate := _
+  let U := { c.away δ with coordinate := _,
       etale := congr($(comp_aeval _ (toAway δ).hom').toRingHom.Etale).mp
                              (etale_algebraMap.2 et) }
   have e₃ := (c.mem_locus_away δ κ).2 (by simpa using! I.ne hδ)

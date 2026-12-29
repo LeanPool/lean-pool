@@ -135,7 +135,8 @@ lemma exists_period_map [Flat S K] (h : IsPeriodRingPair p S K) : ∃ J : ∀ Y,
     n x := by simpa [J] using! (pull_push ⟨_, _⟩ (h := rfl) ..).trans (Abelian.Ext.comp_mk₀_id _)
   refine ⟨(J · _), fun _ _ _ ↦ ?_, fun _ _ _ β hβ ↦ ?_, fun Y ↦
     (finite_and_primitive_comparison Ω (isAcyclicAt_almostCoeff h.pFlat_smul_eq_zero)
-    Y).elim fun hN P ↦ (hB hN (isAffinelyCovered_algPoints (ι := algFunctor) (·.isTest.2)
+    Y).elim fun hN P ↦ (hB hN (isAffinelyCovered_algPoints (ι :=
+        algFunctor) (·.isTest.isComparableRing)
     _).hasFlatBaseChange finite_padic_cohomology (P.2 he) n).comp ((hN ..).comp (E Y).bijective)⟩
   all_goals refine (reindex_equiv (E _).symm).1.2 (·.inductionOn (fun a x ↦ (hT _ _ _
     (x.map _ _ n)).trans ?_) (by simp_all))
@@ -212,7 +213,7 @@ lemma congruence_relation [IsProper W.hom] {g} (hg : IsFrob A (p ^ f) g) {I : Ty
     (by simpa [F, ← comp, ellAdicPull_frobEnd])))).trans (map_zero _))
   have hP i a := z.property (a - σ i a ^ _) (by simpa [σ] using! (hg.pow (e i)).2 (σ i a) (by simp))
   exact (@h _ _ (.of_eq_zero Fact.out (by
-      simpa using z.property p hp)) _ (congr($(z.1.2).1.1 ·).trans <|
+      simpa using z.property p hp)) _ (congr($(z.val.property).down.hom' ·).trans <|
     z.property _ ·)).mono fun i j h ↦ H (baseChangeOf.ext congr(⟨$h⟩) fun a ↦ by
     simpa [← pow_mul'] using! (hP i a).trans (hP j a).symm)
 

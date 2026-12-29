@@ -96,7 +96,7 @@ level g, y_m = 1, equal a(ξ)L(S(y)). -/
 lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.spaceY k) _ X s) (hs :
   s = 2 * D.ϱ + 1 - k) (a : _ → ℂ) : ∃ κ, ∀ {ϑ} {M : ModuleCat ℂ} (S : (∀ i, _ ⧸ levelY ϑ i) → M),
   ∃ w, IsAdmissibleComb (fun y : ∀ i, localLevel _ {w | ↑ϑ.levelNorm ∉ w.asIdeal} ↦
-      S (⟦y · |>.1⟧)) .univ
+      S (⟦y · |>.val⟧)) .univ
   ϑ.levelNorm 1 (ϑ.Q = ∅) (D.cutBound ^ k) w ∧ (∀ (b : ∀ i, D.columnLevel i) (ω : _ →ₗ[ℂ] _),
   (∀ q, ω (S q) = S fun i ↦ (if _ : i < k then (D.gradingY i).inclXFin (b i) else 1) • q
   i) → ω w = w) ∧ ∀ (z : (D.spaceY k).Form (star (typeKernel (D.paramY k) _))) (φ :
@@ -176,7 +176,7 @@ lemma seesaw : ∃ c : ℂˣ, ∀ ϑ, ∃ Ψ, IsGoodDatum ϑ Ψ ∧ ∀ φ,
     (D.lastGrading D.m_eq_two_mul_varrho_add_two) (by omega) (c ∘ T)
   refine ⟨normUnit (a * C / (D.cutBound ^ (2 * D.m))), fun ϑ ↦ (D.exists_isGoodDatum_of_invariant ϑ
     (.normUnit_smul a NeZero.out ((s₁ fun q ↦ pure (evaluatedDatum ϑ (q · |>.out)) _).bind _ 1 fun
-    y _ ↦ by simpa [evaluatedDatum_out] using hC ϑ _ (y · |>.2))) fun b a ↦ ?_).imp
+    y _ ↦ by simpa [evaluatedDatum_out] using hC ϑ _ (y · |>.property))) fun b a ↦ ?_).imp
     fun Ψ ↦ .imp_right fun e φ ↦ B (.trans (ext_inner_left ℂ fun Ξ ↦ ?_) congr(R $(e _)))⟩
   · conv => simp
     congr

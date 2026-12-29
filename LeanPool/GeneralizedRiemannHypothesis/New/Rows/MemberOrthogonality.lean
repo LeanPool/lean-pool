@@ -184,7 +184,7 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
   have automorphic j := (isAutomorphic_star_algFormCoeff (L j) Ξ).comp_mul_right (1, x * A)
   let F h := ∑ j, pairTheta _ _ O.a 1 (φ j) (g, h) * star (algFormCoeff 1 (L j) Ξ.val) (h * (1,
     x * A))
-  obtain ⟨this, o⟩ := (automorphic · |>.1), mul_mem (supportedOn_mono (by simp) hx) o
+  obtain ⟨this, o⟩ := (automorphic · |>.continuous), mul_mem (supportedOn_mono (by simp) hx) o
   have hΓ γ m h : F (γ * h) =
     F h := congr(∑ j, $((pairThetaKer ..).swap.theta_rat_mul _ m h) *
         $((automorphic j).rat_mul _ m h))

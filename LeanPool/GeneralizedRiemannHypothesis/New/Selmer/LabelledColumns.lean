@@ -100,7 +100,8 @@ lemma IsLabelledColumn.isRow (hc : IsApt O c ϑ) {R k J} (h :
       o⟩), by rw [← card_ResField, root_pow_card_pow_eq_self_iff I o, L.2.2.1], fun a _ _ _ _ _ ↦ by
     apply frobenius_conj_pow_injOn a A (R.trans D.r_pow.choose_spec ▸ h.2) hp.out <;> grind
       [card_ResField, pow_right_comm, exists_pow_card_pow_eq_of_root I o]⟩,
-      (z.isPrimitiveRoot_prod_roots.1.2 · · |> B.trans |> dvd_of_mul_left_dvd |>.mul_left _)⟩)
+      (z.isPrimitiveRoot_prod_roots.1.dvd_of_pow_eq_one · · |> B.trans |> dvd_of_mul_left_dvd
+          |>.mul_left _)⟩)
     (fun _ ↦ ⟨1, by simp [*, twistedLabel, ← card_ResField, ← map_pow,
     ← C_1, -map_one, FiniteField.pow_card, pow_mul, ← D.orderOf_ω G, orderOf_dvd_iff_pow_eq_one,
     ← Units.val_pow_eq_pow_val]⟩), (h.local_conditions _ nofun hA).1,
@@ -192,7 +193,7 @@ label are scaled by the label of ψ. -/
 lemma IsLabelledColumn.twist_avatar {J a e ψ b} (h : IsLabelledColumn O k J c S R) (hμ :
   AutChar.HasWeight a e ψ) (k' j : ℤ) (hb : (b - 1 : ℕ) + (2 * j - k') = (k - 1 :)) {d} (hc :
   IsApt O d ϑ) (hH : ∀ v, ¬D.IsChosen v → ψ v = 1) : IsLabelledColumn O b (fun σ ↦ (J σ).map
-  (· + -(hμ.toAlgebraic k' j).1.2.toAdd σ)) (fun i ↦ (c i).scaleRoots (charName (faithfulChar
+  (· + -(hμ.toAlgebraic k' j).val.2.toAdd σ)) (fun i ↦ (c i).scaleRoots (charName (faithfulChar
   (ResField (O.chosenPlace i))) (ψ _)).val) S (twistByChar (hμ.toAlgebraic k' j).avatar R) := by
   choose x u z w using fun {A μ} ↦ local_clauses_twist A (r' := twistByChar μ R) (by tauto)
   use ⟨⟨.of_coeHom_comp (.smul (by fun_prop) (.comp (by fun_prop) h.continuous)),

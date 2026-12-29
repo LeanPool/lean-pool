@@ -55,7 +55,8 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
     ge_iff_le] at k this ⊢
   grw [this, k, k, mul_self_sqrt (by bound),
     D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel ⟨_, rfl⟩), prod_eq_one _ nofun,
-    D.card_stdClasses_le_exp (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun))
+    D.card_stdClasses_le_exp (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.property.1)
+        nofun))
     (H.2.1 ▸ D.nat_le_of_hasLogBound), ← le_exp_of_log_le]
   simpa [denomBound, H, log_mul, NeZero.ne] using D.le_of_hasLogBound
 
@@ -94,7 +95,8 @@ lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {
       RCLike.norm_natCast, weylNormSq_nonneg, sqrt_mul', sqrt_sq_eq_abs, abs_mul, cast_nonneg,
         abs_of_nonneg, norm_nonneg]
     grw [h, k], D.card_stdClasses_le_exp
-    (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun)) (D.card_Y_le .refl)]
+    (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.property.1) nofun))
+        (D.card_Y_le .refl)]
   simp only [← card_eq_fintype_card, mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     exp_add,
     fieldLe, exp_nonneg, sq_sqrt]
@@ -143,7 +145,7 @@ lemma exists_int_vector_harmonicPoly_eq {P} {D : Data P} {n} [Fintype n] (X :
   apply mul_left_cancel₀ factorials
   simpa [k, ↓← sum_schur_smul_nablaBasis, weylRep, coeff_sum, mulVec_eq_sum,
     ← map_nablaBasis (algebraMap ℤ R)] using
-    congr((fockPairing R $(show IsFixedPt (rowSubst (g · |>.1.transpose)) (monomial ?δ 1) by
+    congr((fockPairing R $(show IsFixedPt (rowSubst (g · |>.val.transpose)) (monomial ?δ 1) by
       simp [IsFixedPt, rowSubst, h, monomial_eq])) (nablaBasis R _ _ i))⟩
 
 end GRH

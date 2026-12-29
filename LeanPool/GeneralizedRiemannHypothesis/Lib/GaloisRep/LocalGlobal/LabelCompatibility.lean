@@ -57,7 +57,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
       h₁.exists_eq_prod_of_splits T (by grind [pow_pred_eq_one_iff, card_ResField, w.one_lt_q])
     choose z hz ξ l o hξ using
       exists_sorted_of_detChar (ρ := localFormRep ..) (v_uniformizer w) isUnitary_localFormRep
-      (Fintype.equivFin n) (.of_comp (f := (charName T · |>.1)) (g := append ψ χ) (by simpa [←
+      (Fintype.equivFin n) (.of_comp (f := (charName T · |>.val)) (g := append ψ χ) (by simpa [←
       separable_prod_X_sub_C_iff])) (m := append 1 t) (by simpa) (x := ⟨f, hf⟩) (by
       simpa [-Units.ext_iff] using! h₄.1) (surjInv_eq _) (by simpa [labelChar_X_sub_C] using! h₄.2)
     choose θ M using hr.exists_det_eq_avatar z.property (he.of_mem_cyclicSpan hz l.1)
@@ -74,7 +74,8 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     intro ⟨h₁, h₂, h₃, h₄⟩ hq σ a Y@⟨_, hg, hσ, φ, π, _, _, k, hφ, _, hz⟩
     have := Fact.mk hp
     choose μ u _ _ hd hu hb B D G using exists_step_of_local_char hw hA hp (.mk' (.ofAdd <|
-      .ofZMod p <| Valued.v ·.1 |>.log) (by simp)) (x₀ := uniformizer w) (by simp [map_eq_zero_iff])
+      .ofZMod p <| Valued.v ·.val |>.log) (by simp)) (x₀ := uniformizer w)
+          (by simp [map_eq_zero_iff])
       (by simp [← ofAdd_nsmul, ← map_nsmul]) (by simp +contextual)
     obtain ⟨⟨⟩, H⟩ := (hb u).2 rfl,
       (hA.artinAt_units_trivial_iff_unramified (symmetrise μ)).1 (by simp +contextual [G])
@@ -100,7 +101,8 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     have fieldDegree : finrank E (stepField μ) = finrank (ResField w) (ResField u) :=
       hd.trans degree.symm
     have primeDegree : (finrank (ResField w) (ResField u)).Prime := by simpa only [degree] using hp
-    choose _ n using by simpa using ((charName T).surjective <| .map j.1 <| charName T <| χ ·)
+    choose _ n using by simpa using ((charName T).surjective <| .map j.toMonoidHom <| charName T <|
+                          χ ·)
     obtain ⟨⟨f', hf', _, he', hs, hl⟩, hχ⟩ := exists_baseChange_hasLabel hw hu hb (by simp [D]) hj
       fieldDegree.symm hf (isChar_of_mem_virtualChars
         (((lift_labelChar_self T h₁).mul (prod_hom_rel .one fun _ _ _ ↦

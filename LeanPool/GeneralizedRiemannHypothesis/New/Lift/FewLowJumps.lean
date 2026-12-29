@@ -115,8 +115,8 @@ private lemma relLength_deepConstants_raiseExponent_le {i'} {a : ℕ} {u : ℤ}
       (mem_withExponents_of_deep y (d (kerWithExponents_le_deepElements m) (fun b v ↦ c b v +
       raisedAtE (p ^ a) b 0) bounded).2) fun _ v _ ↦ by clear * - ha; grind [ha v 0, dvd_zero]
     obtain ⟨r, f⟩ : ↑p ∣ k.frobE 0 ^ p ^ a - k.frobE a := by
-      simpa [k.dvd_iff_coe_dvd, frobE_eq, hk.1,
-        phi_pow_smul_z, ← sub_sub, dvd_sub_left] using sub_dvd_pow_sub_pow (k.z + p) k.z _
+      simpa [k.dvd_iff_coe_dvd, frobE_eq, hk.1, phi_pow_smul_z, ← sub_sub, dvd_sub_left,
+        -isUnit_natCast_iff_eq_one] using sub_dvd_pow_sub_pow (k.z.val + p) k.z.val _
     have n := (locKisinPart (S.kerWithExponents i c)).sub_mem (x :=
       r • ⟨_, frobEUnit_zpow_smul_mem_kisinLoc.2 (A _).property⟩) ⟨smul_mem _ r.val m₂, by
       simp [by simpa using z]⟩ (R t.2)
