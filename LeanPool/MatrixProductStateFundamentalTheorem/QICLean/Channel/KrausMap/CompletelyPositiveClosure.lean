@@ -44,7 +44,7 @@ abbrev CPMatrixEnd (D : ℕ) :=
 
 section GenericCPClosure
 
-variable {n : Type*} [Fintype n]
+variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Any Kraus map with an arbitrary finite index type is completely positive. -/
 theorem isCPMap_of_krausMapLM {ι : Type*} [Fintype ι]
