@@ -74,7 +74,7 @@ theorem solution (N : ℕ) [NeZero N] (E₀ : WeierstrassCurve (AlgebraicClosure
   have hN : ((N : ℕ) : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
   have : Finite (Submodule.torsionBy ℤ E₀.toAffine.Point N) :=
     WeierstrassCurve.finite_torsionBy_of_natCast_ne_zero (AlgebraicClosure ℚ) E₀ N hN
-  have hle : ∀ H : CycSub E₀ N, ∀ x : E₀.toAffine.Point, x ∈ H.1 →
+  have hle : ∀ H : CycSub E₀ N, ∀ x : E₀.toAffine.Point, x ∈ H.val →
       x ∈ Submodule.torsionBy ℤ E₀.toAffine.Point N := by
     rintro ⟨H, g, hg, rfl⟩ x hx
     rw [Submodule.mem_torsionBy_iff]
@@ -82,7 +82,7 @@ theorem solution (N : ℕ) [NeZero N] (E₀ : WeierstrassCurve (AlgebraicClosure
     change (N : ℤ) • (k • g) = 0
     rw [smul_comm, ← hg, natCast_zsmul, addOrderOf_nsmul_eq_zero, smul_zero]
   let f : CycSub E₀ N → Set (Submodule.torsionBy ℤ E₀.toAffine.Point N) :=
-    fun H => {x | (x : E₀.toAffine.Point) ∈ H.1}
+    fun H => {x | (x : E₀.toAffine.Point) ∈ H.val}
   refine Finite.of_injective f fun H H' hHH' => ?_
   apply Subtype.ext
   ext x
