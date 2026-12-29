@@ -1,11 +1,12 @@
 slug: cm-hodge-structures
 title: Hodge structures of CM type and Pohlmann's criterion
 summary: >-
-  A rational Hodge structure of weight one with complex multiplication is a finite direct sum of
-  rank-one Hodge structures over CM fields. The project proves Pohlmann's criterion, which finds
-  the rational classes of type (p, p) in its exterior powers from the action of a Galois group on
-  complex embeddings. It also proves the reduction of these classes to relations between four CM
-  types, and the existence of a polarized Hodge structure for each CM type.
+  For a weight-one rational Hodge structure given as a finite direct sum of rank-one Hodge
+  structures over CM fields, Pohlmann's criterion describes rational classes of type (p, p) in
+  its exterior powers by balance under the Galois action on embedding monomials. The project
+  relates the CM types of these monomials by finite chains of four-term relations between
+  odd sign functions. It also constructs a polarized weight-one Hodge structure for each
+  odd sign function on the Galois group of a Galois CM field contained in the complex numbers.
 branch: algebraic geometry
 entry_module: LeanPool.CMHodgeStructures
 authors:
