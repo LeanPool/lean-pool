@@ -533,6 +533,7 @@ lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
         (not_congr (not_congr (iff_of_eq (congrArg (· = 0) (disc_iff a b γ)))))
     | exact fun γ m ↦ hasLevel_last m.2
     | exact fun γ m a ↦ (CharsAgree.exists_hasLevel a (not_not.1 m.2)).imp fun i k ↦
-        ⟨lt_of_le_of_ne (Fin.le_last _) fun e ↦ m.2 ((e ▸ k : S.HasLevel (last _) γ).2.2.1 (by simp)), k⟩
+        ⟨lt_of_le_of_ne (Fin.le_last _) fun e ↦
+          m.2 ((e ▸ k : S.HasLevel (last _) γ).2.2.1 (by simp)), k⟩
 
 end GRH

@@ -64,7 +64,8 @@ lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [Faithf
   simpa +zetaDelta [factor] using (n.rec (by simp)
     fun n h s e ↦ by simpa [-nsmul_eq_mul] using h (n.succ •
     s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun retraction] using
-      congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) = 0) (1 - g * y) (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
+      congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) = 0) (1 - g * y)
+      (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
 
 /-- Let V be a valuation ring with fraction field ℂ, ψ: A → B a finite flat homomorphism over V,
 B separated. If r: A → Y maps every torsion ℂ-point of ker ψ into a closed subscheme Z, it
