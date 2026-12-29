@@ -37,13 +37,17 @@ CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
 # It runs beside the steps that follow. A runner starts with about 85 GiB free,
 # and the deletions end before the first cache archive has been downloaded.
-CLEANUP_SCRIPT = r"""(
+CLEANUP_SCRIPT = r"""status="$RUNNER_TEMP/disk-cleanup.status"
+rm -f -- "$status"
+(
   set -euo pipefail
+  trap 'printf "%s\n" "$?" > "$status.tmp"; mv -- "$status.tmp" "$status"' EXIT
   docker system prune --all --force > /dev/null &
+  docker_pid=$!
   printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
     | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
   sudo rm -rf /usr/local/lib/android
-  wait
+  wait "$docker_pid"
   df -h /
   echo "Disk cleanup finished after $SECONDS seconds."
 ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &"""

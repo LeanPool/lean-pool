@@ -6,6 +6,7 @@ import json
 import math
 import re
 import runpy
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -278,7 +279,7 @@ def test_dirty_projects_are_sharded_by_cost_only_when_large(
 def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Projects without measured costs, whose predicted seconds are their bytes.
 
-    `Consumer` imports `Library`, with the module on a line of its own, and
+    `Consumer` imports `Library`, with a comment and a line break, and
     `Library` imports `Base`; `Heavy` costs more than a pull request's job may
     compile again, and `UsesHeavy` imports it.
     """
@@ -287,7 +288,7 @@ def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         project = tmp_path / "pool/LeanPool" / name
         project.mkdir(parents=True)
         imported = imports.get(name)
-        gap = "\n    " if name == "Consumer" else " "
+        gap = " /- dependency -/\n    " if name == "Consumer" else " "
         header = f"public import{gap}LeanPool.{imported}.Main\n" if imported else ""
         (project / "Main.lean").write_text(f"module\n{header}-- proof\n")
         (project / "Imports.lean").write_text(f"import LeanPool.{name}.Main\n")
@@ -300,6 +301,54 @@ def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     subprocess.run(["git", "init", "-q"], check=True)
     subprocess.run(["git", "add", "LeanPool"], check=True)
     return tmp_path / "pool"
+
+
+@pytest.fixture
+def fixture_import_graph(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
+    """Give planner-only tests their dependency graph without installing Lean."""
+    graph = {"Consumer": {"Library"}, "Library": {"Base"}, "UsesHeavy": {"Heavy"}}
+    monkeypatch.setitem(
+        PLANNER["affected_projects"].__globals__, "project_imports", lambda _: graph
+    )
+    return graph
+
+
+@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean toolchain unavailable")
+def test_lean_import_parser_keeps_commented_imports(
+    small_pool: Path,
+) -> None:
+    """The pinned parser recognizes comments and newlines inside an import."""
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["project_imports"](sources)["Consumer"] == {"Library"}
+    assert PLANNER["affected_projects"](["LeanPool/Base/Main.lean"], sources) == {
+        "Base",
+        "Consumer",
+        "Library",
+    }
+
+
+def test_failed_import_parsing_uses_whole_pool(
+    small_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A failed parser cannot produce a partial project plan."""
+
+    def failed_parse(_):
+        raise subprocess.CalledProcessError(1, "lean")
+
+    monkeypatch.setitem(
+        PLANNER["project_imports"].__globals__, "imported_modules", failed_parse
+    )
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        ["LeanPool/Base/Main.lean"],
+        root=small_pool,
+        EVENT_NAME="pull_request",
+        CHANGED_FILES_PATH=str(small_pool / "changed"),
+    )
+    assert plan["mode"] == "single"
 
 
 @pytest.mark.parametrize(
@@ -332,6 +381,7 @@ def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         ([], set()),
     ],
 )
+@pytest.mark.usefixtures("fixture_import_graph")
 def test_affected_projects_are_the_changed_ones_and_their_importers(
     small_pool: Path, changed: list[str], affected: set[str]
 ) -> None:
@@ -368,6 +418,7 @@ def test_affected_projects_are_the_changed_ones_and_their_importers(
         ("", set()),
     ],
 )
+@pytest.mark.usefixtures("fixture_import_graph")
 def test_card_belongs_to_the_project_its_parsed_fields_name(
     small_pool: Path, card: str, affected: set[str]
 ) -> None:
@@ -378,6 +429,7 @@ def test_card_belongs_to_the_project_its_parsed_fields_name(
     assert PLANNER["affected_projects"]([path], sources) == affected
 
 
+@pytest.mark.usefixtures("fixture_import_graph")
 def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
     small_pool: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -403,6 +455,7 @@ def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
         ({"EVENT_NAME": "pull_request", "DIFF_AVAILABLE": "false"}, "sharded"),
     ],
 )
+@pytest.mark.usefixtures("fixture_import_graph")
 def test_only_pull_requests_leave_the_pool_build_aside(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -422,6 +475,7 @@ def test_rebase_validates_new_importer_outside_project_budget(
     small_pool: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    fixture_import_graph: dict[str, set[str]],
 ) -> None:
     """A scoped build artifact cannot substitute for checking a new importer."""
     changed = ["LeanPool/Other/Main.lean"]
@@ -441,6 +495,7 @@ def test_rebase_validates_new_importer_outside_project_budget(
     )
     (importer / "Imports.lean").write_text("import LeanPool.NewImporter.Main\n")
     subprocess.run(["git", "add", "LeanPool/NewImporter"], check=True)
+    fixture_import_graph["NewImporter"] = {"Other"}
     after = _plan(monkeypatch, capsys, changed, root=small_pool, **env)
     assert after["mode"] == "single"
 

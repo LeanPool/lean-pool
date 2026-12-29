@@ -237,7 +237,12 @@ def read_receipts(path: Path) -> dict[str, dict[str, Any]]:
     try:
         data = json.loads(path.read_text())
         if data["version"] == 1 and isinstance(data["receipts"], dict):
-            return data["receipts"]
+            receipts = {}
+            for key, receipt in data["receipts"].items():
+                kind, _, module = key.partition(":")
+                if kind and module.split(":")[0] and isinstance(receipt, dict):
+                    receipts[key] = receipt
+            return receipts
     except (OSError, ValueError, KeyError, TypeError):
         pass
     return {}

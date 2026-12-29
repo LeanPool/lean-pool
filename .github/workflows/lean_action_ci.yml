@@ -154,6 +154,10 @@ jobs:
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           base_revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision --ref "$BASE_REF")
           echo "base_revision=$base_revision" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] &&
+             ! git diff --quiet "$BASE_REF"...HEAD -- LeanPool/; then
+            echo "project-inputs=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # A cold build cache is when whole-pool sharding pays off most.
       - name: Check for a warm build cache
@@ -162,6 +166,11 @@ jobs:
         with:
           revision: ${{ steps.build-identity.outputs.revision }}
           lookup-only: true
+
+      - name: Install the pinned Lean import parser
+        if: steps.build-identity.outputs.project-inputs == 'true' && inputs.force_full != true
+        continue-on-error: true
+        uses: ./.github/actions/install-lean
 
       - name: Plan the build
         id: plan
@@ -481,7 +490,10 @@ jobs:
           fetch-depth: 0
 
       - name: Free runner disk space
+        id: disk-preparation
         uses: ./.github/actions/free-disk-space
+        with:
+          defer-cleanup: 'true'
 
       # The pool build is restored before the dependencies in every job: its
       # archive and the files extracted from it are the job's largest use of
@@ -491,6 +503,12 @@ jobs:
         uses: ./.github/actions/restore-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        uses: ./.github/actions/report-disk-headroom
+        with:
+          wait-for-cleanup: 'true'
 
       # Keep the large toolchain/Mathlib cache independent of per-commit builds.
       - name: Restore Lean dependencies
@@ -875,13 +893,22 @@ jobs:
           fetch-depth: 0
 
       - name: Free runner disk space
+        id: disk-preparation
         uses: ./.github/actions/free-disk-space
+        with:
+          defer-cleanup: 'true'
 
       - name: Restore pool build
         id: cache
         uses: ./.github/actions/restore-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        uses: ./.github/actions/report-disk-headroom
+        with:
+          wait-for-cleanup: 'true'
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -1064,13 +1091,22 @@ jobs:
           fetch-depth: 0
 
       - name: Free runner disk space
+        id: disk-preparation
         uses: ./.github/actions/free-disk-space
+        with:
+          defer-cleanup: 'true'
 
       - name: Restore pool build
         id: cache
         uses: ./.github/actions/restore-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        uses: ./.github/actions/report-disk-headroom
+        with:
+          wait-for-cleanup: 'true'
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -1446,13 +1482,22 @@ jobs:
           fetch-depth: 0
 
       - name: Free runner disk space
+        id: disk-preparation
         uses: ./.github/actions/free-disk-space
+        with:
+          defer-cleanup: 'true'
 
       - name: Restore current main build
         id: main-build
         uses: ./.github/actions/restore-pool-build
         with:
           revision: ${{ needs.plan.outputs.base_build_revision }}
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        uses: ./.github/actions/report-disk-headroom
+        with:
+          wait-for-cleanup: 'true'
 
       - name: Restore Lean dependencies
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
