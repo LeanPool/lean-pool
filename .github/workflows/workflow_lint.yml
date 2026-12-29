@@ -20,13 +20,35 @@ permissions:
 jobs:
   scope:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       applicable: ${{ steps.scope.outputs.applicable }}
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          fetch-depth: 0
-          persist-credentials: false
+      - name: Fetch commits and directory listings
+        if: github.event_name == 'merge_group' || github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # Naming a change's files needs its commits and directory listings,
+          # not file contents: about one second and 11 MB. Fetching every
+          # branch with its contents and checking out the tree took 84 seconds,
+          # and that fetch stalled for an hour about once a day in the merge
+          # queue (December 27 to 29, 2026). A stalled fetch is stopped and
+          # tried again from an empty repository.
+          for attempt in 1 2 3; do
+            rm -rf .git
+            git init --quiet .
+            git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+            if timeout 120 git fetch --quiet --no-tags --filter=blob:none origin "$BASE" "$GITHUB_SHA"; then
+              git update-ref --no-deref HEAD "$GITHUB_SHA"
+              exit 0
+            fi
+            echo "::warning::Fetch attempt ${attempt} failed or stalled."
+            sleep 10
+          done
+          echo "::error::Could not fetch ${BASE} and ${GITHUB_SHA}."
+          exit 1
       - id: scope
         env:
           EVENT: ${{ github.event_name }}
