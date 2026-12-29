@@ -1016,22 +1016,8 @@ theorem finiteExtensionInfinityPlaceLocal_residueField_perfect [Finite K]
       (RatFuncInfinityIntegralClosure K L)
       (primeOverHeightOne (ratFuncInfinityPlace K) P).ne_bot
       (FiniteExtensionInfinityPlaceLocalRing K L P)
-  let e := IsLocalization.AtPrime.equivQuotMaximalIdeal q
+  exact perfectField_residueField_maximalIdeal_of_finite_quotient q
     (FiniteExtensionInfinityPlaceLocalRing K L P)
-  let : Finite (HasQuotient.Quotient
-      (FiniteExtensionInfinityPlaceLocalRing K L P)
-      (IsDiscreteValuationRing.maximalIdeal
-        (FiniteExtensionInfinityPlaceLocalRing K L P)).asIdeal) :=
-    Finite.of_injective e.symm e.symm.injective
-  let Rq := HasQuotient.Quotient
-    (FiniteExtensionInfinityPlaceLocalRing K L P)
-    (IsDiscreteValuationRing.maximalIdeal
-      (FiniteExtensionInfinityPlaceLocalRing K L P)).asIdeal
-  let : Finite
-      (IsDiscreteValuationRing.maximalIdeal
-        (FiniteExtensionInfinityPlaceLocalRing K L P)).asIdeal.ResidueField :=
-    IsLocalization.finite Rq (nonZeroDivisors Rq)
-  exact PerfectField.ofFinite
 
 end InfinityResiduePerfect
 

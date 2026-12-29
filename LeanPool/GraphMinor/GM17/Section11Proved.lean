@@ -567,6 +567,44 @@ theorem theorem_11_2_proof
       hXY_le htIJ_sub_XY htIJ_le hA_small hatt_A htI_ne_N htJ_ne_N
 /-! ## 3. Three-Node Normal $I$-Arc Disc Separation: (11.3) (Pages 192–193) -/
 
+private theorem exists_original_cell_of_mem_new_cell {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {Δ : Set π.S} {A₁ A₂ : Hypergraph α β}
+    (hsep : (π.areaGraph Δ).IsSeparation A₁ A₂) {c₁ c₂ : Set π.S} {C' : Set (Set π.S)}
+    (hC' : C' = insert c₁ (insert c₂ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}))
+    (hdisj : Disjoint {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δ} {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
+    {cellG : Set π.S → Hypergraph α β} (hcellG_c₁ : cellG c₁ = A₁) (hcellG_c₂ : cellG c₂ = A₂)
+    (hcellG : ∀ {c : Set π.S}, c ∈ {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ} → cellG c = π.cellGraph c)
+    {c : Set π.S} (hc : c ∈ {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) {d : Set π.S} (hd : d ∈ C')
+    (hdc : d ≠ c) {v : α} (hvd : v ∈ (cellG d).vertexSet) :
+    ∃ d₀ ∈ π.Γ.C, d₀ ≠ c ∧ v ∈ (π.cellGraph d₀).vertexSet := by
+  have harea : v ∈ (π.areaGraph Δ).vertexSet →
+      ∃ d₀ ∈ π.Γ.C, d₀ ≠ c ∧ v ∈ (π.cellGraph d₀).vertexSet := by
+    intro hv
+    change v ∈ ⋃ d₀ ∈ _, _ at hv
+    rw [mem_iUnion₂] at hv
+    rcases hv with ⟨d₀, hd₀, hvd₀⟩
+    exact ⟨d₀, hd₀.2, fun h => Set.disjoint_left.mp hdisj hd₀.1 (h ▸ hc), hvd₀⟩
+  rcases hC' ▸ hd with hd₁ | hd₂ | hd_out
+  · rw [hd₁, hcellG_c₁] at hvd
+    exact harea (hsep.left_le.vertexSet_subset hvd)
+  · rw [hd₂, hcellG_c₂] at hvd
+    exact harea (hsep.right_le.vertexSet_subset hvd)
+  · rw [hcellG hd_out] at hvd
+    exact ⟨d, hd_out.1, hdc, hvd⟩
+
+private theorem areaGraph_edgeSet_disjoint_outer_cell {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {Δ : Set π.S}
+    (hdisj : Disjoint {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δ} {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
+    {d : Set π.S} (hd : d ∈ {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) :
+    Disjoint (π.areaGraph Δ).edgeSet (π.cellGraph d).edgeSet := by
+  rw [Set.disjoint_left]
+  intro e heΔ hed
+  change e ∈ ⋃ c₀ ∈ _, _ at heΔ
+  rw [mem_iUnion₂] at heΔ
+  rcases heΔ with ⟨c₀, hc₀, hec₀⟩
+  have hc₀_ne : c₀ ≠ d := fun h => Set.disjoint_left.mp hdisj hc₀.1 (h ▸ hd)
+  exact Set.disjoint_left.mp (π.p1_disjoint c₀ hc₀.2 d hd.1 hc₀_ne) hec₀ hed
+
 private noncomputable abbrev portrayal_after_two_cell_replacement
     {α : Type u} {β : Type v} {G : Hypergraph α β} (π : Portrayal G) {F : Set π.S} {Δ : Set π.S}
     {n₁ : π.S} {n₂ : π.S} {n₃ : π.S} (hF : IsLineWithEnds F n₁ n₂) (hFbd : F ∩ bd π.S = {n₁, n₂})
@@ -646,15 +684,8 @@ private noncomputable abbrev portrayal_after_two_cell_replacement
           rw [hcellG_I₂ ⟨hc, hc_out⟩]; exact hec
       p1_disjoint := fun d₁ hd₁ d₂ hd₂ hne_d => by
         have hdisj_Δ_I₂ : ∀ {d : Set π.S}, d ∈ I₂ →
-            Disjoint (π.areaGraph Δ).edgeSet (π.cellGraph d).edgeSet := by
-          intro d hd
-          rw [Set.disjoint_left]
-          intro e heΔ hed
-          change e ∈ ⋃ c₀ ∈ _, _ at heΔ
-          rw [mem_iUnion₂] at heΔ
-          rcases heΔ with ⟨c₀, hc₀, hec₀⟩
-          have hc₀_ne : c₀ ≠ d := fun h => Set.disjoint_left.mp hdisj_I hc₀.1 (h ▸ hd)
-          exact Set.disjoint_left.mp (π.p1_disjoint c₀ hc₀.2 d hd.1 hc₀_ne) hec₀ hed
+            Disjoint (π.areaGraph Δ).edgeSet (π.cellGraph d).edgeSet :=
+          fun hd => areaGraph_edgeSet_disjoint_outer_cell π hdisj_I hd
         rcases hC' ▸ hd₁ with rfl | rfl | hd₁_I₂ <;>
           rcases hC' ▸ hd₂ with rfl | rfl | hd₂_I₂
         · exact False.elim (hne_d rfl)
@@ -678,10 +709,8 @@ private noncomputable abbrev portrayal_after_two_cell_replacement
           · exact hn₁_A₁A₂.1
           · exact hn₂_A₁A₂.1
           · exact hn₃_A₁
-        · rw [hcellG_c₂]
-          exact hbp_c₂_sub_A₂ hn.1 (Or.inr ⟨hn.2.1, rfl⟩)
-        · rw [hcellG_I₂ hc_I₂]
-          exact π.p2 c hc_I₂.1 n ⟨hn.1, hn.2.1⟩
+        · rw [hcellG_c₂]; exact hbp_c₂_sub_A₂ hn.1 (Or.inr ⟨hn.2.1, rfl⟩)
+        · rw [hcellG_I₂ hc_I₂]; exact π.p2 c hc_I₂.1 n ⟨hn.1, hn.2.1⟩
       p3_notMem := fun n hn => π.p3_notMem n ⟨hn.1.1, hn.2⟩
       p3_subset := fun c hc hbd n hnt v hv => by
         rcases hC' ▸ hc with rfl | rfl | hc_I₂
@@ -725,22 +754,8 @@ private noncomputable abbrev portrayal_after_two_cell_replacement
             exact ⟨n₃, ⟨hn₃_t, hn₃_dom, htilde_c₁_N' hn₃_t⟩, rfl⟩
         · exact False.elim (hint (h2 ▸ hc₂_bd))
         · rw [hcellG_I₂ hc_I₂] at hvc
-          have hex_π : ∃ d₀ ∈ π.Γ.C, d₀ ≠ c ∧ v ∈ (π.cellGraph d₀).vertexSet := by
-            rcases hC' ▸ hd' with hd'₁ | hd'₂ | hd'_I₂
-            · rw [hd'₁, hcellG_c₁] at hvd'
-              have hv_Δ : v ∈ (π.areaGraph Δ).vertexSet := hsep.left_le.vertexSet_subset hvd'
-              change v ∈ ⋃ d₀ ∈ _, _ at hv_Δ
-              rw [mem_iUnion₂] at hv_Δ
-              rcases hv_Δ with ⟨d₀, hd₀, hvd₀⟩
-              exact ⟨d₀, hd₀.2, fun h => Set.disjoint_left.mp hdisj_I hd₀.1 (h ▸ hc_I₂), hvd₀⟩
-            · rw [hd'₂, hcellG_c₂] at hvd'
-              have hv_Δ : v ∈ (π.areaGraph Δ).vertexSet := hsep.right_le.vertexSet_subset hvd'
-              change v ∈ ⋃ d₀ ∈ _, _ at hv_Δ
-              rw [mem_iUnion₂] at hv_Δ
-              rcases hv_Δ with ⟨d₀, hd₀, hvd₀⟩
-              exact ⟨d₀, hd₀.2, fun h => Set.disjoint_left.mp hdisj_I hd₀.1 (h ▸ hc_I₂), hvd₀⟩
-            · rw [hcellG_I₂ hd'_I₂] at hvd'
-              exact ⟨d', hd'_I₂.1, hd'_ne, hvd'⟩
+          have hex_π := exists_original_cell_of_mem_new_cell π hsep hC' hdisj_I hcellG_c₁ hcellG_c₂
+            hcellG_I₂ hc_I₂ hd' hd'_ne hvd'
           obtain ⟨n, ⟨hnt, hndom⟩, hnv⟩ := π.p5 c hc_I₂.1 hint v hvc hex_π
           exact ⟨n, ⟨hnt, hndom, htilde_I₂ c hc_I₂.1 hc_I₂.2 hnt⟩, hnv⟩
       p6 := fun c hc hbd v hvc hex => by
@@ -774,22 +789,8 @@ private noncomputable abbrev portrayal_after_two_cell_replacement
           · exact ⟨n₁, hn₁_t, Or.inr ⟨⟨hn₁_dom, (htilde_c₂_N' hn₁_t).1⟩, rfl⟩⟩
           · exact ⟨n₂, hn₂_t, Or.inr ⟨⟨hn₂_dom, (htilde_c₂_N' hn₂_t).1⟩, rfl⟩⟩
         · rw [hcellG_I₂ hc_I₂] at hvc
-          have hex_π : ∃ d₀ ∈ π.Γ.C, d₀ ≠ c ∧ v ∈ (π.cellGraph d₀).vertexSet := by
-            rcases hC' ▸ hd' with hd'₁ | hd'₂ | hd'_I₂
-            · rw [hd'₁, hcellG_c₁] at hvd'
-              have hv_Δ : v ∈ (π.areaGraph Δ).vertexSet := hsep.left_le.vertexSet_subset hvd'
-              change v ∈ ⋃ d₀ ∈ _, _ at hv_Δ
-              rw [mem_iUnion₂] at hv_Δ
-              rcases hv_Δ with ⟨d₀, hd₀, hvd₀⟩
-              exact ⟨d₀, hd₀.2, fun h => Set.disjoint_left.mp hdisj_I hd₀.1 (h ▸ hc_I₂), hvd₀⟩
-            · rw [hd'₂, hcellG_c₂] at hvd'
-              have hv_Δ : v ∈ (π.areaGraph Δ).vertexSet := hsep.right_le.vertexSet_subset hvd'
-              change v ∈ ⋃ d₀ ∈ _, _ at hv_Δ
-              rw [mem_iUnion₂] at hv_Δ
-              rcases hv_Δ with ⟨d₀, hd₀, hvd₀⟩
-              exact ⟨d₀, hd₀.2, fun h => Set.disjoint_left.mp hdisj_I hd₀.1 (h ▸ hc_I₂), hvd₀⟩
-            · rw [hcellG_I₂ hd'_I₂] at hvd'
-              exact ⟨d', hd'_I₂.1, hd'_ne, hvd'⟩
+          have hex_π := exists_original_cell_of_mem_new_cell π hsep hC' hdisj_I hcellG_c₁ hcellG_c₂
+            hcellG_I₂ hc_I₂ hd' hd'_ne hvd'
           obtain ⟨n, hnt, hvn⟩ := π.p6 c hc_I₂.1 hbd v hvc hex_π
           have hn_N' : n ∈ Γ'.N := htilde_I₂ c hc_I₂.1 hc_I₂.2 hnt
           refine ⟨n, hnt, ?_⟩
@@ -1079,6 +1080,24 @@ private theorem replacement_preserves_truth_profile
     exact Nat.find_min hex_nat hj ⟨j.isLt, lt_of_not_ge hlt_j⟩
   exact htrue.2.2 π' hπ'_central htruer hπ'_resembles
 
+private theorem ncard_borderSet_le_warpAt_of_mem_cuff {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {Θ : Set π.S} (hΘ : Θ ∈ cuffs π.S) {n : π.S}
+    (hn : n ∈ π.Γ.N ∩ Θ) : (π.borderSet n).ncard ≤ π.warpAt Θ := by
+  obtain ⟨E⟩ := π.Γ.exists_cuffEnumeration hΘ ((cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ)
+  have hΘ_bd : Θ ⊆ bd π.S := by
+    rcases hΘ with ⟨x₀, _, rfl⟩
+    exact connectedComponentIn_subset (bd π.S) x₀
+  have hn_range : n ∈ Set.range E.node := by rw [E.range_node]; exact hn
+  rcases hn_range with ⟨i, rfl⟩
+  have hc_range : E.cell i ∈ {d ∈ π.Γ.C | (d ∩ Θ).Nonempty} := by
+    rw [← E.range_cell]; exact mem_range_self i
+  have hbd_c : (E.cell i ∩ bd π.S).Nonempty :=
+    hc_range.2.mono (inter_subset_inter_right _ hΘ_bd)
+  have hn_t : E.node i ∈ tilde (E.cell i) := by
+    rw [E.cell_tilde i]; exact mem_insert _ _
+  exact (π.ncard_borderSet_le_cellWarp hc_range.1 hbd_c hn_t).trans
+    (π.cellWarp_le_warpAt hc_range.1 hc_range.2)
+
 private theorem replacement_portrayal_keeps_all_disc_nodes
     {α : Type u} {β : Type v} {G : Hypergraph α β} {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
     {θ : ℕ} {p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G) (htrue : π.IsTrue 𝒯)
@@ -1121,11 +1140,10 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
   let I₁ := {c | c ∈ π.Γ.C ∧ c ⊆ Δ}
   let I₂ := {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}
   let π' : Portrayal G :=
-    portrayal_after_two_cell_replacement (α := α) (β := β) (G := G) π (F := F) (Δ := Δ)
-      (n₁ := n₁) (n₂ := n₂) (n₃ := n₃) hF hFbd hFN A₁ A₂ hsep hinter_V hn₃_A₁ hbs_A₂ Γ' Θ c₁ c₂
-      hN'_eq hN'_sub hn₁_Θ hn₂_Θ hdich htilde_I₂ hc₁_mem hc₁_int htilde_c₁ hc₂_mem hc₂_Θ
-      htilde_c₂ hc₁_ne_c₂ hc₁_not_I₂ hc₂_not_I₂ hC' hc₂_bd hn₁_bd hn₂_bd hn₃_FN hn₁_dom
-      hn₂_dom hn₃_dom hne₁₂ hne₃₁ hne₃₂ hn₁_A₁A₂ hn₂_A₁A₂ hn₃_not_A₂ hbp_c₂_sub_A₂ htilde_c₂_N'
+    portrayal_after_two_cell_replacement π hF hFbd hFN A₁ A₂ hsep hinter_V hn₃_A₁ hbs_A₂ Γ' Θ c₁
+      c₂ hN'_eq hN'_sub hn₁_Θ hn₂_Θ hdich htilde_I₂ hc₁_mem hc₁_int htilde_c₁ hc₂_mem hc₂_Θ
+      htilde_c₂ hc₁_ne_c₂ hc₁_not_I₂ hc₂_not_I₂ hC' hc₂_bd hn₁_bd hn₂_bd hn₃_FN hn₁_dom hn₂_dom
+      hn₃_dom hne₁₂ hne₃₁ hne₃₂ hn₁_A₁A₂ hn₂_A₁A₂ hn₃_not_A₂ hbp_c₂_sub_A₂ htilde_c₂_N'
       htilde_c₁_N' hdisj_I hinter_I₁_I₂ cellG hcellG_c₁ hcellG_c₂ hcellG_I₂ hA₁_le_G hA₂_le_G
   have hbp'_eq : ∀ {n : π.S}, n ∈ Γ'.N → π'.borderPlus n = π.borderPlus n := by
     intro n hn
@@ -1148,20 +1166,8 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
     change sInf {p | π'.CellWarpLE c p} = sInf {p | π.CellWarpLE c p}
     congr 1; ext p; exact hiff p
   let q := π.warpAt Θ
-  have hΘ_arc : IsOArc Θ := (cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ
-  have hbs_le_q : ∀ {n : π.S}, n ∈ π.Γ.N ∩ Θ → (π.borderSet n).ncard ≤ q := by
-    intro n hn_Θ
-    obtain ⟨E⟩ := π.Γ.exists_cuffEnumeration hΘ hΘ_arc
-    have hn_range : n ∈ Set.range E.node := by rw [E.range_node]; exact hn_Θ
-    rcases hn_range with ⟨i, rfl⟩
-    have hc_range : E.cell i ∈ {d ∈ π.Γ.C | (d ∩ Θ).Nonempty} := by
-      rw [← E.range_cell]; exact mem_range_self i
-    have hbd_c : (E.cell i ∩ bd π.S).Nonempty :=
-      hc_range.2.mono (inter_subset_inter_right _ hΘ_bd)
-    have hn_t : E.node i ∈ tilde (E.cell i) := by
-      rw [E.cell_tilde i]; exact mem_insert _ _
-    exact (π.ncard_borderSet_le_cellWarp hc_range.1 hbd_c hn_t).trans
-      (π.cellWarp_le_warpAt hc_range.1 hc_range.2)
+  have hbs_le_q : ∀ {n : π.S}, n ∈ π.Γ.N ∩ Θ → (π.borderSet n).ncard ≤ q :=
+    fun hn => ncard_borderSet_le_warpAt_of_mem_cuff π hΘ hn
   have hcw_c₂ : π'.cellWarp c₂ ≤ q := by
     apply csInf_le (OrderBot.bddBelow _)
     intro u₁ hu₁ u₂ hu₂ hu_ne
@@ -1234,9 +1240,7 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
       {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} ⊆
       {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} := by
     intro i hi_pos _ c ⟨hc_mem, hint, hcard_c⟩
-    have hne₁ : c ≠ c₁ := by
-      rintro rfl
-      omega
+    have hne₁ : c ≠ c₁ := by rintro rfl; omega
     have hne₂ : c ≠ c₂ := fun h => hint (h ▸ hc₂_bd)
     exact ⟨(((hC' ▸ hc_mem).resolve_left hne₁).resolve_left hne₂).1, hint, hcard_c⟩
   have hc₀_int : ¬ (c₀ ∩ bd π.S).Nonempty := by
@@ -1262,8 +1266,7 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
       · exact ncard_le_ncard (inter_subset_inter_left _ hN'_sub)
           (π.Γ.finite_N.subset inter_subset_left)
   have htruth_eq : ∀ i : Fin 6, π'.truth i = π.truth i := by
-    exact replacement_preserves_truth_profile (α := α) (β := β) (G := G) (𝒯 := 𝒯) π htrue π'
-      hπ'_central hπ'_resembles htruth_le
+    exact replacement_preserves_truth_profile π htrue π' hπ'_central hπ'_resembles htruth_le
   have hN_int_eq : Γ'.N \ bd π.S = π.Γ.N \ bd π.S := by
     apply eq_of_subset_of_ncard_le (sdiff_subset_sdiff hN'_sub Subset.rfl) _
       (π.Γ.finite_N.subset sdiff_subset)
@@ -1277,14 +1280,7 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
     simp only [Portrayal.truth] at htr
     exact htr.ge
   have hN_eq_all : Γ'.N = π.Γ.N := by
-    refine Subset.antisymm hN'_sub fun x hx => ?_
-    by_cases hxbd : x ∈ bd π.S
-    · have hx' : x ∈ π.Γ.N ∩ bd π.S := ⟨hx, hxbd⟩
-      rw [← hN_bd_eq] at hx'
-      exact hx'.1
-    · have hx' : x ∈ π.Γ.N \ bd π.S := ⟨hx, hxbd⟩
-      rw [← hN_int_eq] at hx'
-      exact hx'.1
+    rw [← inter_union_sdiff Γ'.N (bd π.S), hN_bd_eq, hN_int_eq, inter_union_sdiff]
   have hΔ_N_sub : Δ ∩ π.Γ.N ⊆ {n₁, n₂, n₃} := by
     rintro x ⟨hxΔ, hxN⟩
     have hxN' : x ∈ Γ'.N := hN_eq_all.symm ▸ hxN
