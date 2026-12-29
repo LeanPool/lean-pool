@@ -70,7 +70,8 @@ theorem smulSobolev_apply (hV : V.Regular ⊤) (f : (1 : VectorBundle X ℝ).Sob
 theorem SobolevSection.smulRight {b : X → E →L[ℝ] ℝ} {u : X → F} (hb : V.dual.SobolevSection m b)
     (hu : W.SobolevSection m u) (hV : V.Regular ⊤) (hW : W.Regular ⊤) :
     (V.hom W).SobolevSection m (fun x => (b x).smulRight (u x)) := by
-  refine hb.bilin hu (hV.hom regular_one) hW (hV.hom hW) (ContinuousLinearMap.smulRightL ℝ E F) ?_
+  refine hb.bilin hu (hV.hom regular_one) hW (hV.hom hW)
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F) ?_
   intro x y b' u'
   ext z
   exact (map_smul (W.frame x y) (b' ((V.frame x y).symm z)) u').symm

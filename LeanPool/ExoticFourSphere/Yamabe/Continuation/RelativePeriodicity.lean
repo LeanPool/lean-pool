@@ -59,12 +59,10 @@ theorem pull_bijective (p : C(E, X)) (s : C(X, E))
     (h' : (s.comp p).Homotopic (.id E)) : Bijective (H.pull p) :=
   ⟨pull_injective p s h,fun b => ⟨H.pull s b,by rw [← H.pull_comp,H.pull_homotopic h',H.pull_id]⟩⟩
 
-theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull (e : C(E,X))) := by
-  apply pull_bijective _ (e.symm.toContinuousMap : C(X, E))
-  · rw [show ContinuousMap.comp (e : C(E,X)) e.symm = .id X from
-      ContinuousMap.ext fun _ => e.apply_symm_apply _]
-  · rw [show ContinuousMap.comp (e.symm.toContinuousMap : C(X,E)) e = .id E from
-      ContinuousMap.ext fun _ => e.symm_apply_apply _]
+theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull e.toContinuousMap) := by
+  apply pull_bijective _ e.symm.toContinuousMap
+  · rw [e.toContinuousMap_comp_symm]
+  · rw [e.symm_comp_toContinuousMap]
 
 theorem VanishesAbove.pull {d} (h : VanishesAbove X d) (p : C(E, X)) (hp : Surjective (H.pull p)) :
     VanishesAbove E d := by
@@ -78,7 +76,7 @@ theorem VanishesAbove.homeo {d} (h : VanishesAbove X d) (e : E ≃ₜ X) : Vanis
 theorem PolynomialGenerator.homeo (h : PolynomialGenerator X) (e : E ≃ₜ X) :
     PolynomialGenerator E := by
   obtain ⟨u,hu,hu'⟩ := h
-  let p : C(E,X) := e
+  let p : C(E,X) := e.toContinuousMap
   obtain ⟨hi,hs⟩ : Bijective (H.pull p) := pull_homeo e
   have refl {n a} (h : (cochainComplex E).ClassHasDegree n (H.pull p a))
     : (cochainComplex X).ClassHasDegree n a :=

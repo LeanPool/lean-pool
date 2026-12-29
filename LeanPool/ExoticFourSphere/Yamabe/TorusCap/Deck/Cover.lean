@@ -9,6 +9,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Deck.CoverData
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolSymmetries
 import LeanPool.ExoticFourSphere.Yamabe.Index.SquareCriterion
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
+import Mathlib.Algebra.Ring.Semiconj
 
 /-!
 # Deck parity by an explicit symbol square root
