@@ -254,12 +254,13 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
     exact @leaf_bound_hball κ c₀ A bf fp cat I hI x τ hpass fuel up₀ s hk1 hkL hlen hle gv hgv
   have h := leaf_error_resid (A.adm I hI) xs (fun G l => fp.ballFilt l (cat l) I G (Lf.role l))
     (fun G l y => fp.norm_ballFilt_apply_le l (cat l) I G _ y) hut hpu.symm hqu.symm hpt.symm
-    hqt.symm hpq hSz0 hSz' S.attach (fun v => a v) (fun v => φ v) X Ax (by rw [Finset.sum_attach S
-    (fun v => a v • φ v)]; exact hx) (fun v _ => ⟨hAx v, hθ v, hM v, hq v, hae v⟩) Gs grp F c
+    hqt.symm hpq hSz0 hSz' S.attach (fun v => a v) (fun v => φ v) X Ax
+    (by rw [Finset.sum_attach S (fun v => a v • φ v)]; exact hx)
+    (fun v _ => ⟨hAx v, hθ v, hM v, hq v, hae v⟩) Gs grp F c
     (mainCol A.G fp.Mc (bf.origCols t) (cat t) I) Y (labelTag (bf.origCols t) (cat t) I d) (βo :=
     τo * Sz) (βm := τm * Sz) (βr := τr * Sz) (τ₂ := τ₂) (Ct := A.colBudget * Real.sqrt Nt * Sz)
-    (by positivity) (by positivity) (by positivity) hτ₂.le (by have := A.two_le_colBudget;
-    positivity) (fun v _ hg => by
+    (by positivity) (by positivity) (by positivity) hτ₂.le
+    (by have := A.two_le_colBudget; positivity) (fun v _ hg => by
       have hnot : ¬ ∃ G ∈ Gs, ∀ p' : ℕ, fp.bmask I G 1 (p' + 1) (X v) := by
         intro hcx
         have e : grp v = some (Classical.choose hcx) := dite_eq_left_of_eq_true (eq_true hcx)

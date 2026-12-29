@@ -1130,8 +1130,10 @@ theorem privateColumnValue_inner {V : Type*} [Fintype V] (φ : V → ℝ → ℂ
     (ε : V → ℝ) (v : V) (y : ℝ) (z : ColumnHilbert V) :
     inner ℂ (privateColumnValue φ ε v y) z =
       star (φ v y) * z none + (Real.sqrt (ε v) : ℂ) * z (some v) := by
-  simp [privateColumnValue, inner_add_left, inner_smul_left, EuclideanSpace.inner_single_left,
-    mul_comm]
+  classical
+  rw [privateColumnValue, inner_add_left, inner_smul_left, inner_smul_left,
+    EuclideanSpace.inner_single_left, EuclideanSpace.inner_single_left]
+  simp
 
 open scoped Classical in
 theorem privateColumnValue_inner_residual {V : Type*} [Fintype V] (D : ColumnTreeData V)

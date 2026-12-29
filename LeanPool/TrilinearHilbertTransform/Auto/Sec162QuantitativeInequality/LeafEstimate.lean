@@ -805,11 +805,11 @@ private def LeafEstimateStage8Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -1002,11 +1002,11 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -1153,11 +1153,11 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -1346,11 +1346,11 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -1543,11 +1543,11 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -1706,11 +1706,11 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },

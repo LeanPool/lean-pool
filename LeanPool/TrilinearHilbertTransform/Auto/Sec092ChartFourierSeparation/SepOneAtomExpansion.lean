@@ -1857,9 +1857,10 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
   have! hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   have! hC0 : 0 ≤ ∑' v, ‖c v‖ := tsum_nonneg fun _ => norm_nonneg _
   have! hK0 : 0 ≤ r * M * Sa * Sb := by positivity
-  have! hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) := Summable.of_nonneg_of_le (fun _ =>
-    norm_nonneg _) (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v)
-    (norm_nonneg _)) (hcs.mul_right _)
+  have! hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
+      (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v) (norm_nonneg _))
+      (hcs.mul_right _)
   have! hbound : ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ kernelFourierConst κ * (r * M * Sa * Sb) := by
     calc ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ ∑' v, ‖c v * ∫ z, Ψ v z‖ := norm_tsum_le_tsum_norm hsum2
       _ ≤ ∑' v, ‖c v‖ * (r * M * Sa * Sb) := hsum2.tsum_le_tsum (fun v => by

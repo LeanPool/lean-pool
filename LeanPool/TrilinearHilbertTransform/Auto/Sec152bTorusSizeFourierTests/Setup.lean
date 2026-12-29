@@ -3162,8 +3162,9 @@ theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
   set! ph : ℝ → ℝ := fun y => ((slotCoeff l : ℤ) : ℝ) * centerPhase z (ρ l) y with hph
   have hprod := three_core_Fc_approx_of z hδ hδ'' ρ hρ hQ0 hQ hCm hL Kt xs l γ hγl F c n hFl hcl
     hnl (Function.update f l (fun y => (ζ y : ℂ) * (Real.fourierChar (ph y) : ℂ))) (fun y => by rw
-    [Function.update_self]) a₀ (a₀ + r) hη (fun j hj y hy => by rw [Function.update_of_ne hj];
-    exact hfa j hj y hy) (fun j hj y hy => by rw [Function.update_of_ne hj]; exact hfb j hj y hy)
+    [Function.update_self]) a₀ (a₀ + r) hη
+    (fun j hj y hy => by rw [Function.update_of_ne hj]; exact hfa j hj y hy)
+    (fun j hj y hy => by rw [Function.update_of_ne hj]; exact hfb j hj y hy)
     cc0 hcc0 hccT cm0 hcm0 hcmT cc hccE cm hcmE
   set! Fc : ℝ × ℝ → ℂ := fun zz =>
     (∏ j ∈ Finset.univ.erase l, f j (realProgressionCoordinate j zz)) *

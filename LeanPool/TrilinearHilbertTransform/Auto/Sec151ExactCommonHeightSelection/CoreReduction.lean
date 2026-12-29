@@ -243,14 +243,16 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
         have h1 := D.roll_cell_energy qG hanc hne l S hS gs gset hgs k hcertS B hroot' hτ' hτ1 hHed
           hτN cc hc hk hDm hDb hLs
         have h2 := D.V_cell_energy qG l S hS gs gset hgs Bn hBn (hlin l hl)
-        calc ∑ I ∈ S, dyadicGridLength A.G I.1 * ∑ G ∈ gs I, (‖columnL2Restriction (dyadicGridCell
-            A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
-            ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1
-            I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) / dyadicGridLength A.G I.1 = ∑ I ∈ S, ∑ G ∈
-            gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G
-            I.1 I.2) (D.roll l G I.1)‖ ^ 2 + ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction
-            (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG
-            G)).pV l G I.1)‖ ^ 2 := by
+        calc ∑ I ∈ S, dyadicGridLength A.G I.1 * ∑ G ∈ gs I,
+              (‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
+              ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) /
+              dyadicGridLength A.G I.1
+            = ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
+              ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2 := by
               rw [← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl fun I _ => ?_
               rw [Finset.mul_sum, ← Finset.sum_add_distrib]
