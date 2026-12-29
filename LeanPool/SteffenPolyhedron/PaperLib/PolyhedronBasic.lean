@@ -10,6 +10,7 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import LeanPool.SteffenPolyhedron.PaperLib.TwoDistanceBasic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 
@@ -536,9 +537,5 @@ theorem IsFlexOf.of_vertexFamily [Finite ι]
     exact hdiam t ht ht0 hcong.diam_eq
 
 end Flexes
-
-section Witness
-
-end Witness
 
 end AbstractSimplicialComplex

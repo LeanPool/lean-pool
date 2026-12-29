@@ -11,93 +11,21 @@ are kept. -/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-public import Mathlib.Geometry.Euclidean.Circumcenter
-public import Mathlib.Geometry.Euclidean.Incenter.Basic
-public import Mathlib.Geometry.Euclidean.Volume.Def
+public import Mathlib.Analysis.Normed.Affine.Isometry
 
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Euclidean.Congruence
-import Mathlib.Geometry.Euclidean.Simplex
-import Mathlib.Geometry.Euclidean.Volume.Basic
-import Mathlib.Geometry.Euclidean.Volume.Triangle
-import Mathlib.LinearAlgebra.AffineSpace.Midpoint
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.FDeriv.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Linear
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
-public import Mathlib.Geometry.Euclidean.Volume.MeasureSimplex
-public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import TauCeti.Geometry.Convex.FullSimplex
-public import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
-public import TauCeti.LinearAlgebra.Matrix.Determinant.Jacobi
-public import TauCeti.Order.Partition.Finpartition
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.LinearAlgebra.Isomorphisms
 
 /-!
-# Tetrahedra, Disphenoids, and Euclidean Rigidity
+# Euclidean rigidity
 
-This module develops metric, volumetric, angular, and rigidity results for Euclidean simplices and
-tetrahedra built directly on `Affine.Simplex`:
-
-* **Universal simplex inradius--volume identity**: for any $n$-simplex $s$ ($n \ge 1$) in a
-  Euclidean affine space, $r(s) = n\,\mathrm{vol}(s) / \sum_i \mathrm{vol}(F_i)$, together with the
-  tetrahedral specialization $r(s) = 3\,\mathrm{vol}(s) / \sum_i \mathrm{vol}(F_i)$.
-* **Outward unit normals, dihedral angles, and Minkowski closure**: for $3$-simplices in
-  $\mathbb{R}^3$, `Affine.Simplex.outwardUnitNormal` and `Affine.Simplex.dihedralAngle` with unit
-  norm, face orthogonality, height inner-product identity, cosine formula, affine-isometry and
-  reindexing equivariance, and Minkowski face-vector closure
-  $\sum_i \mathrm{vol}(F_i)\,\nu_i(s) = 0$.
-* **Gram-matrix and distance rigidity, and normal-Gram similarity**: existence of linear and affine
-  isometry equivalences matching families with equal inner products or pairwise distances in a
-  finite-dimensional real inner product space, and similarity of two tetrahedra in $\mathbb{R}^3$
-  with equal outward-normal Gram matrices.
-* **General Varignon theorem**: parallelogram edge identities, rectangle and rhombus
-  characterizations, and diagonal orthogonality for skew quadrilaterals in Euclidean affine spaces.
-* **Disphenoids (`Affine.Simplex.IsDisphenoid`)**: equal face areas, equal altitudes, closed-form
-  inradius formulas, mutually orthogonal bimedians meeting at the centroid, coincidence of centroid,
-  circumcenter, and incenter, and equality of opposite dihedral angles in $\mathbb{R}^3$.
-* **Explicit three-dimensional witnesses**: the regular tetrahedron on
-  $(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)$ (a disphenoid with volume $8/3$ and inradius
-  $1/\sqrt{3}$) and the orthogonal corner tetrahedron on $(0,0,0), (1,0,0), (0,1,0), (0,0,1)$
-  (not a disphenoid).
+Matching Gram matrices or pairwise distances determines a corresponding linear or affine isometry
+of a finite-dimensional real inner product space.
 -/
 
 @[expose] public section
 
-open scoped Congruent EuclideanGeometry RealInnerProductSpace
-
-/-! ### Universal $n$-simplex inradius--volume formula -/
-
-namespace Affine.Simplex
-
-section InradiusVolume
-
-variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
-  [NormedAddTorsor V P]
-
-end InradiusVolume
-
-/-! ### Outward unit normals, dihedral angles, and Minkowski closure in $\mathbb{R}^3$ -/
-
-section NormalsAndDihedral
-
-end NormalsAndDihedral
-
-end Affine.Simplex
-
-/-! ### Euclidean congruence, Gram-matrix rigidity, and normal-Gram similarity -/
+open scoped RealInnerProductSpace
 
 namespace EuclideanGeometry
 
@@ -191,41 +119,5 @@ theorem exists_affineIsometryEquiv_of_dist_eq {ι : Type*} [Nonempty ι] (p q : 
   simp [f, vsub_eq_sub, vadd_eq_add, hi]
 
 end Rigidity
-
-end EuclideanGeometry
-
-namespace Affine.Simplex
-
-end Affine.Simplex
-
-/-! ### General Varignon theorem for skew quadrilaterals -/
-
-namespace EuclideanGeometry
-
-section Varignon
-
-variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
-  [NormedAddTorsor V P]
-
-end Varignon
-
-end EuclideanGeometry
-
-/-! ### Disphenoids (isosceles tetrahedra) -/
-
-namespace Affine.Simplex
-
-section Disphenoid
-
-variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
-  [NormedAddTorsor V P]
-
-end Disphenoid
-
-end Affine.Simplex
-
-/-! ### Explicit three-dimensional disphenoid and non-disphenoid witnesses -/
-
-namespace EuclideanGeometry
 
 end EuclideanGeometry

@@ -10,36 +10,13 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
-public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import Mathlib.Algebra.Order.Pi
-public import Mathlib.Basic.ENNReal.Basic
-public import Mathlib.CategoryTheory.Category.Preorder
-public import Mathlib.CategoryTheory.Types.Basic
-public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 
 /-!
-# Simplicial Contiguity, Categorical Products, Pullbacks, and Strong Homotopy Type
+# Vertices and connectedness of simplicial complexes
 
-Combinatorial homotopy theory for `PreAbstractSimplicialComplex` and
-`PreAbstractSimplicialComplex.SimplicialMap`: active vertices, finiteness, edge adjacency,
-connectedness, preimage complexes, simplicial contiguity and contiguity classes, categorical
-products and pullbacks, strong homotopy equivalence, and strong collapsibility (Spanier, Kozlov,
-Barmak--Minian, Fernández-Ternero et al.).
-
-Unlike the ordered (staircase) product `PreAbstractSimplicialComplex.orderedProd` in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Product`—which equips both vertex types with linear
-orders and restricts faces to coordinatewise chains—the **categorical product**
-`PreAbstractSimplicialComplex.categoricalProd` requires no vertex ordering: a nonempty finite set
-`σ` of pairs is a face of `K.categoricalProd L` iff `σ.image Prod.fst ∈ K` and
-`σ.image Prod.snd ∈ L`. It is the genuine categorical product in the category of simplicial
-complexes and simplicial maps, yielding coordinatewise contiguity characterizations
-(`areContiguous_prodMk_iff`, `sameContiguityClass_prodMk_iff`).
+A simplicial precomplex is finite when its active vertex set is finite and connected when
+its active vertices form a nonempty set joined by edge paths.
 -/
 
 @[expose] public section
@@ -105,80 +82,12 @@ end AdjAndConnected
 
 /-! ### Constant maps, preimage complexes, and agreement on active vertices -/
 
-section MapHelpers
-
-variable {α β γ : Type*}
-
-variable {K K' : PreAbstractSimplicialComplex α} {L : PreAbstractSimplicialComplex β}
-
-variable {P : PreAbstractSimplicialComplex γ}
-
-end MapHelpers
-
 /-! ### Contiguity and contiguity classes -/
-
-section Contiguity
-
-variable {α β γ : Type*} [DecidableEq β]
-
-variable {K K' : PreAbstractSimplicialComplex α} {L L' : PreAbstractSimplicialComplex β}
-
-variable {P : PreAbstractSimplicialComplex γ}
-
-end Contiguity
 
 /-! ### Categorical products and pullbacks -/
 
-section CategoricalProduct
-
-variable {α β γ δ : Type*} [DecidableEq α] [DecidableEq β]
-
-variable {K K' : PreAbstractSimplicialComplex α} {L L' : PreAbstractSimplicialComplex β}
-
-namespace SimplicialMap
-
-section ProdSimp
-
-variable (K : PreAbstractSimplicialComplex α) (L : PreAbstractSimplicialComplex β)
-
-end ProdSimp
-
-end SimplicialMap
-
-end CategoricalProduct
-
-section Pullback
-
-variable {α' β γ δ : Type*} [DecidableEq α'] [DecidableEq β] [DecidableEq γ]
-
-variable {K' : PreAbstractSimplicialComplex α'} {L : PreAbstractSimplicialComplex β}
-
-variable {E : PreAbstractSimplicialComplex γ} {M : PreAbstractSimplicialComplex δ}
-
-section PullbackMaps
-
-variable (f : SimplicialMap K' L) (p : SimplicialMap E L)
-
-variable (g₁ : SimplicialMap M K') (g₂ : SimplicialMap M E)
-
-end PullbackMaps
-
-end Pullback
-
 /-! ### Strong homotopy equivalence and strong collapsibility -/
 
-section StrongHomotopy
-
-variable {α β γ : Type*} [DecidableEq α] [DecidableEq β]
-
-variable {K : PreAbstractSimplicialComplex α} {L : PreAbstractSimplicialComplex β}
-
-end StrongHomotopy
-
 /-! ### Non-vacuity and separation witnesses on nontrivial carriers -/
-
-section Witnesses
-
-end Witnesses
 
 end PreAbstractSimplicialComplex

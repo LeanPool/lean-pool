@@ -12,20 +12,12 @@ module
 
 public import LeanPool.SteffenPolyhedron.PaperLib.SurfaceTriangulationBasic
 
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Algebra.BigOperators.Finprod
-public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
-public import LeanPool.SteffenPolyhedron.PaperLib.FaceVectorBasic
-
 /-!
-# Order-Free Combinatorial Orientability, Surface Types, and the Euler Bound
+# Orientability and combinatorial spheres
 
-Order-free combinatorial orientability for abstract simplicial complexes, its equivalence with
-`IsOrientablePseudomanifold 2` on linearly ordered surface triangulations, combinatorial
-surface-type predicates (sphere, disk, projective plane, Möbius band, torus), and the (Lean with
-standard axioms) spanning-tree/dual-graph proof that every closed surface triangulation satisfies
-$\chi(K) \le 2$.
+An alternating orientation on triangular faces is coherent when faces incident to a shared edge
+give it opposite orientations. A closed surface triangulation is a combinatorial sphere when
+it is orientable and has Euler characteristic two.
 -/
 
 public section
@@ -90,11 +82,4 @@ theorem isSphereTriangulation_iff : K.IsSphereTriangulation ↔
 
 end SurfaceTypes
 
-/-! ### 3. Elementary Euler characteristic upper bound ($\chi(K) \le 2$) -/
-
-section EulerBound
-
-variable {ι : Type*}
-
-end EulerBound
 end AbstractSimplicialComplex

@@ -12,11 +12,11 @@ module
 
 public import LeanPool.SteffenPolyhedron.PaperLib.Contiguity
 public import LeanPool.SteffenPolyhedron.PaperLib.FaceVectorBasic
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.Order.Group.End
-public import TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
 public import LeanPool.SteffenPolyhedron.PaperLib.CliqueComplex
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Tactic.Ring
 
 /-!
 # Combinatorial Surface Triangulations and Vertex Links
@@ -79,11 +79,6 @@ def IsLinkPath (L : PreAbstractSimplicialComplex ι) : Prop :=
       ({w : ι | L.oneSkeleton.Adj v w}).ncard = 2) ∧
     ({v ∈ L.vertices | ({w : ι | L.oneSkeleton.Adj v w}).ncard = 1}).ncard = 2
 
-namespace SimplicialEquiv
-
-variable {K : PreAbstractSimplicialComplex ι} {L : PreAbstractSimplicialComplex κ}
-
-end SimplicialEquiv
 end LinkPredicates
 end PreAbstractSimplicialComplex
 
@@ -176,7 +171,9 @@ theorem isClosedSurfaceTriangulation_iff :
   rfl
 
 theorem IsSurfaceTriangulation.finite_faces (h : K.IsSurfaceTriangulation) : K.faces.Finite := by
-  have _ : Finite ι := h.1; exact Set.toFinite _
+  let : Finite ι := h.1
+  let := Fintype.ofFinite ι
+  exact Set.toFinite _
 
 theorem IsSurfaceTriangulation.isConnected [DecidableEq ι] (h : K.IsSurfaceTriangulation) :
     K.toPreAbstractSimplicialComplex.IsConnected :=

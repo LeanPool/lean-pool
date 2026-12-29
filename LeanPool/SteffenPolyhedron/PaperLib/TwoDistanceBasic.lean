@@ -10,27 +10,15 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.Similarity
 
-import Mathlib.Data.Sym.Card
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD
-public import TauCeti.LinearAlgebra.RootSystem.FiniteType.SimpleGraph
-
 /-!
-# Two-Distance Sets, Johnson Configurations, and Classical Absolute Bounds
+# Congruence of subsets
 
-Foundational predicates, symmetry invariants, canonical Johnson configurations, classical
-polynomial-method absolute upper bounds (Bannai–Stanton / Blokhuis, Delsarte–Goethals–Seidel,
-Musin), and extremal size functions for Euclidean two-distance sets.
+Two subsets of pseudometric spaces are congruent if a bijection preserves distances.
 -/
 
 @[expose] public section
-
-open scoped InnerProductSpace
-
-/-! ## Section 1: Distance, Congruence, Similarity, and Sphericity Predicates -/
 
 namespace Set
 
@@ -55,25 +43,9 @@ theorem AreCongruent.of_isometry {X : Set E} {f : E → F}
 
 end CongruenceSimilarity
 
-section NormedPredicates
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
-
-end NormedPredicates
-
-section InnerProductSpherical
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-end InnerProductSpherical
-
 end Set
 
 /-! ## Section 2: Johnson Configurations `J(n, 2)` and Their Full-Dimensional Embeddings -/
-
-namespace EuclideanSpace
-
-end EuclideanSpace
 
 /-! ## Section 3: Classical Absolute Bounds (Bannai–Stanton, DGS, and Musin) -/
 
@@ -90,9 +62,3 @@ end AbsoluteBounds
 end Set
 
 /-! ## Section 4: Extremal Functions and Nontrivial Witnesses -/
-
-namespace EuclideanSpace
-
-/-! ### Nontrivial Positive and Negative Witnesses -/
-
-end EuclideanSpace

@@ -10,24 +10,13 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Restriction
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Skeleton
-public import Mathlib.Order.UpperLower.Principal
-public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
-public import Mathlib.RingTheory.MvPolynomial.Ideal
-public import Mathlib.RingTheory.TensorProduct.Maps
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 
 /-!
-# One-Skeleta, Whitney Clique Complexes, and No-Square Flag Complexes
+# One-skeleta of simplicial complexes
 
-This module develops the graph–flag adjunction between `1`-skeleton simple graphs and Whitney
-clique complexes over arbitrary vertex types `ι` without finiteness or decidability assumptions,
-characterizes flag closures and two-dimensional flag complexes, and formalizes Gromov's chordal
-four-cycle (no-square) condition and flag-no-square simplicial complexes.
+The one-skeleton is the simple graph whose edges are the two-vertex faces.
 -/
 
 @[expose] public section
@@ -82,70 +71,4 @@ def oneSkeleton (K : AbstractSimplicialComplex ι) : SimpleGraph ι :=
   K.toPreAbstractSimplicialComplex.oneSkeleton_adj
 
 end OneSkeleton
-end AbstractSimplicialComplex
-
-namespace SimpleGraph
-
-section CliqueComplex
-
-variable {ι κ μ : Type*}
-
-end CliqueComplex
-end SimpleGraph
-
-namespace AbstractSimplicialComplex
-
-section FlagClosureAndGaloisInsertion
-
-variable {ι : Type*}
-
-end FlagClosureAndGaloisInsertion
-end AbstractSimplicialComplex
-
-namespace SimpleGraph
-
-section FunctorialityAndInduced
-
-variable {ι κ μ : Type*} [DecidableEq κ] [DecidableEq μ]
-
-variable {G : SimpleGraph ι} {H : SimpleGraph κ} {P : SimpleGraph μ}
-
-namespace Hom
-
-end Hom
-
-end FunctorialityAndInduced
-
-section ChordalFourCycles
-
-variable {ι κ : Type*}
-
-end ChordalFourCycles
-end SimpleGraph
-
-namespace AbstractSimplicialComplex
-
-section TwoDimAndFlagNoSquare
-
-variable {ι : Type*}
-
-end TwoDimAndFlagNoSquare
-
-section Witnesses
-
-end Witnesses
-end AbstractSimplicialComplex
-
-namespace SimpleGraph
-
-section CycleFourWitnesses
-
-end CycleFourWitnesses
-end SimpleGraph
-
-namespace AbstractSimplicialComplex
-
-section SeparationWitnesses
-
-end SeparationWitnesses
 end AbstractSimplicialComplex

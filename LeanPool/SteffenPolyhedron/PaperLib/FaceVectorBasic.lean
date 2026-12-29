@@ -10,16 +10,16 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Cone
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Data.Set.Card
+public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Tactic.Ring
 
 /-!
-# Face Counts, Euler Characteristics, `f`- and `h`-Polynomials, and Collapse Invariance
+# Face counts and Euler characteristics
 
-Foundational enumerative and homological combinatorics of simplicial precomplexes and abstract
-simplicial complexes: face counts, augmented face counts, combinatorial and reduced Euler
-characteristics, CW realization bridges, `f`- and `h`-polynomials, Eulerian sphere complexes,
-standard models, vertex deletion–link recurrences, and elementary collapse and cone invariance.
+The combinatorial Euler characteristic equals the alternating sum of face counts when the number
+of faces is finite and their dimensions are bounded.
 -/
 
 public section
@@ -71,12 +71,6 @@ theorem eulerChar_eq_sum_toFinset {K : PreAbstractSimplicialComplex ι} (hK : K.
 
 end Definitions
 
-section EulerianSphere
-
-variable {ι : Type*} [DecidableEq ι]
-
-end EulerianSphere
-
 end PreAbstractSimplicialComplex
 
 namespace AbstractSimplicialComplex
@@ -101,7 +95,7 @@ theorem eulerChar_def (K : AbstractSimplicialComplex ι) :
 
 end AbstractSimplicialComplex
 
-/-! ### 2. Standard models, deletion–link recurrences, and collapse invariance -/
+/-! ### 2. Alternating expansion by dimension -/
 
 namespace PreAbstractSimplicialComplex
 
@@ -132,18 +126,6 @@ theorem eulerChar_eq_sum_faceCount {K : PreAbstractSimplicialComplex ι} {d : �
     exact Finset.mem_range.mpr (by omega)
 
 end StandardAndBounded
-
-section DeletionLink
-
-variable {ι : Type*} [DecidableEq ι]
-
-end DeletionLink
-
-section CollapseAndCones
-
-variable {ι : Type*}
-
-end CollapseAndCones
 
 end PreAbstractSimplicialComplex
 

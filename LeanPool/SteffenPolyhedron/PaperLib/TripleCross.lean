@@ -10,67 +10,24 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import Mathlib.LinearAlgebra.Alternating.Curry
-public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import TauCeti.LinearAlgebra.Matrix.Gram.Basic
-
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# Four-Dimensional Triple Cross Products and Moving-Prism Normals
+# Signed volumes and oriented triangular surfaces
 
-Domain-agnostic 4D ternary cross products over commutative rings and bilinear space-time
-triangular-prism surface geometry in $\mathbb{R}^4$, proving the closed-form integrated 4D prism
-normal and the discrete Geometric Conservation Law (GCL) for closed oriented moving surfaces.
+The determinant formulas compute the signed volume of a tetrahedron and the signed
+volume of a triangular pyramid with apex at the origin. A closed oriented triangular
+surface has matching counts of each directed boundary edge and its reversal.
 -/
 
 @[expose] public section
 
-open scoped Matrix
-
-namespace Matrix
-
-section SpaceTimeVec
-
-variable {R : Type*}
-
-end SpaceTimeVec
-
-section EmbedSpatial
-
-variable {R : Type*} [Zero R]
-
-end EmbedSpatial
-
-section TripleCrossRing
-
-variable {R : Type*} [CommRing R]
-
-end TripleCrossRing
-
-section TripleCrossOrdered
-
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-end TripleCrossOrdered
-
-end Matrix
-
 namespace EuclideanGeometry
 open Matrix
 open scoped Matrix
-section PrismBasis
 
-end PrismBasis
-
-section PrismSurface
-
-end PrismSurface
-
-section GeometricConservationLaw
 
 /-- Signed volume $\frac{1}{6}\det(P_1 - P_0, P_2 - P_0, P_3 - P_0)$ of a tetrahedron. -/
 noncomputable def signedTetVolume (P : Fin 4 → Fin 3 → ℝ) : ℝ :=
@@ -99,11 +56,5 @@ def IsClosedTriSurface {ι : Type*} [DecidableEq ι] (faces : List (Fin 3 → ι
     IsClosedTriSurface faces ↔ ∀ a b : ι,
       (faces.flatMap fun f ↦ [(f 0, f 1), (f 1, f 2), (f 2, f 0)]).count (a, b) =
         (faces.flatMap fun f ↦ [(f 0, f 1), (f 1, f 2), (f 2, f 0)]).count (b, a) := Iff.rfl
-
-end GeometricConservationLaw
-
-section NonVacuityWitnesses
-
-end NonVacuityWitnesses
 
 end EuclideanGeometry
