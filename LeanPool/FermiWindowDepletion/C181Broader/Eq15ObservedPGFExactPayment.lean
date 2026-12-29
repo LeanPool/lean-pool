@@ -79,7 +79,7 @@ theorem eq15_observed_left_pattern_log_payment {I : Type*} [DecidableEq I] (ell 
   let : IsProbabilityMeasure ρ := hPr
   let p := Function.extend (fun i => emb i) (fun i : Function.support ell => ell i.val) 0
   have hSup (i : H) : i.val ∈ Function.support ell :=
-    ne_of_gt ((by norm_num : (0 : ℝ) < 1 / 2).trans_le ((hH i).1 i.2))
+    ne_of_gt ((by norm_num : (0 : ℝ) < 1 / 2).trans_le ((hH i).1 i.property))
   let e : H ↪ ℕ :=
     ⟨fun i => emb ⟨i.val, hSup i⟩, fun _ _ h => Subtype.ext (congrArg (fun p : Function.support
       ell => (p : I)) (emb.injective h))⟩
@@ -93,7 +93,7 @@ theorem eq15_observed_left_pattern_log_payment {I : Type*} [DecidableEq I] (ell 
     · intro hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_map.1 hi
       rw [hE]
-      exact (hH j).1 j.2
+      exact (hH j).1 j.property
     · intro hi
       by_cases h : ∃ k : Function.support ell, emb k = i
       · obtain ⟨k, rfl⟩ := h

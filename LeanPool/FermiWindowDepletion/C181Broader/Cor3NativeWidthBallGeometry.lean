@@ -38,7 +38,7 @@ theorem cor3_native_mean_width_radius_pos {d : ℕ} (hd : 0 < d)
         (HasCompactSupport.of_compactSpace _)
   have hlow (y : Cor3NativeSphere d) : 2 * r ≤ cor3NativeDirectionalWidth A y := by
     let z : PhysicalSpace d := y
-    have hz : ‖z‖ = 1 := (dist_zero_right z).symm.trans y.2
+    have hz : ‖z‖ = 1 := (dist_zero_right z).symm.trans y.property
     have hy (v : PhysicalSpace d) (hv : ‖v‖ = 1) : p + r • v ∈ A := by
       apply interior_subset
       apply b
