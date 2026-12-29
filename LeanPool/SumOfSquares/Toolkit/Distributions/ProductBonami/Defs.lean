@@ -146,7 +146,7 @@ private theorem weightedSqNorm_sum_monomial {α : Type*} (c : ℝ) {s : Finset �
   classical
   have hcoeff : ∀ a ∈ s, (∑ b ∈ s, monomial (g b) (r b)).coeff (g a) = r a := fun a ha ↦ by
     rw [coeff_sum, sum_eq_single a (fun b hb hba ↦ by
-      rw [coeff_monomial, ite_eq_right fun h ↦ hba (hg hb ha h)]) (fun h ↦ absurd ha h),
+      rw [coeff_monomial, ite_eq_right fun h ↦ hba (hg hb ha h.symm)]) (fun h ↦ absurd ha h),
       coeff_monomial, ite_eq_left rfl]
   rw [weightedSqNorm_eq_of_support_subset c (U := s.image g) fun β hβ ↦ ?_, sum_image hg]
   · exact sum_congr rfl fun a ha ↦ by rw [hcoeff a ha]

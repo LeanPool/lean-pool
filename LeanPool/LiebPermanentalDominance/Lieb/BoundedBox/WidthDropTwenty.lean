@@ -1647,7 +1647,7 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
         rw [← this, Finset.sum_eq_single (σ⁻¹ j)]
         · simp
         · intro i _ hi
-          rw [Finsupp.single_apply, ite_eq_right (fun h' => hi (by rw [← h']; simp))]
+          rw [Finsupp.single_apply, ite_eq_right (fun h' => hi (by rw [h']; simp))]
         · simp
       have hσ := perm_eq_one_of_strictAnti (strictAnti_shiftedRowLen μ d)
         (strictAnti_shiftedRowLen ν d) σ⁻¹ hj

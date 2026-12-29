@@ -163,7 +163,7 @@ private theorem eq_zero_of_slideLoad_eq_zero (hinj : Set.InjOn (fun y => lineMap
     by_cases hz : z = v
     · subst hz
       simp
-    · rw [Finsupp.single_apply, ite_eq_right_iff.2 fun h' => absurd h'.symm hz]
+    · rw [Finsupp.single_apply, ite_eq_right hz]
       by_contra hFz
       have hzS := (Finsupp.mem_support_iff.2 hFz)
       rcases (mem_eqLoads_iff.1 hF).1 hzS with h' | h'

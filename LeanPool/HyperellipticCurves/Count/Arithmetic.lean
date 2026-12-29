@@ -148,9 +148,9 @@ theorem main_affine_rat_of_rank_le (C : HyperellipticCurve ℚ) [C.IsOdd] (hd : 
   have hring : ringChar (ℤ ⧸ v.asIdeal) = p := ringChar.eq _ p
   have hd0 : (d : ZMod p) ≠ 0 := by rwa [ne_eq, ZMod.intCast_zmod_eq_zero_iff_dvd]
   -- the prime condition: the ramification index is at most `[ℚ : ℚ] = 1`
-  have hpr' : 2 * r + Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal + 1
+  have hpr' : 2 * r + v.asIdeal.ramificationIdx ℤ + 1
       < ringChar (ResidueField (v.valuationSubringAtPrime ℚ)) := by
-    rw [ringChar_residueField, hring, under_eq_span_ringChar v.asIdeal, hring]
+    rw [ringChar_residueField, hring]
     have := ramificationIdx'_le_finrank p v.asIdeal hp𝔭
     rw [Module.finrank_self] at this
     lia

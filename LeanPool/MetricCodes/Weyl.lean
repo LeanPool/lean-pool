@@ -1156,7 +1156,7 @@ theorem coeff_ambientBinomialPolynomial_of_le {r n B : ℕ}
   · intro e _ he
     rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
-    exact he (boundedExponent_injective (h.trans hd.symm))
+    exact he (boundedExponent_injective (h.symm.trans hd.symm))
   · simp only [Finset.mem_univ, not_true_eq_false, MvPolynomial.coeff_monomial, ite_eq_right_iff,
       IsEmpty.forall_iff]
 

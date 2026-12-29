@@ -42,7 +42,7 @@ Throughout, `A` is any Dedekind domain that is finite free over `ℤ`, with frac
 `K` — the ring of integers of a number field, or `ℤ` itself at `K = ℚ` (this is how
 `LeanPool.HyperellipticCurves.Count.Arithmetic` derives the statements over `ℚ` and `ℤ`). The public
 statements mention no residue characteristic: it is read off `v` as the characteristic of its
-residue field, and the ramification index as `Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal`.
+residue field, and the ramification index as `v.asIdeal.ramificationIdx ℤ`.
 The versions for polynomials with coefficients in `A`, with the reduction taken in `A ⧸ 𝔭`
 at a maximal ideal `𝔭` (`main_affine_numberField_int`, `ratPoints_finite_numberField_int`),
 are corollaries.
@@ -160,9 +160,9 @@ variable [IsDedekindDomain A]
 /-- The factorization of `p·A` at `𝔭`: `p·A = 𝔭^e·J` with `J` prime to `𝔭`, and `e` the
 ramification index, which is positive because `𝔭` lies above `p`. -/
 theorem exists_pow_mul (hp𝔭 : (p : A) ∈ 𝔭) :
-    ∃ J : Ideal A, 0 < Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) 𝔭 ∧
+    ∃ J : Ideal A, 0 < 𝔭.ramificationIdx ℤ ∧
       Ideal.span {(p : A)}
-        = 𝔭 ^ Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) 𝔭 * J ∧ ¬ J ≤ 𝔭 := by
+        = 𝔭 ^ 𝔭.ramificationIdx ℤ * J ∧ ¬ J ≤ 𝔭 := by
   have hmap : (Ideal.span {(p : ℤ)}).map (algebraMap ℤ A) = Ideal.span {(p : A)} := by
     rw [Ideal.map_span, Set.image_singleton, map_natCast]
   have hp0 : (Ideal.span {(p : ℤ)}).map (algebraMap ℤ A) ≠ ⊥ := by
@@ -176,9 +176,14 @@ theorem exists_pow_mul (hp𝔭 : (p : A) ∈ 𝔭) :
     FiniteMultiplicity.of_not_isUnit
       (fun hu ↦ (Ideal.IsMaximal.ne_top ‹_›) (Ideal.isUnit_iff.mp hu)) hp0
   obtain ⟨J, hJ, hnd⟩ := hfin.exists_eq_pow_mul_and_not_dvd
-  rw [← Ideal.IsDedekindDomain.ramificationIdx'_eq_multiplicity hp0 inferInstance, hmap] at hJ
-  exact ⟨J, Nat.pos_of_ne_zero
-    (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero hp0 inferInstance hle), hJ,
+  have hmax : (Ideal.span {(p : ℤ)}).IsMaximal :=
+    PrincipalIdealRing.isMaximal_of_irreducible
+      (Nat.prime_iff_prime_int.mp (Fact.out : p.Prime)).irreducible
+  have hover : 𝔭.LiesOver (Ideal.span {(p : ℤ)}) :=
+    ⟨hmax.eq_of_le (Ideal.comap_ne_top _ (Ideal.IsMaximal.ne_top ‹_›))
+      (Ideal.map_le_iff_le_comap.mp hle)⟩
+  rw [← Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity _ 𝔭 hp0, hmap] at hJ
+  exact ⟨J, Ideal.ramificationIdx_pos_of_isDedekindDomain 𝔭 hp0, hJ,
     fun h ↦ hnd (Ideal.dvd_iff_le.mpr h)⟩
 
 variable [Module.Finite ℤ A]
@@ -191,7 +196,7 @@ local instance : Infinite A := Module.Free.infinite ℤ A
 theorem exists_factorData (hp𝔭 : (p : A) ∈ 𝔭) :
     ∃ (σ : (A ⧸ 𝔭) →+* AlgebraicClosure (ZMod p))
       (ε : TensorProduct ℤ (WittVector p (AlgebraicClosure (ZMod p))) A) (J C : Ideal A) (ϖ : A),
-      FactorData p 𝔭 σ ε (Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) 𝔭) J C ϖ := by
+      FactorData p 𝔭 σ ε (𝔭.ramificationIdx ℤ) J C ϖ := by
   have : CharZero A := charZero_of_free A
   obtain ⟨σ⟩ := nonempty_ringHom_algebraicClosure p 𝔭 hp𝔭
   obtain ⟨J, hepos, hpJ, hJ𝔭⟩ := exists_pow_mul p 𝔭 hp𝔭
@@ -215,11 +220,11 @@ theorem dvd_absNorm (hp𝔭 : (p : A) ∈ 𝔭) : p ∣ 𝔭.absNorm := by
 `[K : ℚ]`): taking absolute norms in `p·A = 𝔭^e·J` gives `p^rank = N(𝔭)^e·N(J)` with
 `p ∣ N(𝔭)`. -/
 theorem ramificationIdx'_le_finrank (hp𝔭 : (p : A) ∈ 𝔭) :
-    Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) 𝔭 ≤ Module.finrank ℤ A := by
+    𝔭.ramificationIdx ℤ ≤ Module.finrank ℤ A := by
   obtain ⟨J, -, hpJ, -⟩ := exists_pow_mul p 𝔭 hp𝔭
   have habs := congrArg Ideal.absNorm hpJ
   rw [Ideal.absNorm_span_natCast, map_mul, map_pow] at habs
-  have hdvd : p ^ Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) 𝔭
+  have hdvd : p ^ 𝔭.ramificationIdx ℤ
       ∣ p ^ Module.finrank ℤ A := by
     rw [habs]
     exact Dvd.dvd.mul_right (pow_dvd_pow_of_dvd (dvd_absNorm p 𝔭 hp𝔭) _) _
@@ -457,7 +462,7 @@ theorem squarefree_map_locFactor [IsLocalRing (Factor p ε)] {fA : A_[v][X]}
 private theorem main_affine_aux [CharZero K] (hp𝔭 : (p : A) ∈ v.asIdeal)
     (C : HyperellipticCurve K) [C.IsOdd] {fA : A_[v][X]} (hfA : fA.map (algebraMap A_[v] K) = C.f)
     (hsq : Squarefree (fA.map (residue A_[v]))) {r : ℕ}
-    (hpr : 2 * r + Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) v.asIdeal + 1 < p)
+    (hpr : 2 * r + v.asIdeal.ramificationIdx ℤ + 1 < p)
     (hrk : HypJac.rank K C.f ≤ r) (hrg : r < C.genus) :
     {q : K × K | q.2 ^ 2 = C.f.eval q.1}.encard + 1
       ≤ ({q : ResidueField A_[v] × ResidueField A_[v]
@@ -543,19 +548,19 @@ The ring `A` is any Dedekind domain that is finite free over `ℤ` with fraction
 the ring of integers of a number field, or `ℤ` itself at `K = ℚ`. The prime data is read
 off `v`: the residue characteristic is the characteristic of the residue field
 `A_[v] ⧸ 𝔪 ≅ A ⧸ v` and the ramification index is
-`Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal`; the rank is
+`v.asIdeal.ramificationIdx ℤ`; the rank is
 `ChabautyColeman.HypJac.rank` of the curve over `K`. -/
 theorem main_affine_numberField [CharZero K] (C : HyperellipticCurve K) [C.IsOdd]
     {fA : A_[v][X]} (hfA : fA.map (algebraMap A_[v] K) = C.f)
     (hsq : Squarefree (fA.map (residue A_[v]))) {r : ℕ}
-    (hpr : 2 * r + Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal + 1
+    (hpr : 2 * r + v.asIdeal.ramificationIdx ℤ + 1
       < ringChar (ResidueField A_[v]))
     (hrk : HypJac.rank K C.f ≤ r) (hrg : r < C.genus) :
     {q : K × K | q.2 ^ 2 = C.f.eval q.1}.encard + 1
       ≤ ({q : ResidueField A_[v] × ResidueField A_[v]
             | q.2 ^ 2 = (fA.map (residue A_[v])).eval q.1}.encard + 1)
         + 2 * r := by
-  rw [ringChar_residueField, under_eq_span_ringChar v.asIdeal] at hpr
+  rw [ringChar_residueField] at hpr
   have : Fact (ringChar (A ⧸ v.asIdeal)).Prime := ⟨ringChar_quotient_prime v.asIdeal⟩
   exact main_affine_aux (Ideal.natCast_mem_of_charP_quotient (ringChar (A ⧸ v.asIdeal)) _) C
     hfA hsq hpr hrk hrg
@@ -577,7 +582,7 @@ theorem separable_of_squarefree_map_residue {f : K[X]} (hf : f.Monic) (hd : 0 < 
 with the reduction taken in `A ⧸ 𝔭` and the prime given as a maximal ideal `𝔭` of `A`. -/
 theorem main_affine_numberField_int {𝔭 : Ideal A} [𝔭.IsMaximal] {f : A[X]} (hf : f.Monic)
     [Fact (Odd f.natDegree)] (hsq : Squarefree (f.map (Ideal.Quotient.mk 𝔭))) {r : ℕ}
-    (hpr : 2 * r + Ideal.ramificationIdx' (𝔭.under ℤ) 𝔭 + 1 < ringChar (A ⧸ 𝔭))
+    (hpr : 2 * r + 𝔭.ramificationIdx ℤ + 1 < ringChar (A ⧸ 𝔭))
     (hrk : HypJac.rank K (f.map (algebraMap A K)) ≤ r) (hrg : r < genus f) :
     {q : K × K | q.2 ^ 2 = (f.map (algebraMap A K)).eval q.1}.encard + 1
       ≤ ({q : (A ⧸ 𝔭) × (A ⧸ 𝔭)
@@ -698,7 +703,7 @@ theorem ratPoints_finite_numberField [CharZero K] (C : HyperellipticCurve K) [C.
   obtain ⟨p, v, fA, hp, hBp, hp𝔭, hfA, hsqred⟩ := exists_prime_squarefree_reduction A C.monic_f
     C.natDegree_pos C.squarefree_f (2 * r + Module.finrank ℤ A + 1)
   have : Fact p.Prime := ⟨hp⟩
-  have hpr : 2 * r + Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) v.asIdeal + 1 < p := by
+  have hpr : 2 * r + v.asIdeal.ramificationIdx ℤ + 1 < p := by
     lia [ramificationIdx'_le_finrank p v.asIdeal hp𝔭]
   have h := main_affine_aux hp𝔭 C hfA hsqred hpr hr.le hrk
   have := finite_residueField K v
