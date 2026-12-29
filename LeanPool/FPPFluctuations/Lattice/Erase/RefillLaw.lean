@@ -75,9 +75,9 @@ theorem measurePreserving_apertureRefill (S : Set (Edge 1))
       · rw [apertureRefill_apply_notMem _ _ _ h]
         exact hout e (Finset.mem_filter.mpr ⟨he, h⟩)
   rw [Measure.map_apply (measurable_apertureRefill S)
-    (MeasurableSet.pi s.countable_toSet (fun e _ => ht e)), hsplit, Measure.prod_prod,
-    Measure.infinitePi_pi _ (fun e _ => ht e),
-    Measure.infinitePi_pi _ (fun e _ => ht e)]
+    (MeasurableSet.pi s.countable_toSet ht), hsplit, Measure.prod_prod,
+    Measure.infinitePi_pi _ (fun e he => ht e (ho he)),
+    Measure.infinitePi_pi _ (fun e he => ht e (hi he))]
   exact Finset.prod_filter_not_mul_prod_filter s (· ∈ S) (fun e => F (t e))
 
 theorem measurePreserving_apertureRefill_prod {Ω : Type*} [MeasurableSpace Ω]

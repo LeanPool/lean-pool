@@ -279,7 +279,7 @@ private theorem renorm_edges_disjoint_of_color_eq {N ρ : ℕ} (hN : 0 < N)
     Disjoint (edgesIn (patBox N ρ s)) (edgesIn (patBox N ρ t)) := by
   refine Set.disjoint_left.mpr fun e hs ht => ?_
   have hex : ∃ a : Vertex 1, a ∈ (e : Sym2 (Vertex 1)) :=
-    Sym2.ind (f := fun q : Sym2 (Vertex 1) => ∃ a, a ∈ q)
+    Sym2.ind (motive := fun q : Sym2 (Vertex 1) => ∃ a, a ∈ q)
       (fun a b => ⟨a, Sym2.mem_mk_left a b⟩) e
   obtain ⟨a, ha⟩ := hex
   have h₁ : l1Dist a (N • s) ≤ ρ * N := hs a ha

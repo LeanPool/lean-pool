@@ -45,7 +45,7 @@ private theorem hit_lineOffset_from_midpoint (t : ℝ) (O : Vertex 1) (ht : |t| 
     |lineOffset t 0 (x - O) - relHeight t O (edgeMidpoint e)| ≤ 1 / 2 := by
   obtain ⟨pair, hp⟩ := e
   induction pair using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hadj : (latticeGraph 1).Adj u v := hp
     have hc : relHeight t O (edgeMidpoint (⟨s(u, v), hp⟩ : Edge 1)) =
         (lineOffset t 0 (u - O) + lineOffset t 0 (v - O)) / 2 := by

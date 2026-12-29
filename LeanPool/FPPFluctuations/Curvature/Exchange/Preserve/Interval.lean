@@ -42,7 +42,7 @@ private theorem preserve_edgeColumn_shift (a : Vertex 1) (e : Edge 1) :
     edgeColumn (edgeShift a e) = edgeColumn e + a.1 := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change min (x.1 + a.1) (y.1 + a.1) = min x.1 y.1 + a.1
     omega
 
@@ -52,7 +52,7 @@ private theorem preserve_joiningVertical_shift (L : ℕ) (a : Vertex 1) (b : ℤ
   have hv : IsVerticalEdge (edgeShift a e) ↔ IsVerticalEdge e := by
     obtain ⟨e, he⟩ := e
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       change x.1 + a.1 = y.1 + a.1 ↔ x.1 = y.1
       exact add_right_cancel_iff
   unfold IsJoiningVertical

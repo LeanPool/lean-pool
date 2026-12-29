@@ -91,11 +91,11 @@ the law of
 `min(τ, M)`. -/
 theorem map_capped_restrict (P : Measure Config) (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (hPF : IsIIDWeights P F) (M : ℝ≥0) (S : Finset Edge) :
-    P.map (fun (ω : Config) (e : S) => ((min (ω e.1) M : ℝ≥0) : ℝ)) =
+    P.map (fun (ω : Config) (e : S) => ((min (ω e.val) M : ℝ≥0) : ℝ)) =
       Measure.pi fun _ : S => F.map fun s : ℝ≥0 => ((min s M : ℝ≥0) : ℝ) := by
   have hg : Measurable fun s : ℝ≥0 => ((min s M : ℝ≥0) : ℝ) :=
     measurable_coe_nnreal_real.comp (measurable_id.min measurable_const)
-  have h1 : (fun (ω : Config) (e : S) => ((min (ω e.1) M : ℝ≥0) : ℝ)) =
+  have h1 : (fun (ω : Config) (e : S) => ((min (ω e.val) M : ℝ≥0) : ℝ)) =
       (fun (w : S → ℝ≥0) (i : S) => ((min (w i) M : ℝ≥0) : ℝ)) ∘ S.restrict := rfl
   have hgm : Measurable fun (w : S → ℝ≥0) (i : S) => ((min (w i) M : ℝ≥0) : ℝ) :=
     Measurable.of_eval fun i => hg.comp (measurable_pi_apply i)
@@ -132,8 +132,8 @@ theorem cappedMinimum_tail_aux (P : Measure Config) (F : Measure ℝ≥0)
   -- the capped weights as reals on `S`
   let g : ℝ≥0 → ℝ := fun s => ((min s M : ℝ≥0) : ℝ)
   have hg : Measurable g := measurable_coe_nnreal_real.comp (measurable_id.min measurable_const)
-  let r : Config → (S → ℝ) := fun ω e => g (ω e.1)
-  have hr : Measurable r := Measurable.of_eval fun e => hg.comp (measurable_pi_apply e.1)
+  let r : Config → (S → ℝ) := fun ω e => g (ω e.val)
+  have hr : Measurable r := Measurable.of_eval fun e => hg.comp (measurable_pi_apply e.val)
   let ν : S → Measure ℝ := fun _ => F.map g
   have hlaw : P.map r = Measure.pi ν := map_capped_restrict P F hPF M S
   have hν : ∀ e, ∀ᵐ x ∂(ν e), x ∈ Set.Icc (0 : ℝ) (M : ℝ) := fun e => by
@@ -188,7 +188,7 @@ theorem cappedMinimum_tail_aux (P : Measure Config) (F : Measure ℝ≥0)
       r ⁻¹' {w | t < |Fv w - ∫ w', Fv w' ∂(Measure.pi ν)|} := by
     ext ω
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, hFvr, hint]
-  have hmain := hEnt S ν (M : ℝ) M.2 L hν fam hfam hL Fv (fun w => rfl) t ht
+  have hmain := hEnt S ν (M : ℝ) M.val_nonneg L hν fam hfam hL Fv (fun w => rfl) t ht
   rw [hset]
   exact (Measure.le_map_apply hr.aemeasurable _).trans (hlaw ▸ hmain)
 

@@ -237,6 +237,149 @@ private theorem resp_tilt_bracket (μ : PtNorm 1) {s t A c C D p u₀ : ℝ}
   exact ⟨hbound (by dsimp only [g]; linarith only [hdr]),
     hbound (by dsimp only [g]; linarith only [hdl])⟩
 
+private theorem respTilt_slope_scales_of_useful_of_inputs_part1 (μ : PtNorm (1 : ℕ)) (γ B : ℝ)
+    (hdecay : ∀ (t : ℝ),
+          |t| ≤ (5 / 4 : ℝ) →
+            scaleR μ (1 : ℝ) t ≤ B ∧ ∀ (s : ℝ), (1 : ℝ) ≤ s → scaleU μ s t ≤ B * s ^ (-γ))
+    (p q aux1 aux2 c C u₀ : ℝ) (hc : (0 : ℝ) < c) (hC : (0 : ℝ) < C)
+    (hpowers : ∀ (t : ℝ),
+          |t| ≤ (5 / 4 : ℝ) →
+            (∀ (u : ℝ),
+                (0 : ℝ) < u →
+                  u ≤ u₀ →
+                    (0 : ℝ) < secondDiff μ t u ∧
+                      c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
+                        regTangent μ t (deriv (slopeCost μ) t) u ≤ C * secondDiff μ t u ∧
+                          c * secondDiff μ t u ≤
+                              regTangent μ t (deriv (slopeCost μ) t) (-u) ∧
+                            regTangent μ t (deriv (slopeCost μ) t) (-u) ≤
+                                C * secondDiff μ t u ∧
+                              c *
+                                    (u *
+                                      (deriv (slopeCost μ) (t + u) -
+                                        deriv (slopeCost μ) (t - u))) ≤
+                                  secondDiff μ t u ∧
+                                secondDiff μ t u ≤
+                                  C *
+                                    (u *
+                                      (deriv (slopeCost μ) (t + u) -
+                                        deriv (slopeCost μ) (t - u)))) ∧
+              (∀ (u v : ℝ),
+                  (0 : ℝ) < u →
+                    u ≤ v →
+                      v ≤ u₀ →
+                        c * (v / u) ^ p * secondDiff μ t u ≤ secondDiff μ t v ∧
+                          secondDiff μ t v ≤ C * (v / u) ^ q * secondDiff μ t u) ∧
+                ∀ (r s : ℝ),
+                  (1 : ℝ) ≤ r →
+                    r ≤ s →
+                      c * (s / r) ^ aux1 * scaleR μ r t ≤ scaleR μ s t ∧
+                        scaleR μ s t ≤ C * (s / r) ^ aux2 * scaleR μ r t)
+    (hd : Differentiable ℝ (slopeCost μ)) (a : ℝ) (ha : (0 : ℝ) < a)
+    (hgrowth : ∀ (t : ℝ),
+          |t| ≤ (5 / 4 : ℝ) →
+            ∀ (r s : ℝ),
+              (1 : ℝ) ≤ r →
+                r ≤ s →
+                  a * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+                    scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧
+                      a * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t) :
+    let g : ℝ → ℝ := deriv (slopeCost μ)
+    ∀ (hg : Monotone g),
+    ∀ (A : ℝ),
+    ∀ (hA : (1 : ℝ) ≤ A),
+    ∀ (hA0 : (0 : ℝ) < A),
+    let δ : ℝ := min ((1 / 4 : ℝ) / A) (u₀ / (A + (1 : ℝ)))
+    ∀ (S : ℝ),
+    ∀ (hS : ∀ (b : ℝ), S ≤ b → B * b ^ (-γ) ≤ δ),
+    let s₀ : ℝ := max (1 : ℝ) S
+    ∀ (hs₀ : (1 : ℝ) ≤ s₀),
+    ∀ (hsmall : ∀ (s : ℝ), s₀ ≤ s → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → scaleU μ s t ≤ δ),
+    ∀ (k₀ : ℕ),
+    ∀ (hk₀ : ∀ (b : ℕ), k₀ ≤ b → s₀ ≤ ↑b ^ (20 : ℕ)),
+    let M : ℝ := max (1 : ℝ) (max (B * √s₀ / a) (C * (C * (A + (1 : ℝ)) ^ q) / c))
+    ∀ (hM : (1 : ℝ) ≤ M),
+    ∀ (hM0 : (0 : ℝ) < M),
+    ∀ (hSM : B * √s₀ / a ≤ M),
+    ∀ (hCM : C * (C * (A + (1 : ℝ)) ^ q) / c ≤ M),
+    ∀ (k : ℕ),
+    ∀ (hk : k₀ ≤ k),
+    ∀ (t : ℝ),
+    ∀ (ht : |t| ≤ (1 : ℝ)),
+    let n : ℝ := ↑k ^ (20 : ℕ)
+    ∀ (hnS : s₀ ≤ n),
+    ∀ (ht' : |t| ≤ (5 / 4 : ℝ)),
+    let v : ℝ := A * scaleU μ n t
+    ∀ (hnv : scaleU μ n t ≤ δ),
+    ∀ (hvquarter : v ≤ (1 / 4 : ℝ)),
+    ∀ (hlarge : ∀ (s : ℝ),
+          s₀ ≤ s → ∀ (w : ℝ), |w| ≤ (5 / 4 : ℝ) → (A + (1 : ℝ)) * scaleU μ s w ≤ u₀),
+    ∀ (tq : ℝ),
+    ∀ (htq : tq ∈ Icc (t - v) (t + v)),
+    ∀ (hdist : |tq - t| ≤ v),
+    ∀ (hq : |tq| ≤ (5 / 4 : ℝ)),
+    ∀ (s : ℝ),
+    ∀ (hs : (1 : ℝ) ≤ s),
+    ∀ (hsn : s ≤ n),
+    ∀ (hs0 : (0 : ℝ) < s),
+    scaleR μ s tq ≤ M * scaleR μ s t ∧ scaleR μ s t ≤ M * scaleR μ s tq := by
+  intro g hg A hA hA0 δ S hS s₀ hs₀ hsmall k₀ hk₀ M hM hM0 hSM hCM k hk t ht n hnS ht' v hnv
+    hvquarter hlarge tq htq hdist hq s hs hsn hs0
+  by_cases hbig : s₀ ≤ s
+  · have hdist' (w : ℝ) : scaleU μ n w ≤ scaleU μ s w := resp_tilt_scaleU_antitone μ hs0 hsn w
+    have hmass (w : ℝ) (hw : |w| ≤ 5 / 4) (u : ℝ) (hu : 0 < u) (hv : u ≤ u₀) :=
+      ((hpowers w hw).1 u hu hv).2.2.2.2.2
+    have hpower (w : ℝ) (hw : |w| ≤ 5 / 4) (u z : ℝ) (hu : 0 < u) (huz : u ≤ z)
+        (hz : z ≤ u₀) := ((hpowers w hw).2.1 u z hu huz hz).2
+    have htw : |tq - t| ≤ A * scaleU μ s t :=
+      hdist.trans (mul_le_mul_of_nonneg_left (hdist' t) hA0.le)
+    -- For the reverse comparison use the same trial radius centered at both slopes.
+    have hrev : |t - tq| ≤ A * scaleU μ s t := by rwa [abs_sub_comm t tq]
+    have hlow := resp_tilt_secondDiff_le μ hA hc hC hg hmass hpower hq ht'
+      (scaleU_pos μ hs0 t) (hlarge s hbig t ht') hrev
+    have hbound : secondDiff μ t (scaleU μ s t) ≤ M * secondDiff μ tq (scaleU μ s t) :=
+      hlow.trans (mul_le_mul_of_nonneg_right hCM (secondDiff_nonneg _ _ _))
+    refine ⟨resp_tilt_scaleR_le_of_secondDiff μ hs0 hM hbound, ?_⟩
+    -- If the second scale is smaller, its own radius is also smaller.
+    have htQ := (FPPLattice.Provider.scaleR_spec μ hs0 t).1
+    have hbQ := (FPPLattice.Provider.scaleR_spec μ hs0 tq).1
+    by_cases hle : scaleR μ s t ≤ scaleR μ s tq
+    · exact hle.trans (le_mul_of_one_le_left hbQ.le hM)
+    have hradii : scaleU μ s tq ≤ scaleU μ s t :=
+      div_le_div_of_nonneg_right
+        (pow_le_pow_left₀ hbQ.le (le_of_lt (lt_of_not_ge hle)) 2) hs0.le
+    have htrial : scaleR μ s tq ≤ s * secondDiff μ tq (scaleU μ s t) := by
+      rw [← (FPPLattice.Provider.scaleR_spec μ hs0 tq).2]
+      exact mul_le_mul_of_nonneg_left ((secondDiff_monotoneOn μ tq)
+        (scaleU_pos μ hs0 tq).le (scaleU_pos μ hs0 t).le hradii) hs0.le
+    have hw : scaleR μ s t ^ 2 ≤ (s * secondDiff μ tq (scaleU μ s t)) * scaleR μ s tq :=
+      (sq_le_and_le_mul_of_secondDiff_eq μ hs0 hbQ htrial (sq_pos_of_pos htQ)
+        (FPPLattice.Provider.scaleR_spec μ hs0 tq).2 rfl).2
+    have hdiff := (resp_tilt_secondDiff_le μ hA hc hC hg hmass hpower ht' hq
+        (scaleU_pos μ hs0 t) (hlarge s hbig t ht') htw).trans
+      (mul_le_mul_of_nonneg_right hCM (secondDiff_nonneg _ _ _))
+    have htrialUpper : s * secondDiff μ tq (scaleU μ s t) ≤ M * scaleR μ s t := by
+      have h := mul_le_mul_of_nonneg_left hdiff hs0.le
+      rwa [mul_left_comm s, show s * secondDiff μ t (scaleU μ s t) = scaleR μ s t from
+        (FPPLattice.Provider.scaleR_spec μ hs0 t).2] at h
+    have h := hw.trans (mul_le_mul_of_nonneg_right htrialUpper hbQ.le)
+    exact le_of_mul_le_mul_left (by nlinarith only [h]) htQ
+  · have hbnd (w : ℝ) (hw : |w| ≤ 5 / 4) :
+        a ≤ scaleR μ s w ∧ scaleR μ s w ≤ B * Real.sqrt s₀ := by
+      have h1 : 1 ≤ s ^ (1 / 4 : ℝ) := Real.one_le_rpow hs (by norm_num)
+      refine ⟨(le_mul_of_one_le_right ha.le h1).trans (hgrowth w hw 1 s le_rfl hs).2.2, ?_⟩
+      calc
+        _ ≤ Real.sqrt s * scaleR μ 1 w := by
+          simpa only [div_one] using scaleR_le_sqrt_mul μ zero_lt_one hs w
+        _ ≤ Real.sqrt s₀ * B :=
+          mul_le_mul (Real.sqrt_le_sqrt (le_of_not_ge hbig)) (hdecay w hw).1
+            (FPPLattice.Provider.scaleR_spec μ zero_lt_one w).1.le (Real.sqrt_nonneg _)
+        _ = _ := mul_comm _ _
+    have hMa : B * Real.sqrt s₀ ≤ M * a := (div_le_iff₀ ha).1 hSM
+    exact ⟨(hbnd tq hq).2.trans (hMa.trans
+      (mul_le_mul_of_nonneg_left (hbnd t ht').1 hM0.le)),
+      (hbnd t ht').2.trans (hMa.trans (mul_le_mul_of_nonneg_left (hbnd tq hq).1 hM0.le))⟩
+
 /-- The inverse of the tilt and its scales (pl:2996–3001), conditional on the published inputs. -/
 theorem respTilt_slope_scales_of_useful_of_inputs
     (h_tangent_secondDiff_scaleR_powers_of_useful : ∀
@@ -403,60 +546,9 @@ theorem respTilt_slope_scales_of_useful_of_inputs
   have hcompare (s : ℝ) (hs : 1 ≤ s) (hsn : s ≤ n) :
       scaleR μ s tq ≤ M * scaleR μ s t ∧ scaleR μ s t ≤ M * scaleR μ s tq := by
     have hs0 := zero_lt_one.trans_le hs
-    by_cases hbig : s₀ ≤ s
-    · have hdist' (w : ℝ) : scaleU μ n w ≤ scaleU μ s w := resp_tilt_scaleU_antitone μ hs0 hsn w
-      have hmass (w : ℝ) (hw : |w| ≤ 5 / 4) (u : ℝ) (hu : 0 < u) (hv : u ≤ u₀) :=
-        ((hpowers w hw).1 u hu hv).2.2.2.2.2
-      have hpower (w : ℝ) (hw : |w| ≤ 5 / 4) (u z : ℝ) (hu : 0 < u) (huz : u ≤ z)
-          (hz : z ≤ u₀) := ((hpowers w hw).2.1 u z hu huz hz).2
-      have htw : |tq - t| ≤ A * scaleU μ s t :=
-        hdist.trans (mul_le_mul_of_nonneg_left (hdist' t) hA0.le)
-      -- For the reverse comparison use the same trial radius centered at both slopes.
-      have hrev : |t - tq| ≤ A * scaleU μ s t := by rwa [abs_sub_comm t tq]
-      have hlow := resp_tilt_secondDiff_le μ hA hc hC hg hmass hpower hq ht'
-        (scaleU_pos μ hs0 t) (hlarge s hbig t ht') hrev
-      have hbound : secondDiff μ t (scaleU μ s t) ≤ M * secondDiff μ tq (scaleU μ s t) :=
-        hlow.trans (mul_le_mul_of_nonneg_right hCM (secondDiff_nonneg _ _ _))
-      refine ⟨resp_tilt_scaleR_le_of_secondDiff μ hs0 hM hbound, ?_⟩
-      -- If the second scale is smaller, its own radius is also smaller.
-      have htQ := (FPPLattice.Provider.scaleR_spec μ hs0 t).1
-      have hbQ := (FPPLattice.Provider.scaleR_spec μ hs0 tq).1
-      by_cases hle : scaleR μ s t ≤ scaleR μ s tq
-      · exact hle.trans (le_mul_of_one_le_left hbQ.le hM)
-      have hradii : scaleU μ s tq ≤ scaleU μ s t :=
-        div_le_div_of_nonneg_right
-          (pow_le_pow_left₀ hbQ.le (le_of_lt (lt_of_not_ge hle)) 2) hs0.le
-      have htrial : scaleR μ s tq ≤ s * secondDiff μ tq (scaleU μ s t) := by
-        rw [← (FPPLattice.Provider.scaleR_spec μ hs0 tq).2]
-        exact mul_le_mul_of_nonneg_left ((secondDiff_monotoneOn μ tq)
-          (scaleU_pos μ hs0 tq).le (scaleU_pos μ hs0 t).le hradii) hs0.le
-      have hw : scaleR μ s t ^ 2 ≤ (s * secondDiff μ tq (scaleU μ s t)) * scaleR μ s tq :=
-        (sq_le_and_le_mul_of_secondDiff_eq μ hs0 hbQ htrial (sq_pos_of_pos htQ)
-          (FPPLattice.Provider.scaleR_spec μ hs0 tq).2 rfl).2
-      have hdiff := (resp_tilt_secondDiff_le μ hA hc hC hg hmass hpower ht' hq
-          (scaleU_pos μ hs0 t) (hlarge s hbig t ht') htw).trans
-        (mul_le_mul_of_nonneg_right hCM (secondDiff_nonneg _ _ _))
-      have htrialUpper : s * secondDiff μ tq (scaleU μ s t) ≤ M * scaleR μ s t := by
-        have h := mul_le_mul_of_nonneg_left hdiff hs0.le
-        rwa [mul_left_comm s, show s * secondDiff μ t (scaleU μ s t) = scaleR μ s t from
-          (FPPLattice.Provider.scaleR_spec μ hs0 t).2] at h
-      have h := hw.trans (mul_le_mul_of_nonneg_right htrialUpper hbQ.le)
-      exact le_of_mul_le_mul_left (by nlinarith only [h]) htQ
-    · have hbnd (w : ℝ) (hw : |w| ≤ 5 / 4) :
-          a ≤ scaleR μ s w ∧ scaleR μ s w ≤ B * Real.sqrt s₀ := by
-        have h1 : 1 ≤ s ^ (1 / 4 : ℝ) := Real.one_le_rpow hs (by norm_num)
-        refine ⟨(le_mul_of_one_le_right ha.le h1).trans (hgrowth w hw 1 s le_rfl hs).2.2, ?_⟩
-        calc
-          _ ≤ Real.sqrt s * scaleR μ 1 w := by
-            simpa only [div_one] using scaleR_le_sqrt_mul μ zero_lt_one hs w
-          _ ≤ Real.sqrt s₀ * B :=
-            mul_le_mul (Real.sqrt_le_sqrt (le_of_not_ge hbig)) (hdecay w hw).1
-              (FPPLattice.Provider.scaleR_spec μ zero_lt_one w).1.le (Real.sqrt_nonneg _)
-          _ = _ := mul_comm _ _
-      have hMa : B * Real.sqrt s₀ ≤ M * a := (div_le_iff₀ ha).1 hSM
-      exact ⟨(hbnd tq hq).2.trans (hMa.trans
-        (mul_le_mul_of_nonneg_left (hbnd t ht').1 hM0.le)),
-        (hbnd t ht').2.trans (hMa.trans (mul_le_mul_of_nonneg_left (hbnd tq hq).1 hM0.le))⟩
+    exact respTilt_slope_scales_of_useful_of_inputs_part1 μ γ B hdecay p q _ _ c C u₀ hc hC
+      hpowers hd a ha hgrowth hg A hA hA0 S hS hs₀ hsmall k₀ hk₀ hM hM0 hSM hCM k hk t ht hnS ht'
+      hnv hvquarter hlarge tq htq hdist hq s hs hsn hs0
   refine ⟨tq, heq, huniq, hdist.trans (mul_le_mul_of_nonneg_right hAK (scaleU_pos μ hn0 t).le),
     hq, ?_, ?_⟩
   · intro s hs hsn

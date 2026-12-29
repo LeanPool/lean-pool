@@ -126,8 +126,8 @@ private theorem xDefs_measurable_shortConfined (μ : PtNorm 1) (t : ℝ) (L d : 
   refine Measurable.forall fun J => ?_
   simp_rw [Subtype.forall' (p := fun κ : OptionKind => κ.IsAdmissible (siteCell d o.2))]
   refine Measurable.forall fun κ : {κ : OptionKind // κ.IsAdmissible (siteCell d o.2)} => ?_
-  let _ := xDefs_optionWalk_countable L d pr.m o.1 κ.1
-  exact Measurable.forall fun (W : OptionWalk L d pr.m o.1 κ.1) =>
+  let _ := xDefs_optionWalk_countable L d pr.m o.1 κ.val
+  exact Measurable.forall fun (W : OptionWalk L d pr.m o.1 κ.val) =>
     (xDefs_measurable_shortOption μ t L d pr bL J W).imp measurable_const
 
 private theorem arraysMatchOn_iff_witness (Wh : Set ℤ) (a b : ℤ → EReal) :
