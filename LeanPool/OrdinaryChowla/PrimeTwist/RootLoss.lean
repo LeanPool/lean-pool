@@ -7,7 +7,6 @@ Authors: Vlado Vojdanovski
 module
 
 public import LeanPool.OrdinaryChowla.PrimeTwist.PowerRoots
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # The root-count loss in the expansion bound
@@ -79,7 +78,7 @@ theorem rootCount_sqrt_aux {d : ℕ} (hd : 0 < d) (b : ℕ) :
   induction b using Nat.recOnPosPrimePosCoprime with
   | zero => simp
   | one => simp [smallCount, rootCount_one]
-  | Nat.multiplicity_prime_pow p k hp hk => exact rootCount_prime_pow_sqrt hp hk hd
+  | prime_pow p k hp hk => exact rootCount_prime_pow_sqrt hp hk hd
   | coprime b n hb hn h ihb ihn =>
     have : NeZero b := ⟨by omega⟩
     have : NeZero n := ⟨by omega⟩
