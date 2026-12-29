@@ -235,10 +235,20 @@ def test_lake_challenge_pair_receipts(built_challenge_pair, monkeypatch):
     rebase_fastpath.pack(root, base, head, archive)
     cache = root / challenges.PAIR_CACHE
     (cache / "passes.json").unlink()
-    write_receipts(cache, {"other-project": {"passed": True}})
+    other_key = f"challenge:LeanPool.Other.Submission:{'a' * 64}"
+    write_receipts(
+        cache,
+        {
+            other_key: {
+                "fingerprint": "a" * 64,
+                "modules": ["LeanPool.Other.Submission"],
+                "passed": True,
+            }
+        },
+    )
     _download(monkeypatch, archive, head)
     rebase_fastpath.restore(root, "LeanPool/lean-pool", 7, head)
-    assert "other-project" in read_receipts(cache / "passes.json")
+    assert other_key in read_receipts(cache / "passes.json")
     assert challenges.check_pairs(root, projects) == ([], 1)
 
     original.write_text(original.read_text() + "\n-- changed import\n")

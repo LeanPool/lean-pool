@@ -16,13 +16,16 @@ runs:
       shell: bash
       run: |
         status="$RUNNER_TEMP/disk-cleanup.status"
-        if timeout 300 bash -c 'until [ -s "$1" ]; do sleep 1; done' _ "$status"; then
-          cat "$RUNNER_TEMP/disk-cleanup.log"
-          if [ "$(cat "$status")" = 0 ]; then
-            exit 0
-          fi
-        else
-          cat "$RUNNER_TEMP/disk-cleanup.log"
+        deadline=$((SECONDS + 300))
+        while [ ! -s "$status" ] && [ "$SECONDS" -lt "$deadline" ]; do
+          sleep 1
+        done
+        log="$RUNNER_TEMP/disk-cleanup.log"
+        if [ -f "$log" ]; then
+          cat "$log"
+        fi
+        if [ -s "$status" ] && [ "$(cat "$status")" = 0 ]; then
+          exit 0
         fi
         echo "::error::Runner disk cleanup failed or did not finish within five minutes."
         exit 1
