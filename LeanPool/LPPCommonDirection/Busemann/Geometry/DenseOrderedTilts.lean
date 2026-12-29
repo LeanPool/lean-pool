@@ -51,28 +51,28 @@ private theorem exists_increasing_dense_approximants
   let A : Type := {i : ℕ // f (D i) < f x}
   let initial : A := ⟨i₀, hi₀side⟩
   have hstep (n : ℕ) (i : A) :
-      ∃ j : A, dist (D j.1) x < 1 / ((n : ℝ) + 2) ∧ f (D i.1) < f (D j.1) := by
+      ∃ j : A, dist (D j.val) x < 1 / ((n : ℝ) + 2) ∧ f (D i.val) < f (D j.val) := by
     obtain ⟨j, hjdist, hjlower, hjside⟩ :=
-      hselect (f (D i.1)) i.2 (1 / ((n : ℝ) + 2)) (by positivity)
+      hselect (f (D i.val)) i.property (1 / ((n : ℝ) + 2)) (by positivity)
     exact ⟨⟨j, hjside⟩, hjdist, hjlower⟩
   choose next hnext using hstep
   let u : ℕ → A := Nat.rec initial (fun n i => next n i)
-  have hmono : StrictMono (fun n => f (D (u n).1)) := by
+  have hmono : StrictMono (fun n => f (D (u n).val)) := by
     apply strictMono_nat_of_lt_succ
     intro n
     exact (hnext n (u n)).2
-  have hdist (n : ℕ) : dist (D (u n).1) x < 1 / ((n : ℝ) + 1) := by
+  have hdist (n : ℕ) : dist (D (u n).val) x < 1 / ((n : ℝ) + 1) := by
     cases n with
     | zero =>
       dsimp only [u, initial]
       rw [Nat.rec_zero]
       simpa only [Nat.cast_zero, zero_add, div_one] using hi₀dist
     | succ n =>
-      change dist (D (next n (u n)).1) x < 1 / (((n + 1 : ℕ) : ℝ) + 1)
+      change dist (D (next n (u n)).val) x < 1 / (((n + 1 : ℕ) : ℝ) + 1)
       have hcast : (((n + 1 : ℕ) : ℝ) + 1) = (n : ℝ) + 2 := by push_cast; ring
       rw [hcast]
       exact (hnext n (u n)).1
-  have hconv : Tendsto (fun n => D (u n).1) atTop (𝓝 x) := by
+  have hconv : Tendsto (fun n => D (u n).val) atTop (𝓝 x) := by
     apply Metric.tendsto_atTop.mpr
     intro ε hε
     have hradius : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
@@ -81,7 +81,7 @@ private theorem exists_increasing_dense_approximants
       hradius.eventually (Iio_mem_nhds hε)
     obtain ⟨N, hN⟩ := eventually_atTop.1 hevent
     exact ⟨N, fun n hn => (hdist n).trans (hN n hn)⟩
-  exact ⟨fun n => (u n).1, hmono, fun n => (u n).2, hconv⟩
+  exact ⟨fun n => (u n).val, hmono, fun n => (u n).property, hconv⟩
 
 /-- Under the original nonconstant absolute moment above two, one countable dense
 family of actual support tilts approximates every tilt strictly from both sides
@@ -115,7 +115,7 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   obtain ⟨D, hD⟩ := TopologicalSpace.exists_dense_seq (SupportTilt g)
   refine ⟨D, hD, ?_⟩
   intro h
-  let f : SupportTilt g → ℝ := fun k => k.1.1
+  let f : SupportTilt g → ℝ := fun k => k.val.1
   have hf : Continuous f := continuous_fst.comp continuous_subtypeVal
   -- Nearby native supports witness the nonempty relative open slices.
   have hbelow : ∀ l : ℝ, l < f h → ∀ r : ℝ, 0 < r →

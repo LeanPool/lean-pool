@@ -121,7 +121,7 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.exists_forward_measurable_versi
       μ north east ray gNorth hgNorth hNorthVersion gEast hgEast hEastVersion
   intro u
   let F : Environment → (ℕ → Lattice) := fun ω n =>
-    gQuadrant (fun z : quadrant => ω (u + z.1)) n + u
+    gQuadrant (fun z : quadrant => ω (u + z.val)) n + u
   refine ⟨F, ?_, ?_⟩
   -- Each retained translated coordinate is an original northeast weight.
   · have hFMeas : @Measurable Environment (ℕ → Lattice)
@@ -154,7 +154,7 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.exists_forward_measurable_versi
   -- Translate the zero-root almost-sure equality and use the supplied shift law.
   · have hShiftedZeroVersion : ∀ᵐ ω ∂P,
         ray (environmentTranslationEquiv u ω) =
-          gQuadrant (fun z : quadrant => ω (u + z.1)) := by
+          gQuadrant (fun z : quadrant => ω (u + z.val)) := by
       have hShifted :=
         (measurePreserving_environmentTranslationEquiv μ u).quasiMeasurePreserving.ae
           hZeroVersion

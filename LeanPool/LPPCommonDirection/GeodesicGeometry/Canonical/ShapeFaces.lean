@@ -96,16 +96,16 @@ theorem exists_directionFaceInterval_endpoint_maps
   -- Both selector pairs are the coordinate extremes among supports at each direction.
   have hSelectedExtrema : ∀ ξ : InteriorDirection,
       SupportsAt g ξ (selectedLeft ξ).val ∧ SupportsAt g ξ (selectedRight ξ).val ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-          (selectedLeft ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (selectedRight ξ).val.1 := by
+        ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+          (selectedLeft ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (selectedRight ξ).val.1 := by
     intro ξ
     have h := oneSidedSupportTilt_supports_and_extreme μ g hShape
     change ∀ ξ : InteriorDirection,
       SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ false).val ∧
       SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ true).val ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (oneSidedSupportTilt μ g hShape ξ false).val.1 ≤ h.1.1 ∧
-          h.1.1 ≤ (oneSidedSupportTilt μ g hShape ξ true).val.1 at h
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (oneSidedSupportTilt μ g hShape ξ false).val.1 ≤ h.val.1 ∧
+          h.val.1 ≤ (oneSidedSupportTilt μ g hShape ξ true).val.1 at h
     simpa [selectedLeft, selectedRight] using h ξ
   have hGeometry :=
     LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment

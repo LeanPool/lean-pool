@@ -123,20 +123,20 @@ theorem exists_full_event_north_directed_geodesic_eq_axis
   choose iE hiE using fun n => hDense.exists_dist_lt (ξE n) (hRadiusPos n)
   choose iN hiN using fun n => hDense.exists_dist_lt (ξN n) (hRadiusPos n)
   have hNearE : Tendsto
-      (fun n => dist ((ξE n).1) ((D (iE n)).1)) atTop (𝓝 0) := by
+      (fun n => dist ((ξE n).val) ((D (iE n)).val)) atTop (𝓝 0) := by
     have h := squeeze_zero
       (fun n => (dist_nonneg : 0 ≤ dist (ξE n) (D (iE n))))
       (fun n => (hiE n).le) hRadiusZero
     simpa only [Subtype.dist_eq] using h
   have hNearN : Tendsto
-      (fun n => dist ((ξN n).1) ((D (iN n)).1)) atTop (𝓝 0) := by
+      (fun n => dist ((ξN n).val) ((D (iN n)).val)) atTop (𝓝 0) := by
     have h := squeeze_zero
       (fun n => (dist_nonneg : 0 ≤ dist (ξN n) (D (iN n))))
       (fun n => (hiN n).le) hRadiusZero
     simpa only [Subtype.dist_eq] using h
-  have hApproachE : Tendsto (fun n => (D (iE n)).1)
+  have hApproachE : Tendsto (fun n => (D (iE n)).val)
       atTop (𝓝 ((1, 0) : Quadrant)) := hξE.congr_dist hNearE
-  have hApproachN : Tendsto (fun n => (D (iN n)).1)
+  have hApproachN : Tendsto (fun n => (D (iN n)).val)
       atTop (𝓝 ((0, 1) : Quadrant)) := hξN.congr_dist hNearN
   -- Boundary limits make the actual plus-cocycle rays stabilize on finite
   -- prefixes. Both axis approaches are passed to the bundled theorem.

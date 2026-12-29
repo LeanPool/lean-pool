@@ -139,7 +139,7 @@ theorem exists_common_signed_directedness_event
   have hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (oneSidedSupportTilt μ g hShape ξ false)
           (oneSidedSupportTilt μ g hShape ξ true) ↔
-        (left ξ).1.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).1.1 := by
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
     intro ξ η
     exact (hEndpoints ξ).2.2.2.2 η
   -- Transfer the shape theorem to the given process and retain a measurable full subset.

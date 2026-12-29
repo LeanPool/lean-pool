@@ -36,7 +36,7 @@ theorem face_directed_geodesics_eq_extremes
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ, ∀ (ξ : Direction) (u : Lattice),
       faceDirectedGeodesics ω g ξ u =
@@ -91,38 +91,38 @@ theorem face_directed_geodesics_eq_extremes
       change π ∈ 𝒢[ω,u] ∧ IsFaceDirected g ξ π at hπ
       rcases hMain ω hω₂ ξ u π hπ.1 hπ.2 with hMinus | hPlus
       · let C := busemannCocycle P ⟨ω, hEvent⟩ ξ false
-        have hRaw : C.1 = B⁻[P, ξ] ω := by
+        have hRaw : C.val = B⁻[P, ξ] ω := by
           rfl
-        have hNoTie : ∀ x, ¬HasTie C.1 x := by
+        have hNoTie : ∀ x, ¬HasTie C.val x := by
           intro x hx
           exact hNoTieMinus x (by simpa only [hRaw] using hx)
         have hField := field_geodesics_eq_singleton_of_no_ties ω C u hNoTie
-        have hMember : π ∈ fieldGeodesics ω C.1 u :=
+        have hMember : π ∈ fieldGeodesics ω C.val u :=
           (Proof.mem_fieldGeodesics_iff ω C u π).2 hMinus
         rw [hField.2] at hMember
-        have hPath : π = GeodesicGeometry.signedCocyclePath C.1 false u :=
+        have hPath : π = GeodesicGeometry.signedCocyclePath C.val false u :=
           Set.mem_singleton_iff.mp hMember
         have hSelected :
-            GeodesicGeometry.signedCocyclePath C.1 false u =
+            GeodesicGeometry.signedCocyclePath C.val false u =
               leftmostGeodesic P ω ξ u := by
           rfl
         rw [hPath, hSelected]
         simp
       · let C := busemannCocycle P ⟨ω, hEvent⟩ ξ true
-        have hRaw : C.1 = B⁺[P, ξ] ω := by
+        have hRaw : C.val = B⁺[P, ξ] ω := by
           rfl
-        have hNoTie : ∀ x, ¬HasTie C.1 x := by
+        have hNoTie : ∀ x, ¬HasTie C.val x := by
           intro x hx
           exact hNoTiePlus x (by simpa only [hRaw] using hx)
         have hField := field_geodesics_eq_singleton_of_no_ties ω C u hNoTie
-        have hMember : π ∈ fieldGeodesics ω C.1 u :=
+        have hMember : π ∈ fieldGeodesics ω C.val u :=
           (Proof.mem_fieldGeodesics_iff ω C u π).2 hPlus
         rw [hField.2] at hMember
-        have hPath : π = GeodesicGeometry.signedCocyclePath C.1 false u :=
+        have hPath : π = GeodesicGeometry.signedCocyclePath C.val false u :=
           Set.mem_singleton_iff.mp hMember
         have hPathEq := hField.1
         have hSelected :
-            GeodesicGeometry.signedCocyclePath C.1 true u =
+            GeodesicGeometry.signedCocyclePath C.val true u =
               rightmostGeodesic P ω ξ u := by
           rfl
         have hπRight : π = rightmostGeodesic P ω ξ u :=

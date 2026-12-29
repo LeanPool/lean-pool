@@ -211,33 +211,33 @@ theorem Proof.geodesic_busemann_total_order
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ω : GeodesicBusemannEnvironment μ hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
-    (ξ : Direction) (π π' : GeodesicBusemannRay ω.1)
-    (hdir : IsFaceDirected g ξ π.1)
-    (hdir' : IsFaceDirected g ξ π'.1) :
+    (ξ : Direction) (π π' : GeodesicBusemannRay ω.val)
+    (hdir : IsFaceDirected g ξ π.val)
+    (hdir' : IsFaceDirected g ξ π'.val) :
     cocycleSoutheastLE A[ω, π] A[ω, π'] ∨
       cocycleSoutheastLE A[ω, π'] A[ω, π] := by
   classical
   -- Recover each A_π field and its passage limits from the characterization.
   have hMoment := has_absolute_moment_above_two_of_part_moments μ hneg hpos
-  have hLimitπ : hasPassageDifferenceLimits ω.1 π.1 A[ω, π] :=
+  have hLimitπ : hasPassageDifferenceLimits ω.val π.val A[ω, π] :=
     (LPP.NoThreeGeodesics.Proof.geodesicBusemann_characterization μ hμ hMoment ω π).1.1
-  have hLimitπ' : hasPassageDifferenceLimits ω.1 π'.1 A[ω, π'] :=
+  have hLimitπ' : hasPassageDifferenceLimits ω.val π'.val A[ω, π'] :=
     (LPP.NoThreeGeodesics.Proof.geodesicBusemann_characterization μ hμ hMoment ω π').1.1
-  let γ := π.1
-  let γ' := π'.1
-  have hDomain := π.2
-  have hDomain' := π'.2
-  change γ ∈ geodesicBusemannDomain ω.1 at hDomain
-  change γ' ∈ geodesicBusemannDomain ω.1 at hDomain'
+  let γ := π.val
+  let γ' := π'.val
+  have hDomain := π.property
+  have hDomain' := π'.property
+  change γ ∈ geodesicBusemannDomain ω.val at hDomain
+  change γ' ∈ geodesicBusemannDomain ω.val at hDomain'
   rcases hDomain with ⟨hGeo, _hEscape₁, _hEscape₂⟩
   rcases hDomain' with ⟨hGeo', _hEscape₁', _hEscape₂'⟩
   have hGeoData := hGeo
   have hGeoData' := hGeo'
-  change GeodesicGeometry.IsSemiInfiniteGeodesic ω.1 (γ 0) γ at hGeoData
-  change GeodesicGeometry.IsSemiInfiniteGeodesic ω.1 (γ' 0) γ' at hGeoData'
+  change GeodesicGeometry.IsSemiInfiniteGeodesic ω.val (γ 0) γ at hGeoData
+  change GeodesicGeometry.IsSemiInfiniteGeodesic ω.val (γ' 0) γ' at hGeoData'
   rcases hGeoData with ⟨hStart, hRay, _hSegments⟩
   rcases hGeoData' with ⟨hStart', hRay', _hSegments'⟩
   have hdirRay : IsFaceDirectedRay g ξ γ := by
@@ -268,8 +268,8 @@ theorem Proof.geodesic_busemann_total_order
   have hLevel : ∀ n, antidiagonalLevel (γ (k + n)) =
       antidiagonalLevel (γ' (k' + n)) := by
     intro n
-    have hγ := Proof.semiInfiniteGeodesic_level ω.1 (γ 0) γ hGeo (k + n)
-    have hγ' := Proof.semiInfiniteGeodesic_level ω.1 (γ' 0) γ' hGeo' (k' + n)
+    have hγ := Proof.semiInfiniteGeodesic_level ω.val (γ 0) γ hGeo (k + n)
+    have hγ' := Proof.semiInfiniteGeodesic_level ω.val (γ' 0) γ' hGeo' (k' + n)
     calc
       antidiagonalLevel (γ (k + n)) = level + ((k + n : ℕ) : ℤ) := by
         simpa only [level] using hγ
@@ -288,7 +288,7 @@ theorem Proof.geodesic_busemann_total_order
     have hOrder : ∀ n, (γ (k + φ n)).1 ≤ (γ' (k' + φ n)).1 := by
       intro n
       exact hP n
-    exact Or.inl (cocycle_order_of_frequent_left ω.1 γ γ'
+    exact Or.inl (cocycle_order_of_frequent_left ω.val γ γ'
       A[ω, π] A[ω, π'] hLimitπ hLimitπ' hEscape hEscape' k k'
       hLevel φ hφ hOrder)
   · -- If the first comparison is finite, the reverse comparison is infinite.
@@ -320,7 +320,7 @@ theorem Proof.geodesic_busemann_total_order
     have hOrder : ∀ n, (γ' (k' + φ n)).1 ≤ (γ (k + φ n)).1 := by
       intro n
       exact hQ n
-    exact Or.inr (cocycle_order_of_frequent_left ω.1 γ' γ
+    exact Or.inr (cocycle_order_of_frequent_left ω.val γ' γ
       A[ω, π'] A[ω, π] hLimitπ' hLimitπ hEscape' hEscape k' k
       (fun n => (hLevel n).symm) φ hφ hOrder)
 

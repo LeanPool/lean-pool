@@ -40,7 +40,7 @@ theorem Proof.fixed_direction_busemann
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     Measurable
       (fun p : WeightEnvironment × Lattice × Lattice =>

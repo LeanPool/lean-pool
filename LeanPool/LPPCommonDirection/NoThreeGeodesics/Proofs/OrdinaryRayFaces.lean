@@ -37,7 +37,7 @@ event (Theorem 3.5(e)).
 theorem exists_ordinary_ray_face_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∃ A : Set WeightEnvironment,
       MeasurableSet A ∧ environmentLaw μ A = 1 ∧
       ∀ ω ∈ A, ∀ (u : Lattice) (π : ℕ → Lattice),
@@ -47,7 +47,7 @@ theorem exists_ordinary_ray_face_event
   -- Classify ordinary geodesics on a common event for the given shape.
   obtain ⟨AOrd, hAOrdMeas, hAOrdProb, _hAOrdInvariant, hOrdinary, _hStrict⟩ :=
     LPP.GeodesicGeometry.Canonical.exists_canonical_ordinary_geodesic_event
-      μ hμ hmoment g.1 hShape
+      μ hμ hmoment g.val hShape
   -- Axis-directed geodesics are trivial on a common event.
   obtain ⟨AAxis, hAAxisMeas, hAAxisProb, hAxis⟩ :=
     exists_full_event_axis_directed_geodesic_eq_axis μ hμ hmoment
@@ -99,27 +99,27 @@ theorem exists_ordinary_ray_face_event
     rw [hAxisEast (n + 1), hAxisEast n] at hSecond
     simp only [Prod.snd_add] at hSecond
     omega
-  by_cases hInterior : 0 < ζ.1.1 ∧ 0 < ζ.1.2
-  · let ξI : Direction := ⟨ζ.1, ⟨hInterior.1, hInterior.2, ζ.2⟩⟩
+  by_cases hInterior : 0 < ζ.val.1 ∧ 0 < ζ.val.2
+  · let ξI : Direction := ⟨ζ.val, ⟨hInterior.1, hInterior.2, ζ.property⟩⟩
     -- In the interior, the canonical support union is exactly the given face.
-    have hDiff : DifferentiableAt ℝ (quadrantExtension g.1)
-        (quadrantInclusion ξI.1) :=
-      g.2 _ (by exact_mod_cast ξI.property.1)
+    have hDiff : DifferentiableAt ℝ (quadrantExtension g.val)
+        (quadrantInclusion ξI.val) :=
+      g.property _ (by exact_mod_cast ξI.property.1)
         (by exact_mod_cast ξI.property.2.1)
     -- Differentiability makes the two support selectors and their faces equal.
     have hTiltEq :=
-      oneSidedSupportTilt_eq_of_differentiable μ g.1 hShape ξI hDiff
+      oneSidedSupportTilt_eq_of_differentiable μ g.val hShape ξI hDiff
     have hTilts :
-        oneSidedSupportTilt μ g.1 hShape ξI false =
-          oneSidedSupportTilt μ g.1 hShape ξI true := by
+        oneSidedSupportTilt μ g.val hShape ξI false =
+          oneSidedSupportTilt μ g.val hShape ξI true := by
       simpa only using hTiltEq
-    have hSupports := oneSidedSupportTilt_supports_and_extreme μ g.1 hShape ξI
+    have hSupports := oneSidedSupportTilt_supports_and_extreme μ g.val hShape ξI
     have hFaceEq := Proof.gFace_eq_supportFace μ g hShape ξI
-      (oneSidedSupportTilt μ g.1 hShape ξI false) hSupports.1
+      (oneSidedSupportTilt μ g.val hShape ξI false) hSupports.1
     have hDirectedInterior : GeodesicGeometry.IsDirectedInto π
-        (Subtype.val '' supportFacesUnion g.1
-          (oneSidedSupportTilt μ g.1 hShape ξI false)
-          (oneSidedSupportTilt μ g.1 hShape ξI true)) := by
+        (Subtype.val '' supportFacesUnion g.val
+          (oneSidedSupportTilt μ g.val hShape ξI false)
+          (oneSidedSupportTilt μ g.val hShape ξI true)) := by
       simpa [directionSupportFaces, hInterior, ξI] using hDirected
     refine ⟨ξI, ?_⟩
     change GeodesicGeometry.IsDirectedInto π
@@ -128,29 +128,29 @@ theorem exists_ordinary_ray_face_event
     obtain ⟨q, hq, hCoordinates⟩ := hDirectedInterior η hη
     obtain ⟨ηI, hFaceUnion, hηIq⟩ := hq
     subst q
-    have hFace : ηI ∈ supportFace g.1
-        (oneSidedSupportTilt μ g.1 hShape ξI false) := by
+    have hFace : ηI ∈ supportFace g.val
+        (oneSidedSupportTilt μ g.val hShape ξI false) := by
       simpa only [supportFacesUnion, hTilts, Set.union_self] using hFaceUnion
     have hGradientFace : ηI ∈ gFace g ξI := by
       rw [hFaceEq]
       exact hFace
-    refine ⟨ηI.1, ⟨ηI, hGradientFace, rfl⟩, ?_⟩
+    refine ⟨ηI.val, ⟨ηI, hGradientFace, rfl⟩, ?_⟩
     simpa only [quadrantInclusion] using hCoordinates
   · rcases not_and_or.mp hInterior with hFirstNotPos | hSecondNotPos
-    · have hFirstZero : ζ.1.1 = 0 :=
+    · have hFirstZero : ζ.val.1 = 0 :=
         le_antisymm (le_of_not_gt hFirstNotPos) bot_le
-      have hSecondOne : ζ.1.2 = 1 := by
-        have hSum : (ζ.1.1 : ℝ) + (ζ.1.2 : ℝ) = 1 := ζ.2
-        have hFirstReal : (ζ.1.1 : ℝ) = 0 := by exact_mod_cast hFirstZero
+      have hSecondOne : ζ.val.2 = 1 := by
+        have hSum : (ζ.val.1 : ℝ) + (ζ.val.2 : ℝ) = 1 := ζ.property
+        have hFirstReal : (ζ.val.1 : ℝ) = 0 := by exact_mod_cast hFirstZero
         rw [hFirstReal] at hSum
-        have hSecondReal : (ζ.1.2 : ℝ) = 1 := by
+        have hSecondReal : (ζ.val.2 : ℝ) = 1 := by
           simpa only [zero_add] using hSum
         exact_mod_cast hSecondReal
-      have hNorthValue : ζ.1 = ((0 : ℝ≥0), (1 : ℝ≥0)) := by
+      have hNorthValue : ζ.val = ((0 : ℝ≥0), (1 : ℝ≥0)) := by
         ext
         · exact_mod_cast hFirstZero
         · exact_mod_cast hSecondOne
-      have hSingleton : directionSupportFaces μ g.1 hShape ζ = {ζ.1} := by
+      have hSingleton : directionSupportFaces μ g.val hShape ζ = {ζ.val} := by
         simp [directionSupportFaces, hInterior]
       have hNorth : ∀ η : ℝ × ℝ, MapClusterPt η atTop
           (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ),
@@ -159,26 +159,26 @@ theorem exists_ordinary_ray_face_event
         have hImage := hDirected η hη
         rw [hSingleton] at hImage
         rcases hImage with ⟨q, hq, hqη⟩
-        have hqValue : q = ζ.1 := by simpa using hq
+        have hqValue : q = ζ.val := by simpa using hq
         subst q
         calc
-          η = quadrantInclusion ζ.1 := hqη.symm
+          η = quadrantInclusion ζ.val := hqη.symm
           _ = ((0 : ℝ), (1 : ℝ)) := by simp [quadrantInclusion, hNorthValue]
       exact False.elim (hNotNorth hNorth)
-    · have hSecondZero : ζ.1.2 = 0 :=
+    · have hSecondZero : ζ.val.2 = 0 :=
         le_antisymm (le_of_not_gt hSecondNotPos) bot_le
-      have hFirstOne : ζ.1.1 = 1 := by
-        have hSum : (ζ.1.1 : ℝ) + (ζ.1.2 : ℝ) = 1 := ζ.2
-        have hSecondReal : (ζ.1.2 : ℝ) = 0 := by exact_mod_cast hSecondZero
+      have hFirstOne : ζ.val.1 = 1 := by
+        have hSum : (ζ.val.1 : ℝ) + (ζ.val.2 : ℝ) = 1 := ζ.property
+        have hSecondReal : (ζ.val.2 : ℝ) = 0 := by exact_mod_cast hSecondZero
         rw [hSecondReal] at hSum
-        have hFirstReal : (ζ.1.1 : ℝ) = 1 := by
+        have hFirstReal : (ζ.val.1 : ℝ) = 1 := by
           simpa only [add_zero] using hSum
         exact_mod_cast hFirstReal
-      have hEastValue : ζ.1 = ((1 : ℝ≥0), (0 : ℝ≥0)) := by
+      have hEastValue : ζ.val = ((1 : ℝ≥0), (0 : ℝ≥0)) := by
         ext
         · exact_mod_cast hFirstOne
         · exact_mod_cast hSecondZero
-      have hSingleton : directionSupportFaces μ g.1 hShape ζ = {ζ.1} := by
+      have hSingleton : directionSupportFaces μ g.val hShape ζ = {ζ.val} := by
         simp [directionSupportFaces, hInterior]
       have hEast : ∀ η : ℝ × ℝ, MapClusterPt η atTop
           (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ),
@@ -187,10 +187,10 @@ theorem exists_ordinary_ray_face_event
         have hImage := hDirected η hη
         rw [hSingleton] at hImage
         rcases hImage with ⟨q, hq, hqη⟩
-        have hqValue : q = ζ.1 := by simpa using hq
+        have hqValue : q = ζ.val := by simpa using hq
         subst q
         calc
-          η = quadrantInclusion ζ.1 := hqη.symm
+          η = quadrantInclusion ζ.val := hqη.symm
           _ = ((1 : ℝ), (0 : ℝ)) := by simp [quadrantInclusion, hEastValue]
       exact False.elim (hNotEast hEast)
 

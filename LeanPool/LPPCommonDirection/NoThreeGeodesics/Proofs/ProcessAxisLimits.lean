@@ -68,10 +68,10 @@ private theorem measurable_process_dense_axis_limits
             (measurable_process_edge_tendsto_atTop _ (fun n => hMeas (ξN n) e₁))))
 
 private theorem first_coordinate_tendsto_approach (q : Quadrant) :
-    Tendsto (fun ξ : Direction => (ξ.1.1 : ℝ)) (approachDirection q)
+    Tendsto (fun ξ : Direction => (ξ.val.1 : ℝ)) (approachDirection q)
       (𝓝 (q.1 : ℝ)) := by
-  change Tendsto (fun ξ : Direction => (ξ.1.1 : ℝ))
-    (Filter.comap (fun ξ : Direction => ξ.1) (𝓝 q)) (𝓝 (q.1 : ℝ))
+  change Tendsto (fun ξ : Direction => (ξ.val.1 : ℝ))
+    (Filter.comap (fun ξ : Direction => ξ.val) (𝓝 q)) (𝓝 (q.1 : ℝ))
   exact ((NNReal.continuous_coe.comp continuous_fst).continuousAt.tendsto).comp
     tendsto_comap
 
@@ -109,7 +109,7 @@ private theorem process_axis_limits_from_dense_order
       Tendsto (fun n => P.plus (ξN n) ω x (x + e₁)) atTop atTop)
     (hOrder : ∀ ξ : Direction,
       cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω) ∧
-      ∀ ζ : Direction, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
+      ∀ ζ : Direction, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) →
         cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω))
     (x : Lattice) (plusBranch : Bool) :
     let B : Direction → LatticeField := fun ξ => branchField P ξ plusBranch ω
@@ -144,9 +144,9 @@ private theorem process_axis_limits_from_dense_order
       exact Eventually.of_forall fun ξ => lt_of_lt_of_le ha (hEastLower ξ)
     · intro b hb
       obtain ⟨n, hn⟩ := (hDenseEPlus.eventually (Iio_mem_nhds hb)).exists
-      have hCoord : (ξE n).1.1 < 1 := by
-        have hpos : 0 < ((ξE n).1.2 : ℝ) := by exact_mod_cast (ξE n).2.2.1
-        have hsum := (ξE n).2.2.2
+      have hCoord : (ξE n).val.1 < 1 := by
+        have hpos : 0 < ((ξE n).val.2 : ℝ) := by exact_mod_cast (ξE n).property.2.1
+        have hsum := (ξE n).property.2.2
         linarith only [hpos, hsum]
       filter_upwards [hEastCoord.eventually (Ioi_mem_nhds hCoord)] with ξ hξ
       have hCross := ((hOrder (ξE n)).2 ξ hξ) x
@@ -159,9 +159,9 @@ private theorem process_axis_limits_from_dense_order
   · apply tendsto_atTop.mpr
     intro K
     obtain ⟨n, hn⟩ := (hDenseENPlus.eventually (Ioi_mem_atTop K)).exists
-    have hCoord : (ξE n).1.1 < 1 := by
-      have hpos : 0 < ((ξE n).1.2 : ℝ) := by exact_mod_cast (ξE n).2.2.1
-      have hsum := (ξE n).2.2.2
+    have hCoord : (ξE n).val.1 < 1 := by
+      have hpos : 0 < ((ξE n).val.2 : ℝ) := by exact_mod_cast (ξE n).property.2.1
+      have hsum := (ξE n).property.2.2
       linarith only [hpos, hsum]
     filter_upwards [hEastCoord.eventually (Ioi_mem_nhds hCoord)] with ξ hξ
     have hCross := ((hOrder (ξE n)).2 ξ hξ) x
@@ -177,8 +177,8 @@ private theorem process_axis_limits_from_dense_order
       exact Eventually.of_forall fun ξ => lt_of_lt_of_le ha (hNorthLower ξ)
     · intro b hb
       obtain ⟨n, hn⟩ := (hDenseNPlus.eventually (Iio_mem_nhds hb)).exists
-      have hCoord : 0 < (ξN n).1.1 := by
-        have hpos : 0 < ((ξN n).1.1 : ℝ) := by exact_mod_cast (ξN n).2.1
+      have hCoord : 0 < (ξN n).val.1 := by
+        have hpos : 0 < ((ξN n).val.1 : ℝ) := by exact_mod_cast (ξN n).property.1
         exact hpos
       filter_upwards [hNorthCoord.eventually (Iio_mem_nhds hCoord)] with ξ hξ
       have hCross := ((hOrder ξ).2 (ξN n) hξ) x
@@ -191,8 +191,8 @@ private theorem process_axis_limits_from_dense_order
   · apply tendsto_atTop.mpr
     intro K
     obtain ⟨n, hn⟩ := (hDenseNEPlus.eventually (Ioi_mem_atTop K)).exists
-    have hCoord : 0 < (ξN n).1.1 := by
-      exact_mod_cast (ξN n).2.1
+    have hCoord : 0 < (ξN n).val.1 := by
+      exact_mod_cast (ξN n).property.1
     filter_upwards [hNorthCoord.eventually (Iio_mem_nhds hCoord)] with ξ hξ
     have hCross := ((hOrder ξ).2 (ξN n) hξ) x
     have hLower : P.plus (ξN n) ω x (x + e₁) ≤
@@ -210,7 +210,7 @@ Theorem 3.5(d).
 theorem exists_process_axis_limit_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
@@ -228,14 +228,14 @@ theorem exists_process_axis_limit_event
     hOnC, hRec, _hWithin, _hCross, hBelow, hAbove, _hEqual, _hFixed, hBoundary⟩ :=
     LPP.Busemann.exists_native_full_family_with_boundary_edge_limits μ hμ hmoment
   have : IsProbabilityMeasure Q := ⟨hQ⟩
-  have hRate : LPPDifferentiability.IsExpectedRateShape μ g.1 :=
-    LPP.GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.1 hShape
-  have hShapeEq : gNative = g.1 :=
+  have hRate : LPPDifferentiability.IsExpectedRateShape μ g.val :=
+    LPP.GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.val hShape
+  have hShapeEq : gNative = g.val :=
     LPPDifferentiability.isExpectedRateShape_unique μ hNativeRate hRate
   subst gNative
   obtain ⟨ξE, ξN, hE, hN, _hEOrder, _hNOrder, hSupport, hELimit, hNLimit,
       _hMeanE, _hMeanN⟩ :=
-    LPP.Busemann.exists_ordered_boundary_contacts μ hmoment g.1 hRate
+    LPP.Busemann.exists_ordered_boundary_contacts μ hmoment g.val hRate
   -- Identify the comparison fields with the canonical process branches.
   have hIdent := comparison_family_eq_canonical
     (μ := μ) hμ hmoment hShape P Q Bminus Bplus hMarginal hShift

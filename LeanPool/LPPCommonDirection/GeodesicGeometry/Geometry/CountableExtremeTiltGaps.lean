@@ -47,7 +47,7 @@ theorem exceptionalExtremeTiltDirections_countable
   classical
   let tilt := oneSidedSupportTilt μ g hShape
   let gap : InteriorDirection → Set ℝ := fun ξ =>
-    Ioo (tilt ξ false).1.1 (tilt ξ true).1.1
+    Ioo (tilt ξ false).val.1 (tilt ξ true).val.1
   have hdisjoint :
       (exceptionalExtremeTiltDirections μ g hShape).PairwiseDisjoint gap := by
     intro ξ hξ ζ hζ hne
@@ -55,22 +55,22 @@ theorem exceptionalExtremeTiltDirections_countable
     intro z hzξ hzζ
     rcases hzξ with ⟨hzξ_left, hzξ_right⟩
     rcases hzζ with ⟨hzζ_left, hzζ_right⟩
-    have hfirst_ne : ξ.1.1 ≠ ζ.1.1 := by
+    have hfirst_ne : ξ.val.1 ≠ ζ.val.1 := by
       intro hfirst
       apply hne
       apply Subtype.ext
       apply Prod.ext
       · exact hfirst
       · apply NNReal.coe_injective
-        have hξsum := ξ.2.2.2
-        have hζsum := ζ.2.2.2
-        have hfirstR : (ξ.1.1 : ℝ) = (ζ.1.1 : ℝ) := by
+        have hξsum := ξ.property.2.2
+        have hζsum := ζ.property.2.2
+        have hfirstR : (ξ.val.1 : ℝ) = (ζ.val.1 : ℝ) := by
           exact_mod_cast hfirst
-        change (ξ.1.2 : ℝ) = (ζ.1.2 : ℝ)
+        change (ξ.val.2 : ℝ) = (ζ.val.2 : ℝ)
         linarith only [hξsum, hζsum, hfirstR]
     have hdirection :
-        (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) ∨
-        (ζ.1.1 : ℝ) < (ξ.1.1 : ℝ) := by
+        (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) ∨
+        (ζ.val.1 : ℝ) < (ξ.val.1 : ℝ) := by
       exact lt_or_gt_of_ne (by exact_mod_cast hfirst_ne)
     -- Strict cross-direction support order separates the two open gaps.
     rcases hdirection with hξζ | hζξ
@@ -78,28 +78,28 @@ theorem exceptionalExtremeTiltDirections_countable
         oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
       have hζExtreme :=
         oneSidedSupportTilt_supports_and_extreme μ g hShape ζ
-      have hcross : (tilt ξ true).1.1 ≤ (tilt ζ false).1.1 :=
+      have hcross : (tilt ξ true).val.1 ≤ (tilt ζ false).val.1 :=
         support_first_coord_le_of_direction_lt g hShape.2.1 ξ ζ
           (tilt ξ true) (tilt ζ false) hξζ hξExtreme.2.1 hζExtreme.1
-      change (tilt ξ false).1.1 < (tilt ξ true).1.1 at hξ
-      change (tilt ζ false).1.1 < (tilt ζ true).1.1 at hζ
+      change (tilt ξ false).val.1 < (tilt ξ true).val.1 at hξ
+      change (tilt ζ false).val.1 < (tilt ζ true).val.1 at hζ
       linarith only [hzξ_right, hzζ_left, hcross]
     · have hζExtreme :=
         oneSidedSupportTilt_supports_and_extreme μ g hShape ζ
       have hξExtreme :=
         oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
-      have hcross : (tilt ζ true).1.1 ≤ (tilt ξ false).1.1 :=
+      have hcross : (tilt ζ true).val.1 ≤ (tilt ξ false).val.1 :=
         support_first_coord_le_of_direction_lt g hShape.2.1 ζ ξ
           (tilt ζ true) (tilt ξ false) hζξ hζExtreme.2.1 hξExtreme.1
-      change (tilt ζ false).1.1 < (tilt ζ true).1.1 at hζ
-      change (tilt ξ false).1.1 < (tilt ξ true).1.1 at hξ
+      change (tilt ζ false).val.1 < (tilt ζ true).val.1 at hζ
+      change (tilt ξ false).val.1 < (tilt ξ true).val.1 at hξ
       linarith only [hzζ_right, hzξ_left, hcross]
   -- Every exceptional direction has a nonempty open interval of first coordinates.
   have hcount : (exceptionalExtremeTiltDirections μ g hShape).Countable :=
     hdisjoint.countable_of_isOpen
       (fun ξ _ => by dsimp only [gap]; exact isOpen_Ioo)
       (fun ξ hξ => by
-        change (tilt ξ false).1.1 < (tilt ξ true).1.1 at hξ
+        change (tilt ξ false).val.1 < (tilt ξ true).val.1 at hξ
         exact nonempty_Ioo.mpr hξ)
   exact hcount
 

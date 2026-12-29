@@ -158,32 +158,32 @@ theorem ae_tail_passage_bounds_left_of_support_face
     exact hNreach n (hN n hn).2.2
   refine ⟨N, hreach, ?_⟩
   intro n
-  have hdata := hN n.1 n.2
-  have hresult := hM (d n.1) hdata.1 hdata.2.1
+  have hdata := hN n.val n.property
+  have hresult := hM (d n.val) hdata.1 hdata.2.1
   fin_cases i
-  · have hpos : 0 < (d n.1).1 := by
-      have hneighbor := (hreach n.1 n.2).2
+  · have hpos : 0 < (d n.val).1 := by
+      have hneighbor := (hreach n.val n.property).2
       simp [finiteEdgeStep, latticeEndpoint, Prod.le_def, d] at hneighbor ⊢
       omega
     have hTail := passageDifferenceOnTail_eq_horizontal
       (processEnvironment s) x v N hreach n
     change passageDifferenceOnTail (processEnvironment s) x 0 v N hreach n =
-      lastPassage (processEnvironment s) x (d n.1) -
+      lastPassage (processEnvironment s) x (d n.val) -
         lastPassage (processEnvironment s) (x + (1, 0))
-          ((d n.1).1 - 1, (d n.1).2) at hTail
+          ((d n.val).1 - 1, (d n.val).2) at hTail
     have hbound := hresult.2.1 hpos
     rw [← hTail] at hbound
     simpa [finiteEdgeStep] using hbound
-  · have hpos : 0 < (d n.1).2 := by
-      have hneighbor := (hreach n.1 n.2).2
+  · have hpos : 0 < (d n.val).2 := by
+      have hneighbor := (hreach n.val n.property).2
       simp [finiteEdgeStep, latticeEndpoint, Prod.le_def, d] at hneighbor ⊢
       omega
     have hTail := passageDifferenceOnTail_eq_vertical
       (processEnvironment s) x v N hreach n
     change passageDifferenceOnTail (processEnvironment s) x 1 v N hreach n =
-      lastPassage (processEnvironment s) x (d n.1) -
+      lastPassage (processEnvironment s) x (d n.val) -
         lastPassage (processEnvironment s) (x + (0, 1))
-          ((d n.1).1, (d n.1).2 - 1) at hTail
+          ((d n.val).1, (d n.val).2 - 1) at hTail
     have hbound := hresult.2.2 hpos
     rw [← hTail] at hbound
     simpa [finiteEdgeStep] using hbound
@@ -266,32 +266,32 @@ theorem ae_tail_passage_bounds_right_of_support_face
     exact hNreach n (hN n hn).2.2
   refine ⟨N, hreach, ?_⟩
   intro n
-  have hdata := hN n.1 n.2
-  have hresult := hM (d n.1) hdata.1 hdata.2.1
+  have hdata := hN n.val n.property
+  have hresult := hM (d n.val) hdata.1 hdata.2.1
   fin_cases i
-  · have hpos : 0 < (d n.1).1 := by
-      have hneighbor := (hreach n.1 n.2).2
+  · have hpos : 0 < (d n.val).1 := by
+      have hneighbor := (hreach n.val n.property).2
       simp [finiteEdgeStep, latticeEndpoint, Prod.le_def, d] at hneighbor ⊢
       omega
     have hTail := passageDifferenceOnTail_eq_horizontal
       (processEnvironment s) x v N hreach n
     change passageDifferenceOnTail (processEnvironment s) x 0 v N hreach n =
-      lastPassage (processEnvironment s) x (d n.1) -
+      lastPassage (processEnvironment s) x (d n.val) -
         lastPassage (processEnvironment s) (x + (1, 0))
-          ((d n.1).1 - 1, (d n.1).2) at hTail
+          ((d n.val).1 - 1, (d n.val).2) at hTail
     have hbound := hresult.2.1 hpos
     rw [← hTail] at hbound
     simpa [finiteEdgeStep] using hbound
-  · have hpos : 0 < (d n.1).2 := by
-      have hneighbor := (hreach n.1 n.2).2
+  · have hpos : 0 < (d n.val).2 := by
+      have hneighbor := (hreach n.val n.property).2
       simp [finiteEdgeStep, latticeEndpoint, Prod.le_def, d] at hneighbor ⊢
       omega
     have hTail := passageDifferenceOnTail_eq_vertical
       (processEnvironment s) x v N hreach n
     change passageDifferenceOnTail (processEnvironment s) x 1 v N hreach n =
-      lastPassage (processEnvironment s) x (d n.1) -
+      lastPassage (processEnvironment s) x (d n.val) -
         lastPassage (processEnvironment s) (x + (0, 1))
-          ((d n.1).1, (d n.1).2 - 1) at hTail
+          ((d n.val).1, (d n.val).2 - 1) at hTail
     have hbound := hresult.2.2 hpos
     rw [← hTail] at hbound
     simpa [finiteEdgeStep] using hbound

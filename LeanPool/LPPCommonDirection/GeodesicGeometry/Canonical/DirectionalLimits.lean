@@ -97,10 +97,10 @@ private theorem repeatedSupportTilts_countable
       change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
         ξ ∈ supportFace g k ∧ η ∈ supportFace g k
       exact hk
-    have hgapH : gap h = Ioo (ξ₁.1.1 : ℝ) (ξ₂.1.1 : ℝ) := by
+    have hgapH : gap h = Ioo (ξ₁.val.1 : ℝ) (ξ₂.val.1 : ℝ) := by
       dsimp [gap, repeatedSupportGap]
       rw [dite_eq_left hmemH]
-    have hgapK : gap k = Ioo (η₁.1.1 : ℝ) (η₂.1.1 : ℝ) := by
+    have hgapK : gap k = Ioo (η₁.val.1 : ℝ) (η₂.val.1 : ℝ) := by
       dsimp [gap, repeatedSupportGap]
       rw [dite_eq_left hmemK]
     change Disjoint (gap h) (gap k)
@@ -108,29 +108,29 @@ private theorem repeatedSupportTilts_countable
     intro r hrh hrk
     rw [hgapH] at hrh
     rw [hgapK] at hrk
-    have hrLower : (ξ₁.1.1 : ℝ) < r ∧ (η₁.1.1 : ℝ) < r := ⟨hrh.1, hrk.1⟩
-    have hrUpper : r < (ξ₂.1.1 : ℝ) ∧ r < (η₂.1.1 : ℝ) := ⟨hrh.2, hrk.2⟩
-    let u : ℝ := min (ξ₂.1.1 : ℝ) (η₂.1.1 : ℝ)
+    have hrLower : (ξ₁.val.1 : ℝ) < r ∧ (η₁.val.1 : ℝ) < r := ⟨hrh.1, hrk.1⟩
+    have hrUpper : r < (ξ₂.val.1 : ℝ) ∧ r < (η₂.val.1 : ℝ) := ⟨hrh.2, hrk.2⟩
+    let u : ℝ := min (ξ₂.val.1 : ℝ) (η₂.val.1 : ℝ)
     let q : ℝ := (r + u) / 2
     have hru : r < u := lt_min hrUpper.1 hrUpper.2
     have hrq : r < q := by dsimp [q]; linarith
     have hqu : q < u := by dsimp [q]; linarith
-    have hqxi1 : (ξ₁.1.1 : ℝ) < q := hrLower.1.trans hrq
-    have hqeta1 : (η₁.1.1 : ℝ) < q := hrLower.2.trans hrq
-    have hqxi2 : q < (ξ₂.1.1 : ℝ) := hqu.trans_le (min_le_left _ _)
-    have hqeta2 : q < (η₂.1.1 : ℝ) := hqu.trans_le (min_le_right _ _)
+    have hqxi1 : (ξ₁.val.1 : ℝ) < q := hrLower.1.trans hrq
+    have hqeta1 : (η₁.val.1 : ℝ) < q := hrLower.2.trans hrq
+    have hqxi2 : q < (ξ₂.val.1 : ℝ) := hqu.trans_le (min_le_left _ _)
+    have hqeta2 : q < (η₂.val.1 : ℝ) := hqu.trans_le (min_le_right _ _)
     have hrPos : 0 < r := by
-      have h0 : 0 ≤ (ξ₁.1.1 : ℝ) := NNReal.coe_nonneg _
+      have h0 : 0 ≤ (ξ₁.val.1 : ℝ) := NNReal.coe_nonneg _
       exact lt_of_le_of_lt h0 hrh.1
     have hrLtOne : r < 1 := by
-      have h1 : (ξ₂.1.1 : ℝ) < 1 := by
-        have hy : 0 < (ξ₂.1.2 : ℝ) := by exact_mod_cast ξ₂.2.2.1
-        linarith only [ξ₂.2.2.2, hy]
+      have h1 : (ξ₂.val.1 : ℝ) < 1 := by
+        have hy : 0 < (ξ₂.val.2 : ℝ) := by exact_mod_cast ξ₂.property.2.1
+        linarith only [ξ₂.property.2.2, hy]
       exact hrh.2.trans h1
     have hqPos : 0 < q := hrPos.trans hrq
     have hqLtOne : q < 1 := hqxi2.trans (by
-      have hy : 0 < (ξ₂.1.2 : ℝ) := by exact_mod_cast ξ₂.2.2.1
-      linarith only [ξ₂.2.2.2, hy])
+      have hy : 0 < (ξ₂.val.2 : ℝ) := by exact_mod_cast ξ₂.property.2.1
+      linarith only [ξ₂.property.2.2, hy])
     let ζr := interiorDirectionAt r hrPos hrLtOne
     let ζq := interiorDirectionAt q hqPos hqLtOne
     have hζrH : ζr ∈ supportFace g h :=
@@ -145,7 +145,7 @@ private theorem repeatedSupportTilts_countable
     have hζqK : ζq ∈ supportFace g k :=
       supportFace_mem_of_between g hShape.2.2.1 hShape.2.1 k η₁ η₂ ζq hη₁ hη₂
         (by exact_mod_cast hqeta1.le) (by exact_mod_cast hqeta2.le)
-    have hcoords : ζr.1.1 < ζq.1.1 := by
+    have hcoords : ζr.val.1 < ζq.val.1 := by
       change (⟨r, hrPos.le⟩ : ℝ≥0) < ⟨q, hqPos.le⟩
       exact_mod_cast hrq
     exact hne (support_tilts_eq_of_two_contacts g hShape.2.1 h k ζr ζq
@@ -489,7 +489,7 @@ private theorem directional_field_tendsto_on_sequence
       cases side with
       | false => exact (oneSidedSupportTilt_supports_and_extreme μ g hShape ξ).1
       | true => exact (oneSidedSupportTilt_supports_and_extreme μ g hShape ξ).2.1
-    change ∃ q r : InteriorDirection, q.1.1 < r.val.1 ∧
+    change ∃ q r : InteriorDirection, q.val.1 < r.val.1 ∧
       q ∈ supportFace g targetSupport ∧ r ∈ supportFace g targetSupport
     cases side with
     | false => exact ⟨ξs n, ξ, by exact_mod_cast hSide n, hsourceContact, htargetContact⟩
