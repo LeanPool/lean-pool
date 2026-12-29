@@ -523,7 +523,7 @@ theorem weakContL3_norming_bound {μ : Measure Vec3} [IsFiniteMeasure μ]
     (ENNReal.rpow_le_rpow_iff (by norm_num : 0 < (3 : ℝ))).mp hnormpowBound
   have hfinite : eLpNorm (fun x : Vec3 => v x) 3 μ < ⊤ :=
     lt_of_le_of_lt hnormBound (ENNReal.ofReal_lt_top)
-  exact ⟨(memLp_iff).2 hfinite, hnormBound⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr hfinite, hnormBound⟩
 
 
 

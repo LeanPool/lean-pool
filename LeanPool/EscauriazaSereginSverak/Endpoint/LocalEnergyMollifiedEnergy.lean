@@ -97,7 +97,7 @@ theorem localEnergy_tendsto_eLpNorm_mul_sub
         (hmul f (fun x => gn n x - g x)
           hf.aestronglyMeasurable ((hgn n).sub hg).aestronglyMeasurable)
   let C := eLpNorm g q μ
-  have hC : C < ⊤ := hg
+  have hC : C < ⊤ := hg.eLpNorm_lt_top
   have hC1 : C + 1 ≠ ⊤ := ENNReal.add_ne_top.mpr ⟨hC.ne, ENNReal.one_ne_top⟩
   have hgnBound : ∀ᶠ n : ℕ in atTop, eLpNorm (gn n) q μ ≤ C + 1 := by
     filter_upwards [hgnLim.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ≥0∞) < 1))]
@@ -120,7 +120,7 @@ theorem localEnergy_tendsto_eLpNorm_mul_sub
   have hsecond : Tendsto
       (fun n => eLpNorm f p μ * eLpNorm (fun x => gn n x - g x) q μ)
       atTop (nhds 0) := by
-    simpa using ENNReal.Tendsto.const_mul hgnLim (Or.inr hf.ne)
+    simpa using ENNReal.Tendsto.const_mul hgnLim (Or.inr hf.eLpNorm_ne_top)
   have hmajor : Tendsto
       (fun n => eLpNorm (fun x => fn n x - f x) p μ * (C + 1) +
         eLpNorm f p μ * eLpNorm (fun x => gn n x - g x) q μ)

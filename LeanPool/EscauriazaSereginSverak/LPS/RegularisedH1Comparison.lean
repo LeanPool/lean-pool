@@ -307,30 +307,30 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
     exact hdata.2
   have hComparison := lps_h1_family_common_lifespan_bound
     (ι := {ε : ℝ // 0 < ε}) hC hE₀
-    (fun ε t => y ε.1 t) (fun ε t => dy ε.1 t) (fun ε t => d ε.1 t)
-    (fun ε => hy ε.1) (fun ε => hd ε.1)
+    (fun ε t => y ε.val t) (fun ε t => dy ε.val t) (fun ε t => d ε.val t)
+    (fun ε => hy ε.val) (fun ε => hd ε.val)
     (by
       intro ε t ht
-      simpa [T₀, E₀] using henergy ε.1 ε.2 t ht)
+      simpa [T₀, E₀] using henergy ε.val ε.property t ht)
     (by
       intro ε t ht
-      simpa [T₀, E₀] using hnonneg ε.1 ε.2 t ht)
+      simpa [T₀, E₀] using hnonneg ε.val ε.property t ht)
     (by
       intro ε t ht
-      simpa [T₀, E₀] using hineq ε.1 ε.2 t ht)
+      simpa [T₀, E₀] using hineq ε.val ε.property t ht)
     (by
       intro ε
-      simpa [E₀] using hinit ε.1 ε.2)
+      simpa [E₀] using hinit ε.val ε.property)
   obtain ⟨hT₀, hCompare⟩ := hComparison
   let K : {ε : ℝ // 0 < ε} → ℝ → ℝ := fun ε t =>
     ∫ x : Vec3, vec3EuclideanNorm
-      (CKN.Leray.regR12Velocity ρ ε.1 ε.2 b (by simpa using hGood.2)
+      (CKN.Leray.regR12Velocity ρ ε.val ε.property b (by simpa using hGood.2)
         (x, t)) ^ (2 : ℕ)
   let G : {ε : ℝ // 0 < ε} → ℝ → ℝ := fun ε t =>
     ∫ x : Vec3, spatialGradientSq
-      (CKN.Leray.regR12Velocity ρ ε.1 ε.2 b (by simpa using hGood.2))
+      (CKN.Leray.regR12Velocity ρ ε.val ε.property b (by simpa using hGood.2))
       (fun z i j => spatialPartial
-        (fun w => CKN.Leray.regR12Velocity ρ ε.1 ε.2 b
+        (fun w => CKN.Leray.regR12Velocity ρ ε.val ε.property b
           (by simpa using hGood.2) w i) j z) (x, t)
   let Q : {ε : ℝ // 0 < ε} → ℝ → ℝ := fun ε _ =>
     ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T₀),
@@ -338,28 +338,28 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
         vec3EuclideanNorm
           (fun k => spatialPartial
             (fun w => spatialPartial
-              (fun v => CKN.Leray.regR12Velocity ρ ε.1 ε.2 b
+              (fun v => CKN.Leray.regR12Velocity ρ ε.val ε.property b
                 (by simpa using hGood.2) v i) j w) k z) ^ (2 : ℕ)
   have hSpatial := lps_h1_family_spatial_uniform_bound
-    hT₀ hE₀ K G (fun ε t => y ε.1 t) (fun ε t => d ε.1 t) Q
+    hT₀ hE₀ K G (fun ε t => y ε.val t) (fun ε t => d ε.val t) Q
     (by
       intro ε t ht
-      simpa [K, E₀] using hkinetic ε.1 ε.2 t (by simpa [T₀, E₀] using ht))
+      simpa [K, E₀] using hkinetic ε.val ε.property t (by simpa [T₀, E₀] using ht))
     (by
       intro ε t ht
-      simpa [G] using hgradient ε.1 ε.2 t (by simpa [T₀, E₀] using ht))
+      simpa [G] using hgradient ε.val ε.property t (by simpa [T₀, E₀] using ht))
     (by
       intro ε t ht
-      exact (hnonneg ε.1 ε.2 t (by simpa [T₀, E₀] using ht)).1)
+      exact (hnonneg ε.val ε.property t (by simpa [T₀, E₀] using ht)).1)
     (by
       intro ε t ht
-      exact (hnonneg ε.1 ε.2 t (by simpa [T₀, E₀] using ht)).2)
+      exact (hnonneg ε.val ε.property t (by simpa [T₀, E₀] using ht)).2)
     (by
       intro ε t ht
       simpa [T₀, E₀] using hCompare ε t (by simpa [T₀, E₀] using ht))
     (by
       intro ε
-      exact hsecond ε.1 ε.2)
+      exact hsecond ε.val ε.property)
   refine ⟨T₀, 3 * (1 + E₀), hT₀, ?_, ?_, ?_⟩
   · dsimp [T₀, E₀]
     field_simp

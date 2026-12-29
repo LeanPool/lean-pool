@@ -347,6 +347,73 @@ private theorem vorticityRegularity_integrableStages
         (integrable_finsetSum Finset.univ fun j _ => (hF2 i j m k).integrable_sq)
   exact ⟨hAint, hBint, hDint, hKw, hK1, hK2⟩
 
+/-- The integrated energy of the vorticity, its two spatial derivatives and its time derivative
+on a smaller set, in terms of the three stage constants. -/
+private theorem vorticityRegularity_boxEnergy_sqrt_le {S T : Set (Vec3 × ℝ)} (hST : S ⊆ T)
+    {Kw K1 K2 : ℝ} (U : Fin 3 → Vec3 × ℝ → ℝ) (G Ω1 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
+    (D2 Ω2 : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (ω Dt : Fin 3 → Vec3 × ℝ → ℝ)
+    (hωae : ∀ᵐ z ∂(volume.restrict S), ∀ i, ω i z = vorticityCurl G i z)
+    (hDt : ∀ i z, Dt i z = ∑ j : Fin 3, Ω2 i j j z +
+      ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j j z)
+    (hω : ∀ i, MemLp (ω i) 2 (volume.restrict S))
+    (hDtL : ∀ i, MemLp (Dt i) 2 (volume.restrict S))
+    (hcurl : ∀ i, MemLp (vorticityCurl G i) 2 (volume.restrict T))
+    (hF0 : ∀ i j, MemLp (fun z => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)) 2
+      (volume.restrict T))
+    (hΩ1 : ∀ i j, MemLp (Ω1 i j) 2 (volume.restrict T))
+    (hF1 : ∀ i j m, MemLp (vorticityFluxDeriv U G Ω1 i j m) 2 (volume.restrict T))
+    (hΩ2 : ∀ i j k, MemLp (Ω2 i j k) 2 (volume.restrict T))
+    (hF2 : ∀ i j m k, MemLp (vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k) 2 (volume.restrict T))
+    (hKw : ∀ i, ∫ z in T, vorticityCurl G i z ^ 2 + ∑ j : Fin 3,
+      (-(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)) ^ 2 ≤ Kw)
+    (hK1 : ∀ i m, ∫ z in T, Ω1 i m z ^ 2 +
+      ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j m z ^ 2 ≤ K1)
+    (hK2 : ∀ i m k, ∫ z in T, Ω2 i m k z ^ 2 +
+      ∑ j : Fin 3, vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k z ^ 2 ≤ K2) :
+    Real.sqrt (∫ z in S,
+      (∑ i : Fin 3, ω i z ^ 2) +
+        (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) +
+        (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, Ω2 i j k z ^ 2) +
+        (∑ i : Fin 3, Dt i z ^ 2)) ≤ Real.sqrt (3 * |Kw| + 63 * |K1| + 189 * |K2|) := by
+  have rM : ∀ {f : Vec3 × ℝ → ℝ}, MemLp f 2 (volume.restrict T) →
+      MemLp f 2 (volume.restrict S) :=
+    fun hf => hf.mono_measure (Measure.restrict_mono hST le_rfl)
+  let F0 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ := fun i j z =>
+    -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)
+  let A : Vec3 × ℝ → ℝ := fun z =>
+    ∑ i : Fin 3, (vorticityCurl G i z ^ 2 + ∑ j : Fin 3, F0 i j z ^ 2)
+  let B : Vec3 × ℝ → ℝ := fun z =>
+    ∑ i : Fin 3, ∑ m : Fin 3,
+      (Ω1 i m z ^ 2 + ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j m z ^ 2)
+  let D : Vec3 × ℝ → ℝ := fun z =>
+    ∑ i : Fin 3, ∑ m : Fin 3, ∑ k : Fin 3,
+      (Ω2 i m k z ^ 2 + ∑ j : Fin 3,
+        vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k z ^ 2)
+  obtain ⟨hAint, hBint, hDint, hAstage, hBstage, hDstage⟩ :=
+    vorticityRegularity_integrableStages U G Ω1 D2 Ω2 F0 A B D hcurl hF0 hΩ1 hF1 hΩ2 hF2
+      hKw hK1 hK2 (fun z => rfl) (fun z => rfl) (fun z => rfl)
+  obtain ⟨hAintBound, hBintBound, hDintBound⟩ :=
+    vorticityRegularity_integratedStageBounds hAstage hBstage hDstage
+      (fun i => ((hcurl i).integrable_sq).add
+        (integrable_finsetSum Finset.univ fun j _ => (hF0 i j).integrable_sq))
+      (fun i m => ((hΩ1 i m).integrable_sq).add
+        (integrable_finsetSum Finset.univ fun j _ => (hF1 i j m).integrable_sq))
+      (fun i m k => ((hΩ2 i m k).integrable_sq).add
+        (integrable_finsetSum Finset.univ fun j _ => (hF2 i j m k).integrable_sq))
+      (fun z => rfl) (fun z => rfl) (fun z => rfl)
+  have hW21int := vorticityRegularity_integrableSquaredFields ω Ω1 Ω2 Dt hω
+    (fun i j => rM (hΩ1 i j)) (fun i j k => rM (hΩ2 i j k)) hDtL
+  have hRint : IntegrableOn (fun z => A z + 7 * B z + 7 * D z) T := by
+    have hR : IntegrableOn (fun z => A z + (7 * B z + 7 * D z)) T :=
+      hAint.add ((hBint.const_mul 7).add (hDint.const_mul 7))
+    simpa only [add_assoc] using hR
+  have hpoint := vorticityRegularity_energyDensity_bound U G Ω1 D2 Ω2 ω Dt A B D
+    hωae (fun z => by simp only [A, F0, Finset.sum_add_distrib])
+    (fun z => rfl) (fun z => rfl) hDt
+  exact Real.sqrt_le_sqrt (vorticityRegularity_energyDensity_integral_bound hST hW21int hpoint
+    hRint (by intro z; dsimp [A, B, D]; positivity)
+    hAint hBint hDint hAintBound hBintBound hDintBound)
+
 private theorem vorticityRegularity_Dt_error_bound
     (Cc K M : ℝ) (hCc : 0 ≤ Cc) (hK : 0 ≤ K) (hM : 0 ≤ M)
     (U : Fin 3 → Vec3 × ℝ → ℝ) (G : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
@@ -396,50 +463,72 @@ private theorem vorticityRegularity_Dt_error_bound
 
 /-- `thm:vorticity-regularity` on a product box, retaining the stage constants and exporting
 the uniform time-slice `H²` bound. -/
-theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ Kw K1 K2 C Cslice Cw : ℝ, 0
-    ≤ C ∧ 0 ≤ Cslice ∧ 0 ≤ Cw ∧ ∀ (x₀ : Vec3) (t₀ : ℝ) (U : Fin 3 → Vec3 × ℝ → ℝ) (G : Fin 3 → Fin
-    3 → Vec3 × ℝ → ℝ), (∀ i, MemLp (U i) 2 (volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀))) →
-    (∀ i j, MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀))) → (∀ᵐ z
-    ∂(volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀)), ∀ i, |U i z| ≤ M) → ∫ z in vec3Ball x₀
-    1 ×ˢ Ioo (t₀ - 1) t₀, ∑ i : Fin 3, ∑ j : Fin 3, G i j z ^ 2 ≤ K₀ → (∀ i j : Fin 3, ∀ ψ : Vec3
-    × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ -
-    1) t₀ → ∫ y in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, U i y * spatialPartial ψ j y = -∫ y in
-    vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, G i j y * ψ y) → (∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ
-    → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ → ∫ y in vec3Ball x₀ 1
-    ×ˢ Ioo (t₀ - 1) t₀, ∑ i : Fin 3, U i y * spatialPartial ψ i y = 0) → (∀ i : Fin 3, ∀ ψ : Vec3
-    × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ -
-    1) t₀ → ∫ z in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, vorticityCurl G i z * (-timePartial ψ z - ∑ j
-    : Fin 3, spatialSecondPartial ψ j j z) = -∫ z in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, ∑ j : Fin
-    3, -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z) * spatialPartial ψ j z) → ∃ (ω
-    : Fin 3 → Vec3 × ℝ → ℝ) (Ω1 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (Ω2 : Fin 3 → Fin 3 → Fin 3 → Vec3
-    × ℝ → ℝ) (Dt : Fin 3 → Vec3 × ℝ → ℝ), (∀ i, ContinuousOn (ω i) ({x : Vec3 | vec3EuclideanNorm
-    (x - x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀)) ∧ (∀ i, ∀ z ∈ ({x : Vec3 | vec3EuclideanNorm (x -
-    x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀ : Set (Vec3 × ℝ)), |ω i z| ≤ C) ∧ (∀ i, ω i
-    =ᵐ[volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)] vorticityCurl G i) ∧ (∀ i,
-    MemLp (ω i) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧ (∀ i j, MemLp
-    (Ω1 i j) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧ (∀ i j k, MemLp
-    (Ω2 i j k) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧ (∀ i, MemLp (Dt
-    i) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧ (∀ i j : Fin 3, ∀ ψ :
-    Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (1 / 2)
-    ×ˢ Ioo (t₀ - 1 / 4) t₀ → ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, ω i y *
-    spatialPartial ψ j y = -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Ω1 i j y * ψ y) ∧
-    (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ
-    ⊆ vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ → ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4)
-    t₀, Ω1 i j y * spatialPartial ψ k y = -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Ω2 i
-    j k y * ψ y) ∧ (∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-    tsupport ψ ⊆ vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ → ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo
-    (t₀ - 1 / 4) t₀, ω i y * timePartial ψ y = -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀,
-    Dt i y * ψ y) ∧ (∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)), ∀ i,
+theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) :
+    ∃ Kw K1 K2 C Cslice Cw : ℝ, 0 ≤ C ∧ 0 ≤ Cslice ∧ 0 ≤ Cw ∧
+      ∀ (x₀ : Vec3) (t₀ : ℝ) (U : Fin 3 → Vec3 × ℝ → ℝ)
+      (G : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ),
+    (∀ i, MemLp (U i) 2 (volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀))) →
+    (∀ i j, MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀))) →
+    (∀ᵐ z ∂(volume.restrict (vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀)), ∀ i, |U i z| ≤ M) →
+    ∫ z in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, ∑ i : Fin 3, ∑ j : Fin 3, G i j z ^ 2 ≤ K₀ →
+    (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ →
+      ∫ y in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, U i y * spatialPartial ψ j y =
+        -∫ y in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, G i j y * ψ y) →
+    (∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ →
+      ∫ y in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀, ∑ i : Fin 3, U i y * spatialPartial ψ i y = 0) →
+    (∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ →
+      ∫ z in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀,
+          vorticityCurl G i z * (-timePartial ψ z - ∑ j : Fin 3, spatialSecondPartial ψ j j z) =
+        -∫ z in vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀,
+          ∑ j : Fin 3, -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z) *
+            spatialPartial ψ j z) →
+    ∃ (ω : Fin 3 → Vec3 × ℝ → ℝ) (Ω1 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
+      (Ω2 : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (Dt : Fin 3 → Vec3 × ℝ → ℝ),
+      (∀ i, ContinuousOn (ω i)
+        ({x : Vec3 | vec3EuclideanNorm (x - x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀)) ∧
+      (∀ i, ∀ z ∈ ({x : Vec3 | vec3EuclideanNorm (x - x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀ :
+        Set (Vec3 × ℝ)), |ω i z| ≤ C) ∧
+      (∀ i, ω i =ᵐ[volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)]
+        vorticityCurl G i) ∧
+      (∀ i, MemLp (ω i) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧
+      (∀ i j, MemLp (Ω1 i j) 2
+        (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧
+      (∀ i j k, MemLp (Ω2 i j k) 2
+        (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧
+      (∀ i, MemLp (Dt i) 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀))) ∧
+      (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ →
+        ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, ω i y * spatialPartial ψ j y =
+          -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Ω1 i j y * ψ y) ∧
+      (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ →
+        ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Ω1 i j y * spatialPartial ψ k y =
+          -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Ω2 i j k y * ψ y) ∧
+      (∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ →
+        ∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, ω i y * timePartial ψ y =
+          -∫ y in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, Dt i y * ψ y) ∧
+      (∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)), ∀ i,
         |Dt i z - ∑ j : Fin 3, Ω2 i j j z| ≤
           C * (∑ l : Fin 3, |ω l z| + ∑ a : Fin 3, ∑ b : Fin 3, |Ω1 a b z|)) ∧
-      (∀ i : Fin 3, ∀ t ∈ Icc (t₀ - 1 / 4) t₀, ∃ Gt : Fin 3 → Vec3 → ℝ, ∃ Ht : Fin 3 → Fin 3 →
-        Vec3 → ℝ, (∀ j, HasWeakPartialDerivOn (vec3Ball x₀ (38 / 64)) j (fun x => ω i (x, t)) (Gt
-        j)) ∧ (∀ j k, HasWeakPartialDerivOn (vec3Ball x₀ (38 / 64)) k (Gt j) (Ht j k)) ∧ ∫ x in
-        vec3Ball x₀ (38 / 64), (ω i (x, t) ^ 2 + ∑ j : Fin 3, Gt j x ^ 2 + ∑ j : Fin 3, ∑ k : Fin
-        3, Ht j k x ^ 2) ≤ Cslice * (|Kw| + |K1| + |K2| + 1)) ∧
-      Real.sqrt (∫ z in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀, (∑ i : Fin 3, ω i z ^ 2) + (∑
-          i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) + (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, Ω2 i j k
-          z ^ 2) + (∑ i : Fin 3, Dt i z ^ 2)) ≤ Cw := by
+      (∀ i : Fin 3, ∀ t ∈ Icc (t₀ - 1 / 4) t₀, ∃ Gt : Fin 3 → Vec3 → ℝ,
+        ∃ Ht : Fin 3 → Fin 3 → Vec3 → ℝ,
+          (∀ j, HasWeakPartialDerivOn (vec3Ball x₀ (38 / 64)) j
+            (fun x => ω i (x, t)) (Gt j)) ∧
+          (∀ j k, HasWeakPartialDerivOn (vec3Ball x₀ (38 / 64)) k
+            (Gt j) (Ht j k)) ∧
+          ∫ x in vec3Ball x₀ (38 / 64),
+            (ω i (x, t) ^ 2 + ∑ j : Fin 3, Gt j x ^ 2 +
+              ∑ j : Fin 3, ∑ k : Fin 3, Ht j k x ^ 2) ≤
+            Cslice * (|Kw| + |K1| + |K2| + 1)) ∧
+      Real.sqrt (∫ z in vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀,
+        (∑ i : Fin 3, ω i z ^ 2) +
+          (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) +
+          (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, Ω2 i j k z ^ 2) +
+          (∑ i : Fin 3, Dt i z ^ 2)) ≤ Cw := by
   obtain ⟨Kw, K1, K2, hst⟩ := vorticityStages M K₀ hM
   obtain ⟨K, hK, hgrad⟩ := vorticityFinal_gradBound M Kw K1 K2 hM
   obtain ⟨Cc, Cslice, hCc, hCslice, hcont⟩ := vorticity_continuousRep_export Kw K1 K2
@@ -449,11 +538,13 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
   intro x₀ t₀ U G hU hG hUb hK0 hdU hdiv hheat
   obtain ⟨Ω1, D2, Ω2, hD2, hΩ1, hΩ2, hF', hF'', hdG, hdw, hdΩ, hhΩ1, hhΩ2, hKw, hK1, hK2⟩ :=
     hst x₀ t₀ U G hU hG hUb hK0 hdU hdiv hheat
-  have b50 : (vec3Ball x₀ (43 / 64) ×ˢ Ioo (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32)
-    t₀ : Set (Vec3 × ℝ)) ⊆ vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ := vorticityBox_subset x₀ t₀ (by
-    norm_num) (by linarith only [])
-  have rM : ∀ {S T : Set (Vec3 × ℝ)} {f : Vec3 × ℝ → ℝ}, S ⊆ T → MemLp f 2 (volume.restrict T) →
-    MemLp f 2 (volume.restrict S) := fun h hf => hf.mono_measure (Measure.restrict_mono h le_rfl)
+  have b50 : (vec3Ball x₀ (43 / 64) ×ˢ
+      Ioo (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32) t₀ : Set (Vec3 × ℝ)) ⊆
+        vec3Ball x₀ 1 ×ˢ Ioo (t₀ - 1) t₀ :=
+    vorticityBox_subset x₀ t₀ (by norm_num) (by linarith only [])
+  have rM : ∀ {S T : Set (Vec3 × ℝ)} {f : Vec3 × ℝ → ℝ}, S ⊆ T →
+      MemLp f 2 (volume.restrict T) → MemLp f 2 (volume.restrict S) :=
+    fun h hf => hf.mono_measure (Measure.restrict_mono h le_rfl)
   have hWo5 := vorticityBox_isOpen x₀ (43 / 64)
     (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32) t₀
   have hWb5 := vorticityBox_isBounded x₀ (43 / 64) _
@@ -467,45 +558,38 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
   have hFm5 := fun i j =>
     vorticityFluxOf_memLp (fun i => (hU5 i).aestronglyMeasurable) hG5 hUb5 i j
   have hw5 := vorticityCurl_memLp hG5
-  have hGb := hgrad x₀ (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32) t₀ U G Ω1 (fun i j z
-    => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)) D2 Ω2 (vorticityFluxDeriv U G
-    Ω1) (vorticityFluxDeriv2 U G Ω1 D2 Ω2) (by linarith only []) (by linarith only []) hU5 hUb5
-    hG5 hD2 hΩ1 hΩ2 hFm5 hF' hF'' hdU5 hdG hdw hdΩ hdiv5 hheat5 hhΩ1 hhΩ2 hKw hK1 hK2
+  have hGb := hgrad x₀ (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32) t₀ U G Ω1
+    (fun i j z => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)) D2 Ω2
+    (vorticityFluxDeriv U G Ω1) (vorticityFluxDeriv2 U G Ω1 D2 Ω2) (by linarith only [])
+    (by linarith only []) hU5 hUb5 hG5 hD2 hΩ1 hΩ2 hFm5 hF' hF'' hdU5 hdG hdw hdΩ hdiv5 hheat5
+    hhΩ1 hhΩ2 hKw hK1 hK2
   set a : ℝ := t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32
-  have hrep : ∀ i : Fin 3, ∃ ωi : Vec3 × ℝ → ℝ, ContinuousOn ωi ({x : Vec3 | vec3EuclideanNorm (x
-      - x₀) ≤ 38 / 64} ×ˢ Icc (a + 1 / 64) t₀) ∧ (∀ z ∈ ({x : Vec3 | vec3EuclideanNorm (x - x₀) ≤
-      38 / 64} ×ˢ Icc (a + 1 / 64) t₀ : Set (Vec3 × ℝ)), |ωi z| ≤ Cc) ∧ ωi =ᵐ[volume.restrict
-      (vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀)] vorticityCurl G i ∧ (∀ t ∈ Icc (a + 1 / 64)
-      t₀, ∃ Gt : Fin 3 → Vec3 → ℝ, ∃ Ht : Fin 3 → Fin 3 → Vec3 → ℝ, (∀ j, HasWeakPartialDerivOn
-      (vec3Ball x₀ (38 / 64)) j (fun x => ωi (x, t)) (Gt j)) ∧ (∀ j k, HasWeakPartialDerivOn
-      (vec3Ball x₀ (38 / 64)) k (Gt j) (Ht j k)) ∧ ∫ x in vec3Ball x₀ (38 / 64), (ωi (x, t) ^ 2 +
-      ∑ j : Fin 3, Gt j x ^ 2 + ∑ j : Fin 3, ∑ k : Fin 3, Ht j k x ^ 2) ≤ Cslice * (|Kw| + |K1| +
-      |K2| + 1)) := by
-    intro i
-    obtain ⟨ε, hεpos, ωi, hωc, hωb, hωae, hTU, hωslice⟩ := hcont x₀ a t₀ (vorticityCurl G i) (fun
-        m => Ω1 i m) (fun j z => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z))
-        (fun m k => Ω2 i m k) (fun m j => vorticityFluxDeriv U G Ω1 i j m) (fun m k j =>
-        vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k) (by dsimp [a]; linarith only []) (by dsimp [a];
-        linarith only []) (hw5 i) (fun m => hΩ1 i m) (fun m k => hΩ2 i m k) (fun j => hFm5 i j)
-        (fun m j => hF' i j m) (fun m k j => hF'' i j m k) (hdw i) (hdΩ i) (hheat5 i) (hhΩ1 i)
-        (hhΩ2 i) (hKw i) (fun m => hK1 i m) (fun m k => hK2 i m k)
-    refine ⟨ωi, hωc, hωb, ?_, ?_⟩
-    · exact hωae
-    · intro t ht
-      exact hωslice t ht
-  choose ω hωc hωb hωae hωslice using hrep
+  have hrep := fun i : Fin 3 =>
+    hcont x₀ a t₀
+      (vorticityCurl G i) (fun m => Ω1 i m)
+      (fun j z => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z))
+      (fun m k => Ω2 i m k) (fun m j => vorticityFluxDeriv U G Ω1 i j m)
+      (fun m k j => vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k)
+      (by dsimp [a]; linarith only []) (by dsimp [a]; linarith only [])
+      (hw5 i) (fun m => hΩ1 i m)
+      (fun m k => hΩ2 i m k) (fun j => hFm5 i j) (fun m j => hF' i j m)
+      (fun m k j => hF'' i j m k) (hdw i) (hdΩ i) (hheat5 i) (hhΩ1 i) (hhΩ2 i)
+      (hKw i) (fun m => hK1 i m) (fun m k => hK2 i m k)
+  choose _ _ ω hωc hωb hωae _ hωslice using hrep
   have bS5 : (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ : Set (Vec3 × ℝ)) ⊆
       vec3Ball x₀ (43 / 64) ×ˢ Ioo (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32) t₀ :=
     vorticityBox_subset x₀ t₀ (by norm_num) (by linarith only [])
-  have bSB : (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ : Set (Vec3 × ℝ)) ⊆ vec3Ball x₀ (38 / 64)
-    ×ˢ Ioo (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32 + 1 / 64) t₀ :=
+  have bSB : (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀ : Set (Vec3 × ℝ)) ⊆
+      vec3Ball x₀ (38 / 64) ×ˢ
+        Ioo (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32 + 1 / 64) t₀ :=
     vorticityBox_subset x₀ t₀ (by norm_num) (by linarith only [])
   have hSb := vorticityBox_isBounded x₀ (1 / 2) _ (Metric.isBounded_Ioo (t₀ - 1 / 4) t₀)
   have : IsFiniteMeasure (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)) :=
     isFiniteMeasure_restrict.2 hSb.measure_lt_top.ne
-  have hint : ∀ {f : Vec3 × ℝ → ℝ}, MemLp f 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1
-    / 4) t₀)) → IntegrableOn f (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀) := fun hf =>
-    hf.integrable (by norm_num)
+  have hint : ∀ {f : Vec3 × ℝ → ℝ},
+      MemLp f 2 (volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)) →
+      IntegrableOn f (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀) :=
+    fun hf => hf.integrable (by norm_num)
   have hKK : ({x : Vec3 | vec3EuclideanNorm (x - x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀ :
       Set (Vec3 × ℝ)) ⊆ {x : Vec3 | vec3EuclideanNorm (x - x₀) ≤ 38 / 64} ×ˢ
         Icc (t₀ - 1 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 16 + 1 / 32 + 1 / 64) t₀ := by
@@ -514,33 +598,9 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
     linarith only [ht1]
   have hωS : ∀ i, ω i =ᵐ[volume.restrict (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)]
       vorticityCurl G i := fun i => ae_restrict_of_ae_restrict_of_subset bSB (hωae i)
-  let F0 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ := fun i j z =>
-    -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)
   let Dt : Fin 3 → Vec3 × ℝ → ℝ := fun i z =>
     ∑ j : Fin 3, Ω2 i j j z + ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j j z
   let S : Set (Vec3 × ℝ) := vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀
-  let T : Set (Vec3 × ℝ) := vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀
-  let A : Vec3 × ℝ → ℝ := fun z =>
-    ∑ i : Fin 3, (vorticityCurl G i z ^ 2 + ∑ j : Fin 3, F0 i j z ^ 2)
-  let B : Vec3 × ℝ → ℝ := fun z =>
-    ∑ i : Fin 3, ∑ m : Fin 3, (Ω1 i m z ^ 2 + ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j m z ^ 2)
-  let D : Vec3 × ℝ → ℝ := fun z =>
-    ∑ i : Fin 3, ∑ m : Fin 3, ∑ k : Fin 3, (Ω2 i m k z ^ 2 + ∑ j : Fin 3,
-        vorticityFluxDeriv2 U G Ω1 D2 Ω2 i j m k z ^ 2)
-  have hF0Lp : ∀ i j, MemLp (F0 i j) 2 (volume.restrict T) := by
-    intro i j
-    simpa [F0, T, a] using hFm5 i j
-  obtain ⟨hAint, hBint, hDint, hAstage, hBstage, hDstage⟩ :=
-    vorticityRegularity_integrableStages U G Ω1 D2 Ω2 F0 A B D
-      (fun i => hw5 i) hF0Lp hΩ1 (fun i j m => hF' i j m) hΩ2 (fun i j m k => hF'' i j m k)
-      (fun i => by simpa [F0, T, a] using hKw i) (fun i m => by simpa [T, a] using hK1 i m)
-      (fun i m k => by simpa [T, a] using hK2 i m k) (fun z => rfl) (fun z => rfl) (fun z => rfl)
-  obtain ⟨hAintBound, hBintBound, hDintBound⟩ := vorticityRegularity_integratedStageBounds hAstage
-    hBstage hDstage (fun i => ((hw5 i).integrable_sq).add (integrable_finsetSum Finset.univ fun j
-    _ => (hF0Lp i j).integrable_sq)) (fun i m => ((hΩ1 i m).integrable_sq).add
-    (integrable_finsetSum Finset.univ fun j _ => (hF' i j m).integrable_sq)) (fun i m k => ((hΩ2 i
-    m k).integrable_sq).add (integrable_finsetSum Finset.univ fun j _ => (hF'' i j m
-    k).integrable_sq)) (fun z => rfl) (fun z => rfl) (fun z => rfl)
   have hDtLp : ∀ i, MemLp (Dt i) 2 (volume.restrict S) := by
     intro i
     dsimp [Dt]
@@ -548,21 +608,12 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
       (memLp_finsetSum _ fun j _ => rM bS5 (hF' i j j))
   have hωLp : ∀ i, MemLp (ω i) 2 (volume.restrict S) := fun i =>
     (rM bS5 (hw5 i)).ae_eq (hωS i).symm
-  have hW21int := vorticityRegularity_integrableSquaredFields ω Ω1 Ω2 Dt hωLp
-    (fun i j => rM bS5 (hΩ1 i j)) (fun i j k => rM bS5 (hΩ2 i j k)) hDtLp
-  have hRint : IntegrableOn (fun z => A z + 7 * B z + 7 * D z) T := by
-    have hR : IntegrableOn (fun z => A z + (7 * B z + 7 * D z)) T :=
-      hAint.add ((hBint.const_mul 7).add (hDint.const_mul 7))
-    simpa only [add_assoc] using hR
-  have hωSall : ∀ᵐ z ∂(volume.restrict S), ∀ i, ω i z = vorticityCurl G i z := ae_all_iff.2 hωS
-  have hpoint := vorticityRegularity_energyDensity_bound U G Ω1 D2 Ω2 ω Dt A B D hωSall (fun z =>
-    by simp only [A, F0, Finset.sum_add_distrib]) (fun z => rfl) (fun z => rfl) (fun i z => rfl)
-  have hW21intBound := vorticityRegularity_energyDensity_integral_bound bS5 hW21int hpoint hRint
-    (by intro z; dsimp [A, B, D]; positivity) hAint hBint hDint hAintBound hBintBound hDintBound
-  refine ⟨ω, Ω1, Ω2, Dt, fun i => (hωc i).mono hKK, fun i z hz => (hωb i z (hKK hz)).trans
-    (le_add_of_nonneg_right (by positivity)), hωS, hωLp, fun i j => rM bS5 (hΩ1 i j), fun i j k =>
-    rM bS5 (hΩ2 i j k), fun i => hDtLp i, fun i j => ?_, fun i j k =>
-    vorticity_weakPartial_restrict bS5 (hdΩ i j k), fun i => ?_, ?_, ?_, ?_⟩
+  refine ⟨ω, Ω1, Ω2, Dt,
+      fun i => (hωc i).mono hKK, fun i z hz => (hωb i z (hKK hz)).trans
+      (le_add_of_nonneg_right (by positivity)), hωS,
+    hωLp, fun i j => rM bS5 (hΩ1 i j),
+    fun i j k => rM bS5 (hΩ2 i j k), fun i => hDtLp i, fun i j => ?_,
+    fun i j k => vorticity_weakPartial_restrict bS5 (hdΩ i j k), fun i => ?_, ?_, ?_, ?_⟩
   · intro ψ hψ hψc hψS
     refine (integral_congr_ae ((hωS i).mono fun z hz =>
       congrArg (fun r => r * spatialPartial ψ j z) hz)).trans ?_
@@ -570,14 +621,15 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
   · intro ψ hψ hψc hψS
     refine (integral_congr_ae ((hωS i).mono fun z hz =>
       congrArg (fun r => r * timePartial ψ z) hz)).trans ?_
-    exact vorticityHeat_timeDeriv (g := fun j => Ω1 i j) (h := fun j => Ω2 i j j) (F := fun j z =>
-      -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z)) (Fd := fun j =>
-      vorticityFluxDeriv U G Ω1 i j j) (hint (rM bS5 (hw5 i))) (fun j => hint (rM bS5 (hΩ2 i j
-      j))) (fun j => hint (rM bS5 (hFm5 i j))) (fun j => hint (rM bS5 (hF' i j j)))
-      (vorticityHeat_restrict bS5 (hheat5 i)) (fun j => vorticity_weakPartial_restrict bS5 (hdw i
-      j)) (fun j => vorticity_weakPartial_restrict bS5 (hdΩ i j j)) (fun j =>
-      vorticity_weakPartial_restrict bS5 (vorticityFlux_weakDeriv hWo5 hWb5 hU5 hG5 hΩ1 hdU5 hdw i
-      j j)) ψ hψ hψc hψS
+    exact vorticityHeat_timeDeriv (g := fun j => Ω1 i j) (h := fun j => Ω2 i j j)
+      (F := fun j z => -(U j z * vorticityCurl G i z - vorticityCurl G j z * U i z))
+      (Fd := fun j => vorticityFluxDeriv U G Ω1 i j j) (hint (rM bS5 (hw5 i)))
+      (fun j => hint (rM bS5 (hΩ2 i j j))) (fun j => hint (rM bS5 (hFm5 i j)))
+      (fun j => hint (rM bS5 (hF' i j j))) (vorticityHeat_restrict bS5 (hheat5 i))
+      (fun j => vorticity_weakPartial_restrict bS5 (hdw i j))
+      (fun j => vorticity_weakPartial_restrict bS5 (hdΩ i j j))
+      (fun j => vorticity_weakPartial_restrict bS5
+        (vorticityFlux_weakDeriv hWo5 hWb5 hU5 hG5 hΩ1 hdU5 hdw i j j)) ψ hψ hψc hψS
   · filter_upwards [ae_restrict_of_ae_restrict_of_subset bSB hGb,
       ae_restrict_of_ae_restrict_of_subset bS5 hUb5, ae_all_iff.2 hωS] with z hGz hUz hωz i
     change |(∑ j : Fin 3, Ω2 i j j z + ∑ j : Fin 3, vorticityFluxDeriv U G Ω1 i j j z) -
@@ -592,7 +644,7 @@ theorem vorticityRegularity_box_quantified (M K₀ : ℝ) (hM : 0 ≤ M) : ∃ K
       linarith only [ht.1]
     obtain ⟨Gt, Ht, hGt, hHt, hbound⟩ := hωslice i t ht'
     exact ⟨Gt, Ht, hGt, hHt, hbound⟩
-  · have hsqrt := Real.sqrt_le_sqrt hW21intBound
-    simpa [Cw, S, Dt] using hsqrt
+  · exact vorticityRegularity_boxEnergy_sqrt_le bS5 U G Ω1 D2 Ω2 ω Dt (ae_all_iff.2 hωS)
+      (fun i z => rfl) hωLp hDtLp hw5 hFm5 hΩ1 hF' hΩ2 hF'' hKw hK1 hK2
 
 end ESS

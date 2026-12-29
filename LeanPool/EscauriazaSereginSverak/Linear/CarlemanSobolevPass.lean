@@ -1475,7 +1475,8 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
   have hOperator := mollifiedResidualOperator_eq (Vseq := Vseq) (T0 := T0)
     (H0 := H0) (Rseq := Rseq) δ hδpos r K'
     (by intro n hn z hz; exact ⟨(hBridge n hn z hz).2.1, (hBridge n hn z hz).2.2⟩)
-    (by intro n i z change spaceTimeMollify (fun q => T0 q i) (δ n) (hδpos n) z +
+    (by intro n i z
+        change spaceTimeMollify (fun q => T0 q i) (δ n) (hδpos n) z +
           ∑ j, spaceTimeMollify (fun q => H0 q i j j) (δ n) (hδpos n) z = familyState.Rseq n z i
         rw [familyState.RseqMollify n z i]
         exact (congrFun (hoperatorMollify n i) z).symm)

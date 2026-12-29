@@ -87,7 +87,7 @@ private theorem lps_prod_slice_memLp_ae {c d : ℝ} {F : Vec3 × ℝ → ℝ}
 theorem lpsSmoothCompactFields_component (ψ : lpsSmoothCompactFields) (i : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => (ψ : Vec3 → Vec3) x i) ∧
       HasCompactSupport (fun x => (ψ : Vec3 → Vec3) x i) :=
-  ⟨contDiff_pi.1 ψ.2.1 i, ψ.2.2.comp_left (g := fun w : Vec3 => w i) rfl⟩
+  ⟨contDiff_pi.1 ψ.property.1 i, ψ.property.2.comp_left (g := fun w : Vec3 => w i) rfl⟩
 
 /-- The test data of a vector field: its components and their first partials. -/
 @[expose] def lpsTestData :
@@ -247,7 +247,7 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
     let Ψ : Vec3 → Vec3 := ψ
     let φ : ParabolicPoint → Vec3 := fun z => χ z.2 • Ψ z.1
     have hφ : φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo c d) :=
-      lps_separated_smul_test_mem hχ hχc hχs ψ.2.1 ψ.2.2
+      lps_separated_smul_test_mem hχ hχc hχs ψ.property.1 ψ.property.2
     have hsp : ∀ (i j : Fin 3) (z : ParabolicPoint),
         spatialPartial (fun y => φ y i) j z = χ z.2 * spatialDeriv (fun x => Ψ x i) j z.1 :=
       fun i j z => lps_separated_spatialPartial (lpsSmoothCompactFields_component ψ i).1 j z

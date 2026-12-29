@@ -237,27 +237,60 @@ private theorem forcedHeat_fourth_root_bound
       norm_num
     _ ≤ C * (a₅₂ + a₂) := mul_le_mul_of_nonneg_right hC4 (by positivity)
 
+/-- The `3/2` power of a quantity bounded by `M²` is at most `(M²)^{1/2}` times it. -/
+private theorem forcedHeat_three_halves_le {y M : ℝ} (hy : 0 ≤ y) (hyM : y ≤ M ^ 2) :
+    y ^ (3 / 2 : ℝ) ≤ (M ^ 2) ^ (1 / 2 : ℝ) * y := by
+  calc
+    y ^ (3 / 2 : ℝ) = y ^ (1 / 2 : ℝ) * y ^ (1 : ℝ) := by
+      rw [← Real.rpow_add' hy (by norm_num)]
+      norm_num
+    _ ≤ (M ^ 2) ^ (1 / 2 : ℝ) * y := by
+      rw [Real.rpow_one]
+      exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hy hyM (by norm_num)) hy
+
+/-- A bound `I ≤ K B^s` with `s r = 2/5` gives a linear bound for `I^r` in terms of any
+quantity controlling `B^{2/5}`. -/
+private theorem forcedHeat_critical_root_bound {I K B a r s : ℝ}
+    (hK : 0 ≤ K) (hB : 0 ≤ B) (hI : 0 ≤ I) (hr : 0 ≤ r) (hsr : s * r = 2 / 5)
+    (h : I ≤ K * B ^ s) (hB25 : B ^ (2 / 5 : ℝ) ≤ 3 * a) :
+    I ^ r ≤ 3 * K ^ r * a := by
+  calc
+    I ^ r ≤ (K * B ^ s) ^ r := Real.rpow_le_rpow hI h hr
+    _ = K ^ r * B ^ (2 / 5 : ℝ) := by
+      rw [Real.mul_rpow hK (Real.rpow_nonneg hB s), ← Real.rpow_mul hB, hsr]
+    _ ≤ K ^ r * (3 * a) := mul_le_mul_of_nonneg_left hB25 (Real.rpow_nonneg hK r)
+    _ = 3 * K ^ r * a := by ring
+
 /-- The zero-data forced heat estimates for smooth compactly supported tensors
 supported in positive times, with an absolute constant: the smooth-data form of
 `lem:pv-stokes` for the componentwise heat reformulation. -/
-theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
-    (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => G i j p)) → (∀ i j, HasCompactSupport (fun p
-    : Vec3 × ℝ => G i j p)) → (∀ i j, tsupport (fun p : Vec3 × ℝ => G i j p) ⊆ {p | 0 < p.2}) → ∀
-    τ : ℝ, 0 < τ → (∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ≤
-    ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2 (volume.restrict (CKN.spaceTimeSet
-    (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧ eLpNorm (fun z => fun i j => CKN.spatialPartial (fun w =>
-    forcedHeat G w i) j z) 2 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))
-    ≤ ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2 (volume.restrict
-    (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧ (∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 =>
-    forcedHeat G (x, t)) 3 volume ≤ ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z)
-    (ENNReal.ofReal (5 / 2)) (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))))
-    ∧ eLpNorm (forcedHeat G) 5 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0
-    τ))) ≤ ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
-    (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧ eLpNorm (forcedHeat G)
-    4 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤ ENNReal.ofReal C *
-    (eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2)) (volume.restrict
-    (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) + eLpNorm (fun z => fun i j => G i j z) 2
-    (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) := by
+theorem forcedHeat_smooth_estimates :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
+      (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => G i j p)) →
+      (∀ i j, HasCompactSupport (fun p : Vec3 × ℝ => G i j p)) →
+      (∀ i j, tsupport (fun p : Vec3 × ℝ => G i j p) ⊆ {p | 0 < p.2}) →
+      ∀ τ : ℝ, 0 < τ →
+        (∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ≤
+          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧
+        eLpNorm (fun z => fun i j => CKN.spatialPartial (fun w => forcedHeat G w i) j z) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤
+          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
+        (∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 3 volume ≤
+          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧
+        eLpNorm (forcedHeat G) 5
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤
+          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
+        eLpNorm (forcedHeat G) 4
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤
+          ENNReal.ofReal C *
+            (eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
+              (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) +
+            eLpNorm (fun z => fun i j => G i j z) 2
+              (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) := by
   set Kc : ℝ := criticalResponseConstant
   set K4 : ℝ := responseL4Constant
   have hKc : 0 ≤ Kc := criticalResponseConstant_nonneg
@@ -298,7 +331,8 @@ theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 →
     have hn := (hq p).1
     have hsq := vec3EuclideanNorm_sq (responseVec g p)
     nlinarith only [hn, hsq, vec3EuclideanNorm_nonneg (responseVec g p)]
-  have hZq (p : Vec3 × ℝ) : ‖responseVec g p‖ ≤ q p ^ (1 / 2 : ℝ) := norm_le_sqrt_sum_sq _
+  have hZq (p : Vec3 × ℝ) : ‖responseVec g p‖ ≤ q p ^ (1 / 2 : ℝ) :=
+    norm_le_sqrt_sum_sq _
   set E2 : ℝ := ∫ p, ∑ i : Fin 3, ∑ j : Fin 3, (g i j p) ^ 2 ∂μ
   set B : ℝ := ∫ p, (∑ i : Fin 3, ∑ j : Fin 3, (g i j p) ^ 2) ^ (5 / 4 : ℝ) ∂μ
   have hE20 : 0 ≤ E2 := integral_nonneg fun p =>
@@ -332,9 +366,10 @@ theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 →
     obtain ⟨hqint, hqle⟩ := hslice t ht
     have hsc : Continuous (fun x : Vec3 => ((x, t) : Vec3 × ℝ)) :=
       continuous_id.prodMk continuous_const
-    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := volume) (r := 2) (by norm_num) (f := fun x :
-      Vec3 => responseVec g (x, t)) (Q := fun x => q (x, t)) (hZc.comp hsc).aestronglyMeasurable
-      (hqc.comp hsc).aestronglyMeasurable (fun x => hq0 _) (fun x => hZq _) (by
+    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := volume) (r := 2) (by norm_num)
+      (f := fun x : Vec3 => responseVec g (x, t)) (Q := fun x => q (x, t))
+      (hZc.comp hsc).aestronglyMeasurable (hqc.comp hsc).aestronglyMeasurable
+      (fun x => hq0 _) (fun x => hZq _) (by
         simp_rw [show (2 : ℝ) / 2 = 1 by norm_num, Real.rpow_one]
         exact hqint)
     simp_rw [show (2 : ℝ) / 2 = 1 by norm_num, Real.rpow_one] at hbound
@@ -354,9 +389,10 @@ theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 →
       Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _
     have hTc : Continuous (fun q : Vec3 × ℝ => fun i j => responseGrad g j q i) :=
       continuous_pi fun i => continuous_pi fun j => (continuous_apply i).comp (hGrc j)
-    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := μ) (r := 2) (by norm_num) (f := fun q : Vec3 ×
-      ℝ => fun i j => responseGrad g j q i) (Q := S) hTc.aestronglyMeasurable
-      hAint.aestronglyMeasurable hS0 (fun p => tensor_norm_le_sqrt_sum_sq _) (by
+    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := μ) (r := 2) (by norm_num)
+      (f := fun q : Vec3 × ℝ => fun i j => responseGrad g j q i) (Q := S)
+      hTc.aestronglyMeasurable hAint.aestronglyMeasurable hS0
+      (fun p => tensor_norm_le_sqrt_sum_sq _) (by
         simp_rw [show (2 : ℝ) / 2 = 1 by norm_num, Real.rpow_one]
         exact hAint)
     simp_rw [show (2 : ℝ) / 2 = 1 by norm_num, Real.rpow_one] at hbound
@@ -371,36 +407,22 @@ theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 →
     obtain ⟨hqint, _⟩ := hslice t ht
     have hsc : Continuous (fun x : Vec3 => ((x, t) : Vec3 × ℝ)) :=
       continuous_id.prodMk continuous_const
-    have hq32 (x : Vec3) : q (x, t) ^ (3 / 2 : ℝ) ≤ (M ^ 2) ^ (1 / 2 : ℝ) * q (x, t) := by
-      calc
-        q (x, t) ^ (3 / 2 : ℝ) = q (x, t) ^ (1 / 2 : ℝ) * q (x, t) ^ (1 : ℝ) := by
-          rw [← Real.rpow_add' (hq0 _) (by norm_num)]
-          norm_num
-        _ ≤ (M ^ 2) ^ (1 / 2 : ℝ) * q (x, t) := by
-          rw [Real.rpow_one]
-          exact mul_le_mul_of_nonneg_right
-            (Real.rpow_le_rpow (hq0 _) (hqM _) (by norm_num)) (hq0 _)
     have hq32int : Integrable (fun x : Vec3 => q (x, t) ^ (3 / 2 : ℝ)) :=
       (hqint.const_mul _).mono' ((hqc.comp hsc).rpow_const
-        fun _ => Or.inr (by norm_num)).aestronglyMeasurable (Eventually.of_forall fun x => by
+        fun _ => Or.inr (by norm_num)).aestronglyMeasurable
+        (Eventually.of_forall fun x => by
           rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (hq0 _) _)]
-          exact hq32 x)
-    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := volume) (r := 3) (by norm_num) (f := fun x :
-      Vec3 => responseVec g (x, t)) (Q := fun x => q (x, t)) (hZc.comp hsc).aestronglyMeasurable
-      (hqc.comp hsc).aestronglyMeasurable (fun x => hq0 _) (fun x => hZq _) hq32int
+          exact forcedHeat_three_halves_le (hq0 _) (hqM _))
+    have hbound := eLpNorm_le_of_norm_le_sqrt (μ := volume) (r := 3) (by norm_num)
+      (f := fun x : Vec3 => responseVec g (x, t)) (Q := fun x => q (x, t))
+      (hZc.comp hsc).aestronglyMeasurable (hqc.comp hsc).aestronglyMeasurable
+      (fun x => hq0 _) (fun x => hZq _) hq32int
     rw [hZfun, show (3 : ℝ≥0∞) = ENNReal.ofReal 3 by norm_num]
     refine hbound.trans (hfinal (c := 3 * Kc ^ (1 / 3 : ℝ)) ?_ ?_ ha₅₂)
     · have hcrit := (response_critical_estimate hG hGc hGpos hτ.le).2 t ht
       have hI0 : 0 ≤ ∫ x, q (x, t) ^ (3 / 2 : ℝ) := integral_nonneg fun x =>
         Real.rpow_nonneg (hq0 _) _
-      calc
-        (∫ x, q (x, t) ^ (3 / 2 : ℝ)) ^ (1 / 3 : ℝ) ≤ (Kc * B ^ (6 / 5 : ℝ)) ^ (1 / 3 : ℝ) :=
-          Real.rpow_le_rpow hI0 hcrit (by norm_num)
-        _ = Kc ^ (1 / 3 : ℝ) * B ^ (2 / 5 : ℝ) := by
-          rw [Real.mul_rpow hKc (by positivity), ← Real.rpow_mul hB0]
-          norm_num
-        _ ≤ Kc ^ (1 / 3 : ℝ) * (3 * a₅₂) := mul_le_mul_of_nonneg_left hB25 (by positivity)
-        _ = 3 * Kc ^ (1 / 3 : ℝ) * a₅₂ := by ring
+      exact forcedHeat_critical_root_bound hKc hB0 hI0 (by norm_num) (by norm_num) hcrit hB25
     · exact hconstantBounds.2.1
   · -- space-time `L⁵`
     obtain ⟨h5int, _⟩ := response_rpow_five_le hG hGc hGpos hτ.le
@@ -414,14 +436,8 @@ theorem forcedHeat_smooth_estimates : ∃ C : ℝ, 0 ≤ C ∧ ∀ G : Fin 3 →
     · have hcrit := (response_critical_estimate hG hGc hGpos hτ.le).1
       have hI0 : 0 ≤ ∫ p, q p ^ (5 / 2 : ℝ) ∂μ := integral_nonneg fun p =>
         Real.rpow_nonneg (hq0 _) _
-      calc
-        (∫ p, q p ^ (5 / 2 : ℝ) ∂μ) ^ (1 / 5 : ℝ) ≤ (Kc * B ^ 2) ^ (1 / 5 : ℝ) :=
-          Real.rpow_le_rpow hI0 hcrit (by norm_num)
-        _ = Kc ^ (1 / 5 : ℝ) * B ^ (2 / 5 : ℝ) := by
-          rw [Real.mul_rpow hKc (by positivity), ← Real.rpow_natCast, ← Real.rpow_mul hB0]
-          norm_num
-        _ ≤ Kc ^ (1 / 5 : ℝ) * (3 * a₅₂) := mul_le_mul_of_nonneg_left hB25 (by positivity)
-        _ = 3 * Kc ^ (1 / 5 : ℝ) * a₅₂ := by ring
+      exact forcedHeat_critical_root_bound (s := 2) hKc hB0 hI0 (by norm_num) (by norm_num)
+        (by rw [Real.rpow_two]; exact hcrit) hB25
     · exact hconstantBounds.2.2.1
   · -- space-time `L⁴`
     rw [eLpNorm_spaceTimeSet_eq_window, show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num]

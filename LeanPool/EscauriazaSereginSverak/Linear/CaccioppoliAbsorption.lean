@@ -730,16 +730,21 @@ private theorem caccioppoli_localized_energy_identity
 /-- A compactly supported cutoff turns the differential inequality into a weighted
 spatial energy estimate (`lem:caccioppoli`). -/
 theorem caccioppoliWeightedEnergyBound {Ω : Set Vec3} {I : Set ℝ} (hΩ : IsOpen Ω) (hI : IsOpen I)
-    (r c₁ Csp Ctime : ℝ) (hr : 0 < r) (hc₁ : 0 ≤ c₁) (hCsp : 0 ≤ Csp) {w : ParabolicPoint → Vec3}
-    {Dw : ParabolicPoint → Fin 3 → Vec3} {D2w : ParabolicPoint → Fin 3 → Fin 3 → Vec3} {Dtw :
-    ParabolicPoint → Vec3} (hderiv : HasSpaceTimeWeakDerivs Ω I w Dw D2w Dtw) (hL2 : (∫⁻ z in
-    spaceTimeSet Ω I, ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) + ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 :
-    ℝ)) < ⊤) (hineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet Ω I)), vec3EuclideanNorm (fun i => Dtw
-    z i + ∑ j, D2w z i j j) ≤ c₁ * (vec3EuclideanNorm (w z) + Real.sqrt (spatialGradientSq w Dw
-    z))) {φ : Vec3 × ℝ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ) {δ₀ : ℝ} (hδ₀
-    : 0 < δ₀) (hbuffer : ∀ q ∈ tsupport φ, Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I) (hφrange : ∀ q,
-    0 ≤ φ q ∧ φ q ≤ 1) (hspatial : ∀ q, ∑ j : Fin 3, ((fderiv ℝ φ q) (basisVec j, 0)) ^ 2 ≤ Csp /
-    r ^ 2 * φ q) (htime : ∀ q, -Ctime / r ^ 2 ≤ (fderiv ℝ φ q) (0, 1)) :
+    (r c₁ Csp Ctime : ℝ) (hr : 0 < r) (hc₁ : 0 ≤ c₁) (hCsp : 0 ≤ Csp)
+    {w : ParabolicPoint → Vec3} {Dw : ParabolicPoint → Fin 3 → Vec3}
+    {D2w : ParabolicPoint → Fin 3 → Fin 3 → Vec3} {Dtw : ParabolicPoint → Vec3}
+    (hderiv : HasSpaceTimeWeakDerivs Ω I w Dw D2w Dtw)
+    (hL2 : (∫⁻ z in spaceTimeSet Ω I, ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
+        ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet Ω I)),
+      vec3EuclideanNorm (fun i => Dtw z i + ∑ j, D2w z i j j) ≤ c₁ * (vec3EuclideanNorm (w z) +
+          Real.sqrt (spatialGradientSq w Dw z)))
+    {φ : Vec3 × ℝ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+    (hφc : HasCompactSupport φ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
+    (hbuffer : ∀ q ∈ tsupport φ, Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I)
+    (hφrange : ∀ q, 0 ≤ φ q ∧ φ q ≤ 1)
+    (hspatial : ∀ q, ∑ j : Fin 3, ((fderiv ℝ φ q) (basisVec j, 0)) ^ 2 ≤ Csp / r ^ 2 * φ q)
+    (htime : ∀ q, -Ctime / r ^ 2 ≤ (fderiv ℝ φ q) (0, 1)) :
     let U : Set (Vec3 × ℝ) := Ω ×ˢ I
     let W : Vec3 × ℝ → Vec3 := fun q =>
       U.indicator (fun y => w (parabolicHomeomorph.symm y)) q
@@ -884,7 +889,8 @@ theorem caccioppoliWeightedEnergyBound {Ω : Set Vec3} {I : Set ℝ} (hΩ : IsOp
     Ctime r Q hdt (fun i q => W q i) hQint hdtQint hQnonneg htime htimeSumEq
   have hsourceBound := caccioppoli_integrated_source_bound c₁ φ W T H G
     (fun i => by simpa only [mul_comm, mul_left_comm, mul_assoc] using hsourceInt i)
-    (fun i j => by simpa only [mul_assoc] using hlapInt i j) hφWsqInt hφGint hsourcePoint
+    (fun i j => by simpa only [mul_assoc] using hlapInt i j)
+    hφWsqInt hφGint hsourcePoint
   have hcrossBound := caccioppoli_integrated_gradient_cross_bound
     φ Csp r W D hd G hcrossInt hWsqInt hφGint hcrossPoint
   have hgradTermInt (i j : Fin 3) : Integrable
@@ -919,7 +925,8 @@ theorem caccioppoliWeightedEnergyBound {Ω : Set Vec3} {I : Set ℝ} (hΩ : IsOp
     dsimp [E, S, X, Y]
     linarith only [henergyIdentity]
   have henergyBound := caccioppoli_energy_absorption_algebra
-    c₁ Csp Ctime r E N P E S X Y hc₁ hr hsource hcross htime hidentity' rfl hphiEnergyBound
+    c₁ Csp Ctime r E N P E S X Y hc₁ hr hsource hcross htime
+    hidentity' rfl hphiEnergyBound
   exact henergyBound
 
 end ESS

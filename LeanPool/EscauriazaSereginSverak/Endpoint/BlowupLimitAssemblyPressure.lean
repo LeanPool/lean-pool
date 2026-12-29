@@ -91,7 +91,7 @@ private theorem blowupLimitAssemblyPressure_global_Lthree_of_slices
       (ENNReal.mul_lt_top hJfin (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         hM.ne)).ne
   have hres : MemLp vm 3 (volume.restrict ((Set.univ : Set Vec3) ×ˢ J)) :=
-    memLp_iff.2 (hbound.trans_lt hfin)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hbound.trans_lt hfin)
   exact ((memLp_indicator_iff_restrict hSm.nullMeasurableSet).2 hres).ae_eq hind.symm
 
 private theorem blowupLimitAssemblyPressure_rescaled_slice_bound
@@ -139,37 +139,52 @@ private theorem blowupLimitAssemblyPressure_finite_window_bound
   exact ENNReal.ofReal_lt_top
 
 /-- The pressure-limit step of `prop:blowup-limit`. -/
-theorem blowupLimitAssembly_pressure_limit {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin
-    3 → Vec3} {p : ParabolicPoint → ℝ} (hu : AEStronglyMeasurable u (volume.restrict (spaceTimeSet
-    (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0)))) (hDu : AEStronglyMeasurable Du (volume.restrict
-    (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0)))) (hp : AEStronglyMeasurable p
-    (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0)))) (hL2 : essSup (fun t :
-    ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ)) (volume.restrict (Ioo (-1) 0)) < ⊤)
-    (henergy : (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0), ‖u z‖ₑ ^ (2 : ℝ) + ‖Du
-    z‖ₑ ^ (2 : ℝ)) < ⊤) (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict
-    (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0)))) (hL3 : essSup (fun t : ℝ => ∫⁻ x in
-    vec3Ball (0 : Vec3) 1, ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
-    (volume.restrict (Ioo (-1) 0)) < ⊤) (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin
-    3, HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
-    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ) (vec3Ball (0 : Vec3) 1)
-    (Ioo (-1) 0) → ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0), ∑ i : Fin 3, u z i *
-    spatialPartial ψ i z = 0) (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V :=
-    Vec3) (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) → ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo
-    (-1) 0), (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3, u
-    z i * u z j * spatialPartial (fun y => φ y i) j z + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j *
-    spatialPartial (fun y => φ y i) j z - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z -
-    ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0) (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ)
-    (hx₀ : x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ))) (ht₀ : t₀ ∈ Icc (-(1 / 4 : ℝ)) 0) (hr : ∀ k, 0 <
-    r k) (hr0 : Tendsto r atTop (nhds 0)) (U : ParabolicPoint → Vec3) (hU : Measurable U) (MU :
-    ℝ≥0∞) (hMU : MU < ⊤) (hUslice : ∀ᵐ t ∂(volume.restrict (Iio (0 : ℝ))), eLpNorm (fun x : Vec3
-    => vec3EuclideanNorm (U (x, t))) 3 volume ≤ MU) (hconv : ∀ R : ℝ, 0 < R → ∀ a : ℝ, a < 0 →
-    Tendsto (fun k => eLpNorm (fun z => blowupVelocity x₀ t₀ (r k) u z - U z) 3 (volume.restrict
-    (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0))) atTop (nhds 0)) : ∃ q : ParabolicPoint → ℝ, Measurable q
-    ∧ (∀ T : ℝ, 0 < T → MemLp q (3 / 2 : ℝ≥0∞) (volume.restrict (spaceTimeSet Set.univ (Ioo (-T)
-    0)))) ∧ (∀ R : ℝ, 0 < R → ∀ a : ℝ, a < 0 → Tendsto (fun k => eLpNorm (fun z => blowupPressure
-    x₀ t₀ (r k) p z - q z) (3 / 2 : ℝ≥0∞) (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0)))
-    atTop (nhds 0)) ∧ (U =ᵐ[volume.restrict (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 → q
-    =ᵐ[volume.restrict (vec3Ball (0 : Vec3) 1 ×ˢ Ioo (-1 : ℝ) 0)] 0) := by
+theorem blowupLimitAssembly_pressure_limit {u : ParabolicPoint → Vec3}
+    {Du : ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ}
+    (hu : AEStronglyMeasurable u (volume.restrict
+        (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
+    (hDu : AEStronglyMeasurable Du (volume.restrict
+        (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
+    (hp : AEStronglyMeasurable p (volume.restrict
+        (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
+    (hL2 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
+      (volume.restrict (Ioo (-1) 0)) < ⊤)
+    (henergy : (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
+      ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict
+        (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
+    (hL3 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
+        ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
+      (volume.restrict (Ioo (-1) 0)) < ⊤)
+    (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
+    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
+        (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
+      ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
+        ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
+    (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
+        (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
+      ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
+              u z i * u z j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
+          - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
+          - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
+    (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ) (hx₀ : x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ)))
+    (ht₀ : t₀ ∈ Icc (-(1 / 4 : ℝ)) 0) (hr : ∀ k, 0 < r k) (hr0 : Tendsto r atTop (nhds 0))
+    (U : ParabolicPoint → Vec3) (hU : Measurable U) (MU : ℝ≥0∞) (hMU : MU < ⊤)
+    (hUslice : ∀ᵐ t ∂(volume.restrict (Iio (0 : ℝ))),
+      eLpNorm (fun x : Vec3 => vec3EuclideanNorm (U (x, t))) 3 volume ≤ MU)
+    (hconv : ∀ R : ℝ, 0 < R → ∀ a : ℝ, a < 0 →
+      Tendsto (fun k => eLpNorm (fun z => blowupVelocity x₀ t₀ (r k) u z - U z) 3
+        (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0))) atTop (nhds 0)) :
+    ∃ q : ParabolicPoint → ℝ, Measurable q ∧ (∀ T : ℝ, 0 < T → MemLp q (3 / 2 : ℝ≥0∞)
+        (volume.restrict (spaceTimeSet Set.univ (Ioo (-T) 0)))) ∧
+      (∀ R : ℝ, 0 < R → ∀ a : ℝ, a < 0 →
+        Tendsto (fun k => eLpNorm (fun z => blowupPressure x₀ t₀ (r k) p z - q z)
+          (3 / 2 : ℝ≥0∞) (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0))) atTop (nhds 0)) ∧
+      (U =ᵐ[volume.restrict (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 →
+        q =ᵐ[volume.restrict (vec3Ball (0 : Vec3) 1 ×ˢ Ioo (-1 : ℝ) 0)] 0) := by
   obtain ⟨_, hind, hp₁, ⟨Mᵤ, hMᵤ, hsourceU⟩, ⟨Mₚ, hMₚ, hsourceP⟩, hp₂, hharm⟩ :=
     blowupLimitAssembly_source_pressure_data hu hDu hp hL2 henergy hpLp hL3 hgrad hS2 hS3
   set hF := pressureSplitTensor_memLp hu hDu henergy hL3 hgrad with hFdef
@@ -186,8 +201,9 @@ theorem blowupLimitAssembly_pressure_limit {u : ParabolicPoint → Vec3} {Du : P
   have hwindowFin := blowupLimitAssemblyPressure_finite_window_bound MU hMU
   have hUwin : ∀ n : ℕ, MemLp U 3 ((volume : Measure (Vec3 × ℝ)).restrict
       ((Set.univ : Set Vec3) ×ˢ Ioo (-((n : ℝ) + 1)) 0)) := fun n =>
-    memLp_iff.2 ((blowupLimitAssemblyPressure_memLp_three_of_slices hU
-      (hUsliceVec _) _).trans_lt (hwindowFin n))
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+      ((blowupLimitAssemblyPressure_memLp_three_of_slices hU (hUsliceVec _) _).trans_lt
+        (hwindowFin n))
   have hG : ∀ n i j, MemLp (blowupLimitAssemblyPressureWindowTensor U n i j)
       (ENNReal.ofReal (3 / 2 : ℝ)) volume := fun n i j =>
     blowupLimitAssemblyPressure_tensor_memLp_of_restrict

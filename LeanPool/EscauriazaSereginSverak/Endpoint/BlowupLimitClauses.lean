@@ -129,8 +129,9 @@ private theorem blowupLimitClauses_pressureWindowMemLp
     exact ENNReal.ofReal_lt_top
   have hUwin : ∀ n : ℕ, MemLp U 3 ((volume : Measure (Vec3 × ℝ)).restrict
       ((Set.univ : Set Vec3) ×ˢ Ioo (-((n : ℝ) + 1)) 0)) := fun n =>
-    memLp_iff.2 ((blowupLimitAssemblyPressure_memLp_three_of_slices hU
-      (hUsliceVec _) _).trans_lt (hwindowFin n))
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+      ((blowupLimitAssemblyPressure_memLp_three_of_slices hU (hUsliceVec _) _).trans_lt
+        (hwindowFin n))
   have hG : ∀ n i j, MemLp (blowupLimitAssemblyPressureWindowTensor U n i j)
       (ENNReal.ofReal (3 / 2 : ℝ)) volume := fun n i j =>
     blowupLimitAssemblyPressure_tensor_memLp_of_restrict

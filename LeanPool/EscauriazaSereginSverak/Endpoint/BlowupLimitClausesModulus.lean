@@ -141,8 +141,8 @@ private theorem blowupLimitClauses_gradient_memLp_on_window
     (hDf : Measurable Df) (hDfae : Df =ᵐ[volume] Dtrue)
     (hfin : (∫⁻ z in Q, ‖spatialGradientSq f Dtrue z‖ₑ) < ⊤) :
     MemLp Df 2 (volume.restrict Q) := by
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-    hDf.aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hDf.aestronglyMeasurable]
   apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
   apply ne_of_lt
   calc
@@ -227,7 +227,7 @@ private theorem blowupLimitClauses_pressure_memLp_on_window
       MemLp P (3 / 2 : ℝ≥0∞) (volume.restrict Q) := by
   have hPQ : eLpNorm P (3 / 2 : ℝ≥0∞) (volume.restrict Q) ≤ ENNReal.ofReal B :=
     (eLpNorm_mono_measure _ hμle).trans hPbig
-  exact ⟨hPQ, memLp_iff.2 (hPQ.trans_lt ENNReal.ofReal_lt_top)⟩
+  exact ⟨hPQ, (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hPQ.trans_lt ENNReal.ofReal_lt_top)⟩
 
 private theorem blowupLimitClauses_compact_window_finite
     {K : Set Vec3} (hK : IsCompact K) (a : ℝ) :
@@ -286,7 +286,7 @@ theorem blowupLimitClauses_pairing_modulus {u : ParabolicPoint → Vec3}
       ∀ s t : Icc (-(3 / 4 : ℝ) ^ 2) 0, (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v t y i * ψ y i) -
         (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ), ∑ i : Fin 3, v s y i * ψ y i) =
-        ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
+        ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
           - (∑ i : Fin 3, ∑ j : Fin 3, Du (y,τ) i j * spatialDeriv (fun z => ψ z i) j y)
           + p (y,τ) * ∑ i : Fin 3, spatialDeriv (fun z => ψ z i) i y

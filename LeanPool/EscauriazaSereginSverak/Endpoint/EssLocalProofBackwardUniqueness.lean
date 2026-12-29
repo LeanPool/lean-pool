@@ -523,19 +523,24 @@ private theorem essLocal_reflectedCylinderGeometry
 
 /-- The terminal vorticity extension vanishes on a fixed exterior half-space
 throughout its two-unit past slab, by two applications of backward uniqueness. -/
-theorem essLocal_exteriorVorticityZero_halfSpace (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C) (ω :
-    ParabolicPoint → Vec3) (Dω : ParabolicPoint → Fin 3 → Vec3) (D2ω : ParabolicPoint → Fin 3 →
-    Fin 3 → Vec3) (Dtω : ParabolicPoint → Vec3) (hωCont : ContinuousOn ω (spaceTimeSet {x : Vec3 |
-    R < vec3EuclideanNorm x} (Ioc (-2 : ℝ) 0))) (hωtop : ∀ x : Vec3, R < vec3EuclideanNorm x → ω
-    (x, 0) = 0) (hωbound : ∀ x : Vec3, R < vec3EuclideanNorm x → ∀ t ∈ Ioc (-2 : ℝ) 0,
-    vec3EuclideanNorm (ω (x, t)) ≤ C) (hωderiv : HasSpaceTimeWeakDerivs {x : Vec3 | R <
-    vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0) ω Dω D2ω Dtω) (hωL2 : ∀ S : Set ParabolicPoint, S ⊆
-    spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0) → Bornology.IsBounded S →
-    (∫⁻ z in S, ‖ω z‖ₑ ^ (2 : ℝ) + ‖Dω z‖ₑ ^ (2 : ℝ) + ‖D2ω z‖ₑ ^ (2 : ℝ) + ‖Dtω z‖ₑ ^ (2 : ℝ)) <
-    ⊤) (hωineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x} (Ioo
-    (-2 : ℝ) 0))), vec3EuclideanNorm (fun i => Dtω z i - ∑ j, D2ω z i j j) ≤ C *
-    (vec3EuclideanNorm (ω z) + Real.sqrt (spatialGradientSq ω Dω z))) : ∀ x : Vec3, R < x 2 → ∀ t
-    ∈ Ioo (-2 : ℝ) 0, ω (x, t) = 0 := by
+theorem essLocal_exteriorVorticityZero_halfSpace (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C)
+    (ω : ParabolicPoint → Vec3) (Dω : ParabolicPoint → Fin 3 → Vec3)
+    (D2ω : ParabolicPoint → Fin 3 → Fin 3 → Vec3) (Dtω : ParabolicPoint → Vec3)
+    (hωCont : ContinuousOn ω (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x} (Ioc (-2 : ℝ) 0)))
+    (hωtop : ∀ x : Vec3, R < vec3EuclideanNorm x → ω (x, 0) = 0)
+    (hωbound : ∀ x : Vec3, R < vec3EuclideanNorm x → ∀ t ∈ Ioc (-2 : ℝ) 0,
+      vec3EuclideanNorm (ω (x, t)) ≤ C)
+    (hωderiv : HasSpaceTimeWeakDerivs {x : Vec3 | R < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0)
+      ω Dω D2ω Dtω)
+    (hωL2 : ∀ S : Set ParabolicPoint, S ⊆ spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
+        (Ioo (-2 : ℝ) 0) → Bornology.IsBounded S →
+      (∫⁻ z in S, ‖ω z‖ₑ ^ (2 : ℝ) + ‖Dω z‖ₑ ^ (2 : ℝ) +
+          ‖D2ω z‖ₑ ^ (2 : ℝ) + ‖Dtω z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hωineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
+        (Ioo (-2 : ℝ) 0))),
+      vec3EuclideanNorm (fun i => Dtω z i - ∑ j, D2ω z i j j) ≤ C * (vec3EuclideanNorm (ω z) +
+            Real.sqrt (spatialGradientSq ω Dω z))) :
+    ∀ x : Vec3, R < x 2 → ∀ t ∈ Ioo (-2 : ℝ) 0, ω (x, t) = 0 := by
   let Ω : Set Vec3 := {x | R < vec3EuclideanNorm x}
   let H : Set Vec3 := {x | 0 < x 2}
   let c : Vec3 := fun i => if i = 2 then R else 0

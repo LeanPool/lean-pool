@@ -210,7 +210,7 @@ private theorem localDivCurlWhole_mollify_memLp {f : Vec3 → ℝ}
   have hfinite : eLpNorm
       (CKN.mollify f (localDivCurlWholeRadius n) (localDivCurlWholeRadius_pos n))
       2 volume < ∞ := hbound.trans_lt hf.eLpNorm_lt_top
-  exact hfinite
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hfinite
 
 private theorem localDivCurlWhole_mollify_tendsto {f : Vec3 → ℝ}
     (hf : MemLp f 2 volume) :

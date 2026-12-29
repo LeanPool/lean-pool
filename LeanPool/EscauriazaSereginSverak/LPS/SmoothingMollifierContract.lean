@@ -103,7 +103,7 @@ theorem lps_wordDeriv_convolution_memLp
     MemLp (wordDeriv α
       (convolution κ f (ContinuousLinearMap.lsmul ℝ ℝ) volume))
       2 volume := by
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (lps_wordDeriv_convolution_eLpNorm_le
     hκ hκc hκnonneg hκone hf hfL2 α).trans_lt
       (hfL2 α).eLpNorm_lt_top
@@ -155,7 +155,7 @@ theorem lps_sobolevNormSq_convolution_le
   have hconvMem : MemLp
       (convolution κ (wordDeriv α f)
         (ContinuousLinearMap.lsmul ℝ ℝ) volume) 2 volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (CKN.young_convolution_nonneg_integral_one_of_aemeasurable
         (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)
         hκnonneg (hκ.continuous.integrable_of_hasCompactSupport hκc)

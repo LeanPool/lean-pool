@@ -273,7 +273,7 @@ theorem heatOrbit_memLp_five {b : Vec3 → Vec3} (hb : MemLp b 3 volume) {τ : �
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) := by
   obtain ⟨C, _, h5⟩ := heatOrbit_five_smooth
   obtain ⟨-, hbound⟩ := heatOrbit_five_of_memLp_three h5 hb hτ
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact hbound.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hb.eLpNorm_lt_top)
 
 /-- The heat orbit of an `L² ∩ L³` datum lies in `L⁴(Q_τ)`, as used by the
@@ -284,7 +284,7 @@ theorem heatOrbit_memLp_four {b : Vec3 → Vec3} (hb2 : MemLp b 2 volume)
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) := by
   obtain ⟨C, _, h⟩ := pvHeatCritical
   have hbound := (h b hb3 τ hτ).2 hb2
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact hbound.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     (ENNReal.add_lt_top.2 ⟨hb2.eLpNorm_lt_top, hb3.eLpNorm_lt_top⟩))
 
