@@ -100,7 +100,7 @@ theorem kaehlerResidueTerm_support_subset
     {D : Divisor K F} {α : Place K F → F} (hα : α ∈ adeleBdd D) :
     Function.support (kaehlerResidueTerm ω α) ⊆ ↑(D - canonicalDivisorOf hω).support := by
   intro v hv
-  rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sub_apply, ne_eq, sub_eq_zero]
+  rw [Finset.mem_coe, Finsupp.mem_support_iff, sub_apply, ne_eq, sub_eq_zero]
   intro hDω
   apply hv
   refine kaehlerResidueTerm_eq_zero_of_ord_nonneg ?_

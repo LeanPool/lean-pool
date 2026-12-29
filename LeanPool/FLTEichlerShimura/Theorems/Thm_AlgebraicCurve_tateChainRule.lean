@@ -762,16 +762,15 @@ theorem span_irreducible_eq_completionIdeal_pow_one
 def quotientEquivKAlg (n : ℕ) :
     (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n)
       ≃ₐ[K] (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n) :=
-  { kwF4R1V410a_quotientEquiv u n with
-    commutes' := fun k => by
-      change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
-      rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
-          (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
-        Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
-        IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
-          (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
-        Ideal.Quotient.algebraMap_eq,
-        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers] }
+  .ofCommutes (kwF4R1V410a_quotientEquiv u n) fun k => by
+    change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
+    rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
+        (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
+      Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
+      IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
+        (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
+      Ideal.Quotient.algebraMap_eq,
+      IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers]
 
 def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
     (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))

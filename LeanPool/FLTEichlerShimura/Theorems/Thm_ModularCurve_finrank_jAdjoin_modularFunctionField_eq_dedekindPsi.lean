@@ -116,7 +116,7 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
   let eₐ : (IntermediateField.adjoin 𝕃 ({ModularCurve.jqN N} : Set (LaurentSeries ℚ))) ≃ₐ[𝕃] 𝔽 :=
-    AlgEquiv.ofRingEquiv (f := e) fun _ => Subtype.ext rfl
+    AlgEquiv.ofCommutes (e := e) fun _ => Subtype.ext rfl
   rw [← eₐ.toLinearEquiv.finrank_eq]
   exact ModularCurve.finrank_adjoin_jqN_eq_dedekindPsi N
 

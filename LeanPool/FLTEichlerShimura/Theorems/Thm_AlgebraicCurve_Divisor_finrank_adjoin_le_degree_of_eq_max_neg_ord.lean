@@ -160,7 +160,7 @@ theorem solution
     rcases eq_or_ne (u i) 0 with h0 | h0
     · exact Or.inl h0
     refine Or.inr fun v => ?_
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul]
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul]
     rcases le_or_gt 0 (v.ord x) with hvx | hvx
     · have hDv0 : D v = 0 := by rw [hD]; exact max_eq_left (by omega)
       rw [hDv0, mul_zero, neg_zero]
@@ -199,9 +199,9 @@ theorem solution
     have hxj0 : (x : F) ^ j ≠ 0 := pow_ne_zero j hx0
     rw [v.ord_mul hxj0 hui0, show ((x : F) ^ j) = x ^ (j : ℤ) from (zpow_natCast x j).symm,
       v.ord_zpow]
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul]
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul]
     have huiL := (mem_lSpace_iff_ord.mp (hc i)).resolve_left hui0 v
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul] at huiL
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul] at huiL
     rcases le_or_gt 0 (v.ord x) with hvx | hvx
     · have hDv0 : D v = 0 := by rw [hD]; exact max_eq_left (by omega)
       rw [hDv0, mul_zero, neg_zero]

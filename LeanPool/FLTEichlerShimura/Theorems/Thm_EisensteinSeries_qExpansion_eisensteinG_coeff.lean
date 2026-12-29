@@ -227,7 +227,7 @@ theorem qExpansion_coeff_eq [NeZero N] (hk : 3 ≤ k) (a : Fin 2 → ZMod N) {c 
   have hA : AnalyticAt ℂ (cuspFunction N ⇑(eisensteinGSIF N k a)) 0 :=
     analyticAt_cuspFunction_zero hN (periodic_eisensteinG k a) (eisensteinGSIF_mdifferentiable hk a)
       (isBoundedAtImInfty_eisensteinG a hk)
-  have := qExpansion_coeff_unique (eisensteinGSIF N k a) hN hA (c := c)
+  have := qExpansion_coeff_unique hN hA (c := c)
     (fun τ => by have h__af := hsum τ; simp only [smul_eq_mul] at h__af ⊢; exact h__af) n
   rw [coe_eisensteinGSIF] at this
   exact this.symm

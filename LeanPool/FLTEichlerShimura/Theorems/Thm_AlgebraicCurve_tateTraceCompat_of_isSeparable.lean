@@ -1117,16 +1117,15 @@ theorem span_irreducible_eq_completionIdeal_pow_one
 def quotientEquivKAlg (n : ℕ) :
     (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n)
       ≃ₐ[K] (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n) :=
-  { kwF4R1V410a_quotientEquiv u n with
-    commutes' := fun k => by
-      change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
-      rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
-          (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
-        Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
-        IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
-          (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
-        Ideal.Quotient.algebraMap_eq,
-        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers] }
+  .ofCommutes (kwF4R1V410a_quotientEquiv u n) fun k => by
+    change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
+    rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
+        (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
+      Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
+      IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
+        (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
+      Ideal.Quotient.algebraMap_eq,
+      IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers]
 
 def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
     (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))
@@ -1473,10 +1472,10 @@ theorem finrankTrace_conj (e : M ≃ₗ[K] N) (φ : M →ₗ[K] M)
     finrankTrace (e.conj φ) = finrankTrace φ := by
   have hgf : ((e : M →ₗ[K] N) ∘ₗ φ) ∘ₗ (e.symm : N →ₗ[K] M) = e.conj φ := by
     apply LinearMap.ext; intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.conj_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.conj_apply]
   have hfg : (e.symm : N →ₗ[K] M) ∘ₗ ((e : M →ₗ[K] N) ∘ₗ φ) = φ := by
     apply LinearMap.ext; intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   have : FiniteDimensional K
       (LinearMap.range (((e : M →ₗ[K] N) ∘ₗ φ) ∘ₗ (e.symm : N →ₗ[K] M))) := by
     rw [hgf, range_conj_eq_map]
@@ -1632,7 +1631,7 @@ theorem kwF4gRRTate_projectorIndep : KwF4gRRTateProjectorIndep K L := by
     have hΨv : (Ψ a : u.adicCompletion) = tateComm pA' (lmulK u fh) (lmulK u gh)
         (a : u.adicCompletion) := by
       change ((e.conj Ψ') a : u.adicCompletion) = _
-      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       have he_coe : ∀ (x : LinearMap.range pA'), ((e x : LinearMap.range (tateProj u)) :
           u.adicCompletion) = (x : u.adicCompletion) := fun x => rfl
       have hesymm_coe : ∀ (x : LinearMap.range (tateProj u)),
@@ -2042,7 +2041,7 @@ theorem tateCommDual_conj (e : M ≃ₗ[K] N) (pA φ ψ : M →ₗ[K] M) :
     e.conj (tateCommDual pA φ ψ) = tateCommDual (e.conj pA) (e.conj φ) (e.conj ψ) := by
   apply LinearMap.ext; intro x
   simp only [LinearEquiv.conj_apply, tateCommDual_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, map_sub, LinearEquiv.symm_apply_apply]
+    LinearEquiv.coe_toLinearMap, map_sub, LinearEquiv.symm_apply_apply]
 
 end ConjNaturality
 
@@ -2283,7 +2282,7 @@ def integralProdProj : w.adicCompletion →ₗ[K] w.adicCompletion :=
 theorem integralProdProj_idem (y : w.adicCompletion) :
     integralProdProj w D (integralProdProj w D y) = integralProdProj w D y := by
   unfold integralProdProj
-  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rw [prodTateProj_idem]
 
@@ -2298,7 +2297,7 @@ theorem range_integralProdProj :
       have hipp : integralProdProj w D z
           = D.basis.equivFun.symm (prodTateProj (w.restrict E) _ (D.basis.equivFun z)) := by
         unfold integralProdProj
-        simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           LinearEquiv.symm_symm, integralBasisEquivFunK, LinearEquiv.restrictScalars_apply,
           LinearEquiv.restrictScalars_symm_apply]
       rw [hipp, ← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply,
@@ -2309,7 +2308,7 @@ theorem range_integralProdProj :
     refine ⟨y, ?_⟩
     have hrepr := (D.mem_integers_iff y).mp ((mem_adicIntegersKSubmod_iff w y).mp hy)
     unfold integralProdProj
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_symm]
     rw [show prodTateProj (w.restrict E) _ ((integralBasisEquivFunK w D) y)
       = (integralBasisEquivFunK w D) y from ?_]
@@ -2341,7 +2340,7 @@ theorem integralBasisEquivFunK_conj_lmulK_algebraMap (w : Place K F) [FiniteDime
               (algebraMap F w.adicCompletion g))) := by
   apply LinearMap.ext; intro x; funext i
   rw [matMulLin_apply, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap]
   change D.basis.equivFun (algebraMap F w.adicCompletion g * (D.basis.equivFun.symm x)) i
     = ∑ j, (LinearMap.toMatrix D.basis D.basis
         (Algebra.lmul (w.restrict E).adicCompletion w.adicCompletion
@@ -2362,7 +2361,7 @@ theorem integralBasisEquivFunK_conj_lmulK_scalar (w : Place K F) [FiniteDimensio
       = scalarLin (w.restrict E) (algebraMap E (w.restrict E).adicCompletion e) := by
   apply LinearMap.ext; intro x; funext i
   rw [scalarLin_apply, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap]
   change D.basis.equivFun (algebraMap F w.adicCompletion (algebraMap E F e)
       * (D.basis.equivFun.symm x)) i
     = algebraMap E (w.restrict E).adicCompletion e * x i
@@ -2421,7 +2420,7 @@ theorem kwF4gRRTate_blockSum_of_integralBasisCompat
   have hPconj : eD.conj pI = P := by
     apply LinearMap.ext; intro x
     simp only [heD, hpI, integralProdProj, hP, LinearEquiv.conj_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.symm_symm, LinearEquiv.apply_symm_apply]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.symm_symm, LinearEquiv.apply_symm_apply]
     rfl
   have hTCDconj : eD.conj (tateCommDual pI (lmulK w (algebraMap F W₀ g)) (lmulK w ghF))
       = tateCommDual P (matMulLin (w.restrict E) M') (scalarLin (w.restrict E) πv) := by

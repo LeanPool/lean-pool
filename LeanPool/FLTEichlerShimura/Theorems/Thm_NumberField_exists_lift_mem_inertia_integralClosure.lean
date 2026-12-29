@@ -213,7 +213,7 @@ theorem solution
     rw [Ideal.Quotient.eq, hres, hσ₁L, ← map_sub, hmemQ]
     exact hτ' x
   let φ : (𝔅 ⧸ 𝔔) ≃ₐ[𝓞 L ⧸ Q] (𝔅 ⧸ 𝔔) :=
-    AlgEquiv.ofCommutes (f := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
+    AlgEquiv.ofCommutes (e := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
       intro a
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
       rw [Ideal.Quotient.algebraMap_mk_of_liesOver]

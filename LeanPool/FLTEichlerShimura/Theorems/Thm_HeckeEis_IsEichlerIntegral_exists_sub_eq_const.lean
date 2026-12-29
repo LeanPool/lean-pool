@@ -83,7 +83,7 @@ theorem solution {n : ℕ} {f : UpperHalfPlane → ℂ}
   apply Subtype.ext
   rw [AddSubgroupClass.coe_sub, AddSubgroupClass.coe_sub]
   refine MvPolynomial.ext _ _ fun d => ?_
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, AddMonoidAlgebra.coeff_sub, sub_apply]
   have key : ∀ σ : ℍ, HasDerivAt
       (fun z : ℂ => AddMonoidAlgebra.coeff ((F (ofComplex z) : ↥(BinaryForm ℂ n)) :
           MvPolynomial (Fin 2) ℂ) d

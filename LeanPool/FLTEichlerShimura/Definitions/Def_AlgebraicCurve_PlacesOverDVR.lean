@@ -15,8 +15,8 @@ Licensed under Apache License 2.0
 module
 
 public import LeanPool.FLTEichlerShimura.Definitions.Def_AlgebraicCurve_DivisorPushPull
-public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.RamificationInertia.Inertia
+public import Mathlib.RingTheory.RamificationInertia.Ramification
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.RamificationInertia.Basic
@@ -311,7 +311,7 @@ omit [Algebra K F'] [IsScalarTower K F F'] in
 theorem sum_ramificationIdx'_mul_inertiaDeg'_integralClosureAt :
     ∑ P ∈ IsDedekindDomain.primesOverFinset
         (IsLocalRing.maximalIdeal v.toValuationSubring) (integralClosureAt F' v),
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal v.toValuationSubring) P *
+      Ideal.ramificationIdx P v.toValuationSubring *
         Ideal.inertiaDeg P v.toValuationSubring =
           Module.finrank F F' := by
   classical
@@ -320,24 +320,16 @@ theorem sum_ramificationIdx'_mul_inertiaDeg'_integralClosureAt :
   let e : {P // P ∈ IsDedekindDomain.primesOverFinset p S} ≃ p.primesOver S :=
     Set.equivOfEq (IsDedekindDomain.coe_primesOverFinset (maximalIdeal_ne_bot v) S)
   change (∑ P ∈ IsDedekindDomain.primesOverFinset p S,
-    p.ramificationIdx' P * P.inertiaDeg v.toValuationSubring) = Module.finrank F F'
+    P.ramificationIdx v.toValuationSubring * P.inertiaDeg v.toValuationSubring) =
+      Module.finrank F F'
   calc
     _ = ∑ P : {P // P ∈ IsDedekindDomain.primesOverFinset p S},
-        p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring := by
+        P.1.ramificationIdx v.toValuationSubring *
+          P.1.inertiaDeg v.toValuationSubring := by
           rw [← Finset.sum_attach, Finset.univ_eq_attach]
     _ = ∑ P : p.primesOver S,
         P.1.ramificationIdx v.toValuationSubring * P.1.inertiaDeg v.toValuationSubring := by
-          apply Fintype.sum_equiv e
-          intro P
-          have hmem : P.1 ∈ p.primesOver S := (e P).2
-          let : P.1.IsPrime := hmem.1
-          let : P.1.LiesOver p := hmem.2
-          let : P.1.IsMaximal :=
-            (inferInstance : P.1.IsPrime).isMaximal
-              (Ideal.ne_bot_of_mem_primesOver (maximalIdeal_ne_bot v) hmem)
-          change p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring =
-            P.1.ramificationIdx v.toValuationSubring * P.1.inertiaDeg v.toValuationSubring
-          rw [Ideal.ramificationIdx'_eq_ramificationIdx p P.1 (maximalIdeal_ne_bot v)]
+          exact Fintype.sum_equiv e _ _ fun _ => rfl
     _ = Module.finrank v.toValuationSubring S :=
       Ideal.sum_ramification_inertia_eq_finrank p S
     _ = Module.finrank F F' :=

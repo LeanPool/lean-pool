@@ -143,6 +143,43 @@ theorem slope_identity {x₁ y₁ x₂ y₂ : K} (h₁ : W.toAffine.Equation x�
   rw [Affine.equation_iff] at h₁ h₂
   linear_combination h₁ - h₂
 
+private theorem slope_spec_of_residue_ne [DecidableEq (ResidueField R)]
+    {x₁ y₁ x₂ y₂ : K} {r1x r1y r2x r2y : R} (h1x : algebraMap R K r1x = x₁)
+    (h1y : algebraMap R K r1y = y₁) (h2x : algebraMap R K r2x = x₂)
+    (h2y : algebraMap R K r2y = y₂) (hxK : x₁ ≠ x₂) (hxbar : residue R r1x ≠ residue R r2x) :
+    valuation K (maximalIdeal R) ((y₁ - y₂) / (x₁ - x₂)) ≤ 1 ∧
+      reduceCoord R ((y₁ - y₂) / (x₁ - x₂))
+        = (reduction R W).toAffine.slope (residue R r1x) (residue R r2x)
+            (residue R r1y) (residue R r2y) := by
+  have hdxK : x₁ - x₂ = algebraMap R K (r1x - r2x) := by
+    simp only [map_sub, h1x, h2x]
+  have hdxne : residue R r1x - residue R r2x ≠ 0 := sub_ne_zero.mpr hxbar
+  have hvdx_le : valuation K (maximalIdeal R) (x₁ - x₂) ≤ 1 := by
+    rw [hdxK]; exact valuation_le_one _ _
+  have hvdx_one : valuation K (maximalIdeal R) (x₁ - x₂) = 1 := by
+    rcases lt_or_eq_of_le hvdx_le with hlt | heq
+    · have h0 := (reduceCoord_eq_zero_iff_lt R hvdx_le).mpr hlt
+      rw [hdxK, reduceCoord_algebraMap, map_sub] at h0
+      exact absurd h0 hdxne
+    · exact heq
+  have hdx0 : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hxK
+  have hdyK : y₁ - y₂ = algebraMap R K (r1y - r2y) := by
+    simp only [map_sub, h1y, h2y]
+  have hvdy_le : valuation K (maximalIdeal R) (y₁ - y₂) ≤ 1 := by
+    rw [hdyK]; exact valuation_le_one _ _
+  have hvℓ : valuation K (maximalIdeal R) ((y₁ - y₂) / (x₁ - x₂)) ≤ 1 := by
+    rw [map_div₀, hvdx_one, div_one]; exact hvdy_le
+  refine ⟨hvℓ, ?_⟩
+  obtain ⟨rl, hrl⟩ := exists_algebraMap_eq_of_valuation_le_one R hvℓ
+  have hld : rl * (r1x - r2x) = r1y - r2y := by
+    apply IsFractionRing.injective R K
+    rw [map_mul, hrl, ← hdxK, div_mul_cancel₀ _ hdx0, hdyK]
+  rw [← hrl, reduceCoord_algebraMap, Affine.slope_of_X_ne hxbar, eq_div_iff hdxne]
+  calc residue R rl * (residue R r1x - residue R r2x)
+      = residue R (rl * (r1x - r2x)) := by rw [map_mul, map_sub]
+    _ = residue R (r1y - r2y) := by rw [hld]
+    _ = residue R r1y - residue R r2y := map_sub _ _ _
+
 theorem slope_spec [DecidableEq K] [DecidableEq (ResidueField R)]
     {x₁ y₁ x₂ y₂ : K} (h₁ : W.toAffine.Nonsingular x₁ y₁) (h₂ : W.toAffine.Nonsingular x₂ y₂)
     (hx₁ : valuation K (maximalIdeal R) x₁ ≤ 1) (hy₁ : valuation K (maximalIdeal R) y₁ ≤ 1)
@@ -322,34 +359,7 @@ theorem slope_spec [DecidableEq K] [DecidableEq (ResidueField R)]
         rw [h1]; exact hd₂ne
       rw [← hrl, reduceCoord_algebraMap, Affine.slope_of_Y_ne hxbar hybarne,
         eq_div_iff htdne, h1, h2, ← hd₂bar, ← hNbar, ← map_mul, hld]
-    · have hdxK : x₁ - x₂ = algebraMap R K (r1x - r2x) := by
-        simp only [map_sub, h1x, h2x]
-      have hdxne : residue R r1x - residue R r2x ≠ 0 := sub_ne_zero.mpr hxbar
-      have hvdx_le : valuation K (maximalIdeal R) (x₁ - x₂) ≤ 1 := by
-        rw [hdxK]; exact valuation_le_one _ _
-      have hvdx_one : valuation K (maximalIdeal R) (x₁ - x₂) = 1 := by
-        rcases lt_or_eq_of_le hvdx_le with hlt | heq
-        · have h0 := (reduceCoord_eq_zero_iff_lt R hvdx_le).mpr hlt
-          rw [hdxK, reduceCoord_algebraMap, map_sub] at h0
-          exact absurd h0 hdxne
-        · exact heq
-      have hdx0 : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hxK
-      have hdyK : y₁ - y₂ = algebraMap R K (r1y - r2y) := by
-        simp only [map_sub, h1y, h2y]
-      have hvdy_le : valuation K (maximalIdeal R) (y₁ - y₂) ≤ 1 := by
-        rw [hdyK]; exact valuation_le_one _ _
-      have hvℓ : valuation K (maximalIdeal R) ((y₁ - y₂) / (x₁ - x₂)) ≤ 1 := by
-        rw [map_div₀, hvdx_one, div_one]; exact hvdy_le
-      refine ⟨hvℓ, ?_⟩
-      obtain ⟨rl, hrl⟩ := exists_algebraMap_eq_of_valuation_le_one R hvℓ
-      have hld : rl * (r1x - r2x) = r1y - r2y := by
-        apply IsFractionRing.injective R K
-        rw [map_mul, hrl, ← hdxK, div_mul_cancel₀ _ hdx0, hdyK]
-      rw [← hrl, reduceCoord_algebraMap, Affine.slope_of_X_ne hxbar, eq_div_iff hdxne]
-      calc residue R rl * (residue R r1x - residue R r2x)
-          = residue R (rl * (r1x - r2x)) := by rw [map_mul, map_sub]
-        _ = residue R (r1y - r2y) := by rw [hld]
-        _ = residue R r1y - residue R r2y := map_sub _ _ _
+    · exact slope_spec_of_residue_ne R W h1x h1y h2x h2y hxK hxbar
 
 private theorem valuation_div_gt_one {u v : K}
     (hu : valuation K (maximalIdeal R) u = 1)

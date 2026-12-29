@@ -143,7 +143,7 @@ theorem kw_ffgc_uniformContinuous_withValMapAlgebraMap :
   have hγ0 : (ValueGroup₀.embedding (γ.val) : ℤᵐ⁰) ≠ 0 :=
     (γ.isUnit.map ValueGroup₀.embedding).ne_zero
   have hc0 : min (ValueGroup₀.embedding γ.val) (1 : ℤᵐ⁰) ≠ 0 :=
-    (lt_min (zero_lt_iff.mpr hγ0) zero_lt_one).ne'
+    (lt_min (pos_iff_ne_zero.mpr hγ0) zero_lt_one).ne'
   obtain ⟨x₀, hx₀⟩ :=
     (W.restrict F).heightOneSpectrum.valuation_surjective F
       (min (ValueGroup₀.embedding γ.val) 1)
@@ -160,7 +160,7 @@ theorem kw_ffgc_uniformContinuous_withValMapAlgebraMap :
   rw [Valuation.restrict_lt_iff_lt_embedding, kw_ffgc_valued_withValMapAlgebraMap F W x]
   calc Valued.v x ^ W.ramificationIndex F
       ≤ Valued.v x ^ 1 :=
-        pow_le_pow_right_of_le_one' (hx.trans_le (min_le_right _ _)).le
+        pow_le_pow_right_of_le_one (hx.trans_le (min_le_right _ _)).le
           (W.ramificationIndex_pos (F := F))
     _ = Valued.v x := pow_one _
     _ < ValueGroup₀.embedding γ.val := hx.trans_le (min_le_left _ _)
@@ -249,7 +249,7 @@ theorem kw_ffgc_adicCompletionComap_mem_integers
     kwFfgcAdicCompletionComap F W x ∈ W.adicCompletionIntegers := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers] at hx ⊢
   rw [kw_ffgc_valued_adicCompletionComap]
-  exact pow_le_one' hx _
+  exact pow_le_one hx _
 
 /-- The induced map between the valuation rings of the restricted and upstairs completions. -/
 def kwFfgcAdicCompletionComapIntegers :

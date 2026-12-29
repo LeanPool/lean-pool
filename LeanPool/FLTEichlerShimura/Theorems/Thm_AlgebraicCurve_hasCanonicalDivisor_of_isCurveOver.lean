@@ -1162,7 +1162,7 @@ theorem hasCanonicalDivisor_of_generator_finiteSupport_s12
   obtain ⟨Dg, hDg, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg
   refine ⟨Dg + Finsupp.onFinset hfin.toFinset (fun v => v.ordDifferential ω₀)
       (fun v hv => hfin.mem_toFinset.mpr hv), fun v => ?_⟩
-  rw [Finsupp.add_apply, Finsupp.onFinset_apply, hDg v]
+  rw [add_apply, Finsupp.onFinset_apply, hDg v]
   have hc : v.differentialCoeff ω₀ ≠ 0 := by
     intro h0; apply hω₀; rw [← v.differentialCoeff_smul_dCoord ω₀, h0, zero_smul]
   exact (v.ordDifferential_smul hg hc).symm

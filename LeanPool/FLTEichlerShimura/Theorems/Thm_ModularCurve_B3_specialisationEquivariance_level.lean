@@ -83,8 +83,8 @@ namespace ExtChar
 
 variable (K : Type*) [Field K] [IsAlgClosed K]
 
-@[reducible] def divisibleByIntAdditiveUnits : DivisibleBy (Additive Kˣ) ℤ :=
-  divisibleByOfSMulRightSurj (Additive Kˣ) ℤ fun {n} hn a => by
+theorem divisibleByIntAdditiveUnits : IsDivisibleBy (Additive Kˣ) ℤ where
+  exists_div a n hn := by
     obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
     · have hk : 0 < k := by omega
       obtain ⟨y, hy⟩ := IsAlgClosed.exists_pow_nat_eq ((a.toMul : Kˣ) : K) hk
@@ -114,8 +114,10 @@ theorem exists_char_apply_eq (q : ℚ) (hq : q ≠ 0) (u : Kˣ) :
       exact (LinearEquiv.toSpanNonzeroSingleton_one ℤ ℚ q hq).symm
     simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h1,
       LinearMap.toSpanSingleton_apply, one_smul]
-  let := divisibleByIntAdditiveUnits K
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (Additive Kˣ)).extension_property (ℤ ∙ q).subtype
+  have : IsDivisibleBy (Additive Kˣ) ℕ := ⟨fun a n hn => by
+    obtain ⟨m, hm⟩ := (divisibleByIntAdditiveUnits K).exists_div a (Int.natCast_ne_zero.mpr hn)
+    exact ⟨m, by rwa [natCast_zsmul] at hm⟩⟩
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy (Additive Kˣ)).extension_property (ℤ ∙ q).subtype
     (Submodule.subtype_injective _) g
   refine ⟨{ toFun := fun a => (h a.toAdd).toMul
             map_one' := by rw [toAdd_one, map_zero, toMul_zero]

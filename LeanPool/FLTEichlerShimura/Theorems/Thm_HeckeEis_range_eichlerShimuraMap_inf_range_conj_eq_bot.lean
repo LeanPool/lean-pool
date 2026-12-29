@@ -1451,7 +1451,7 @@ theorem f_eq_zero : f = 0 := by
         ≤ (C₁ * Real.exp (-c₁ * z.im)) ^ 2 * (2 + z.im) ^ (2 * n) :=
           mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) h1 2) him (by positivity) (by positivity)
       _ = C₁ ^ 2 * ((2 + z.im) ^ (2 * n) * Real.exp (-(2 * c₁) * z.im)) := by
-          rw [mul_pow, ← Real.exp_nat_mul]; push_cast; ring_nf
+          rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
       _ ≤ C₁ ^ 2 * (K * Real.exp (-(2 * c₁ / 2) * z.im)) :=
           mul_le_mul_of_nonneg_left (hK z.im hz0.le) (by positivity)
       _ = _ := by ring

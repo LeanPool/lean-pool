@@ -601,7 +601,7 @@ theorem pullback_single (v : Place K F) (n : ℤ) :
 theorem pullback_single_apply_of_restrict_eq {v : Place K F} {w : Place K F'}
     (hw : w.restrict F = v) (n : ℤ) :
     pullback F' (Finsupp.single v n) w = n * w.ramificationIndex F := by
-  rw [pullback_single, Finset.sum_apply']
+  rw [pullback_single, sum_apply]
   trans (Finsupp.single w (n * (w.ramificationIndex F : ℤ))) w
   · refine Finset.sum_eq_single_of_mem w (Place.mem_fiber.mpr hw) ?_
     intro b _ hb
@@ -611,7 +611,7 @@ theorem pullback_single_apply_of_restrict_eq {v : Place K F} {w : Place K F'}
 theorem pullback_single_apply_of_restrict_ne {v : Place K F} {w : Place K F'}
     (hw : w.restrict F ≠ v) (n : ℤ) :
     pullback F' (Finsupp.single v n) w = 0 := by
-  rw [pullback_single, Finset.sum_apply']
+  rw [pullback_single, sum_apply]
   exact Finset.sum_eq_zero fun b hb =>
     Finsupp.single_eq_of_ne fun h => hw (h ▸ Place.mem_fiber.mp hb)
 
@@ -620,7 +620,7 @@ theorem pullback_apply (D : Divisor K F) (w : Place K F') :
   induction D using Finsupp.induction with
   | zero => simp
   | single_add v n D _ _ ih =>
-    rw [map_add, Finsupp.add_apply, ih, Finsupp.add_apply, mul_add]
+    rw [map_add, add_apply, ih, add_apply, mul_add]
     congr 1
     by_cases hw : w.restrict F = v
     · subst hw

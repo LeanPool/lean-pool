@@ -410,7 +410,7 @@ theorem exists_pos_neg_log_eq_mul_ord (τ₀ : ℍ) :
       exact eq_inv_of_mul_eq_one_right this
     rw [hvinv] at hinv
     have hpos : 0 < v ((u : W.toValuationSubring) : K) :=
-      zero_lt_iff.mpr ((Valuation.ne_zero_iff v).mpr hu0)
+      pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff v).mpr hu0)
     exact (inv_le_one₀ hpos).mp hinv
   have hvx : v x = v ((u : W.toValuationSubring) : K) * v (π : K) ^ W.ord x := by
     conv_lhs => rw [hux]

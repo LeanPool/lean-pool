@@ -185,7 +185,7 @@ theorem nonempty_decomp : Nonempty (Decomp Γ) := by
 variable {Γ} (D : Decomp Γ)
 
 noncomputable def coord (i : Fin D.n) : Q Γ →+ ℤ :=
-  (Finsupp.applyAddHom i).comp ((AddMonoidHom.fst _ _).comp D.E.toAddMonoidHom)
+  (FunLike.evalAddMonoidHom (Fin D.n →₀ ℤ) i).comp ((AddMonoidHom.fst _ _).comp D.E.toAddMonoidHom)
 
 omit [Γ.FiniteIndex] in
 @[scoped simp] theorem coord_apply (i : Fin D.n) (q : Q Γ) : coord D i q = (D.E q).1 i := rfl

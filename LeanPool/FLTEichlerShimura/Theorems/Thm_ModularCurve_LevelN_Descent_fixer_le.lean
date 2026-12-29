@@ -292,7 +292,7 @@ theorem fixer_le (t : K)
   have hfixt : ∀ d : S₁, ∀ z ∈ ℂ⟮t⟯, σ d z = z := fun d z hz =>
     apply_eq_self_of_mem_adjoin K t (σ d : K →ₐ[ℂ] K) (by rw [← hΦy]; exact d.2 y₀) z hz
   let θ : S₁ →* (K ≃ₐ[ℂ⟮t⟯] K) :=
-    { toFun := fun d => { (σ d).toRingEquiv with commutes' := fun z => hfixt d z z.2 }
+    { toFun := fun d => .ofCommutes (σ d).toRingEquiv fun z => hfixt d z z.2
       map_one' := AlgEquiv.ext fun z => by
         change σ (1 : S₁) z = z
         rw [OneMemClass.coe_one, map_one, AlgEquiv.one_apply]

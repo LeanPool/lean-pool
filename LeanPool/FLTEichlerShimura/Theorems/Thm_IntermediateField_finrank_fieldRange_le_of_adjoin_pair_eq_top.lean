@@ -76,8 +76,7 @@ lemma algHom_ext_of_adjoin_eq_top {L' : Type*} [Field L'] [Algebra K L'] {S : Se
     (hS : adjoin K S = ⊤) {f g : L →ₐ[K] L'} (h : ∀ s ∈ S, f s = g s) : f = g := by
   have hle : adjoin K S ≤ (⊤ : IntermediateField K L) := le_top
   have key : (adjoin K S).toSubfield ≤ (f : L →+* L').eqLocusField (g : L →+* L') := by
-    change Subfield.closure (Set.range (algebraMap K L) ∪ S) ≤ _
-    rw [Subfield.closure_le]
+    rw [adjoin_toSubfield, Subfield.closure_le]
     rintro x (⟨k, rfl⟩ | hx)
     · simp
     · exact h x hx

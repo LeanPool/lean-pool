@@ -213,10 +213,10 @@ theorem moduleFinite_binaryForm (n : ℕ) : Module.Finite ℤ ↥(BinaryForm ℤ
     refine ⟨⟨d 1, by omega⟩, ?_⟩
     ext i
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    · simp only [Fin.zero_eta, Fin.isValue, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
       simp only [Fin.isValue, ↓reduceIte, one_ne_zero, add_zero]
       omega
-    · simp only [Fin.mk_one, Fin.isValue, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    · simp only [Fin.mk_one, Fin.isValue, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
       simp
   have e : (↥{d : Fin 2 →₀ ℕ | d.degree = n} →₀ ℤ) ≃ₗ[ℤ] ↥(BinaryForm ℤ n) :=
     (AddMonoidAlgebra.supportedEquivFinsupp (R := ℤ) (S := ℤ) {d : Fin 2 →₀ ℕ | d.degree =

@@ -198,7 +198,7 @@ theorem solution
   let P : Divisor k F := ∑ v ∈ T, Finsupp.single v (-(v.ord y))
   have hP : ∀ v : Place k F, P v = max 0 (-v.ord y) := by
     intro v
-    simp only [P, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+    simp only [P, FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply]
     rw [Finset.sum_ite_eq' T v]
     by_cases hv : v ∈ T
     · rw [ite_eq_left hv, max_eq_right]; have := (hT v).1 hv; omega

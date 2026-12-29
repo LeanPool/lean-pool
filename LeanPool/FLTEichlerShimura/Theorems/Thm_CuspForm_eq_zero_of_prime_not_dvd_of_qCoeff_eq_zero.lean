@@ -77,7 +77,7 @@ theorem qParam_vadd_pow {q n : ℕ} (hq : q ≠ 0) (hn : q ∣ n) (τ : ℍ) :
   obtain ⟨k, rfl⟩ := hn
   have hq' : (q : ℂ) ≠ 0 := by exact_mod_cast hq
   unfold Periodic.qParam
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, UpperHalfPlane.coe_vadd]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, UpperHalfPlane.coe_vadd]
   push_cast
   have hqq : (q : ℂ) * (q : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hq'
   rw [show (q : ℂ) * (k : ℂ) * (2 * Real.pi * Complex.I * (((q : ℂ))⁻¹ + (τ : ℂ)) / 1)

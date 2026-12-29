@@ -232,7 +232,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     apply hn₁
     simpa using hcoeffN' n₁
@@ -242,13 +242,13 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   have hc0 : c ≠ 0 := by
     intro hc
     have h := hvx n₁
-    rw [hc, map_zero, le_zero_iff, map_eq_zero] at h
+    rw [hc, map_zero, nonpos_iff_eq_zero, map_eq_zero] at h
     exact hn₁ h
   obtain ⟨n₀, hn₀⟩ := hTsub hcT
   refine ⟨c, hc0, fun n => ?_, n₀, by grind⟩
   rw [← A.valuation_le_one_iff, map_mul, map_inv₀]
   have hc' : A.valuation c ≠ 0 := by simpa using hc0
-  rw [inv_mul_le_one₀ (zero_lt_iff.mpr hc')]
+  rw [inv_mul_le_one₀ (pos_iff_ne_zero.mpr hc')]
   exact hvx n
 
 theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodule ℤ L) (hM : M.FG)
@@ -571,7 +571,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
   have hcA : ∀ n, (r.coeff n₀)⁻¹ * r.coeff n ∈ A := fun n => by
     rw [← A.valuation_le_one_iff, map_mul, map_inv₀]
     have hc' : A.valuation (r.coeff n₀) ≠ 0 := by simpa using hc0
-    rw [inv_mul_le_one₀ (zero_lt_iff.mpr hc')]
+    rw [inv_mul_le_one₀ (pos_iff_ne_zero.mpr hc')]
     exact hvx n
   obtain ⟨r₀, hr₀⟩ : ∃ r₀ : A[X], r₀.map A.subtype = C (r.coeff n₀)⁻¹ * r := by
     rw [← Polynomial.mem_lifts, Polynomial.lifts_iff_coeff_lifts]
@@ -829,7 +829,7 @@ theorem card_le_finrank_of_linearIndependent
     intro h0
     apply hi₁
     have := hi₀ i₁ (Finset.mem_univ _)
-    rw [h0, map_zero, le_zero_iff, Valuation.zero_iff] at this
+    rw [h0, map_zero, nonpos_iff_eq_zero, Valuation.zero_iff] at this
     exact ZeroMemClass.coe_eq_zero.mp this
   have hvpos : 0 < (gaussRing A Γ).valuation ((g i₀ : K0) : FF) := (Valuation.pos_iff _).mpr hgi₀
   let c : s → FF := fun o => ((g o : K0) : FF) / ((g i₀ : K0) : FF)

@@ -124,12 +124,10 @@ def hahnTwist (χ : Multiplicative ℚ →* Rˣ) : HahnSeries ℚ R ≃ₐ[R] Ha
     ext a
     rw [coeff_hahnTwistFun, coeff_add, coeff_add, coeff_hahnTwistFun, coeff_hahnTwistFun,
       mul_add]
-  commutes' r := by
-    have hC : algebraMap R (HahnSeries ℚ R) r = HahnSeries.C r := by
-      rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C]
-    have hCs : (HahnSeries.C r : HahnSeries ℚ R) = single (0 : ℚ) r := rfl
-    change hahnTwistFun χ _ = _
-    rw [hC, hCs, hahnTwistFun_single, ofAdd_zero, map_one, Units.val_one, one_mul]
+  map_smul' r x := by
+    ext a
+    rw [coeff_hahnTwistFun, coeff_smul, coeff_smul, coeff_hahnTwistFun, smul_eq_mul, smul_eq_mul,
+      mul_left_comm]
 
 @[simp]
 theorem coeff_hahnTwist (χ : Multiplicative ℚ →* Rˣ) (x : HahnSeries ℚ R) (a : ℚ) :

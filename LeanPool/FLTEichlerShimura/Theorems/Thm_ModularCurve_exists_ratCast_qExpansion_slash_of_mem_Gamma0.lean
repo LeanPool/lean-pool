@@ -453,7 +453,7 @@ theorem exists_E1 : ∃ E : ModularForm Γ₁(3) 1,
       (z : ℂ))
         = ((c n : ℤ) : ℂ) • Periodic.qParam 1 z ^ n := by
       intro n
-      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_nat_mul]
+      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_natCast_mul]
       congr 2
       push_cast
       ring

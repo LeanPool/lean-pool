@@ -130,7 +130,7 @@ private theorem span_range_emb_eq_top [Algebra.IsAlgebraic ℚ L] :
   rw [Submodule.map_top, LinearEquiv.range, Submodule.map_span, ← Set.range_comp] at h
   convert h using 3
   funext f
-  simp only [Function.comp_apply, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply,
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, AlgEquiv.toLinearEquiv_apply,
     emb_eq_baseChangeEquiv_one_tmul]
 
 private theorem emb_mem_adjoin {j f : ↥F₀} (hf : f ∈ IntermediateField.adjoin ℚ ({j} : Set ↥F₀)) :

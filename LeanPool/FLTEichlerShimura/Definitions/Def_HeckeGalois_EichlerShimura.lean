@@ -104,7 +104,7 @@ variable {k : Type*} [CommRing k]
 
 /-- The kernel of evaluation of the Hecke generators at the specified eigenvalues. -/
 def eigenIdeal (a : Nat.Primes → k) : Ideal HeckeAlg :=
-  RingHom.ker (MvPolynomial.aeval (R := ℤ) a)
+  RingHom.ker (MvPolynomial.aeval (R := ℤ) a).toRingHom
 
 lemma mem_eigenIdeal_iff (a : Nat.Primes → k) (t : HeckeAlg) :
     t ∈ eigenIdeal a ↔ MvPolynomial.aeval a t = 0 :=

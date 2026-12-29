@@ -428,7 +428,7 @@ section Lift
 variable {L : Type*} [Field L] [Algebra ℂ L]
 
 def liftE (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) : L ≃ₐ[E'] L :=
-  { φ.toRingEquiv with commutes' := fun e => hφ e e.2 }
+  .ofCommutes φ.toRingEquiv fun e => hφ e e.2
 
 @[scoped simp]
 theorem liftE_apply (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) (x : L) :

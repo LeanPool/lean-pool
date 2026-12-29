@@ -113,7 +113,7 @@ theorem finite_doubleCoset_quotient {G : Type*} [Group G] (H K : Subgroup G) [H.
       simpa using H.inv_mem hab, 1, K.one_mem, by
         group⟩
   · intro q
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h g => exact ⟨Quotient.mk'' g, rfl⟩
 
 theorem exists_coe_eq_jqModC_laurentBaseChange_qExpFunctionFieldC

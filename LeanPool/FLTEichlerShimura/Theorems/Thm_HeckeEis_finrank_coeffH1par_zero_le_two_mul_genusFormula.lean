@@ -153,7 +153,7 @@ def toHom (z : ↥(coeffParabolicCocycles (ρ0 N))) : Additive (Gamma0 N) →+ �
           (((z : Gamma0 N → ↥(BinaryForm ℂ 0)) (Additive.toMul b) : ↥(BinaryForm ℂ 0)) :
             MvPolynomial (Fin 2) ℂ) 0
     rw [(mem_coeffCocycles_iff (ρ0 N) _).mp z.2.1, rho0_apply, Submodule.coe_add,
-      AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      AddMonoidAlgebra.coeff_add, add_apply]
 
 @[scoped simp] theorem toHom_apply (z : ↥(coeffParabolicCocycles (ρ0 N))) (g : Gamma0 N) :
     toHom z (Additive.ofMul g) = AddMonoidAlgebra.coeff
@@ -176,7 +176,7 @@ def φ : ↥(coeffParabolicCocycles (ρ0 N)) →ₗ[ℂ] ↥(parabolicHoms ℂ (
       ((((z + w : ↥(coeffParabolicCocycles (ρ0 N))) : Gamma0 N → ↥(BinaryForm ℂ 0))
         (Additive.toMul a) : ↥(BinaryForm ℂ 0)) : MvPolynomial (Fin 2) ℂ) 0 = _
     rw [Submodule.coe_add, Pi.add_apply, Submodule.coe_add, AddMonoidAlgebra.coeff_add,
-      Finsupp.add_apply]
+      add_apply]
     rfl
   map_smul' c z := by
     apply Subtype.ext; apply AddMonoidHom.ext; intro a

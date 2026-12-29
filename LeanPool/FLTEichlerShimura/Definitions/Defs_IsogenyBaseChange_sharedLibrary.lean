@@ -272,7 +272,7 @@ theorem kw_surge_hgf4_bcTensorFracIotaSeam (hfin₀ : FiniteAlong F ι₀) :
   let b : Module.Basis (Fin D) FF' FF := Module.finBasisOfFinrankEq FF' FF (n := D) rfl
   have hrepr_mul : ∀ (c : FF') (x : FF) (j : Fin D),
       b.repr (ι₀ c * x) j = c * b.repr x j := fun c x j => by
-    rw [← hsmul_ι, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [← hsmul_ι, map_smul, smul_apply, smul_eq_mul]
   let e : Fin D → T := fun i => (b i) ⊗ₜ[F] (1 : F')
   let bFr : Fin D → FrT := fun i => algebraMap T FrT (e i)
   have hspanT : ∀ t : T, ∃ c : Fin D → T', t = ∑ i, ιT (c i) * e i := by
@@ -301,7 +301,7 @@ theorem kw_surge_hgf4_bcTensorFracIotaSeam (hfin₀ : FiniteAlong F ι₀) :
     intro c hc j
     let pj : FF →ₗ[F] FF' :=
       { toFun := fun x => b.repr x j
-        map_add' := fun x y => by simp only [map_add, Finsupp.add_apply]
+        map_add' := fun x y => by simp only [map_add, add_apply]
         map_smul' := fun f x => by
           simp only [RingHom.id_apply, Algebra.smul_def]
           have h := hrepr_mul (algebraMap F FF' f) x j

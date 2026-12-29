@@ -218,7 +218,7 @@ theorem solution
     intro c
     have h1 : (⇑(FS c) : ℍ → ℂ) = ∑ e : ZMod M, ⇑(F ![c, e]) :=
       map_sum (FunLike.coeAddMonoidHom (ModularForm (CongruenceSubgroup.Gamma M : Subgroup (GL (Fin
-        2) ℝ)) 4) ℍ ℂ)
+        2) ℝ)) 4) ℍ (fun _ => ℂ))
         (fun e : ZMod M => F ![c, e]) Finset.univ
     rw [h1, hS]
     exact Finset.sum_congr rfl fun e _ => hF _

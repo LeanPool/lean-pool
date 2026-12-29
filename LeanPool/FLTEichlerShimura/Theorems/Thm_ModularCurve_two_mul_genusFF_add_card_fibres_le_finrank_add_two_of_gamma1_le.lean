@@ -484,7 +484,7 @@ theorem sum_ord_sub_algebraMap_eq_finrank {x : F} (hx : Transcendental K x)
   set Dinf : Divisor K F := -(D.filter fun v => D v < 0) with hDinf
   have hDinf_apply : ∀ v, Dinf v = max 0 (-v.ord x) := by
     intro v
-    rw [hDinf, Finsupp.neg_apply, Finsupp.filter_apply]
+    rw [hDinf, neg_apply, Finsupp.filter_apply]
     split_ifs with h
     · rw [hD v] at h
       have hx' := ord_neg_of_ord_sub_algebraMap_neg v c h
@@ -498,7 +498,7 @@ theorem sum_ord_sub_algebraMap_eq_finrank {x : F} (hx : Transcendental K x)
     hDinf_apply
   have hsplit : (D.filter fun v => 0 < D v) + (D.filter fun v => D v < 0) = D := by
     ext v
-    rw [Finsupp.add_apply, Finsupp.filter_apply, Finsupp.filter_apply]
+    rw [add_apply, Finsupp.filter_apply, Finsupp.filter_apply]
     split_ifs with h1 h2 <;> omega
   have hdegpos : Divisor.degree (D.filter fun v => 0 < D v) = (Module.finrank K⟮x⟯ F : ℤ) := by
     have h := congrArg Divisor.degree hsplit
@@ -529,7 +529,7 @@ theorem sum_neg_ord_eq_finrank {x : F} (hx : Transcendental K x)
   set Dinf : Divisor K F := -(D.filter fun v => D v < 0) with hDinf
   have hDinf_apply : ∀ v, Dinf v = max 0 (-v.ord x) := by
     intro v
-    rw [hDinf, Finsupp.neg_apply, Finsupp.filter_apply, hD v]
+    rw [hDinf, neg_apply, Finsupp.filter_apply, hD v]
     split_ifs with h
     · rw [max_eq_right (by omega)]
     · rw [neg_zero, max_eq_left (by omega)]

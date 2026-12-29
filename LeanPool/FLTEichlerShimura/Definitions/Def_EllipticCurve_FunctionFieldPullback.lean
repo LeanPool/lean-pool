@@ -101,7 +101,7 @@ theorem exists_comap_eq_span [IsAlgClosed K] {P : Ideal W.CoordinateRing} (hP : 
     ∃ a : K, P.comap (algebraMap K[X] W.CoordinateRing) = Ideal.span {X - C a} := by
   set p := P.comap (algebraMap K[X] W.CoordinateRing) with hp
   have hp0 : p ≠ ⊥ := fun h => hP (Ideal.eq_bot_of_under_eq_bot h)
-  have : p.IsPrime := Ideal.comap_isPrime _ P
+  have : p.IsPrime := Ideal.comap_isPrime P _
   have hpmax : p.IsMaximal := IsPrime.to_maximal_ideal hp0
   set g := Submodule.IsPrincipal.generator p with hg
   have hgp : Ideal.span {g} = p := Ideal.span_singleton_generator p
@@ -382,27 +382,29 @@ theorem pointHom_injective_of_ne_baseChange [DecidableEq K] [IsAlgClosed K] [W.I
   rw [injective_iff_map_eq_zero]
   by_contra hcon
   push Not at hcon
-  have hker : RingHom.ker (pointHom Q hQ) ≠ ⊥ := by
+  have hker : RingHom.ker (pointHom Q hQ).toRingHom ≠ ⊥ := by
     obtain ⟨a, ha, ha0⟩ := hcon
     intro h
-    have hm : a ∈ RingHom.ker (pointHom Q hQ) := (RingHom.mem_ker).mpr ha
+    have hm : a ∈ RingHom.ker (pointHom Q hQ).toRingHom := (RingHom.mem_ker).mpr ha
     rw [h, Ideal.mem_bot] at hm
     exact ha0 hm
-  have : (RingHom.ker (pointHom Q hQ)).IsPrime := RingHom.ker_isPrime _
+  have : (RingHom.ker (pointHom Q hQ).toRingHom).IsPrime := RingHom.ker_isPrime _
   obtain ⟨a, b, hab, hker'⟩ := CoordinateRing.exists_eq_XYIdeal hker
   have : (W⁄K).IsElliptic := by
     dsimp only [Affine.baseChange, WeierstrassCurve.baseChange]; infer_instance
   have hns : (W⁄K).Nonsingular a b := (equation_iff_nonsingular (W := W⁄K)).mp hab
   have hx : Q.xc = algebraMap K _ a := by
-    have : CoordinateRing.XClass (W⁄K) a ∈ RingHom.ker (pointHom Q hQ) := by
-      rw [hker']; exact Ideal.subset_span (Set.mem_insert _ _)
-    rw [RingHom.mem_ker, CoordinateRing.XClass, map_sub, map_sub, map_sub, pointHom_mk_C_X,
+    have : pointHom Q hQ (CoordinateRing.XClass (W⁄K) a) = 0 :=
+      (RingHom.mem_ker (f := (pointHom Q hQ).toRingHom)).mp
+        (by rw [hker']; exact Ideal.subset_span (Set.mem_insert _ _))
+    rw [CoordinateRing.XClass, map_sub, map_sub, map_sub, pointHom_mk_C_X,
       pointHom_mk_C_C, sub_eq_zero] at this
     exact this
   have hy : Q.yc = algebraMap K _ b := by
-    have : CoordinateRing.YClass (W⁄K) (C b) ∈ RingHom.ker (pointHom Q hQ) := by
-      rw [hker']; exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
-    rw [RingHom.mem_ker, CoordinateRing.YClass, map_sub, map_sub, pointHom_mk_Y, pointHom_mk_C_C,
+    have : pointHom Q hQ (CoordinateRing.YClass (W⁄K) (C b)) = 0 :=
+      (RingHom.mem_ker (f := (pointHom Q hQ).toRingHom)).mp
+        (by rw [hker']; exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
+    rw [CoordinateRing.YClass, map_sub, map_sub, pointHom_mk_Y, pointHom_mk_C_C,
       sub_eq_zero] at this
     exact this
   apply hQK (.some a b hns)

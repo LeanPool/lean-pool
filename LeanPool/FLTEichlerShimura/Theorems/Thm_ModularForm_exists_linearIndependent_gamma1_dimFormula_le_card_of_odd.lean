@@ -117,7 +117,7 @@ theorem finite_doubleCoset_quotient {G : Type*} [Group G] (H K : Subgroup G) [H.
       simpa using H.inv_mem hab, 1, K.one_mem, by
         group⟩
   · intro q
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h g => exact ⟨Quotient.mk'' g, rfl⟩
 
 theorem exists_coe_eq_jqModC (M : ℕ) :
@@ -261,10 +261,10 @@ private theorem square_mul_mem_riemannRochSpace
     rw [P.ord_mul (pow_ne_zero _ hG0) (pow_ne_zero _ hvne), ← zpow_natCast, P.ord_zpow, ←
       zpow_natCast,
       P.ord_zpow]
-    rw [Finsupp.smul_apply, nsmul_eq_mul] at hG
+    rw [smul_apply, nsmul_eq_mul] at hG
     have e2 : 2 * Dw P = P.ord v + D1 P := by
       have := congrArg (fun D : AlgebraicCurve.Divisor ℂ _ => D P) h2Dw
-      simp only [Finsupp.smul_apply, Finsupp.add_apply, nsmul_eq_mul, Nat.cast_ofNat] at this
+      simp only [smul_apply, add_apply, nsmul_eq_mul, Nat.cast_ofNat] at this
       rw [hPv P] at this
       exact_mod_cast this
     have e3 := hEk P
@@ -378,7 +378,7 @@ theorem solution
   rw [hfull] at hdeg1
   have h2Dw : (2 : ℕ) • Dw = Pv + D1 := by
     ext P
-    rw [Finsupp.smul_apply, Finsupp.add_apply, nsmul_eq_mul, hPv P, hD1 P]
+    rw [smul_apply, add_apply, nsmul_eq_mul, hPv P, hD1 P]
     push_cast
     rw [hDw P]
     ring_nf

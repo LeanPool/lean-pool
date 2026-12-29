@@ -189,7 +189,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) :
     intro d τ
     have := (hEI d τ).add_const
       (AddMonoidAlgebra.coeff ((v : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ) d)
-    simpa [hF₁, Submodule.coe_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply] using this
+    simpa [hF₁, Submodule.coe_add, AddMonoidAlgebra.coeff_add, add_apply] using this
   have hEq : ∀ γ ∈ Gamma0 N, ∀ τ : ℍ, F₁ (γ • τ) = R γ (F₁ τ) := by
     intro γ hγ τ
     have h1 := hF.sub_eq_cocycle ⟨γ, hγ⟩ τ

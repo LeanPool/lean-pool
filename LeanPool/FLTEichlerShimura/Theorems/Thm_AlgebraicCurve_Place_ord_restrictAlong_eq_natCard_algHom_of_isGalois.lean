@@ -629,7 +629,7 @@ theorem exists_restrictAlong_eq (w : Place K F) (hw : 0 < w.ord (x - algebraMap 
 
 def toGal (ψ : F →ₐ[K] M) (hψ : ψ x = t) (u : M ≃+* M) (hu : ∀ f, u (ψ f) = ψ f) :
     M ≃ₐ[K⟮t⟯] M :=
-  AlgEquiv.ofRingEquiv (f := u) fun r => by
+  AlgEquiv.ofCommutes (e := u) fun r => by
     change u (r : M) = r
     rw [← psi_baseHom x t ψ hψ r]
     exact hu _
@@ -721,9 +721,9 @@ theorem card_stabilizer_emb (ψ : Emb x t (K := K)) :
     exact h
   let fwd : MulAction.stabilizer (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ →
       MulAction.stabilizer (M ≃ₐ[F] M) W₀ := fun d =>
-    ⟨AlgEquiv.ofRingEquiv (f := ((d.1.1 : M ≃ₐ[K⟮t⟯] M) : M ≃+* M)) (fwd_comm d), by
+    ⟨AlgEquiv.ofCommutes (e := ((d.1.1 : M ≃ₐ[K⟮t⟯] M) : M ≃+* M)) (fwd_comm d), by
       rw [MulAction.mem_stabilizer_iff, smul_place_def,
-        show (AlgEquiv.ofRingEquiv (fwd_comm d) : M ≃ₐ[F] M).restrictScalars K =
+        show (AlgEquiv.ofCommutes (fwd_comm d) : M ≃ₐ[F] M).restrictScalars K =
           (d.1.1 : M ≃ₐ[K⟮t⟯] M).restrictScalars K from AlgEquiv.ext fun _ => rfl]
       exact MulAction.mem_stabilizer_iff.mp d.1.2⟩
   let bwd : MulAction.stabilizer (M ≃ₐ[F] M) W₀ →

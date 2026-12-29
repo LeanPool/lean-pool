@@ -157,9 +157,9 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
   classical
   have : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
   set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
+  have hEP : E P = D P - 1 := by rw [hE, sub_apply, Finsupp.single_eq_same]
   have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
+    intro v hv; rw [hE, sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible P.toValuationSubring
   set t : F := (π : F) with ht
   have ht0 : t ≠ 0 := by
@@ -201,7 +201,7 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
           from hres (ψ f),
       IsLocalRing.residue_eq_zero_iff]
   have hED : E ≤ D := by
-    rw [Finsupp.le_def]; intro v; rw [hE, Finsupp.sub_apply]
+    rw [Finsupp.le_def]; intro v; rw [hE, sub_apply]
     have : (0 : ℤ) ≤ Finsupp.single P 1 v := by
       rcases eq_or_ne v P with rfl | hv
       · simp
@@ -268,7 +268,7 @@ theorem ell_le_degree_add_ellZero_port [IsCurveOver K F] {D : Divisor K F}
         have := hD P; omega
       set E : Divisor K F := D - Finsupp.single P 1 with hE
       have hEeff : ∀ v, 0 ≤ E v := by
-        intro v; rw [hE, Finsupp.sub_apply]
+        intro v; rw [hE, sub_apply]
         rcases eq_or_ne v P with rfl | hv
         · rw [Finsupp.single_eq_same]; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v

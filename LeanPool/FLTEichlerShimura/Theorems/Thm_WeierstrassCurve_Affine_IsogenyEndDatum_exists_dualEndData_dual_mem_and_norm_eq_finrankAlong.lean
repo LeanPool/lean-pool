@@ -688,7 +688,7 @@ theorem kw_ipfd_pullbackAlong_single_placeOfPoint_apply (D : IsogenyEndDatum W)
   have _pin := Classical.em True
   classical
   rw [Divisor.pullbackAlong_single D.ι D.hι (placeOfPoint Q) 1]
-  simp only [one_mul, Finset.sum_apply', Finsupp.single_apply]
+  simp only [one_mul, sum_apply, Finsupp.single_apply]
   rw [Finset.sum_ite_eq' (Place.fiberAlong D.ι D.hι (placeOfPoint Q))
     (placeOfPoint P) (fun w => (w.ramificationIndexAlong D.ι : ℤ))]
   by_cases hm : D.geomMorph P = Q
@@ -1291,8 +1291,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
 
 theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
     w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
+      (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
@@ -1306,7 +1305,12 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
         = w.ramificationIndex F := by
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
+  have := (fiberCenter F' v hw).isPrime
+  have := fiberCenter_liesOver hw
+  rw [Ideal.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal v.toValuationSubring) _
+    (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
+  refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
+    (mt Ideal.dvd_iff_le.mp ?_)).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -1415,15 +1419,10 @@ theorem ord_deriv_pos_of_ramificationIndex_ne_one
     by_contra hnd
     have : Algebra.IsUnramifiedAt v.toValuationSubring (fiberCenter F' v hw).asIdeal :=
       not_dvd_differentIdeal_iff.mp hnd
-    have he1 : Ideal.ramificationIdx'
-        ((fiberCenter F' v hw).asIdeal.under v.toValuationSubring)
-        (fiberCenter F' v hw).asIdeal = 1 :=
-      (Ideal.ramificationIdx'_eq_ramificationIdx _ _
-          (Ideal.under_ne_bot (A := v.toValuationSubring) (fiberCenter F' v hw).ne_bot)).trans
-        Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
+    have he1 : (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring = 1 :=
+      Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
     exact hram <| by
-      rw [ramificationIndex_eq_ramificationIdx_fiberCenter hw,
-        (fiberCenter_liesOver hw).over, he1]
+      rw [ramificationIndex_eq_ramificationIdx_fiberCenter hw, he1]
   have hmem2 : aeval c (derivative (minpoly v.toValuationSubring c))
       ∈ (fiberCenter F' v hw).asIdeal := Ideal.le_of_dvd hdvd hmem
   rw [himg]
@@ -2782,7 +2781,7 @@ theorem kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified
       = (if D₃.geomMorph P = Q then 1 else 0)
         - (if D₁.geomMorph P = Q then 1 else 0)
         - (if D₂.geomMorph P = Q then 1 else 0) := by
-  rw [Finsupp.sub_apply, Finsupp.sub_apply,
+  rw [sub_apply, sub_apply,
     IsogenyEndDatum.kw_ipfd_pullbackAlong_single_placeOfPoint_apply_of_unramified
       D₃ h3 Q P,
     IsogenyEndDatum.kw_ipfd_pullbackAlong_single_placeOfPoint_apply_of_unramified
@@ -3931,7 +3930,7 @@ theorem kw_dcao_defect_pointDivisor_coeff (D₁ D₂ D₃ : IsogenyEndDatum W)
   have hL := kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified D₁ D₂ D₃ h1 h2 h3 L P
   have h0 := kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified D₁ D₂ D₃ h1 h2 h3 0 P
   rw [hgm P] at hL h0
-  simp only [coe_pointDivisor, map_sub, ← sub_sub, Finsupp.sub_apply] at *
+  simp only [coe_pointDivisor, map_sub, ← sub_sub, sub_apply] at *
   linear_combination hL - h0
 
 theorem kw_dcao_defectPrincipalPerPoint_of_specLineOrdMatchHgm

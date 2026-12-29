@@ -266,11 +266,11 @@ variable [CharZero K] (t : F) (htr : Transcendental K t)
 
 omit [CharZero K] [FiniteDimensional (IntermediateField.adjoin K ({t} : Set F)) F] in
 include htr in
-theorem ker_ne_bot (ψ : normalization K t →ₐ[K] K) : RingHom.ker ψ ≠ ⊥ := by
+theorem ker_ne_bot (ψ : normalization K t →ₐ[K] K) : RingHom.ker ψ.toRingHom ≠ ⊥ := by
   intro hbot
-  have hmem : gen t - algebraMap K (normalization K t) (ψ (gen t)) ∈ RingHom.ker ψ := by
-    rw [RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply,
-      sub_self]
+  have hmem : gen t - algebraMap K (normalization K t) (ψ (gen t)) ∈ RingHom.ker ψ.toRingHom := by
+    rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_sub, AlgHom.commutes,
+      Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   rw [hbot, Ideal.mem_bot, sub_eq_zero] at hmem
   apply htr
   have h1 : ((gen t : normalization K t) : F) =
@@ -282,7 +282,7 @@ theorem ker_ne_bot (ψ : normalization K t →ₐ[K] K) : RingHom.ker ψ ≠ ⊥
   exact isAlgebraic_algebraMap _
 
 def kerSpectrum (ψ : normalization K t →ₐ[K] K) : HeightOneSpectrum (normalization K t) :=
-  ⟨RingHom.ker ψ, RingHom.ker_isPrime ψ, ker_ne_bot t htr ψ⟩
+  ⟨RingHom.ker ψ.toRingHom, RingHom.ker_isPrime ψ.toRingHom, ker_ne_bot t htr ψ⟩
 
 def placeOfHom (ψ : normalization K t →ₐ[K] K) : Place K F :=
   Place.ofHeightOneSpectrum (K := K) (kerSpectrum t htr ψ)
@@ -298,7 +298,7 @@ theorem mem_placeOfHom (ψ : normalization K t →ₐ[K] K) :
   coe_mem_placeOfHom t htr ψ (gen t)
 
 theorem mem_maximalIdeal_placeOfHom (ψ : normalization K t →ₐ[K] K) {r : normalization K t}
-    (hr : r ∈ RingHom.ker ψ) :
+    (hr : r ∈ RingHom.ker ψ.toRingHom) :
     (⟨(r : F), coe_mem_placeOfHom t htr ψ r⟩ : (placeOfHom t htr ψ).toValuationSubring) ∈
       IsLocalRing.maximalIdeal (placeOfHom t htr ψ).toValuationSubring := by
   have hlt : (kerSpectrum t htr ψ).valuation F (r : F) < 1 :=
@@ -312,9 +312,9 @@ theorem evalHom_placeOfHom (ψ : normalization K t →ₐ[K] K) (hrat : (placeOf
     evalHom t (placeOfHom t htr ψ) hrat (mem_placeOfHom t htr ψ) = ψ := by
   ext a
   rw [evalHom_eq_iff]
-  have hker : a - algebraMap K (normalization K t) (ψ a) ∈ RingHom.ker ψ := by
-    rw [RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply,
-      sub_self]
+  have hker : a - algebraMap K (normalization K t) (ψ a) ∈ RingHom.ker ψ.toRingHom := by
+    rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_sub, AlgHom.commutes,
+      Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   have h := mem_maximalIdeal_placeOfHom t htr ψ hker
   have hcoe : (⟨((a - algebraMap K (normalization K t) (ψ a) : normalization K t) : F),
         coe_mem_placeOfHom t htr ψ _⟩ : (placeOfHom t htr ψ).toValuationSubring) =

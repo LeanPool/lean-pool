@@ -116,13 +116,13 @@ def rawPairing : MvPolynomial (Fin 2) ℂ →ₗ[ℂ] MvPolynomial (Fin 2) ℂ �
       AddMonoidAlgebra.coeff Q (ex n (n - i)))
     (fun P P' Q => by
       rw [← sum_add_distrib]
-      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
       exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
     (fun P Q Q' => by
       rw [← sum_add_distrib]
-      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
       exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
@@ -203,7 +203,7 @@ theorem eq_zero_of_pairing_eq_zero (P : ↥(BinaryForm ℂ n)) (h : ∀ Q, pairi
   apply Subtype.ext
   change (P : MvPolynomial (Fin 2) ℂ) = 0
   ext d
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   by_contra hd
   have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
   have hdeg : d.degree = n := by

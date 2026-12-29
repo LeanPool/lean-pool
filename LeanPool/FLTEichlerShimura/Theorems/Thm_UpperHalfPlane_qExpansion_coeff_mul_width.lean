@@ -125,7 +125,7 @@ theorem main (f : ℍ → ℂ) (h₀ : ℝ) (hh₀ : 0 < h₀)
     rw [heq, hasSum_extend_zero hinj]
     exact h1
   have huniq :=
-    qExpansion_coeff_unique F hh (analyticAt_cuspFunction_zero hh hper' hhol hbdd) hsum i
+    qExpansion_coeff_unique hh (analyticAt_cuspFunction_zero hh hper' hhol hbdd) hsum i
   change c i = PowerSeries.coeff i (qExpansion ((m' : ℝ) * h₀) f) at huniq
   rw [← huniq, hc]
 

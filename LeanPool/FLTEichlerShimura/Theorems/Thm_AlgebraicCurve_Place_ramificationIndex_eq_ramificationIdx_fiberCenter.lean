@@ -43,8 +43,8 @@ O_v$ in $F'$, a Dedekind domain with fraction field $F'$ and finite over $\mathc
 `Place.fiberCenter F' v hw` be the height-one prime of $C$ cut out by $w$, namely the centre of $w$
 on $C$. The assertion is that `w.ramificationIndex F`, defined as the least positive natural number
 $n$ for which $w.\mathrm{ord}$ takes the value $n$ at the image in $F'$ of some nonzero element of
-$F$, coincides with the ramification index, in the sense of `ramificationIdx'`, of the maximal ideal
-$\mathfrak m_v$ of $\mathcal O_v$ relative to the prime ideal underlying that fibre centre.
+$F$, coincides with the ramification index, in the sense of `Ideal.ramificationIdx`, of the maximal
+ideal $\mathfrak m_v$ of $\mathcal O_v$ relative to the prime ideal underlying that fibre centre.
 
 This is the valuation half of the dictionary between the places of $F'$ lying over a place $v$ of
 $F$ and the primes of the integral closure of $\mathcal O_v$ in $F'$; it is what allows the
@@ -228,8 +228,7 @@ private theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
 
 private theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
     w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
+      (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
@@ -243,7 +242,12 @@ private theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restric
         = w.ramificationIndex F := by
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
+  have := (fiberCenter F' v hw).isPrime
+  have := fiberCenter_liesOver hw
+  rw [Ideal.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal v.toValuationSubring) _
+    (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
+  refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
+    (mt Ideal.dvd_iff_le.mp ?_)).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -267,8 +271,8 @@ theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [
     [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
     (v : Place K F) {w : Place K F'}
     (hw : w.restrict F = v) :
-    w.ramificationIndex F = (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-      (Place.fiberCenter F' v hw).asIdeal :=
+    w.ramificationIndex F =
+      (Place.fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring :=
   Place.ramificationIndex_eq_ramificationIdx_fiberCenter hw
 
 end S_AlgebraicCurve_Place_ramificationIndex_eq_ramificationIdx_fiberCenter
@@ -286,8 +290,8 @@ theorem AlgebraicCurve.Place.ramificationIndex_eq_ramificationIdx_fiberCenter {K
     [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F'] (v : Place K F)
     {w : Place K F'}
     (hw : w.restrict F = v) :
-    w.ramificationIndex F = (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-      (Place.fiberCenter F' v hw).asIdeal :=
+    w.ramificationIndex F =
+      (Place.fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring :=
   solution v hw
 
 end publicSection

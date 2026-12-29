@@ -97,7 +97,7 @@ noncomputable def boundedFamilies [HasPrincipalDivisors K F] : Subalgebra F (Pla
   mul_mem' := by
     rintro α β ⟨D, hD⟩ ⟨E, hE⟩
     refine ⟨D + E, fun v => ?_⟩
-    rw [Pi.mul_apply, map_mul, Finsupp.add_apply, exp_add]
+    rw [Pi.mul_apply, map_mul, add_apply, exp_add]
     exact mul_le_mul' (hD v) (hE v)
   add_mem' := by
     rintro α β ⟨D, hD⟩ ⟨E, hE⟩
@@ -113,7 +113,7 @@ noncomputable def boundedFamilies [HasPrincipalDivisors K F] : Subalgebra F (Pla
     · obtain ⟨P, hP, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf
       refine ⟨-P, fun v => ?_⟩
       rw [Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-        v.adicValuation_eq_exp_neg_ord hf, Finsupp.neg_apply, hP]
+        v.adicValuation_eq_exp_neg_ord hf, neg_apply, hP]
 
 theorem mem_adeleSpace_iff_mem_repartitions [HasPrincipalDivisors K F] {α : Place K F → F} :
     α ∈ adeleSpace K F ↔ α ∈ repartitions K F := by
@@ -131,14 +131,14 @@ theorem mem_adeleSpace_iff_mem_repartitions [HasPrincipalDivisors K F] {α : Pla
           intro h0
           have : ¬v.adicValuation (β v) ≤ 1 := by simpa [S] using hv
           apply this; simp [h0]
-        rw [v.adicValuation_eq_exp_neg_ord hβv, exp_le_exp, Finsupp.finsetSum_apply,
+        rw [v.adicValuation_eq_exp_neg_ord hβv, exp_le_exp, sum_apply,
           Finset.sum_eq_single v (fun w _ hw => Finsupp.single_eq_of_ne (Ne.symm hw)) (fun h => (h
           hv).elim),
           Finsupp.single_eq_same]
       · have : v.adicValuation (β v) ≤ 1 := by
           by_contra h; exact hv (by simpa [S] using h)
         refine this.trans ?_
-        rw [Finsupp.finsetSum_apply, Finset.sum_eq_zero (fun w hw => ?_), exp_zero]
+        rw [sum_apply, Finset.sum_eq_zero (fun w hw => ?_), exp_zero]
         exact Finsupp.single_eq_of_ne (fun h => hv (h ▸ hw))
     obtain ⟨D, hD⟩ := h hα
     exact adeleBdd_le_adeleSpace (D := D) hD

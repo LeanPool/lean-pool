@@ -304,7 +304,7 @@ theorem isIntegral_of_forall_mem_valuationSubring {R L : Type*} [CommRing R] [Fi
       rw [Valuation.ne_zero_iff]; exact hw0
     have h3 : B.valuation w⁻¹ = (B.valuation w)⁻¹ := map_inv₀ _ _
     rw [h3] at hwB
-    have h4 : 1 ≤ (B.valuation w)⁻¹ := one_le_inv_iff₀.mpr ⟨zero_lt_iff.mpr h2, h1⟩
+    have h4 : 1 ≤ (B.valuation w)⁻¹ := one_le_inv_iff₀.mpr ⟨pos_iff_ne_zero.mpr h2, h1⟩
     exact absurd (lt_of_le_of_lt h4 hwB) (lt_irrefl _)
   apply hwB'
   apply h

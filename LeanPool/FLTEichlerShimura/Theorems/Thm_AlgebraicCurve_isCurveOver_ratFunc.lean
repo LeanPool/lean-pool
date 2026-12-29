@@ -367,7 +367,7 @@ theorem single_add_single_apply_eq_ord {p : K[X]} (hp : Irreducible p)
         + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) v
       = v.ord (algebraMap K[X] (RatFunc K) p) := by
   have hp0 : p ≠ 0 := hp.ne_zero
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · rw [Finsupp.single_eq_of_ne (Ne.symm (placeInfty_ne_ofHeightOneSpectrum K w)), add_zero]
     by_cases hcase :
@@ -430,7 +430,7 @@ theorem degree_eq_zero_of_forall_eq_ord_algebraMap (q : K[X]) :
     have hDa : ∀ v : Place K (RatFunc K),
         (D - Dp) v = v.ord (algebraMap K[X] (RatFunc K) a) := by
       intro v
-      rw [Finsupp.sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
+      rw [sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
       ring
     have hdeg_p : Divisor.degree Dp = 0 := degree_single_add_single hp.irreducible
     have hdeg_a : Divisor.degree (D - Dp) = 0 := ih (D - Dp) hDa
@@ -458,7 +458,7 @@ theorem degree_eq_zero_of_forall_eq_ord {f : RatFunc K} (D : Divisor K (RatFunc 
     have hsplit : ∀ v : Place K (RatFunc K),
         (D + principalDivisor hdenF) v = v.ord (algebraMap K[X] (RatFunc K) f.num) := by
       intro v
-      rw [Finsupp.add_apply, hD v, principalDivisor_apply]
+      rw [add_apply, hD v, principalDivisor_apply]
       have hmul : f * algebraMap K[X] (RatFunc K) f.denom
           = algebraMap K[X] (RatFunc K) f.num :=
         ((div_eq_iff hdenF).mp f.num_div_denom).symm

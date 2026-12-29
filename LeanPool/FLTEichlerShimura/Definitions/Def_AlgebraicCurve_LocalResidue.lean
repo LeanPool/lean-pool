@@ -310,7 +310,7 @@ theorem kaehlerResidueTermKFam_support_subset
     Function.support (kaehlerResidueTermKFam Rfam ω α)
       ⊆ ↑(D - canonicalDivisorOf hω).support := by
   intro v hv
-  rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sub_apply, ne_eq, sub_eq_zero]
+  rw [Finset.mem_coe, Finsupp.mem_support_iff, sub_apply, ne_eq, sub_eq_zero]
   intro hDω
   apply hv
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_

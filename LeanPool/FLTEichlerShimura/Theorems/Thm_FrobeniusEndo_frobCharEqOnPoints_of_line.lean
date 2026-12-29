@@ -89,7 +89,7 @@ theorem solution {R : Type*} [CommRing R] {F : Type*} [Field F] [Fintype F] {k :
       rw [map_natCast, _root_.map_zero]
       exact h0
     have hdvd_r : ringChar F ∣ r := (ringChar.spec F r).mp h0F
-    have hdvd_q : ringChar F ∣ q := (ringChar.spec F q).mp (FiniteField.cast_card_eq_zero F)
+    have hdvd_q : ringChar F ∣ q := (ringChar.spec F q).mp (Nat.cast_card_eq_zero F)
     have hne1 : ringChar F ≠ 1 := CharP.ringChar_ne_one
     rcases (Nat.dvd_prime hr).mp hdvd_r with h1 | h2
     · exact hne1 h1

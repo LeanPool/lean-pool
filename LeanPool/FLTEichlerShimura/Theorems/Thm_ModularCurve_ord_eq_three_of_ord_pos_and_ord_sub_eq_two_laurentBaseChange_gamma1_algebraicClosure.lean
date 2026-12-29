@@ -200,8 +200,7 @@ private theorem ModularCurve.NoEllAux.keyEQ
   have hrange : σ.range = rSH.range := by
     have hle : σ.range ≤ rSH.range := by
       rintro _ ⟨d, rfl⟩
-      exact ⟨{ (σ d).toRingEquiv with commutes' := fun z => hfixL d z z.2 }, AlgEquiv.ext fun _ =>
-        rfl⟩
+      exact ⟨.ofCommutes (σ d).toRingEquiv fun z => hfixL d z z.2, AlgEquiv.ext fun _ => rfl⟩
     refine Subgroup.eq_of_le_of_card_ge hle (le_of_eq ?_)
     show Nat.card rSH.range = Nat.card σ.range
     rw [← Subgroup.index_ker σ, hker, ← hdeg, ← IsGalois.card_aut_eq_finrank]

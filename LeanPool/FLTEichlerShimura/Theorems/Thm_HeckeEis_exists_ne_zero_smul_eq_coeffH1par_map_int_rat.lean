@@ -292,7 +292,7 @@ theorem IsInt.add {P Q : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (hQ : IsInt Q)
     IsInt (P + Q) := fun d => by
   obtain ⟨a, ha⟩ :=
     hP d; obtain ⟨b, hb⟩ := hQ d; exact ⟨a + b, by
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ha, hb]; push_cast; rfl⟩
+      rw [AddMonoidAlgebra.coeff_add, add_apply, ha, hb]; push_cast; rfl⟩
 theorem IsInt.neg {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) : IsInt (-P) := fun d => by
   obtain ⟨a, ha⟩ := hP d; exact ⟨-a, by rw [coeff_neg, ha]; push_cast; rfl⟩
 theorem IsInt.zsmul {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (m : ℤ) :
@@ -607,9 +607,9 @@ theorem isParabolicCocycle_of_cuspWitnesses (n N : ℕ) [NeZero N]
       have h2 :=
         congrArg (fun P : ↥(BinaryForm ℤ n) => AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℤ)
           d) h1
-      simp only [Submodule.coe_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-        Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h2
-      simp only [Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      simp only [Submodule.coe_add, AddMonoidAlgebra.coeff_add, add_apply,
+        Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, zero_apply] at h2
+      simp only [Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, zero_apply]
       omega
     rw [hγm, hycoc m₁ γ', hym₁, zero_add, hρm₁, one_apply_eq_self, map_mul, hρm₁, one_mul]
     exact hpar'

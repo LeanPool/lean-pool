@@ -148,11 +148,12 @@ theorem finrank_quotient_eq_finsum {I : Ideal R} (hI : I ≠ ⊥) [Module.Finite
   have hprod : ∏ v : T, (v : HeightOneSpectrum R).asIdeal ^ c v = I := by
     rw [Finset.prod_coe_sort T fun v => v.asIdeal ^ c v, ←
       Ideal.finprod_heightOneSpectrum_factorization hI]
-    refine (finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_).symm
+    symm
+    refine finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_
     refine hcT v fun h0 => hv ?_
     simp only [h0, pow_zero]
   let e : (R ⧸ I) ≃ₐ[K] ∀ v : T, R ⧸ (v : HeightOneSpectrum R).asIdeal ^ c v :=
-    AlgEquiv.ofCommutes (f := HeightOneSpectrum.quotientEquivPiOfProdEq I (fun v : T => v.1) (fun v
+    AlgEquiv.ofCommutes (e := HeightOneSpectrum.quotientEquivPiOfProdEq I (fun v : T => v.1) (fun v
       => c v)
       (fun _ _ h => Subtype.coe_injective.ne h) hprod) (fun _ => rfl)
   have : Module.Finite K (∀ v : T, R ⧸ (v : HeightOneSpectrum R).asIdeal ^ c v) :=

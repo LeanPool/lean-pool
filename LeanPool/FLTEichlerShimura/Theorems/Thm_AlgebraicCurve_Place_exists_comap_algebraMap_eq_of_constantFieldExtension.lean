@@ -270,7 +270,7 @@ theorem ne_zero_and_inv_mem_of_add {L : Type*} [Field L] (V : ValuationSubring L
     refine le_antisymm ((V.valuation_le_one_iff a).2 ha) ?_
     have h := (V.valuation_le_one_iff _).2 hai
     rw [map_inv₀] at h
-    exact (inv_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ha0))).1 h
+    exact (inv_le_one₀ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 ha0))).1 h
   have hvp : V.valuation p < 1 :=
     lt_of_le_of_ne ((V.valuation_le_one_iff p).2 hp)
       (fun h => hpi (by rw [← V.valuation_le_one_iff, map_inv₀, h, inv_one]))

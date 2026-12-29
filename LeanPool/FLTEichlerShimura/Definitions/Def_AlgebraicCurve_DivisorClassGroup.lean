@@ -401,7 +401,7 @@ theorem ord_smul (f : F) : (σ • v).ord (σ f) = v.ord f := by
 
 /-- The residue field equivalence induced by an automorphism of the function field. -/
 def smulResidueAlgEquiv : v.ResidueField ≃ₐ[K] (σ • v).ResidueField :=
-  AlgEquiv.ofCommutes (f := IsLocalRing.ResidueField.mapEquiv
+  AlgEquiv.ofCommutes (e := IsLocalRing.ResidueField.mapEquiv
       (smulRingEquiv σ v.toValuationSubring)) <| fun a => by
     have h3 : (smulRingEquiv σ v.toValuationSubring) (algebraMap K v.toValuationSubring a)
         = algebraMap K (σ • v).toValuationSubring a := by

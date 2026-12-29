@@ -280,7 +280,7 @@ place. -/
 def residueFieldEquivOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
     (K[X] ⧸ w.asIdeal) ≃ₐ[K]
       (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ResidueField := by
-  refine AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq
+  refine AlgEquiv.ofCommutes (e := (Ideal.quotEquivOfEq
     (ker_residueOfHeightOneSpectrum K w).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_residueOfHeightOneSpectrum K w))) ?_
   intro a
@@ -425,7 +425,7 @@ def congrResidueAlgEquiv (v : Place K F) :
     v.ResidueField ≃ₐ[K] (congrRingEquiv e he v).ResidueField := by
   let f : v.toValuationSubring ≃+* (congrRingEquiv e he v).toValuationSubring :=
     comapSymmRingEquiv e v.toValuationSubring
-  refine AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv f) ?_
+  refine AlgEquiv.ofCommutes (e := IsLocalRing.ResidueField.mapEquiv f) ?_
   intro a
   have h3 : f (algebraMap K v.toValuationSubring a)
       = algebraMap K (congrRingEquiv e he v).toValuationSubring a := by
