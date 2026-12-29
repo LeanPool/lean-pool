@@ -162,7 +162,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
       V.toOpenSubgroup.isOpen').preimage_val (e true)).1 hT).trans' (mul_le_mul_left card_le _)
   grw [S.prod_le_prod (g := fun v ↦ ite (↑ℓ ∉ v.asIdeal) 1 (.card W)) fun v _ ↦ ?_, hM,
     card_infinitePlace_eq_card_infinitePlace, ← hf, ← S.card_filter_add_card_filter_not (↑ℓ ∉
-    ·.1), ← hI.trans (card_le_card_of_injOn _ ?_ i.injOn)] at B
+    ·.asIdeal), ← hI.trans (card_le_card_of_injOn _ ?_ i.injOn)] at B
   · have positive : 0 < ℓ := NeZero.pos _
     let count := (S.filter fun w ↦ ¬ ↑ℓ ∉ w.asIdeal).card
     rw [prod_ite, prod_const, prod_const, one_pow, one_mul, Fintype.card_sum,
@@ -332,7 +332,7 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
     (I₁ := inertiaIndex) (nonzeroLevel := Q) (fintypePlaces := finitePlaces) s hT d
   have B : .card Z * ℓ ^ (k + 1) ≤ ℓ ^ Fintype.card ι := count_bound
   subst m
-  choose n a n2 j β using exists_primitive_relation (.mk' (·.1 ∘ γ) (by intro a b; rfl))
+  choose n a n2 j β using exists_primitive_relation (.mk' (·.val ∘ γ) (by intro a b; rfl))
     (π ∘ res ∘ y⁻¹) hr B ((finite_unramified_cocycles M).subset inf_le_left)
   obtain ⟨α, ad, law⟩ := H (.mulRight <| n ·) (a ⟨·, ·⟩)
   exact ⟨(n <| π <| res ·⁻¹), T, ⟨(hπ.comp n).comp_continuous (by fun_prop), fun g a b h h' ↦ by
@@ -352,7 +352,7 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
     choose m hm using (hδ j).exists_apply_eq_nsmul (F j) (by
     simp [(w j).w.isPrime.pow_mem_iff_mem, *,
                (h j).1.1]) (τ := res _) (w j).isPlaceOver.tameGenerator.property X.val
-               (X.property.1.1 · ⟨⟩)
+               (X.property.1.isOpen_preimage · ⟨⟩)
       (by simp [X.property.2, t' <| hu · ⟨_, by simp [placesDividing, (h j).1.1], _, F j, ·⟩])
     have := (law _ _ _ δ i (⟨(h _).2, F _, hδ ·, D _, U _ (h _).1.2⟩) _ ⟨⟨(X + X).property, (x4 · <|
       ·.imp (by simp +contextual [hS, K]))⟩, fun u a ⟨g, d⟩ b ↦ if c : _ then by

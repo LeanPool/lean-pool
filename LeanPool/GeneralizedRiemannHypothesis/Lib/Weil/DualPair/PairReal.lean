@@ -97,7 +97,7 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
     · rename_i v
       have constants : (eval (holCoord (realSigns E (homSigns s s')) v)).comp
           (algebraMap ℂ (MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ)) =
-          RingHom.id ℂ := by ext <;> simp [algebraMap_eq]
+          RingHom.id ℂ := by ext; simp [algebraMap_eq]
       rw [constants]
       rfl
     nth_rw 1 [holCoord_eq, e]; norm_cast

@@ -332,7 +332,8 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
       IsFromU1 (placesDividing E ℓ) I (pointChar θ y hy) :=
     aux_pointChar_isFromU1 (I := I) (fun j : J ↦ (x j).1) a hy outside
   have U {I} : I ⊆ J → IsAuxiliary S₀ I := by clear * - A; grind
-  have K {k} I (v : J) s := ((hf k).3 I v · (U s) · · _ _ (a v).3 (a v).4)
+  have K {k} I (v : J) s :=
+      ((hf k).val_insert_le I v · (U s) · · _ _ (a v).isPlaceOver (a v).isFrob)
   choose O' hN hk hO hm V hV using (hN.and (hk.and (.and (Ici_mem_atTop O) (.and (.all fun p :
     (κ × T) × J × ℤˣ ↦
     eventually_mem (norm_eq_one_of_continuous ((hf p.1.1).continuous_unitary p.1.2) ((x
@@ -343,7 +344,7 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     ∃ F, ∀ {y} hy, (eval y F : O.val).val = val p.1 p.2 (pointChar θ (y ·) hy))))))).exists
   let e := (inclusion hO).toRingHom
   have r i := hp.length_le_of_drop_ties i (by simp [reduceModPow,
-    (hρ i).2 · <| ·.imp fun _ ↦ by gcongr]) k l fun _ ↦ id
+    (hρ i).unramified · <| ·.imp fun _ ↦ by gcongr]) k l fun _ ↦ id
   let t (s : ι ⊕ κ) (j : J) := ite (↑j = P₀) 1 (s.elim (e ∘ (x j).2) 0)
   choose G g g' using fun i ↦ exists_sharp_fitting_poly (.id _) (unionWithConj S J)
     (a · |>.isLocallyConstant) (hρ i).isLocallyConstant (L i ∪ {.single (γ i) 1} ∪ tieRelations
@@ -425,7 +426,7 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     simpa only [Sum.elim_inr] using line_value (.inr k')
   -- Then to common roots of unity.
   choose ζ f hζ w using hN J (Set.Icc 1 m) (by simpa) _ (·.1.elim F (V ⟨·, J, by simp⟩)) _
-    (Polynomial.monic_X_pow_sub_C 1 <| ne_of_gt ·.2.1) (by simp [-map_one]; rfl) (fun s j ↦
+    (Polynomial.monic_X_pow_sub_C 1 <| ne_of_gt ·.property.1) (by simp [-map_one]; rfl) (fun s j ↦
     (dvd_one_add_mul_pow_sub_one (t s.1 j) (p 0) 0 .refl).1) (by
     rintro ⟨i | k', _⟩
     · simp only [Sum.elim_inl, ENNReal.coe_add, ENNReal.coe_mul, coe_natCast, coe_ofNat]

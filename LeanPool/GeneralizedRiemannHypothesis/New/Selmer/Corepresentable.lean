@@ -157,7 +157,8 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
   have onGenerator : h ↑hA.tameGenerator = ofAdd 1 := g.trans (by simp [f, r, huVal])
   have F := by simpa using F.mul_iff.2 (hA.tameGenerator ^ (h σ⁻¹).toAdd.val).property
   exact ⟨P, hP ∘ .inr, hp, ⟨A, _, _, h⟩, (G _ F).2.self_of_nhds, by ext; simp [onGenerator], fun _ t
-    ↦ ⟨⟨(hh.1 · ⟨⟩), θ, (le_comap_mk' _ η.ker ⟨·, rfl⟩), by grind [mem_idelesUnitOff, star_star,
+    ↦ ⟨⟨(hh.isOpen_preimage · ⟨⟩), θ, (le_comap_mk' _ η.ker ⟨·, rfl⟩), by grind [mem_idelesUnitOff,
+                                                                            star_star,
     MonoidHom.comp_apply], d⟩, by simp [*], hA, F, by grind, hA.tameGenerator.property, onGenerator,
     rfl⟩⟩
 

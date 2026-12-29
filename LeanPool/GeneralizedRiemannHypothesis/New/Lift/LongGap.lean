@@ -121,7 +121,7 @@ lemma exists_extend_form (W : Submodule BdRPlus _) {μ} (h : μ ∈ S.forms) (m 
   let Λ := (μ.restrictScalars _ ∘ₗ DiagTensor.mk 1).liftBaseChange Bcris
   have H (g : k.Γ') y : Λ (tensorAction _ (toGp g.val) (S.ρ g) y) = toGp g.val • Λ y := by
     induction y <;> simp_all [Λ, tensorAction, h _, smul_def']
-  choose v F using (S.α · |>.2)
+  choose v F using (S.α · |>.property)
   have f c (g : k.Γ') := by simpa [↓H, Λ] using congr(Λ $(F c g))
   choose a b d using fun c ↦ by simpa using BdR.exists_sub_mem_of_smul_sub_mem k.Γ' W (f c · ▸ m _)
   let e := finBasis ℤ_[p] S.C
@@ -192,7 +192,8 @@ lemma exists_reaches_deep : ∃ A, S.Reaches (∑ q ∈ I, cost q.1 q.2) A ∧ �
   m.imp_right fun m g ↦ mem_withExponents_of_le (m g) (by simp_all)⟩ fun ⟨a, n⟩ I q N ⟨A, R, Y⟩ ↦ by
   obtain ⟨_, t, υ, Z⟩ := S.extLattice.exists_reaches_depth_succ a n
   let B := p ^ cost a n • .id _ + ∑ l, AddMonoidHom.mk' (S.extLattice.coordRetract <|
-    υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) ·.2⟩) (by simp [← map_add, add_sub_add_comm])
+    υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) ·.property⟩) (by simp [← map_add,
+                                                                    add_sub_add_comm])
   have T : S.Reaches (cost a n) B := fun i c x ⟨⟨_, f⟩, m⟩ ↦ by
     simp only [coe_comp, LinearMap.coe_restrictScalars, coe_subtype, Function.comp_apply,
       SetLike.mk_smul_mk, AddMonoidHom.add_apply, AddMonoidHom.smul_apply,
@@ -281,7 +282,7 @@ lemma SidePairing.isSafe_of_exponents : IsSafe P κ (zTauUnit • w) y ∧
     (b := TensorProduct.mk ..) (c'' := fun a v ↦ 1 - frobExponent l 0 o₂ a (-v - 1)) (by simp) a
     b ?_) ?_)) (comap (k.z.val • (DiagTensor.map (mkQ _ ∘ₗ P.toZp)).restrictScalars _)
     (smallPart P.m)) fun _ ⟨t, e⟩ ↦ e ▸ ⟨_, smul_of_tower_mem _ (P.toZp t)
-    (teichmuller_mem_wittMaxIdeal (k.chart.4 <| k.seriesMap_X ▸ ·.map _)), by
+    (teichmuller_mem_wittMaxIdeal (k.chart.not_isUnit_z <| k.seriesMap_X ▸ ·.map _)), by
     simp [k.z_eq_teichmuller, mul_smul, ← map_smul, smul_def', smul_comm]⟩)
   all_goals
     clear * - A H; intro a u _ t _ v
@@ -603,9 +604,9 @@ lemma PairingSide.pointsOver_nonempty_of_long_gap {l : ℕ} (hl : 0 < l) (hk :
   choose w t et using
     (by simpa [Algebra.smul_def] using k.exists_dvd_sub_sum_z_pow 0 (by simp [hk.2] : _ = 1) ·)
   obtain ⟨⟨⟨b, d⟩, d₁⟩, a, d₂⟩ := coeff_mem_constantsModE hl et
-    (letterProj_mem_constantsModE hl i <| v · |>.2) (ZeroMemClass.zero_mem _) N r 0
+    (letterProj_mem_constantsModE hl i <| v · |>.property) (ZeroMemClass.zero_mem _) N r 0
     (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem (mem_withExponents_of_le H) _),
-    coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.2.imp (.imp
+    coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.property.imp (.imp
     S.projTriv.wittMap_mem_frobKisinAinf fun H _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) fun H
     _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) ⟨constantAt_mem_locLetterPart c,
     (by simp [k.galMonoid.smul_def, constantAt, gal_smul_letterProj ·])⟩ N r (p ^ (4 * δ) •

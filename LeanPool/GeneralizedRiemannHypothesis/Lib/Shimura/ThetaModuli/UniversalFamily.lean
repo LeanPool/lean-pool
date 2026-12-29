@@ -139,7 +139,8 @@ lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (h
   refine (fun H ↦ ⟨H, fun (_, _) hv ↦ ?_⟩) (HasGermAt.of_jointly_mono ((Over.map U.base.hom).map <|
     Limits.Pi.π _ ·) (fun e ↦ OverMorphism.ext
     (fibrePower_ext_iff.2 ⟨by simpa using congr($(e (.inr 0)).left ≫ U.family.A.hom), (congr($(e
-    ·).left))⟩)) (by rintro ⟨⟩ <;>
+    ·).left))⟩)) (by
+    rintro ⟨⟩ <;>
     simp only [map_obj_left, AnalyticFamily.ballPoint, ne_eq, Pi.add_apply, Function.comp_apply,
       map_map_left, pointOf_proj, tensorUnit_left, Sum.elim_inl, Sum.elim_inr] <;>
     apply (U.holomorphic f _ hp _).comp (g :=

@@ -46,12 +46,12 @@ lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E]
     [Finite n₀] {s N a π u c} {V :
   Space E n s} {Y : Grading V N (n₀ ⊕ _) q} (hL : Y.SpansLattice a π u) (x : _ → _) (h₂ :
   c ∈ Ô E) (hs : Odd q) {v} (h : ∀ i, x (.inl i) ∈ Ô E) (h₁ : star ↑π * x (.inr ()) ∈ Ô E) (hv :
-  ∀ i, v (Y.indexEquiv i) = i.elim x (if 2 * ·.1 + 1 = q then u *
+  ∀ i, v (Y.indexEquiv i) = i.elim x (if 2 * ·.val + 1 = q then u *
   (π⁻¹ * x (.inr ()) + c) else 0)) i : (V.xFin⁻¹.val *ᵥ v) i ∈ Ô E := by
   let := Fintype.ofFinite n₀
   obtain ⟨k, hk, hx⟩ := hL
   have coordinates : v = V.xFin.val *ᵥ k⁻¹ *ᵥ Subtype.val ∘ (((⟨_, h ·⟩) ⊕ᵥ fun _ ↦
-    ⟨_, h₁⟩) ⊕ᵥ (if 2 * ·.1 + 1 = q then ⟨_, h₂⟩ else 0)) ∘
+    ⟨_, h₁⟩) ⊕ᵥ (if 2 * ·.val + 1 = q then ⟨_, h₂⟩ else 0)) ∘
     Y.indexEquiv.symm := by
     simp [funext_iff, reindex_equiv Y.indexEquiv, gradedLatticeBasis, *,
     diagonal, -mul_ite, entrywise, apply_ite Subtype.val]
@@ -194,7 +194,8 @@ private lemma diagonal_index_div_mem_integralAway {n : Type} [Fintype n]
       ((stdLattice E n).comap g.val.val.mulVecLin).relIndex (stdLattice E n) : ℂ) ∈
       integralAway Q := by
   refine div_mem_integralAway (k := 0) (.trans (dvd_index_map _ (f := .mk' ((Ô E ∙ β).mkQ ⟨_,
-    star_mem_Ô <| ·.2 ·⟩) (by simp; tauto)) fun x hx i ↦ ?_) ((index_dvd_card _).mul_right _))
+    star_mem_Ô <| ·.property ·⟩) (by simp; tauto)) fun x hx i ↦ ?_)
+        ((index_dvd_card _).mul_right _))
   obtain ⟨z, hz⟩ := (Ideal.Quotient.eq_zero_iff_dvd ..).1 congr($hx i)
   simpa [hg, mulVec_diagonal, mul_left_comm (κ _), mul_assoc,
     eq_star_of_eq_star congr($(hz).val).symm] using! mul_mem (hκ i) (star_mem_Ô z.property)
@@ -266,7 +267,7 @@ private lemma omega_projected_box_sum {α Y : Type} [Fintype α] [Fintype Y] {ε
     (Z : Space E α ε) {S : Set (FinPlace E)} (disjoint : S.IsConjDisjoint) (g : Gf E α)
     (supported : g ∈ Gf.supportedOn α S) (n : Y → α → 𝔸f E)
     (trivial : ∀ y, semichar (idem S * n y ·) = 1)
-    (partition : (boxIndicator α S <| (g⁻¹ : Gf E α).1.1 *ᵥ ·) =
+    (partition : (boxIndicator α S <| (g⁻¹ : Gf E α).val.val *ᵥ ·) =
       ∑ y, (boxIndicator α S <| · + n y)) :
     ∃ C : ℂ, ∀ f, Z.ω g (Z.projOn S f) =
       C • ∑ y, Z.finHeisOp (idem S * n y ·) (Z.projOn S f) := by
@@ -289,7 +290,7 @@ private lemma boxIndicator_eq_sum_residue_shifts {T J Y : Type}
     (coordinate : ∀ (x : T × J → 𝔸f E) y i,
       idem S * ((g *ᵥ x) i + n y i) =
         idem S * x i + (axis i.1).val * (row x i.2 (y i.2) - idem S * x (e, i.2))) :
-    (boxIndicator _ S <| (g⁻¹ : Gf E (T × J)).1.1 *ᵥ ·) =
+    (boxIndicator _ S <| (g⁻¹ : Gf E (T × J)).val.val *ᵥ ·) =
       ∑ y, (boxIndicator _ S <| · + n y) := by
   ext x
   obtain ⟨x, rfl⟩ := mulVec_surjective_iff_isUnit.2 g.val.isUnit x
@@ -614,7 +615,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
   have masked_l : star j.val * l.val = 0 := by
     change star j.val * (c.val * j.val) = 0
     linear_combination c.val * disjoint
-  have partition : (boxIndicator _ S <| ((h γ)⁻¹ : Gf E (T × X')).1.1 *ᵥ ·) =
+  have partition : (boxIndicator _ S <| ((h γ)⁻¹ : Gf E (T × X')).val.val *ᵥ ·) =
       ∑ y, (boxIndicator _ S <| · + n y) := by
     let row (x : T × X' → 𝔸f E) (i : X') (y : P → ZMod N) :=
       star j.val * (star π⁻¹.val * x (e, i) + c.val * star (residueOverN y))

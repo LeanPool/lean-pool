@@ -62,7 +62,8 @@ def ellAdicCohom n := (geomPoints R Ω).op ⋙ .mk _ fun u ↦
 (ω, x) ↦ (ω∘g, x) on X_Ω. -/
 def ellAdicCohom.galoisAction X n : Representation ℚ_[ℓ] Γ (ellAdicCohom R Ω n ⟨X⟩) :=
   .comp ⟨⟨fun g : Ω ≃ₐ[R] Ω ↦ ellAdicPull n (freeAb.map (mapOnTests
-  (baseChangeTransition _ (ofHom g) (by aesop)))), congr($((ellAdicCohom ..).map_id _).hom')⟩,
+  (baseChangeTransition _ (ofHom (g : Ω →+* Ω)) (by aesop)))), congr($((ellAdicCohom ..).map_id
+      _).hom')⟩,
   by intros; ext; erw [ellAdicPull.comp, ← freeAb.map_comp]; rfl⟩ (MulSemiringAction.toAlgAut ..)
 
 lemma ellAdicCohom.map_galoisAction {X Y} (f : X ⟶ Y) (g : Γ) x :
@@ -75,7 +76,8 @@ first map being multiplication by ℓ^k. -/
 lemma exists_ellAdicCoeff_modShortExact_pow k : ∃ q :
   ellAdicCoeff ⟶ locConstCoeff ⟨TruncatedWittVector ℓ k (ZMod ℓ)⟩, ModShortExact ↑(ℓ ^ k) q :=
   ⟨_, modShortExact_of_isReductionMod (q := {app _ := ofHom (.mk' _ (LocallyConstant.ext fun a ↦
-  ((truncate k).comp (map (evalRingHom a))).map_add · ·))}) fun A ↦
+  ((truncate k).comp (map (FunLike.evalRingHom (LocallyConstant _ (ZMod ℓ)) a))).map_add · ·))}) fun
+      A ↦
   (witt_reduction_spec (ZMod ℓ) (locConstAlg _)).2.imp
   (·.regular.pow _) fun v ↦ ⟨(truncate_surjective _ _ _ ·.flip |>.imp fun _ ↦ congrArg unflip),
       fun x ↦

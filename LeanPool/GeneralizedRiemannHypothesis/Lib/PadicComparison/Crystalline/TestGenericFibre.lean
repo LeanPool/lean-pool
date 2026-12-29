@@ -56,7 +56,8 @@ lemma IsCompleteTorsionFree.monoidHom_lift_bijective :
   refine ((liftMonoidHom ..).toEquiv.symm.bijective_comp _).1 (((quotientMulEquiv p
     _).monoidHomCongrRightEquiv.trans (liftMonoidHom ..).toEquiv.symm).trans
     ⟨(factor (by simp [h.p_mem_pdIdeal]
-    )).toMonoidHom.comp, (frobModPd.1.comp <| ·.comp (powMulEquiv M p).symm), ?_, ?_⟩).bijective <;>
+    )).toMonoidHom.comp, (frobModPd.toMonoidHom.comp <| ·.comp (powMulEquiv M p).symm), ?_,
+        ?_⟩).bijective <;>
     intro x
     <;> ext m <;> rw [← powMulEquiv_symm_pow_p _ p m, x.map_pow] <;> simp <;> rcases x _ <;> rfl
 
@@ -84,7 +85,7 @@ lemma IsBijOnCompletion.comp_bijective {C W X : CommAlg S} (κ : C ⟶ W) (c :
   IsBijOnCompletion p κ.hom.toLinearMap) (d : IsAdicComplete (span {(p : X)}) X) :
   Bijective (κ ≫ · : (W ⟶ X) → _) := have := isAdicComplete_over_base (S := S) d
   ⟨fun _ _ e ↦ hom_ext (toLinearMap_injective (c.linearMap_comp_bijective.1 congr($(e).hom'))),
-    (c.linearMap_comp_bijective.2 ·.1.toLinearMap |>.elim fun G
+    (c.linearMap_comp_bijective.2 ·.hom'.toLinearMap |>.elim fun G
     e ↦ have m x := @c.linearMap_comp_bijective.1 (G ∘ₗ .mulLeft _ x) (G x •
     G); by
       simp only [ext_iff, LinearMap.coe_comp, coe_toLinearMap, Function.comp_apply,
@@ -94,7 +95,7 @@ lemma IsBijOnCompletion.comp_bijective {C W X : CommAlg S} (κ : C ⟶ W) (c :
         by rw [mul_comm, m, mul_comm]; simp_all [← map_mul]))
       bound)⟩
 
-instance : CoeSort (CrysTest S) Type := ⟨(·.1)⟩
+instance : CoeSort (CrysTest S) Type := ⟨(·.obj)⟩
 
 instance : HasUniqueDiv E := ⟨fun n a _ _ _ ↦
   E.property.regular.pow n ((E.property.p_mem_pdIdeal n).elim (by
@@ -126,7 +127,8 @@ lemma Envelope.existsUnique_lift {B} h (hJ : ∀ x ∈ J, h x ∈ pdIdeal _) : �
     ℚ)⁻¹).symm))).comp (subalgebraMap (preEnvelope J) (rTensor ℚ (ofId ..))))
   ((isBijOnCompletion_completion.comp_bijective (ofHom _) B.property.complete).existsUnique
     (ofHom (F.restrictScalars S))).elim fun G e H ↦
-    ⟨⟨G⟩, ext (F.2 · ▸ congr($e _)), fun ⟨G⟩ e ↦ H G (hom_ext (ext fun x ↦ (IsLocalizedModule.surj
+    ⟨⟨G⟩, ext (F.commutes' · ▸ congr($e _)),
+        fun ⟨G⟩ e ↦ H G (hom_ext (ext fun x ↦ (IsLocalizedModule.surj
     ℤ⁰ (toAlgHom ℤ T _).toLinearMap x.val).elim fun ⟨t, n⟩ c ↦ zsmul_right_injective (coe_ne_zero n)
     (by simpa [↓← map_zsmul, (Subtype.ext c : n.val • x = ofId T _ t)] using! congr($e t)))) ▸ rfl⟩
 

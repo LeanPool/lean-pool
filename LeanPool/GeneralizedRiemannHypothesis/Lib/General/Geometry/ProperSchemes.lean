@@ -36,14 +36,14 @@ lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a
     HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc inferInstance) .., fun O h z ↦ by
   choose m M l using fun x : Spec O ↦ exists_le_maximal _ x.isPrime.ne_top'
   choose g n k using (exists_range_iff.1 <| isTopologicalBasis_basic_opens.isOpen_iff.1
-    (z ⁻¹ᵁ Hom.opensRange _).2 ⟨_, M · |>.isPrime⟩ (U.covers _))
+    (z ⁻¹ᵁ Hom.opensRange _).is_open' ⟨_, M · |>.isPrime⟩ (U.covers _))
   choose e n h d using (exists_idempotent_dvd_of_notMem h (M _) <| n ·)
   let C x : Clopens (Spec O) := isIdempotentElemEquivClopens ⟨_, h x⟩
   have ⟨t, _⟩ := finite_cover_nhds (C · |>.isOpen.mem_nhds (by tauto))
   choose g l _ D using exists_disjointed_le (t.restrict C)
   have ⟨c⟩ := nonempty_isColimit_cofanMk_of (Opens.ι <| g · |>.toOpens)
     (by simp_all [Clopens.ext_iff, iUnion_subtype]) (D.mono (by simp [← Opens.coe_disjoint]))
-  use preimage (desc c (fun x ↦ lift _ (Opens.ι _ ≫ z) (range_subset_iff.2 (k _ <| l x ·.2 ∘
+  use preimage (desc c (fun x ↦ lift _ (Opens.ι _ ≫ z) (range_subset_iff.2 (k _ <| l x ·.property ∘
     mem_of_dvd _ (d x))) ≫ Sigma.ι ..) ≫ toSpecΓ _), hom_ext c _ _ (by simp [-cofan_mk_inj]; simp)⟩
 
 /-- If s: X → Spec R is a proper morphism of schemes, then the functor of points of X over R is

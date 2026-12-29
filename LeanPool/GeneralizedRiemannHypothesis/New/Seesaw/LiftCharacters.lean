@@ -210,7 +210,7 @@ lemma Data.exists_indexDvd_fourierOp_pow {P} {D : Data P} [PadicPlace _] (l :=
       Gf.coe_inv, map_inv, adeleExtension_map_diagN, MonoidHom.coe_mk, OneHom.coe_mk,
       mulVec_mulVec, FitsRanks.refl, ← schur_mul_left, d]
     grw [norm_schur_mulVec_le .refl, pi_norm_le_iff_of_nonempty]
-    · use (y ⟨c, ·⟩ |>.2)
+    · use (y ⟨c, ·⟩ |>.property)
     · intro
       split <;> simp [← map_inv, diagonal_apply, apply_ite (‖·‖ ≤ 1), norm_p_lt_one.le,
         NeZero.ne]

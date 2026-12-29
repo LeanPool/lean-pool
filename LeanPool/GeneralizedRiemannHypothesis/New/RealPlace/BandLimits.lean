@@ -107,7 +107,7 @@ private lemma IsCutBessel.top_band_step [Nonempty I] (p q : ℕ → ℂˣ) (ξ :
       heisenbergMeasure a ∗ₘ hF.complexLevel.floorMeasure a) 𝔰.ϱ 2 0).symm
   erw [← stackMeasure_top, grouped, v]
   simp only [sieveVector, normCorrelation, unitOrOne_val, update_self, weylElem_update,
-    CStarModule.inner_smul_right_real, CStarModule.inner_smul_left_real, cellChart_mem,
+    inner_smul_right_eq_smul, inner_smul_left_eq_smul, cellChart_mem,
     inner_besselCorrelation _ c F.continuous_toFun x y, _root_.mul_inv_rev, inner_conj_symm,
     Complex.real_smul,
     Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_natCast,
@@ -400,10 +400,10 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     (·.formModulus_sq_le_of_heads c h · ⟨⟩ rfl (by simp))⟩, fun σ h p q e f ↦ by
     -- the isometry clause
     by_cases! t : ‖(p 𝔰.ϱ).val‖ ≤ 1
-    · simp [sieveVector, hF.k_eq, *]
+    · simp [sieveVector, hF.k_eq, inner_smul_left_eq_smul, inner_smul_right_eq_smul, *]
     obtain ⟨k, k', rfl⟩ := cartan_decomposition h e t
     simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, ↓reduceIte, sieveVector,
-      normCorrelation, CStarModule.inner_smul_right_real, CStarModule.inner_smul_left_real,
+      normCorrelation, inner_smul_right_eq_smul, inner_smul_left_eq_smul,
       ne_eq, cellChart_mem, inner_besselCorrelation _ c F.continuous_toFun (x p q),
       _root_.mul_inv_rev,
       inner_conj_symm, Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_div,

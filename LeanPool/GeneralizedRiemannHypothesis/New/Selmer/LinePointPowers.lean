@@ -5,7 +5,8 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
-public import Mathlib.NumberTheory.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.Ideal.Span
 public import LeanPool.GeneralizedRiemannHypothesis.New.Selmer.Corepresentable
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
