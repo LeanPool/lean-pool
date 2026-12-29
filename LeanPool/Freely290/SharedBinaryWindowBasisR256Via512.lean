@@ -8285,15 +8285,17 @@ private theorem sharedBinaryWindowBasisR256Via512Fit13 :
 def sharedBinaryWindowBasisR256Via512 : BinaryWindowBasis :=
   sharedBinaryWindowBasisR512.subwords sharedBinaryWindowBasisR256Via512Words
     (by
-      intro a b
-      fin_cases a <;> fin_cases b
-      · exact sharedBinaryWindowBasisR256Via512Fit00
-      · exact sharedBinaryWindowBasisR256Via512Fit01
-      · exact sharedBinaryWindowBasisR256Via512Fit02
-      · exact sharedBinaryWindowBasisR256Via512Fit03
-      · exact sharedBinaryWindowBasisR256Via512Fit10
-      · exact sharedBinaryWindowBasisR256Via512Fit11
-      · exact sharedBinaryWindowBasisR256Via512Fit12
-      · exact sharedBinaryWindowBasisR256Via512Fit13)
+      -- Split the indices before instantiating the large word expressions.
+      have ofFits (P : Fin 2 → Fin 4 → Prop)
+          (h00 : P 0 0) (h01 : P 0 1) (h02 : P 0 2) (h03 : P 0 3)
+          (h10 : P 1 0) (h11 : P 1 1) (h12 : P 1 2) (h13 : P 1 3) : ∀ a b, P a b := by
+        intro a b
+        fin_cases a <;> fin_cases b <;> assumption
+      exact ofFits (fun a b => sharedBinaryWindowBasisR256Via512Words a b &&&
+          sharedBinaryWindowBasisR512.word a b = sharedBinaryWindowBasisR256Via512Words a b)
+        sharedBinaryWindowBasisR256Via512Fit00 sharedBinaryWindowBasisR256Via512Fit01
+        sharedBinaryWindowBasisR256Via512Fit02 sharedBinaryWindowBasisR256Via512Fit03
+        sharedBinaryWindowBasisR256Via512Fit10 sharedBinaryWindowBasisR256Via512Fit11
+        sharedBinaryWindowBasisR256Via512Fit12 sharedBinaryWindowBasisR256Via512Fit13)
 
 end Freely290
