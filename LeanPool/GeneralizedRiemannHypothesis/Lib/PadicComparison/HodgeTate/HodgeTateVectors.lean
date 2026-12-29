@@ -27,6 +27,24 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
 
 open AlgebraicGeometry CategoryTheory PairRestrictBijective H freeAb ModuleCat.Algebra
 
+/-- If g ∈ G_p fixes E and t = χ(g⁻¹), then a class ξ on p-adic tests whose restriction to pairs is
+λ_h(x_k), for x over E, is multiplied by t^h when pulled back along the g-twist of tests. -/
+private lemma pull_twist_eq_smul {p : ℕ} {k E : Type} [Field k] [EmbeddedInQpBar p k]
+    {g : Gp p} [Field E] [Algebra E k]
+    (hg : ∀ z : E, g (algebraMap k _ (algebraMap E k z)) = algebraMap k _ (algebraMap E k z))
+    {N : AbFunctor (CommAlg E)} {q h n} {x : HodgeH N q} {t ξ}
+    (H : PairRestrictBijective (p := p) (restrictAlg E k ⋙ N))
+    (hξ : hodgeTateMap h x.baseChange = restrictToPairs ξ)
+    (ht : algebraMap k (PadicAlgCl p) t = algebraMap _ _ (cyclotomicGp g⁻¹).val) :
+    let τ : genericOver ⋙ restrictAlg E k ⟶ PadicTest.twist g ⋙ genericOver ⋙ restrictAlg E k :=
+      .mk fun c ↦ CommAlg.homOfRingHom (.id c.GenericRing)
+        fun z ↦ by symm; erw [c.structMap_twist, smul_coe_Cp, hg]; rfl
+    ((Comparison.of _ (twistGenericCoeff g)).pull (Functor.whiskerRight τ N) n ξ : type_of% ξ) =
+      t ^ h • ξ := by
+  intro τ
+  apply H.injective_restrictToPairs
+  solve_by_elim only [hodgeTateMap_galois_twist, hg, hξ, ht]
+
 /-- Let Y (smooth, charted over Ω) and W be proper over R, A a place of Ω above p containing R,
 k ≅ QBar_p compatibly over E. For x ∈ Hdg^q(Y_E), some v ∈ ℂ_p ⊗ V^{q+h}(Y) of Hodge–Tate
 weight h for the decomposition group of A over E and semilinear Θ satisfy λ_h(u^*x) =
@@ -54,13 +72,14 @@ lemma exists_hasHodgeTateWeight {p h : ℕ} {R :
   have S W z y : J W (z • y) = ε z • J W y := by
     erw [← (J W).map_smul, RingHom.comp_apply, hk, IsScalarTower.algebraMap_smul]
   refine (exists_hodgeTateMap_eq ?D h x.baseChange).elim fun ξ hξ ↦ ((h₃ Y).2 (B Y ξ)).elim fun v
-    hv ↦ ⟨v, restrictToPairs ∘ₛₗ (B W).symm.comp ⟨_, S W⟩, fun g ↦ (h₃ Y).1 ((h₂ Y g _ _ (by
+    hv ↦ ⟨v, restrictToPairs ∘ₛₗ (B W).symm.comp ⟨_, S W⟩, fun g ↦ (h₃ Y).1 ((h₂ Y g _
+    (twistGenericCoeff _) (by
     intros; erw [hθ, hθ, PadicTest.structMap_twist]; rfl) _).trans (hv ▸
     (Comparison.map_pull_eq_pull_map (by exact hom_ext fun A _ ↦ congr(.of ⟨$(Over.OverMorphism.ext
     ((Spec.map_comp_assoc (CommRingCat.ofHom (algebraMap A.ProdRing A.GenericRing)) (𝟙 _)
     _).symm.trans (Spec.map_comp_assoc (𝟙 _) (CommRingCat.ofHom
     (algebraMap A.ProdRing A.GenericRing)) _)))⟩)) ..).symm.trans ((congrArg (B Y)
-    (injective_restrictToPairs ?D (hodgeTateMap_galois_twist (by simp [*]) hξ (hk _)))).trans (by
+    (pull_twist_eq_smul (by simp [*]) ?D hξ (hk _))).trans (by
     simp [algebra_compatible_smul (PadicAlgCl p), *])))), fun u ↦ by
     simp only [HodgeH.baseChange_map, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         LinearMap.coe_mk,

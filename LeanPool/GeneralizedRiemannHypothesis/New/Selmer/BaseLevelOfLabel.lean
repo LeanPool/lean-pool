@@ -115,7 +115,7 @@ private lemma map_mem_chosen_projection {P} {D : Data P} {r n} [Fintype r] [Fint
     u ∈ ρ.eqLocus 1 → T u.val ∈ (ρ.eqLocus 1).map (Submodule.subtype _) := by
   intro ρ e
   have hρ w := (show (ρ w).val = _ by simp [ρ, AuxPair.chosenGLRep, levelRep]; rfl :)
-  refine ⟨⟨T u.val, map_mem_levelSpace_of_commute u.property (hT ⟨_, levelOf_le_Kf ·.2⟩)⟩,
+  refine ⟨⟨T u.val, map_mem_levelSpace_of_commute u.property (hT ⟨_, levelOf_le_Kf ·.property⟩)⟩,
     LinearMap.mem_eqLocus.2 (Subtype.ext ?_), rfl⟩
   have fixed : (ρ u).val = u.val :=
     congrArg Subtype.val (LinearMap.mem_eqLocus.1 e)
@@ -162,7 +162,7 @@ lemma exists_baseLevel {ℓ} [ThePrime ℓ] [PadicIso ℓ] {P} {D : Data P} {r n
   have hj y : (ρ (j y)).val = (tupleProj O c y).toSmoothForm := by
     simp [hρ, tupleProj, AuxPair.groupAlgAction, hπ (liftResidue_mem_supportedOn _)]; rfl
   let jumpType := fun σ ↦ (jumps (O.κ, O.detExp) (Fintype.card n) σ).map
-    (· + -((AutChar.HasWeight.inv (μ := O.a)).toAlgebraic (-(Fintype.card r : ℤ)) 0).1.2.toAdd σ)
+    (· + -((AutChar.HasWeight.inv (μ := O.a)).toAlgebraic (-(Fintype.card r : ℤ)) 0).val.2.toAdd σ)
   let base : BaseLevel _ _ D.chosenGroupOrder :=
     ⟨O.places.toFinset, (ρ.eqLocus 1).map (Submodule.subtype _),
       fun T hT _ ⟨u, e, a⟩ ↦ a ▸ map_mem_chosen_projection O c T hT u e,

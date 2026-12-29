@@ -177,8 +177,8 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
           (pow_ne_zero _ (mul_ne_zero constantCoefficient (pow_ne_zero _ order)))
       )).le.trans
       (by simp [w]))
-    fun S _ hS ↦ ribet_columns hc hq hh tri S (co _ _ (q · |>.1.1.1) _ ·.2) .refl (fun x ↦
-    ⟨hR x.property, hS₀ x.property⟩) (hL ·.2) hS (fun j ↦ (eval_prod ..).trans
+    fun S _ hS ↦ ribet_columns hc hq hh tri S (co _ _ (q · |>.1.1.1) _ ·.property) .refl (fun x ↦
+    ⟨hR x.property, hS₀ x.property⟩) (hL ·.property) hS (fun j ↦ (eval_prod ..).trans
     (Finset.prod_eq_one fun i _ ↦ he j i) : ∀ j,
     eval (1 : EllAdicIntegers) _ = 1) _ θ).elim fun s h ↦ ?_
   let' E s := B.diagOp (L := Q.w) s ∘ₗ toSmoothForm

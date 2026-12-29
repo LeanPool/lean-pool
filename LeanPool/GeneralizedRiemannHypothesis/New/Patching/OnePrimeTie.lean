@@ -90,10 +90,10 @@ omit [Fintype J] in
 Each coefficient of the characteristic polynomial of N_x(g), as a function of the system x,
 lies in the Hecke algebra of level L. -/
 lemma BaseLevel.charpoly_mem_heckeAlgebra [Finite J] g i :
-  (N ·.1 g |>.1.charpoly.coeff i) ∈ D.heckeAlgebra L := by
+  (N ·.val g |>.val.charpoly.coeff i) ∈ D.heckeAlgebra L := by
   simp_rw [hN, charpoly_smul_coeff]
   refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_heckeAlgebra.mem_of_tendsto
-    (tendsto_pi_nhds.2 (·.2.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1
+    (tendsto_pi_nhds.2 (·.property.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1
     h).tendsto_charpoly_coeff ..)) (Filter.mem_inf_of_left (eventually_mostFrobenii
     (D.eventually_isOffLevel (L := L)) fun w ⟨_, _, k, h⟩ ↦ ?_)))
   conv => simp [-Int.cast_ite]
@@ -275,7 +275,7 @@ private lemma BaseLevel.frobenius_trace_action (j : J) (p : EllAdicIntegers[X]) 
         B shifted * heckeAction (r 1) = weightedSum ρ' b shifted * heckeAction (r p) := by
   intro θ ρ π ε ϖ tame εUnit vϖ frob l K b lg d hK hu ρ' k0 G operator B eB g f r shifted
   refine (weightedSum_ext Q (j := j) (r := r p) (s := r 1) (ρ := ρ')
-    (card n)! 1 (operator.domRestrict _) (residueRep_mem_localOps hQ ·.1)
+    (card n)! 1 (operator.domRestrict _) (residueRep_mem_localOps hQ ·.val)
     (eB shifted) (f ·) (e := fun x ↦ by simp [shifted]) fun x ψ z m h _ different ↦ ?_).symm
   have nontrivial : ψ (lg ε).toAdd ^ (card n)! ≠ 1 := by
     simpa [hu, ← ψ.map_nsmul_eq_pow] using different
@@ -564,7 +564,7 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
   HasRootString (x.val.heckePolyAt (Q.w j)) ((e j).map (algebraMap
   EllAdicIntegers ℂ)) (Q.w j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t) (hν :
   (2 * (card n)! : ℕ) * (p.coeff 0 * c ^ 2) ^ (card J + 1) ∣ ℓ ^ ν) {m γ} (rib : ∀ S 𝒥,
-  IsTraceIdeal (S := S) (Y := D.Eigensystem Q.w) 𝒥 (N ·.1 · |>.1) (ℓ ^ ν : EllAdicIntegers)
+  IsTraceIdeal (S := S) (Y := D.Eigensystem Q.w) 𝒥 (N ·.val · |>.val) (ℓ ^ ν : EllAdicIntegers)
   (Q.frobData · |>.isPlaceOver.tameGenerator) (Q.frobData · |>.frob) (·) e → ∃ d,
   IsRibetElement 𝒥 b π d ∧ ellVal (m * d) ≤ γ) : ∃ s, ellVal (m * s π.val) ≤
   γ ∧ ∀ l ∈ D.formsOfLevel ![], ∀ d : ℕ, d • l ∈ ellIntegralForms → ∀ y ∈ D.formsOfLevel ![],

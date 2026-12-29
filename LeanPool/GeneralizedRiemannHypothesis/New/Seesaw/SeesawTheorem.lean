@@ -125,11 +125,14 @@ lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.sp
         congr(S $(funext (apply_update (fun _ x ↦ ⟦x.val⟧) y k ⟨t, (c₃ ϑ a).1⟩)))).symm⟩))
       dvd_rfl (by simp [pow_succ])) (.imp (fun H b ω e ↦ H b ω fun y ↦
       ?_) fun H z φ L G ↦ (isArrow_datumY ϑ (D.m_eq_two_mul_varrho_add_two ▸ l)).elim fun A B ↦ ?_)
-    · refine .trans (by erw [mul_comm ?z.val, mul_smul_comm, ← smul_mul_assoc]; exact
-        (A.integral_mul_formLift_swap B _ ((_ : ℂ) • _)))
-        (H ?z φ L fun ξ y y₁ y₀ h ↦ (H₂ ξ (L <| S <|
+    · let z' : (D.spaceY k).Form (star (typeKernel (D.paramY k) _)) :=
+        formLift (thetaKernelY ϑ k).swap _ _ (datumY ϑ k) ((stdLevelIndex (levelY ϑ k) : ℂ) • z)
+      refine .trans (by
+        erw [mul_comm z'.val, mul_smul_comm, ← smul_mul_assoc]
+        exact A.integral_mul_formLift_swap B _ ((stdLevelIndex (levelY ϑ k) : ℂ) • z))
+        (H z' φ L fun ξ y y₁ y₀ h ↦ (H₂ ξ (L <| S <|
         update (y ·) k ·) (isGeneric_unfoldStage ..)
-        ?z.property.toIsAutomorphic h (c₁ ϑ) (fun g e ↦
+        z'.property.toIsAutomorphic h (c₁ ϑ) (fun g e ↦
         ne_zero_of_dvd_ne_zero (pow_ne_zero _ (levelNormNonzero ϑ))
         (c₄ ϑ _ (.inr
         ⟨φ, φ.property, ξ, y, _, left_ne_zero_of_mul e, y₀⟩)).choose_spec) fun t i ↦
@@ -143,7 +146,9 @@ lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.sp
       rw [← integral_const_mul]
       congr
       ext
-      erw [mul_left_comm, B.coe_formLift]
+      dsimp only [z']
+      erw [mul_left_comm, LinearMap.map_smul, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul,
+        B.coe_formLift]
       rfl
     · grw [sum_le_card_nsmul _ _ 1, nsmul_eq_mul, ← Nat.card_eq_finsetCard,
         (relIndex_principalLevel_le D.piGBar_ne_zero).trans' (Finite.card_le_of_injective' (f :=
