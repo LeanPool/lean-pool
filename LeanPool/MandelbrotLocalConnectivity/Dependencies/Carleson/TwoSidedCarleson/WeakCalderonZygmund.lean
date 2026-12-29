@@ -40,7 +40,13 @@ variable {f : X → ℂ} {α : ℝ≥0∞}
 
 /-- The constant used in `nontangential_from_simple`.
 I(F) think the constant needs to be fixed in the blueprint. -/
-irreducible_def C10_2_1 (a : ℕ) : ℝ≥0 := 2 ^ (2 * a)
+@[no_expose] def C10_2_1 (a : ℕ) : ℝ≥0 := 2 ^ (2 * a)
+
+theorem C10_2_1_def (a : ℕ) : C10_2_1 a = 2 ^ (2 * a) := by
+  unfold C10_2_1
+  rfl
+
+attribute [irreducible] C10_2_1
 
 /-- Lemma 10.2.1, formulated differently.
 The blueprint version is basically this after unfolding `HasBoundedWeakType`, `wnorm` and `wnorm'`.
@@ -808,7 +814,7 @@ protected lemma BoundedFiniteSupport.czApproximation {α : ℝ≥0∞} (hα : 0 
   by_cases h : Nonempty X; swap
   · have := not_nonempty_iff.mp h; constructor <;> simp
   constructor
-  · rw [MemLp, eLpNorm_exponent_top
+  · rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero, eLpNorm_exponent_top
       (aemeasurable_czApproximation (hf := aemeasurable hf)).aestronglyMeasurable]
     refine lt_of_le_of_lt ?_ hf.memLp_top.eLpNormEssSup_lt_top
     apply essSup_le_of_ae_le _ <| (ENNReal.ae_le_essSup (‖f ·‖ₑ)).mono (fun x h ↦ ?_)
@@ -1083,7 +1089,14 @@ lemma tsum_eLpNorm_czRemainder_le
 /- ### Lemmas 10.2.6 - 10.2.9 -/
 
 /-- The constant `c` introduced below Lemma 10.2.5. -/
-irreducible_def calderonZygmundThreshold (a : ℕ) : ℝ≥0 := (2 ^ (a ^ 3 + 12 * a + 4))⁻¹
+@[no_expose] def calderonZygmundThreshold (a : ℕ) : ℝ≥0 := (2 ^ (a ^ 3 + 12 * a + 4))⁻¹
+
+theorem calderonZygmundThreshold_def (a : ℕ) :
+    calderonZygmundThreshold a = (2 ^ (a ^ 3 + 12 * a + 4))⁻¹ := by
+  unfold calderonZygmundThreshold
+  rfl
+
+attribute [irreducible] calderonZygmundThreshold
 
 open scoped Classical in
 variable (f) in
@@ -1105,8 +1118,15 @@ private lemma six_mul_czRadius_le_of_mem_Ω (hx : x ∈ (Ω f α)ᶜ) (hX : Gene
   revert j; simpa [Ω, hX] using hx
 
 /-- The constant used in `estimate_good`. -/
-irreducible_def estimateGoodBound (a : ℕ) : ℝ≥0 :=
+@[no_expose] def estimateGoodBound (a : ℕ) : ℝ≥0 :=
   2 ^ (2 * a ^ 3 + 3 * a + 2) * calderonZygmundThreshold a
+
+theorem estimateGoodBound_def (a : ℕ) :
+    estimateGoodBound a = 2 ^ (2 * a ^ 3 + 3 * a + 2) * calderonZygmundThreshold a := by
+  unfold estimateGoodBound
+  rfl
+
+attribute [irreducible] estimateGoodBound
 
 variable (a) in
 /-- Auxiliary constant used in the proofs of `estimate_good`, `estimate_bad` and
@@ -1114,15 +1134,15 @@ variable (a) in
 @[no_expose] def α' (α : ℝ≥0∞) : ℝ≥0∞ := calderonZygmundThreshold a * α
 
 private lemma α'_pos {α : ℝ≥0∞} (hα : 0 < α) : 0 < α' a α :=
-  ENNReal.mul_pos (by simp [calderonZygmundThreshold]) hα.ne'
+  ENNReal.mul_pos (by simp [calderonZygmundThreshold_def]) hα.ne'
 
 private lemma div_α'_eq {p : ℝ≥0∞} : p / α' a α = p / calderonZygmundThreshold a / α := by
   rcases eq_top_or_lt_top α with rfl | αlt
   · rw [div_top, ENNReal.div_eq_zero_iff]; refine .inr (mul_top ?_)
-    rw [calderonZygmundThreshold]; positivity
+    rw [calderonZygmundThreshold_def]; positivity
   nth_rw 1 [α', ← inv_inv α, ← div_eq_mul_inv, ← ENNReal.div_mul, ← div_eq_mul_inv]
-  · left; rw [calderonZygmundThreshold]; positivity
-  · left; rw [calderonZygmundThreshold]; finiteness
+  · left; rw [calderonZygmundThreshold_def]; positivity
+  · left; rw [calderonZygmundThreshold_def]; finiteness
 
 /-- Lemma 10.2.6 -/
 lemma estimate_good (hf : BoundedFiniteSupport f)
@@ -1132,7 +1152,7 @@ lemma estimate_good (hf : BoundedFiniteSupport f)
     estimateGoodBound a / α * eLpNorm f 1 volume := by
   by_cases hα_top : α = ∞
   · simp [hα_top, top_div_of_lt_top ENNReal.ofNat_lt_top]
-  have ne0 : (calderonZygmundThreshold a : ℝ≥0∞) ≠ 0 := by simp [calderonZygmundThreshold]
+  have ne0 : (calderonZygmundThreshold a : ℝ≥0∞) ≠ 0 := by simp [calderonZygmundThreshold_def]
   have hα' : 0 < α' a α := α'_pos (pos_of_gt hα)
   have hα'' := (zero_le.trans_lt hα).ne'
   calc distribution ((czOperator K r (czApproximation f (α' a α)))) (α / 2) volume
@@ -1194,18 +1214,25 @@ lemma estimate_good (hf : BoundedFiniteSupport f)
         calderonZygmundThreshold a) / α * eLpNorm f 1 volume := by
       rw [sq α, ENNReal.mul_div_mul_right _ _ hα'' hα_top]
     _ = estimateGoodBound a / α * eLpNorm f 1 volume := by
-      simp only [nontangentialOperatorBound, estimateGoodBound]
+      simp only [nontangentialOperatorBound, estimateGoodBound_def]
       norm_cast
       ring_nf
 
 /-- The constant used in `czOperatorBound`. -/
-irreducible_def calderonZygmundOperatorBound (a : ℕ) : ℝ≥0 :=
+@[no_expose] def calderonZygmundOperatorBound (a : ℕ) : ℝ≥0 :=
   2 ^ (a ^ 3 + 2 * a + 1) * calderonZygmundThreshold a
+
+theorem calderonZygmundOperatorBound_def (a : ℕ) :
+    calderonZygmundOperatorBound a = 2 ^ (a ^ 3 + 2 * a + 1) * calderonZygmundThreshold a := by
+  unfold calderonZygmundOperatorBound
+  rfl
+
+attribute [irreducible] calderonZygmundOperatorBound
 
 private abbrev czOperatorBoundSummand (hX : GeneralCase f (α' a α)) (i : ℕ) (x : X) :
     ℝ≥0∞ :=
   calderonZygmundOperatorBound a * α *
-      (((3 * czRadius hX i).toNNReal / nndist x (czCenter hX i)) ^ (a : ℝ)⁻¹ *
+      (((3 * czRadius hX i).toNNReal / nnDist x (czCenter hX i)) ^ (a : ℝ)⁻¹ *
         volume (czBall3 hX i)) /
     volume (ball x (dist x (czCenter hX i)))
 
@@ -1213,7 +1240,7 @@ private abbrev czOperatorBoundSummand (hX : GeneralCase f (α' a α)) (i : ℕ) 
 def czOperatorBound (hX : GeneralCase f (α' a α)) (x : X) : ℝ≥0∞ :=
   calderonZygmundOperatorBound a * α *
     ∑' i,
-      ((3 * czRadius hX i).toNNReal / nndist x (czCenter hX i)) ^ (a : ℝ)⁻¹ *
+      ((3 * czRadius hX i).toNNReal / nnDist x (czCenter hX i)) ^ (a : ℝ)⁻¹ *
           volume (czBall3 hX i) /
         volume (ball x (dist x (czCenter hX i)))
 
@@ -1529,7 +1556,7 @@ private lemma tsum_𝒥₂ (hf : BoundedFiniteSupport f) (hα : 0 < α) (hx : x 
         _ ≤ _ * 2 ^ (a^3 + 10*a) := mul_le_mul_right (tsum_integral_K_le hx hX) _
         _ = 2 ^ (2*a + 1 : ℝ) * ((2 ^ (a^3 + 12*a + 4 : ℝ))⁻¹ * α) * 2 ^ (a^3 + 10*a : ℝ) := by
           norm_cast
-          simp [α', calderonZygmundThreshold]
+          simp [α', calderonZygmundThreshold_def]
         _ = 2 ^ (2*a + 1 : ℝ) * 2 ^ (- (a^3 + 12*a + 4 : ℝ)) * 2 ^ (a^3 + 10*a : ℝ) * α := by
           rw [rpow_neg]; ring
         _ = 2 ^ ((2 * a + 1) + -(a ^ 3 + 12 * a + 4 : ℝ) + (a ^ 3 + 10 * a)) * α := by
@@ -1661,7 +1688,14 @@ lemma czOperatorBound_inner_le (ha : 4 ≤ a) (hX : GeneralCase f (α' a α)) {i
     _ = _ := by norm_cast; ring
 
 /-- The constant used in `distribution_czOperatorBound`. -/
-irreducible_def calderonZygmundDistributionBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 9 * a + 4)
+@[no_expose] def calderonZygmundDistributionBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 9 * a + 4)
+
+theorem calderonZygmundDistributionBound_def (a : ℕ) :
+    calderonZygmundDistributionBound a = 2 ^ (a ^ 3 + 9 * a + 4) := by
+  unfold calderonZygmundDistributionBound
+  rfl
+
+attribute [irreducible] calderonZygmundDistributionBound
 
 /-- Lemma 10.2.8 -/
 lemma distribution_czOperatorBound (ha : 4 ≤ a) (hf : BoundedFiniteSupport f)
@@ -1713,16 +1747,24 @@ lemma distribution_czOperatorBound (ha : 4 ≤ a) (hf : BoundedFiniteSupport f)
       rw [← mul_assoc, ← mul_div_assoc,
         show (8 : ℝ≥0∞) * calderonZygmundOperatorBound a * 2 ^ (3 * a) * 2 ^ (4 * a) =
           2 ^ (7 * a + 3) * calderonZygmundOperatorBound a by ring,
-        calderonZygmundOperatorBound, coe_mul, ← mul_assoc, div_α'_eq,
-        ENNReal.mul_div_cancel_right (by rw [calderonZygmundThreshold]; positivity)
-          (by rw [calderonZygmundThreshold]; finiteness),
+        calderonZygmundOperatorBound_def, coe_mul, ← mul_assoc, div_α'_eq,
+        ENNReal.mul_div_cancel_right (by rw [calderonZygmundThreshold_def]; positivity)
+          (by rw [calderonZygmundThreshold_def]; finiteness),
         show (2 : ℝ≥0∞) = (2 : ℝ≥0) by rfl, ← coe_pow, ← coe_mul, ← pow_add,
-        calderonZygmundDistributionBound]
+        calderonZygmundDistributionBound_def]
       congr 4; ring
 
 /-- The constant used in `estimate_bad`. -/
-irreducible_def estimateBadBound (a : ℕ) : ℝ≥0 :=
+@[no_expose] def estimateBadBound (a : ℕ) : ℝ≥0 :=
   2 ^ (5 * a) / calderonZygmundThreshold a + calderonZygmundDistributionBound a
+
+theorem estimateBadBound_def (a : ℕ) :
+    estimateBadBound a =
+      2 ^ (5 * a) / calderonZygmundThreshold a + calderonZygmundDistributionBound a := by
+  unfold estimateBadBound
+  rfl
+
+attribute [irreducible] estimateBadBound
 
 /-- Lemma 10.2.9 -/
 lemma estimate_bad (ha : 4 ≤ a) (hr : 0 < r)
@@ -1766,8 +1808,8 @@ lemma estimate_bad (ha : 4 ≤ a) (hr : 0 < r)
         exact tsum_volume_czBall3_le hf hX (α'_pos αpos)
       _ = _ := by
         nth_rw 1 [← add_mul, div_α'_eq, ← ENNReal.add_div, show (2 : ℝ≥0∞) = (2 : ℝ≥0) by rfl,
-          ← coe_pow, ← coe_div (by rw [calderonZygmundThreshold]; positivity), ← coe_add,
-          estimateBadBound]
+          ← coe_pow, ← coe_div (by rw [calderonZygmundThreshold_def]; positivity), ← coe_add,
+          estimateBadBound_def]
   · calc
       _ ≤ volume (univ : Set X) := measure_mono (subset_univ _)
       _ ≤ 2 ^ (2 * a) / α' a α * eLpNorm f 1 volume := volume_univ_le hf hX (α'_pos αpos)
@@ -1776,14 +1818,21 @@ lemma estimate_bad (ha : 4 ≤ a) (hr : 0 < r)
         gcongr <;> norm_num
       _ ≤ _ := by
         rw [show (2 : ℝ≥0∞) = (2 : ℝ≥0) by rfl, ← coe_pow,
-          ← coe_div (by rw [calderonZygmundThreshold]; positivity),
-          estimateBadBound]
+          ← coe_div (by rw [calderonZygmundThreshold_def]; positivity),
+          estimateBadBound_def]
         gcongr; exact le_self_add
 
 /- ### Lemma 10.0.3 -/
 
 /-- The constant used in `czOperator_weak_1_1`. -/
-irreducible_def calderonZygmundWeakTypeBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 19 * a)
+@[no_expose] def calderonZygmundWeakTypeBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 19 * a)
+
+theorem calderonZygmundWeakTypeBound_def (a : ℕ) :
+    calderonZygmundWeakTypeBound a = 2 ^ (a ^ 3 + 19 * a) := by
+  unfold calderonZygmundWeakTypeBound
+  rfl
+
+attribute [irreducible] calderonZygmundWeakTypeBound
 
 /-- Lemma 10.0.3, blueprint form. -/
 lemma estimate_czOperator (ha : 4 ≤ a) (hr : 0 < r) (hf : BoundedFiniteSupport f)
@@ -1802,7 +1851,7 @@ lemma estimate_czOperator (ha : 4 ≤ a) (hr : 0 < r) (hf : BoundedFiniteSupport
       simp [op0]
     conv_rhs at hα =>
       enter [1, 2, x]
-      rw [div_eq_mul_inv, calderonZygmundThreshold, coe_inv (by positivity), inv_inv]
+      rw [div_eq_mul_inv, calderonZygmundThreshold_def, coe_inv (by positivity), inv_inv]
     rw [lintegral_mul_const' _ _ (by finiteness),
       ← eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable] at hα
     replace hα := mul_le_of_le_div' hα
@@ -1812,9 +1861,10 @@ lemma estimate_czOperator (ha : 4 ≤ a) (hr : 0 < r) (hf : BoundedFiniteSupport
       right; finiteness
     rw [mul_comm, ENNReal.mul_div_right_comm] at hα
     refine (measure_mono (subset_univ _)).trans (hα.trans ?_)
-    rw [calderonZygmundWeakTypeBound, add_assoc]; gcongr; exacts [one_le_two, by lia]
+    rw [calderonZygmundWeakTypeBound_def, add_assoc]; gcongr; exacts [one_le_two, by lia]
   rcases eq_zero_or_pos α with rfl | αpos; · simp only [_root_.not_lt_zero] at hα
-  have α'pos : 0 < calderonZygmundThreshold a * α := by rw [calderonZygmundThreshold]; positivity
+  have α'pos : 0 < calderonZygmundThreshold a * α := by
+    rw [calderonZygmundThreshold_def]; positivity
   calc
     _ ≤ distribution (czOperator K r (czApproximation f (α' a α))) (α / 2) volume +
         distribution (czOperator K r (czRemainder f (α' a α))) (α / 2) volume := by
@@ -1836,12 +1886,12 @@ lemma estimate_czOperator (ha : 4 ≤ a) (hr : 0 < r) (hf : BoundedFiniteSupport
       rw [← add_mul, ← ENNReal.add_div, ← coe_add]; gcongr
       calc
         _ = 2 ^ (a ^ 3 - 9 * a - 2 : ℤ) + estimateBadBound a := by
-          rw [estimateGoodBound, calderonZygmundThreshold, ← zpow_natCast, ← zpow_natCast,
+          rw [estimateGoodBound_def, calderonZygmundThreshold_def, ← zpow_natCast, ← zpow_natCast,
             ← zpow_neg, ← zpow_add₀ two_ne_zero]
           congr 2; push_cast; ring
         _ ≤ 2 ^ a ^ 3 + 2 ^ (5 * a) * 2 ^ (a ^ 3 + 12 * a + 4) + 2 ^ (a ^ 3 + 9 * a + 4) := by
-          rw [estimateBadBound, ← add_assoc, calderonZygmundThreshold, div_inv_eq_mul,
-            calderonZygmundDistributionBound]
+          rw [estimateBadBound_def, ← add_assoc, calderonZygmundThreshold_def, div_inv_eq_mul,
+            calderonZygmundDistributionBound_def]
           gcongr
           rw [← zpow_natCast, Nat.cast_pow]
           gcongr
@@ -1859,7 +1909,7 @@ lemma estimate_czOperator (ha : 4 ≤ a) (hr : 0 < r) (hf : BoundedFiniteSupport
           rw [show a ^ 3 + 17 * a + 6 = 2 + (a ^ 3 + 17 * a + 4) by ring, pow_add _ 2]
           gcongr; norm_num
         _ ≤ _ := by
-          rw [calderonZygmundWeakTypeBound, add_assoc]
+          rw [calderonZygmundWeakTypeBound_def, add_assoc]
           gcongr
           exacts [one_le_two, by lia]
 

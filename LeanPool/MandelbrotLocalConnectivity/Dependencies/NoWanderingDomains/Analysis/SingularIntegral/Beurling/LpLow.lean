@@ -158,7 +158,8 @@ lemma memLp_beurlingKernel_truncated {r : ℝ} (hr : 0 < r) (x : ℂ)
     apply AEStronglyMeasurable.indicator _ measurableSet_ball.compl
     apply Measurable.aestronglyMeasurable
     unfold beurlingKernel; fun_prop
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp'0 hp'_top hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp'0,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp'0 hp'_top hmeas]
   rw [← hq'_def]
   have hpt : ∀ y, ‖(Metric.ball x r)ᶜ.indicator (fun y => beurlingKernel x y) y‖ₑ ^ q'
       = (Metric.ball x r)ᶜ.indicator (fun y => ‖beurlingKernel x y‖ₑ ^ q') y := by
@@ -492,8 +493,9 @@ lemma eLpNorm_czOperator_beurling_Lp {p : ℝ≥0∞} (hp1 : 1 < p) (hp2 : p < 2
     (hasStrongType_czOperator_beurling_two hr).hasWeakType (by norm_num)
   have hA : (1 : ℝ≥0) ≤ 1 := le_refl _
   have hC₁ : (0 : ℝ≥0) < calderonZygmundWeakTypeBound 4 :=
-    by rw [calderonZygmundWeakTypeBound]; positivity
-  have hC₂ : (0 : ℝ≥0) < simpleNontangentialBound 4 := by rw [simpleNontangentialBound]; positivity
+    by rw [calderonZygmundWeakTypeBound_def]; positivity
+  have hC₂ : (0 : ℝ≥0) < simpleNontangentialBound 4 := by
+    rw [simpleNontangentialBound_def]; positivity
   -- apply the Carleson real-interpolation theorem
   have hST : HasStrongType (czOperator beurlingKernel r) p p volume volume
       (realInterpolationBound 1 2 1 2 p (calderonZygmundWeakTypeBound 4) (simpleNontangentialBound
@@ -638,7 +640,7 @@ private lemma exists_eLpNorm_simpleNontangential_beurling_boundedFiniteSupport
     -- `czOperator r g ∈ Lᵖ` and `g ∈ Lᵖ` (from `BoundedFiniteSupport`).
     have hgLp : MemLp g p volume := hg.memLp p
     have hczLp : MemLp (czOperator beurlingKernel r g) p volume := by
-      refine ?_
+      rw [memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans hp1).ne']
       exact lt_of_le_of_lt (htrunc hr hgLp)
         (ENNReal.mul_lt_top ENNReal.coe_lt_top hgLp.eLpNorm_lt_top)
     -- Strong-type bounds for the maximal functions.

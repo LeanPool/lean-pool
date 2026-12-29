@@ -233,6 +233,53 @@ private lemma trace_sector {G ν : ℂ → ℂ} {g : ℝ → ℂ} {N : Set ℂ}
     ⟨ν (g y), ⟨y, hy, rfl⟩, hN (mem_image_of_mem _ hyN)⟩
   exact fun t ht => htrace _ ⟨t, ht, rfl⟩
 
+private lemma sector_index_unique (LS : La c SS qS hS ΛS) (hlt : θ₁ < θ₂) {m₁ m₂ : ℝ}
+    (S1 : Tendsto (ΛS θ₁) (𝓝[>] 0) (𝓝 (m₁ : ℂ)))
+    (S2 : Tendsto (ΛS (θ₂ - 1)) (𝓝[>] 0) (𝓝 (m₂ : ℂ))) {k j : ℤ} {x : ℂ}
+    (hk : x ∈ Lf hS ΛS (θ₂ - 1 + k) ∩ Rt hS ΛS (θ₁ + k))
+    (hj : x ∈ Lf hS ΛS (θ₂ - 1 + j) ∩ Rt hS ΛS (θ₁ + j)) : k = j := by
+  have key : ∀ {k j : ℤ}, x ∈ Rt hS ΛS (θ₁ + k) → x ∈ Lf hS ΛS (θ₂ - 1 + j) → ¬k < j :=
+    fun {k j} h1 h2 hl => by
+      have h3 : (k : ℝ) + 1 ≤ j := by exact_mod_cast hl
+      exact disjoint_left.1 (LS.sides (LS.mark_add S2 j)).2.2.1
+        (LS.rt_mono (LS.mark_add S1 k) (by linarith) h1) h2
+  exact le_antisymm (not_lt.1 (key hj.2 hk.1)) (not_lt.1 (key hk.2 hj.1))
+
+/-- a curve that starts at least `n₀` turns after the mark: the bounds for its two ends -/
+private lemma end_bounds_of_right (P0 : Pl qF hF G₀ h μ₀ β₀ 1) (P1 : Pl qI hI G₁ h μ₁ β₁ k₁)
+    (hk₁ : 2 ≤ k₁) {p r : ℝ} {j₀ j₁ : ℤ} (hp : p - j₀ ≤ β₀ a₀) (hr : β₁ a₀ < r - (j₁ - 1 : ℤ))
+    (hξ : ξ - ξ₀ ≤ 1) {n₀ : ℕ} (k1 : 4 ≤ n₀) (k2 : (n₀ : ℝ) < ξ₀ - a₀)
+    (k3 : ξ₀ - a₀ ≤ n₀ + 1) :
+    p - ((j₀ - n₀ : ℤ) : ℝ) < β₀ ξ₀ ∧ β₁ ξ < r - ((j₁ - n₀ : ℤ) : ℝ) := by
+  have k1' : (4 : ℝ) ≤ n₀ := by exact_mod_cast k1
+  have h9 : ((n₀ - 1 : ℕ) : ℝ) = n₀ - 1 := by rw [Nat.cast_sub (by omega)]; simp
+  constructor
+  · have h7 := P0.eq_int a₀ n₀
+    have h8 : β₀ (a₀ + n₀ * (1 : ℕ)) < β₀ ξ₀ := β₀.strictMono (by push_cast; linarith)
+    push_cast at h7 h8 ⊢; linarith
+  · have h7 := P1.up hk₁ a₀ (n₀ - 1)
+    have h8 : β₁ ξ ≤ β₁ (a₀ + (n₀ - 1 : ℕ) * (2 : ℕ)) := β₁.monotone (by
+        rw [h9]; push_cast; linarith)
+    rw [h9] at h7 h8; push_cast at h7 h8 hr ⊢; linarith
+
+/-- a curve that starts at least `n₀` turns before the mark: the bounds for its two ends -/
+private lemma end_bounds_of_left (P0 : Pl qF hF G₀ h μ₀ β₀ 1) (P1 : Pl qI hI G₁ h μ₁ β₁ k₁)
+    (hk₁ : 2 ≤ k₁) {p r : ℝ} {j₀ j₁ : ℤ} (hp : β₀ a₀ ≤ p - (j₀ - 1 : ℤ)) (hr : r - j₁ < β₁ a₀)
+    (hξ : -1 ≤ ξ - ξ₀) {n₀ : ℕ} (k1 : 4 ≤ n₀) (k2 : (n₀ : ℝ) < a₀ - ξ₀)
+    (k3 : a₀ - ξ₀ ≤ n₀ + 1) :
+    β₀ ξ₀ < p - ((j₀ - 1 + n₀ : ℤ) : ℝ) ∧ r - ((j₁ - 1 + n₀ : ℤ) : ℝ) < β₁ ξ := by
+  have k1' : (4 : ℝ) ≤ n₀ := by exact_mod_cast k1
+  have h9 : ((n₀ - 1 : ℕ) : ℝ) = n₀ - 1 := by rw [Nat.cast_sub (by omega)]; simp
+  constructor
+  · have h7 := P0.eq_int (a₀ - n₀) n₀
+    have h8 : β₀ ξ₀ < β₀ (a₀ - n₀) := β₀.strictMono (by linarith)
+    rw [show a₀ - (n₀ : ℝ) + n₀ * (1 : ℕ) = a₀ by push_cast; ring] at h7
+    push_cast at h7 hp ⊢; linarith
+  · have h7 := P1.down hk₁ a₀ (n₀ - 1)
+    have h8 : β₁ (a₀ - (n₀ - 1 : ℕ) * (2 : ℕ)) ≤ β₁ ξ := β₁.monotone (by
+        rw [h9]; push_cast; linarith)
+    rw [h9] at h7 h8; push_cast at h7 h8 hr ⊢; linarith
+
 /-- **The index.** `kk`: the curve in the strip at the time 0, `w`: its part over `(u, v)` in the
 strip at the time 1; `N₀`, `N₁`: the points of these strips near the far island; `Q`: the times in
 `(v, 1)` at which the curve is in the far island. -/
@@ -278,12 +325,8 @@ theorem index (LS : La c SS qS hS ΛS) (LF : La c FF qF hF ΛF) (LI : La c II qI
   let sec : ℤ → Set ℂ := fun k => Lf hS ΛS (θ₂ - 1 + k) ∩ Rt hS ΛS (θ₁ + k)
   have secO : ∀ k, IsOpen (sec k) := fun k => (LS.sides (LS.mark_add S2' k)).2.1.inter (LS.sides
       (LS.mark_add S1 k)).1
-  have secU : ∀ {k j : ℤ} {x : ℂ}, x ∈ sec k → x ∈ sec j → k = j := by
-    have key : ∀ {k j : ℤ} {x : ℂ}, x ∈ sec k → x ∈ sec j → ¬ k < j := fun {k j x} h1 h2 hl => by
-      have h3 : (k : ℝ) + 1 ≤ j := by exact_mod_cast hl
-      exact disjoint_left.1 (LS.sides (LS.mark_add S2' j)).2.2.1 (LS.rt_mono (LS.mark_add S1 k)
-          (by linarith [R.lt]) h1.2) h2.1
-    exact fun {k j x} h1 h2 => le_antisymm (not_lt.1 (key h2 h1)) (not_lt.1 (key h1 h2))
+  have secU : ∀ {k j : ℤ} {x : ℂ}, x ∈ sec k → x ∈ sec j → k = j :=
+    fun h1 h2 => sector_index_unique LS R.lt S1 S2' h1 h2
   have secA : ∀ {k : ℤ} {x : ℂ}, x ∈ sec k → ∀ n : ℤ, x + n ∈ sec (k - n) := fun {k x} hx n => by
     refine ⟨?_, ?_⟩
     · have := lf_shift LS hx.1 n; rwa [show θ₂ - 1 + (k : ℝ) - n = θ₂ - 1 + ((k - n : ℤ) : ℝ)
@@ -426,43 +469,22 @@ theorem index (LS : La c SS qS hS ΛS) (LF : La c FF qF hF ΛF) (LI : La c II qI
   refine ⟨H, H1, H2, H3, ?_⟩
   rcases hξ₀ with h5 | h5
   · obtain ⟨n₀, k1, k2, k3⟩ := below (x := ξ₀ - a₀) (by linarith)
-    have k1' : (4 : ℝ) ≤ n₀ := by exact_mod_cast k1
-    have h9 : ((n₀ - 1 : ℕ) : ℝ) = n₀ - 1 := by rw [Nat.cast_sub (by omega)]; simp
+    obtain ⟨h6, h6'⟩ := end_bounds_of_right P0 P1 hk₁ A1 B2' hξ1.2 k1 k2 k3
     refine ⟨j₀ - n₀, Or.inl ⟨?_, ?_⟩⟩
-    · have h6 : p₁ - ((j₀ - n₀ : ℤ) : ℝ) < β₀ ξ₀ := by
-        have h7 := P0.eq_int a₀ n₀
-        have h8 : β₀ (a₀ + n₀ * (1 : ℕ)) < β₀ ξ₀ := β₀.strictMono (by push_cast; linarith)
-        push_cast at h7 h8 ⊢; linarith
-      filter_upwards [St'.eventually ((LF.sides (LF.mark_add F1 (j₀ - n₀))).2.2.2.2.1 _ h6)]
+    · filter_upwards [St'.eventually ((LF.sides (LF.mark_add F1 (j₀ - n₀))).2.2.2.2.1 _ h6)]
           with y hy using f6 _ hy
-    · have h6 : β₁ ξ < r₂ - ((j₁ - n₀ : ℤ) : ℝ) := by
-        have h7 := P1.up hk₁ a₀ (n₀ - 1)
-        have h8 : β₁ ξ ≤ β₁ (a₀ + (n₀ - 1 : ℕ) * (2 : ℕ)) := β₁.monotone (by
-            rw [h9]; push_cast; linarith [hξ1.2])
-        rw [h9] at h7 h8; push_cast at h7 h8 B2' ⊢; linarith
-      filter_upwards [En'.eventually ((LI.sides (LI.mark_add I2 (j₁ - n₀))).2.2.2.2.2 _ h6), euv]
+    · filter_upwards [En'.eventually ((LI.sides (LI.mark_add I2 (j₁ - n₀))).2.2.2.2.2 _ h6'), euv]
           with y hy hy'
       have h7 := lf_shift LS (i7 _ hy) m
       rw [hm y hy']
       rwa [show θ₂ + ((j₁ - n₀ : ℤ) : ℝ) - m = θ₂ + ((j₀ - n₀ : ℤ) : ℝ)
           by rw [← hmj]; push_cast; ring] at h7
   · obtain ⟨n₀, k1, k2, k3⟩ := below (x := a₀ - ξ₀) (by linarith)
-    have k1' : (4 : ℝ) ≤ n₀ := by exact_mod_cast k1
-    have h9 : ((n₀ - 1 : ℕ) : ℝ) = n₀ - 1 := by rw [Nat.cast_sub (by omega)]; simp
+    obtain ⟨h6, h6'⟩ := end_bounds_of_left P0 P1 hk₁ A2 B1' hξ1.1 k1 k2 k3
     refine ⟨j₀ - 1 + n₀, Or.inr ⟨?_, ?_⟩⟩
-    · have h6 : β₀ ξ₀ < p₂ - ((j₀ - 1 + n₀ : ℤ) : ℝ) := by
-        have h7 := P0.eq_int (a₀ - n₀) n₀
-        have h8 : β₀ ξ₀ < β₀ (a₀ - n₀) := β₀.strictMono (by linarith)
-        rw [show a₀ - (n₀ : ℝ) + n₀ * (1 : ℕ) = a₀ by push_cast; ring] at h7
-        push_cast at h7 A2 ⊢; linarith
-      filter_upwards [St'.eventually ((LF.sides (LF.mark_add F2 (j₀ - 1 + n₀))).2.2.2.2.2 _ h6)]
+    · filter_upwards [St'.eventually ((LF.sides (LF.mark_add F2 (j₀ - 1 + n₀))).2.2.2.2.2 _ h6)]
           with y hy using f7 _ hy
-    · have h6 : r₁ - ((j₁ - 1 + n₀ : ℤ) : ℝ) < β₁ ξ := by
-        have h7 := P1.down hk₁ a₀ (n₀ - 1)
-        have h8 : β₁ (a₀ - (n₀ - 1 : ℕ) * (2 : ℕ)) ≤ β₁ ξ := β₁.monotone (by
-            rw [h9]; push_cast; linarith [hξ1.1])
-        rw [h9] at h7 h8; push_cast at h7 h8 B1' ⊢; linarith
-      filter_upwards [En'.eventually ((LI.sides (LI.mark_add I1 (j₁ - 1 + n₀))).2.2.2.2.1 _ h6),
+    · filter_upwards [En'.eventually ((LI.sides (LI.mark_add I1 (j₁ - 1 + n₀))).2.2.2.2.1 _ h6'),
           euv] with y hy hy'
       have h7 := rt_shift LS (i6 _ hy) m
       rw [hm y hy']

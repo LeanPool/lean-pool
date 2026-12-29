@@ -87,7 +87,7 @@ theorem slash_T_eq_of_T_invariant {g : ℂ → ℂ} {k : ℤ}
   rw [h_denom, one_zpow, mul_one]
   -- Goal: g (↑(1 : ℝ) + ↑σ) = g ↑σ.  Cast ↑(1 : ℝ) → 1, then apply h_T.
   rw [show ((1 : ℝ) : ℂ) + (↑σ : ℂ) = (↑σ : ℂ) + 1 from by push_cast; ring]
-  exact h_T _ σ.2
+  exact h_T _ σ.coe_im_pos
 
 /-- **`S`-slash of a `weight-k`-`S`-form.** If `g : ℂ → ℂ` satisfies
 `g(-1/τ) = τ^k · g(τ)` on the upper half-plane, then the restriction
@@ -98,7 +98,7 @@ theorem slash_S_eq_of_S_weight_k {g : ℂ → ℂ} {k : ℤ}
       = (fun σ : ℍ => g (↑σ : ℂ)) := by
   funext σ
   have h_σ_ne : (↑σ : ℂ) ≠ 0 := UpperHalfPlane.ne_zero σ
-  have h_σ_pos : 0 < (↑σ : ℂ).im := σ.2
+  have h_σ_pos : 0 < (↑σ : ℂ).im := σ.coe_im_pos
   -- Rewrite slash + S-smul; then handle denom and the substituted argument.
   suffices h_main : g ((-(↑σ : ℂ))⁻¹) * denom ModularGroup.S σ ^ (-k) = g (↑σ : ℂ) by
     rw [ModularForm.SL_slash_apply, UpperHalfPlane.modular_S_smul]
@@ -192,7 +192,7 @@ theorem delta_slash_action_eq (γ : SL(2, ℤ)) :
 theorem delta_mdiff : MDiff (discriminant : ℍ → ℂ) := by
   have h_eta : MDiff (fun τ : ℍ => η (↑τ : ℂ)) := fun τ =>
     (ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet
-      (z := (↑τ : ℂ)) τ.2).mdifferentiableAt.comp τ (UpperHalfPlane.mdifferentiable_coe τ)
+      (z := (↑τ : ℂ)) τ.coe_im_pos).mdifferentiableAt.comp τ (UpperHalfPlane.mdifferentiable_coe τ)
   exact fun τ => (h_eta τ).pow 24
 
 /-- **Boundedness of the eta-related product `∏(1 − qⁿ)` near `+i∞`.**
@@ -748,7 +748,7 @@ theorem cuspForm_sq_div_delta_isBoundedAtImInfty (F : CuspForm Γ(1) 4) :
       rw [Function.Periodic.norm_qParam, div_one]
       apply Real.exp_le_one_iff.mpr
       have h_pi_pos := Real.pi_pos
-      have h_tau_pos : 0 < (↑τ : ℂ).im := τ.2
+      have h_tau_pos : 0 < (↑τ : ℂ).im := τ.coe_im_pos
       nlinarith
     have h_delta_pos : 0 < ‖discriminant τ‖ := by
       have := hc_Δ_bound τ h_AΔ

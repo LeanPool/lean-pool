@@ -142,7 +142,7 @@ lemma volume_image_le {b : ℝ} (hb : 0 < b) {Λ : ℂ} (hΛ : 0 < Λ.re) {ℓ :
   rw [Set.not_disjoint_iff] at hnd
   obtain ⟨z, ⟨_, ⟨s, hs, rfl⟩, h1⟩, ⟨_, ⟨s', hs', rfl⟩, h2⟩⟩ := hnd
   have hmem : ∃ u ∈ Submodule.span ℤ (Set.range (latBasis hΛ)), u = (y : ℂ) - x :=
-    ⟨_, (y - x).2, rfl⟩
+    ⟨_, (y - x).property, rfl⟩
   obtain ⟨u, hmem, hu⟩ := hmem
   rw [coe_latBasis, Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, union_empty,
     singleton_union, Submodule.mem_span_pair] at hmem

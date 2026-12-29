@@ -366,8 +366,8 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
   obtain ⟨g, φ₁, hφ₁, hg⟩ := montel (U := X.U) (Up := X.Up) X.E.openU X.E.bdd X.zeroU X.openUp
     X.UUp (g := fun n => Ret (per T (w n) (i n)) (c n)) (B := L / 2) (fun n =>
     ret_differentiableOn (per T (w n) (i n)) (c n) _) (fun n z hz => (hW n).bd z (subset_closure
-    hz)) (h := fun n => hR (per T (w n) (i n)) X.U (c n)) (fun n z hz => fn_hR (by have :=
-    A8.three_le (w := w n) (hi n); omega) X.E.bdd (hW n).A0 hz)
+    hz)) (h := fun n => hR (per T (w n) (i n)) X.U (c n)) (fun n z hz =>
+    fn_hR (by have := A8.three_le (w := w n) (hi n); omega) X.E.bdd (hW n).A0 hz)
   have hgb : g ∈ closedBall X.h₀ X.r := isClosed_closedBall.mem_of_tendsto hg
     (Eventually.of_forall fun n => mem_closedBall_iff_norm.2 (hW _).near)
   have hgW := X.ballW hgb

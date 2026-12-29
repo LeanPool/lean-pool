@@ -258,11 +258,11 @@ theorem polyPath_continuous (n : ℕ) (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) :
 theorem eVariationOn_lineMap (a b : ℂ) :
     eVariationOn (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) = edist a b := by
   apply le_antisymm
-  · -- ≤ : lineMap is `nndist a b`-Lipschitz, variation of identity on [0,1] is `edist 0 1`.
-    have hlip : LipschitzOnWith (nndist a b) (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) :=
+  · -- ≤ : lineMap is `nnDist a b`-Lipschitz, variation of identity on [0,1] is `edist 0 1`.
+    have hlip : LipschitzOnWith (nnDist a b) (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) :=
       (lipschitzWith_lineMap a b).lipschitzOnWith
     have hcomp : eVariationOn ((AffineMap.lineMap a b : ℝ → ℂ) ∘ (id : ℝ → ℝ)) (Icc (0 : ℝ) 1)
-        ≤ (nndist a b : ℝ≥0∞) * eVariationOn (id : ℝ → ℝ) (Icc (0 : ℝ) 1) :=
+        ≤ (nnDist a b : ℝ≥0∞) * eVariationOn (id : ℝ → ℝ) (Icc (0 : ℝ) 1) :=
       hlip.comp_eVariationOn_le (Set.mapsTo_id _)
     simp only [Function.comp_id] at hcomp
     refine hcomp.trans ?_

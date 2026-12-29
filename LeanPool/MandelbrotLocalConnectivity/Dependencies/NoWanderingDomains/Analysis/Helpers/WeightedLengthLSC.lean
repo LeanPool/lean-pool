@@ -1101,6 +1101,35 @@ private lemma weighted_length_of_chain_interpolant {n : ℕ} (z : Fin (n + 1) �
         have : (Kg : ℝ) * h * S ≤ Kg * h * L := mul_le_mul_of_nonneg_left hSL hKgh
         linarith
 
+/-- A parameter in `[0, 1]` lies between two consecutive breakpoints. -/
+private lemma exists_breakpoint_interval {n : ℕ} (hn : 1 ≤ n) {c : ℕ → ℝ} (hc0 : c 0 = 0)
+    (hcn : c n = 1) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ∃ k, k < n ∧ c k ≤ t ∧ t ≤ c (k + 1) := by
+  have hn' : 0 < n := hn
+  set P : Finset ℕ := (Finset.range n).filter (fun i => c i ≤ t) with hPdef
+  have hP0 : 0 ∈ P := by
+    rw [hPdef]
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hn', ?_⟩
+    rw [hc0]
+    exact ht0
+  have hPne : P.Nonempty := ⟨0, hP0⟩
+  refine ⟨P.max' hPne, ?_, ?_, ?_⟩
+  · exact Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
+  · exact (Finset.mem_filter.mp (P.max'_mem hPne)).2
+  · set k := P.max' hPne with hkdef
+    by_cases hk1 : k + 1 < n
+    · by_contra hcon
+      rw [not_le] at hcon
+      have hmem : k + 1 ∈ P := by
+        rw [hPdef]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk1, hcon.le⟩
+      have := P.le_max' _ hmem
+      omega
+    · have hkn : k < n := Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
+      have hk1n : k + 1 = n := by omega
+      rw [hk1n, hcn]
+      exact ht1
+
 /-- **Chain interpolation with weighted-length control.** A discrete chain
 `z 0, …, z n` with steps `≤ h` and total step length `≤ L` interpolates to a single
 Lipschitz curve `γ` (arclength-proportional piecewise-linear parametrization on `[0,1]`)
@@ -1265,38 +1294,11 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       rw [Finset.sum_congr rfl hfull, Finset.sum_range_sub Z n, ← hZn]
       abel
     have hγlip := lipschitzWith_chain_interpolant hS0 hSL hd0 hZnorm hcmono hu_eq hu_mono hγ_eq
-    -- Locating the active piece.
-    have hfind : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∃ k, k < n ∧ c k ≤ t ∧ t ≤ c (k + 1) := by
-      intro t ht0 ht1
-      have hn' : 0 < n := hn
-      set P : Finset ℕ := (Finset.range n).filter (fun i => c i ≤ t) with hPdef
-      have hP0 : 0 ∈ P := by
-        rw [hPdef]
-        refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hn', ?_⟩
-        rw [hc0]
-        exact ht0
-      have hPne : P.Nonempty := ⟨0, hP0⟩
-      refine ⟨P.max' hPne, ?_, ?_, ?_⟩
-      · exact Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
-      · exact (Finset.mem_filter.mp (P.max'_mem hPne)).2
-      · set k := P.max' hPne with hkdef
-        by_cases hk1 : k + 1 < n
-        · by_contra hcon
-          rw [not_le] at hcon
-          have hmem : k + 1 ∈ P := by
-            rw [hPdef]
-            exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk1, hcon.le⟩
-          have := P.le_max' _ hmem
-          omega
-        · have hkn : k < n := Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
-          have hk1n : k + 1 = n := by omega
-          rw [hk1n, hcn]
-          exact ht1
     -- Trace on the chain segments.
     have htrace : ∀ t ∈ Set.Icc (0 : ℝ) 1,
         ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z i.succ) := by
       rintro t ⟨ht0, ht1⟩
-      obtain ⟨k, hkn, hck, htk⟩ := hfind t ht0 ht1
+      obtain ⟨k, hkn, hck, htk⟩ := exists_breakpoint_interval hn hc0 hcn ht0 ht1
       refine ⟨⟨k, hkn⟩, ?_⟩
       rw [← hZcs ⟨k, hkn⟩, ← hZsu ⟨k, hkn⟩]
       change γ t ∈ segment ℝ (Z k) (Z (k + 1))

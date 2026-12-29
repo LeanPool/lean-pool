@@ -1570,6 +1570,17 @@ private lemma norm_le_double_of_quadratic_error {p w : ℂ} {K ρ : ℝ}
   have h3 := norm_le_norm_add_norm_sub' p w
   nlinarith only [h, h2, h3, norm_nonneg w]
 
+/-- a map with a quadratic error from the identity near `0` has the derivative `1` at `0` -/
+private lemma hasDerivAt_one_of_quadratic_error {g : ℂ → ℂ} {K ρ : ℝ} (hρ : 0 < ρ)
+    (h0 : g 0 = 0) (h : ∀ w ∈ ball (0 : ℂ) ρ, ‖g w - w‖ ≤ K * ‖w‖ ^ 2) : HasDerivAt g 1 0 := by
+  rw [hasDerivAt_iff_isLittleO_nhds_zero]
+  refine Asymptotics.IsBigO.trans_isLittleO (g := fun h : ℂ => ‖h‖ ^ 2) ?_ ?_
+  · refine Asymptotics.IsBigO.of_bound K ?_
+    filter_upwards [ball_mem_nhds (0 : ℂ) hρ] with w hw
+    rw [zero_add, h0, sub_zero, smul_eq_mul, mul_one, Real.norm_of_nonneg (by positivity)]
+    exact h w hw
+  · exact Asymptotics.isLittleO_norm_pow_id one_lt_two
+
 /-- **Koenigs' theorem with a parameter.** `G t` has the repelling fixed point `0` with multiplier
 `D t`. Near `t₀` there are parametrizations
 `χ t` with `G t (χ t w) = χ t (D t w)` on one disk, jointly continuous, and as close to the
@@ -1760,13 +1771,7 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
     ?_, ?_, ?_, fun w hw => χr t ht w (hρ3 hw), fun w hw hw' => χe t ht w (hρ3 hw) (hρ3 hw')⟩⟩
   · have := χa t ht 0 (mem_ball_self hρ); simpa using this
   · have h1 : χ t 0 = 0 := by have := χa t ht 0 (mem_ball_self hρ); simpa using this
-    rw [hasDerivAt_iff_isLittleO_nhds_zero]
-    refine Asymptotics.IsBigO.trans_isLittleO (g := fun h : ℂ => ‖h‖ ^ 2) ?_ ?_
-    · refine Asymptotics.IsBigO.of_bound K ?_
-      filter_upwards [ball_mem_nhds (0 : ℂ) hρ] with w hw
-      rw [zero_add, h1, sub_zero, smul_eq_mul, mul_one, Real.norm_of_nonneg (by positivity)]
-      exact χa t ht w hw
-    · exact Asymptotics.isLittleO_norm_pow_id one_lt_two
+    exact hasDerivAt_one_of_quadratic_error hρ h1 (χa t ht)
   · intro x hx y hy
     have := lipschitz_bound_of_holomorphic_sup (fun w => χ t w - w) (B := K * ρ ^ 2) (((χd t
       ht).sub differentiableOn_id).mono (ball_subset_ball (by linarith))) (fun z hz => ?_) hx hy

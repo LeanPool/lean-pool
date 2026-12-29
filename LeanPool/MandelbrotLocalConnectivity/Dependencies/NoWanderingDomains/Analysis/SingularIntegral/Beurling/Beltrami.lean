@@ -137,6 +137,23 @@ theorem memLp_of_memLpLocOn_compact_vanishing {p : ℝ≥0∞} {g : ℂ → ℂ}
     (memLp_indicator_iff_restrict hKmeas.nullMeasurableSet).2 hgK
   exact hind.ae_eq hae.symm
 
+/-- A bounded multiple of a continuous function that vanishes off a compact set is `L³`. -/
+private lemma memLp_three_of_smul_continuous_of_vanishing {K : Set ℂ} {f c R : ℂ → ℂ}
+    (hK : IsCompact K) (hf : Continuous f) (hc : MemLp c ⊤ volume) (hcf : c • f = R)
+    (hR0 : ∀ᵐ z ∂(volume : Measure ℂ), z ∉ K → R z = 0) : MemLp R 3 volume := by
+  -- `f ∈ L∞(K)` from continuity (bounded on the compact `K`).
+  have hfK : MemLp f ⊤ (volume.restrict K) := by
+    obtain ⟨C, hC⟩ := hK.bddAbove_image hf.norm.continuousOn
+    refine memLp_top_of_bound hf.aestronglyMeasurable.restrict C ?_
+    refine (ae_restrict_iff' hK.measurableSet).2 ?_
+    filter_upwards with z hz
+    exact hC ⟨z, hz, rfl⟩
+  have : IsFiniteMeasure (volume.restrict K) := isFiniteMeasure_restrict.2 hK.measure_lt_top.ne
+  -- `R = c • f ∈ L∞(K)`, then drop to `L³(K)` (finite measure).
+  have hRK := (hc.restrict K).smul (φ := c) hfK (p := ⊤) (q := ⊤) (r := ⊤)
+  rw [hcf] at hRK
+  exact memLp_of_memLpLocOn_compact_vanishing hK (hRK.mono_exponent le_top) hR0
+
 private lemma memLp_weakDirDeriv_of_compactSupport {f g : ℂ → ℂ} {v : ℂ}
     (hfc : HasCompactSupport f) (_hfLI : LocallyIntegrable f volume)
     (hg : HasWeakDirDeriv v g f Set.univ) (hgLI : LocallyIntegrable g volume)
@@ -558,7 +575,8 @@ theorem exists_memLp_solution_of_beltrami_fixedPoint {μ h : ℂ → ℂ} {p : �
   have hμtop : eLpNormEssSup μ volume ≠ ⊤ := hμfin
   -- `μ` is bounded: `μ ∈ Lᵖ_loc`-free, just `MemLp μ ⊤`.
   have hμLinf : MemLp μ ⊤ volume := by
-    rw [MemLp, eLpNorm_exponent_top hμmeas.aestronglyMeasurable]
+    rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+      eLpNorm_exponent_top hμmeas.aestronglyMeasurable]
     exact lt_of_le_of_ne le_top hμtop
   -- The multiplier preserves `Lᵖ`, with the Hölder bound `‖μ·g‖_p ≤ ‖μ‖∞ ‖g‖_p`.
   have hμmul : ∀ {g : ℂ → ℂ}, MemLp g p volume → MemLp (fun z => μ z * g z) p volume :=
@@ -971,7 +989,8 @@ theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ} (hfcont : Continuous 
   set c : ℂ → ℂ := fun z => dzbar χc z - μ z * dz χc z with hc_def
   -- `μ ∈ L∞(volume)`, `dz χc`, `dzbar χc ∈ L∞(volume)`, hence `c ∈ L∞(volume)`.
   have hμtop : MemLp μ ⊤ volume := by
-    rw [MemLp, eLpNorm_exponent_top hμmeas.aestronglyMeasurable]; exact lt_of_le_of_ne le_top hμfin
+    rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+      eLpNorm_exponent_top hμmeas.aestronglyMeasurable]; exact lt_of_le_of_ne le_top hμfin
   have hdzχc_top : MemLp (fun z => dz χc z) ⊤ volume :=
     memLp_top_of_continuous_hasCompactSupport hdzχc_cont hdzχc_cs
   have hdzbarχc_top : MemLp (fun z => dzbar χc z) ⊤ volume :=
@@ -982,13 +1001,16 @@ theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ} (hfcont : Continuous 
   have hc_top : MemLp c ⊤ volume := by
     have hsub := hdzbarχc_top.sub hμdz_top
     simpa only [hc_def, Pi.sub_apply] using! hsub
-  have hKcmeas : MeasurableSet Kc := hKc_compact.measurableSet
   have hRvanish : ∀ᵐ z ∂(volume : Measure ℂ), z ∉ Kc → R z = 0 := by
     filter_upwards with z hz
     have hfd0 : fderiv ℝ χ z = 0 := image_eq_zero_of_notMem_tsupport hz
     have h1 : dz χc z = 0 := by simp [hdzχc, hfd0]
     have h2 : dzbar χc z = 0 := by simp [hdzbarχc, hfd0]
     simp [hR_def, h1, h2]
+  have hcf : (c • f : ℂ → ℂ) = R := by
+    funext z
+    change c z • f z = R z
+    simp only [hR_def, hc_def, smul_eq_mul]; ring
   have hR_mem : MemLp R 2 volume := by
     -- `R` vanishes off `Kc`, and equals `f · c` (`L²(Kc)`) on `Kc`.
     have hfKc : MemLp f 2 (volume.restrict Kc) := hfLp _ (Set.subset_univ _) hKc_compact
@@ -996,37 +1018,14 @@ theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ} (hfcont : Continuous 
     -- `R = c • f` is `L²(Kc)` (`L∞ · L²`).
     have hRKc : MemLp R 2 (volume.restrict Kc) := by
       have hprod := hcKc.smul (φ := c) hfKc (p := ⊤) (q := 2) (r := 2)
-      have heq : (c • f : ℂ → ℂ) = R := by
-        funext z
-        change c z • f z = R z
-        simp only [hR_def, hc_def, smul_eq_mul]; ring
-      rw [heq] at hprod; exact hprod
+      rw [hcf] at hprod; exact hprod
     exact memLp_of_memLpLocOn_compact_vanishing hKc_compact hRKc hRvanish
   -- `R` is in fact `L³` (`δ = 1` higher integrability): on the compact `Kc`, `f` is
   -- bounded (continuous on a compact set), so `f ∈ L∞(Kc)`, hence `R = c·f ∈ L∞(Kc)`,
   -- which on the finite-measure set `Kc` lies in `L³(Kc)`; `R` vanishes off `Kc`, so
   -- it is globally `L³`. (Uses continuity of `f`, the new hypothesis.)
-  have hR3_mem : MemLp R 3 volume := by
-    -- `f ∈ L∞(Kc)` from continuity (bounded on the compact `Kc`).
-    have hfKc_top : MemLp f ⊤ (volume.restrict Kc) := by
-      obtain ⟨C, hC⟩ := hKc_compact.bddAbove_image hfcont.norm.continuousOn
-      refine memLp_top_of_bound hfcont.aestronglyMeasurable.restrict C ?_
-      refine (ae_restrict_iff' hKcmeas).2 ?_
-      filter_upwards with z hz
-      exact hC ⟨z, hz, rfl⟩
-    have hcKc : MemLp c ⊤ (volume.restrict Kc) := hc_top.restrict Kc
-    have : IsFiniteMeasure (volume.restrict Kc) :=
-      isFiniteMeasure_restrict.2 hKc_compact.measure_lt_top.ne
-    -- `R = c • f ∈ L∞(Kc)`, then drop to `L³(Kc)` (finite measure).
-    have hRKc_top : MemLp R ⊤ (volume.restrict Kc) := by
-      have hprod := hcKc.smul (φ := c) hfKc_top (p := ⊤) (q := ⊤) (r := ⊤)
-      have heq : (c • f : ℂ → ℂ) = R := by
-        funext z
-        change c z • f z = R z
-        simp only [hR_def, hc_def, smul_eq_mul]; ring
-      rw [heq] at hprod; exact hprod
-    have hRKc3 : MemLp R 3 (volume.restrict Kc) := hRKc_top.mono_exponent le_top
-    exact memLp_of_memLpLocOn_compact_vanishing hKc_compact hRKc3 hRvanish
+  have hR3_mem : MemLp R 3 volume :=
+    memLp_three_of_smul_continuous_of_vanishing hKc_compact hfcont hc_top hcf hRvanish
   -- ===== (9) Assemble the representation. =====
   -- `WbarG =ᵐ μ · WG + R` (using the *weak* Beltrami equation `Wbarf = μ · Wf` and the
   -- pointwise weak Leibniz forms; no `fderiv` of `f`/`F` enters).

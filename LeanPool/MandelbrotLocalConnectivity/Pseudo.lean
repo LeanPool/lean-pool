@@ -3272,6 +3272,24 @@ private lemma odd_apply_zero {q : ℂ → ℂ} (hodd : ∀ ζ, q (-ζ) = -q ζ) 
   rw [neg_zero] at h
   linear_combination (1 / 2 : ℂ) * h
 
+/-- For `φ(w) = w + Z q(w/Z)` with `|Z| < 8` and `|q| ≤ 1/8`, the points which `f_c ∘ φ` sends
+into the disk of radius `8` have modulus at most `9/2`. -/
+private lemma norm_le_of_norm_changed_lt {c Z : ℂ} (hc4 : ‖c‖ < 4) (hZ8 : ‖Z‖ < 8) {q φ : ℂ → ℂ}
+    (hφ : ∀ w, φ w = w + Z * q (w / Z)) {e : ℝ} (he : e ≤ 1 / 8) (hqn : ∀ ζ, ‖q ζ‖ ≤ e) {w : ℂ}
+    (h : ‖f c (φ w)‖ < 8) : ‖w‖ ≤ 9 / 2 := by
+  have h1 : ‖φ w‖ ^ 2 < 12 := by
+    have : φ w ^ 2 = f c (φ w) - c := by change _ = (φ w ^ 2 + c) - c; ring
+    rw [← norm_pow, this]
+    exact (norm_sub_le _ _).trans_lt (by linarith)
+  have h2 : ‖φ w‖ ≤ 7 / 2 := by nlinarith [norm_nonneg (φ w)]
+  have h3 : ‖Z * q (w / Z)‖ ≤ 1 := by
+    rw [norm_mul]
+    have := mul_le_mul hZ8.le ((hqn (w / Z)).trans he) (norm_nonneg _) (by norm_num)
+    linarith
+  calc ‖w‖ = ‖φ w - Z * q (w / Z)‖ := by rw [hφ]; congr 1; ring
+    _ ≤ _ := norm_sub_le _ _
+    _ ≤ 9 / 2 := by linarith
+
 /-- **The cycle of `F` and the hypotheses of Proposition 6.1** (proof of Proposition 7.4, last
 three paragraphs), for one index: from the odd perturbation `q` of `normal_form` with
 `‖Dq‖, |q| ≤ e ≤ 1/8` one gets the diffeomorphism `φ(w) = w + z_p q(w/z_p)` such that `F = f_c ∘
@@ -3422,19 +3440,8 @@ theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ}
         refine analyticAt_id.congr ?_
         filter_upwards [cC'.isClosed.isOpen_compl.mem_nhds h2] with v hv using (hoff v hv).symm
   have hZ8 : ‖Z‖ < 8 := by simpa using A.sub8 (A.sub' A.zp_mem)
-  have hsmall : ∀ w, ‖F w‖ < 8 → ‖w‖ ≤ 9 / 2 := fun w h => by
-    have h1 : ‖φ w‖ ^ 2 < 12 := by
-      have : φ w ^ 2 = F w - c := by change _ = (φ w ^ 2 + c) - c; ring
-      rw [← norm_pow, this]
-      exact (norm_sub_le _ _).trans_lt (by linarith)
-    have h2 : ‖φ w‖ ≤ 7 / 2 := by nlinarith [norm_nonneg (φ w)]
-    have h3 : ‖Z * q (w / Z)‖ ≤ 1 := by
-      rw [norm_mul]
-      have := mul_le_mul hZ8.le ((hqn (w / Z)).trans he) (norm_nonneg _) (by norm_num)
-      linarith
-    calc ‖w‖ = ‖φ w - Z * q (w / Z)‖ := by rw [hφ]; congr 1; ring
-      _ ≤ _ := norm_sub_le _ _
-      _ ≤ 9 / 2 := by linarith
+  have hsmall : ∀ w, ‖F w‖ < 8 → ‖w‖ ≤ 9 / 2 := fun w h =>
+    norm_le_of_norm_changed_lt hc4 hZ8 (φ := φ) hφ he hqn h
   have hK8 : ∀ i ≤ p, ∀ w ∈ Kc i, ‖w‖ < 8 := by
     intro i hi w hw
     rw [← mem_ball_zero_iff]

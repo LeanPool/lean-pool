@@ -1265,9 +1265,11 @@ lemma core_normalized
     simpleFunc_memLp_of_memLp hp0 hptop hfmem p₁
   have hTsf_aesm : AEStronglyMeasurable (T (sf : ℂ → ℂ)) volume := hmeas _ hfmem
   have hTsf₀ : MemLp (T (sf : ℂ → ℂ)) p₀ volume :=
-    (lt_of_le_of_lt (hT₀ _ hsf₀) (ENNReal.mul_lt_top (by simp) hsf₀.eLpNorm_lt_top))
+    (memLp_iff_eLpNorm_of_ne_zero (lt_of_lt_of_le one_pos hp₀).ne').2
+      (lt_of_le_of_lt (hT₀ _ hsf₀) (ENNReal.mul_lt_top (by simp) hsf₀.eLpNorm_lt_top))
   have hTsf₁ : MemLp (T (sf : ℂ → ℂ)) p₁ volume :=
-    (lt_of_le_of_lt (hT₁ _ hsf₁) (ENNReal.mul_lt_top (by simp) hsf₁.eLpNorm_lt_top))
+    (memLp_iff_eLpNorm_of_ne_zero (lt_of_lt_of_le one_pos hp₁).ne').2
+      (lt_of_le_of_lt (hT₁ _ hsf₁) (ENNReal.mul_lt_top (by simp) hsf₁.eLpNorm_lt_top))
   have hp₀0 : p₀ ≠ 0 := (lt_of_lt_of_le one_pos hp₀).ne'
   -- `p₀ ≤ p ≤ p₁` from the convex-combination relation on inverses.
   have hinv_le₀ : p⁻¹ ≤ p₀⁻¹ := by

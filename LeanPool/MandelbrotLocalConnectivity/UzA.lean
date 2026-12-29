@@ -10,6 +10,7 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 public import TauCeti.Analysis.Complex.Conformal.Hurwitz
 public import TauCeti.Analysis.Complex.Conformal.SquareRoots
 public import TauCeti.Analysis.Convex.SimplyConnected
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Schwarz
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -484,20 +485,20 @@ theorem bounded {Y : Set ℂ} (hY : IsOpen Y) (hY1 : Y ⊆ ball 0 1) (h0 : (0 : 
   by_cases hdone : ∃ P, St Y (ball 0 1) P
   · obtain ⟨P, h⟩ := hdone; exact ⟨P, h.P0, h.cov⟩
   obtain ⟨δ, hδ, hδY⟩ := Metric.isOpen_iff.1 hY 0 h0
-  have hne : ∀ x : { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 }, x.1.1 ≠ ball 0 1 := fun x h =>
-    hdone ⟨x.1.2, h ▸ x.2⟩
+  have hne : ∀ x : { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 }, x.val.1 ≠ ball 0 1 := fun x h =>
+    hdone ⟨x.val.2, h ▸ x.property⟩
   choose r U' P' r0 r1 hr hst hdr using fun x : { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 } =>
-    x.2.next (hne x)
+    x.property.next (hne x)
   let nx :
     { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 } → { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 } :=
     fun x => ⟨(U' x, P' x), hst x⟩
   let u : ℕ → { x : Set ℂ × (ℂ → ℂ) // St Y x.1 x.2 } := fun n =>
     nx^[n] ⟨(Y, id), ⟨hY, hY1, h0, differentiableOn_id, mapsTo_id _, rfl, DCov.id⟩⟩
   have hu : ∀ n, u (n + 1) = nx (u n) := fun n => iterate_succ_apply' _ _ _
-  set d : ℕ → ℝ := fun n => ‖deriv (u n).1.2 0‖ with hdd
-  have hlow : ∀ n, δ ≤ d n := fun n => (u n).2.lower hδ hδY
+  set d : ℕ → ℝ := fun n => ‖deriv (u n).val.2 0‖ with hdd
+  have hlow : ∀ n, δ ≤ d n := fun n => (u n).property.lower hδ hδY
   have hstep : ∀ n, d (n + 1) = d n * (2 * √(r (u n)) / (1 + r (u n))) := fun n => by
-    change ‖deriv (u (n + 1)).1.2 0‖ = _; rw [hu]; exact hdr (u n)
+    change ‖deriv (u (n + 1)).val.2 0‖ = _; rw [hu]; exact hdr (u n)
   have hanti : Antitone d :=
     antitone_nat_of_succ_le fun n => by
       rw [hstep]
@@ -509,9 +510,9 @@ theorem bounded {Y : Set ℂ} (hY : IsOpen Y) (hY1 : Y ⊆ ball 0 1) (h0 : (0 : 
   set L := ⨅ n, d n
   have hL : 0 < L := hδ.trans_le (ge_of_tendsto' hlim hlow)
   refine
-    limit hδ (P := fun n => (u n).1.2) (U := fun n => (u n).1.1) (fun n => (u n).2.diff)
-      (fun n => (u n).2.maps) (fun n => (u n).2.P0) (fun n => (u n).2.sub)
-      (fun n => (u n).2.cov) (fun ρ hρ => ?_) hlow
+    limit hδ (P := fun n => (u n).val.2) (U := fun n => (u n).val.1) (fun n => (u n).property.diff)
+      (fun n => (u n).property.maps) (fun n => (u n).property.P0) (fun n => (u n).property.sub)
+      (fun n => (u n).property.cov) (fun ρ hρ => ?_) hlow
   rcases le_or_gt ρ 0 with h1 | h1
   · exact Eventually.of_forall fun n => by rw [ball_eq_empty.2 h1]; exact empty_subset _
   have hs : √ρ < 1 := by rw [Real.sqrt_lt' one_pos]; linarith
@@ -527,7 +528,7 @@ theorem bounded {Y : Set ℂ} (hY : IsOpen Y) (hY1 : Y ⊆ ball 0 1) (h0 : (0 : 
   by_contra! h3
   rw [hstep] at hn
   have :=
-    mul_le_mul_of_nonneg_left (fac_le (r0 _) h3.le hρ.le) (norm_nonneg (deriv (u n).1.2 0))
+    mul_le_mul_of_nonneg_left (fac_le (r0 _) h3.le hρ.le) (norm_nonneg (deriv (u n).val.2 0))
   change d n * _ ≤ d n * _ at this
   linarith
 
