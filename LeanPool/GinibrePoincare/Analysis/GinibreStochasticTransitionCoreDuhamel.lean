@@ -115,7 +115,7 @@ theorem ginibreBrownian_compact_test_transition_duhamel {Ω : Type*} [Measurable
   congr 1
   have heSwap : (∫ ω, (∫ s in (0 : ℝ)..(T : ℝ), L (X ω s)) ∂P)=
       ∫ s in (0 : ℝ)..(T : ℝ), (∫ ω, L (X ω s) ∂P) := by
-    simp_rw [intervalIntegral.integral_of_le (show (0 : ℝ)≤(T : ℝ) from T.property)]
+    simp_rw [intervalIntegral.integral_of_le (show (0 : ℝ)≤(T : ℝ) from T.val_nonneg)]
     exact hSwap.symm
   exact heSwap.trans hRight
 

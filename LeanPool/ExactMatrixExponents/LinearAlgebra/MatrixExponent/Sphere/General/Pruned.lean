@@ -116,7 +116,7 @@ theorem number_inner (i : P.Inner) :
     i))).val = _
   rw [wd_word, bitOrder_val, Nat.add_assoc]
   congr 1
-  exact Processor.serial_rank _ _ (toLex i)
+  exact Processor.serial_rank P.width (by simp [size]) (toLex i)
 
 theorem monotone (i j : P.Port) (h : P.number i ≤ P.number j) : P.block i ≤ P.block j := by
   cases i with

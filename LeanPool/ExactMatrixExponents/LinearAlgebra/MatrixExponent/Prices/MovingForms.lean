@@ -893,9 +893,9 @@ theorem BoundedForms.weighted (h : BoundedForms F) (sync : Prices.SharedPrice F)
     WeightedExtension F := by
   intro A _ _ _ f hf z hz B t ht he M
   let I := {e : A ⊕ Unit → ℕ // ∀ i, e i ≤ M}
-  let X (e : I) (i) := Level 1 (e.1 i)
-  let p (e : I) := ((M : ℝ) + 2) ^ (Fintype.card A + 8) * Real.exp (B + ∑ i, t i * (e.1 i : ℝ))
-  choose P hP using fun i : I => movingFamily z hz i.1
+  let X (e : I) (i) := Level 1 (e.val i)
+  let p (e : I) := ((M : ℝ) + 2) ^ (Fintype.card A + 8) * Real.exp (B + ∑ i, t i * (e.val i : ℝ))
+  choose P hP using fun i : I => movingFamily z hz i.val
   obtain ⟨g, hg, hext, hbound⟩ := sync A I f hf (univ.image z) X P p (by
     intro s hs w T hT
     have hs' : s ∉ Set.range z := by simpa using hs
@@ -903,7 +903,7 @@ theorem BoundedForms.weighted (h : BoundedForms F) (sync : Prices.SharedPrice F)
       (w.map Subtype.val) (by
         intro e he
         obtain ⟨v, _, rfl⟩ := List.mem_map.mp he
-        exact v.2) T
+        exact v.property) T
     simp only [List.map_map, Function.comp_def] at hh
     apply hh
     simpa only [X, hP _ s hs'] using hT)

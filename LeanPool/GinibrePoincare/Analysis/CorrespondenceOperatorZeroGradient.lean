@@ -75,7 +75,7 @@ theorem correspondenceOperator_zero_gradient_constant {n : ℕ} (hn : 0 < n)
     apply (IsLocallyConstant.iff_eventually_eq _).mpr
     intro x
     have hnhood : {y : U | y.val∈ball x.val (r x)}∈𝓝 x :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (ball_mem_nhds x.val (hr x))
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds (ball_mem_nhds x.val (hr x))
     filter_upwards [hnhood] with y hy
     let E := ball x.val (r x)∩ball y.val (r y)
     have hE : IsOpen E := isOpen_ball.inter isOpen_ball

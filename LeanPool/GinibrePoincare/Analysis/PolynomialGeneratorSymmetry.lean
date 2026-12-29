@@ -106,13 +106,13 @@ theorem closedPolynomialGenerator_graph_symmetric (n : ℕ) (hn : 2 ≤ n)
 /-- Domain-valued symmetry for the closed partial linear operator. -/
 theorem closedPolynomialGenerator_symmetric (n : ℕ) (hn : 2 ≤ n)
     (u v : (closedPolynomialGenerator n hn).domain) :
-    inner ℂ ((closedPolynomialGenerator n hn) u) v.1 =
-      inner ℂ u.1 ((closedPolynomialGenerator n hn) v) := by
+    inner ℂ ((closedPolynomialGenerator n hn) u) v.val =
+      inner ℂ u.val ((closedPolynomialGenerator n hn) v) := by
   apply closedPolynomialGenerator_graph_symmetric n hn
-    (u.1, (closedPolynomialGenerator n hn) u)
-    (v.1, (closedPolynomialGenerator n hn) v)
-  · exact (LinearPMap.image_iff u.2).mp rfl
-  · exact (LinearPMap.image_iff v.2).mp rfl
+    (u.val, (closedPolynomialGenerator n hn) u)
+    (v.val, (closedPolynomialGenerator n hn) v)
+  · exact (LinearPMap.image_iff u.property).mp rfl
+  · exact (LinearPMap.image_iff v.property).mp rfl
 
 end
 end GinibrePoincare

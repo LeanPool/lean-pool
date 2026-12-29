@@ -93,7 +93,7 @@ theorem radialConfinementDensity_eq_exp (n k : ℕ) (Q : ℝ → ℝ) {r : ℝ}
   rw [he]
   rw [show -((n : ℝ) * Q r - ↑(2 * k + 1) * Real.log r) =
     ↑(2 * k + 1) * Real.log r + -(n : ℝ) * Q r by ring,
-    Real.exp_add, Real.exp_nat_mul, Real.exp_log hr]
+    Real.exp_add, Real.exp_natCast_mul, Real.exp_log hr]
 
 /-- Quadratic confinement gives integrability of the actual density. -/
 theorem radialConfinementDensity_integrable (n k : ℕ) (hn : 0 < n)

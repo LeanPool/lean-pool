@@ -476,8 +476,8 @@ private theorem eval_bound (C : Comparison Y) (x : G → Y) (o : Y) (L : G → �
   induction a with
   | mark => exact h _
   | seg t a b ha hb =>
-    have h₁ := t.2.1
-    have h₂ := sub_nonneg.mpr t.2.2
+    have h₁ := t.property.1
+    have h₂ := sub_nonneg.mpr t.property.2
     exact ((C.along _ _ _ _).trans (sub_le_self _ (by positivity))).trans
       (add_le_add (mul_le_mul_of_nonneg_left ha h₂) (mul_le_mul_of_nonneg_left hb h₁))
 

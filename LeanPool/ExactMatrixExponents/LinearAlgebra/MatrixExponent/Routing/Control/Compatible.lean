@@ -56,7 +56,7 @@ variable {I : Type} [MulAction G I] {i : I}
 
 open scoped Classical in
 /-- Uses `⟨p.boards ⟨I, j.1⟩, j.2.1⟩` as the representation. -/
-def token (j : Near (p.balls I) i) : p.Token := ⟨p.boards ⟨I, j.1⟩, j.2.1⟩
+def token (j : Near (p.balls I) i) : p.Token := ⟨p.boards ⟨I, j.1⟩, j.2.val⟩
 
 open scoped Classical in
 theorem back_eq (j : Near (p.balls I) i) : (p.token j).back p • i = j.1 := by
@@ -77,7 +77,8 @@ theorem token_inj : Function.Injective (p.token (i := i)) := by
   rcases y with ⟨y, v⟩
   change x = y at hi
   subst y
-  have hv : u = v := Subtype.ext ((p.balls I).name x |>.injective (u.2.trans v.2.symm))
+  have hv : u = v := Subtype.ext ((p.balls I).name x |>.injective
+      (u.property.trans v.property.symm))
   rw [hv]
 
 open scoped Classical in

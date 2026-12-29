@@ -77,7 +77,7 @@ theorem ginibreHamiltonianOUValue_joint_measurable (n : ℕ) (α : ℝ) (t : ℝ
     ((continuous_eval_const (t : ℝ)).measurable.comp measurable_snd).add (hInner.const_smul
         (Real.exp (-(2*α/(n : ℝ))*(t : ℝ))))
   have hsub : Continuous (fun p : Configuration n × GinibreContinuousNoise n => (p.1, p.2.val)) :=
-      continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+      continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   exact hV.comp hsub.measurable
 
 /-- The Borel σ-algebra on continuous configuration paths over the horizon `[0, T]`. -/
@@ -93,11 +93,11 @@ def ginibreHamiltonianOUJointHorizonPath (n : ℕ) (α : ℝ) (T : ℝ≥0)
     C(Icc (0 : ℝ) (T : ℝ), Configuration n) :=
   ⟨fun t => ginibreHamiltonianOUValue n α p.1 t.val.toNNReal p.2,
     ((drivenOUPath_continuous _ p.1 _ p.2.val.continuous).comp
-      (NNReal.continuous_coe.comp (continuous_real_toNNReal.comp continuous_subtype_val)))⟩
+      (NNReal.continuous_coe.comp (continuous_real_toNNReal.comp continuous_subtypeVal)))⟩
 
 theorem ginibreHamiltonianOUJointHorizonPath_measurable (n : ℕ) (α : ℝ) (T : ℝ≥0) :
     Measurable (ginibreHamiltonianOUJointHorizonPath n α T) := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   apply ginibre_measurable_continuousMap_of_evaluations
   intro t
   exact ginibreHamiltonianOUValue_joint_measurable n α t.val.toNNReal

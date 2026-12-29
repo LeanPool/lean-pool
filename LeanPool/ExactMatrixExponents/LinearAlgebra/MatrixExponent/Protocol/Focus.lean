@@ -203,7 +203,7 @@ theorem tensor_ofBinary (A : Binary K S) : (ofBinary A).tensor = A.tensor :=
 open Classical in
 private def unionPorts [Fintype I] (A : I → Board K S) (s : S) :
     (Σ i, (A i).localPort s) ≃ (union A).localPort s where
-  toFun j := ⟨⟨j.1, j.2.1⟩, j.2.2⟩
+  toFun j := ⟨⟨j.1, j.2.val⟩, j.2.property⟩
   invFun j := ⟨j.val.1, ⟨j.val.2, j.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
@@ -631,7 +631,7 @@ theorem flex_scalable
   classical
   let : MulLeftMono (Tensor K S) := ⟨fun c a b h => Tensor.mul_le_mul_left _ _ _ h⟩
   have lo (s : Finset I) (n : ℕ) : 1 ≤ (∏ i ∈ s, T i) ^ n := by
-    exact one_le_pow_of_one_le' (one_le_prod fun i _ => hT i) _
+    exact one_le_pow_of_one_le (one_le_prod fun i _ => hT i) _
   have hn : Nonempty q.move.letter := by
     by_contra! h
     have h₁ := (lo q.demand q.move.block).trans q.move.covers
@@ -644,11 +644,11 @@ theorem flex_scalable
     exact q.move.covers
   have goods (j) : 1 ≤ (Binary.of (G j)).tensor := by
     rw [hG]
-    exact one_le_prod fun i _ => one_le_pow_of_one_le' (hT i) _
+    exact one_le_prod fun i _ => one_le_pow_of_one_le (hT i) _
   have cost : (Fintype.card q.move.letter : Tensor K S) ≤ (∏ i ∈ u, T i) ^ q.move.bits := by
     refine (Tensor.natCast_le q.move.fits).trans ?_
     rw [Nat.cast_pow, Nat.cast_ofNat]
-    exact pow_le_pow_left' hu _
+    exact pow_le_pow_left hu _
   have h := word_scalable (F ()) G hn.some cover goods b hb
   refine (h.left ?_).right fun t => (offer_bound G _ _).trans (le_trans ?_ (hv t))
   · rw [Binary.tensor_of_batch, hF, ← pow_mul, ← bundle_copies]
@@ -657,8 +657,8 @@ theorem flex_scalable
     unfold Proposal.output
     rw [bundle_add, bundle_copies, bundle_sum, pow_mul]
     apply mul_le_mul_left
-    exact (pow_le_pow_left' cost _).trans
-      (pow_le_pow_right' (lo u q.move.bits) (Nat.le_add_right _ _))
+    exact (pow_le_pow_left cost _).trans
+      (pow_le_pow_right (lo u q.move.bits) (Nat.le_add_right _ _))
 
 end MatrixMultiplicationAllFields.MatrixExponent.Protocol
 end
@@ -864,7 +864,7 @@ open Classical in
 /-- Uses `⟨b.request A j.1 l.1, (requestMove b A j.1 l.1).local s (Board.movePort _ (b.name j.1)
 j.2 l.2)⟩` as the representation. -/
 def placeReq {b : Market I N} {s : I} (j : Near b s)
-    (l : Pin (localRequest (b.code j.1) A) j.2.1) : Pin (request b A) s :=
+    (l : Pin (localRequest (b.code j.1) A) j.2.val) : Pin (request b A) s :=
   ⟨b.request A j.1 l.1, (requestMove b A j.1 l.1).local s
     (Board.movePort _ (b.name j.1) j.2 l.2)⟩
 
@@ -872,7 +872,7 @@ open Classical in
 /-- Uses `⟨⟨j.1, l.1⟩, (edgeMove K b j.1 l.1).local s (Board.movePort _ (b.name j.1) j.2 l.2)⟩`
 as the representation. -/
 def placeEdge (K : Type) [Field K] {b : Market I N} {s : I} (j : Near b s)
-    (l : Pin (localEdge K (b.code j.1)) j.2.1) : Pin (edge K b) s :=
+    (l : Pin (localEdge K (b.code j.1)) j.2.val) : Pin (edge K b) s :=
   ⟨⟨j.1, l.1⟩, (edgeMove K b j.1 l.1).local s
     (Board.movePort _ (b.name j.1) j.2 l.2)⟩
 
@@ -886,7 +886,7 @@ structure Match (b : Market I N) (c : Market I' N) (s : I) (v : I') where
   /-- Reindexes the data using `Near b s ≃ Near c v`. -/
   near : Near b s ≃ Near c v
   same : ∀ j, b.code j.1 = c.code (near j).1
-  focus : ∀ j, j.2.1.val = (near j).2.1.val
+  focus : ∀ j, j.2.val.val = (near j).2.val.val
   req_eq : ∀ j l l', HEq l l' → req (placeReq A j l) = placeReq A (near j) l'
   core_eq : ∀ j l l', HEq l l' → core (placeEdge K j l) = placeEdge K (near j) l'
 
@@ -955,7 +955,7 @@ open Classical in
 abbrev Spot (N : ℕ) := Σ x : Shape N, Fin x.1.val
 open Classical in
 /-- Uses `⟨b.code j.1, j.2.1⟩` as the representation. -/
-def spot (j : Near b s) : Spot N := ⟨b.code j.1, j.2.1⟩
+def spot (j : Near b s) : Spot N := ⟨b.code j.1, j.2.val⟩
 
 open Classical in
 theorem Match.spot_eq (r : Match A b c s v) (j : Near b s) :
@@ -970,7 +970,7 @@ def Match.symm (r : Match A b c s v) : Match A c b v s where
   core := r.core.symm
   near := r.near.symm
   same j := by simpa using (r.same (r.near.symm j)).symm
-  focus j := (congrArg (fun v : Near c _ => v.2.1.val) (r.near.apply_symm_apply j)).symm.trans
+  focus j := (congrArg (fun v : Near c _ => v.2.val.val) (r.near.apply_symm_apply j)).symm.trans
     (r.focus (r.near.symm j)).symm
   req_eq j x y he := by
     apply r.req.symm_apply_eq.mpr

@@ -273,7 +273,7 @@ theorem vacant_path (v : B a.m × B a.h) (hv : (menu ((start v.1).2 v.2)).2 = no
   | succ i ih =>
     obtain ⟨empty, unit⟩ := ih (Nat.le_of_succ_le hi) (Fin.init c) (fun j => hc j.castSucc)
     obtain ⟨hm, ht⟩ := a.vacant_step _ hF _ ⟨i, hi⟩ _ v empty (hc (Fin.last i))
-    exact ⟨hm, by rw [localCharge, unit, ht, one_mul]⟩
+    exact ⟨hm, by rw [localCharge, unit]; exact (one_mul _).trans ht⟩
 
 open scoped Classical in
 theorem total_occupied {V : Type} [Fintype V] (loc : V ↪ B a.m × B a.h)

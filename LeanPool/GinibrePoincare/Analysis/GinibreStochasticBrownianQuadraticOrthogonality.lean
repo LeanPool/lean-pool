@@ -57,7 +57,7 @@ theorem ginibreBrownian_predictable_quadratic_cross_zero {Ω : Type*}
   let Past := fun ω (v : Set.Iic sj) => B v ω
   let Z := fun ω => B (sj+tj) ω-B sj ω
   let G : (Set.Iic sj → ℝ) → ℝ := fun p =>
-    Fi (fun v => p ⟨v, v.2.trans hsi⟩)*
+    Fi (fun v => p ⟨v, v.property.trans hsi⟩)*
       ((p ⟨si+ti, hij⟩-p ⟨si, hsi⟩)^2-(ti : ℝ))*Fj p
   have hPast : Measurable Past := by
     apply Measurable.of_eval

@@ -110,7 +110,7 @@ theorem ginibreStationaryCurrentState_law {Ω : Type*} [MeasurableSpace Ω]
   conv_rhs => rw [← hv]
   rw [Measure.map_map (ginibreStationaryFreeInitial_measurable n)
     (show Measurable (fun p=>(ginibreStationaryCurrentState α B s p).val) from
-        measurable_subtype_coe.comp hx)]
+        measurable_subtypeVal.comp hx)]
   congr 1
   funext p
   simp [ginibreStationaryFreeInitial, ginibreFreeInitialVersion,

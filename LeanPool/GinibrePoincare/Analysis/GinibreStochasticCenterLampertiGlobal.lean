@@ -77,8 +77,8 @@ theorem ginibreBrownianMaximalProcess_global_center_Lamperti_identity
         (ginibreBrownianHamiltonianStoppedProcess_range (by omega) α z hz B _ (hR k) k t ω)
   let θ := fun (k : ℕ) ω => min (ginibreBrownianHamiltonianBoundedStop n α z B (ginibreHamiltonian n
       z+k) k ω)
-    (hittingBtwn (fun s ω => C k-ginibreCenterSquared n (X k s ω))
-      {x : ℝ | C k-2/((k : ℝ)+1) ≤ ‖x‖} 0 k ω)
+    (Function.hittingBtwn (fun s => C k-ginibreCenterSquared n (X k s ω))
+      {x : ℝ | C k-2/((k : ℝ)+1) ≤ ‖x‖} 0 k)
   have hLocal (k : ℕ) : ∀ᵐ ω ∂P, 2/((k : ℝ)+1) ≤ ginibreCenterSquared n z →
       ∀ t ≤ θ k ω, (ginibreSquareRootCenter n) (X k t ω)-(ginibreSquareRootCenter n) z =
         Real.sqrt (2*(α : ℝ)/(n : ℝ))*β t ω+
