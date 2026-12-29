@@ -48,10 +48,10 @@ theorem exists_seam_parts_with_L_bound {S : Type*} [TopologicalSpace S]
       (W : longSeamEdges G J (muModel a b c k) (wMaxModel a b c k) → Set S)
       (J' K L : Drawing S),
       (∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-        W e = {γ e.1 (s e), γ e.1 (t e)} ∧ (W e).ncard = 2 ∧ W e ⊆ e.1 ∩ G.V ∧
-        (γ e.1 '' Iic (s e) ∩ G.V).ncard = muModel a b c k + 1 ∧
-        (γ e.1 '' Ici (t e) ∩ G.V).ncard = muModel a b c k + 1 ∧
-        wMaxModel a b c k ≤ (γ e.1 '' Ioo (s e) (t e) ∩ G.V).ncard) ∧
+        W e = {γ e.val (s e), γ e.val (t e)} ∧ (W e).ncard = 2 ∧ W e ⊆ e.val ∩ G.V ∧
+        (γ e.val '' Iic (s e) ∩ G.V).ncard = muModel a b c k + 1 ∧
+        (γ e.val '' Ici (t e) ∩ G.V).ncard = muModel a b c k + 1 ∧
+        wMaxModel a b c k ≤ (γ e.val '' Ioo (s e) (t e) ∩ G.V).ncard) ∧
       J'.U = J.U ∧ J'.V = J.V ∪ ⋃ e, W e ∧
       K.IsSubdrawing J' ∧ K.V = ⋃ e, W e ∧
       K.E = centralEdges G J (muModel a b c k) (wMaxModel a b c k) γ s t ∧
@@ -67,17 +67,17 @@ theorem exists_seam_parts_with_L_bound {S : Type*} [TopologicalSpace S]
   have hsmall : (G.V ∩ bd S).ncard < 2 * muModel a b c k + wMaxModel a b c k + 2 := by omega
   obtain ⟨s, t, W, J', hfull, _, _, hU, hV, _⟩ := exists_J_plus_with_split_edges G J hγ hμ
   have hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)} := by
+      W e = {γ e.val (s e), γ e.val (t e)} := by
     intro e
     exact ⟨(hfull e).1, (hfull e).2.1, (hfull e).2.2.1, (hfull e).2.2.2.1⟩
   obtain ⟨K, L, hK, hKV, hKE, hL, hLV, hLE⟩ := exists_K_and_L hγ s t W hcuts hU hV
   have hp := isProper_L hS N hJ hU hV hLE
   have hn := hasNoIsolatedVertices_L hS N hJ hγ s t W hcuts hsmall hU hV hLV hLE
-  have hleft : ∀ e, (γ e.1 '' Iic (s e) ∩ G.V).ncard = muModel a b c k + 1 := by
+  have hleft : ∀ e, (γ e.val '' Iic (s e) ∩ G.V).ncard = muModel a b c k + 1 := by
     intro e
     obtain ⟨_, _, _, _, _, _, hl, _, _⟩ := hfull e
     exact hl
-  have hright : ∀ e, (γ e.1 '' Ici (t e) ∩ G.V).ncard = muModel a b c k + 1 := by
+  have hright : ∀ e, (γ e.val '' Ici (t e) ∩ G.V).ncard = muModel a b c k + 1 := by
     intro e
     obtain ⟨_, _, _, _, _, _, _, hr, _⟩ := hfull e
     exact hr

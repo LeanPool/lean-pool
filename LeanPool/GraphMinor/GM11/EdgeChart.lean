@@ -152,15 +152,15 @@ theorem edge_chart_endpoints [T2Space S]
       ((G (-1) = γ a ∧ G 1 = γ b) ∨ (G (-1) = γ b ∧ G 1 = γ a)) := by
   let F := γ '' Icc a₀ b₀
   -- The parameter along the diameter.
-  let zv : I → ℂ := fun v => ((2 * v.1 - 1 : ℝ) : ℂ)
+  let zv : I → ℂ := fun v => ((2 * v.val - 1 : ℝ) : ℂ)
   have hzvc : Continuous zv := Complex.continuous_ofReal.comp (by fun_prop)
   have hzvi : Function.Injective zv := fun v w h => by
-    have h₁ : 2 * v.1 - 1 = 2 * w.1 - 1 := Complex.ofReal_injective h
+    have h₁ : 2 * v.val - 1 = 2 * w.val - 1 := Complex.ofReal_injective h
     exact Subtype.ext (by linarith)
   have hzvb : ∀ v, zv v ∈ closedBall (0 : ℂ) 1 := fun v => by
     rw [mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_le]
-    have := v.2.1
-    have := v.2.2
+    have := v.property.1
+    have := v.property.2
     constructor <;> linarith
   have hzvim : ∀ v, (zv v).im = 0 := fun v => Complex.ofReal_im _
   have hzvex : ∀ z ∈ closedBall (0 : ℂ) 1, z.im = 0 → ∃ v, z = zv v := by
@@ -176,29 +176,29 @@ theorem edge_chart_endpoints [T2Space S]
     rw [mem_ball, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_lt]
     constructor
     · rintro ⟨h₁, h₂⟩
-      have h₁' : (0 : ℝ) < v.1 := h₁
-      have h₂' : v.1 < 1 := h₂
+      have h₁' : (0 : ℝ) < v.val := h₁
+      have h₂' : v.val < 1 := h₂
       constructor <;> linarith
     · rintro ⟨h₁, h₂⟩
-      exact ⟨show (0 : ℝ) < v.1 by linarith, show v.1 < 1 by linarith⟩
+      exact ⟨show (0 : ℝ) < v.val by linarith, show v.val < 1 by linarith⟩
   have hIccF : ∀ v, G (zv v) ∈ F := fun v => by
     obtain ⟨t, ht, hte⟩ := hreal _ (hzvb v) (hzvim v)
     exact ⟨t, ⟨ht.1.le, ht.2.le⟩, hte⟩
   have hc₁ : CompactSpace (Icc a₀ b₀) := isCompact_iff_compactSpace.mp isCompact_Icc
-  let j : Icc a₀ b₀ → F := fun t => ⟨γ t.1, mem_image_of_mem γ t.2⟩
-  have hjc : Continuous j := Continuous.subtype_mk (hγ.comp continuous_subtype_val) _
+  let j : Icc a₀ b₀ → F := fun t => ⟨γ t.val, mem_image_of_mem γ t.property⟩
+  have hjc : Continuous j := Continuous.subtype_mk (hγ.comp continuous_subtypeVal) _
   have hjb : Function.Bijective j := by
     constructor
     · intro x y hxy
-      exact Subtype.ext (hinj (hIcc x.2) (hIcc y.2) (congrArg Subtype.val hxy))
+      exact Subtype.ext (hinj (hIcc x.property) (hIcc y.property) (congrArg Subtype.val hxy))
     · rintro ⟨_, t, ht, rfl⟩
       exact ⟨⟨t, ht⟩, rfl⟩
   let q : Icc a₀ b₀ ≃ₜ F := hjc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j hjb)
-  let ψ : I → I := fun v => (q.symm ⟨G (zv v), hIccF v⟩).1
+  let ψ : I → I := fun v => (q.symm ⟨G (zv v), hIccF v⟩).val
   have hψγ : ∀ v, γ (ψ v) = G (zv v) := fun v =>
     congrArg Subtype.val (q.apply_symm_apply ⟨G (zv v), hIccF v⟩)
   have hψc : Continuous ψ := by
-    refine continuous_subtype_val.comp (q.symm.continuous.comp (Continuous.subtype_mk ?_ _))
+    refine continuous_subtypeVal.comp (q.symm.continuous.comp (Continuous.subtype_mk ?_ _))
     exact hGc.comp_continuous hzvc hzvb
   have hψi : Function.Injective ψ := fun v w h => by
     have h₁ : G (zv v) = G (zv w) := by rw [← hψγ, ← hψγ, h]
@@ -260,7 +260,7 @@ theorem edge_chart_endpoints [T2Space S]
       congr 1
       apply subset_antisymm
       · rintro _ ⟨v, -, rfl⟩
-        exact ⟨hmono.monotone v.2.1, hmono.monotone v.2.2⟩
+        exact ⟨hmono.monotone v.property.1, hmono.monotone v.property.2⟩
       · rintro t ht
         obtain ⟨v, rfl⟩ := hrange ⟨0, rfl⟩ ⟨1, rfl⟩ ht
         exact ⟨v, mem_univ _, rfl⟩
@@ -282,7 +282,7 @@ theorem edge_chart_endpoints [T2Space S]
       congr 1
       apply subset_antisymm
       · rintro _ ⟨v, -, rfl⟩
-        exact ⟨hanti.antitone v.2.2, hanti.antitone v.2.1⟩
+        exact ⟨hanti.antitone v.property.2, hanti.antitone v.property.1⟩
       · rintro t ht
         obtain ⟨v, rfl⟩ := hrange ⟨1, rfl⟩ ⟨0, rfl⟩ ht
         exact ⟨v, mem_univ _, rfl⟩
@@ -365,7 +365,7 @@ theorem exists_edge_chart_in_collared_disc (H : Drawing S)
     have hb : G z ∈ discBd Δ₁ := by
       change c (m z) ∈ _
       rw [hmz, hcp]
-      exact (p _).2
+      exact (p _).property
     rw [hbd₁] at hb
     rcases hb with hb | ⟨t, ht, hte⟩
     · exact absurd hW' (disjoint_left.mp hA₁W hb)
@@ -394,7 +394,7 @@ theorem exists_edge_chart_in_collared_disc (H : Drawing S)
       have hb : G z ∈ discBd Δ₁ := by
         rw [hbd₁]
         exact Or.inr ⟨t, htab, hte⟩
-      obtain ⟨w, hw⟩ := (show ∃ w : discBd Δ₁, w.1 = G z from ⟨⟨_, hb⟩, rfl⟩)
+      obtain ⟨w, hw⟩ := (show ∃ w : discBd Δ₁, w.val = G z from ⟨⟨_, hb⟩, rfl⟩)
       have hcw : c (p.symm w) = G z := by
         rw [hcp]
         simpa using hw

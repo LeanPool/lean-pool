@@ -27,35 +27,31 @@ noncomputable section
 
 variable {R S : Type*} [CommRing R] [CommRing S]
   [IsDedekindDomain R] [IsDedekindDomain S]
-  [Algebra R S] [Module.IsTorsionFree R S]
+  [Algebra R S]
 
 /-- Extending a nonzero ideal multiplies its multiplicity at a height-one
 prime by the ramification index of that prime. -/
 theorem multiplicity_map_eq_ramificationIdx_mul
     (v : HeightOneSpectrum R) (w : HeightOneSpectrum S)
     [w.asIdeal.LiesOver v.asIdeal]
-    (I : Ideal R) (hI : I ≠ ⊥) :
+    (I : Ideal R) :
     multiplicity w.asIdeal (I.map (algebraMap R S)) =
       w.asIdeal.ramificationIdx R * multiplicity v.asIdeal I := by
-  refine multiplicity_eq_of_emultiplicity_eq_some ?_
-  rw [ramificationIdx'
-      hI v.irreducible w.irreducible w.ne_bot,
-    Ideal.ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
-    Nat.cast_mul,
-    (FiniteMultiplicity.of_prime_left v.prime hI).emultiplicity_eq_multiplicity]
+  exact Ideal.IsDedekindDomain.multiplicity_map_eq_ramificationIdx_mul
+    v.asIdeal w.asIdeal w.ne_bot I
 
 variable [Algebra.IsIntegral R S]
 
 /-- The same formula with the lower place chosen canonically by contraction. -/
 theorem multiplicity_map_eq_ramificationIdx_mul_under
-    (w : HeightOneSpectrum S) (I : Ideal R) (hI : I ≠ ⊥) :
+    (w : HeightOneSpectrum S) (I : Ideal R) :
     multiplicity w.asIdeal (I.map (algebraMap R S)) =
       w.asIdeal.ramificationIdx R *
         multiplicity (w.under R).asIdeal I := by
   let : w.asIdeal.LiesOver (w.under R).asIdeal := ⟨rfl⟩
   simpa using
     multiplicity_map_eq_ramificationIdx_mul
-      (R := R) (S := S) (w.under R) w I hI
+      (R := R) (S := S) (w.under R) w I
 
 end
 

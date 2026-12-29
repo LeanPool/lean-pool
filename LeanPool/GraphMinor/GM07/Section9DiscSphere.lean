@@ -329,7 +329,7 @@ theorem lemma_9_4_claim_1 {S : Type u} [TopologicalSpace S]
       IsClosedDisc Δ₂ ∧ discBd Δ₂ = F₂ ∧
       Δ₁ ⊆ discInt Δ₂ ∧ Disjoint Δ₂ (bd S) := by
   have : T2Space S := hS.2.1
-  obtain ⟨x₀, hx₀⟩ : F₁.Nonempty := hO₁.elim fun φ => ⟨(φ 1).1, (φ 1).2⟩
+  obtain ⟨x₀, hx₀⟩ : F₁.Nonempty := hO₁.elim fun φ => ⟨(φ 1).val, (φ 1).property⟩
   have hx₀_null : IsPointInsideNullOArc F₂ x₀ := by
     rcases hInside x₀ hx₀ with hnull | ⟨C', _, hsurr⟩
     · exact hnull

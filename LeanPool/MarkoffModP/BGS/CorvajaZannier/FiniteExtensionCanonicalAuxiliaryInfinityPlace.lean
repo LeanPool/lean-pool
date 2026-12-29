@@ -132,12 +132,12 @@ local instance infinityAuxiliaryFractionRingSeparable :
     (FractionRing.algEquiv (RatFuncInfinityIntegralClosure K L) L).symm z
 
 local instance infinityAuxiliaryPlaceIsPrime
-    (P : FiniteExtensionInfinityPlace K L) : P.1.IsPrime :=
+    (P : FiniteExtensionInfinityPlace K L) : P.val.IsPrime :=
   Ideal.primesOver.isPrime (ratFuncInfinityPlace K).asIdeal P
 
 local instance infinityAuxiliaryPlaceLiesOver
     (P : FiniteExtensionInfinityPlace K L) :
-    P.1.LiesOver (ratFuncInfinityPlace K).asIdeal :=
+    P.val.LiesOver (ratFuncInfinityPlace K).asIdeal :=
   Ideal.primesOver.liesOver (ratFuncInfinityPlace K).asIdeal P
 
 /-- The localization of the infinity integral closure at one branch. -/
@@ -160,8 +160,9 @@ noncomputable def finiteExtensionInfinityPlaceLocalizationToField
       (ratFuncInfinityPlace K) P).asIdeal.primeCompl)
     (g := algebraMap (RatFuncInfinityIntegralClosure K L) L) fun y =>
       IsLocalization.map_units L
-        ⟨y.1, (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.primeCompl_le_nonZeroDivisors
-          y.2⟩
+        ⟨y.val, (primeOverHeightOne
+            (ratFuncInfinityPlace K) P).asIdeal.primeCompl_le_nonZeroDivisors
+          y.property⟩
 
 omit [DecidableEq K] in
 @[simp] theorem finiteExtensionInfinityPlaceLocalizationToField_comp_algebraMap
@@ -583,7 +584,7 @@ private theorem finiteExtensionInfinityPlace_gridOrder_sum_eq
     (fun D : FiniteExtensionPlace K L →₀ ℤ => D (.inr P))
     (finiteExtensionPrincipalDivisor_auxiliaryGridProduct K L u v hu hv h k)
   rw [hdiv]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   apply Finset.sum_congr rfl
   intro rs hrs
   have hmul := congrArg
@@ -597,10 +598,10 @@ private theorem finiteExtensionInfinityPlace_gridOrder_sum_eq
   have hvpow := congrArg
     (fun D : FiniteExtensionPlace K L →₀ ℤ => D (.inr P))
     (finiteExtensionPrincipalDivisor_pow K L v hv (rs.2 : ℕ))
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder] at hmul hupow hvpow
   rw [hmul, hupow, hvpow]
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder]
 
 private theorem infinityAuxiliaryFamilyDerivativeOrder_sum_int (h k : ℕ) :
@@ -941,48 +942,48 @@ theorem ratFuncInfinityPlace_residueField_finite [Finite K] :
 
 omit [DecidableEq K] in
 theorem finiteExtensionInfinityPlace_residueField_finite [Finite K]
-    (P : FiniteExtensionInfinityPlace K L) : Finite P.1.ResidueField := by
+    (P : FiniteExtensionInfinityPlace K L) : Finite P.val.ResidueField := by
   classical
   let := Fintype.ofFinite K
   let p := (ratFuncInfinityPlace K).asIdeal
   let : Finite p.ResidueField :=
     ratFuncInfinityPlace_residueField_finite (K := K)
-  let : P.1.LiesOver p := by
+  let : P.val.LiesOver p := by
     simpa [p] using Ideal.primesOver.liesOver
       (ratFuncInfinityPlace K).asIdeal P
-  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.1) :=
-    Localization.AtPrime.algebraOfLiesOver p P.1
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.val) :=
+    Localization.AtPrime.algebraOfLiesOver p P.val
   let : CommRing (RatFuncInfinityIntegralClosure K L) :=
     Subalgebra.toCommRing (integralClosure (RatFuncInfinityIntegers K) L)
   let : Algebra (RatFuncInfinityIntegers K)
       (RatFuncInfinityIntegralClosure K L) :=
     SubalgebraClass.toAlgebra (integralClosure (RatFuncInfinityIntegers K) L)
-  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     RingHom.toAlgebra
       ((algebraMap (RatFuncInfinityIntegralClosure K L)
-        (Localization.AtPrime P.1)).comp
+        (Localization.AtPrime P.val)).comp
         (algebraMap (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)))
   let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime p) :=
     Algebra.toSMul
-  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.1) :=
+  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.val) :=
     Algebra.toSMul
-  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     Algebra.toSMul
   let : IsScalarTower (RatFuncInfinityIntegers K) (Localization.AtPrime p)
-      (Localization.AtPrime P.1) :=
+      (Localization.AtPrime P.val) :=
     by
       refine IsScalarTower.of_algebraMap_eq
         (R := RatFuncInfinityIntegers K)
         (S := Localization.AtPrime p)
-        (A := Localization.AtPrime P.1) (fun x => ?_)
+        (A := Localization.AtPrime P.val) (fun x => ?_)
       simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
         Localization.localRingHom_to_map]
-  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.1 := inferInstance
-  let : Algebra p.ResidueField P.1.ResidueField := IsLocalRing.ResidueField.instAlgebra
-  let : Module p.ResidueField P.1.ResidueField := Algebra.toModule
-  let : Module.Finite p.ResidueField P.1.ResidueField :=
-    Algebra.WeaklyQuasiFiniteAt.finite_residueField p P.1
+  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.val := inferInstance
+  let : Algebra p.ResidueField P.val.ResidueField := IsLocalRing.ResidueField.instAlgebra
+  let : Module p.ResidueField P.val.ResidueField := Algebra.toModule
+  let : Module.Finite p.ResidueField P.val.ResidueField :=
+    Algebra.WeaklyQuasiFiniteAt.finite_residueField p P.val
   exact Module.finite_of_finite p.ResidueField
 
 omit [DecidableEq K] in
@@ -1061,7 +1062,7 @@ private theorem infinityPlaceOrder_gridMonomial_eq_zero
   have hvpow := congrArg
     (fun E : FiniteExtensionPlace K L →₀ ℤ => E (.inr P))
     (finiteExtensionPrincipalDivisor_pow K L v hv j)
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder] at hmul hupow hvpow
   rw [hmul, hupow, hvpow, huOrder, hvOrder]
   simp

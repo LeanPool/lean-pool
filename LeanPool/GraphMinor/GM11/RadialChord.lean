@@ -126,9 +126,9 @@ omit [T2Space S] in
 theorem exists_line_param (hK : IsLineWithEnds K c x) :
     ∃ g : I → S, Continuous g ∧ range g = K ∧ K \ {c, x} = g '' Ioo (0 : I) 1 := by
   obtain ⟨f, h0, h1⟩ := hK
-  refine ⟨fun t => (f t).1, by fun_prop, ?_, ?_⟩
+  refine ⟨fun t => (f t).val, by fun_prop, ?_, ?_⟩
   · ext y
-    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hy => ⟨f.symm ⟨y, hy⟩, by simp⟩⟩
+    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hy => ⟨f.symm ⟨y, hy⟩, by simp⟩⟩
   ext y
   constructor
   · rintro ⟨hy, hn⟩
@@ -142,7 +142,7 @@ theorem exists_line_param (hK : IsLineWithEnds K c x) :
       simp only [Homeomorph.apply_symm_apply] at this
       exact (congrArg Subtype.val this).trans h1
   · rintro ⟨t, ⟨ht0, ht1⟩, rfl⟩
-    refine ⟨(f t).2, ?_⟩
+    refine ⟨(f t).property, ?_⟩
     rintro (h | h)
     · exact ht0.ne' (f.injective (Subtype.ext (h.trans h0.symm)))
     · exact ht1.ne (f.injective (Subtype.ext (h.trans h1.symm)))
@@ -163,8 +163,8 @@ noncomputable def lineDrawing (hK : IsLineWithEnds K c x) (hcx : c ≠ x) : Draw
   V_subset_U := by
     obtain ⟨f, h0, h1⟩ := hK
     rintro y (rfl | rfl)
-    · exact h0 ▸ (f 0).2
-    · exact h1 ▸ (f 1).2
+    · exact h0 ▸ (f 0).property
+    · exact h1 ▸ (f 1).property
   isClosed_U := by
     rw [← closure_sdiff_pair hK]
     exact isClosed_closure
@@ -182,8 +182,8 @@ noncomputable def lineDrawing (hK : IsLineWithEnds K c x) (hcx : c ≠ x) : Draw
     apply inter_eq_right.mpr
     obtain ⟨f, h0, h1⟩ := hK
     rintro y (rfl | rfl)
-    · exact h0 ▸ (f 0).2
-    · exact h1 ▸ (f 1).2
+    · exact h0 ▸ (f 0).property
+    · exact h1 ▸ (f 1).property
 
 theorem lineDrawing_E (hK : IsLineWithEnds K c x) (hcx : c ≠ x) :
     (lineDrawing hK hcx).E = {K \ {c, x}} := by

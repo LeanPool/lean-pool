@@ -42,7 +42,7 @@ theorem isEmbedding_cylEnd (r : ℝ) (hr : r ∈ Icc (1 : ℝ) 2) : IsEmbedding 
   have h1 : Continuous (cylEnd r hr) := by
     unfold cylEnd
     fun_prop
-  have h2 : Function.LeftInverse (fun p : ClosedCylinder => p.1.2) (cylEnd r hr) := fun _ => rfl
+  have h2 : Function.LeftInverse (fun p : ClosedCylinder => p.val.2) (cylEnd r hr) := fun _ => rfl
   exact h2.isEmbedding (by fun_prop) h1
 
 /-- A rotation of the closed cylinder. -/
@@ -50,7 +50,8 @@ noncomputable def cylRot (u : Circle) : ClosedCylinder ≃ₜ ClosedCylinder :=
   Homeomorph.subtype ((Homeomorph.refl ℝ).prodCongr (Homeomorph.mulLeft u)) (fun p
     => by simp [ClosedCylinder])
 
-theorem cylinder_interior {p : ClosedCylinder} (h1 : 1 < p.1.1) (h2 : p.1.1 < 2) : IsInteriorPoint
+theorem cylinder_interior {p : ClosedCylinder} (h1 : 1 < p.val.1) (h2 : p.val.1 <
+    2) : IsInteriorPoint
   p := by
   revert h1 h2
   obtain ⟨⟨r, u⟩, hr, -⟩ := p
@@ -113,13 +114,13 @@ theorem bd_cylinder : bd ↥ClosedCylinder = range (cylEnd 1 (by norm_num)) ∪ 
   (by norm_num)) := by
   set A₁ := range (cylEnd 1 (by norm_num)) with hA₁
   set A₂ := range (cylEnd 2 (by norm_num)) with hA₂
-  have memA₁ : ∀ p : ClosedCylinder, p.1.1 = 1 → p ∈ A₁ := fun p hp => ⟨p.1.2, Subtype.ext
+  have memA₁ : ∀ p : ClosedCylinder, p.val.1 = 1 → p ∈ A₁ := fun p hp => ⟨p.val.2, Subtype.ext
     (Prod.ext hp.symm rfl)⟩
-  have memA₂ : ∀ p : ClosedCylinder, p.1.1 = 2 → p ∈ A₂ := fun p hp => ⟨p.1.2, Subtype.ext
+  have memA₂ : ∀ p : ClosedCylinder, p.val.1 = 2 → p ∈ A₂ := fun p hp => ⟨p.val.2, Subtype.ext
     (Prod.ext hp.symm rfl)⟩
   have hsub : bd ↥ClosedCylinder ⊆ A₁ ∪ A₂ := fun p hp => by
-    have h1 := p.2.1.1
-    have h2 := p.2.1.2
+    have h1 := p.property.1.1
+    have h2 := p.property.1.2
     rcases h1.lt_or_eq with h3 | h3
     · rcases h2.lt_or_eq with h4 | h4
       · exact absurd (cylinder_interior h3 h4) hp
@@ -136,11 +137,11 @@ theorem bd_cylinder : bd ↥ClosedCylinder = range (cylEnd 1 (by norm_num)) ∪ 
     have hCb : C ⊆ bd ↥ClosedCylinder := by
       obtain ⟨x, -, rfl⟩ := hC'
       exact connectedComponentIn_subset _ _
-    have o1 : IsOpen {p : ClosedCylinder | p.1.1 < 3 / 2} := isOpen_lt
+    have o1 : IsOpen {p : ClosedCylinder | p.val.1 < 3 / 2} := isOpen_lt
       (by fun_prop) continuous_const
-    have o2 : IsOpen {p : ClosedCylinder | 3 / 2 < p.1.1} := isOpen_lt continuous_const
+    have o2 : IsOpen {p : ClosedCylinder | 3 / 2 < p.val.1} := isOpen_lt continuous_const
       (by fun_prop)
-    have hcov : C ⊆ {p : ClosedCylinder | p.1.1 < 3 / 2} ∪ {p : ClosedCylinder | 3 / 2 < p.1.1}
+    have hcov : C ⊆ {p : ClosedCylinder | p.val.1 < 3 / 2} ∪ {p : ClosedCylinder | 3 / 2 < p.val.1}
       := fun p hp => by
       rcases hsub (hCb hp) with ⟨w, rfl⟩ | ⟨w, rfl⟩
       · refine .inl ?_
@@ -150,7 +151,8 @@ theorem bd_cylinder : bd ↥ClosedCylinder = range (cylEnd 1 (by norm_num)) ∪ 
         change (3 / 2 : ℝ) < 2
         norm_num
     rcases hO.isPreconnected.subset_or_subset o1 o2 (Set.disjoint_left.mpr fun p
-      (h3 : p.1.1 < 3 / 2) (h4 : 3 / 2 < p.1.1) => absurd h3 (not_lt.mpr h4.le)) hcov with h3 | h3
+      (h3 : p.val.1 < 3 / 2) (h4 : 3 / 2 < p.val.1) => absurd h3 (not_lt.mpr h4.le)) hcov with h3 |
+          h3
     · left
       exact oarc_eq (isEmbedding_cylEnd 1 (by norm_num)).toHomeomorph hO fun p hp => by
         rcases hsub (hCb hp) with h5 | ⟨w, rfl⟩
@@ -184,10 +186,10 @@ theorem compl_surface [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅) {�
   have hsub : Λ ⊆ closure Λ := subset_closure
   have hXc : IsClosed Λᶜ := hΛ.isClosed_compl
   refine ⟨isCompact_iff_compactSpace.mp hXc.isCompact, inferInstance, fun x => ?_⟩
-  by_cases hx : x.1 ∈ closure Λ
+  by_cases hx : x.val ∈ closure Λ
   · refine (side_manifold hS (T := Λᶜ) (Z := closure Λ) (C := closure Λ \ Λ) (D
       := ∅) hXc isClosed_closure ?_ hF (by rw [hb]; exact disjoint_empty _)
-      (fun z hz => hz.2) isClosed_empty ?_ (disjoint_empty _) ?_ ?_ (x := x.1) ⟨hx, x.2⟩).1
+      (fun z hz => hz.2) isClosed_empty ?_ (disjoint_empty _) ?_ ?_ (x := x.val) ⟨hx, x.property⟩).1
     · rw [eq_univ_iff_forall]
       intro z
       by_cases hz : z ∈ Λ
@@ -209,13 +211,13 @@ theorem compl_surface [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅) {�
       exact hz.1
   · have hop : IsOpen (closure Λ)ᶜ := isClosed_closure.isOpen_compl
     have hs : (closure Λ)ᶜ ⊆ Λᶜ := compl_subset_compl.mpr hsub
-    exact isManifoldPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion hs hop) (x := ⟨x.1,
-      hx⟩) (isManifoldPoint_sub hop (hS.2.2 x.1))
+    exact isManifoldPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion hs hop) (x := ⟨x.val,
+      hx⟩) (isManifoldPoint_sub hop (hS.2.2 x.val))
 
 /-- The two `O`-arcs of the boundary of the complement of two open discs are the two frontiers. -/
 theorem two_frontiers {Λ₁ Λ₂ : Set S} {X : Set S} (hX : X = (Λ₁ ∪ Λ₂)ᶜ) (hd : Disjoint (closure Λ₁)
   (closure Λ₂)) (h1 : (closure Λ₁ \ Λ₁).Nonempty) (h2 : (closure Λ₂ \ Λ₂).Nonempty)
-    (hb : ∀ x : ↥X, x ∈ bd ↥X ↔ x.1 ∈ closure (Λ₁ ∪ Λ₂)) (hΛ₁ : IsOpen Λ₁)
+    (hb : ∀ x : ↥X, x ∈ bd ↥X ↔ x.val ∈ closure (Λ₁ ∪ Λ₂)) (hΛ₁ : IsOpen Λ₁)
       (hΛ₂ : IsOpen Λ₂) {P₁ P₂ : Set ↥X} (hP₁ : IsPreconnected P₁) (hP₂ : IsPreconnected P₂)
     (hu : P₁ ∪ P₂ = bd ↥X) :
     (Subtype.val '' P₁ = closure Λ₁ \ Λ₁ ∧ Subtype.val '' P₂ = closure Λ₂ \ Λ₂) ∨
@@ -230,7 +232,7 @@ theorem two_frontiers {Λ₁ Λ₂ : Set S} {X : Set S} (hX : X = (Λ₁ ∪ Λ�
     · rintro ⟨y, hy, rfl⟩
       have h3 := (hb y).mp hy
       rw [closure_union] at h3
-      have h4 := y.2
+      have h4 := y.property
       simp only [mem_compl_iff, mem_union, not_or] at h4
       rcases h3 with h3 | h3
       · exact .inl ⟨h3, h4.1⟩
@@ -245,7 +247,7 @@ theorem two_frontiers {Λ₁ Λ₂ : Set S} {X : Set S} (hX : X = (Λ₁ ∪ Λ�
   have hside : ∀ P : Set ↥X, IsPreconnected P → P ⊆ bd ↥X → Subtype.val '' P ⊆ closure Λ₁ \ Λ₁
     ∨ Subtype.val '' P ⊆ closure Λ₂ \ Λ₂ := by
     intro P hP hPb
-    have h3 := hP.image _ continuous_subtype_val.continuousOn
+    have h3 := hP.image _ continuous_subtypeVal.continuousOn
     have h4 : Subtype.val '' P ⊆ (closure Λ₁ \ Λ₁) ∪ (closure Λ₂ \ Λ₂) := hvb ▸ image_mono hPb
     by_contra hn
     push Not at hn
@@ -310,15 +312,15 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
     have h3 : x ∈ bd S := h
     rw [hb] at h3
     exact h3
-  have hbX : ∀ x : ↥(Λ₁ ∪ Λ₂)ᶜ, x ∈ bd ↥(Λ₁ ∪ Λ₂)ᶜ ↔ x.1 ∈ closure (Λ₁ ∪ Λ₂) := fun x => by
+  have hbX : ∀ x : ↥(Λ₁ ∪ Λ₂)ᶜ, x ∈ bd ↥(Λ₁ ∪ Λ₂)ᶜ ↔ x.val ∈ closure (Λ₁ ∪ Λ₂) := fun x => by
     have := bd_subset_iff hint x
     rwa [compl_compl] at this
   have hF₁ : IsOArc (closure Λ₁ \ Λ₁) := hv₁ ▸ isOArc_image IsEmbedding.subtypeVal hP₁
   have hF₂ : IsOArc (closure Λ₂ \ Λ₂) := hv₂ ▸ isOArc_image IsEmbedding.subtypeVal hP₂
   have hP₁b : P₁ ⊆ bd ↥(Λ₁ ∪ Λ₂)ᶜ := hu ▸ subset_union_left
   have hP₂b : P₂ ⊆ bd ↥(Λ₁ ∪ Λ₂)ᶜ := hu ▸ subset_union_right
-  have houter : ∀ k : ↥(Λ₁ ∪ Λ₂)ᶜ, k.1 ∈ closure (Subtype.val '' (bd ↥(Λ₁ ∪ Λ₂)ᶜ)ᶜ) := fun k =>
-    image_closure_subset_closure_image continuous_subtype_val ⟨k, mem_closure_compl_bd
+  have houter : ∀ k : ↥(Λ₁ ∪ Λ₂)ᶜ, k.val ∈ closure (Subtype.val '' (bd ↥(Λ₁ ∪ Λ₂)ᶜ)ᶜ) := fun k =>
+    image_closure_subset_closure_image continuous_subtypeVal ⟨k, mem_closure_compl_bd
       (hX.2.2 k), rfl⟩
   have hsm : Subtype.val '' (bd ↥(Λ₁ ∪ Λ₂)ᶜ)ᶜ ⊆ (closure (Λ₁ ∪ Λ₂))ᶜ := by
     rintro _ ⟨w, hw, rfl⟩
@@ -352,10 +354,10 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
     · exact .inr (subset_closure hz)
     · exact .inl hz
   have hconn : ConnectedSpace ↥(Λ₁ ∪ Λ₂)ᶜ := by
-    have hmem : (φ₁ 1).1 ∈ closure Λ₁ ∩ (Λ₁ ∪ Λ₂)ᶜ := by
+    have hmem : (φ₁ 1).val ∈ closure Λ₁ ∩ (Λ₁ ∪ Λ₂)ᶜ := by
       rw [hmeet₁]
-      exact (φ₁ 1).2
-    refine connected_compl hXc ⟨(φ₁ 1).1, hmem.2⟩ (𝓖 := {closure Λ₁,
+      exact (φ₁ 1).property
+    refine connected_compl hXc ⟨(φ₁ 1).val, hmem.2⟩ (𝓖 := {closure Λ₁,
       closure Λ₂}) (by simp) ?_ ?_ ?_ ?_ ?_
     · rintro G (rfl | rfl) <;> exact isClosed_closure
     · rintro G (rfl | rfl)
@@ -365,9 +367,9 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
         exact hF₂.isPreconnected
     · rintro G (rfl | rfl)
       · rw [hmeet₁]
-        exact ⟨_, (φ₁ 1).2⟩
+        exact ⟨_, (φ₁ 1).property⟩
       · rw [hmeet₂]
-        exact ⟨_, (φ₂ 1).2⟩
+        exact ⟨_, (φ₂ 1).property⟩
     · rintro G (rfl | rfl) G' (rfl | rfl) hne
       · exact absurd rfl hne
       · exact hd
@@ -392,9 +394,9 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
   have hG₂Q : closure Λ₂ ⊆ range (Subtype.val : ↥Λ₁ᶜ → S) := fun z hz => by
     rw [Subtype.range_coe]
     exact fun h => Set.disjoint_left.mp hd (subset_closure h) hz
-  have hne : Nonempty ↥Λ₁ᶜ := ⟨⟨(φ₁ 1).1, (φ₁ 1).2.2⟩⟩
+  have hne : Nonempty ↥Λ₁ᶜ := ⟨⟨(φ₁ 1).val, (φ₁ 1).property.2⟩⟩
   obtain ⟨hΔ, hΔb⟩ := isClosedDisc_preimage hvalQ hG₂ hG₂Q
-  have hkey : ∀ z : ↥Λ₁ᶜ, z.1 ∈ closure Λ₂ \ Λ₂ ↔ z ∈ ι '' P₂ := fun z => by
+  have hkey : ∀ z : ↥Λ₁ᶜ, z.val ∈ closure Λ₂ \ Λ₂ ↔ z ∈ ι '' P₂ := fun z => by
     rw [← hv₂]
     constructor
     · rintro ⟨p, hp, he⟩
@@ -404,17 +406,17 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
   have hran : range ι ∪ Subtype.val ⁻¹' closure Λ₂ = univ := by
     rw [eq_univ_iff_forall]
     intro z
-    by_cases h1 : z.1 ∈ Λ₂
+    by_cases h1 : z.val ∈ Λ₂
     · exact .inr (subset_closure h1)
-    · exact .inl ⟨⟨z.1, fun h => h.elim z.2 h1⟩, rfl⟩
+    · exact .inl ⟨⟨z.val, fun h => h.elim z.property h1⟩, rfl⟩
   have hmeet : range ι ∩ Subtype.val ⁻¹' closure Λ₂ = ι '' P₂ := by
     ext z
     rw [← hkey]
     constructor
     · rintro ⟨⟨x, rfl⟩, h⟩
-      exact ⟨h, fun h' => x.2 (.inr h')⟩
+      exact ⟨h, fun h' => x.property (.inr h')⟩
     · rintro ⟨h1, h2⟩
-      exact ⟨⟨⟨z.1, fun h => h.elim z.2 h2⟩, rfl⟩, h1⟩
+      exact ⟨⟨⟨z.val, fun h => h.elim z.property h2⟩, rfl⟩, h1⟩
   have hbd₂ : discBd (Subtype.val ⁻¹' closure Λ₂ : Set ↥Λ₁ᶜ) = ι '' P₂ := by
     rw [hΔb, hG₂b]
     ext z
@@ -423,14 +425,14 @@ theorem handle_hole_model [ConnectedSpace S] (hS : IsSurface S) (hb : bd S = ∅
     exact cuff_of_split hP₂.isCompact.isClosed hP₁.isCompact.isClosed hdP.symm
       ((union_comm _ _).trans hu) hP₂.isConnected'
   obtain ⟨h0, ⟨e₄⟩⟩ := paste_model hX hcP₂ hQ hι hΔ hran hmeet hbd₂ e₃
-  have hbQ : ∀ x : ↥Λ₁ᶜ, x ∈ bd ↥Λ₁ᶜ ↔ x.1 ∈ closure Λ₁ := fun x => by
+  have hbQ : ∀ x : ↥Λ₁ᶜ, x ∈ bd ↥Λ₁ᶜ ↔ x.val ∈ closure Λ₁ := fun x => by
     have := bd_subset_iff hint x
     rwa [compl_compl] at this
   have himg : Subtype.val '' bd ↥Λ₁ᶜ = closure Λ₁ \ Λ₁ := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨(hbQ y).mp hy, y.2⟩
+      exact ⟨(hbQ y).mp hy, y.property⟩
     · rintro ⟨h3, h4⟩
       exact ⟨⟨x, h4⟩, (hbQ _).mpr h3, rfl⟩
   have hObQ : IsOArc (bd ↥Λ₁ᶜ) := isOArc_of_image hvalQ.isEmbedding (himg ▸ hF₁)
@@ -453,11 +455,11 @@ noncomputable def loI (t : 𝕀) : 𝕀 := projIcc 0 1 zero_le_one (1 - 2 * (t :
 noncomputable def hiI (t : 𝕀) : 𝕀 := projIcc 0 1 zero_le_one (2 * (t : ℝ) - 1)
 
 theorem loI_coe {t : 𝕀} (h : (t : ℝ) ≤ 1 / 2) : (loI t : ℝ) = 1 - 2 * t := by
-  have hm : 1 - 2 * (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.2.1]⟩
+  have hm : 1 - 2 * (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.property.1]⟩
   rw [loI, projIcc_of_mem _ hm]
 
 theorem hiI_coe {t : 𝕀} (h : 1 / 2 ≤ (t : ℝ)) : (hiI t : ℝ) = 2 * t - 1 := by
-  have hm : 2 * (t : ℝ) - 1 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.2.2]⟩
+  have hm : 2 * (t : ℝ) - 1 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [t.property.2]⟩
   rw [hiI, projIcc_of_mem _ hm]
 
 private theorem cut_handle_boundary_preimage
@@ -487,7 +489,7 @@ private theorem cut_handle_boundary_preimage
   apply subset_antisymm
   · rintro y (hy | hy)
     · obtain ⟨w, he⟩ := φ₁.surjective ⟨y, hy⟩
-      have h2 : y = (φ₁ w).1 := by rw [he]
+      have h2 : y = (φ₁ w).val := by rw [he]
       rw [mem_preimage, h2, hψ0]
       exact hc1 w
     · rw [mem_preimage, hψn (hJ₂b y hy)]
@@ -509,7 +511,7 @@ private theorem cut_handle_boundary_preimage
         have h6 : t = 0 := Subtype.ext (by rw [Icc.coe_zero]; linarith)
         subst h6
         rw [hb0]
-        exact .inl (φ₁ w).2
+        exact .inl (φ₁ w).property
       · rw [hτhi (le_of_lt (not_le.mp ht))] at hy
         obtain ⟨y', hy', he⟩ := hy
         exact absurd ⟨_, rfl⟩ (hJ₂b _ (hιi he ▸ hy'))
@@ -524,7 +526,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
   (hY : IsSurface Y) {ι : Y → T} (hι : Continuous ι) (hιi : Function.Injective ι)
     {c : Circle × 𝕀 → T} (hc : Continuous c) (hci : Function.Injective c) {J₁ J₂ : Set Y}
       (φ₁ : Circle ≃ₜ J₁) (hJ₁ : IsCuff J₁) (hJ₂ : IsClosed J₂) (hd : Disjoint J₁ J₂)
-    (hbd : J₁ ∪ J₂ ⊆ bd Y) (h0 : ∀ w, ι (φ₁ w).1 = c (w, 0)) (h1 : ι '' J₂ = range fun w => c
+    (hbd : J₁ ∪ J₂ ⊆ bd Y) (h0 : ∀ w, ι (φ₁ w).val = c (w, 0)) (h1 : ι '' J₂ = range fun w => c
       (w, 1))
     (hm : ∀ y p, ι y = c p → ((p.2 : ℝ) = 0 ∧ y ∈ J₁) ∨ ((p.2 : ℝ) = 1 ∧ y ∈ J₂))
       (hcov : ∀ x, x ∈ range ι ∨ x ∈ range c) :
@@ -592,7 +594,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
       · exact .inr fun h' => h h'.1
     rw [h4] at h3
     exact continuousOn_univ.mp h3
-  have hψ0 : ∀ w, ψ (φ₁ w).1 = c (w, 1) := fun w => by
+  have hψ0 : ∀ w, ψ (φ₁ w).val = c (w, 1) := fun w => by
     rw [← hb0, hψb, hτlo (by simp)]
     have : loI 0 = 1 := Subtype.ext (by rw [loI_coe (by simp)]; norm_num)
     simp only [this]
@@ -619,11 +621,11 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
     · obtain ⟨⟨w, t⟩, rfl⟩ := h
       by_cases h2 : 1 / 2 ≤ (t : ℝ)
       · exact .inr (.inl ⟨w, t, rfl, h2⟩)
-      · refine .inr (.inr ⟨w, t, rfl, lt_of_le_of_ne t.2.1 fun h3 => hz ?_, not_le.mp h2⟩)
+      · refine .inr (.inr ⟨w, t, rfl, lt_of_le_of_ne t.property.1 fun h3 => hz ?_, not_le.mp h2⟩)
         have h4 : t = 0 := Subtype.ext h3.symm
         subst h4
         rw [← hpre, hb0]
-        exact .inl (φ₁ w).2
+        exact .inl (φ₁ w).property
     · exact .inl h
   have hinj : InjOn ψ (ψ ⁻¹' (ι '' J₂))ᶜ := by
     intro y hy y' hy' he
@@ -660,15 +662,17 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
     rcases hcov x with ⟨y, rfl⟩ | ⟨⟨w, s⟩, rfl⟩
     · by_cases h : y ∈ range b
       · obtain ⟨⟨w, s⟩, rfl⟩ := h
-        have hmem : (1 + (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.2.1], by linarith [s.2.2]⟩
-        have h2 : 1 / 2 ≤ (1 + (s : ℝ)) / 2 := by linarith [s.2.1]
+        have hmem : (1 + (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.1],
+            by linarith [s.property.2]⟩
+        have h2 : 1 / 2 ≤ (1 + (s : ℝ)) / 2 := by linarith [s.property.1]
         refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
         rw [hψb, hτhi h2]
         have : hiI ⟨_, hmem⟩ = s := Subtype.ext (by rw [hiI_coe h2]; ring)
         simp only [this]
       · exact ⟨y, hψn h⟩
-    · have hmem : (1 - (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.2.2], by linarith [s.2.1]⟩
-      have h2 : (1 - (s : ℝ)) / 2 ≤ 1 / 2 := by linarith [s.2.1]
+    · have hmem : (1 - (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.2],
+          by linarith [s.property.1]⟩
+      have h2 : (1 - (s : ℝ)) / 2 ≤ 1 / 2 := by linarith [s.property.1]
       refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
       rw [hψb, hτlo h2]
       have : loI ⟨_, hmem⟩ = s := Subtype.ext (by rw [loI_coe h2]; ring)
@@ -678,7 +682,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
     have h2 : ι j ∈ range fun w => c (w, 1) := h1 ▸ ⟨j, hj, rfl⟩
     obtain ⟨w, hw⟩ := h2
     have hw' : c (w, 1) = ι j := hw
-    have e : ψ ⁻¹' {ι j} = {j, (φ₁ w).1} := by
+    have e : ψ ⁻¹' {ι j} = {j, (φ₁ w).val} := by
       ext y
       simp only [mem_preimage, mem_singleton_iff, mem_insert_iff]
       constructor
@@ -689,7 +693,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
         rcases h3 with h3 | h3
         · right
           obtain ⟨w', hw''⟩ := φ₁.surjective ⟨y, h3⟩
-          have h4 : y = (φ₁ w').1 := by rw [hw'']
+          have h4 : y = (φ₁ w').val := by rw [hw'']
           rw [h4, hψ0, ← hw'] at he
           rw [h4, hc1i he]
         · left
@@ -699,7 +703,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
         · exact hψn (hJ₂b y hj)
         · rw [hψ0, hw']
     rw [e, ncard_pair]
-    exact fun h => Set.disjoint_left.mp hd (φ₁ w).2 (h ▸ hj)
+    exact fun h => Set.disjoint_left.mp hd (φ₁ w).property (h ▸ hj)
   refine ⟨ψ, ⟨hψc, hsurj, hinj, hcount, fun y hy => hbd (hpre ▸ hy)⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩,
     hpre⟩
   · intro y hy
@@ -708,14 +712,14 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
   · intro y hy y' hy' he
     obtain ⟨w, hw⟩ := φ₁.surjective ⟨y, hy⟩
     obtain ⟨w', hw'⟩ := φ₁.surjective ⟨y', hy'⟩
-    have h2 : y = (φ₁ w).1 := by rw [hw]
-    have h3 : y' = (φ₁ w').1 := by rw [hw']
+    have h2 : y = (φ₁ w).val := by rw [hw]
+    have h3 : y' = (φ₁ w').val := by rw [hw']
     rw [h2, h3, hψ0, hψ0] at he
     rw [h2, h3, hc1i he]
   · rintro x hx
     rw [h1] at hx
     obtain ⟨w, rfl⟩ := hx
-    exact ⟨(φ₁ w).1, (φ₁ w).2, hψ0 w⟩
+    exact ⟨(φ₁ w).val, (φ₁ w).property, hψ0 w⟩
   · intro y hy
     have : y ∈ ψ ⁻¹' (ι '' J₂) := hpre ▸ .inr hy
     exact this

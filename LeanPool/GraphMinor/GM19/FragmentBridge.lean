@@ -59,7 +59,7 @@ private theorem cut_model_interior_image_is_open
   intro u hu huo
   have hop : IsOpen (ψ' '' u) := isOpen_image_of_isCutMap hψ' (fun w hw ↦ (hsoff w (hu hw)).1) huo
   obtain ⟨O, hO, hOe⟩ := isOpen_induced_iff.1 hop
-  have hset : (fun w ↦ (ψ' w).1) '' u = O ∩ (D₁ ∪ D₂)ᶜ := by
+  have hset : (fun w ↦ (ψ' w).val) '' u = O ∩ (D₁ ∪ D₂)ᶜ := by
     ext x
     constructor
     · rintro ⟨w, hw, rfl⟩
@@ -67,7 +67,7 @@ private theorem cut_model_interior_image_is_open
       rw [← hOe] at hin
       have hb' := (hsoff w (hu hw)).2
       rw [hbdZ, not_or] at hb'
-      exact ⟨hin, hZin (ψ' w).2 hb'.1 hb'.2⟩
+      exact ⟨hin, hZin (ψ' w).property hb'.1 hb'.2⟩
     · rintro ⟨hxO, hxn⟩
       have hin : (⟨x, hZout hxn⟩ : discComplement Δ) ∈ ψ' '' u := by
         rw [← hOe]
@@ -105,7 +105,7 @@ private theorem cut_model_interior_image_is_bridge_complement
   · rintro ⟨w, hw, rfl⟩
     obtain ⟨hnF, hnb⟩ := hsoff w hw
     rw [hbdZ, not_or] at hnb
-    have h₃ := hZin (ψ' w).2 hnb.1 hnb.2
+    have h₃ := hZin (ψ' w).property hnb.1 hnb.2
     rintro ((h | h) | h)
     · exact h₃ (Or.inl h)
     · exact hnF h
@@ -169,7 +169,8 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
     rintro x hx hb₁ hb₂ (h | h)
     · exact key h₁ subset_union_left hx hb₁ h
     · exact key h₂ subset_union_right hx hb₂ h
-  have hbdZ : ∀ z : discComplement Δ, z ∈ bd (discComplement Δ) ↔ z.1 ∈ discBd D₁ ∨ z.1 ∈ discBd D₂
+  have hbdZ : ∀ z : discComplement Δ, z ∈ bd (discComplement Δ) ↔ z.val ∈ discBd D₁ ∨
+      z.val ∈ discBd D₂
     := by
     intro z
     rw [discComplement_boundary_eq hT Δ hΔ]
@@ -194,15 +195,15 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
     · exact hZout (by simp [hx₁, hx₂])
   have hLc : IsClosed L := by
     obtain ⟨f, -, -⟩ := hl
-    have : L = range fun t ↦ (f t).1 := by
+    have : L = range fun t ↦ (f t).val := by
       ext x
       constructor
       · intro hx
         exact ⟨f.symm ⟨x, hx⟩, by simp⟩
       · rintro ⟨t, rfl⟩
-        exact (f t).2
+        exact (f t).property
     rw [this]
-    exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+    exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
   have hLa : a ∈ L := by
     have : a ∈ L ∩ D₁ := by rw [hL₁]; rfl
     exact this.1
@@ -212,7 +213,7 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
   let a' : discComplement Δ := ⟨a, hLZ hLa⟩
   let b' : discComplement Δ := ⟨b, hLZ hLb⟩
   set F : Set (discComplement Δ) := Subtype.val ⁻¹' L with hF
-  have hFc : IsClosed F := hLc.preimage continuous_subtype_val
+  have hFc : IsClosed F := hLc.preimage continuous_subtypeVal
   have hab : a ≠ b := fun h ↦ disjoint_left.1 hd ha₁ (h ▸ hb₂)
   have hne : a' ≠ b' := fun h ↦ hab (congrArg Subtype.val h)
   have hline : IsLineWithEnds F a' b' := by
@@ -227,10 +228,10 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
     constructor
     · rintro ⟨hz, hzb⟩
       rcases (hbdZ z).1 hzb with h | h
-      · have : z.1 ∈ L ∩ D₁ := ⟨hz, Surface.discBd_subset _ h⟩
+      · have : z.val ∈ L ∩ D₁ := ⟨hz, Surface.discBd_subset _ h⟩
         rw [hL₁] at this
         exact Or.inl (Subtype.ext this)
-      · have : z.1 ∈ L ∩ D₂ := ⟨hz, Surface.discBd_subset _ h⟩
+      · have : z.val ∈ L ∩ D₂ := ⟨hz, Surface.discBd_subset _ h⟩
         rw [hL₂] at this
         exact Or.inr (Subtype.ext this)
     · rintro (rfl | h)
@@ -309,15 +310,16 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
       exact hw h
     exact ⟨hnF, fun h ↦ h (isInteriorPoint_image hψ' hFc hint hnF)⟩
   have hinjS : InjOn ψ' (bd (SurfaceModel a₁ b₁ 1))ᶜ := hψ'.2.2.1.mono fun w hw ↦ (hsoff w hw).1
-  have hopen : ∀ u ⊆ (bd (SurfaceModel a₁ b₁ 1))ᶜ, IsOpen u → IsOpen ((fun w ↦ (ψ' w).1) '' u) := by
+  have hopen : ∀ u ⊆ (bd (SurfaceModel a₁ b₁ 1))ᶜ, IsOpen u → IsOpen ((fun w ↦ (ψ' w).val) '' u) :=
+      by
     exact cut_model_interior_image_is_open (T := T) (D₁ := D₁) (D₂ := D₂) h₁ h₂ Δ hZout hZin hbdZ
       a₁ b₁ ψ' F hψ' hsoff
-  have himg : (fun w ↦ (ψ' w).1) '' (bd (SurfaceModel a₁ b₁ 1))ᶜ = (D₁ ∪ L ∪ D₂)ᶜ := by
+  have himg : (fun w ↦ (ψ' w).val) '' (bd (SurfaceModel a₁ b₁ 1))ᶜ = (D₁ ∪ L ∪ D₂)ᶜ := by
     exact cut_model_interior_image_is_bridge_complement (T := T) (D₁ := D₁) (D₂ := D₂) (L := L) Δ
       hZout hZin hbdZ hFc a₁ b₁ ψ' hψ' hsoff
-  obtain ⟨e₅, hs₅, ht₅, hf₅⟩ := exists_oph (f := fun w ↦ (ψ' w).1) (s := (bd
+  obtain ⟨e₅, hs₅, ht₅, hf₅⟩ := exists_oph (f := fun w ↦ (ψ' w).val) (s := (bd
     (SurfaceModel a₁ b₁ 1))ᶜ)
-    (t := (D₁ ∪ L ∪ D₂)ᶜ) hbW.isOpen_compl (continuous_subtype_val.comp hψ'.1).continuousOn
+    (t := (D₁ ∪ L ∪ D₂)ᶜ) hbW.isOpen_compl (continuous_subtypeVal.comp hψ'.1).continuousOn
     (fun x hx y hy hxy ↦ hinjS hx hy (Subtype.ext hxy)) hopen himg
   refine ⟨SurfaceModel a₁ b₁ 0, inferInstance, e₅.symm.trans' e₄ (by simp [hs₅, hs₄]), Q,
     cap.isClosedSurface,

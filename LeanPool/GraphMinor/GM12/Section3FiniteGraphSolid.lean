@@ -57,9 +57,9 @@ theorem isSolid_gr_of_isGraph
     · apply continuous_sigma
       intro e
       change Continuous (fun t : unitInterval => (φ e t).val)
-      exact continuous_subtype_val.comp (φ e).continuous
+      exact continuous_subtypeVal.comp (φ e).continuous
     · change Continuous (fun v : V => v.val)
-      exact continuous_subtype_val
+      exact continuous_subtypeVal
   have hfc : Continuous f := hfcval.subtype_mk _
   have hfs : Function.Surjective f := by
     intro y

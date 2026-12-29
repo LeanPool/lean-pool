@@ -74,7 +74,7 @@ private theorem push_arc (hS : IsClosedSurface S) {D L Y : Set S} {a b : S}
   have hnsq : ∀ z : ℂ, z.re ^ 2 + z.im ^ 2 = ‖z‖ ^ 2 := fun z => by
     rw [Complex.sq_norm, Complex.normSq_apply]
     ring
-  have hpt : ∀ x : ℝ, |x| < 1 → ∃ t : 𝕀, t ≠ 0 ∧ t ≠ 1 ∧ 2 * t.1 - 1 = x := fun x hx => by
+  have hpt : ∀ x : ℝ, |x| < 1 → ∃ t : 𝕀, t ≠ 0 ∧ t ≠ 1 ∧ 2 * t.val - 1 = x := fun x hx => by
     obtain ⟨h3, h4⟩ := abs_lt.mp hx
     refine ⟨⟨(x + 1) / 2, by linarith, by linarith⟩, fun he => ?_, fun he => ?_, by simp; ring⟩
     · have := congrArg Subtype.val he
@@ -194,9 +194,9 @@ private theorem push_arc (hS : IsClosedSurface S) {D L Y : Set S} {a b : S}
   · subst hs1
     exact Or.inr (hfixY (u 1) hbY)
   exfalso
-  have hs_pos : (0 : ℝ) < s.1 := lt_of_le_of_ne s.2.1 fun h => hs0 (Subtype.ext h.symm)
-  have hs_lt : s.1 < 1 := lt_of_le_of_ne s.2.2 fun h => hs1 (Subtype.ext h)
-  set x := 2 * s.1 - 1
+  have hs_pos : (0 : ℝ) < s.val := lt_of_le_of_ne s.property.1 fun h => hs0 (Subtype.ext h.symm)
+  have hs_lt : s.val < 1 := lt_of_le_of_ne s.property.2 fun h => hs1 (Subtype.ext h)
+  set x := 2 * s.val - 1
   have hx1 : |x| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
   have hhs : highArc s = ⟨x, capH x⟩ := rfl
   have hz2 : highArc s ∈ Metric.closedBall (0 : ℂ) 2 := hb12 (hhigh s)

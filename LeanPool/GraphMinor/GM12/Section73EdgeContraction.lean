@@ -80,7 +80,7 @@ theorem exists_edge_contraction
       H.E = (fun g => f '' g) '' (K.E \ {e}) := by
   obtain ⟨p, hp0, hp1⟩ := isLine_closure hel.1 hvu hel.2.2.2
   let a : unitInterval → S := fun t => (p t).val
-  have ha : IsArcMap a := ⟨continuous_subtype_val.comp p.continuous,
+  have ha : IsArcMap a := ⟨continuous_subtypeVal.comp p.continuous,
     fun _ _ h => p.injective (Subtype.ext h)⟩
   have hrange : range a = closure e := by
     ext x

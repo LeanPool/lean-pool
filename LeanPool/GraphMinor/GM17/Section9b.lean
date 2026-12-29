@@ -92,7 +92,7 @@ theorem hasDisjointPathsAvoiding_iff_forall_isSeparation
     let Bmiss : Set (Fin (q + W.ncard)) :=
       {k | Disjoint {z | z ∈ (P k).walk.support} W}
     have hBhit_le : Bhit.ncard ≤ W.ncard := by
-      have hex : ∀ k : Bhit, ∃ w ∈ W, w ∈ (P k.1).walk.support := fun k => k.2
+      have hex : ∀ k : Bhit, ∃ w ∈ W, w ∈ (P k.val).walk.support := fun k => k.property
       choose g hg_W hg_sup using hex
       have hinj : Function.Injective g := by
         intro k₁ k₂ hEq
@@ -117,8 +117,8 @@ theorem hasDisjointPathsAvoiding_iff_forall_isSeparation
       rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq, hS₀_card]
     let e' : Fin q ≃ S₀ := (Fintype.equivFinOfCardEq hcard_S₀).symm
     refine ⟨fun i =>
-      let k := (e' i).1
-      have hk : Disjoint {z | z ∈ (P k).walk.support} W := hS₀_sub (e' i).2
+      let k := (e' i).val
+      have hk : Disjoint {z | z ∈ (P k).walk.support} W := hS₀_sub (e' i).property
       { first := (P k).first
         last := (P k).last
         walk := (P k).walk
@@ -128,7 +128,7 @@ theorem hasDisjointPathsAvoiding_iff_forall_isSeparation
         last_mem := (P k).last_mem.resolve_right
           (Set.disjoint_left.mp hk (SimpleGraph.Walk.end_mem_support _)) },
       fun i j hne => hP_disj (fun hEq => hne (e'.injective (Subtype.ext hEq))),
-      fun i => hS₀_sub (e' i).2⟩
+      fun i => hS₀_sub (e' i).property⟩
 
 /-- **(9.5)** (Graph Minors XVII, Section 9, page 186):
 "Let $H$ be a graph, let $A, B \subseteq V(H)$, and let $X \subseteq A$ and $Y \subseteq B$
@@ -495,14 +495,14 @@ theorem isTruer_of_le_lt {α : Type u} {β : Type v} {G₁ G₂ : Hypergraph α 
     π₁.IsTruer π₂ := by
   classical
   let P : ℕ → Prop := fun n => ∃ h : n < 6, π₁.truth ⟨n, h⟩ < π₂.truth ⟨n, h⟩
-  have hex : ∃ n, P n := ⟨k₀.1, k₀.2, hlt⟩
+  have hex : ∃ n, P n := ⟨k₀.val, k₀.isLt, hlt⟩
   let n := Nat.find hex
   obtain ⟨hn6, hn_lt⟩ := Nat.find_spec hex
-  have hn_le : n ≤ k₀.1 := Nat.find_min' hex ⟨k₀.2, hlt⟩
+  have hn_le : n ≤ k₀.val := Nat.find_min' hex ⟨k₀.isLt, hlt⟩
   refine ⟨⟨n, hn6⟩, fun i hi => ?_, hn_lt⟩
-  have hi_not : ¬ P i.1 := Nat.find_min hex hi
+  have hi_not : ¬ P i.val := Nat.find_min hex hi
   have hi_le : π₁.truth i ≤ π₂.truth i := hle i (Fin.le_iff_val_le_val.mpr (hi.le.trans hn_le))
-  exact le_antisymm hi_le (not_lt.mp fun h => hi_not ⟨i.2, h⟩)
+  exact le_antisymm hi_le (not_lt.mp fun h => hi_not ⟨i.isLt, h⟩)
 
 theorem linkagePairs_symm {α : Type u} (K : SimpleGraph α) (X Y : Set α) (k : ℕ) (x y : α)
     (h : Portrayal.LinkagePairs K X Y k x y) :
@@ -680,7 +680,7 @@ private noncomputable abbrev indented_cuff_portrayal
       intro n hn
       dsimp [borderS', indentBorderSet]
       split_ifs with h
-      · exact sdiff_subset.trans (inter_subset_left.trans hA₁'_le.1)
+      · exact sdiff_subset.trans (inter_subset_left.trans hA₁'_le.vertexSet_subset)
       · have hn_N : n ∈ π.Γ.N := by
           have := hn.1
           rw [hN'] at this
@@ -1189,7 +1189,7 @@ theorem Portrayal.cellWarp_le_of_two_ends {α β : Type*} {G : Hypergraph α β}
 
 private theorem isTruer_of_fewer_internal_nodes {α β : Type*} {G : Hypergraph α β}
     (π' π : Portrayal G)
-    (hcells : ∀ i : Fin 6, i.1 < 4 → π'.truth i ≤ π.truth i)
+    (hcells : ∀ i : Fin 6, i.val < 4 → π'.truth i ≤ π.truth i)
     (hnodes : (π'.Γ.N \ bd π'.S).ncard < (π.Γ.N \ bd π.S).ncard) :
     π'.IsTruer π := by
   let k : Fin 6 := ⟨4, by decide⟩
@@ -1559,9 +1559,9 @@ theorem not_indentedPortrayal
     apply isTruer_of_fewer_internal_nodes π' π
     · intro i hi
       simp only [Portrayal.truth, hi, ↓reduceIte]
-      change {d ∈ Γ'.C | ¬ (d ∩ bd π.S).Nonempty ∧ (tilde d).ncard = 3 - i.1}.ncard ≤
-        {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1}.ncard
-      exact ncard_internal_cells_le_of_map Γ' π.Γ c₁ c₂ cellMap nodeMap (3 - i.1)
+      change {d ∈ Γ'.C | ¬ (d ∩ bd π.S).Nonempty ∧ (tilde d).ncard = 3 - i.val}.ncard ≤
+        {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val}.ncard
+      exact ncard_internal_cells_le_of_map Γ' π.Γ c₁ c₂ cellMap nodeMap (3 - i.val)
         (hc₁_Θ.mono (inter_subset_inter_right _ hΘ_bd))
         (hc₂_Θ.mono (inter_subset_inter_right _ hΘ_bd)) hbij.injOn
         (fun d hd => (hcellMap_mem d hd).1) hbd_iff htilde_map hnodeMap_injOn
@@ -1613,7 +1613,7 @@ end
 
 theorem addVertexSubhypergraph_le {α : Type u} {β : Type v} {G A : Hypergraph α β} {x : α}
     (hA : A ≤ G) (hx : x ∈ G.vertexSet) : addVertexSubhypergraph A x ≤ G :=
-  ⟨union_subset hA.1 (singleton_subset_iff.mpr hx), hA.2, hA.3⟩
+  ⟨union_subset hA.vertexSet_subset (singleton_subset_iff.mpr hx), hA.edgeSet_subset, hA.ends_eq⟩
 
 theorem first_eq_last_of_mem_walk_not_mem_vertexSet {α : Type u} {β : Type v}
     (A : Hypergraph α β) {x u v : α} (hx : x ∉ A.vertexSet)
@@ -1732,24 +1732,24 @@ theorem ncard_borderPlus_le_warpAt_succ
 
 theorem cyclicDist_succ_pred_le {k : ℕ} (hk : 2 ≤ k) {i m : Fin k} (hm : m ≠ i) :
     let hk_pos : 0 < k := by omega
-    let i_next : Fin k := ⟨(i.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+    let i_next : Fin k := ⟨(i.val + 1) % k, Nat.mod_lt _ hk_pos⟩
     let i_prev : Fin k := cyclicPred hk_pos i
     cyclicDist i i_next + cyclicDist i_next m + cyclicDist m i_prev ≤ k := by
   intro hk_pos i_next i_prev
-  have hm_val : m.1 ≠ i.1 := fun h => hm (Fin.ext h)
-  have hi_lt : i.1 < k := i.2
-  have hm_lt : m.1 < k := m.2
-  have hnext_val : i_next.1 = if i.1 + 1 < k then i.1 + 1 else 0 := by
+  have hm_val : m.val ≠ i.val := fun h => hm (Fin.ext h)
+  have hi_lt : i.val < k := i.isLt
+  have hm_lt : m.val < k := m.isLt
+  have hnext_val : i_next.val = if i.val + 1 < k then i.val + 1 else 0 := by
     dsimp [i_next]
     split_ifs with h
     · exact Nat.mod_eq_of_lt h
-    · have : i.1 + 1 = k := by omega
+    · have : i.val + 1 = k := by omega
       rw [this, Nat.mod_self]
-  have hprev_val : i_prev.1 = if i.1 = 0 then k - 1 else i.1 - 1 := by
+  have hprev_val : i_prev.val = if i.val = 0 then k - 1 else i.val - 1 := by
     dsimp [i_prev, cyclicPred]
     split_ifs with h
     · rw [h, Nat.zero_add, Nat.mod_eq_of_lt (by omega)]
-    · have h1 : i.1 + k - 1 = (i.1 - 1) + k := by omega
+    · have h1 : i.val + k - 1 = (i.val - 1) + k := by omega
       rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
   rw [cyclicDist_eq_ite, cyclicDist_eq_ite, cyclicDist_eq_ite]
   revert hnext_val hprev_val
@@ -1774,33 +1774,33 @@ theorem exists_other_border_cell_of_mem_tilde
   have hk_pos : 0 < k := by omega
   have hn₁_range : n₁ ∈ range E.node := E.range_node ▸ hn₁_Θ
   rcases hn₁_range with ⟨i, hi_eq⟩
-  let i_next : Fin k := ⟨(i.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+  let i_next : Fin k := ⟨(i.val + 1) % k, Nat.mod_lt _ hk_pos⟩
   let i_prev : Fin k := cyclicPred hk_pos i
   have hi_ne_next : i ≠ i_next := by
     intro hEq
-    have hval : i.1 = (i.1 + 1) % k := congrArg Fin.val hEq
-    have hi_lt : i.1 < k := i.2
-    by_cases hlast : i.1 + 1 = k
+    have hval : i.val = (i.val + 1) % k := congrArg Fin.val hEq
+    have hi_lt : i.val < k := i.isLt
+    by_cases hlast : i.val + 1 = k
     · rw [hlast, Nat.mod_self] at hval; omega
     · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
   have hi_ne_prev : i ≠ i_prev := by
     intro hEq
-    have hval : i.1 = (i.1 + k - 1) % k := congrArg Fin.val hEq
-    have hi_lt : i.1 < k := i.2
-    by_cases hi0 : i.1 = 0
+    have hval : i.val = (i.val + k - 1) % k := congrArg Fin.val hEq
+    have hi_lt : i.val < k := i.isLt
+    by_cases hi0 : i.val = 0
     · rw [hi0, Nat.zero_add, Nat.mod_eq_of_lt (by omega)] at hval; omega
-    · have hmod : (i.1 + k - 1) % k = i.1 - 1 := by
-        rw [show i.1 + k - 1 = (i.1 - 1) + k by omega, Nat.add_mod_right,
+    · have hmod : (i.val + k - 1) % k = i.val - 1 := by
+        rw [show i.val + k - 1 = (i.val - 1) + k by omega, Nat.add_mod_right,
           Nat.mod_eq_of_lt (by omega)]
       omega
-  have hprev_succ : (⟨(i_prev.1 + 1) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = i := by
+  have hprev_succ : (⟨(i_prev.val + 1) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = i := by
     apply Fin.ext
     dsimp [i_prev, cyclicPred]
-    have hi_lt : i.1 < k := i.2
-    by_cases hi0 : i.1 = 0
+    have hi_lt : i.val < k := i.isLt
+    by_cases hi0 : i.val = 0
     · simp [hi0, Nat.sub_add_cancel hk_pos]
-    · have hmod : (i.1 + k - 1) % k = i.1 - 1 := by
-        rw [show i.1 + k - 1 = (i.1 - 1) + k by omega, Nat.add_mod_right,
+    · have hmod : (i.val + k - 1) % k = i.val - 1 := by
+        rw [show i.val + k - 1 = (i.val - 1) + k by omega, Nat.add_mod_right,
           Nat.mod_eq_of_lt (by omega)]
       rw [hmod, Nat.sub_add_cancel (by omega), Nat.mod_eq_of_lt hi_lt]
   have hcell_tilde_i : tilde (E.cell i) = {n₁, E.node i_next} := by
@@ -1817,15 +1817,15 @@ theorem exists_other_border_cell_of_mem_tilde
       · right
         apply Fin.ext
         dsimp [i_prev, cyclicPred]
-        have hi_lt : i.1 < k := i.2
-        have hj_lt : j.1 < k := j.2
-        have hval : (j.1 + 1) % k = i.1 := congrArg Fin.val hEq.symm
-        by_cases hj_last : j.1 + 1 = k
+        have hi_lt : i.val < k := i.isLt
+        have hj_lt : j.val < k := j.isLt
+        have hval : (j.val + 1) % k = i.val := congrArg Fin.val hEq.symm
+        by_cases hj_last : j.val + 1 = k
         · rw [hj_last, Nat.mod_self] at hval
           rw [← hval, Nat.zero_add, Nat.mod_eq_of_lt (by omega)]
           omega
         · rw [Nat.mod_eq_of_lt (by omega)] at hval
-          have h1 : i.1 + k - 1 = j.1 + k := by omega
+          have h1 : i.val + k - 1 = j.val + k := by omega
           rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt hj_lt]
     · rcases h with rfl | rfl
       · exact Or.inl rfl

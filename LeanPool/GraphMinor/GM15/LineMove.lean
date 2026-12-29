@@ -41,21 +41,21 @@ variable {S : Type u} [TopologicalSpace S]
 /-- The boundary of a closed disc is closed. -/
 theorem isClosed_discBd [T2Space S] {D : Set S} (hD : IsClosedDisc D) : IsClosed (discBd D) := by
   obtain ⟨φ⟩ := hD.isOArc_discBd
-  have h : discBd D = range (fun w => (φ w).1) := by
+  have h : discBd D = range (fun w => (φ w).val) := by
     ext x
-    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, fun ⟨w, hw⟩ => hw ▸ (φ w).2⟩
+    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, fun ⟨w, hw⟩ => hw ▸ (φ w).property⟩
   rw [h]
-  exact (isCompact_range (continuous_subtype_val.comp φ.continuous)).isClosed
+  exact (isCompact_range (continuous_subtypeVal.comp φ.continuous)).isClosed
 
 /-- A line is closed. -/
 theorem isClosed_of_isLineWithEnds [T2Space S] {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) :
     IsClosed L := by
   obtain ⟨f, -, -⟩ := hL
-  have h : L = range (fun t => (f t).1) := by
+  have h : L = range (fun t => (f t).val) := by
     ext x
-    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨t, ht⟩ => ht ▸ (f t).2⟩
+    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨t, ht⟩ => ht ▸ (f t).property⟩
   rw [h]
-  exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+  exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
 
 section LineSwap
 
@@ -65,11 +65,11 @@ open Classical in
 /-- The map that sends the line `L` onto `L'`, following their parametrizations `f` and `f'`,
 and fixes every other point. -/
 noncomputable def lineSwap (x : S) : S :=
-  if hx : x ∈ L then (f' (f.symm ⟨x, hx⟩)).1 else x
+  if hx : x ∈ L then (f' (f.symm ⟨x, hx⟩)).val else x
 
 variable {f f'}
 
-theorem lineSwap_of_mem {x : S} (hx : x ∈ L) : lineSwap f f' x = (f' (f.symm ⟨x, hx⟩)).1 := by
+theorem lineSwap_of_mem {x : S} (hx : x ∈ L) : lineSwap f f' x = (f' (f.symm ⟨x, hx⟩)).val := by
   simp [lineSwap, hx]
 
 theorem lineSwap_of_notMem {x : S} (hx : x ∉ L) : lineSwap f f' x = x := by
@@ -77,34 +77,34 @@ theorem lineSwap_of_notMem {x : S} (hx : x ∉ L) : lineSwap f f' x = x := by
 
 theorem lineSwap_mem {x : S} (hx : x ∈ L) : lineSwap f f' x ∈ L' := by
   rw [lineSwap_of_mem hx]
-  exact (f' _).2
+  exact (f' _).property
 
 theorem lineSwap_lineSwap {x : S} (hx : x ∈ L) : lineSwap f' f (lineSwap f f' x) = x := by
-  have key : ∀ t, lineSwap f' f (f' t).1 = (f t).1 := fun t => by
-    rw [lineSwap_of_mem (f' t).2]
+  have key : ∀ t, lineSwap f' f (f' t).val = (f t).val := fun t => by
+    rw [lineSwap_of_mem (f' t).property]
     simp
   rw [lineSwap_of_mem hx, key]
   simp
 
 /-- `lineSwap` fixes the common first end of the two lines. -/
-theorem lineSwap_zero {a : S} (hf : (f 0).1 = a) (hf' : (f' 0).1 = a) :
+theorem lineSwap_zero {a : S} (hf : (f 0).val = a) (hf' : (f' 0).val = a) :
     lineSwap f f' a = a := by
-  have ha : a ∈ L := hf ▸ (f 0).2
+  have ha : a ∈ L := hf ▸ (f 0).property
   rw [lineSwap_of_mem ha]
   have : (⟨a, ha⟩ : L) = f 0 := Subtype.ext hf.symm
   rw [this, Homeomorph.symm_apply_apply, hf']
 
 /-- `lineSwap` fixes the common last end of the two lines. -/
-theorem lineSwap_one {b : S} (hf : (f 1).1 = b) (hf' : (f' 1).1 = b) :
+theorem lineSwap_one {b : S} (hf : (f 1).val = b) (hf' : (f' 1).val = b) :
     lineSwap f f' b = b := by
-  have hb : b ∈ L := hf ▸ (f 1).2
+  have hb : b ∈ L := hf ▸ (f 1).property
   rw [lineSwap_of_mem hb]
   have : (⟨b, hb⟩ : L) = f 1 := Subtype.ext hf.symm
   rw [this, Homeomorph.symm_apply_apply, hf']
 
 /-- `lineSwap` fixes every point that is not an inner point of `L`. -/
-theorem lineSwap_eq_self {a b x : S} (hfa : (f 0).1 = a) (hfa' : (f' 0).1 = a)
-    (hfb : (f 1).1 = b) (hfb' : (f' 1).1 = b) (hx : x ∈ L → x = a ∨ x = b) :
+theorem lineSwap_eq_self {a b x : S} (hfa : (f 0).val = a) (hfa' : (f' 0).val = a)
+    (hfb : (f 1).val = b) (hfb' : (f' 1).val = b) (hx : x ∈ L → x = a ∨ x = b) :
     lineSwap f f' x = x := by
   by_cases hxL : x ∈ L
   · rcases hx hxL with rfl | rfl
@@ -114,15 +114,15 @@ theorem lineSwap_eq_self {a b x : S} (hfa : (f 0).1 = a) (hfa' : (f' 0).1 = a)
 
 theorem continuousOn_lineSwap_line : ContinuousOn (lineSwap f f') L := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have : L.domRestrict (lineSwap f f') = fun x : L => (f' (f.symm x)).1 := by
+  have : L.domRestrict (lineSwap f f') = fun x : L => (f' (f.symm x)).val := by
     funext x
-    simp only [domRestrict_apply, lineSwap_of_mem x.2]
+    simp only [domRestrict_apply, lineSwap_of_mem x.property]
   rw [this]
-  exact continuous_subtype_val.comp (f'.continuous.comp f.symm.continuous)
+  exact continuous_subtypeVal.comp (f'.continuous.comp f.symm.continuous)
 
 /-- `lineSwap` is continuous on `K ∪ L` when `K` is closed and meets `L` only in its ends. -/
 theorem continuousOn_lineSwap [T2Space S] {a b : S} {K : Set S} (hK : IsClosed K)
-    (hfa : (f 0).1 = a) (hfa' : (f' 0).1 = a) (hfb : (f 1).1 = b) (hfb' : (f' 1).1 = b)
+    (hfa : (f 0).val = a) (hfa' : (f' 0).val = a) (hfb : (f 1).val = b) (hfb' : (f' 1).val = b)
     (hKL : K ∩ L ⊆ {a, b}) : ContinuousOn (lineSwap f f') (K ∪ L) := by
   have hL : IsLineWithEnds L a b := ⟨f, hfa, hfb⟩
   refine ContinuousOn.union_of_isClosed ?_ continuousOn_lineSwap_line hK
@@ -138,7 +138,7 @@ meeting them only in `a, b`. Then there is a homeomorphism `Δ → Δ'` that is 
 boundary. -/
 theorem exists_half_homeo [T2Space S] {Δ Δ' A L L' : Set S} {a b : S}
     (hΔ : IsClosedDisc Δ) (hΔ' : IsClosedDisc Δ') (f : unitInterval ≃ₜ L) (f' : unitInterval ≃ₜ L')
-    (hfa : (f 0).1 = a) (hfa' : (f' 0).1 = a) (hfb : (f 1).1 = b) (hfb' : (f' 1).1 = b)
+    (hfa : (f 0).val = a) (hfa' : (f' 0).val = a) (hfb : (f 1).val = b) (hfb' : (f' 1).val = b)
     (hbd : discBd Δ = A ∪ L) (hbd' : discBd Δ' = A ∪ L')
     (hAL : Disjoint A L) (hAL' : Disjoint A L')
     (hcl : closure A ∩ L ⊆ {a, b}) (hcl' : closure A ∩ L' ⊆ {a, b}) :
@@ -174,43 +174,43 @@ theorem exists_half_homeo [T2Space S] {Δ Δ' A L L' : Set S} {a b : S}
     (continuousOn_lineSwap isClosed_closure hfa' hfa hfb' hfb hcl').mono
       (union_subset_union_left _ subset_closure)
   let e : discBd Δ ≃ₜ discBd Δ' :=
-    { toFun := fun x => ⟨lineSwap f f' x.1, hbd' ▸ hmaps x.1 (hbd ▸ x.2)⟩
-      invFun := fun y => ⟨lineSwap f' f y.1, hbd ▸ hmaps' y.1 (hbd' ▸ y.2)⟩
-      left_inv := fun x => Subtype.ext (hinv x.1 (hbd ▸ x.2))
-      right_inv := fun y => Subtype.ext (hinv' y.1 (hbd' ▸ y.2))
+    { toFun := fun x => ⟨lineSwap f f' x.val, hbd' ▸ hmaps x.val (hbd ▸ x.property)⟩
+      invFun := fun y => ⟨lineSwap f' f y.val, hbd ▸ hmaps' y.val (hbd' ▸ y.property)⟩
+      left_inv := fun x => Subtype.ext (hinv x.val (hbd ▸ x.property))
+      right_inv := fun y => Subtype.ext (hinv' y.val (hbd' ▸ y.property))
       continuous_toFun := Continuous.subtype_mk
-        (hc.comp_continuous continuous_subtype_val fun x => hbd ▸ x.2) _
+        (hc.comp_continuous continuous_subtypeVal fun x => hbd ▸ x.property) _
       continuous_invFun := Continuous.subtype_mk
-        (hc'.comp_continuous continuous_subtype_val fun y => hbd' ▸ y.2) _ }
+        (hc'.comp_continuous continuous_subtypeVal fun y => hbd' ▸ y.property) _ }
   obtain ⟨Φ, hΦ⟩ := GM12.exists_disc_homeomorph_extending_boundary hΔ hΔ' e
-  let F : S → S := fun x => if hx : x ∈ Δ then (Φ ⟨x, hx⟩).1 else x
-  let F' : S → S := fun y => if hy : y ∈ Δ' then (Φ.symm ⟨y, hy⟩).1 else y
-  have hF : ∀ x (hx : x ∈ Δ), F x = (Φ ⟨x, hx⟩).1 := fun x hx => by simp [F, hx]
-  have hF' : ∀ y (hy : y ∈ Δ'), F' y = (Φ.symm ⟨y, hy⟩).1 := fun y hy => by simp [F', hy]
+  let F : S → S := fun x => if hx : x ∈ Δ then (Φ ⟨x, hx⟩).val else x
+  let F' : S → S := fun y => if hy : y ∈ Δ' then (Φ.symm ⟨y, hy⟩).val else y
+  have hF : ∀ x (hx : x ∈ Δ), F x = (Φ ⟨x, hx⟩).val := fun x hx => by simp [F, hx]
+  have hF' : ∀ y (hy : y ∈ Δ'), F' y = (Φ.symm ⟨y, hy⟩).val := fun y hy => by simp [F', hy]
   have hFbd : ∀ x ∈ discBd Δ, F x = lineSwap f f' x := fun x hx => by
     rw [hF x (discBd_subset Δ hx)]
     exact hΦ ⟨x, hx⟩
   refine ⟨F, F', fun x hx => ?_, fun y hy => ?_, ?_, ?_, fun x hx => ?_, fun y hy => ?_,
     hFbd, fun y hy => ?_⟩
   · rw [hF x hx]
-    exact (Φ _).2
+    exact (Φ _).property
   · rw [hF' y hy]
-    exact (Φ.symm _).2
+    exact (Φ.symm _).property
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : Δ.domRestrict F = fun x : Δ => (Φ x).1 := by
+    have : Δ.domRestrict F = fun x : Δ => (Φ x).val := by
       funext x
-      exact hF x.1 x.2
+      exact hF x.val x.property
     rw [this]
-    exact continuous_subtype_val.comp Φ.continuous
+    exact continuous_subtypeVal.comp Φ.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : Δ'.domRestrict F' = fun y : Δ' => (Φ.symm y).1 := by
+    have : Δ'.domRestrict F' = fun y : Δ' => (Φ.symm y).val := by
       funext y
-      exact hF' y.1 y.2
+      exact hF' y.val y.property
     rw [this]
-    exact continuous_subtype_val.comp Φ.symm.continuous
-  · rw [hF x hx, hF' _ (Φ _).2]
+    exact continuous_subtypeVal.comp Φ.symm.continuous
+  · rw [hF x hx, hF' _ (Φ _).property]
     simp
-  · rw [hF' y hy, hF _ (Φ.symm _).2]
+  · rw [hF' y hy, hF _ (Φ.symm _).property]
     simp
   · -- `y = F x` for the boundary point `x = lineSwap f' f y`.
     have hx : lineSwap f' f y ∈ discBd Δ := hbd ▸ hmaps' y (hbd' ▸ hy)
@@ -219,7 +219,7 @@ theorem exists_half_homeo [T2Space S] {Δ Δ' A L L' : Set S} {a b : S}
     have hxΔ := discBd_subset Δ hx
     calc F' y = F' (F (lineSwap f' f y)) := by rw [hFx]
       _ = lineSwap f' f y := by
-        rw [hF _ hxΔ, hF' _ (Φ _).2]
+        rw [hF _ hxΔ, hF' _ (Φ _).property]
         simp
 
 /-- **Moving one line across a closed disc.** Let `L, L'` be lines in a closed disc `D` with the

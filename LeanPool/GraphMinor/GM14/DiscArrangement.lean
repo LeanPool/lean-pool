@@ -75,7 +75,7 @@ theorem exists_surface_disc_arrangement_of_isDiscArrangement
     (Homeomorph.setCongr hbd_E.symm).trans (e_subBd.trans (Homeomorph.setCongr hbd_S))
   obtain ⟨f, f', hf_maps, hf'_maps, hf_cont, hf'_cont, hf_left, hf_right, hf_bd⟩ :=
     exists_disc_extension_of_bd_homeo hArr.isClosedDisc_Δ hΔ_S e_bd
-  have hf_subBd : ∀ x (hx : x ∈ subBd Δ_E), f x = (e_subBd ⟨x, hx⟩).1 := by
+  have hf_subBd : ∀ x (hx : x ∈ subBd Δ_E), f x = (e_subBd ⟨x, hx⟩).val := by
     intro x hx
     have hx' : x ∈ discBd Δ_E := hbd_E ▸ hx
     have h := hf_bd ⟨x, hx'⟩
@@ -86,14 +86,14 @@ theorem exists_surface_disc_arrangement_of_isDiscArrangement
     · intro hfx
       have hfx' : f x ∈ discBd Δ_S := hbd_S ▸ hfx
       let x₀ : discBd Δ_E := e_bd.symm ⟨f x, hfx'⟩
-      have hx₀_eq : f x₀.1 = f x := by
+      have hx₀_eq : f x₀.val = f x := by
         rw [hf_bd x₀, e_bd.apply_symm_apply]
-      have hx_eq : x₀.1 = x := hf_left.injOn (Surface.discBd_subset Δ_E x₀.2) hx hx₀_eq
+      have hx_eq : x₀.val = x := hf_left.injOn (Surface.discBd_subset Δ_E x₀.property) hx hx₀_eq
       rw [← hx_eq, hbd_E]
-      exact x₀.2
+      exact x₀.property
     · intro hx_bd
       rw [hf_subBd x hx_bd]
-      exact (e_subBd ⟨x, hx_bd⟩).2
+      exact (e_subBd ⟨x, hx_bd⟩).property
   let disc_E : Society α β → Set EuclideanPlane := fun B =>
     if B = A₀ then α₀_E
     else if h : ∃ j : Fin m, A j = B then α_disc_E (Classical.choose h)

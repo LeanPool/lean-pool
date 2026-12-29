@@ -134,10 +134,10 @@ theorem loop_comps_aux [T2Space S] (hS : IsSurface Y) (hψ : IsCutting ψ F) {X 
   have m1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have ne₁ : X.Nonempty := by
     obtain ⟨e⟩ := id hOX
-    exact ⟨_, (e 1).2⟩
+    exact ⟨_, (e 1).property⟩
   have ne₂ : X'.Nonempty := by
     obtain ⟨e⟩ := id hOX'
-    exact ⟨_, (e 1).2⟩
+    exact ⟨_, (e 1).property⟩
   obtain ⟨C₁, hC₁, hsC₁⟩ := exists_cuff_sub hW₁.2 hOX.isPreconnected ne₁ s₁ t₁
   obtain ⟨C₂, hC₂, hsC₂⟩ := exists_cuff_sub hW₂.2 hOX'.isPreconnected ne₂ s₂ t₂
   obtain ⟨i, hi, φ₁, g₁, hg₁, hs₁⟩ := exists_one_hole e₁ hC₁
@@ -146,14 +146,14 @@ theorem loop_comps_aux [T2Space S] (hS : IsSurface Y) (hψ : IsCutting ψ F) {X 
   have eX' := oarc_eq (hatC φ₂) hOX' hsC₂
   have : CompactSpace Y := hS.1
   have hcX' : IsCompact X' := hOX'.isCompact
-  have cξ : ContinuousOn (fun u => (hatC φ₁ (ee u)).1) (Icc 0 1) :=
-    (continuous_subtype_val.comp ((hatC φ₁).continuous.comp continuous_ee)).continuousOn
-  have injξ : InjOn (fun u => (hatC φ₁ (ee u)).1) (Ico 0 1) := fun x hx y hy he =>
+  have cξ : ContinuousOn (fun u => (hatC φ₁ (ee u)).val) (Icc 0 1) :=
+    (continuous_subtypeVal.comp ((hatC φ₁).continuous.comp continuous_ee)).continuousOn
+  have injξ : InjOn (fun u => (hatC φ₁ (ee u)).val) (Ico 0 1) := fun x hx y hy he =>
     ee_injOn hx hy ((hatC φ₁).injective (Subtype.ext he))
-  have h01 : (hatC φ₁ (ee 0)).1 = (hatC φ₁ (ee 1)).1 := by rw [ee_one]
-  have himξ : (fun u => (hatC φ₁ (ee u)).1) '' Icc 0 1 = X := by
+  have h01 : (hatC φ₁ (ee 0)).val = (hatC φ₁ (ee 1)).val := by rw [ee_one]
+  have himξ : (fun u => (hatC φ₁ (ee u)).val) '' Icc 0 1 = X := by
     rw [eX]
-    exact loop_image (hatC φ₁) cξ (fun u _ => (hatC φ₁ _).2) injξ h01
+    exact loop_image (hatC φ₁) cξ (fun u _ => (hatC φ₁ _).property) injξ h01
   obtain ⟨η, L₀, himη, hiff⟩ := loop_lift hψ hun b1 b2 hcX' cξ himξ
   have hη : ∀ u ∈ Icc (0 : ℝ) 1, η u ∈ (Subtype.val '' C₂ : Set Y) := fun u hu
     => eX' ▸ himη ▸ mem_image_of_mem η hu
@@ -245,7 +245,7 @@ theorem connected_one_cuff_presentation
   have : CompactSpace Y := hY.1
   have ne₀ : (ψ ⁻¹' F).Nonempty := by
     obtain ⟨e⟩ := id hQ
-    exact ⟨_, (e 1).2⟩
+    exact ⟨_, (e 1).property⟩
   have hYc := connected_of_cut hψ hY hQ.isPreconnected rfl ne₀
   obtain ⟨a, b, c', ⟨e⟩⟩ := classification.{uu} Y hY hYc
   obtain ⟨x, hx⟩ := ne₀
@@ -306,10 +306,10 @@ theorem cutOArc : CutOArcStatement.{u} := by
   rcases hcase with ⟨X, X', hdX, hunX, hOX, hOX', b1, b2⟩ | hQ
   · have ne₁ : X.Nonempty := by
       obtain ⟨e⟩ := id hOX
-      exact ⟨_, (e 1).2⟩
+      exact ⟨_, (e 1).property⟩
     have ne₂ : X'.Nonempty := by
       obtain ⟨e⟩ := id hOX'
-      exact ⟨_, (e 1).2⟩
+      exact ⟨_, (e 1).property⟩
     obtain ⟨x, hx⟩ := ne₁
     obtain ⟨y, hy⟩ := ne₂
     have hXb : X ⊆ bd Y := fun z hz => hψ.2.2.2.2 (hunX ▸ Or.inl hz)

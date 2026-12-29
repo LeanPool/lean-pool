@@ -122,14 +122,14 @@ theorem theorem_7_11_proof (hS : IsClosedSurface S) {X : Set S} (hX : IsClosed X
       have hfp : IsPathConnected (frontier Y) := by
         rw [IsClosedDisc.frontier_eq_discBd hS hd]
         obtain ⟨f⟩ := IsClosedDisc.isOArc_discBd hd
-        have : discBd Y = range fun x : Circle => (f x).1 := by
+        have : discBd Y = range fun x : Circle => (f x).val := by
           ext y
           constructor
           · intro hy
             obtain ⟨x, hx⟩ := f.surjective ⟨y, hy⟩
             exact ⟨x, by simp [hx]⟩
           · rintro ⟨x, rfl⟩
-            exact (f x).2
+            exact (f x).property
         rw [this]
         exact isPathConnected_range (by fun_prop)
       have hcap : IsPathConnected (withDiscs X L' ∩ Y) :=

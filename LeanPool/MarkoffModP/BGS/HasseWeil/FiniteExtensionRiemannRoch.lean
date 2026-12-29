@@ -123,8 +123,8 @@ difference explicit. -/
 def finiteExtensionInfinityBaseRingEquiv :
     RatFuncInfinityIntegers K ≃+*
       MarkoffRiemannRoch.FunctionField.Chart.inftyValuationSubring K where
-  toFun x := ⟨x.1, by
-    have hx := x.2
+  toFun x := ⟨x.val, by
+    have hx := x.property
     unfold RatFuncInfinityIntegers at hx
     rw [Valuation.mem_integer_iff] at hx
     rw [Valuation.mem_valuationSubring_iff]
@@ -132,8 +132,8 @@ def finiteExtensionInfinityBaseRingEquiv :
         Classical.decEq (RatFunc K) := Subsingleton.elim _ _
     cases hdec
     exact hx⟩
-  invFun x := ⟨x.1, by
-    have hx := x.2
+  invFun x := ⟨x.val, by
+    have hx := x.property
     unfold MarkoffRiemannRoch.FunctionField.Chart.inftyValuationSubring at hx
     rw [Valuation.mem_valuationSubring_iff] at hx
     unfold RatFuncInfinityIntegers
@@ -193,8 +193,8 @@ private theorem isIntegral_infinityBase_iff (x : L) :
 def finiteExtensionInfinityIntegralClosureRingEquiv :
     RatFuncInfinityIntegralClosure K L ≃+*
       MarkoffRiemannRoch.FunctionField.Chart.infiniteIntegers K L where
-  toFun x := ⟨x.1, by exact (isIntegral_infinityBase_iff K L x.1).mp x.2⟩
-  invFun x := ⟨x.1, by exact (isIntegral_infinityBase_iff K L x.1).mpr x.2⟩
+  toFun x := ⟨x.val, by exact (isIntegral_infinityBase_iff K L x.val).mp x.property⟩
+  invFun x := ⟨x.val, by exact (isIntegral_infinityBase_iff K L x.val).mpr x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -212,9 +212,8 @@ theorem finiteExtensionInfinityIntegralClosureRingEquiv_apply_coe
 /-- Constant-field-linear form of the infinity integral-closure equivalence. -/
 def finiteExtensionInfinityIntegralClosureAlgEquiv :
     RatFuncInfinityIntegralClosure K L ≃ₐ[K]
-      MarkoffRiemannRoch.FunctionField.Chart.infiniteIntegers K L where
-  __ := finiteExtensionInfinityIntegralClosureRingEquiv K L
-  commutes' c := by
+      MarkoffRiemannRoch.FunctionField.Chart.infiniteIntegers K L :=
+  AlgEquiv.ofCommutes (finiteExtensionInfinityIntegralClosureRingEquiv K L) fun c => by
     apply Subtype.ext
     rfl
 
@@ -284,12 +283,12 @@ noncomputable def finiteExtensionInfinityQuotientResidueAlgEquiv
 /-- The residue-field equivalence at infinity used in the Riemann–Roch comparison. -/
 noncomputable def finiteExtensionInfinityResidueAlgEquiv
     (P : FiniteExtensionInfinityPlace K L) :
-    P.1.ResidueField ≃ₐ[K]
+    P.val.ResidueField ≃ₐ[K]
       (finiteExtensionInfinityPlaceEquivChart K L P).asIdeal.ResidueField := by
   let e := finiteExtensionInfinityIntegralClosureAlgEquiv K L
-  apply Ideal.residueFieldAlgEquiv P.1
+  apply Ideal.residueFieldAlgEquiv P.val
     (finiteExtensionInfinityPlaceEquivChart K L P).asIdeal e
-  change P.1 = (P.1.comap e.symm).comap e
+  change P.val = (P.val.comap e.symm).comap e
   exact (Ideal.comap_of_equiv e.toRingEquiv).symm
 
 omit [Fintype K] in
@@ -306,7 +305,7 @@ theorem finiteExtensionPlaceDegree_eq_chart
     exact (finiteExtensionFiniteQuotientResidueAlgEquiv K L q).toLinearEquiv.finrank_eq.symm
   · rw [finiteExtensionInfinityPlace_degree_eq_finrank_residueField K L P]
     let q := finiteExtensionInfinityPlaceEquivChart K L P
-    change Module.finrank K P.1.ResidueField =
+    change Module.finrank K P.val.ResidueField =
       Module.finrank K (MarkoffRiemannRoch.FunctionField.Chart.infiniteIntegers K L ⧸ q.asIdeal)
     exact (finiteExtensionInfinityResidueAlgEquiv K L P).toLinearEquiv.finrank_eq.trans
       (finiteExtensionInfinityQuotientResidueAlgEquiv K L q).toLinearEquiv.finrank_eq.symm

@@ -40,11 +40,11 @@ theorem entersLike_of_path_comparison {S : Type*} [TopologicalSpace S]
     (hρ : ∀ t, (ρ t).val ∈ r) (hhom : (p.trans q).Homotopic ρ) :
     EntersLike f a c e r v w := by
   let j : (r ∪ {v} : Set S) → S := Subtype.val
-  let p' := p.map (show Continuous j from continuous_subtype_val)
-  let q' := q.map (show Continuous j from continuous_subtype_val)
+  let p' := p.map (show Continuous j from continuous_subtypeVal)
+  let q' := q.map (show Continuous j from continuous_subtypeVal)
   let ξ : Curve S := ((p.trans q).map
-    (show Continuous j from continuous_subtype_val)).toContinuousMap
-  let σ : Curve S := (ρ.map (show Continuous j from continuous_subtype_val)).toContinuousMap
+    (show Continuous j from continuous_subtypeVal)).toContinuousMap
+  let σ : Curve S := (ρ.map (show Continuous j from continuous_subtypeVal)).toContinuousMap
   refine ⟨h, hh, ξ, σ, ?_, ?_, curvesHomotopicIn_of_paths_homotopic hhom⟩
   · have hentry := isEntryCurve_trans p' q' hp hqinj hqe
     dsimp only [ξ]

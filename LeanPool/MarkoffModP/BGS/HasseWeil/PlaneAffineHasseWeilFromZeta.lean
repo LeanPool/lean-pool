@@ -55,9 +55,9 @@ theorem finiteExtensionClosedPlaceExtensionCount_one_eq_rationalPlaceCount :
   rw [finiteExtensionClosedPlaceExtensionCount]
   have hdegree : ∀ P : {P : FiniteExtensionPlace K L //
       finiteExtensionPlaceDegree K L P ≤ 1},
-      finiteExtensionPlaceDegree K L P.1 = 1 := by
+      finiteExtensionPlaceDegree K L P.val = 1 := by
     intro P
-    have hpos := finiteExtensionPlaceDegree_pos K L P.1
+    have hpos := finiteExtensionPlaceDegree_pos K L P.val
     omega
   simp_rw [hdegree]
   simp only [dvd_refl, ↓reduceIte, Finset.sum_const, Finset.card_univ,
@@ -67,8 +67,8 @@ theorem finiteExtensionClosedPlaceExtensionCount_one_eq_rationalPlaceCount :
         finiteExtensionPlaceDegree K L P ≤ 1} ≃
       {P : FiniteExtensionPlace K L //
         finiteExtensionPlaceDegree K L P = 1} :=
-    { toFun := fun P => ⟨P.1, hdegree P⟩
-      invFun := fun P => ⟨P.1, P.2.le⟩
+    { toFun := fun P => ⟨P.val, hdegree P⟩
+      invFun := fun P => ⟨P.val, P.property.le⟩
       left_inv := by intro P; cases P; rfl
       right_inv := by intro P; cases P; rfl }
   calc

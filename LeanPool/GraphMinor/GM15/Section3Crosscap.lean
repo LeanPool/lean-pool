@@ -84,7 +84,7 @@ noncomputable def mobShiftAux (p : unitInterval × unitInterval) : MobiusBand :=
 
 theorem continuous_mobShiftAux : Continuous mobShiftAux := by
   unfold mobShiftAux
-  refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_fst) continuous_const ?_
+  refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
   · exact continuous_quotient_mk'.comp (by fun_prop)
   · exact continuous_quotient_mk'.comp (by fun_prop)
   · intro p hp
@@ -126,7 +126,7 @@ theorem mobShift_mobShift (y : MobiusBand) : mobShift (mobShift y) = mobFlip y :
     Quotient.mk Surface.mobiusSetoid (u, unitInterval.symm v)
   dsimp [mobShiftAux]
   split_ifs with hu
-  · have hmem : (u : ℝ) + 1 / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [u.2.1], by linarith⟩
+  · have hmem : (u : ℝ) + 1 / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [u.property.1], by linarith⟩
     have hproj : projIcc 0 1 zero_le_one ((u : ℝ) + 1 / 2) = ⟨(u : ℝ) + 1 / 2, hmem⟩ :=
       projIcc_of_mem zero_le_one hmem
     change mobShiftAux (projIcc 0 1 zero_le_one ((u : ℝ) + 1 / 2), v) = _
@@ -142,22 +142,22 @@ theorem mobShift_mobShift (y : MobiusBand) : mobShift (mobShift y) = mobFlip y :
       rw [h1]
       apply Quotient.sound
       exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨rfl, rfl, by simp⟩)
-    · have hgt : 0 < (u : ℝ) := lt_of_le_of_ne u.2.1 (Ne.symm hzero)
+    · have hgt : 0 < (u : ℝ) := lt_of_le_of_ne u.property.1 (Ne.symm hzero)
       have hnot : ¬ ((u : ℝ) + 1 / 2 ≤ 1 / 2) := by linarith
       simp only [hnot, ↓reduceIte, add_sub_cancel_right]
       have hp : projIcc 0 1 zero_le_one (u : ℝ) = u := by
-        rw [projIcc_of_mem zero_le_one u.2]
+        rw [projIcc_of_mem zero_le_one u.property]
       rw [hp]
-  · have hmem : (u : ℝ) - 1 / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [u.2.2]⟩
+  · have hmem : (u : ℝ) - 1 / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [u.property.2]⟩
     have hproj : projIcc 0 1 zero_le_one ((u : ℝ) - 1 / 2) = ⟨(u : ℝ) - 1 / 2, hmem⟩ :=
       projIcc_of_mem zero_le_one hmem
     change mobShiftAux (projIcc 0 1 zero_le_one ((u : ℝ) - 1 / 2), unitInterval.symm v) = _
     rw [hproj]
     dsimp [mobShiftAux]
-    have hle : (u : ℝ) - 1 / 2 ≤ 1 / 2 := by linarith [u.2.2]
+    have hle : (u : ℝ) - 1 / 2 ≤ 1 / 2 := by linarith [u.property.2]
     simp only [hle, ↓reduceIte, sub_add_cancel]
     have hp : projIcc 0 1 zero_le_one (u : ℝ) = u := by
-      rw [projIcc_of_mem zero_le_one u.2]
+      rw [projIcc_of_mem zero_le_one u.property]
     rw [hp]
 
 /-- Homeomorphism of `MobiusBand` shifting the horizontal coordinate by `1 / 2`. -/
@@ -218,7 +218,7 @@ theorem mobius_interior_strict {u v : unitInterval}
 /-- Any point `[(u, v)]` in `MobiusBand` with `0 < v < 1` is an interior point. -/
 theorem mobius_interior {u v : unitInterval} (hv0 : 0 < (v : ℝ)) (hv1 : (v : ℝ) < 1) :
     IsInteriorPoint (Quotient.mk Surface.mobiusSetoid (u, v)) := by
-  rcases eq_or_lt_of_le u.2.1 with hu0 | hu0
+  rcases eq_or_lt_of_le u.property.1 with hu0 | hu0
   · have hu : u = 0 := Subtype.ext hu0.symm
     subst hu
     let half : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
@@ -235,7 +235,7 @@ theorem mobius_interior {u v : unitInterval} (hv0 : 0 < (v : ℝ)) (hv1 : (v : �
         (by change (1 / 2 : ℝ) < 1; norm_num) hv0 hv1
     rw [← hshift] at hint
     exact (isInteriorPoint_homeomorph_iff mobShiftHomeo _).mp hint
-  · rcases eq_or_lt_of_le u.2.2 with hu1 | hu1
+  · rcases eq_or_lt_of_le u.property.2 with hu1 | hu1
     · have hu : u = 1 := Subtype.ext hu1
       subst hu
       have heq : Quotient.mk Surface.mobiusSetoid (1, v) =
@@ -271,7 +271,7 @@ noncomputable def circleTop (u : unitInterval) : Circle :=
     have hnonneg : 0 ≤ 1 - (1 - 2 * (u : ℝ)) ^ 2 := by
       have : 1 - (1 - 2 * (u : ℝ)) ^ 2 = 4 * (u : ℝ) * (1 - (u : ℝ)) := by ring
       rw [this]
-      nlinarith [u.2.1, u.2.2]
+      nlinarith [u.property.1, u.property.2]
     rw [Real.sq_sqrt hnonneg, add_sub_cancel, Real.sqrt_one]⟩
 
 /-- Lower semicircle parametrization from `unitInterval` to `Circle`:
@@ -284,7 +284,7 @@ noncomputable def circleBot (u : unitInterval) : Circle :=
     have hnonneg : 0 ≤ 1 - (1 - 2 * (u : ℝ)) ^ 2 := by
       have : 1 - (1 - 2 * (u : ℝ)) ^ 2 = 4 * (u : ℝ) * (1 - (u : ℝ)) := by ring
       rw [this]
-      nlinarith [u.2.1, u.2.2]
+      nlinarith [u.property.1, u.property.2]
     have hsq : (2 * (u : ℝ) - 1) ^ 2 = (1 - 2 * (u : ℝ)) ^ 2 := by ring
     rw [neg_sq, Real.sq_sqrt hnonneg, hsq, add_sub_cancel, Real.sqrt_one]⟩
 
@@ -451,7 +451,7 @@ theorem mobBd_circleBot (u : unitInterval) :
 theorem continuous_mobBd : Continuous mobBd := by
   unfold mobBd
   refine Continuous.if_le ?_ ?_ continuous_const
-    (Complex.continuous_im.comp continuous_subtype_val) ?_
+    (Complex.continuous_im.comp continuous_subtypeVal) ?_
   · unfold mobBdTopU
     exact continuous_quotient_mk'.comp (by fun_prop)
   · unfold mobBdBotU
@@ -539,9 +539,9 @@ theorem bd_mobiusBand : bd MobiusBand = range mobBd := by
     intro y hy
     obtain ⟨⟨u, v⟩, rfl⟩ := Quotient.exists_rep y
     rw [range_mobBd]
-    rcases eq_or_lt_of_le v.2.1 with hv0 | hv0
+    rcases eq_or_lt_of_le v.property.1 with hv0 | hv0
     · exact ⟨u, .inl (by congr 2; exact Subtype.ext hv0.symm)⟩
-    · rcases eq_or_lt_of_le v.2.2 with hv1 | hv1
+    · rcases eq_or_lt_of_le v.property.2 with hv1 | hv1
       · exact ⟨u, .inr (by congr 2; exact Subtype.ext hv1)⟩
       · exact (hy (mobius_interior hv0 hv1)).elim
   obtain ⟨m_mob⟩ := nonempty_mob_homeo
@@ -674,12 +674,12 @@ private theorem compact_set_avoiding_vertical_line_lies_in_open_strip
   · have hu_lt : (u : ℝ) < (u₀ : ℝ) - ε := by
       rw [abs_of_neg (by linarith)] at h_abs
       linarith
-    rcases eq_or_lt_of_le u.2.1 with hu0_eq | hu0_pos
+    rcases eq_or_lt_of_le u.property.1 with hu0_eq | hu0_pos
     · have hu0 : u = 0 := Subtype.ext hu0_eq.symm
       subst hu0
       let z : ℂ := ⟨1 + (1 - (v : ℝ)), 1⟩
       have hz_re : z.re ∈ Icc (1 : ℝ) 2 := by
-        constructor <;> dsimp [z] <;> linarith [v.2.2, v.2.1]
+        constructor <;> dsimp [z] <;> linarith [v.property.2, v.property.1]
       have hz_im : z.im ∈ Ioo ((u₀ : ℝ) + ε) ((u₀ : ℝ) + 1 - ε) :=
         ⟨by dsimp [z]; linarith [hε_u1], by dsimp [z]; linarith [hε_u0, hu_lt]⟩
       refine ⟨z, Complex.mem_reProdIm.mpr ⟨hz_re, hz_im⟩, ?_⟩
@@ -688,36 +688,36 @@ private theorem compact_set_avoiding_vertical_line_lies_in_open_strip
       have h1 : projIcc 0 1 zero_le_one (1 : ℝ) = 1 :=
         projIcc_of_mem zero_le_one ⟨by norm_num, by norm_num⟩
       have hv' : projIcc 0 1 zero_le_one (1 - (v : ℝ)) = unitInterval.symm v :=
-        projIcc_of_mem zero_le_one (unitInterval.symm v).2
+        projIcc_of_mem zero_le_one (unitInterval.symm v).property
       rw [h1, hv']
       apply Quotient.sound
       exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨rfl, rfl, rfl⟩)
     · let z : ℂ := ⟨1 + (1 - (v : ℝ)), (u : ℝ) + 1⟩
       have hz_re : z.re ∈ Icc (1 : ℝ) 2 := by
-        constructor <;> dsimp [z] <;> linarith [v.2.2, v.2.1]
+        constructor <;> dsimp [z] <;> linarith [v.property.2, v.property.1]
       have hz_im : z.im ∈ Ioo ((u₀ : ℝ) + ε) ((u₀ : ℝ) + 1 - ε) :=
         ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩
       refine ⟨z, Complex.mem_reProdIm.mpr ⟨hz_re, hz_im⟩, ?_⟩
       dsimp [mobRectMap, z]
       have hnot : ¬ ((u : ℝ) + 1 ≤ 1) := by linarith
       simp only [hnot, ↓reduceIte, add_sub_cancel_right, add_sub_cancel_left]
-      have hu' : projIcc 0 1 zero_le_one (u : ℝ) = u := projIcc_of_mem zero_le_one u.2
+      have hu' : projIcc 0 1 zero_le_one (u : ℝ) = u := projIcc_of_mem zero_le_one u.property
       have hv' : projIcc 0 1 zero_le_one (1 - (v : ℝ)) = unitInterval.symm v :=
-        projIcc_of_mem zero_le_one (unitInterval.symm v).2
+        projIcc_of_mem zero_le_one (unitInterval.symm v).property
       rw [hu', hv', unitInterval.symm_symm]
   · have hu_gt : (u₀ : ℝ) + ε < (u : ℝ) := by
       rw [abs_of_pos (by linarith)] at h_abs
       linarith
     let z : ℂ := ⟨1 + (v : ℝ), (u : ℝ)⟩
     have hz_re : z.re ∈ Icc (1 : ℝ) 2 := by
-        constructor <;> dsimp [z] <;> linarith [v.2.1, v.2.2]
+        constructor <;> dsimp [z] <;> linarith [v.property.1, v.property.2]
     have hz_im : z.im ∈ Ioo ((u₀ : ℝ) + ε) ((u₀ : ℝ) + 1 - ε) :=
-      ⟨by dsimp [z]; linarith, by dsimp [z]; linarith [u.2.2]⟩
+      ⟨by dsimp [z]; linarith, by dsimp [z]; linarith [u.property.2]⟩
     refine ⟨z, Complex.mem_reProdIm.mpr ⟨hz_re, hz_im⟩, ?_⟩
     dsimp [mobRectMap, z]
-    simp only [u.2.2, ↓reduceIte, add_sub_cancel_left]
-    have hu' : projIcc 0 1 zero_le_one (u : ℝ) = u := projIcc_of_mem zero_le_one u.2
-    have hv' : projIcc 0 1 zero_le_one (v : ℝ) = v := projIcc_of_mem zero_le_one v.2
+    simp only [u.property.2, ↓reduceIte, add_sub_cancel_left]
+    have hu' : projIcc 0 1 zero_le_one (u : ℝ) = u := projIcc_of_mem zero_le_one u.property
+    have hv' : projIcc 0 1 zero_le_one (v : ℝ) = v := projIcc_of_mem zero_le_one v.property
     rw [hu', hv']
 
 private theorem closed_strip_avoids_vertical_line
@@ -982,16 +982,16 @@ theorem mobBdHomeo_symm_mobBd (z : Circle) (hz : mobBd z ∈ bd MobiusBand) :
 noncomputable def crosscapGlueMap {S : Type w} [TopologicalSpace S] {Λ : Set S}
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ))
     (p : ↥(bd MobiusBand)) : ↥(univ \ Λ : Set S) :=
-  ⟨(g (mobBdHomeo.symm p)).1, by
-    have hmem : (g (mobBdHomeo.symm p)).1 ∈ closure Λ \ Λ := by
+  ⟨(g (mobBdHomeo.symm p)).val, by
+    have hmem : (g (mobBdHomeo.symm p)).val ∈ closure Λ \ Λ := by
       rw [← hΛ_open.frontier_eq, ← subBd_eq_frontier]
-      exact (g (mobBdHomeo.symm p)).2
+      exact (g (mobBdHomeo.symm p)).property
     exact ⟨mem_univ _, hmem.2⟩⟩
 
 @[simp]
 theorem crosscapGlueMap_mobBd {S : Type w} [TopologicalSpace S] {Λ : Set S}
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ)) (z : Circle) :
-    (crosscapGlueMap hΛ_open g ⟨mobBd z, bd_mobiusBand.symm ▸ ⟨z, rfl⟩⟩).1 = (g z).1 := by
+    (crosscapGlueMap hΛ_open g ⟨mobBd z, bd_mobiusBand.symm ▸ ⟨z, rfl⟩⟩).val = (g z).val := by
   dsimp [crosscapGlueMap]
   rw [mobBdHomeo_symm_mobBd]
 
@@ -999,7 +999,7 @@ theorem continuous_crosscapGlueMap {S : Type w} [TopologicalSpace S] {Λ : Set S
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ)) :
     Continuous (crosscapGlueMap hΛ_open g) :=
   Continuous.subtype_mk
-    (continuous_subtype_val.comp (g.continuous.comp mobBdHomeo.symm.continuous)) _
+    (continuous_subtypeVal.comp (g.continuous.comp mobBdHomeo.symm.continuous)) _
 
 theorem injective_crosscapGlueMap {S : Type w} [TopologicalSpace S] {Λ : Set S}
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ)) :
@@ -1018,10 +1018,10 @@ theorem range_crosscapGlueMap {S : Type w} [TopologicalSpace S] [ConnectedSpace 
   rw [hbd_eq]
   apply Subset.antisymm
   · rintro _ ⟨p, rfl⟩
-    exact (g (mobBdHomeo.symm p)).2
+    exact (g (mobBdHomeo.symm p)).property
   · intro y hy
-    let z := g.symm ⟨y.1, hy⟩
-    have hz : (g z).1 = y.1 := congrArg Subtype.val (g.apply_symm_apply ⟨y.1, hy⟩)
+    let z := g.symm ⟨y.val, hy⟩
+    have hz : (g z).val = y.val := congrArg Subtype.val (g.apply_symm_apply ⟨y.val, hy⟩)
     refine ⟨mobBdHomeo z, Subtype.ext ?_⟩
     dsimp [crosscapGlueMap]
     rw [mobBdHomeo.symm_apply_apply, hz]
@@ -1041,7 +1041,7 @@ theorem isCappedSplit_crosscap_unpinched {S : Type w} [TopologicalSpace S] [T2Sp
       C_unp 0 = GluedSpace.inr hb_inj '' bd MobiusBand ∧
       range ι_unp = univ \ Λ ∧
       ∀ y : ↥(univ \ Λ : Set S),
-        ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.1 := by
+        ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ Λ : Set S) := isClosed_univ.sdiff hΛ_open
   have : CompactSpace ↥(univ \ Λ : Set S) := isCompact_iff_compactSpace.mp hX_closed.isCompact
@@ -1062,19 +1062,19 @@ theorem isCappedSplit_crosscap_unpinched {S : Type w} [TopologicalSpace S] [T2Sp
     (GluedSpace.continuous_inr hb_inj).isClosedEmbedding (GluedSpace.inr_injective hb_inj)
   let e₁ : ↥(univ \ Λ : Set S) ≃ₜ ↥S₁ := hinl_emb.isEmbedding.toHomeomorph
   let C_unp : Fin 1 → Set S' := ![GluedSpace.inr hb_inj '' bd MobiusBand]
-  let ι_unp : ↥S₁ → S := fun x => (e₁.symm x).1
+  let ι_unp : ↥S₁ → S := fun x => (e₁.symm x).val
   have hι_emb : IsEmbedding ι_unp :=
     hX_closed.isClosedEmbedding_subtypeVal.isEmbedding.comp e₁.symm.isEmbedding
   have hι_inl : ∀ y : ↥(univ \ Λ : Set S),
-      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.1 := by
+      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val := by
     intro y
-    change (e₁.symm (e₁ y)).1 = y.1
+    change (e₁.symm (e₁ y)).val = y.val
     rw [e₁.symm_apply_apply]
   have hι_range : range ι_unp = univ \ Λ := by
     ext x
     constructor
     · rintro ⟨p, rfl⟩
-      exact (e₁.symm p).2
+      exact (e₁.symm p).property
     · intro hx
       exact ⟨e₁ ⟨x, hx⟩, hι_inl ⟨x, hx⟩⟩
   have hiUnion1 : ∀ (F : Fin 1 → Set S'), (⋃ i, F i) = F 0 := by
@@ -1127,7 +1127,7 @@ theorem isCappedSplit_crosscap_unpinched {S : Type w} [TopologicalSpace S] [T2Sp
         · rintro ⟨⟨_, ⟨y, rfl⟩⟩, ⟨p, hp_bd, heq⟩, rfl⟩
           rw [hι_inl y]
           obtain ⟨hp_bd', rfl⟩ := (GluedSpace.inl_eq_inr hb_inj).mp heq.symm
-          exact (g (mobBdHomeo.symm ⟨p, hp_bd'⟩)).2
+          exact (g (mobBdHomeo.symm ⟨p, hp_bd'⟩)).property
       disjoint_D := fun i j hij => (hij (Subsingleton.elim i j)).elim
       compl := by
         rw [hι_range]
@@ -1195,7 +1195,7 @@ theorem pinchMobPair_snd_coe {δ : Circle → ℝ}
       δ (circleTop p.1) + (p.2 : ℝ) * (1 - δ (circleTop p.1) - δ (circleBot p.1)) := by
   have h1 := hδ_bd (circleTop p.1)
   have h2 := hδ_bd (circleBot p.1)
-  have hv := p.2.2
+  have hv := p.2.property
   exact congrArg Subtype.val (projIcc_of_mem zero_le_one
     ⟨by nlinarith [h1.1, h1.2, h2.1, h2.2, hv.1, hv.2],
      by nlinarith [h1.1, h1.2, h2.1, h2.2, hv.1, hv.2]⟩)
@@ -1205,7 +1205,7 @@ theorem pinchMobPair_mem {δ : Circle → ℝ}
     pinchMobPair δ p ∈ mobPinchPairSet δ := by
   have h1 := hδ_bd (circleTop p.1)
   have h2 := hδ_bd (circleBot p.1)
-  have hv := p.2.2
+  have hv := p.2.property
   refine ⟨?_, ?_⟩
   · change δ (circleTop p.1) ≤ ((pinchMobPair δ p).2 : ℝ)
     rw [pinchMobPair_snd_coe hδ_bd]
@@ -1427,16 +1427,16 @@ theorem continuousOn_collarCoords {δ : Circle → ℝ}
   let Q₂ : Set (unitInterval × unitInterval) := {p | 1 - δ (circleBot p.1) ≤ (p.2 : ℝ)}
   have hQ₁_cl : IsClosed Q₁ := by
     have := continuous_circleTop
-    refine isClosed_le (continuous_subtype_val.comp continuous_snd) (by fun_prop)
+    refine isClosed_le (continuous_subtypeVal.comp continuous_snd) (by fun_prop)
   have hQ₂_cl : IsClosed Q₂ := by
     have := continuous_circleBot
-    refine isClosed_le (by fun_prop) (continuous_subtype_val.comp continuous_snd)
+    refine isClosed_le (by fun_prop) (continuous_subtypeVal.comp continuous_snd)
   have hQ_eq : mobCollarPairSet δ = Q₁ ∪ Q₂ := rfl
   have hQ_cl : IsClosed (mobCollarPairSet δ) := hQ₁_cl.union hQ₂_cl
   have : CompactSpace ↥(mobCollarPairSet δ) := isCompact_iff_compactSpace.mp hQ_cl.isCompact
   have hcont_Q₁ : ContinuousOn collarCoordsAux Q₁ := by
     have := continuous_circleTop
-    refine (Continuous.prodMk (continuous_subtype_val.comp continuous_snd)
+    refine (Continuous.prodMk (continuous_subtypeVal.comp continuous_snd)
       (continuous_circleTop.comp continuous_fst)).continuousOn.congr ?_
     intro p hp
     have hlt : (p.2 : ℝ) < 1 / 2 := by
@@ -1446,7 +1446,7 @@ theorem continuousOn_collarCoords {δ : Circle → ℝ}
   have hcont_Q₂ : ContinuousOn collarCoordsAux Q₂ := by
     have h_fn : Continuous (fun p : unitInterval × unitInterval =>
         (1 - (p.2 : ℝ), circleBot p.1)) :=
-      (continuous_const.sub (continuous_subtype_val.comp continuous_snd)).prodMk
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).prodMk
         (continuous_circleBot.comp continuous_fst)
     refine h_fn.continuousOn.congr ?_
     intro p hp
@@ -1459,9 +1459,9 @@ theorem continuousOn_collarCoords {δ : Circle → ℝ}
     hcont_Q₁.union_of_isClosed hcont_Q₂ hQ₁_cl hQ₂_cl
   let A_col := Quotient.mk Surface.mobiusSetoid '' mobCollarPairSet δ
   let q_col : ↥(mobCollarPairSet δ) → ↥A_col :=
-    fun p => ⟨Quotient.mk Surface.mobiusSetoid p.1, ⟨p.1, p.2, rfl⟩⟩
+    fun p => ⟨Quotient.mk Surface.mobiusSetoid p.val, ⟨p.val, p.property, rfl⟩⟩
   have hq_cont : Continuous q_col :=
-    Continuous.subtype_mk (continuous_quotient_mk'.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_quotient_mk'.comp continuous_subtypeVal) _
   have hq_surj : Function.Surjective q_col := by
     rintro ⟨_, ⟨p, hp, rfl⟩⟩
     exact ⟨⟨p, hp⟩, rfl⟩
@@ -1485,7 +1485,7 @@ theorem circleBot_im_eq_zero_iff (u : unitInterval) :
     have hnonneg : 0 ≤ 1 - (1 - 2 * (u : ℝ)) ^ 2 := by
       have : 1 - (1 - 2 * (u : ℝ)) ^ 2 = 4 * (u : ℝ) * (1 - (u : ℝ)) := by ring
       rw [this]
-      nlinarith [u.2.1, u.2.2]
+      nlinarith [u.property.1, u.property.2]
     have h0 : 1 - (1 - 2 * (u : ℝ)) ^ 2 = 0 :=
       (Real.sqrt_eq_zero hnonneg).mp (by linarith)
     have hsq : (1 - 2 * (u : ℝ)) ^ 2 = 1 := by linarith
@@ -1509,7 +1509,7 @@ theorem collarCoordsInv_collarCoords {δ : Circle → ℝ}
     rw [hc]
     dsimp [collarCoordsInv]
     simp only [circleTop_im_nonneg u, ↓reduceIte, mobBdTopU_circleTop,
-      projIcc_of_mem zero_le_one v.2]
+      projIcc_of_mem zero_le_one v.property]
   · have hgt : 1 / 2 < (v : ℝ) := by
       linarith [show 1 - δ (circleBot u) ≤ (v : ℝ) from hp2, (hδ_bd (circleBot u)).2]
     have hnot : ¬ ((v : ℝ) < 1 / 2) := by linarith
@@ -1527,7 +1527,7 @@ theorem collarCoordsInv_collarCoords {δ : Circle → ℝ}
         have ht : mobBdTopU (-1 : Circle) = 1 := by
           apply Subtype.ext; rw [mobBdTopU_coe]; norm_num
         have hv' : projIcc 0 1 zero_le_one (1 - (v : ℝ)) = unitInterval.symm v :=
-          projIcc_of_mem zero_le_one (unitInterval.symm v).2
+          projIcc_of_mem zero_le_one (unitInterval.symm v).property
         rw [ht, hv']
         apply Quotient.sound
         exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨rfl, rfl, rfl⟩)
@@ -1535,11 +1535,11 @@ theorem collarCoordsInv_collarCoords {δ : Circle → ℝ}
         have ht : mobBdTopU (1 : Circle) = 0 := by
           apply Subtype.ext; rw [mobBdTopU_coe]; norm_num
         have hv' : projIcc 0 1 zero_le_one (1 - (v : ℝ)) = unitInterval.symm v :=
-          projIcc_of_mem zero_le_one (unitInterval.symm v).2
+          projIcc_of_mem zero_le_one (unitInterval.symm v).property
         rw [ht, hv']
         apply Quotient.sound
         exact Relation.EqvGen.rel _ _ ⟨rfl, rfl, by simp⟩
-    · simp only [mobBdBotU_circleBot, sub_sub_cancel, projIcc_of_mem zero_le_one v.2]
+    · simp only [mobBdBotU_circleBot, sub_sub_cancel, projIcc_of_mem zero_le_one v.property]
 
 theorem injOn_collarCoords {δ : Circle → ℝ} (hδ_bd : ∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) :
     InjOn collarCoords (Quotient.mk Surface.mobiusSetoid '' mobCollarPairSet δ) := by
@@ -1597,14 +1597,14 @@ theorem image_collarCoords_collar {δ : Circle → ℝ}
       change collarCoordsAux (u, v) ∈ {q : ℝ × Circle | 0 ≤ q.1 ∧ q.1 ≤ δ q.2}
       dsimp [collarCoordsAux]
       simp only [hlt, ↓reduceIte]
-      exact ⟨v.2.1, hp1⟩
+      exact ⟨v.property.1, hp1⟩
     · have hgt : 1 / 2 < (v : ℝ) := by
         linarith [show 1 - δ (circleBot u) ≤ (v : ℝ) from hp2, (hδ_bd (circleBot u)).2]
       have hnot : ¬ ((v : ℝ) < 1 / 2) := by linarith
       change collarCoordsAux (u, v) ∈ {q : ℝ × Circle | 0 ≤ q.1 ∧ q.1 ≤ δ q.2}
       dsimp [collarCoordsAux]
       simp only [hnot, hgt, ↓reduceIte]
-      exact ⟨by linarith [v.2.2], by linarith [show 1 - δ (circleBot u) ≤ (v : ℝ) from hp2]⟩
+      exact ⟨by linarith [v.property.2], by linarith [show 1 - δ (circleBot u) ≤ (v : ℝ) from hp2]⟩
   · intro hq
     obtain ⟨hmem, heq⟩ := collarCoords_collarCoordsInv hδ_bd hq
     exact ⟨collarCoordsInv q, hmem, heq⟩
@@ -1658,7 +1658,7 @@ theorem image_collarCoords_cuff {δ : Circle → ℝ}
 /-- Pinched boundary circle embedding `Circle → MobiusBand`. -/
 noncomputable def pinchMobBd {δ : Circle → ℝ}
     (hδ_cont : Continuous δ) (hδ_bd : ∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) (z : Circle) : MobiusBand :=
-  (pinchMobHomeo hδ_cont hδ_bd (mobBd z)).1
+  (pinchMobHomeo hδ_cont hδ_bd (mobBd z)).val
 
 theorem isEmbedding_pinchMobBd {δ : Circle → ℝ}
     (hδ_cont : Continuous δ) (hδ_bd : ∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) :
@@ -1769,19 +1769,19 @@ noncomputable def crosscapPinchRetract {S : Type w} [TopologicalSpace S] {Λ : S
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ))
     (hb_inj : Function.Injective (crosscapGlueMap hΛ_open g))
     (cMap : ℝ × Circle → S)
-    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).1) :
+    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).val) :
     GluedSpace hb_inj → S :=
   Quotient.lift
     (fun a => match a with
-      | .inl x => x.1
+      | .inl x => x.val
       | .inr y => cMap (collarCoords y.down))
     (by
       have hagree : ∀ z : ↥(bd MobiusBand),
-          (crosscapGlueMap hΛ_open g z).1 = cMap (collarCoords z.1) := by
+          (crosscapGlueMap hΛ_open g z).val = cMap (collarCoords z.val) := by
         intro z
         let w := mobBdHomeo.symm z
-        have hz : z.1 = mobBd w := congrArg Subtype.val (mobBdHomeo.apply_symm_apply z).symm
-        have h1 : (crosscapGlueMap hΛ_open g z).1 = (g w).1 := rfl
+        have hz : z.val = mobBd w := congrArg Subtype.val (mobBdHomeo.apply_symm_apply z).symm
+        have h1 : (crosscapGlueMap hΛ_open g z).val = (g w).val := rfl
         rw [h1, hz, collarCoords_mobBd, hcMap_zero]
       rintro a a' (rfl | ⟨z, rfl, rfl⟩ | ⟨z, rfl, rfl⟩)
       · rfl
@@ -1793,16 +1793,16 @@ theorem crosscapPinchRetract_inl {S : Type w} [TopologicalSpace S] {Λ : Set S}
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ))
     (hb_inj : Function.Injective (crosscapGlueMap hΛ_open g))
     (cMap : ℝ × Circle → S)
-    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).1)
+    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).val)
     (x : ↥(univ \ Λ : Set S)) :
-    crosscapPinchRetract hΛ_open g hb_inj cMap hcMap_zero (GluedSpace.inl hb_inj x) = x.1 := rfl
+    crosscapPinchRetract hΛ_open g hb_inj cMap hcMap_zero (GluedSpace.inl hb_inj x) = x.val := rfl
 
 @[simp]
 theorem crosscapPinchRetract_inr {S : Type w} [TopologicalSpace S] {Λ : Set S}
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↥(subBd Λ))
     (hb_inj : Function.Injective (crosscapGlueMap hΛ_open g))
     (cMap : ℝ × Circle → S)
-    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).1)
+    (hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).val)
     (y : MobiusBand) :
     crosscapPinchRetract hΛ_open g hb_inj cMap hcMap_zero (GluedSpace.inr hb_inj y) =
       cMap (collarCoords y) := rfl
@@ -1822,7 +1822,7 @@ private theorem crosscap_retract_continuous_on_collar
     let S' : Type w := GluedSpace hb_inj
     let S₂ : Set S' := range (GluedSpace.inr hb_inj)
     ∀ (e₂ : MobiusBand ≃ₜ ↑S₂),
-    (∀ y, (e₂ y).1 = GluedSpace.inr hb_inj y) →
+    (∀ y, (e₂ y).val = GluedSpace.inr hb_inj y) →
     let A_col : Set MobiusBand := Quotient.mk Surface.mobiusSetoid '' mobCollarPairSet δ
     let C_col : Set S' := GluedSpace.inr hb_inj '' A_col
     ∀ (f_XII : S' → S),
@@ -1832,7 +1832,7 @@ private theorem crosscap_retract_continuous_on_collar
   have hsub : C_col ⊆ S₂ := image_subset_range _ _
   rw [continuousOn_iff_continuous_domRestrict]
   have hcongr : C_col.domRestrict f_XII =
-      fun x : ↥C_col => cMap (collarCoords (e₂.symm ⟨x.1, hsub x.2⟩)) := by
+      fun x : ↥C_col => cMap (collarCoords (e₂.symm ⟨x.val, hsub x.property⟩)) := by
     ext ⟨_, ⟨y, hy, rfl⟩⟩
     have hmem2 : GluedSpace.inr hb_inj y ∈ S₂ := ⟨y, rfl⟩
     have he₂_y : e₂.symm ⟨GluedSpace.inr hb_inj y, hmem2⟩ = y :=
@@ -1844,17 +1844,17 @@ private theorem crosscap_retract_continuous_on_collar
   refine hcMap_cont.comp ?_
   have hcc := continuousOn_iff_continuous_domRestrict.mp (continuousOn_collarCoords hδ_cont hδ_bd)
   let g_col : ↥C_col → ↥A_col := fun x =>
-    ⟨e₂.symm ⟨x.1, hsub x.2⟩, by
-      obtain ⟨y, hy, heq⟩ := x.2
+    ⟨e₂.symm ⟨x.val, hsub x.property⟩, by
+      obtain ⟨y, hy, heq⟩ := x.property
       have hmem2 : GluedSpace.inr hb_inj y ∈ S₂ := ⟨y, rfl⟩
-      have hx_eq : (⟨x.1, hsub x.2⟩ : ↥S₂) = ⟨GluedSpace.inr hb_inj y, hmem2⟩ :=
+      have hx_eq : (⟨x.val, hsub x.property⟩ : ↥S₂) = ⟨GluedSpace.inr hb_inj y, hmem2⟩ :=
         Subtype.ext heq.symm
       have he₂_y : e₂.symm ⟨GluedSpace.inr hb_inj y, hmem2⟩ = y :=
         (congrArg e₂.symm (Subtype.ext (he₂ y).symm)).trans (e₂.symm_apply_apply y)
       rw [hx_eq, he₂_y]
       exact hy⟩
   have hg_col_cont : Continuous g_col :=
-    Continuous.subtype_mk (e₂.symm.continuous.comp (Continuous.subtype_mk continuous_subtype_val
+    Continuous.subtype_mk (e₂.symm.continuous.comp (Continuous.subtype_mk continuous_subtypeVal
       _)) _
   exact hcc.comp hg_col_cont
 
@@ -1914,7 +1914,7 @@ private theorem crosscap_retract_injective_on_pinched_complement
     let C_col : Set S' := GluedSpace.inr hb_inj '' A_col
     let P₁_XII : Set S' := S₁ ∪ C_col
     ∀ (f_XII : S' → S),
-    (∀ y, f_XII (GluedSpace.inl hb_inj y) = y.1) →
+    (∀ y, f_XII (GluedSpace.inl hb_inj y) = y.val) →
     (∀ (y : MobiusBand), f_XII (GluedSpace.inr hb_inj y) = cMap (collarCoords y)) →
     let ι_XII : ↑P₁_XII → S := fun x => f_XII ↑x
     (∀ x ∈ P₁_XII, f_XII x ∈ univ \ Λ → x ∈ S₁) →
@@ -1943,12 +1943,12 @@ private theorem crosscap_retract_injective_on_pinched_complement
       exact hfx_compl ⟨mem_univ _, hnot⟩
     have hx₁_col : x₁ ∈ C_col := by
       rcases hx₁ with ⟨y, rfl⟩ | hx₁_col
-      · exact (y.2.2 (hf_inl y ▸ h_in_Λ)).elim
+      · exact (y.property.2 (hf_inl y ▸ h_in_Λ)).elim
       · exact hx₁_col
     have hx₂_col : x₂ ∈ C_col := by
       have h_in_Λ' : f_XII x₂ ∈ Λ := hfx ▸ h_in_Λ
       rcases hx₂ with ⟨y, rfl⟩ | hx₂_col
-      · exact (y.2.2 (hf_inl y ▸ h_in_Λ')).elim
+      · exact (y.property.2 (hf_inl y ▸ h_in_Λ')).elim
       · exact hx₂_col
     exact hcol_inj hx₁_col hx₂_col hfx
 
@@ -1981,9 +1981,9 @@ private theorem crosscap_pieces_meet_at_pinched_cuff
     rcases hx1 with ⟨w, hw_eq⟩ | ⟨y₁, hy₁, he₁⟩
     · obtain ⟨hy_bd, _⟩ := (GluedSpace.inl_eq_inr hb_inj).mp hw_eq
       have hp_bd : (p.2 : ℝ) = 0 ∨ (p.2 : ℝ) = 1 := by
-        rcases eq_or_lt_of_le p.2.2.1 with h0 | h0
+        rcases eq_or_lt_of_le p.2.property.1 with h0 | h0
         · exact .inl h0.symm
-        · rcases eq_or_lt_of_le p.2.2.2 with h1 | h1
+        · rcases eq_or_lt_of_le p.2.property.2 with h1 | h1
           · exact .inr h1
           · exact (hy_bd (mobius_interior h0 h1)).elim
       refine ⟨Quotient.mk Surface.mobiusSetoid p, ⟨p, ?_, rfl⟩, rfl⟩
@@ -2025,7 +2025,7 @@ private theorem crosscap_complement_boundary_is_pinched_cuff
     ∀ (f_XII : S' → S),
     (f_XII '' C_XII 0 = subBd D₀) →
     ∀ (e_P₁ : ↑P₁_XII ≃ₜ ↑(univ \ D₀)),
-    (∀ x, f_XII x.1 = (e_P₁ x).1) →
+    (∀ x, f_XII x.val = (e_P₁ x).val) →
     (bd ↑(univ \ D₀) = Subtype.val ⁻¹' subBd D₀) →
     (∀ {α : Type w} (F : Fin 1 → Set α), ⋃ i, F i = F 0) →
     (C_XII 0 ⊆ P₁_XII) →
@@ -2034,7 +2034,7 @@ private theorem crosscap_complement_boundary_is_pinched_cuff
   intro S' P₁_XII C_XII f_XII hf_img_C0 e_P₁ he_P₁ hXD_bd hiUnion1 hC0_sub_P₁ hf_injOn_P₁
   rw [hiUnion1 C_XII]
   have hsub1 : Subtype.val '' bd ↥P₁_XII ⊆ P₁_XII := by
-    rintro _ ⟨x, _, rfl⟩; exact x.2
+    rintro _ ⟨x, _, rfl⟩; exact x.property
   refine (hf_injOn_P₁.image_eq_image_iff hsub1 hC0_sub_P₁).mp ?_
   rw [hf_img_C0]
   have hbd_e : e_P₁ '' bd ↥P₁_XII = bd ↥(univ \ D₀ : Set S) := image_bd_homeomorph e_P₁
@@ -2059,20 +2059,20 @@ private theorem crosscap_retract_continuous_on_base
     let S' : Type w := GluedSpace hb_inj
     let S₁ : Set S' := range (GluedSpace.inl hb_inj)
     ∀ (e₁ : ↑(univ \ Λ) ≃ₜ ↑S₁),
-    (∀ x, (e₁ x).1 = GluedSpace.inl hb_inj x) →
+    (∀ x, (e₁ x).val = GluedSpace.inl hb_inj x) →
     ∀ (f_XII : S' → S),
     (∀ (y : ↑(univ \ Λ)), f_XII (GluedSpace.inl hb_inj y) = ↑y) →
     ContinuousOn f_XII S₁ := by
   intro S' S₁ e₁ he₁ f_XII hf_inl
   rw [continuousOn_iff_continuous_domRestrict]
-  have hcongr : S₁.domRestrict f_XII = fun x : ↥S₁ => (e₁.symm x).1 := by
+  have hcongr : S₁.domRestrict f_XII = fun x : ↥S₁ => (e₁.symm x).val := by
     ext x
-    have hx : x.1 = GluedSpace.inl hb_inj (e₁.symm x) := by
+    have hx : x.val = GluedSpace.inl hb_inj (e₁.symm x) := by
       rw [← he₁, e₁.apply_symm_apply]
-    change f_XII x.1 = (e₁.symm x).1
+    change f_XII x.val = (e₁.symm x).val
     rw [hx, hf_inl]
   rw [hcongr]
-  exact continuous_subtype_val.comp e₁.symm.continuous
+  exact continuous_subtypeVal.comp e₁.symm.continuous
 
 private theorem crosscap_retract_image_is_disc_complement
     {S : Type w}
@@ -2223,8 +2223,8 @@ private theorem marked_crosscap_line_lies_in_middle_piece
   have hu_eq : u = u' := hu'.symm
   subst hu_eq
   refine ⟨Quotient.mk Surface.mobiusSetoid (u, v), ⟨(u, v), ⟨?_, ?_⟩, rfl⟩, rfl⟩
-  · linarith [v.2.1, (hδ_zero (circleTop u)).mpr hu_top]
-  · linarith [v.2.2, (hδ_zero (circleBot u)).mpr hu_bot]
+  · linarith [v.property.1, (hδ_zero (circleTop u)).mpr hu_top]
+  · linarith [v.property.2, (hδ_zero (circleBot u)).mpr hu_bot]
 
 private theorem mobCuffPairSet_subset_collar (δ : Circle → ℝ) :
     mobCuffPairSet δ ⊆ mobCollarPairSet δ := by
@@ -2253,8 +2253,8 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
       (D : Fin 1 → Set S) (f_XII : S' → S) (f_C0 : Circle ≃ₜ ↥(C_XII 0)),
       GM12.IsCrosscapSplit C_XII P₁_XII P₂_XII ι_XII D ∧
       S₁ ⊆ P₁_XII ∧
-      (∀ y : ↥(univ \ Λ : Set S), f_XII (GluedSpace.inl hb_inj y) = y.1) ∧
-      (∀ x : ↥P₁_XII, ι_XII x = f_XII x.1) ∧
+      (∀ y : ↥(univ \ Λ : Set S), f_XII (GluedSpace.inl hb_inj y) = y.val) ∧
+      (∀ x : ↥P₁_XII, ι_XII x = f_XII x.val) ∧
       IsClosedEmbedding ι_XII ∧
       D 0 ⊆ Λ ∧
       closure (D 0) ⊆ closure Λ ∧
@@ -2263,7 +2263,7 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
       C_XII 0 \ (GluedSpace.inr hb_inj '' (mobBd '' W_pts)) ⊆ CollarInt ∧
       (∀ u : unitInterval, circleTop u ∈ W_pts → circleBot u ∈ W_pts →
         GluedSpace.inr hb_inj '' (Quotient.mk Surface.mobiusSetoid '' ({u} ×ˢ univ)) ⊆ P₂_XII) ∧
-      (∀ z ∈ W_pts, (f_C0 z).1 = GluedSpace.inr hb_inj (mobBd z)) := by
+      (∀ z ∈ W_pts, (f_C0 z).val = GluedSpace.inr hb_inj (mobBd z)) := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ Λ : Set S) := isClosed_univ.sdiff hΛ_open
   have : CompactSpace ↥(univ \ Λ : Set S) := isCompact_iff_compactSpace.mp hX_closed.isCompact
@@ -2321,9 +2321,9 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
   let P₂_XII : Set S' := GluedSpace.inr hb_inj '' A_mid
   let C_XII : Fin 1 → Set S' := ![GluedSpace.inr hb_inj '' A_cuff]
   let f_XII : S' → S := crosscapPinchRetract hΛ_open g hb_inj cMap hcMap_zero
-  have hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.1 := fun _ => rfl
+  have hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.val := fun _ => rfl
   have hf_inr : ∀ y, f_XII (GluedSpace.inr hb_inj y) = cMap (collarCoords y) := fun _ => rfl
-  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.1
+  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.val
   have hS₁_cl : IsClosed S₁ := hinl_emb.isClosed_range
   have hC_col_cl : IsClosed C_col := hinr_emb.isClosedMap _ hA_col_cl
   have : CompactSpace ↥P₁_XII := isCompact_iff_compactSpace.mp (hS₁_cl.union hC_col_cl).isCompact
@@ -2338,7 +2338,7 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
     hf_S₁_cont.union_of_isClosed hf_col_cont hS₁_cl hC_col_cl
   have hf_img_S₁ : f_XII '' S₁ = univ \ Λ := by
     ext y
-    exact ⟨by rintro ⟨_, ⟨x, rfl⟩, rfl⟩; exact x.2,
+    exact ⟨by rintro ⟨_, ⟨x, rfl⟩, rfl⟩; exact x.property,
       fun hy => ⟨GluedSpace.inl hb_inj ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, rfl⟩⟩
   have hf_img_col : f_XII '' C_col = closure Λ \ D₀ := by
     change f_XII '' (GluedSpace.inr hb_inj '' A_col) = closure Λ \ D₀
@@ -2376,14 +2376,14 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
   obtain ⟨hXD_surf, _, hXD_bd, _⟩ := compl_open_isSurface hS hD₀_open hOArc_D₀ hout_D₀
   have hP₁_surf : IsSurface ↥P₁_XII := isSurface_of_homeo e_P₁.symm hXD_surf
   let e_pinch := pinchMobHomeo hδ_cont hδ_bd
-  let j_P₂ : MobiusBand → S' := fun p => GluedSpace.inr hb_inj (e_pinch p).1
+  let j_P₂ : MobiusBand → S' := fun p => GluedSpace.inr hb_inj (e_pinch p).val
   have hj_P₂_emb : IsClosedEmbedding j_P₂ :=
     hinr_emb.comp (hA_mid_cl.isClosedEmbedding_subtypeVal.comp e_pinch.isClosedEmbedding)
   have hj_P₂_range : range j_P₂ = P₂_XII := by
     ext x
     constructor
     · rintro ⟨p, rfl⟩
-      exact ⟨(e_pinch p).1, (e_pinch p).2, rfl⟩
+      exact ⟨(e_pinch p).val, (e_pinch p).property, rfl⟩
     · rintro ⟨q, hq, rfl⟩
       exact ⟨e_pinch.symm ⟨q, hq⟩, by dsimp [j_P₂]; rw [e_pinch.apply_symm_apply]⟩
   let e_P₂ : MobiusBand ≃ₜ ↥P₂_XII :=
@@ -2582,10 +2582,10 @@ theorem exists_striped_disc_in_S₂_crosscap {S : Type w} [TopologicalSpace S] [
       IsClosedDisc D ∧
       K_sub ⊆ D ∧
       D ∩ (S₁ ∩ S₂) ⊆ discBd D ∧
-      D ∩ H'.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (H_path j.1).U ∧
+      D ∩ H'.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (H_path j.val).U ∧
       ∀ j : {i : Fin φ // i ≠ i₀},
-        (H_path j.1).U ⊆ D ∧
-        (H_path j.1).U ∩ discBd D = {a' j.1, b' j.1} := by
+        (H_path j.val).U ⊆ D ∧
+        (H_path j.val).U ∩ discBd D = {a' j.val, b' j.val} := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ Λ : Set S) := isClosed_univ.sdiff hΛ_open
   have : CompactSpace ↥(univ \ Λ : Set S) := isCompact_iff_compactSpace.mp hX_closed.isCompact
@@ -2600,7 +2600,7 @@ theorem exists_striped_disc_in_S₂_crosscap {S : Type w} [TopologicalSpace S] [
     (GluedSpace.continuous_inr hb_inj).isClosedEmbedding (GluedSpace.inr_injective hb_inj)
   let K_all : Set MobiusBand :=
     (GluedSpace.inr hb_inj ⁻¹' K_sub) ∪
-      ⋃ j : {i : Fin φ // i ≠ i₀}, Quotient.mk Surface.mobiusSetoid '' ({u_pt j.1} ×ˢ univ)
+      ⋃ j : {i : Fin φ // i ≠ i₀}, Quotient.mk Surface.mobiusSetoid '' ({u_pt j.val} ×ˢ univ)
   have hK_all_cl : IsClosed K_all := by
     refine (hK_sub_cl.preimage (GluedSpace.continuous_inr hb_inj)).union ?_
     exact isClosed_iUnion_of_finite fun j =>
@@ -2615,17 +2615,18 @@ theorem exists_striped_disc_in_S₂_crosscap {S : Type w} [TopologicalSpace S] [
       exact Set.disjoint_left.mp hK_sub_disj hy_sub hy_L
     · obtain ⟨j, hj⟩ := mem_iUnion.mp hy_vert
       exact Set.disjoint_left.mp
-        (disjoint_mobVertical_of_ne (hu_int j.1).1 (hu_int j.1).2 (fun h => j.2 (hu_inj h)))
+        (disjoint_mobVertical_of_ne (hu_int j.val).1 (hu_int j.val).2 (fun h => j.property
+            (hu_inj h)))
         hj hy_i₀
   obtain ⟨D_mob, ⟨ψ_mob⟩, hK_sub_D_mob, hD_mob_disj, hbd_sub_D_mob, hvert_D_mob⟩ :=
     exists_striped_disc_in_mobiusBand (u_pt i₀) (hu_int i₀).1 (hu_int i₀).2 hK_all_cl hK_all_disj
   let D : Set (GluedSpace hb_inj) := GluedSpace.inr hb_inj '' D_mob
   have hD_S₂ : D ⊆ range (GluedSpace.inr hb_inj) := image_subset_range _ _
-  let f_D : ↥D_mob → GluedSpace hb_inj := fun p => GluedSpace.inr hb_inj p.1
+  let f_D : ↥D_mob → GluedSpace hb_inj := fun p => GluedSpace.inr hb_inj p.val
   have hf_D_emb : IsEmbedding f_D := hinr_emb.isEmbedding.comp IsEmbedding.subtypeVal
   have hf_D_range : range f_D = D := by
     ext x
-    exact ⟨by rintro ⟨p, rfl⟩; exact ⟨p.1, p.2, rfl⟩,
+    exact ⟨by rintro ⟨p, rfl⟩; exact ⟨p.val, p.property, rfl⟩,
       by rintro ⟨p, hp, rfl⟩; exact ⟨⟨p, hp⟩, rfl⟩⟩
   let e_D : ↥D_mob ≃ₜ ↥D := hf_D_emb.toHomeomorph.trans (Homeomorph.setCongr hf_D_range)
   have hD_disc : IsClosedDisc D := ⟨ψ_mob.trans e_D⟩
@@ -2657,10 +2658,10 @@ theorem exists_striped_disc_in_S₂_crosscap {S : Type w} [TopologicalSpace S] [
         refine mem_iUnion.mpr ⟨⟨i, hi⟩, ?_⟩
         rwa [hH_path_U i]
   · intro j
-    have hsub_j : Quotient.mk Surface.mobiusSetoid '' ({u_pt j.1} ×ˢ univ) ⊆ K_all :=
+    have hsub_j : Quotient.mk Surface.mobiusSetoid '' ({u_pt j.val} ×ˢ univ) ⊆ K_all :=
       fun p hp => .inr (mem_iUnion.mpr ⟨j, hp⟩)
-    obtain ⟨hj_sub, hj_bd⟩ := hvert_D_mob (u_pt j.1) (hu_int j.1).1 (hu_int j.1).2 hsub_j
-    rw [hH_path_U j.1, hL j.1, hdiscBd_D, ha' j.1, hb' j.1]
+    obtain ⟨hj_sub, hj_bd⟩ := hvert_D_mob (u_pt j.val) (hu_int j.val).1 (hu_int j.val).2 hsub_j
+    rw [hH_path_U j.val, hL j.val, hdiscBd_D, ha' j.val, hb' j.val]
     refine ⟨image_mono hj_sub, ?_⟩
     rw [← Set.image_inter (GluedSpace.inr_injective hb_inj), hj_bd, image_pair]
 
@@ -2883,7 +2884,7 @@ private theorem drawing_on_added_crosscap_is_rigid
     let e_sub := (Fintype.equivFin {i : Fin φ // i ≠ i₀}).symm
     obtain ⟨hPU_D, hF_D, hPU_bd, hD_U_fin⟩ :=
       reindex_striped_disc H_path e_sub hPU_inter hPF_D hD_bd hD_U
-    have hNo_both : ∀ k, ¬ (a' (e_sub k).1 ∈ P.V ∧ b' (e_sub k).1 ∈ P.V) := by
+    have hNo_both : ∀ k, ¬ (a' (e_sub k).val ∈ P.V ∧ b' (e_sub k).val ∈ P.V) := by
       rintro k ⟨ha_j, hb_j⟩
       let j := e_sub k
       let bd_emb : Circle → S' := fun z => GluedSpace.inr hb_inj (mobBd z)
@@ -2900,30 +2901,31 @@ private theorem drawing_on_added_crosscap_is_rigid
           exact ⟨z, rfl⟩
       let e_C0 : Circle ≃ₜ ↥(C_unp 0) :=
         hbd_emb.toHomeomorph.trans (Homeomorph.setCongr hbd_range)
-      have he_C0_coe : ∀ z : Circle, (e_C0 z).1 = GluedSpace.inr hb_inj (mobBd z) :=
+      have he_C0_coe : ∀ z : Circle, (e_C0 z).val = GluedSpace.inr hb_inj (mobBd z) :=
         fun _ => rfl
       have hPU_C0 : P.U ⊆ C_unp 0 := hS12_inter ▸ hPU_inter
       let A_circ : Set Circle := bd_emb ⁻¹' P.U
-      have hA_eq : A_circ = range (fun s : unitInterval => e_C0.symm ⟨(ψ_P s).1, hPU_C0 (ψ_P s).2⟩)
+      have hA_eq : A_circ = range (fun s : unitInterval => e_C0.symm ⟨(ψ_P s).val,
+          hPU_C0 (ψ_P s).property⟩)
         := by
         ext z
         constructor
         · intro hz
-          have hz_PU : (e_C0 z).1 ∈ P.U := hz
-          refine ⟨ψ_P.symm ⟨(e_C0 z).1, hz_PU⟩, ?_⟩
+          have hz_PU : (e_C0 z).val ∈ P.U := hz
+          refine ⟨ψ_P.symm ⟨(e_C0 z).val, hz_PU⟩, ?_⟩
           apply e_C0.injective
           rw [e_C0.apply_symm_apply]
           apply Subtype.ext
-          change (ψ_P (ψ_P.symm ⟨(e_C0 z).1, hz_PU⟩)).1 = (e_C0 z).1
-          exact congrArg Subtype.val (ψ_P.apply_symm_apply ⟨(e_C0 z).1, hz_PU⟩)
+          change (ψ_P (ψ_P.symm ⟨(e_C0 z).val, hz_PU⟩)).val = (e_C0 z).val
+          exact congrArg Subtype.val (ψ_P.apply_symm_apply ⟨(e_C0 z).val, hz_PU⟩)
         · rintro ⟨s, rfl⟩
-          change (e_C0 (e_C0.symm ⟨(ψ_P s).1, hPU_C0 (ψ_P s).2⟩)).1 ∈ P.U
+          change (e_C0 (e_C0.symm ⟨(ψ_P s).val, hPU_C0 (ψ_P s).property⟩)).val ∈ P.U
           rw [e_C0.apply_symm_apply]
-          exact (ψ_P s).2
+          exact (ψ_P s).property
       have hA_conn : IsPreconnected A_circ := by
         rw [hA_eq]
         refine isPreconnected_range (e_C0.symm.continuous.comp ?_)
-        exact Continuous.subtype_mk (continuous_subtype_val.comp ψ_P.continuous) _
+        exact Continuous.subtype_mk (continuous_subtypeVal.comp ψ_P.continuous) _
       have hwa_i₀_not : w_a i₀ ∉ A_circ := by
         intro h
         have ha_PU : a' i₀ ∈ P.U := ha'_mobBd i₀ ▸ h
@@ -2933,22 +2935,22 @@ private theorem drawing_on_added_crosscap_is_rigid
         intro h
         have hb_PU : b' i₀ ∈ P.U := hb'_mobBd i₀ ▸ h
         exact disjoint_left.mp havoid (Or.inl hb_PU) (hL_line i₀).right_mem
-      have hwa_j_mem : w_a j.1 ∈ A_circ := by
-        change GluedSpace.inr hb_inj (mobBd (w_a j.1)) ∈ P.U
-        rw [← ha'_mobBd j.1]
+      have hwa_j_mem : w_a j.val ∈ A_circ := by
+        change GluedSpace.inr hb_inj (mobBd (w_a j.val)) ∈ P.U
+        rw [← ha'_mobBd j.val]
         exact P.V_subset_U ha_j
-      have hneg_wa_j_mem : - w_a j.1 ∈ A_circ := by
-        rw [← hwb_eq_neg j.1]
-        change GluedSpace.inr hb_inj (mobBd (w_b j.1)) ∈ P.U
-        rw [← hb'_mobBd j.1]
+      have hneg_wa_j_mem : - w_a j.val ∈ A_circ := by
+        rw [← hwb_eq_neg j.val]
+        change GluedSpace.inr hb_inj (mobBd (w_b j.val)) ∈ P.U
+        rw [← hb'_mobBd j.val]
         exact P.V_subset_U hb_j
       exact not_mem_and_neg_mem_of_isPreconnected_circle hA_conn hwa_i₀_not hneg_wa_i₀_not
-        (w_a j.1) ⟨hwa_j_mem, hneg_wa_j_mem⟩
+        (w_a j.val) ⟨hwa_j_mem, hneg_wa_j_mem⟩
     obtain ⟨U₀, hU₀_open, hU₀_cl, hU₀_D, hU₀_bd, hU₀_disj⟩ :=
       openDisc_of_chord_in_striped_disc hS' hD_disc (Subset.refl _) hD_U_fin
-        (fun k => (hH_path (e_sub k).1).1 ▸ hL_line (e_sub k).1)
-        (fun k => (hH_path (e_sub k).1).2.2.1)
-        (fun k => ⟨(hH_path (e_sub k).1).2.2.2.1, (hH_path (e_sub k).1).2.2.2.2⟩)
+        (fun k => (hH_path (e_sub k).val).1 ▸ hL_line (e_sub k).val)
+        (fun k => (hH_path (e_sub k).val).2.2.1)
+        (fun k => ⟨(hH_path (e_sub k).val).2.2.2.1, (hH_path (e_sub k).val).2.2.2.2⟩)
         (fun k => (hD_paths (e_sub k)).2)
         hPU_D hF_D hPU_bd hF_line hF_U hP_sub_H' hP_path hNo_both
     exact ⟨U₀, hU₀_open, hU₀_cl, hU₀_D.trans hD_S₂, hU₀_bd, hU₀_disj⟩
@@ -2982,12 +2984,12 @@ private theorem crosscap_lines_meet_base_at_ends
     have hu_eq : u_pt i = u' := hu'.symm
     subst hu_eq
     obtain ⟨hy_bd, _⟩ := (GluedSpace.inl_eq_inr hb_inj).mp hy_eq
-    rcases eq_or_lt_of_le v.2.1 with hv0 | hv0
+    rcases eq_or_lt_of_le v.property.1 with hv0 | hv0
     · left
       have hv0' : v = 0 := Subtype.ext hv0.symm
       subst hv0'
       exact (ha'_inr i).symm
-    · rcases eq_or_lt_of_le v.2.2 with hv1 | hv1
+    · rcases eq_or_lt_of_le v.property.2 with hv1 | hv1
       · right
         have hv1' : v = 1 := Subtype.ext hv1
         subst hv1'
@@ -3163,8 +3165,8 @@ private theorem pinched_crosscap_preserves_boundary_order
     (hΛ_open : IsOpen Λ) (g : Circle ≃ₜ ↑(subBd Λ))
     (hb_inj : Injective (crosscapGlueMap hΛ_open g)) :
     let t_model := crosscapModelAngle φ
-    let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.1)
-    let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.1))
+    let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.val)
+    let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.val))
     ∀ (a' b' : Fin φ → GluedSpace hb_inj),
     (∀ i, a' i = GluedSpace.inr hb_inj (mobBd (w_a i))) →
     (∀ i, b' i = GluedSpace.inr hb_inj (mobBd (w_b i))) →
@@ -3184,8 +3186,8 @@ private theorem pinched_crosscap_preserves_boundary_order
   · rw [List.getElem_append_right (by simp; omega)]
     simp only [List.length_ofFn, List.getElem_ofFn]
     let j : Fin φ := ⟨k - φ, by simp at hk; omega⟩
-    have hk_eq : k = φ + j.1 := by dsimp [j]; omega
-    change (f_C0 (Circle.exp (t_model k))).1 = b' j
+    have hk_eq : k = φ + j.val := by dsimp [j]; omega
+    change (f_C0 (Circle.exp (t_model k))).val = b' j
     rw [hk_eq, hb'_mobBd j]
     exact hf_C0_W (w_b j) (.inr ⟨j, rfl⟩)
 
@@ -3318,8 +3320,8 @@ private theorem realize_marked_crosscap_boundary
     {φ : ℕ} (hφ : 3 ≤ φ) (a b : Fin φ → S)
     (hOrder : GM12.IsListedInOrderOn (subBd Λ) (List.ofFn a ++ List.ofFn b)) :
     ∃ g : Circle ≃ₜ ↥(subBd Λ),
-      (∀ i : Fin φ, (g (Circle.exp (crosscapModelAngle φ i.1))).1 = a i) ∧
-      (∀ i : Fin φ, (g (Circle.exp (crosscapModelAngle φ (φ + i.1)))).1 = b i) := by
+      (∀ i : Fin φ, (g (Circle.exp (crosscapModelAngle φ i.val))).val = a i) ∧
+      (∀ i : Fin φ, (g (Circle.exp (crosscapModelAngle φ (φ + i.val)))).val = b i) := by
   obtain ⟨f₀, t₀, ht₀_mono, ht₀_bd, ht₀_val⟩ := hOrder
   have hlen_ab : (List.ofFn a ++ List.ofFn b).length = 2 * φ := by simp [two_mul]
   have ht₀_bd' : ∀ k < 2 * φ, t₀ k < t₀ 0 + 2 * Real.pi :=
@@ -3331,22 +3333,22 @@ private theorem realize_marked_crosscap_boundary
     exists_circle_homeo_matching_angles (2 * φ) (by omega) t₀ t_model
       ht₀_mono ht_model_mono ht₀_bd' ht_model_bd
   let g : Circle ≃ₜ ↥(subBd Λ) := h_circ.symm.trans f₀
-  let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.1)
-  let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.1))
-  have hg_wa : ∀ i : Fin φ, (g (w_a i)).1 = a i := by
+  let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.val)
+  let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.val))
+  have hg_wa : ∀ i : Fin φ, (g (w_a i)).val = a i := by
     intro i
-    have h1 : h_circ.symm (w_a i) = Circle.exp (t₀ i.1) :=
-      h_circ.symm_apply_eq.mpr (hh_circ i.1 (by omega)).symm
-    change (f₀ (h_circ.symm (w_a i))).1 = a i
-    rw [h1, ht₀_val i.1 (by simp; omega)]
+    have h1 : h_circ.symm (w_a i) = Circle.exp (t₀ i.val) :=
+      h_circ.symm_apply_eq.mpr (hh_circ i.val (by omega)).symm
+    change (f₀ (h_circ.symm (w_a i))).val = a i
+    rw [h1, ht₀_val i.val (by simp; omega)]
     rw [List.getElem_append_left (by simp)]
     simp only [List.getElem_ofFn]
-  have hg_wb : ∀ i : Fin φ, (g (w_b i)).1 = b i := by
+  have hg_wb : ∀ i : Fin φ, (g (w_b i)).val = b i := by
     intro i
-    have h1 : h_circ.symm (w_b i) = Circle.exp (t₀ (φ + i.1)) :=
-      h_circ.symm_apply_eq.mpr (hh_circ (φ + i.1) (by omega)).symm
-    change (f₀ (h_circ.symm (w_b i))).1 = b i
-    rw [h1, ht₀_val (φ + i.1) (by simp)]
+    have h1 : h_circ.symm (w_b i) = Circle.exp (t₀ (φ + i.val)) :=
+      h_circ.symm_apply_eq.mpr (hh_circ (φ + i.val) (by omega)).symm
+    change (f₀ (h_circ.symm (w_b i))).val = b i
+    rw [h1, ht₀_val (φ + i.val) (by simp)]
     rw [List.getElem_append_right (by simp)]
     simp only [List.length_ofFn, Nat.add_sub_cancel_left, List.getElem_ofFn]
   exact ⟨g, hg_wa, hg_wb⟩
@@ -3357,13 +3359,13 @@ private theorem crosscap_base_inclusion_and_retraction
     (anchor : S) (hanchor : anchor ∈ univ \ Λ)
     (ι_unp : ↥(range (GluedSpace.inl hb_inj)) → S) (hι_cont : Continuous ι_unp)
     (hι_unp_inl : ∀ y : ↥(univ \ Λ : Set S),
-      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.1) :
+      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val) :
     let K : Set S := univ \ Λ
     let S' := GluedSpace hb_inj
     let S₁ : Set S' := range (GluedSpace.inl hb_inj)
     ∃ (g_unp : S → S') (f_unp : S' → S),
       (∀ y (hy : y ∈ K), g_unp y = GluedSpace.inl hb_inj ⟨y, hy⟩) ∧
-      (∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.1) ∧
+      (∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.val) ∧
       ContinuousOn g_unp K ∧ Set.LeftInvOn f_unp g_unp K ∧
       g_unp '' K = S₁ ∧ ContinuousOn f_unp (g_unp '' K) := by
   intro K S' S₁
@@ -3377,7 +3379,7 @@ private theorem crosscap_base_inclusion_and_retraction
   have hg_unp_mem : ∀ y (hy : y ∈ K), g_unp y = GluedSpace.inl hb_inj ⟨y, hy⟩ := by
     intro y hy
     simp only [g_unp, hy, ↓reduceDIte]
-  have hf_unp_inl : ∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.1 := by
+  have hf_unp_inl : ∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.val := by
     intro y
     have hx : GluedSpace.inl hb_inj y ∈ S₁ := ⟨y, rfl⟩
     simp only [f_unp, hx, ↓reduceDIte]
@@ -3445,17 +3447,17 @@ private theorem assemble_rigid_span_on_added_crosscap
     (hK_comp : IsCompact (univ \ Λ))
     (hHU : H.U ⊆ (univ \ Λ))
     (g : Circle ≃ₜ ↑(subBd Λ))
-    (hwb_eq_neg : ∀ (i : Fin φ), (fun i : Fin φ => Circle.exp (crosscapModelAngle φ (φ + i.1))) i
-      = -(fun i : Fin φ => Circle.exp (crosscapModelAngle φ i.1)) i)
+    (hwb_eq_neg : ∀ (i : Fin φ), (fun i : Fin φ => Circle.exp (crosscapModelAngle φ (φ + i.val))) i
+      = -(fun i : Fin φ => Circle.exp (crosscapModelAngle φ i.val)) i)
     (ha_inj : Injective a)
     (hb_inj_fn : Injective b)
     (hab_ne : ∀ (i j : Fin φ), a i ≠ b j)
     (u_pt : Fin φ → unitInterval)
     (hu_int : ∀ (i : Fin φ), 0 < ↑(u_pt i) ∧ ↑(u_pt i) < 1)
     (htop_upt : ∀ (i : Fin φ), circleTop (u_pt i) = (fun i : Fin φ => Circle.exp
-      (crosscapModelAngle φ i.1)) i)
+      (crosscapModelAngle φ i.val)) i)
     (hbot_upt : ∀ (i : Fin φ), circleBot (u_pt i) = (fun i : Fin φ => Circle.exp
-      (crosscapModelAngle φ (φ + i.1))) i)
+      (crosscapModelAngle φ (φ + i.val))) i)
     (hu_inj : Injective u_pt)
     (hb_inj : Injective (crosscapGlueMap hΛ_open g))
     [this : T2Space (GluedSpace hb_inj)]
@@ -3488,11 +3490,11 @@ private theorem assemble_rigid_span_on_added_crosscap
       hfg_unp_inv H hHU).V)
     (hb'_V : ∀ i : Fin φ, g_unp (b i) ∈ (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont'
       hfg_unp_inv H hHU).V)
-    (hinr_mobBd : ∀ z : Circle, GluedSpace.inr hb_inj (mobBd z) = g_unp (g z).1)
+    (hinr_mobBd : ∀ z : Circle, GluedSpace.inr hb_inj (mobBd z) = g_unp (g z).val)
     (ha'_mobBd : ∀ i : Fin φ, g_unp (a i) =
-      GluedSpace.inr hb_inj (mobBd (Circle.exp (crosscapModelAngle φ i.1))))
+      GluedSpace.inr hb_inj (mobBd (Circle.exp (crosscapModelAngle φ i.val))))
     (hb'_mobBd : ∀ i : Fin φ, g_unp (b i) =
-      GluedSpace.inr hb_inj (mobBd (Circle.exp (crosscapModelAngle φ (φ + i.1)))))
+      GluedSpace.inr hb_inj (mobBd (Circle.exp (crosscapModelAngle φ (φ + i.val)))))
     (ha'_inr : ∀ i : Fin φ, g_unp (a i) = GluedSpace.inr hb_inj ⟦(u_pt i, 0)⟧)
     (hb'_inr : ∀ i : Fin φ, g_unp (b i) = GluedSpace.inr hb_inj ⟦(u_pt i, 1)⟧)
     (hL_line : ∀ i : Fin φ, IsLineWithEnds
@@ -3514,8 +3516,8 @@ private theorem assemble_rigid_span_on_added_crosscap
       Tnew ∧ ∃ (H' : Drawing Tnew) (η' : SpanEmbedding H' G) (T' : Set (Hypergraph Tnew (Set Tnew)
       × Hypergraph Tnew (Set Tnew))), IsSigmaSpan G H' η' θ_star φ T_star T' := by
   let K := univ \ Λ
-  let w_a := fun i : Fin φ => Circle.exp (crosscapModelAngle φ i.1)
-  let w_b := fun i : Fin φ => Circle.exp (crosscapModelAngle φ (φ + i.1))
+  let w_a := fun i : Fin φ => Circle.exp (crosscapModelAngle φ i.val)
+  let w_b := fun i : Fin φ => Circle.exp (crosscapModelAngle φ (φ + i.val))
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   let S₂ := range (GluedSpace.inr hb_inj)
@@ -3544,7 +3546,7 @@ private theorem assemble_rigid_span_on_added_crosscap
     rw [bd_mobiusBand] at hy_bd
     obtain ⟨z, rfl⟩ := hy_bd
     rw [hinr_mobBd z, hH₁_U]
-    exact mem_image_of_mem g_unp (hSubBd_sub_U (g z).2)
+    exact mem_image_of_mem g_unp (hSubBd_sub_U (g z).property)
   have hS12_sub_U : S₁ ∩ S₂ ⊆ H'.U := by
     rw [hS12_inter, hH'_U]
     exact hC_unp_0_sub_H₁.trans subset_union_left
@@ -3754,15 +3756,15 @@ theorem theorem_3_3_proof : GM15Theorem33Statement.{u, v, w} := by
   have hHU : H.U ⊆ K := fun y hy => ⟨mem_univ y, fun h => GM11.region_subset hΛ h hy⟩
   obtain ⟨g, hg_wa_model, hg_wb_model⟩ := realize_marked_crosscap_boundary (Λ := Λ) hφ a b hOrder_ab
   let t_model := crosscapModelAngle φ
-  let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.1)
-  let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.1))
-  have hg_wa : ∀ i, (g (w_a i)).1 = a i := hg_wa_model
-  have hg_wb : ∀ i, (g (w_b i)).1 = b i := hg_wb_model
+  let w_a : Fin φ → Circle := fun i => Circle.exp (t_model i.val)
+  let w_b : Fin φ → Circle := fun i => Circle.exp (t_model (φ + i.val))
+  have hg_wa : ∀ i, (g (w_a i)).val = a i := hg_wa_model
+  have hg_wb : ∀ i, (g (w_b i)).val = b i := hg_wb_model
   have hwb_eq_neg : ∀ i : Fin φ, w_b i = - w_a i := by
     intro i
-    change Circle.exp (crosscapModelAngle φ (φ + i.1)) =
-      - Circle.exp (crosscapModelAngle φ i.1)
-    rw [crosscapModelAngle_add_phi i.2, circle_exp_add_pi]
+    change Circle.exp (crosscapModelAngle φ (φ + i.val)) =
+      - Circle.exp (crosscapModelAngle φ i.val)
+    rw [crosscapModelAngle_add_phi i.isLt, circle_exp_add_pi]
   have hNodup_ab_iff := List.nodup_append'.mp hNodup_ab
   have ha_inj : Function.Injective a := List.nodup_ofFn.mp hNodup_ab_iff.1
   have hb_inj_fn : Function.Injective b := List.nodup_ofFn.mp hNodup_ab_iff.2.1
@@ -3771,7 +3773,7 @@ theorem theorem_3_3_proof : GM15Theorem33Statement.{u, v, w} := by
       hNodup_ab_iff.2.2 (List.mem_ofFn.mpr ⟨i, rfl⟩) (h ▸ List.mem_ofFn.mpr ⟨j, rfl⟩)
   let u_pt : Fin φ → unitInterval := fun i => mobBdTopU (w_a i)
   have hwa_im_pos : ∀ i : Fin φ, 0 < (w_a i : ℂ).im := fun i => by
-    obtain ⟨h0, hpi⟩ := crosscapModelAngle_mem_Ioo_pi i.2
+    obtain ⟨h0, hpi⟩ := crosscapModelAngle_mem_Ioo_pi i.isLt
     exact circle_exp_im_pos_of_mem_Ioo h0 hpi
   have hwb_im_nonpos : ∀ i : Fin φ, (w_b i : ℂ).im ≤ 0 := fun i => by
     rw [hwb_eq_neg i]
@@ -3779,7 +3781,7 @@ theorem theorem_3_3_proof : GM15Theorem33Statement.{u, v, w} := by
     linarith [hwa_im_pos i]
   have hu_int : ∀ i : Fin φ, 0 < (u_pt i : ℝ) ∧ (u_pt i : ℝ) < 1 := by
     intro i
-    obtain ⟨h0, hpi⟩ := crosscapModelAngle_mem_Ioo_pi i.2
+    obtain ⟨h0, hpi⟩ := crosscapModelAngle_mem_Ioo_pi i.isLt
     obtain ⟨hre1, hre2⟩ := circle_exp_re_mem_Ioo_of_mem_Ioo h0 hpi
     change 0 < (mobBdTopU (w_a i) : ℝ) ∧ (mobBdTopU (w_a i) : ℝ) < 1
     rw [mobBdTopU_coe]
@@ -3852,13 +3854,13 @@ theorem theorem_3_3_proof : GM15Theorem33Statement.{u, v, w} := by
   have ha'_V : ∀ i, a' i ∈ H₁.V := fun i => by rw [hH₁_V]; exact ⟨a i, (hab_mem i).1.1, rfl⟩
   have hb'_V : ∀ i, b' i ∈ H₁.V := fun i => by rw [hH₁_V]; exact ⟨b i, (hab_mem i).2.1, rfl⟩
   have hinr_mobBd : ∀ z : Circle,
-      GluedSpace.inr hb_inj (mobBd z) = g_unp (g z).1 := by
+      GluedSpace.inr hb_inj (mobBd z) = g_unp (g z).val := by
     intro z
     have hbd : mobBd z ∈ bd MobiusBand := by rw [bd_mobiusBand]; exact ⟨z, rfl⟩
-    have hzK : (g z).1 ∈ K := hHU (hSubBd_sub_U (g z).2)
-    have hb_z : b_glue ⟨mobBd z, hbd⟩ = ⟨(g z).1, hzK⟩ :=
+    have hzK : (g z).val ∈ K := hHU (hSubBd_sub_U (g z).property)
+    have hb_z : b_glue ⟨mobBd z, hbd⟩ = ⟨(g z).val, hzK⟩ :=
       Subtype.ext (crosscapGlueMap_mobBd hΛ_open g z)
-    rw [hg_unp_mem (g z).1 hzK, ← hb_z]
+    rw [hg_unp_mem (g z).val hzK, ← hb_z]
     exact ((GluedSpace.inl_eq_inr hb_inj).mpr ⟨hbd, rfl⟩).symm
   have ha'_mobBd : ∀ i, a' i = GluedSpace.inr hb_inj (mobBd (w_a i)) := by
     intro i

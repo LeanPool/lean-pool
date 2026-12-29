@@ -197,11 +197,11 @@ theorem exists_transaction_no_internal_in_bar {P_set : Set (Graph α β)}
   classical
   rcases htrans with ⟨A, B, hdisj, hfence, hends⟩
   have hex_sub : ∀ P : P_set, ∃ Q : Graph α β,
-      Q ≤ P.1 ∧ ∃ a ∈ A, ∃ b ∈ B,
+      Q ≤ P.val ∧ ∃ a ∈ A, ∃ b ∈ B,
         S.IsOmegaPathWithEnds Q a b ∧
         Disjoint (pathInternalVerts S.G Q) S.Ω.bar := by
     intro P
-    obtain ⟨a₀, ha₀, b₀, hb₀, hP₀⟩ := hends P.1 P.2
+    obtain ⟨a₀, ha₀, b₀, hb₀, hP₀⟩ := hends P.val P.property
     obtain ⟨a, haA, b, hbB, Q, hQP, hQ_ft⟩ :=
       hP₀.1.exists_isFromToPathWithEnds ha₀ hb₀
     have hab_ne : a ≠ b := fun h => disjoint_left.mp hfence.2.2.1 haA (h ▸ hbB)
@@ -226,7 +226,7 @@ theorem exists_transaction_no_internal_in_bar {P_set : Set (Graph α β)}
     by_contra hne
     obtain ⟨a₁, _, _, _, hQ₁, _⟩ := hf_ends P₁
     have ha₁_Q₂ : a₁ ∈ V(f P₂) := heq ▸ hQ₁.1.left_mem
-    exact disjoint_left.mp (hdisj.2 P₁.2 P₂.2 (Subtype.ext_iff.not.mp hne))
+    exact disjoint_left.mp (hdisj.2 P₁.property P₂.property (Subtype.ext_iff.not.mp hne))
       ((hf_le P₁).vertexSet_mono hQ₁.1.left_mem)
       ((hf_le P₂).vertexSet_mono ha₁_Q₂)
   have hcard_eq : P_set'.ncard = P_set.ncard := by
@@ -245,7 +245,7 @@ theorem exists_transaction_no_internal_in_bar {P_set : Set (Graph α β)}
     obtain ⟨a, _, b, _, hQ, _⟩ := hf_ends P
     exact ⟨a, b, hQ⟩
   · rintro Q₁ ⟨P₁, rfl⟩ Q₂ ⟨P₂, rfl⟩ hne
-    exact (hdisj.2 P₁.2 P₂.2 (fun h => hne (congrArg f (Subtype.ext h)))).mono
+    exact (hdisj.2 P₁.property P₂.property (fun h => hne (congrArg f (Subtype.ext h)))).mono
       (hf_le P₁).vertexSet_mono (hf_le P₂).vertexSet_mono
   · rintro Q ⟨P, rfl⟩
     obtain ⟨a, haA, b, hbB, hQ, _⟩ := hf_ends P

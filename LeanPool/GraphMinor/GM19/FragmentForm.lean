@@ -209,9 +209,9 @@ theorem exists_split (hT : IsClosedSurface T) {Δ E β : Set T} (hΔ : IsClosedD
   have hDE : D ⊆ E := by rw [hEun]; exact subset_union_left
   have hDE' : D' ⊆ E := by rw [hEun]; exact subset_union_right
   obtain ⟨f, hf0, hf1⟩ := hl
-  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).1
-  have hbβ : b ∈ β := (f _).2
-  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).1 ≠ b
+  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).val
+  have hbβ : b ∈ β := (f _).property
+  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).val ≠ b
     := fun hr he ↦ hr (f.injective (Subtype.ext he))
   have hbs : b ≠ s := fun he ↦
     hb_ne (r := 0) (fun h ↦ by have := congrArg Subtype.val h; norm_num at this) (hf0.trans he.symm)

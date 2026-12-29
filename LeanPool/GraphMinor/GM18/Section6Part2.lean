@@ -64,21 +64,21 @@ theorem exists_fresh_isPlaceHeart [Infinite β] (P : PartialPatchwork Ω α β)
   let _ : Fintype ℒ := hℒ.finite.fintype
   let eℒ : ℒ ≃ Fin (Fintype.card ℒ) := Fintype.equivFin ℒ
   let emb : ℕ ↪ ((P.G.edgeSet)ᶜ : Set β) := Infinite.natEmbedding ((P.G.edgeSet)ᶜ : Set β)
-  let d₀ : β := (emb 0).1
+  let d₀ : β := (emb 0).val
   let newEdge : RootedHypergraph α β → β := fun A ↦
-    if hA : A ∈ ℒ then (emb (eℒ ⟨A, hA⟩).1).1 else d₀
+    if hA : A ∈ ℒ then (emb (eℒ ⟨A, hA⟩).val).val else d₀
   have hinj : Set.InjOn newEdge ℒ := by
     intro A₁ hA₁ A₂ hA₂ hEq
     dsimp only [newEdge] at hEq
     rw [dite_eq_left hA₁, dite_eq_left hA₂] at hEq
-    have hemb_eq : emb (eℒ ⟨A₁, hA₁⟩).1 = emb (eℒ ⟨A₂, hA₂⟩).1 := Subtype.ext hEq
+    have hemb_eq : emb (eℒ ⟨A₁, hA₁⟩).val = emb (eℒ ⟨A₂, hA₂⟩).val := Subtype.ext hEq
     have hfin_eq : eℒ ⟨A₁, hA₁⟩ = eℒ ⟨A₂, hA₂⟩ := Fin.ext (emb.injective hemb_eq)
     exact congrArg Subtype.val (eℒ.injective hfin_eq)
   have hfresh : ∀ ⦃A⦄, A ∈ ℒ → newEdge A ∉ P.G.edgeSet := by
     intro A hA
     dsimp only [newEdge]
     rw [dite_eq_left hA]
-    exact (emb (eℒ ⟨A, hA⟩).1).2
+    exact (emb (eℒ ⟨A, hA⟩).val).property
   have hnotMem : ∀ ⦃A⦄, A ∈ ℒ → newEdge A ∉ (rootedLocationCore P.G ℒ).edgeSet :=
     fun _ hA hc ↦ hfresh hA (mem_rootedLocationCore_edgeSet_iff.1 hc).1
   exact ⟨newEdge, mkPlaceHeart P hℒ newEdge hinj hnotMem,

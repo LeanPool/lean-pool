@@ -34,7 +34,7 @@ theorem exists_subline_between {S : Type*} [TopologicalSpace S] [T2Space S]
   let p : unitInterval → S := fun t => (e t).val
   let s := e.symm ⟨x,hx⟩
   let t := e.symm ⟨y,hy⟩
-  have hpc : Continuous p := continuous_subtype_val.comp e.continuous
+  have hpc : Continuous p := continuous_subtypeVal.comp e.continuous
   have hpi : Function.Injective p := fun _ _ he => e.injective (Subtype.ext he)
   have hs : p s = x := congrArg Subtype.val (e.apply_symm_apply _)
   have ht : p t = y := congrArg Subtype.val (e.apply_symm_apply _)

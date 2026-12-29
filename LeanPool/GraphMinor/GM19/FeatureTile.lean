@@ -187,22 +187,22 @@ theorem exists_tile_order {J : Type*} [Finite J] [Nonempty J] (l r : J → ℝ) 
     have hy0 := fun j hj ↦ (hyle j hj).trans (hxn0 j hj)
     obtain ⟨s, m, hs₁, hs₂⟩ := hcov p
     obtain ⟨t, ht⟩ := hTo s
-    have htk : t.1 < k := t.2
-    have ht₁ : sq t.1 = s := by
+    have htk : t.val < k := t.isLt
+    have ht₁ : sq t.val = s := by
       apply hinj
-      rw [hsq t.1 htk]
+      rw [hsq t.val htk]
       exact ht
-    have ht₂ : (m : ℝ) = (m - n t.1 : ℤ) + n t.1 := by push_cast; ring
+    have ht₂ : (m : ℝ) = (m - n t.val : ℤ) + n t.val := by push_cast; ring
     rw [← ht₁] at hs₁ hs₂
-    set M : ℤ := m - N (sq t.1) with hM
+    set M : ℤ := m - N (sq t.val) with hM
     have hs₁' : o t + M ≤ p := by
-      have e := hx t.1 htk
-      have e₂ : (m : ℝ) = M + n t.1 := by simp only [hM, n]; push_cast; ring
+      have e := hx t.val htk
+      have e₂ : (m : ℝ) = M + n t.val := by simp only [hM, n]; push_cast; ring
       rw [e₂] at hs₁
-      have : o ⟨t.1, htk⟩ = o t := rfl
+      have : o ⟨t.val, htk⟩ = o t := rfl
       linarith
-    have hs₂' : p ≤ r (sq t.1) + n t.1 + M := by
-      have e₂ : (m : ℝ) = M + n t.1 := by simp only [hM, n]; push_cast; ring
+    have hs₂' : p ≤ r (sq t.val) + n t.val + M := by
+      have e₂ : (m : ℝ) = M + n t.val := by simp only [hM, n]; push_cast; ring
       rw [e₂] at hs₂
       linarith
     have hp₃ : o ⟨0, hk0⟩ < p := by
@@ -215,21 +215,21 @@ theorem exists_tile_order {J : Type*} [Finite J] [Nonempty J] (l r : J → ℝ) 
       have h₁ : M < 1 := by
         by_contra hc
         have h₂ : (1 : ℝ) ≤ M := by exact_mod_cast (not_lt.mp hc)
-        have h₃ := h0 t.1 htk
-        have : o ⟨t.1, htk⟩ = o t := rfl
+        have h₃ := h0 t.val htk
+        have : o ⟨t.val, htk⟩ = o t := rfl
         linarith
       have h₂ : -1 < M := by
         by_contra hc
         have h₂ : (M : ℝ) ≤ -1 := by exact_mod_cast (not_lt.mp hc)
-        have h₃ := hy0 t.1 htk
+        have h₃ := hy0 t.val htk
         linarith
       omega
     rw [hM₀] at hs₁' hs₂'
     simp only [Int.cast_zero, add_zero] at hs₁' hs₂'
-    rcases lt_trichotomy t.1 i with h₁ | h₁ | h₁
-    · have h₂ := hyle t.1 htk
-      have h₃ : xn t.1 ≤ o ⟨i, h⟩ := by
-        have h₄ : t.1 + 1 < k := by omega
+    rcases lt_trichotomy t.val i with h₁ | h₁ | h₁
+    · have h₂ := hyle t.val htk
+      have h₃ : xn t.val ≤ o ⟨i, h⟩ := by
+        have h₄ : t.val + 1 < k := by omega
         simp only [hxn, h₄, dite_eq_left]
         exact o.monotone (Fin.mk_le_mk.mpr h₁)
       have h₄ := hxlt i h
@@ -245,8 +245,8 @@ theorem exists_tile_order {J : Type*} [Finite J] [Nonempty J] (l r : J → ℝ) 
   have heq : ∀ i (h : i < k), r (sq i) + n i = xn i := fun i h ↦ le_antisymm (hyle i h) (hgap i h)
   refine ⟨k, sq, n, hk0, fun s ↦ ?_, hinjS, fun i hi ↦ ?_, ?_⟩
   · obtain ⟨t, ht⟩ := hTo s
-    refine ⟨t.1, t.2, hinj ?_⟩
-    rw [hsq t.1 t.2]
+    refine ⟨t.val, t.isLt, hinj ?_⟩
+    rw [hsq t.val t.isLt]
     exact ht
   · rw [heq i (by omega), hx _ hi]
     simp only [hxn, hi, dite_eq_left]
@@ -348,7 +348,7 @@ theorem exists_cuff_order {Y : Type*} [TopologicalSpace Y] {C : Set Y}
     ∃ (k : ℕ) (sq : ℕ → J) (fl : ℕ → Bool) (m : ℕ → ℝ → ℝ), 0 < k ∧ (∀ s, ∃ i < k, sq i = s) ∧
       (∀ i < k, ∀ j < k, sq i = sq j → i = j) ∧
       (∀ i < k, ContinuousOn (m i) (Icc 0 1) ∧ StrictMonoOn (m i) (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1,
-        (φ (ee (m i u))).1 = γ (sq i) (ofs (fl i) u)) ∧
+        (φ (ee (m i u))).val = γ (sq i) (ofs (fl i) u)) ∧
       (∀ i, i + 1 < k → m i 1 = m (i + 1) 0) ∧ m (k - 1) 1 = m 0 0 + 1 := by
   have hlift := fun s ↦ exists_lift φ (hc s) (hC s)
   choose m₀ hm₀ hm₁ using hlift
@@ -367,7 +367,7 @@ theorem exists_cuff_order {Y : Type*} [TopologicalSpace Y] {C : Set Y}
       exact h₁
   choose e he using hdir
   set M : J → ℝ → ℝ := fun s u ↦ m₀ s (ofs (e s) u) with hM
-  have hM₁ : ∀ s, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (M s u))).1 = γ s (ofs (e s) u)
+  have hM₁ : ∀ s, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (M s u))).val = γ s (ofs (e s) u)
     := fun s u hu ↦ hm₁ s _ (ofs_mem hu)
   have hMc : ∀ s, ContinuousOn (M s) (Icc 0 1) := fun s ↦ by
     have h₁ : Continuous (ofs (e s)) := by
@@ -403,8 +403,8 @@ theorem exists_cuff_order {Y : Type*} [TopologicalSpace Y] {C : Set Y}
     refine ⟨rfl, ?_⟩
     have : (n : ℝ) = n' := by linarith
     exact_mod_cast this) (fun x ↦ by
-    obtain ⟨s, v, hv, hve⟩ := hcov _ (φ (ee x)).2
-    have h₁ : (φ (ee (M s (ofs (e s) v)))).1 = (φ (ee x)).1 := by
+    obtain ⟨s, v, hv, hve⟩ := hcov _ (φ (ee x)).property
+    have h₁ : (φ (ee (M s (ofs (e s) v)))).val = (φ (ee x)).val := by
       rw [hM₁ s _ (ofs_mem hv), ofs_ofs, hve]
     obtain ⟨n, hn⟩ := ee_eq_iff.mp (φ.injective (Subtype.ext h₁))
     refine ⟨s, -n, ?_⟩

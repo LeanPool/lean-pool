@@ -126,7 +126,7 @@ theorem exists_cyclicPerm_from_circle {α S : Type*} [TopologicalSpace S] {F : S
   let e₀ : Fin Y.ncard ≃ Y := (finCongr hCard.symm).trans (Fintype.equivFin Y).symm
   let ν₀ : Fin Y.ncard → S := fun i => ν (e₀ i).val
   have hν₀ : Function.Injective ν₀ := fun i j h =>
-    e₀.injective (Subtype.ext (hinj (e₀ i).2 (e₀ j).2 h))
+    e₀.injective (Subtype.ext (hinj (e₀ i).property (e₀ j).property h))
   obtain ⟨perm, τ, hPerm, hτ, hBounds, hEq⟩ := exists_increasing_circle_angles φ ν₀ hν₀
     (fun i => hYF _ (e₀ i).property)
   let e : Fin Y.ncard ≃ Y := (Equiv.ofBijective perm hPerm).trans e₀

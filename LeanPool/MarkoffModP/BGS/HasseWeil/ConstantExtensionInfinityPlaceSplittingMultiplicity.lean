@@ -708,7 +708,7 @@ noncomputable def
       (Ideal.span ({Polynomial.X} : Set C[X])).primesOver
         (integralClosure C[X] (ExactConstantExtension C N S)) := by
   exact
-    { toFun := fun q => ⟨q.1.asIdeal, q.1.isPrime, ⟨q.2.symm⟩⟩
+    { toFun := fun q => ⟨q.val.asIdeal, q.val.isPrime, ⟨q.property.symm⟩⟩
       invFun := fun P => by
         let oC := Ideal.span ({Polynomial.X} : Set C[X])
         have hNX : algebraMap C[X] N (Polynomial.X : C[X]) ≠ 0 := by
@@ -750,13 +750,13 @@ noncomputable def
           intro hzero
           apply hEX
           exact congrArg Subtype.val hzero
-        letI : P.1.LiesOver oC := P.2.2
+        letI : P.val.LiesOver oC := P.property.2
         have hXmem : algebraMap C[X]
             (integralClosure C[X] (ExactConstantExtension C N S))
-              (Polynomial.X : C[X]) ∈ P.1 :=
-          (Ideal.mem_of_liesOver P.1 oC Polynomial.X).mp
+              (Polynomial.X : C[X]) ∈ P.val :=
+          (Ideal.mem_of_liesOver P.val oC Polynomial.X).mp
             (Ideal.mem_span_singleton_self Polynomial.X)
-        have hPNeBot : P.1 ≠ ⊥ := by
+        have hPNeBot : P.val ≠ ⊥ := by
           intro hbot
           apply hAX
           rw [hbot] at hXmem
@@ -766,9 +766,9 @@ noncomputable def
           exact hXmem
         let q : HeightOneSpectrum
             (integralClosure C[X] (ExactConstantExtension C N S)) :=
-          ⟨P.1, P.2.1, hPNeBot⟩
+          ⟨P.val, P.property.1, hPNeBot⟩
         refine ⟨q, ?_⟩
-        exact (Ideal.over_def P.1 oC).symm
+        exact (Ideal.over_def P.val oC).symm
       left_inv := by
         intro q
         apply Subtype.ext
@@ -803,8 +803,8 @@ private theorem
         (integralClosure C[X] (ExactConstantExtension C N S)) :=
       (exactConstantExtensionOldToCReciprocalNormalizationMap C S N).toAlgebra
     ((exactConstantExtensionPresentedInfinityPlaceEquivCReciprocalPrimes
-        C S N q).1).under (integralClosure C[X] N) =
-      exactConstantExtensionInfinityDownstairsIdeal C S N q.1 := by
+        C S N q).val).under (integralClosure C[X] N) =
+      exactConstantExtensionInfinityDownstairsIdeal C S N q.val := by
   let e := exactConstantExtensionPresentedToCReciprocalNormalizationRingEquiv
     C S N
   let f := exactConstantExtensionOldToCReciprocalNormalizationMap C S N
@@ -812,10 +812,10 @@ private theorem
       (integralClosure C[X] (ExactConstantExtension C N S)) :=
     f.toAlgebra
   ext x
-  change e.symm (f x) ∈ q.1.asIdeal ↔
+  change e.symm (f x) ∈ q.val.asIdeal ↔
     Algebra.TensorProduct.includeRight
       (R := C) (A := S) (B := integralClosure C[X] N) x ∈
-        q.1.asIdeal
+        q.val.asIdeal
   have hx : e.symm (f x) =
       Algebra.TensorProduct.includeRight
         (R := C) (A := S) (B := integralClosure C[X] N) x := by
@@ -849,8 +849,8 @@ private theorem primesOverEquivOfAlgebraEq_under
     let g := integralClosureAlgHomOfAlgebraEq R L A a b h f
     letI : Algebra A (@integralClosure R L _ _ a) := f.toAlgebra
     letI : Algebra A (@integralClosure R L _ _ b) := g.toAlgebra
-    ((primesOverEquivOfAlgebraEq R L a b h p P).1).under A =
-      P.1.under A := by
+    ((primesOverEquivOfAlgebraEq R L a b h p P).val).under A =
+      P.val.under A := by
   subst b
   rfl
 
@@ -928,7 +928,7 @@ theorem exactConstantExtensionPresentedInfinityPlaceEquiv_under
     infinityPlaceUnder C N (ExactConstantExtension C N S)
         (exactConstantExtensionPresentedInfinityPlaceEquiv
           C S N hExact q) =
-      exactConstantExtensionDownstairsInfinityPlace C S N q.1 q.2 := by
+      exactConstantExtensionDownstairsInfinityPlace C S N q.val q.property := by
   classical
   let : DecidableEq C := infinityBridgeDecidableEqConstants C
   let : DecidableEq (RatFunc C) :=
@@ -987,17 +987,17 @@ theorem exactConstantExtensionPresentedInfinityPlaceEquiv_under
   let : Algebra B₀ B :=
     (infinityIntegralClosureMap C N E).toAlgebra
   let : SMul B₀ B := Algebra.toSMul
-  change (Ideal.map (algebraMap A B) P.1).under
+  change (Ideal.map (algebraMap A B) P.val).under
       B₀ =
     Ideal.map
       (algebraMap A₀ B₀)
-      (exactConstantExtensionInfinityDownstairsIdeal C S N q.1)
-  have hAffine : P.1.under A₀ =
-      exactConstantExtensionInfinityDownstairsIdeal C S N q.1 := by
+      (exactConstantExtensionInfinityDownstairsIdeal C S N q.val)
+  have hAffine : P.val.under A₀ =
+      exactConstantExtensionInfinityDownstairsIdeal C S N q.val := by
     let P₀ :=
       exactConstantExtensionPresentedInfinityPlaceEquivCReciprocalPrimes
         C S N q
-    have hTransport : P.1.under A₀ = P₀.1.under A₀ := by
+    have hTransport : P.val.under A₀ = P₀.val.under A₀ := by
       exact primesOverEquivOfAlgebraEq_under
         C[X] E A₀ a b h
         (Ideal.span ({Polynomial.X} : Set C[X])) f₀ P₀
@@ -1016,17 +1016,17 @@ theorem exactConstantExtensionPresentedInfinityPlaceEquiv_under
       apply Subtype.ext
       rfl
   have hMax :
-      (Ideal.map (algebraMap A₀ B₀) (P.1.under A₀)).IsMaximal := by
+      (Ideal.map (algebraMap A₀ B₀) (P.val.under A₀)).IsMaximal := by
     rw [hAffine]
     change (exactConstantExtensionDownstairsInfinityPlace
-      C S N q.1 q.2).1.IsMaximal
+      C S N q.val q.property).val.IsMaximal
     infer_instance
-  have hNe : Ideal.map (algebraMap A B) P.1 ≠ ⊤ := by
+  have hNe : Ideal.map (algebraMap A B) P.val ≠ ⊤ := by
     change (exactConstantExtensionPresentedInfinityPlaceEquiv
-      C S N hExact q).1 ≠ ⊤
+      C S N hExact q).val ≠ ⊤
     exact (exactConstantExtensionPresentedInfinityPlaceEquiv
-      C S N hExact q).2.1.ne_top
-  rw [Ideal.under_map_eq_map_under P.1 hMax hNe, hAffine]
+      C S N hExact q).property.1.ne_top
+  rw [Ideal.under_map_eq_map_under P.val hMax hNe, hAffine]
 
 /-- The residue field of a presented reciprocal prime is the residue field of
 the corresponding actual `C`-infinity place. -/
@@ -1039,9 +1039,9 @@ noncomputable def exactConstantExtensionPresentedInfinityResidueFieldRingEquiv
       exactConstantExtensionField C N S hExact
     letI : Algebra (RatFunc C) (ExactConstantExtension C N S) :=
       exactConstantExtensionBaseAlgebra C (RatFunc C) N S
-    q.1.asIdeal.ResidueField ≃+*
+    q.val.asIdeal.ResidueField ≃+*
       (exactConstantExtensionPresentedInfinityPlaceEquiv
-        C S N hExact q).1.ResidueField := by
+        C S N hExact q).val.ResidueField := by
   letI : DecidableEq C := infinityBridgeDecidableEqConstants C
   letI : DecidableEq (RatFunc C) :=
     infinityBridgeDecidableEqRatFuncConstants C
@@ -1058,25 +1058,25 @@ noncomputable def exactConstantExtensionPresentedInfinityResidueFieldRingEquiv
   let qA : IsDedekindDomain.HeightOneSpectrum
       (@integralClosure C[X] E _ _
         (ratFuncExtensionReciprocalPolynomialAlgebra C E)) :=
-    IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e q.1
+    IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e q.val
   let P := (exactConstantExtensionCReciprocalPrimesEquivActual
     C S N hExact)
       (exactConstantExtensionPresentedInfinityPlaceEquivCReciprocalPrimes
         C S N q)
-  have hqA : qA.asIdeal = P.1 := by
+  have hqA : qA.asIdeal = P.val := by
     rfl
-  let affineResidue : q.1.asIdeal.ResidueField ≃+*
+  let affineResidue : q.val.asIdeal.ResidueField ≃+*
       qA.asIdeal.ResidueField :=
-    heightOneResidueFieldRingEquiv e q.1
+    heightOneResidueFieldRingEquiv e q.val
   letI : Algebra C[X] E :=
     ratFuncExtensionReciprocalPolynomialAlgebra C E
   let A := integralClosure C[X] E
-  let idealResidue : qA.asIdeal.ResidueField ≃+* P.1.ResidueField :=
-    Ideal.residueFieldRingEquiv qA.asIdeal P.1 (RingEquiv.refl A)
+  let idealResidue : qA.asIdeal.ResidueField ≃+* P.val.ResidueField :=
+    Ideal.residueFieldRingEquiv qA.asIdeal P.val (RingEquiv.refl A)
       (by
-        change qA.asIdeal = P.1.comap (RingHom.id A)
+        change qA.asIdeal = P.val.comap (RingHom.id A)
         rw [Ideal.comap_id, hqA])
-  let affineResidue' : q.1.asIdeal.ResidueField ≃+* P.1.ResidueField :=
+  let affineResidue' : q.val.asIdeal.ResidueField ≃+* P.val.ResidueField :=
     affineResidue.trans idealResidue
   let B := RatFuncInfinityIntegralClosure C E
   let o := Ideal.span ({Polynomial.X} : Set C[X])
@@ -1087,16 +1087,16 @@ noncomputable def exactConstantExtensionPresentedInfinityResidueFieldRingEquiv
       (Algebra.algebraMapSubmonoid A o.primeCompl) B :=
     ratFuncInfinityIntegralClosure_isLocalization_reciprocal C E
   let M := Algebra.algebraMapSubmonoid A o.primeCompl
-  have hPUnder : P.1.under C[X] = o := P.2.2.over.symm
-  have hdisj : Disjoint (M : Set A) (P.1 : Set A) :=
+  have hPUnder : P.val.under C[X] = o := P.property.2.over.symm
+  have hdisj : Disjoint (M : Set A) (P.val : Set A) :=
     mappedPrimeCompl_disjoint_of_under_eq
-      C[X] A o P.1 hPUnder
-  let Q := Ideal.map (algebraMap A B) P.1
+      C[X] A o P.val hPUnder
+  let Q := Ideal.map (algebraMap A B) P.val
   letI : Q.IsPrime :=
-    IsLocalization.isPrime_of_isPrime_disjoint M B P.1 P.2.1 hdisj
-  let localResidue : P.1.ResidueField ≃+* Q.ResidueField :=
-    localizationResidueFieldRingEquiv A B M P.1 hdisj
-  change q.1.asIdeal.ResidueField ≃+* Q.ResidueField
+    IsLocalization.isPrime_of_isPrime_disjoint M B P.val P.property.1 hdisj
+  let localResidue : P.val.ResidueField ≃+* Q.ResidueField :=
+    localizationResidueFieldRingEquiv A B M P.val hdisj
+  change q.val.asIdeal.ResidueField ≃+* Q.ResidueField
   exact affineResidue'.trans localResidue
 
 section InfinityRamification
@@ -1405,22 +1405,22 @@ theorem exactConstantExtensionInfinityPlace_ramificationIdx_eq_one
     apply Subtype.ext
     have inertiaElement_eq_one
         (u : infinityPlaceInertiaGroup C N
-          (ExactConstantExtension C N S) Q) : u.1 = 1 := by
+          (ExactConstantExtension C N S) Q) : u.val = 1 := by
       have hquot : exactConstantExtensionConstantQuotient
-          C N N S hExact u.1 = 1 := by
+          C N N S hExact u.val = 1 := by
         apply AlgEquiv.ext
         intro s
-        have hinertia := AddSubgroup.mem_inertia.mp u.2
+        have hinertia := AddSubgroup.mem_inertia.mp u.property
           (algebraMap S (RatFuncInfinityIntegralClosure C
             (ExactConstantExtension C N S)) s)
         rw [exactConstantExtensionConstantQuotient_action_on_infinityNormalization
           C S N hExact] at hinertia
-        let : Q.1.IsPrime := Q.2.1
+        let : Q.val.IsPrime := Q.property.1
         exact infinitySplitting_eq_of_algebraMap_sub_mem_prime S
           (RatFuncInfinityIntegralClosure C
-            (ExactConstantExtension C N S)) Q.1 _ _ hinertia
+            (ExactConstantExtension C N S)) Q.val _ _ hinertia
       exact infinitySplitting_constantQuotient_eq_one_imp_eq_one
-        C N S hExact u.1 hquot
+        C N S hExact u.val hquot
     have hgOne := inertiaElement_eq_one g
     have hhOne := inertiaElement_eq_one h
     exact hgOne.trans hhOne.symm

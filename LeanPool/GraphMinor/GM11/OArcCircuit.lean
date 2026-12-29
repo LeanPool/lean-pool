@@ -81,8 +81,8 @@ theorem eq_of_oArc_subset [T2Space S] {F₁ F : Set S} (h₁ : IsOArc F₁) (h :
   let T : Set ℝ := Icc 0 (2 * Real.pi) ∩ p ⁻¹' F₁
   have hTc : IsCompact T := isCompact_Icc.inter_right (hc₁.isClosed.preimage hp)
   have hcT : CompactSpace T := isCompact_iff_compactSpace.mp hTc
-  let j : T → F₁ := fun t => ⟨p t.1, t.2.2⟩
-  have hjc : Continuous j := Continuous.subtype_mk (hp.comp continuous_subtype_val) _
+  let j : T → F₁ := fun t => ⟨p t.val, t.property.2⟩
+  have hjc : Continuous j := Continuous.subtype_mk (hp.comp continuous_subtypeVal) _
   have hjb : Function.Bijective j := by
     constructor
     · rintro ⟨s, hs₁, hs₂⟩ ⟨t, ht₁, ht₂⟩ hst
@@ -111,8 +111,8 @@ theorem eq_of_oArc_subset [T2Space S] {F₁ F : Set S} (h₁ : IsOArc F₁) (h :
       exact ⟨⟨t, ⟨ht.1, ht.2.le⟩, hy⟩, rfl⟩
   have hT2 : T2Space F₁ := inferInstance
   let J := hjc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j hjb)
-  let g : Circle → ℝ := fun z => (J.symm (φ z)).1
-  have hgc : Continuous g := continuous_subtype_val.comp (J.symm.continuous.comp φ.continuous)
+  let g : Circle → ℝ := fun z => (J.symm (φ z)).val
+  have hgc : Continuous g := continuous_subtypeVal.comp (J.symm.continuous.comp φ.continuous)
   refine not_injective_circle_real hgc fun x y hxy => φ.injective (J.symm.injective ?_)
   exact Subtype.ext hxy
 
@@ -161,8 +161,8 @@ theorem edge_subset_of_oArc [T2Space S] [ConnectedSpace S] {N : Drawing S} {F e 
       · rintro rfl
         exact hsV (hγ.one e he)
     have hcT : CompactSpace T' := isCompact_iff_compactSpace.mp hT'c
-    let j : T' → K := fun s => ⟨γ e s.1, s.2⟩
-    have hjc : Continuous j := Continuous.subtype_mk (hc.comp continuous_subtype_val) _
+    let j : T' → K := fun s => ⟨γ e s.val, s.property⟩
+    have hjc : Continuous j := Continuous.subtype_mk (hc.comp continuous_subtypeVal) _
     have hjb : Function.Bijective j := by
       constructor
       · rintro ⟨s₁, h₁⟩ ⟨s₂, h₂⟩ hs
@@ -171,18 +171,18 @@ theorem edge_subset_of_oArc [T2Space S] [ConnectedSpace S] {N : Drawing S} {F e 
         obtain ⟨s, -, hs⟩ := (hγ.image e he).superset (hpe θ hθ)
         exact ⟨⟨s, θ, hθ, hs.symm⟩, Subtype.ext hs⟩
     let J := hjc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j hjb)
-    have hJ : ∀ y, γ e (J.symm y).1 = y.1 := fun y => by
+    have hJ : ∀ y, γ e (J.symm y).val = y.val := fun y => by
       have := congrArg Subtype.val (J.apply_symm_apply y)
       exact this
-    have hmemK : ∀ θ : Icc (-ε) ε, p θ.1 ∈ K := fun θ => ⟨θ.1, θ.2, rfl⟩
+    have hmemK : ∀ θ : Icc (-ε) ε, p θ.val ∈ K := fun θ => ⟨θ.val, θ.property, rfl⟩
     let f : ℝ → ℝ := fun θ =>
-      ((J.symm ⟨p (projIcc (-ε) ε (by linarith) θ).1, hmemK _⟩).1.1 : ℝ)
+      ((J.symm ⟨p (projIcc (-ε) ε (by linarith) θ).val, hmemK _⟩).val.val : ℝ)
     have hfc : Continuous f := by
-      refine continuous_subtype_val.comp (continuous_subtype_val.comp (J.symm.continuous.comp ?_))
-      exact Continuous.subtype_mk (hp.comp (continuous_subtype_val.comp continuous_projIcc)) _
-    have hfγ : ∀ θ ∈ Icc (-ε) ε, ∃ s : I, s.1 = f θ ∧ γ e s = p θ := by
+      refine continuous_subtypeVal.comp (continuous_subtypeVal.comp (J.symm.continuous.comp ?_))
+      exact Continuous.subtype_mk (hp.comp (continuous_subtypeVal.comp continuous_projIcc)) _
+    have hfγ : ∀ θ ∈ Icc (-ε) ε, ∃ s : I, s.val = f θ ∧ γ e s = p θ := by
       intro θ hθ
-      refine ⟨(J.symm ⟨p (projIcc (-ε) ε (by linarith) θ).1, hmemK _⟩).1, rfl, ?_⟩
+      refine ⟨(J.symm ⟨p (projIcc (-ε) ε (by linarith) θ).val, hmemK _⟩).val, rfl, ?_⟩
       rw [hJ]
       simp [projIcc_of_mem _ hθ]
     have hfi : InjOn f (Icc (-ε) ε) := by
@@ -221,8 +221,8 @@ theorem edge_subset_of_oArc [T2Space S] [ConnectedSpace S] {N : Drawing S} {F e 
       · have h₁ := h ha h0' (by linarith)
         have h₂ := h h0' hb hε
         exact ⟨(min_le_right _ _).trans_lt h₂, h₁.trans_le (le_max_left _ _)⟩
-    refine ⟨Subtype.val ⁻¹' Ioo m₁ m₂, isOpen_Ioo.preimage continuous_subtype_val, ?_, ?_⟩
-    · change t.1 ∈ Ioo m₁ m₂
+    refine ⟨Subtype.val ⁻¹' Ioo m₁ m₂, isOpen_Ioo.preimage continuous_subtypeVal, ?_, ?_⟩
+    · change t.val ∈ Ioo m₁ m₂
       rw [← hs₀t, hs₀]
       exact hbet
     · intro s hs

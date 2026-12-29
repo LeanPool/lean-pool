@@ -41,8 +41,8 @@ abbrev DiscType : Type := closedBall (0 : ℂ) 1
 
 /-- `a` and `a'` are equal, or pasted: one is `z` on the unit circle and the other is `b z`. -/
 def pasteRel (b : ℂ → S) (a a' : S ⊕ DiscType) : Prop :=
-  a = a' ∨ (∃ z : DiscType, z.1 ∈ sphere (0 : ℂ) 1 ∧ a = .inl (b z) ∧ a' = .inr z) ∨
-    (∃ z : DiscType, z.1 ∈ sphere (0 : ℂ) 1 ∧ a = .inr z ∧ a' = .inl (b z))
+  a = a' ∨ (∃ z : DiscType, z.val ∈ sphere (0 : ℂ) 1 ∧ a = .inl (b z) ∧ a' = .inr z) ∨
+    (∃ z : DiscType, z.val ∈ sphere (0 : ℂ) 1 ∧ a = .inr z ∧ a' = .inl (b z))
 
 /-- The relation `pasteRel` is an equivalence relation, since `b` is injective on the circle. -/
 def pasteSetoid {b : ℂ → S} (hb : InjOn b (sphere (0 : ℂ) 1)) : Setoid (S ⊕ DiscType) where
@@ -108,7 +108,7 @@ theorem Pasted.δ_eq_δ {z z' : DiscType} : Pasted.δ hb z = Pasted.δ hb z' ↔
 
 omit [TopologicalSpace S] in
 theorem Pasted.ι_eq_δ {s : S} {z : DiscType} :
-    Pasted.ι hb s = Pasted.δ hb z ↔ z.1 ∈ sphere (0 : ℂ) 1 ∧ s = b z := by
+    Pasted.ι hb s = Pasted.δ hb z ↔ z.val ∈ sphere (0 : ℂ) 1 ∧ s = b z := by
   constructor
   · intro h
     obtain h | ⟨w, hw, h1, h2⟩ | ⟨w, -, h, -⟩ := Quotient.exact h
@@ -147,9 +147,9 @@ theorem Pasted.t2Space [CompactSpace S] [T2Space S] (hbc : ContinuousOn b (spher
   refine t2Space_quotient_of_isClosed (pasteSetoid hb) ?_
   let T : Set DiscType := Subtype.val ⁻¹' sphere (0 : ℂ) 1
   have hT : IsCompact T :=
-    (isClosed_sphere.preimage continuous_subtype_val).isCompact
+    (isClosed_sphere.preimage continuous_subtypeVal).isCompact
   have hbT : ContinuousOn (fun z : DiscType => (Sum.inl (b z) : S ⊕ DiscType)) T :=
-    continuous_inl.comp_continuousOn (hbc.comp continuous_subtype_val.continuousOn fun _ h => h)
+    continuous_inl.comp_continuousOn (hbc.comp continuous_subtypeVal.continuousOn fun _ h => h)
   have hG : IsCompact ((fun z : DiscType => ((Sum.inl (b z) : S ⊕ DiscType),
       (Sum.inr z : S ⊕ DiscType))) '' T) :=
     hT.image_of_continuousOn (hbT.prodMk continuous_inr.continuousOn)
@@ -186,7 +186,7 @@ theorem Pasted.δ'_of_mem (s₀ : S) {z : ℂ} (h : z ∈ closedBall (0 : ℂ) 1
 theorem Pasted.continuousOn_δ' (s₀ : S) : ContinuousOn (Pasted.δ' hb s₀) (closedBall 0 1) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have : (closedBall (0 : ℂ) 1).domRestrict (Pasted.δ' hb s₀) = Pasted.δ hb :=
-    funext fun z => Pasted.δ'_of_mem hb s₀ z.2
+    funext fun z => Pasted.δ'_of_mem hb s₀ z.property
   rw [this]
   exact Pasted.continuous_δ hb
 
@@ -217,18 +217,18 @@ theorem Pasted.isInteriorPoint_δ [CompactSpace S] [T2Space S]
       constructor
       · rintro ⟨v, hv, he⟩
         rw [Pasted.δ'_of_mem hb s₀ (ball_subset_closedBall hv), Pasted.δ_eq_δ] at he
-        change w.1 ∈ ball (0 : ℂ) 1
+        change w.val ∈ ball (0 : ℂ) 1
         rw [← he]
         exact hv
       · intro hw
-        exact ⟨w.1, hw, by rw [Pasted.δ'_of_mem hb s₀ w.2]⟩
+        exact ⟨w.val, hw, by rw [Pasted.δ'_of_mem hb s₀ w.property]⟩
     rw [this]
-    exact isOpen_ball.preimage continuous_subtype_val
+    exact isOpen_ball.preimage continuous_subtypeVal
 
 /-- The map from `S` to the pasted space is an open embedding off `C`. -/
 theorem Pasted.isOpenEmbedding_compl [CompactSpace S] [T2Space S]
     (hbc : ContinuousOn b (sphere (0 : ℂ) 1)) :
-    IsOpenEmbedding (fun s : ((b '' sphere (0 : ℂ) 1)ᶜ : Set S) => Pasted.ι hb s.1) := by
+    IsOpenEmbedding (fun s : ((b '' sphere (0 : ℂ) 1)ᶜ : Set S) => Pasted.ι hb s.val) := by
   have := Pasted.t2Space hb hbc
   have hCc : IsClosed (b '' sphere (0 : ℂ) 1) :=
     ((isCompact_sphere _ _).image_of_continuousOn hbc).isClosed
@@ -236,12 +236,12 @@ theorem Pasted.isOpenEmbedding_compl [CompactSpace S] [T2Space S]
     ((Pasted.continuous_ι hb).isClosedEmbedding
       fun _ _ h => (Pasted.ι_eq_ι hb).mp h).isEmbedding
   refine ⟨hemb.comp IsEmbedding.subtypeVal, ?_⟩
-  have hsub : range (fun s : ((b '' sphere (0 : ℂ) 1)ᶜ : Set S) => Pasted.ι hb s.1) =
+  have hsub : range (fun s : ((b '' sphere (0 : ℂ) 1)ᶜ : Set S) => Pasted.ι hb s.val) =
       Pasted.ι hb '' (b '' sphere (0 : ℂ) 1)ᶜ := by
     ext p
     constructor
     · rintro ⟨s, rfl⟩
-      exact ⟨s.1, s.2, rfl⟩
+      exact ⟨s.val, s.property, rfl⟩
     · rintro ⟨s, hs, rfl⟩
       exact ⟨⟨s, hs⟩, rfl⟩
   rw [hsub, Pasted.isOpen_iff]
@@ -252,7 +252,7 @@ theorem Pasted.isOpenEmbedding_compl [CompactSpace S] [T2Space S]
     rw [eq_empty_iff_forall_notMem]
     rintro z ⟨s, hs, he⟩
     obtain ⟨hz, rfl⟩ := (Pasted.ι_eq_δ hb).mp he
-    exact hs ⟨z.1, hz, rfl⟩
+    exact hs ⟨z.val, hz, rfl⟩
 
 private theorem horizontalScale_injective {ρ : ℝ} (hρ : ρ ≠ 0) :
     Function.Injective
@@ -377,14 +377,14 @@ private theorem isOpen_pasted_chart_rectangle
       by_cases h : 0 ≤ z.re
       · rw [hΨp (hmemR z (hVR hz) h)] at he
         obtain ⟨hw, hw2⟩ := (Pasted.ι_eq_δ hb).mp he
-        have hn : ‖w.1‖ = 1 := mem_sphere_zero_iff_norm.mp hw
-        have hd : dir w.1 = w.1 := by simp [dir, hn]
-        have hw0 : w.1 ∈ W₀ := by
-          change (1 / 2 : ℝ) < ‖w.1‖
+        have hn : ‖w.val‖ = 1 := mem_sphere_zero_iff_norm.mp hw
+        have hd : dir w.val = w.val := by simp [dir, hn]
+        have hw0 : w.val ∈ W₀ := by
+          change (1 / 2 : ℝ) < ‖w.val‖
           rw [hn]
           norm_num
         refine ⟨hw0, ?_⟩
-        change b (dir w.1) ∈ Ω
+        change b (dir w.val) ∈ Ω
         rw [hd, ← hw2]
         have h2 := hPR z (hmemR z (hVR hz) h)
         refine ⟨hk' (hRq h2), ?_⟩
@@ -395,23 +395,23 @@ private theorem isOpen_pasted_chart_rectangle
         rw [hΨn h1] at he
         have he' : Pasted.δ' hb s (E z) = Pasted.δ hb w := he
         rw [Pasted.δ'_of_mem hb s (hEball z h1), Pasted.δ_eq_δ] at he'
-        have hEw : E z = w.1 := congrArg Subtype.val he'
-        have hn : ‖w.1‖ = 1 + z.re / 2 := by
+        have hEw : E z = w.val := congrArg Subtype.val he'
+        have hn : ‖w.val‖ = 1 + z.re / 2 := by
           rw [← hEw]
           exact hEnorm z h1.2 (hVR hz).1
-        have hd : dir w.1 = u z.im := by
+        have hd : dir w.val = u z.im := by
           have h3 : (1 + z.re / 2 : ℝ) ≠ 0 := by linarith [(hVR hz).1.1]
-          change ((‖w.1‖⁻¹ : ℝ) : ℂ) * w.1 = u z.im
+          change ((‖w.val‖⁻¹ : ℝ) : ℂ) * w.val = u z.im
           rw [hn, ← hEw]
           simp only [E]
           rw [← mul_assoc, ← Complex.ofReal_mul, inv_mul_cancel₀ h3]
           simp
-        have hw0 : w.1 ∈ W₀ := by
-          change (1 / 2 : ℝ) < ‖w.1‖
+        have hw0 : w.val ∈ W₀ := by
+          change (1 / 2 : ℝ) < ‖w.val‖
           rw [hn]
           linarith [hz.1.1]
         refine ⟨hw0, ?_⟩
-        change b (dir w.1) ∈ Ω
+        change b (dir w.val) ∈ Ω
         rw [hd, (hu _ h1.2).2]
         refine ⟨hk' (hRq (hline _ h1.2)), ?_⟩
         change j (k (line z.im)) ∈ T
@@ -420,24 +420,24 @@ private theorem isOpen_pasted_chart_rectangle
         · simp [line, hρ]
         · simpa [line] using hz.2
     · rintro ⟨hw0, hw1, hw2⟩
-      have hw0' : (1 / 2 : ℝ) < ‖w.1‖ := hw0
-      have hw1' : b (dir w.1) ∈ U := hw1
-      have hbd : b (dir w.1) ∈ bd S := hCbd ⟨_, hdir _ hw0, rfl⟩
+      have hw0' : (1 / 2 : ℝ) < ‖w.val‖ := hw0
+      have hw1' : b (dir w.val) ∈ U := hw1
+      have hbd : b (dir w.val) ∈ bd S := hCbd ⟨_, hdir _ hw0, rfl⟩
       have hre := hre0 _ hw1' hbd
-      have hT' : j (b (dir w.1)) ∈ T := hw2
-      set y := (j (b (dir w.1))).im with hy
+      have hT' : j (b (dir w.val)) ∈ T := hw2
+      set y := (j (b (dir w.val))).im with hy
       have hyI : y ∈ Ioo (y₀ - ρ) (y₀ + ρ) := hT'.2
       have hyI' : y ∈ I₀ := Ioo_subset_Icc_self hyI
-      have hline' : line y = j (b (dir w.1)) := by
+      have hline' : line y = j (b (dir w.val)) := by
         apply Complex.ext <;> simp [line, hre, hy]
-      have hkb : k (line y) = b (dir w.1) := by
+      have hkb : k (line y) = b (dir w.val) := by
         rw [hline', hl hw1']
-      have huy : u y = dir w.1 := by
+      have huy : u y = dir w.val := by
         change b' (k (line y)) = _
         rw [hkb, hb'l (hdir _ hw0)]
-      have hnle : ‖w.1‖ ≤ 1 := mem_closedBall_zero_iff.mp w.2
-      let z : ℂ := ((2 * (‖w.1‖ - 1) : ℝ) : ℂ) + (y : ℂ) * Complex.I
-      have hzre : z.re = 2 * (‖w.1‖ - 1) := by simp [z]
+      have hnle : ‖w.val‖ ≤ 1 := mem_closedBall_zero_iff.mp w.property
+      let z : ℂ := ((2 * (‖w.val‖ - 1) : ℝ) : ℂ) + (y : ℂ) * Complex.I
+      have hzre : z.re = 2 * (‖w.val‖ - 1) := by simp [z]
       have hzim : z.im = y := by simp [z]
       have hzV : z ∈ V := by
         refine Complex.mem_reProdIm.mpr ⟨?_, ?_⟩
@@ -446,11 +446,11 @@ private theorem isOpen_pasted_chart_rectangle
         · rw [hzim]
           exact hyI
       refine ⟨z, hzV, ?_⟩
-      have hEz : E z = w.1 := by
-        have h6 : (1 + z.re / 2 : ℝ) = ‖w.1‖ := by
+      have hEz : E z = w.val := by
+        have h6 : (1 + z.re / 2 : ℝ) = ‖w.val‖ := by
           rw [hzre]
           ring
-        have h7 : (‖w.1‖ : ℝ) ≠ 0 := by linarith
+        have h7 : (‖w.val‖ : ℝ) ≠ 0 := by linarith
         simp only [E, h6, hzim, huy, dir]
         rw [← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ h7]
         simp
@@ -462,7 +462,7 @@ private theorem isOpen_pasted_chart_rectangle
       exact Subtype.ext hEz
   have hopen : IsOpen (Ψ '' V) := by
     rw [Pasted.isOpen_iff, hopenι, hopenδ]
-    refine ⟨hΩ, IsOpen.preimage continuous_subtype_val ?_⟩
+    refine ⟨hΩ, IsOpen.preimage continuous_subtypeVal ?_⟩
     exact hgc.isOpen_inter_preimage hW₀ hΩ
   exact hopen
 
@@ -721,11 +721,11 @@ theorem paste_disc : PasteDiscStatement.{u} := by
       p = Pasted.δ' hbi s₀ z := fun p => by
     obtain ⟨s, rfl⟩ | ⟨z, rfl⟩ := Pasted.surj hbi p
     · exact .inl ⟨s, rfl⟩
-    · by_cases hz : z.1 ∈ sphere (0 : ℂ) 1
+    · by_cases hz : z.val ∈ sphere (0 : ℂ) 1
       · exact .inl ⟨b z, (Pasted.ι_eq_δ hbi).mpr ⟨hz, rfl⟩ |>.symm⟩
-      · refine .inr ⟨z.1, ?_, (Pasted.δ'_of_mem hbi s₀ z.2).symm⟩
-        have h1 : ‖z.1‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2
-        have h2 : ‖z.1‖ ≠ 1 := fun h => hz (mem_sphere_zero_iff_norm.mpr h)
+      · refine .inr ⟨z.val, ?_, (Pasted.δ'_of_mem hbi s₀ z.property).symm⟩
+        have h1 : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
+        have h2 : ‖z.val‖ ≠ 1 := fun h => hz (mem_sphere_zero_iff_norm.mpr h)
         exact mem_ball_zero_iff.mpr (lt_of_le_of_ne h1 h2)
   refine ⟨Pasted hbi, inferInstance, Pasted.ι hbi, Pasted.δ' hbi s₀ '' closedBall 0 1, ?_, hemb,
     hdisc, ?_, ?_, hbdΔ, ?_⟩

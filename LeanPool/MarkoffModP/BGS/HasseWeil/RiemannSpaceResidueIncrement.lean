@@ -35,7 +35,7 @@ variable {K R L : Type*} [Field K] [CommRing R]
   [IsScalarTower K R L] [IsFractionRing R L]
 
 variable (T : Submodule K L) (a : L)
-variable (hregular : ∀ x : T, ∃ r : R, a * x.1 = algebraMap R L r)
+variable (hregular : ∀ x : T, ∃ r : R, a * x.val = algebraMap R L r)
 
 /-- A normalized lift of a finite-place residue class into the local ring. -/
 noncomputable def localNormalizedLift (x : T) : R :=
@@ -44,7 +44,7 @@ noncomputable def localNormalizedLift (x : T) : R :=
 omit [IsDedekindDomain R] [IsDiscreteValuationRing R] [Algebra K R] [IsScalarTower K R L]
   [IsFractionRing R L] in
 theorem localNormalizedLift_spec (x : T) :
-    a * x.1 = algebraMap R L (localNormalizedLift T a hregular x) :=
+    a * x.val = algebraMap R L (localNormalizedLift T a hregular x) :=
   Classical.choose_spec (hregular x)
 
 omit [IsDedekindDomain R] [IsDiscreteValuationRing R] [Algebra K R] [IsScalarTower K R L] in
@@ -114,10 +114,10 @@ theorem localNormalizedLift_mem_maximalIdeal_iff
     [Field L] [Algebra R L] [Algebra K L]
     [IsFractionRing R L]
     (T : Submodule K L) (a : L)
-    (hregular : ∀ x : T, ∃ r : R, a * x.1 = algebraMap R L r) (x : T) :
+    (hregular : ∀ x : T, ∃ r : R, a * x.val = algebraMap R L r) (x : T) :
     localNormalizedLift T a hregular x ∈ IsLocalRing.maximalIdeal R ↔
       (1 : WithTop ℤ) ≤ finitePlaceOrderTop
-        (IsDiscreteValuationRing.maximalIdeal R) (a * x.1) := by
+        (IsDiscreteValuationRing.maximalIdeal R) (a * x.val) := by
   rw [localNormalizedLift_spec (R := R) T a hregular x]
   let r := localNormalizedLift (R := R) T a hregular x
   by_cases hr : r = 0
@@ -189,18 +189,18 @@ theorem finiteExtensionRiemannSpace_increment_of_local_order
           Module.finrank K (IsLocalRing.ResidueField R) := by
   let S := finiteExtensionRiemannSpace K L D
   let T := finiteExtensionRiemannSpace K L (D + Finsupp.single Q 1)
-  have hregular : ∀ x : T, ∃ r : R, a * x.1 = algebraMap R L r := by
+  have hregular : ∀ x : T, ∃ r : R, a * x.val = algebraMap R L r := by
     intro x
     apply finitePlaceOrderTop_exists_lift_of_nonnegative
-    by_cases hx0 : x.1 = 0
+    by_cases hx0 : x.val = 0
     · simp [hx0]
-    · rw [hscaleOrder x.1 hx0]
-      have hxmem := (mem_finiteExtensionRiemannSpace (K := K) (L := L)).mp x.2
+    · rw [hscaleOrder x.val hx0]
+      have hxmem := (mem_finiteExtensionRiemannSpace (K := K) (L := L)).mp x.property
       rcases hxmem with hxmem | ⟨_, hxorders⟩
       · exact (hx0 hxmem).elim
       · have hxQ := hxorders Q
-        simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hxQ
-        exact_mod_cast (show 0 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.1 Q by
+        simp only [add_apply, Finsupp.single_eq_same] at hxQ
+        exact_mod_cast (show 0 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.val Q by
           omega)
   let f := localLeadingResidueLinearMap (K := K) (R := R) (L := L) T a hregular
   have hST : S ≤ T := by
@@ -208,15 +208,15 @@ theorem finiteExtensionRiemannSpace_increment_of_local_order
     intro v
     classical
     by_cases hv : v = Q <;> simp [hv]
-  have hkerPoint (x : T) : f x = 0 ↔ x.1 ∈ S := by
+  have hkerPoint (x : T) : f x = 0 ↔ x.val ∈ S := by
     rw [localLeadingResidueLinearMap_eq_zero_iff
       (K := K) (R := R) (L := L) T a hregular, localNormalizedLift_mem_maximalIdeal_iff]
     constructor
     · intro haxOrder
-      by_cases hx0 : x.1 = 0
+      by_cases hx0 : x.val = 0
       · simp [hx0]
-      · rw [hscaleOrder x.1 hx0] at haxOrder
-        have haxOrderInt : 1 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.1 Q := by
+      · rw [hscaleOrder x.val hx0] at haxOrder
+        have haxOrderInt : 1 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.val Q := by
           exact_mod_cast haxOrder
         rw [mem_finiteExtensionRiemannSpace]
         refine Or.inr ⟨hx0, ?_⟩
@@ -224,21 +224,21 @@ theorem finiteExtensionRiemannSpace_increment_of_local_order
         by_cases hv : v = Q
         · subst v
           omega
-        · have hxmem := (mem_finiteExtensionRiemannSpace (K := K) (L := L)).mp x.2
+        · have hxmem := (mem_finiteExtensionRiemannSpace (K := K) (L := L)).mp x.property
           rcases hxmem with hxmem | ⟨_, hxorders⟩
           · exact (hx0 hxmem).elim
           · have hxv := hxorders v
-            simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hv] at hxv
+            simp only [add_apply, Finsupp.single_eq_of_ne hv] at hxv
             simpa using hxv
     · intro hxS
-      by_cases hx0 : x.1 = 0
+      by_cases hx0 : x.val = 0
       · simp [hx0]
-      · rw [hscaleOrder x.1 hx0]
+      · rw [hscaleOrder x.val hx0]
         have hxmem := (mem_finiteExtensionRiemannSpace (K := K) (L := L)).mp hxS
         rcases hxmem with hxmem | ⟨_, hxorders⟩
         · exact (hx0 hxmem).elim
         · have hxQ := hxorders Q
-          exact_mod_cast (show 1 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.1 Q by
+          exact_mod_cast (show 1 ≤ D Q + 1 + finiteExtensionPrincipalDivisor K L x.val Q by
             omega)
   have hker : f.ker = Submodule.comap T.subtype S := by
     ext x

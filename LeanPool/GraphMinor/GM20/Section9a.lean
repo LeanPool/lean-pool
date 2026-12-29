@@ -83,7 +83,7 @@ theorem exists_angle_seq (s : Finset ℝ) (hs : s.Nonempty)
       rw [Finset.range_orderEmbOfFin]
       exact hx
     obtain ⟨i, rfl⟩ := hx'
-    exact ⟨i.1, i.2, hT _ i.2⟩
+    exact ⟨i.val, i.isLt, hT _ i.isLt⟩
   · rw [hT m hm]
     exact hmem _
 
@@ -170,11 +170,11 @@ structure CuffCycle (Γ : Painting S) {Θ : Set S} (f : Circle ≃ₜ Θ) where
   exists_cell : ∀ c ∈ Γ.C, (c ∩ Θ).Nonempty → ∃ m < k, cell m = c
 
 theorem cuffPoint_mem {Θ : Set S} (f : Circle ≃ₜ Θ) (t : ℝ) : GM19.cuffPoint f t ∈ Θ :=
-  (f (Circle.exp t)).2
+  (f (Circle.exp t)).property
 
 theorem continuous_cuffPoint {Θ : Set S} (f : Circle ≃ₜ Θ) :
     Continuous (GM19.cuffPoint f) :=
-  continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+  continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
 
 theorem cuffPoint_add {Θ : Set S} (f : Circle ≃ₜ Θ) (t : ℝ) :
     GM19.cuffPoint f (t + 2 * Real.pi) = GM19.cuffPoint f t := by
@@ -206,13 +206,13 @@ theorem closure_inter_bd_subset (Γ : Painting S) {c : Set S} (hc : c ∈ Γ.C) 
   have hxbd : x ∈ bd S := connectedComponentIn_subset _ _ hxΘ
   obtain ⟨hcard, ⟨hL⟩, hends⟩ := Γ.border_cell c hc ⟨x, hxc, hxbd⟩
   have hconn : IsPreconnected (closure c ∩ bd S) := by
-    have := (isPreconnected_univ (α := unitInterval)).image (fun t ↦ (hL t).1)
-      (continuous_subtype_val.comp hL.continuous).continuousOn
-    have himg : (fun t ↦ (hL t).1) '' univ = closure c ∩ bd S := by
+    have := (isPreconnected_univ (α := unitInterval)).image (fun t ↦ (hL t).val)
+      (continuous_subtypeVal.comp hL.continuous).continuousOn
+    have himg : (fun t ↦ (hL t).val) '' univ = closure c ∩ bd S := by
       ext y
       constructor
       · rintro ⟨t, -, rfl⟩
-        exact (hL t).2
+        exact (hL t).property
       · intro hy
         exact ⟨hL.symm ⟨y, hy⟩, trivial, by simp⟩
     rwa [himg] at this

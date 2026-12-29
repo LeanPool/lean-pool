@@ -128,7 +128,7 @@ theorem internal_of_infl {Da Db : TangleDatum cap χ} {sa : Slice T Da} {sb : Sl
   obtain ⟨C, hC, hxC⟩ := sUnion_cuffs (S := ↥Tᶜ) ▸ hxb
   obtain ⟨y, hy, hyC⟩ := (h.borders_iff e he C hC).mpr ⟨x, hx, hxC⟩
   obtain ⟨W, hW⟩ := sa.exists_wheel ⟨C, hC⟩
-  exact disjoint_left.mp hi hy (sa.cf_sub_bd W.2 (hW ▸ hyC))
+  exact disjoint_left.mp hi hy (sa.cf_sub_bd W.property (hW ▸ hyC))
 
 variable [Infinite α] (h : Family D s N Z ε t Ω ξ ω₀ b 𝒮)
 include h
@@ -148,7 +148,7 @@ theorem exists_pair (hd : χ.IsDisjoint) (hcl : IsPaintingClass χ 𝒮) (hS2 : 
   have hc := (s 0).connected
   have hfN : N.Finite := h.hN 0 ▸ (s 0).finite_markN
   have hsub : N ⊆ bd ↥Tᶜ := fun x hx ↦ ((s 0).markN_sub (h.hN 0 ▸ hx)).2
-  have h2 : ∀ C : cuffs ↥Tᶜ, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q := h.hN 0 ▸ (s 0).two_marks
+  have h2 : ∀ C : cuffs ↥Tᶜ, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q := h.hN 0 ▸ (s 0).two_marks
   have hl : ∀ s₁ ∈ arcComponentsIn (bd ↥Tᶜ \ N), ∀ s₂ ∈ arcComponentsIn (bd ↥Tᶜ \ N), s₁ ≠ s₂
     → Disjoint s₁ Z → Disjoint s₂ Z → Disjoint (tilde s₁) (tilde s₂) := by
     rw [← h.hN 0, ← h.hZ 0]

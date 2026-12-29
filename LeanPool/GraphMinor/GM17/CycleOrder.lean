@@ -36,8 +36,8 @@ variable {T : Type*} [TopologicalSpace T] [T2Space T] {Θ : Set T} {k : ℕ} {nd
   → T} {F : Fin k → Set T} {nx : Fin k → Fin k}
   {I : Set (Fin k)}
 
-private theorem mem_of_inOrderOn_aux (hinj : Function.Injective nd) (hnx : ∀ i, (nx i).1 =
-  (i.1 + 1) % k)
+private theorem mem_of_inOrderOn_aux (hinj : Function.Injective nd) (hnx : ∀ i, (nx i).val =
+  (i.val + 1) % k)
     (hF : ∀ i, IsPreconnected (F i) ∧ F i ⊆ Θ ∧ nd i ∈ F i ∧ nd (nx i) ∈ F i ∧ ∀ j, nd j ∈ F i → j
       = i ∨ j = nx i)
     (hI : ∀ a b c, a < b → b < c → a ∈ I → c ∈ I → b ∈ I) {a b c d : Fin k} (hac : a < c)
@@ -148,10 +148,10 @@ private theorem mem_of_inOrderOn_aux (hinj : Function.Injective nd) (hnx : ∀ i
       exact GM12.preconnected_subset_closed_piece h1 Q hQ hcover hdisj (i := true) ⟨_, h3, hm⟩ h4
     · intro hm
       exact GM12.preconnected_subset_closed_piece h1 Q hQ hcover hdisj (i := true) ⟨_, h4, hm⟩ h3
-  have hk : 0 < k := Nat.zero_lt_of_lt a.2
+  have hk : 0 < k := Nat.zero_lt_of_lt a.isLt
   have hsucc : ∀ n (h : n + 1 < k), nx ⟨n, by omega⟩ = ⟨n + 1, h⟩ := fun n h => Fin.ext
     (by rw [hnx]; exact Nat.mod_eq_of_lt h)
-  have hup : ∀ x y : ℕ, ∀ (hxy : x ≤ y) (hy : y < k), (c.1 < x ∨ y < a.1) →
+  have hup : ∀ x y : ℕ, ∀ (hxy : x ≤ y) (hy : y < k), (c.val < x ∨ y < a.val) →
       (nd ⟨x, by omega⟩ ∈ A₁ ↔ nd ⟨y, hy⟩ ∈ A₁) := fun x y hxy => by
     induction y, hxy using Nat.le_induction with
     | base => exact fun _ _ => Iff.rfl
@@ -171,32 +171,32 @@ private theorem mem_of_inOrderOn_aux (hinj : Function.Injective nd) (hnx : ∀ i
     => by
     rcases hx with hx | hx
     · rcases hy with hy | hy
-      · exact hup x.1 y.1 hxy y.2 (Or.inr hy)
+      · exact hup x.val y.val hxy y.isLt (Or.inr hy)
       · have hlast : k - 1 < k := by omega
-        have h0 := hup 0 x.1 (Nat.zero_le _) x.2 (Or.inr hx)
-        have h1 := hup y.1 (k - 1) (by omega) hlast (Or.inl hy)
+        have h0 := hup 0 x.val (Nat.zero_le _) x.isLt (Or.inr hx)
+        have h1 := hup y.val (k - 1) (by omega) hlast (Or.inl hy)
         have h3 : nx ⟨k - 1, hlast⟩ = ⟨0, hk⟩ := Fin.ext (by
           rw [hnx]
           simp only
           rw [show k - 1 + 1 = k by omega, Nat.mod_self])
         have hlastOut : Out ⟨k - 1, hlast⟩ := by
           right
-          change c.1 < k - 1
-          have hyk := y.2
-          have hcy : c.1 < y.1 := hy
+          change c.val < k - 1
+          have hyk := y.isLt
+          have hcy : c.val < y.val := hy
           omega
         have hfirstOut : Out (nx ⟨k - 1, hlast⟩) := by
           rw [h3]
           left
-          change 0 < a.1
-          have hxa : x.1 < a.1 := hx
+          change 0 < a.val
+          have hxa : x.val < a.val := hx
           omega
         have h2 := hstep ⟨k - 1, hlast⟩ hlastOut hfirstOut
         rw [h3] at h2
         exact h0.symm.trans (h2.symm.trans h1.symm)
     · rcases hy with hy | hy
       · exact absurd (lt_of_le_of_lt hxy (hy.trans (hac.trans hx))) (lt_irrefl _)
-      · exact hup x.1 y.1 hxy y.2 (Or.inl hx)
+      · exact hup x.val y.val hxy y.isLt (Or.inl hx)
   have hbd : nd b ∈ A₁ ↔ nd d ∈ A₁ := by
     rcases le_total b d with h | h
     · exact hall b d hb hd h
@@ -207,7 +207,7 @@ private theorem mem_of_inOrderOn_aux (hinj : Function.Injective nd) (hnx : ∀ i
 
 /-- **Order around a cut circle.** If the first and third of four points in order have index in the
 interval `I`, then so does the second or the fourth. -/
-theorem mem_of_inOrderOn (hinj : Function.Injective nd) (hnx : ∀ i, (nx i).1 = (i.1 + 1) % k)
+theorem mem_of_inOrderOn (hinj : Function.Injective nd) (hnx : ∀ i, (nx i).val = (i.val + 1) % k)
     (hF : ∀ i, IsPreconnected (F i) ∧ F i ⊆ Θ ∧ nd i ∈ F i ∧ nd (nx i) ∈ F i ∧ ∀ j, nd j ∈ F i → j
       = i ∨ j = nx i)
     (hI : ∀ a b c, a < b → b < c → a ∈ I → c ∈ I → b ∈ I) {a b c d : Fin k}

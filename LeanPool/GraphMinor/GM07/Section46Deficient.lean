@@ -64,9 +64,9 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
     (sK tK : longSeamEdges G J (muModel a b c k) (wMaxModel a b c k) → unitInterval)
     (hcut : ∀ e, sK e ∈ Ioo 0 1 ∧ tK e ∈ Ioo 0 1 ∧ sK e < tK e ∧
-      (γ e.1 '' Iic (sK e) ∩ G.V).ncard = muModel a b c k + 1 ∧
-      (γ e.1 '' Ici (tK e) ∩ G.V).ncard = muModel a b c k + 1)
-    (hKU : K.U ⊆ ⋃ e, γ e.1 '' Icc (sK e) (tK e))
+      (γ e.val '' Iic (sK e) ∩ G.V).ncard = muModel a b c k + 1 ∧
+      (γ e.val '' Ici (tK e) ∩ G.V).ncard = muModel a b c k + 1)
+    (hKU : K.U ⊆ ⋃ e, γ e.val '' Icc (sK e) (tK e))
     (l : S → N.D)
     (hl : ∀ z ∈ G.V ∩ bd S, N.φ (l z) = z ∧ ∃ C ∈ cuffs S, z ∈ C ∧
       ∃ (n : ℕ) (P : Fin n → Drawing S) (e : Fin n → S),
@@ -223,11 +223,11 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
   have hXc' : (X ∩ G.V).ncard ≤ muModel a b c k :=
     (Set.ncard_le_ncard hXsub (G.finite_V.subset inter_subset_right)).trans hZc
   have hbuf : ∀ T : Set unitInterval,
-      (γ e.1 '' T ∩ G.V).ncard = muModel a b c k + 1 → ∃ r ∈ T, γ e.1 r ∉ X := by
+      (γ e.val '' T ∩ G.V).ncard = muModel a b c k + 1 → ∃ r ∈ T, γ e.val r ∉ X := by
     intro T hT
     by_contra hno
     push Not at hno
-    have hsub : γ e.1 '' T ∩ G.V ⊆ X ∩ G.V := by
+    have hsub : γ e.val '' T ∩ G.V ⊆ X ∩ G.V := by
       rintro _ ⟨⟨r, hr, rfl⟩, hxV⟩
       exact ⟨hno r hr, hxV⟩
     have := Set.ncard_le_ncard hsub hXfin
@@ -241,11 +241,11 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     fun h => hpX (h ▸ hd₀X)
   have huq : u < q := lt_of_le_of_ne (hu.2.trans (show tK e ≤ q from hq))
     fun h => hqX (h ▸ hd₀X)
-  have hXpiece := subset_edge_piece hγ e.2.1 hXc hXU hpX hqX hd₀X ⟨u, ⟨hup, huq⟩, rfl⟩
-  have hXe : X ⊆ e.1 := by
+  have hXpiece := subset_edge_piece hγ e.property.1 hXc hXU hpX hqX hd₀X ⟨u, ⟨hup, huq⟩, rfl⟩
+  have hXe : X ⊆ e.val := by
     intro x hx
     obtain ⟨r, hr, rfl⟩ := hXpiece hx
-    refine (hγ.image e.1 e.2.1).subset ⟨r, ?_, rfl⟩
+    refine (hγ.image e.val e.property.1).subset ⟨r, ?_, rfl⟩
     exact ⟨lt_of_le_of_lt unitInterval.nonneg' hr.1, lt_of_lt_of_le hr.2 unitInterval.le_one'⟩
   -- The side `C` lies in one side of a pair, and the exchange gives the last inequality.
   have hYX : ∀ y ∈ C ∪ {s, t}, N.φ y ∈ X := by
@@ -254,9 +254,9 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     · exact hsX
     · exact (mem_singleton_iff.mp h) ▸ htX
   have hoffbd : ∀ y ∈ C ∪ {s, t}, N.φ y ∉ bd S := fun y hy h =>
-    disjoint_left.mp (longSeamEdge_disjoint_bd hS N hJ hbd e.2) (hXe (hYX y hy)) h
+    disjoint_left.mp (longSeamEdge_disjoint_bd hS N hJ hbd e.property) (hXe (hYX y hy)) h
   have hoffV : ∀ y ∈ C ∪ {s, t}, N.φ y ∉ N.seamV := fun y hy h =>
-    (e.2.1.2.1 (hXe (hYX y hy))).2 (hJ.2.2 ▸ h)
+    (e.property.1.2.1 (hXe (hYX y hy))).2 (hJ.2.2 ▸ h)
   have hYbd : C ∪ {s, t} ⊆ bd N.D := by
     rintro y (h | rfl | h)
     · exact hCbd h
@@ -270,18 +270,18 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     exact sdiff_eq_left.mpr (disjoint_iff_inter_eq_empty.mpr hCst)
   rw [hYC, N.ncard_image_inter_of_injOn hPull (hinjR.mono hCR),
     N.ncard_image_inner_inter hPull hFbd] at hle
-  have hchoose : ∀ lam : Λ, ∃ d, d ∈ lam.1 ∩ C := fun lam => hmemC lam.1 lam.2
+  have hchoose : ∀ lam : Λ, ∃ d, d ∈ lam.val ∩ C := fun lam => hmemC lam.val lam.property
   choose dd hdd using hchoose
   have hcount : Λ.ncard ≤ (G_D.V ∩ C).ncard := by
     have hfinV : (G_D.V ∩ C).Finite := G_D.finite_V.subset inter_subset_left
     have hinjd : Function.Injective fun lam : (Λ : Set (Set N.D)) => dd lam := by
       intro lam lam' heq
       by_contra hne
-      have hdis := hΛd lam.2 lam'.2 (fun h => hne (Subtype.ext h))
+      have hdis := hΛd lam.property lam'.property (fun h => hne (Subtype.ext h))
       have heq' : dd lam = dd lam' := heq
       exact disjoint_left.mp hdis (hdd lam).1 (heq'.symm ▸ (hdd lam').1)
     have hmaps : ∀ lam : Λ, dd lam ∈ G_D.V ∩ C := fun lam =>
-      ⟨(hΛv lam.1 lam.2 _ ⟨(hdd lam).1, hsideC (hdd lam).2⟩).1, (hdd lam).2⟩
+      ⟨(hΛv lam.val lam.property _ ⟨(hdd lam).1, hsideC (hdd lam).2⟩).1, (hdd lam).2⟩
     have : Finite ↥(G_D.V ∩ C) := hfinV.to_subtype
     have hle' := Nat.card_le_card_of_injective (fun lam : Λ => (⟨dd lam, hmaps lam⟩ :
       ↥(G_D.V ∩ C))) (fun x y h => hinjd (congrArg Subtype.val h))

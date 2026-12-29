@@ -285,11 +285,10 @@ noncomputable def exactConstantExtensionFiniteClosureBaseChangeAlgEquiv :
     RingHom.toAlgebra
       ((algebraMap S[X] (RatFuncFiniteIntegralClosure S
         (ExactConstantExtension C N S))).comp (algebraMap S S[X]))
-  exact { ratFuncFiniteIntegralClosureRingEquiv C S
+  exact AlgEquiv.ofCommutes (ratFuncFiniteIntegralClosureRingEquiv C S
       (ExactConstantExtension C N S)
       (exactConstantExtension_ratFunc_polynomialCompatibility
-        C S N hExact) with
-    commutes' := fun s => by
+        C S N hExact)) fun s => by
       apply Subtype.ext
       change
         ((algebraMap S (RatFuncFiniteIntegralClosure C
@@ -311,7 +310,7 @@ noncomputable def exactConstantExtensionFiniteClosureBaseChangeAlgEquiv :
           (R := C) (S := C) (A := S) (B := N)) s =
         (ratFuncToExactConstantExtension C S N hExact)
           (algebraMap S (RatFunc S) s)
-      exact (ratFuncToExactConstantExtension C S N hExact).commutes s |>.symm }
+      exact (ratFuncToExactConstantExtension C S N hExact).commutes s |>.symm
 
 omit [DecidableEq C] [DecidableEq S] [DecidableEq (RatFunc C)] [DecidableEq (RatFunc S)]
   [FiniteDimensional (RatFunc C) N] [Algebra.IsSeparable (RatFunc C) N] in

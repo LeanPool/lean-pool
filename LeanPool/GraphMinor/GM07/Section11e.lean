@@ -49,10 +49,10 @@ private lemma isPreconnected_of_isArcConnected {Z : Set S} (hZ : IsArcConnected 
       · exact JoinedIn.refl hx₀
       · obtain ⟨L, hLZ, f, hf0, hf1⟩ := hZ x₀ hx₀ y hy hne
         let p : Path x₀ y :=
-          { toContinuousMap := ⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩
+          { toContinuousMap := ⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩
             source' := hf0
             target' := hf1 }
-        exact ⟨p, fun t => hLZ (f t).2⟩
+        exact ⟨p, fun t => hLZ (f t).property⟩
     exact hpc.isConnected.isPreconnected
 
 /-- Any closed curve `φ : C(Circle, S)` whose range is contained in a closed disc `Δ ⊆ S` is
@@ -67,14 +67,14 @@ private lemma closedCurvesHomotopicIn_const_of_range_subset_disc
       (1 - (p.2 : ℝ)) • h (φ p.1) + (p.2 : ℝ) • h y₀ ∈ closedBall (0 : ℂ) 1 := by
     intro p
     exact convex_closedBall (0 : ℂ) 1 (c.hm (hφΔ p.1)) (c.hm hy₀)
-      (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+      (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
   let L : Circle × unitInterval → ℂ :=
     fun p => (1 - (p.2 : ℝ)) • h (φ p.1) + (p.2 : ℝ) • h y₀
   have hL_cont : Continuous L := by
     have hhφ : Continuous (fun z : Circle => h (φ z)) :=
       c.hc.comp_continuous φ.continuous hφΔ
     have ht : Continuous (fun p : Circle × unitInterval => (p.2 : ℝ)) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     exact ((continuous_const.sub ht).smul (hhφ.comp continuous_fst)).add
       (ht.smul continuous_const)
   have hΘ_cont : Continuous (fun p : Circle × unitInterval => g (L p)) :=
@@ -125,7 +125,7 @@ private lemma exists_chart_and_arcBetween
     · intro w₁ w₂ _ _ τ
       have hbd_mem : g ((arcBetween w₁ w₂ τ : Circle) : ℂ) ∈ discBd Δ := by
         rw [← c.g_sphere]
-        exact mem_image_of_mem g (arcBetween w₁ w₂ τ).2
+        exact mem_image_of_mem g (arcBetween w₁ w₂ τ).property
       exact ⟨hbd_sub hbd_mem, hbd_mem⟩
     · intro w₀ _ V hV
       have hmul_cont : ContinuousAt (fun p : Circle × Circle => p.1 * p.2) (w₀, 1) :=
@@ -140,7 +140,7 @@ private lemma exists_chart_and_arcBetween
       have h1_slit : ((1 : Circle) : ℂ) ∈ Complex.slitPlane := by
         simp [Complex.one_mem_slitPlane]
       have harg_cont : ContinuousAt (fun u : Circle => Complex.arg (u : ℂ)) 1 :=
-        (Complex.continuousAt_arg h1_slit).comp continuous_subtype_val.continuousAt
+        (Complex.continuousAt_arg h1_slit).comp continuous_subtypeVal.continuousAt
       have harg_one : Complex.arg ((1 : Circle) : ℂ) = 0 := by simp
       have hdiv_cont : ContinuousAt (fun p : Circle × Circle => p.2 * p.1⁻¹) (w₀, w₀) :=
         (continuous_snd.mul (continuous_fst.inv)).continuousAt
@@ -166,8 +166,8 @@ private lemma exists_chart_and_arcBetween
       have harg_lt : |Complex.arg ((w₂ * w₁⁻¹ : Circle) : ℂ)| < δ := by
         simpa [Real.dist_eq] using hW_sub hmem_W
       have hτ_lt : |(τ : ℝ) * Complex.arg ((w₂ * w₁⁻¹ : Circle) : ℂ)| < δ := by
-        rw [abs_mul, abs_of_nonneg τ.2.1]
-        exact (mul_le_of_le_one_left (abs_nonneg _) τ.2.2).trans_lt harg_lt
+        rw [abs_mul, abs_of_nonneg τ.property.1]
+        exact (mul_le_of_le_one_left (abs_nonneg _) τ.property.2).trans_lt harg_lt
       have hexp_mem : Circle.exp ((τ : ℝ) * Complex.arg ((w₂ * w₁⁻¹ : Circle) : ℂ)) ∈ U₂ := by
         apply hδ_sub
         simpa [Real.dist_eq] using hτ_lt
@@ -221,7 +221,7 @@ private lemma exists_chart_and_arcBetween
         ext z
         constructor
         · rintro ⟨w, hwA, rfl⟩
-          exact ⟨g₁ (w : ℂ), hwA, c₁.hg (sphere_subset_closedBall w.2)⟩
+          exact ⟨g₁ (w : ℂ), hwA, c₁.hg (sphere_subset_closedBall w.property)⟩
         · rintro ⟨x, hxY, rfl⟩
           have hz_sph : h₁ x ∈ sphere (0 : ℂ) 1 := by
             rw [← c₁.bd]
@@ -236,7 +236,7 @@ private lemma exists_chart_and_arcBetween
     have harg_contOn : ContinuousOn (fun w : Circle => Complex.arg (w : ℂ)) A_Y := by
       intro w hwA
       exact ((Complex.continuousAt_arg (hslit w hwA)).comp
-        continuous_subtype_val.continuousAt).continuousWithinAt
+        continuous_subtypeVal.continuousAt).continuousWithinAt
     have hJ_ord : OrdConnected ((fun w : Circle => Complex.arg (w : ℂ)) '' A_Y) :=
       (hA_Y_pre.image _ harg_contOn).ordConnected
     let arcBetween : Circle → Circle → unitInterval → Circle :=
@@ -260,7 +260,8 @@ private lemma exists_chart_and_arcBetween
       have hmem_seg : (1 - (τ : ℝ)) * Complex.arg (w₁ : ℂ) + (τ : ℝ) * Complex.arg (w₂ : ℂ) ∈
           uIcc (Complex.arg (w₁ : ℂ)) (Complex.arg (w₂ : ℂ)) :=
         segment_subset_uIcc (x := Complex.arg (w₁ : ℂ)) (y := Complex.arg (w₂ : ℂ))
-          ⟨1 - (τ : ℝ), (τ : ℝ), sub_nonneg.mpr τ.2.2, τ.2.1, sub_add_cancel 1 (τ : ℝ), rfl⟩
+          ⟨1 - (τ : ℝ), (τ : ℝ), sub_nonneg.mpr τ.property.2, τ.property.1,
+              sub_add_cancel 1 (τ : ℝ), rfl⟩
       have hmem_J : (1 - (τ : ℝ)) * Complex.arg (w₁ : ℂ) + (τ : ℝ) * Complex.arg (w₂ : ℂ) ∈
           (fun w : Circle => Complex.arg (w : ℂ)) '' A_Y :=
         hJ_ord.uIcc_subset (mem_image_of_mem _ hw₁A) (mem_image_of_mem _ hw₂A) hmem_seg
@@ -279,7 +280,7 @@ private lemma exists_chart_and_arcBetween
         Metric.mem_nhds_iff.mp (hexp_cont (hexp_w₀.symm ▸ hV))
       have hw₀_slit : (w₀ : ℂ) ∈ Complex.slitPlane := hslit w₀ hw₀
       have harg_cont : ContinuousAt (fun w : Circle => Complex.arg (w : ℂ)) w₀ :=
-        (Complex.continuousAt_arg hw₀_slit).comp continuous_subtype_val.continuousAt
+        (Complex.continuousAt_arg hw₀_slit).comp continuous_subtypeVal.continuousAt
       have hball_nhds : Metric.ball (Complex.arg (w₀ : ℂ)) δ ∈ 𝓝 (Complex.arg (w₀ : ℂ)) :=
         Metric.ball_mem_nhds _ hδ_pos
       refine ⟨(fun w : Circle => Complex.arg (w : ℂ)) ⁻¹' Metric.ball (Complex.arg (w₀ : ℂ)) δ,
@@ -287,7 +288,7 @@ private lemma exists_chart_and_arcBetween
       apply hδ_sub
       have hconv : Convex ℝ (Metric.ball (Complex.arg (w₀ : ℂ)) δ) :=
         convex_ball (Complex.arg (w₀ : ℂ)) δ
-      exact hconv hw₁ hw₂ (sub_nonneg.mpr τ.2.2) τ.2.1 (sub_add_cancel 1 (τ : ℝ))
+      exact hconv hw₁ hw₂ (sub_nonneg.mpr τ.property.2) τ.property.1 (sub_add_cancel 1 (τ : ℝ))
 
 /-! ## 3. Component Endpoints of an Open Subset of `(0, 1)` -/
 
@@ -445,7 +446,7 @@ private lemma nearby_boundary_arcs
   let w₀ : Circle := toCircleOfChart c (P t₀)
   have hgw₀ : g (w₀ : ℂ) = P t₀ := g_toCircleOfChart c ht₀_bd.2
   have hg_circle_cont : Continuous (fun w : Circle => g (w : ℂ)) :=
-    c.gc.comp_continuous continuous_subtype_val (fun w => sphere_subset_closedBall w.2)
+    c.gc.comp_continuous continuous_subtypeVal (fun w => sphere_subset_closedBall w.property)
   have hV : (fun w : Circle => g (w : ℂ)) ⁻¹' N ∈ 𝓝 w₀ :=
     hg_circle_cont.continuousAt (hgw₀.symm ▸ hN)
   obtain ⟨W, hW_nhds, hW_sub⟩ :=
@@ -509,8 +510,8 @@ private lemma exists_pushed_real_curve
     have harc_t : Continuous (fun t : ℝ =>
         ((arcBetween (toCircleOfChart c (P a)) (toCircleOfChart c (P b))
           (projIcc 0 1 zero_le_one ((t - a) / (b - a))) : Circle) : ℂ)) :=
-      continuous_subtype_val.comp ((harc_cont _ _).comp hτ_cont)
-    exact c.gc.comp_continuous harc_t fun t => sphere_subset_closedBall (arcBetween _ _ _).2
+      continuous_subtypeVal.comp ((harc_cont _ _).comp hτ_cont)
+    exact c.gc.comp_continuous harc_t fun t => sphere_subset_closedBall (arcBetween _ _ _).property
   let Ψ : ℝ → S := fun t => if t ∈ U then segMap (leftEnd U t) (rightEnd U t) t else P t
   have hΨ_notMem : ∀ t ∉ U, Ψ t = P t := fun t ht => by simp [Ψ, ht]
   have hΨ_mem : ∀ t ∈ U, Ψ t ∈ Y ∩ discBd Δ := by
@@ -753,7 +754,7 @@ private lemma homotopic_of_coincide_off_chart
             (fun p hp => hψ_clZ p.1 hp.1)
         have ht : ContinuousOn (fun p : Circle × unitInterval => (p.2 : ℝ))
             (closure Z ×ˢ (univ : Set unitInterval)) :=
-          (continuous_subtype_val.comp continuous_snd).continuousOn
+          (continuous_subtypeVal.comp continuous_snd).continuousOn
         have hL : ContinuousOn
             (fun p : Circle × unitInterval =>
               (1 - (p.2 : ℝ)) • h (φ p.1) + (p.2 : ℝ) • h (ψ p.1))
@@ -762,7 +763,7 @@ private lemma homotopic_of_coincide_off_chart
         refine c.gc.comp hL fun p hp => ?_
         exact convex_closedBall (0 : ℂ) 1
           (c.hm (hφ_clZ p.1 hp.1)) (c.hm (hψ_clZ p.1 hp.1))
-          (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+          (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
       refine hcont_g.congr fun p hp => ?_
       have hp_cl : p.1 ∈ closure Z := hp.1
       simp [Θ_fun, hp_cl]
@@ -823,7 +824,7 @@ private lemma disc_interior_curve_homotopy_of_exists_notMem
     fun_prop
   have hE0 : E 0 = z_base := by simp [E]
   have hE1 : E 1 = z_base := by simp [E, Circle.exp_two_pi]
-  let E_Icc : C(unitInterval, Circle) := ⟨fun t => E t.1, hE_cont.comp continuous_subtype_val⟩
+  let E_Icc : C(unitInterval, Circle) := ⟨fun t => E t.val, hE_cont.comp continuous_subtypeVal⟩
   have hE_Icc_surj : Surjective E_Icc := by
     intro z
     have h2pi : 0 < 2 * Real.pi := Real.two_pi_pos
@@ -879,7 +880,7 @@ private lemma disc_interior_curve_homotopy_of_exists_notMem
   obtain ⟨Ψ, hΨ_cont, hΨ_notMem, hΨ_mem⟩ :=
     exists_pushed_real_curve c arcBetween harc_cont harc_ends harc_mem harc_nhds
       hP_cont hU_open hU_sub hP_bd
-  let Ψ_Icc : C(unitInterval, S) := ⟨fun t => Ψ t.1, hΨ_cont.comp continuous_subtype_val⟩
+  let Ψ_Icc : C(unitInterval, S) := ⟨fun t => Ψ t.val, hΨ_cont.comp continuous_subtypeVal⟩
   have hΨ_factors : Function.FactorsThrough Ψ_Icc E_Icc := by
     intro s t hst
     have hexp_eq : Circle.exp (2 * Real.pi * (s : ℝ)) = Circle.exp (2 * Real.pi * (t : ℝ)) :=
@@ -899,42 +900,42 @@ private lemma disc_interior_curve_homotopy_of_exists_notMem
       rw [hΨ_notMem 0 h0_notU, hΨ_notMem 1 h1_notU]
       change φ (E 0) = φ (E 1)
       rw [hE0, hE1]
-    rcases eq_or_lt_of_le s.2.2 with hs1 | hs_lt
-    · rcases eq_or_lt_of_le t.2.2 with ht1 | ht_lt
+    rcases eq_or_lt_of_le s.property.2 with hs1 | hs_lt
+    · rcases eq_or_lt_of_le t.property.2 with ht1 | ht_lt
       · have : s = t := Subtype.ext (hs1.trans ht1.symm)
         rw [this]
       · have ht0 : (t : ℝ) = 0 := by
-          apply hinj ⟨t.2.1, ht_lt⟩ ⟨le_rfl, zero_lt_one⟩
+          apply hinj ⟨t.property.1, ht_lt⟩ ⟨le_rfl, zero_lt_one⟩
           change Circle.exp (2 * Real.pi * (t : ℝ)) = Circle.exp (2 * Real.pi * 0)
           rw [mul_zero, Circle.exp_zero, ← hexp_eq, hs1, mul_one, Circle.exp_two_pi]
-        change Ψ s.1 = Ψ t.1
+        change Ψ s.val = Ψ t.val
         rw [hs1, ht0, hΨ01]
-    · rcases eq_or_lt_of_le t.2.2 with ht1 | ht_lt
+    · rcases eq_or_lt_of_le t.property.2 with ht1 | ht_lt
       · have hs0 : (s : ℝ) = 0 := by
-          apply hinj ⟨s.2.1, hs_lt⟩ ⟨le_rfl, zero_lt_one⟩
+          apply hinj ⟨s.property.1, hs_lt⟩ ⟨le_rfl, zero_lt_one⟩
           change Circle.exp (2 * Real.pi * (s : ℝ)) = Circle.exp (2 * Real.pi * 0)
           rw [mul_zero, Circle.exp_zero, hexp_eq, ht1, mul_one, Circle.exp_two_pi]
-        change Ψ s.1 = Ψ t.1
+        change Ψ s.val = Ψ t.val
         rw [hs0, ht1, hΨ01]
-      · have hst_eq : (s : ℝ) = (t : ℝ) := hinj ⟨s.2.1, hs_lt⟩ ⟨t.2.1, ht_lt⟩ hexp_eq
-        change Ψ s.1 = Ψ t.1
+      · have hst_eq : (s : ℝ) = (t : ℝ) := hinj ⟨s.property.1, hs_lt⟩ ⟨t.property.1, ht_lt⟩ hexp_eq
+        change Ψ s.val = Ψ t.val
         rw [hst_eq]
   let ψ : C(Circle, S) := hE_quot.lift Ψ_Icc hΨ_factors
-  have hψ_comp : ∀ t : unitInterval, ψ (E_Icc t) = Ψ t.1 := by
+  have hψ_comp : ∀ t : unitInterval, ψ (E_Icc t) = Ψ t.val := by
     intro t
     exact ContinuousMap.congr_fun (hE_quot.lift_comp Ψ_Icc hΨ_factors) t
   have hψ_outside : ∀ z : Circle, z ∉ Z → ψ z = φ z := by
     intro z hz
     obtain ⟨t, rfl⟩ := hE_Icc_surj z
     rw [hψ_comp t]
-    have ht_notU : t.1 ∉ U := fun htU => hz ((hU_iff_on_Icc t.1 t.2).mp htU)
-    exact hΨ_notMem t.1 ht_notU
+    have ht_notU : t.val ∉ U := fun htU => hz ((hU_iff_on_Icc t.val t.property).mp htU)
+    exact hΨ_notMem t.val ht_notU
   have hψ_inside : ∀ z : Circle, z ∈ Z → ψ z ∈ Y ∩ discBd Δ := by
     intro z hz
     obtain ⟨t, rfl⟩ := hE_Icc_surj z
     rw [hψ_comp t]
-    have htU : t.1 ∈ U := (hU_iff_on_Icc t.1 t.2).mpr hz
-    exact hΨ_mem t.1 htU
+    have htU : t.val ∈ U := (hU_iff_on_Icc t.val t.property).mpr hz
+    exact hΨ_mem t.val htU
   refine ⟨ψ, ?_, ?_, ?_⟩
   · rintro _ ⟨z, rfl⟩
     by_cases hz : z ∈ Z
@@ -997,10 +998,10 @@ theorem isFlat_union_disc_diff_discBd
       fun p => (p.1, projIcc 0 1 zero_le_one (2 * (p.2 : ℝ) - 1))
     have ht₁_cont : Continuous t₁ :=
       continuous_fst.prodMk (continuous_projIcc.comp (continuous_const.mul
-        (continuous_subtype_val.comp continuous_snd)))
+        (continuous_subtypeVal.comp continuous_snd)))
     have ht₂_cont : Continuous t₂ :=
       continuous_fst.prodMk (continuous_projIcc.comp
-        ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub continuous_const))
+        ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).sub continuous_const))
     let f₁ : Circle × unitInterval → S := Θ₁ ∘ t₁
     let f₂ : Circle × unitInterval → S := Θ₂ ∘ t₂
     have hf₁_cont : Continuous f₁ := Θ₁.continuous.comp ht₁_cont
@@ -1009,7 +1010,7 @@ theorem isFlat_union_disc_diff_discBd
       fun p => if (p.2 : ℝ) ≤ 1 / 2 then f₁ p else f₂ p
     have hΨ_cont : Continuous Ψ_fun := by
       refine Continuous.if_le hf₁_cont hf₂_cont
-        (continuous_subtype_val.comp continuous_snd) continuous_const ?_
+        (continuous_subtypeVal.comp continuous_snd) continuous_const ?_
       intro p hp
       have hp1 : projIcc 0 1 zero_le_one (2 * (p.2 : ℝ)) = 1 := by
         rw [hp]; ext; simp

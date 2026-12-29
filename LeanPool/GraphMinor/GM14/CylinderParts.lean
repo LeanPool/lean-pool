@@ -115,7 +115,7 @@ omit [T2Space S] in
 /-- The image of a subdrawing `R` under `η` has the same set of points as `R`. -/
 theorem subgraphU_image {H R : Drawing S} (hR : R.IsSubdrawing H) {G A : Graph α β}
     (η : SpanEmbedding H G) (Y : GraphDrawing A S) {ν : α → S}
-    (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).1 = ν v.1) (hle : η.imageGraph ≤ A)
+    (hν : ∀ v : V(A), (Y.iso.vertexEquiv v).val = ν v.val) (hle : η.imageGraph ≤ A)
     (hη : ∀ v ∈ H.V, ν (η.vMap v) = v)
     (hηe : ∀ e ∈ H.E, graphDrawingEdgeSet Y (η.eMap e) = e) (hRG : R.toGraph ≤ H.toGraph) :
     graphDrawingSubgraphU Y (η.gmap.sub R.toGraph) = R.U := by
@@ -184,27 +184,27 @@ theorem exists_nest_between (hS : IsClosedSurface S) (H : Drawing S) {C₁ C₂ 
   obtain ⟨φ⟩ := hE₂.isOArc_discBd
   have hconn : IsPreconnected C₂.U := by
     rw [← hbd₂]
-    have := (isPreconnected_range (f := fun z : Circle => (φ z).1)
-      (continuous_subtype_val.comp φ.continuous))
-    rwa [show range (fun z : Circle => (φ z).1) = discBd E₂ by
+    have := (isPreconnected_range (f := fun z : Circle => (φ z).val)
+      (continuous_subtypeVal.comp φ.continuous))
+    rwa [show range (fun z : Circle => (φ z).val) = discBd E₂ by
       ext x
       constructor
       · rintro ⟨z, rfl⟩
-        exact (φ z).2
+        exact (φ z).property
       · intro hx
         exact ⟨φ.symm ⟨x, hx⟩, by simp⟩] at this
   have hne : C₂.U.Nonempty := by
     rw [← hbd₂]
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   obtain ⟨CC, Λ, hprops, hnest⟩ := theorem_5_5_aux hS H hE₁ m hZ hne hconn (hsb₁ ▸ hd)
   let seq : ℕ → Drawing S × Set S := fun k =>
     if k = 0 then (C₂, E₂) else
       if h : k - 1 < m then (CC ⟨k - 1, h⟩, closure (Λ ⟨k - 1, h⟩)) else (C₁, E₁)
   have h0 : seq 0 = (C₂, E₂) := rfl
-  have hmid : ∀ i : Fin m, seq (i.1 + 1) = (CC i, closure (Λ i)) := by
+  have hmid : ∀ i : Fin m, seq (i.val + 1) = (CC i, closure (Λ i)) := by
     intro i
     simp only [seq, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel,
-      i.2, ↓reduceDIte]
+      i.isLt, ↓reduceDIte]
   have hlast : seq (m + 1) = (C₁, E₁) := by
     simp [seq]
   have hE₂sub : E₂ ⊆ E₁ := hE₂E₁.trans sdiff_subset
@@ -275,8 +275,8 @@ theorem exists_nest_between (hS : IsClosedSurface S) (H : Drawing S) {C₁ C₂ 
     | succ j hj ih =>
       intro h
       exact (ih (by omega)).trans (sdiff_subset.trans (hstep j (by omega)))
-  refine ⟨fun i => (seq i.1).1, fun i => (seq i.1).2, fun i => hgood i.1 (by omega), ?_,
-    fun i j hij => hchain i.1 j.1 hij (by omega)⟩
+  refine ⟨fun i => (seq i.val).1, fun i => (seq i.val).2, fun i => hgood i.val (by omega), ?_,
+    fun i j hij => hchain i.val j.val hij (by omega)⟩
   exact ⟨congrArg Prod.fst h0, congrArg Prod.snd h0⟩
 
 end GraphMinor.GM14

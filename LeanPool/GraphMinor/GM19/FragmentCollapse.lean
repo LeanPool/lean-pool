@@ -169,11 +169,12 @@ theorem exists_collapse_disc (hT : IsClosedSurface T) {D : Set T} (hD : IsClosed
     have hw' : ‖w‖ = 2 := by simpa using hw
     rw [hl (by simp [hw'])]
     exact hw'
-  let A : T × unitInterval → ℂ := fun p ↦ (p.2.1 : ℂ) * g' p.1 + (1 - p.2.1 : ℂ) * squash (g' p.1)
+  let A : T × unitInterval → ℂ := fun p ↦ (p.2.val : ℂ) * g' p.1 + (1 - p.2.val : ℂ) *
+      squash (g' p.1)
   let H : T × unitInterval → T := fun p ↦ if p.1 ∈ D' then g (A p) else p.1
   have hA : ∀ {x} (t : unitInterval), x ∈ D' → A (x, t) ∈ closedBall (0 : ℂ) 2 := fun {x} t hx ↦ by
-    have ht0 : (0 : ℝ) ≤ t := t.2.1
-    have ht1 : (t : ℝ) ≤ 1 := t.2.2
+    have ht0 : (0 : ℝ) ≤ t := t.property.1
+    have ht1 : (t : ℝ) ≤ 1 := t.property.2
     have h1 := hnorm hx
     have h2 := norm_squash_le h1
     rw [mem_closedBall_zero_iff]
@@ -196,7 +197,7 @@ theorem exists_collapse_disc (hT : IsClosedSurface T) {D : Set T} (hD : IsClosed
     have hAc : ContinuousOn A {p | p.1 ∈ D'} := by
       have h₁ : ContinuousOn (fun p : T × unitInterval ↦ g' p.1) {p | p.1 ∈ D'} :=
         hg'c.comp continuous_fst.continuousOn fun p hp ↦ hp
-      have ht : Continuous fun p : T × unitInterval ↦ ((p.2.1 : ℝ) : ℂ) := by fun_prop
+      have ht : Continuous fun p : T × unitInterval ↦ ((p.2.val : ℝ) : ℂ) := by fun_prop
       exact (ht.continuousOn.mul h₁).add ((continuous_const.sub ht).continuousOn.mul
         (continuous_squash.comp_continuousOn h₁))
     have hon₁ : ContinuousOn H {p | p.1 ∈ D'} := by

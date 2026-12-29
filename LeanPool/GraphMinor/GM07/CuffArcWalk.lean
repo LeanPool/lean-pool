@@ -46,13 +46,13 @@ theorem exists_transport {S R : Type*} [TopologicalSpace S] [TopologicalSpace R]
   have hv : IsClosedEmbedding ((↑) : K → S) := hK.isClosed.isClosedEmbedding_subtypeVal
   obtain ⟨P, hPU, hPV, hm⟩ := exists_pull_drawing hv G (by rwa [Subtype.range_coe])
   have hlc : Continuous (K.domRestrict κ) := hc.domRestrict
-  have hli : Injective (K.domRestrict κ) := fun a b h => Subtype.ext (hi a.2 b.2 h)
+  have hli : Injective (K.domRestrict κ) := fun a b h => Subtype.ext (hi a.property b.property h)
   obtain ⟨Γ, hΓ⟩ := exists_image_matched (hlc.isClosedEmbedding hli) P
   have hsub : ∀ {A : Set S}, A ⊆ K → K.domRestrict κ '' ((↑) ⁻¹' A) = κ '' A := fun {A} hA => by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨y.1, hy, rfl⟩
+      exact ⟨y.val, hy, rfl⟩
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, hA hy⟩, hy, rfl⟩
   refine ⟨Γ, ?_, ?_, ?_⟩

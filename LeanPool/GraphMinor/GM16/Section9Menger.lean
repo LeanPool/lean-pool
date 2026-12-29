@@ -84,7 +84,7 @@ theorem disjoint_fromToPaths_or_separator {α : Type u} {β : Type v}
     push Not at hnot
     obtain ⟨A, B, hsep, hXA, hYB, hlt⟩ := hnot
     refine Or.inr ⟨A.vertexSet ∩ B.vertexSet,
-      inter_subset_left.trans hsep.left_le.1, hlt, ?_⟩
+      inter_subset_left.trans hsep.left_le.vertexSet_subset, hlt, ?_⟩
     intro P x y hP hx hy
     obtain ⟨W, _, hPV, _⟩ := hP.2
     have hConvert : ∀ {a b : α} (W : GraphWalk P a b),

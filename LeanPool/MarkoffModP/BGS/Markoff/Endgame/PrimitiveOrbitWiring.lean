@@ -69,13 +69,13 @@ theorem exists_pow_eq_of_mem_complementaryPowerRange
     {G : Type*} [CommGroup G] [Finite G] [IsCyclic G]
     (w : G)
     (h : (powMonoidHom (Nat.card G / orderOf w) : G →* G).range) :
-    ∃ n : ℕ, w ^ n = h.1 := by
-  have hhZpowers : h.1 ∈ Subgroup.zpowers w := by
+    ∃ n : ℕ, w ^ n = h.val := by
+  have hhZpowers : h.val ∈ Subgroup.zpowers w := by
     rw [← powMonoidHom_range_eq_zpowers_of_complementaryOrder w]
-    exact h.2
-  have hhPowers : h.1 ∈ Submonoid.powers w :=
+    exact h.property
+  have hhPowers : h.val ∈ Submonoid.powers w :=
     mem_powers_iff_mem_zpowers.mpr hhZpowers
-  exact (Submonoid.mem_powers_iff h.1 w).mp hhPowers
+  exact (Submonoid.mem_powers_iff h.val w).mp hhPowers
 
 /-- Split transport: every parameter returned by the primitive count is an actual forward
 iterate of the starting split-fiber point. -/
@@ -85,7 +85,7 @@ theorem exists_iterate_splitFiberPoint_eq_of_mem_complementaryPowerRange
     (h : (powMonoidHom (Nat.card Fˣ / orderOf w) : Fˣ →* Fˣ).range) :
     ∃ n : ℕ,
       (normalizedRotate1^[n]) (splitFiberPoint w s) =
-        splitFiberPoint w (s * h.1) := by
+        splitFiberPoint w (s * h.val) := by
   obtain ⟨n, hn⟩ := exists_pow_eq_of_mem_complementaryPowerRange w h
   refine ⟨n, ?_⟩
   rw [iterate_normalizedRotate1_splitFiberPoint, hn]
@@ -151,7 +151,7 @@ theorem exists_iterate_quadraticNormFiberPoint_eq_of_mem_complementaryPowerRange
       (normalizedRotate1^[n]) (quadraticNormFiberPoint p t ht ht0 w s) =
         quadraticNormFiberPoint p t ht ht0 w
           (quadraticNormFiberMulNormOne p
-            (quadraticFiberProductUnit p t ht ht0) s h.1) := by
+            (quadraticFiberProductUnit p t ht ht0) s h.val) := by
   obtain ⟨n, hn⟩ := exists_pow_eq_of_mem_complementaryPowerRange w h
   refine ⟨n, ?_⟩
   rw [iterate_normalizedRotate1_quadraticNormFiberPoint p t ht ht0 w htrace, hn]
@@ -175,11 +175,11 @@ theorem existingConicSeedNonsplitTorusTrace_eq_quadraticNormFiberPoint_u2
   have hu2 := congrArg NormalizedPoint.u2 hpoint
   change algebraMap (ZMod p) (quadraticFiniteField p)
       (quadraticNormFiberPoint p t ht ht0 w r).u2 =
-    (splitFiberPoint (w : (quadraticFiniteField p)ˣ) r.1).u2 at hu2
+    (splitFiberPoint (w : (quadraticFiniteField p)ˣ) r.val).u2 at hu2
   rw [hu2]
   rw [existingConicSeedNonsplitTorusTrace, algebraMap_quadraticTrace]
-  change (r.1 : quadraticFiniteField p) + (r.1 : quadraticFiniteField p) ^ p =
-    (splitFiberPoint (w : (quadraticFiniteField p)ˣ) r.1).u2
+  change (r.val : quadraticFiniteField p) + (r.val : quadraticFiniteField p) ^ p =
+    (splitFiberPoint (w : (quadraticFiniteField p)ˣ) r.val).u2
   rw [quadraticNormFiber_frobenius_eq_norm_mul_inv p
     (quadraticFiberProductUnit p t ht ht0) r]
   simp only [splitFiberPoint]
@@ -325,7 +325,7 @@ theorem exists_split_or_nonsplitFiberParameter
   rcases exists_split_or_quadraticNormOneTrace p hpTwo t ht with
       ⟨w, htrace, hw⟩ | ⟨w, htrace, hw⟩
   · let xw : ↥(normalizedFiber1 (splitTorusTrace w)) :=
-      ⟨x.1, x.property.1, by simpa [htrace] using x.property.2⟩
+      ⟨x.val, x.property.1, by simpa [htrace] using x.property.2⟩
     let s := (splitFiberEquiv w hw (by simpa [htrace] using ht0)).symm xw
     have hx : splitFiberPoint w s = (x : NormalizedPoint (ZMod p)) :=
       congrArg Subtype.val

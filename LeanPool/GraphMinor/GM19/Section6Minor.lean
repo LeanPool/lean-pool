@@ -254,7 +254,7 @@ theorem rep_le_of_isSubdrawing {H G : Drawing S} (h : H.IsSubdrawing G) : H.rep 
 theorem loopFree_of_gm19 {D : Drawing S} (h : D.IsGM19Drawing) : LoopFree D := by
   intro e he
   obtain ⟨h1, -, ⟨f⟩, h3⟩ := h.no_loops e he
-  have hl : IsLineWithEnds (closure e) (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+  have hl : IsLineWithEnds (closure e) (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
   refine ⟨_, _, GM17.ne_of_isLineWithEnds hl, ?_, hl⟩
   rw [← h3, GM17.lineEnds_eq hl]
 

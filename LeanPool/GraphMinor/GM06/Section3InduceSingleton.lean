@@ -554,9 +554,9 @@ private lemma exists_left_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       (t.IsVertex ↔ (A'[i]).IsVertex) ∧
       (∀ w, A'[i] = .inl w ↔ t = .inl w) ∧
       (∀ r', A'[i] = .inr r' → ∃ r ∈ G.R, t = .inr r ∧ r ⊆ r') ∧
-      (i.1 = 0 → t.MatchesEnd x ∧ t.IsPeripheral G) ∧
-      (∀ (h0 : 0 < i.1) (w : S),
-        A'[i.1 - 1]'(by omega) = .inl w → ChainTerm.AreIncident G (.inl w) t) := by
+      (i.val = 0 → t.MatchesEnd x ∧ t.IsPeripheral G) ∧
+      (∀ (h0 : 0 < i.val) (w : S),
+        A'[i.val - 1]'(by omega) = .inl w → ChainTerm.AreIncident G (.inl w) t) := by
   let G' := induceDrawing G (G.V \ {v})
   have hSub : G'.IsSubdrawing G := induceDrawing_isSubdrawing G sdiff_subset
   have hval' : (A'[i]).IsValid G' := hChain.valid A'[i] (List.getElem_mem _)
@@ -576,16 +576,17 @@ private lemma exists_left_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       rw [hAi] at hper'
       exact ⟨hm, hSub.1 hper'.1, hper'.2⟩
     · intro h0 w' hw'
-      have hadj' := List.isChain_iff_getElem.mp hChain.isChain (i.1 - 1) (by omega)
-      have hidx : i.1 - 1 + 1 = i.1 := Nat.sub_add_cancel h0
-      change ChainTerm.AreIncident G' (A'[i.1 - 1]'(by omega)) (A'[i.1 - 1 + 1]'(by omega)) at hadj'
+      have hadj' := List.isChain_iff_getElem.mp hChain.isChain (i.val - 1) (by omega)
+      have hidx : i.val - 1 + 1 = i.val := Nat.sub_add_cancel h0
+      change ChainTerm.AreIncident G' (A'[i.val - 1]'(by omega)) (A'[i.val - 1 +
+          1]'(by omega)) at hadj'
       simp only [hidx] at hadj'
-      have hAi' : A'[i.1] = .inl w := hAi
+      have hAi' : A'[i.val] = .inl w := hAi
       rw [hw', hAi'] at hadj'
       exact False.elim hadj'
   · rw [hAi] at hval'
     change r' ∈ G'.R at hval'
-    by_cases hi0 : i.1 = 0
+    by_cases hi0 : i.val = 0
     · have hhead : A'.head hChain.ne_nil = A'[i] := by
         rw [List.head_eq_getElem_zero]
         congr 1
@@ -617,14 +618,15 @@ private lemma exists_left_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       · intro r'' hr''
         cases hr''
         exact ⟨r, hr, rfl, hr_sub⟩
-    · have h0 : 0 < i.1 := Nat.pos_of_ne_zero hi0
-      have hadj' := List.isChain_iff_getElem.mp hChain.isChain (i.1 - 1) (by omega)
-      have hidx : i.1 - 1 + 1 = i.1 := Nat.sub_add_cancel h0
-      change ChainTerm.AreIncident G' (A'[i.1 - 1]'(by omega)) (A'[i.1 - 1 + 1]'(by omega)) at hadj'
+    · have h0 : 0 < i.val := Nat.pos_of_ne_zero hi0
+      have hadj' := List.isChain_iff_getElem.mp hChain.isChain (i.val - 1) (by omega)
+      have hidx : i.val - 1 + 1 = i.val := Nat.sub_add_cancel h0
+      change ChainTerm.AreIncident G' (A'[i.val - 1]'(by omega)) (A'[i.val - 1 +
+          1]'(by omega)) at hadj'
       simp only [hidx] at hadj'
-      have hAi' : A'[i.1] = .inr r' := hAi
+      have hAi' : A'[i.val] = .inr r' := hAi
       rw [hAi'] at hadj'
-      rcases hprev : A'[i.1 - 1]'(by omega) with w₀ | r₀
+      rcases hprev : A'[i.val - 1]'(by omega) with w₀ | r₀
       · rw [hprev] at hadj'
         rcases hadj' with ⟨hw₀_V', _, hw₀_cl⟩
         have hw₀_not_r' : w₀ ∉ r' := fun h => region_subset hval' h (G'.V_subset_U hw₀_V')
@@ -656,9 +658,9 @@ private lemma exists_right_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       (t.IsVertex ↔ (A'[i]).IsVertex) ∧
       (∀ w, A'[i] = .inl w ↔ t = .inl w) ∧
       (∀ r', A'[i] = .inr r' → ∃ r ∈ G.R, t = .inr r ∧ r ⊆ r') ∧
-      (i.1 + 1 = A'.length → t.MatchesEnd y ∧ t.IsPeripheral G) ∧
-      (∀ (h1 : i.1 + 1 < A'.length) (w : S),
-        A'[i.1 + 1]'h1 = .inl w → ChainTerm.AreIncident G t (.inl w)) := by
+      (i.val + 1 = A'.length → t.MatchesEnd y ∧ t.IsPeripheral G) ∧
+      (∀ (h1 : i.val + 1 < A'.length) (w : S),
+        A'[i.val + 1]'h1 = .inl w → ChainTerm.AreIncident G t (.inl w)) := by
   let G' := induceDrawing G (G.V \ {v})
   have hSub : G'.IsSubdrawing G := induceDrawing_isSubdrawing G sdiff_subset
   have hval' : (A'[i]).IsValid G' := hChain.valid A'[i] (List.getElem_mem _)
@@ -678,13 +680,13 @@ private lemma exists_right_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       rw [hAi] at hper'
       exact ⟨hm, hSub.1 hper'.1, hper'.2⟩
     · intro h1 w' hw'
-      have hadj' := List.isChain_iff_getElem.mp hChain.isChain i.1 h1
-      change ChainTerm.AreIncident G' (A'[i]) (A'[i.1 + 1]'h1) at hadj'
+      have hadj' := List.isChain_iff_getElem.mp hChain.isChain i.val h1
+      change ChainTerm.AreIncident G' (A'[i]) (A'[i.val + 1]'h1) at hadj'
       rw [hAi, hw'] at hadj'
       exact False.elim hadj'
   · rw [hAi] at hval'
     change r' ∈ G'.R at hval'
-    by_cases hilast : i.1 + 1 = A'.length
+    by_cases hilast : i.val + 1 = A'.length
     · have hlast : A'.getLast hChain.ne_nil = A'[i] := by
         rw [List.getLast_eq_getElem]
         congr 1
@@ -716,11 +718,11 @@ private lemma exists_right_raw_term [T1Space S] (hS : IsClosedDiscSpace S)
       · intro r'' hr''
         cases hr''
         exact ⟨r, hr, rfl, hr_sub⟩
-    · have h1 : i.1 + 1 < A'.length := by omega
-      have hadj' := List.isChain_iff_getElem.mp hChain.isChain i.1 h1
-      change ChainTerm.AreIncident G' (A'[i]) (A'[i.1 + 1]'h1) at hadj'
+    · have h1 : i.val + 1 < A'.length := by omega
+      have hadj' := List.isChain_iff_getElem.mp hChain.isChain i.val h1
+      change ChainTerm.AreIncident G' (A'[i]) (A'[i.val + 1]'h1) at hadj'
       rw [hAi] at hadj'
-      rcases hnext : A'[i.1 + 1]'h1 with w₀ | r₀
+      rcases hnext : A'[i.val + 1]'h1 with w₀ | r₀
       · rw [hnext] at hadj'
         rcases hadj' with ⟨hw₀_V', _, hw₀_cl⟩
         have hw₀_not_r' : w₀ ∉ r' := fun h => region_subset hval' h (G'.V_subset_U hw₀_V')
@@ -746,7 +748,7 @@ private lemma not_isPeripheral_of_sub_internal [T1Space S] (hS : IsClosedDiscSpa
     (hVG'_ne : ((induceDrawing G (G.V \ {v})).V ∩ bd S).Nonempty)
     {x y : S} {A' : List (ChainTerm S)}
     (hChain : IsXYChain (induceDrawing G (G.V \ {v})) x y A')
-    (i : Fin A'.length) (h0 : 0 < i.1) (h1 : i.1 + 1 < A'.length)
+    (i : Fin A'.length) (h0 : 0 < i.val) (h1 : i.val + 1 < A'.length)
     {t : ChainTerm S}
     (hinl : ∀ w, A'[i] = .inl w ↔ t = .inl w)
     (hinr : ∀ r', A'[i] = .inr r' → ∃ r ∈ G.R, t = .inr r ∧ r ⊆ r') :
@@ -965,9 +967,9 @@ private lemma exists_chain_lift_data [T1Space S] (hS : IsClosedDiscSpace S)
       (t_R ⟨A'.length - 1, by omega⟩).IsPeripheral G ∧
       (∀ (i : ℕ) (hi : i + 1 < A'.length),
         ChainTerm.AreIncident G (t_R ⟨i, Nat.lt_of_succ_lt hi⟩) (t_L ⟨i + 1, hi⟩)) ∧
-      (∀ i : Fin A'.length, 0 < i.1 → (i.1 + 1 < A'.length ∨ t_L i ≠ t_R i) →
+      (∀ i : Fin A'.length, 0 < i.val → (i.val + 1 < A'.length ∨ t_L i ≠ t_R i) →
         ¬ (t_L i).IsPeripheral G) ∧
-      (∀ i : Fin A'.length, i.1 + 1 < A'.length → (0 < i.1 ∨ t_L i ≠ t_R i) →
+      (∀ i : Fin A'.length, i.val + 1 < A'.length → (0 < i.val ∨ t_L i ≠ t_R i) →
         ¬ (t_R i).IsPeripheral G) ∧
       (∀ i : Fin A'.length, t_L i ≠ t_R i →
         ¬ (A'[i]).IsVertex ∧ ChainTerm.AreIncident G (t_L i) (.inl v) ∧
@@ -986,7 +988,7 @@ private lemma exists_chain_lift_data [T1Space S] (hS : IsClosedDiscSpace S)
     exists_right_raw_term hS hProper v hU hU'_sub hVG_ne hy hChain
   let i₀ : Fin A'.length := ⟨0, by omega⟩
   let il : Fin A'.length := ⟨A'.length - 1, by omega⟩
-  have hil_add : il.1 + 1 = A'.length := Nat.sub_add_cancel (by omega)
+  have hil_add : il.val + 1 = A'.length := Nat.sub_add_cancel (by omega)
   obtain ⟨x_eff, t_L₀', hx_effG, hdiv_x, hL₀_eq, hm_x, hper_x, hnot_per_R₀⟩ :=
     exists_left_endpoint_adjustment hS hProper hΔ hΔ_sub hv hU hRed hxG hyG hChain hlen2
       (hL_inl i₀) (hL_inr i₀) (hL_0 i₀ rfl) (hR_inl i₀) (hR_inr i₀)
@@ -1088,7 +1090,7 @@ private lemma exists_chain_lift_data [T1Space S] (hS : IsClosedDiscSpace S)
     rcases hcond with h1 | hne
     · exact not_isPeripheral_of_sub_internal hS hProper v hVG_ne hVG'_ne hChain i h0 h1
         (ht_L_inl i) (ht_L_inr i)
-    · by_cases h1 : i.1 + 1 < A'.length
+    · by_cases h1 : i.val + 1 < A'.length
       · exact not_isPeripheral_of_sub_internal hS hProper v hVG_ne hVG'_ne hChain i h0 h1
           (ht_L_inl i) (ht_L_inr i)
       · have hil_eq : i = il := Fin.ext (by dsimp [il]; omega)
@@ -1107,7 +1109,7 @@ private lemma exists_chain_lift_data [T1Space S] (hS : IsClosedDiscSpace S)
     rcases hcond with h0 | hne
     · exact not_isPeripheral_of_sub_internal hS hProper v hVG_ne hVG'_ne hChain i h0 h1
         (ht_R_inl i) (ht_R_inr i)
-    · by_cases h0 : 0 < i.1
+    · by_cases h0 : 0 < i.val
       · exact not_isPeripheral_of_sub_internal hS hProper v hVG_ne hVG'_ne hChain i h0 h1
           (ht_R_inl i) (ht_R_inr i)
       · have hi₀_eq : i = i₀ := Fin.ext (by dsimp [i₀]; omega)
@@ -1123,9 +1125,9 @@ private lemma exists_chain_lift_data [T1Space S] (hS : IsClosedDiscSpace S)
 omit [TopologicalSpace S] in
 private theorem first_last_chain_mismatch {n : ℕ} {t_L t_R : Fin n → ChainTerm S}
     (h_ex_ne : ∃ i, t_L i ≠ t_R i) :
-    ∃ j₁ j₂ : Fin n, t_L j₁ ≠ t_R j₁ ∧ t_L j₂ ≠ t_R j₂ ∧ j₁.1 ≤ j₂.1 ∧
-      (∀ i : Fin n, i.1 < j₁.1 → t_L i = t_R i) ∧
-      (∀ i : Fin n, j₂.1 < i.1 → t_L i = t_R i) := by
+    ∃ j₁ j₂ : Fin n, t_L j₁ ≠ t_R j₁ ∧ t_L j₂ ≠ t_R j₂ ∧ j₁.val ≤ j₂.val ∧
+      (∀ i : Fin n, i.val < j₁.val → t_L i = t_R i) ∧
+      (∀ i : Fin n, j₂.val < i.val → t_L i = t_R i) := by
   classical
   let S_mis : Finset (Fin n) := Finset.univ.filter (fun i => t_L i ≠ t_R i)
   have hS_ne : S_mis.Nonempty := by
@@ -1135,18 +1137,18 @@ private theorem first_last_chain_mismatch {n : ℕ} {t_L t_R : Fin n → ChainTe
   let j₂ : Fin n := S_mis.max' hS_ne
   have hj₁_ne : t_L j₁ ≠ t_R j₁ := (Finset.mem_filter.mp (Finset.min'_mem S_mis hS_ne)).2
   have hj₂_ne : t_L j₂ ≠ t_R j₂ := (Finset.mem_filter.mp (Finset.max'_mem S_mis hS_ne)).2
-  have hj_le : j₁.1 ≤ j₂.1 := Finset.min'_le S_mis j₂ (Finset.max'_mem S_mis hS_ne)
-  have hj₁_min : ∀ i : Fin n, i.1 < j₁.1 → t_L i = t_R i := by
+  have hj_le : j₁.val ≤ j₂.val := Finset.min'_le S_mis j₂ (Finset.max'_mem S_mis hS_ne)
+  have hj₁_min : ∀ i : Fin n, i.val < j₁.val → t_L i = t_R i := by
     intro i hi
     by_contra hne
     have hmem : i ∈ S_mis := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hne⟩
-    have hle : j₁.1 ≤ i.1 := Finset.min'_le S_mis i hmem
+    have hle : j₁.val ≤ i.val := Finset.min'_le S_mis i hmem
     omega
-  have hj₂_max : ∀ i : Fin n, j₂.1 < i.1 → t_L i = t_R i := by
+  have hj₂_max : ∀ i : Fin n, j₂.val < i.val → t_L i = t_R i := by
     intro i hi
     by_contra hne
     have hmem : i ∈ S_mis := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hne⟩
-    have hle : i.1 ≤ j₂.1 := Finset.le_max' S_mis i hmem
+    have hle : i.val ≤ j₂.val := Finset.le_max' S_mis i hmem
     omega
   exact ⟨j₁, j₂, hj₁_ne, hj₂_ne, hj_le, hj₁_min, hj₂_max⟩
 
@@ -1230,69 +1232,69 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
       exact h_all_eq fun i => not_not.mp fun hi => h ⟨i, hi⟩
     obtain ⟨j₁, j₂, hj₁_ne, hj₂_ne, hj_le, hj₁_min, hj₂_max⟩ :=
       first_last_chain_mismatch h_ex_ne
-    have hj₁_lt : j₁.1 < A'.length := j₁.2
-    have hj₂_lt : j₂.1 < A'.length := j₂.2
+    have hj₁_lt : j₁.val < A'.length := j₁.isLt
+    have hj₂_lt : j₂.val < A'.length := j₂.isLt
     let L_list := List.ofFn t_L
     let R_list := List.ofFn t_R
-    let P := L_list.take (j₁.1 + 1) ++ [.inl v]
-    let Q := (.inl v) :: R_list.drop j₂.1
-    have hL_take_len : (L_list.take (j₁.1 + 1)).length = j₁.1 + 1 := by
+    let P := L_list.take (j₁.val + 1) ++ [.inl v]
+    let Q := (.inl v) :: R_list.drop j₂.val
+    have hL_take_len : (L_list.take (j₁.val + 1)).length = j₁.val + 1 := by
       simp [L_list]
-    have hP_len : P.length = j₁.1 + 2 := by
+    have hP_len : P.length = j₁.val + 2 := by
       simp [P, hL_take_len]
-    have hP_get_lt : ∀ (k : ℕ) (hk : k < j₁.1 + 1),
+    have hP_get_lt : ∀ (k : ℕ) (hk : k < j₁.val + 1),
         P[k]'(by omega) = t_L ⟨k, by omega⟩ := by
       intro k hk
-      have hk' : k < (L_list.take (j₁.1 + 1)).length := by omega
+      have hk' : k < (L_list.take (j₁.val + 1)).length := by omega
       rw [List.getElem_append_left hk', List.getElem_take, List.getElem_ofFn]
-    have hP_get_last : P[j₁.1 + 1]'(by omega) = .inl v := by
-      have hk' : (L_list.take (j₁.1 + 1)).length ≤ j₁.1 + 1 := by omega
+    have hP_get_last : P[j₁.val + 1]'(by omega) = .inl v := by
+      have hk' : (L_list.take (j₁.val + 1)).length ≤ j₁.val + 1 := by omega
       rw [List.getElem_append_right hk']
       simp [hL_take_len]
-    have hR_drop_len : (R_list.drop j₂.1).length = A'.length - j₂.1 := by
+    have hR_drop_len : (R_list.drop j₂.val).length = A'.length - j₂.val := by
       simp [R_list]
-    have hQ_len : Q.length = A'.length - j₂.1 + 1 := by
+    have hQ_len : Q.length = A'.length - j₂.val + 1 := by
       simp [Q, hR_drop_len]
     have hQ_get_zero : Q[0]'(by omega) = .inl v := rfl
     have hQ_get_succ : ∀ (k : ℕ) (hk0 : 0 < k) (hk : k < Q.length),
-        Q[k]'hk = t_R ⟨j₂.1 + (k - 1), by omega⟩ := by
+        Q[k]'hk = t_R ⟨j₂.val + (k - 1), by omega⟩ := by
       intro k hk0 hk
       rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk0) with ⟨m, rfl⟩
       simp [Q, R_list]
     have hChainP : IsXYChain G x_eff v P := by
       refine isXYChain_of_getElem G x_eff v P (by omega) ?_ ?_ ?_ ?_ ?_ ?_ ?_
       · intro ⟨k, hk⟩
-        by_cases hk_lt : k < j₁.1 + 1
+        by_cases hk_lt : k < j₁.val + 1
         · change ChainTerm.IsValid G (P[k]'hk)
           rw [hP_get_lt k hk_lt]
           exact (hval ⟨k, by omega⟩).1
-        · have hk_eq : k = j₁.1 + 1 := by omega
+        · have hk_eq : k = j₁.val + 1 := by omega
           subst hk_eq
-          change ChainTerm.IsValid G (P[j₁.1 + 1]'hk)
+          change ChainTerm.IsValid G (P[j₁.val + 1]'hk)
           rw [hP_get_last]
           exact hv_bd.1
       · intro k hk
-        by_cases hk_lt : k < j₁.1
+        by_cases hk_lt : k < j₁.val
         · rw [hP_get_lt k (by omega), hP_get_lt (k + 1) (by omega)]
           have heq := hj₁_min ⟨k, by omega⟩ hk_lt
           rw [heq]
           exact hadj k (by omega)
-        · have hk_eq : k = j₁.1 := by omega
+        · have hk_eq : k = j₁.val := by omega
           subst hk_eq
-          rw [hP_get_lt j₁.1 (by omega), hP_get_last]
+          rw [hP_get_lt j₁.val (by omega), hP_get_last]
           exact (hmis j₁ hj₁_ne).2.1
       · rw [hP_get_lt 0 (by omega)]; exact hm_x
-      · have hlast_idx : P.length - 1 = j₁.1 + 1 := by omega
+      · have hlast_idx : P.length - 1 = j₁.val + 1 := by omega
         simp only [hlast_idx, hP_get_last]
         rfl
       · rw [hP_get_lt 0 (by omega)]; exact hper_x
-      · have hlast_idx : P.length - 1 = j₁.1 + 1 := by omega
+      · have hlast_idx : P.length - 1 = j₁.val + 1 := by omega
         simp only [hlast_idx, hP_get_last]
         exact hv_bd
       · intro k hk hk0 hk1
-        have hk_lt : k < j₁.1 + 1 := by omega
+        have hk_lt : k < j₁.val + 1 := by omega
         rw [hP_get_lt k hk_lt]
-        by_cases hk_eq : k = j₁.1
+        by_cases hk_eq : k = j₁.val
         · subst hk_eq
           exact hnot_per_L j₁ hk0 (Or.inr hj₁_ne)
         · exact hnot_per_L ⟨k, by omega⟩ hk0 (Or.inl (by dsimp; omega))
@@ -1306,7 +1308,7 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
           exact hv_bd.1
         · change ChainTerm.IsValid G (Q[k]'hk)
           rw [hQ_get_succ k (Nat.pos_of_ne_zero hk0) hk]
-          exact (hval ⟨j₂.1 + (k - 1), by omega⟩).2
+          exact (hval ⟨j₂.val + (k - 1), by omega⟩).2
       · intro k hk
         by_cases hk0 : k = 0
         · subst hk0
@@ -1315,22 +1317,22 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
         · have hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
           rw [hQ_get_succ k hk_pos (Nat.lt_of_succ_lt hk),
             hQ_get_succ (k + 1) (Nat.zero_lt_succ k) hk]
-          have hidx_next : j₂.1 + (k + 1 - 1) = j₂.1 + (k - 1) + 1 := by omega
-          have hgt : j₂.1 < j₂.1 + (k - 1) + 1 := by omega
-          have heq := hj₂_max ⟨j₂.1 + (k - 1) + 1, by omega⟩ hgt
-          have hfin_eq : (⟨j₂.1 + (k + 1 - 1), by omega⟩ : Fin A'.length) =
-              ⟨j₂.1 + (k - 1) + 1, by omega⟩ := Fin.ext hidx_next
+          have hidx_next : j₂.val + (k + 1 - 1) = j₂.val + (k - 1) + 1 := by omega
+          have hgt : j₂.val < j₂.val + (k - 1) + 1 := by omega
+          have heq := hj₂_max ⟨j₂.val + (k - 1) + 1, by omega⟩ hgt
+          have hfin_eq : (⟨j₂.val + (k + 1 - 1), by omega⟩ : Fin A'.length) =
+              ⟨j₂.val + (k - 1) + 1, by omega⟩ := Fin.ext hidx_next
           rw [hfin_eq, ← heq]
-          exact hadj (j₂.1 + (k - 1)) (by omega)
+          exact hadj (j₂.val + (k - 1)) (by omega)
       · rw [hQ_get_zero]; rfl
       · rw [hQ_get_succ (Q.length - 1) (by omega) (by omega)]
-        have hfin_eq : (⟨j₂.1 + (Q.length - 1 - 1), by omega⟩ : Fin A'.length) =
+        have hfin_eq : (⟨j₂.val + (Q.length - 1 - 1), by omega⟩ : Fin A'.length) =
             ⟨A'.length - 1, by omega⟩ := Fin.ext (by dsimp; omega)
         rw [hfin_eq]
         exact hm_y
       · rw [hQ_get_zero]; exact hv_bd
       · rw [hQ_get_succ (Q.length - 1) (by omega) (by omega)]
-        have hfin_eq : (⟨j₂.1 + (Q.length - 1 - 1), by omega⟩ : Fin A'.length) =
+        have hfin_eq : (⟨j₂.val + (Q.length - 1 - 1), by omega⟩ : Fin A'.length) =
             ⟨A'.length - 1, by omega⟩ := Fin.ext (by dsimp; omega)
         rw [hfin_eq]
         exact hper_y
@@ -1338,35 +1340,35 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
         rw [hQ_get_succ k hk0 hk]
         by_cases hk1_eq : k = 1
         · subst hk1_eq
-          have hfin_eq : (⟨j₂.1 + (1 - 1), by omega⟩ : Fin A'.length) = j₂ :=
+          have hfin_eq : (⟨j₂.val + (1 - 1), by omega⟩ : Fin A'.length) = j₂ :=
             Fin.ext (by dsimp)
           rw [hfin_eq]
           exact hnot_per_R j₂ (by omega) (Or.inr hj₂_ne)
-        · exact hnot_per_R ⟨j₂.1 + (k - 1), by omega⟩ (by dsimp; omega) (Or.inl (by dsimp; omega))
-    have hP_chainLen : chainLength P = chainLength (A'.take (j₁.1 + 1)) + 1 := by
-      have h1 : chainLength P = chainLength (L_list.take (j₁.1 + 1)) + 1 := by
+        · exact hnot_per_R ⟨j₂.val + (k - 1), by omega⟩ (by dsimp; omega) (Or.inl (by dsimp; omega))
+    have hP_chainLen : chainLength P = chainLength (A'.take (j₁.val + 1)) + 1 := by
+      have h1 : chainLength P = chainLength (L_list.take (j₁.val + 1)) + 1 := by
         rw [chainLength_append]
         rfl
-      have h2 : chainLength (L_list.take (j₁.1 + 1)) = chainLength (A'.take (j₁.1 + 1)) := by
-        have hlen_eq : (L_list.take (j₁.1 + 1)).length = (A'.take (j₁.1 + 1)).length := by
+      have h2 : chainLength (L_list.take (j₁.val + 1)) = chainLength (A'.take (j₁.val + 1)) := by
+        have hlen_eq : (L_list.take (j₁.val + 1)).length = (A'.take (j₁.val + 1)).length := by
           simp [L_list]
         refine chainLength_eq_of_isVertex_eq hlen_eq fun k hk => ?_
         rw [List.getElem_take, List.getElem_take, List.getElem_ofFn]
         exact (hisV ⟨k, by omega⟩).1
       omega
-    have hQ_chainLen : chainLength Q = 1 + chainLength (A'.drop j₂.1) := by
-      have h1 : chainLength Q = 1 + chainLength (R_list.drop j₂.1) := by
+    have hQ_chainLen : chainLength Q = 1 + chainLength (A'.drop j₂.val) := by
+      have h1 : chainLength Q = 1 + chainLength (R_list.drop j₂.val) := by
         rw [chainLength_cons]
         rfl
-      have h2 : chainLength (R_list.drop j₂.1) = chainLength (A'.drop j₂.1) := by
-        have hlen_eq : (R_list.drop j₂.1).length = (A'.drop j₂.1).length := by
+      have h2 : chainLength (R_list.drop j₂.val) = chainLength (A'.drop j₂.val) := by
+        have hlen_eq : (R_list.drop j₂.val).length = (A'.drop j₂.val).length := by
           simp [R_list]
         refine chainLength_eq_of_isVertex_eq hlen_eq fun k hk => ?_
         rw [List.getElem_drop, List.getElem_drop, List.getElem_ofFn]
-        exact (hisV ⟨j₂.1 + k, by omega⟩).2
+        exact (hisV ⟨j₂.val + k, by omega⟩).2
       omega
     have hsum_le : chainLength P + chainLength Q ≤ chainLength A' + 2 := by
-      have htake_drop := chainLength_take_add_drop_le A' j₁.2 hj_le (hmis j₁ hj₁_ne).1
+      have htake_drop := chainLength_take_add_drop_le A' j₁.isLt hj_le (hmis j₁ hj₁_ne).1
       omega
     have hredP := hRed x_eff hx_effG v (Or.inr hv_bd) P hChainP
     have hredQ := hRed v (Or.inr hv_bd) y_eff hy_effG Q hChainQ

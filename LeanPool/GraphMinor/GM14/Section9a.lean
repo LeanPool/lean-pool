@@ -94,7 +94,7 @@ theorem exists_closedDisc_interior_superset [T2Space S]
     · obtain ⟨x₀, hx₀, hmax⟩ := hT'.exists_isMaxOn hne
         (f := fun x : OpenUnitDisc => ‖(x : EuclideanPlane)‖) (by fun_prop)
       have hn : ‖(x₀ : EuclideanPlane)‖ < 1 := by
-        have := x₀.2
+        have := x₀.property
         simpa [OpenUnitDisc] using this
       refine ⟨(‖(x₀ : EuclideanPlane)‖ + 1) / 2, by positivity, by linarith, fun x hx => ?_⟩
       have hle : ‖(x : EuclideanPlane)‖ ≤ ‖(x₀ : EuclideanPlane)‖ := hmax hx
@@ -105,19 +105,19 @@ theorem exists_closedDisc_interior_superset [T2Space S]
   have hin : ∀ x : ClosedUnitDisc, ρ • (x : EuclideanPlane) ∈ OpenUnitDisc := by
     intro x
     have hx : ‖(x : EuclideanPlane)‖ ≤ 1 := by
-      have := x.2
+      have := x.property
       simpa [ClosedUnitDisc] using this
     have : ‖ρ • (x : EuclideanPlane)‖ < 1 := by
       rw [norm_smul, Real.norm_of_nonneg h0.le]
       nlinarith
     simpa [OpenUnitDisc] using this
-  let m : ClosedUnitDisc → S := fun x => (φ ⟨ρ • x.1, hin x⟩).1
+  let m : ClosedUnitDisc → S := fun x => (φ ⟨ρ • x.val, hin x⟩).val
   have hmc : Continuous m :=
-    continuous_subtype_val.comp (φ.continuous.comp (Continuous.subtype_mk (by fun_prop) _))
+    continuous_subtypeVal.comp (φ.continuous.comp (Continuous.subtype_mk (by fun_prop) _))
   have hmi : Function.Injective m := by
     intro x y hxy
     have h₁ := φ.injective (Subtype.ext hxy)
-    have h₂ : ρ • x.1 = ρ • y.1 := congrArg Subtype.val h₁
+    have h₂ : ρ • x.val = ρ • y.val := congrArg Subtype.val h₁
     exact Subtype.ext (smul_right_injective _ h0.ne' h₂)
   have : CompactSpace ClosedUnitDisc :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
@@ -125,7 +125,7 @@ theorem exists_closedDisc_interior_superset [T2Space S]
   have hD : IsClosedDisc (range m) := ⟨hemb.isEmbedding.toHomeomorph⟩
   have hsubΛ : range m ⊆ Λ := by
     rintro _ ⟨x, rfl⟩
-    exact (φ _).2
+    exact (φ _).property
   let U₀ : Set OpenUnitDisc := {x : OpenUnitDisc | ‖(x : EuclideanPlane)‖ < ρ}
   have hU₀_open : IsOpen U₀ := isOpen_lt (by fun_prop) continuous_const
   let V : Set S := Subtype.val '' (φ '' U₀)
@@ -147,7 +147,7 @@ theorem exists_closedDisc_interior_superset [T2Space S]
     refine ⟨⟨_, hmem⟩, ?_⟩
     have heq : (⟨ρ • (ρ⁻¹ • (z : EuclideanPlane)), hin ⟨_, hmem⟩⟩ : OpenUnitDisc) = z :=
       Subtype.ext (smul_inv_smul₀ h0.ne' _)
-    change (φ _).1 = (φ z).1
+    change (φ _).val = (φ z).val
     rw [heq]
   have hint : Z ⊆ interior (range m) := hZV.trans (interior_maximal hVm hV_open)
   refine ⟨range m, hsubΛ, hD, fun y hy => ⟨ interior_subset (hint hy), fun hybd => ?_⟩⟩
@@ -1019,7 +1019,7 @@ theorem full_of_9_2
     obtain ⟨ψ⟩ := id hO
     refine ⟨ψ, hYsc.2 _ ?_⟩
     rintro _ ⟨x, rfl⟩
-    exact hCU_sub_Y (ψ x).2
+    exact hCU_sub_Y (ψ x).property
   obtain ⟨Δ₁, hΔ₁Y, hd₁, hb₁⟩ := GM11.theorem_7_2_proof hS hO hCU_sub_Y hnull
   have hb₁' : discBd Δ₁ = C.U := by
     rw [← IsClosedDisc.subBd_eq_discBd hS hd₁, hb₁]

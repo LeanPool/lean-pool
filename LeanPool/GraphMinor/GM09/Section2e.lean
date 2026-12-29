@@ -1969,14 +1969,14 @@ theorem redirectsTo_of_three_disjoint_paths {α : Type u} {β : Type v}
       ncard_insert_of_notMem (by simp [ht23]) (finite_singleton t₃), ncard_singleton]
   refine ⟨hX'_sub, hY'_sub, hcard_s.trans hcard_t.symm, ?_⟩
   let P_fam : Fin ({s₁, s₂, s₃} : Set α).ncard → Graph α β :=
-    fun i => if i.1 = 0 then R₁ else if i.1 = 1 then R₂ else R₃
+    fun i => if i.val = 0 then R₁ else if i.val = 1 then R₂ else R₃
   refine ⟨P_fam, ?_, ?_⟩
   · intro i j hij
-    have hi : i.1 < 3 := hcard_s ▸ i.2
-    have hj : j.1 < 3 := hcard_s ▸ j.2
-    have hij' : i.1 ≠ j.1 := Fin.val_ne_of_ne hij
-    rcases ( by omega : i.1 = 0 ∨ i.1 = 1 ∨ i.1 = 2 ) with hi0 | hi1 | hi2 <;>
-      rcases ( by omega : j.1 = 0 ∨ j.1 = 1 ∨ j.1 = 2 ) with hj0 | hj1 | hj2 <;>
+    have hi : i.val < 3 := hcard_s ▸ i.isLt
+    have hj : j.val < 3 := hcard_s ▸ j.isLt
+    have hij' : i.val ≠ j.val := Fin.val_ne_of_ne hij
+    rcases ( by omega : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ) with hi0 | hi1 | hi2 <;>
+      rcases ( by omega : j.val = 0 ∨ j.val = 1 ∨ j.val = 2 ) with hj0 | hj1 | hj2 <;>
       try omega
     · simp [P_fam, hi0, hj1, hd12]
     · simp [P_fam, hi0, hj2, hd13]
@@ -1985,8 +1985,8 @@ theorem redirectsTo_of_three_disjoint_paths {α : Type u} {β : Type v}
     · simp [P_fam, hi2, hj0, hd13.symm]
     · simp [P_fam, hi2, hj1, hd23.symm]
   · intro i
-    have hi : i.1 < 3 := hcard_s ▸ i.2
-    rcases ( by omega : i.1 = 0 ∨ i.1 = 1 ∨ i.1 = 2 ) with hi0 | hi1 | hi2
+    have hi : i.val < 3 := hcard_s ▸ i.isLt
+    rcases ( by omega : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ) with hi0 | hi1 | hi2
     · exact ⟨s₁, by simp, t₁, by simp, by simp [P_fam, hi0, hR₁]⟩
     · exact ⟨s₂, by simp, t₂, by simp, by simp [P_fam, hi1, hR₂]⟩
     · exact ⟨s₃, by simp, t₃, by simp, by simp [P_fam, hi2, hR₃]⟩
@@ -4881,7 +4881,7 @@ theorem upperDiscMap_exp_upperSplitAngle_of_not_mem_P {G P : Graph α β} {s t :
     rw [hexp_eq]
     simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
     exact (Real.sin_pos_of_pos_of_lt_pi hu0 hu_pi).le
-  exact upperDiscMap_eq_self_of_mem_sphere (Circle.exp _).2 him
+  exact upperDiscMap_eq_self_of_mem_sphere (Circle.exp _).property him
 
 theorem lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P {G P : Graph α β} {s t : α}
     (hP : IsGraphPathWithEnds G P s t) {θ' : α → ℝ} {v : α}
@@ -4902,7 +4902,7 @@ theorem lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P {G P : Graph α β} {s t :
     simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
     rw [add_comm Real.pi u, Real.sin_add_pi]
     linarith [Real.sin_pos_of_pos_of_lt_pi hu0 hu_pi]
-  exact lowerDiscMap_eq_self_of_mem_sphere (Circle.exp _).2 him
+  exact lowerDiscMap_eq_self_of_mem_sphere (Circle.exp _).property him
 
 open Classical in
 private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t : α}
@@ -4920,8 +4920,8 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
     (hν₁_inj : InjOn ν₁ V(S₁.G)) (hν₂_inj : InjOn ν₂ V(S₂.G))
     (hU₁_ball : Γ₁.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
     (hU₂_ball : Γ₂.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
-    (hν₁_eq : ∀ v : V(S₁.G), (Γ₁.iso.vertexEquiv v).1 = ν₁ v.1)
-    (hν₂_eq : ∀ v : V(S₂.G), (Γ₂.iso.vertexEquiv v).1 = ν₂ v.1) :
+    (hν₁_eq : ∀ v : V(S₁.G), (Γ₁.iso.vertexEquiv v).val = ν₁ v.val)
+    (hν₂_eq : ∀ v : V(S₂.G), (Γ₂.iso.vertexEquiv v).val = ν₂ v.val) :
     let L_P := (pathWalkTS hP₀).support
     let m := L_P.length
     (∀ k (hk : k < m), upperDiscMap m (ν₁ (L_P[k]'hk)) = (pathX m k : ℂ)) →
@@ -4932,7 +4932,7 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
       InjOn ν_mid V(S.G) ∧ Γ_mid.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1 ∧
       Γ_mid.drawing.U ⊆ (upperDiscMap m '' Γ₁.drawing.U ∪ lowerDiscMap m '' Γ₂.drawing.U) ∪
         {w : ℂ | ∃ j k : ℕ, k + 1 < m ∧ w ∈ lensArc m k (1 / (4 * ((j : ℝ) + 2)))} ∧
-      ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).1 = ν_mid v.1 := by
+      ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).val = ν_mid v.val := by
   intro L_P m hP_val₁ hP_agree
   obtain ⟨Γ₁', hU₁', hV₁', hν₁'_eq⟩ :=
     GraphDrawing.transport Γ₁
@@ -4955,12 +4955,12 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
   have hν₁_in_ball : ∀ v ∈ V(S₁.G), ν₁ v ∈ Metric.closedBall (0 : ℂ) 1 := by
     intro v hv
     have : ν₁ v ∈ Γ₁.drawing.V := by
-      rw [← hν₁_eq ⟨v, hv⟩]; exact (Γ₁.iso.vertexEquiv ⟨v, hv⟩).2
+      rw [← hν₁_eq ⟨v, hv⟩]; exact (Γ₁.iso.vertexEquiv ⟨v, hv⟩).property
     exact hU₁_ball (Γ₁.drawing.V_subset_U this)
   have hν₂_in_ball : ∀ v ∈ V(S₂.G), ν₂ v ∈ Metric.closedBall (0 : ℂ) 1 := by
     intro v hv
     have : ν₂ v ∈ Γ₂.drawing.V := by
-      rw [← hν₂_eq ⟨v, hv⟩]; exact (Γ₂.iso.vertexEquiv ⟨v, hv⟩).2
+      rw [← hν₂_eq ⟨v, hv⟩]; exact (Γ₂.iso.vertexEquiv ⟨v, hv⟩).property
     exact hU₂_ball (Γ₂.drawing.V_subset_U this)
   have hU_inter_P :
       (upperDiscMap m '' Metric.closedBall (0 : ℂ) 1) ∩
@@ -5032,8 +5032,8 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
   obtain ⟨Γ_base, hU_base, hν_base⟩ :=
     GraphDrawing.glue hS₁_le_base hS₂_le_base hV_union_base hE_union_base hE_disj_base
       (by rw [vertexSet_restrict]; exact hν_mid_inj) Γ₁' Γ₂'
-      (fun v => (hν₁'_eq v).trans (hν_mid_1 v.1 v.2).symm)
-      (fun v => (hν₂'_eq v).trans (hν_mid_2 v.1 v.2).symm)
+      (fun v => (hν₁'_eq v).trans (hν_mid_1 v.val v.property).symm)
+      (fun v => (hν₂'_eq v).trans (hν_mid_2 v.val v.property).symm)
       hmeet_base
   have hU_base_sub : Γ_base.drawing.U ⊆
       (upperDiscMap m '' Metric.closedBall (0 : ℂ) 1) ∪
@@ -5105,7 +5105,7 @@ private theorem glued_drawing_meets_sphere {S S₀ S₁ S₂ : Society α β} {s
     (hU₂_sph : Γ₂.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν₂ '' S₂.Ω.bar)
     (hbar₁_eq : S₁.Ω.bar = S₀.Ω.interval s t ∪ V(P))
     (hbar₂_eq : S₂.Ω.bar = S₀.Ω.interval t s ∪ V(P))
-    (hν_mid_eq : ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).1 = ν_mid v.1)
+    (hν_mid_eq : ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).val = ν_mid v.val)
     (hν_mid_s : ν_mid s = 1) (hν_mid_t : ν_mid t = -1)
     (hθ₁ : ∀ v ∈ S₀.Ω.interval s t, ν_mid v ∈ Metric.sphere (0 : ℂ) 1)
     (hθ₂ : ∀ v ∈ S₀.Ω.interval t s, ν_mid v ∈ Metric.sphere (0 : ℂ) 1) :
@@ -5206,7 +5206,7 @@ private theorem glued_drawing_meets_sphere {S S₀ S₁ S₂ : Society α β} {s
     have hvG : v ∈ V(S.G) := S.bar_subset hv_bar
     have hvU : ν_mid v ∈ Γ_mid.drawing.U := by
       rw [← hν_mid_eq ⟨v, hvG⟩]
-      exact Γ_mid.drawing.V_subset_U (Γ_mid.iso.vertexEquiv ⟨v, hvG⟩).2
+      exact Γ_mid.drawing.V_subset_U (Γ_mid.iso.vertexEquiv ⟨v, hvG⟩).property
     refine ⟨hvU, ?_⟩
     have hv_bar₀ : v ∈ S₀.Ω.bar := hΩ.symm ▸ hv_bar
     by_cases hvs : v = s
@@ -5229,7 +5229,7 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         (∀ v ∈ S.Ω.bar, ν v = (Circle.exp (θ v) : ℂ)) ∧
         Γ.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1 ∧
         Γ.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν '' S.Ω.bar ∧
-        ∀ v : V(S.G), (Γ.iso.vertexEquiv v).1 = ν v.1 := by
+        ∀ v : V(S.G), (Γ.iso.vertexEquiv v).val = ν v.val := by
   intro n
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -5353,8 +5353,8 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         exact lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P hP₀ hv_not_P hb1 hb2
       have hU_mid_sph := glued_drawing_meets_sphere hred.2.2.1 hs₀ ht₀ hst hP₀
         hU₁_ball hU₂_ball hU₁_sph hU₂_sph hbar₁_eq hbar₂_eq hν_mid_eq hν_mid_s hν_mid_t
-        (fun v hv => (hν_mid_W1 v hv).symm ▸ (Circle.exp _).2)
-        (fun v hv => (hν_mid_W2 v hv).symm ▸ (Circle.exp _).2)
+        (fun v hv => (hν_mid_W1 v hv).symm ▸ (Circle.exp _).property)
+        (fun v hv => (hν_mid_W2 v hv).symm ▸ (Circle.exp _).property)
         hm hν_mid_1 hν_mid_2 hP_val₁ hP_val₂ hU_mid_cover
       let Φ := discAngleMap (θ' s) (θ' t)
       have hΦ_inj : Function.Injective Φ := injective_discAngleMap h_st h_span
@@ -5424,7 +5424,8 @@ theorem exists_disc_drawing_of_isSimpleReduction :
           exact hfE.elim
       let ν (v : α) : ℂ := (Circle.exp (θ v) : ℂ)
       have hν_inj : InjOn ν V(S.G) := hV_eq ▸ injOn_circle_exp_of_isValidAngle hL hθ
-      have hν_sph : ∀ v ∈ V(S.G), ν v ∈ Metric.sphere (0 : ℂ) 1 := fun v _ => (Circle.exp _).2
+      have hν_sph : ∀ v ∈ V(S.G), ν v ∈ Metric.sphere (0 : ℂ) 1 :=
+          fun v _ => (Circle.exp _).property
       obtain ⟨Γ, hU_ball, hU_sph, hν_eq⟩ :=
         exists_drawing_of_loops_only S.finite_V S.finite_E hloops hν_inj hν_sph
       exact ⟨ν, Γ, hν_inj, fun _ _ => rfl, hU_ball, hV_eq ▸ hU_sph, hν_eq⟩
@@ -5563,7 +5564,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
     (hν_bar : ∀ v ∈ S.Ω.bar, ν v = (Circle.exp (θ v) : ℂ))
     (hU_ball : Γ.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
     (hU_sph : Γ.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν '' S.Ω.bar)
-    (hν_eq : ∀ v : V(S.G), (Γ.iso.vertexEquiv v).1 = ν v.1) :
+    (hν_eq : ∀ v : V(S.G), (Γ.iso.vertexEquiv v).val = ν v.val) :
     S.IsRuralSociety := by
   let Ω₀ : CyclicPerm α := {
     bar := ∅
@@ -5593,7 +5594,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
       ← mem_sphere_zero_iff_norm]
     have hvU : ν v ∈ Γ.drawing.U := by
       rw [← hν_eq ⟨v, hv⟩]
-      exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+      exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).property
     constructor
     · intro hvS
       have h_in : ν v ∈ ν '' S.Ω.bar := hU_sph ▸ ⟨hvU, hvS⟩
@@ -5619,7 +5620,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
   · refine ⟨fun v hv_bar => (hbd_iff v (S.bar_subset hv_bar)).mpr hv_bar, ?_⟩
     intro v₁ v₂ v₃ hcw
     refine exists_angles_of_isClockwise3 hL hθ (T := graphDrawingVertexSet Γ_E)
-      (f := fun t => (circleHomeomorphSubBdClosedUnitDisc (Circle.exp t)).1)
+      (f := fun t => (circleHomeomorphSubBdClosedUnitDisc (Circle.exp t)).val)
       (fun t => by simp only [circle_exp_add_two_pi]) (fun v h_bar => ?_) hcw
     rw [hvertex_eq _ (S.bar_subset h_bar), mem_singleton_iff, hν_bar _ h_bar]
     rfl
@@ -5638,7 +5639,7 @@ theorem theorem_2_4_proof (S : Society α β)
   · have hbar₀_empty : S₀.Ω.bar = ∅ := by rw [hred.2.2.1, hbar_empty]
     have hV₀_empty : V(S₀.G) = ∅ := by
       by_contra hne
-      obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.mpr hne
+      obtain ⟨v, hv⟩ := Set.ne_empty_iff_nonempty.mp hne
       let G₁ := S₀.G.induce ∅
       let G₂ := S₀.G
       have hsep : IsGraphSeparation S₀.G G₁ G₂ := by

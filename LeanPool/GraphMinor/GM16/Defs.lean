@@ -182,14 +182,15 @@ def wagnerGraphV8 : Graph (Fin 8) (Fin 12) where
   vertexSet := Set.univ
   edgeSet := Set.univ
   IsLink e x y :=
-    if h : e.1 < 8 then
-      (x.1 = e.1 ∧ y.1 = (e.1 + 1) % 8) ∨ (y.1 = e.1 ∧ x.1 = (e.1 + 1) % 8)
+    if h : e.val < 8 then
+      (x.val = e.val ∧ y.val = (e.val + 1) % 8) ∨ (y.val = e.val ∧ x.val = (e.val + 1) % 8)
     else
-      (x.1 = e.1 - 8 ∧ y.1 = (e.1 - 8 + 4) % 8) ∨ (y.1 = e.1 - 8 ∧ x.1 = (e.1 - 8 + 4) % 8)
+      (x.val = e.val - 8 ∧ y.val = (e.val - 8 + 4) % 8) ∨ (y.val = e.val - 8 ∧ x.val = (e.val - 8 +
+          4) % 8)
   isLink_symm e _ := ⟨fun x y h => by
-    by_cases he : e.1 < 8 <;> simp only [he, ↓reduceDIte] at h ⊢ <;> exact h.symm⟩
+    by_cases he : e.val < 8 <;> simp only [he, ↓reduceDIte] at h ⊢ <;> exact h.symm⟩
   eq_or_eq_of_isLink_of_isLink e x y z w h1 h2 := by
-    by_cases he : e.1 < 8 <;> simp only [he, ↓reduceDIte] at h1 h2
+    by_cases he : e.val < 8 <;> simp only [he, ↓reduceDIte] at h1 h2
     · rcases h1 with ⟨hx, hy⟩ | ⟨hy, hx⟩ <;> rcases h2 with ⟨hz, hw⟩ | ⟨hw, hz⟩
       · left; exact Fin.ext (hx.trans hz.symm)
       · right; exact Fin.ext (hx.trans hw.symm)
@@ -202,10 +203,10 @@ def wagnerGraphV8 : Graph (Fin 8) (Fin 12) where
       · left; exact Fin.ext (hx.trans hz.symm)
   edge_mem_iff_exists_isLink e := by
     simp only [mem_univ, true_iff]
-    by_cases he : e.1 < 8
-    · refine ⟨⟨e.1, he⟩, ⟨(e.1 + 1) % 8, Nat.mod_lt _ (by decide)⟩, ?_⟩
+    by_cases he : e.val < 8
+    · refine ⟨⟨e.val, he⟩, ⟨(e.val + 1) % 8, Nat.mod_lt _ (by decide)⟩, ?_⟩
       simp [he]
-    · refine ⟨⟨e.1 - 8, by omega⟩, ⟨(e.1 - 8 + 4) % 8, Nat.mod_lt _ (by decide)⟩, ?_⟩
+    · refine ⟨⟨e.val - 8, by omega⟩, ⟨(e.val - 8 + 4) % 8, Nat.mod_lt _ (by decide)⟩, ?_⟩
       simp [he]
   left_mem_of_isLink _ _ _ _ := Set.mem_univ _
 
@@ -249,7 +250,7 @@ def IsRRing (G : Graph α β) (r : ℕ) (t : List α) : Prop :=
     (∀ i, X i ⊆ V(G)) ∧
     (⋃ i, X i) = V(G) ∧
     (∀ e ∈ E(G), ∃ i, ∀ v : α, G.Inc e v → v ∈ X i) ∧
-    (∀ i : Fin t.length, t[i.1] ∈ X i) ∧
+    (∀ i : Fin t.length, t[i.val] ∈ X i) ∧
     (∀ i j k : Fin t.length, i ≤ j → j ≤ k → X i ∩ X k ⊆ X j) ∧
     (∀ i : Fin t.length, (X i).encard ≤ r)
 

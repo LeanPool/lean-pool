@@ -264,12 +264,12 @@ def deleteVertices {α : Type u} {β : Type v} (G : Graph α β) (X : Set α) : 
 singleton set `{x}` when `v ∈ V(G)` and `∅` otherwise). -/
 def graphDrawingVertexSet {α : Type u} {β : Type v} {S : Type w} [TopologicalSpace S]
     {G : Graph α β} (Γ : GraphDrawing G S) (v : α) : Set S :=
-  {x : S | ∃ hv : v ∈ V(G), (Γ.iso.vertexEquiv ⟨v, hv⟩).1 = x}
+  {x : S | ∃ hv : v ∈ V(G), (Γ.iso.vertexEquiv ⟨v, hv⟩).val = x}
 
 /-- The edge arc in `S` representing an edge `e` in a graph drawing `Γ : GraphDrawing G S`. -/
 def graphDrawingEdgeSet {α : Type u} {β : Type v} {S : Type w} [TopologicalSpace S]
     {G : Graph α β} (Γ : GraphDrawing G S) (e : β) : Set S :=
-  ⋃ (he : e ∈ E(G)), (Γ.iso.edgeEquiv ⟨e, he⟩).1
+  ⋃ (he : e ∈ E(G)), (Γ.iso.edgeEquiv ⟨e, he⟩).val
 
 /-- The underlying point set `U(Γ(P))` of a subgraph `P ≤ G` in a graph drawing `Γ`. -/
 def graphDrawingSubgraphU {α : Type u} {β : Type v} {S : Type w} [TopologicalSpace S]
@@ -381,9 +381,9 @@ def AgreesWithOArcHomeo {S : Type w} [TopologicalSpace S] {α : Type u}
   (∀ v ∈ Ω.bar, ν v ∈ C) ∧
     ∀ v₁ v₂ v₃ : α, Ω.IsClockwise3 v₁ v₂ v₃ →
       ∃ (t₁ t₂ t₃ : ℝ), t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₁ + 2 * Real.pi ∧
-        (φ (Circle.exp t₁)).1 = ν v₁ ∧
-        (φ (Circle.exp t₂)).1 = ν v₂ ∧
-        (φ (Circle.exp t₃)).1 = ν v₃
+        (φ (Circle.exp t₁)).val = ν v₁ ∧
+        (φ (Circle.exp t₂)).val = ν v₂ ∧
+        (φ (Circle.exp t₃)).val = ν v₃
 
 /-- Clockwise agreement for a `GraphDrawing Γ` on an `O`-arc `C` via `φ : Circle ≃ₜ C`. -/
 def DrawingAgreesWithOArcHomeo {S : Type w} [TopologicalSpace S] {α : Type u} {β : Type v}
@@ -392,9 +392,9 @@ def DrawingAgreesWithOArcHomeo {S : Type w} [TopologicalSpace S] {α : Type u} {
   (∀ v ∈ Ω.bar, graphDrawingVertexSet Γ v ⊆ C) ∧
     ∀ v₁ v₂ v₃ : α, Ω.IsClockwise3 v₁ v₂ v₃ →
       ∃ (t₁ t₂ t₃ : ℝ), t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₁ + 2 * Real.pi ∧
-        (φ (Circle.exp t₁)).1 ∈ graphDrawingVertexSet Γ v₁ ∧
-        (φ (Circle.exp t₂)).1 ∈ graphDrawingVertexSet Γ v₂ ∧
-        (φ (Circle.exp t₃)).1 ∈ graphDrawingVertexSet Γ v₃
+        (φ (Circle.exp t₁)).val ∈ graphDrawingVertexSet Γ v₁ ∧
+        (φ (Circle.exp t₂)).val ∈ graphDrawingVertexSet Γ v₂ ∧
+        (φ (Circle.exp t₃)).val ∈ graphDrawingVertexSet Γ v₃
 
 /-- "Let $\Sigma$ be a plane, with some orientation called “clockwise.” We say that a
 neighborhood $(G, \Omega, \Omega_0)$ is *rural* if $G$ has a drawing $\Gamma$ in $\Sigma$
@@ -734,7 +734,7 @@ def IsLeapTransaction (P_set : Set (Graph α β)) : Prop :=
       (∀ i, a i ∈ A ∧ b i ∈ B ∧ S.IsOmegaPathWithEnds (P i) (a i) (b i)) ∧
       S.Ω.IsClockwiseSeq
         ((List.ofFn a).reverse ++
-          List.ofFn (fun i : Fin (p - 1) => b ⟨i.1 + 1, by omega⟩) ++
+          List.ofFn (fun i : Fin (p - 1) => b ⟨i.val + 1, by omega⟩) ++
           [b ⟨0, by omega⟩])
 
 /-- "(iii) $p \ge 4$ and $(a_p, a_{p-1}, \dots, a_2, a_1, b_2, b_1, b_3, b_4, \dots, b_{p-3},
@@ -748,7 +748,7 @@ def IsDoublecrossTransaction (P_set : Set (Graph α β)) : Prop :=
       S.Ω.IsClockwiseSeq
         ((List.ofFn a).reverse ++
           [b ⟨1, by omega⟩, b ⟨0, by omega⟩] ++
-          List.ofFn (fun i : Fin (p - 4) => b ⟨i.1 + 2, by omega⟩) ++
+          List.ofFn (fun i : Fin (p - 4) => b ⟨i.val + 2, by omega⟩) ++
           [b ⟨p - 1, by omega⟩, b ⟨p - 2, by omega⟩])
 
 /-! ## Section 8: Societies with No Large Transaction (pages 60–62) -/

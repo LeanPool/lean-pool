@@ -164,6 +164,7 @@ theorem relNorm_asIdeal_infinite
         v.asIdeal.inertiaDeg (inftyValuationSubring k) := by
   let A := inftyValuationSubring k
   let S := infiniteIntegers k K
+  let : SMul A k⟮X⟯ := Algebra.toSMul
   let : Algebra A (FractionRing S) := inferInstance
   let : FaithfulSMul A (FractionRing S) := inferInstance
   let : Algebra (FractionRing A) (FractionRing S) :=
@@ -219,6 +220,7 @@ theorem infinite_factorDegree_eq_relNorm
       (Ideal.relNorm (inftyValuationSubring k) I)).map fun _ => 1).sum := by
   let A := inftyValuationSubring k
   let S := infiniteIntegers k K
+  let : SMul A k⟮X⟯ := Algebra.toSMul
   let : Algebra A (FractionRing S) := inferInstance
   let : FaithfulSMul A (FractionRing S) := inferInstance
   let : Algebra (FractionRing A) (FractionRing S) :=

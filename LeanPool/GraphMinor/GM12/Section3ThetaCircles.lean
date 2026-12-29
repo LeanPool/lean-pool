@@ -93,9 +93,9 @@ theorem isOArc_union_of_lines_inter_eq_ends
   obtain ⟨ψ, hψ0, hψ1⟩ := hQ
   let a : unitInterval → S := fun t => (φ t).val
   let b : unitInterval → S := fun t => (ψ t).val
-  have ha : IsArcMap a := ⟨continuous_subtype_val.comp φ.continuous,
+  have ha : IsArcMap a := ⟨continuous_subtypeVal.comp φ.continuous,
     fun s t he => φ.injective (Subtype.ext he)⟩
-  have hb : IsArcMap b := ⟨continuous_subtype_val.comp ψ.continuous,
+  have hb : IsArcMap b := ⟨continuous_subtypeVal.comp ψ.continuous,
     fun s t he => ψ.injective (Subtype.ext he)⟩
   have hi : ∀ s t, a s = b t → (s = 0 ∧ t = 0) ∨ (s = 1 ∧ t = 1) := by
     intro s t he

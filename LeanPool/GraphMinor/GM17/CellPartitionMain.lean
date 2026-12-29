@@ -412,13 +412,13 @@ theorem tri_cuff (hS : IsSurface S) (h : CellHyps Γ) (h83 : Hyp83 Γ) (sys : PS
 omit [ConnectedSpace S] in
 omit [T2Space S] in
 theorem nodes_coe (A : Finset (CellT Γ)) (T : Set (Set S)) (hT : T ⊆ Γ.C)
-  (hA : ∀ c : CellT Γ, c ∈ A ↔ c.1 ∈ T) : (nodesOf cellNodes A : Set S) = Γ.tildeOfCells T := by
+  (hA : ∀ c : CellT Γ, c ∈ A ↔ c.val ∈ T) : (nodesOf cellNodes A : Set S) = Γ.tildeOfCells T := by
   ext n
   simp only [Finset.mem_coe, nodesOf, Finset.mem_biUnion, Painting.tildeOfCells, mem_iUnion,
     exists_prop]
   constructor
   · rintro ⟨c, hc, hn⟩
-    exact ⟨c.1, (hA c).mp hc, mem_cellNodes.mp hn⟩
+    exact ⟨c.val, (hA c).mp hc, mem_cellNodes.mp hn⟩
   · rintro ⟨c, hc, hn⟩
     exact ⟨⟨c, hT hc⟩, (hA _).mpr hc, mem_cellNodes.mpr hn⟩
 
@@ -431,13 +431,13 @@ theorem cellPartitionPainting : CellPartitionPaintingStatement := by
   have sys : PSys Γ := arcSystem hS h h83 h85
   have hIC : I ⊆ Γ.C := fun c hc => hu ▸ .inl hc
   have hJC : J ⊆ Γ.C := fun c hc => hu ▸ .inr hc
-  let A : Finset (CellT Γ) := Finset.univ.filter fun c => c.1 ∈ I
-  have hA : ∀ c : CellT Γ, c ∈ A ↔ c.1 ∈ I := fun c => by simp [A]
-  have hAc : ∀ c : CellT Γ, c ∈ Aᶜ ↔ c.1 ∈ J := fun c => by
+  let A : Finset (CellT Γ) := Finset.univ.filter fun c => c.val ∈ I
+  have hA : ∀ c : CellT Γ, c ∈ A ↔ c.val ∈ I := fun c => by simp [A]
+  have hAc : ∀ c : CellT Γ, c ∈ Aᶜ ↔ c.val ∈ J := fun c => by
     rw [Finset.mem_compl, hA]
-    have hcu : c.1 ∈ I ∪ J := by
+    have hcu : c.val ∈ I ∪ J := by
       rw [hu]
-      exact c.2
+      exact c.property
     constructor
     · exact fun h3 => hcu.resolve_left h3
     · exact fun h3 h4 => disjoint_left.mp hd h4 h3
@@ -513,7 +513,7 @@ theorem cellPartitionPainting : CellPartitionPaintingStatement := by
     · exact (hfg (cuff_eq hf hg hyf hyg)).elim
   have hconv : ∀ {Δ : Set S}, inside Γ Δ = A ∨ inside Γ Δ = Aᶜ → {c ∈ Γ.C | c ⊆ Δ} = I
     ∨ {c ∈ Γ.C | c ⊆ Δ} = J := fun {Δ} he => by
-    have key : ∀ {B : Finset (CellT Γ)} {T : Set (Set S)}, T ⊆ Γ.C → (∀ c : CellT Γ, c ∈ B ↔ c.1 ∈
+    have key : ∀ {B : Finset (CellT Γ)} {T : Set (Set S)}, T ⊆ Γ.C → (∀ c : CellT Γ, c ∈ B ↔ c.val ∈
       T) → inside Γ Δ = B → {c ∈ Γ.C | c ⊆ Δ} = T := fun {B T} hT hB e => by
       ext c
       constructor

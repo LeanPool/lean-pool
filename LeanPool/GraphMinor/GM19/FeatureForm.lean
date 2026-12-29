@@ -83,11 +83,11 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
   have hloop := fun i (hi : i < c) ↦ hole_loop hf hi
   have hex : ∀ i, ∃ (L : List (J × Bool)) (m : ℕ → ℝ → ℝ), i < c → ∃ φ : Circle ≃ₜ
     (holeP a b c f₁ i '' Icc 0 1 : Set Y),
-      (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).1 = holeP a b c f₁ i u) ∧
+      (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).val = holeP a b c f₁ i u) ∧
       0 < L.length ∧ L.length ≤ Nat.card J ∧ (∀ s, γ s 0 ∈ C i → ∃ p e, L[p]? = some (s, e)) ∧
         (∀ p s e, L[p]? = some (s, e) → γ s 0 ∈ C i) ∧
       (∀ p < L.length, ContinuousOn (m p) (Icc 0 1) ∧ StrictMonoOn (m p) (Icc 0 1)) ∧
-      (∀ p s e, L[p]? = some (s, e) → ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m p u))).1 = γ s (ofs e u)) ∧
+      (∀ p s e, L[p]? = some (s, e) → ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m p u))).val = γ s (ofs e u)) ∧
         (∀ p, p + 1 < L.length → m p 1 = m (p + 1) 0) ∧ m (L.length - 1) 1 = m 0 0 + 1 := fun i ↦ by
     by_cases hi : i < c
     · obtain ⟨h₁, h₂, h₃⟩ := hloop i hi
@@ -104,17 +104,17 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
         obtain ⟨s, u, hu, rfl⟩ := hγ.cover x hbd
         exact ⟨⟨s, arc_in_cuff hγ (hCc hi) hu h01 hx⟩⟩
       obtain ⟨k, sq, fl, m, hk, hsur, hinj, hm, hch, hlast⟩ := exists_cuff_order (J := J') (γ
-        := fun s ↦ γ s.1) φ (fun s ↦ hγ.cont s.1) (fun s ↦ hγ.inj s.1)
-        (fun s ↦ hin s.1 s.2) (fun s s' u hu v hv he ↦ by
-          obtain ⟨h₄, h₅⟩ := hγ.disj s.1 s'.1 u hu v hv he
+        := fun s ↦ γ s.val) φ (fun s ↦ hγ.cont s.val) (fun s ↦ hγ.inj s.val)
+        (fun s ↦ hin s.val s.property) (fun s s' u hu v hv he ↦ by
+          obtain ⟨h₄, h₅⟩ := hγ.disj s.val s'.val u hu v hv he
           exact ⟨Subtype.ext h₄, h₅⟩) (fun y hy ↦ by
           have hbd : y ∈ bd Y := by
             rw [← sUnion_cuffs]
             exact ⟨_, hCc hi, hy⟩
           obtain ⟨s, u, hu, rfl⟩ := hγ.cover y hbd
           exact ⟨⟨s, arc_in_cuff hγ (hCc hi) hu h01 hy⟩, u, hu, rfl⟩)
-      have hget : ∀ p s e, ((List.range k).map fun p ↦ ((sq p).1, fl p))[p]? = some (s, e) → p < k
-        ∧ (sq p).1 = s ∧ fl p = e := by
+      have hget : ∀ p s e, ((List.range k).map fun p ↦ ((sq p).val, fl p))[p]? = some (s, e) → p < k
+        ∧ (sq p).val = s ∧ fl p = e := by
         intro p s e h
         rw [List.getElem?_map] at h
         by_cases hp : p < k
@@ -122,10 +122,11 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
           exact ⟨hp, h⟩
         · rw [List.getElem?_eq_none (by simpa using hp)] at h
           simp at h
-      refine ⟨(List.range k).map fun p ↦ ((sq p).1, fl p), m, fun _ ↦ ⟨φ, hφ, ?_, ?_, fun s hs ↦
+      refine ⟨(List.range k).map fun p ↦ ((sq p).val, fl p), m, fun _ ↦ ⟨φ, hφ, ?_, ?_, fun s hs ↦
         ?_, fun p s e h ↦ ?_, fun p hp ↦ ?_, fun p s e h u hu ↦ ?_, fun p hp ↦ ?_, ?_⟩⟩
       · simpa using hk
-      · have h₄ : Injective fun p : Fin k ↦ (sq p).1 := fun p p' he ↦ Fin.ext (hinj p p.2 p' p'.2
+      · have h₄ : Injective fun p : Fin k ↦ (sq p).val :=
+            fun p p' he ↦ Fin.ext (hinj p p.isLt p' p'.isLt
         (Subtype.ext he))
         have h₅ := Nat.card_le_card_of_injective _ h₄
         simpa using h₅
@@ -133,7 +134,7 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
         refine ⟨p, fl p, ?_⟩
         rw [List.getElem?_map, List.getElem?_range hp, Option.map_some, hq]
       · obtain ⟨-, rfl, -⟩ := hget p s e h
-        exact (sq p).2
+        exact (sq p).property
       · exact ⟨(hm p (by simpa using hp)).1, (hm p (by simpa using hp)).2.1⟩
       · obtain ⟨hp, rfl, rfl⟩ := hget p s e h
         exact (hm p hp).2.2 u hu
@@ -153,7 +154,7 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
   have hclosed : ∀ i, i < c → IsClosed (C i) := fun i _ ↦ (isCompact_Icc.image_of_continuousOn
     (continuousOn_hole hf i)).isClosed
   have hstep : ∀ n ≤ c, ∃ g : ℕ × ℂ → Y, Presents (sW (ew a b c)) g ∧ (∀ i (hi : i < c), i < n
-    → ∀ u ∈ Icc (0 : ℝ) 1, holeP a b c g i u = (φ i hi (ee (τ i u))).1) ∧
+    → ∀ u ∈ Icc (0 : ℝ) 1, holeP a b c g i u = (φ i hi (ee (τ i u))).val) ∧
       ∀ i, i < c → n ≤ i → ∀ u ∈ Icc (0 : ℝ) 1, holeP a b c g i u = holeP a b c f₁ i u := by
     intro n
     induction n with
@@ -180,7 +181,7 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
       · change α (holeP a b c g i u) = _
         rcases Nat.lt_succ_iff_lt_or_eq.mp hin with h₃ | rfl
         · rw [h₁ i hi h₃ u hu]
-          exact hfix i hi (by omega) _ (φ i hi _).2
+          exact hfix i hi (by omega) _ (φ i hi _).property
         · rw [h₂ i hi le_rfl u hu, ← hφ i hi u hu]
           exact hα₁ u hu
       · change α (holeP a b c g i u) = _
@@ -199,16 +200,16 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
     obtain ⟨_, ⟨i, hi, rfl⟩, hs⟩ := hb
     obtain ⟨p, e', h⟩ := hL₁ i hi s hs
     exact ⟨i, hi, p, e', h⟩
-  · have hpick : ∀ i : Fin c, ∃ s : J, γ s 0 ∈ C i.1 := fun i ↦ by
-      obtain ⟨l, t, ht⟩ := List.exists_cons_of_length_pos (hL₀ i.1 i.2)
-      have h₃ : (L i.1)[0]? = some (l.1, l.2) := by simp [ht]
-      exact ⟨l.1, hL₂ i.1 i.2 0 _ _ h₃⟩
+  · have hpick : ∀ i : Fin c, ∃ s : J, γ s 0 ∈ C i.val := fun i ↦ by
+      obtain ⟨l, t, ht⟩ := List.exists_cons_of_length_pos (hL₀ i.val i.isLt)
+      have h₃ : (L i.val)[0]? = some (l.1, l.2) := by simp [ht]
+      exact ⟨l.1, hL₂ i.val i.isLt 0 _ _ h₃⟩
     choose t ht using hpick
     have hinj : Injective t := fun i j he ↦ by
       by_contra hne
       have h₃ := ht i
       rw [he] at h₃
-      exact Set.disjoint_left.mp (disjoint_holeC hf i.2 j.2 fun h ↦ hne (Fin.ext h)) h₃ (ht j)
+      exact Set.disjoint_left.mp (disjoint_holeC hf i.isLt j.isLt fun h ↦ hne (Fin.ext h)) h₃ (ht j)
     have h₃ := Nat.card_le_card_of_injective _ hinj
     simpa using h₃
 

@@ -485,41 +485,41 @@ private theorem regionalDistance_le_of_chain_in_cylinder [T2Space S]
           exact (ih m (Nat.lt_succ_self m) v' r' hc').trans (Nat.le_succ m)
         · by_cases hex_E₂ : ∃ i : Fin (m + 1), v_seq i.succ ∈ E₂
           · obtain ⟨i, hi_E₂⟩ := hex_E₂
-            have hi_pos : 0 < i.1 := by
+            have hi_pos : 0 < i.val := by
               by_contra h0
               have hi0 : i.succ = 1 := Fin.ext (by simp [Nat.eq_zero_of_not_pos h0])
               exact hv1 (hi0 ▸ hi_E₂)
-            let k' := m - i.1
+            let k' := m - i.val
             have hk'_lt : k' < m + 1 := by omega
-            let v' : Fin (k' + 1) → S := fun j => v_seq ⟨i.1 + 1 + j.1, by omega⟩
-            let r' : Fin k' → Set S := fun j => r_seq ⟨i.1 + 1 + j.1, by omega⟩
+            let v' : Fin (k' + 1) → S := fun j => v_seq ⟨i.val + 1 + j.val, by omega⟩
+            let r' : Fin k' → Set S := fun j => r_seq ⟨i.val + 1 + j.val, by omega⟩
             have hc' : IsRegionChain (H.interSet Cyl) E₂ (univ \ Λ) v' r' := by
               refine ⟨?_, ?_, fun j => ?_⟩
-              · change v_seq ⟨i.1 + 1 + 0, _⟩ ∈ E₂
-                have h_idx : (⟨i.1 + 1 + 0, by omega⟩ : Fin (m + 2)) = i.succ :=
+              · change v_seq ⟨i.val + 1 + 0, _⟩ ∈ E₂
+                have h_idx : (⟨i.val + 1 + 0, by omega⟩ : Fin (m + 2)) = i.succ :=
                   Fin.ext (by simp)
                 rwa [h_idx]
-              · change v_seq ⟨i.1 + 1 + k', _⟩ ∈ univ \ Λ
-                have h_idx : (⟨i.1 + 1 + k', by omega⟩ : Fin (m + 2)) = Fin.last (m + 1) :=
+              · change v_seq ⟨i.val + 1 + k', _⟩ ∈ univ \ Λ
+                have h_idx : (⟨i.val + 1 + k', by omega⟩ : Fin (m + 2)) = Fin.last (m + 1) :=
                   Fin.ext (by simp [k']; omega)
                 rwa [h_idx]
-              · have h_step := hsteps ⟨i.1 + 1 + j.1, by omega⟩
+              · have h_step := hsteps ⟨i.val + 1 + j.val, by omega⟩
                 exact h_step
             exact (ih k' hk'_lt v' r' hc').trans (by omega)
           · by_cases hex_out : ∃ i : Fin (m + 1), v_seq i.castSucc ∈ univ \ Λ
             · obtain ⟨i, hi_out⟩ := hex_out
-              have hi_pos : 0 < i.1 := by
+              have hi_pos : 0 < i.val := by
                 by_contra h0
                 have hi0 : i.castSucc = 0 := Fin.ext (by simp [Nat.eq_zero_of_not_pos h0])
                 exact (hi0 ▸ hi_out).2 (hE₂_sub_Λ hv0)
-              have hi_lt : i.1 < m + 1 := i.2
-              let v' : Fin (i.1 + 1) → S := fun j => v_seq ⟨j.1, by omega⟩
-              let r' : Fin i.1 → Set S := fun j => r_seq ⟨j.1, by omega⟩
+              have hi_lt : i.val < m + 1 := i.isLt
+              let v' : Fin (i.val + 1) → S := fun j => v_seq ⟨j.val, by omega⟩
+              let r' : Fin i.val → Set S := fun j => r_seq ⟨j.val, by omega⟩
               have hc' : IsRegionChain (H.interSet Cyl) E₂ (univ \ Λ) v' r' := by
-                refine ⟨hv0, ?_, fun j => hsteps ⟨j.1, by omega⟩⟩
-                change v_seq ⟨i.1, _⟩ ∈ univ \ Λ
+                refine ⟨hv0, ?_, fun j => hsteps ⟨j.val, by omega⟩⟩
+                change v_seq ⟨i.val, _⟩ ∈ univ \ Λ
                 exact hi_out
-              exact (ih i.1 hi_lt v' r' hc').trans (by omega)
+              exact (ih i.val hi_lt v' r' hc').trans (by omega)
             · push Not at hex_E₂ hex_out
               have hr_in_H : ∀ i : Fin (m + 1), r_seq i ⊆ Λ \ E₂ ∧ r_seq i ∈ H.R := by
                 intro i
@@ -794,13 +794,13 @@ theorem exists_cylinder_paths_9_6 [T2Space S] (hS : IsClosedSurface S)
       mem_closure_iff.mp hxC₂.2 (discInt Δ₂) (hΔ₂.isOpen_discInt hman) hx
     exact hynot.2 (hΔ₂_sub_cl_C₂ hyint.1)
   have hstep : ∀ i : Fin (2 * π + 8),
-      let k : Fin beta := ⟨i.1, by omega⟩
+      let k : Fin beta := ⟨i.val, by omega⟩
       ∃ x ∈ X_bf, ∃ y ∈ C₂.V, ∃ P_i : Graph S (Set S),
         IsGraphPathWithEnds H'.toGraph P_i x y ∧
         V(P_i) ∩ C₁.V = {x} ∧
         V(P_i) ⊆ (P_bf k).V := by
     intro i
-    let k : Fin beta := ⟨i.1, by omega⟩
+    let k : Fin beta := ⟨i.val, by omega⟩
     obtain ⟨u, huC, v, hvX, ⟨W₀, hW₀_simple, hV_P, hE_P⟩, hP_sub, hP_bd⟩ := hP_bf k
     obtain ⟨W₁, hW₁_supp, hW₁_edges⟩ := hP_sub.exists_walk_up W₀
     have hW₁_simple : W₁.IsSimple := by
@@ -889,7 +889,7 @@ theorem exists_cylinder_paths_9_6 [T2Space S] (hS : IsClosedSurface S)
   choose x hx y hy P hPath hInter hSub using hstep
   refine ⟨hC₁_V.symm ▸ hX_bf_sub, P, fun i => ⟨x i, hx i, y i, hy i, hPath i, hInter i⟩, ?_⟩
   intro i j hij
-  have hk_ne : (⟨i.1, by omega⟩ : Fin beta) ≠ ⟨j.1, by omega⟩ :=
+  have hk_ne : (⟨i.val, by omega⟩ : Fin beta) ≠ ⟨j.val, by omega⟩ :=
     fun h => hij (Fin.ext (Fin.mk.inj_iff.mp h))
   exact (hDisj_bf hk_ne).mono (hSub i) (hSub j)
 
@@ -917,12 +917,12 @@ private theorem exists_collar_coords (hS : IsClosedSurface S)
   constructor
   · rintro ⟨z, hz, rfl⟩
     let w : Circle := ⟨z, by simpa [Submonoid.unitSphere] using hz⟩
-    have hcw : c z = (p w).1 := hp_eq w
+    have hcw : c z = (p w).val := hp_eq w
     rw [hcw]
-    exact (p w).2
+    exact (p w).property
   · intro hx
     let w : Circle := p.symm ⟨x, hx⟩
-    refine ⟨w.1, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w), ?_⟩
+    refine ⟨w.val, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w), ?_⟩
     rw [hp_eq w, Homeomorph.apply_symm_apply]
 
 /-- Given collar coordinates `(c, c')` for `Δ₂ ⊆ Δ \ subBd Δ` on a closed surface `S`, a boundary

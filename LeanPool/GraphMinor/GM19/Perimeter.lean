@@ -41,31 +41,31 @@ variable {T : Type} [TopologicalSpace T] [T2Space T]
 
 /-- The part of a parametrized line up to a given time. -/
 theorem line_piece {L : Set T} (f : I ≃ₜ L) {τ : I} (hτ : 0 < τ) :
-    IsLineWithEnds ((fun t : I ↦ (f t).1) '' Iic τ) (f 0).1 (f τ).1 := by
-  let p : ℝ → T := fun t ↦ (f (projIcc 0 1 zero_le_one t)).1
-  have hp : Continuous p := continuous_subtype_val.comp (f.continuous.comp continuous_projIcc)
-  have hp' : ∀ t : I, p t = (f t).1 := fun t ↦ by simp [p]
+    IsLineWithEnds ((fun t : I ↦ (f t).val) '' Iic τ) (f 0).val (f τ).val := by
+  let p : ℝ → T := fun t ↦ (f (projIcc 0 1 zero_le_one t)).val
+  have hp : Continuous p := continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc)
+  have hp' : ∀ t : I, p t = (f t).val := fun t ↦ by simp [p]
   have hτ0 : (0 : ℝ) < τ := hτ
   have hinj : InjOn p (Icc 0 (τ : ℝ)) := fun a ha b hb hab ↦ by
-    have ha' : a ∈ Icc (0 : ℝ) 1 := ⟨ha.1, ha.2.trans τ.2.2⟩
-    have hb' : b ∈ Icc (0 : ℝ) 1 := ⟨hb.1, hb.2.trans τ.2.2⟩
+    have ha' : a ∈ Icc (0 : ℝ) 1 := ⟨ha.1, ha.2.trans τ.property.2⟩
+    have hb' : b ∈ Icc (0 : ℝ) 1 := ⟨hb.1, hb.2.trans τ.property.2⟩
     have := f.injective (Subtype.ext hab)
     have h₂ := congrArg Subtype.val this
     rwa [projIcc_of_mem _ ha', projIcc_of_mem _ hb'] at h₂
   have hl := GM11.isLine_of_injOn hp hτ0 hinj
-  have hp0 : p 0 = (f 0).1 := by simpa using hp' 0
-  have hpτ : p τ = (f τ).1 := hp' τ
+  have hp0 : p 0 = (f 0).val := by simpa using hp' 0
+  have hpτ : p τ = (f τ).val := hp' τ
   rw [hp0, hpτ] at hl
-  have hset : p '' Icc 0 (τ : ℝ) = (fun t : I ↦ (f t).1) '' Iic τ := by
+  have hset : p '' Icc 0 (τ : ℝ) = (fun t : I ↦ (f t).val) '' Iic τ := by
     ext x
     constructor
     · rintro ⟨t, ht, rfl⟩
-      have ht' : t ∈ Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.trans τ.2.2⟩
+      have ht' : t ∈ Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.trans τ.property.2⟩
       refine ⟨⟨t, ht'⟩, ht.2, ?_⟩
       simp only [p]
       rw [projIcc_of_mem _ ht']
     · rintro ⟨t, ht, rfl⟩
-      exact ⟨t, ⟨t.2.1, ht⟩, hp' t⟩
+      exact ⟨t, ⟨t.property.1, ht⟩, hp' t⟩
   rwa [hset] at hl
 
 /-- The part of a line up to a given point. -/
@@ -75,29 +75,29 @@ theorem IsLineWithEnds.exists_sub {L : Set T} {u v c : T} (h : IsLineWithEnds L 
   obtain ⟨τ, hτ⟩ := f.surjective ⟨c, hc⟩
   have hτ0 : 0 < τ := by
     refine lt_of_le_of_ne bot_le fun h ↦ hne ?_
-    have h₁ : c = (f τ).1 := by rw [hτ]
+    have h₁ : c = (f τ).val := by rw [hτ]
     rw [h₁, ← h, ← h0]
   have hl := line_piece f hτ0
   rw [h0, hτ] at hl
   refine ⟨_, hl, ?_⟩
   rintro _ ⟨t, -, rfl⟩
-  exact (f _).2
+  exact (f _).property
 
 /-- A short part of a line, near its first end. -/
 theorem IsLineWithEnds.exists_short {L : Set T} {u v : T} (h : IsLineWithEnds L u v) {W : Set T}
     (hW : IsOpen W) (hu : u ∈ W) :
     ∃ L' a, IsLineWithEnds L' u a ∧ L' ⊆ L ∧ L' ⊆ W ∧ a ≠ u := by
   obtain ⟨f, h0, h1⟩ := h
-  have hc : Continuous fun t : I ↦ (f t).1 := continuous_subtype_val.comp f.continuous
-  have hO : IsOpen ((fun t : I ↦ (f t).1) ⁻¹' W) := hW.preimage hc
-  have h0' : (0 : I) ∈ (fun t : I ↦ (f t).1) ⁻¹' W := by
-    change (f 0).1 ∈ W
+  have hc : Continuous fun t : I ↦ (f t).val := continuous_subtypeVal.comp f.continuous
+  have hO : IsOpen ((fun t : I ↦ (f t).val) ⁻¹' W) := hW.preimage hc
+  have h0' : (0 : I) ∈ (fun t : I ↦ (f t).val) ⁻¹' W := by
+    change (f 0).val ∈ W
     rwa [h0]
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hO 0 h0'
   let τ : I := ⟨min (ε / 2) 1, le_min (by positivity) zero_le_one, min_le_right _ _⟩
   have hτ0 : (0 : ℝ) < τ := lt_min (half_pos hε) one_pos
   have hτ0' : 0 < τ := hτ0
-  have hτne : (f τ).1 ≠ u := by
+  have hτne : (f τ).val ≠ u := by
     rw [← h0]
     intro he
     have := f.injective (Subtype.ext he)
@@ -108,14 +108,14 @@ theorem IsLineWithEnds.exists_short {L : Set T} {u v : T} (h : IsLineWithEnds L 
   rw [h0] at hl
   refine ⟨_, _, hl, ?_, ?_, hτne⟩
   · rintro _ ⟨t, -, rfl⟩
-    exact (f _).2
+    exact (f _).property
   · rintro _ ⟨t, ht, rfl⟩
     refine hball ?_
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
     have ht' : (t : ℝ) ≤ τ := ht
     have : (τ : ℝ) ≤ ε / 2 := min_le_left _ _
     simp only [Icc.coe_zero, sub_zero]
-    rw [abs_of_nonneg t.2.1]
+    rw [abs_of_nonneg t.property.1]
     linarith
 
 omit [T2Space T] in
@@ -236,7 +236,7 @@ theorem exists_line_in_sector [T2Space T] {D : Drawing T} {γ : Set T → I
     by_contra hall
     push Not at hall
     have hsing : ∀ x y : Circle, F x = F y := fun x y ↦
-      Subtype.ext ((hall _ (F x).2).trans (hall _ (F y).2).symm)
+      Subtype.ext ((hall _ (F x).property).trans (hall _ (F y).property).symm)
     have := F.injective (hsing 1 (-1))
     have h₂ := congrArg (fun z : Circle ↦ (z : ℂ)) this
     norm_num at h₂
@@ -279,13 +279,13 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
     · rintro rfl
       obtain ⟨f, h0, -⟩ := id hA₀
       obtain ⟨g, g0, -⟩ := id hB₀
-      exact ⟨h0 ▸ (f 0).2, g0 ▸ (g 0).2⟩
+      exact ⟨h0 ▸ (f 0).property, g0 ▸ (g 0).property⟩
   have haA : a ∈ A₀ := by
     obtain ⟨f, -, h1⟩ := hA₀
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hbB : b ∈ B₀ := by
     obtain ⟨f, -, h1⟩ := hB₀
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have har : a ∈ ρ k := h.sub k (hA₀P ⟨haA, hav⟩)
   have hbr : b ∈ ρ k := hkj ▸ h.sub j (hB₀P ⟨hbB, hbv⟩)
   have hlc : LocallyConnectedSpace T := IsClosedSurface.locallyConnectedSpace hS
@@ -299,18 +299,18 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
   obtain ⟨p, hp⟩ := hrP.joinedIn a har b hbr
   have hA₀c : IsClosed A₀ := by
     obtain ⟨f, -, -⟩ := id hA₀
-    have : A₀ = range fun t : I ↦ (f t).1 := by
+    have : A₀ = range fun t : I ↦ (f t).val := by
       ext x
-      exact ⟨fun hx ↦ ⟨f.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).2⟩
+      exact ⟨fun hx ↦ ⟨f.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).property⟩
     rw [this]
-    exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+    exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
   have hB₀c : IsClosed B₀ := by
     obtain ⟨f, -, -⟩ := id hB₀
-    have : B₀ = range fun t : I ↦ (f t).1 := by
+    have : B₀ = range fun t : I ↦ (f t).val := by
       ext x
-      exact ⟨fun hx ↦ ⟨f.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).2⟩
+      exact ⟨fun hx ↦ ⟨f.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).property⟩
     rw [this]
-    exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+    exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
   obtain ⟨s, t, hst, hsA, htB, hmid⟩ := exists_bridge p.continuous hA₀c hB₀c
     (fun u hu hu' ↦ by
       have : p u ∈ A₀ ∩ B₀ := ⟨hu, hu'⟩
@@ -319,8 +319,8 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
     (by rw [p.source]; exact haA) (by rw [p.target]; exact hbB)
   let m : I → I := fun u ↦ ⟨s + u * (t - s), by
     constructor
-    · nlinarith [s.2.1, u.2.1, (show (s : ℝ) < t from hst)]
-    · nlinarith [t.2.2, u.2.2, (show (s : ℝ) < t from hst)]⟩
+    · nlinarith [s.property.1, u.property.1, (show (s : ℝ) < t from hst)]
+    · nlinarith [t.property.2, u.property.2, (show (s : ℝ) < t from hst)]⟩
   have hmc : Continuous m := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
@@ -348,18 +348,18 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
       · rintro ⟨y, -, rfl⟩
         exact mem_range_self _
       · rintro ⟨y, rfl⟩
-        exact ⟨y, y.2, by simp⟩
+        exact ⟨y, y.property, by simp⟩
     rw [hset] at hl
     simpa [he0, he1] using hl
   have hMm : ∀ x ∈ range e, x = p s ∨ x = p t ∨ (x ∉ A₀ ∧ x ∉ B₀) := by
     intro x hx
     obtain ⟨u, rfl⟩ := her hx
     simp only [Function.comp]
-    rcases u.2.1.eq_or_lt with h0 | h0
+    rcases u.property.1.eq_or_lt with h0 | h0
     · left
       have : u = 0 := Subtype.ext h0.symm
       rw [this, hm0]
-    rcases u.2.2.eq_or_lt with h1 | h1
+    rcases u.property.2.eq_or_lt with h1 | h1
     · right
       left
       have : u = 1 := Subtype.ext h1
@@ -389,10 +389,10 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
     exact htv this
   have hcsA : p s ∈ A := by
     obtain ⟨f, -, h1⟩ := id hA
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hctB : p t ∈ B := by
     obtain ⟨f, -, h1⟩ := id hB
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hsM : p s ∈ range e := ⟨0, he0⟩
   have htM : p t ∈ range e := ⟨1, he1⟩
   have hX : IsLineWithEnds (A ∪ range e) v (p t) := by
@@ -418,10 +418,10 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
       · exact absurd (hBB hxB) h.2
   have hvA : v ∈ A := by
     obtain ⟨f, h0, -⟩ := id hA
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   have hvB : v ∈ B := by
     obtain ⟨f, h0, -⟩ := id hB
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   obtain ⟨Δ, hΔ, hΔF, hΔU⟩ := hpinch _ hF (Or.inl (Or.inl hvA))
     (closure_mono (sdiff_subset_sdiff_left (fun x hx ↦ Or.inl (Or.inl hx)))
       (GM11.IsLineWithEnds.mem_closure_sdiff hA)) (by
@@ -436,21 +436,21 @@ theorem corner_unique (hS : IsClosedSurface T) {D : Drawing T} {γ : Set T → I
   obtain ⟨x₂, hx₂O, hx₂⟩ := mem_closure_iff.mp (GM11.IsLineWithEnds.mem_closure_sdiff hB) O hO hvO
   have hfin : Finite (halfEdges D γ v) := (finite_halfEdges D γ v).to_subtype
   have hCU : ∀ y ∈ (Δ ∩ O) \ {v}, y ∉ D.U := fun y hy hyU ↦ hy.2 (hΔU ⟨hy.1.1, hyU⟩)
-  have hcover : (Δ ∩ O) \ {v} ⊆ Q k ∪ ⋃ i : {i // i ≠ k}, Q i.1 := by
+  have hcover : (Δ ∩ O) \ {v} ⊆ Q k ∪ ⋃ i : {i // i ≠ k}, Q i.val := by
     intro y hy
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov ⟨hOW hy.1.2, hCU y hy⟩)
     by_cases hik : i = k
     · exact Or.inl (hik ▸ hPQ i hi)
     · exact Or.inr (mem_iUnion.mpr ⟨⟨i, hik⟩, hPQ i hi⟩)
-  have hQ' : IsClosed (⋃ i : {i // i ≠ k}, Q i.1) :=
-    isClosed_iUnion_of_finite fun i : {i // i ≠ k} ↦ (h.disc i.1).isClosed
+  have hQ' : IsClosed (⋃ i : {i // i ≠ k}, Q i.val) :=
+    isClosed_iUnion_of_finite fun i : {i // i ≠ k} ↦ (h.disc i.val).isClosed
   obtain ⟨y, hy, hyk, hyi⟩ := isPreconnected_closed_iff.mp hCon _ _ (h.disc k).isClosed
     hQ' hcover
     ⟨x₁, ⟨⟨hFΔ (Or.inl (Or.inl hx₁.1)), hx₁O⟩, hx₁.2⟩, hPQ k (hA₀P ⟨hAA hx₁.1, hx₁.2⟩)⟩
     ⟨x₂, ⟨⟨hFΔ (Or.inr hx₂.1), hx₂O⟩, hx₂.2⟩, mem_iUnion.mpr ⟨⟨j, Ne.symm hne⟩,
       hPQ j (hB₀P ⟨hBB hx₂.1, hx₂.2⟩)⟩⟩
   obtain ⟨i, hi⟩ := mem_iUnion.mp hyi
-  exact hCU y hy (h.inter k i.1 (Ne.symm i.2) ⟨hyk, hi⟩)
+  exact hCU y hy (h.inter k i.val (Ne.symm i.property) ⟨hyk, hi⟩)
 
 end Corner
 
@@ -826,7 +826,7 @@ theorem sk_frontier_pair (hS : IsSurface S) {cap : IsCappedSurface S Shat} {Γ :
     obtain ⟨x₀, hx₀, hx₀e⟩ := hhalf f₀ hf₀ hvf₀
     obtain ⟨k₀, hk₀⟩ := hsurj ⟨x₀, hx₀⟩
     obtain ⟨i, hi⟩ : ∃ i, ρ i = r := by
-      have hs : (next k₀).1.1 ⊆ closure r := by
+      have hs : (next k₀).val.1 ⊆ closure r := by
         rw [hk₀]
         change x₀.1 ⊆ _
         rw [hx₀e]
@@ -839,10 +839,10 @@ theorem sk_frontier_pair (hS : IsSurface S) {cap : IsCappedSurface S Shat} {Γ :
         ?_).symm
       rw [hi] at hsub
       exact pinch hS hD h3 hr hv₀ hF hvF hclF hsub
-    refine ⟨cap.emb ⁻¹' i.1.1, cap.emb ⁻¹' (next i).1.1, fun f hf hv hfr ↦ ?_⟩
+    refine ⟨cap.emb ⁻¹' i.val.1, cap.emb ⁻¹' (next i).val.1, fun f hf hv hfr ↦ ?_⟩
     obtain ⟨x, hx, hxe⟩ := hhalf f hf hv
     obtain ⟨k, hk⟩ := hsurj ⟨x, hx⟩
-    have hs : (next k).1.1 ⊆ closure r := by
+    have hs : (next k).val.1 ⊆ closure r := by
       rw [hk]
       change x.1 ⊆ _
       rw [hxe]

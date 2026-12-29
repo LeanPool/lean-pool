@@ -268,7 +268,8 @@ theorem exists_capped_drawing [ConnectedSpace S] (hS : IsSurface S) (G : Drawing
           · rintro ⟨⟨_, ⟨w', rfl⟩⟩, hw', rfl⟩
             simpa [h_homeo] using hw'
         have h_sub_eq : (Subtype.val ⁻¹' R' : Set (range j)) =
-            (fun z : R' => (⟨z.1, let ⟨w, _, hw⟩ := h_sub_range z.2; ⟨w, hw⟩⟩ : range j)) ''
+            (fun z : R' => (⟨z.val, let ⟨w, _, hw⟩ := h_sub_range z.property; ⟨w,
+                hw⟩⟩ : range j)) ''
               univ := by
           ext ⟨z, hz_range⟩
           constructor
@@ -282,7 +283,7 @@ theorem exists_capped_drawing [ConnectedSpace S] (hS : IsSurface S) (G : Drawing
           (region_isPreconnected hR'Γ)
         refine isPreconnected_univ.image _ ?_
         exact (h_homeo.symm.continuous.comp
-          (Continuous.subtype_mk continuous_subtype_val _)).continuousOn
+          (Continuous.subtype_mk continuous_subtypeVal _)).continuousOn
       have h_sub_compl : j ⁻¹' R' ⊆ G.Uᶜ := fun w hw hwU =>
         region_subset hR'Γ hw (by rw [hΓ_U]; exact ⟨w, Or.inl hwU, rfl⟩)
       have hx_y_r : x_y ∈ r :=
@@ -332,7 +333,7 @@ def GoodOpenIn (Γ : Drawing S) (ℛ : Set (Set S)) (O : Set S) : Prop :=
   IsOpen O ∧ ∃ K : Set S, IsSimplyConnectedSet K ∧ K ⊆ Z ∧ O ∩ Z ⊆ K ∧
     ∀ x (hx : x ∈ O ∩ ⋃₀ ℛ) y (hy : y ∈ O ∩ ⋃₀ ℛ),
       ∃ (p q : Path (⟨x, subset_closure hx.2⟩ : Z) ⟨y, subset_closure hy.2⟩),
-        (∀ u, (p u).1 ∈ K) ∧ (∀ u, (q u).1 ∈ (Γ.U \ Γ.V)ᶜ) ∧ p.Homotopic q
+        (∀ u, (p u).val ∈ K) ∧ (∀ u, (q u).val ∈ (Γ.U \ Γ.V)ᶜ) ∧ p.Homotopic q
 
 theorem goodOpenIn_of_joinedIn (Γ : Drawing S) (ℛ : Set (Set S)) {O K : Set S}
     (hO : IsOpen O) (hK : IsSimplyConnectedSet K) (hKZ : K ⊆ closure (⋃₀ ℛ))
@@ -346,14 +347,14 @@ theorem goodOpenIn_of_joinedIn (Γ : Drawing S) (ℛ : Set (Set S)) {O K : Set S
   exact ⟨p, p, fun u => (hp₀ u).1, fun u => (hp₀ u).2, Path.Homotopic.refl p⟩
 
 theorem sub_path_trans_mem {Z A : Set S} {a b c : Z} {p : Path a b} {q : Path b c}
-    (hp : ∀ u, (p u).1 ∈ A) (hq : ∀ u, (q u).1 ∈ A) (u : I) : ((p.trans q) u).1 ∈ A := by
+    (hp : ∀ u, (p u).val ∈ A) (hq : ∀ u, (q u).val ∈ A) (u : I) : ((p.trans q) u).val ∈ A := by
   have : (p.trans q) u ∈ range p ∪ range q := Path.trans_range p q ▸ mem_range_self u
   rcases this with ⟨v, hv⟩ | ⟨v, hv⟩
   · exact hv ▸ hp v
   · exact hv ▸ hq v
 
 theorem sub_path_symm_mem {Z A : Set S} {a b : Z} {p : Path a b}
-    (hp : ∀ u, (p u).1 ∈ A) (u : I) : (p.symm u).1 ∈ A := by
+    (hp : ∀ u, (p u).val ∈ A) (u : I) : (p.symm u).val ∈ A := by
   rw [Path.symm_apply]
   exact hp _
 
@@ -478,7 +479,7 @@ theorem exists_goodOpenIn_of_mem_V [ConnectedSpace S] (hS : IsClosedSurface S)
     · have hleaf : ∀ f ∈ Γ.E, f ≠ e → z ∉ closure f := by
         intro f hf hfe hzf
         obtain ⟨b', hb'⟩ := exists_end_eq hγ hf hzV hzf
-        have := congrArg (fun k : halfEdges Γ γ z => k.1.1)
+        have := congrArg (fun k : halfEdges Γ γ z => k.val.1)
           (hss.elim ⟨(f, b'), hf, hb'⟩ ⟨(e, b), he, hb⟩)
         exact hfe this
       have hzcl : z ∈ closure e := by
@@ -504,7 +505,7 @@ theorem exists_goodOpenIn_of_mem_V [ConnectedSpace S] (hS : IsClosedSurface S)
             have h₂ : z ∈ closure e ∩ Γ.V := ⟨hzcl, hzV⟩
             rw [hu] at h₁ h₂
             exact h₁.trans h₂.symm
-          have := congrArg (fun k : halfEdges Γ γ z => k.1.2)
+          have := congrArg (fun k : halfEdges Γ γ z => k.val.2)
             (hss.elim ⟨(e, true), he, hend true⟩ ⟨(e, false), he, hend false⟩)
           simp at this
       obtain ⟨u, huz, hcap, hL⟩ := hnot_loop
@@ -546,22 +547,22 @@ theorem IsEdgeChart.isSimplyConnectedSet_inter_closure_regions
   let B := Metric.closedBall (0 : ℂ) 1
   let c₀ : B := ⟨0, Metric.mem_closedBall_self zero_le_one⟩
   let scale : I → B → B := fun s w =>
-    ⟨(s : ℝ) • w.1, by
+    ⟨(s : ℝ) • w.val, by
       rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg (unitInterval.nonneg s)]
-      have hw1 : ‖w.1‖ ≤ 1 := by
-        have h := w.2
+      have hw1 : ‖w.val‖ ≤ 1 := by
+        have h := w.property
         rwa [Metric.mem_closedBall, dist_zero_right] at h
-      nlinarith [unitInterval.nonneg s, unitInterval.le_one s, norm_nonneg w.1]⟩
+      nlinarith [unitInterval.nonneg s, unitInterval.le_one s, norm_nonneg w.val]⟩
   have hscale_cont : Continuous fun p : I × B => scale p.1 p.2 := by
     refine Continuous.subtype_mk ?_ _
-    exact (continuous_subtype_val.comp continuous_fst).smul (continuous_subtype_val.comp
+    exact (continuous_subtypeVal.comp continuous_fst).smul (continuous_subtypeVal.comp
       continuous_snd)
   have hscale_zero : ∀ w : B, scale 0 w = c₀ := fun w => Subtype.ext (by simp [scale, c₀])
   have hscale_one : ∀ w : B, scale 1 w = w := fun w => Subtype.ext (by simp [scale])
   let Φ : C(B, S) :=
-    ⟨fun w => M w.1, c.cont.comp_continuous continuous_subtype_val fun w => w.2⟩
-  have hΦ_inj : Function.Injective Φ := fun u v h => Subtype.ext (c.inj u.2 v.2 h)
+    ⟨fun w => M w.val, c.cont.comp_continuous continuous_subtypeVal fun w => w.property⟩
+  have hΦ_inj : Function.Injective Φ := fun u v h => Subtype.ext (c.inj u.property v.property h)
   let T₀ : Set B := Φ ⁻¹' Z
   have hcT₀ : c₀ ∈ T₀ := by
     change M 0 ∈ Z
@@ -574,49 +575,49 @@ theorem IsEdgeChart.isSimplyConnectedSet_inter_closure_regions
       rw [hs0, hscale_zero]
       exact hcT₀
     · have hs_pos' : (0 : ℝ) < (s : ℝ) := hs_pos
-      rcases IsEdgeChart.cases_of_closedBall w.2 with hwL | hw0 | hwU
-      · have hsw_L : (scale s w).1 ∈ IsEdgeChart.lower := by
-          refine ⟨(scale s w).2, ?_⟩
-          change ((s : ℝ) • w.1).im < 0
+      rcases IsEdgeChart.cases_of_closedBall w.property with hwL | hw0 | hwU
+      · have hsw_L : (scale s w).val ∈ IsEdgeChart.lower := by
+          refine ⟨(scale s w).property, ?_⟩
+          change ((s : ℝ) • w.val).im < 0
           rw [Complex.real_smul, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
              zero_mul, add_zero]
           exact mul_neg_of_pos_of_neg hs_pos' hwL.2
         obtain ⟨r, hr, hwr⟩ := exists_region_of_notMem
-          (disjoint_left.mp c.lower_disjoint ⟨w.1, hwL, rfl⟩)
-        have hrZ : r ⊆ Z := nice_region hZn hr ⟨M w.1, hwr, hwZ⟩
+          (disjoint_left.mp c.lower_disjoint ⟨w.val, hwL, rfl⟩)
+        have hrZ : r ⊆ Z := nice_region hZn hr ⟨M w.val, hwr, hwZ⟩
         have hL_r : M '' IsEdgeChart.lower ⊆ r :=
-          subset_region hr c.lower_conn c.lower_disjoint ⟨w.1, hwL, rfl⟩ hwr
-        exact hrZ (hL_r ⟨(scale s w).1, hsw_L, rfl⟩)
-      · have hsw_0 : (scale s w).1 ∈ {z : ℂ | z ∈ Metric.closedBall 0 1 ∧ z.im = 0} := by
-          refine ⟨(scale s w).2, ?_⟩
-          change ((s : ℝ) • w.1).im = 0
+          subset_region hr c.lower_conn c.lower_disjoint ⟨w.val, hwL, rfl⟩ hwr
+        exact hrZ (hL_r ⟨(scale s w).val, hsw_L, rfl⟩)
+      · have hsw_0 : (scale s w).val ∈ {z : ℂ | z ∈ Metric.closedBall 0 1 ∧ z.im = 0} := by
+          refine ⟨(scale s w).property, ?_⟩
+          change ((s : ℝ) • w.val).im = 0
           rw [Complex.real_smul, Complex.mul_im, hw0, Complex.ofReal_im, mul_zero, zero_mul,
             add_zero]
-        have hM_mem : M (scale s w).1 ∈ γ '' Icc a b := by
+        have hM_mem : M (scale s w).val ∈ γ '' Icc a b := by
           rw [← c.closed_eq]
-          exact ⟨(scale s w).1, hsw_0, rfl⟩
+          exact ⟨(scale s w).val, hsw_0, rfl⟩
         obtain ⟨t, _, hMt⟩ := hM_mem
         have ht_cl : γ t ∈ closure e := by
           have ht_Ioo : t ∈ closure (Ioo (0 : I) 1) := by
             rw [closure_Ioo (zero_ne_one' I)]
-            exact ⟨t.2.1, t.2.2⟩
+            exact ⟨t.property.1, t.property.2⟩
           have := image_closure_subset_closure_image hγ ⟨t, ht_Ioo, rfl⟩
           rwa [hγe] at this
-        change M (scale s w).1 ∈ Z
+        change M (scale s w).val ∈ Z
         rw [← hMt]
         exact hcl_eZ ht_cl
-      · have hsw_U : (scale s w).1 ∈ IsEdgeChart.upper := by
-          refine ⟨(scale s w).2, ?_⟩
-          change 0 < ((s : ℝ) • w.1).im
+      · have hsw_U : (scale s w).val ∈ IsEdgeChart.upper := by
+          refine ⟨(scale s w).property, ?_⟩
+          change 0 < ((s : ℝ) • w.val).im
           rw [Complex.real_smul, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
             zero_mul, add_zero]
           exact mul_pos hs_pos' hwU.2
         obtain ⟨r, hr, hwr⟩ := exists_region_of_notMem
-          (disjoint_left.mp c.upper_disjoint ⟨w.1, hwU, rfl⟩)
-        have hrZ : r ⊆ Z := nice_region hZn hr ⟨M w.1, hwr, hwZ⟩
+          (disjoint_left.mp c.upper_disjoint ⟨w.val, hwU, rfl⟩)
+        have hrZ : r ⊆ Z := nice_region hZn hr ⟨M w.val, hwr, hwZ⟩
         have hU_r : M '' IsEdgeChart.upper ⊆ r :=
-          subset_region hr c.upper_conn c.upper_disjoint ⟨w.1, hwU, rfl⟩ hwr
-        exact hrZ (hU_r ⟨(scale s w).1, hsw_U, rfl⟩)
+          subset_region hr c.upper_conn c.upper_disjoint ⟨w.val, hwU, rfl⟩ hwr
+        exact hrZ (hU_r ⟨(scale s w).val, hsw_U, rfl⟩)
   have h_eq : c.disc ∩ Z = Φ '' T₀ := by
     ext y
     constructor
@@ -797,8 +798,8 @@ private theorem good_open_times_closed
     obtain ⟨p₀_S, hp₀E⟩ := hE.isPathConnected.joinedIn x_L (hE'E hx_L_E') x_U (hE'E hx_U_E')
     let p₀ : Path (⟨x_L, subset_closure hx_L_O₁.2⟩ : Z) ⟨x_U, subset_closure hx_U_O₁.2⟩ :=
       pathCod p₀_S (subset_closure hx_L_O₁.2) (subset_closure hx_U_O₁.2) fun u => hEZ (hp₀E u)
-    have hp₀K : ∀ u, (p₀ u).1 ∈ K := fun u => hEK (hp₀E u)
-    have hp₀K₁ : ∀ u, (p₀ u).1 ∈ K₁ := fun u => hEK₁ (hp₀E u)
+    have hp₀K : ∀ u, (p₀ u).val ∈ K := fun u => hEK (hp₀E u)
+    have hp₀K₁ : ∀ u, (p₀ u).val ∈ K₁ := fun u => hEK₁ (hp₀E u)
     have hp₀p₁ : p₀.Homotopic p₁ :=
       homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
         (hO₁K₁ ⟨hx_L_O₁.1, subset_closure hx_L_O₁.2⟩)
@@ -836,8 +837,8 @@ private theorem good_open_times_closed
     obtain ⟨p₀_S, hp₀E⟩ := hE.isPathConnected.joinedIn x_L (hE'E hx_L_E') x_U (hE'E hx_U_E')
     let p₀ : Path (⟨x_L, subset_closure hx_L_O₁.2⟩ : Z) ⟨x_U, subset_closure hx_U_O₁.2⟩ :=
       pathCod p₀_S (subset_closure hx_L_O₁.2) (subset_closure hx_U_O₁.2) fun u => hEZ (hp₀E u)
-    have hp₀K : ∀ u, (p₀ u).1 ∈ K := fun u => hEK (hp₀E u)
-    have hp₀K₁ : ∀ u, (p₀ u).1 ∈ K₁ := fun u => hEK₁ (hp₀E u)
+    have hp₀K : ∀ u, (p₀ u).val ∈ K := fun u => hEK (hp₀E u)
+    have hp₀K₁ : ∀ u, (p₀ u).val ∈ K₁ := fun u => hEK₁ (hp₀E u)
     have hp₀p₁ : p₀.Homotopic p₁ :=
       homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
         (hO₁K₁ ⟨hx_L_O₁.1, subset_closure hx_L_O₁.2⟩)
@@ -879,7 +880,7 @@ theorem exists_goodOpenIn_of_mem_edge [ConnectedSpace S] (hS : IsClosedSurface S
     intro t
     have ht_Ioo : t ∈ closure (Ioo (0 : I) 1) := by
       rw [closure_Ioo (zero_ne_one' I)]
-      exact ⟨t.2.1, t.2.2⟩
+      exact ⟨t.property.1, t.property.2⟩
     have := image_closure_subset_closure_image hγ ⟨t, ht_Ioo, rfl⟩
     rw [hγe] at this
     exact hcl_eZ this
@@ -915,15 +916,15 @@ private theorem joinedIn_of_isArcConnected {X : Set S} (hX : IsArcConnected X) {
   · subst hxy; exact JoinedIn.refl hx
   · obtain ⟨L, hL, f, h0, h1⟩ := hX x hx y hy hxy
     exact (show JoinedIn L x y from
-      ⟨⟨⟨fun t => (f t).1, by fun_prop⟩, h0, h1⟩, fun t => (f t).2⟩).mono hL
+      ⟨⟨⟨fun t => (f t).val, by fun_prop⟩, h0, h1⟩, fun t => (f t).property⟩).mono hL
 
 /-- Every path `p : Path a b` in `Z = closure (⋃₀ ℛ)` on a closed surface `S` whose endpoints lie in
 `⋃₀ ℛ` is homotopic in `Z` (with fixed endpoints) to a path `q : Path a b` in `Z` with
 `∀ t, (q t).1 ∈ (Γ.U \ Γ.V)ᶜ`. -/
 theorem exists_homotopic_normal_path_in_closed [ConnectedSpace S] (hS : IsClosedSurface S)
     (Γ : Drawing S) {ℛ : Set (Set S)} (hℛ : ℛ ⊆ Γ.R)
-    {a b : closure (⋃₀ ℛ)} (ha : a.1 ∈ ⋃₀ ℛ) (hb : b.1 ∈ ⋃₀ ℛ) (p : Path a b) :
-    ∃ q : Path a b, p.Homotopic q ∧ ∀ t, (q t).1 ∈ (Γ.U \ Γ.V)ᶜ := by
+    {a b : closure (⋃₀ ℛ)} (ha : a.val ∈ ⋃₀ ℛ) (hb : b.val ∈ ⋃₀ ℛ) (p : Path a b) :
+    ∃ q : Path a b, p.Homotopic q ∧ ∀ t, (q t).val ∈ (Γ.U \ Γ.V)ᶜ := by
   have : T2Space S := hS.2.1
   have : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   let Z := closure (⋃₀ ℛ)
@@ -933,29 +934,29 @@ theorem exists_homotopic_normal_path_in_closed [ConnectedSpace S] (hS : IsClosed
     rintro w ⟨r, hr, hwr⟩
     exact region_subset (hℛ hr) hwr
   let good : Set I → Prop := fun W => IsOpen W ∧ ∃ U : Set S, GoodOpenIn Γ ℛ U ∧ ∀ t ∈ W,
-    (p t).1 ∈ U
-  have hp_cont : Continuous fun t : I => (p t).1 := continuous_subtype_val.comp p.continuous
-  have hcover : (univ : Set I) ⊆ ⋃ W : {W : Set I // good W}, W.1 := by
+    (p t).val ∈ U
+  have hp_cont : Continuous fun t : I => (p t).val := continuous_subtypeVal.comp p.continuous
+  have hcover : (univ : Set I) ⊆ ⋃ W : {W : Set I // good W}, W.val := by
     intro t _
-    obtain ⟨U, htU, hGU⟩ := exists_goodOpenIn hS Γ hℛ (p t).2
-    exact mem_iUnion.mpr ⟨⟨(fun s => (p s).1) ⁻¹' U, hGU.1.preimage hp_cont, U, hGU,
+    obtain ⟨U, htU, hGU⟩ := exists_goodOpenIn hS Γ hℛ (p t).property
+    exact mem_iUnion.mpr ⟨⟨(fun s => (p s).val) ⁻¹' U, hGU.1.preimage hp_cont, U, hGU,
       fun _ hw => hw⟩, htU⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htW⟩ :=
     exists_monotone_Icc_subset_open_cover_unitInterval
-      (fun W : {W : Set I // good W} => W.2.1) hcover
-  have key : ∀ n (U : Set S), IsOpen U → (p (t n)).1 ∈ U →
+      (fun W : {W : Set I // good W} => W.property.1) hcover
+  have key : ∀ n (U : Set S), IsOpen U → (p (t n)).val ∈ U →
       ∃ (x : S) (hx : x ∈ U ∩ ⋃₀ ℛ) (α : Path (p (t n)) ⟨x, subset_closure hx.2⟩)
         (q : Path (p 0) ⟨x, subset_closure hx.2⟩),
-        (∀ u, (α u).1 ∈ U) ∧ (∀ u, (q u).1 ∈ (Γ.U \ Γ.V)ᶜ) ∧
+        (∀ u, (α u).val ∈ U) ∧ (∀ u, (q u).val ∈ (Γ.U \ Γ.V)ᶜ) ∧
         (p.subpath 0 (t n)).Homotopic (q.trans α.symm) := by
     intro n
     induction n with
     | zero =>
       intro U _ hpU
       rw [ht0] at hpU ⊢
-      have hp0_ℛ : (p 0).1 ∈ ⋃₀ ℛ := by rw [p.source]; exact ha
-      have hp0_notU : (p 0).1 ∉ Γ.U := hnotU_of_mem_ℛ hp0_ℛ
-      refine ⟨(p 0).1, ⟨hpU, hp0_ℛ⟩, Path.refl (p 0), Path.refl (p 0),
+      have hp0_ℛ : (p 0).val ∈ ⋃₀ ℛ := by rw [p.source]; exact ha
+      have hp0_notU : (p 0).val ∉ Γ.U := hnotU_of_mem_ℛ hp0_ℛ
+      refine ⟨(p 0).val, ⟨hpU, hp0_ℛ⟩, Path.refl (p 0), Path.refl (p 0),
         fun _ => hpU, fun _ h => hp0_notU h.1, ?_⟩
       rw [Path.subpath_self]
       exact (Path.Homotopic.refl_trans (Path.refl (p 0))).symm
@@ -963,23 +964,24 @@ theorem exists_homotopic_normal_path_in_closed [ConnectedSpace S] (hS : IsClosed
       intro U' hU'_open hp_U'
       obtain ⟨⟨W, _, U_n, hUn, hW_Un⟩, hsub⟩ := htW n
       have hle : t n ≤ t (n + 1) := htmono (Nat.le_succ n)
-      have hp_Un : ∀ w ∈ Icc (t n) (t (n + 1)), (p w).1 ∈ U_n := fun w hw => hW_Un w (hsub hw)
+      have hp_Un : ∀ w ∈ Icc (t n) (t (n + 1)), (p w).val ∈ U_n := fun w hw => hW_Un w (hsub hw)
       obtain ⟨hUn_open, K_n, hK_n_sc, hK_n_Z, hUn_Kn, hUn_join⟩ := hUn
       obtain ⟨x_n, hx_n, α_n, q_n, hα_n, hq_n, hhom_n⟩ :=
         ih U_n hUn_open (hp_Un (t n) ⟨le_rfl, hle⟩)
-      have hp_inter : (p (t (n + 1))).1 ∈ U_n ∩ U' := ⟨hp_Un (t (n + 1)) ⟨hle, le_rfl⟩, hp_U'⟩
+      have hp_inter : (p (t (n + 1))).val ∈ U_n ∩ U' := ⟨hp_Un (t (n + 1)) ⟨hle, le_rfl⟩, hp_U'⟩
       obtain ⟨V, hV_sub, hp_V, hV_open, hZV_arc⟩ :=
-        hSolid.1 (p (t (n + 1))).1 (p (t (n + 1))).2 (U_n ∩ U') (hUn_open.inter hU'_open) hp_inter
-      obtain ⟨x', hx'_V, hx'_ℛ⟩ := mem_closure_iff.mp (p (t (n + 1))).2 V hV_open hp_V
+        hSolid.1 (p (t (n + 1))).val (p (t (n + 1))).property (U_n ∩ U')
+            (hUn_open.inter hU'_open) hp_inter
+      obtain ⟨x', hx'_V, hx'_ℛ⟩ := mem_closure_iff.mp (p (t (n + 1))).property V hV_open hp_V
       have hx'_Un : x' ∈ U_n ∩ ⋃₀ ℛ := ⟨(hV_sub hx'_V).1, hx'_ℛ⟩
       have hx'_U' : x' ∈ U' ∩ ⋃₀ ℛ := ⟨(hV_sub hx'_V).2, hx'_ℛ⟩
       obtain ⟨α'_S, hα'_ZV⟩ :=
         joinedIn_of_isArcConnected hZV_arc
-          ⟨(p (t (n + 1))).2, hp_V⟩ ⟨subset_closure hx'_ℛ, hx'_V⟩
+          ⟨(p (t (n + 1))).property, hp_V⟩ ⟨subset_closure hx'_ℛ, hx'_V⟩
       let α' : Path (p (t (n + 1))) ⟨x', subset_closure hx'_ℛ⟩ :=
-        pathCod α'_S (p (t (n + 1))).2 (subset_closure hx'_ℛ) fun u => (hα'_ZV u).1
+        pathCod α'_S (p (t (n + 1))).property (subset_closure hx'_ℛ) fun u => (hα'_ZV u).1
       obtain ⟨r, s, hrK, hsG, hrs⟩ := hUn_join x_n hx_n x' hx'_Un
-      have hpiece : ∀ u, ((p.subpath (t n) (t (n + 1))) u).1 ∈ K_n := by
+      have hpiece : ∀ u, ((p.subpath (t n) (t (n + 1))) u).val ∈ K_n := by
         intro u
         have : (p.subpath (t n) (t (n + 1))) u ∈ p '' uIcc (t n) (t (n + 1)) := by
           rw [← Path.range_subpath]
@@ -987,13 +989,13 @@ theorem exists_homotopic_normal_path_in_closed [ConnectedSpace S] (hS : IsClosed
         obtain ⟨v, hv, hv'⟩ := this
         rw [uIcc_of_le hle] at hv
         rw [← hv']
-        exact hUn_Kn ⟨hp_Un v hv, (p v).2⟩
-      have hα_n_K : ∀ u, (α_n u).1 ∈ K_n := fun u => hUn_Kn ⟨hα_n u, (α_n u).2⟩
-      have hα'_K : ∀ u, (α' u).1 ∈ K_n := fun u => hUn_Kn ⟨(hV_sub (hα'_ZV u).2).1, (hα'_ZV u).1⟩
+        exact hUn_Kn ⟨hp_Un v hv, (p v).property⟩
+      have hα_n_K : ∀ u, (α_n u).val ∈ K_n := fun u => hUn_Kn ⟨hα_n u, (α_n u).property⟩
+      have hα'_K : ∀ u, (α' u).val ∈ K_n := fun u => hUn_Kn ⟨(hV_sub (hα'_ZV u).2).1, (hα'_ZV u).1⟩
       have h_K_hom : (α_n.symm.trans (p.subpath (t n) (t (n + 1)))).Homotopic (r.trans α'.symm) :=
         homotopic_of_mem hK_n_sc hK_n_Z _ _
           (hUn_Kn ⟨hx_n.1, subset_closure hx_n.2⟩)
-          (hUn_Kn ⟨hp_inter.1, (p (t (n + 1))).2⟩)
+          (hUn_Kn ⟨hp_inter.1, (p (t (n + 1))).property⟩)
           (sub_path_trans_mem (sub_path_symm_mem hα_n_K) hpiece)
           (sub_path_trans_mem hrK (sub_path_symm_mem hα'_K))
       have h_step_hom : (p.subpath 0 (t (n + 1))).Homotopic ((q_n.trans s).trans α'.symm) := by
@@ -1010,19 +1012,19 @@ theorem exists_homotopic_normal_path_in_closed [ConnectedSpace S] (hS : IsClosed
   have htn₀ : t n₀ = 1 := hn₀ n₀ le_rfl
   have hp_tn₀ : p (t n₀) = b := by rw [htn₀, p.target]
   obtain ⟨x, hx, α, q, hα_rb, hqG, hhom⟩ := key n₀ r_b hr_b_open (hp_tn₀.symm ▸ hb_rb)
-  have hα_G : ∀ u, (α.symm u).1 ∈ (Γ.U \ Γ.V)ᶜ := fun u => by
-    change (α (σ u)).1 ∈ (Γ.U \ Γ.V)ᶜ
+  have hα_G : ∀ u, (α.symm u).val ∈ (Γ.U \ Γ.V)ᶜ := fun u => by
+    change (α (σ u)).val ∈ (Γ.U \ Γ.V)ᶜ
     exact fun h => hnotU_of_mem_ℛ ⟨r_b, hr_b, hα_rb (σ u)⟩ h.1
   let q_final : Path a b := (q.trans α.symm).cast p.source.symm hp_tn₀.symm
   refine ⟨q_final, ?_, fun u => ?_⟩
   · have hsub01 : (p.subpath 0 (t n₀)).cast p.source.symm hp_tn₀.symm = p := by
       ext u
-      change ((p.subpath 0 (t n₀)) u).1 = (p u).1
+      change ((p.subpath 0 (t n₀)) u).val = (p u).val
       rw [htn₀, Path.subpath_zero_one]
       rfl
     rw [← hsub01]
     exact Path.Homotopic.pathCast hhom p.source.symm hp_tn₀.symm
-  · change ((q.trans α.symm) u).1 ∈ (Γ.U \ Γ.V)ᶜ
+  · change ((q.trans α.symm) u).val ∈ (Γ.U \ Γ.V)ᶜ
     exact sub_path_trans_mem hqG hα_G u
 
 /-- Every closed curve `φ : C(Circle, S)` in `Z = closure (⋃₀ ℛ)` on a closed surface `S` is
@@ -1043,9 +1045,9 @@ theorem exists_homotopic_normal_curve_in_closed [ConnectedSpace S] (hS : IsClose
   obtain ⟨x₀, hx₀_V, hx₀_ℛ⟩ := mem_closure_iff.mp (hφ_mem 1) V hV_open hp0_V
   let z₀ : Z := ⟨x₀, subset_closure hx₀_ℛ⟩
   obtain ⟨α_S, hα_ZV⟩ :=
-    joinedIn_of_isArcConnected hZV_arc ⟨hφ_mem 1, hp0_V⟩ ⟨z₀.2, hx₀_V⟩
+    joinedIn_of_isArcConnected hZV_arc ⟨hφ_mem 1, hp0_V⟩ ⟨z₀.property, hx₀_V⟩
   let α : Path (⟨φ 1, hφ_mem 1⟩ : Z) z₀ :=
-    pathCod α_S (hφ_mem 1) z₀.2 fun u => (hα_ZV u).1
+    pathCod α_S (hφ_mem 1) z₀.property fun u => (hα_ZV u).1
   let p₀ : Path (⟨φ 1, hφ_mem 1⟩ : Z) ⟨φ 1, hφ_mem 1⟩ :=
     { toFun := fun t => ⟨φ (arcParam 1 t), hφ_mem (arcParam 1 t)⟩
       continuous_toFun := Continuous.subtype_mk (φ.continuous.comp (arcParam 1).continuous) _
@@ -1055,7 +1057,7 @@ theorem exists_homotopic_normal_curve_in_closed [ConnectedSpace S] (hS : IsClose
   have hp₀_p₁ : p₀.Homotopic p₁ :=
     (Path.Homotopic.trans_refl p₀).symm.trans
       ((Path.Homotopic.refl p₀).hcomp (Path.Homotopic.trans_symm α).symm)
-  let f₁ : C(I, S) := ⟨fun t => (p₁ t).1, continuous_subtype_val.comp p₁.continuous⟩
+  let f₁ : C(I, S) := ⟨fun t => (p₁ t).val, continuous_subtypeVal.comp p₁.continuous⟩
   have hf₁ : f₁ 0 = f₁ 1 := by simp [f₁]
   let φ₁ : C(Circle, S) := loopLift 1 f₁ hf₁
   have hφ₁_mem : ∀ z : Circle, φ₁ z ∈ Z := by
@@ -1063,7 +1065,7 @@ theorem exists_homotopic_normal_curve_in_closed [ConnectedSpace S] (hS : IsClose
     obtain ⟨t, rfl⟩ := arcParam_surjective 1 z
     change loopLift 1 f₁ hf₁ (arcParam 1 t) ∈ Z
     rw [loopLift_apply]
-    exact (p₁ t).2
+    exact (p₁ t).property
   have hhom₁ : ClosedCurvesHomotopicIn Z φ φ₁ :=
     closedCurvesHomotopicIn_of_path 1 φ φ₁ p₀ p₁
       (fun _ => rfl)
@@ -1085,11 +1087,11 @@ theorem exists_homotopic_normal_curve_in_closed [ConnectedSpace S] (hS : IsClose
       continuous_toFun := Continuous.subtype_mk (φ₁.continuous.comp (arcParam w₁).continuous) _
       source' := Subtype.ext (by simp)
       target' := Subtype.ext (by simp) }
-  have hw₁_ℛ : (⟨φ₁ w₁, hφ₁_mem w₁⟩ : Z).1 ∈ ⋃₀ ℛ := by
+  have hw₁_ℛ : (⟨φ₁ w₁, hφ₁_mem w₁⟩ : Z).val ∈ ⋃₀ ℛ := by
     rw [hφ₁_w₁]
     exact hx₀_ℛ
   obtain ⟨q, hp₂_q, hq_G⟩ := exists_homotopic_normal_path_in_closed hS Γ hℛ hw₁_ℛ hw₁_ℛ p₂
-  let f₂ : C(I, S) := ⟨fun t => (q t).1, continuous_subtype_val.comp q.continuous⟩
+  let f₂ : C(I, S) := ⟨fun t => (q t).val, continuous_subtypeVal.comp q.continuous⟩
   have hf₂ : f₂ 0 = f₂ 1 := by simp [f₂]
   let ψ : C(Circle, S) := loopLift w₁ f₂ hf₂
   have hhom₂ : ClosedCurvesHomotopicIn Z φ₁ ψ :=
@@ -1102,7 +1104,7 @@ theorem exists_homotopic_normal_curve_in_closed [ConnectedSpace S] (hS : IsClose
   obtain ⟨t, rfl⟩ := arcParam_surjective w₁ w
   change loopLift w₁ f₂ hf₂ (arcParam w₁ t) ∈ Z ∩ (Γ.U \ Γ.V)ᶜ
   rw [loopLift_apply]
-  exact ⟨(q t).2, hq_G t⟩
+  exact ⟨(q t).property, hq_G t⟩
 
 /-- Every closed curve `φ : C(Circle, S)` in `Z = closure (⋃₀ ℛ)` for a proper drawing `G` on a
 connected surface `S` (`ℛ ⊆ G.R`) is homotopic in `Z` (`ClosedCurvesHomotopicIn Z φ ψ`) to a
@@ -1179,11 +1181,11 @@ theorem theorem_5_5_proof (hS : IsSurface S) [ConnectedSpace S]
   · intro h F₀ hF₀ hF₀Z
     by_contra hF₀_not_null
     obtain ⟨e₀⟩ := hF₀
-    let φ₀ : C(Circle, S) := ⟨fun z => (e₀ z).1, continuous_subtype_val.comp e₀.continuous⟩
+    let φ₀ : C(Circle, S) := ⟨fun z => (e₀ z).val, continuous_subtypeVal.comp e₀.continuous⟩
     have hφ₀_Z : range φ₀ ⊆ closure (⋃₀ ℛ) := by
       rw [← hZ]
       rintro _ ⟨w, rfl⟩
-      exact hF₀Z (e₀ w).2
+      exact hF₀Z (e₀ w).property
     have hφ₀_not_null : ¬ ClosedCurveIsNullHomotopicIn univ φ₀ := fun hnull =>
       hF₀_not_null ⟨e₀, hnull⟩
     obtain ⟨ψ, hψ_sub, hhom_Z⟩ := exists_homotopic_normal_curve_in hS hG hℛ φ₀ hφ₀_Z
@@ -1232,20 +1234,20 @@ theorem IsOArc.pull_of_embedding [T2Space S] {T : Type u} [TopologicalSpace T]
     {j : S → T} (hj : IsEmbedding j) {F' : Set T} (hF' : IsOArc F') (hsub : F' ⊆ range j) :
     IsOArc (j ⁻¹' F') := by
   obtain ⟨e'⟩ := id hF'
-  have hex : ∀ w : Circle, ∃ x : S, j x = (e' w).1 := fun w => hsub (e' w).2
+  have hex : ∀ w : Circle, ∃ x : S, j x = (e' w).val := fun w => hsub (e' w).property
   choose f hf using hex
   have hfc : Continuous f := hj.continuous_iff.mpr (by
-    have : j ∘ f = fun w => (e' w).1 := funext hf
+    have : j ∘ f = fun w => (e' w).val := funext hf
     rw [this]
-    exact continuous_subtype_val.comp e'.continuous)
+    exact continuous_subtypeVal.comp e'.continuous)
   let g : Circle → j ⁻¹' F' := fun w => ⟨f w, by
     change j (f w) ∈ F'
     rw [hf w]
-    exact (e' w).2⟩
+    exact (e' w).property⟩
   have hgc : Continuous g := Continuous.subtype_mk hfc _
   have hgbij : Function.Bijective g := by
     refine ⟨fun w₁ w₂ h => ?_, fun ⟨x, hx⟩ => ?_⟩
-    · have h1 : j (f w₁) = j (f w₂) := congrArg (fun u : j ⁻¹' F' => j u.1) h
+    · have h1 : j (f w₁) = j (f w₂) := congrArg (fun u : j ⁻¹' F' => j u.val) h
       rw [hf w₁, hf w₂] at h1
       exact e'.injective (Subtype.ext h1)
     · obtain ⟨w, hw⟩ := e'.surjective ⟨j x, hx⟩
@@ -1289,19 +1291,19 @@ theorem theorem_5_5_cappedCuff (hS : IsSurface S) [ConnectedSpace S]
   · intro h F' hF' hF'Z
     by_contra hF'_not_null
     obtain ⟨e₀'⟩ := hF'
-    have hex : ∀ w : Circle, ∃ x ∈ Z, j x = (e₀' w).1 := fun w => hF'Z (e₀' w).2
+    have hex : ∀ w : Circle, ∃ x ∈ Z, j x = (e₀' w).val := fun w => hF'Z (e₀' w).property
     choose φ₀_fun hφ₀_mem hφ₀_eq using hex
     have hφ₀_cont : Continuous φ₀_fun := hCap.isEmbedding.continuous_iff.mpr (by
-      have : j ∘ φ₀_fun = fun w => (e₀' w).1 := funext hφ₀_eq
+      have : j ∘ φ₀_fun = fun w => (e₀' w).val := funext hφ₀_eq
       rw [this]
-      exact continuous_subtype_val.comp e₀'.continuous)
+      exact continuous_subtypeVal.comp e₀'.continuous)
     let φ₀ : C(Circle, S) := ⟨φ₀_fun, hφ₀_cont⟩
     have hφ₀_Z : range φ₀ ⊆ closure (⋃₀ ℛ) := by
       rw [← hZ]
       rintro _ ⟨w, rfl⟩
       exact hφ₀_mem w
     obtain ⟨ψ, hψ_sub, hhom_Z⟩ := exists_homotopic_normal_curve_in hS hG hℛ φ₀ hφ₀_Z
-    let φ₀' : C(Circle, S') := ⟨fun w => (e₀' w).1, continuous_subtype_val.comp e₀'.continuous⟩
+    let φ₀' : C(Circle, S') := ⟨fun w => (e₀' w).val, continuous_subtypeVal.comp e₀'.continuous⟩
     let ψ' : C(Circle, S') := ⟨j ∘ ψ, hCap.isEmbedding.continuous.comp ψ.continuous⟩
     have hhom_S' : ClosedCurvesHomotopicIn univ φ₀' ψ' := by
       obtain ⟨H, _, hH0, hH1⟩ := hhom_Z
@@ -1357,7 +1359,7 @@ theorem finite_regions_of_isProper (hS : IsSurface S) [ConnectedSpace S]
   have : T2Space T := hT.2.1
   have : LocallyConnectedSpace S := hS.locallyConnected
   have hfinΓ : Γ.R.Finite := finite_R hT Γ
-  have hex : ∀ r : G.R, ∃ R' ∈ Γ.R, R' ⊆ j '' (r.1 \ bd S) := by
+  have hex : ∀ r : G.R, ∃ R' ∈ Γ.R, R' ⊆ j '' (r.val \ bd S) := by
     rintro ⟨r, hr⟩
     obtain ⟨ℛ_T, hℛ_T, -, hsU⟩ := hℛ_map {r} (singleton_subset_iff.mpr hr)
     rw [sUnion_singleton] at hsU
@@ -1376,7 +1378,7 @@ theorem finite_regions_of_isProper (hS : IsSurface S) [ConnectedSpace S]
     obtain ⟨x₁, ⟨hx₁, _⟩, hjx₁⟩ := hf_sub r₁ hy
     obtain ⟨x₂, ⟨hx₂, _⟩, hjx₂⟩ := hf_sub r₂ (hfeq ▸ hy)
     have hxx : x₁ = x₂ := hj.injective (hjx₁.trans hjx₂.symm)
-    exact Subtype.ext (region_eq_of_mem r₁.2 r₂.2 hx₁ (hxx ▸ hx₂))
+    exact Subtype.ext (region_eq_of_mem r₁.property r₂.property hx₁ (hxx ▸ hx₂))
   exact Finite.of_injective _ h_inj
 
 /-- For any proper drawing `G` on a connected surface `S`, `closure (⋃₀ G.R) = univ`. -/
@@ -1600,12 +1602,12 @@ theorem joinedIn_regions_of_any (hS : IsSurface S) [ConnectedSpace S]
       linarith [him, hs']
     obtain ⟨u₀, hu₀_pos, _, hu₀_notK⟩ :=
       exists_pos_le hseg_cont hK.isOpen_compl (hseg_zero.symm ▸ hjx_notK) (zero_lt_one' I)
-    let m : I → I := fun t => ⟨(t : ℝ) * (u₀ : ℝ), mul_nonneg t.2.1 u₀.2.1,
-      by nlinarith [t.2.1, t.2.2, u₀.2.1, u₀.2.2]⟩
+    let m : I → I := fun t => ⟨(t : ℝ) * (u₀ : ℝ), mul_nonneg t.property.1 u₀.property.1,
+      by nlinarith [t.property.1, t.property.2, u₀.property.1, u₀.property.2]⟩
     have hm_cont : Continuous m := Continuous.subtype_mk (by fun_prop) _
     have hm_le : ∀ t : I, m t ≤ u₀ := fun t => by
       change (t : ℝ) * (u₀ : ℝ) ≤ (u₀ : ℝ)
-      nlinarith [t.2.2, u₀.2.1]
+      nlinarith [t.property.2, u₀.property.1]
     have hex_q : ∀ t : I, ∃ z ∈ (G.U \ G.V)ᶜ ∪ {x}, j z = M (seg (m t)) := by
       intro t
       rcases eq_or_lt_of_le (unitInterval.nonneg t) with h0 | ht_pos
@@ -1676,11 +1678,11 @@ theorem joinedIn_normal_of_mem_regions (hS : IsSurface S) [ConnectedSpace S]
     exact ⟨z, mem_univ z, rfl⟩
   let a_T : closure (⋃₀ ℛ_T) := ⟨j w₁', h_in_cl w₁'⟩
   let b_T : closure (⋃₀ ℛ_T) := ⟨j w₂', h_in_cl w₂'⟩
-  have ha_T : a_T.1 ∈ ⋃₀ ℛ_T := by
+  have ha_T : a_T.val ∈ ⋃₀ ℛ_T := by
     change j w₁' ∈ ⋃₀ ℛ_T
     rw [hsU]
     exact ⟨w₁', ⟨mem_sUnion.mpr ⟨r₁, hr₁, hw₁'r₁⟩, hw₁'_bd⟩, rfl⟩
-  have hb_T : b_T.1 ∈ ⋃₀ ℛ_T := by
+  have hb_T : b_T.val ∈ ⋃₀ ℛ_T := by
     change j w₂' ∈ ⋃₀ ℛ_T
     rw [hsU]
     exact ⟨w₂', ⟨mem_sUnion.mpr ⟨r₂, hr₂, hw₂'r₂⟩, hw₂'_bd⟩, rfl⟩
@@ -1690,15 +1692,15 @@ theorem joinedIn_normal_of_mem_regions (hS : IsSurface S) [ConnectedSpace S]
       source' := Subtype.ext (congrArg j p_S.source)
       target' := Subtype.ext (congrArg j p_S.target) }
   obtain ⟨q_T, -, hq_T_norm⟩ := exists_homotopic_normal_path_in_closed hT Γ hℛ_T ha_T hb_T p_T
-  have hex_q : ∀ t : I, ∃ z ∈ (G.U \ G.V)ᶜ, j z = (q_T t).1 := by
+  have hex_q : ∀ t : I, ∃ z ∈ (G.U \ G.V)ᶜ, j z = (q_T t).val := by
     intro t
-    have ht_cl : (q_T t).1 ∈ j '' closure (⋃₀ G.R) := h_cl_eq.symm ▸ (q_T t).2
+    have ht_cl : (q_T t).val ∈ j '' closure (⋃₀ G.R) := h_cl_eq.symm ▸ (q_T t).property
     obtain ⟨z, _, hjz⟩ := ht_cl
     refine ⟨z, ?_, hjz⟩
     rintro ⟨hzU, hzV⟩
     have hz_not_bd : z ∉ bd S := fun hbd => hzV (hG ⟨hbd, hzU⟩)
-    have hjz_U : (q_T t).1 ∈ Γ.U := hjz ▸ hΓU ▸ ⟨z, Or.inl hzU, rfl⟩
-    have hjz_notV : (q_T t).1 ∉ Γ.V := by
+    have hjz_U : (q_T t).val ∈ Γ.U := hjz ▸ hΓU ▸ ⟨z, Or.inl hzU, rfl⟩
+    have hjz_notV : (q_T t).val ∉ Γ.V := by
       intro hjV
       obtain ⟨y, hy, hjy⟩ := hΓV (hjz ▸ hjV)
       rcases hj.injective hjy ▸ hy with h | h
@@ -1707,9 +1709,9 @@ theorem joinedIn_normal_of_mem_regions (hS : IsSurface S) [ConnectedSpace S]
     exact hq_T_norm t ⟨hjz_U, hjz_notV⟩
   choose q_S hq_S_mem hq_S_eq using hex_q
   have hq_S_cont : Continuous q_S := hj.isEmbedding.continuous_iff.mpr (by
-    have : j ∘ q_S = fun t => (q_T t).1 := funext hq_S_eq
+    have : j ∘ q_S = fun t => (q_T t).val := funext hq_S_eq
     rw [this]
-    exact continuous_subtype_val.comp q_T.continuous)
+    exact continuous_subtypeVal.comp q_T.continuous)
   have hj_mid : JoinedIn (G.U \ G.V)ᶜ w₁' w₂' := by
     refine ⟨⟨⟨q_S, hq_S_cont⟩, ?_, ?_⟩, hq_S_mem⟩
     · exact hj.injective ((hq_S_eq 0).trans (congrArg Subtype.val q_T.source))
@@ -1866,8 +1868,8 @@ theorem closure_nearSet_eq_closure_sUnion_regions (hS : IsSurface S) [ConnectedS
       exact closure_mono (subset_sUnion_of_mem hr_mem) hxr
     · obtain ⟨X, hX_line, hX_fin, hX_card⟩ := distPoint_exists_arc hS hG hxy
       obtain ⟨e, he0, he1⟩ := id hX_line
-      let g : I → S := fun s => (e s).1
-      have hgc : Continuous g := continuous_subtype_val.comp e.continuous
+      let g : I → S := fun s => (e s).val
+      have hgc : Continuous g := continuous_subtypeVal.comp e.continuous
       have hgi : Function.Injective g := Subtype.val_injective.comp e.injective
       have hg0 : g 0 = x := he0
       have hg1 : g 1 = y := he1
@@ -1882,7 +1884,7 @@ theorem closure_nearSet_eq_closure_sUnion_regions (hS : IsSurface S) [ConnectedS
         intro s ⟨hs_pos, hs_le⟩ hsU
         have hs_ne0 : s ≠ 0 := ne_of_gt hs_pos
         have hgs_ne_x : g s ≠ x := fun h => hs_ne0 (hgi (h.trans hg0.symm))
-        exact hu₀_mem s hs_le ⟨⟨hsU, (e s).2⟩, hgs_ne_x⟩
+        exact hu₀_mem s hs_le ⟨⟨hsU, (e s).property⟩, hgs_ne_x⟩
       have hgu₀_notU : g u₀ ∉ G.U := h_disj_U u₀ ⟨hu₀_pos, le_rfl⟩
       obtain ⟨r, hr, hgu₀_r⟩ := exists_region_of_notMem hgu₀_notU
       have hIoc_conn : IsPreconnected (g '' Ioc 0 u₀) :=
@@ -1905,7 +1907,7 @@ theorem closure_nearSet_eq_closure_sUnion_regions (hS : IsSurface S) [ConnectedS
           simp [distPoint, hgu₀_notU]
         · have hL_sub : g '' Icc u₀ 1 ⊆ X := by
             rintro _ ⟨s, _, rfl⟩
-            exact (e s).2
+            exact (e s).property
           have hL_line : IsLineWithEnds (g '' Icc u₀ 1) (g u₀) y :=
             hg1 ▸ isLine_piece hgc hgi hu₀_lt1
           have hUL_sub : G.U ∩ (g '' Icc u₀ 1) ⊆ G.U ∩ X := inter_subset_inter_right G.U hL_sub
@@ -2034,8 +2036,8 @@ theorem exists_joinedIn_normal_of_lineWithEnds (hS : IsSurface S) [ConnectedSpac
       exact ⟨W, hWV, hWfin, hWcard.trans (Nat.le_succ m), hj⟩
     · have hm_eq : (G.U ∩ (X \ {a, b})).ncard = m + 1 := le_antisymm hm hgt
       obtain ⟨e, he0, he1⟩ := id hX
-      let g : I → S := fun s => (e s).1
-      have hgc : Continuous g := continuous_subtype_val.comp e.continuous
+      let g : I → S := fun s => (e s).val
+      have hgc : Continuous g := continuous_subtypeVal.comp e.continuous
       have hgi : Function.Injective g := Subtype.val_injective.comp e.injective
       have hg0 : g 0 = a := he0
       have hg1 : g 1 = b := he1
@@ -2044,7 +2046,7 @@ theorem exists_joinedIn_normal_of_lineWithEnds (hS : IsSurface S) [ConnectedSpac
         ext z
         constructor
         · rintro ⟨s, ⟨⟨hs0, hs1⟩, hsU⟩, rfl⟩
-          refine ⟨hsU, (e s).2, ?_⟩
+          refine ⟨hsU, (e s).property, ?_⟩
           rintro (hza | hzb)
           · exact ne_of_gt hs0 (hgi (hza.trans hg0.symm))
           · exact ne_of_lt hs1 (hgi (hzb.trans hg1.symm))
@@ -2076,7 +2078,7 @@ theorem exists_joinedIn_normal_of_lineWithEnds (hS : IsSurface S) [ConnectedSpac
         intro s ⟨hs0, hss₁⟩ hsU
         have hs_M : s ∈ M := ⟨⟨hs0, hss₁.trans hs₁_lt1⟩, hsU⟩
         exact not_le_of_gt hss₁ (hs₁_min s hs_M)
-      let mid₁ : I := ⟨(s₁ : ℝ) / 2, by linarith [s₁.2.1], by linarith [s₁.2.2]⟩
+      let mid₁ : I := ⟨(s₁ : ℝ) / 2, by linarith [s₁.property.1], by linarith [s₁.property.2]⟩
       have hmid₁_mem : mid₁ ∈ Ioo (0 : I) s₁ := by
         have hs₁_r : (0 : ℝ) < (s₁ : ℝ) := hs₁_pos
         exact ⟨by change (0 : ℝ) < (s₁ : ℝ) / 2; linarith,
@@ -2118,7 +2120,7 @@ theorem exists_joinedIn_normal_of_lineWithEnds (hS : IsSurface S) [ConnectedSpac
           exact not_le_of_gt hss₂ (hs₂_min s hs_M₂)
       obtain ⟨s₂, hs₁_lt_s₂, h_disj_s₂⟩ := hex_s₂
       let s₁' : I := ⟨((s₁ : ℝ) + (s₂ : ℝ)) / 2,
-        by linarith [s₁.2.1, s₂.2.1], by linarith [s₁.2.2, s₂.2.2]⟩
+        by linarith [s₁.property.1, s₂.property.1], by linarith [s₁.property.2, s₂.property.2]⟩
       have hs₁_r_lt : (s₁ : ℝ) < (s₂ : ℝ) := hs₁_lt_s₂
       have hs₁_lt_s₁' : s₁ < s₁' := by
         change (s₁ : ℝ) < ((s₁ : ℝ) + (s₂ : ℝ)) / 2
@@ -2153,7 +2155,7 @@ theorem exists_joinedIn_normal_of_lineWithEnds (hS : IsSurface S) [ConnectedSpac
       -- Apply IH to X' = g '' Icc s₁' 1
       let X' : Set S := g '' Icc s₁' 1
       have hX'_line : IsLineWithEnds X' (g s₁') b := hg1 ▸ isLine_piece hgc hgi hs₁'_lt1
-      have hX'_sub : X' ⊆ X := by rintro _ ⟨s, _, rfl⟩; exact (e s).2
+      have hX'_sub : X' ⊆ X := by rintro _ ⟨s, _, rfl⟩; exact (e s).property
       have hX'_fin : (G.U ∩ X').Finite := hX_fin.subset (inter_subset_inter_right _ hX'_sub)
       have hX'_int_sub : G.U ∩ (X' \ {g s₁', b}) ⊆ (G.U ∩ (X \ {a, b})) \ {g s₁} := by
         rintro z ⟨hzU, ⟨⟨s, ⟨hss₁', hs1⟩, rfl⟩, hz_end⟩⟩
@@ -2283,9 +2285,10 @@ theorem isLineWithEnds_image_Icc_of_injOn [T2Space S] {g : I → S} (hgc : Conti
   have hab_r : (a : ℝ) < (b : ℝ) := hab
   have hm_mem : ∀ t : I, (1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ) ∈ Icc (a : ℝ) (b : ℝ) := by
     intro t
-    exact ⟨by nlinarith [t.2.1, t.2.2, hab_r], by nlinarith [t.2.1, t.2.2, hab_r]⟩
+    exact ⟨by nlinarith [t.property.1, t.property.2, hab_r], by nlinarith [t.property.1,
+        t.property.2, hab_r]⟩
   let m : I → I := fun t => ⟨(1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ),
-    a.2.1.trans (hm_mem t).1, (hm_mem t).2.trans b.2.2⟩
+    a.property.1.trans (hm_mem t).1, (hm_mem t).2.trans b.property.2⟩
   have hm_cont : Continuous m := Continuous.subtype_mk (by fun_prop) _
   have hm_inj : Function.Injective m := by
     intro t₁ t₂ h
@@ -2333,13 +2336,13 @@ theorem image_mem_componentsIn_of_isEmbedding {T : Type*} [TopologicalSpace T]
   refine ⟨j z, mem_image_of_mem j hzX, ?_⟩
   apply Subset.antisymm
   · intro y hy
-    have hex : ∀ w : connectedComponentIn (j '' X) (j z), ∃ x ∈ X, j x = w.1 :=
-      fun w => connectedComponentIn_subset (j '' X) (j z) w.2
+    have hex : ∀ w : connectedComponentIn (j '' X) (j z), ∃ x ∈ X, j x = w.val :=
+      fun w => connectedComponentIn_subset (j '' X) (j z) w.property
     choose f hfX hfeq using hex
     have hf_cont : Continuous f := hj.continuous_iff.mpr (by
       have : j ∘ f = Subtype.val := funext hfeq
       rw [this]
-      exact continuous_subtype_val)
+      exact continuous_subtypeVal)
     have : PreconnectedSpace (connectedComponentIn (j '' X) (j z)) :=
       isPreconnected_iff_preconnectedSpace.mp isPreconnected_connectedComponentIn
     have h_range_pre : IsPreconnected (range f) := isPreconnected_range hf_cont
@@ -2381,11 +2384,11 @@ theorem exists_normal_arc_to_F0 (hS : IsSurface S) [ConnectedSpace S]
   · subst hvy
     obtain ⟨φ₀⟩ := id hF₀_oarc
     let w₀ : Circle := φ₀.symm ⟨v, hyF₀⟩
-    let g₀ : I → S := fun s => (φ₀ (arcParam w₀ s)).1
+    let g₀ : I → S := fun s => (φ₀ (arcParam w₀ s)).val
     have hg₀c : Continuous g₀ :=
-      continuous_subtype_val.comp (φ₀.continuous.comp (arcParam w₀).continuous)
+      continuous_subtypeVal.comp (φ₀.continuous.comp (arcParam w₀).continuous)
     have hg₀0 : g₀ 0 = v := by
-      change (φ₀ (arcParam w₀ 0)).1 = v
+      change (φ₀ (arcParam w₀ 0)).val = v
       rw [arcParam_zero, φ₀.apply_symm_apply]
     have hV_open : IsOpen ((G.V \ {v})ᶜ) := (G.finite_V.subset sdiff_subset).isClosed.isOpen_compl
     have hg₀_mem : g₀ 0 ∈ (G.V \ {v})ᶜ := by rw [hg₀0]; exact fun h => h.2 rfl
@@ -2407,9 +2410,9 @@ theorem exists_normal_arc_to_F0 (hS : IsSurface S) [ConnectedSpace S]
       · exact False.elim (ne_of_lt (lt_of_le_of_lt hs₁.2 hu₀_lt1) h1)
     have hP_line : IsLineWithEnds P v (g₀ u₀) := by
       have hm_le : ∀ s : I, (s : ℝ) * (u₀ : ℝ) ≤ (u₀ : ℝ) := fun s =>
-        mul_le_of_le_one_left u₀.2.1 s.2.2
-      let m : I → I := fun s => ⟨(s : ℝ) * (u₀ : ℝ), mul_nonneg s.2.1 u₀.2.1,
-        (hm_le s).trans u₀.2.2⟩
+        mul_le_of_le_one_left u₀.property.1 s.property.2
+      let m : I → I := fun s => ⟨(s : ℝ) * (u₀ : ℝ), mul_nonneg s.property.1 u₀.property.1,
+        (hm_le s).trans u₀.property.2⟩
       have hm_cont : Continuous m := Continuous.subtype_mk (by fun_prop) _
       have hm_inj : Function.Injective m := by
         intro s₁ s₂ h
@@ -2417,12 +2420,12 @@ theorem exists_normal_arc_to_F0 (hS : IsSurface S) [ConnectedSpace S]
         have hu₀_r : (0 : ℝ) < (u₀ : ℝ) := hu₀_pos
         exact Subtype.ext (mul_right_cancel₀ (ne_of_gt hu₀_r) hr_eq)
       have hgm_inj : Function.Injective (g₀ ∘ m) := fun s₁ s₂ h =>
-        hm_inj (hg₀_inj_Icc ⟨(m s₁).2.1, hm_le s₁⟩ ⟨(m s₂).2.1, hm_le s₂⟩ h)
+        hm_inj (hg₀_inj_Icc ⟨(m s₁).property.1, hm_le s₁⟩ ⟨(m s₂).property.1, hm_le s₂⟩ h)
       have hrange : range (g₀ ∘ m) = P := by
         ext z
         constructor
         · rintro ⟨s, rfl⟩
-          exact ⟨m s, ⟨(m s).2.1, hm_le s⟩, rfl⟩
+          exact ⟨m s, ⟨(m s).property.1, hm_le s⟩, rfl⟩
         · rintro ⟨s, ⟨hs0, hsu₀⟩, rfl⟩
           have hu₀_r : (0 : ℝ) < (u₀ : ℝ) := hu₀_pos
           let t : I := ⟨(s : ℝ) / (u₀ : ℝ), div_nonneg hs0 hu₀_r.le, (div_le_one hu₀_r).mpr hsu₀⟩
@@ -2439,12 +2442,12 @@ theorem exists_normal_arc_to_F0 (hS : IsSurface S) [ConnectedSpace S]
       · change g₀ (m 1) = g₀ u₀
         have hm1 : m 1 = u₀ := Subtype.ext (by simp [m])
         rw [hm1]
-    have hP_sub : P ⊆ F₀ := by rintro _ ⟨s, _, rfl⟩; exact (φ₀ (arcParam w₀ s)).2
+    have hP_sub : P ⊆ F₀ := by rintro _ ⟨s, _, rfl⟩; exact (φ₀ (arcParam w₀ s)).property
     have hVP_sub : G.V ∩ P ⊆ {v} := by
       rintro z ⟨hzV, s, ⟨_, hsu₀⟩, rfl⟩
       by_contra hzv
       exact hu₀_mem s hsu₀ ⟨hzV, hzv⟩
-    refine ⟨g₀ u₀, P, (φ₀ (arcParam w₀ u₀)).2, hP_line,
+    refine ⟨g₀ u₀, P, (φ₀ (arcParam w₀ u₀)).property, hP_line,
       fun z ⟨hzP, hzU⟩ => hF₀_norm ⟨hP_sub hzP, hzU⟩, ?_⟩
     calc (G.V ∩ P).ncard
       _ ≤ ({v} : Set S).ncard := ncard_le_ncard hVP_sub (finite_singleton v)
@@ -2529,19 +2532,19 @@ theorem exists_short_component_oArc_diff_pair [T2Space S] {F₀ V : Set S} (hF�
 /-- Every `O`-arc is connected (`IsConnected`). -/
 theorem isConnected_of_isOArc {F : Set S} (hF : IsOArc F) : IsConnected F := by
   obtain ⟨φ⟩ := id hF
-  have hrange : F = range (fun w : Circle => (φ w).1) := by
+  have hrange : F = range (fun w : Circle => (φ w).val) := by
     ext x
-    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).2⟩
+    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).property⟩
   rw [hrange]
-  exact isConnected_range (continuous_subtype_val.comp φ.continuous)
+  exact isConnected_range (continuous_subtypeVal.comp φ.continuous)
 
 /-- Every `O`-arc in a surface `S` is solid (`IsSolid`). -/
 theorem isSolid_of_isOArc (hS : IsSurface S) {F : Set S} (hF : IsOArc F) : IsSolid F := by
   have : T2Space S := hS.2.1
   obtain ⟨φ⟩ := id hF
-  let g : I → S := fun s => (φ (arcParam 1 s)).1
+  let g : I → S := fun s => (φ (arcParam 1 s)).val
   have hgc : Continuous g :=
-    continuous_subtype_val.comp (φ.continuous.comp (arcParam 1).continuous)
+    continuous_subtypeVal.comp (φ.continuous.comp (arcParam 1).continuous)
   let h : I := ⟨1 / 2, by norm_num, by norm_num⟩
   have h0h : (0 : I) < h := Subtype.mk_lt_mk.mpr (by norm_num)
   have hh1 : h < (1 : I) := Subtype.mk_lt_mk.mpr (by norm_num)
@@ -2572,7 +2575,7 @@ theorem isSolid_of_isOArc (hS : IsSurface S) {F : Set S} (hF : IsOArc F) : IsSol
       rcases le_total τ h with hle | hge
       · exact Or.inl ⟨τ, ⟨unitInterval.nonneg τ, hle⟩, hz_eq⟩
       · exact Or.inr ⟨τ, ⟨hge, unitInterval.le_one τ⟩, hz_eq⟩
-    · rintro (⟨τ, _, rfl⟩ | ⟨τ, _, rfl⟩) <;> exact (φ (arcParam 1 τ)).2
+    · rintro (⟨τ, _, rfl⟩ | ⟨τ, _, rfl⟩) <;> exact (φ (arcParam 1 τ)).property
   rw [hF_eq]
   exact theorem_11_6_proof hS (isSolid_of_isLineWithEnds hS hL1) (isSolid_of_isLineWithEnds hS hL2)
 
@@ -2580,31 +2583,31 @@ theorem isSolid_of_isOArc (hS : IsSurface S) {F : Set S} (hF : IsOArc F) : IsSol
 theorem isConnected_of_isLineWithEnds {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) :
     IsConnected L := by
   obtain ⟨e, -, -⟩ := id hL
-  have hrange : L = range (fun t : I => (e t).1) := by
+  have hrange : L = range (fun t : I => (e t).val) := by
     ext x
-    exact ⟨fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (e t).2⟩
+    exact ⟨fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (e t).property⟩
   rw [hrange]
-  exact isConnected_range (continuous_subtype_val.comp e.continuous)
+  exact isConnected_range (continuous_subtypeVal.comp e.continuous)
 
 theorem left_mem_of_isLineWithEnds {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) : a ∈ L := by
   obtain ⟨e, he0, -⟩ := id hL
-  exact he0 ▸ (e 0).2
+  exact he0 ▸ (e 0).property
 
 theorem right_mem_of_isLineWithEnds {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) : b ∈ L := by
   obtain ⟨e, -, he1⟩ := id hL
-  exact he1 ▸ (e 1).2
+  exact he1 ▸ (e 1).property
 
 /-- Pushforward of `IsLineWithEnds` along an embedding `j : S → T`. -/
 theorem image_of_isLineWithEnds {T : Type*} [TopologicalSpace T]
     {j : S → T} (hj : IsEmbedding j) {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) :
     IsLineWithEnds (j '' L) (j a) (j b) := by
   obtain ⟨e, he0, he1⟩ := id hL
-  let f : I → T := fun t => j (e t).1
+  let f : I → T := fun t => j (e t).val
   have hrange : range f = j '' L := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact ⟨(e t).1, (e t).2, rfl⟩
+      exact ⟨(e t).val, (e t).property, rfl⟩
     · rintro ⟨x, hxL, rfl⟩
       exact ⟨e.symm ⟨x, hxL⟩, by simp [f]⟩
   have hemb : IsEmbedding f := hj.comp (IsEmbedding.subtypeVal.comp e.isEmbedding)
@@ -2671,8 +2674,8 @@ theorem exists_partition_of_oArc {V : Set S} (hV : V.Finite) {g : I → S}
     have hτ_range : τ ∈ Set.range emb := by rwa [Finset.range_orderEmbOfFin]
     obtain ⟨k, hk⟩ := hτ_range
     simp only [s, hi0, hi1, ↓reduceDIte, ← hk] at hτ1 hτ2
-    have hk1 : i < k.1 := emb.strictMono.lt_iff_lt.mp hτ1
-    have hk2 : k.1 < i + 1 := emb.strictMono.lt_iff_lt.mp hτ2
+    have hk1 : i < k.val := emb.strictMono.lt_iff_lt.mp hτ1
+    have hk2 : k.val < i + 1 := emb.strictMono.lt_iff_lt.mp hτ2
     omega
 
 private theorem closed_arc_segment_solid_connected
@@ -2985,13 +2988,13 @@ theorem theorem_5_6_proof
     rw [theorem_5_5_cappedCuff hS hG (sep_subset _ _) hZ hCap]
     intro F hFZ hF_norm hF_oarc
     obtain ⟨φ⟩ := id hF_oarc
-    obtain ⟨g, hg_def⟩ : ∃ g : I → S, ∀ s : I, g s = (φ (arcParam 1 s)).1 := ⟨_, fun _ => rfl⟩
+    obtain ⟨g, hg_def⟩ : ∃ g : I → S, ∀ s : I, g s = (φ (arcParam 1 s)).val := ⟨_, fun _ => rfl⟩
     have hgc : Continuous g := by
-      have : g = fun s => (φ (arcParam 1 s)).1 := funext hg_def
+      have : g = fun s => (φ (arcParam 1 s)).val := funext hg_def
       rw [this]
-      exact continuous_subtype_val.comp (φ.continuous.comp (arcParam 1).continuous)
+      exact continuous_subtypeVal.comp (φ.continuous.comp (arcParam 1).continuous)
     have hg01 : g 0 = g 1 := by simp [hg_def]
-    have hg_mem : ∀ s : I, g s ∈ F := fun s => hg_def s ▸ (φ (arcParam 1 s)).2
+    have hg_mem : ∀ s : I, g s ∈ F := fun s => hg_def s ▸ (φ (arcParam 1 s)).property
     have hg_inj_Ico : InjOn g (Ico 0 1) := by
       intro s₁ hs₁ s₂ hs₂ heq
       rw [hg_def, hg_def] at heq
@@ -3004,7 +3007,7 @@ theorem theorem_5_6_proof
       exists_partition_of_oArc G.finite_V hg_inj_Ico
     have hs_mono : ∀ i < r, s i ≤ s (i + 1) := fun i hi => (hs_lt i hi).le
     obtain ⟨v, hv_def⟩ : ∃ v : ℕ → S, ∀ i, v i = g (s i) := ⟨_, fun _ => rfl⟩
-    have hv_eq : ∀ i ≤ r, v i = (φ (arcParam 1 (s i))).1 := fun i _ => by rw [hv_def, hg_def]
+    have hv_eq : ∀ i ≤ r, v i = (φ (arcParam 1 (s i))).val := fun i _ => by rw [hv_def, hg_def]
     have hv0r : v 0 = v r := by rw [hv_def, hv_def, hs0, hsr, hg01]
     have hex_uP : ∀ i : ℕ, ∃ (u : S) (P : Set S), u ∈ F₀ ∧ IsLineWithEnds P (v i) u ∧
         G.IsNormal P ∧ (G.V ∩ P).ncard ≤ t + 1 := by
@@ -3078,7 +3081,7 @@ theorem theorem_5_6_proof
         (hF₀_surr.2.1.2.2 S' j D hCap)
     have hrange_jF : range (j ∘ (Subtype.val : F → S)) = j '' F := by
       ext y
-      exact ⟨by rintro ⟨x, rfl⟩; exact ⟨x.1, x.2, rfl⟩,
+      exact ⟨by rintro ⟨x, rfl⟩; exact ⟨x.val, x.property, rfl⟩,
         by rintro ⟨x, hxF, rfl⟩; exact ⟨⟨x, hxF⟩, rfl⟩⟩
     let jF_homeo : F ≃ₜ j '' F :=
       (hj_emb.comp IsEmbedding.subtypeVal).toHomeomorph.trans (Homeomorph.setCongr hrange_jF)
@@ -3090,7 +3093,7 @@ theorem theorem_5_6_proof
     let B' : ℕ → Set S' := fun i => j '' B i
     refine theorem_5_4_proof hS' hjF_oarc hjF₀_oarc hjF₀_null hr φ' s hs0 hsr hs_mono v' u' A' P' B'
       (fun i hi => by
-        change j (v i) = j (φ (arcParam 1 (s i))).1
+        change j (v i) = j (φ (arcParam 1 (s i))).val
         exact congrArg j (hv_eq i hi))
       (fun i hi => ?_)
       (fun i hi => ⟨image_of_isLineWithEnds hj_emb (hP_props i hi).2.1,
@@ -3103,7 +3106,7 @@ theorem theorem_5_6_proof
       refine ⟨?_, image_mono (by rintro _ ⟨τ, _, rfl⟩; exact hg_mem τ)⟩
       rintro _ ⟨τ, hτ, rfl⟩
       refine ⟨g τ, ⟨τ, hτ, rfl⟩, ?_⟩
-      change j (g τ) = j (φ (arcParam 1 τ)).1
+      change j (g τ) = j (φ (arcParam 1 τ)).val
       exact congrArg j (hg_def τ)
     · rcases (hB_props i hi).1 with ⟨hueq, hBemp⟩ | ⟨hune, hBcomp, _⟩
       · exact Or.inl ⟨congrArg j hueq, by simp [B', hBemp]⟩
@@ -3199,19 +3202,19 @@ theorem surroundsCuff_bounds_disc_containing_cap
       obtain ⟨φΔ⟩ := id hΔ_disc
       have hpre_disc : IsClosedDisc (j ⁻¹' Δ) := by
         refine ⟨Homeomorph.trans φΔ ?_⟩
-        have h_inv_cont : Continuous (fun x : (j ⁻¹' Δ : Set S) => (⟨j x.1, x.2⟩ : Δ)) :=
-          Continuous.subtype_mk (hj.continuous.comp continuous_subtype_val) _
+        have h_inv_cont : Continuous (fun x : (j ⁻¹' Δ : Set S) => (⟨j x.val, x.property⟩ : Δ)) :=
+          Continuous.subtype_mk (hj.continuous.comp continuous_subtypeVal) _
         have : CompactSpace (j ⁻¹' Δ : Set S) :=
           isCompact_iff_compactSpace.mp (hΔ_disc.isCompact.isClosed.preimage
             hj.continuous).isCompact
         exact (h_inv_cont.homeoOfEquivCompactToT2 (f := {
-          toFun := fun x => ⟨j x.1, x.2⟩
-          invFun := fun z => ⟨Classical.choose (hΔ_range z.2), by
-            have hspec := Classical.choose_spec (hΔ_range z.2)
+          toFun := fun x => ⟨j x.val, x.property⟩
+          invFun := fun z => ⟨Classical.choose (hΔ_range z.property), by
+            have hspec := Classical.choose_spec (hΔ_range z.property)
             simp [hspec]⟩
           left_inv := fun x => Subtype.ext (hj.injective
-            (Classical.choose_spec (hΔ_range x.2)))
-          right_inv := fun z => Subtype.ext (Classical.choose_spec (hΔ_range z.2)) })).symm
+            (Classical.choose_spec (hΔ_range x.property)))
+          right_inv := fun z => Subtype.ext (Classical.choose_spec (hΔ_range z.property)) })).symm
       have hF_sub : F ⊆ j ⁻¹' Δ := by
         intro x hx
         have : j x ∈ discBd Δ := hΔ_bd ▸ mem_image_of_mem j hx
@@ -3226,17 +3229,17 @@ theorem pull_of_isLineWithEnds [T2Space S] {T : Type*} [TopologicalSpace T]
     IsLineWithEnds (j ⁻¹' L) a b ∧ j '' (j ⁻¹' L) = L := by
   have himg : j '' (j ⁻¹' L) = L := image_preimage_eq_of_subset hsub
   obtain ⟨e, he0, he1⟩ := id hL
-  have hex : ∀ t : I, ∃ x ∈ j ⁻¹' L, j x = (e t).1 := by
+  have hex : ∀ t : I, ∃ x ∈ j ⁻¹' L, j x = (e t).val := by
     intro t
-    obtain ⟨x, hx⟩ := hsub (e t).2
-    exact ⟨x, by change j x ∈ L; rw [hx]; exact (e t).2, hx⟩
+    obtain ⟨x, hx⟩ := hsub (e t).property
+    exact ⟨x, by change j x ∈ L; rw [hx]; exact (e t).property, hx⟩
   choose f hf_mem hf_eq using hex
   have hfc : Continuous f := hj.continuous_iff.mpr (by
     have : j ∘ f = Subtype.val ∘ e := funext hf_eq
     rw [this]
-    exact continuous_subtype_val.comp e.continuous)
+    exact continuous_subtypeVal.comp e.continuous)
   have hfinj : Function.Injective f := fun t₁ t₂ h => by
-    have : (e t₁).1 = (e t₂).1 := by rw [← hf_eq t₁, ← hf_eq t₂, h]
+    have : (e t₁).val = (e t₂).val := by rw [← hf_eq t₁, ← hf_eq t₂, h]
     exact e.injective (Subtype.ext this)
   have hrange : range f = j ⁻¹' L := by
     ext x
@@ -3276,10 +3279,10 @@ theorem exists_subarc_in_annulus {S' : Type u} [TopologicalSpace S'] (hS' : IsSu
   have hjoined : JoinedIn Δ' z₀ y₀ := hΔ'.isPathConnected.joinedIn z₀ hz₀_Δ' y₀ hy₀_Δ'
   obtain ⟨P₀, hP₀_sub, e, he0, he1⟩ :=
     ((joinedIn_iff_eq_or_exists_isLineWithEnds hz₀_Δ' hy₀_Δ').mp hjoined).resolve_left hne_zy
-  let γ : I → S' := fun t => (e t).1
-  have hγc : Continuous γ := continuous_subtype_val.comp e.continuous
+  let γ : I → S' := fun t => (e t).val
+  have hγc : Continuous γ := continuous_subtypeVal.comp e.continuous
   have hγ_inj : Function.Injective γ := Subtype.val_injective.comp e.injective
-  have hγ_mem : ∀ t : I, γ t ∈ Δ' := fun t => hP₀_sub (e t).2
+  have hγ_mem : ∀ t : I, γ t ∈ Δ' := fun t => hP₀_sub (e t).property
   have hγ0 : γ 0 = z₀ := he0
   have hγ1 : γ 1 = y₀ := he1
   let K₁ : Set I := γ ⁻¹' Δ

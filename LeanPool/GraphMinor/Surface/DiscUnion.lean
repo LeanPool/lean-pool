@@ -125,11 +125,11 @@ theorem IsClosedDisc.isCompact {D : Set S} (hD : IsClosedDisc D) : IsCompact D :
   exact c.isCompact
 
 /-- The diameter of the unit disc of `ℂ`. -/
-noncomputable def unitDiscDiameter (u : 𝕀) : ℂ := ((2 * u.1 - 1 : ℝ) : ℂ)
+noncomputable def unitDiscDiameter (u : 𝕀) : ℂ := ((2 * u.val - 1 : ℝ) : ℂ)
 
 private theorem isArcMap_diameter : IsArcMap unitDiscDiameter := by
   refine ⟨Complex.continuous_ofReal.comp (by fun_prop), fun u v h => ?_⟩
-  have h1 : 2 * u.1 - 1 = 2 * v.1 - 1 := Complex.ofReal_injective h
+  have h1 : 2 * u.val - 1 = 2 * v.val - 1 := Complex.ofReal_injective h
   exact Subtype.ext (by linarith)
 
 theorem exists_cut_diameter : ∃ a b, IsCut (sphere (0 : ℂ) 1) a b unitDiscDiameter := by
@@ -145,8 +145,8 @@ theorem exists_cut_diameter : ∃ a b, IsCut (sphere (0 : ℂ) 1) a b unitDiscDi
   · intro t h0 h1
     rw [inner_sphere, mem_ball_zero_iff, unitDiscDiameter, Complex.norm_real,
       Real.norm_eq_abs, abs_lt]
-    have h2 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm)
-    have h3 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)
+    have h2 : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm)
+    have h3 : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)
     constructor <;> linarith
 
 /-- **The union of two closed discs that meet in a line of both boundaries.** See the module
@@ -155,14 +155,14 @@ theorem disc_union : DiscUnionStatement.{u} := by
   classical
   intro S _ _ Δ₁ Δ₂ L s t h₁ h₂ hL hmeet hL₁ hL₂
   obtain ⟨f, hf0, hf1⟩ := hL
-  let ℓ : 𝕀 → S := fun u => (f u).1
-  have hℓ : Continuous ℓ := continuous_subtype_val.comp f.continuous
+  let ℓ : 𝕀 → S := fun u => (f u).val
+  have hℓ : Continuous ℓ := continuous_subtypeVal.comp f.continuous
   have hinj : Function.Injective ℓ := fun u v h => f.injective (Subtype.ext h)
   have hrL : range ℓ = L := by
     ext x
     constructor
     · rintro ⟨u, rfl⟩
-      exact (f u).2
+      exact (f u).property
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp [ℓ]⟩
   obtain ⟨a, b, cut⟩ := exists_cut_diameter
@@ -184,8 +184,8 @@ theorem disc_union : DiscUnionStatement.{u} := by
   have hcl₂ : IsClosed H₂ := by
     obtain ⟨φ⟩ := cut.symm.oArc_side
     exact (isJordanParts φ).isCompact_closure_inner.isClosed
-  have hLΔ₁ : ∀ u, ℓ u ∈ Δ₁ := fun u => discBd_subset _ (hL₁ (f u).2)
-  have hLΔ₂ : ∀ u, ℓ u ∈ Δ₂ := fun u => discBd_subset _ (hL₂ (f u).2)
+  have hLΔ₁ : ∀ u, ℓ u ∈ Δ₁ := fun u => discBd_subset _ (hL₁ (f u).property)
+  have hLΔ₂ : ∀ u, ℓ u ∈ Δ₂ := fun u => discBd_subset _ (hL₂ (f u).property)
   have hq₁ : ∀ u, q₁ (unitDiscDiameter u) = ℓ u := fun u => by rw [← v₁ u, l₁ (hLΔ₁ u)]
   have hq₂ : ∀ u, q₂ (unitDiscDiameter u) = ℓ u := fun u => by rw [← v₂ u, l₂ (hLΔ₂ u)]
   let P : S → ℂ := fun x => if x ∈ Δ₁ then p₁ x else p₂ x
@@ -298,12 +298,12 @@ theorem disc_union : DiscUnionStatement.{u} := by
       obtain ⟨z, hz, rfl⟩ := hx
       rcases hz with ⟨v, rfl⟩ | ⟨u, rfl⟩
       · exact ⟨a v, cut.a_mem v, Qon₁ (hma v)⟩
-      · exact hLcase (by rw [hq₁]; exact (f u).2)
+      · exact hLcase (by rw [hq₁]; exact (f u).property)
     · rw [b₂] at hx
       obtain ⟨z, hz, rfl⟩ := hx
       rcases hz with ⟨v, rfl⟩ | ⟨u, rfl⟩
       · exact ⟨b v, cut.b_mem v, Qon₂ (hmb v)⟩
-      · exact hLcase (by rw [hq₂]; exact (f u).2)
+      · exact hLcase (by rw [hq₂]; exact (f u).property)
 
 /-- Removing the open arc `e` from `e ∪ m`. -/
 private theorem sdiff_open_arc {e m : 𝕀 → ℂ} (h0 : m 0 = e 0) (h1 : m 1 = e 1)
@@ -335,17 +335,17 @@ theorem disc_difference : DiscDifferenceStatement.{u} := by
     intro x hx
     rw [← hmeet] at hx
     exact hx
-  have hLD : ∀ u, (f u).1 ∈ Δ₂ := fun u => discBd_subset _ (hLb (f u).2).2
+  have hLD : ∀ u, (f u).val ∈ Δ₂ := fun u => discBd_subset _ (hLb (f u).property).2
   have hbd₁ : discBd Δ₁ ⊆ Δ₂ := (discBd_subset _).trans hsub
   have hhinj : InjOn h Δ₂ := c.gh.injOn
-  let e : 𝕀 → ℂ := fun u => h (f u).1
-  have he : IsArcMap e := ⟨c.hc.comp_continuous (continuous_subtype_val.comp f.continuous) hLD,
+  let e : 𝕀 → ℂ := fun u => h (f u).val
+  have he : IsArcMap e := ⟨c.hc.comp_continuous (continuous_subtypeVal.comp f.continuous) hLD,
     fun u v huv => f.injective (Subtype.ext (hhinj (hLD u) (hLD v) huv))⟩
   have hrange : range e = h '' L := by
     ext z
     constructor
     · rintro ⟨u, rfl⟩
-      exact ⟨_, (f u).2, rfl⟩
+      exact ⟨_, (f u).property, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨f.symm ⟨x, hx⟩, by simp [e]⟩
   obtain ⟨φ⟩ := c.oArc_h hbd₁ h₁.isOArc_discBd
@@ -429,10 +429,10 @@ theorem disc_difference : DiscDifferenceStatement.{u} := by
           rw [hdiff]
           exact image_mono hin)
   have he0 : g (e 0) = s := by
-    change g (h (f 0).1) = s
+    change g (h (f 0).val) = s
     rw [c.gh (hLD 0), hf0]
   have he1 : g (e 1) = t := by
-    change g (h (f 1).1) = t
+    change g (h (f 1).val) = t
     rw [c.gh (hLD 1), hf1]
   have hLg : L = g '' range e := by
     rw [hrange, c.g_h fun x hx => discBd_subset _ (hLb hx).2]

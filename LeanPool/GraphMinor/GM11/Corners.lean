@@ -40,9 +40,9 @@ structure IsCorners (Γ : Drawing S) (γ : Set S → I → S) (v : S)
   region : ∀ k, ρ k ∈ Γ.R
   closure_v : ∀ k, v ∈ closure (ρ k)
   all : ∀ r ∈ Γ.R, v ∈ closure r → ∃ k, r = ρ k
-  left : ∀ k, (next k).1.1 ⊆ closure (ρ k)
-  right : ∀ k, (next k).1.1 ⊆ closure (ρ (next k))
-  sides : ∀ k, ∀ r ∈ Γ.R, (next k).1.1 ⊆ closure r → r = ρ k ∨ r = ρ (next k)
+  left : ∀ k, (next k).val.1 ⊆ closure (ρ k)
+  right : ∀ k, (next k).val.1 ⊆ closure (ρ (next k))
+  sides : ∀ k, ∀ r ∈ Γ.R, (next k).val.1 ⊆ closure r → r = ρ k ∨ r = ρ (next k)
 
 /-- The sectors behind the corners at a vertex `v`: the part `P k` of the corner `k` near `v`,
 inside
@@ -61,12 +61,12 @@ structure IsSectors (Γ : Drawing S) (γ : Set S → I → S) (v : S)
   bd : ∀ k, v ∈ discBd (Q k)
   inside : ∀ k, (W ∩ Q k) \ discBd (Q k) ⊆ P k
   inter : ∀ k j, k ≠ j → Q k ∩ Q j ⊆ Γ.U
-  off : ∀ k (i : halfEdges Γ γ v), i ≠ k → i ≠ next k → ∀ t : I, 0 < t → spoke γ i.1 t ∈ W →
-    spoke γ i.1 t ∉ Q k
+  off : ∀ k (i : halfEdges Γ γ v), i ≠ k → i ≠ next k → ∀ t : I, 0 < t → spoke γ i.val t ∈ W →
+    spoke γ i.val t ∉ Q k
   bdU : ∀ k, W ∩ discBd (Q k) ⊆ Γ.U
   pos : ∀ k, 0 < τ k
-  left : ∀ k t, t ≤ τ k → spoke γ k.1 t ∈ discBd (Q k)
-  right : ∀ k t, t ≤ τ (next k) → spoke γ (next k).1 t ∈ discBd (Q k)
+  left : ∀ k t, t ≤ τ k → spoke γ k.val t ∈ discBd (Q k)
+  right : ∀ k t, t ≤ τ (next k) → spoke γ (next k).val t ∈ discBd (Q k)
 
 /-- The corners at a vertex with at least two half-edges, with their sectors. -/
 theorem exists_sectors (hS : IsClosedSurface S)
@@ -99,11 +99,11 @@ theorem exists_sectors (hS : IsClosedSurface S)
     exact ⟨k, hin hr hxr k hk⟩
   · intro k
     obtain ⟨q, hq, O, -, -, -, h₁, -⟩ := hsid k
-    exact edge_subset_closure_of_incident hS (next k).2.1 (hρ k)
+    exact edge_subset_closure_of_incident hS (next k).property.1 (hρ k)
       ⟨q, hq, closure_mono (hsub k) h₁⟩
   · intro k
     obtain ⟨q, hq, O, -, -, -, -, h₂⟩ := hsid k
-    exact edge_subset_closure_of_incident hS (next k).2.1 (hρ _)
+    exact edge_subset_closure_of_incident hS (next k).property.1 (hρ _)
       ⟨q, hq, closure_mono (hsub _) h₂⟩
   · intro k r hr hsubr
     obtain ⟨q, hq, O, hO, hqO, hOs, -, -⟩ := hsid k
@@ -199,13 +199,13 @@ theorem exists_single_nbhd (hS : IsClosedSurface S) {Γ : Drawing S} {γ : Set S
   have hother : γ e (endOf (!b)) ≠ v := by
     intro h
     have := hk ⟨(e, !b), he, h⟩
-    have h' := congrArg (fun x => x.1.2) this
+    have h' := congrArg (fun x => x.val.2) this
     simp at h'
   have hleaf : ∀ f ∈ Γ.E, f ≠ e → v ∉ closure f := by
     intro f hf hfe hvf
     obtain ⟨c, hc⟩ := exists_end_eq hγ hf hvV hvf
     have := hk ⟨(f, c), hf, hc⟩
-    exact hfe (congrArg (fun x => x.1.1) this)
+    exact hfe (congrArg (fun x => x.val.1) this)
   have hu : γ e (endOf (!b)) ∈ closure e := end_mem_closure hγ he _
   have huV := end_mem_V hγ he (!b)
   set u := γ e (endOf (!b)) with hudef
@@ -227,7 +227,7 @@ theorem exists_single_nbhd (hS : IsClosedSurface S) {Γ : Drawing S} {γ : Set S
 theorem notMem_boundary_of_single (hS : IsClosedSurface S)
     {Γ : Drawing S} {γ : Set S → I → S} (hγ : EdgePar Γ γ) {v : S}
     (k : halfEdges Γ γ v) (hk : ∀ l : halfEdges Γ γ v, l = k) (Z : Set (Set S)) :
-    k.1.1 ∉ (boundaryDrawing Γ Z).E := by
+    k.val.1 ∉ (boundaryDrawing Γ Z).E := by
   have : T2Space S := hS.2.1
   intro hN
   obtain ⟨Z₀, hZ₀, hvZ, hsame⟩ := exists_single_nbhd hS hγ k hk
@@ -259,25 +259,26 @@ theorem even_nHalf (hS : IsClosedSurface S)
   have : Fintype (halfEdges Γ γ v) := Fintype.ofFinite _
   -- The set as an image of a subset of the half-edges at `v`.
   have himg : nHalf (boundaryDrawing Γ Z) γ v =
-      Subtype.val '' {k : halfEdges Γ γ v | k.1.1 ∈ (boundaryDrawing Γ Z).E} := by
+      Subtype.val '' {k : halfEdges Γ γ v | k.val.1 ∈ (boundaryDrawing Γ Z).E} := by
     ext k
     constructor
     · rintro ⟨h₁, h₂⟩
       exact ⟨⟨k, hsubE h₁, h₂⟩, h₁, rfl⟩
     · rintro ⟨l, hl, rfl⟩
-      exact ⟨hl, l.2.2⟩
+      exact ⟨hl, l.property.2⟩
   rw [himg, Set.ncard_image_of_injective _ Subtype.val_injective]
   by_cases h2 : 2 ≤ Nat.card (halfEdges Γ γ v)
   · obtain ⟨next, ρ, hC⟩ := exists_corners hS Γ hγ hv h2
     have hbij : Function.Bijective next := Finite.injective_iff_bijective.mp hC.inj
-    have hiff : ∀ k, (next k).1.1 ∈ (boundaryDrawing Γ Z).E ↔ ¬ (ρ k ∈ Z ↔ ρ (next k) ∈ Z) := by
+    have hiff : ∀ k, (next k).val.1 ∈ (boundaryDrawing Γ Z).E ↔ ¬ (ρ k ∈ Z ↔ ρ (next k) ∈ Z) := by
       intro k
-      have hE := (next k).2.1
-      have hinc : ∀ r ∈ Γ.R, Γ.EdgeRegionIncident (next k).1.1 r → r = ρ k ∨ r = ρ (next k) :=
+      have hE := (next k).property.1
+      have hinc : ∀ r ∈ Γ.R, Γ.EdgeRegionIncident (next k).val.1 r → r = ρ k ∨ r = ρ (next k) :=
         fun r hr hi => hC.sides k r hr (edge_subset_closure_of_incident hS hE hr hi.2.2)
-      have hne : ∀ l, (next k).1.1 ⊆ closure (ρ l) → Γ.EdgeRegionIncident (next k).1.1 (ρ l) := by
+      have hne : ∀ l, (next k).val.1 ⊆ closure (ρ l) → Γ.EdgeRegionIncident (next k).val.1 (ρ l) :=
+          by
         intro l hl
-        obtain ⟨p, hp⟩ := (show (next k).1.1 ∈ Γ.E from hE).1
+        obtain ⟨p, hp⟩ := (show (next k).val.1 ∈ Γ.E from hE).1
         exact ⟨hE, hC.region l, p, hp, hl hp⟩
       constructor
       · intro h
@@ -298,7 +299,7 @@ theorem even_nHalf (hS : IsClosedSurface S)
           exact mem_boundaryDrawing_E.mpr ⟨⟨_, h₂, hne _ (hC.right k)⟩, _, ⟨hC.region _, h₁⟩,
             hne k (hC.left k)⟩
     have hcard := even_card_change next hC.inj fun k => ρ k ∈ Z
-    have heq : ({k : halfEdges Γ γ v | k.1.1 ∈ (boundaryDrawing Γ Z).E}).ncard =
+    have heq : ({k : halfEdges Γ γ v | k.val.1 ∈ (boundaryDrawing Γ Z).E}).ncard =
         Nat.card {a // ¬ (ρ a ∈ Z ↔ ρ (next a) ∈ Z)} := by
       rw [← Nat.card_coe_set_eq]
       refine Nat.card_congr (Equiv.subtypeEquiv (Equiv.ofBijective next hbij).symm ?_)
@@ -314,7 +315,7 @@ theorem even_nHalf (hS : IsClosedSurface S)
     have hsub : Subsingleton (halfEdges Γ γ v) := by
       rw [Nat.card_eq_fintype_card] at hle
       exact Fintype.card_le_one_iff_subsingleton.mp hle
-    have : {k : halfEdges Γ γ v | k.1.1 ∈ (boundaryDrawing Γ Z).E} = ∅ := by
+    have : {k : halfEdges Γ γ v | k.val.1 ∈ (boundaryDrawing Γ Z).E} = ∅ := by
       ext k
       simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
       exact notMem_boundary_of_single hS hγ k (fun l => Subsingleton.elim l k) Z

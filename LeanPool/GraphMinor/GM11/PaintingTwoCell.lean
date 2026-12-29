@@ -146,7 +146,7 @@ theorem free_cell_disc_cover (hS : IsClosedSurface S)
     exact (hND (hUe hxU)).2 hx
   have hbne : (discBd D).Nonempty := by
     obtain ⟨φ⟩ := hF
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   obtain ⟨y, hy⟩ := hbne
   obtain ⟨r, hr, hyr⟩ : ∃ r ∈ Γ.R, y ∈ r := by
     have hy' : y ∈ univ \ Γ.U := ⟨trivial, disjoint_left.mp hbU hy⟩
@@ -156,9 +156,9 @@ theorem free_cell_disc_cover (hS : IsClosedSurface S)
     exact disjoint_left.mpr fun x hx h => (connectedComponentIn_subset _ _ hx).2 h
   have hbconn : IsPreconnected (discBd D) := by
     obtain ⟨φ⟩ := id hF
-    have : discBd D = range fun z => (φ z).1 := by
+    have : discBd D = range fun z => (φ z).val := by
       ext y
-      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).2⟩
+      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).property⟩
     rw [this]
     exact isPreconnected_range (by fun_prop)
   have hbr : discBd D ⊆ r := by
@@ -212,7 +212,7 @@ theorem region_isOpenDisc_of_free_cell (hS : IsClosedSurface S)
     intro A hA hbA hcA
     obtain ⟨z, hz⟩ : F.Nonempty := by
       obtain ⟨φ⟩ := hFO
-      exact ⟨_, (φ 1).2⟩
+      exact ⟨_, (φ 1).property⟩
     have hconn : IsPreconnected A := by
       obtain ⟨h, g, c'⟩ := hA.exists_isChart
       rw [← c'.g_closedBall]

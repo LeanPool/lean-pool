@@ -73,13 +73,13 @@ theorem image_mem_nhds_of_injOn {Y : Type*} [TopologicalSpace Y] {ψ : Y → S} 
   obtain ⟨U', hU', hzU', hsub, ⟨e⟩⟩ := hz.exists_subset (hU.inter (hC.preimage hψ)) ⟨hzU, hzC⟩
   have : Nonempty Y := ⟨z⟩
   have : Nonempty S := ⟨ψ z⟩
-  have : Nonempty (EuclideanHalfSpace 2) := ⟨(c ⟨ψ z, hzC⟩).1⟩
+  have : Nonempty (EuclideanHalfSpace 2) := ⟨(c ⟨ψ z, hzC⟩).val⟩
   obtain ⟨b⟩ := exists_homeomorph_ball (0 : ℂ) one_pos
   obtain ⟨a, a', h1, h2, h3, h4, h5, h6⟩ := exists_functions_of_homeomorph (b.trans e.symm)
   obtain ⟨k, k', h1', h2', h3', h4', h5', h6'⟩ := exists_functions_of_homeomorph c
-  let j : S → ℂ := fun x ↦ complexPlane.symm (k x).1
+  let j : S → ℂ := fun x ↦ complexPlane.symm (k x).val
   have hjc : ContinuousOn j C := complexPlane.symm.continuous.comp_continuousOn
-    (continuous_subtype_val.comp_continuousOn h1')
+    (continuous_subtypeVal.comp_continuousOn h1')
   have hji : InjOn j C := fun x hx y hy he ↦
     h5'.injOn hx hy (Subtype.ext (complexPlane.symm.injective he))
   have hGc : ContinuousOn (j ∘ ψ ∘ a) (Metric.ball (0 : ℂ) 1) :=

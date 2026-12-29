@@ -74,35 +74,36 @@ theorem isInternallyThreeConnected (hS : IsSurface S) {Γ : Painting S}
       rw [← closure_diff hc']
       exact ⟨hx.2, hn⟩
     exact hne (arcComponent_eq hc hc' h₁ h₂)
-  obtain ⟨h, hfix, hZ', hD'⟩ := GraphMinor.Surface.push_off S hS ι Γ.N Z (fun i ↦ closure i.1)
-    (fun i ↦ L i.1) Γ.finite_N
-    hZ (fun i ↦ Γ.cell_disc _ i.2.1)
+  obtain ⟨h, hfix, hZ', hD'⟩ := GraphMinor.Surface.push_off S hS ι Γ.N Z (fun i ↦ closure i.val)
+    (fun i ↦ L i.val) Γ.finite_N
+    hZ (fun i ↦ Γ.cell_disc _ i.property.1)
     (fun i ↦ by
-      obtain ⟨a, b, h₁, h₂, h₃, h₄⟩ := hL i.1 i.2.1 i.2.2
-      have ha : a ∈ tilde i.1 := by rw [h₂]; exact Or.inl rfl
-      have hb : b ∈ tilde i.1 := by rw [h₂]; exact Or.inr rfl
-      refine ⟨a, b, h₁, ?_, Γ.tilde_subset _ i.2.1 ha, Γ.tilde_subset _ i.2.1 hb, h₃, ?_⟩
-      · rw [Γ.closure_inter _ i.2.1, h₂]
+      obtain ⟨a, b, h₁, h₂, h₃, h₄⟩ := hL i.val i.property.1 i.property.2
+      have ha : a ∈ tilde i.val := by rw [h₂]; exact Or.inl rfl
+      have hb : b ∈ tilde i.val := by rw [h₂]; exact Or.inr rfl
+      refine ⟨a, b, h₁, ?_, Γ.tilde_subset _ i.property.1 ha, Γ.tilde_subset _ i.property.1 hb, h₃,
+          ?_⟩
+      · rw [Γ.closure_inter _ i.property.1, h₂]
       · rcases h₄ with ⟨h₅, h₆⟩ | ⟨-, h₅⟩
         · refine Or.inl ⟨h₆, ?_⟩
           rintro x ⟨hx, hxb⟩
           by_contra hn
-          have : x ∈ i.1 := by
-            rw [← closure_diff i.2.1]
+          have : x ∈ i.val := by
+            rw [← closure_diff i.property.1]
             exact ⟨hx, hn⟩
           exact h₅ ⟨x, this, hxb⟩
         · exact Or.inr h₅)
-    (fun i j hij ↦ hmeet i.2.1 j.2.1 fun he ↦ hij (Subtype.ext he))
+    (fun i j hij ↦ hmeet i.property.1 j.property.1 fun he ↦ hij (Subtype.ext he))
     (fun i ↦ by
       rintro x ⟨hx, hx' | hx'⟩
       · exact hx'
       · simp only [mem_iUnion, exists_prop] at hx'
         obtain ⟨c, hc, hx'⟩ := hx'
-        exact hmeet i.2.1 hc.1 (fun he ↦ hc.2 (he ▸ i.2.2)) ⟨hx, hx'⟩)
+        exact hmeet i.property.1 hc.1 (fun he ↦ hc.2 (he ▸ i.property.2)) ⟨hx, hx'⟩)
     F hF (fun x hx ↦ hFU ⟨hx.1, hZU hx.2⟩)
     (fun i x hx ↦ by
-      refine hFU ⟨hx.1, Or.inr (mem_biUnion i.2.1 ?_)⟩
-      simp only [W, ite_eq_left i.2.2]
+      refine hFU ⟨hx.1, Or.inr (mem_biUnion i.property.1 ?_)⟩
+      simp only [W, ite_eq_left i.property.2]
       exact hx.2)
   have hnorm : (h '' F) ∩ Γ.U ⊆ Γ.N := by
     rintro x ⟨hxF, hxU⟩
@@ -287,7 +288,8 @@ theorem isLinearInflation_of_empty [Nonempty S] {Γ Γ' : Painting S} (hC : Γ.C
     obtain rfl := mem_singleton_iff.mp hx
     exact hg hn
   · intro n _ x y
-    have : x = y := Subtype.ext (by rw [mem_singleton_iff.mp x.2, mem_singleton_iff.mp y.2])
+    have : x = y := Subtype.ext (by rw [mem_singleton_iff.mp x.property,
+        mem_singleton_iff.mp y.property])
     rw [this]
   · intro n₁ h₁ n₂ h₂ hne
     exact Set.disjoint_singleton.mpr fun he ↦ hne (hinj h₁ h₂ he)
@@ -315,7 +317,7 @@ theorem theorem_8_1_proof : Theorem81Statement.{w} := by
   · obtain ⟨B, hB⟩ := (Set.not_infinite.mp hinf).bddAbove
     have hemp : ∀ n, (Γ (B + 1 + n)).C = ∅ := fun n ↦ by
       by_contra hne
-      have := hB (nonempty_iff_ne_empty.mpr hne)
+      have := hB (ne_empty_iff_nonempty.mp hne)
       omega
     obtain ⟨k, l, hkl, hle⟩ := (wellQuasiOrdered_le (α := ℕ))
       (fun n ↦ (Γ (B + 1 + n)).N.ncard)

@@ -747,7 +747,7 @@ theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Fin
           rw [hw.f_side hx hk hu']
           exact hw.extI_notMem hx (ofs_Ioo e hu)
         obtain ⟨c, v, hv⟩ := hb.cover _ hzb
-        have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.2
+        have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.property
         have hav : a c v = f (spt W i p u) := (extI_coe (b c) v).trans hv
         have hvin : (v : ℝ) ∈ Ioo (0 : ℝ) 1 := by
           refine ⟨lt_of_le_of_ne hv'.1 fun h₁ ↦ hnV ?_, lt_of_le_of_ne hv'.2 fun h₁ ↦ hnV ?_⟩

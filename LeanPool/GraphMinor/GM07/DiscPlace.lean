@@ -75,17 +75,18 @@ theorem exists_disc_family_placement {S : Type u} [TopologicalSpace S]
     | @insert i F hi hF ih =>
       obtain ⟨e, hefix, he⟩ := ih
       -- The discs to protect: the caps, and the discs placed so far.
-      let D : 𝓓 ⊕ F → Set T := Sum.elim (fun d => d.1) fun l => j '' B l.1
+      let D : 𝓓 ⊕ F → Set T := Sum.elim (fun d => d.val) fun l => j '' B l.val
       have hD : ∀ l, IsClosedDisc (D l) := fun l => by
         rcases l with d | l
-        · exact (hdD d.1 d.2).1
-        · exact (hdisc (hB l.1)).1
+        · exact (hdD d.val d.property).1
+        · exact (hdisc (hB l.val)).1
       have hKsub : ∀ d ∈ 𝓓, d ⊆ K := fun d hd => hUD ▸ subset_sUnion_of_mem hd
       have hDD : Pairwise fun l m => Disjoint (D l) (D m) := by
         rintro (d | l) (d' | m) hne
-        · exact hdisjD d.1 d.2 d'.1 d'.2 fun h => hne (congrArg Sum.inl (Subtype.ext h))
-        · exact ((hoffK (hBb m.1)).mono_right (hKsub d.1 d.2)).symm
-        · exact (hoffK (hBb l.1)).mono_right (hKsub d'.1 d'.2)
+        · exact hdisjD d.val d.property d'.val d'.property fun h => hne (congrArg Sum.inl
+              (Subtype.ext h))
+        · exact ((hoffK (hBb m.val)).mono_right (hKsub d.val d.property)).symm
+        · exact (hoffK (hBb l.val)).mono_right (hKsub d'.val d'.property)
         · exact hdisjimg (hBB fun h => hne (congrArg Sum.inr (Subtype.ext h)))
       have hei := isClosedDisc_image_of_injOn (hdisc (hA i)).1 e.continuous e.injective.injOn
       have hAD : Disjoint (e '' (j '' A i)) (⋃ l, D l) := by
@@ -94,22 +95,22 @@ theorem exists_disc_family_placement {S : Type u} [TopologicalSpace S]
         · rw [disjoint_left]
           rintro _ ⟨x, hx, rfl⟩ hz
           have h1 : e x = x := by
-            have h2 := hefix _ (hKsub d.1 d.2 hz)
+            have h2 := hefix _ (hKsub d.val d.property hz)
             exact e.injective h2
           rw [h1] at hz
-          exact disjoint_left.mp (hoffK (hAb i)) hx (hKsub d.1 d.2 hz)
-        · change Disjoint _ (j '' B l.1)
-          rw [← (he l.1 l.2).1]
+          exact disjoint_left.mp (hoffK (hAb i)) hx (hKsub d.val d.property hz)
+        · change Disjoint _ (j '' B l.val)
+          rw [← (he l.val l.property).1]
           refine (disjoint_image_iff e.injective).mpr (hdisjimg (hAA ?_))
           rintro rfl
-          exact hi l.2
+          exact hi l.property
       have hBD : Disjoint (j '' B i) (⋃ l, D l) := by
         rw [disjoint_iUnion_right]
         rintro (d | l)
-        · exact (hoffK (hBb i)).mono_right (hKsub d.1 d.2)
+        · exact (hoffK (hBb i)).mono_right (hKsub d.val d.property)
         · refine hdisjimg (hBB ?_)
           rintro rfl
-          exact hi l.2
+          exact hi l.property
       have hbdmem : ∀ {x : S}, x ∈ discBd (A i) → e (j x) ∈ discBd (e '' (j '' A i)) := fun {x} hx
         => by
         rw [hei.2, (hdisc (hA i)).2]
@@ -200,9 +201,9 @@ theorem exists_line_chart {S : Type u} [TopologicalSpace S] {M : Type} [Topologi
   have hL' : IsLineWithEnds (h '' L) (h u) (h v) := by
     obtain ⟨f, h0, h1⟩ := hL
     refine ⟨f.trans (h.image L), ?_, ?_⟩
-    · change h (f 0).1 = h u
+    · change h (f 0).val = h u
       rw [h0]
-    · change h (f 1).1 = h v
+    · change h (f 1).val = h v
       rw [h1]
   obtain ⟨K₀, s, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := exists_line_chart_aux hM hL'
     (by rw [← hbd, ← image_inter h.injective, hd, image_empty])

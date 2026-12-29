@@ -96,8 +96,8 @@ theorem exists_halves_join (h : IsNetCut a₀ (Sum.elim (fun _ => True) innerR) 
   have ψ₂ : ψ p₂ = m := by rw [hp₂, h.hη _ _ h1]; exact (hm _ _ h1).mpr (.inl ⟨rfl, rfl⟩)
   have ψ₃ : ψ p₃ = m := by rw [hp₃, h.hξ _ _ h0]; exact (hm _ _ h0).mpr (.inr ⟨rfl, rfl⟩)
   have ψ₄ : ψ p₄ = m := by rw [hp₄, h.hη _ _ h0]; exact (hm _ _ h0).mpr (.inr ⟨rfl, rfl⟩)
-  have hA12 : A₁ ≠ A₂ := fun he => by simpa [A₁, A₂] using congrArg (fun x => x.1.2) he
-  have hA34 : A₃ ≠ A₄ := fun he => by simpa [A₃, A₄] using congrArg (fun x => x.1.2) he
+  have hA12 : A₁ ≠ A₂ := fun he => by simpa [A₁, A₂] using congrArg (fun x => x.val.2) he
+  have hA34 : A₃ ≠ A₄ := fun he => by simpa [A₃, A₄] using congrArg (fun x => x.val.2) he
   have hpart : ∀ (A : NetArc (Sum.elim (fun _ => True) innerR : (E × Bool) ⊕ R → Prop))
     (s : Bool), ψ (ℓ A (ofs s 1)) = m → (A, s) = (A₁, true) ∨ (A, s) = (A₂, true) ∨
       (A, s) = (A₃, false) ∨ (A, s) = (A₄, false) → ((A, s) ≠ (A₁, true) ∧ p₁ = ℓ A (ofs s 1)) ∨

@@ -78,7 +78,8 @@ theorem traceSeparabilityElement_central (b : Basis ι K L) (x : L) :
     Algebra.TensorProduct.tmul_mul_tmul, one_mul, map_sum]
   simp only [sum_apply]
   simp_rw [TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply]
-  simp only [Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul]
+  simp only [Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul,
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [← traceDual_mul_eq_sum_repr b x j]
 
 /-- Multiplication sends the trace-dual separability element to one. -/
@@ -256,7 +257,7 @@ private theorem mem_kaehlerAnnihilator_of_mem_differentIdeal_of_basis [Finite κ
       one_mul, map_sum, sum_apply]
     simp_rw [TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply]
     simp only [Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul,
-      zero_smul]
+      zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     apply FaithfulSMul.algebraMap_injective B (FractionRing B)
     rw [map_sum]
     have htrace := traceDual_mul_eq_sum_repr bK

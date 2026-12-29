@@ -94,15 +94,15 @@ theorem homeomorph_compl_seamU [T2Space S] (N : Net S) :
   have hbd_closed : IsClosed (bd N.D) := isClosed_bd N.D
   have hopen_compl : IsOpen ((bd N.D)ᶜ : Set N.D) := hbd_closed.isOpen_compl
   let toFun : ((bd N.D)ᶜ : Set N.D) → (univ \ N.seamU : Set S) := fun x =>
-    ⟨N.φ x.1, by
+    ⟨N.φ x.val, by
       rw [← N.image_compl_bd]
-      exact ⟨x.1, x.2, rfl⟩⟩
+      exact ⟨x.val, x.property, rfl⟩⟩
   have hcont : Continuous toFun :=
-    (N.quotientMap_φ.continuous.comp continuous_subtype_val).subtype_mk _
+    (N.quotientMap_φ.continuous.comp continuous_subtypeVal).subtype_mk _
   have hinj : Function.Injective toFun := by
     intro x y hxy
     ext
-    exact N.interior_inj x.1 x.2 y.1 (congr_arg Subtype.val hxy)
+    exact N.interior_inj x.val x.property y.val (congr_arg Subtype.val hxy)
   have hsurj : Function.Surjective toFun := by
     rintro ⟨z, hz⟩
     rw [← N.image_compl_bd] at hz
@@ -136,7 +136,7 @@ theorem homeomorph_compl_seamU [T2Space S] (N : Net S) :
         rcases hx_in with ⟨⟨x', hx'bd⟩, hx'U, rfl⟩
         exact ⟨⟨x', hx'bd⟩, hx'U, rfl⟩
     rw [himg_eq]
-    exact hφK_closed.isOpen_compl.preimage continuous_subtype_val
+    exact hφK_closed.isOpen_compl.preimage continuous_subtypeVal
   exact ⟨(Equiv.ofBijective toFun ⟨hinj, hsurj⟩).toHomeomorphOfContinuousOpen hcont hopenMap⟩
 
 /-- The interior `(bd N.D)ᶜ` of `N.D` is homeomorphic to `OpenUnitDisc`, so `univ \ N.seamU` is an
@@ -158,7 +158,7 @@ theorem isOpenDisc_compl_seamU [T2Space S] (N : Net S) : IsOpenDisc (univ \ N.se
     ext x
     simp only [mem_compl_iff, mem_ofPred_eq, UnitCircle, mem_sphere_zero_iff_norm,
       mem_preimage, OpenUnitDisc, mem_ball_zero_iff]
-    have hle : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
+    have hle : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
     exact ⟨fun hne => lt_of_le_of_ne hle hne, fun hlt heq => ne_of_lt hlt heq⟩
   let e₁ : OpenUnitDisc ≃ₜ ((bd ClosedUnitDisc)ᶜ : Set ClosedUnitDisc) :=
     openPartHomeomorph.symm.trans (Homeomorph.setCongr hbd_unit.symm)
@@ -220,7 +220,7 @@ theorem seamGraph_region_nullHomotopic (hS : IsSurface S) (N : Net S) {J : Drawi
     have hrange : range (Subtype.val ∘ f) = F := by
       ext x
       simp only [Function.comp_apply, mem_range]
-      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩⟩
     rw [← hrange]
     exact hcomp.isClosed
   obtain ⟨Δ, hΔ_disc, hF_Δ⟩ :=
@@ -297,8 +297,8 @@ theorem φ_f_eq_φ_g (N : Net S) (i : Fin N.r) (t : unitInterval) :
 /-- Every `t : unitInterval` is `0`, `1`, or in `Ioo (0 : unitInterval) 1`. -/
 theorem unitInterval_eq_zero_or_one_or_mem_Ioo (t : unitInterval) :
     t = 0 ∨ t = 1 ∨ t ∈ Ioo (0 : unitInterval) 1 := by
-  have h0_le : (0 : unitInterval) ≤ t := Subtype.coe_le_coe.mp t.2.1
-  have hle_1 : t ≤ (1 : unitInterval) := Subtype.coe_le_coe.mp t.2.2
+  have h0_le : (0 : unitInterval) ≤ t := Subtype.coe_le_coe.mp t.property.1
+  have hle_1 : t ≤ (1 : unitInterval) := Subtype.coe_le_coe.mp t.property.2
   rcases eq_or_lt_of_le h0_le with h0 | h0
   · exact Or.inl h0.symm
   · rcases eq_or_lt_of_le hle_1 with h1 | h1
@@ -414,13 +414,13 @@ theorem exists_mem_Ioo_of_mem_bd_of_notMem_bd_of_notMem_seamV [T2Space S] (N : N
     by_contra hx_not_MD
     have hx_compl : x ∈ M_Dᶜ := hx_not_MD
     let toFun : (M_Dᶜ : Set N.D) → (Mᶜ : Set S) := fun y =>
-      ⟨N.φ y.1, fun ⟨z, hz, hzy⟩ => y.2 (h_inj_compl y.1 y.2 z hzy.symm ▸ hz)⟩
+      ⟨N.φ y.val, fun ⟨z, hz, hzy⟩ => y.property (h_inj_compl y.val y.property z hzy.symm ▸ hz)⟩
     have hcont : Continuous toFun :=
-      (N.quotientMap_φ.continuous.comp continuous_subtype_val).subtype_mk _
+      (N.quotientMap_φ.continuous.comp continuous_subtypeVal).subtype_mk _
     have hinj : Function.Injective toFun := by
       intro y₁ y₂ h12
       ext
-      exact h_inj_compl y₁.1 y₁.2 y₂.1 (congr_arg Subtype.val h12)
+      exact h_inj_compl y₁.val y₁.property y₂.val (congr_arg Subtype.val h12)
     have hsurj : Function.Surjective toFun := by
       rintro ⟨z, hz⟩
       obtain ⟨y, rfl⟩ := N.quotientMap_φ.surjective z
@@ -441,7 +441,7 @@ theorem exists_mem_Ioo_of_mem_bd_of_notMem_bd_of_notMem_seamV [T2Space S] (N : N
           have hw_compl : w ∈ M_Dᶜ := fun hwM => hz ⟨w, hwM, rfl⟩
           exact ⟨⟨w, hw_compl⟩, hwK, rfl⟩
       rw [himg_eq]
-      exact hφK_closed.preimage continuous_subtype_val
+      exact hφK_closed.preimage continuous_subtypeVal
     let e_homeo : (M_Dᶜ : Set N.D) ≃ₜ (Mᶜ : Set S) :=
       (Equiv.ofBijective toFun ⟨hinj, hsurj⟩).toHomeomorphOfContinuousClosed hcont hclosed_map
     have hemb_S : IsOpenEmbedding (Subtype.val ∘ e_homeo) :=
@@ -493,8 +493,8 @@ theorem oArc_components_diff_pair {X : Type*} [TopologicalSpace X] [T2Space X]
     intro h
     have h' : (⟨x, hx⟩ : F₀) = ⟨y, hy⟩ := by simpa [a, b] using congrArg φ h
     exact hxy (congrArg Subtype.val h')
-  let ι : Circle → X := fun w => (φ w).1
-  have hι : Continuous ι := continuous_subtype_val.comp φ.continuous
+  let ι : Circle → X := fun w => (φ w).val
+  have hι : Continuous ι := continuous_subtypeVal.comp φ.continuous
   have hιinj : Function.Injective ι := fun u w h => φ.injective (Subtype.ext h)
   have hιa : ι a = x := by simp [ι, a]
   have hιb : ι b = y := by simp [ι, b]
@@ -506,7 +506,7 @@ theorem oArc_components_diff_pair {X : Type*} [TopologicalSpace X] [T2Space X]
     intro c d hcd hor
     have hsub_diff : ι '' circleOpenArc c d ⊆ F₀ \ {x, y} := by
       rintro _ ⟨w, hw, rfl⟩
-      refine ⟨(φ w).2, ?_⟩
+      refine ⟨(φ w).property, ?_⟩
       have h₁ : w ∈ ({a, b}ᶜ : Set Circle) := by
         rw [compl_pair_eq_union_circleOpenArc hab]
         rcases hor with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -517,7 +517,7 @@ theorem oArc_components_diff_pair {X : Type*} [TopologicalSpace X] [T2Space X]
       · exact h₁ (Or.inr (mem_singleton_iff.mpr (hιinj ((mem_singleton_iff.mp h).trans hιb.symm))))
     have hsub_rev : ι '' circleOpenArc d c ⊆ F₀ \ {x, y} := by
       rintro _ ⟨w, hw, rfl⟩
-      refine ⟨(φ w).2, ?_⟩
+      refine ⟨(φ w).property, ?_⟩
       have h₁ : w ∈ ({a, b}ᶜ : Set Circle) := by
         rw [compl_pair_eq_union_circleOpenArc hab]
         rcases hor with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -684,7 +684,7 @@ theorem unitInterval_interior_isPathConnected :
       exact ⟨Subtype.coe_lt_coe.mp (by simpa [hval] using hr0),
         Subtype.coe_lt_coe.mp (by simpa [hval] using hr1)⟩
     · rintro ⟨hx0, hx1⟩
-      refine ⟨x.1, ⟨Subtype.coe_lt_coe.mpr hx0, Subtype.coe_lt_coe.mpr hx1⟩, ?_⟩
+      refine ⟨x.val, ⟨Subtype.coe_lt_coe.mpr hx0, Subtype.coe_lt_coe.mpr hx1⟩, ?_⟩
       exact projIcc_val zero_le_one x
   rw [← heq]
   exact ((convex_Ioo (0 : ℝ) 1).isPathConnected ⟨1 / 2, by norm_num, by norm_num⟩).image
@@ -1333,12 +1333,12 @@ theorem Drawing.eq_edge_of_injOn_Ioo [T2Space S] (Γ : Drawing S) (c : C(unitInt
   have he₀_sub : e₀ ⊆ Γ.U \ Γ.V := pathComponentIn_subset
   obtain ⟨γ₀, hγ₀_cont, hγ₀0, hγ₀1, hγ₀_inj, hγ₀_img⟩ := GM11.exists_edge_param Γ he₀E
   let g₀ : Ioo (0 : unitInterval) 1 → e₀ := fun t =>
-    ⟨γ₀ t.1, hγ₀_img ▸ ⟨t.1, t.2, rfl⟩⟩
+    ⟨γ₀ t.val, hγ₀_img ▸ ⟨t.val, t.property, rfl⟩⟩
   have hg₀_cont : Continuous g₀ := by fun_prop
   have hg₀_inj : Function.Injective g₀ := by
     intro t₁ t₂ h12
     ext
-    exact congr_arg Subtype.val (hγ₀_inj t₁.2 t₂.2 (congr_arg Subtype.val h12))
+    exact congr_arg Subtype.val (hγ₀_inj t₁.property t₂.property (congr_arg Subtype.val h12))
   have hg₀_surj : Function.Surjective g₀ := by
     rintro ⟨z, hz⟩
     rw [← hγ₀_img] at hz
@@ -1361,7 +1361,7 @@ theorem Drawing.eq_edge_of_injOn_Ioo [T2Space S] (Γ : Drawing S) (c : C(unitInt
         · exact False.elim ((he₀_sub hz).2 hγ₀1)
         · exact ⟨⟨s, hs⟩, hsK, rfl⟩
     rw [himg_eq]
-    exact hγK_closed.preimage continuous_subtype_val
+    exact hγK_closed.preimage continuous_subtypeVal
   let φ : e₀ ≃ₜ Ioo (0 : unitInterval) 1 :=
     ((Equiv.ofBijective g₀ ⟨hg₀_inj, hg₀_surj⟩).toHomeomorphOfContinuousClosed hg₀_cont
       hg₀_closed).symm
@@ -1377,19 +1377,19 @@ theorem Drawing.eq_edge_of_injOn_Ioo [T2Space S] (Γ : Drawing S) (c : C(unitInt
         · exact False.elim ((he₀_sub hz).2 hc0)
         · exact False.elim ((he₀_sub hz).2 hc1)
     rw [heq]
-    exact isClosed_closure.preimage continuous_subtype_val
+    exact isClosed_closure.preimage continuous_subtypeVal
   have hS_open : IsOpen S_e := by
     let g_sub : Ioo (0 : ℝ) 1 → ℝ := fun r =>
-      ((φ ⟨c ⟨r.1, r.2.1.le, r.2.2.le⟩,
-        he_sub_e₀ ⟨⟨r.1, r.2.1.le, r.2.2.le⟩,
-          ⟨Subtype.coe_lt_coe.mp r.2.1, Subtype.coe_lt_coe.mp r.2.2⟩, rfl⟩⟩).1 : ℝ)
+      ((φ ⟨c ⟨r.val, r.property.1.le, r.property.2.le⟩,
+        he_sub_e₀ ⟨⟨r.val, r.property.1.le, r.property.2.le⟩,
+          ⟨Subtype.coe_lt_coe.mp r.property.1, Subtype.coe_lt_coe.mp r.property.2⟩, rfl⟩⟩).val : ℝ)
     have hg_cont : Continuous g_sub := by fun_prop
     let ψ : ℝ → ℝ := fun r =>
       if hr : r ∈ Ioo (0 : ℝ) 1 then g_sub ⟨r, hr⟩ else 0
     have hψ_eq : (Ioo (0 : ℝ) 1).domRestrict ψ = g_sub := by
       ext r
-      change (if hr : r.1 ∈ Ioo (0 : ℝ) 1 then g_sub ⟨r.1, hr⟩ else 0) = g_sub r
-      exact dite_eq_left r.2
+      change (if hr : r.val ∈ Ioo (0 : ℝ) 1 then g_sub ⟨r.val, hr⟩ else 0) = g_sub r
+      exact dite_eq_left r.property
     have hψ_cont : ContinuousOn ψ (Ioo (0 : ℝ) 1) := by
       rw [continuousOn_iff_continuous_domRestrict, hψ_eq]
       exact hg_cont
@@ -1407,7 +1407,7 @@ theorem Drawing.eq_edge_of_injOn_Ioo [T2Space S] (Γ : Drawing S) (c : C(unitInt
       exact congr_arg Subtype.val ht_eq
     have hopen_img : IsOpen (ψ '' Ioo (0 : ℝ) 1) :=
       isOpen_image_Ioo_of_continuousOn_injOn hψ_cont hψ_inj
-    have hSe_eq : S_e = (fun x : e₀ => ((φ x).1 : ℝ)) ⁻¹' (ψ '' Ioo (0 : ℝ) 1) := by
+    have hSe_eq : S_e = (fun x : e₀ => ((φ x).val : ℝ)) ⁻¹' (ψ '' Ioo (0 : ℝ) 1) := by
       ext ⟨z, hz⟩
       simp only [S_e, mem_preimage, mem_image]
       constructor
@@ -1415,10 +1415,10 @@ theorem Drawing.eq_edge_of_injOn_Ioo [T2Space S] (Γ : Drawing S) (c : C(unitInt
         have ht_real : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
           ⟨Subtype.coe_lt_coe.mpr ht.1, Subtype.coe_lt_coe.mpr ht.2⟩
         refine ⟨(t : ℝ), ht_real, ?_⟩
-        change (if hr : (t : ℝ) ∈ Ioo (0 : ℝ) 1 then g_sub ⟨t, hr⟩ else 0) = ((φ ⟨c t, hz⟩).1 : ℝ)
+        change (if hr : (t : ℝ) ∈ Ioo (0 : ℝ) 1 then g_sub ⟨t, hr⟩ else 0) = ((φ ⟨c t, hz⟩).val : ℝ)
         exact dite_eq_left ht_real
       · rintro ⟨r, hr, hrz⟩
-        have hrz' : g_sub ⟨r, hr⟩ = ((φ ⟨z, hz⟩).1 : ℝ) := by
+        have hrz' : g_sub ⟨r, hr⟩ = ((φ ⟨z, hz⟩).val : ℝ) := by
           simpa only [ψ, dite_eq_left hr] using hrz
         have hφ_eq : φ ⟨c ⟨r, hr.1.le, hr.2.le⟩, _⟩ = φ ⟨z, hz⟩ :=
           Subtype.ext (Subtype.ext hrz')
@@ -1510,8 +1510,8 @@ private theorem exists_unique_interval_of_sorted {m : ℕ} {τ : ℕ → ℝ}
     (hτ0 : τ 0 = 0) (hτm : τ m = 1) (hτ_lt : ∀ p < m, τ p < τ (p + 1)) :
     (∀ {a b : ℕ}, a < b → b ≤ m → τ a < τ b) ∧
     (∀ {x : ℝ}, x ∈ Ioo (0 : ℝ) 1 → (∀ p ≤ m, x ≠ τ p) →
-      ∃ p : Fin m, x ∈ Ioo (τ p.1) (τ (p.1 + 1)) ∧
-        ∀ q : Fin m, x ∈ Ioo (τ q.1) (τ (q.1 + 1)) → q = p) := by
+      ∃ p : Fin m, x ∈ Ioo (τ p.val) (τ (p.val + 1)) ∧
+        ∀ q : Fin m, x ∈ Ioo (τ q.val) (τ (q.val + 1)) → q = p) := by
   have hmono : ∀ {a b : ℕ}, a < b → b ≤ m → τ a < τ b := by
     intro a b hab hbm
     induction b with
@@ -1537,15 +1537,15 @@ private theorem exists_unique_interval_of_sorted {m : ℕ} {τ : ℕ → ℝ}
   ext
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hle : τ (q.1 + 1) ≤ τ p := by
+  · have hle : τ (q.val + 1) ≤ τ p := by
       rcases eq_or_lt_of_le (Nat.succ_le_of_lt hlt) with heq | hlt'
       · exact (congr_arg τ heq).le
       · exact (hmono hlt' hpm.le).le
     linarith [hqx.2, hpx.1]
-  · have hle : τ (p + 1) ≤ τ q.1 := by
+  · have hle : τ (p + 1) ≤ τ q.val := by
       rcases eq_or_lt_of_le (Nat.succ_le_of_lt hgt) with heq | hlt'
       · exact (congr_arg τ heq).le
-      · exact (hmono hlt' q.2.le).le
+      · exact (hmono hlt' q.isLt.le).le
     linarith [hpx.2, hqx.1]
 
 private theorem boundary_arc_interior_image
@@ -1557,8 +1557,8 @@ private theorem boundary_arc_interior_image
     {C₁ : Set N.D}
     (hC₁_sub : C₁ ⊆ bd N.D \ {s, t})
     (f_C₁ : ↑unitInterval ≃ₜ ↑(C₁ ∪ {s, t}))
-    (hγ0 : (f_C₁ 0).1 = s)
-    (hγ1 : (f_C₁ 1).1 = t)
+    (hγ0 : (f_C₁ 0).val = s)
+    (hγ1 : (f_C₁ 1).val = t)
     (hγ_inj : Function.Injective (Subtype.val ∘ f_C₁)) :
     (Subtype.val ∘ f_C₁) '' Ioo (0 : unitInterval) 1 = C₁ := by
   let γ : unitInterval → N.D := Subtype.val ∘ f_C₁
@@ -1567,8 +1567,8 @@ private theorem boundary_arc_interior_image
   simp only [mem_image]
   constructor
   · rintro ⟨u, hu, rfl⟩
-    change (f_C₁ u).1 ∈ C₁
-    rcases (f_C₁ u).2 with huC₁ | h0 | h1
+    change (f_C₁ u).val ∈ C₁
+    rcases (f_C₁ u).property with huC₁ | h0 | h1
     · exact huC₁
     · exact False.elim (hu.1.ne (hγ_inj (h0.trans hγ0.symm)).symm)
     · exact False.elim (hu.2.ne (hγ_inj ((mem_singleton_iff.mp h1).trans hγ1.symm)))
@@ -1590,31 +1590,31 @@ private theorem affine_subinterval_interior_image
     (hτ_lt : ∀ p < m, τ p < τ (p + 1))
     (α_fn : Fin m → C(unitInterval, unitInterval))
     (hα : ∀ (p : Fin m) (u : unitInterval),
-      (α_fn p u : ℝ) = (1 - u.1) * τ p.1 + u.1 * τ (p.1 + 1)) :
+      (α_fn p u : ℝ) = (1 - u.val) * τ p.val + u.val * τ (p.val + 1)) :
     ∀ (p : Fin m), α_fn p '' Ioo (0 : unitInterval) 1 =
-      {q : unitInterval | q.1 ∈ Ioo (τ p.1) (τ (p.1 + 1))} := by
+      {q : unitInterval | q.val ∈ Ioo (τ p.val) (τ (p.val + 1))} := by
   intro p
-  have hlt : τ p.1 < τ (p.1 + 1) := hτ_lt p.1 p.2
+  have hlt : τ p.val < τ (p.val + 1) := hτ_lt p.val p.isLt
   ext q
   simp only [mem_image, mem_Ioo, mem_ofPred]
   constructor
   · rintro ⟨u, ⟨hu0, hu1⟩, rfl⟩
-    have hu0' : (0 : ℝ) < u.1 := Subtype.coe_lt_coe.mpr hu0
-    have hu1' : u.1 < 1 := Subtype.coe_lt_coe.mpr hu1
+    have hu0' : (0 : ℝ) < u.val := Subtype.coe_lt_coe.mpr hu0
+    have hu1' : u.val < 1 := Subtype.coe_lt_coe.mpr hu1
     rw [hα]
     exact ⟨by nlinarith, by nlinarith⟩
   · rintro ⟨hq0, hq1⟩
-    have hpos : 0 < τ (p.1 + 1) - τ p.1 := sub_pos.mpr hlt
-    have hu0 : 0 < (q.1 - τ p.1) / (τ (p.1 + 1) - τ p.1) :=
+    have hpos : 0 < τ (p.val + 1) - τ p.val := sub_pos.mpr hlt
+    have hu0 : 0 < (q.val - τ p.val) / (τ (p.val + 1) - τ p.val) :=
       div_pos (sub_pos.mpr hq0) hpos
-    have hu1 : (q.1 - τ p.1) / (τ (p.1 + 1) - τ p.1) < 1 :=
+    have hu1 : (q.val - τ p.val) / (τ (p.val + 1) - τ p.val) < 1 :=
       (div_lt_one hpos).mpr (by linarith)
-    let u : unitInterval := ⟨(q.1 - τ p.1) / (τ (p.1 + 1) - τ p.1), ⟨hu0.le, hu1.le⟩⟩
+    let u : unitInterval := ⟨(q.val - τ p.val) / (τ (p.val + 1) - τ p.val), ⟨hu0.le, hu1.le⟩⟩
     refine ⟨u, ⟨Subtype.coe_lt_coe.mp hu0, Subtype.coe_lt_coe.mp hu1⟩, ?_⟩
     ext
     rw [hα]
     dsimp [u]
-    have hne : τ (p.1 + 1) - τ p.1 ≠ 0 := hpos.ne'
+    have hne : τ (p.val + 1) - τ p.val ≠ 0 := hpos.ne'
     field_simp
     ring
 
@@ -1666,8 +1666,8 @@ private theorem unique_arc_segment_away_from_vertices
     (m : ℕ)
     (τ : ℕ → ℝ)
     (hτ_unique : ∀ {x : ℝ}, x ∈ Ioo 0 1 → (∀ p ≤ m, x ≠ τ p) →
-      ∃ p : Fin m, x ∈ Ioo (τ p.1) (τ (p.1 + 1)) ∧
-        ∀ q : Fin m, x ∈ Ioo (τ q.1) (τ (q.1 + 1)) → q = p)
+      ∃ p : Fin m, x ∈ Ioo (τ p.val) (τ (p.val + 1)) ∧
+        ∀ q : Fin m, x ∈ Ioo (τ q.val) (τ (q.val + 1)) → q = p)
     (τ_I : (p : ℕ) → p ≤ m → unitInterval)
     (hτ_I : ∀ (p : ℕ) (hp : p ≤ m), (τ_I p hp : ℝ) = τ p)
     (hτ_V : ∀ (p : ℕ) (hp : p ≤ m), N.φ (γ (τ_I p hp)) ∈ J'.V)
@@ -1759,14 +1759,14 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     · exact ⟨hdisj_B.symm, fun x hx => hunion_B ▸ Or.inr hx, hline_B₂⟩
     · exact False.elim (hC12 rfl)
   rcases hC₁_props with ⟨hdisj_C12, hC₁_sub, f_C₁, hf0, hf1⟩
-  let γ : C(unitInterval, N.D) := ⟨Subtype.val ∘ f_C₁, continuous_subtype_val.comp f_C₁.continuous⟩
+  let γ : C(unitInterval, N.D) := ⟨Subtype.val ∘ f_C₁, continuous_subtypeVal.comp f_C₁.continuous⟩
   have hγ0 : γ 0 = s := hf0
   have hγ1 : γ 1 = t := hf1
   have hγ_inj : Function.Injective γ := fun u v h => f_C₁.injective (Subtype.ext h)
   have hγ_bd : range γ ⊆ bd N.D := by
     rintro _ ⟨u, rfl⟩
-    change (f_C₁ u).1 ∈ bd N.D
-    rcases (f_C₁ u).2 with hu | hus | hut
+    change (f_C₁ u).val ∈ bd N.D
+    rcases (f_C₁ u).property with hu | hus | hut
     · exact (hC₁_sub hu).1
     · rw [hus]; exact hs
     · rw [mem_singleton_iff.mp hut]; exact ht
@@ -1780,7 +1780,7 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
   have hT_fin : T.Finite := hTI_fin.image _
   have hT_sub : T ⊆ Icc (0 : ℝ) 1 := by
     rintro _ ⟨u, _, rfl⟩
-    exact u.2
+    exact u.property
   have hφs_V : N.φ s ∈ J'.V := by rw [hJ'V]; exact Or.inr (Or.inl rfl)
   have hφt_V : N.φ t ∈ J'.V := by rw [hJ'V]; exact Or.inr (Or.inr rfl)
   have h0_T : (0 : ℝ) ∈ T := ⟨0, by simpa [T_I, hγ0] using hφs_V, rfl⟩
@@ -1797,31 +1797,31 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     exact hu' ▸ hu
   -- Step 3: On each open subinterval `(τ p, τ (p + 1))`, `N.φ ∘ γ` traces an edge `e_fn p ∈ J'.E`.
   let α_fn (p : Fin m) : C(unitInterval, unitInterval) :=
-    ⟨fun u => ⟨(1 - u.1) * τ p.1 + u.1 * τ (p.1 + 1), by
-      have hp0 := (hτ_Icc p.1 p.2.le).1
-      have hp1 := (hτ_Icc (p.1 + 1) p.2).2
-      have hlt := (hτ_lt p.1 p.2).le
-      have hu0 := u.2.1
-      have hu1 := u.2.2
+    ⟨fun u => ⟨(1 - u.val) * τ p.val + u.val * τ (p.val + 1), by
+      have hp0 := (hτ_Icc p.val p.isLt.le).1
+      have hp1 := (hτ_Icc (p.val + 1) p.isLt).2
+      have hlt := (hτ_lt p.val p.isLt).le
+      have hu0 := u.property.1
+      have hu1 := u.property.2
       exact ⟨by nlinarith, by nlinarith⟩⟩, by fun_prop⟩
-  have hα0 : ∀ p : Fin m, α_fn p 0 = τ_I p.1 p.2.le := by
+  have hα0 : ∀ p : Fin m, α_fn p 0 = τ_I p.val p.isLt.le := by
     intro p; ext; simp [α_fn, τ_I]
-  have hα1 : ∀ p : Fin m, α_fn p 1 = τ_I (p.1 + 1) p.2 := by
+  have hα1 : ∀ p : Fin m, α_fn p 1 = τ_I (p.val + 1) p.isLt := by
     intro p; ext; simp [α_fn, τ_I]
   have hα_inj : ∀ p : Fin m, Function.Injective (α_fn p) := by
     intro p u₁ u₂ h12
-    have hval : (1 - u₁.1) * τ p.1 + u₁.1 * τ (p.1 + 1) =
-        (1 - u₂.1) * τ p.1 + u₂.1 * τ (p.1 + 1) := congr_arg Subtype.val h12
-    have hlt : τ p.1 < τ (p.1 + 1) := hτ_lt p.1 p.2
+    have hval : (1 - u₁.val) * τ p.val + u₁.val * τ (p.val + 1) =
+        (1 - u₂.val) * τ p.val + u₂.val * τ (p.val + 1) := congr_arg Subtype.val h12
+    have hlt : τ p.val < τ (p.val + 1) := hτ_lt p.val p.isLt
     ext
     nlinarith
   have hα_Ioo : ∀ p : Fin m,
       α_fn p '' Ioo (0 : unitInterval) 1 =
-        {q : unitInterval | q.1 ∈ Ioo (τ p.1) (τ (p.1 + 1))} := by
+        {q : unitInterval | q.val ∈ Ioo (τ p.val) (τ (p.val + 1))} := by
     exact affine_subinterval_interior_image m τ hτ_lt α_fn (fun _ _ => rfl)
   let U_fn (p : Fin m) : Set N.D := (γ ∘ α_fn p) '' Ioo (0 : unitInterval) 1
   have hU_eq : ∀ p : Fin m,
-      U_fn p = γ '' {q : unitInterval | q.1 ∈ Ioo (τ p.1) (τ (p.1 + 1))} := by
+      U_fn p = γ '' {q : unitInterval | q.val ∈ Ioo (τ p.val) (τ (p.val + 1))} := by
     intro p
     dsimp only [U_fn]
     rw [image_comp, hα_Ioo p]
@@ -1829,20 +1829,20 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     intro p
     rw [hU_eq p, ← hγ_Ioo]
     refine image_mono fun q hq => ?_
-    have hp0 := (hτ_Icc p.1 p.2.le).1
-    have hp1 := (hτ_Icc (p.1 + 1) p.2).2
+    have hp0 := (hτ_Icc p.val p.isLt.le).1
+    have hp1 := (hτ_Icc (p.val + 1) p.isLt).2
     exact ⟨Subtype.coe_lt_coe.mp (lt_of_le_of_lt hp0 hq.1),
       Subtype.coe_lt_coe.mp (lt_of_lt_of_le hq.2 hp1)⟩
   have hU_disj_V : ∀ p : Fin m, Disjoint (U_fn p) (N.φ ⁻¹' J'.V) := by
     intro p
     rw [disjoint_left]
     rintro _ ⟨u, hu, rfl⟩ hφV
-    have hmem_T : (α_fn p u).1 ∈ T := ⟨α_fn p u, hφV, rfl⟩
-    have hmem_Ioo : (α_fn p u).1 ∈ Ioo (τ p.1) (τ (p.1 + 1)) := by
-      have : α_fn p u ∈ {q : unitInterval | q.1 ∈ Ioo (τ p.1) (τ (p.1 + 1))} :=
+    have hmem_T : (α_fn p u).val ∈ T := ⟨α_fn p u, hφV, rfl⟩
+    have hmem_Ioo : (α_fn p u).val ∈ Ioo (τ p.val) (τ (p.val + 1)) := by
+      have : α_fn p u ∈ {q : unitInterval | q.val ∈ Ioo (τ p.val) (τ (p.val + 1))} :=
         hα_Ioo p ▸ ⟨u, hu, rfl⟩
       exact this
-    exact hτ_no p.1 p.2 (α_fn p u).1 hmem_T hmem_Ioo
+    exact hτ_no p.val p.isLt (α_fn p u).val hmem_T hmem_Ioo
   have hU_conn : ∀ p : Fin m, IsPreconnected (U_fn p) := fun p =>
     (Net.unitInterval_interior_isPathConnected.image
       (γ.continuous.comp (α_fn p).continuous)).isConnected.isPreconnected
@@ -1857,7 +1857,7 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     N.injOn_φ_of_isPreconnected (hU_conn p) (hU_bd p) (hU_disj_seamV p)
   let c_fn (p : Fin m) : C(unitInterval, S) :=
     ⟨N.φ ∘ γ ∘ α_fn p, N.quotientMap_φ.continuous.comp (γ.continuous.comp (α_fn p).continuous)⟩
-  let v_fn (k : Fin (m + 1)) : S := N.φ (γ (τ_I k.1 (Nat.le_of_lt_succ k.2)))
+  let v_fn (k : Fin (m + 1)) : S := N.φ (γ (τ_I k.val (Nat.le_of_lt_succ k.isLt)))
   let e_fn (p : Fin m) : Set S := c_fn p '' Ioo (0 : unitInterval) 1
   have he_eq_φU : ∀ p : Fin m, e_fn p = N.φ '' U_fn p := fun p => by
     dsimp only [e_fn, U_fn, c_fn]
@@ -1870,7 +1870,7 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     have h1 : N.φ (γ (α_fn p 1)) = v_fn p.succ := by rw [hα1]; rfl
     have he := boundary_segment_maps_to_edge N J J' hSeam hJ'U γ hγ_inj (α_fn p)
       (hα_inj p) (hU_disj_V p) (hU_bd p) (hU_injOn p)
-      (h0.symm ▸ hτ_V p.1 p.2.le) (h1.symm ▸ hτ_V (p.1 + 1) p.2)
+      (h0.symm ▸ hτ_V p.val p.isLt.le) (h1.symm ▸ hτ_V (p.val + 1) p.isLt)
     change e_fn p ∈ J'.E ∧ J'.toGraph.IsLink (e_fn p)
       (N.φ (γ (α_fn p 0))) (N.φ (γ (α_fn p 1))) at he
     rwa [h0, h1] at he

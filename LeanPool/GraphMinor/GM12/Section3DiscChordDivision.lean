@@ -43,12 +43,12 @@ theorem divisionCount_le_of_normal_chord_min_bound
     divisionCount (bd S) Δ x y ≤ (G.V ∩ P).ncard := by
   let : T2Space S := GM06.t2Space_of_isClosedDiscSpace hDisc
   obtain ⟨a, b, hab, ha0, ha1, hrange⟩ := hDisc.isOArc_bd.exists_arcs hx hy hxy
-  have hb0 : b 0 = x := hab.3.trans ha0
-  have hb1 : b 1 = y := hab.4.trans ha1
+  have hb0 : b 0 = x := hab.zero.trans ha0
+  have hb1 : b 1 = y := hab.one.trans ha1
   have hA : IsLineWithEnds (range a) x y := by
-    simpa only [ha0, ha1] using hab.1.isLineWithEnds
+    simpa only [ha0, ha1] using hab.arc_left.isLineWithEnds
   have hB : IsLineWithEnds (range b) x y := by
-    simpa only [hb0, hb1] using hab.2.isLineWithEnds
+    simpa only [hb0, hb1] using hab.arc_right.isLineWithEnds
   have hAB : range a ∩ range b = {x, y} := by simpa only [ha0, ha1] using hab.inter
   have hAbd : range a ⊆ bd S := subset_union_left.trans hrange.subset
   have hBbd : range b ⊆ bd S := subset_union_right.trans hrange.subset

@@ -96,7 +96,7 @@ theorem image_Ioo (hc : IsHubCollar Γ Γ' H r n v a s P ε h) (i : ℕ) : ε i 
 
 /-- The curve at the bottom of the collar, on the `i`-th step. -/
 theorem curve_eq (hc : IsHubCollar Γ Γ' H r n v a s P ε h) {i : ℕ} (hi : i < n) (u : I) :
-    collarCurve h ((i + u.1) / n) = ε i u :=
+    collarCurve h ((i + u.val) / n) = ε i u :=
   hc.bottom i hi u
 
 end IsHubCollar
@@ -320,7 +320,7 @@ theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
   have hcp : (0 : ℝ) < p := by exact_mod_cast hpp
   have hnr : (n : ℝ) = 2 * p := by exact_mod_cast hnp
   let φ := collarCurve h
-  have hφ : ∀ i, i < n → ∀ u : I, φ ((i + u.1) / n) = ε i u := fun i hi u => hc.curve_eq hi u
+  have hφ : ∀ i, i < n → ∀ u : I, φ ((i + u.val) / n) = ε i u := fun i hi u => hc.curve_eq hi u
   have hzero : ∀ j : ℕ, j < p → φ (j / p) = v (2 * j) := by
     intro j hj
     have := hφ (2 * j) (by omega) 0
@@ -347,12 +347,12 @@ theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
   have hend : v (2 * p) = v 0 := by
     have := hc.per_v 0
     rwa [zero_add, hnp] at this
-  have hL : ∀ j, j < p → ∀ u : I, φ ((2 * j + u.1) / n) = ε (2 * j) u := fun j hj u => by
+  have hL : ∀ j, j < p → ∀ u : I, φ ((2 * j + u.val) / n) = ε (2 * j) u := fun j hj u => by
     have := hφ (2 * j) (by omega) u
-    rwa [show (((2 * j : ℕ) : ℝ) + u.1) = 2 * j + u.1 by push_cast; ring] at this
-  have hR : ∀ j, j < p → ∀ u : I, φ ((2 * j + 1 + u.1) / n) = ε (2 * j + 1) u := fun j hj u => by
+    rwa [show (((2 * j : ℕ) : ℝ) + u.val) = 2 * j + u.val by push_cast; ring] at this
+  have hR : ∀ j, j < p → ∀ u : I, φ ((2 * j + 1 + u.val) / n) = ε (2 * j + 1) u := fun j hj u => by
     have := hφ (2 * j + 1) (by omega) u
-    rwa [show (((2 * j + 1 : ℕ) : ℝ) + u.1) = 2 * j + 1 + u.1 by push_cast; ring] at this
+    rwa [show (((2 * j + 1 : ℕ) : ℝ) + u.val) = 2 * j + 1 + u.val by push_cast; ring] at this
   have hL' : ∀ j, j < p → ∀ u ∈ Ioo (0 : I) 1, ε (2 * j) u ∈ a (2 * j) := fun j _ u hu =>
     hc.image_Ioo _ ▸ mem_image_of_mem _ hu
   have hR' : ∀ j, j < p → ∀ u ∈ Ioo (0 : I) 1, ε (2 * j + 1) u ∈ a (2 * j + 1) := fun j _ u hu =>
@@ -373,8 +373,8 @@ theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
       tauto
   -- The three parts of the open interval of a step.
   have htri : ∀ (j : ℕ) (t : ℝ), (j : ℝ) / p < t → t < ((j + 1 : ℕ) : ℝ) / p →
-      (∃ u ∈ Ioo (0 : I) 1, t = (2 * j + u.1) / n) ∨ t = (2 * j + 1) / n ∨
-        ∃ u ∈ Ioo (0 : I) 1, t = (2 * j + 1 + u.1) / n := by
+      (∃ u ∈ Ioo (0 : I) 1, t = (2 * j + u.val) / n) ∨ t = (2 * j + 1) / n ∨
+        ∃ u ∈ Ioo (0 : I) 1, t = (2 * j + 1 + u.val) / n := by
     intro j t h₁ h₂
     rw [div_lt_iff₀ hcp] at h₁
     rw [lt_div_iff₀ hcp] at h₂
@@ -406,24 +406,24 @@ theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
       nlinarith
     · rw [div_lt_div_iff₀ (by positivity) hcp]
       nlinarith
-  have hrangeL : ∀ (j : ℕ) (u : I), 0 < u → (j : ℝ) / p < (2 * j + u.1) / n ∧
-      ((2 * j + u.1 : ℝ) / n < (2 * j + 1) / n ∨ u = 1) := by
+  have hrangeL : ∀ (j : ℕ) (u : I), 0 < u → (j : ℝ) / p < (2 * j + u.val) / n ∧
+      ((2 * j + u.val : ℝ) / n < (2 * j + 1) / n ∨ u = 1) := by
     intro j u hu
-    have hu₀ : (0 : ℝ) < u.1 := hu
+    have hu₀ : (0 : ℝ) < u.val := hu
     constructor
     · rw [hnr, div_lt_div_iff₀ hcp (by positivity)]
       nlinarith
     · by_cases h₁ : u = 1
       · exact Or.inr h₁
       · refine Or.inl ?_
-        have : u.1 < 1 := lt_of_le_of_ne u.2.2 fun h => h₁ (Subtype.ext h)
+        have : u.val < 1 := lt_of_le_of_ne u.property.2 fun h => h₁ (Subtype.ext h)
         exact (div_lt_div_iff_of_pos_right hcn).mpr (by linarith)
-  have hrangeR : ∀ (j : ℕ) (u : I), u < 1 → (2 * j + 1 : ℝ) / n ≤ (2 * j + 1 + u.1) / n ∧
-      ((2 * j + 1 + u.1 : ℝ) / n < ((j + 1 : ℕ) : ℝ) / p) := by
+  have hrangeR : ∀ (j : ℕ) (u : I), u < 1 → (2 * j + 1 : ℝ) / n ≤ (2 * j + 1 + u.val) / n ∧
+      ((2 * j + 1 + u.val : ℝ) / n < ((j + 1 : ℕ) : ℝ) / p) := by
     intro j u hu
-    have hu₁ : u.1 < 1 := hu
+    have hu₁ : u.val < 1 := hu
     constructor
-    · exact (div_le_div_iff_of_pos_right hcn).mpr (by linarith [u.2.1])
+    · exact (div_le_div_iff_of_pos_right hcn).mpr (by linarith [u.property.1])
     · push_cast
       rw [hnr, div_lt_div_iff₀ (by positivity) hcp]
       nlinarith

@@ -165,15 +165,15 @@ theorem exists_realizing_discs [ConnectedSpace T] (hT : IsClosedSurface T) {ι :
   obtain ⟨s, hs0, hs1, hsep⟩ : ∃ s : ℝ, 0 < s ∧ s < 1 / 4 ∧ ∀ i, ∀ v ∈ V ∩ C i, ∀ v' ∈ V ∩ C i, v ≠
     v' → 4 * s ≤ ‖c i v - c i v'‖ := by
     have : Finite V := hV.to_subtype
-    have e : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ i, ∀ v : V, ∀ v' : V, v.1 ∈ C i → v'.1 ∈ C i → v ≠ v' → 4 * s
-      ≤ ‖c i v.1 - c i v'.1‖ := by
+    have e : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ i, ∀ v : V, ∀ v' : V, v.val ∈ C i → v'.val ∈ C i → v ≠ v' → 4 * s
+      ≤ ‖c i v.val - c i v'.val‖ := by
       refine eventually_all.mpr fun i => eventually_all.mpr fun v => eventually_all.mpr fun v' => ?_
-      by_cases h : v.1 ∈ C i ∧ v'.1 ∈ C i ∧ v ≠ v'
+      by_cases h : v.val ∈ C i ∧ v'.val ∈ C i ∧ v ≠ v'
       · obtain ⟨h1, h2, h3⟩ := h
-        have hp : 0 < ‖c i v.1 - c i v'.1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun he => h3
+        have hp : 0 < ‖c i v.val - c i v'.val‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun he => h3
           (Subtype.ext (hci i h1 h2 he)))
         have hc : Continuous fun s : ℝ => 4 * s := by fun_prop
-        have h0 : (fun s : ℝ => 4 * s) 0 < ‖c i v.1 - c i v'.1‖ := by simpa using hp
+        have h0 : (fun s : ℝ => 4 * s) 0 < ‖c i v.val - c i v'.val‖ := by simpa using hp
         have := (hc.tendsto 0).eventually (gt_mem_nhds h0)
         exact (this.filter_mono nhdsWithin_le_nhds).mono fun s hs _ _ _ => hs.le
       · exact Eventually.of_forall fun s h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h
@@ -261,20 +261,20 @@ theorem exists_realizing_discs [ConnectedSpace T] (hT : IsClosedSurface T) {ι :
       (g := g) hch (q := q) H ρ τ hτ St hStC hStd hSp M (fun _ => rfl) hMd p (fun _ _ => rfl)
       hpS hpM hMC p' (fun _ _ => rfl)
   obtain ⟨α, hα, hαw⟩ := exists_marked_match' hT hMd hΔ hMM hΔΔ hpM hp' hH
-  have hαY : ∀ i (y : {y // y ∈ Y i}), α (p i (u i y)) = y.1 := fun i y => by
+  have hαY : ∀ i (y : {y // y ∈ Y i}), α (p i (u i y)) = y.val := fun i y => by
     rw [hαw]
     exact hτq i y
-  have hclaim : ∀ i (y : {y // y ∈ Y i}), ∀ v ∈ V, p i (u i y) ∈ E v → v = φ i y.1
+  have hclaim : ∀ i (y : {y // y ∈ Y i}), ∀ v ∈ V, p i (u i y) ∈ E v → v = φ i y.val
     := fun i y v hv hx => by
     have hxC : p i (u i y) ∈ C i := (hch i).gm (hStC i (hpS i _))
     obtain ⟨h1, h2⟩ := hEC v _ hx i hxC
     have hcp : c i (p i (u i y)) = (ρ i (u i y) : ℂ) * u i y := (hch i).hg (hStC i (hpS i _))
     rw [hcp] at h2
     by_contra hne
-    have hyV := hφ i y.1 y.2
+    have hyV := hφ i y.val y.property
     have h3 := hsep i v ⟨hv, h1⟩ _ hyV hne
-    have hcy : c i (φ i y.1) = ee (U i y.1) := by
-      rw [← (hO i).g_U y.1 y.2]
+    have hcy : c i (φ i y.val) = ee (U i y.val) := by
+      rw [← (hO i).g_U y.val y.property]
       exact (hch i).hg (by simp)
     rw [hcy] at h3
     have h4 := hu1 i y
@@ -292,12 +292,12 @@ theorem exists_realizing_discs [ConnectedSpace T] (hT : IsClosedSurface T) {ι :
         ring
       rw [this, norm_mul, Complex.norm_real, Circle.norm_coe, mul_one,
         Real.norm_of_nonneg (by linarith [hr.2])]
-    have h7 : c i v - ee (U i y.1) = ((u i y : ℂ) - ee (U i y.1)) - ((u i y : ℂ) - (ρ i
+    have h7 : c i v - ee (U i y.val) = ((u i y : ℂ) - ee (U i y.val)) - ((u i y : ℂ) - (ρ i
       (u i y) : ℂ) * u i y) - ((ρ i (u i y) : ℂ) * u i y - c i v) := by ring
     rw [h7] at h3
-    have h8 := norm_sub_le (((u i y : ℂ) - ee (U i y.1)) - ((u i y : ℂ) - (ρ i
+    have h8 := norm_sub_le (((u i y : ℂ) - ee (U i y.val)) - ((u i y : ℂ) - (ρ i
       (u i y) : ℂ) * u i y)) ((ρ i (u i y) : ℂ) * u i y - c i v)
-    have h9 := norm_sub_le ((u i y : ℂ) - ee (U i y.1)) ((u i y : ℂ) - (ρ i (u i y) : ℂ) * u i y)
+    have h9 := norm_sub_le ((u i y : ℂ) - ee (U i y.val)) ((u i y : ℂ) - (ρ i (u i y) : ℂ) * u i y)
     linarith
   refine ⟨fun v => α '' E v, fun v _ => (image_disc α (hE v)).1, fun v hv v' hv' hne =>
     (Set.disjoint_image_iff α.injective).mpr (hEd v hv v' hv' hne), fun v hv => ?_⟩
@@ -320,7 +320,7 @@ theorem exists_realizing_discs [ConnectedSpace T] (hT : IsClosedSurface T) {ι :
     have hgp : g i w = p i (u i y) := by rw [hy]
     refine ⟨i, ?_⟩
     rw [hgp, hαY i y]
-    refine ⟨y.2, ?_⟩
+    refine ⟨y.property, ?_⟩
     rw [hgp] at hz
     exact (hclaim i y v hv hz).symm
   · rintro ⟨i, hy, rfl⟩

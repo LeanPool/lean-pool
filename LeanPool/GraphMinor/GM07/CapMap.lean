@@ -305,15 +305,15 @@ theorem isPlanarInCappedCuff_of_cap (hY : IsSurface Y) {C X : Set Y} {T : Type u
 theorem exists_param_image {A : Type*} {B : Type*} [TopologicalSpace A] [TopologicalSpace B]
   [T2Space B] {F : Set A}
     (f : Circle ≃ₜ F) {g : A → B} (hg : Continuous g) (hi : InjOn g F) :
-    ∃ e : Circle ≃ₜ (g '' F), ∀ w, (e w).1 = g (f w).1 := by
-  let k : Circle → g '' F := fun w => ⟨g (f w).1, (f w).1, (f w).2, rfl⟩
-  have hkc : Continuous k := Continuous.subtype_mk (hg.comp (continuous_subtype_val.comp
+    ∃ e : Circle ≃ₜ (g '' F), ∀ w, (e w).val = g (f w).val := by
+  let k : Circle → g '' F := fun w => ⟨g (f w).val, (f w).val, (f w).property, rfl⟩
+  have hkc : Continuous k := Continuous.subtype_mk (hg.comp (continuous_subtypeVal.comp
     f.continuous)) _
   have hkb : Function.Bijective k := by
     constructor
     · intro w w' he
-      have h1 : g (f w).1 = g (f w').1 := congrArg Subtype.val he
-      exact f.injective (Subtype.ext (hi (f w).2 (f w').2 h1))
+      have h1 : g (f w).val = g (f w').val := congrArg Subtype.val he
+      exact f.injective (Subtype.ext (hi (f w).property (f w').property h1))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨f.symm ⟨x, hx⟩, Subtype.ext (by simp [k])⟩
   exact ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective k hkb) hkc, fun w => rfl⟩
@@ -354,12 +354,12 @@ theorem isPlanar_of_null {T : Type u} [TopologicalSpace T] [CompactSpace Y] [T2S
   have himg : j '' (j ⁻¹' F) = F := image_preimage_eq_of_subset hsub
   rw [isPlanar_iff_isNullHomotopicOArc_of_isOArc hT hF, ← himg]
   refine ⟨e, ?_⟩
-  have hfc : Continuous fun w => (f w).1 := continuous_subtype_val.comp f.continuous
+  have hfc : Continuous fun w => (f w).val := continuous_subtypeVal.comp f.continuous
   have h2 := h1 _ hF₀ hF₀X _ hfc (by
     ext y
     constructor
     · rintro ⟨w, rfl⟩
-      exact (f w).2
+      exact (f w).property
     · intro hy
       exact ⟨f.symm ⟨y, hy⟩, by simp⟩) (hj.continuous.comp hfc)
   convert h2 using 2
@@ -391,7 +391,7 @@ theorem isClosedDisc_preimage_of_injOn {A B : Type*} [TopologicalSpace A] [Topol
     IsClosedDisc (f ⁻¹' Δ) ∧ discBd (f ⁻¹' Δ) = f ⁻¹' discBd Δ := by
   obtain ⟨b, hb⟩ : Δ.Nonempty := by
     obtain ⟨h⟩ := id hΔ
-    exact ⟨_, (h ⟨0, mem_closedBall_self zero_le_one⟩).2⟩
+    exact ⟨_, (h ⟨0, mem_closedBall_self zero_le_one⟩).property⟩
   have : Nonempty A := ⟨(hs b).choose⟩
   have hK : IsCompact (f ⁻¹' Δ) := (hΔ.isCompact.isClosed.preimage hf).isCompact
   obtain ⟨g, hgc, hgl⟩ := exists_inv_of_compactOn hK hf.continuousOn hi

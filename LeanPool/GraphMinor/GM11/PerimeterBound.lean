@@ -78,28 +78,28 @@ theorem two_le_of_spoke (hS : IsClosedSurface S) (hnl : ∀ h ∈ Γ'.E, ∃ x y
     obtain ⟨k, rfl⟩ := IsCorners.all hcor s hs hvs
     obtain ⟨k', rfl⟩ := next_surjective hcor k
     have hne : next k' ≠ next (next k') := (IsSectors.next_ne hsec _).symm
-    have hne' : (next k').1.1 ≠ (next (next k')).1.1 := fun h => by
-      have h₁ := (next k').2.2
-      have h₂ := (next (next k')).2.2
+    have hne' : (next k').val.1 ≠ (next (next k')).val.1 := fun h => by
+      have h₁ := (next k').property.2
+      have h₂ := (next (next k')).property.2
       rw [← h] at h₂
-      have hbb := spoke_half_eq hnl hγ (next k').2.1 h₁ h₂
+      have hbb := spoke_half_eq hnl hγ (next k').property.1 h₁ h₂
       exact hne (Subtype.ext (Prod.ext h hbb))
     have hc₁ := IsCorners.right hcor k'
     have hc₂ := IsCorners.left hcor (next k')
-    have hv₁ : v ∈ closure (next k').1.1 := by
-      have := end_mem_closure hγ (next k').2.1 (next k').1.2
-      rwa [(next k').2.2] at this
-    have hv₂ : v ∈ closure (next (next k')).1.1 := by
-      have := end_mem_closure hγ (next (next k')).2.1 (next (next k')).1.2
-      rwa [(next (next k')).2.2] at this
-    refine ⟨{(next k').1.1, (next (next k')).1.1}, fun h hh => ?_, ?_⟩
+    have hv₁ : v ∈ closure (next k').val.1 := by
+      have := end_mem_closure hγ (next k').property.1 (next k').val.2
+      rwa [(next k').property.2] at this
+    have hv₂ : v ∈ closure (next (next k')).val.1 := by
+      have := end_mem_closure hγ (next (next k')).property.1 (next (next k')).val.2
+      rwa [(next (next k')).property.2] at this
+    refine ⟨{(next k').val.1, (next (next k')).val.1}, fun h hh => ?_, ?_⟩
     · rcases Finset.mem_insert.mp hh with rfl | hh
-      · exact ⟨(next k').2.1, hc₁, hv₁⟩
+      · exact ⟨(next k').property.1, hc₁, hv₁⟩
       · obtain rfl := Finset.mem_singleton.mp hh
-        exact ⟨(next (next k')).2.1, hc₂, hv₂⟩
+        exact ⟨(next (next k')).property.1, hc₂, hv₂⟩
     · rw [Finset.sum_pair hne']
-      have := one_le_perimN (Γ' := Γ') (ρ (next k')) (next k').1.1
-      have := one_le_perimN (Γ' := Γ') (ρ (next k')) (next (next k')).1.1
+      have := one_le_perimN (Γ' := Γ') (ρ (next k')) (next k').val.1
+      have := one_le_perimN (Γ' := Γ') (ρ (next k')) (next (next k')).val.1
       omega
   · have hk : ∀ l : halfEdges Γ' γ v, l = ⟨(h₀, b), hh₀, hb⟩ := fun l => by
       have h1 : Nat.card (halfEdges Γ' γ v) ≤ 1 := by omega

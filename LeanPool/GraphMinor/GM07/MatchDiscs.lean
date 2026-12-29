@@ -525,29 +525,29 @@ private theorem matching_disc_complement_is_simply_connected_region
     (hℓ : ∀ y ∈ Y, IsLineWithEnds (ℓ y) (s y) (t y) ∧ s y ≠ t y ∧ ℓ y ⊆ discBd (c y) ∧ ℓ y ⊆ bd S
       ∧ y ∈ ℓ y ∧ y ≠ s y ∧ y ≠ t y ∧ ∃ O, IsOpen O ∧ ℓ y \ {s y, t y} ⊆ O ∧ O ⊆ c y)
     (hsame : ∀ {u v z : S}, u ∈ Y → v ∈ Y → z ∈ c u → z ∈ c v → c u = c v)
-    (I : Set S → Finset Y) (hI : ∀ D i, i ∈ I D → c i.1 = D)
-    (𝓐 : ↑(range fun i : Y => c i.1) → Set (Set S))
-    (hC : ∀ (D : ↑(range fun i : Y => c i.1)),
-      IsCut (fun i : Y => ℓ i.1) (fun i : Y => s i.1) (fun i : Y => t i.1) (I ↑D) (discBd ↑D)
-        (cutEnds (fun i : Y => s i.1) (fun i : Y => t i.1) (I ↑D)) (𝓐 D))
+    (I : Set S → Finset Y) (hI : ∀ D i, i ∈ I D → c i.val = D)
+    (𝓐 : ↑(range fun i : Y => c i.val) → Set (Set S))
+    (hC : ∀ (D : ↑(range fun i : Y => c i.val)),
+      IsCut (fun i : Y => ℓ i.val) (fun i : Y => s i.val) (fun i : Y => t i.val) (I ↑D) (discBd ↑D)
+        (cutEnds (fun i : Y => s i.val) (fun i : Y => t i.val) (I ↑D)) (𝓐 D))
     (V : Set S)
     (G : Drawing S)
     (hGU : G.U = V ∪ ⋃ i ∈ (⋃ D, 𝓐 D), id i)
-    (hUbd : ∀ z ∈ G.U, ∃ i : Y, z ∈ discBd (c i.1))
+    (hUbd : ∀ z ∈ G.U, ∃ i : Y, z ∈ discBd (c i.val))
     (hyn : ∀ (i : ↑Y), ↑i ∉ G.U) :
     ∀ (y : ↑Y), c ↑y \ G.U ∈ G.R ∧ IsSimplyConnectedSubset (c ↑y \ G.U) := by
-  let ℓ' := fun i : Y => ℓ i.1
-  let s' := fun i : Y => s i.1
-  let t' := fun i : Y => t i.1
-  let 𝒟 := range fun i : Y => c i.1
+  let ℓ' := fun i : Y => ℓ i.val
+  let s' := fun i : Y => s i.val
+  let t' := fun i : Y => t i.val
+  let 𝒟 := range fun i : Y => c i.val
   intro y
-  have hDy := hd _ y.2
-  have hyc := (hℓ y y.2).2.2.1 |>.trans (GM11.discBd_subset _) (hℓ y y.2).2.2.2.2.1
-  have hin : c y.1 ∩ G.U ⊆ discBd (c y.1) := fun z hz => by
+  have hDy := hd _ y.property
+  have hyc := (hℓ y y.property).2.2.1 |>.trans (GM11.discBd_subset _) (hℓ y y.property).2.2.2.2.1
+  have hin : c y.val ∩ G.U ⊆ discBd (c y.val) := fun z hz => by
     obtain ⟨i, hi⟩ := hUbd z hz.2
-    have h1 := hsame y.2 i.2 hz.1 (GM11.discBd_subset _ hi)
+    have h1 := hsame y.property i.property hz.1 (GM11.discBd_subset _ hi)
     exact h1 ▸ hi
-  have hrw : c y.1 \ G.U = c y.1 \ (c y.1 ∩ G.U) := by simp
+  have hrw : c y.val \ G.U = c y.val \ (c y.val ∩ G.U) := by simp
   have h1 := isSimplyConnected_disc_sdiff hDy hin
   rw [← hrw] at h1
   refine ⟨?_, h1.1⟩
@@ -555,23 +555,23 @@ private theorem matching_disc_complement_is_simply_connected_region
   have hrU : Disjoint r G.U := disjoint_left.mpr fun z h2 h3 => by
     obtain ⟨z', -, rfl⟩ := (mem_R_iff G).mp hr
     exact (connectedComponentIn_subset _ _ h2).2 h3
-  have hsub : c y.1 \ G.U ⊆ r := subset_region hr h1.2 (disjoint_left.mpr fun z h2 h3
+  have hsub : c y.val \ G.U ⊆ r := subset_region hr h1.2 (disjoint_left.mpr fun z h2 h3
     => h2.2 h3) ⟨hyc, hyn y⟩ hyr
-  obtain ⟨-, -, -, -, -, -, -, hO⟩ := hℓ y y.2
-  let D : 𝒟 := ⟨c y.1, y, rfl⟩
-  have hOi : ∀ i : Y, ∃ O, IsOpen O ∧ ℓ' i \ {s' i, t' i} ⊆ O ∧ O ⊆ c i.1 := fun i =>
-    (hℓ i i.2).2.2.2.2.2.2.2
+  obtain ⟨-, -, -, -, -, -, -, hO⟩ := hℓ y y.property
+  let D : 𝒟 := ⟨c y.val, y, rfl⟩
+  have hOi : ∀ i : Y, ∃ O, IsOpen O ∧ ℓ' i \ {s' i, t' i} ⊆ O ∧ O ⊆ c i.val := fun i =>
+    (hℓ i i.property).2.2.2.2.2.2.2
   choose Ω hΩo hΩs hΩc using hOi
-  let W : Set S := discInt (c y.1) ∪ ⋃ i ∈ I D.1, Ω i
-  have hWo : IsOpen W := (hop _ y.2).union (isOpen_biUnion fun i _ => hΩo i)
-  have hWc : W ⊆ c y.1 := by
+  let W : Set S := discInt (c y.val) ∪ ⋃ i ∈ I D.val, Ω i
+  have hWo : IsOpen W := (hop _ y.property).union (isOpen_biUnion fun i _ => hΩo i)
+  have hWc : W ⊆ c y.val := by
     rintro z (hz | hz)
     · exact hz.1
     · obtain ⟨i, hi, h2⟩ := mem_iUnion₂.mp hz
       have := hΩc i h2
       rwa [hI _ _ hi] at this
-  have hcovW : c y.1 \ G.U ⊆ W := fun z hz => by
-    by_cases h2 : z ∈ discBd (c y.1)
+  have hcovW : c y.val \ G.U ⊆ W := fun z hz => by
+    by_cases h2 : z ∈ discBd (c y.val)
     · refine .inr ?_
       rcases (hC D).cover z h2 with ⟨A, hA, h3⟩ | ⟨i, hi, h3, h4, h5⟩
       · exact (hz.2 (hGU ▸ .inr (mem_iUnion₂.mpr ⟨A, mem_iUnion.mpr ⟨D, hA⟩, h3⟩))).elim
@@ -580,19 +580,19 @@ private theorem matching_disc_complement_is_simply_connected_region
         · exact h4 h6
         · exact h5 h6
     · exact .inl ⟨hz.1, h2⟩
-  have hrc : r ⊆ c y.1 := by
+  have hrc : r ⊆ c y.val := by
     have hconn : IsPreconnected r := by
       obtain ⟨z', -, rfl⟩ := (mem_R_iff G).mp hr
       exact isPreconnected_connectedComponentIn
-    have hs : r ⊆ c y.1 ∪ Wᶜ := fun z hz => by
+    have hs : r ⊆ c y.val ∪ Wᶜ := fun z hz => by
       by_cases h2 : z ∈ W
       · exact .inl (hWc h2)
       · exact .inr h2
-    have hd2 : Disjoint r (c y.1 ∩ Wᶜ) := disjoint_left.mpr fun z h2 h3 =>
+    have hd2 : Disjoint r (c y.val ∩ Wᶜ) := disjoint_left.mpr fun z h2 h3 =>
       h3.2 (hcovW ⟨h3.1, disjoint_left.mp hrU h2⟩)
     refine (preconnected_side hconn hDy.isClosed hWo.isClosed_compl hs hd2).resolve_right fun h2
       => h2 hyr (hcovW ⟨hyc, hyn y⟩)
-  have : r = c y.1 \ G.U := subset_antisymm (fun z hz => ⟨hrc hz, disjoint_left.mp hrU hz⟩) hsub
+  have : r = c y.val \ G.U := subset_antisymm (fun z hz => ⟨hrc hz, disjoint_left.mp hrU hz⟩) hsub
   exact this ▸ hr
 
 private theorem connected_drawing_subset_of_closed_edge_condition
@@ -661,25 +661,26 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
   have hYfin : Y.Finite := hYf
   have : Finite Y := hYfin.to_subtype
   have : Fintype Y := Fintype.ofFinite _
-  let ℓ' : Y → Set S := fun i => ℓ i.1
-  let s' : Y → S := fun i => s i.1
-  let t' : Y → S := fun i => t i.1
-  have hℓ' : ∀ i : Y, IsLineWithEnds (ℓ' i) (s' i) (t' i) := fun i => (hℓ i i.2).1
-  have hst' : ∀ i : Y, s' i ≠ t' i := fun i => (hℓ i i.2).2.1
+  let ℓ' : Y → Set S := fun i => ℓ i.val
+  let s' : Y → S := fun i => s i.val
+  let t' : Y → S := fun i => t i.val
+  have hℓ' : ∀ i : Y, IsLineWithEnds (ℓ' i) (s' i) (t' i) := fun i => (hℓ i i.property).1
+  have hst' : ∀ i : Y, s' i ≠ t' i := fun i => (hℓ i i.property).2.1
   have hdis' : ∀ i j : Y, i ≠ j → Disjoint (ℓ' i) (ℓ' j) := fun i j h =>
-    hℓd _ i.2 _ j.2 fun e => h (Subtype.ext e)
+    hℓd _ i.property _ j.property fun e => h (Subtype.ext e)
   have hsame : ∀ {u v z}, u ∈ Y → v ∈ Y → z ∈ c u → z ∈ c v → c u = c v := fun {u v z} hu hv h1 h2
     => by
     by_contra hn
     exact disjoint_left.mp (hdis u hu v hv hn) h1 h2
-  have hℓc : ∀ i : Y, ∀ z ∈ ℓ' i, z ∈ discBd (c i.1) := fun i z hz => (hℓ i i.2).2.2.1 hz
-  let 𝒟 : Set (Set S) := range fun i : Y => c i.1
+  have hℓc : ∀ i : Y, ∀ z ∈ ℓ' i, z ∈ discBd (c i.val) := fun i z hz => (hℓ i i.property).2.2.1 hz
+  let 𝒟 : Set (Set S) := range fun i : Y => c i.val
   have h𝒟fin : 𝒟.Finite := finite_range _
   have : Finite 𝒟 := h𝒟fin.to_subtype
-  let I : Set S → Finset Y := fun D => Finset.univ.filter fun i => c i.1 = D
-  have hcut : ∀ D : 𝒟, ∃ 𝓐, IsCut ℓ' s' t' (I D.1) (discBd D.1) (cutEnds s' t' (I D.1)) 𝓐 := by
+  let I : Set S → Finset Y := fun D => Finset.univ.filter fun i => c i.val = D
+  have hcut : ∀ D : 𝒟, ∃ 𝓐, IsCut ℓ' s' t' (I D.val) (discBd D.val) (cutEnds s' t' (I D.val)) 𝓐 :=
+      by
     rintro ⟨_, y, rfl⟩
-    refine exists_cut_oArc hℓ' hst' hdis' (hd _ y.2).isOArc_discBd ⟨y,
+    refine exists_cut_oArc hℓ' hst' hdis' (hd _ y.property).isOArc_discBd ⟨y,
       by simp [I]⟩ fun i hi z hz => ?_
     have := hℓc i z hz
     rwa [(Finset.mem_filter.mp hi).2] at this
@@ -688,14 +689,15 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
   have h𝓑fin : 𝓑.Finite := finite_iUnion fun D => (hC D).finite
   let V : Set S := ⋃ y ∈ Y, {s y, t y}
   have hVfin : V.Finite := hYfin.biUnion fun y _ => by simp
-  have hDc : ∀ D : 𝒟, ∃ y : Y, c y.1 = D.1 := fun D => D.2
-  have hAsub : ∀ {D A}, A ∈ 𝓐 D → A ⊆ discBd D.1 := fun {D A} hA => by
+  have hDc : ∀ D : 𝒟, ∃ y : Y, c y.val = D.val := fun D => D.property
+  have hAsub : ∀ {D A}, A ∈ 𝓐 D → A ⊆ discBd D.val := fun {D A} hA => by
     obtain ⟨a, b, -, -, h3, -⟩ := (hC D).line A hA
     exact h3
-  have hclass : ∀ (D : 𝒟) (i : Y) z, z ∈ discBd D.1 → z ∈ ℓ' i → i ∈ I D.1 := fun D i z h1 h2 => by
+  have hclass : ∀ (D : 𝒟) (i : Y) z, z ∈ discBd D.val → z ∈ ℓ' i → i ∈ I D.val :=
+      fun D i z h1 h2 => by
     obtain ⟨y, hy⟩ := hDc D
-    have h3 : z ∈ c y.1 := hy ▸ GM11.discBd_subset _ h1
-    have h4 := hsame i.2 y.2 (GM11.discBd_subset _ (hℓc i z h2)) h3
+    have h3 : z ∈ c y.val := hy ▸ GM11.discBd_subset _ h1
+    have h4 := hsame i.property y.property (GM11.discBd_subset _ (hℓc i z h2)) h3
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h4.trans hy⟩
   have hVend : ∀ {z}, z ∈ V → ∃ i : Y, (z = s' i ∨ z = t' i) ∧ z ∈ ℓ' i := fun {z} hz => by
     obtain ⟨y, hy, h1⟩ := mem_iUnion₂.mp hz
@@ -703,7 +705,7 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
     rcases h1 with rfl | rfl
     · exact (hℓ' ⟨y, hy⟩).left_mem
     · exact (hℓ' ⟨y, hy⟩).right_mem
-  have hAV : ∀ D, ∀ A ∈ 𝓐 D, A ∩ V = A ∩ cutEnds s' t' (I D.1) := fun D A hA => by
+  have hAV : ∀ D, ∀ A ∈ 𝓐 D, A ∩ V = A ∩ cutEnds s' t' (I D.val) := fun D A hA => by
     ext z
     constructor
     · rintro ⟨h1, h2⟩
@@ -711,7 +713,7 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
       exact ⟨h1, mem_iUnion₂.mpr ⟨i, hclass D i z (hAsub hA h1) h4, h3⟩⟩
     · rintro ⟨h1, h2⟩
       obtain ⟨i, -, h3⟩ := mem_iUnion₂.mp h2
-      exact ⟨h1, mem_iUnion₂.mpr ⟨i.1, i.2, h3⟩⟩
+      exact ⟨h1, mem_iUnion₂.mpr ⟨i.val, i.property, h3⟩⟩
   have hline : ∀ A ∈ 𝓑, ∃ a b, IsLineWithEnds A a b ∧ a ≠ b ∧ A ∩ V = {a, b} := fun A hA => by
     obtain ⟨D, hA⟩ := mem_iUnion.mp hA
     obtain ⟨a, b, h1, h2, -, h4⟩ := (hC D).line A hA
@@ -724,7 +726,8 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
       exact (hC D).disj A hA A' hA' hne
     · obtain ⟨y, hy⟩ := hDc D
       obtain ⟨y', hy'⟩ := hDc D'
-      refine (hdis _ y.2 _ y'.2 fun e => h (Subtype.ext (hy.symm.trans (e.trans hy')))).mono ?_ ?_
+      refine (hdis _ y.property _ y'.property fun e => h (Subtype.ext (hy.symm.trans
+          (e.trans hy')))).mono ?_ ?_
       · exact fun z hz => hy ▸ GM11.discBd_subset _ (hAsub hA hz)
       · exact fun z hz => hy' ▸ GM11.discBd_subset _ (hAsub hA' hz)
   choose! ea eb hla hne hVA using hline
@@ -734,10 +737,10 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
       rw [disjoint_iff_inter_eq_empty.mp (hAdisj A hA A' hA' h)]
       exact empty_subset _
   -- Points of `G`.
-  have hUVsub : V ⊆ ⋃ i : Y, discBd (c i.1) := fun z hz => by
+  have hUVsub : V ⊆ ⋃ i : Y, discBd (c i.val) := fun z hz => by
     obtain ⟨i, -, h⟩ := hVend hz
     exact mem_iUnion.mpr ⟨i, hℓc i z h⟩
-  have hUbd : ∀ z ∈ G.U, ∃ i : Y, z ∈ discBd (c i.1) := fun z hz => by
+  have hUbd : ∀ z ∈ G.U, ∃ i : Y, z ∈ discBd (c i.val) := fun z hz => by
     rw [hGU] at hz
     rcases hz with hz | hz
     · exact mem_iUnion.mp (hUVsub hz)
@@ -755,18 +758,18 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
     · obtain ⟨A, hA, hzA⟩ := mem_iUnion₂.mp hz
       obtain ⟨D, hA⟩ := mem_iUnion.mp hA
       exact (hC D).meet A hA i (hclass D i z (hAsub hA hzA) hzi) z hzA hzi
-  have hyn : ∀ i : Y, i.1 ∉ G.U := fun i h => by
-    obtain ⟨-, -, -, -, h5, h6, h7, -⟩ := hℓ i i.2
-    rcases hUℓ i.1 h i h5 with e | e
+  have hyn : ∀ i : Y, i.val ∉ G.U := fun i h => by
+    obtain ⟨-, -, -, -, h5, h6, h7, -⟩ := hℓ i i.property
+    rcases hUℓ i.val h i h5 with e | e
     · exact h6 e
     · exact h7 e
   have hUV : ∀ z ∈ G.U, z ∈ bd S → z ∈ V := fun z hz hzb => by
     obtain ⟨i, hi⟩ := hUbd z hz
-    obtain ⟨y, hy, hzy⟩ := mem_iUnion₂.mp (hbd _ i.2 ⟨GM11.discBd_subset _ hi, hzb⟩)
+    obtain ⟨y, hy, hzy⟩ := mem_iUnion₂.mp (hbd _ i.property ⟨GM11.discBd_subset _ hi, hzb⟩)
     exact mem_iUnion₂.mpr ⟨y, hy, hUℓ z hz ⟨y, hy⟩ hzy⟩
   have hVb : ∀ z ∈ V, z ∈ bd S := fun z hz => by
     obtain ⟨i, -, h⟩ := hVend hz
-    exact (hℓ i i.2).2.2.2.1 h
+    exact (hℓ i i.property).2.2.2.1 h
   -- The edges of `G`.
   have hAclo : ∀ A ∈ 𝓑, closure (A \ {ea A, eb A}) = A := fun A hA =>
     subset_antisymm (closure_minimal sdiff_subset (hla A hA).isCompact.isClosed)
@@ -786,7 +789,7 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
     rw [h1, ncard_pair (hne A hA)]
   have hexA : ∀ v ∈ V, ∃ A ∈ 𝓑, v ∈ A := fun v hv => by
     obtain ⟨i, h1, h2⟩ := hVend hv
-    let D : 𝒟 := ⟨c i.1, i, rfl⟩
+    let D : 𝒟 := ⟨c i.val, i, rfl⟩
     rcases (hC D).cover v (hℓc i v h2) with ⟨A, hA, h3⟩ | ⟨k, -, h3, h4, h5⟩
     · exact ⟨A, mem_iUnion.mpr ⟨D, hA⟩, h3⟩
     · have hk : k = i := by
@@ -805,18 +808,18 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
     · rw [hGV]
       exact hVb
   -- The regions of `G`.
-  have hreg : ∀ y : Y, c y.1 \ G.U ∈ G.R ∧ IsSimplyConnectedSubset (c y.1 \ G.U) := by
+  have hreg : ∀ y : Y, c y.val \ G.U ∈ G.R ∧ IsSimplyConnectedSubset (c y.val \ G.U) := by
     exact matching_disc_complement_is_simply_connected_region (S := S) (Y := Y) (c := c) (ℓ := ℓ)
       (s := s) (t := t) hd hop hℓ hsame I (fun _ _ hi => (Finset.mem_filter.mp hi).2)
       𝓐 hC V G hGU hUbd hyn
   have hGUsub : G.U ⊆ ⋃ y ∈ Y, discBd (c y) := fun z hz => by
     obtain ⟨i, hi⟩ := hUbd z hz
-    exact mem_iUnion₂.mpr ⟨i.1, i.2, hi⟩
+    exact mem_iUnion₂.mpr ⟨i.val, i.property, hi⟩
   refine ⟨G, hmatch, hGV, hGUsub, fun H hHY hw hcl hbdU => ?_⟩
   have hYm : ∀ z, z ∈ H.V → z ∈ bd S → z ∈ Y := fun z h1 h2 => hHY ▸ (⟨h1, h2⟩ : z ∈ H.V ∩ bd S)
   have hdisj : Disjoint G.U H.U := disjoint_left.mpr fun z h1 h2 => by
     obtain ⟨i, hi⟩ := hUbd z h1
-    exact hyn ⟨z, hbdU _ i.2 z h2 hi⟩ h1
+    exact hyn ⟨z, hbdU _ i.property z h2 hi⟩ h1
   have hyc : ∀ y ∈ Y, y ∈ c y := fun y hy => GM11.discBd_subset _ ((hℓ y hy).2.2.1
     (hℓ y hy).2.2.2.2.1)
   refine ⟨⟨disjoint_iff_inter_eq_empty.mp hdisj, fun H' hsub hconn ⟨y, hyV, hyb⟩ => ?_⟩, ?_⟩

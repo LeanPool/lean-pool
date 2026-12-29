@@ -83,12 +83,12 @@ theorem no_circuit_in_path [T2Space S] {P C : Drawing S} {u v : S}
     (hP : P.IsPathBetween u v) (huv : u ≠ v) (hC : C.IsCircuit) (hsub : C.U ⊆ P.U) : False := by
   obtain ⟨φ_L, _, _⟩ := isLine_of_isPathBetween hP huv
   obtain ⟨φ_C⟩ := isOArc_of_isCircuit hC
-  let f : Circle → ℝ := fun z => (φ_L.symm ⟨(φ_C z).1, hsub (φ_C z).2⟩).1
+  let f : Circle → ℝ := fun z => (φ_L.symm ⟨(φ_C z).val, hsub (φ_C z).property⟩).val
   have hf_cont : Continuous f := by fun_prop
   have hf_inj : Function.Injective f := by
     intro z₁ z₂ hz
     have h₁ := φ_L.symm.injective (Subtype.ext hz)
-    have h₂ : (φ_C z₁).1 = (φ_C z₂).1 := congrArg (·.1) h₁
+    have h₂ : (φ_C z₁).val = (φ_C z₂).val := congrArg (·.1) h₁
     exact φ_C.injective (Subtype.ext h₂)
   exact not_injective_circle_real hf_cont hf_inj
 
@@ -295,9 +295,9 @@ theorem subBd_closure_eq_subBd_of_isOpenDisc (hS : IsClosedSurface S) {Λ : Set 
     hΔ₀bd_sub ▸ (IsClosedDisc.isOpenDisc_diff_subBd hS hΔ₀disc).1
   obtain ⟨φ⟩ := hOD₀.2
   have h0 : (0 : EuclideanPlane) ∈ OpenUnitDisc := by simp [OpenUnitDisc]
-  have hp : (φ ⟨0, h0⟩).1 ∈ Δ₀ \ subBd Λ := (φ ⟨0, h0⟩).2
-  have hpΛ : (φ ⟨0, h0⟩).1 ∈ Λ := by
-    have hp_cl : (φ ⟨0, h0⟩).1 ∈ closure Λ := hΔ₀sub hp.1
+  have hp : (φ ⟨0, h0⟩).val ∈ Δ₀ \ subBd Λ := (φ ⟨0, h0⟩).property
+  have hpΛ : (φ ⟨0, h0⟩).val ∈ Λ := by
+    have hp_cl : (φ ⟨0, h0⟩).val ∈ closure Λ := hΔ₀sub hp.1
     rw [hclL] at hp_cl
     exact hp_cl.resolve_right hp.2
   have hfr₀ : frontier Δ₀ = subBd Λ := by rw [← subBd_eq_frontier, hΔ₀bd_sub]
@@ -481,8 +481,8 @@ theorem isArcSimplyConnected_region_in [T2Space S] (hS : IsClosedSurface S) {H :
       have h2 : (F ∩ H.V).ncard = 2 := by rw [hJV_eq, ncard_pair hu12]
       omega
   obtain ⟨φ⟩ := hF
-  have hpF : (φ 1).1 ∈ F := (φ 1).2
-  have hpΔ : (φ 1).1 ∈ Δ := by
+  have hpF : (φ 1).val ∈ F := (φ 1).property
+  have hpΔ : (φ 1).val ∈ Δ := by
     have hbd_disc : discBd Δ = F := (IsClosedDisc.subBd_eq_discBd hS hΔ).symm.trans hbd_Δ
     exact Surface.discBd_subset Δ (hbd_disc.symm ▸ hpF)
   have hΔ_r : Δ ⊆ r :=

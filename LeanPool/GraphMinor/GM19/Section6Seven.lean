@@ -75,23 +75,23 @@ theorem null_of_disjoint (hS : IsSurface S) (hD : IsSkHat cap Γ D)
     IsNullHomotopicOArc F := by
   have hlc : LocallyConnectedSpace Shat := IsClosedSurface.locallyConnectedSpace cap.isClosedSurface
   obtain ⟨φ⟩ := id hF
-  have hFr : F = range fun z : Circle => (φ z).1 := by
+  have hFr : F = range fun z : Circle => (φ z).val := by
     ext x
     constructor
     · intro hx
       exact ⟨φ.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨z, rfl⟩
-      exact (φ z).2
+      exact (φ z).property
   have hFc : IsPreconnected F := by
     rw [hFr]
     exact isPreconnected_range (by fun_prop)
-  have hy := (φ 1).2
+  have hy := (φ 1).property
   obtain ⟨ρ, hρ, hyρ⟩ := exists_region_of_notMem (disjoint_left.mp hFU hy)
   have hsub := subset_region hρ hFc hFU hy hyρ
   obtain ⟨x, hx, H, -, h0, h1⟩ := (sk_region_disc hS hD h3 hρ).isSimplyConnectedSet.2
-    ⟨fun z => (φ z).1, by fun_prop⟩ (by
+    ⟨fun z => (φ z).val, by fun_prop⟩ (by
       rintro _ ⟨z, rfl⟩
-      exact hsub (φ z).2)
+      exact hsub (φ z).property)
   exact ⟨φ, x, mem_univ _, H, fun _ => mem_univ _, h0, h1⟩
 
 omit [ConnectedSpace Shat] in
@@ -228,7 +228,7 @@ theorem rep_le_sk' (rad : RadialDrawing cap Γ) (hS : IsSurface S) (hD : IsSkHat
     obtain ⟨b₂, hb₂⟩ := exists_end_eq hγ he₂ hv (hcl he₂ hv₂)
     have hfin : Finite (halfEdges D γ v) := (finite_halfEdges D γ v).to_subtype
     have hnt : Nontrivial (halfEdges D γ v) :=
-      ⟨⟨(e₁, b₁), he₁, hb₁⟩, ⟨(e₂, b₂), he₂, hb₂⟩, fun h => hne (congrArg (fun x => x.1.1) h)⟩
+      ⟨⟨(e₁, b₁), he₁, hb₁⟩, ⟨(e₂, b₂), he₂, hb₂⟩, fun h => hne (congrArg (fun x => x.val.1) h)⟩
     exact Finite.one_lt_card_iff_nontrivial.mpr hnt
   · refine le_sInf ?_
     rintro _ ⟨F, hF, -, hnn, -⟩

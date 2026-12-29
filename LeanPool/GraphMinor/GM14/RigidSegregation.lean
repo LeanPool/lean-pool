@@ -208,10 +208,10 @@ theorem exists_society_maps {α : Type v} {β : Type w} {G : Graph α β} {H : D
       (∀ S₀, (Pd S₀).IsSubdrawing H) ∧
       (∀ S₀, (Pd S₀).E = {e | e ∈ H.E ∧ η.eMap e ∈ E(S₀.G)}) ∧
       (∀ S₀ ∈ S_seg, (Pd S₀).V = {v | v ∈ H.V ∧ η.vMap v ∈ V(S₀.G)}) ∧
-      ∀ i : S_seg, PH (Pd i.1).U (ψ i '' (Pd i.1).U) (ψ i) (ψ' i) ∧
-        MapsTo (ψ i) (Pd i.1).U (α_disc i.1) ∧
-        (∀ z ∈ (Pd i.1).U, ψ i z ∈ subBd (α_disc i.1) → z ∈ barPart η i.1) ∧
-        ∀ x ∈ barPart η i.1, ψ i x = α_pt (η.vMap x) := by
+      ∀ i : S_seg, PH (Pd i.val).U (ψ i '' (Pd i.val).U) (ψ i) (ψ' i) ∧
+        MapsTo (ψ i) (Pd i.val).U (α_disc i.val) ∧
+        (∀ z ∈ (Pd i.val).U, ψ i z ∈ subBd (α_disc i.val) → z ∈ barPart η i.val) ∧
+        ∀ x ∈ barPart η i.val, ψ i x = α_pt (η.vMap x) := by
   classical
   have hηv : InjOn η.vMap H.V := η.bijOn_v.injOn
   have hle : ∀ S₀ ∈ S_seg, S₀.G ≤ G := hseg.1.le
@@ -273,10 +273,10 @@ theorem exists_society_maps {α : Type v} {β : Type w} {G : Graph α β} {H : D
       rw [hPE]
       exact ⟨he, h₁⟩
   have hdisc : ∀ S₀ ∈ S_seg, IsClosedDisc (α_disc S₀) := fun S₀ hS₀ => (harr.isClosedDisc S₀ hS₀).1
-  have hparts : ∀ i : S_seg, ∃ ψ ψ', PH (Pd i.1).U (ψ '' (Pd i.1).U) ψ ψ' ∧
-      MapsTo ψ (Pd i.1).U (α_disc i.1) ∧ (∀ z ∈ (Pd i.1).U, ψ z ∈ subBd (α_disc i.1)
-        → z ∈ barPart η i.1) ∧
-      ∀ x ∈ barPart η i.1, ψ x = α_pt (η.vMap x) := by
+  have hparts : ∀ i : S_seg, ∃ ψ ψ', PH (Pd i.val).U (ψ '' (Pd i.val).U) ψ ψ' ∧
+      MapsTo ψ (Pd i.val).U (α_disc i.val) ∧ (∀ z ∈ (Pd i.val).U, ψ z ∈ subBd (α_disc i.val)
+        → z ∈ barPart η i.val) ∧
+      ∀ x ∈ barPart η i.val, ψ x = α_pt (η.vMap x) := by
     rintro ⟨S₀, hS₀⟩
     refine exists_part_map (g := fun x => α_pt (η.vMap x)) hΔ hbdΔ hHΔ hHbd hrigid (hPs S₀)
       (hPXs S₀ hS₀) (hXc S₀ hS₀) (hout S₀ hS₀) (hdisc S₀ hS₀) (harr_Δ S₀ hS₀) ?_ ?_
@@ -300,13 +300,13 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
       → v ∈ subBd Δ) :
     ∃ (H' : Drawing S) (φ : Iso H.toGraph H'.toGraph),
       H'.U ⊆ Δ ∧ H'.U ∩ subBd Δ ⊆ H'.V ∧ H.V ∩ subBd Δ = H'.V ∩ subBd Δ ∧
-      (∀ v : V(H.toGraph), η.vMap v.1 ∈ segregationVertices S_seg →
-        α_pt (η.vMap v.1) = (φ.vertexEquiv v).1) ∧
+      (∀ v : V(H.toGraph), η.vMap v.val ∈ segregationVertices S_seg →
+        α_pt (η.vMap v.val) = (φ.vertexEquiv v).val) ∧
       (∀ S₀ ∈ S_seg,
-        H'.U ∩ subBd (α_disc S₀) = {w | ∃ v : V(H.toGraph), (φ.vertexEquiv v).1 = w
-          ∧ η.vMap v.1 ∈ S₀.Ω.bar} ∧
-        (∀ v, (φ.vertexEquiv v).1 ∈ α_disc S₀ ↔ η.vMap v.1 ∈ V(S₀.G)) ∧
-        (∀ e, (φ.edgeEquiv e).1 ⊆ α_disc S₀ ↔ η.eMap e.1 ∈ E(S₀.G))) := by
+        H'.U ∩ subBd (α_disc S₀) = {w | ∃ v : V(H.toGraph), (φ.vertexEquiv v).val = w
+          ∧ η.vMap v.val ∈ S₀.Ω.bar} ∧
+        (∀ v, (φ.vertexEquiv v).val ∈ α_disc S₀ ↔ η.vMap v.val ∈ V(S₀.G)) ∧
+        (∀ e, (φ.edgeEquiv e).val ⊆ α_disc S₀ ↔ η.eMap e.val ∈ E(S₀.G))) := by
   classical
   obtain ⟨Pd, ψ, ψ', hPs, hPE, hPV, hparts⟩ := exists_society_maps hΔ hbdΔ hHΔ hHbd hrigid η hseg
     hbd_in_seg harr harr_Δ
@@ -329,63 +329,66 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
     obtain ⟨e, he, hze⟩ := (Pd S₀).exists_edge_of_mem hz hn
     exact edge_notMem_V ((hPs S₀).2 he) hze hzV
   -- A point of one part that goes into the disc of another society is a shared vertex.
-  have hcross : ∀ i j : S_seg, i ≠ j → ∀ z ∈ (Pd i.1).U, ψ i z ∈ α_disc j.1 →
-      z ∈ barPart η i.1 ∧ η.vMap z ∈ j.1.Ω.bar := by
+  have hcross : ∀ i j : S_seg, i ≠ j → ∀ z ∈ (Pd i.val).U, ψ i z ∈ α_disc j.val →
+      z ∈ barPart η i.val ∧ η.vMap z ∈ j.val.Ω.bar := by
     intro i j hij z hz hzj
-    have hne : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
-    obtain ⟨q, ⟨hqi, hqj⟩, hq⟩ := harr.inter_discs i.1 i.2 j.1 j.2 hne ⟨h₂ i hz, hzj⟩
-    have hb : ψ i z ∈ subBd (α_disc i.1) := by
+    have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
+    obtain ⟨q, ⟨hqi, hqj⟩, hq⟩ := harr.inter_discs i.val i.property j.val j.property hne ⟨h₂ i hz,
+        hzj⟩
+    have hb : ψ i z ∈ subBd (α_disc i.val) := by
       rw [← hq]
-      exact (harr.isClosedDisc i.1 i.2).2 q hqi
+      exact (harr.isClosedDisc i.val i.property).2 q hqi
     have hzX := h₃ i z hz hb
     refine ⟨hzX, ?_⟩
     have he : α_pt (η.vMap z) = α_pt q := by rw [← h₄ i z hzX, hq]
-    rw [harr.injOn_pts (hsegv i.2 hzX.2) (hsegv i.2 hqi) he]
+    rw [harr.injOn_pts (hsegv i.property hzX.2) (hsegv i.property hqi) he]
     exact hqj
-  have hclosedB : ∀ i : S_seg, IsClosed (ψ i '' (Pd i.1).U) := by
+  have hclosedB : ∀ i : S_seg, IsClosed (ψ i '' (Pd i.val).U) := by
     intro i
-    have hc : IsCompact (Pd i.1).U :=
-      hΔ.isCompact.of_isClosed_subset (Pd i.1).isClosed_U ((hPs i.1).U_subset.trans hHΔ)
-    exact (h₁ i).image_isClosed hc subset_rfl (Pd i.1).isClosed_U
-  have hfin : Finite S_seg := hseg.1.1.to_subtype
+    have hc : IsCompact (Pd i.val).U :=
+      hΔ.isCompact.of_isClosed_subset (Pd i.val).isClosed_U ((hPs i.val).U_subset.trans hHΔ)
+    exact (h₁ i).image_isClosed hc subset_rfl (Pd i.val).isClosed_U
+  have hfin : Finite S_seg := hseg.1.finite.to_subtype
   have hnS : Nonempty S := hΔ.isPathConnected.nonempty.to_type
-  obtain ⟨Φ, Φ', hΦ, hEq, -⟩ := exists_glue (A := fun i : S_seg => (Pd i.1).U)
-    (B := fun i : S_seg => ψ i '' (Pd i.1).U) (f := ψ) (f' := ψ') (fun i => (Pd i.1).isClosed_U)
+  obtain ⟨Φ, Φ', hΦ, hEq, -⟩ := exists_glue (A := fun i : S_seg => (Pd i.val).U)
+    (B := fun i : S_seg => ψ i '' (Pd i.val).U) (f := ψ) (f' := ψ') (fun i => (Pd i.val).isClosed_U)
     hclosedB h₁
     (by
       intro i j x hxi hxj
       by_cases hij : i = j
       · rw [hij]
-      have hne : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
+      have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
       have hxV : x ∈ H.V := by
         by_contra hn
-        obtain ⟨e, he, hxe⟩ := (Pd i.1).exists_edge_of_mem hxi fun h => hn ((hPs i.1).1 h)
-        obtain ⟨f, hf, hxf⟩ := (Pd j.1).exists_edge_of_mem hxj fun h => hn ((hPs j.1).1 h)
-        have heq := H.edge_eq_of_mem ((hPs i.1).2 he) ((hPs j.1).2 hf) hxe hxf
+        obtain ⟨e, he, hxe⟩ := (Pd i.val).exists_edge_of_mem hxi fun h => hn ((hPs i.val).1 h)
+        obtain ⟨f, hf, hxf⟩ := (Pd j.val).exists_edge_of_mem hxj fun h => hn ((hPs j.val).1 h)
+        have heq := H.edge_eq_of_mem ((hPs i.val).2 he) ((hPs j.val).2 hf) hxe hxf
         rw [hPE] at he hf
         subst heq
-        exact disjoint_left.mp (hseg.1.edge_disjoint i.1 i.2 j.1 j.2 hne) he.2 hf.2
-      have hi := hPU_V i.1 i.2 x hxi hxV
-      have hj := hPU_V j.1 j.2 x hxj hxV
-      obtain ⟨h₅, h₆⟩ := hseg.1.vertex_inter_subset i.1 i.2 j.1 j.2 hne ⟨hi.2, hj.2⟩
+        exact disjoint_left.mp (hseg.1.edge_disjoint i.val i.property j.val j.property hne) he.2
+            hf.2
+      have hi := hPU_V i.val i.property x hxi hxV
+      have hj := hPU_V j.val j.property x hxj hxV
+      obtain ⟨h₅, h₆⟩ := hseg.1.vertex_inter_subset i.val i.property j.val j.property hne ⟨hi.2,
+          hj.2⟩
       rw [h₄ i x ⟨hxV, h₅⟩, h₄ j x ⟨hxV, h₆⟩])
     (by
       rintro i j y ⟨z, hz, rfl⟩ ⟨z', hz', hzz⟩
       by_cases hij : i = j
       · subst hij
         rfl
-      have hiz : ψ i z ∈ α_disc j.1 := hzz ▸ h₂ j hz'
-      have hjz : ψ j z' ∈ α_disc i.1 := hzz.symm ▸ h₂ i hz
+      have hiz : ψ i z ∈ α_disc j.val := hzz ▸ h₂ j hz'
+      have hjz : ψ j z' ∈ α_disc i.val := hzz.symm ▸ h₂ i hz
       obtain ⟨hX, hb⟩ := hcross i j hij z hz hiz
       obtain ⟨hX', hb'⟩ := hcross j i (Ne.symm hij) z' hz' hjz
       have h₅ : α_pt (η.vMap z) = α_pt (η.vMap z') := by
         rw [← h₄ i z hX, ← h₄ j z' hX', hzz]
-      have h₆ := harr.injOn_pts (hsegv i.2 hX.2) (hsegv j.2 hX'.2) h₅
+      have h₆ := harr.injOn_pts (hsegv i.property hX.2) (hsegv j.property hX'.2) h₅
       have h₇ := hηv hX.1 hX'.1 h₆
       rw [(h₁ i).left hz, ← hzz, (h₁ j).left hz']
       exact h₇)
-  have hcover : (⋃ i : S_seg, (Pd i.1).U) = H.U := by
-    apply subset_antisymm (iUnion_subset fun i : S_seg => (hPs i.1).U_subset)
+  have hcover : (⋃ i : S_seg, (Pd i.val).U) = H.U := by
+    apply subset_antisymm (iUnion_subset fun i : S_seg => (hPs i.val).U_subset)
     intro z hz
     by_cases hzV : z ∈ H.V
     · obtain ⟨S₀, hS₀, h⟩ := seg_vertex η hseg hzV
@@ -402,30 +405,32 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
   have hHc : IsCompact H.U := hΔ.isCompact.of_isClosed_subset H.isClosed_U hHΔ
   let H' := mapD hΦ hHc H subset_rfl
   let φ := mapIso hΦ hHc H subset_rfl
-  have hφv : ∀ v : V(H.toGraph), (φ.vertexEquiv v).1 = Φ v.1 := fun v => mapIso_vertex hΦ hHc H _ v
-  have hφe : ∀ e : E(H.toGraph), (φ.edgeEquiv e).1 = Φ '' e.1 := fun e => mapIso_edge hΦ hHc H _ e
-  have hΦi : ∀ (i : S_seg) {z}, z ∈ (Pd i.1).U → Φ z = ψ i z := fun i {z} hz => hEq i hz
-  have hsome : ∀ z ∈ H.U, ∃ i : S_seg, z ∈ (Pd i.1).U := fun z hz =>
+  have hφv : ∀ v : V(H.toGraph), (φ.vertexEquiv v).val = Φ v.val :=
+      fun v => mapIso_vertex hΦ hHc H _ v
+  have hφe : ∀ e : E(H.toGraph), (φ.edgeEquiv e).val = Φ '' e.val :=
+      fun e => mapIso_edge hΦ hHc H _ e
+  have hΦi : ∀ (i : S_seg) {z}, z ∈ (Pd i.val).U → Φ z = ψ i z := fun i {z} hz => hEq i hz
+  have hsome : ∀ z ∈ H.U, ∃ i : S_seg, z ∈ (Pd i.val).U := fun z hz =>
     mem_iUnion.mp (hcover.symm ▸ hz)
   have hΦX : ∀ S₀ ∈ S_seg, ∀ v ∈ barPart η S₀, Φ v = α_pt (η.vMap v) := by
     intro S₀ hS₀ v hv
     have h₅ : v ∈ (Pd S₀).U := (Pd S₀).V_subset_U (hPXs S₀ hS₀ hv)
     rw [hΦi ⟨S₀, hS₀⟩ h₅]
     exact h₄ ⟨S₀, hS₀⟩ v hv
-  have hbdα : ∀ {i : S_seg} {w}, w ∈ α_disc i.1 → w ∈ subBd Δ → w ∈ subBd (α_disc i.1) :=
-    fun {i w} h₅ h₆ => ⟨subset_closure h₅, closure_mono (show univ \ Δ ⊆ univ \ α_disc i.1 from
-      fun y hy => ⟨hy.1, fun h => hy.2 (harr_Δ i.1 i.2 h)⟩) h₆.2⟩
+  have hbdα : ∀ {i : S_seg} {w}, w ∈ α_disc i.val → w ∈ subBd Δ → w ∈ subBd (α_disc i.val) :=
+    fun {i w} h₅ h₆ => ⟨subset_closure h₅, closure_mono (show univ \ Δ ⊆ univ \ α_disc i.val from
+      fun y hy => ⟨hy.1, fun h => hy.2 (harr_Δ i.val i.property h)⟩) h₆.2⟩
   have hbdV : ∀ z ∈ H.U, Φ z ∈ subBd Δ → ∃ S₀ ∈ S_seg, z ∈ barPart η S₀ := by
     intro z hz hb
     obtain ⟨i, hi⟩ := hsome z hz
-    have h₅ : ψ i z ∈ α_disc i.1 := h₂ i hi
+    have h₅ : ψ i z ∈ α_disc i.val := h₂ i hi
     rw [hΦi i hi] at hb
-    exact ⟨i.1, i.2, h₃ i z hi (hbdα h₅ hb)⟩
+    exact ⟨i.val, i.property, h₃ i z hi (hbdα h₅ hb)⟩
   refine ⟨H', φ, ?_, ?_, ?_, ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
     obtain ⟨i, hi⟩ := hsome z hz
     rw [hΦi i hi]
-    exact harr_Δ i.1 i.2 (h₂ i hi)
+    exact harr_Δ i.val i.property (h₂ i hi)
   · rintro _ ⟨⟨z, hz, rfl⟩, hb⟩
     obtain ⟨S₀, -, hzX⟩ := hbdV z hz hb
     exact mem_image_of_mem Φ hzX.1
@@ -445,7 +450,7 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
       exact ⟨hv, hvb⟩
   · intro v hv
     obtain ⟨S₁, hS₁, h₅⟩ := mem_iUnion₂.mp hv
-    rw [hφv, hΦX S₁ hS₁ v.1 ⟨v.2, h₅⟩]
+    rw [hφv, hΦX S₁ hS₁ v.val ⟨v.property, h₅⟩]
   · intro S₀ hS₀
     let i₀ : S_seg := ⟨S₀, hS₀⟩
     have hdiskSub : subBd (α_disc S₀) ⊆ α_disc S₀ := subBd_subset_of subset_rfl
@@ -457,42 +462,42 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
         have hzb : ψ i z ∈ subBd (α_disc S₀) := hΦi i hi ▸ hb
         have hzX : z ∈ H.V ∧ η.vMap z ∈ S₀.Ω.bar := by
           by_cases hii : i = i₀
-          · have hs : i.1 = S₀ := congrArg Subtype.val hii
+          · have hs : i.val = S₀ := congrArg Subtype.val hii
             exact hs ▸ h₃ i z hi (hs.symm ▸ hzb)
           · obtain ⟨h₅, h₆⟩ := hcross i i₀ hii z hi (hdiskSub hzb)
             exact ⟨h₅.1, h₆⟩
         exact ⟨⟨z, hzX.1⟩, hφv _, hzX.2⟩
       · rintro _ ⟨v, rfl, hv⟩
-        rw [hφv, hΦX S₀ hS₀ v.1 ⟨v.2, hv⟩]
+        rw [hφv, hΦX S₀ hS₀ v.val ⟨v.property, hv⟩]
         refine ⟨?_, (harr.isClosedDisc S₀ hS₀).2 _ hv⟩
-        rw [← hΦX S₀ hS₀ v.1 ⟨v.2, hv⟩]
-        exact mem_image_of_mem Φ (H.V_subset_U v.2)
+        rw [← hΦX S₀ hS₀ v.val ⟨v.property, hv⟩]
+        exact mem_image_of_mem Φ (H.V_subset_U v.property)
     · rw [hφv]
-      have hvU : v.1 ∈ H.U := H.V_subset_U v.2
+      have hvU : v.val ∈ H.U := H.V_subset_U v.property
       constructor
       · intro h₅
-        obtain ⟨i, hi⟩ := hsome v.1 hvU
+        obtain ⟨i, hi⟩ := hsome v.val hvU
         by_cases hii : i = i₀
-        · have hs : i.1 = S₀ := congrArg Subtype.val hii
-          have hi' : v.1 ∈ (Pd S₀).U := hs ▸ hi
-          exact (hPU_V S₀ hS₀ v.1 hi' v.2).2
-        · have h₆ : ψ i v.1 ∈ α_disc i₀.1 := hΦi i hi ▸ h₅
-          exact S₀.bar_subset (hcross i i₀ hii v.1 hi h₆).2
+        · have hs : i.val = S₀ := congrArg Subtype.val hii
+          have hi' : v.val ∈ (Pd S₀).U := hs ▸ hi
+          exact (hPU_V S₀ hS₀ v.val hi' v.property).2
+        · have h₆ : ψ i v.val ∈ α_disc i₀.val := hΦi i hi ▸ h₅
+          exact S₀.bar_subset (hcross i i₀ hii v.val hi h₆).2
       · intro h₅
-        have h₆ : v.1 ∈ (Pd S₀).U := (Pd S₀).V_subset_U (by
+        have h₆ : v.val ∈ (Pd S₀).U := (Pd S₀).V_subset_U (by
           rw [hPV S₀ hS₀]
-          exact ⟨v.2, h₅⟩)
+          exact ⟨v.property, h₅⟩)
         rw [hΦi i₀ h₆]
         exact h₂ i₀ h₆
     · rw [hφe]
-      have heH : e.1 ∈ H.E := e.2
+      have heH : e.val ∈ H.E := e.property
       obtain ⟨z, hz⟩ := heH.1
       constructor
       · intro h₅
         obtain ⟨S₁, hS₁, h₆⟩ := seg_edge η hseg heH
         by_cases hii : S₁ = S₀
         · exact hii ▸ h₆
-        · have heP : e.1 ∈ (Pd S₁).E := by
+        · have heP : e.val ∈ (Pd S₁).E := by
             rw [hPE]
             exact ⟨heH, h₆⟩
           have hzU : z ∈ (Pd S₁).U := (Pd S₁).closure_subset_U heP (subset_closure hz)
@@ -500,7 +505,7 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
           have h₈ := hcross ⟨S₁, hS₁⟩ i₀ (fun h => hii (congrArg Subtype.val h)) z hzU h₇
           exact absurd h₈.1.1 (edge_notMem_V heH hz)
       · rintro h₅ _ ⟨y, hy, rfl⟩
-        have heP : e.1 ∈ (Pd S₀).E := by
+        have heP : e.val ∈ (Pd S₀).E := by
           rw [hPE]
           exact ⟨heH, h₅⟩
         have hyU : y ∈ (Pd S₀).U := (Pd S₀).closure_subset_U heP (subset_closure hy)

@@ -95,12 +95,12 @@ theorem WellBehaved.union [Preorder Ω] {𝒞₁ 𝒞₂ : Set (PartialPatchwork
   rcases Set.infinite_union.1 (Set.infinite_univ.mono huniv) with hS₁ | hS₂
   · have : Infinite S₁ := hS₁.to_subtype
     let e := Nat.Subtype.orderIsoOfNat S₁
-    obtain ⟨m, n, hmn, hsim⟩ := h₁ Ω' ι hΩ' (fun k ↦ Q (e k).1) (fun k ↦ (e k).2)
-    exact ⟨(e m).1, (e n).1, e.strictMono hmn, hsim⟩
+    obtain ⟨m, n, hmn, hsim⟩ := h₁ Ω' ι hΩ' (fun k ↦ Q (e k).val) (fun k ↦ (e k).property)
+    exact ⟨(e m).val, (e n).val, e.strictMono hmn, hsim⟩
   · have : Infinite S₂ := hS₂.to_subtype
     let e := Nat.Subtype.orderIsoOfNat S₂
-    obtain ⟨m, n, hmn, hsim⟩ := h₂ Ω' ι hΩ' (fun k ↦ Q (e k).1) (fun k ↦ (e k).2)
-    exact ⟨(e m).1, (e n).1, e.strictMono hmn, hsim⟩
+    obtain ⟨m, n, hmn, hsim⟩ := h₂ Ω' ι hΩ' (fun k ↦ Q (e k).val) (fun k ↦ (e k).property)
+    exact ⟨(e m).val, (e n).val, e.strictMono hmn, hsim⟩
 
 /-- Restricting a completion `Q` of `P` to `A ≤ P.G` yields a completion `Q | A` of `P | A`. -/
 theorem IsCompletion.restrict {Ω' : Type*} [Preorder Ω] [Preorder Ω'] {ι : Ω ↪o Ω'}
@@ -415,13 +415,13 @@ theorem treeWidthLE_of_hasPatchworkTreeWidthLE {P : GM04.Patchwork Ω α β} {w 
             simp only [Hypergraph.biUnion, Set.mem_iUnion, Finset.mem_range, Finset.mem_univ,
               exists_prop, true_and, Function.comp_apply]
             exact ⟨fun ⟨n, hn, hx⟩ ↦ ⟨⟨n, hn⟩, by rwa [← hτ_r_toH hn]⟩,
-              fun ⟨t, hx⟩ ↦ ⟨t.1, t.2, by rw [hτ_r_toH t.2]; exact hx⟩⟩
+              fun ⟨t, hx⟩ ↦ ⟨t.val, t.isLt, by rw [hτ_r_toH t.isLt]; exact hx⟩⟩
           · rw [hverts_eq, ← htd_K.biUnion_eq]
             ext x
             simp only [Hypergraph.biUnion, Set.mem_iUnion, Finset.mem_range, Finset.mem_univ,
               exists_prop, true_and, Function.comp_apply]
             exact ⟨fun ⟨n, hn, hx⟩ ↦ ⟨⟨n, hn⟩, by rwa [← hτ_r_toH hn]⟩,
-              fun ⟨t, hx⟩ ↦ ⟨t.1, t.2, by rw [hτ_r_toH t.2]; exact hx⟩⟩
+              fun ⟨t, hx⟩ ↦ ⟨t.val, t.isLt, by rw [hτ_r_toH t.isLt]; exact hx⟩⟩
         edgeSet_inter_eq := fun n₁ hn₁ n₂ hn₂ hne ↦ by
           have h₁ : n₁ < m := Finset.mem_range.1 hn₁
           have h₂ : n₂ < m := Finset.mem_range.1 hn₂
@@ -641,11 +641,11 @@ theorem theorem_6_3_proof [Preorder Ω] {𝒞₁ 𝒞₂ : Set (PartialPatchwork
   -- `Ω''` is the subtype of `Ω'`-completions of members of `𝒞₂`, ordered by simulation.
   let Ω'' := {R : GM04.Patchwork Ω' α β // ∃ P ∈ 𝒞₂, IsCompletion ι P R}
   let : Preorder Ω'' :=
-    { le := fun R₁ R₂ ↦ GM04.Simulated R₁.1 R₂.1
-      le_refl := fun R ↦ GM04.Simulated.refl R.1
+    { le := fun R₁ R₂ ↦ GM04.Simulated R₁.val R₂.val
+      le_refl := fun R ↦ GM04.Simulated.refl R.val
       le_trans := fun _ _ _ h₁₂ h₂₃ ↦ h₁₂.trans h₂₃ }
   have hΩ''_wqo : WellQuasiOrderedLE Ω'' :=
-    ⟨fun f ↦ h𝒞₂ Ω' ι hΩ' (fun i ↦ (f i).1) (fun i ↦ (f i).2)⟩
+    ⟨fun f ↦ h𝒞₂ Ω' ι hΩ' (fun i ↦ (f i).val) (fun i ↦ (f i).property)⟩
   let Ω_star := DisjointUnionQuasiOrder Ω' Ω''
   have hΩ_star_wqo : WellQuasiOrderedLE Ω_star := wellQuasiOrderedLE_disjointUnion hΩ' hΩ''_wqo
   let inlEmb := DisjointUnionQuasiOrder.inlEmb Ω' Ω''
@@ -885,7 +885,7 @@ private theorem match_components_to_roots
     (hX₂ : ∀ i, ((D i).verts ∩ G₂.rootSet).Nonempty)
     (hD_disj : ∀ {i j}, i ≠ j → Disjoint (D i).verts (D j).verts) :
     ∃ τ : Fin G.roots.length ≃ Fin G.roots.length,
-      ∀ j : Fin G.roots.length, G.roots[j.1] ∈ (D (τ j)).verts := by
+      ∀ j : Fin G.roots.length, G.roots[j.val] ∈ (D (τ j)).verts := by
   let k := G.roots.length
   let X₂ := G₂.rootSet
   -- Each component `D i` contains a vertex of `X₂ = {v | v ∈ G.roots}`; since `G.roots` is nodup of
@@ -894,7 +894,7 @@ private theorem match_components_to_roots
     change {v | v ∈ G₂.roots} = {v | v ∈ G.roots}
     rw [hX₂_roots]
   choose x₂ hx₂_D hx₂_X₂ using fun i : Fin k ↦ hX₂ i
-  have hx₂_mem_roots : ∀ i : Fin k, ∃ j : Fin k, G.roots[j.1] = x₂ i := by
+  have hx₂_mem_roots : ∀ i : Fin k, ∃ j : Fin k, G.roots[j.val] = x₂ i := by
     intro i
     have hmem : x₂ i ∈ G.roots := by
       change x₂ i ∈ G.rootSet
@@ -1330,7 +1330,7 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
   intro f₁ hf₁ f₂ hf₂ hreach hord hmin ⟨H₁, H₂, hsepH, hle₁, hle₂, hord_lt⟩
   rw [hcross_verts] at hsepH
   let iso : Thomas.toSimpleGraph T ≃g S :=
-    { toFun := fun u ↦ u.1
+    { toFun := fun u ↦ u.val
       invFun := fun x ↦ ⟨x, hT_verts ▸ Finset.mem_univ x⟩
       left_inv := fun _ ↦ Subtype.ext rfl
       right_inv := fun _ ↦ rfl
@@ -1338,7 +1338,7 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
         intro u v
         rw [← hT_S]
         simp only [Thomas.toSimpleGraph, arborescenceUnderlying, Equiv.coe_fn_mk,
-          T.mem_edges_iff, u.2, v.2, true_and] }
+          T.mem_edges_iff, u.property, v.property, true_and] }
   let u₁ : T.verts := ⟨f₁, T.edges_subset_verts hf₁⟩
   let u₂ : T.verts := ⟨T.parent f₂, T.parent_mem f₂ (T.edges_subset_verts hf₂)⟩
   let p_T := Thomas.treePath (Thomas.toSimpleGraph_isTree T) u₁ u₂
@@ -1347,7 +1347,7 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
   have hp_path : p.IsPath := hp_T_path.map iso.injective
   -- Every vertex `w` on `p_T` satisfies `T.Reaches w.1 f₁` and `T.Reaches (T.parent f₂) w.1`.
   have hp_T_support : ∀ w : T.verts, w ∈ p_T.support ↔
-      T.Reaches w.1 f₁ ∧ T.Reaches (T.parent f₂) w.1 := by
+      T.Reaches w.val f₁ ∧ T.Reaches (T.parent f₂) w.val := by
     intro w
     rw [← Thomas.onTreePath_iff_mem_treePath (Thomas.toSimpleGraph_isTree T),
       Thomas.onTreePath_toSimpleGraph_iff T u₁ u₂ w]
@@ -1356,24 +1356,24 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
       have hf₂_par : T.Reaches (T.parent f₂) f₂ := ⟨T.edges_subset_verts hf₂, 1, rfl⟩
       have hpar_f₁ : T.Reaches (T.parent f₂) f₁ := T.reaches_trans hf₂_par hreach
       rcases hon.1 with hwf₁ | hwf₂
-      · exact ⟨hwf₁, hon.2 (T.parent f₂) hpar_f₁ (T.reaches_refl u₂.2)⟩
-      · have h_eq : w.1 = T.parent f₂ :=
-          T.reaches_antisymm hwf₂ (hon.2 (T.parent f₂) hpar_f₁ (T.reaches_refl u₂.2))
+      · exact ⟨hwf₁, hon.2 (T.parent f₂) hpar_f₁ (T.reaches_refl u₂.property)⟩
+      · have h_eq : w.val = T.parent f₂ :=
+          T.reaches_antisymm hwf₂ (hon.2 (T.parent f₂) hpar_f₁ (T.reaches_refl u₂.property))
         rw [h_eq]
-        exact ⟨hpar_f₁, T.reaches_refl u₂.2⟩
+        exact ⟨hpar_f₁, T.reaches_refl u₂.property⟩
     · rintro ⟨hwf₁, hpar_w⟩
       refine ⟨Or.inl hwf₁, fun x hx₁ hx₂ ↦ ?_⟩
       exact T.reaches_trans hx₂ hpar_w
   have hK_tree := Thomas.toSimpleGraph_isTree T
   have hf₁_in_p : s(f₁, T.parent f₁) ∈ p.edges := by
-    let u₁_par : T.verts := ⟨T.parent f₁, T.parent_mem f₁ u₁.2⟩
+    let u₁_par : T.verts := ⟨T.parent f₁, T.parent_mem f₁ u₁.property⟩
     have hadj₁ : (Thomas.toSimpleGraph T).Adj u₁_par u₁ :=
       Or.inr ⟨T.ne_root_of_mem_edges hf₁, rfl⟩
     have hpar₁_mem : u₁_par ∈ p_T.support := by
       rw [hp_T_support]
-      refine ⟨⟨u₁.2, 1, rfl⟩, ?_⟩
+      refine ⟨⟨u₁.property, 1, rfl⟩, ?_⟩
       obtain ⟨_, n, hn⟩ := hreach
-      exact ⟨T.parent_mem f₁ u₁.2, n, by rw [← Function.iterate_succ_apply,
+      exact ⟨T.parent_mem f₁ u₁.property, n, by rw [← Function.iterate_succ_apply,
         Function.iterate_succ_apply', hn]⟩
     have hpar₁_on : Thomas.OnTreePath (Thomas.toSimpleGraph T) u₂ u₁ u₁_par :=
       Thomas.onTreePath_symm ((Thomas.onTreePath_iff_mem_treePath hK_tree).2 hpar₁_mem)
@@ -1423,7 +1423,7 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
   have hsub₁₂ : (GM04.cross σ_plus (T.subtreeAt f₁) f₁).toHypergraph ≤
       (GM04.cross σ_plus (T.subtreeAt f₂) f₂).toHypergraph :=
     htd_plus.cross_le_cross (T.subtreeAt_mono hreach) (T.subtreeAt_subset_verts f₂)
-      (T.self_mem_subtreeAt u₁.2) (T.self_mem_subtreeAt (T.edges_subset_verts hf₂))
+      (T.self_mem_subtreeAt u₁.property) (T.self_mem_subtreeAt (T.edges_subset_verts hf₂))
   have hroot₂₁ : (GM04.cross σ_plus (T.rootSide f₂) T.root).toHypergraph ≤
       (GM04.cross σ_plus (T.rootSide f₁) T.root).toHypergraph := by
     have hsub_root : T.rootSide f₂ ⊆ T.rootSide f₁ := by
@@ -1460,36 +1460,36 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
     have hs_in : s ∈ p_T.support := Walk.fst_mem_support_of_mem_edges p_T he_T_mem
     have hs'_in : s' ∈ p_T.support := Walk.snd_mem_support_of_mem_edges p_T he_T_mem
     rw [hp_T_support] at hs_in hs'_in
-    have hg_reaches : T.Reaches g.1 f₁ ∧ T.Reaches (T.parent f₂) (T.parent g.1) := by
+    have hg_reaches : T.Reaches g.val f₁ ∧ T.Reaches (T.parent f₂) (T.parent g.val) := by
       rcases h_orient with ⟨hs_eq, hs'_par⟩ | ⟨hs'_eq, hs_par⟩
-      · have hs'_val : s'.1 = T.parent g.1 := congrArg Subtype.val hs'_par
+      · have hs'_val : s'.val = T.parent g.val := congrArg Subtype.val hs'_par
         rw [hs_eq] at hs_in
         rw [hs'_val] at hs'_in
         exact ⟨hs_in.1, hs'_in.2⟩
-      · have hs_val : s.1 = T.parent g.1 := congrArg Subtype.val hs_par
+      · have hs_val : s.val = T.parent g.val := congrArg Subtype.val hs_par
         rw [hs'_eq] at hs'_in
         rw [hs_val] at hs_in
         exact ⟨hs'_in.1, hs_in.2⟩
-    have hf₂_g : T.Reaches f₂ g.1 := by
+    have hf₂_g : T.Reaches f₂ g.val := by
       rcases T.reaches_total_of_reaches hreach hg_reaches.1 with h1 | h2
       · exact h1
-      · by_cases hgf₂ : g.1 = f₂
-        · subst hgf₂; exact T.reaches_refl g.2
+      · by_cases hgf₂ : g.val = f₂
+        · subst hgf₂; exact T.reaches_refl g.property
         · exfalso
           have h3 := T.reaches_parent_of_reaches_of_ne h2 hgf₂
           exact T.not_reaches_parent hg_edges (T.reaches_trans h3 hg_reaches.2)
-    have hg_pathEdges : g.1 ∈ T.pathEdges f₂ f₁ ∩ (T.edges : Set ι) :=
+    have hg_pathEdges : g.val ∈ T.pathEdges f₂ f₁ ∩ (T.edges : Set ι) :=
       ⟨⟨hf₂_g, hg_reaches.1⟩, hg_edges⟩
-    have h_e_eq : (Sym2.map iso.toHom s(s, s')) = s(g.1, T.parent g.1) := by
+    have h_e_eq : (Sym2.map iso.toHom s(s, s')) = s(g.val, T.parent g.val) := by
       rcases h_orient with ⟨hs_eq, hs'_par⟩ | ⟨hs'_eq, hs_par⟩
-      · change s(s.1, s'.1) = s(g.1, T.parent g.1)
+      · change s(s.val, s'.val) = s(g.val, T.parent g.val)
         rw [congrArg Subtype.val hs_eq, congrArg Subtype.val hs'_par]
         rfl
-      · change s(s.1, s'.1) = s(g.1, T.parent g.1)
+      · change s(s.val, s'.val) = s(g.val, T.parent g.val)
         rw [congrArg Subtype.val hs'_eq, congrArg Subtype.val hs_par, Sym2.eq_swap]
         rfl
     rw [h_e_eq] at hmakes_e
-    have hord_g_eq : separationOrder C D = GM04.edgeOrder T σ_plus g.1 := by
+    have hord_g_eq : separationOrder C D = GM04.edgeOrder T σ_plus g.val := by
       obtain ⟨u, v, _, he_uv, rfl, rfl⟩ := hmakes_e
       rcases Sym2.eq_iff.1 he_uv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · rw [← hsubtree_eq_side hg_edges, ← hrootSide_eq_side hg_edges]
@@ -1504,7 +1504,7 @@ private theorem rooted_decomposition_isRotund {ι : Type*} [Fintype ι]
       rw [separationOrder_comm]
       rfl
     rw [hord_g_eq, hord_f₁_eq] at hord_e_lt
-    exact not_lt.2 (hmin g.1 hg_pathEdges) hord_e_lt
+    exact not_lt.2 (hmin g.val hg_pathEdges) hord_e_lt
 
 /-- **Graph Minors XVIII, (6.4)** (page 102):
 "Let $P = (G, \mu, \Delta, \phi)$ be a rootless, robust $\Omega$-patchwork, and let $(S,
@@ -1557,7 +1557,7 @@ theorem theorem_6_4_proof
       inter_le := fun t₁ ht₁ t₂ ht₂ t₃ ht₃ hon ↦ by
         refine htd.inter_le fun w hw_path ↦ ?_
         let iso : Thomas.toSimpleGraph T ≃g S :=
-          { toFun := fun u ↦ u.1
+          { toFun := fun u ↦ u.val
             invFun := fun x ↦ ⟨x, hT_verts ▸ Finset.mem_univ x⟩
             left_inv := fun _ ↦ Subtype.ext rfl
             right_inv := fun _ ↦ rfl
@@ -1565,7 +1565,7 @@ theorem theorem_6_4_proof
               intro u v
               rw [← hT_S]
               simp only [Thomas.toSimpleGraph, arborescenceUnderlying, Equiv.coe_fn_mk,
-                T.mem_edges_iff, u.2, v.2, true_and] }
+                T.mem_edges_iff, u.property, v.property, true_and] }
         let u₁ : T.verts := ⟨t₁, ht₁⟩
         let u₂ : T.verts := ⟨t₂, ht₂⟩
         let u₃ : T.verts := ⟨t₃, ht₃⟩

@@ -47,12 +47,12 @@ theorem line_image {Z : Set ℂ} {a b : ℂ} (hl : IsLineWithEnds Z a b) {g : �
 omit [T2Space S] in
 theorem line_start {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : u ∈ L := by
   obtain ⟨f, h0, -⟩ := h
-  exact h0 ▸ (f 0).2
+  exact h0 ▸ (f 0).property
 
 omit [T2Space S] in
 theorem line_end {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : v ∈ L := by
   obtain ⟨f, -, h1⟩ := h
-  exact h1 ▸ (f 1).2
+  exact h1 ▸ (f 1).property
 
 omit [T2Space S] in
 theorem line_preconn {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : IsPreconnected L :=

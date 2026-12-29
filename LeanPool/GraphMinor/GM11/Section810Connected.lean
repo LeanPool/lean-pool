@@ -238,19 +238,19 @@ theorem theorem_8_10_connected (hS : IsClosedSurface S) (hs : IsSlope Γ K ins) 
   let uZ : Z := ⟨u, huZ⟩
   -- "For each $v \in V(\Gamma) \cap Z$, let $X_v$ be a $c, v$-optimal restraint", and the walk
   -- `P_v`.
-  have hP : ∀ x : Z, x.1 ∈ Γ.V → ∃ X : Set S, ∃ p : Path x uZ,
-      IsOptimalRestraint Γ ins K c x.1 X ∧ ∀ t, (p t).1 ∈ X ∩ Γ.U := by
+  have hP : ∀ x : Z, x.val ∈ Γ.V → ∃ X : Set S, ∃ p : Path x uZ,
+      IsOptimalRestraint Γ ins K c x.val X ∧ ∀ t, (p t).val ∈ X ∩ Γ.U := by
     intro x hx
-    obtain ⟨X', hX', hl', hc', hxX'⟩ := hmemZ x.1 x.2
+    obtain ⟨X', hX', hl', hc', hxX'⟩ := hmemZ x.val x.property
     obtain ⟨X, hX, hl⟩ := exists_optimal hX' hc' hxX'
     have hXZ : X ⊆ Z := hsubZ X hX.1 (hl.trans hl') hX.2.1
     have huX : u ∈ X := hu X hX.1.isClosed hX.1.isGammaNice hX.2.1
     obtain ⟨p, hp⟩ := joinedIn_of_restraint hS hΓ hX.1 hx hX.2.2.1 huV huX
-    exact ⟨X, pathCod p x.2 huZ fun t => hXZ (hp t).1, hX, fun t => hp t⟩
+    exact ⟨X, pathCod p x.property huZ fun t => hXZ (hp t).1, hX, fun t => hp t⟩
   choose Xv pv hXv using hP
-  let f : ∀ x : Z, x.1 ∈ Γ.V → Cl x uZ := fun x hx => Cl.mk (pv x hx)
-  have hrange : ∀ {a b d : Z} (p : Path a b) (q : Path b d) (A : Set S), (∀ t, (p t).1 ∈ A) →
-      (∀ t, (q t).1 ∈ A) → ∀ t, ((p.trans q) t).1 ∈ A := by
+  let f : ∀ x : Z, x.val ∈ Γ.V → Cl x uZ := fun x hx => Cl.mk (pv x hx)
+  have hrange : ∀ {a b d : Z} (p : Path a b) (q : Path b d) (A : Set S), (∀ t, (p t).val ∈ A) →
+      (∀ t, (q t).val ∈ A) → ∀ t, ((p.trans q) t).val ∈ A := by
     intro a b d p q A hp hq t
     have : (p.trans q) t ∈ range p ∪ range q := by
       rw [← Path.trans_range]
@@ -259,8 +259,8 @@ theorem theorem_8_10_connected (hS : IsClosedSurface S) (hs : IsSlope Γ K ins) 
     · rw [← hv]; exact hp v
     · rw [← hv]; exact hq v
   -- Claim (1).
-  have h1 : ∀ e ∈ Γ.E, e ⊆ Z → ∀ (x y : Z) (hx : x.1 ∈ Γ.V) (hy : y.1 ∈ Γ.V) (q : Path x y),
-      (∀ t, (q t).1 ∈ closure e) → Cl.mk q = (f x hx).trans (f y hy).symm := by
+  have h1 : ∀ e ∈ Γ.E, e ⊆ Z → ∀ (x y : Z) (hx : x.val ∈ Γ.V) (hy : y.val ∈ Γ.V) (q : Path x y),
+      (∀ t, (q t).val ∈ closure e) → Cl.mk q = (f x hx).trans (f y hy).symm := by
     intro e he heZ x y hx hy q hq
     obtain ⟨z, hz⟩ := he.1
     obtain ⟨X', hX', hl', hc', hzX'⟩ := hmemZ z (heZ hz)
@@ -269,8 +269,8 @@ theorem theorem_8_10_connected (hS : IsClosedSurface S) (hs : IsSlope Γ K ins) 
     have heX : closure e ⊆ X :=
       closure_minimal ((nice_edge hX'.isGammaNice he ⟨z, hz, hzX'⟩).trans hX'X) hXe.1.isClosed
     have hXZ : X ⊆ Z := hsubZ X hXe.1 (hl.trans hl') (hX'X hc')
-    have hxX : x.1 ∈ X := heX (by simpa using hq 0)
-    have hyX : y.1 ∈ X := heX (by simpa using hq 1)
+    have hxX : x.val ∈ X := heX (by simpa using hq 0)
+    have hyX : y.val ∈ X := heX (by simpa using hq 1)
     -- "$X_{v_1} \subseteq X$ by (8.9)."
     have hsx : Xv x hx ⊆ X := theorem_8_9_proof hS hs (hXv x hx).1 hXe (hX'X hc') hxX
     have hsy : Xv y hy ⊆ X := theorem_8_9_proof hS hs (hXv y hy).1 hXe (hX'X hc') hyX
@@ -288,20 +288,20 @@ theorem theorem_8_10_connected (hS : IsClosedSurface S) (hs : IsSlope Γ K ins) 
     obtain ⟨v, hvF, hvV⟩ := exists_vertex_of_oArc hF hFU
     obtain ⟨ψ⟩ := hF
     let z : Circle := ψ.symm ⟨v, hvF⟩
-    let φ : C(Circle, S) := ⟨fun x => (ψ x).1, continuous_subtype_val.comp ψ.continuous⟩
+    let φ : C(Circle, S) := ⟨fun x => (ψ x).val, continuous_subtypeVal.comp ψ.continuous⟩
     have hφz : φ z = v := by simp [φ, z]
     let a : Z := ⟨v, hFZ hvF⟩
     let γ : Path a a :=
-      ⟨⟨fun t => ⟨φ (arcParam z t), hFZ (ψ _).2⟩, by fun_prop⟩,
+      ⟨⟨fun t => ⟨φ (arcParam z t), hFZ (ψ _).property⟩, by fun_prop⟩,
         Subtype.ext (by simpa [arcParam_apply] using hφz),
         Subtype.ext (by simpa [arcParam_apply] using hφz)⟩
-    have hγ : ∀ t, (γ t).1 = φ (arcParam z t) := fun t => rfl
-    have hfin : {t : I | (γ t).1 ∈ Γ.V}.Finite := by
+    have hγ : ∀ t, (γ t).val = φ (arcParam z t) := fun t => rfl
+    have hfin : {t : I | (γ t).val ∈ Γ.V}.Finite := by
       have hB : {w : Circle | φ w ∈ Γ.V}.Finite :=
         Γ.finite_V.preimage fun w _ w' _ h => ψ.injective (Subtype.ext h)
       exact finite_arcParam_preimage z hB
     have hcl := cl_path_of_edges (Γ := Γ) (fun e he hne => nice_edge hZn he hne) f h1 γ
-      (fun t => hFU (ψ _).2) hfin hvV hvV
+      (fun t => hFU (ψ _).property) hfin hvV hvV
     rw [cl_trans_symm] at hcl
     refine ⟨ψ, v, hFZ hvF, closedCurvesHomotopicIn_of_path z φ (ContinuousMap.const _ v) γ
       (Path.refl a) hγ (fun _ => rfl) (Path.Homotopic.Quotient.eq.mp hcl)⟩
@@ -314,8 +314,8 @@ theorem theorem_8_10_connected (hS : IsClosedSurface S) (hs : IsSlope Γ K ins) 
   have hX₀n : IsGammaNice Γ X₀ := hZn.inter hUn
   -- "$U(\Gamma \cap Z)$ is arc-wise connected": every point is joined to `u` along the walks `P_v`.
   have hX₀p : IsPathConnected X₀ := by
-    have hv : ∀ x : Z, ∀ hx : x.1 ∈ Γ.V, JoinedIn X₀ x.1 u := fun x hx =>
-      ⟨(pv x hx).map continuous_subtype_val, fun t => ⟨(pv x hx t).2, ((hXv x hx).2 t).2⟩⟩
+    have hv : ∀ x : Z, ∀ hx : x.val ∈ Γ.V, JoinedIn X₀ x.val u := fun x hx =>
+      ⟨(pv x hx).map continuous_subtypeVal, fun t => ⟨(pv x hx t).property, ((hXv x hx).2 t).2⟩⟩
     refine ⟨u, ⟨huZ, Γ.V_subset_U huV⟩, fun {x} hx => ?_⟩
     by_cases hxV : x ∈ Γ.V
     · exact (hv ⟨x, hx.1⟩ hxV).symm

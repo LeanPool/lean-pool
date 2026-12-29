@@ -481,12 +481,12 @@ noncomputable def Painting.removeDiscWithCells (hS : IsSurface S) (Γ : Painting
 /-- The painting obtained by removing a disc. -/
 noncomputable def Painting.removeDisc (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
     (hΔ : IsClosedDisc Δ) (hnorm : discBd Δ ∩ Γ.U ⊆ Γ.N) : Painting S :=
-  (Γ.removeDiscWithCells hS Δ hΔ hnorm).1
+  (Γ.removeDiscWithCells hS Δ hΔ hnorm).val
 
 theorem Painting.removeDisc_C (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
     (hΔ : IsClosedDisc Δ) (hnorm : discBd Δ ∩ Γ.U ⊆ Γ.N) :
     (Γ.removeDisc hS Δ hΔ hnorm).C = {c ∈ Γ.C | c ⊆ Set.univ \ Δ} :=
-  (Γ.removeDiscWithCells hS Δ hΔ hnorm).2
+  (Γ.removeDiscWithCells hS Δ hΔ hnorm).property
 
 theorem Painting.removeDisc_N_subset (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
     (hΔ : IsClosedDisc Δ) (hnorm : discBd Δ ∩ Γ.U ⊆ Γ.N) :
@@ -1017,7 +1017,7 @@ private theorem removeDiscWarpAt
         let Q : Fin (q + 1) →
             PathFromTo (π.cellGraph c').skeleton (π.borderPlus n₁) (π.borderPlus n₂) := fun i =>
           let R := (restrictPathFromToLeft (π.cellGraph_le c' hc') hI₁_le hcard_inter
-            hS₁ hS₂ (P i)).1
+            hS₁ hS₂ (P i)).val
           { first := R.first
             last := R.last
             walk := R.walk
@@ -1028,16 +1028,16 @@ private theorem removeDiscWarpAt
             Disjoint {z | z ∈ (Q i).walk.support} {z | z ∈ (Q j).walk.support} := by
           intro i j hij
           have hsup_i := (restrictPathFromToLeft (π.cellGraph_le c' hc') hI₁_le hcard_inter
-            hS₁ hS₂ (P i)).2.2.2
+            hS₁ hS₂ (P i)).property.2.2
           have hsup_j := (restrictPathFromToLeft (π.cellGraph_le c' hc') hI₁_le hcard_inter
-            hS₁ hS₂ (P j)).2.2.2
+            hS₁ hS₂ (P j)).property.2.2
           refine Set.disjoint_left.mpr fun z hzi hzj => ?_
           exact Set.disjoint_left.mp (hP hij) ((hsup_i z).mp hzi) ((hsup_j z).mp hzj)
         obtain ⟨i, hi3, hi4⟩ := h3 hb₁ hb₂ Q hQ
         have hfi := (restrictPathFromToLeft (π.cellGraph_le c' hc') hI₁_le hcard_inter
-          hS₁ hS₂ (P i)).2.1
+          hS₁ hS₂ (P i)).property.1
         have hli := (restrictPathFromToLeft (π.cellGraph_le c' hc') hI₁_le hcard_inter
-          hS₁ hS₂ (P i)).2.2.1
+          hS₁ hS₂ (P i)).property.2.1
         exact ⟨i, hfi.symm.trans hi3, hli.symm.trans hi4⟩
     · exact cellWarpLE_iff_of_borderPlus_eq π (fun n hn => hborderPlus_eq n (htilde_bd hn))
   exact cuffWarp_eq_of_cellWarpLE_iff
@@ -1077,8 +1077,8 @@ private theorem removeDiscTruth
   · right
     by_cases hI₁_ne : I₁.Nonempty
     · have hsub_τ : ∀ j : Fin 4,
-          {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - j.1} ⊆
-          {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - j.1} := by
+          {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - j.val} ⊆
+          {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - j.val} := by
         intro j c hc
         rw [hC'] at hc
         exact ⟨hc.1.1, hc.2⟩
@@ -1090,18 +1090,19 @@ private theorem removeDiscTruth
       have hk₀_lt : k₀ < 4 := (Nat.find_spec hex_nat).1
       obtain ⟨c₀, hc₀, hc₀_card⟩ := (Nat.find_spec hex_nat).2
       refine ⟨⟨k₀, by omega⟩, fun i hi => ?_, ?_⟩
-      · have hi_lt : i.1 < k₀ := hi
-        have hnot : ¬ (i.1 < 4 ∧ ∃ c ∈ I₁, (tilde c).ncard = 3 - i.1) := Nat.find_min hex_nat hi_lt
-        have hno_c : ¬ ∃ c ∈ I₁, (tilde c).ncard = 3 - i.1 := fun h => hnot ⟨by omega, h⟩
-        have hset_eq : {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} =
-            {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} := by
-          refine Subset.antisymm (hsub_τ ⟨i.1, by omega⟩) ?_
+      · have hi_lt : i.val < k₀ := hi
+        have hnot : ¬ (i.val < 4 ∧ ∃ c ∈ I₁, (tilde c).ncard = 3 - i.val) :=
+            Nat.find_min hex_nat hi_lt
+        have hno_c : ¬ ∃ c ∈ I₁, (tilde c).ncard = 3 - i.val := fun h => hnot ⟨by omega, h⟩
+        have hset_eq : {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} =
+            {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} := by
+          refine Subset.antisymm (hsub_τ ⟨i.val, by omega⟩) ?_
           rintro c ⟨hc, hint, hcard_c⟩
           rw [hC']
           rcases hdich c hc with hc_in | hc_out
           · exact False.elim (hno_c ⟨c, ⟨hc, hc_in.trans sdiff_subset⟩, hcard_c⟩)
           · exact ⟨⟨hc, hc_out⟩, hint, hcard_c⟩
-        have hi4 : i.1 < 4 := by omega
+        have hi4 : i.val < 4 := by omega
         simp only [Portrayal.truth, π', removeDiscPortrayal, hi4, ↓reduceIte, hset_eq]
       · have hc₀_int : ¬ (c₀ ∩ bd π.S).Nonempty := fun hbd =>
           Set.disjoint_left.mp hdisj_I hc₀ ⟨hc₀.1, hbd_cells c₀ hc₀.1 hbd⟩
@@ -1139,7 +1140,7 @@ private theorem removeDiscTruth
       have hn₀_not_bd : n₀ ∉ bd π.S := fun h => hn₀_open.2 (hbd_sub ⟨hn₀_open.1, h⟩)
       have hn₀_not_N' : n₀ ∉ Γ'.N := fun h => (hN'_sub h).2 hn₀_open
       refine ⟨⟨4, by decide⟩, fun i hi => ?_, ?_⟩
-      · have hi4 : i.1 < 4 := hi
+      · have hi4 : i.val < 4 := hi
         simp only [Portrayal.truth, π', removeDiscPortrayal, hi4, ↓reduceIte, hC_same]
       · have hssub : Γ'.N \ bd π.S ⊂ π.Γ.N \ bd π.S :=
           ⟨sdiff_le_sdiff_right (hN'_sub.trans sdiff_subset),
@@ -1458,14 +1459,14 @@ noncomputable def Painting.replaceDiscWithCells (hS : IsSurface S) (Γ : Paintin
 noncomputable def Painting.replaceDisc (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
     (hΔ : IsClosedDisc Δ) (hnorm : discBd Δ ∩ Γ.U ⊆ Γ.N)
     (hcard : (discBd Δ ∩ Γ.N).ncard ≤ 3) : Painting S :=
-  (Γ.replaceDiscWithCells hS Δ hΔ hnorm hcard).1
+  (Γ.replaceDiscWithCells hS Δ hΔ hnorm hcard).val
 
 theorem Painting.replaceDisc_C (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
     (hΔ : IsClosedDisc Δ) (hnorm : discBd Δ ∩ Γ.U ⊆ Γ.N)
     (hcard : (discBd Δ ∩ Γ.N).ncard ≤ 3) :
     (Γ.replaceDisc hS Δ hΔ hnorm hcard).C =
       insert (Δ \ (discBd Δ ∩ Γ.N)) {c ∈ Γ.C | c ⊆ Set.univ \ Δ} :=
-  (Γ.replaceDiscWithCells hS Δ hΔ hnorm hcard).2
+  (Γ.replaceDiscWithCells hS Δ hΔ hnorm hcard).property
 
 /-- Given a subhypergraph $H \le G$ and a vertex subset $W \subseteq V(G)$, the minimal
 subhypergraph $A \le G$ with $H \le A$ and $W \subseteq V(A)$ is $H \cup \text{discrete}(W)$,
@@ -1870,10 +1871,10 @@ private theorem replaceDiscTruth
       by_contra hne
       exact Nat.find_min hex_ne hj ⟨hj4, hne⟩
     refine ⟨⟨m, by omega⟩, fun i hi => ?_, ?_⟩
-    · have hi_lt_m : i.1 < m := hi
-      have hi4 : i.1 < 4 := by omega
-      rw [hτ_new i.1 hi4 i.2, hτ_old i.1 hi4 i.2]
-      exact hm_min i.1 hi_lt_m hi4
+    · have hi_lt_m : i.val < m := hi
+      have hi4 : i.val < 4 := by omega
+      rw [hτ_new i.val hi4 i.isLt, hτ_old i.val hi4 i.isLt]
+      exact hm_min i.val hi_lt_m hi4
     · rw [hτ_new m hm_lt4 (by omega), hτ_old m hm_lt4 (by omega)]
       dsimp only [t_new, t_old] at hm_ne ⊢
       split_ifs at hm_ne ⊢ with hcard_m
@@ -1934,9 +1935,9 @@ private theorem replaceDiscTruth
       have hn₀_not_bd : n₀ ∉ bd π.S := fun h => hn₀_open.2 (hbd_sub ⟨hn₀_open.1, h⟩)
       have hn₀_not_N' : n₀ ∉ Γ'.N := fun h => (hN'_sub h).2 hn₀_open
       refine ⟨⟨4, by decide⟩, fun i hi => ?_, ?_⟩
-      · have hi4 : i.1 < 4 := hi
-        rw [hτ_new i.1 hi4 i.2, hτ_old i.1 hi4 i.2]
-        exact hex_ne i.1 hi4
+      · have hi4 : i.val < 4 := hi
+        rw [hτ_new i.val hi4 i.isLt, hτ_old i.val hi4 i.isLt]
+        exact hex_ne i.val hi4
       · have hssub : Γ'.N \ bd π.S ⊂ π.Γ.N \ bd π.S :=
           ⟨sdiff_le_sdiff_right (hN'_sub.trans sdiff_subset),
             fun h => hn₀_not_N' (h ⟨hn₀_N, hn₀_not_bd⟩).1⟩
@@ -2076,7 +2077,7 @@ theorem theorem_7_2_cell {α : Type u} {β : Type v} {G : Hypergraph α β}
             hec₂⟩))
         · exact ⟨hc₂, hc_out⟩
       have hvc₂ : v ∈ (π.cellGraph c₂).vertexSet := by
-        have hends := (π.cellGraph_le c₂ hc₂).3 e hec₂
+        have hends := (π.cellGraph_le c₂ hc₂).ends_eq e hec₂
         exact (π.cellGraph c₂).vertex_mem_of_inc
           (by change v ∈ (π.cellGraph c₂).ends e; rw [← hends]; exact hinc)
       exact hA_inter_I₂ ⟨hvA, mem_iUnion₂.mpr ⟨c₂, ⟨hc₂_I₂, hc₂⟩, hvc₂⟩⟩

@@ -104,7 +104,7 @@ private theorem finiteExtensionOnePointRiemannSpace_finrank_le_add_gap
     ext v
     by_cases hv : v = P
     · subst v
-      simp only [D, Finsupp.add_apply, Finsupp.single_eq_same]
+      simp only [D, add_apply, Finsupp.single_eq_same]
       omega
     · simp [D, Finsupp.single_eq_of_ne hv]
   rw [hdivisor] at hinc

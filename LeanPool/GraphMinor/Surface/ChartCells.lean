@@ -43,7 +43,8 @@ theorem IsLineWithEnds.diff_eq {L : Set X} {u v : X} {a : 𝕀 → X} (ha : IsAr
     obtain ⟨t, rfl⟩ := hr.symm.subset hx
     have ht0 : (t : ℝ) ≠ 0 := fun he => hne (.inl (by rw [← h0]; exact congrArg a (Subtype.ext he)))
     have ht1 : (t : ℝ) ≠ 1 := fun he => hne (.inr (by rw [← h1]; exact congrArg a (Subtype.ext he)))
-    exact ⟨t, ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0), lt_of_le_of_ne t.2.2 ht1⟩, extI_coe a t⟩
+    exact ⟨t, ⟨lt_of_le_of_ne t.property.1 (Ne.symm ht0), lt_of_le_of_ne t.property.2 ht1⟩,
+        extI_coe a t⟩
   · rintro ⟨t, ht, rfl⟩
     have hm : t ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self ht
     rw [extI_of_mem a hm]
@@ -69,7 +70,7 @@ theorem IsLineWithEnds.subset_closure_diff {L : Set X} {u v : X}
   refine subset_trans ?_ (image_closure_subset_closure_image (continuous_extI ha.1))
   rw [closure_Ioo (zero_ne_one' ℝ), ← hr]
   rintro _ ⟨t, rfl⟩
-  exact ⟨t, t.2, extI_coe a t⟩
+  exact ⟨t, t.property, extI_coe a t⟩
 
 variable {V : Set X} {E : Set (Set X)}
 
@@ -263,7 +264,7 @@ theorem exists_ear (hman : ∀ x : X, IsManifoldPoint x) (hg : IsGraph V E) (hG 
     (hM he).1)
   obtain ⟨c, hc, -⟩ : ∃ c ∈ discBd B, True := by
     obtain ⟨φ⟩ := id hB.isOArc_discBd
-    exact ⟨_, (φ 1).2, trivial⟩
+    exact ⟨_, (φ 1).property, trivial⟩
   have hin : ∀ {e z}, e ∈ W0 → z ∈ e → z ∉ H → ∀ f ∈ E, z ∈ f → f ∈ W0 := fun he hz hzH f hf hzf =>
     ⟨mem_innerEdges hman hg hB hbd' hf hzf (hint he hz hzH), fun h => hzH (.inr ⟨f, h, hzf⟩)⟩
   -- an edge that touches what we have

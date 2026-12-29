@@ -198,15 +198,15 @@ containing `K_all` such that `D_cyl ∩ bd ↥ClosedCylinder ⊆ discBd D_cyl` a
 `{p : ClosedCylinder | p.1.2 = w_j} ⊆ K_all` meets `discBd D_cyl` only at its two endpoints. -/
 theorem exists_striped_disc_in_closedCylinder (θ₀ : ℝ) {K_all : Set ClosedCylinder}
     (hK_cl : IsClosed K_all)
-    (hK_disj : Disjoint K_all {p : ClosedCylinder | p.1.2 = Circle.exp θ₀}) :
+    (hK_disj : Disjoint K_all {p : ClosedCylinder | p.val.2 = Circle.exp θ₀}) :
     ∃ D_cyl : Set ClosedCylinder,
       IsClosedDisc D_cyl ∧
       K_all ⊆ D_cyl ∧
-      Disjoint D_cyl {p : ClosedCylinder | p.1.2 = Circle.exp θ₀} ∧
+      Disjoint D_cyl {p : ClosedCylinder | p.val.2 = Circle.exp θ₀} ∧
       D_cyl ∩ bd ↥ClosedCylinder ⊆ discBd D_cyl ∧
-      ∀ w_j : Circle, {p : ClosedCylinder | p.1.2 = w_j} ⊆ K_all →
-        {p : ClosedCylinder | p.1.2 = w_j} ⊆ D_cyl ∧
-        {p : ClosedCylinder | p.1.2 = w_j} ∩ discBd D_cyl =
+      ∀ w_j : Circle, {p : ClosedCylinder | p.val.2 = w_j} ⊆ K_all →
+        {p : ClosedCylinder | p.val.2 = w_j} ⊆ D_cyl ∧
+        {p : ClosedCylinder | p.val.2 = w_j} ∩ discBd D_cyl =
           {cylEnd 1 (by norm_num) w_j, cylEnd 2 (by norm_num) w_j} := by
   let Q : Set ℂ := Icc 1 2 ×ℂ Icc θ₀ (θ₀ + 2 * Real.pi)
   have hQ_comp : IsCompact Q := isCompact_Icc.reProdIm isCompact_Icc
@@ -252,22 +252,22 @@ theorem exists_striped_disc_in_closedCylinder (θ₀ : ℝ) {K_all : Set ClosedC
   have hK_sub_U : K_all ⊆ cylRectMap '' U_ε := by
     intro p hp
     have hsurj := circle_exp_surjOn_Icc θ₀
-    obtain ⟨t, ht, h_exp⟩ : p.1.2 ∈ Circle.exp '' Icc θ₀ (θ₀ + 2 * Real.pi) :=
-      hsurj ▸ mem_univ p.1.2
-    let z : ℂ := ⟨p.1.1, t⟩
-    have hzQ : z ∈ Q := Complex.mem_reProdIm.mpr ⟨p.2.1, ht⟩
+    obtain ⟨t, ht, h_exp⟩ : p.val.2 ∈ Circle.exp '' Icc θ₀ (θ₀ + 2 * Real.pi) :=
+      hsurj ▸ mem_univ p.val.2
+    let z : ℂ := ⟨p.val.1, t⟩
+    have hzQ : z ∈ Q := Complex.mem_reProdIm.mpr ⟨p.property.1, ht⟩
     have hmap : cylRectMap z = p := by
       apply Subtype.ext
       apply Prod.ext
       · dsimp [cylRectMap, z]
-        exact cylClamp_of_mem p.2.1
+        exact cylClamp_of_mem p.property.1
       · exact h_exp
     have hzK' : z ∈ K' := ⟨hzQ, by change cylRectMap z ∈ K_all; rwa [hmap]⟩
     have hd_z : ε < d z := hε_lt z hzK'
     have ht_Ioo : t ∈ Ioo (θ₀ + ε) (θ₀ + 2 * Real.pi - ε) := by
       obtain ⟨h1, h2⟩ := lt_min_iff.mp hd_z
       exact ⟨by dsimp [z] at h1; linarith, by dsimp [z] at h2; linarith⟩
-    exact ⟨z, Complex.mem_reProdIm.mpr ⟨p.2.1, ht_Ioo⟩, hmap⟩
+    exact ⟨z, Complex.mem_reProdIm.mpr ⟨p.property.1, ht_Ioo⟩, hmap⟩
   have hU_sub_R : U_ε ⊆ R_ε := fun z hz =>
     Complex.mem_reProdIm.mpr
       ⟨(Complex.mem_reProdIm.mp hz).1, Ioo_subset_Icc_self (Complex.mem_reProdIm.mp hz).2⟩
@@ -279,19 +279,19 @@ theorem exists_striped_disc_in_closedCylinder (θ₀ : ℝ) {K_all : Set ClosedC
     have hre_12 : z.re = 1 ∨ z.re = 2 := by
       rcases hbd with ⟨w, hw⟩ | ⟨w, hw⟩
       · left
-        have h1 : (cylEnd 1 (by norm_num) w).1.1 = (cylRectMap z).1.1 :=
-          congrArg (fun q : ClosedCylinder => q.1.1) hw
+        have h1 : (cylEnd 1 (by norm_num) w).val.1 = (cylRectMap z).val.1 :=
+          congrArg (fun q : ClosedCylinder => q.val.1) hw
         dsimp [cylEnd, cylRectMap] at h1
         rw [cylClamp_of_mem hz_re] at h1
         exact h1.symm
       · right
-        have h2 : (cylEnd 2 (by norm_num) w).1.1 = (cylRectMap z).1.1 :=
-          congrArg (fun q : ClosedCylinder => q.1.1) hw
+        have h2 : (cylEnd 2 (by norm_num) w).val.1 = (cylRectMap z).val.1 :=
+          congrArg (fun q : ClosedCylinder => q.val.1) hw
         dsimp [cylEnd, cylRectMap] at h2
         rw [cylClamp_of_mem hz_re] at h2
         exact h2.symm
     exact ⟨z, reProdIm_mem_frontier_of_re_eq hzR hre_12, rfl⟩
-  have hD_disj : Disjoint D_cyl {p : ClosedCylinder | p.1.2 = Circle.exp θ₀} := by
+  have hD_disj : Disjoint D_cyl {p : ClosedCylinder | p.val.2 = Circle.exp θ₀} := by
     refine Set.disjoint_left.mpr ?_
     rintro _ ⟨z, hzR, rfl⟩ heq
     obtain ⟨_, hz_im⟩ := Complex.mem_reProdIm.mp hzR
@@ -312,7 +312,7 @@ theorem exists_striped_disc_in_closedCylinder (θ₀ : ℝ) {K_all : Set ClosedC
       have heq_im := circle_exp_injOn_Ioo (θ₀ + Real.pi / 2) h1 h2 h_exp2
       linarith [hz_im.2, hε0]
   refine ⟨D_cyl, hD_disc, hK_sub_D, hD_disj, hbd_sub, fun w_j hw_j => ?_⟩
-  have hw_sub_D : {p : ClosedCylinder | p.1.2 = w_j} ⊆ D_cyl := hw_j.trans hK_sub_D
+  have hw_sub_D : {p : ClosedCylinder | p.val.2 = w_j} ⊆ D_cyl := hw_j.trans hK_sub_D
   refine ⟨hw_sub_D, Subset.antisymm ?_ ?_⟩
   · rintro p ⟨hp_w, hp_bd⟩
     obtain ⟨z₁, hz₁U, h₁⟩ := hK_sub_U (hw_j hp_w)
@@ -325,8 +325,8 @@ theorem exists_striped_disc_in_closedCylinder (θ₀ : ℝ) {K_all : Set ClosedC
     subst hz_eq
     obtain ⟨hz₁_re, hz₁_im⟩ := Complex.mem_reProdIm.mp hz₁U
     have hre : z₁.re = 1 ∨ z₁.re = 2 := re_eq_of_mem_frontier_reProdIm hz₂_fr hz₁_im
-    have hp_re : p.1.1 = z₁.re := by
-      have h := congrArg (fun q : ClosedCylinder => q.1.1) h₁.symm
+    have hp_re : p.val.1 = z₁.re := by
+      have h := congrArg (fun q : ClosedCylinder => q.val.1) h₁.symm
       dsimp [cylRectMap] at h
       rwa [cylClamp_of_mem hz₁_re] at h
     rcases hre with hre1 | hre2
@@ -366,11 +366,11 @@ def pinchCylMap (δ₁ δ₂ : Circle → ℝ)
     (hδ₁_bd : ∀ z, 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hδ₂_bd : ∀ z, 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (p : ClosedCylinder) :
-    ↥{q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2} :=
-  have hr := p.2.1
-  have h1 := hδ₁_bd p.1.2
-  have h2 := hδ₂_bd p.1.2
-  ⟨⟨((1 + δ₁ p.1.2) + (p.1.1 - 1) * (1 - δ₁ p.1.2 - δ₂ p.1.2), p.1.2),
+    ↥{q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2} :=
+  have hr := p.property.1
+  have h1 := hδ₁_bd p.val.2
+  have h2 := hδ₂_bd p.val.2
+  ⟨⟨((1 + δ₁ p.val.2) + (p.val.1 - 1) * (1 - δ₁ p.val.2 - δ₂ p.val.2), p.val.2),
     ⟨⟨by nlinarith [hr.1, hr.2, h1.1, h1.2, h2.1, h2.2],
       by nlinarith [hr.1, hr.2, h1.1, h1.2, h2.1, h2.2]⟩, mem_univ _⟩⟩,
    ⟨by dsimp; nlinarith [hr.1, hr.2, h1.1, h1.2, h2.1, h2.2],
@@ -382,7 +382,8 @@ noncomputable def pinchCylHomeo {δ₁ δ₂ : Circle → ℝ}
     (hδ₁_cont : Continuous δ₁) (hδ₂_cont : Continuous δ₂)
     (hδ₁_bd : ∀ z, 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hδ₂_bd : ∀ z, 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4) :
-    ClosedCylinder ≃ₜ ↥{p : ClosedCylinder | 1 + δ₁ p.1.2 ≤ p.1.1 ∧ p.1.1 ≤ 2 - δ₂ p.1.2} := by
+    ClosedCylinder ≃ₜ ↥{p : ClosedCylinder | 1 + δ₁ p.val.2 ≤ p.val.1 ∧ p.val.1 ≤ 2 - δ₂ p.val.2} :=
+        by
   have : CompactSpace ClosedCylinder :=
     isCompact_iff_compactSpace.mp (isCompact_Icc.prod isCompact_univ)
   let f := pinchCylMap δ₁ δ₂ hδ₁_bd hδ₂_bd
@@ -394,32 +395,32 @@ noncomputable def pinchCylHomeo {δ₁ δ₂ : Circle → ℝ}
     refine ⟨?_, ?_⟩
     · intro p q hpq
       have h1 := Prod.ext_iff.mp (congrArg Subtype.val (congrArg Subtype.val hpq))
-      have hz : p.1.2 = q.1.2 := h1.2
-      have hpos : 0 < 1 - δ₁ p.1.2 - δ₂ p.1.2 := by
-        linarith [(hδ₁_bd p.1.2).2, (hδ₂_bd p.1.2).2]
-      have hr_eq : (1 + δ₁ p.1.2) + (p.1.1 - 1) * (1 - δ₁ p.1.2 - δ₂ p.1.2) =
-          (1 + δ₁ p.1.2) + (q.1.1 - 1) * (1 - δ₁ p.1.2 - δ₂ p.1.2) := by
+      have hz : p.val.2 = q.val.2 := h1.2
+      have hpos : 0 < 1 - δ₁ p.val.2 - δ₂ p.val.2 := by
+        linarith [(hδ₁_bd p.val.2).2, (hδ₂_bd p.val.2).2]
+      have hr_eq : (1 + δ₁ p.val.2) + (p.val.1 - 1) * (1 - δ₁ p.val.2 - δ₂ p.val.2) =
+          (1 + δ₁ p.val.2) + (q.val.1 - 1) * (1 - δ₁ p.val.2 - δ₂ p.val.2) := by
         have h1_fst := h1.1
         dsimp [f, pinchCylMap] at h1_fst
         rw [← hz] at h1_fst
         exact h1_fst
-      have hr : p.1.1 = q.1.1 := by nlinarith
+      have hr : p.val.1 = q.val.1 := by nlinarith
       exact Subtype.ext (Prod.ext hr hz)
     · rintro ⟨q, hq1, hq2⟩
-      obtain ⟨h10, h14⟩ := hδ₁_bd q.1.2
-      obtain ⟨h20, h24⟩ := hδ₂_bd q.1.2
-      have hpos : 0 < 1 - δ₁ q.1.2 - δ₂ q.1.2 := by linarith
-      let r : ℝ := 1 + (q.1.1 - (1 + δ₁ q.1.2)) / (1 - δ₁ q.1.2 - δ₂ q.1.2)
+      obtain ⟨h10, h14⟩ := hδ₁_bd q.val.2
+      obtain ⟨h20, h24⟩ := hδ₂_bd q.val.2
+      have hpos : 0 < 1 - δ₁ q.val.2 - δ₂ q.val.2 := by linarith
+      let r : ℝ := 1 + (q.val.1 - (1 + δ₁ q.val.2)) / (1 - δ₁ q.val.2 - δ₂ q.val.2)
       have hr_mem : r ∈ Icc (1 : ℝ) 2 := by
         dsimp [r]
         constructor
-        · have : 0 ≤ (q.1.1 - (1 + δ₁ q.1.2)) / (1 - δ₁ q.1.2 - δ₂ q.1.2) :=
+        · have : 0 ≤ (q.val.1 - (1 + δ₁ q.val.2)) / (1 - δ₁ q.val.2 - δ₂ q.val.2) :=
             div_nonneg (by linarith) hpos.le
           linarith
-        · have : (q.1.1 - (1 + δ₁ q.1.2)) / (1 - δ₁ q.1.2 - δ₂ q.1.2) ≤ 1 :=
+        · have : (q.val.1 - (1 + δ₁ q.val.2)) / (1 - δ₁ q.val.2 - δ₂ q.val.2) ≤ 1 :=
             (div_le_one hpos).mpr (by linarith)
           linarith
-      refine ⟨⟨(r, q.1.2), hr_mem, mem_univ _⟩, ?_⟩
+      refine ⟨⟨(r, q.val.2), hr_mem, mem_univ _⟩, ?_⟩
       apply Subtype.ext
       apply Subtype.ext
       apply Prod.ext
@@ -441,8 +442,8 @@ theorem pinchCylHomeo_cylEnd_one {δ₁ δ₂ : Circle → ℝ}
     (hδ₁_cont : Continuous δ₁) (hδ₂_cont : Continuous δ₂)
     (hδ₁_bd : ∀ z, 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hδ₂_bd : ∀ z, 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4) (z : Circle) :
-    ((pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd (cylEnd 1 (by norm_num) z)).1 :
-      ClosedCylinder).1 =
+    ((pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd (cylEnd 1 (by norm_num) z)).val :
+      ClosedCylinder).val =
       (1 + δ₁ z, z) := by
   rw [pinchCylHomeo_apply]
   ext <;> simp [pinchCylMap, cylEnd]
@@ -451,8 +452,8 @@ theorem pinchCylHomeo_cylEnd_two {δ₁ δ₂ : Circle → ℝ}
     (hδ₁_cont : Continuous δ₁) (hδ₂_cont : Continuous δ₂)
     (hδ₁_bd : ∀ z, 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hδ₂_bd : ∀ z, 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4) (z : Circle) :
-    ((pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd (cylEnd 2 (by norm_num) z)).1 :
-      ClosedCylinder).1 =
+    ((pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd (cylEnd 2 (by norm_num) z)).val :
+      ClosedCylinder).val =
       (2 - δ₂ z, z) := by
   rw [pinchCylHomeo_apply]
   ext
@@ -563,32 +564,32 @@ noncomputable def handleGlueMap {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ :
     (hd : Disjoint (closure Λ₁) (closure Λ₂))
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
     (p : ↥(bd ↥ClosedCylinder)) : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S) :=
-  ⟨if p.1.1.1 ≤ 3 / 2 then (g₁ p.1.1.2).1 else (g₂ p.1.1.2).1, by
+  ⟨if p.val.val.1 ≤ 3 / 2 then (g₁ p.val.val.2).val else (g₂ p.val.val.2).val, by
     split_ifs with hp
-    · have hmem : (g₁ p.1.1.2).1 ∈ closure Λ₁ \ Λ₁ := by
+    · have hmem : (g₁ p.val.val.2).val ∈ closure Λ₁ \ Λ₁ := by
         rw [← hΛ₁_open.frontier_eq, ← subBd_eq_frontier]
-        exact (g₁ p.1.1.2).2
+        exact (g₁ p.val.val.2).property
       refine ⟨mem_univ _, fun h => ?_⟩
       rcases h with h1 | h2
       · exact hmem.2 h1
       · exact Set.disjoint_left.mp hd hmem.1 (subset_closure h2)
-    · have hmem : (g₂ p.1.1.2).1 ∈ closure Λ₂ \ Λ₂ := by
+    · have hmem : (g₂ p.val.val.2).val ∈ closure Λ₂ \ Λ₂ := by
         rw [← hΛ₂_open.frontier_eq, ← subBd_eq_frontier]
-        exact (g₂ p.1.1.2).2
+        exact (g₂ p.val.val.2).property
       refine ⟨mem_univ _, fun h => ?_⟩
       rcases h with h1 | h2
       · exact Set.disjoint_left.mp hd (subset_closure h1) hmem.1
       · exact hmem.2 h2⟩
 
 theorem handleGlueMap_fst_eq_one_or_two (p : ↥(bd ↥ClosedCylinder)) :
-    p.1.1.1 = 1 ∨ p.1.1.1 = 2 := by
+    p.val.val.1 = 1 ∨ p.val.val.1 = 2 := by
   obtain ⟨q, hq⟩ := p
   rw [bd_cylinder] at hq
   rcases hq with ⟨z, hz⟩ | ⟨z, hz⟩
   · left
-    exact (congrArg (fun x : ClosedCylinder => x.1.1) hz).symm
+    exact (congrArg (fun x : ClosedCylinder => x.val.1) hz).symm
   · right
-    exact (congrArg (fun x : ClosedCylinder => x.1.1) hz).symm
+    exact (congrArg (fun x : ClosedCylinder => x.val.1) hz).symm
 
 @[simp]
 theorem handleGlueMap_cylEnd_one {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ : Set S}
@@ -596,7 +597,7 @@ theorem handleGlueMap_cylEnd_one {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ 
     (hd : Disjoint (closure Λ₁) (closure Λ₂))
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂)) (z : Circle) :
     (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂
-      ⟨cylEnd 1 (by norm_num) z, by rw [bd_cylinder]; exact .inl ⟨z, rfl⟩⟩).1 = (g₁ z).1 := by
+      ⟨cylEnd 1 (by norm_num) z, by rw [bd_cylinder]; exact .inl ⟨z, rfl⟩⟩).val = (g₁ z).val := by
   dsimp [handleGlueMap, cylEnd]
   have hle : (1 : ℝ) ≤ 3 / 2 := by norm_num
   simp only [hle, ↓reduceIte]
@@ -607,7 +608,7 @@ theorem handleGlueMap_cylEnd_two {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ 
     (hd : Disjoint (closure Λ₁) (closure Λ₂))
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂)) (z : Circle) :
     (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂
-      ⟨cylEnd 2 (by norm_num) z, by rw [bd_cylinder]; exact .inr ⟨z, rfl⟩⟩).1 = (g₂ z).1 := by
+      ⟨cylEnd 2 (by norm_num) z, by rw [bd_cylinder]; exact .inr ⟨z, rfl⟩⟩).val = (g₂ z).val := by
   dsimp [handleGlueMap, cylEnd]
   have hnot : ¬ ((2 : ℝ) ≤ 3 / 2) := by norm_num
   simp only [hnot, ↓reduceIte]
@@ -619,33 +620,33 @@ theorem continuous_handleGlueMap {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ 
     Continuous (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂) := by
   refine Continuous.subtype_mk ?_ _
   rw [← continuousOn_univ]
-  let A₁ : Set ↥(bd ↥ClosedCylinder) := {p | p.1.1.1 ≤ 3 / 2}
-  let A₂ : Set ↥(bd ↥ClosedCylinder) := {p | 3 / 2 ≤ p.1.1.1}
+  let A₁ : Set ↥(bd ↥ClosedCylinder) := {p | p.val.val.1 ≤ 3 / 2}
+  let A₂ : Set ↥(bd ↥ClosedCylinder) := {p | 3 / 2 ≤ p.val.val.1}
   have hA₁_cl : IsClosed A₁ :=
-    isClosed_le (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val))
+    isClosed_le (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal))
       continuous_const
   have hA₂_cl : IsClosed A₂ :=
-    isClosed_le continuous_const (continuous_fst.comp (continuous_subtype_val.comp
-      continuous_subtype_val))
+    isClosed_le continuous_const (continuous_fst.comp (continuous_subtypeVal.comp
+      continuous_subtypeVal))
   have hunion : A₁ ∪ A₂ = univ := by
     ext p
-    exact ⟨fun _ => mem_univ _, fun _ => le_total p.1.1.1 (3 / 2)⟩
+    exact ⟨fun _ => mem_univ _, fun _ => le_total p.val.val.1 (3 / 2)⟩
   rw [← hunion]
   refine ContinuousOn.union_of_isClosed ?_ ?_ hA₁_cl hA₂_cl
-  · refine (continuous_subtype_val.comp (g₁.continuous.comp
-      (continuous_snd.comp (continuous_subtype_val.comp
-        continuous_subtype_val)))).continuousOn.congr ?_
+  · refine (continuous_subtypeVal.comp (g₁.continuous.comp
+      (continuous_snd.comp (continuous_subtypeVal.comp
+        continuous_subtypeVal)))).continuousOn.congr ?_
     intro p hp
-    have hp' : p.1.1.1 ≤ 3 / 2 := hp
+    have hp' : p.val.val.1 ≤ 3 / 2 := hp
     simp only [hp', ↓reduceIte]
     rfl
-  · refine (continuous_subtype_val.comp (g₂.continuous.comp
-      (continuous_snd.comp (continuous_subtype_val.comp
-        continuous_subtype_val)))).continuousOn.congr ?_
+  · refine (continuous_subtypeVal.comp (g₂.continuous.comp
+      (continuous_snd.comp (continuous_subtypeVal.comp
+        continuous_subtypeVal)))).continuousOn.congr ?_
     intro p hp
-    have hp_not : ¬ p.1.1.1 ≤ 3 / 2 := by
+    have hp_not : ¬ p.val.val.1 ≤ 3 / 2 := by
       rcases handleGlueMap_fst_eq_one_or_two p with h1 | h2 <;> linarith [ show (3 / 2 : ℝ)
-        ≤ p.1.1.1 from hp ]
+        ≤ p.val.val.1 from hp ]
     simp only [hp_not, ↓reduceIte]
     rfl
 
@@ -663,25 +664,27 @@ theorem injective_handleGlueMap {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ :
   intro p q hpq
   have hval := congrArg Subtype.val hpq
   dsimp [handleGlueMap] at hval
-  by_cases hp1 : p.1.1.1 ≤ 3 / 2 <;> by_cases hq1 : q.1.1.1 ≤ 3 / 2
+  by_cases hp1 : p.val.val.1 ≤ 3 / 2 <;> by_cases hq1 : q.val.val.1 ≤ 3 / 2
   · simp only [hp1, hq1, ↓reduceIte] at hval
-    have hz : p.1.1.2 = q.1.1.2 := g₁.injective (Subtype.ext hval)
-    have hr_p : p.1.1.1 = 1 := by
+    have hz : p.val.val.2 = q.val.val.2 := g₁.injective (Subtype.ext hval)
+    have hr_p : p.val.val.1 = 1 := by
       rcases handleGlueMap_fst_eq_one_or_two p with h | h <;> linarith
-    have hr_q : q.1.1.1 = 1 := by
+    have hr_q : q.val.val.1 = 1 := by
       rcases handleGlueMap_fst_eq_one_or_two q with h | h <;> linarith
     exact Subtype.ext (Subtype.ext (Prod.ext (hr_p.trans hr_q.symm) hz))
   · simp only [hp1, hq1, ↓reduceIte] at hval
     exfalso
-    exact Set.disjoint_left.mp hd (hsub₁ (g₁ p.1.1.2).2) (hval.symm ▸ hsub₂ (g₂ q.1.1.2).2)
+    exact Set.disjoint_left.mp hd (hsub₁ (g₁ p.val.val.2).property) (hval.symm ▸
+        hsub₂ (g₂ q.val.val.2).property)
   · simp only [hp1, hq1, ↓reduceIte] at hval
     exfalso
-    exact Set.disjoint_left.mp hd (hval ▸ hsub₁ (g₁ q.1.1.2).2) (hsub₂ (g₂ p.1.1.2).2)
+    exact Set.disjoint_left.mp hd (hval ▸ hsub₁ (g₁ q.val.val.2).property)
+        (hsub₂ (g₂ p.val.val.2).property)
   · simp only [hp1, hq1, ↓reduceIte] at hval
-    have hz : p.1.1.2 = q.1.1.2 := g₂.injective (Subtype.ext hval)
-    have hr_p : p.1.1.1 = 2 := by
+    have hz : p.val.val.2 = q.val.val.2 := g₂.injective (Subtype.ext hval)
+    have hr_p : p.val.val.1 = 2 := by
       rcases handleGlueMap_fst_eq_one_or_two p with h | h <;> linarith
-    have hr_q : q.1.1.1 = 2 := by
+    have hr_q : q.val.val.1 = 2 := by
       rcases handleGlueMap_fst_eq_one_or_two q with h | h <;> linarith
     exact Subtype.ext (Subtype.ext (Prod.ext (hr_p.trans hr_q.symm) hz))
 
@@ -701,31 +704,32 @@ theorem range_handleGlueMap {S : Type w} [TopologicalSpace S] [ConnectedSpace S]
   ext x
   constructor
   · rintro ⟨p, rfl⟩
-    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ p).1 ∈ subBd Λ₁ ∪ subBd Λ₂
+    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ p).val ∈ subBd Λ₁ ∪ subBd Λ₂
     dsimp [handleGlueMap]
     split_ifs
-    · exact .inl (g₁ p.1.1.2).2
-    · exact .inr (g₂ p.1.1.2).2
+    · exact .inl (g₁ p.val.val.2).property
+    · exact .inr (g₂ p.val.val.2).property
   · intro hx
     rcases hx with hx1 | hx2
-    · let z := g₁.symm ⟨x.1, hx1⟩
+    · let z := g₁.symm ⟨x.val, hx1⟩
       refine ⟨⟨cylEnd 1 (by norm_num) z, by rw [bd_cylinder]; exact .inl ⟨z, rfl⟩⟩, ?_⟩
       apply Subtype.ext
       rw [handleGlueMap_cylEnd_one]
-      exact congrArg Subtype.val (g₁.apply_symm_apply ⟨x.1, hx1⟩)
-    · let z := g₂.symm ⟨x.1, hx2⟩
+      exact congrArg Subtype.val (g₁.apply_symm_apply ⟨x.val, hx1⟩)
+    · let z := g₂.symm ⟨x.val, hx2⟩
       refine ⟨⟨cylEnd 2 (by norm_num) z, by rw [bd_cylinder]; exact .inr ⟨z, rfl⟩⟩, ?_⟩
       apply Subtype.ext
       rw [handleGlueMap_cylEnd_two]
-      exact congrArg Subtype.val (g₂.apply_symm_apply ⟨x.1, hx2⟩)
+      exact congrArg Subtype.val (g₂.apply_symm_apply ⟨x.val, hx2⟩)
 
 /-- Radial line `{p : ClosedCylinder | p.1.2 = z}` in `ClosedCylinder` from `cylEnd 1 m1 z` to
 `cylEnd 2 m2 z`. -/
 theorem isLineWithEnds_cylRadial (z : Circle) :
-    IsLineWithEnds {p : ClosedCylinder | p.1.2 = z}
+    IsLineWithEnds {p : ClosedCylinder | p.val.2 = z}
       (cylEnd 1 (by norm_num) z) (cylEnd 2 (by norm_num) z) := by
-  let f : unitInterval → ↥{p : ClosedCylinder | p.1.2 = z} := fun t =>
-    ⟨⟨(1 + (t : ℝ), z), ⟨⟨by linarith [t.2.1], by linarith [t.2.2]⟩, mem_univ _⟩⟩, rfl⟩
+  let f : unitInterval → ↥{p : ClosedCylinder | p.val.2 = z} := fun t =>
+    ⟨⟨(1 + (t : ℝ), z), ⟨⟨by linarith [t.property.1], by linarith [t.property.2]⟩, mem_univ _⟩⟩,
+        rfl⟩
   have hf_cont : Continuous f := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
     fun_prop
@@ -733,18 +737,18 @@ theorem isLineWithEnds_cylRadial (z : Circle) :
     refine ⟨fun t₁ t₂ h => ?_, fun ⟨p, hp⟩ => ?_⟩
     · have h1 := Prod.ext_iff.mp (congrArg Subtype.val (congrArg Subtype.val h))
       exact Subtype.ext (by dsimp [f] at h1; linarith [h1.1])
-    · refine ⟨⟨p.1.1 - 1, ⟨by linarith [p.2.1.1], by linarith [p.2.1.2]⟩⟩, ?_⟩
+    · refine ⟨⟨p.val.1 - 1, ⟨by linarith [p.property.1.1], by linarith [p.property.1.2]⟩⟩, ?_⟩
       apply Subtype.ext
       apply Subtype.ext
       apply Prod.ext
       · dsimp [f]; ring
       · exact hp.symm
-  let e : unitInterval ≃ₜ ↥{p : ClosedCylinder | p.1.2 = z} :=
+  let e : unitInterval ≃ₜ ↥{p : ClosedCylinder | p.val.2 = z} :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hf_bij) hf_cont
   refine ⟨e, ?_, ?_⟩
-  · change (f 0).1 = cylEnd 1 (by norm_num) z
+  · change (f 0).val = cylEnd 1 (by norm_num) z
     ext <;> simp [f, cylEnd]
-  · change (f 1).1 = cylEnd 2 (by norm_num) z
+  · change (f 1).val = cylEnd 2 (by norm_num) z
     ext
     · dsimp [f, cylEnd]; norm_num
     · rfl
@@ -770,7 +774,7 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
       C_unp 0 = GluedSpace.inr hb_inj '' range (cylEnd 1 (by norm_num)) ∧
       C_unp 1 = GluedSpace.inr hb_inj '' range (cylEnd 2 (by norm_num)) ∧
       S₁ ∩ S₂ = GluedSpace.inl hb_inj '' (Subtype.val ⁻¹' (subBd Λ₁ ∪ subBd Λ₂)) ∧
-      (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.1) := by
+      (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val) := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ (Λ₁ ∪ Λ₂) : Set S) :=
     isClosed_univ.sdiff (hΛ₁_open.union hΛ₂_open)
@@ -804,15 +808,15 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
   have hι_emb : IsEmbedding ι_unp :=
     hX_closed.isClosedEmbedding_subtypeVal.isEmbedding.comp e₁.symm.isEmbedding
   have hι_inl : ∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S),
-      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.1 := by
+      ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val := by
     intro y
-    change (e₁.symm (e₁ y)).1 = y.1
+    change (e₁.symm (e₁ y)).val = y.val
     rw [e₁.symm_apply_apply]
   have hι_range : range ι_unp = univ \ (Λ₁ ∪ Λ₂) := by
     ext x
     constructor
     · rintro ⟨z, rfl⟩
-      exact (e₁.symm z).2
+      exact (e₁.symm z).property
     · intro hx
       exact ⟨⟨GluedSpace.inl hb_inj ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩, hι_inl ⟨x, hx⟩⟩
   have hC0_inl : C_unp 0 = GluedSpace.inl hb_inj '' (Subtype.val ⁻¹' subBd Λ₁) := by
@@ -824,18 +828,18 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
         rw [bd_cylinder]
         exact .inl ⟨z, rfl⟩
       refine ⟨b ⟨cylEnd 1 m1 z, hmem⟩, ?_, (GluedSpace.inl_eq_inr hb_inj).mpr ⟨hmem, rfl⟩⟩
-      change (b ⟨cylEnd 1 m1 z, hmem⟩).1 ∈ subBd Λ₁
+      change (b ⟨cylEnd 1 m1 z, hmem⟩).val ∈ subBd Λ₁
       rw [handleGlueMap_cylEnd_one]
-      exact (g₁ z).2
+      exact (g₁ z).property
     · rintro ⟨y, hy, rfl⟩
-      let z := g₁.symm ⟨y.1, hy⟩
+      let z := g₁.symm ⟨y.val, hy⟩
       have hmem : cylEnd 1 m1 z ∈ bd ↥ClosedCylinder := by
         rw [bd_cylinder]
         exact .inl ⟨z, rfl⟩
       have hby : y = b ⟨cylEnd 1 m1 z, hmem⟩ := by
         apply Subtype.ext
         rw [handleGlueMap_cylEnd_one]
-        exact (congrArg Subtype.val (g₁.apply_symm_apply ⟨y.1, hy⟩)).symm
+        exact (congrArg Subtype.val (g₁.apply_symm_apply ⟨y.val, hy⟩)).symm
       exact ⟨cylEnd 1 m1 z, ⟨z, rfl⟩, ((GluedSpace.inl_eq_inr hb_inj).mpr ⟨hmem, hby⟩).symm⟩
   have hC1_inl : C_unp 1 = GluedSpace.inl hb_inj '' (Subtype.val ⁻¹' subBd Λ₂) := by
     change GluedSpace.inr hb_inj '' range (cylEnd 2 m2) = _
@@ -846,18 +850,18 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
         rw [bd_cylinder]
         exact .inr ⟨z, rfl⟩
       refine ⟨b ⟨cylEnd 2 m2 z, hmem⟩, ?_, (GluedSpace.inl_eq_inr hb_inj).mpr ⟨hmem, rfl⟩⟩
-      change (b ⟨cylEnd 2 m2 z, hmem⟩).1 ∈ subBd Λ₂
+      change (b ⟨cylEnd 2 m2 z, hmem⟩).val ∈ subBd Λ₂
       rw [handleGlueMap_cylEnd_two]
-      exact (g₂ z).2
+      exact (g₂ z).property
     · rintro ⟨y, hy, rfl⟩
-      let z := g₂.symm ⟨y.1, hy⟩
+      let z := g₂.symm ⟨y.val, hy⟩
       have hmem : cylEnd 2 m2 z ∈ bd ↥ClosedCylinder := by
         rw [bd_cylinder]
         exact .inr ⟨z, rfl⟩
       have hby : y = b ⟨cylEnd 2 m2 z, hmem⟩ := by
         apply Subtype.ext
         rw [handleGlueMap_cylEnd_two]
-        exact (congrArg Subtype.val (g₂.apply_symm_apply ⟨y.1, hy⟩)).symm
+        exact (congrArg Subtype.val (g₂.apply_symm_apply ⟨y.val, hy⟩)).symm
       exact ⟨cylEnd 2 m2 z, ⟨z, rfl⟩, ((GluedSpace.inl_eq_inr hb_inj).mpr ⟨hmem, hby⟩).symm⟩
   have hiUnion2 : ∀ {α : Type w} (f : Fin 2 → Set α), (⋃ i : Fin 2, f i) = f 0 ∪ f 1 := by
     intro α f
@@ -901,12 +905,12 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
     · rw [Set.disjoint_left]
       rintro _ ⟨_, ⟨z₁, rfl⟩, rfl⟩ ⟨_, ⟨z₂, rfl⟩, he⟩
       have h1 := GluedSpace.inr_injective hb_inj he
-      have h2 : (2 : ℝ) = 1 := congrArg (fun p : ClosedCylinder => p.1.1) h1
+      have h2 : (2 : ℝ) = 1 := congrArg (fun p : ClosedCylinder => p.val.1) h1
       norm_num at h2
     · rw [Set.disjoint_left]
       rintro _ ⟨_, ⟨z₁, rfl⟩, rfl⟩ ⟨_, ⟨z₂, rfl⟩, he⟩
       have h1 := GluedSpace.inr_injective hb_inj he
-      have h2 : (1 : ℝ) = 2 := congrArg (fun p : ClosedCylinder => p.1.1) h1
+      have h2 : (1 : ℝ) = 2 := congrArg (fun p : ClosedCylinder => p.val.1) h1
       norm_num at h2
     · exact (hij rfl).elim
   · intro i
@@ -965,27 +969,27 @@ noncomputable def handlePinchRetract {S : Type w} [TopologicalSpace S] {Λ₁ Λ
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
     (hb_inj : Function.Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (cMap₁ cMap₂ : ℝ × Circle → S)
-    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).1)
-    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).1) :
+    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).val)
+    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).val) :
     GluedSpace hb_inj → S :=
   Quotient.lift
     (fun a => match a with
-      | .inl x => x.1
+      | .inl x => x.val
       | .inr q =>
-        if q.down.1.1 ≤ 3 / 2 then cMap₁ (q.down.1.1 - 1, q.down.1.2)
-        else cMap₂ (2 - q.down.1.1, q.down.1.2))
+        if q.down.val.1 ≤ 3 / 2 then cMap₁ (q.down.val.1 - 1, q.down.val.2)
+        else cMap₂ (2 - q.down.val.1, q.down.val.2))
     (by
       have hagree : ∀ z : ↥(bd ↥ClosedCylinder),
-          (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ z).1 =
-            if z.1.1.1 ≤ 3 / 2 then cMap₁ (z.1.1.1 - 1, z.1.1.2)
-            else cMap₂ (2 - z.1.1.1, z.1.1.2) := by
+          (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ z).val =
+            if z.val.val.1 ≤ 3 / 2 then cMap₁ (z.val.val.1 - 1, z.val.val.2)
+            else cMap₂ (2 - z.val.val.1, z.val.val.2) := by
         intro z
         rcases handleGlueMap_fst_eq_one_or_two z with h1 | h2
         · have hle : (1 : ℝ) ≤ 3 / 2 := by norm_num
-          change (if z.1.1.1 ≤ 3 / 2 then (g₁ z.1.1.2).1 else (g₂ z.1.1.2).1) = _
+          change (if z.val.val.1 ≤ 3 / 2 then (g₁ z.val.val.2).val else (g₂ z.val.val.2).val) = _
           simp only [h1, hle, ↓reduceIte, sub_self, hcMap₁_zero]
         · have hnot : ¬ ((2 : ℝ) ≤ 3 / 2) := by norm_num
-          change (if z.1.1.1 ≤ 3 / 2 then (g₁ z.1.1.2).1 else (g₂ z.1.1.2).1) = _
+          change (if z.val.val.1 ≤ 3 / 2 then (g₁ z.val.val.2).val else (g₂ z.val.val.2).val) = _
           simp only [h2, hnot, ↓reduceIte, sub_self, hcMap₂_zero]
       rintro a a' (rfl | ⟨z, rfl, rfl⟩ | ⟨z, rfl, rfl⟩)
       · rfl
@@ -999,11 +1003,11 @@ theorem handlePinchRetract_inl {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ : 
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
     (hb_inj : Function.Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (cMap₁ cMap₂ : ℝ × Circle → S)
-    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).1)
-    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).1)
+    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).val)
+    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).val)
     (x : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S)) :
     handlePinchRetract hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂
-      hcMap₁_zero hcMap₂_zero (GluedSpace.inl hb_inj x) = x.1 := rfl
+      hcMap₁_zero hcMap₂_zero (GluedSpace.inl hb_inj x) = x.val := rfl
 
 theorem handlePinchRetract_inr_one {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ : Set S}
     (hΛ₁_open : IsOpen Λ₁) (hΛ₂_open : IsOpen Λ₂)
@@ -1011,12 +1015,13 @@ theorem handlePinchRetract_inr_one {S : Type w} [TopologicalSpace S] {Λ₁ Λ�
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
     (hb_inj : Function.Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (cMap₁ cMap₂ : ℝ × Circle → S)
-    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).1)
-    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).1)
-    (q : ClosedCylinder) (hq : q.1.1 ≤ 3 / 2) :
+    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).val)
+    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).val)
+    (q : ClosedCylinder) (hq : q.val.1 ≤ 3 / 2) :
     handlePinchRetract hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂
-      hcMap₁_zero hcMap₂_zero (GluedSpace.inr hb_inj q) = cMap₁ (q.1.1 - 1, q.1.2) := by
-  change (if q.1.1 ≤ 3 / 2 then cMap₁ (q.1.1 - 1, q.1.2) else cMap₂ (2 - q.1.1, q.1.2)) = _
+      hcMap₁_zero hcMap₂_zero (GluedSpace.inr hb_inj q) = cMap₁ (q.val.1 - 1, q.val.2) := by
+  change (if q.val.1 ≤ 3 / 2 then cMap₁ (q.val.1 - 1, q.val.2) else cMap₂ (2 - q.val.1, q.val.2)) =
+      _
   simp only [hq, ↓reduceIte]
 
 theorem handlePinchRetract_inr_two {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ : Set S}
@@ -1025,28 +1030,29 @@ theorem handlePinchRetract_inr_two {S : Type w} [TopologicalSpace S] {Λ₁ Λ�
     (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
     (hb_inj : Function.Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (cMap₁ cMap₂ : ℝ × Circle → S)
-    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).1)
-    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).1)
-    (q : ClosedCylinder) (hq : ¬ q.1.1 ≤ 3 / 2) :
+    (hcMap₁_zero : ∀ z : Circle, cMap₁ (0, z) = (g₁ z).val)
+    (hcMap₂_zero : ∀ z : Circle, cMap₂ (0, z) = (g₂ z).val)
+    (q : ClosedCylinder) (hq : ¬ q.val.1 ≤ 3 / 2) :
     handlePinchRetract hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂
-      hcMap₁_zero hcMap₂_zero (GluedSpace.inr hb_inj q) = cMap₂ (2 - q.1.1, q.1.2) := by
-  change (if q.1.1 ≤ 3 / 2 then cMap₁ (q.1.1 - 1, q.1.2) else cMap₂ (2 - q.1.1, q.1.2)) = _
+      hcMap₁_zero hcMap₂_zero (GluedSpace.inr hb_inj q) = cMap₂ (2 - q.val.1, q.val.2) := by
+  change (if q.val.1 ≤ 3 / 2 then cMap₁ (q.val.1 - 1, q.val.2) else cMap₂ (2 - q.val.1, q.val.2)) =
+      _
   simp only [hq, ↓reduceIte]
 
 private theorem lower_cylinder_collar_closed
     (δ₁ : Circle → ℝ)
     (hδ₁_cont : Continuous δ₁) :
-    IsClosed ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}) := by
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  refine isClosed_le (continuous_fst.comp continuous_subtype_val) ?_
+    IsClosed ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}) := by
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  refine isClosed_le (continuous_fst.comp continuous_subtypeVal) ?_
   fun_prop
 
 private theorem upper_cylinder_collar_closed
     (δ₂ : Circle → ℝ)
     (hδ₂_cont : Continuous δ₂) :
-    IsClosed ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}) := by
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
-  refine isClosed_le ?_ (continuous_fst.comp continuous_subtype_val)
+    IsClosed ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}) := by
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
+  refine isClosed_le ?_ (continuous_fst.comp continuous_subtypeVal)
   fun_prop
 
 private theorem middle_cylinder_strip_closed
@@ -1054,13 +1060,13 @@ private theorem middle_cylinder_strip_closed
     (hδ₁_cont : Continuous δ₁)
     (δ₂ : Circle → ℝ)
     (hδ₂_cont : Continuous δ₂) :
-    IsClosed ({q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}) := by
-  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}
-  have hlo : IsClosed {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1} := by
-    refine isClosed_le ?_ (continuous_fst.comp continuous_subtype_val)
+    IsClosed ({q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}) := by
+  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}
+  have hlo : IsClosed {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1} := by
+    refine isClosed_le ?_ (continuous_fst.comp continuous_subtypeVal)
     fun_prop
-  have hhi : IsClosed {q : ClosedCylinder | q.1.1 ≤ 2 - δ₂ q.1.2} := by
-    refine isClosed_le (continuous_fst.comp continuous_subtype_val) ?_
+  have hhi : IsClosed {q : ClosedCylinder | q.val.1 ≤ 2 - δ₂ q.val.2} := by
+    refine isClosed_le (continuous_fst.comp continuous_subtypeVal) ?_
     fun_prop
   exact hlo.inter hhi
 
@@ -1076,21 +1082,21 @@ private theorem handle_map_continuous_on_original_surface
     (g₂ : Circle ≃ₜ ↑(subBd Λ₂))
     (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (e₁ : ↑(univ \ (Λ₁ ∪ Λ₂)) ≃ₜ ↑(range (GluedSpace.inl hb_inj)))
-    (he₁ : ∀ y, (e₁ y).1 = GluedSpace.inl hb_inj y)
+    (he₁ : ∀ y, (e₁ y).val = GluedSpace.inl hb_inj y)
     (f_XII : (GluedSpace hb_inj) → S)
     (hf_inl : ∀ (y : ↑(univ \ (Λ₁ ∪ Λ₂))), f_XII (GluedSpace.inl hb_inj y) = ↑y) :
     ContinuousOn f_XII (range (GluedSpace.inl hb_inj)) := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   rw [continuousOn_iff_continuous_domRestrict]
-  have hcongr : S₁.domRestrict f_XII = fun x : ↥S₁ => (e₁.symm x).1 := by
+  have hcongr : S₁.domRestrict f_XII = fun x : ↥S₁ => (e₁.symm x).val := by
     ext x
-    have hx : x.1 = GluedSpace.inl hb_inj (e₁.symm x) := by
+    have hx : x.val = GluedSpace.inl hb_inj (e₁.symm x) := by
       rw [← he₁, e₁.apply_symm_apply]
-    change f_XII x.1 = (e₁.symm x).1
+    change f_XII x.val = (e₁.symm x).val
     rw [hx, hf_inl]
   rw [hcongr]
-  exact continuous_subtype_val.comp e₁.symm.continuous
+  exact continuous_subtypeVal.comp e₁.symm.continuous
 
 private theorem handle_map_continuous_on_lower_collar
     {S : Type w}
@@ -1108,31 +1114,33 @@ private theorem handle_map_continuous_on_lower_collar
     (hδ₁_bd : ∀ (z : Circle), 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hcMap₁_cont : Continuous cMap₁)
     (e₂ : ↑ClosedCylinder ≃ₜ ↑(range (GluedSpace.inr hb_inj)))
-    (he₂ : ∀ q, (e₂ q).1 = GluedSpace.inr hb_inj q)
+    (he₂ : ∀ q, (e₂ q).val = GluedSpace.inr hb_inj q)
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ (q.1.1 - 1, q.1.2)) :
-    ContinuousOn f_XII (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}))
+    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₁ (q.val.1 - 1, q.val.2)) :
+    ContinuousOn f_XII (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}))
       := by
   let S' := GluedSpace hb_inj
   let S₂ := range (GluedSpace.inr hb_inj)
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   have hsub : C_col₁ ⊆ S₂ := image_subset_range _ _
   rw [continuousOn_iff_continuous_domRestrict]
   have hcongr : C_col₁.domRestrict f_XII =
       fun x : ↥C_col₁ =>
-        cMap₁ ((e₂.symm ⟨x.1, hsub x.2⟩).1.1 - 1, (e₂.symm ⟨x.1, hsub x.2⟩).1.2) := by
+        cMap₁ ((e₂.symm ⟨x.val, hsub x.property⟩).val.1 - 1, (e₂.symm ⟨x.val,
+            hsub x.property⟩).val.2) := by
     ext ⟨_, ⟨q, hq, rfl⟩⟩
-    have hq_le : q.1.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.1.2).2, show q.1.1 ≤ 1 + δ₁ q.1.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
+        show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
     have hmem2 : GluedSpace.inr hb_inj q ∈ S₂ := ⟨q, rfl⟩
     have he₂_q : e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩ = q := by
       have hEq : (⟨GluedSpace.inr hb_inj q, hmem2⟩ : S₂) = e₂ q :=
         Subtype.ext (he₂ q).symm
       rw [hEq, e₂.symm_apply_apply]
     change f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ ((e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).1.1 - 1,
-        (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).1.2)
+      cMap₁ ((e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).val.1 - 1,
+        (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).val.2)
     rw [he₂_q, hf_inr_one q hq_le]
   rw [hcongr]
   refine hcMap₁_cont.comp ?_
@@ -1154,32 +1162,33 @@ private theorem handle_map_continuous_on_upper_collar
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hcMap₂_cont : Continuous cMap₂)
     (e₂ : ↑ClosedCylinder ≃ₜ ↑(range (GluedSpace.inr hb_inj)))
-    (he₂ : ∀ q, (e₂ q).1 = GluedSpace.inr hb_inj q)
+    (he₂ : ∀ q, (e₂ q).val = GluedSpace.inr hb_inj q)
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - q.1.1, q.1.2)) :
-    ContinuousOn f_XII (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}))
+    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₂ (2 - q.val.1, q.val.2)) :
+    ContinuousOn f_XII (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}))
       := by
   let S' := GluedSpace hb_inj
   let S₂ := range (GluedSpace.inr hb_inj)
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   have hsub : C_col₂ ⊆ S₂ := image_subset_range _ _
   rw [continuousOn_iff_continuous_domRestrict]
   have hcongr : C_col₂.domRestrict f_XII =
       fun x : ↥C_col₂ =>
-        cMap₂ (2 - (e₂.symm ⟨x.1, hsub x.2⟩).1.1, (e₂.symm ⟨x.1, hsub x.2⟩).1.2) := by
+        cMap₂ (2 - (e₂.symm ⟨x.val, hsub x.property⟩).val.1, (e₂.symm ⟨x.val,
+            hsub x.property⟩).val.2) := by
     ext ⟨_, ⟨q, hq, rfl⟩⟩
-    have hq_not : ¬ q.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₂_bd q.1.2).2, show 2 - δ₂ q.1.2 ≤ q.1.1 from hq]
+    have hq_not : ¬ q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₂_bd q.val.2).2, show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
     have hmem2 : GluedSpace.inr hb_inj q ∈ S₂ := ⟨q, rfl⟩
     have he₂_q : e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩ = q := by
       have hEq : (⟨GluedSpace.inr hb_inj q, hmem2⟩ : S₂) = e₂ q :=
         Subtype.ext (he₂ q).symm
       rw [hEq, e₂.symm_apply_apply]
     change f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).1.1,
-        (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).1.2)
+      cMap₂ (2 - (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).val.1,
+        (e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩).val.2)
     rw [he₂_q, hf_inr_two q hq_not]
   rw [hcongr]
   refine hcMap₂_cont.comp ?_
@@ -1197,7 +1206,7 @@ private theorem handle_map_image_of_original_surface
     (g₂ : Circle ≃ₜ ↑(subBd Λ₂))
     (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.1) :
+    (hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.val) :
     f_XII '' (range (GluedSpace.inl hb_inj)) = univ \ (Λ₁ ∪ Λ₂) := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
@@ -1205,7 +1214,7 @@ private theorem handle_map_image_of_original_surface
   constructor
   · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
     rw [hf_inl]
-    exact x.2
+    exact x.property
   · intro hy
     exact ⟨GluedSpace.inl hb_inj ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, hf_inl _⟩
 
@@ -1226,26 +1235,27 @@ private theorem handle_map_image_of_lower_collar
     (hδ₁_bd : ∀ (z : Circle), 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hcMap₁_collar : cMap₁ '' {p | 0 ≤ p.1 ∧ p.1 ≤ δ₁ p.2} = closure Λ₁ \ D₁)
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ (q.1.1 - 1, q.1.2)) :
-    f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2})) = closure
+    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₁ (q.val.1 - 1, q.val.2)) :
+    f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2})) = closure
       Λ₁ \ D₁ := by
   let S' := GluedSpace hb_inj
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   rw [← hcMap₁_collar]
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_le : q.1.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.1.2).2, show q.1.1 ≤ 1 + δ₁ q.1.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
+        show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
     rw [hf_inr_one q hq_le]
-    have hq₁ : q.1.1 ≤ 1 + δ₁ q.1.2 := hq
-    exact ⟨(q.1.1 - 1, q.1.2), ⟨by linarith [q.2.1.1], by linarith⟩, rfl⟩
+    have hq₁ : q.val.1 ≤ 1 + δ₁ q.val.2 := hq
+    exact ⟨(q.val.1 - 1, q.val.2), ⟨by linarith [q.property.1.1], by linarith⟩, rfl⟩
   · rintro ⟨p, ⟨hp0, hpδ⟩, rfl⟩
     have hr : 1 + p.1 ∈ Icc (1 : ℝ) 2 := ⟨by linarith, by linarith [(hδ₁_bd p.2).2]⟩
     let q : ClosedCylinder := ⟨(1 + p.1, p.2), hr, mem_univ _⟩
     have hq_col : q ∈ A_col₁ := by dsimp [A_col₁, q]; linarith
-    have hq_le : q.1.1 ≤ 3 / 2 := by dsimp [q]; linarith [(hδ₁_bd p.2).2]
+    have hq_le : q.val.1 ≤ 3 / 2 := by dsimp [q]; linarith [(hδ₁_bd p.2).2]
     refine ⟨GluedSpace.inr hb_inj q, ⟨q, hq_col, rfl⟩, ?_⟩
     rw [hf_inr_one q hq_le]
     dsimp [q]
@@ -1268,27 +1278,27 @@ private theorem handle_map_image_of_upper_collar
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hcMap₂_collar : cMap₂ '' {p | 0 ≤ p.1 ∧ p.1 ≤ δ₂ p.2} = closure Λ₂ \ D₂)
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - q.1.1, q.1.2)) :
-    f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1})) = closure
+    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₂ (2 - q.val.1, q.val.2)) :
+    f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1})) = closure
       Λ₂ \ D₂ := by
   let S' := GluedSpace hb_inj
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   rw [← hcMap₂_collar]
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_not : ¬ q.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₂_bd q.1.2).2, show 2 - δ₂ q.1.2 ≤ q.1.1 from hq]
+    have hq_not : ¬ q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₂_bd q.val.2).2, show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
     rw [hf_inr_two q hq_not]
-    exact ⟨(2 - q.1.1, q.1.2), ⟨by linarith [q.2.1.2], by linarith [show 2 - δ₂ q.1.2
-      ≤ q.1.1 from hq]⟩, rfl⟩
+    exact ⟨(2 - q.val.1, q.val.2), ⟨by linarith [q.property.1.2], by linarith [show 2 - δ₂ q.val.2
+      ≤ q.val.1 from hq]⟩, rfl⟩
   · rintro ⟨p, ⟨hp0, hpδ⟩, rfl⟩
     have hr : 2 - p.1 ∈ Icc (1 : ℝ) 2 := ⟨by linarith [(hδ₂_bd p.2).2], by linarith⟩
     let q : ClosedCylinder := ⟨(2 - p.1, p.2), hr, mem_univ _⟩
     have hq_col : q ∈ A_col₂ := by dsimp [A_col₂, q]; linarith
-    have hq_not : ¬ q.1.1 ≤ 3 / 2 := by dsimp [q]; linarith [(hδ₂_bd p.2).2]
+    have hq_not : ¬ q.val.1 ≤ 3 / 2 := by dsimp [q]; linarith [(hδ₂_bd p.2).2]
     refine ⟨GluedSpace.inr hb_inj q, ⟨q, hq_col, rfl⟩, ?_⟩
     rw [hf_inr_two q hq_not]
     dsimp [q]
@@ -1312,17 +1322,18 @@ private theorem lower_collar_interior_maps_inside_disc
     (hcMap₁_inj : InjOn cMap₁ {p | 0 ≤ p.1 ∧ p.1 ≤ δ₁ p.2})
     (hcMap₁_zero : ∀ (z : Circle), cMap₁ (0, z) = ↑(g₁ z))
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ (q.1.1 - 1, q.1.2))
-    (hf_img_col₁ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁
-      q.1.2})) = closure Λ₁ \ D₁) :
-    ∀ q ∈ ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}), 1 < q.1.1 → f_XII (GluedSpace.inr
+    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₁ (q.val.1 - 1, q.val.2))
+    (hf_img_col₁ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁
+      q.val.2})) = closure Λ₁ \ D₁) :
+    ∀ q ∈ ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}), 1 < q.val.1 → f_XII (GluedSpace.inr
       hb_inj q) ∈ Λ₁ := by
   let S' := GluedSpace hb_inj
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   intro q hq hq1
-  have hq_le : q.1.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.1.2).2, show q.1.1 ≤ 1 + δ₁ q.1.2 from hq]
+  have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
+      show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
   have hmem_col : f_XII (GluedSpace.inr hb_inj q) ∈ closure Λ₁ \ D₁ := by
     rw [← hf_img_col₁]
     exact ⟨GluedSpace.inr hb_inj q, ⟨q, hq, rfl⟩, rfl⟩
@@ -1331,12 +1342,12 @@ private theorem lower_collar_interior_maps_inside_disc
     rw [subBd_eq_frontier, hΛ₁_open.frontier_eq]
     exact ⟨hmem_col.1, hnot_Λ₁⟩
   let z := g₁.symm ⟨f_XII (GluedSpace.inr hb_inj q), hbd⟩
-  have hcz : cMap₁ (0, z) = cMap₁ (q.1.1 - 1, q.1.2) := by
+  have hcz : cMap₁ (0, z) = cMap₁ (q.val.1 - 1, q.val.2) := by
     rw [hcMap₁_zero z, ← hf_inr_one q hq_le]
     exact congrArg Subtype.val (g₁.apply_symm_apply ⟨f_XII (GluedSpace.inr hb_inj q), hbd⟩)
   have hinj := hcMap₁_inj ⟨le_rfl, (hδ₁_bd z).1⟩
-    ⟨by linarith [q.2.1.1], by linarith [show q.1.1 ≤ 1 + δ₁ q.1.2 from hq]⟩ hcz
-  have : (0 : ℝ) = q.1.1 - 1 := congrArg Prod.fst hinj
+    ⟨by linarith [q.property.1.1], by linarith [show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]⟩ hcz
+  have : (0 : ℝ) = q.val.1 - 1 := congrArg Prod.fst hinj
   linarith
 
 private theorem upper_collar_interior_maps_inside_disc
@@ -1357,17 +1368,18 @@ private theorem upper_collar_interior_maps_inside_disc
     (hcMap₂_inj : InjOn cMap₂ {p | 0 ≤ p.1 ∧ p.1 ≤ δ₂ p.2})
     (hcMap₂_zero : ∀ (z : Circle), cMap₂ (0, z) = ↑(g₂ z))
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - q.1.1, q.1.2))
-    (hf_img_col₂ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤
-      q.1.1})) = closure Λ₂ \ D₂) :
-    ∀ q ∈ ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}), q.1.1 < 2 → f_XII (GluedSpace.inr
+    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₂ (2 - q.val.1, q.val.2))
+    (hf_img_col₂ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+      q.val.1})) = closure Λ₂ \ D₂) :
+    ∀ q ∈ ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}), q.val.1 < 2 → f_XII (GluedSpace.inr
       hb_inj q) ∈ Λ₂ := by
   let S' := GluedSpace hb_inj
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   intro q hq hq2
-  have hq_not : ¬ q.1.1 ≤ 3 / 2 := by linarith [(hδ₂_bd q.1.2).2, show 2 - δ₂ q.1.2 ≤ q.1.1 from hq]
+  have hq_not : ¬ q.val.1 ≤ 3 / 2 := by linarith [(hδ₂_bd q.val.2).2,
+      show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
   have hmem_col : f_XII (GluedSpace.inr hb_inj q) ∈ closure Λ₂ \ D₂ := by
     rw [← hf_img_col₂]
     exact ⟨GluedSpace.inr hb_inj q, ⟨q, hq, rfl⟩, rfl⟩
@@ -1376,12 +1388,12 @@ private theorem upper_collar_interior_maps_inside_disc
     rw [subBd_eq_frontier, hΛ₂_open.frontier_eq]
     exact ⟨hmem_col.1, hnot_Λ₂⟩
   let z := g₂.symm ⟨f_XII (GluedSpace.inr hb_inj q), hbd⟩
-  have hcz : cMap₂ (0, z) = cMap₂ (2 - q.1.1, q.1.2) := by
+  have hcz : cMap₂ (0, z) = cMap₂ (2 - q.val.1, q.val.2) := by
     rw [hcMap₂_zero z, ← hf_inr_two q hq_not]
     exact congrArg Subtype.val (g₂.apply_symm_apply ⟨f_XII (GluedSpace.inr hb_inj q), hbd⟩)
   have hinj := hcMap₂_inj ⟨le_rfl, (hδ₂_bd z).1⟩
-    ⟨by linarith [q.2.1.2], by linarith [show 2 - δ₂ q.1.2 ≤ q.1.1 from hq]⟩ hcz
-  have : (0 : ℝ) = 2 - q.1.1 := congrArg Prod.fst hinj
+    ⟨by linarith [q.property.1.2], by linarith [show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]⟩ hcz
+  have : (0 : ℝ) = 2 - q.val.1 := congrArg Prod.fst hinj
   linarith
 
 private theorem handle_map_complement_has_original_preimage
@@ -1397,38 +1409,39 @@ private theorem handle_map_complement_has_original_preimage
     (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (δ₁ δ₂ : Circle → ℝ)
     (f_XII : (GluedSpace hb_inj) → S)
-    (hcol₁_interior : ∀ q ∈ ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}), 1 < q.1.1 → f_XII
+    (hcol₁_interior : ∀ q ∈ ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}), 1 < q.val.1 → f_XII
       (GluedSpace.inr hb_inj q) ∈ Λ₁)
-    (hcol₂_interior : ∀ q ∈ ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}), q.1.1 < 2 → f_XII
+    (hcol₂_interior : ∀ q ∈ ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}), q.val.1 < 2 → f_XII
       (GluedSpace.inr hb_inj q) ∈ Λ₂) :
     ∀ x ∈ ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder |
-      q.1.1 ≤ 1 + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤
-      q.1.1}))), f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ (range (GluedSpace.inl hb_inj)) := by
+      q.val.1 ≤ 1 + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj ''
+          ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+      q.val.1}))), f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ (range (GluedSpace.inl hb_inj)) := by
   let b := handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   let P₁_XII := S₁ ∪ C_col₁ ∪ C_col₂
   rintro x ((hx | ⟨q, hq, rfl⟩) | ⟨q, hq, rfl⟩) hfx
   · exact hx
-  · rcases eq_or_lt_of_le q.2.1.1 with hr1 | hr1
+  · rcases eq_or_lt_of_le q.property.1.1 with hr1 | hr1
     · have hq_bd : q ∈ bd ↥ClosedCylinder := by
         rw [bd_cylinder]
         left
-        refine ⟨q.1.2, ?_⟩
+        refine ⟨q.val.2, ?_⟩
         ext
         · exact hr1
         · rfl
       exact ⟨b ⟨q, hq_bd⟩, (GluedSpace.inl_eq_inr hb_inj).mpr ⟨hq_bd, rfl⟩⟩
     · exact (hfx.2 (.inl (hcol₁_interior q hq hr1))).elim
-  · rcases eq_or_lt_of_le q.2.1.2 with hr2 | hr2
+  · rcases eq_or_lt_of_le q.property.1.2 with hr2 | hr2
     · have hq_bd : q ∈ bd ↥ClosedCylinder := by
         rw [bd_cylinder]
         right
-        refine ⟨q.1.2, ?_⟩
+        refine ⟨q.val.2, ?_⟩
         ext
         · exact hr2.symm
         · rfl
@@ -1457,59 +1470,59 @@ private theorem handle_map_injective_on_complement
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hcMap₂_inj : InjOn cMap₂ {p | 0 ≤ p.1 ∧ p.1 ≤ δ₂ p.2})
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.1)
-    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ (q.1.1 - 1, q.1.2))
-    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - q.1.1, q.1.2))
-    (hf_img_col₁ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁
-      q.1.2})) = closure Λ₁ \ D₁)
-    (hf_img_col₂ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤
-      q.1.1})) = closure Λ₂ \ D₂)
+    (hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.val)
+    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₁ (q.val.1 - 1, q.val.2))
+    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₂ (2 - q.val.1, q.val.2))
+    (hf_img_col₁ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁
+      q.val.2})) = closure Λ₁ \ D₁)
+    (hf_img_col₂ : f_XII '' (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+      q.val.1})) = closure Λ₂ \ D₂)
     (hf_mem_S₁_of_compl : ∀ x ∈ ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q :
-      ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder
-      | 2 - δ₂ q.1.2 ≤ q.1.1}))), f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ (range (GluedSpace.inl
+      ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder
+      | 2 - δ₂ q.val.2 ≤ q.val.1}))), f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ (range (GluedSpace.inl
       hb_inj))) :
     let E := ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj ''
-      ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj ''
-        ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1})))
-    Injective (fun x : ↥E => f_XII x.1) := by
+      ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj ''
+        ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1})))
+    Injective (fun x : ↥E => f_XII x.val) := by
   dsimp only
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   let P₁_XII := S₁ ∪ C_col₁ ∪ C_col₂
-  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.1
+  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.val
   intro ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩ hfx
   apply Subtype.ext
   change f_XII x₁ = f_XII x₂ at hfx
   have hcol₁_inj : Set.InjOn f_XII C_col₁ := by
     rintro _ ⟨q₁, hq₁, rfl⟩ _ ⟨q₂, hq₂, rfl⟩ heq
-    have hq₁_le : q₁.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₁_bd q₁.1.2).2, show q₁.1.1 ≤ 1 + δ₁ q₁.1.2 from hq₁]
-    have hq₂_le : q₂.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₁_bd q₂.1.2).2, show q₂.1.1 ≤ 1 + δ₁ q₂.1.2 from hq₂]
+    have hq₁_le : q₁.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₁_bd q₁.val.2).2, show q₁.val.1 ≤ 1 + δ₁ q₁.val.2 from hq₁]
+    have hq₂_le : q₂.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₁_bd q₂.val.2).2, show q₂.val.1 ≤ 1 + δ₁ q₂.val.2 from hq₂]
     rw [hf_inr_one q₁ hq₁_le, hf_inr_one q₂ hq₂_le] at heq
-    have hq₁_bound : q₁.1.1 ≤ 1 + δ₁ q₁.1.2 := hq₁
-    have hq₂_bound : q₂.1.1 ≤ 1 + δ₁ q₂.1.2 := hq₂
-    have hp := hcMap₁_inj ⟨by linarith [q₁.2.1.1], by linarith⟩
-      ⟨by linarith [q₂.2.1.1], by linarith⟩ heq
+    have hq₁_bound : q₁.val.1 ≤ 1 + δ₁ q₁.val.2 := hq₁
+    have hq₂_bound : q₂.val.1 ≤ 1 + δ₁ q₂.val.2 := hq₂
+    have hp := hcMap₁_inj ⟨by linarith [q₁.property.1.1], by linarith⟩
+      ⟨by linarith [q₂.property.1.1], by linarith⟩ heq
     have h1 := Prod.ext_iff.mp hp
     have hq_eq : q₁ = q₂ := Subtype.ext (Prod.ext (by dsimp at h1; linarith [h1.1]) h1.2)
     rw [hq_eq]
   have hcol₂_inj : Set.InjOn f_XII C_col₂ := by
     rintro _ ⟨q₁, hq₁, rfl⟩ _ ⟨q₂, hq₂, rfl⟩ heq
-    have hq₁_not : ¬ q₁.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₂_bd q₁.1.2).2, show 2 - δ₂ q₁.1.2 ≤ q₁.1.1 from hq₁]
-    have hq₂_not : ¬ q₂.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₂_bd q₂.1.2).2, show 2 - δ₂ q₂.1.2 ≤ q₂.1.1 from hq₂]
+    have hq₁_not : ¬ q₁.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₂_bd q₁.val.2).2, show 2 - δ₂ q₁.val.2 ≤ q₁.val.1 from hq₁]
+    have hq₂_not : ¬ q₂.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₂_bd q₂.val.2).2, show 2 - δ₂ q₂.val.2 ≤ q₂.val.1 from hq₂]
     rw [hf_inr_two q₁ hq₁_not, hf_inr_two q₂ hq₂_not] at heq
-    have hp := hcMap₂_inj ⟨by linarith [q₁.2.1.2], by linarith [show 2 - δ₂ q₁.1.2
-      ≤ q₁.1.1 from hq₁]⟩
-      ⟨by linarith [q₂.2.1.2], by linarith [show 2 - δ₂ q₂.1.2 ≤ q₂.1.1 from hq₂]⟩ heq
+    have hp := hcMap₂_inj ⟨by linarith [q₁.property.1.2], by linarith [show 2 - δ₂ q₁.val.2
+      ≤ q₁.val.1 from hq₁]⟩
+      ⟨by linarith [q₂.property.1.2], by linarith [show 2 - δ₂ q₂.val.2 ≤ q₂.val.1 from hq₂]⟩ heq
     have h1 := Prod.ext_iff.mp hp
     have hq_eq : q₁ = q₂ := Subtype.ext (Prod.ext (by dsimp at h1; linarith [h1.1]) h1.2)
     rw [hq_eq]
@@ -1525,7 +1538,7 @@ private theorem handle_map_injective_on_complement
     · have hx₁_col₁ : x₁ ∈ C_col₁ := by
         rcases hx₁ with (⟨y, rfl⟩ | hx₁_col₁) | hx₁_col₂
         · rw [hf_inl] at h_in_1
-          exact (y.2.2 (.inl h_in_1)).elim
+          exact (y.property.2 (.inl h_in_1)).elim
         · exact hx₁_col₁
         · have h_cl2 : f_XII x₁ ∈ closure Λ₂ \ D₂ :=
             hf_img_col₂ ▸ mem_image_of_mem f_XII hx₁_col₂
@@ -1534,7 +1547,7 @@ private theorem handle_map_injective_on_complement
         have h_in_1' : f_XII x₂ ∈ Λ₁ := hfx ▸ h_in_1
         rcases hx₂ with (⟨y, rfl⟩ | hx₂_col₁) | hx₂_col₂
         · rw [hf_inl] at h_in_1'
-          exact (y.2.2 (.inl h_in_1')).elim
+          exact (y.property.2 (.inl h_in_1')).elim
         · exact hx₂_col₁
         · have h_cl2 : f_XII x₂ ∈ closure Λ₂ \ D₂ :=
             hf_img_col₂ ▸ mem_image_of_mem f_XII hx₂_col₂
@@ -1543,7 +1556,7 @@ private theorem handle_map_injective_on_complement
     · have hx₁_col₂ : x₁ ∈ C_col₂ := by
         rcases hx₁ with (⟨y, rfl⟩ | hx₁_col₁) | hx₁_col₂
         · rw [hf_inl] at h_in_2
-          exact (y.2.2 (.inr h_in_2)).elim
+          exact (y.property.2 (.inr h_in_2)).elim
         · have h_cl1 : f_XII x₁ ∈ closure Λ₁ \ D₁ :=
             hf_img_col₁ ▸ mem_image_of_mem f_XII hx₁_col₁
           exact (Set.disjoint_left.mp hd h_cl1.1 (subset_closure h_in_2)).elim
@@ -1552,7 +1565,7 @@ private theorem handle_map_injective_on_complement
         have h_in_2' : f_XII x₂ ∈ Λ₂ := hfx ▸ h_in_2
         rcases hx₂ with (⟨y, rfl⟩ | hx₂_col₁) | hx₂_col₂
         · rw [hf_inl] at h_in_2'
-          exact (y.2.2 (.inr h_in_2')).elim
+          exact (y.property.2 (.inr h_in_2')).elim
         · have h_cl1 : f_XII x₂ ∈ closure Λ₁ \ D₁ :=
             hf_img_col₁ ▸ mem_image_of_mem f_XII hx₂_col₁
           exact (Set.disjoint_left.mp hd h_cl1.1 (subset_closure h_in_2')).elim
@@ -1572,19 +1585,19 @@ private theorem pinched_cylinder_maps_onto_middle_strip
     (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂))
     (δ₁ : Circle → ℝ)
     (δ₂ : Circle → ℝ)
-    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.1.2 ≤ p.1.1 ∧ p.1.1
-      ≤ 2 - δ₂ p.1.2}) :
+    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.val.2 ≤ p.val.1 ∧ p.val.1
+      ≤ 2 - δ₂ p.val.2}) :
     range (fun p : ClosedCylinder => GluedSpace.inr hb_inj ↑(e_pinch p)) =
       (GluedSpace.inr hb_inj '' ({q :
-      ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2})) := by
+      ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2})) := by
   let S' := GluedSpace hb_inj
-  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}
+  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}
   let P₂_XII := GluedSpace.inr hb_inj '' A_mid
   let j_P₂ := fun p : ClosedCylinder => GluedSpace.inr hb_inj ↑(e_pinch p)
   ext x
   constructor
   · rintro ⟨p, rfl⟩
-    exact ⟨(e_pinch p).1, (e_pinch p).2, rfl⟩
+    exact ⟨(e_pinch p).val, (e_pinch p).property, rfl⟩
   · rintro ⟨q, hq, rfl⟩
     exact ⟨e_pinch.symm ⟨q, hq⟩, by dsimp [j_P₂]; rw [e_pinch.apply_symm_apply]⟩
 
@@ -1602,16 +1615,17 @@ private theorem handle_pieces_cover_glued_surface
     (hU_eq : range (GluedSpace.inl hb_inj) ∪ range (GluedSpace.inr hb_inj) = univ)
     (δ₁ : Circle → ℝ)
     (δ₂ : Circle → ℝ) :
-    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1
-      + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1})))
-      ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂
-      q.1.2})) = univ := by
+    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1
+      + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+          q.val.1})))
+      ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂
+      q.val.2})) = univ := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   let S₂ := range (GluedSpace.inr hb_inj)
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
-  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
+  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   let P₁_XII := S₁ ∪ C_col₁ ∪ C_col₂
@@ -1620,9 +1634,9 @@ private theorem handle_pieces_cover_glued_surface
   refine ⟨fun _ => mem_univ _, fun _ => ?_⟩
   obtain hx1 | ⟨q, rfl⟩ : x ∈ S₁ ∪ S₂ := hU_eq.symm ▸ mem_univ x
   · exact .inl (.inl (.inl hx1))
-  · by_cases h1 : q.1.1 ≤ 1 + δ₁ q.1.2
+  · by_cases h1 : q.val.1 ≤ 1 + δ₁ q.val.2
     · exact .inl (.inl (.inr ⟨q, h1, rfl⟩))
-    · by_cases h2 : 2 - δ₂ q.1.2 ≤ q.1.1
+    · by_cases h2 : 2 - δ₂ q.val.2 ≤ q.val.1
       · exact .inl (.inr ⟨q, h2, rfl⟩)
       · exact .inr ⟨q, ⟨le_of_not_ge h1, le_of_not_ge h2⟩, rfl⟩
 
@@ -1642,26 +1656,28 @@ private theorem handle_pieces_meet_at_pinched_cuffs
     (δ₂ : Circle → ℝ)
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hiUnion2 : ∀ {α : Type w} (f : Fin 2 → Set α), ⋃ i, f i = f 0 ∪ f 1)
-    (hC0_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}),
-      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 0 ⊆ ((range
-      (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁
-      q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}))))
-    (hC1_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}),
-      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 1 ⊆ ((range
-      (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1 + δ₁
-      q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1})))) :
-    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1
-      + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1})))
-      ∩ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂
-      q.1.2})) = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁
-      q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) i := by
+    (hC0_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}),
+      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 0 ⊆ ((range
+      (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁
+      q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}))))
+    (hC1_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}),
+      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 1 ⊆ ((range
+      (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1 + δ₁
+      q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1})))) :
+    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1
+      + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+          q.val.1})))
+      ∩ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂
+      q.val.2})) = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁
+      q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) i :=
+          by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
-  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
+  let A_mid := {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   let P₁_XII := S₁ ∪ C_col₁ ∪ C_col₂
@@ -1676,12 +1692,12 @@ private theorem handle_pieces_meet_at_pinched_cuffs
       rcases handleGlueMap_fst_eq_one_or_two ⟨q, hq_bd⟩ with hr1 | hr2
       · left
         refine ⟨q, ?_, rfl⟩
-        change q.1.1 = 1 + δ₁ q.1.2
-        linarith [hr1, hq_mid.1, (hδ₁_bd q.1.2).1]
+        change q.val.1 = 1 + δ₁ q.val.2
+        linarith [hr1, hq_mid.1, (hδ₁_bd q.val.2).1]
       · right
         refine ⟨q, ?_, rfl⟩
-        change q.1.1 = 2 - δ₂ q.1.2
-        linarith [hr2, hq_mid.2, (hδ₂_bd q.1.2).1]
+        change q.val.1 = 2 - δ₂ q.val.2
+        linarith [hr2, hq_mid.2, (hδ₂_bd q.val.2).1]
     · obtain rfl := GluedSpace.inr_injective hb_inj he₁
       left
       exact ⟨q₁, le_antisymm hq₁ hq_mid.1, rfl⟩
@@ -1690,9 +1706,9 @@ private theorem handle_pieces_meet_at_pinched_cuffs
       exact ⟨q₂, le_antisymm hq_mid.2 hq₂, rfl⟩
   · rintro (⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩)
     · refine ⟨hC0_sub_P₁ ⟨q, hq, rfl⟩, ⟨q, ⟨le_of_eq hq.symm, ?_⟩, rfl⟩⟩
-      linarith [show q.1.1 = 1 + δ₁ q.1.2 from hq, (hδ₁_bd q.1.2).2, (hδ₂_bd q.1.2).2]
+      linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq, (hδ₁_bd q.val.2).2, (hδ₂_bd q.val.2).2]
     · refine ⟨hC1_sub_P₁ ⟨q, hq, rfl⟩, ⟨q, ⟨?_, le_of_eq hq⟩, rfl⟩⟩
-      linarith [show q.1.1 = 2 - δ₂ q.1.2 from hq, (hδ₁_bd q.1.2).2, (hδ₂_bd q.1.2).2]
+      linarith [show q.val.1 = 2 - δ₂ q.val.2 from hq, (hδ₁_bd q.val.2).2, (hδ₂_bd q.val.2).2]
 
 private theorem handle_map_image_of_lower_pinched_cuff
     {S : Type w}
@@ -1711,29 +1727,30 @@ private theorem handle_map_image_of_lower_pinched_cuff
     (hδ₁_bd : ∀ (z : Circle), 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hcMap₁_bd : cMap₁ '' {p | p.1 = δ₁ p.2} = subBd D₁)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2})
+    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2})
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₁ (q.1.1 - 1, q.1.2)) :
+    (hf_inr_one : ∀ (q : ↑ClosedCylinder), q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₁ (q.val.1 - 1, q.val.2)) :
     f_XII '' C_XII 0 = subBd D₁ := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
   change f_XII '' (GluedSpace.inr hb_inj '' A_cuff₁) = subBd D₁
   rw [← hcMap₁_bd]
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_le : q.1.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.1.2).2, show q.1.1 = 1 + δ₁ q.1.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
+        show q.val.1 = 1 + δ₁ q.val.2 from hq]
     rw [hf_inr_one q hq_le]
-    exact ⟨(q.1.1 - 1, q.1.2), by dsimp; linarith [show q.1.1 = 1 + δ₁ q.1.2 from hq], rfl⟩
+    exact ⟨(q.val.1 - 1, q.val.2), by dsimp; linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq], rfl⟩
   · rintro ⟨p, hp_eq, rfl⟩
     have hp_eq' : p.1 = δ₁ p.2 := hp_eq
     have hr : 1 + p.1 ∈ Icc (1 : ℝ) 2 :=
       ⟨by linarith [hp_eq', (hδ₁_bd p.2).1], by linarith [hp_eq', (hδ₁_bd p.2).2]⟩
     let q : ClosedCylinder := ⟨(1 + p.1, p.2), hr, mem_univ _⟩
     have hq_cuff : q ∈ A_cuff₁ := by dsimp [A_cuff₁, q]; linarith
-    have hq_le : q.1.1 ≤ 3 / 2 := by dsimp [q]; linarith [hp_eq', (hδ₁_bd p.2).2]
+    have hq_le : q.val.1 ≤ 3 / 2 := by dsimp [q]; linarith [hp_eq', (hδ₁_bd p.2).2]
     refine ⟨GluedSpace.inr hb_inj q, ⟨q, hq_cuff, rfl⟩, ?_⟩
     rw [hf_inr_one q hq_le]
     dsimp [q]
@@ -1756,30 +1773,30 @@ private theorem handle_map_image_of_upper_pinched_cuff
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hcMap₂_bd : cMap₂ '' {p | p.1 = δ₂ p.2} = subBd D₂)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})
+    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.1.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
-      cMap₂ (2 - q.1.1, q.1.2)) :
+    (hf_inr_two : ∀ (q : ↑ClosedCylinder), ¬q.val.1 ≤ 3 / 2 → f_XII (GluedSpace.inr hb_inj q) =
+      cMap₂ (2 - q.val.1, q.val.2)) :
     f_XII '' C_XII 1 = subBd D₂ := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   change f_XII '' (GluedSpace.inr hb_inj '' A_cuff₂) = subBd D₂
   rw [← hcMap₂_bd]
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_not : ¬ q.1.1 ≤ 3 / 2 := by
-      linarith [(hδ₂_bd q.1.2).2, show q.1.1 = 2 - δ₂ q.1.2 from hq]
+    have hq_not : ¬ q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₂_bd q.val.2).2, show q.val.1 = 2 - δ₂ q.val.2 from hq]
     rw [hf_inr_two q hq_not]
-    exact ⟨(2 - q.1.1, q.1.2), by dsimp; linarith [show q.1.1 = 2 - δ₂ q.1.2 from hq], rfl⟩
+    exact ⟨(2 - q.val.1, q.val.2), by dsimp; linarith [show q.val.1 = 2 - δ₂ q.val.2 from hq], rfl⟩
   · rintro ⟨p, hp_eq, rfl⟩
     have hp_eq' : p.1 = δ₂ p.2 := hp_eq
     have hr : 2 - p.1 ∈ Icc (1 : ℝ) 2 :=
       ⟨by linarith [hp_eq', (hδ₂_bd p.2).2], by linarith [hp_eq', (hδ₂_bd p.2).1]⟩
     let q : ClosedCylinder := ⟨(2 - p.1, p.2), hr, mem_univ _⟩
     have hq_cuff : q ∈ A_cuff₂ := by dsimp [A_cuff₂, q]; linarith
-    have hq_not : ¬ q.1.1 ≤ 3 / 2 := by dsimp [q]; linarith [hp_eq', (hδ₂_bd p.2).2]
+    have hq_not : ¬ q.val.1 ≤ 3 / 2 := by dsimp [q]; linarith [hp_eq', (hδ₂_bd p.2).2]
     refine ⟨GluedSpace.inr hb_inj q, ⟨q, hq_cuff, rfl⟩, ?_⟩
     rw [hf_inr_two q hq_not]
     dsimp [q]
@@ -1803,9 +1820,9 @@ private theorem pinched_cylinder_maps_lower_cuff
     (hδ₂_cont : Continuous δ₂)
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2})
-    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.1.2 ≤ p.1.1 ∧ p.1.1
-      ≤ 2 - δ₂ p.1.2})
+    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2})
+    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.val.2 ≤ p.val.1 ∧ p.val.1
+      ≤ 2 - δ₂ p.val.2})
     (he_pinch : e_pinch = pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd)
     (m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2) :
     (fun p => GluedSpace.inr hb_inj ↑(e_pinch p)) '' range (cylEnd 1 m1) = C_XII 0 := by
@@ -1813,23 +1830,23 @@ private theorem pinched_cylinder_maps_lower_cuff
   subst e_pinch
   let e_pinch := pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd
   let S' := GluedSpace hb_inj
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
   let j_P₂ := fun p : ClosedCylinder => GluedSpace.inr hb_inj ↑(e_pinch p)
   change j_P₂ '' range (cylEnd 1 m1) = GluedSpace.inr hb_inj '' A_cuff₁
   ext x
   constructor
   · rintro ⟨_, ⟨z, rfl⟩, rfl⟩
-    refine ⟨(e_pinch (cylEnd 1 m1 z)).1, ?_, rfl⟩
-    change ((e_pinch (cylEnd 1 m1 z)).1 : ClosedCylinder).1.1 =
-      1 + δ₁ ((e_pinch (cylEnd 1 m1 z)).1 : ClosedCylinder).1.2
+    refine ⟨(e_pinch (cylEnd 1 m1 z)).val, ?_, rfl⟩
+    change ((e_pinch (cylEnd 1 m1 z)).val : ClosedCylinder).val.1 =
+      1 + δ₁ ((e_pinch (cylEnd 1 m1 z)).val : ClosedCylinder).val.2
     rw [pinchCylHomeo_cylEnd_one]
   · rintro ⟨q, hq, rfl⟩
-    refine ⟨cylEnd 1 m1 q.1.2, ⟨q.1.2, rfl⟩, ?_⟩
+    refine ⟨cylEnd 1 m1 q.val.2, ⟨q.val.2, rfl⟩, ?_⟩
     dsimp [j_P₂]
     congr 1
     apply Subtype.ext
     rw [pinchCylHomeo_cylEnd_one]
-    exact Prod.ext (show 1 + δ₁ q.1.2 = q.1.1 from hq.symm) rfl
+    exact Prod.ext (show 1 + δ₁ q.val.2 = q.val.1 from hq.symm) rfl
 
 private theorem pinched_cylinder_maps_upper_cuff
     {S : Type w}
@@ -1849,9 +1866,9 @@ private theorem pinched_cylinder_maps_upper_cuff
     (hδ₂_cont : Continuous δ₂)
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})
-    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.1.2 ≤ p.1.1 ∧ p.1.1
-      ≤ 2 - δ₂ p.1.2})
+    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})
+    (e_pinch : ↑ClosedCylinder ≃ₜ ↑{p : ClosedCylinder | 1 + δ₁ p.val.2 ≤ p.val.1 ∧ p.val.1
+      ≤ 2 - δ₂ p.val.2})
     (he_pinch : e_pinch = pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd)
     (m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2) :
     (fun p => GluedSpace.inr hb_inj ↑(e_pinch p)) '' range (cylEnd 2 m2) = C_XII 1 := by
@@ -1859,23 +1876,23 @@ private theorem pinched_cylinder_maps_upper_cuff
   subst e_pinch
   let e_pinch := pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd
   let S' := GluedSpace hb_inj
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   let j_P₂ := fun p : ClosedCylinder => GluedSpace.inr hb_inj ↑(e_pinch p)
   change j_P₂ '' range (cylEnd 2 m2) = GluedSpace.inr hb_inj '' A_cuff₂
   ext x
   constructor
   · rintro ⟨_, ⟨z, rfl⟩, rfl⟩
-    refine ⟨(e_pinch (cylEnd 2 m2 z)).1, ?_, rfl⟩
-    change ((e_pinch (cylEnd 2 m2 z)).1 : ClosedCylinder).1.1 =
-      2 - δ₂ ((e_pinch (cylEnd 2 m2 z)).1 : ClosedCylinder).1.2
+    refine ⟨(e_pinch (cylEnd 2 m2 z)).val, ?_, rfl⟩
+    change ((e_pinch (cylEnd 2 m2 z)).val : ClosedCylinder).val.1 =
+      2 - δ₂ ((e_pinch (cylEnd 2 m2 z)).val : ClosedCylinder).val.2
     rw [pinchCylHomeo_cylEnd_two]
   · rintro ⟨q, hq, rfl⟩
-    refine ⟨cylEnd 2 m2 q.1.2, ⟨q.1.2, rfl⟩, ?_⟩
+    refine ⟨cylEnd 2 m2 q.val.2, ⟨q.val.2, rfl⟩, ?_⟩
     dsimp [j_P₂]
     congr 1
     apply Subtype.ext
     rw [pinchCylHomeo_cylEnd_two]
-    exact Prod.ext (show 2 - δ₂ q.1.2 = q.1.1 from hq.symm) rfl
+    exact Prod.ext (show 2 - δ₂ q.val.2 = q.val.1 from hq.symm) rfl
 
 private theorem handle_complement_boundary_is_cuff_union
     {S : Type w}
@@ -1902,7 +1919,7 @@ private theorem handle_complement_boundary_is_cuff_union
     (hf_img_C0 : f_XII '' C_XII 0 = subBd D₁)
     (hf_img_C1 : f_XII '' C_XII 1 = subBd D₂)
     (e_P₁ : ↑P₁_XII ≃ₜ ↑(univ \ (D₁ ∪ D₂)))
-    (he_P₁ : ∀ x, (e_P₁ x).1 = f_XII x.1)
+    (he_P₁ : ∀ x, (e_P₁ x).val = f_XII x.val)
     (hXD_bd : bd ↑(univ \ (D₁ ∪ D₂)) = Subtype.val ⁻¹' (subBd D₁ ∪ subBd D₂))
     (hiUnion2 : ∀ {α : Type w} (f : Fin 2 → Set α), ⋃ i, f i = f 0 ∪ f 1)
     (hC0_sub_P₁ : C_XII 0 ⊆ P₁_XII)
@@ -1913,7 +1930,7 @@ private theorem handle_complement_boundary_is_cuff_union
   rw [hiUnion2 C_XII]
   have hsub1 : Subtype.val '' bd ↥P₁_XII ⊆ P₁_XII := by
     rintro _ ⟨x, _, rfl⟩
-    exact x.2
+    exact x.property
   have hsub2 : C_XII 0 ∪ C_XII 1 ⊆ P₁_XII := union_subset hC0_sub_P₁ hC1_sub_P₁
   refine (hf_injOn_P₁.image_eq_image_iff hsub1 hsub2).mp ?_
   rw [image_union, hf_img_C0, hf_img_C1]
@@ -1997,14 +2014,16 @@ private theorem pinched_handle_forms_capped_split
     (P₁_XII : Set (GluedSpace hb_inj))
     (P₂_XII : Set (GluedSpace hb_inj))
     (f_XII : (GluedSpace hb_inj) → S)
-    (hf_img_C0 : f_XII '' (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁
-      q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 0 = subBd
+    (hf_img_C0 : f_XII '' (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁
+      q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 0 =
+          subBd
       D₁)
-    (hf_img_C1 : f_XII '' (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁
-      q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 1 = subBd
+    (hf_img_C1 : f_XII '' (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁
+      q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 1 =
+          subBd
       D₂)
-    (hι_XII_emb : IsClosedEmbedding (fun x : ↥P₁_XII => f_XII x.1))
-    (hι_XII_range : range (fun x : ↥P₁_XII => f_XII x.1) = univ \ (D₁ ∪ D₂))
+    (hι_XII_emb : IsClosedEmbedding (fun x : ↥P₁_XII => f_XII x.val))
+    (hι_XII_range : range (fun x : ↥P₁_XII => f_XII x.val) = univ \ (D₁ ∪ D₂))
     (hP₁_surf : IsSurface ↑P₁_XII)
     (j_P₂ : ↑ClosedCylinder → (GluedSpace hb_inj))
     (hj_P₂_emb : IsClosedEmbedding j_P₂)
@@ -2012,34 +2031,37 @@ private theorem pinched_handle_forms_capped_split
     (m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2)
     (m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2)
     (hj_P₂_cuff₁ : j_P₂ '' range (cylEnd 1 m1) = (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder
-      | q.1.1 = 1 + δ₁ q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂
-      q.1.2})]) 0)
+      | q.val.1 = 1 + δ₁ q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂
+      q.val.2})]) 0)
     (hj_P₂_cuff₂ : j_P₂ '' range (cylEnd 2 m2) = (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder
-      | q.1.1 = 1 + δ₁ q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂
-      q.1.2})]) 1)
+      | q.val.1 = 1 + δ₁ q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂
+      q.val.2})]) 1)
     (hiUnion2 : ∀ {α : Type w} (f : Fin 2 → Set α), ⋃ i, f i = f 0 ∪ f 1)
     (hbd_P₂ : Subtype.val '' bd ↑P₂_XII = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder |
-      q.1.1 = 1 + δ₁ q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂
-      q.1.2})]) i)
-    (hC0_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}),
-      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 0 ⊆ P₁_XII)
-    (hC1_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}),
-      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) 1 ⊆ P₁_XII)
+      q.val.1 = 1 + δ₁ q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂
+      q.val.2})]) i)
+    (hC0_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}),
+      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 0 ⊆ P₁_XII)
+    (hC1_sub_P₁ : (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}),
+      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) 1 ⊆ P₁_XII)
     (hP12_union : P₁_XII ∪ P₂_XII = univ)
-    (hP12_inter : P₁_XII ∩ P₂_XII = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1
-      = 1 + δ₁ q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})])
+    (hP12_inter : P₁_XII ∩ P₂_XII = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1
+      = 1 + δ₁ q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 =
+          2 - δ₂ q.val.2})])
       i)
     (hbd_P₁ : Subtype.val '' bd ↑P₁_XII = ⋃ i, (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder |
-      q.1.1 = 1 + δ₁ q.1.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂
-      q.1.2})]) i) :
-    GM12.IsCappedSplit (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}),
-      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})]) P₁_XII P₂_XII (fun
-      x : ↥P₁_XII => f_XII x.1) ![D₁, D₂] := by
+      q.val.1 = 1 + δ₁ q.val.2}), GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂
+      q.val.2})]) i) :
+    GM12.IsCappedSplit (![GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 1 +
+        δ₁ q.val.2}),
+      GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})]) P₁_XII P₂_XII
+          (fun
+      x : ↥P₁_XII => f_XII x.val) ![D₁, D₂] := by
   let S' := GluedSpace hb_inj
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   let C_XII := ![GluedSpace.inr hb_inj '' A_cuff₁, GluedSpace.inr hb_inj '' A_cuff₂]
-  let ι_XII := fun x : ↥P₁_XII => f_XII x.1
+  let ι_XII := fun x : ↥P₁_XII => f_XII x.val
   refine
     { surface := ⟨hS', hConn'⟩
       isOArc := ?_
@@ -2076,14 +2098,14 @@ private theorem pinched_handle_forms_capped_split
       rintro _ ⟨q₁, hq₁, rfl⟩ ⟨q₂, hq₂, he⟩
       have hq_eq : q₂ = q₁ := GluedSpace.inr_injective hb_inj he
       rw [hq_eq] at hq₂
-      linarith [show q₁.1.1 = 1 + δ₁ q₁.1.2 from hq₁, show q₁.1.1 = 2 - δ₂ q₁.1.2 from hq₂,
-        (hδ₁_bd q₁.1.2).2, (hδ₂_bd q₁.1.2).2]
+      linarith [show q₁.val.1 = 1 + δ₁ q₁.val.2 from hq₁, show q₁.val.1 = 2 - δ₂ q₁.val.2 from hq₂,
+        (hδ₁_bd q₁.val.2).2, (hδ₂_bd q₁.val.2).2]
     · rw [Set.disjoint_left]
       rintro _ ⟨q₁, hq₁, rfl⟩ ⟨q₂, hq₂, he⟩
       have hq_eq : q₂ = q₁ := GluedSpace.inr_injective hb_inj he
       rw [hq_eq] at hq₂
-      linarith [show q₁.1.1 = 2 - δ₂ q₁.1.2 from hq₁, show q₁.1.1 = 1 + δ₁ q₁.1.2 from hq₂,
-        (hδ₁_bd q₁.1.2).2, (hδ₂_bd q₁.1.2).2]
+      linarith [show q₁.val.1 = 2 - δ₂ q₁.val.2 from hq₁, show q₁.val.1 = 1 + δ₁ q₁.val.2 from hq₂,
+        (hδ₁_bd q₁.val.2).2, (hδ₂_bd q₁.val.2).2]
     · exact (hij rfl).elim
   · intro i
     fin_cases i
@@ -2121,17 +2143,19 @@ private theorem handle_complement_off_original_surface_is_unmarked
     (δ₂ : Circle → ℝ)
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hδ₂_zero : ∀ (z : Circle), δ₂ z = 0 ↔ z ∈ W_pts) :
-    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.1.1 ≤ 1
-      + δ₁ q.1.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}))) \
-      (range (GluedSpace.inl hb_inj)) ⊆ (GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1
-      ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}) := by
+    ((range (GluedSpace.inl hb_inj)) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | q.val.1 ≤ 1
+      + δ₁ q.val.2})) ∪ (GluedSpace.inr hb_inj '' ({q : ClosedCylinder | 2 - δ₂ q.val.2 ≤
+          q.val.1}))) \
+      (range (GluedSpace.inl hb_inj)) ⊆ (GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1
+      ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}) := by
   let b := handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉
+  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧
+      q.val.2 ∉
     W_pts}
-  let A_col₁ := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   let P₁_XII := S₁ ∪ C_col₁ ∪ C_col₂
@@ -2139,21 +2163,23 @@ private theorem handle_complement_off_original_surface_is_unmarked
   · exact (hx_not_S₁ hx1).elim
   · have hq_not_bd : q ∉ bd ↥ClosedCylinder := fun hbd =>
       hx_not_S₁ ⟨b ⟨q, hbd⟩, (GluedSpace.inl_eq_inr hb_inj).mpr ⟨hbd, rfl⟩⟩
-    have hq1 : 1 < q.1.1 := lt_of_le_of_ne q.2.1.1 fun hr1 =>
-      hq_not_bd (by rw [bd_cylinder]; exact .inl ⟨q.1.2, Subtype.ext (Prod.ext hr1 rfl)⟩)
-    have hq2 : q.1.1 < 2 := by linarith [show q.1.1 ≤ 1 + δ₁ q.1.2 from hq, (hδ₁_bd q.1.2).2]
-    have hqW : q.1.2 ∉ W_pts := fun hw => by
-      have h0 := (hδ₁_zero q.1.2).mpr hw
-      linarith [show q.1.1 ≤ 1 + δ₁ q.1.2 from hq]
+    have hq1 : 1 < q.val.1 := lt_of_le_of_ne q.property.1.1 fun hr1 =>
+      hq_not_bd (by rw [bd_cylinder]; exact .inl ⟨q.val.2, Subtype.ext (Prod.ext hr1 rfl)⟩)
+    have hq2 : q.val.1 < 2 := by linarith [show q.val.1 ≤ 1 + δ₁ q.val.2 from hq,
+        (hδ₁_bd q.val.2).2]
+    have hqW : q.val.2 ∉ W_pts := fun hw => by
+      have h0 := (hδ₁_zero q.val.2).mpr hw
+      linarith [show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
     exact ⟨q, ⟨hq1, hq2, hqW⟩, rfl⟩
   · have hq_not_bd : q ∉ bd ↥ClosedCylinder := fun hbd =>
       hx_not_S₁ ⟨b ⟨q, hbd⟩, (GluedSpace.inl_eq_inr hb_inj).mpr ⟨hbd, rfl⟩⟩
-    have hq1 : 1 < q.1.1 := by linarith [show 2 - δ₂ q.1.2 ≤ q.1.1 from hq, (hδ₂_bd q.1.2).2]
-    have hq2 : q.1.1 < 2 := lt_of_le_of_ne q.2.1.2 fun hr2 =>
-      hq_not_bd (by rw [bd_cylinder]; exact .inr ⟨q.1.2, Subtype.ext (Prod.ext hr2.symm rfl)⟩)
-    have hqW : q.1.2 ∉ W_pts := fun hw => by
-      have h0 := (hδ₂_zero q.1.2).mpr hw
-      linarith [show 2 - δ₂ q.1.2 ≤ q.1.1 from hq]
+    have hq1 : 1 < q.val.1 := by linarith [show 2 - δ₂ q.val.2 ≤ q.val.1 from hq,
+        (hδ₂_bd q.val.2).2]
+    have hq2 : q.val.1 < 2 := lt_of_le_of_ne q.property.1.2 fun hr2 =>
+      hq_not_bd (by rw [bd_cylinder]; exact .inr ⟨q.val.2, Subtype.ext (Prod.ext hr2.symm rfl)⟩)
+    have hqW : q.val.2 ∉ W_pts := fun hw => by
+      have h0 := (hδ₂_zero q.val.2).mpr hw
+      linarith [show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
     exact ⟨q, ⟨hq1, hq2, hqW⟩, rfl⟩
 
 private theorem marked_lower_cylinder_end_on_pinched_cuff
@@ -2171,12 +2197,12 @@ private theorem marked_lower_cylinder_end_on_pinched_cuff
     (δ₁ : Circle → ℝ)
     (hδ₁_zero : ∀ (z : Circle), δ₁ z = 0 ↔ z ∈ W_pts)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2})
+    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2})
     (m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2) :
     GluedSpace.inr hb_inj '' cylEnd 1 m1 '' W_pts ⊆ C_XII 0 := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
   rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
   refine ⟨cylEnd 1 m1 z, ?_, rfl⟩
   change (1 : ℝ) = 1 + δ₁ z
@@ -2198,27 +2224,28 @@ private theorem unmarked_lower_pinched_cuff_inside_collar
     (hδ₁_bd : ∀ (z : Circle), 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
     (hδ₁_zero : ∀ (z : Circle), δ₁ z = 0 ↔ z ∈ W_pts)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2})
+    (hC : C_XII 0 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2})
     (m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2) :
     C_XII 0 \ GluedSpace.inr hb_inj '' cylEnd 1 m1 '' W_pts ⊆ (GluedSpace.inr hb_inj '' {q :
-      ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}) := by
+      ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}) := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉
+  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧
+      q.val.2 ∉
     W_pts}
-  let A_cuff₁ := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
+  let A_cuff₁ := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
   rintro _ ⟨⟨q, hq, rfl⟩, hnot_W⟩
-  have hqW : q.1.2 ∉ W_pts := fun hw => hnot_W ⟨cylEnd 1 m1 q.1.2, ⟨q.1.2, hw, rfl⟩, by
+  have hqW : q.val.2 ∉ W_pts := fun hw => hnot_W ⟨cylEnd 1 m1 q.val.2, ⟨q.val.2, hw, rfl⟩, by
     congr 1
     apply Subtype.ext
     apply Prod.ext
-    · change (1 : ℝ) = q.1.1
-      linarith [show q.1.1 = 1 + δ₁ q.1.2 from hq, (hδ₁_zero q.1.2).mpr hw]
+    · change (1 : ℝ) = q.val.1
+      linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq, (hδ₁_zero q.val.2).mpr hw]
     · rfl⟩
-  have hpos : 0 < δ₁ q.1.2 := lt_of_le_of_ne (hδ₁_bd q.1.2).1 fun h0 =>
-    hqW ((hδ₁_zero q.1.2).mp h0.symm)
-  exact ⟨q, ⟨by linarith [show q.1.1 = 1 + δ₁ q.1.2 from hq],
-    by linarith [show q.1.1 = 1 + δ₁ q.1.2 from hq, (hδ₁_bd q.1.2).2], hqW⟩, rfl⟩
+  have hpos : 0 < δ₁ q.val.2 := lt_of_le_of_ne (hδ₁_bd q.val.2).1 fun h0 =>
+    hqW ((hδ₁_zero q.val.2).mp h0.symm)
+  exact ⟨q, ⟨by linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq],
+    by linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq, (hδ₁_bd q.val.2).2], hqW⟩, rfl⟩
 
 private theorem marked_upper_cylinder_end_on_pinched_cuff
     {S : Type w}
@@ -2235,12 +2262,12 @@ private theorem marked_upper_cylinder_end_on_pinched_cuff
     (δ₂ : Circle → ℝ)
     (hδ₂_zero : ∀ (z : Circle), δ₂ z = 0 ↔ z ∈ W_pts)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})
+    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})
     (m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2) :
     GluedSpace.inr hb_inj '' cylEnd 2 m2 '' W_pts ⊆ C_XII 1 := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
   refine ⟨cylEnd 2 m2 z, ?_, rfl⟩
   change (2 : ℝ) = 2 - δ₂ z
@@ -2262,38 +2289,39 @@ private theorem unmarked_upper_pinched_cuff_inside_collar
     (hδ₂_bd : ∀ (z : Circle), 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4)
     (hδ₂_zero : ∀ (z : Circle), δ₂ z = 0 ↔ z ∈ W_pts)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
-    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2})
+    (hC : C_XII 1 = GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2})
     (m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2) :
     C_XII 1 \ GluedSpace.inr hb_inj '' cylEnd 2 m2 '' W_pts ⊆ (GluedSpace.inr hb_inj '' {q :
-      ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}) := by
+      ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}) := by
   rw [hC]
   let S' := GluedSpace hb_inj
-  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉
+  let CollarInt := GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧
+      q.val.2 ∉
     W_pts}
-  let A_cuff₂ := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+  let A_cuff₂ := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   rintro _ ⟨⟨q, hq, rfl⟩, hnot_W⟩
-  have hqW : q.1.2 ∉ W_pts := fun hw => hnot_W ⟨cylEnd 2 m2 q.1.2, ⟨q.1.2, hw, rfl⟩, by
+  have hqW : q.val.2 ∉ W_pts := fun hw => hnot_W ⟨cylEnd 2 m2 q.val.2, ⟨q.val.2, hw, rfl⟩, by
     congr 1
     apply Subtype.ext
     apply Prod.ext
-    · change (2 : ℝ) = q.1.1
-      linarith [show q.1.1 = 2 - δ₂ q.1.2 from hq, (hδ₂_zero q.1.2).mpr hw]
+    · change (2 : ℝ) = q.val.1
+      linarith [show q.val.1 = 2 - δ₂ q.val.2 from hq, (hδ₂_zero q.val.2).mpr hw]
     · rfl⟩
-  have hpos : 0 < δ₂ q.1.2 := lt_of_le_of_ne (hδ₂_bd q.1.2).1 fun h0 =>
-    hqW ((hδ₂_zero q.1.2).mp h0.symm)
-  exact ⟨q, ⟨by linarith [show q.1.1 = 2 - δ₂ q.1.2 from hq, (hδ₂_bd q.1.2).2],
-    by linarith [show q.1.1 = 2 - δ₂ q.1.2 from hq], hqW⟩, rfl⟩
+  have hpos : 0 < δ₂ q.val.2 := lt_of_le_of_ne (hδ₂_bd q.val.2).1 fun h0 =>
+    hqW ((hδ₂_zero q.val.2).mp h0.symm)
+  exact ⟨q, ⟨by linarith [show q.val.1 = 2 - δ₂ q.val.2 from hq, (hδ₂_bd q.val.2).2],
+    by linarith [show q.val.1 = 2 - δ₂ q.val.2 from hq], hqW⟩, rfl⟩
 
 private theorem marked_radial_line_in_pinched_strip
     {S' : Type*} (inr : ClosedCylinder → S') {W : Set Circle} {δ₁ δ₂ : Circle → ℝ}
     (hδ₁_zero : ∀ z, δ₁ z = 0 ↔ z ∈ W) (hδ₂_zero : ∀ z, δ₂ z = 0 ↔ z ∈ W)
     {z : Circle} (hz : z ∈ W) :
-    inr '' {q : ClosedCylinder | q.1.2 = z} ⊆
-      inr '' {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2} := by
+    inr '' {q : ClosedCylinder | q.val.2 = z} ⊆
+      inr '' {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2} := by
   rintro _ ⟨p, rfl, rfl⟩
   refine ⟨p, ⟨?_, ?_⟩, rfl⟩
-  · linarith [p.2.1.1, (hδ₁_zero p.1.2).mpr hz]
-  · linarith [p.2.1.2, (hδ₂_zero p.1.2).mpr hz]
+  · linarith [p.property.1.1, (hδ₁_zero p.val.2).mpr hz]
+  · linarith [p.property.1.2, (hδ₂_zero p.val.2).mpr hz]
 
 /-- The pinched handle split on `GluedSpace hb_inj` touching `subBd Λ₁` and `subBd Λ₂` only at
 `g₁ '' W_pts` and `g₂ '' W_pts`. -/
@@ -2314,13 +2342,13 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     let S' := GluedSpace hb_inj
     let S₁ : Set S' := range (GluedSpace.inl hb_inj)
     let CollarInt : Set S' :=
-      GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}
+      GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}
     ∃ (C_XII : Fin 2 → Set S') (P₁_XII P₂_XII : Set S') (ι_XII : ↥P₁_XII → S)
       (D : Fin 2 → Set S) (f_XII : S' → S),
       GM12.IsHandleSplit C_XII P₁_XII P₂_XII ι_XII D ∧
       S₁ ⊆ P₁_XII ∧
-      (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), f_XII (GluedSpace.inl hb_inj y) = y.1) ∧
-      (∀ x : ↥P₁_XII, ι_XII x = f_XII x.1) ∧
+      (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), f_XII (GluedSpace.inl hb_inj y) = y.val) ∧
+      (∀ x : ↥P₁_XII, ι_XII x = f_XII x.val) ∧
       IsClosedEmbedding ι_XII ∧
       D 0 ⊆ Λ₁ ∧ D 1 ⊆ Λ₂ ∧
       closure (D 0) ⊆ closure Λ₁ ∧ closure (D 1) ⊆ closure Λ₂ ∧
@@ -2329,7 +2357,7 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
       C_XII 0 \ (GluedSpace.inr hb_inj '' (cylEnd 1 (by norm_num) '' W_pts)) ⊆ CollarInt ∧
       GluedSpace.inr hb_inj '' (cylEnd 2 (by norm_num) '' W_pts) ⊆ C_XII 1 ∧
       C_XII 1 \ (GluedSpace.inr hb_inj '' (cylEnd 2 (by norm_num) '' W_pts)) ⊆ CollarInt ∧
-      (∀ z ∈ W_pts, GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = z} ⊆ P₂_XII) ∧
+      (∀ z ∈ W_pts, GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = z} ⊆ P₂_XII) ∧
       f_XII '' (C_XII 0) = subBd (D 0) ∧
       f_XII '' (C_XII 1) = subBd (D 1) ∧
       f_XII '' P₁_XII = (closure Λ₁ \ D 0) ∪ (univ \ (Λ₁ ∪ Λ₂)) ∪ (closure Λ₂ \ D 1) ∧
@@ -2364,7 +2392,7 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   let S₁ : Set S' := range (GluedSpace.inl hb_inj)
   let S₂ : Set S' := range (GluedSpace.inr hb_inj)
   let CollarInt : Set S' :=
-    GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}
+    GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}
   have hinl_emb : IsClosedEmbedding (GluedSpace.inl hb_inj) :=
     (GluedSpace.continuous_inl hb_inj).isClosedEmbedding (GluedSpace.inl_injective hb_inj)
   have hinr_emb : IsClosedEmbedding (GluedSpace.inr hb_inj) :=
@@ -2372,12 +2400,12 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   let e₁ : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S) ≃ₜ ↥S₁ := hinl_emb.isEmbedding.toHomeomorph
   let e₂ : ClosedCylinder ≃ₜ ↥S₂ := hinr_emb.isEmbedding.toHomeomorph
   have hCyl_surf : IsSurface ClosedCylinder := isSurface_of_homeo e₂.symm hS₂_surf
-  let A_col₁ : Set ClosedCylinder := {q : ClosedCylinder | q.1.1 ≤ 1 + δ₁ q.1.2}
-  let A_col₂ : Set ClosedCylinder := {q : ClosedCylinder | 2 - δ₂ q.1.2 ≤ q.1.1}
+  let A_col₁ : Set ClosedCylinder := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
+  let A_col₂ : Set ClosedCylinder := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let A_mid : Set ClosedCylinder :=
-    {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1 ∧ q.1.1 ≤ 2 - δ₂ q.1.2}
-  let A_cuff₁ : Set ClosedCylinder := {q : ClosedCylinder | q.1.1 = 1 + δ₁ q.1.2}
-  let A_cuff₂ : Set ClosedCylinder := {q : ClosedCylinder | q.1.1 = 2 - δ₂ q.1.2}
+    {q : ClosedCylinder | 1 + δ₁ q.val.2 ≤ q.val.1 ∧ q.val.1 ≤ 2 - δ₂ q.val.2}
+  let A_cuff₁ : Set ClosedCylinder := {q : ClosedCylinder | q.val.1 = 1 + δ₁ q.val.2}
+  let A_cuff₂ : Set ClosedCylinder := {q : ClosedCylinder | q.val.1 = 2 - δ₂ q.val.2}
   have hA_col₁_cl : IsClosed A_col₁ := lower_cylinder_collar_closed δ₁ hδ₁_cont
   have hA_col₂_cl : IsClosed A_col₂ := upper_cylinder_collar_closed δ₂ hδ₂_cont
   have hA_mid_cl : IsClosed A_mid := middle_cylinder_strip_closed δ₁ hδ₁_cont δ₂ hδ₂_cont
@@ -2389,14 +2417,14 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     ![GluedSpace.inr hb_inj '' A_cuff₁, GluedSpace.inr hb_inj '' A_cuff₂]
   let f_XII : S' → S :=
     handlePinchRetract hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂ hcMap₁_zero hcMap₂_zero
-  have hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.1 := fun _ => rfl
-  have hf_inr_one : ∀ q : ClosedCylinder, q.1.1 ≤ 3 / 2 →
-      f_XII (GluedSpace.inr hb_inj q) = cMap₁ (q.1.1 - 1, q.1.2) :=
+  have hf_inl : ∀ y, f_XII (GluedSpace.inl hb_inj y) = y.val := fun _ => rfl
+  have hf_inr_one : ∀ q : ClosedCylinder, q.val.1 ≤ 3 / 2 →
+      f_XII (GluedSpace.inr hb_inj q) = cMap₁ (q.val.1 - 1, q.val.2) :=
     handlePinchRetract_inr_one hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂ hcMap₁_zero hcMap₂_zero
-  have hf_inr_two : ∀ q : ClosedCylinder, ¬ q.1.1 ≤ 3 / 2 →
-      f_XII (GluedSpace.inr hb_inj q) = cMap₂ (2 - q.1.1, q.1.2) :=
+  have hf_inr_two : ∀ q : ClosedCylinder, ¬ q.val.1 ≤ 3 / 2 →
+      f_XII (GluedSpace.inr hb_inj q) = cMap₂ (2 - q.val.1, q.val.2) :=
     handlePinchRetract_inr_two hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj cMap₁ cMap₂ hcMap₁_zero hcMap₂_zero
-  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.1
+  let ι_XII : ↥P₁_XII → S := fun x => f_XII x.val
   have hS₁_cl : IsClosed S₁ := hinl_emb.isClosed_range
   have hC_col₁_cl : IsClosed C_col₁ := hinr_emb.isClosedMap _ hA_col₁_cl
   have hC_col₂_cl : IsClosed C_col₂ := hinr_emb.isClosedMap _ hA_col₂_cl
@@ -2438,10 +2466,10 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   have hf_img_P₁_compl : f_XII '' P₁_XII = univ \ (D₁ ∪ D₂) := by
     exact handle_map_image_of_complement (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hd D₁ hD₁_sub D₂ hD₂_sub
       S' P₁_XII f_XII hf_img_P₁
-  have hcol₁_interior : ∀ q ∈ A_col₁, 1 < q.1.1 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₁ := by
+  have hcol₁_interior : ∀ q ∈ A_col₁, 1 < q.val.1 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₁ := by
     exact lower_collar_interior_maps_inside_disc (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
       hd g₁ g₂ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_inj hcMap₁_zero f_XII hf_inr_one hf_img_col₁
-  have hcol₂_interior : ∀ q ∈ A_col₂, q.1.1 < 2 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₂ := by
+  have hcol₂_interior : ∀ q ∈ A_col₂, q.val.1 < 2 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₂ := by
     exact upper_collar_interior_maps_inside_disc (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
       hd g₁ g₂ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_inj hcMap₂_zero f_XII hf_inr_two hf_img_col₂
   have hf_mem_S₁_of_compl : ∀ x ∈ P₁_XII, f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ S₁ := by
@@ -2461,7 +2489,7 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     compl_two_open_isSurface hS hD₁_open hD₂_open hOArc_D₁ hOArc_D₂ hout_D₁ hout_D₂ hd_D
   have hP₁_surf : IsSurface ↥P₁_XII := isSurface_of_homeo e_P₁.symm hXD_surf
   let e_pinch := pinchCylHomeo hδ₁_cont hδ₂_cont hδ₁_bd hδ₂_bd
-  let j_P₂ : ClosedCylinder → S' := fun p => GluedSpace.inr hb_inj (e_pinch p).1
+  let j_P₂ : ClosedCylinder → S' := fun p => GluedSpace.inr hb_inj (e_pinch p).val
   have hj_P₂_emb : IsClosedEmbedding j_P₂ :=
     hinr_emb.comp (hA_mid_cl.isClosedEmbedding_subtypeVal.comp e_pinch.isClosedEmbedding)
   have hj_P₂_range : range j_P₂ = P₂_XII := by
@@ -2562,9 +2590,9 @@ theorem isTwoCell_of_isRigid {S' : Type w} [TopologicalSpace S'] [T2Space S']
           have h2 : (F ∩ H'.V).ncard = 2 := by rw [hJV_eq, Set.ncard_pair hu12]
           omega
       obtain ⟨φ⟩ := hF
-      have hpF : (φ 1).1 ∈ F := (φ 1).2
-      have hpΔ : (φ 1).1 ∈ Δ := by
-        have hp_bd : (φ 1).1 ∈ subBd Δ := hbd_Δ ▸ hpF
+      have hpF : (φ 1).val ∈ F := (φ 1).property
+      have hpΔ : (φ 1).val ∈ Δ := by
+        have hp_bd : (φ 1).val ∈ subBd Δ := hbd_Δ ▸ hpF
         exact hΔ.isClosed.closure_subset hp_bd.1
       have hΔ_r : Δ ⊆ r :=
         GM11.subset_region hr hΔ.isPathConnected.isConnected.isPreconnected hΔ_disj hpΔ (hFr hpF)
@@ -2588,7 +2616,7 @@ theorem exists_striped_disc_in_S₂ {S : Type w} [TopologicalSpace S] [T2Space S
     (ha' : ∀ i, a' i = GluedSpace.inr hb_inj (cylEnd 1 (by norm_num) (w i)))
     (hb' : ∀ i, b' i = GluedSpace.inr hb_inj (cylEnd 2 (by norm_num) (w i)))
     {L : Fin φ → Set (GluedSpace hb_inj)}
-    (hL : ∀ i, L i = GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i})
+    (hL : ∀ i, L i = GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i})
     {H_path : Fin φ → Drawing (GluedSpace hb_inj)}
     (hH_path_U : ∀ i, (H_path i).U = L i)
     {H' : Drawing (GluedSpace hb_inj)}
@@ -2604,10 +2632,10 @@ theorem exists_striped_disc_in_S₂ {S : Type w} [TopologicalSpace S] [T2Space S
       IsClosedDisc D ∧
       K_sub ⊆ D ∧
       D ∩ (S₁ ∩ S₂) ⊆ discBd D ∧
-      D ∩ H'.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (H_path j.1).U ∧
+      D ∩ H'.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (H_path j.val).U ∧
       ∀ j : {i : Fin φ // i ≠ i₀},
-        (H_path j.1).U ⊆ D ∧
-        (H_path j.1).U ∩ discBd D = {a' j.1, b' j.1} := by
+        (H_path j.val).U ⊆ D ∧
+        (H_path j.val).U ∩ discBd D = {a' j.val, b' j.val} := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ (Λ₁ ∪ Λ₂) : Set S) :=
     isClosed_univ.sdiff (hΛ₁_open.union hΛ₂_open)
@@ -2624,12 +2652,12 @@ theorem exists_striped_disc_in_S₂ {S : Type w} [TopologicalSpace S] [T2Space S
     circle_exp_surjOn_Icc 0 ▸ mem_univ (w i₀)
   let K_all : Set ClosedCylinder :=
     (GluedSpace.inr hb_inj ⁻¹' K_sub) ∪
-      ⋃ j : {i : Fin φ // i ≠ i₀}, {p : ClosedCylinder | p.1.2 = w j.1}
+      ⋃ j : {i : Fin φ // i ≠ i₀}, {p : ClosedCylinder | p.val.2 = w j.val}
   have hK_all_cl : IsClosed K_all := by
     refine (hK_sub_cl.preimage (GluedSpace.continuous_inr hb_inj)).union ?_
     exact isClosed_iUnion_of_finite fun j =>
-      isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
-  have hK_all_disj : Disjoint K_all {p : ClosedCylinder | p.1.2 = Circle.exp θ₀} := by
+      isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
+  have hK_all_disj : Disjoint K_all {p : ClosedCylinder | p.val.2 = Circle.exp θ₀} := by
     rw [hθ₀]
     refine Set.disjoint_left.mpr ?_
     rintro p (hp_sub | hp_rad) hp_i₀
@@ -2638,16 +2666,16 @@ theorem exists_striped_disc_in_S₂ {S : Type w} [TopologicalSpace S] [T2Space S
         exact ⟨p, hp_i₀, rfl⟩
       exact Set.disjoint_left.mp hK_sub_disj hp_sub hp_L
     · obtain ⟨j, hj⟩ := mem_iUnion.mp hp_rad
-      exact j.2 (hw_inj (hj.symm.trans hp_i₀))
+      exact j.property (hw_inj (hj.symm.trans hp_i₀))
   obtain ⟨D_cyl, ⟨ψ_cyl⟩, hK_sub_D_cyl, hD_cyl_disj, hbd_sub_D_cyl, hrad_D_cyl⟩ :=
     exists_striped_disc_in_closedCylinder θ₀ hK_all_cl hK_all_disj
   let D : Set (GluedSpace hb_inj) := GluedSpace.inr hb_inj '' D_cyl
   have hD_S₂ : D ⊆ range (GluedSpace.inr hb_inj) := image_subset_range _ _
-  let f_D : ↥D_cyl → GluedSpace hb_inj := fun p => GluedSpace.inr hb_inj p.1
+  let f_D : ↥D_cyl → GluedSpace hb_inj := fun p => GluedSpace.inr hb_inj p.val
   have hf_D_emb : IsEmbedding f_D := hinr_emb.isEmbedding.comp IsEmbedding.subtypeVal
   have hf_D_range : range f_D = D := by
     ext x
-    exact ⟨by rintro ⟨p, rfl⟩; exact ⟨p.1, p.2, rfl⟩,
+    exact ⟨by rintro ⟨p, rfl⟩; exact ⟨p.val, p.property, rfl⟩,
       by rintro ⟨p, hp, rfl⟩; exact ⟨⟨p, hp⟩, rfl⟩⟩
   let e_D : ↥D_cyl ≃ₜ ↥D := hf_D_emb.toHomeomorph.trans (Homeomorph.setCongr hf_D_range)
   have hD_disc : IsClosedDisc D := ⟨ψ_cyl.trans e_D⟩
@@ -2679,10 +2707,10 @@ theorem exists_striped_disc_in_S₂ {S : Type w} [TopologicalSpace S] [T2Space S
         refine mem_iUnion.mpr ⟨⟨i, hi⟩, ?_⟩
         rwa [hH_path_U i]
   · intro j
-    have hsub_j : {p : ClosedCylinder | p.1.2 = w j.1} ⊆ K_all :=
+    have hsub_j : {p : ClosedCylinder | p.val.2 = w j.val} ⊆ K_all :=
       fun p hp => .inr (mem_iUnion.mpr ⟨j, hp⟩)
-    obtain ⟨hj_sub, hj_bd⟩ := hrad_D_cyl (w j.1) hsub_j
-    rw [hH_path_U j.1, hL j.1, hdiscBd_D, ha' j.1, hb' j.1]
+    obtain ⟨hj_sub, hj_bd⟩ := hrad_D_cyl (w j.val) hsub_j
+    rw [hH_path_U j.val, hL j.val, hdiscBd_D, ha' j.val, hb' j.val]
     refine ⟨image_mono hj_sub, ?_⟩
     rw [← Set.image_inter (GluedSpace.inr_injective hb_inj), hj_bd, image_pair]
 
@@ -2755,9 +2783,9 @@ theorem reindex_striped_disc {X : Type*} [TopologicalSpace X] {φ n : ℕ} {i₀
     {P H : Drawing X} {F D S₁ S₂ : Set X} (paths : Fin φ → Drawing X)
     (e : Fin n ≃ {i : Fin φ // i ≠ i₀})
     (hPU : P.U ⊆ S₁ ∩ S₂) (hPF : P.U ∪ F ⊆ D) (hbd : D ∩ (S₁ ∩ S₂) ⊆ discBd D)
-    (hcover : D ∩ H.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (paths j.1).U) :
+    (hcover : D ∩ H.U ⊆ (D ∩ (S₁ ∩ S₂)) ∪ ⋃ j : {i : Fin φ // i ≠ i₀}, (paths j.val).U) :
     P.U ⊆ D ∧ F ⊆ D ∧ P.U ⊆ discBd D ∧
-      D ∩ H.U ⊆ discBd D ∪ ⋃ k, (paths (e k).1).U := by
+      D ∩ H.U ⊆ discBd D ∪ ⋃ k, (paths (e k).val).U := by
   have hPD : P.U ⊆ D := subset_union_left.trans hPF
   refine ⟨hPD, subset_union_right.trans hPF, (subset_inter hPD hPU).trans hbd, ?_⟩
   refine hcover.trans (union_subset (hbd.trans subset_union_left) ?_)
@@ -2817,7 +2845,7 @@ private theorem original_region_cannot_meet_both_handle_cuffs
     (m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2)
     (m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2)
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hinr_cylEnd_one : ∀ (z : Circle), GluedSpace.inr hb_inj (cylEnd 1 m1 z) = g_unp ↑(g₁ z))
     (hinr_cylEnd_two : ∀ (z : Circle), GluedSpace.inr hb_inj (cylEnd 2 m2 z) = g_unp ↑(g₂ z)) :
@@ -2826,7 +2854,7 @@ private theorem original_region_cannot_meet_both_handle_cuffs
   let K := univ \ (Λ₁ ∪ Λ₂)
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro r hr hr_S₁ i j hi hj
   by_contra hij
   have hne_r := GM11.region_nonempty hr
@@ -2853,16 +2881,16 @@ private theorem original_region_cannot_meet_both_handle_cuffs
     rintro w ⟨hw_cl, hw_C0⟩
     rw [hC_unp_0] at hw_C0
     obtain ⟨_, ⟨z, rfl⟩, rfl⟩ := hw_C0
-    have hfg : f_unp (GluedSpace.inr hb_inj (cylEnd 1 m1 z)) = (g₁ z).1 := by
-      rw [hinr_cylEnd_one z, hfg_unp_inv (hHU (hSubBd₁_sub_U (g₁ z).2))]
-    exact ⟨hcl_sub (mem_image_of_mem f_unp hw_cl), hfg ▸ (g₁ z).2⟩
+    have hfg : f_unp (GluedSpace.inr hb_inj (cylEnd 1 m1 z)) = (g₁ z).val := by
+      rw [hinr_cylEnd_one z, hfg_unp_inv (hHU (hSubBd₁_sub_U (g₁ z).property))]
+    exact ⟨hcl_sub (mem_image_of_mem f_unp hw_cl), hfg ▸ (g₁ z).property⟩
   have hC1_bd : ∀ w ∈ closure r ∩ C_unp 1, f_unp w ∈ closure r₀ ∩ subBd Λ₂ := by
     rintro w ⟨hw_cl, hw_C1⟩
     rw [hC_unp_1] at hw_C1
     obtain ⟨_, ⟨z, rfl⟩, rfl⟩ := hw_C1
-    have hfg : f_unp (GluedSpace.inr hb_inj (cylEnd 2 m2 z)) = (g₂ z).1 := by
-      rw [hinr_cylEnd_two z, hfg_unp_inv (hHU (hSubBd₂_sub_U (g₂ z).2))]
-    exact ⟨hcl_sub (mem_image_of_mem f_unp hw_cl), hfg ▸ (g₂ z).2⟩
+    have hfg : f_unp (GluedSpace.inr hb_inj (cylEnd 2 m2 z)) = (g₂ z).val := by
+      rw [hinr_cylEnd_two z, hfg_unp_inv (hHU (hSubBd₂_sub_U (g₂ z).property))]
+    exact ⟨hcl_sub (mem_image_of_mem f_unp hw_cl), hfg ▸ (g₂ z).property⟩
   have h01 : (closure r ∩ C_unp 0).Nonempty ∧ (closure r ∩ C_unp 1).Nonempty := by
     fin_cases i <;> fin_cases j
     · exact (hij rfl).elim
@@ -2961,28 +2989,28 @@ private theorem cylinder_dial_of_normal_closed_curve
     (ha'_inr : ∀ (i : Fin φ), a' i = GluedSpace.inr hb_inj (cylEnd 1 m1 (w i)))
     (hb'_inr : ∀ (i : Fin φ), b' i = GluedSpace.inr hb_inj (cylEnd 2 m2 (w i)))
     (hL_line : ∀ (i : Fin φ), IsLineWithEnds ((fun i => GluedSpace.inr hb_inj '' {p :
-      ClosedCylinder | p.1.2 = w
+      ClosedCylinder | p.val.2 = w
       i}) i) (a' i) (b' i))
     (hL_disj : Pairwise fun i j => Disjoint ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder
-      | p.1.2 = w
-      i}) i) ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) j))
+      | p.val.2 = w
+      i}) i) ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) j))
     (H_path : Fin φ → Drawing (GluedSpace hb_inj))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hH_path : ∀ (i : Fin φ), (H_path i).U = (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder
-      | p.1.2 = w
+      | p.val.2 = w
       i}) i ∧ (H_path i).IsPathBetween (a' i) (b' i) ∧ (H_path i).IsSubdrawing H' ∧ a' i ∈ (H_path
       i).V ∧ b' i ∈ (H_path i).V)
     (hS₂_U : (range (GluedSpace.inr hb_inj)) ∩ H'.U ⊆ (range (GluedSpace.inl hb_inj)) ∩ (range
       (GluedSpace.inr hb_inj)) ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder |
-        p.1.2 = w i}) i) :
+        p.val.2 = w i}) i) :
     ∀ F ⊆ (range (GluedSpace.inr hb_inj)), IsOArc F → F ∩ H'.U ⊆ H'.V → (F ∩ H'.V).ncard ≤ 2 → ∃ Δ
       ⊆ (range (GluedSpace.inr hb_inj)), IsDial H' F Δ := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   let S₂ := range (GluedSpace.inr hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro F hF_S₂ hF hFU hFV
   have hL_sub_U : ∀ i, L i ⊆ H'.U := fun i => by
     rw [hH'_U]; exact (subset_iUnion L i).trans subset_union_right
@@ -3034,28 +3062,28 @@ private theorem cylinder_disc_of_normal_chord
     (ha'_inr : ∀ (i : Fin φ), a' i = GluedSpace.inr hb_inj (cylEnd 1 m1 (w i)))
     (hb'_inr : ∀ (i : Fin φ), b' i = GluedSpace.inr hb_inj (cylEnd 2 m2 (w i)))
     (hL_line : ∀ (i : Fin φ), IsLineWithEnds ((fun i => GluedSpace.inr hb_inj '' {p :
-      ClosedCylinder | p.1.2 = w
+      ClosedCylinder | p.val.2 = w
       i}) i) (a' i) (b' i))
     (hL_disj : Pairwise fun i j => Disjoint ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder
-      | p.1.2 = w
-      i}) i) ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) j))
-    (hL_S₁ : ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+      | p.val.2 = w
+      i}) i) ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) j))
+    (hL_S₁ : ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i ∩ (range
       (GluedSpace.inl hb_inj)) = {a' i, b' i})
     (H_path : Fin φ → Drawing (GluedSpace hb_inj))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hSub_H₁ : H₁.IsSubdrawing H')
     (hH_path : ∀ (i : Fin φ), (H_path i).U = (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder
-      | p.1.2 = w
+      | p.val.2 = w
       i}) i ∧ (H_path i).IsPathBetween (a' i) (b' i) ∧ (H_path i).IsSubdrawing H' ∧ a' i ∈ (H_path
       i).V ∧ b' i ∈ (H_path i).V)
     (ha'_C0 : ∀ (i : Fin φ), a' i ∈ C_unp 0)
     (hb'_C1 : ∀ (i : Fin φ), b' i ∈ C_unp 1)
     (hS₂_U : (range (GluedSpace.inr hb_inj)) ∩ H'.U ⊆ (range (GluedSpace.inl hb_inj)) ∩ (range
       (GluedSpace.inr hb_inj)) ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder |
-        p.1.2 = w i}) i) :
+        p.val.2 = w i}) i) :
     ∀ (F : Set (GluedSpace hb_inj)) (u v : GluedSpace hb_inj) (P : Drawing (GluedSpace hb_inj)), F
       ⊆ (range (GluedSpace.inr hb_inj)) → u ∈ (range (GluedSpace.inl hb_inj)) ∩ (range
       (GluedSpace.inr hb_inj)) ∩ H'.V → v ∈ (range (GluedSpace.inl hb_inj)) ∩ (range
@@ -3067,7 +3095,7 @@ private theorem cylinder_disc_of_normal_chord
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   let S₂ := range (GluedSpace.inr hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   let X_unp := range a' ∪ range b'
   intro F u v P hF_S₂ hu hv hF_line hF_U hP_sub_inter hP_path hPX_card
   obtain ⟨hP_sub_H', hPU_inter, hP_line, hK_sub_cl, i₀, havoid⟩ :=
@@ -3084,31 +3112,31 @@ private theorem cylinder_disc_of_normal_chord
   let e_sub := (Fintype.equivFin {i : Fin φ // i ≠ i₀}).symm
   obtain ⟨hPU_D, hF_D, hPU_bd, hD_U_fin⟩ :=
     reindex_striped_disc H_path e_sub hPU_inter hPF_D hD_bd hD_U
-  have hNo_both : ∀ k, ¬ (a' (e_sub k).1 ∈ P.V ∧ b' (e_sub k).1 ∈ P.V) := by
+  have hNo_both : ∀ k, ¬ (a' (e_sub k).val ∈ P.V ∧ b' (e_sub k).val ∈ P.V) := by
     rintro k ⟨ha_j, hb_j⟩
     let j := e_sub k
     have hC0_cl : IsClosed (C_unp 0) := by
       obtain ⟨γ⟩ := hSplit_unp.isOArc 0
-      have hEq : C_unp 0 = range (fun z : Circle => (γ z).1) := by
+      have hEq : C_unp 0 = range (fun z : Circle => (γ z).val) := by
         ext x
-        exact ⟨fun hx => ⟨γ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (γ z).2⟩
+        exact ⟨fun hx => ⟨γ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (γ z).property⟩
       rw [hEq]
-      exact (isCompact_range (continuous_subtype_val.comp γ.continuous)).isClosed
+      exact (isCompact_range (continuous_subtypeVal.comp γ.continuous)).isClosed
     have hC1_cl : IsClosed (C_unp 1) := by
       obtain ⟨γ⟩ := hSplit_unp.isOArc 1
-      have hEq : C_unp 1 = range (fun z : Circle => (γ z).1) := by
+      have hEq : C_unp 1 = range (fun z : Circle => (γ z).val) := by
         ext x
-        exact ⟨fun hx => ⟨γ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (γ z).2⟩
+        exact ⟨fun hx => ⟨γ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (γ z).property⟩
       rw [hEq]
-      exact (isCompact_range (continuous_subtype_val.comp γ.continuous)).isClosed
+      exact (isCompact_range (continuous_subtypeVal.comp γ.continuous)).isClosed
     have hC01_disj : Disjoint (C_unp 0) (C_unp 1) :=
       hSplit_unp.disjoint 0 1 (by decide)
     have hPU_conn : IsPreconnected P.U := by
-      have hEq : P.U = range (fun s : unitInterval => (ψ_P s).1) := by
+      have hEq : P.U = range (fun s : unitInterval => (ψ_P s).val) := by
         ext x
-        exact ⟨fun hx => ⟨ψ_P.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ_P s).2⟩
+        exact ⟨fun hx => ⟨ψ_P.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ_P s).property⟩
       rw [hEq]
-      exact isPreconnected_range (continuous_subtype_val.comp ψ_P.continuous)
+      exact isPreconnected_range (continuous_subtypeVal.comp ψ_P.continuous)
     have hPU_sub_01 : P.U ⊆ C_unp 0 ∪ C_unp 1 := hS12_inter ▸ hPU_inter
     obtain ⟨z, hzPU, hz0, hz1⟩ :=
       hPU_conn (C_unp 0)ᶜ (C_unp 1)ᶜ hC0_cl.isOpen_compl hC1_cl.isOpen_compl
@@ -3116,16 +3144,16 @@ private theorem cylinder_disc_of_normal_chord
           rcases hPU_sub_01 hx with hx0 | hx1
           · exact .inr (Set.disjoint_left.mp hC01_disj hx0)
           · exact .inl (Set.disjoint_right.mp hC01_disj hx1))
-        ⟨b' j.1, P.V_subset_U hb_j, Set.disjoint_right.mp hC01_disj (hb'_C1 j.1)⟩
-        ⟨a' j.1, P.V_subset_U ha_j, Set.disjoint_left.mp hC01_disj (ha'_C0 j.1)⟩
+        ⟨b' j.val, P.V_subset_U hb_j, Set.disjoint_right.mp hC01_disj (hb'_C1 j.val)⟩
+        ⟨a' j.val, P.V_subset_U ha_j, Set.disjoint_left.mp hC01_disj (ha'_C0 j.val)⟩
     rcases hPU_sub_01 hzPU with hz_in0 | hz_in1
     · exact hz0 hz_in0
     · exact hz1 hz_in1
   obtain ⟨U₀, hU₀_open, hU₀_cl, hU₀_D, hU₀_bd, hU₀_disj⟩ :=
     openDisc_of_chord_in_striped_disc hS' hD_disc (Subset.refl _) hD_U_fin
-      (fun k => (hH_path (e_sub k).1).1 ▸ hL_line (e_sub k).1)
-      (fun k => (hH_path (e_sub k).1).2.2.1)
-      (fun k => ⟨(hH_path (e_sub k).1).2.2.2.1, (hH_path (e_sub k).1).2.2.2.2⟩)
+      (fun k => (hH_path (e_sub k).val).1 ▸ hL_line (e_sub k).val)
+      (fun k => (hH_path (e_sub k).val).2.2.1)
+      (fun k => ⟨(hH_path (e_sub k).val).2.2.2.1, (hH_path (e_sub k).val).2.2.2.2⟩)
       (fun k => (hD_paths (e_sub k)).2)
       hPU_D hF_D hPU_bd hF_line hF_U hP_sub_H' hP_path hNo_both
   exact ⟨U₀, hU₀_open, hU₀_cl, hU₀_D.trans hD_S₂, hU₀_bd, hU₀_disj⟩
@@ -3159,7 +3187,7 @@ private theorem normal_line_between_pinched_cuffs_meets_many_vertices
     (hH₁_U : H₁.U = g_unp '' H.U)
     (hH₁_V : H₁.V = g_unp '' H.V)
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hSub_H₁ : H₁.IsSubdrawing H')
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
@@ -3184,7 +3212,7 @@ private theorem normal_line_between_pinched_cuffs_meets_many_vertices
   let K := univ \ (Λ₁ ∪ Λ₂)
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro F hF_line hF_norm hF_P₁ hF_C0 hF_C1
   have hf_injOn : InjOn f_XII P₁_XII := by
     intro x₁ hx₁ x₂ hx₂ h
@@ -3199,16 +3227,17 @@ private theorem normal_line_between_pinched_cuffs_meets_many_vertices
       by rintro ⟨⟨x, hxP₁⟩, hxF, rfl⟩; exact ⟨x, hxF, (hι_XII_eq ⟨x, hxP₁⟩).symm⟩⟩
   have hF_S_line : IsLine F_S := by
     obtain ⟨ψ⟩ := hF_line
-    let g_F : unitInterval → S := fun s => ι_XII ⟨(ψ s).1, hF_P₁ (ψ s).2⟩
+    let g_F : unitInterval → S := fun s => ι_XII ⟨(ψ s).val, hF_P₁ (ψ s).property⟩
     have hg_F_emb : IsEmbedding g_F :=
       hι_XII_emb.isEmbedding.comp
-        ((IsEmbedding.subtypeVal.comp ψ.isEmbedding).codRestrict P₁_XII (fun s => hF_P₁ (ψ s).2))
+        ((IsEmbedding.subtypeVal.comp ψ.isEmbedding).codRestrict P₁_XII (fun s => hF_P₁
+            (ψ s).property))
     have hg_F_range : range g_F = F_S := by
       rw [hF_S_eq]
       ext y
       constructor
       · rintro ⟨s, rfl⟩
-        exact ⟨⟨(ψ s).1, hF_P₁ (ψ s).2⟩, (ψ s).2, rfl⟩
+        exact ⟨⟨(ψ s).val, hF_P₁ (ψ s).property⟩, (ψ s).property, rfl⟩
       · rintro ⟨⟨x, hxP₁⟩, hxF, rfl⟩
         exact ⟨ψ.symm ⟨x, hxF⟩, by dsimp [g_F]; rw [ψ.apply_symm_apply]⟩
     exact ⟨hg_F_emb.toHomeomorph.trans (Homeomorph.setCongr hg_F_range)⟩
@@ -3310,11 +3339,12 @@ private theorem handle_line_intersects_original_surface_only_at_ends
     (hb'_V : ∀ (i : Fin φ), b' i ∈ H₁.V)
     (ha'_inr : ∀ (i : Fin φ), a' i = GluedSpace.inr hb_inj (cylEnd 1 m1 (w i)))
     (hb'_inr : ∀ (i : Fin φ), b' i = GluedSpace.inr hb_inj (cylEnd 2 m2 (w i))) :
-    ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) i ∩ (range
+    ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) i ∩
+        (range
       (GluedSpace.inl hb_inj)) = {a' i, b' i} := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro i
   ext x
   constructor
@@ -3351,7 +3381,7 @@ private theorem original_drawing_meets_pinched_handle_at_marked_ends
     (a' : Fin φ → (GluedSpace hb_inj))
     (b' : Fin φ → (GluedSpace hb_inj))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
     (P₁_XII : Set (GluedSpace hb_inj))
@@ -3365,7 +3395,7 @@ private theorem original_drawing_meets_pinched_handle_at_marked_ends
     H₁.U ∩ P₂_XII ⊆ ⋃ i, {a' i, b' i} := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro x ⟨hx1, hx2⟩
   have hx_inter : x ∈ P₁_XII ∩ P₂_XII := ⟨hS₁_sub_P₁ (hH₁_sub_S₁ hx1), hx2⟩
   rw [hSplit_XII.1.inter] at hx_inter
@@ -3401,25 +3431,25 @@ private theorem lower_pinched_cuff_is_normal
     (ha'_V : ∀ (i : Fin φ), a' i ∈ H₁.V)
     (H_path : Fin φ → Drawing (GluedSpace hb_inj))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hH'_V : H'.V = H₁.V ∪ ⋃ i, (H_path i).V)
     (W_pts : Set Circle)
     (CollarInt : Set (GluedSpace hb_inj))
     (hCollar : CollarInt = GluedSpace.inr hb_inj ''
-      {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
     (hW1_sub_C0 : GluedSpace.inr hb_inj '' cylEnd 1 (by norm_num)
       '' W_pts ⊆ C_XII 0)
     (hC0_diff_W1 : C_XII 0 \ GluedSpace.inr hb_inj '' cylEnd 1
       (by norm_num) '' W_pts ⊆ GluedSpace.inr hb_inj '' {q | 1 <
-      q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (hCollar_disj : Disjoint CollarInt H'.U)
     (hW1_eq_a' : GluedSpace.inr hb_inj '' cylEnd 1 m1 '' W_pts = range a') :
     H'.IsNormal (C_XII 0) ∧ H'.V ∩ C_XII 0 = range a' := by
   subst CollarInt
   let S' := GluedSpace hb_inj
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   refine glued_isNormal_and_V_inter ?_ ?_ ?_ hH'_U hH'_V
   · rintro _ ⟨i, rfl⟩; exact ha'_V i
   · refine Subset.antisymm ?_ ?_
@@ -3453,25 +3483,25 @@ private theorem upper_pinched_cuff_is_normal
     (hb'_V : ∀ (i : Fin φ), b' i ∈ H₁.V)
     (H_path : Fin φ → Drawing (GluedSpace hb_inj))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hH'_V : H'.V = H₁.V ∪ ⋃ i, (H_path i).V)
     (W_pts : Set Circle)
     (CollarInt : Set (GluedSpace hb_inj))
     (hCollar : CollarInt = GluedSpace.inr hb_inj ''
-      {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (C_XII : Fin 2 → Set (GluedSpace hb_inj))
     (hW2_sub_C1 : GluedSpace.inr hb_inj '' cylEnd 2 (by norm_num)
       '' W_pts ⊆ C_XII 1)
     (hC1_diff_W2 : C_XII 1 \ GluedSpace.inr hb_inj '' cylEnd 2
       (by norm_num) '' W_pts ⊆ GluedSpace.inr hb_inj '' {q | 1 <
-      q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (hCollar_disj : Disjoint CollarInt H'.U)
     (hW2_eq_b' : GluedSpace.inr hb_inj '' cylEnd 2 m2 '' W_pts = range b') :
     H'.IsNormal (C_XII 1) ∧ H'.V ∩ C_XII 1 = range b' := by
   subst CollarInt
   let S' := GluedSpace hb_inj
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   refine glued_isNormal_and_V_inter ?_ ?_ ?_ hH'_U hH'_V
   · rintro _ ⟨i, rfl⟩; exact hb'_V i
   · refine Subset.antisymm ?_ ?_
@@ -3569,7 +3599,7 @@ private theorem upper_handle_end_maps_to_cylinder
     rw [bd_cylinder]; exact .inr ⟨w i, rfl⟩
   have hb2 : b_glue ⟨cylEnd 2 m2 (w i), hbd2⟩ = ⟨b i, hb_K i⟩ := by
     apply Subtype.ext
-    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ ⟨cylEnd 2 m2 (w i), hbd2⟩).1 = b i
+    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ ⟨cylEnd 2 m2 (w i), hbd2⟩).val = b i
     rw [handleGlueMap_cylEnd_two]
     exact hg₂_w i
   dsimp [b']
@@ -3609,7 +3639,7 @@ private theorem lower_handle_end_maps_to_cylinder
     rw [bd_cylinder]; exact .inl ⟨w i, rfl⟩
   have hb1 : b_glue ⟨cylEnd 1 m1 (w i), hbd1⟩ = ⟨a i, ha_K i⟩ := by
     apply Subtype.ext
-    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ ⟨cylEnd 1 m1 (w i), hbd1⟩).1 = a i
+    change (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂ ⟨cylEnd 1 m1 (w i), hbd1⟩).val = a i
     rw [handleGlueMap_cylEnd_one]
     exact hg₁_w i
   dsimp [a']
@@ -3632,18 +3662,18 @@ private theorem unmarked_handle_collars_avoid_drawing
     (H₁ : Drawing (GluedSpace hb_inj))
     (hH₁_sub_S₁ : H₁.U ⊆ (range (GluedSpace.inl hb_inj)))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (W_pts : Set Circle) (hW : W_pts = range w)
     (CollarInt : Set (GluedSpace hb_inj))
     (hCollar : CollarInt = GluedSpace.inr hb_inj ''
-      {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}) :
+      {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}) :
     Disjoint CollarInt H'.U := by
   subst W_pts CollarInt
   let W_pts := range w
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   refine Set.disjoint_left.mpr ?_
   rintro _ ⟨q, ⟨hq1, hq2, hqW⟩, rfl⟩ hxU
   rw [hH'_U] at hxU
@@ -3767,10 +3797,10 @@ private theorem upper_cylinder_end_equals_original_boundary_point
   intro z
   have hbd2 : cylEnd 2 m2 z ∈ bd ↥ClosedCylinder := by
     rw [bd_cylinder]; exact .inr ⟨z, rfl⟩
-  have hzK : (g₂ z).1 ∈ K := hHU (hSubBd₂_sub_U (g₂ z).2)
-  have hb2 : b_glue ⟨cylEnd 2 m2 z, hbd2⟩ = ⟨(g₂ z).1, hzK⟩ :=
+  have hzK : (g₂ z).val ∈ K := hHU (hSubBd₂_sub_U (g₂ z).property)
+  have hb2 : b_glue ⟨cylEnd 2 m2 z, hbd2⟩ = ⟨(g₂ z).val, hzK⟩ :=
     Subtype.ext (handleGlueMap_cylEnd_two hΛ₁_open hΛ₂_open hd g₁ g₂ z)
-  rw [hg_unp_mem (g₂ z).1 hzK, ← hb2]
+  rw [hg_unp_mem (g₂ z).val hzK, ← hb2]
   exact ((GluedSpace.inl_eq_inr hb_inj).mpr ⟨hbd2, rfl⟩).symm
 
 private theorem lower_cylinder_end_equals_original_boundary_point
@@ -3798,10 +3828,10 @@ private theorem lower_cylinder_end_equals_original_boundary_point
   intro z
   have hbd1 : cylEnd 1 m1 z ∈ bd ↥ClosedCylinder := by
     rw [bd_cylinder]; exact .inl ⟨z, rfl⟩
-  have hzK : (g₁ z).1 ∈ K := hHU (hSubBd₁_sub_U (g₁ z).2)
-  have hb1 : b_glue ⟨cylEnd 1 m1 z, hbd1⟩ = ⟨(g₁ z).1, hzK⟩ :=
+  have hzK : (g₁ z).val ∈ K := hHU (hSubBd₁_sub_U (g₁ z).property)
+  have hb1 : b_glue ⟨cylEnd 1 m1 z, hbd1⟩ = ⟨(g₁ z).val, hzK⟩ :=
     Subtype.ext (handleGlueMap_cylEnd_one hΛ₁_open hΛ₂_open hd g₁ g₂ z)
-  rw [hg_unp_mem (g₁ z).1 hzK, ← hb1]
+  rw [hg_unp_mem (g₁ z).val hzK, ← hb1]
   exact ((GluedSpace.inl_eq_inr hb_inj).mpr ⟨hbd1, rfl⟩).symm
 
 private theorem handle_embedding_agrees_on_original_edges
@@ -3862,14 +3892,14 @@ private theorem handle_line_meets_original_drawing_only_at_ends
     (b' : Fin φ → (GluedSpace hb_inj))
     (ha'_V : ∀ (i : Fin φ), a' i ∈ H₁.V)
     (hb'_V : ∀ (i : Fin φ), b' i ∈ H₁.V)
-    (hL_S₁ : ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hL_S₁ : ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i ∩ (range
       (GluedSpace.inl hb_inj)) = {a' i, b' i}) :
-    ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) i ∩ H₁.U
+    ∀ (i : Fin φ), (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) i ∩ H₁.U
       = {a' i, b' i} := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro i
   refine Subset.antisymm ?_ ?_
   · exact (inter_subset_inter_right _ hH₁_sub_S₁).trans (hL_S₁ i).subset
@@ -4008,11 +4038,11 @@ private theorem pinched_complement_retains_original_vertices
     (W_pts : Set Circle)
     (CollarInt : Set (GluedSpace hb_inj))
     (hCollar : CollarInt = GluedSpace.inr hb_inj ''
-      {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (P₁_XII : Set (GluedSpace hb_inj))
     (hS₁_sub_P₁ : range (GluedSpace.inl hb_inj) ⊆ P₁_XII)
     (hP₁_diff_S₁ : P₁_XII \ range (GluedSpace.inl hb_inj) ⊆ GluedSpace.inr hb_inj '' {q | 1 <
-      q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (hCollar_disj : Disjoint CollarInt H'.U) :
     H'.V ∩ P₁_XII = H₁.V := by
   subst CollarInt
@@ -4041,15 +4071,15 @@ private theorem upper_handle_parametrization_matches_path_ends
     (hh_circ : ∀ i < φ, h_circ (Circle.exp (t₂ i)) = Circle.exp (t₁ i))
     (g₂ : Circle ≃ₜ ↑(subBd Λ₂))
     (hg₂ : g₂ = h_circ.symm.trans f₂)
-    (w : Fin φ → Circle) (hw : ∀ i : Fin φ, w i = Circle.exp (t₁ i.1)) :
+    (w : Fin φ → Circle) (hw : ∀ i : Fin φ, w i = Circle.exp (t₁ i.val)) :
     ∀ (i : Fin φ), ↑(g₂ (w i)) = b i := by
   intro i
-  have h1 : h_circ.symm (w i) = Circle.exp (t₂ i.1) :=
-    h_circ.symm_apply_eq.mpr ((hw i).trans (hh_circ i.1 i.2).symm)
+  have h1 : h_circ.symm (w i) = Circle.exp (t₂ i.val) :=
+    h_circ.symm_apply_eq.mpr ((hw i).trans (hh_circ i.val i.isLt).symm)
   rw [hg₂]
-  change (f₂ (h_circ.symm (w i))).1 = b i
+  change (f₂ (h_circ.symm (w i))).val = b i
   rw [h1]
-  simpa using ht₂_val i.1 (by simp)
+  simpa using ht₂_val i.val (by simp)
 
 private theorem pinched_complement_retains_original_drawing
     {S : Type w}
@@ -4067,23 +4097,23 @@ private theorem pinched_complement_retains_original_drawing
     (H₁ : Drawing (GluedSpace hb_inj))
     (hH₁_sub_S₁ : H₁.U ⊆ (range (GluedSpace.inl hb_inj)))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i)
     (hU_S₁ : H'.U ∩ (range (GluedSpace.inl hb_inj)) = H₁.U)
     (W_pts : Set Circle)
     (CollarInt : Set (GluedSpace hb_inj))
     (hCollar : CollarInt = GluedSpace.inr hb_inj ''
-      {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (P₁_XII : Set (GluedSpace hb_inj))
     (hS₁_sub_P₁ : range (GluedSpace.inl hb_inj) ⊆ P₁_XII)
     (hP₁_diff_S₁ : P₁_XII \ range (GluedSpace.inl hb_inj) ⊆ GluedSpace.inr hb_inj '' {q | 1 <
-      q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts})
+      q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts})
     (hCollar_disj : Disjoint CollarInt H'.U) :
     H'.U ∩ P₁_XII = H₁.U := by
   subst CollarInt
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   refine Subset.antisymm ?_ (subset_inter (by rw [hH'_U]; exact subset_union_left)
     (hH₁_sub_S₁.trans hS₁_sub_P₁))
   intro x ⟨hxU, hxP₁⟩
@@ -4153,11 +4183,11 @@ private theorem distinct_handle_lines_are_disjoint
     (w : Fin φ → Circle)
     (hw_inj : Injective w)
     (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂)) :
-    Pairwise fun i j => Disjoint ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    Pairwise fun i j => Disjoint ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i) ((fun
-      i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) j) := by
+      i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) j) := by
   let S' := GluedSpace hb_inj
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro i j hij
   refine Set.disjoint_left.mpr ?_
   rintro _ ⟨p, hp, rfl⟩ ⟨q, hq, heq⟩
@@ -4181,15 +4211,15 @@ private theorem cylinder_drawing_is_in_cuffs_or_handle_lines
     (H₁ : Drawing (GluedSpace hb_inj))
     (hH₁_sub_S₁ : H₁.U ⊆ (range (GluedSpace.inl hb_inj)))
     (H' : Drawing (GluedSpace hb_inj))
-    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    (hH'_U : H'.U = H₁.U ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i) :
     (range (GluedSpace.inr hb_inj)) ∩ H'.U ⊆ (range (GluedSpace.inl hb_inj)) ∩ (range
       (GluedSpace.inr hb_inj)) ∪ ⋃ i, (fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder |
-        p.1.2 = w i}) i := by
+        p.val.2 = w i}) i := by
   let S' := GluedSpace hb_inj
   let S₁ := range (GluedSpace.inl hb_inj)
   let S₂ := range (GluedSpace.inr hb_inj)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   rintro x ⟨hx2, hxU⟩
   rw [hH'_U] at hxU
   rcases hxU with hx1 | hxL
@@ -4216,15 +4246,15 @@ private theorem handle_fibers_are_lines
     (b' : Fin φ → (GluedSpace hb_inj))
     (ha'_inr : ∀ (i : Fin φ), a' i = GluedSpace.inr hb_inj (cylEnd 1 m1 (w i)))
     (hb'_inr : ∀ (i : Fin φ), b' i = GluedSpace.inr hb_inj (cylEnd 2 m2 (w i))) :
-    ∀ (i : Fin φ), IsLineWithEnds ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2
+    ∀ (i : Fin φ), IsLineWithEnds ((fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2
       = w i}) i) (a'
       i) (b' i) := by
   let S' := GluedSpace hb_inj
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   intro i
   rw [ha'_inr i, hb'_inr i]
   obtain ⟨f, h0, h1⟩ := isLineWithEnds_cylRadial (w i)
-  exact ⟨f.trans (hinr_emb.isEmbedding.homeomorphImage {p : ClosedCylinder | p.1.2 = w i}),
+  exact ⟨f.trans (hinr_emb.isEmbedding.homeomorphImage {p : ClosedCylinder | p.val.2 = w i}),
     congrArg (GluedSpace.inr hb_inj) h0, congrArg (GluedSpace.inr hb_inj) h1⟩
 
 private theorem assemble_rigid_span_on_added_handle
@@ -4332,13 +4362,13 @@ private theorem assemble_rigid_span_on_added_handle
     (ha'_inr : ∀ i : Fin φ, g_unp (a i) = GluedSpace.inr hb_inj (cylEnd 1 m1 (w i)))
     (hb'_inr : ∀ i : Fin φ, g_unp (b i) = GluedSpace.inr hb_inj (cylEnd 2 m2 (w i)))
     (hL_line : ∀ i : Fin φ, IsLineWithEnds
-      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) (g_unp (a i)) (g_unp (b i)))
+      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) (g_unp (a i)) (g_unp (b i)))
     (hL_disj : Pairwise fun i j => Disjoint
-      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i})
-      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w j}))
-    (hL_S₁ : ∀ i : Fin φ, (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) ∩
+      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i})
+      (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w j}))
+    (hL_S₁ : ∀ i : Fin φ, (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) ∩
       range (GluedSpace.inl hb_inj) = {g_unp (a i), g_unp (b i)})
-    (hL_H₁U : ∀ i : Fin φ, (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}) ∩
+    (hL_H₁U : ∀ i : Fin φ, (GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}) ∩
       (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv H hHU).U =
       {g_unp (a i), g_unp (b i)})
     (hP_paths' : ∀ i : Fin φ, IsHPathWithEnds G (liftSpanEmbeddingOn hK_comp hg_unp_cont
@@ -4360,7 +4390,7 @@ private theorem assemble_rigid_span_on_added_handle
   let η₁ := liftSpanEmbeddingOn hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv hHU η
   let a' := fun i => g_unp (a i)
   let b' := fun i => g_unp (b i)
-  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   obtain ⟨H_path, H', η', hH'_U, hH'_V, hH'_E, hSub_H₁, hH_path, hH_path_disj,
     _, hvm_H₁, hem_H₁, _, _⟩ :=
     exists_glued_span_of_lines H₁ η₁ a' b' P L ha'_V hb'_V hP_paths' hP_disj
@@ -4376,23 +4406,23 @@ private theorem assemble_rigid_span_on_added_handle
     isCappedDrawing_of_glued hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv hHU hU_S₁ hV_S₁ hι_unp_g
   -- Verify `IsRigid H'` using `theorem_3_2_proof` on the unpinched split.
   have hinr_cylEnd_one : ∀ z : Circle,
-      GluedSpace.inr hb_inj (cylEnd 1 m1 z) = g_unp (g₁ z).1 := by
+      GluedSpace.inr hb_inj (cylEnd 1 m1 z) = g_unp (g₁ z).val := by
     exact lower_cylinder_end_equals_original_boundary_point (S := S) H Λ₁ Λ₂ hΛ₁_open hΛ₂_open hd
       hSubBd₁_sub_U hHU g₁ g₂ hb_inj g_unp hg_unp_mem m1
   have hinr_cylEnd_two : ∀ z : Circle,
-      GluedSpace.inr hb_inj (cylEnd 2 m2 z) = g_unp (g₂ z).1 := by
+      GluedSpace.inr hb_inj (cylEnd 2 m2 z) = g_unp (g₂ z).val := by
     exact upper_cylinder_end_equals_original_boundary_point (S := S) H Λ₁ Λ₂ hΛ₁_open hΛ₂_open hd
       hSubBd₂_sub_U hHU g₁ g₂ hb_inj g_unp hg_unp_mem m2
   have hC_unp_0_sub_H₁ : C_unp 0 ⊆ H₁.U := by
     rw [hC_unp_0]
     rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩
     rw [hinr_cylEnd_one z, hH₁_U]
-    exact mem_image_of_mem g_unp (hSubBd₁_sub_U (g₁ z).2)
+    exact mem_image_of_mem g_unp (hSubBd₁_sub_U (g₁ z).property)
   have hC_unp_1_sub_H₁ : C_unp 1 ⊆ H₁.U := by
     rw [hC_unp_1]
     rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩
     rw [hinr_cylEnd_two z, hH₁_U]
-    exact mem_image_of_mem g_unp (hSubBd₂_sub_U (g₂ z).2)
+    exact mem_image_of_mem g_unp (hSubBd₂_sub_U (g₂ z).property)
   have hS12_sub_U : S₁ ∩ S₂ ⊆ H'.U := by
     rw [hS12_inter, hH'_U]
     exact (union_subset hC_unp_0_sub_H₁ hC_unp_1_sub_H₁).trans subset_union_left
@@ -4446,7 +4476,7 @@ private theorem assemble_rigid_span_on_added_handle
   have hW_cl : IsClosed W_pts := (Set.finite_range w).isClosed
   have hW_ne : W_pts.Nonempty := ⟨w ⟨0, by omega⟩, ⟨0, by omega⟩, rfl⟩
   let CollarInt : Set S' :=
-    GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.1.1 ∧ q.1.1 < 2 ∧ q.1.2 ∉ W_pts}
+    GluedSpace.inr hb_inj '' {q : ClosedCylinder | 1 < q.val.1 ∧ q.val.1 < 2 ∧ q.val.2 ∉ W_pts}
   obtain ⟨C_XII, P₁_XII, P₂_XII, ι_XII, D_XII, f_XII, hSplit_XII, hS₁_sub_P₁,
     hf_XII_inl, hι_XII_eq, hι_XII_emb, hD0_sub, hD1_sub, hcl_D0_sub, hcl_D1_sub,
     hP₁_diff_S₁, hW1_sub_C0, hC0_diff_W1, hW2_sub_C1, hC1_diff_W2, hW_sub_P₂,
@@ -4612,10 +4642,10 @@ theorem theorem_3_5_proof :
     exists_circle_homeo_matching_angles φ (by omega) t₂ t₁ ht₂_mono ht₁_mono ht₂_bd' ht₁_bd'
   let g₁ : Circle ≃ₜ ↥(subBd Λ₁) := f₁
   let g₂ : Circle ≃ₜ ↥(subBd Λ₂) := h_circ.symm.trans f₂
-  let w : Fin φ → Circle := fun i => Circle.exp (t₁ i.1)
-  have hg₁_w : ∀ i : Fin φ, (g₁ (w i)).1 = a i :=
-    fun i => by simpa using ht₁_val i.1 (by simp)
-  have hg₂_w : ∀ i : Fin φ, (g₂ (w i)).1 = b i := by
+  let w : Fin φ → Circle := fun i => Circle.exp (t₁ i.val)
+  have hg₁_w : ∀ i : Fin φ, (g₁ (w i)).val = a i :=
+    fun i => by simpa using ht₁_val i.val (by simp)
+  have hg₂_w : ∀ i : Fin φ, (g₂ (w i)).val = b i := by
     exact upper_handle_parametrization_matches_path_ends (S := S) φ Λ₂ b t₁ f₂ t₂ ht₂_val h_circ
       hh_circ g₂ rfl w (fun _ => rfl)
   have ha_inj : Function.Injective a := List.nodup_ofFn.mp hNodup_a
@@ -4659,7 +4689,7 @@ theorem theorem_3_5_proof :
   have hg_unp_mem : ∀ y (hy : y ∈ K), g_unp y = GluedSpace.inl hb_inj ⟨y, hy⟩ := by
     intro y hy
     simp only [g_unp, hy, ↓reduceDIte]
-  have hf_unp_inl : ∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.1 := by
+  have hf_unp_inl : ∀ y : ↥K, f_unp (GluedSpace.inl hb_inj y) = y.val := by
     intro y
     have hx : GluedSpace.inl hb_inj y ∈ S₁ := ⟨y, rfl⟩
     simp only [f_unp, hx, ↓reduceDIte]
@@ -4679,7 +4709,7 @@ theorem theorem_3_5_proof :
     rw [hg_unp_mem y hy, hf_unp_inl ⟨y, hy⟩]
   have hgf_unp_inv : Set.LeftInvOn g_unp f_unp S₁ := by
     rintro _ ⟨y, rfl⟩
-    rw [hf_unp_inl y, hg_unp_mem y.1 y.2]
+    rw [hf_unp_inl y, hg_unp_mem y.val y.property]
   have hg_unp_K : g_unp '' K = S₁ := by
     exact original_complement_embeds_onto_first_piece (S := S) Λ₁ Λ₂ hΛ₁_open hΛ₂_open hd g₁ g₂
       hb_inj g_unp hg_unp_mem
@@ -4699,7 +4729,7 @@ theorem theorem_3_5_proof :
   have m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
   let a' : Fin φ → S' := fun i => g_unp (a i)
   let b' : Fin φ → S' := fun i => g_unp (b i)
-  let L : Fin φ → Set S' := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.1.2 = w i}
+  let L : Fin φ → Set S' := fun i => GluedSpace.inr hb_inj '' {p : ClosedCylinder | p.val.2 = w i}
   have ha_K : ∀ i, a i ∈ K := fun i => hHU (H.V_subset_U (hab_mem i).1.1)
   have hb_K : ∀ i, b i ∈ K := fun i => hHU (H.V_subset_U (hab_mem i).2.1)
   have ha'_V : ∀ i, a' i ∈ H₁.V := fun i => by rw [hH₁_V]; exact ⟨a i, (hab_mem i).1.1, rfl⟩

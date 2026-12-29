@@ -53,7 +53,7 @@ theorem exists_minimal_net : ∀ (S : Type u) [TopologicalSpace S], IsSurface S
   intro S _ hS _ hc G hG
   have : T2Space S := hS.2.1
   have hfin : Finite G.E := G.finite_edges.to_subtype
-  have hp := fun e : G.E => GM11.exists_edge_param G e.2
+  have hp := fun e : G.E => GM11.exists_edge_param G e.property
   choose γ c1 c2 c3 c4 c5 using hp
   set c : G.E → ℝ → S := fun e => extI (γ e) with hc'
   have hIoo : ∀ {u : ℝ}, u ∈ Ioo (0 : ℝ) 1 → u ∈ Icc (0 : ℝ) 1 := fun hu => ⟨hu.1.le, hu.2.le⟩
@@ -61,10 +61,10 @@ theorem exists_minimal_net : ∀ (S : Type u) [TopologicalSpace S], IsSurface S
     => extI_of_mem _ (hIoo hu)
   have hI : ∀ {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1), (⟨u, hIoo hu⟩ : unitInterval) ∈ Ioo
     (0 : unitInterval) 1 := fun hu => ⟨hu.1, hu.2⟩
-  have hmem : ∀ e, ∀ u ∈ Ioo (0 : ℝ) 1, c e u ∈ e.1 := fun e u hu => by
+  have hmem : ∀ e, ∀ u ∈ Ioo (0 : ℝ) 1, c e u ∈ e.val := fun e u hu => by
     rw [hval e u hu, ← c5 e]
     exact mem_image_of_mem _ (hI hu)
-  have hsub : ∀ e : G.E, e.1 ⊆ G.U \ G.V := fun e => e.2.2.1
+  have hsub : ∀ e : G.E, e.val ⊆ G.U \ G.V := fun e => e.property.2.1
   have hoff : ∀ e, ∀ u ∈ Ioo (0 : ℝ) 1, c e u ∉ G.V := fun e u hu => (hsub e (hmem e u hu)).2
   have h0 : ∀ e, c e 0 ∈ G.V := fun e => by
     rw [hc']
@@ -81,14 +81,15 @@ theorem exists_minimal_net : ∀ (S : Type u) [TopologicalSpace S], IsSurface S
     exact congrArg Subtype.val (c4 e (hI hu) (hI hv) he)
   have hdis : ∀ e e', e ≠ e' → ∀ u ∈ Ioo (0 : ℝ) 1, ∀ v ∈ Ioo (0 : ℝ) 1, c e u ≠ c e' v
     := fun e e' hne u hu v hv he =>
-    hne (Subtype.ext (arcComponentsIn_eq_of_mem e.2 e'.2 (hmem e u hu) (he ▸ hmem e' v hv)))
+    hne (Subtype.ext (arcComponentsIn_eq_of_mem e.property e'.property (hmem e u hu) (he ▸
+        hmem e' v hv)))
   have hbd : ∀ e, ∀ u ∈ Ioo (0 : ℝ) 1, c e u ∉ bd S := fun e u hu hb =>
     hoff e u hu (hG ⟨hb, (hsub e (hmem e u hu)).1⟩)
   obtain ⟨Y, t1, t2, κ, f, a, inner, ψ, ξ, η, hY, hC, hk⟩ := exists_edges_cut hS (fun e
     => continuous_extI (c1 e)) hinj h0 h1 hoff hdis hbd
   have hB : ∀ x ∈ G.U \ G.V, ∃ k, inner k ∧ ∃ u ∈ Ioo (0 : ℝ) 1, x = a k u := fun x hx => by
     have hxe : pathComponentIn (G.U \ G.V) x ∈ G.E := pathComponentIn_mem_arcComponentsIn hx
-    have hx' : x ∈ (⟨_, hxe⟩ : G.E).1 := mem_pathComponentIn_self hx
+    have hx' : x ∈ (⟨_, hxe⟩ : G.E).val := mem_pathComponentIn_self hx
     rw [← c5 ⟨_, hxe⟩] at hx'
     obtain ⟨⟨u, hu⟩, hu', he⟩ := hx'
     have hu2 : u ∈ Ioo (0 : ℝ) 1 := ⟨hu'.1, hu'.2⟩

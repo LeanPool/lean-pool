@@ -62,7 +62,7 @@ theorem count_coeIdeal_eq_multiplicity (I : Ideal R) (hI : I ≠ ⊥)
     count K v (I : FractionalIdeal R⁰ K) = (multiplicity v.asIdeal I : ℤ) := by
   rw [count_coeIdeal K v hI,
     Ideal.count_associates_factors_eq hI v.isPrime v.ne_bot,
-    HeightOneSpectrum.count_normalizedFactors_eq_multiplicity hI]
+    Ideal.count_normalizedFactors_eq_multiplicity]
 
 theorem mem_iff_count_ge {I : FractionalIdeal R⁰ K} (hI : I ≠ 0)
     {x : K} (hx : x ≠ 0) :

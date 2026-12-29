@@ -237,12 +237,12 @@ private theorem tree_attachment_lines_disjoint
     Disjoint (L (eT u)) (L (eT v)) := by
   intro N eT heT wT hwT hwne huc hwc hrk hT1 u v huv
   have hne : eT u ≠ eT v := fun he => by
-    have hvu : u.1 ≠ v.1 := fun e => huv (Subtype.ext e)
-    have h1 := hvert _ (heT u) _ (huc u) (hKV u.2.1)
+    have hvu : u.val ≠ v.val := fun e => huv (Subtype.ext e)
+    have h1 := hvert _ (heT u) _ (huc u) (hKV u.property.1)
     have h2 := hvert _ (heT u) _ (hwc u) (hKV (hwT u))
-    have h3 := hvert _ (heT u) _ (he ▸ huc v) (hKV v.2.1)
+    have h3 := hvert _ (heT u) _ (he ▸ huc v) (hKV v.property.1)
     have h4 := hvert _ (heT u) _ (he ▸ hwc v) (hKV (hwT v))
-    have hw1 : wT u = v.1 := by
+    have hw1 : wT u = v.val := by
       rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rcases h3 with h3 | h3
       · exact absurd (h2.trans h1.symm) (hwne u)
       · exact absurd (h2.trans h1.symm) (hwne u)
@@ -252,7 +252,7 @@ private theorem tree_attachment_lines_disjoint
       · exact absurd (h1.trans h3.symm) hvu
       · exact absurd (h2.trans h1.symm) (hwne u)
       · exact absurd (h2.trans h1.symm) (hwne u)
-    have hw2 : wT v = u.1 := by
+    have hw2 : wT v = u.val := by
       rcases h1 with h1 | h1 <;> rcases h3 with h3 | h3 <;> rcases h4 with h4 | h4
       · exact absurd (h1.trans h3.symm) hvu
       · exact absurd (h1.trans h3.symm) hvu
@@ -262,8 +262,8 @@ private theorem tree_attachment_lines_disjoint
       · exact h4.trans h1.symm
       · exact absurd (h1.trans h3.symm) hvu
       · exact absurd (h1.trans h3.symm) hvu
-    have h5 := hrk u (hw1 ▸ v.2.2)
-    have h6 := hrk v (hw2 ▸ u.2.2)
+    have h5 := hrk u (hw1 ▸ v.property.2)
+    have h6 := hrk v (hw2 ▸ u.property.2)
     rw [hw1] at h5
     rw [hw2] at h6
     omega
@@ -390,7 +390,7 @@ private theorem disc_from_rooted_attachments
       rcases hB₁cases x h with h1 | ⟨v, hv, -, h1⟩
       · exact disjoint_left.mp hd h1 hx.1
       · exact disjoint_left.mp (hRE v hv) h1 hx.1
-    | some u => exact ((hRE u.1 u.2.1).mono_right fun x hx => hx.1).symm
+    | some u => exact ((hRE u.val u.property.1).mono_right fun x hx => hx.1).symm
   have hbY : ∀ n, discBd (c₀ n) ∩ Y ⊆ X := fun n => by
     cases n with
     | none =>
@@ -411,7 +411,7 @@ private theorem disc_from_rooted_attachments
         exact absurd hy (hYR v (hmemK₀ hv).1 x (GM11.discBd_subset _ h2))
     | some u =>
       rintro x ⟨hx, hy⟩
-      exact absurd hy (hYR u.1 u.2.1 x (GM11.discBd_subset _ hx))
+      exact absurd hy (hYR u.val u.property.1 x (GM11.discBd_subset _ hx))
   have hbon : ∀ v ∈ K, ∀ x ∈ discBd (R v), x ∉ Γ.V → x ∈ Γ.U → ∃ n, x ∈ discBd (c₀ n)
     := fun v hv x hx h2 h3 => by
     by_cases h1 : v ∈ discBd B₀
@@ -419,7 +419,7 @@ private theorem disc_from_rooted_attachments
     · exact ⟨some ⟨v, hv, h1⟩, hx⟩
   have : Finite N := (hKfin.subset sdiff_subset).to_subtype
   obtain ⟨B, hB, hc, hLint, hY₀B, hbdY, hbdL⟩ := exists_disc_of_tree hS hsph (c₀ := c₀) (L := fun u
-    => L (eT u)) (p := p) (q := q) (par := par) (ρ := fun u => ρ u.1) hd' hdj' hρ' hpql hpb hq'
+    => L (eT u)) (p := p) (q := q) (par := par) (ρ := fun u => ρ u.val) hd' hdj' hρ' hpql hpb hq'
       hLc' hLL'
     s L a b (X := X) (Y := Y) (Y₀ := discInt E₀) hint' hYne hXY hYc hY₀Y hLY' hLℓ hcY₀ hbY
       (fun e he => (hL e (hmem he).1).line) (fun e he => (hL e (hmem he).1).ne)
@@ -442,12 +442,12 @@ private theorem disc_from_rooted_attachments
             rcases hB₁cases _ h with h4 | ⟨v, hv, -, h4⟩
             · exact h3 (hB₀V _ hbU h4).1
             · exact hbR v hv h4
-          | some u => exact hbR u.1 u.2.1 h)
+          | some u => exact hbR u.val u.property.1 h)
     (fun e he n x hx => by
       have h𝓔e := (hmem he).1
       cases n with
       | none => exact hLB₁ e h𝓔e x hx.1 hx.2
-      | some v => exact (hL e h𝓔e).disc v.1 v.2.1 x hx.1 hx.2)
+      | some v => exact (hL e h𝓔e).disc v.val v.property.1 x hx.1 hx.2)
     (fun e he x hx => (hLVmem e (hmem he).1 x hx.1 (hYL e (hmem he).1 x hx.1 hx.2)).1 ▸ (hLVmem e
       (hmem he).1 x hx.1 (hYL e (hmem he).1 x hx.1 hx.2)).2)
     (fun e he => disjoint_left.mpr fun x hx h => hx.2 (.inr (hLVmem e (hmem he).1 x hx.1
@@ -499,7 +499,7 @@ private theorem tree_edge_endpoints
     ∀ (u : N),
     γ (eT u) 0 = ↑u ∧ γ (eT u) 1 = wT u ∨ γ (eT u) 0 = wT u ∧ γ (eT u) 1 = ↑u := by
   intro N eT heT wT hwT hwne huc hwc u
-  have hu := hvert _ (heT u) _ (huc u) (hKV u.2.1)
+  have hu := hvert _ (heT u) _ (huc u) (hKV u.property.1)
   have hw := hvert _ (heT u) _ (hwc u) (hKV (hwT u))
   rcases hu with h1 | h1 <;> rcases hw with h2 | h2
   · exact absurd (h2.trans h1.symm) (hwne u)
@@ -563,7 +563,8 @@ private theorem rooted_discs_disjoint
   | some u =>
     cases n with
     | none => exact hRB₁ u
-    | some v => exact hRd u.1 u.2.1 v.1 v.2.1 fun e => hmn (congrArg some (Subtype.ext e))
+    | some v => exact hRd u.val u.property.1 v.val v.property.1 fun e => hmn (congrArg some
+        (Subtype.ext e))
 
 private theorem parent_rank_decreases
     {T : Type}
@@ -791,20 +792,20 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
     · exact ⟨h3, h4⟩
     · exact absurd h1 h3
   let N : Type := ↥(K \ discBd B₀)
-  have htree : ∀ u : N, ∃ e ∈ 𝓔, ∃ w ∈ K, w ≠ u.1 ∧ u.1 ∈ closure e ∧ w ∈ closure e ∧
-    (w ∉ discBd B₀ → ρ w < ρ u.1) := fun u => by
-    obtain ⟨e, he, w, hw, h1, h2, h3, h4⟩ := hreach u.1 u.2.1 u.2.2
-    exact ⟨e, ⟨he, u.1, u.2.1, h2⟩, w, hw, h1, h2, h3, h4⟩
+  have htree : ∀ u : N, ∃ e ∈ 𝓔, ∃ w ∈ K, w ≠ u.val ∧ u.val ∈ closure e ∧ w ∈ closure e ∧
+    (w ∉ discBd B₀ → ρ w < ρ u.val) := fun u => by
+    obtain ⟨e, he, w, hw, h1, h2, h3, h4⟩ := hreach u.val u.property.1 u.property.2
+    exact ⟨e, ⟨he, u.val, u.property.1, h2⟩, w, hw, h1, h2, h3, h4⟩
   choose eT heT wT hwT hwne huc hwc hrk using htree
-  have hTends : ∀ u : N, (γ (eT u) 0 = u.1 ∧ γ (eT u) 1 = wT u) ∨ (γ (eT u) 0 = wT u ∧ γ (eT u) 1
-    = u.1) := fun u => by
+  have hTends : ∀ u : N, (γ (eT u) 0 = u.val ∧ γ (eT u) 1 = wT u) ∨ (γ (eT u) 0 = wT u ∧ γ (eT u) 1
+    = u.val) := fun u => by
     exact tree_edge_endpoints (T := T) Γ (B₀ := B₀) (K := K) hKV 𝓔 γ hvert eT heT wT hwT hwne
       huc hwc u
   have hT1 : ∀ u : N, γ (eT u) 1 ∈ K := fun u => by
     rcases hTends u with ⟨-, h⟩ | ⟨-, h⟩
     · exact h ▸ hwT u
-    · exact h ▸ u.2.1
-  have hpq : ∀ u : N, ∃ p q, IsLineWithEnds (L (eT u)) p q ∧ p ∈ discBd (R u.1) ∧ q ∈ discBd (R
+    · exact h ▸ u.property.1
+  have hpq : ∀ u : N, ∃ p q, IsLineWithEnds (L (eT u)) p q ∧ p ∈ discBd (R u.val) ∧ q ∈ discBd (R
     (wT u)) ∧ ({p, q} : Set T) = {a (eT u), b (eT u)} := fun u => by
     exact orient_tree_attachment (T := T) Γ (B₀ := B₀) (X := X) (K := K) 𝓔 γ R L a b hL hbK eT
       heT wT hTends hT1 u
@@ -812,18 +813,18 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
   let par : N → Option N := fun u =>
     @dite (Option N) (wT u ∉ discBd B₀) (Classical.propDecidable _)
       (fun h => some ⟨wT u, hwT u, h⟩) (fun _ => none)
-  let c₀ : Option N → Set T := fun n => n.elim B₁ fun u => R u.1
-  have hRB₁ : ∀ u : N, Disjoint (R u.1) B₁ := fun u => disjoint_left.mpr fun x hx h => by
+  let c₀ : Option N → Set T := fun n => n.elim B₁ fun u => R u.val
+  have hRB₁ : ∀ u : N, Disjoint (R u.val) B₁ := fun u => disjoint_left.mpr fun x hx h => by
     rcases hB₁cases x h with h1 | ⟨v, hv, hvb, h1⟩
-    · exact disjoint_left.mp (hRB₀ u.1 u.2.1 u.2.2) hx h1
-    · exact disjoint_left.mp (hRd u.1 u.2.1 v hv fun e => u.2.2 (e ▸ hvb)) hx h1
+    · exact disjoint_left.mp (hRB₀ u.val u.property.1 u.property.2) hx h1
+    · exact disjoint_left.mp (hRd u.val u.property.1 v hv fun e => u.property.2 (e ▸ hvb)) hx h1
   have hd' : ∀ n, IsClosedDisc (c₀ n) := fun n => by
     cases n with
     | none => exact hB₁
-    | some u => exact (hR u.1 u.2.1).1.disc
+    | some u => exact (hR u.val u.property.1).1.disc
   have hdj' : ∀ m n, m ≠ n → Disjoint (c₀ m) (c₀ n) := fun m n hmn => by
     exact rooted_discs_disjoint (T := T) (B₀ := B₀) (K := K) R hRd B₁ hRB₁ m n hmn
-  have hρ' : ∀ u v, par u = some v → ρ v.1 < ρ u.1 := fun u v h => by
+  have hρ' : ∀ u v, par u = some v → ρ v.val < ρ u.val := fun u v h => by
     exact parent_rank_decreases (T := T) (B₀ := B₀) (K := K) (ρ := ρ) wT hwT hrk u v h
   have hq' : ∀ u, q u ∈ discBd (c₀ (par u)) := fun u => by
     exact attachment_end_on_parent_disc (T := T) Γ (B₀ := B₀) (K := K) 𝓔 γ R L hLU B₁ hbB₁ hnoV
@@ -832,7 +833,7 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
     rw [hpq_ends u]
     cases n with
     | none => exact hLB₁ _ (heT u) x hx.1 hx.2
-    | some v => exact (hL _ (heT u)).disc v.1 v.2.1 x hx.1 hx.2
+    | some v => exact (hL _ (heT u)).disc v.val v.property.1 x hx.1 hx.2
   have hLL' : ∀ u v, u ≠ v → Disjoint (L (eT u)) (L (eT v)) := fun u v huv => by
     exact tree_attachment_lines_disjoint (T := T) Γ (B₀ := B₀) (K := K) hKV (ρ := ρ) 𝓔 γ L hmeetV
       hvert hnoV eT heT wT hwT hwne huc hwc hrk hT1 u v huv

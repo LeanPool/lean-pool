@@ -34,7 +34,7 @@ open Set Topology Metric Complex GraphMinor.Surface GraphMinor.GM11
 variable {S S' : Type} [TopologicalSpace S] [TopologicalSpace S']
 
 /-- The straight segment from the point `x₀` of the bottom side to `w`. -/
-noncomputable def ray (x₀ : ℝ) (w : ℂ) (t : unitInterval) : ℂ := (x₀ : ℂ) + (t.1 : ℂ) * (w - x₀)
+noncomputable def ray (x₀ : ℝ) (w : ℂ) (t : unitInterval) : ℂ := (x₀ : ℂ) + (t.val : ℂ) * (w - x₀)
 
 theorem continuous_ray (x₀ : ℝ) (w : ℂ) : Continuous (ray x₀ w) := by
   unfold ray
@@ -45,10 +45,10 @@ theorem ray_zero (x₀ : ℝ) (w : ℂ) : ray x₀ w 0 = x₀ := by simp [ray]
 theorem ray_one (x₀ : ℝ) (w : ℂ) : ray x₀ w 1 = w := by simp [ray]
 
 theorem ray_re (x₀ : ℝ) (w : ℂ) (t : unitInterval) :
-    (ray x₀ w t).re = x₀ + t.1 * (w.re - x₀) := by
+    (ray x₀ w t).re = x₀ + t.val * (w.re - x₀) := by
   simp [ray]
 
-theorem ray_im (x₀ : ℝ) (w : ℂ) (t : unitInterval) : (ray x₀ w t).im = t.1 * w.im := by simp [ray]
+theorem ray_im (x₀ : ℝ) (w : ℂ) (t : unitInterval) : (ray x₀ w t).im = t.val * w.im := by simp [ray]
 
 section Rect
 
@@ -60,8 +60,8 @@ theorem ray_mem (hx₀ : x₀ ∈ Ioo x₁ x₂) (hw : w ∈ Icc x₁ x₂ ×ℂ
   have h2 : w.re ≤ x₂ := hw.1.2
   have h3 : 0 ≤ w.im := hw.2.1
   have h4 : w.im ≤ δ := hw.2.2
-  have ht0 := t.2.1
-  have ht1 := t.2.2
+  have ht0 := t.property.1
+  have ht1 := t.property.2
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · rw [ray_re]
     nlinarith [hx₀.1, hx₀.2]
@@ -73,12 +73,12 @@ theorem ray_mem (hx₀ : x₀ ∈ Ioo x₁ x₂) (hw : w ∈ Icc x₁ x₂ ×ℂ
     nlinarith
 
 theorem ray_mem_box (hx₀ : x₀ ∈ Ioo x₁ x₂) (hw : w ∈ Icc x₁ x₂ ×ℂ Icc 0 δ)
-  (him : 0 < w.im) {t : unitInterval} (ht : t.1 < 1) : ray x₀ w t ∈ Ioo x₁ x₂ ×ℂ Ico 0 δ := by
+  (him : 0 < w.im) {t : unitInterval} (ht : t.val < 1) : ray x₀ w t ∈ Ioo x₁ x₂ ×ℂ Ico 0 δ := by
   have h1 : x₁ ≤ w.re := hw.1.1
   have h2 : w.re ≤ x₂ := hw.1.2
   have h4 : w.im ≤ δ := hw.2.2
-  have ht0 := t.2.1
-  have hs : 0 < 1 - t.1 := by linarith
+  have ht0 := t.property.1
+  have hs : 0 < 1 - t.val := by linarith
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · rw [ray_re]
     nlinarith [hx₀.1, hx₀.2]
@@ -95,42 +95,45 @@ box. -/
 theorem ray_eq (hx₀ : x₀ ∈ Ioo x₁ x₂) (hw : w ∈ Icc x₁ x₂ ×ℂ Icc 0 δ)
   (hw' : w' ∈ Icc x₁ x₂ ×ℂ Icc 0 δ) (him : 0 < w.im) (him' : 0 < w'.im)
     (hB : w ∉ Ioo x₁ x₂ ×ℂ Ico 0 δ) (hB' : w' ∉ Ioo x₁ x₂ ×ℂ Ico 0 δ)
-    {t t' : unitInterval} (ht : 0 < t.1) (ht' : 0 < t'.1) (h : ray x₀ w t = ray x₀ w' t') : w = w'
+    {t t' : unitInterval} (ht : 0 < t.val) (ht' : 0 < t'.val) (h : ray x₀ w t = ray x₀ w' t') : w =
+        w'
       := by
   have key : ∀ {w w' : ℂ} {t t' : unitInterval}, w ∈ Icc x₁ x₂ ×ℂ Icc 0 δ → 0 < w.im
-    → w' ∉ Ioo x₁ x₂ ×ℂ Ico 0 δ → 0 < t.1 → 0 < t'.1 → ray x₀ w t = ray x₀ w' t' → t ≤ t' → w = w'
+    → w' ∉ Ioo x₁ x₂ ×ℂ Ico 0 δ → 0 < t.val → 0 < t'.val → ray x₀ w t = ray x₀ w' t' → t ≤ t' → w =
+        w'
       := by
     intro w w' t t' hw him hB' ht ht' h hle
-    have hle' : t.1 ≤ t'.1 := hle
-    have hr : t'.1 * (w'.re - x₀) = t.1 * (w.re - x₀) := by
+    have hle' : t.val ≤ t'.val := hle
+    have hr : t'.val * (w'.re - x₀) = t.val * (w.re - x₀) := by
       have := congrArg Complex.re h
       rw [ray_re, ray_re] at this
       linarith
-    have hi : t'.1 * w'.im = t.1 * w.im := by
+    have hi : t'.val * w'.im = t.val * w.im := by
       have := congrArg Complex.im h
       rw [ray_im, ray_im] at this
       exact this.symm
-    let s : unitInterval := ⟨t.1 / t'.1, by positivity, (div_le_one ht').mpr hle'⟩
-    have hs : s.1 * t'.1 = t.1 := by
-      change t.1 / t'.1 * t'.1 = t.1
+    let s : unitInterval := ⟨t.val / t'.val, by positivity, (div_le_one ht').mpr hle'⟩
+    have hs : s.val * t'.val = t.val := by
+      change t.val / t'.val * t'.val = t.val
       field_simp
     have hw'r : ray x₀ w s = w' := by
       apply Complex.ext
       · rw [ray_re]
-        have : t'.1 * (x₀ + s.1 * (w.re - x₀)) = t'.1 * w'.re := by
-          calc t'.1 * (x₀ + s.1 * (w.re - x₀)) = t'.1 * x₀ + (s.1 * t'.1) * (w.re - x₀) := by ring
-            _ = t'.1 * x₀ + t.1 * (w.re - x₀) := by rw [hs]
-            _ = t'.1 * w'.re := by rw [← hr]; ring
+        have : t'.val * (x₀ + s.val * (w.re - x₀)) = t'.val * w'.re := by
+          calc t'.val * (x₀ + s.val * (w.re - x₀)) = t'.val * x₀ + (s.val * t'.val) * (w.re - x₀) :=
+              by ring
+            _ = t'.val * x₀ + t.val * (w.re - x₀) := by rw [hs]
+            _ = t'.val * w'.re := by rw [← hr]; ring
         exact mul_left_cancel₀ ht'.ne' this
       · rw [ray_im]
-        have : t'.1 * (s.1 * w.im) = t'.1 * w'.im := by
-          calc t'.1 * (s.1 * w.im) = (s.1 * t'.1) * w.im := by ring
-            _ = t.1 * w.im := by rw [hs]
-            _ = t'.1 * w'.im := hi.symm
+        have : t'.val * (s.val * w.im) = t'.val * w'.im := by
+          calc t'.val * (s.val * w.im) = (s.val * t'.val) * w.im := by ring
+            _ = t.val * w.im := by rw [hs]
+            _ = t'.val * w'.im := hi.symm
         exact mul_left_cancel₀ ht'.ne' this
-    by_cases hs1 : s.1 < 1
+    by_cases hs1 : s.val < 1
     · exact absurd (hw'r ▸ ray_mem_box hx₀ hw him hs1) hB'
-    · have hs2 : s.1 = 1 := le_antisymm s.2.2 (not_lt.mp hs1)
+    · have hs2 : s.val = 1 := le_antisymm s.property.2 (not_lt.mp hs1)
       have : s = 1 := Subtype.ext hs2
       rw [this, ray_one] at hw'r
       exact hw'r
@@ -169,26 +172,26 @@ theorem exists_new_line {L : Drawing S} {φ : S' → S} [CompactSpace S'] [T2Spa
     rw [hY]
     exact ((hRcc.image_of_continuousOn hcont).image hφ).isClosed
   obtain ⟨f, hf0, hf1⟩ := id hc
-  let a : unitInterval → S := fun t => (f t).1
+  let a : unitInterval → S := fun t => (f t).val
   have hac : Continuous a := by fun_prop
   have hai : Function.Injective a := fun s t h => f.injective (Subtype.ext h)
   have harc : IsArcMap a := ⟨hac, hai⟩
   have hr : range a = c := by
     ext q
-    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
+    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
   have ha0 : a 0 = z := hf0
   have ha1 : a 1 = y := hf1
-  have hmemc : ∀ t, a t ∈ c := fun t => (f t).2
+  have hmemc : ∀ t, a t ∈ c := fun t => (f t).property
   have hSet : IsCompact (a ⁻¹' Y) := (hYc.preimage hac).isCompact
   have hzY : z ∈ Y := hW₀Y hzW
   obtain ⟨te, hte, htel⟩ := hSet.exists_isGreatest ⟨0, by rw [mem_preimage, ha0]; exact hzY⟩
-  have hte1 : te.1 < 1 := by
-    refine lt_of_le_of_ne te.2.2 fun h => hyY ?_
+  have hte1 : te.val < 1 := by
+    refine lt_of_le_of_ne te.property.2 fun h => hyY ?_
     have : te = 1 := Subtype.ext h
     rw [this, mem_preimage, ha1] at hte
     exact hte
   obtain ⟨t₀, ht₀, -, ht₀W⟩ := exists_initial hac hW₀ (show a 0 ∈ W₀ by rw [ha0]; exact hzW)
-  have hte0 : 0 < te.1 := lt_of_lt_of_le ht₀ (htel (hW₀Y (ht₀W t₀ le_rfl)))
+  have hte0 : 0 < te.val := lt_of_lt_of_le ht₀ (htel (hW₀Y (ht₀W t₀ le_rfl)))
   obtain ⟨A, hA, hA0, hAf, hfA, hA1⟩ := exists_tail harc hte0 hte1
   -- A point of the tail in an open subset of `Y` cannot exist.
   have hlast : ∀ O : Set S, IsOpen O → O ⊆ Y → a te ∉ O := fun O hO hOY hin => by
@@ -252,7 +255,7 @@ theorem exists_new_line {L : Drawing S} {φ : S' → S} [CompactSpace S'] [T2Spa
       have h1 : χ (ray x₀ w t) ∉ bd S' := hoff _ (hrm t) (hrimpos t ht)
       have h2 := hJ.interior_inj _ h1 _ h.symm
       have h3 := hinj (hrm t) (hrm s) h2
-      have h4 : t.1 * w.im = s.1 * w.im := by rw [← ray_im, ← ray_im, h3]
+      have h4 : t.val * w.im = s.val * w.im := by rw [← ray_im, ← ray_im, h3]
       exact (Subtype.ext (mul_right_cancel₀ hwim h4)).symm
     have hzoff : ∀ t : unitInterval, t ≠ 0 → b t ≠ z := fun t ht h => by
       have h1 : χ (ray x₀ w t) ∉ bd S' := hoff _ (hrm t) (hrimpos t ht)
@@ -376,7 +379,7 @@ theorem SplitEdge.change {c c' N Y Y' T : Set S} {z : S} (h : SplitEdge c N z T)
 theorem exists_path_of_line {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : ∃ p : Path a b, ∀ u,
   p u ∈ L := by
   obtain ⟨f, rfl, rfl⟩ := h
-  exact ⟨⟨⟨fun t => (f t).1, by fun_prop⟩, rfl, rfl⟩, fun u => (f u).2⟩
+  exact ⟨⟨⟨fun t => (f t).val, by fun_prop⟩, rfl, rfl⟩, fun u => (f u).property⟩
 
 /-- Two edges meet only at vertices. -/
 theorem closure_inter_closure_subset {H : Drawing S} {e f : Set S} (he : e ∈ H.E) (hf : f ∈ H.E)
@@ -943,7 +946,7 @@ theorem exists_root_step (hS : IsSurface S) {L : Drawing S} {φ : S' → S}
     obtain ⟨-, hc, -, -, h0, -⟩ := hQ e he
     have h1 : Q₁ e = ∅ := by
       by_contra hne
-      exact hz (hc ▸ .inl (h0 (nonempty_iff_ne_empty.mpr hne)))
+      exact hz (hc ▸ .inl (h0 (ne_empty_iff_nonempty.mp hne)))
     rw [hc, h1, empty_union]
   have hQY : ∀ e ∈ H.E, Disjoint (Q₂ e) Y := fun e he => by
     rw [disjoint_left]

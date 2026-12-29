@@ -111,7 +111,7 @@ private theorem decreased_warp_second_linkage
   obtain ⟨i₀, hi₀_last⟩ := exists_last_eq_of_ncard_le hinter_fin' hcard₂.le P hdisj
     hn₀_mem_inter
   have hn₀_not_A₂ : π.nodeVertex n₀ ∉ A₂.vertexSet :=
-    fun h => hn₀_not_c₀ (hsep.right_le.1 h)
+    fun h => hn₀_not_c₀ (hsep.right_le.vertexSet_subset h)
   have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support :=
     (congrArg (fun z => z ∈ (P i₀).walk.support) hi₀_last).mp (P i₀).walk.end_mem_support
   obtain ⟨hfirst, _⟩ :=
@@ -218,7 +218,7 @@ private theorem cell_linkage_from_warp
   have hn₀_in_c_star : π.nodeVertex n₀ ∈ (π.cellGraph c_star).vertexSet :=
     π.p2 c_star hc_star n₀ ⟨hn₀_tc_star, hdom ▸ hn₀.1⟩
   have hn₀_in_G : π.nodeVertex n₀ ∈ G.vertexSet :=
-    (π.cellGraph_le c_star hc_star).1 hn₀_in_c_star
+    (π.cellGraph_le c_star hc_star).vertexSet_subset hn₀_in_c_star
   have hn₀_not_c₀ : π.nodeVertex n₀ ∉ (π.cellGraph c₀).vertexSet := by
     rw [internal_nodeVertex_mem_cellGraph_iff π hdom hnode_cell hn₀ hc₀, htc₀]
     rintro (rfl | rfl)
@@ -247,9 +247,9 @@ private theorem cell_linkage_from_warp
       (π.cellsUnion {c₀}).vertexSet ∪ {π.nodeVertex n₀} := by
     rw [hcells_c₀_V]
     rintro x ((hx₁ | rfl) | (hx₂ | rfl))
-    · exact Or.inl (hsep.left_le.1 hx₁)
+    · exact Or.inl (hsep.left_le.vertexSet_subset hx₁)
     · exact Or.inr rfl
-    · exact Or.inl (hsep.right_le.1 hx₂)
+    · exact Or.inl (hsep.right_le.vertexSet_subset hx₂)
     · exact Or.inr rfl
   have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀}).edgeSet := by
     rw [hcells_c₀_E]
@@ -272,11 +272,12 @@ private theorem cell_linkage_from_warp
       · exact (hne₀ hEq₁).elim
       · exact (hne₀ hEq₁).elim
     · rintro ⟨hx₁, hx₂⟩
-      exact ⟨⟨Or.inl hx₁, Or.inl hx₂⟩, fun hEq => hn₀_not_c₀ (hEq ▸ hsep.left_le.1 hx₁)⟩
+      exact ⟨⟨Or.inl hx₁, Or.inl hx₂⟩,
+          fun hEq => hn₀_not_c₀ (hEq ▸ hsep.left_le.vertexSet_subset hx₁)⟩
   have hbs_sub : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀} ⊆
       (π.cellGraph c₀).vertexSet := by
     rw [hinter_sdiff]
-    exact inter_subset_left.trans hsep.left_le.1
+    exact inter_subset_left.trans hsep.left_le.vertexSet_subset
   have hbs_star_le : ((A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀}).ncard ≤
       π.warpAt Θ := by
     rw [hinter_sdiff]
@@ -288,15 +289,15 @@ private theorem cell_linkage_from_warp
     intro A hA_le hA_sep
     let A' := addVertexSubhypergraph A (π.nodeVertex n₀)
     have hle_union : A' ≤ π.cellGraph c₀ ∪ π.cellGraph c_star := by
-      refine ⟨?_, hA_le.2.trans subset_union_left, fun e he => ?_⟩
+      refine ⟨?_, hA_le.edgeSet_subset.trans subset_union_left, fun e he => ?_⟩
       · rintro x (hxA | rfl)
-        · exact Or.inl (hA_le.1 hxA)
+        · exact Or.inl (hA_le.vertexSet_subset hxA)
         · exact Or.inr hn₀_in_c_star
       · ext x
         change (π.cellGraph c₀).Inc e x ∨ (π.cellGraph c_star).Inc e x ↔ A.Inc e x
-        have he₀ : e ∈ (π.cellGraph c₀).edgeSet := hA_le.2 he
+        have he₀ : e ∈ (π.cellGraph c₀).edgeSet := hA_le.edgeSet_subset he
         have hinc₀ : (π.cellGraph c₀).Inc e x ↔ A.Inc e x := by
-          have := congrArg (x ∈ ·) (hA_le.3 e he)
+          have := congrArg (x ∈ ·) (hA_le.ends_eq e he)
           exact this.to_iff
         refine ⟨fun h => h.elim hinc₀.mp (fun h_star => ?_), fun h => Or.inl (hinc₀.mpr h)⟩
         have he_star : e ∈ (π.cellGraph c_star).edgeSet :=
@@ -314,7 +315,7 @@ private theorem cell_linkage_from_warp
             (inc_iff_of_le (π.cellGraph_le c₀ hc₀) he₀).2 hinc
           exact Or.inl (Or.inr (hA_sep x hxA ⟨e, ⟨he₀, he_not_A⟩, hinc₀⟩))
         · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-            ⟨hA_le.1 hxA, e, ⟨heG, he₀⟩, hinc⟩
+            ⟨hA_le.vertexSet_subset hxA, e, ⟨heG, he₀⟩, hinc⟩
           have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
           rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
           exact Or.inl (Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π
@@ -358,7 +359,7 @@ private theorem cell_linkage_from_warp
     obtain ⟨i₀, hi₀_last⟩ := exists_last_eq_of_ncard_le hinter_fin' hcard₂.le P hdisj
       hn₀_mem_inter
     have hn₀_not_A₁ : π.nodeVertex n₀ ∉ A₁.vertexSet :=
-      fun h => hn₀_not_c₀ (hsep.left_le.1 h)
+      fun h => hn₀_not_c₀ (hsep.left_le.vertexSet_subset h)
     have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support :=
       hi₀_last ▸ (P i₀).walk.end_mem_support
     obtain ⟨hfirst, _⟩ :=
@@ -728,12 +729,12 @@ theorem theorem_9_4_proof
   rcases hn₁_range with ⟨idx, hidx_eq⟩
   have hk_ge2 : 2 ≤ k := E.two_le
   have hk_pos : 0 < k := by omega
-  let idx' : Fin k := ⟨(idx.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+  let idx' : Fin k := ⟨(idx.val + 1) % k, Nat.mod_lt _ hk_pos⟩
   have hidx_ne : idx ≠ idx' := by
     intro hEq
-    have hval : idx.1 = (idx.1 + 1) % k := congrArg Fin.val hEq
-    have hi_lt : idx.1 < k := idx.2
-    by_cases hlast : idx.1 + 1 = k
+    have hval : idx.val = (idx.val + 1) % k := congrArg Fin.val hEq
+    have hi_lt : idx.val < k := idx.isLt
+    by_cases hlast : idx.val + 1 = k
     · rw [hlast, Nat.mod_self] at hval; omega
     · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
   let c₀ := E.cell idx
@@ -803,7 +804,7 @@ theorem theorem_9_4_proof
     exact enlarged_cell_contains_border_and_third_node (α := α) (β := β) (G := G) π (n₁ := n₁) c₀
       c₃ n₃ hbp₁_sub_c₀ hn₃_in_c₃ A₂' hA₂'_eq
   have hbp₁_n₃_sub_G : π.borderPlus n₁ ∪ {π.nodeVertex n₃} ⊆ G.vertexSet :=
-    hbp₁_n₃_sub_A₂'.trans hA₂'_le.1
+    hbp₁_n₃_sub_A₂'.trans hA₂'_le.vertexSet_subset
   let A₁' := edgelessSubhypergraph G (π.borderPlus n₁ ∪ {π.nodeVertex n₃}) hbp₁_n₃_sub_G
   have hA₁'_le : A₁' ≤ G := edgelessSubhypergraph_le G _ hbp₁_n₃_sub_G
   have hV_union : (π.cellsUnion {c₀, c₃}).vertexSet ⊆ A₁'.vertexSet ∪ A₂'.vertexSet :=
@@ -1098,7 +1099,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
     borderSet_subset := fun n hn => by
       by_cases hn_n₁ : n = n₁
       · rw [hn_n₁, hbs'_n₁]
-        exact sdiff_subset.trans (inter_subset_left.trans hA₁_le_G.1)
+        exact sdiff_subset.trans (inter_subset_left.trans hA₁_le_G.vertexSet_subset)
       · rw [hbs'_other n hn_n₁]
         exact π.borderSet_subset n hn
     domγ := π.domγ
@@ -1150,30 +1151,30 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
         · exact Set.disjoint_left.mp
             (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h2A₁ h1
         · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₀ hc₀ c₁ hc₁ hc₁_ne_c₀.symm) (hsep.right_le.2 h1) h2c₁
+            (π.p1_disjoint c₀ hc₀ c₁ hc₁ hc₁_ne_c₀.symm) (hsep.right_le.edgeSet_subset h1) h2c₁
       · exact Set.disjoint_left.mp
           (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
-          (hsep.right_le.2 h1) h2
+          (hsep.right_le.edgeSet_subset h1) h2
       · rcases h1 with h1A₁ | h1c₁
         · exact Set.disjoint_left.mp
             (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h1A₁ h2
         · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₁ hc₁ c₀ hc₀ hc₁_ne_c₀) h1c₁ (hsep.right_le.2 h2)
+            (π.p1_disjoint c₁ hc₁ c₀ hc₀ hc₁_ne_c₀) h1c₁ (hsep.right_le.edgeSet_subset h2)
       · exact hne_d (by subst_vars; rfl)
       · rcases h1 with h1A₁ | h1c₁
         · exact Set.disjoint_left.mp
             (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
-            (hsep.left_le.2 h1A₁) h2
+            (hsep.left_le.edgeSet_subset h1A₁) h2
         · exact Set.disjoint_left.mp
             (π.p1_disjoint c₁ hc₁ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
             h1c₁ h2
       · exact Set.disjoint_left.mp
           (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
-          h1 (hsep.right_le.2 h2)
+          h1 (hsep.right_le.edgeSet_subset h2)
       · rcases h2 with h2A₁ | h2c₁
         · exact Set.disjoint_left.mp
             (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
-            h1 (hsep.left_le.2 h2A₁)
+            h1 (hsep.left_le.edgeSet_subset h2A₁)
         · exact Set.disjoint_left.mp
             (π.p1_disjoint d₁ hd₁ c₁ hc₁ (by subst_vars; assumption))
             h1 h2c₁
@@ -1227,7 +1228,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
         intro m _
         by_cases hm_n₁ : m = n₁
         · simp only [hm_n₁, ↓reduceIte, hbs'_n₁]
-          exact sdiff_subset.trans (inter_subset_left.trans hsep.left_le.1)
+          exact sdiff_subset.trans (inter_subset_left.trans hsep.left_le.vertexSet_subset)
         · simp [hm_n₁, hbs'_other m hm_n₁]
       refine Set.disjoint_left.mpr fun w hw₁ hw₂ => ?_
       by_cases hm₁_n₁ : m₁ = n₁
@@ -1242,7 +1243,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
               (connectedComponentIn_eq (h ▸ hm₂.2)).symm))
         rw [hm₁_n₁, hbs'_n₁] at hw₁
         rw [hbs'_other m₂ hm₂_ne_n₁] at hw₂
-        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hw₁.1.1
+        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hw₁.1.1
         have hΘ₂_bd : Θ₂ ⊆ bd π.S := by
           rcases hΘ₂ with ⟨x₂, _, rfl⟩; exact connectedComponentIn_subset _ x₂
         have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
@@ -1271,7 +1272,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
               (connectedComponentIn_eq hn₁_Θ.2).symm
           rw [hbs'_other m₁ hm₁_n₁] at hw₁
           rw [hm₂_n₁, hbs'_n₁] at hw₂
-          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hw₂.1.1
+          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hw₂.1.1
           have hΘ₁_bd : Θ₁ ⊆ bd π.S := by
             rcases hΘ₁ with ⟨x₁, _, rfl⟩; exact connectedComponentIn_subset _ x₁
           have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
@@ -1305,7 +1306,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
         rw [hm₁_n₁, hbs'_n₁]
         intro hmem
         exact nodeVertex_notMem_border_cellGraph_of_notMem_cuff π hdom hnode_cell
-          hΘ hc₀ hc₀_Θ htc₀ (hdom ▸ hm₂) (hΘ₁_eq ▸ hnot) (hsep.left_le.1 hmem.1.1)
+          hΘ hc₀ hc₀_Θ htc₀ (hdom ▸ hm₂) (hΘ₁_eq ▸ hnot) (hsep.left_le.vertexSet_subset hmem.1.1)
       · rw [hbs'_other m₁ hm₁_n₁]
         exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ m₂ hm₂ hnot
     p5 := fun d hd hint_d w hwd ⟨d', hd', hne_d, hwd'⟩ => by
@@ -1315,11 +1316,13 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
       have hex_c' : ∃ c' ∈ π.Γ.C, c' ≠ d ∧ w ∈ (π.cellGraph c').vertexSet := by
         by_cases hd'_c₀ : d' = c₀
         · rw [hd'_c₀, hcellG'_c₀] at hwd'
-          exact ⟨c₀, hc₀, Ne.symm ( fun h => hd_diff.2 (Or.inl h) ), hsep.right_le.1 hwd'⟩
+          exact ⟨c₀, hc₀, Ne.symm ( fun h => hd_diff.2 (Or.inl h) ),
+              hsep.right_le.vertexSet_subset hwd'⟩
         · by_cases hd'_c₁ : d' = c₁
           · rw [hd'_c₁, hcellG'_c₁] at hwd'
             rcases hwd' with hwA₁ | hwc₁
-            · exact ⟨c₀, hc₀, Ne.symm (fun h => hd_diff.2 (Or.inl h)), hsep.left_le.1 hwA₁⟩
+            · exact ⟨c₀, hc₀, Ne.symm (fun h => hd_diff.2 (Or.inl h)),
+                  hsep.left_le.vertexSet_subset hwA₁⟩
             · exact ⟨c₁, hc₁, Ne.symm (fun h => hd_diff.2 (Or.inr h)), hwc₁⟩
           · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
               ⟨hd', by rintro (rfl | rfl) <;> contradiction⟩
@@ -1332,7 +1335,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
       by_cases hd_c₀ : d = c₀
       · rw [hd_c₀] at hwd hne_d ⊢
         rw [hcellG'_c₀] at hwd
-        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.right_le.1 hwd
+        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.right_le.vertexSet_subset hwd
         have hw_cases : w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ := by
           by_cases hd'_c₁ : d' = c₁
           · rw [hd'_c₁, hcellG'_c₁] at hwd'
@@ -1361,21 +1364,22 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
               rcases hwd with hwA₁ | hwc₁
               · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hwd'⟩)
               · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
-                  hwc₁ hc₀ hc₁_ne_c₀.symm (hsep.right_le.1 hwd') with hw_n₁ | hw_n₃
+                  hwc₁ hc₀ hc₁_ne_c₀.symm (hsep.right_le.vertexSet_subset hwd') with hw_n₁ | hw_n₃
                 · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd'⟩)
                 · exact Or.inr hw_n₃
             · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
                 ⟨hd', by rintro (h | h) <;> [exact hd'_c₀ h; exact hne_d h]⟩
               rw [hcellG'_other d' hd'_diff] at hwd'
               rcases hwd with hwA₁ | hwc₁
-              · rcases hw_c₀_other w (hsep.left_le.1 hwA₁) d' hd'_diff hwd' with
+              · rcases hw_c₀_other w (hsep.left_le.vertexSet_subset hwA₁) d' hd'_diff hwd' with
                   hw₁ | hw_n₂ | hw_n₃
                 · exact Or.inl hw₁
                 · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hbp₂_A₂ hw_n₂⟩)
                 · exact Or.inr hw_n₃
               · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
                   hwc₁ hd' hne_d hwd' with hw_n₁ | hw_n₃
-                · rcases hw_c₀_other w (hsep.left_le.1 (hbp₁_A₁ hw_n₁)) d' hd'_diff hwd' with
+                · rcases hw_c₀_other w (hsep.left_le.vertexSet_subset (hbp₁_A₁ hw_n₁)) d' hd'_diff
+                      hwd' with
                     hw₁ | hw_n₂ | hw_n₃
                   · exact Or.inl hw₁
                   · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hbp₂_A₂ hw_n₂⟩)
@@ -1390,11 +1394,11 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
           have hex_c' : ∃ c' ∈ π.Γ.C, c' ≠ d ∧ w ∈ (π.cellGraph c').vertexSet := by
             by_cases hd'_c₀ : d' = c₀
             · rw [hd'_c₀, hcellG'_c₀] at hwd'
-              exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.right_le.1 hwd'⟩
+              exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.right_le.vertexSet_subset hwd'⟩
             · by_cases hd'_c₁ : d' = c₁
               · rw [hd'_c₁, hcellG'_c₁] at hwd'
                 rcases hwd' with hwA₁ | hwc₁
-                · exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.left_le.1 hwA₁⟩
+                · exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.left_le.vertexSet_subset hwA₁⟩
                 · exact ⟨c₁, hc₁, Ne.symm hd_c₁, hwc₁⟩
               · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
                   ⟨hd', by rintro (rfl | rfl) <;> contradiction⟩
@@ -1432,7 +1436,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
           rw [hbp'_other b hb_ne, hbp'_other d_n hd_ne]
           rw [hbp'_other c hc_ne] at hwc
           rw [hbp'_n₁] at hwa
-          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hwa.1
+          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hwa.1
           have hbp_u := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
             ⟨hc.1, hΘ_bd hc.2⟩ hw_c₀ hwc
           have hn₁_cl : n₁ ∈ closure c₀ := (htc₀ ▸ Or.inl rfl : n₁ ∈ tilde c₀).1
@@ -1526,7 +1530,7 @@ private theorem merged_border_cell_graphs_are_small
         have hinc₁ : A₁.Inc e x := (inc_iff_of_le hsep.left_le he₁).2 hinc₀
         exact Or.inr ⟨A₁.vertex_mem_of_inc hinc₁, hx₂⟩
       · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-          ⟨hsep.right_le.1 hx₂, e, ⟨heG, he₀⟩, hinc⟩
+          ⟨hsep.right_le.vertexSet_subset hx₂, e, ⟨heG, he₀⟩, hinc⟩
         have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
         rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
         exact Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
@@ -1558,7 +1562,7 @@ private theorem merged_border_cell_graphs_are_small
             have hinc₂ : A₂.Inc e x := (inc_iff_of_le hsep.right_le he₂).2 hinc₀
             exact Or.inr ⟨hx₁, A₂.vertex_mem_of_inc hinc₂⟩
           · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-              ⟨hsep.left_le.1 hx₁, e, ⟨heG, he₀⟩, hinc⟩
+              ⟨hsep.left_le.vertexSet_subset hx₁, e, ⟨heG, he₀⟩, hinc⟩
             have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
             rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
             exact Or.inl (Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
@@ -1585,7 +1589,8 @@ private theorem merged_border_cell_graphs_are_small
       have hle_union : A₁ ∪ π.cellGraph c₁ ≤ π.cellGraph c₀ ∪ π.cellGraph c₁ :=
         (le_iff_of_le (union_le hA₁_le_G (π.cellGraph_le c₁ hc₁))
           (union_le (π.cellGraph_le c₀ hc₀) (π.cellGraph_le c₁ hc₁))).mpr
-          ⟨union_subset_union_left _ hsep.left_le.1, union_subset_union_left _ hsep.left_le.2⟩
+          ⟨union_subset_union_left _ hsep.left_le.vertexSet_subset,
+              union_subset_union_left _ hsep.left_le.edgeSet_subset⟩
       exact theorem_4_1_ii h𝒯 (htrue.1 c₀ hc₀) (htrue.1 c₁ hc₁) hle_union hatt_lt
     · rw [hcellG'_other c ⟨hc, by rintro (h | h) <;> [exact hc_c₀ h; exact hc_c₁ h]⟩]
       exact htrue.1 c hc
@@ -2028,12 +2033,12 @@ theorem theorem_9_7_proof
   have hk_pos : 0 < k := by omega
   have hn'_range : n' ∈ range E.node := E.range_node ▸ hn'_Θ
   rcases hn'_range with ⟨idx, hidx_eq⟩
-  let idx' : Fin k := ⟨(idx.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+  let idx' : Fin k := ⟨(idx.val + 1) % k, Nat.mod_lt _ hk_pos⟩
   have hidx_ne : idx ≠ idx' := by
     intro hEq
-    have hval : idx.1 = (idx.1 + 1) % k := congrArg Fin.val hEq
-    have hi_lt : idx.1 < k := idx.2
-    by_cases hlast : idx.1 + 1 = k
+    have hval : idx.val = (idx.val + 1) % k := congrArg Fin.val hEq
+    have hi_lt : idx.val < k := idx.isLt
+    by_cases hlast : idx.val + 1 = k
     · rw [hlast, Nat.mod_self] at hval; omega
     · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
   let c₀ := E.cell idx

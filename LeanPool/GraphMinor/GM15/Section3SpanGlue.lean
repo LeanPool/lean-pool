@@ -252,11 +252,11 @@ omit [T2Space S'] in
 private lemma isCompact_of_isLineWithEnds' {L : Set S'} {u v : S'}
     (hL : IsLineWithEnds L u v) : IsCompact L := by
   obtain ⟨ψ, _, _⟩ := hL
-  have hEq : L = range (fun s : unitInterval => (ψ s).1) := by
+  have hEq : L = range (fun s : unitInterval => (ψ s).val) := by
     ext x
-    exact ⟨fun hx => ⟨ψ.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ s).2⟩
+    exact ⟨fun hx => ⟨ψ.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ s).property⟩
   rw [hEq]
-  exact isCompact_range (continuous_subtype_val.comp ψ.continuous)
+  exact isCompact_range (continuous_subtypeVal.comp ψ.continuous)
 
 private theorem paths_on_gluing_arcs_have_drawings
     {α : Type u}
@@ -1855,12 +1855,12 @@ theorem openDisc_of_chord_in_striped_disc
   obtain ⟨ψ_F, hψ_F0, hψ_F1⟩ := hF_line
   have huv : u ≠ v := fun heq => zero_ne_one
     (ψ_F.injective (Subtype.ext (hψ_F0.trans (heq.trans hψ_F1.symm))))
-  have huF : u ∈ F := hψ_F0 ▸ (ψ_F 0).2
-  have hvF : v ∈ F := hψ_F1 ▸ (ψ_F 1).2
+  have huF : u ∈ F := hψ_F0 ▸ (ψ_F 0).property
+  have hvF : v ∈ F := hψ_F1 ▸ (ψ_F 1).property
   have hP_line : IsLineWithEnds P.U u v := GM14.isLine_of_isPathBetween hP_path huv
   obtain ⟨ψ_P, hψ_P0, hψ_P1⟩ := hP_line
-  have huPU : u ∈ P.U := hψ_P0 ▸ (ψ_P 0).2
-  have hvPU : v ∈ P.U := hψ_P1 ▸ (ψ_P 1).2
+  have huPU : u ∈ P.U := hψ_P0 ▸ (ψ_P 0).property
+  have hvPU : v ∈ P.U := hψ_P1 ▸ (ψ_P 1).property
   have hPU_H'U : P.U ⊆ H'.U := isSubdrawing_U_subset hP_sub
   have hPF_inter : P.U ∩ F = {u, v} := by
     refine Subset.antisymm ?_ ?_
@@ -2050,11 +2050,11 @@ private theorem other_gluing_arcs_avoid_subdisc
   refine Set.disjoint_left.mpr fun w hwk hwΔ => ?_
   obtain ⟨ψ_k, _, _⟩ := hQ'_line k
   have hconn_k : IsPreconnected (Q' k).U := by
-    have hEq : (Q' k).U = range (fun s : unitInterval => (ψ_k s).1) := by
+    have hEq : (Q' k).U = range (fun s : unitInterval => (ψ_k s).val) := by
       ext x
-      exact ⟨fun hx => ⟨ψ_k.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ_k s).2⟩
+      exact ⟨fun hx => ⟨ψ_k.symm ⟨x, hx⟩, by simp⟩, fun ⟨s, hs⟩ => hs ▸ (ψ_k s).property⟩
     rw [hEq]
-    exact isPreconnected_range (continuous_subtype_val.comp ψ_k.continuous)
+    exact isPreconnected_range (continuous_subtypeVal.comp ψ_k.continuous)
   have hsub_k : (Q' k).U ⊆ Δ :=
     GM14.subset_of_disjoint_frontier hconn_k hΔ_disc.isClosed hdis_fr hwk hwΔ
   have huk_U : u' k ∈ (Q' k).U := by
@@ -2112,50 +2112,50 @@ theorem dial_of_oArc_in_striped_disc_family
     let aR : ℝ → S' := extI a
     have haR_cont : Continuous aR := continuous_extI ha.1
     have haR_inj : InjOn aR (Icc (0 : ℝ) 1) := extI_injOn ha.2
-    have haR_t₀ : aR t₀.1 = z₀ := (extI_coe a t₀).trans ht₀_eq
+    have haR_t₀ : aR t₀.val = z₀ := (extI_coe a t₀).trans ht₀_eq
     have haR_0 : aR 0 = u' j := (extI_coe a 0).trans ha0
     have haR_1 : aR 1 = v' j := (extI_coe a 1).trans ha1
     have haR_mem : ∀ t ∈ Icc (0 : ℝ) 1, aR t ∈ (Q' j).U := fun t ht => by
       rw [← ha_range]
       exact ⟨⟨t, ht⟩, (extI_of_mem a ht).symm⟩
-    have hex_t₁ : ∃ t₁ ∈ Icc (0 : ℝ) t₀.1, aR t₁ ∈ F := by
+    have hex_t₁ : ∃ t₁ ∈ Icc (0 : ℝ) t₀.val, aR t₁ ∈ F := by
       by_contra hnot
-      have hnot' : ∀ t ∈ Icc (0 : ℝ) t₀.1, aR t ∉ F := fun t ht htF => hnot ⟨t, ht, htF⟩
-      have hconn : IsPreconnected (aR '' Icc (0 : ℝ) t₀.1) :=
-        (isConnected_Icc t₀.2.1).isPreconnected.image aR haR_cont.continuousOn
-      have hdis : Disjoint (aR '' Icc (0 : ℝ) t₀.1) (frontier Δ) := by
+      have hnot' : ∀ t ∈ Icc (0 : ℝ) t₀.val, aR t ∉ F := fun t ht htF => hnot ⟨t, ht, htF⟩
+      have hconn : IsPreconnected (aR '' Icc (0 : ℝ) t₀.val) :=
+        (isConnected_Icc t₀.property.1).isPreconnected.image aR haR_cont.continuousOn
+      have hdis : Disjoint (aR '' Icc (0 : ℝ) t₀.val) (frontier Δ) := by
         rw [hΔ_fr]
         refine Set.disjoint_left.mpr ?_
         rintro _ ⟨t, ht, rfl⟩ htF
         exact hnot' t ht htF
-      have hsub_Δ : aR '' Icc (0 : ℝ) t₀.1 ⊆ Δ :=
+      have hsub_Δ : aR '' Icc (0 : ℝ) t₀.val ⊆ Δ :=
         GM14.subset_of_disjoint_frontier hconn hΔ_disc.isClosed hdis
-          ⟨t₀.1, ⟨t₀.2.1, le_rfl⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
-      have ha0_Δ : aR 0 ∈ Δ := hsub_Δ ⟨0, ⟨le_rfl, t₀.2.1⟩, rfl⟩
-      have ha0_not_F : aR 0 ∉ F := hnot' 0 ⟨le_rfl, t₀.2.1⟩
+          ⟨t₀.val, ⟨t₀.property.1, le_rfl⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
+      have ha0_Δ : aR 0 ∈ Δ := hsub_Δ ⟨0, ⟨le_rfl, t₀.property.1⟩, rfl⟩
+      have ha0_not_F : aR 0 ∉ F := hnot' 0 ⟨le_rfl, t₀.property.1⟩
       exact Set.disjoint_left.mp hΔ_disj_bd ⟨ha0_Δ, ha0_not_F⟩ (haR_0 ▸ huj_bd j)
-    have hex_t₂ : ∃ t₂ ∈ Icc t₀.1 1, aR t₂ ∈ F := by
+    have hex_t₂ : ∃ t₂ ∈ Icc t₀.val 1, aR t₂ ∈ F := by
       by_contra hnot
-      have hnot' : ∀ t ∈ Icc t₀.1 1, aR t ∉ F := fun t ht htF => hnot ⟨t, ht, htF⟩
-      have hconn : IsPreconnected (aR '' Icc t₀.1 1) :=
-        (isConnected_Icc t₀.2.2).isPreconnected.image aR haR_cont.continuousOn
-      have hdis : Disjoint (aR '' Icc t₀.1 1) (frontier Δ) := by
+      have hnot' : ∀ t ∈ Icc t₀.val 1, aR t ∉ F := fun t ht htF => hnot ⟨t, ht, htF⟩
+      have hconn : IsPreconnected (aR '' Icc t₀.val 1) :=
+        (isConnected_Icc t₀.property.2).isPreconnected.image aR haR_cont.continuousOn
+      have hdis : Disjoint (aR '' Icc t₀.val 1) (frontier Δ) := by
         rw [hΔ_fr]
         refine Set.disjoint_left.mpr ?_
         rintro _ ⟨t, ht, rfl⟩ htF
         exact hnot' t ht htF
-      have hsub_Δ : aR '' Icc t₀.1 1 ⊆ Δ :=
+      have hsub_Δ : aR '' Icc t₀.val 1 ⊆ Δ :=
         GM14.subset_of_disjoint_frontier hconn hΔ_disc.isClosed hdis
-          ⟨t₀.1, ⟨le_rfl, t₀.2.2⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
-      have ha1_Δ : aR 1 ∈ Δ := hsub_Δ ⟨1, ⟨t₀.2.2, le_rfl⟩, rfl⟩
-      have ha1_not_F : aR 1 ∉ F := hnot' 1 ⟨t₀.2.2, le_rfl⟩
+          ⟨t₀.val, ⟨le_rfl, t₀.property.2⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
+      have ha1_Δ : aR 1 ∈ Δ := hsub_Δ ⟨1, ⟨t₀.property.2, le_rfl⟩, rfl⟩
+      have ha1_not_F : aR 1 ∉ F := hnot' 1 ⟨t₀.property.2, le_rfl⟩
       exact Set.disjoint_left.mp hΔ_disj_bd ⟨ha1_Δ, ha1_not_F⟩ (haR_1 ▸ hvj_bd j)
     obtain ⟨t₁, ht₁, ha_t₁_F⟩ := hex_t₁
     obtain ⟨t₂, ht₂, ha_t₂_F⟩ := hex_t₂
-    have ht₁_mem : t₁ ∈ Icc (0 : ℝ) 1 := ⟨ht₁.1, ht₁.2.trans t₀.2.2⟩
-    have ht₂_mem : t₂ ∈ Icc (0 : ℝ) 1 := ⟨t₀.2.1.trans ht₂.1, ht₂.2⟩
-    have ht₁_lt : t₁ < t₀.1 := lt_of_le_of_ne ht₁.2 fun h => hz₀_not_F (haR_t₀ ▸ h ▸ ha_t₁_F)
-    have ht₂_gt : t₀.1 < t₂ := lt_of_le_of_ne ht₂.1 fun h => hz₀_not_F (haR_t₀ ▸ h.symm ▸ ha_t₂_F)
+    have ht₁_mem : t₁ ∈ Icc (0 : ℝ) 1 := ⟨ht₁.1, ht₁.2.trans t₀.property.2⟩
+    have ht₂_mem : t₂ ∈ Icc (0 : ℝ) 1 := ⟨t₀.property.1.trans ht₂.1, ht₂.2⟩
+    have ht₁_lt : t₁ < t₀.val := lt_of_le_of_ne ht₁.2 fun h => hz₀_not_F (haR_t₀ ▸ h ▸ ha_t₁_F)
+    have ht₂_gt : t₀.val < t₂ := lt_of_le_of_ne ht₂.1 fun h => hz₀_not_F (haR_t₀ ▸ h.symm ▸ ha_t₂_F)
     have ht₁₂ : t₁ < t₂ := ht₁_lt.trans ht₂_gt
     let u := aR t₁
     let v := aR t₂
@@ -2202,7 +2202,7 @@ theorem dial_of_oArc_in_striped_disc_family
         · exact ht.1.ne rfl
         · exact ht.2.ne rfl
       exact GM14.subset_of_disjoint_frontier hconn hΔ_disc.isClosed hdis
-        ⟨t₀.1, ⟨ht₁_lt, ht₂_gt⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
+        ⟨t₀.val, ⟨ht₁_lt, ht₂_gt⟩, rfl⟩ (haR_t₀.symm ▸ hz₀_Δ)
     have hIcc_sub_Δ : aR '' Icc t₁ t₂ ⊆ Δ := by
       rintro _ ⟨t, ht, rfl⟩
       rcases eq_or_lt_of_le ht.1 with rfl | hgt1
@@ -2235,9 +2235,9 @@ theorem dial_of_oArc_in_striped_disc_family
           by_cases hkj : k = j
           · subst hkj
             obtain ⟨t, rfl⟩ : x ∈ range a := ha_range ▸ hxk
-            have ht_Icc : t.1 ∈ Icc (0 : ℝ) 1 := t.2
-            have haR_t : aR t.1 = a t := extI_coe a t
-            exact ⟨t.1, (ha_Δ_iff t.1 ht_Icc).mp (haR_t.symm ▸ hxΔ), haR_t⟩
+            have ht_Icc : t.val ∈ Icc (0 : ℝ) 1 := t.property
+            have haR_t : aR t.val = a t := extI_coe a t
+            exact ⟨t.val, (ha_Δ_iff t.val ht_Icc).mp (haR_t.symm ▸ hxΔ), haR_t⟩
           · exact (Set.disjoint_left.mp (hdisj_other k hkj) hxk hxΔ).elim
       · rintro ⟨t, ht, rfl⟩
         have ht_mem : t ∈ Icc (0 : ℝ) 1 := ⟨ht₁_mem.1.trans ht.1, ht.2.trans ht₂_mem.2⟩
@@ -2287,18 +2287,18 @@ theorem dial_of_oArc_in_remaining_stripes
     {H' : Drawing S'} {D B_bd : Set S'} {m : ℕ} {omitted : Fin m}
     {u v : Fin m → S'} {Q : Fin m → Drawing S'} {L : Fin m → Set S'}
     (hD : IsClosedDisc D) (hB : B_bd ⊆ discBd D)
-    (hcover : D ∩ H'.U ⊆ B_bd ∪ ⋃ j : {i : Fin m // i ≠ omitted}, (Q j.1).U)
+    (hcover : D ∩ H'.U ⊆ B_bd ∪ ⋃ j : {i : Fin m // i ≠ omitted}, (Q j.val).U)
     (hpaths : ∀ i, (Q i).U = L i ∧ (Q i).IsSubdrawing H')
     (hline : ∀ i, IsLineWithEnds (L i) (u i) (v i))
-    (hends : ∀ j : {i : Fin m // i ≠ omitted}, (Q j.1).U ∩ discBd D = {u j.1, v j.1})
+    (hends : ∀ j : {i : Fin m // i ≠ omitted}, (Q j.val).U ∩ discBd D = {u j.val, v j.val})
     (hdisjoint : Pairwise fun i j => Disjoint (L i) (L j))
     {F : Set S'} (hFD : F ⊆ D) (hF : IsOArc F)
     (hFU : F ∩ H'.U ⊆ H'.V) (hFV : (F ∩ H'.V).ncard ≤ 2) :
     ∃ Δ : Set S', Δ ⊆ D ∧ IsDial H' F Δ := by
   refine dial_of_oArc_in_striped_disc_family hS' hD hB hcover
-    (fun j => (hpaths j.1).1 ▸ hline j.1) (fun j => (hpaths j.1).2) hends ?_ hFD hF hFU hFV
+    (fun j => (hpaths j.val).1 ▸ hline j.val) (fun j => (hpaths j.val).2) hends ?_ hFD hF hFU hFV
   intro j k hjk
-  rw [(hpaths j.1).1, (hpaths k.1).1]
+  rw [(hpaths j.val).1, (hpaths k.val).1]
   exact hdisjoint (fun heq => hjk (Subtype.ext heq))
 
 end StripedDisc

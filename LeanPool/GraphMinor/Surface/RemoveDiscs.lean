@@ -40,50 +40,50 @@ theorem exists_local_homeo {X Y W O : Set S} (h : X ∩ W = Y ∩ W) (hO : O ⊆
       exact ⟨(h.subset ⟨h₁, hO h₂⟩).1, h₂⟩
     · rintro ⟨h₁, h₂⟩
       exact ⟨(h.symm.subset ⟨h₁, hO h₂⟩).1, h₂⟩
-  have hem : ∀ Z : Set S, IsEmbedding (fun z : (Subtype.val ⁻¹' O : Set ↥Z) => (z.1.1 : S))
+  have hem : ∀ Z : Set S, IsEmbedding (fun z : (Subtype.val ⁻¹' O : Set ↥Z) => (z.val.val : S))
     := fun Z =>
     IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal
-  have hr : ∀ Z : Set S, range (fun z : (Subtype.val ⁻¹' O : Set ↥Z) => (z.1.1 : S)) = Z ∩ O
+  have hr : ∀ Z : Set S, range (fun z : (Subtype.val ⁻¹' O : Set ↥Z) => (z.val.val : S)) = Z ∩ O
     := fun Z => by
     ext z
     constructor
     · rintro ⟨w, rfl⟩
-      exact ⟨w.1.2, w.2⟩
+      exact ⟨w.val.property, w.property⟩
     · rintro ⟨h₁, h₂⟩
       exact ⟨⟨⟨z, h₁⟩, h₂⟩, rfl⟩
-  have eq : range (fun z : (Subtype.val ⁻¹' O : Set ↥X) => (z.1.1 : S)) = range (fun z :
-    (Subtype.val ⁻¹' O : Set ↥Y) => (z.1.1 : S)) := by
+  have eq : range (fun z : (Subtype.val ⁻¹' O : Set ↥X) => (z.val.val : S)) = range (fun z :
+    (Subtype.val ⁻¹' O : Set ↥Y) => (z.val.val : S)) := by
     rw [hr, hr, hXY]
   exact ⟨((hem X).toHomeomorph.trans (Homeomorph.setCongr eq)).trans (hem Y).toHomeomorph.symm⟩
 
 /-- Being an interior point is local. -/
 theorem IsInteriorPoint.congr_local {X Y W : Set S} (hW : IsOpen W) (h : X ∩ W
-  = Y ∩ W) {x : ↥X} {y : ↥Y} (hxy : x.1 = y.1) (hx : x.1 ∈ W)
+  = Y ∩ W) {x : ↥X} {y : ↥Y} (hxy : x.val = y.val) (hx : x.val ∈ W)
     (hi : IsInteriorPoint x) : IsInteriorPoint y := by
-  obtain ⟨U, hU, hxU, hsub, ⟨f⟩⟩ := hi.exists_subset (hW.preimage continuous_subtype_val) hx
+  obtain ⟨U, hU, hxU, hsub, ⟨f⟩⟩ := hi.exists_subset (hW.preimage continuous_subtypeVal) hx
   obtain ⟨O₀, hO₀, rfl⟩ := isOpen_induced_iff.mp hU
   have heq : (Subtype.val ⁻¹' O₀ : Set ↥X) = Subtype.val ⁻¹' (O₀ ∩ W) := by
     ext z
     exact ⟨fun hz => ⟨hz, hsub hz⟩, fun hz => hz.1⟩
   obtain ⟨g⟩ := exists_local_homeo h (inter_subset_right (s := O₀) (t := W))
-  exact ⟨Subtype.val ⁻¹' (O₀ ∩ W), (hO₀.inter hW).preimage continuous_subtype_val, ⟨hxy ▸ hxU,
+  exact ⟨Subtype.val ⁻¹' (O₀ ∩ W), (hO₀.inter hW).preimage continuous_subtypeVal, ⟨hxy ▸ hxU,
     hxy ▸ hx⟩,
     ⟨g.symm.trans ((Homeomorph.setCongr heq.symm).trans f)⟩⟩
 
 /-- Being a manifold point is local. -/
 theorem IsManifoldPoint.congr_local {X Y W : Set S} (hW : IsOpen W) (h : X ∩ W
-  = Y ∩ W) {x : ↥X} {y : ↥Y} (hxy : x.1 = y.1) (hx : x.1 ∈ W)
+  = Y ∩ W) {x : ↥X} {y : ↥Y} (hxy : x.val = y.val) (hx : x.val ∈ W)
     (hi : IsManifoldPoint x) : IsManifoldPoint y := by
   obtain ⟨U, V, hU, hV, hxU, ⟨f⟩⟩ := hi
   obtain ⟨O₀, hO₀, rfl⟩ := isOpen_induced_iff.mp hU
   obtain ⟨g⟩ := exists_local_homeo h (inter_subset_right (s := O₀) (t := W))
   have hsub : (Subtype.val ⁻¹' (O₀ ∩ W) : Set ↥X) ⊆ Subtype.val ⁻¹' O₀ := fun z hz => hz.1
   have hj : IsOpenEmbedding (fun z : (Subtype.val ⁻¹' (O₀ ∩ W) : Set ↥X) => ((f
-    (inclusion hsub z)).1 : EuclideanHalfSpace 2)) := by
+    (inclusion hsub z)).val : EuclideanHalfSpace 2)) := by
     have h₁ : IsOpenEmbedding (inclusion hsub) := .inclusion hsub (((hO₀.inter hW).preimage
-      continuous_subtype_val).preimage continuous_subtype_val)
+      continuous_subtypeVal).preimage continuous_subtypeVal)
     exact hV.isOpenEmbedding_subtypeVal.comp (f.isOpenEmbedding.comp h₁)
-  exact ⟨Subtype.val ⁻¹' (O₀ ∩ W), _, (hO₀.inter hW).preimage continuous_subtype_val,
+  exact ⟨Subtype.val ⁻¹' (O₀ ∩ W), _, (hO₀.inter hW).preimage continuous_subtypeVal,
     hj.isOpen_range, ⟨hxy ▸ hxU, hxy ▸ hx⟩,
     ⟨g.symm.trans hj.toIsEmbedding.toHomeomorph⟩⟩
 
@@ -108,7 +108,7 @@ theorem remove_discs (hS : IsSurface S) (hb : ∀ x : S, IsInteriorPoint x) [Con
   have hXc : IsClosed X := hopen.isClosed_compl
   have hdB : ∀ i, discBd (P i) ⊆ P i := fun i => by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hXd : ∀ {z i}, z ∈ X → z ∈ P i → z ∈ discBd (P i) := fun {z i} hz hi => by
     by_contra hn
     exact hz (mem_iUnion.2 ⟨i, hi, hn⟩)
@@ -140,9 +140,9 @@ theorem remove_discs (hS : IsSurface S) (hb : ∀ x : S, IsInteriorPoint x) [Con
     obtain ⟨-, h₂, h₃⟩ := remove_disc hS (hP i) (fun x _ => hb x)
     exact ⟨h₂, h₃⟩
   have hbdS : bd S = ∅ := eq_empty_of_forall_notMem fun x hx => hx (hb x)
-  have hoff : ∀ x : ↥X, (∀ i, x.1 ∉ P i) → IsInteriorPoint x := fun x hn => by
-    have hint' : IsInteriorPoint (⟨x.1, mem_univ _⟩ : ↥(univ : Set S)) :=
-      (isInteriorPoint_homeomorph_iff (Homeomorph.Set.univ S) ⟨x.1, mem_univ _⟩).mp (hb x.1)
+  have hoff : ∀ x : ↥X, (∀ i, x.val ∉ P i) → IsInteriorPoint x := fun x hn => by
+    have hint' : IsInteriorPoint (⟨x.val, mem_univ _⟩ : ↥(univ : Set S)) :=
+      (isInteriorPoint_homeomorph_iff (Homeomorph.Set.univ S) ⟨x.val, mem_univ _⟩).mp (hb x.val)
     have hWW : IsOpen (⋃ j, P j)ᶜ := (isClosed_iUnion_of_finite hPc).isOpen_compl
     refine IsInteriorPoint.congr_local (X := univ) (Y := X) hWW ?_ rfl (by simpa using hn) hint'
     ext z
@@ -158,20 +158,20 @@ theorem remove_discs (hS : IsSurface S) (hb : ∀ x : S, IsInteriorPoint x) [Con
     constructor
     · intro hx
       by_contra hn
-      refine hx (hoff x fun i hi => hn (mem_iUnion.2 ⟨i, hXd x.2 hi⟩))
+      refine hx (hoff x fun i hi => hn (mem_iUnion.2 ⟨i, hXd x.property hi⟩))
     · intro hx hi
       obtain ⟨i, hxi⟩ := mem_iUnion.1 hx
-      have hy : (⟨x.1, fun h => h.2 hxi⟩ : ↥(discInt (P i))ᶜ) ∈ bd ↥(discInt (P i))ᶜ := by
+      have hy : (⟨x.val, fun h => h.2 hxi⟩ : ↥(discInt (P i))ᶜ) ∈ bd ↥(discInt (P i))ᶜ := by
         rw [(hmem i).2]
         exact Or.inr hxi
       exact hy (IsInteriorPoint.congr_local (W := W i) (hWo i) (hW i) rfl (hPW (hdB i hxi)) hi)
   have hsurf : IsSurface ↥X := by
     have : CompactSpace ↥X := isCompact_iff_compactSpace.mp hXc.isCompact
     refine ⟨inferInstance, inferInstance, fun x => ?_⟩
-    by_cases hi : ∃ i, x.1 ∈ P i
+    by_cases hi : ∃ i, x.val ∈ P i
     · obtain ⟨i, hi⟩ := hi
-      have hb' : x.1 ∈ discBd (P i) := hXd x.2 hi
-      exact IsManifoldPoint.congr_local (hWo i) (hW i).symm rfl (hPW hi) ((hmem i).1.2.2 ⟨x.1,
+      have hb' : x.val ∈ discBd (P i) := hXd x.property hi
+      exact IsManifoldPoint.congr_local (hWo i) (hW i).symm rfl (hPW hi) ((hmem i).1.2.2 ⟨x.val,
         fun h => h.2 hb'⟩)
     · push Not at hi
       exact (hoff x hi).isManifoldPoint
@@ -213,7 +213,7 @@ theorem remove_discs (hS : IsSurface S) (hb : ∀ x : S, IsInteriorPoint x) [Con
   rw [cuffs, hbdX, hu]
   refine GM12.componentsIn_iUnion_disjoint_closed (fun i => (Subtype.val ⁻¹' discBd
     (P i) : Set ↥X)) ?_ ?_ ?_ ?_
-  · exact fun i => (hP i).isOArc_discBd.isCompact.isClosed.preimage continuous_subtype_val
+  · exact fun i => (hP i).isOArc_discBd.isCompact.isClosed.preimage continuous_subtypeVal
   · intro i
     refine (IsOArc.isConnected' (hP i).isOArc_discBd).isPreconnected.preimage_of_isClosedMap
       Subtype.val_injective

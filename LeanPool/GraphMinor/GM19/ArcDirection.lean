@@ -70,7 +70,7 @@ the
 closed arc. -/
 theorem exists_homeo_arc {a b : ℝ} (hab : a < b) (hub : b < a + 2 * Real.pi) {m : unitInterval → ℝ}
     (hm : Continuous m) (hbij : BijOn m univ (Icc a b)) :
-    ∃ g : unitInterval ≃ₜ closure (arcOf f a b), ∀ t, (g t).1 = cuffPoint f (m t) := by
+    ∃ g : unitInterval ≃ₜ closure (arcOf f a b), ∀ t, (g t).val = cuffPoint f (m t) := by
   have hcl := closure_arcOf f hab
   have hmem : ∀ t, cuffPoint f (m t) ∈ closure (arcOf f a b) := fun t ↦ by
     rw [hcl]
@@ -80,7 +80,7 @@ theorem exists_homeo_arc {a b : ℝ} (hab : a < b) (hub : b < a + 2 * Real.pi) {
   have hb : Function.Bijective ι := by
     constructor
     · intro s t hst
-      have h : (ι s).1 = (ι t).1 := by rw [hst]
+      have h : (ι s).val = (ι t).val := by rw [hst]
       exact hbij.injOn (mem_univ _) (mem_univ _) (cuffPoint_injOn_Icc f hub
         (hbij.mapsTo (mem_univ s)) (hbij.mapsTo (mem_univ t)) h)
     · rintro ⟨y, hy⟩
@@ -105,8 +105,8 @@ theorem dirAgrees_forward {a b a' b' : ℝ} (hub : b < a + 2 * Real.pi) (h₁ : 
   have hm : Continuous m := by fun_prop
   have hbij : BijOn m univ (Icc a b) := by
     refine ⟨fun t _ ↦ ?_, fun s _ t _ h ↦ ?_, fun c hc ↦ ?_⟩
-    · have h0 := t.2.1
-      have h1 := t.2.2
+    · have h0 := t.property.1
+      have h1 := t.property.2
       exact ⟨by nlinarith, by nlinarith⟩
     · have h' : (s : ℝ) * (b - a) = t * (b - a) := by
         have : a + (s : ℝ) * (b - a) = a + t * (b - a) := h
@@ -150,8 +150,8 @@ theorem dirAgrees_backward {a b a' b' : ℝ} (hub : b < a + 2 * Real.pi) (h₁ :
   have hm : Continuous m := by fun_prop
   have hbij : BijOn m univ (Icc a b) := by
     refine ⟨fun t _ ↦ ?_, fun s _ t _ h ↦ ?_, fun c hc ↦ ?_⟩
-    · have h0 := t.2.1
-      have h1 := t.2.2
+    · have h0 := t.property.1
+      have h1 := t.property.2
       exact ⟨by nlinarith, by nlinarith⟩
     · have h' : (s : ℝ) * (b - a) = t * (b - a) := by
         have : b - (s : ℝ) * (b - a) = b - t * (b - a) := h

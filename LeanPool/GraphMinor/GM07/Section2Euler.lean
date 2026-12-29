@@ -120,7 +120,7 @@ theorem exists_isOpen_inter_bd_eq_image_Ioo_f (N : Net S) (i : Fin N.r)
     have hrange₁ : range (Subtype.val ∘ h₁) = B₁ ∪ {N.f i 0, N.f i 1} := by
       ext x
       simp only [Function.comp_apply, mem_range]
-      exact ⟨by rintro ⟨t, rfl⟩; exact (h₁ t).2, fun hx => ⟨h₁.symm ⟨x, hx⟩, by simp⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (h₁ t).property, fun hx => ⟨h₁.symm ⟨x, hx⟩, by simp⟩⟩
     rw [← hrange₁]
     exact hcomp₁.isClosed
   have hK₂_closed : IsClosed (B₂ ∪ {N.f i 0, N.f i 1}) := by
@@ -128,7 +128,7 @@ theorem exists_isOpen_inter_bd_eq_image_Ioo_f (N : Net S) (i : Fin N.r)
     have hrange₂ : range (Subtype.val ∘ h₂) = B₂ ∪ {N.f i 0, N.f i 1} := by
       ext x
       simp only [Function.comp_apply, mem_range]
-      exact ⟨by rintro ⟨t, rfl⟩; exact (h₂ t).2, fun hx => ⟨h₂.symm ⟨x, hx⟩, by simp⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (h₂ t).property, fun hx => ⟨h₂.symm ⟨x, hx⟩, by simp⟩⟩
     rw [← hrange₂]
     exact hcomp₂.isClosed
   have hex_U₀ : ∃ U₀ : Set N.D, IsOpen U₀ ∧ U₀ ∩ bd N.D = N.f i '' Ioo (0 : unitInterval) 1 := by
@@ -184,8 +184,8 @@ theorem exists_isOpen_inter_bd_eq_image_Ioo_f (N : Net S) (i : Fin N.r)
     · by_contra! hbs
       exact hxr ⟨s, hbs, rfl⟩
   · rintro ⟨s, ⟨has, hsb⟩, rfl⟩
-    have hs0 : (0 : unitInterval) < s := lt_of_le_of_lt (Subtype.coe_le_coe.mp a.2.1) has
-    have hs1 : s < (1 : unitInterval) := lt_of_lt_of_le hsb (Subtype.coe_le_coe.mp b.2.2)
+    have hs0 : (0 : unitInterval) < s := lt_of_le_of_lt (Subtype.coe_le_coe.mp a.property.1) has
+    have hs1 : s < (1 : unitInterval) := lt_of_lt_of_le hsb (Subtype.coe_le_coe.mp b.property.2)
     have hmem : N.f i s ∈ U₀ ∩ bd N.D := hU₀_eq.symm ▸ ⟨s, ⟨hs0, hs1⟩, rfl⟩
     refine ⟨⟨⟨hmem.1, ?_⟩, ?_⟩, hmem.2⟩
     · rintro ⟨t, hta, htf⟩
@@ -349,7 +349,7 @@ private theorem net_subarc_maps_into_boundary
     (hs_right_mem : s₀ + δ ∈ (Icc (s₀ - δ) (s₀ + δ))) :
     c '' Ioo (c_inv (ψ (if (fun s => (c_inv (ψ s) : ℝ)) (s₀ - δ) < ↑t then s₀ - δ else
       s₀ + δ)))
-      (c_inv (ψ (if (c_inv (ψ (s₀ - δ)) : ℝ) < t.1 then s₀ + δ else s₀ - δ))) ⊆ bd S := by
+      (c_inv (ψ (if (c_inv (ψ (s₀ - δ)) : ℝ) < t.val then s₀ + δ else s₀ - δ))) ⊆ bd S := by
   let J_ivl := Icc (s₀ - δ) (s₀ + δ)
   let K_ψ := ψ '' J_ivl
   let T_ψ := c ⁻¹' K_ψ
@@ -357,7 +357,7 @@ private theorem net_subarc_maps_into_boundary
   let a_ivl := c_inv (ψ (if τ (s₀ - δ) < ↑t then s₀ - δ else s₀ + δ))
   let b_ivl := c_inv (ψ (if τ (s₀ - δ) < ↑t then s₀ + δ else s₀ - δ))
   rintro _ ⟨u, hu, rfl⟩
-  have hu_range : u.1 ∈ τ '' J_ivl := by
+  have hu_range : u.val ∈ τ '' J_ivl := by
     refine (isPreconnected_Icc.image τ hτ_cont).Icc_subset ?_ ?_
       ⟨Subtype.coe_le_coe.mpr hu.1.le, Subtype.coe_le_coe.mpr hu.2.le⟩
     · dsimp [a_ivl, τ]
@@ -480,9 +480,9 @@ theorem notMem_bd_of_mem_Ioo (hS : IsSurface S) (N : Net S) (i : Fin N.r)
     exact ⟨u, hz, rfl⟩
   obtain ⟨c_inv, hc_inv_cont, hc_inv_left⟩ :=
     exists_inv_of_compactOn hTψ_compact hc_cont.continuousOn (hc_inj_Ioo.mono hTψ_sub_Ioo)
-  let τ : ℝ → ℝ := fun s => (c_inv (ψ s)).1
+  let τ : ℝ → ℝ := fun s => (c_inv (ψ s)).val
   have hτ_cont : ContinuousOn τ J_ivl := by
-    refine continuous_subtype_val.comp_continuousOn (hc_inv_cont.comp (hψ_cont.mono hJ_sub_Icc) ?_)
+    refine continuous_subtypeVal.comp_continuousOn (hc_inv_cont.comp (hψ_cont.mono hJ_sub_Icc) ?_)
     intro s hs
     rw [hc_Tψ_eq]
     exact ⟨s, hs, rfl⟩
@@ -494,16 +494,16 @@ theorem notMem_bd_of_mem_Ioo (hS : IsSurface S) (N : Net S) (i : Fin N.r)
     have hct : c t = ψ s₀ := hψs₀.symm
     rw [hct]
     exact ⟨s₀, ⟨by linarith, by linarith⟩, rfl⟩
-  have hτ_s₀ : τ s₀ = t.1 := by
-    change (c_inv (ψ s₀)).1 = t.1
+  have hτ_s₀ : τ s₀ = t.val := by
+    change (c_inv (ψ s₀)).val = t.val
     have hct : ψ s₀ = c t := hψs₀
     rw [hct]
     exact congr_arg Subtype.val (hc_inv_left ht_Tψ)
   have hs_left_mem : s₀ - δ ∈ J_ivl := ⟨le_rfl, by linarith⟩
   have hs_right_mem : s₀ + δ ∈ J_ivl := ⟨by linarith, le_rfl⟩
   have hs₀_mem : s₀ ∈ J_ivl := ⟨by linarith, by linarith⟩
-  have h_between : (τ (s₀ - δ) < t.1 ∧ t.1 < τ (s₀ + δ)) ∨
-      (τ (s₀ + δ) < t.1 ∧ t.1 < τ (s₀ - δ)) := by
+  have h_between : (τ (s₀ - δ) < t.val ∧ t.val < τ (s₀ + δ)) ∨
+      (τ (s₀ + δ) < t.val ∧ t.val < τ (s₀ - δ)) := by
     rw [← hτ_s₀]
     rcases ContinuousOn.strictMonoOn_of_injOn_Icc' (by linarith : s₀ - δ ≤ s₀ + δ)
       hτ_cont hτ_inj with hmono | hanti
@@ -511,8 +511,8 @@ theorem notMem_bd_of_mem_Ioo (hS : IsSurface S) (N : Net S) (i : Fin N.r)
         hmono hs₀_mem hs_right_mem (by linarith)⟩
     · exact .inr ⟨hanti hs₀_mem hs_right_mem (by linarith),
         hanti hs_left_mem hs₀_mem (by linarith)⟩
-  let a_ivl : unitInterval := c_inv (ψ (if τ (s₀ - δ) < t.1 then s₀ - δ else s₀ + δ))
-  let b_ivl : unitInterval := c_inv (ψ (if τ (s₀ - δ) < t.1 then s₀ + δ else s₀ - δ))
+  let a_ivl : unitInterval := c_inv (ψ (if τ (s₀ - δ) < t.val then s₀ - δ else s₀ + δ))
+  let b_ivl : unitInterval := c_inv (ψ (if τ (s₀ - δ) < t.val then s₀ + δ else s₀ - δ))
   have hat : a_ivl < t := by
     rw [← Subtype.coe_lt_coe]
     dsimp [a_ivl]
@@ -603,7 +603,7 @@ theorem isClosed_of_mem_cuffs (hS : IsSurface S) {C : Set S} (hC : C ∈ cuffs S
   have hrange : range (Subtype.val ∘ e) = C := by
     ext x
     simp only [Function.comp_apply, mem_range]
-    exact ⟨by rintro ⟨t, rfl⟩; exact (e t).2, fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
+    exact ⟨by rintro ⟨t, rfl⟩; exact (e t).property, fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
   rw [← hrange]
   exact hcomp.isClosed
 
@@ -725,9 +725,9 @@ theorem arcComponentsIn_compl_circle {V : Set Circle} (hV : V.Finite) (hne : V.N
     have heq : range (Subtype.val ∘ e) = nextSegment V v := by
       ext z
       simp only [Function.comp_apply, mem_range]
-      exact ⟨by rintro ⟨t, rfl⟩; exact (e t).2, fun hz => ⟨e.symm ⟨z, hz⟩, by simp⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (e t).property, fun hz => ⟨e.symm ⟨z, hz⟩, by simp⟩⟩
     rw [← heq]
-    exact isPathConnected_range (continuous_subtype_val.comp e.continuous)
+    exact isPathConnected_range (continuous_subtypeVal.comp e.continuous)
   have hseg_mem : ∀ v ∈ V, nextSegment V v ∈ arcComponentsIn (Vᶜ) := by
     intro v hv
     obtain ⟨z, hz⟩ := nextSegment_nonempty hV hv
@@ -769,7 +769,7 @@ theorem ncard_arcComponentsIn_cuff_sdiff (hS : IsSurface S) (N : Net S) {J : Dra
   have : T2Space S := hS.2.1
   obtain ⟨φ_C⟩ := (cuff_statement S hS).2.2 C hC
   let ι : Circle → S := Subtype.val ∘ φ_C
-  have hι_cont : Continuous ι := continuous_subtype_val.comp φ_C.continuous
+  have hι_cont : Continuous ι := continuous_subtypeVal.comp φ_C.continuous
   have hι_inj : Function.Injective ι := Subtype.val_injective.comp φ_C.injective
   let V_C : Set Circle := ι ⁻¹' J.V
   have hVC_fin : V_C.Finite := J.finite_V.preimage hι_inj.injOn
@@ -781,12 +781,12 @@ theorem ncard_arcComponentsIn_cuff_sdiff (hS : IsSurface S) (N : Net S) {J : Dra
   have hι_VC : ι '' V_C = C ∩ J.V := by
     ext x
     simp only [V_C, ι, Function.comp_apply, mem_image, mem_preimage, mem_inter_iff]
-    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).2, hz⟩,
+    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).property, hz⟩,
       fun ⟨hxC, hxV⟩ => ⟨φ_C.symm ⟨x, hxC⟩, by simpa using hxV, by simp⟩⟩
   have hι_compl : ι '' (V_Cᶜ) = C \ J.V := by
     ext x
     simp only [V_C, ι, Function.comp_apply, mem_image, mem_compl_iff, mem_preimage, Set.mem_sdiff]
-    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).2, hz⟩,
+    exact ⟨by rintro ⟨z, hz, rfl⟩; exact ⟨(φ_C z).property, hz⟩,
       fun ⟨hxC, hxV⟩ => ⟨φ_C.symm ⟨x, hxC⟩, by simpa using hxV, by simp⟩⟩
   obtain ⟨g, hg_cont, hgi⟩ :=
     exists_inv_of_compactOn (isCompact_univ (X := Circle)) hι_cont.continuousOn hι_inj.injOn
@@ -1023,7 +1023,7 @@ theorem finite_seamV (N : Net S) : N.seamV.Finite := by
 cuff `C ∈ cuffs S`. -/
 private def W_bd (N : Net S) : Submodule K (N.seamV → K) where
   carrier := {w : N.seamV → K |
-    ∀ C ∈ cuffs S, ∀ x : N.seamV, x.1 ∈ C → ∀ y : N.seamV, y.1 ∈ C → w x = w y}
+    ∀ C ∈ cuffs S, ∀ x : N.seamV, x.val ∈ C → ∀ y : N.seamV, y.val ∈ C → w x = w y}
   add_mem' {w₁ w₂} hw₁ hw₂ C hC x hx y hy := by
     simp [hw₁ C hC x hx y hy, hw₂ C hC x hx y hy]
   zero_mem' _ _ _ _ _ _ := rfl
@@ -1034,25 +1034,26 @@ private def W_bd (N : Net S) : Submodule K (N.seamV → K) where
 `i ↦ w(φ(f_i(0))) + w(φ(f_i(1)))`. -/
 private def δ (N : Net S) : N.W_bd →ₗ[K] (Fin N.r → K) where
   toFun w i :=
-    w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩
+    w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩
   map_add' w₁ w₂ := by
     ext i
-    change (w₁.1 _ + w₂.1 _) + (w₁.1 _ + w₂.1 _) = (w₁.1 _ + w₁.1 _) + (w₂.1 _ + w₂.1 _)
+    change (w₁.val _ + w₂.val _) + (w₁.val _ + w₂.val _) = (w₁.val _ + w₁.val _) + (w₂.val _ +
+        w₂.val _)
     ring
   map_smul' c w := by
     ext i
-    change c * w.1 _ + c * w.1 _ = c * (w.1 _ + w.1 _)
+    change c * w.val _ + c * w.val _ = c * (w.val _ + w.val _)
     ring
 
 /-- Helper constructing the cuff containing a boundary point `x ∈ bd S`. -/
 private noncomputable def cuffOf {x : S} (hx : x ∈ bd S) : cuffs S :=
   ⟨connectedComponentIn (bd S) x, x, hx, rfl⟩
 
-private theorem cuffOf_eq {C : cuffs S} {x : S} (hx : x ∈ C.1) (hxbd : x ∈ bd S) :
+private theorem cuffOf_eq {C : cuffs S} {x : S} (hx : x ∈ C.val) (hxbd : x ∈ bd S) :
     cuffOf hxbd = C := by
   apply Subtype.ext
-  obtain ⟨z, _, hC⟩ := C.2
-  change connectedComponentIn (bd S) x = C.1
+  obtain ⟨z, _, hC⟩ := C.property
+  change connectedComponentIn (bd S) x = C.val
   rw [← hC] at hx ⊢
   exact (connectedComponentIn_eq hx).symm
 
@@ -1070,23 +1071,23 @@ private theorem finrank_W_bd (hS : IsSurface S) (N : Net S) (hpos : 0 < N.r) :
   let _ : Fintype N.seamV := hfin_V.fintype
   let _ : Fintype ↑(N.seamV \ bd S) := hfin_int.fintype
   let _ : Fintype ↑(cuffs S) := hfin_cuffs.fintype
-  have hne_cuff : ∀ C : cuffs S, ∃ v : N.seamV, v.1 ∈ C.1 := by
+  have hne_cuff : ∀ C : cuffs S, ∃ v : N.seamV, v.val ∈ C.val := by
     intro C
-    obtain ⟨x, hxC, hxV⟩ := N.cuff_inter_seamV_nonempty hS hpos C.2
+    obtain ⟨x, hxC, hxV⟩ := N.cuff_inter_seamV_nonempty hS hpos C.property
     exact ⟨⟨x, hxV⟩, hxC⟩
   choose v_C hv_C using hne_cuff
   let toFun : N.W_bd → (↑(N.seamV \ bd S) → K) × (↑(cuffs S) → K) := fun w =>
-    (fun x => w.1 ⟨x.1, x.2.1⟩, fun C => w.1 (v_C C))
+    (fun x => w.val ⟨x.val, x.property.1⟩, fun C => w.val (v_C C))
   let invFun : (↑(N.seamV \ bd S) → K) × (↑(cuffs S) → K) → N.W_bd := fun p =>
     ⟨fun x =>
-      if hx : x.1 ∈ bd S then
+      if hx : x.val ∈ bd S then
         p.2 (cuffOf hx)
       else
-        p.1 ⟨x.1, x.2, hx⟩,
+        p.1 ⟨x.val, x.property, hx⟩,
       by
         intro C hC x hxC y hyC
-        have hxbd : x.1 ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C, hC, hxC⟩
-        have hybd : y.1 ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C, hC, hyC⟩
+        have hxbd : x.val ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C, hC, hxC⟩
+        have hybd : y.val ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C, hC, hyC⟩
         simp only [hxbd, hybd, ↓reduceDIte]
         rw [cuffOf_eq (C := ⟨C, hC⟩) hxC hxbd, cuffOf_eq (C := ⟨C, hC⟩) hyC hybd]⟩
   let e : N.W_bd ≃ₗ[K] ((↑(N.seamV \ bd S) → K) × (↑(cuffs S) → K)) :=
@@ -1100,16 +1101,17 @@ private theorem finrank_W_bd (hS : IsSurface S) (N : Net S) (hpos : 0 < N.r) :
         ext x
         dsimp only [toFun, invFun]
         split_ifs with hxbd
-        · have hxC : x.1 ∈ (cuffOf hxbd).1 := mem_connectedComponentIn hxbd
-          exact w.2 (cuffOf hxbd).1 (cuffOf hxbd).2 (v_C (cuffOf hxbd)) (hv_C (cuffOf hxbd)) x hxC
+        · have hxC : x.val ∈ (cuffOf hxbd).val := mem_connectedComponentIn hxbd
+          exact w.property (cuffOf hxbd).val (cuffOf hxbd).property (v_C (cuffOf hxbd))
+              (hv_C (cuffOf hxbd)) x hxC
         · rfl
       right_inv := fun p => by
         ext x
         · dsimp only [toFun, invFun]
-          have hnot : ¬ (x.1 : S) ∈ bd S := x.2.2
+          have hnot : ¬ (x.val : S) ∈ bd S := x.property.2
           simp only [hnot, ↓reduceDIte]
         · dsimp only [toFun, invFun]
-          have hbd : (v_C x).1 ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨x.1, x.2, hv_C x⟩
+          have hbd : (v_C x).val ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨x.val, x.property, hv_C x⟩
           simp only [hbd, ↓reduceDIte]
           rw [cuffOf_eq (hv_C x) hbd] }
   have hfinrank : Module.finrank K N.W_bd =
@@ -1140,56 +1142,56 @@ private theorem bd_D_const_of_cuff_and_seam (hS : IsSurface S) (N : Net S) (hpos
     (hloc : ∀ p ∈ bd N.D ∩ N.φ ⁻¹' (bd S),
       ∃ W ∈ 𝓝 p, ∀ x ∈ W ∩ (bd N.D ∩ N.φ ⁻¹' (bd S)), d x = d p)
     {x z : N.D} (hx : N.φ x ∈ N.seamV) (hz : N.φ z ∈ N.seamV) :
-    d x + w.1 ⟨N.φ x, hx⟩ = d z + w.1 ⟨N.φ z, hz⟩ := by
+    d x + w.val ⟨N.φ x, hx⟩ = d z + w.val ⟨N.φ z, hz⟩ := by
   classical
   have : CompactSpace N.D := N.isSurface_D.1
   have : T2Space N.D := N.isSurface_D.2.1
   have : T2Space S := hS.2.1
-  have hne_cuff : ∀ C : cuffs S, ∃ v : N.seamV, v.1 ∈ C.1 := by
+  have hne_cuff : ∀ C : cuffs S, ∃ v : N.seamV, v.val ∈ C.val := by
     intro C
-    obtain ⟨y, hyC, hyV⟩ := N.cuff_inter_seamV_nonempty hS hpos C.2
+    obtain ⟨y, hyC, hyV⟩ := N.cuff_inter_seamV_nonempty hS hpos C.property
     exact ⟨⟨y, hyV⟩, hyC⟩
   choose v_C hv_C using hne_cuff
-  let val_f (i : Fin N.r) : K := d (N.f i 0) + w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩
-  let val_g (i : Fin N.r) : K := d (N.g i 0) + w.1 ⟨N.φ (N.g i 0), i, Or.inl (N.φ_f_eq_φ_g i 0)⟩
+  let val_f (i : Fin N.r) : K := d (N.f i 0) + w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩
+  let val_g (i : Fin N.r) : K := d (N.g i 0) + w.val ⟨N.φ (N.g i 0), i, Or.inl (N.φ_f_eq_φ_g i 0)⟩
   have hval_f1 : ∀ i : Fin N.r,
-      d (N.f i 1) + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ = val_f i := by
+      d (N.f i 1) + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ = val_f i := by
     intro i
     have h1 := hdf i
     change d (N.f i 0) + d (N.f i 1) =
-      w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ at h1
-    have h2 : (d (N.f i 1) + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) + val_f i =
+      w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ at h1
+    have h2 : (d (N.f i 1) + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) + val_f i =
         (d (N.f i 0) + d (N.f i 1)) +
-          (w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) := by
+          (w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) := by
       dsimp [val_f]; ring
     refine CharTwo.add_eq_zero.mp ?_
     rw [h2, h1, CharTwo.add_self_eq_zero]
   have hval_g1 : ∀ i : Fin N.r,
-      d (N.g i 1) + w.1 ⟨N.φ (N.g i 1), i, Or.inr (N.φ_f_eq_φ_g i 1)⟩ = val_g i := by
+      d (N.g i 1) + w.val ⟨N.φ (N.g i 1), i, Or.inr (N.φ_f_eq_φ_g i 1)⟩ = val_g i := by
     intro i
     have h1 := hdg i
     change d (N.g i 0) + d (N.g i 1) =
-      w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ at h1
+      w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ at h1
     have hw0 : (⟨N.φ (N.g i 0), i, Or.inl (N.φ_f_eq_φ_g i 0)⟩ : N.seamV) =
         ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ := Subtype.ext (N.φ_f_eq_φ_g i 0).symm
     have hw1 : (⟨N.φ (N.g i 1), i, Or.inr (N.φ_f_eq_φ_g i 1)⟩ : N.seamV) =
         ⟨N.φ (N.f i 1), i, Or.inr rfl⟩ := Subtype.ext (N.φ_f_eq_φ_g i 1).symm
     rw [hw1]
-    have h2 : (d (N.g i 1) + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) + val_g i =
+    have h2 : (d (N.g i 1) + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) + val_g i =
         (d (N.g i 0) + d (N.g i 1)) +
-          (w.1 ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.1 ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) := by
+          (w.val ⟨N.φ (N.f i 0), i, Or.inl rfl⟩ + w.val ⟨N.φ (N.f i 1), i, Or.inr rfl⟩) := by
       dsimp [val_g]; rw [hw0]; ring
     refine CharTwo.add_eq_zero.mp ?_
     rw [h2, h1, CharTwo.add_self_eq_zero]
   let u : N.D → K := fun y =>
     if hyV : N.φ y ∈ N.seamV then
-      d y + w.1 ⟨N.φ y, hyV⟩
+      d y + w.val ⟨N.φ y, hyV⟩
     else if hyf : ∃ i : Fin N.r, y ∈ range (N.f i) then
       val_f hyf.choose
     else if hyg : ∃ i : Fin N.r, y ∈ range (N.g i) then
       val_g hyg.choose
     else if hybd : N.φ y ∈ bd S then
-      d y + w.1 (v_C (cuffOf hybd))
+      d y + w.val (v_C (cuffOf hybd))
     else 0
   have hu_f : ∀ (i : Fin N.r) (t : unitInterval), u (N.f i t) = val_f i := by
     intro i t
@@ -1226,13 +1228,13 @@ private theorem bd_D_const_of_cuff_and_seam (hS : IsSurface S) (N : Net S) (hpos
       by_contra hne
       have hij : i ≠ hrg.choose := fun h => hne (h ▸ rfl)
       exact N.internally_disjoint_gg i hrg.choose hij t ht ⟨s, hs⟩
-  have hu_cuff : ∀ (C : cuffs S) (y : N.D), y ∈ bd N.D ∩ N.φ ⁻¹' C.1 →
-      u y = d y + w.1 (v_C C) := by
+  have hu_cuff : ∀ (C : cuffs S) (y : N.D), y ∈ bd N.D ∩ N.φ ⁻¹' C.val →
+      u y = d y + w.val (v_C C) := by
     intro C y ⟨hybd_D, hyC⟩
-    have hybdS : N.φ y ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C.1, C.2, hyC⟩
+    have hybdS : N.φ y ∈ bd S := sUnion_cuffs (S := S) ▸ ⟨C.val, C.property, hyC⟩
     by_cases hyV : N.φ y ∈ N.seamV
     · simp only [u, hyV, ↓reduceDIte]
-      rw [w.2 C.1 C.2 ⟨N.φ y, hyV⟩ hyC (v_C C) (hv_C C)]
+      rw [w.property C.val C.property ⟨N.φ y, hyV⟩ hyC (v_C C) (hv_C C)]
     · have hnf : ¬ ∃ i : Fin N.r, y ∈ range (N.f i) := by
         rintro ⟨i, t, rfl⟩
         rcases unitInterval_eq_zero_or_one_or_mem_Ioo t with rfl | rfl | ht
@@ -1352,12 +1354,12 @@ private theorem finrank_range_δ (hS : IsSurface S) (N : Net S) (hpos : 0 < N.r)
     refine le_antisymm (fun w hw => ?_) ((Submodule.span_singleton_le_iff_mem _ _).mpr hone_ker)
     rw [LinearMap.mem_ker] at hw
     let v₀ : N.seamV := ⟨N.φ (N.f ⟨0, hpos⟩ 0), ⟨0, hpos⟩, Or.inl rfl⟩
-    refine Submodule.mem_span_singleton.mpr ⟨w.1 v₀, ?_⟩
+    refine Submodule.mem_span_singleton.mpr ⟨w.val v₀, ?_⟩
     ext v
-    change w.1 v₀ * 1 = w.1 v
+    change w.val v₀ * 1 = w.val v
     rw [mul_one]
-    obtain ⟨x, hx⟩ := N.quotientMap_φ.surjective v.1
-    have hxV : N.φ x ∈ N.seamV := hx.symm ▸ v.2
+    obtain ⟨x, hx⟩ := N.quotientMap_φ.surjective v.val
+    have hxV : N.φ x ∈ N.seamV := hx.symm ▸ v.property
     have hconst := N.bd_D_const_of_cuff_and_seam hS hpos 0 w
       (fun i => by simp [congr_fun hw i])
       (fun i => by simp [congr_fun hw i])
@@ -1495,8 +1497,8 @@ private theorem cohRel_iff_mem_range_δ (hS : IsSurface S) (N : Net S) (hpos : 0
   have : T2Space S := hS.2.1
   constructor
   · rintro ⟨k, N_rel, hN_rel, hrel⟩
-    have hk_cuff : ∀ C ∈ cuffs S, ∀ x : N.seamV, x.1 ∈ C → ∀ y : N.seamV, y.1 ∈ C →
-        k x.1 = k y.1 := by
+    have hk_cuff : ∀ C ∈ cuffs S, ∀ x : N.seamV, x.val ∈ C → ∀ y : N.seamV, y.val ∈ C →
+        k x.val = k y.val := by
       intro C hC x hxC y hyC
       have hC_sub : C ⊆ bd S := by
         obtain ⟨z, hz, rfl⟩ := hC
@@ -1513,7 +1515,7 @@ private theorem cohRel_iff_mem_range_δ (hS : IsSurface S) (N : Net S) (hpos : 0
       rw [hbd p hp_bd q hq_bdS hq_bd, hbd' p hp_bd q hq_bdS hq_bd', sub_zero,
         CharTwo.sub_eq_add] at hr
       exact CharTwo.add_eq_zero.mp hr.symm
-    let w : N.W_bd := ⟨fun v => k v.1, hk_cuff⟩
+    let w : N.W_bd := ⟨fun v => k v.val, hk_cuff⟩
     refine ⟨w, ?_⟩
     ext i
     have hc := const_of_locally (isPreconnected_range (N.f i).continuous)
@@ -1847,7 +1849,7 @@ private theorem exists_step_func_on_bd_D (N : Net S) (i : Fin N.r) :
         refine CharTwo.add_eq_zero.mp ?_
         rw [hring, hf_i_01, hg_i_01, CharTwo.add_self_eq_zero]
       rcases lt_trichotomy u t_mid with hlt | rfl | hgt
-      · rw [hf_i_Ico u ⟨ u.2.1, hlt ⟩, hg_i_Ico u ⟨ u.2.1, hlt ⟩]
+      · rw [hf_i_Ico u ⟨ u.property.1, hlt ⟩, hg_i_Ico u ⟨ u.property.1, hlt ⟩]
       · have hfm : g_i (N.f j t_mid) = g_i (N.f j 1) := by
           rw [hg_i_not_m (hf_not_m (Or.inr h1_ne_mid))]
           simp [g_i, m₁]
@@ -1855,7 +1857,7 @@ private theorem exists_step_func_on_bd_D (N : Net S) (i : Fin N.r) :
           rw [hg_i_not_m (hg_not_m (Or.inr h1_ne_mid))]
           simp [g_i, m₂, hm12.symm]
         rw [hfm, hgm, hsum1]
-      · rw [hf_i_Ioc u ⟨ hgt, u.2.2 ⟩, hg_i_Ioc u ⟨ hgt, u.2.2 ⟩, hsum1]
+      · rw [hf_i_Ioc u ⟨ hgt, u.property.2 ⟩, hg_i_Ioc u ⟨ hgt, u.property.2 ⟩, hsum1]
     · rw [hf_ne_const hij u, hg_ne_const hij u]
   · intro p hp
     have hp_B : p ∈ B₁ ∪ B₂ := hunion ▸ hp

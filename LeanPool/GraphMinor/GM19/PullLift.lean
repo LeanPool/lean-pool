@@ -93,7 +93,7 @@ theorem isOpen_image (hR : IsOpen (R ψ)) {W : Set S₁} (hW : W ⊆ (bd S₁)�
 
 /-- `ψ` as a bijection from the interior onto `R`. -/
 noncomputable def intEquiv : ↥(bd S₁)ᶜ ≃ ↥(R ψ) :=
-  Equiv.ofBijective (fun x : ↥(bd S₁)ᶜ ↦ (⟨ψ x.1, mem_image_of_mem ψ x.2⟩ : ↥(R ψ)))
+  Equiv.ofBijective (fun x : ↥(bd S₁)ᶜ ↦ (⟨ψ x.val, mem_image_of_mem ψ x.property⟩ : ↥(R ψ)))
     ⟨fun _ _ hxy ↦ Subtype.ext (h.injOn_interior (Subtype.property _) (Subtype.property _)
       (congrArg Subtype.val hxy)), by
       rintro ⟨_, x, hx, rfl⟩
@@ -104,14 +104,15 @@ theorem isOpenMap_intEquiv (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) :
     IsOpenMap (h.intEquiv) := by
   intro W hW
   have hW' := hbd.isOpen_compl.isOpenEmbedding_subtypeVal.isOpenMap W hW
-  have himg := h.isOpen_image hR (W := Subtype.val '' W) (by rintro _ ⟨x, -, rfl⟩; exact x.2) hW'
+  have himg := h.isOpen_image hR (W := Subtype.val '' W) (by rintro _ ⟨x, -,
+      rfl⟩; exact x.property) hW'
   refine (hR.isOpenEmbedding_subtypeVal.isInducing.isOpen_iff).mpr ⟨_, himg, ?_⟩
   ext ⟨y, hy⟩
   constructor
   · rintro ⟨_, ⟨x, hx, rfl⟩, hxy⟩
     exact ⟨x, hx, Subtype.ext hxy⟩
   · rintro ⟨x, hx, hxy⟩
-    exact ⟨x.1, ⟨x, hx, rfl⟩, congrArg Subtype.val hxy⟩
+    exact ⟨x.val, ⟨x, hx, rfl⟩, congrArg Subtype.val hxy⟩
 
 /-- The inverse of `ψ` on the interior is continuous: `ψ` is a homeomorphism from the interior of
 the
@@ -119,11 +120,11 @@ fragment onto `R`. -/
 noncomputable def intHomeo (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) :
     ↥(bd S₁)ᶜ ≃ₜ ↥(R ψ) :=
   h.intEquiv.toHomeomorphOfContinuousOpen
-    ((h.continuous_ψ.comp continuous_subtype_val).subtype_mk _) (h.isOpenMap_intEquiv hbd hR)
+    ((h.continuous_ψ.comp continuous_subtypeVal).subtype_mk _) (h.isOpenMap_intEquiv hbd hR)
 
 omit [T2Space S₁] in
 theorem intHomeo_apply (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) (x : ↥(bd S₁)ᶜ) :
-    (h.intHomeo hbd hR x).1 = ψ x.1 := rfl
+    (h.intHomeo hbd hR x).val = ψ x.val := rfl
 
 omit [T2Space S₁] in
 /-- The lift of a subset of `R` is the homeomorphic image of the subset. -/
@@ -135,7 +136,7 @@ theorem preimage_eq (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) {A : Set S} 
     have hxi : x ∉ bd S₁ := h.mem_R_iff.mp (hA hx)
     refine ⟨⟨x, hxi⟩, ⟨h.intHomeo hbd hR ⟨x, hxi⟩, hx, by simp⟩, rfl⟩
   · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-    have hyy : ψ ((h.intHomeo hbd hR).symm y).1 = y.1 := by
+    have hyy : ψ ((h.intHomeo hbd hR).symm y).val = y.val := by
       rw [← h.intHomeo_apply hbd hR, Homeomorph.apply_symm_apply]
     change ψ _ ∈ A
     rw [hyy]
@@ -145,7 +146,7 @@ omit [T2Space S₁] in
 theorem isPathConnected_preimage (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) {A : Set S}
     (hA : A ⊆ R ψ) (hAc : IsPathConnected A) : IsPathConnected (ψ ⁻¹' A) := by
   rw [h.preimage_eq hbd hR hA]
-  refine IsPathConnected.image ?_ continuous_subtype_val
+  refine IsPathConnected.image ?_ continuous_subtypeVal
   refine IsPathConnected.image ?_ (h.intHomeo hbd hR).symm.continuous
   rw [IsInducing.subtypeVal.isPathConnected_iff, image_preimage_eq_of_subset]
   · exact hAc
@@ -155,7 +156,7 @@ omit [T2Space S₁] in
 theorem isPreconnected_preimage (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) {A : Set S}
     (hA : A ⊆ R ψ) (hAc : IsPreconnected A) : IsPreconnected (ψ ⁻¹' A) := by
   rw [h.preimage_eq hbd hR hA]
-  refine IsPreconnected.image ?_ _ continuous_subtype_val.continuousOn
+  refine IsPreconnected.image ?_ _ continuous_subtypeVal.continuousOn
   refine IsPreconnected.image ?_ _ (h.intHomeo hbd hR).symm.continuous.continuousOn
   rw [← IsInducing.subtypeVal.isPreconnected_image, image_preimage_eq_of_subset]
   · exact hAc
@@ -221,7 +222,7 @@ theorem image_closure_preimage (hA : A ⊆ R ψ) : ψ '' closure (ψ ⁻¹' A) =
 
 /-- `ψ` as a map from the closure of the lift of `A` to the closure of `A`. -/
 def closureMap (A : Set S) (hA : A ⊆ R ψ) : ↥(closure (ψ ⁻¹' A)) → ↥(closure A) := fun x ↦
-  ⟨ψ x.1, h.image_closure_preimage hA ▸ mem_image_of_mem ψ x.2⟩
+  ⟨ψ x.val, h.image_closure_preimage hA ▸ mem_image_of_mem ψ x.property⟩
 
 theorem bijective_closureMap (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) (hA : A ⊆ R ψ)
     (hloc : ∀ v ∈ tilde A, ∀ W ∈ 𝓝 v, ∃ B ⊆ A ∩ W, IsPreconnected B ∧ ∃ W' ∈ 𝓝 v, A ∩ W' ⊆ B) :
@@ -253,11 +254,11 @@ noncomputable def homeoClosure (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) (
     isClosed_closure.isCompact
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ (h.bijective_closureMap hbd hR hA
     hloc))
-    ((h.continuous_ψ.comp continuous_subtype_val).subtype_mk _)
+    ((h.continuous_ψ.comp continuous_subtypeVal).subtype_mk _)
 
 theorem homeoClosure_apply (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) (hA : A ⊆ R ψ)
     (hloc : ∀ v ∈ tilde A, ∀ W ∈ 𝓝 v, ∃ B ⊆ A ∩ W, IsPreconnected B ∧ ∃ W' ∈ 𝓝 v, A ∩ W' ⊆ B)
-    (x : ↥(closure (ψ ⁻¹' A))) : (h.homeoClosure hbd hR hA hloc x).1 = ψ x.1 := rfl
+    (x : ↥(closure (ψ ⁻¹' A))) : (h.homeoClosure hbd hR hA hloc x).val = ψ x.val := rfl
 
 omit [T2Space S₁] in
 /-- The closure of the lift has the frontier one expects: a point over `tilde A`, and only such
@@ -293,16 +294,16 @@ so does its image. -/
 theorem isConnectedNear_of_homeo {X : Type} [TopologicalSpace X] [CompactSpace X] {L : Set S}
     (f : X ≃ₜ L) {Y : Set X} {p : X}
     (hY : ∀ W ∈ 𝓝 p, ∃ B ⊆ Y ∩ W, IsPreconnected B ∧ ∃ W' ∈ 𝓝 p, Y ∩ W' ⊆ B) :
-    IsConnectedNear ((fun x ↦ (f x).1) '' Y) (f p).1 := by
+    IsConnectedNear ((fun x ↦ (f x).val) '' Y) (f p).val := by
   intro W hW
-  have hcont : Continuous fun x ↦ (f x).1 := continuous_subtype_val.comp f.continuous
+  have hcont : Continuous fun x ↦ (f x).val := continuous_subtypeVal.comp f.continuous
   obtain ⟨B, hB, hBc, W', hW', hsub⟩ := hY _ (hcont.continuousAt.preimage_mem_nhds hW)
   refine ⟨_, ?_, hBc.image _ hcont.continuousOn, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩
     exact ⟨mem_image_of_mem _ (hB hx).1, (hB hx).2⟩
   -- The part of `L` far from `p` is compact and misses `f p`.
   obtain ⟨O, hOW, hO, hpO⟩ := mem_nhds_iff.mp hW'
-  have hclosed : IsClosed ((fun x ↦ (f x).1) '' Oᶜ) :=
+  have hclosed : IsClosed ((fun x ↦ (f x).val) '' Oᶜ) :=
     (hO.isClosed_compl.isCompact.image hcont).isClosed
   refine ⟨_, hclosed.isOpen_compl.mem_nhds ?_, ?_⟩
   · rintro ⟨x, hx, hxp⟩
@@ -319,7 +320,7 @@ complement of `T` in `C` is connected near `p`: a small ball around `p` with `p`
 -/
 theorem connected_near_extreme {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} {p :
   C}
-    (_hconv : Convex ℝ C) (hext : Convex ℝ (C \ {p.1})) {T : Set C} (hT : T.Finite) (hp : p ∈ T) :
+    (_hconv : Convex ℝ C) (hext : Convex ℝ (C \ {p.val})) {T : Set C} (hT : T.Finite) (hp : p ∈ T) :
     ∀ W ∈ 𝓝 p, ∃ B ⊆ Tᶜ ∩ W, IsPreconnected B ∧ ∃ W' ∈ 𝓝 p, Tᶜ ∩ W' ⊆ B := by
   intro W hW
   have hcl : (T \ {p})ᶜ ∈ 𝓝 p :=
@@ -329,11 +330,11 @@ theorem connected_near_extreme {E : Type} [NormedAddCommGroup E] [NormedSpace �
   · rintro x ⟨hx, hxp⟩
     exact ⟨fun hxT ↦ (hsub hx).2 ⟨hxT, hxp⟩, (hsub hx).1⟩
   · rw [← IsInducing.subtypeVal.isPreconnected_image]
-    have himg : Subtype.val '' (Metric.ball p ε ∩ {p}ᶜ) = (C \ {p.1}) ∩ Metric.ball p.1 ε := by
+    have himg : Subtype.val '' (Metric.ball p ε ∩ {p}ᶜ) = (C \ {p.val}) ∩ Metric.ball p.val ε := by
       ext x
       constructor
       · rintro ⟨y, ⟨hy, hyp⟩, rfl⟩
-        exact ⟨⟨y.2, fun h ↦ hyp (Subtype.ext h)⟩, hy⟩
+        exact ⟨⟨y.property, fun h ↦ hyp (Subtype.ext h)⟩, hy⟩
       · rintro ⟨⟨hxC, hxp⟩, hx⟩
         exact ⟨⟨x, hxC⟩, ⟨hx, fun h ↦ hxp (congrArg Subtype.val h)⟩, rfl⟩
     rw [himg]
@@ -371,17 +372,17 @@ theorem Painting.isConnectedNear (Γ : Painting S) {e : Set S}
     (he : e ∈ Γ.E) {v : S} (hv : v ∈ tilde e) : IsConnectedNear e v := by
   have hfin : (tilde e).Finite := (Γ.finite_V.subset (Γ.tilde_subset_V he))
   have hcore : ∀ {X : Type} [TopologicalSpace X] (f : X ≃ₜ ↥(closure e)) {T : Set X} {p : X},
-      f p = v → (∀ x, x ∈ T ↔ (f x).1 ∈ tilde e) →
+      f p = v → (∀ x, x ∈ T ↔ (f x).val ∈ tilde e) →
       [CompactSpace X] →
       (∀ W ∈ 𝓝 p, ∃ B ⊆ Tᶜ ∩ W, IsPreconnected B ∧ ∃ W' ∈ 𝓝 p, Tᶜ ∩ W' ⊆ B) →
       IsConnectedNear e v := by
     intro X _ f T p hp hT _ hY
-    have himg : (fun x ↦ (f x).1) '' Tᶜ = e := by
+    have himg : (fun x ↦ (f x).val) '' Tᶜ = e := by
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
         by_contra hne
-        exact hx ((hT x).mpr ⟨(f x).2, hne⟩)
+        exact hx ((hT x).mpr ⟨(f x).property, hne⟩)
       · intro hy
         refine ⟨f.symm ⟨y, subset_closure hy⟩, fun hx ↦ ?_, by simp⟩
         have := ((hT _).mp hx).2
@@ -391,14 +392,14 @@ theorem Painting.isConnectedNear (Γ : Painting S) {e : Set S}
     rw [himg, hp] at h
     exact h
   have hfinT : ∀ {X : Type} [TopologicalSpace X] (f : X ≃ₜ ↥(closure e)), ({x |
-    (f x).1 ∈ tilde e}).Finite := by
+    (f x).val ∈ tilde e}).Finite := by
     intro X _ f
-    refine Set.Finite.of_injOn (f := fun x ↦ (f x).1) (t := tilde e) (fun x hx ↦ hx) ?_ hfin
+    refine Set.Finite.of_injOn (f := fun x ↦ (f x).val) (t := tilde e) (fun x hx ↦ hx) ?_ hfin
     exact fun x _ y _ hxy ↦ f.injective (Subtype.ext hxy)
   rcases Γ.edge_shape e he with ⟨-, -, -, hends⟩ | ⟨-, -, ⟨φ⟩, hsub⟩
   · rw [← hends] at hv
     obtain ⟨w, f, hf₀, hf₁⟩ := hv
-    refine hcore f (T := {x | (f x).1 ∈ tilde e}) (p := 0) hf₀ (fun _ ↦ Iff.rfl) ?_
+    refine hcore f (T := {x | (f x).val ∈ tilde e}) (p := 0) hf₀ (fun _ ↦ Iff.rfl) ?_
     refine connected_near_extreme (C := Icc (0 : ℝ) 1) (convex_Icc _ _) ?_ (hfinT f) ?_
     · have heq : Icc (0 : ℝ) 1 \ {((0 : unitInterval) : ℝ)} = Ioc 0 1 := by
         ext x
@@ -409,7 +410,7 @@ theorem Painting.isConnectedNear (Γ : Painting S) {e : Set S}
         · rintro ⟨h₁, h₂⟩
           exact ⟨⟨h₁.le, h₂⟩, h₁.ne'⟩
       exact heq ▸ convex_Ioc (0 : ℝ) 1
-    · change (f 0).1 ∈ tilde e
+    · change (f 0).val ∈ tilde e
       rw [hf₀, ← hends]
       exact ⟨w, f, hf₀, hf₁⟩
   · have hvb := hsub hv
@@ -417,11 +418,11 @@ theorem Painting.isConnectedNear (Γ : Painting S) {e : Set S}
     obtain ⟨x, hx, hxv⟩ := hvb
     have : CompactSpace ClosedUnitDisc :=
       isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
-    refine hcore φ (T := {y | (φ y).1 ∈ tilde e}) (p := x) hxv (fun _ ↦ Iff.rfl) ?_
+    refine hcore φ (T := {y | (φ y).val ∈ tilde e}) (p := x) hxv (fun _ ↦ Iff.rfl) ?_
     refine connected_near_extreme (C := ClosedUnitDisc) (convex_closedBall _ _)
       (convex_disc_sdiff hx) (hfinT φ) ?_
-    have hxv' : (φ x).1 = v := hxv
-    change (φ x).1 ∈ tilde e
+    have hxv' : (φ x).val = v := hxv
+    change (φ x).val ∈ tilde e
     rw [hxv']
     exact hv
 

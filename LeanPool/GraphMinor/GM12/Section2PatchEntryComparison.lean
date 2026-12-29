@@ -47,7 +47,7 @@ theorem entry_comparison_from_normal_patch
   have hvr : v ∉ r := fun h => region_subset hr h (Γ.V_subset_U hv)
   have hF1 : (F 1).val = v := congrArg Subtype.val F.target
   obtain ⟨δ, hδ, _, hδN⟩ := exists_pos_le
-    (continuous_subtype_val.comp F.symm.continuous) hN
+    (continuous_subtypeVal.comp F.symm.continuous) hN
     (by simpa only [Function.comp_apply, Path.symm_apply, symm_zero, hF1] using hvN)
     (show (0 : I) < 1 from zero_lt_one)
   let t : I := σ δ
@@ -77,7 +77,7 @@ theorem entry_comparison_from_normal_patch
       rw [mem_singleton_iff.mp he, hF1] at hm
       exact hvr hm
   obtain ⟨s, hs, _, hsN⟩ := exists_pos_le
-    (continuous_subtype_val.comp β.continuous) hN
+    (continuous_subtypeVal.comp β.continuous) hN
     (by change (β 0).val ∈ N; rw [β.source, hF1]; exact hvN)
     (show (0 : I) < 1 from zero_lt_one)
   have hβX : ∀ u : I, u ≤ s → (β u).val ∈ X := by

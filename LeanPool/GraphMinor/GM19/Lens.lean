@@ -70,10 +70,10 @@ theorem exists_cut {D : Set S} (hD : IsClosedDisc D) {a b c : S} (ha : a ∈ dis
   obtain ⟨L, hL, hLD, hLi⟩ := GM20.exists_chord hD ha hb hab
   have haL : a ∈ L := by
     obtain ⟨f, h0, -⟩ := hL
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   have hbL : b ∈ L := by
     obtain ⟨f, -, h1⟩ := hL
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hcap : L ∩ discBd D = {a, b} := by
     ext x
     constructor
@@ -171,7 +171,7 @@ theorem exists_lenses {D : Set S} (hD : IsClosedDisc D) {a b c : S} (ha : a ∈ 
       R₁ ∩ R₂ ⊆ {a, b, c} ∧ R₁ ∩ R₃ ⊆ {a, b, c} ∧ R₂ ∩ R₃ ⊆ {a, b, c} ∧ D = Δ ∪ R₁ ∪ R₂ ∪ R₃ := by
   have hmemL : ∀ {L : Set S} {u v : S}, IsLineWithEnds L u v → u ∈ L ∧ v ∈ L := by
     rintro L u v ⟨f, h0, h1⟩
-    exact ⟨h0 ▸ (f 0).2, h1 ▸ (f 1).2⟩
+    exact ⟨h0 ▸ (f 0).property, h1 ▸ (f 1).property⟩
   obtain ⟨L₁, R₁, Q₁, hL₁, hR₁, hQ₁, hu₁, hi₁, hcap₁, hLR₁, hLQ₁, hbR₁, hbQ₁, hsub₁, hX₁⟩ :=
     exists_cut hD ha hb hc hab hac hbc
   have hcQ₁ := hX₁ {c} isPreconnected_singleton

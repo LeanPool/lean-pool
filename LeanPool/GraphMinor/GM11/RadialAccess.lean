@@ -44,7 +44,7 @@ theorem IsClosedSurface.locPathConnected (hS : IsClosedSurface S) : LocallyPathC
   · obtain ⟨s, ⟨hs, -⟩, hsub⟩ := h
     exact mem_of_superset hs hsub
   obtain ⟨V, hV, hxV, ⟨h⟩⟩ := hS.2.2 x
-  let T : OpenUnitDisc → S := fun y => (h.symm y).1
+  let T : OpenUnitDisc → S := fun y => (h.symm y).val
   have hTe : IsOpenEmbedding T := hV.isOpenEmbedding_subtypeVal.comp h.symm.isOpenEmbedding
   let c : OpenUnitDisc := h ⟨x, hxV⟩
   have hTc : T c = x := by simp [T, c]
@@ -147,14 +147,14 @@ theorem exists_path_of_steps {x : S} {y : ℕ → S} (p : ∀ n, Path (y n) (y (
       obtain ⟨n₀, hn₀⟩ := hN O hO
       have hpos : (0 : ℝ) < ((n₀ : ℝ) + 1)⁻¹ := by positivity
       have : ∀ᶠ t : I in 𝓝 0, (t : ℝ) < ((n₀ : ℝ) + 1)⁻¹ :=
-        continuous_subtype_val.continuousAt.eventually_lt_const (by simpa using hpos)
+        continuous_subtypeVal.continuousAt.eventually_lt_const (by simpa using hpos)
       refine mem_map.mpr ?_
       filter_upwards [this] with t ht
       by_cases ht0 : (t : ℝ) = 0
       · have e : g t = x := ite_eq_left ht0
         rw [mem_preimage, e]
         exact mem_of_mem_nhds hO
-      · have htp : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 (Ne.symm ht0)
+      · have htp : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
         rw [mem_preimage, hgF t ht0]
         have hu : (n₀ : ℝ) ≤ (t : ℝ)⁻¹ - 1 := by
           have := (inv_lt_inv₀ (by positivity) htp).mpr ht
@@ -163,11 +163,11 @@ theorem exists_path_of_steps {x : S} {y : ℕ → S} (p : ∀ n, Path (y n) (y (
         exact hn₀ ⌊(t : ℝ)⁻¹ - 1⌋₊ (Nat.le_floor hu) (hpN _ _)
     · have hev : g =ᶠ[𝓝 t] fun t' : I => F ((t' : ℝ)⁻¹ - 1) := by
         have : ∀ᶠ t' : I in 𝓝 t, (t' : ℝ) ≠ 0 :=
-          continuous_subtype_val.continuousAt.eventually_ne ht
+          continuous_subtypeVal.continuousAt.eventually_ne ht
         filter_upwards [this] with t' ht' using hgF t' ht'
       refine ContinuousAt.congr ?_ hev.symm
       refine hFc.continuousAt.comp ?_
-      exact (ContinuousAt.inv₀ continuous_subtype_val.continuousAt ht).sub continuousAt_const
+      exact (ContinuousAt.inv₀ continuous_subtypeVal.continuousAt ht).sub continuousAt_const
   · intro t ht
     have ht' : (t : ℝ) ≠ 0 := fun h => ht.ne' (Subtype.ext h)
     exact ⟨_, _, hgF t ht'⟩
@@ -186,23 +186,24 @@ theorem exists_path_into_disc {Q : Set S} (hQ : IsClosedDisc Q) {x : S} (hx : x 
   -- The points of the radius ending at `b`.
   let pt : I → ClosedUnitDisc := fun s => ⟨(1 - (s : ℝ)) • (b : EuclideanPlane), by
     have : ‖(1 - (s : ℝ)) • (b : EuclideanPlane)‖ ≤ 1 := by
-      rw [norm_smul, hbn, mul_one, Real.norm_of_nonneg (by linarith [s.2.2])]
-      linarith [s.2.1]
+      rw [norm_smul, hbn, mul_one, Real.norm_of_nonneg (by linarith [s.property.2])]
+      linarith [s.property.1]
     simpa [ClosedUnitDisc] using this⟩
   have hpt : Continuous pt := Continuous.subtype_mk (by fun_prop) _
   have hpt0 : pt 0 = b := Subtype.ext (by simp [pt])
-  let m : I → S := fun s => (φ (pt s)).1
-  have hm : Continuous m := continuous_subtype_val.comp (φ.continuous.comp hpt)
+  let m : I → S := fun s => (φ (pt s)).val
+  have hm : Continuous m := continuous_subtypeVal.comp (φ.continuous.comp hpt)
   have hmW : IsOpen (m ⁻¹' W) := hW.preimage hm
   have h0W : (0 : I) ∈ m ⁻¹' W := by
-    change (φ (pt 0)).1 ∈ W
+    change (φ (pt 0)).val ∈ W
     rw [hpt0]
     exact hxW
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hmW 0 h0W
   let d : ℝ := min (δ / 2) 1
   have hd0 : 0 < d := lt_min (half_pos hδ) one_pos
   have hd1 : d ≤ 1 := min_le_right _ _
-  let sc : I → I := fun t => ⟨d * t, mul_nonneg hd0.le t.2.1, by nlinarith [t.2.1, t.2.2]⟩
+  let sc : I → I := fun t => ⟨d * t, mul_nonneg hd0.le t.property.1, by nlinarith [t.property.1,
+      t.property.2]⟩
   have hsc : Continuous sc := Continuous.subtype_mk (by fun_prop) _
   refine ⟨m ∘ sc, hm.comp hsc, ?_, ?_, ?_⟩
   · intro s t h
@@ -212,19 +213,19 @@ theorem exists_path_into_disc {Q : Set S} (hQ : IsClosedDisc Q) {x : S} (hx : x 
     have h₃ := smul_left_injective ℝ hne h₂
     exact Subtype.ext (mul_left_cancel₀ hd0.ne' (by linarith [h₃, show (sc s : ℝ) = d * s from rfl,
       show (sc t : ℝ) = d * t from rfl]))
-  · change (φ (pt (sc 0))).1 = _
+  · change (φ (pt (sc 0))).val = _
     have : sc 0 = 0 := Subtype.ext (by simp [sc])
     rw [this, hpt0]
   · intro t ht
     have ht' : (0 : ℝ) < t := ht
     have hs : (sc t : ℝ) = d * t := rfl
     have hs0 : 0 < (sc t : ℝ) := by rw [hs]; positivity
-    refine ⟨hball ?_, (φ _).2, ?_⟩
+    refine ⟨hball ?_, (φ _).property, ?_⟩
     · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
       have : (sc t : ℝ) ≤ δ / 2 := by
         rw [hs]
         have h₁ : d ≤ δ / 2 := min_le_left _ _
-        nlinarith [t.2.1, t.2.2]
+        nlinarith [t.property.1, t.property.2]
       change |(sc t : ℝ) - ((0 : I) : ℝ)| < δ
       rw [Icc.coe_zero, sub_zero, abs_of_pos hs0]
       linarith
@@ -233,7 +234,7 @@ theorem exists_path_into_disc {Q : Set S} (hQ : IsClosedDisc Q) {x : S} (hx : x 
       have hzp : z = pt (sc t) := φ.injective (Subtype.ext hze)
       have hzn : ‖(z : EuclideanPlane)‖ = 1 := by simpa [UnitCircle] using hz
       rw [hzp] at hzn
-      have hle : (sc t : ℝ) ≤ 1 := (sc t).2.2
+      have hle : (sc t : ℝ) ≤ 1 := (sc t).property.2
       have : ‖(1 - (sc t : ℝ)) • (b : EuclideanPlane)‖ = 1 - (sc t : ℝ) := by
         rw [norm_smul, hbn, mul_one, Real.norm_of_nonneg (by linarith)]
       have h₂ : ‖(pt (sc t) : EuclideanPlane)‖ = 1 - (sc t : ℝ) := this
@@ -250,41 +251,42 @@ theorem exists_path_of_leaf (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   have hC : (𝓝 v).IsCountablyGenerated := by
     obtain ⟨V₀, hV₀, hvV₀, ⟨h⟩⟩ := hS.2.2 v
-    let T : OpenUnitDisc → S := fun y => (h.symm y).1
+    let T : OpenUnitDisc → S := fun y => (h.symm y).val
     have hTe : IsOpenEmbedding T := hV₀.isOpenEmbedding_subtypeVal.comp h.symm.isOpenEmbedding
     have hTc : T (h ⟨v, hvV₀⟩) = v := by simp [T]
     rw [← hTc, ← hTe.map_nhds_eq]
     infer_instance
   obtain ⟨B, hB⟩ := (𝓝 v).exists_antitone_basis
   let Nb := {N : Set S // IsOpen N ∧ v ∈ N}
-  have hstep : ∀ N : Nb, ∃ Z : Nb, ∀ x ∈ Z.1, x ∉ Γ.U → ∀ y ∈ Z.1, y ∉ Γ.U →
-      ∃ A : Set S, IsPreconnected A ∧ Disjoint A Γ.U ∧ x ∈ A ∧ y ∈ A ∧ A ⊆ N.1 := fun N => by
-    obtain ⟨Z, h₁, h₂, h₃⟩ := exists_leaf_nbhd hS Γ he huv hcap hL hleaf N.2.1 N.2.2
+  have hstep : ∀ N : Nb, ∃ Z : Nb, ∀ x ∈ Z.val, x ∉ Γ.U → ∀ y ∈ Z.val, y ∉ Γ.U →
+      ∃ A : Set S, IsPreconnected A ∧ Disjoint A Γ.U ∧ x ∈ A ∧ y ∈ A ∧ A ⊆ N.val := fun N => by
+    obtain ⟨Z, h₁, h₂, h₃⟩ := exists_leaf_nbhd hS Γ he huv hcap hL hleaf N.property.1 N.property.2
     exact ⟨⟨Z, h₁, h₂⟩, h₃⟩
   choose Z hZ using hstep
   let O : ℕ → Nb := fun n => Nat.rec ⟨univ, isOpen_univ, mem_univ _⟩
-    (fun n N => ⟨(Z N).1 ∩ interior (B n) ∩ N.1, ((Z N).2.1.inter isOpen_interior).inter N.2.1,
-      ⟨(Z N).2.2, mem_interior_iff_mem_nhds.mpr (hB.mem n)⟩, N.2.2⟩) n
-  have hOs : ∀ n, (O (n + 1)).1 = (Z (O n)).1 ∩ interior (B n) ∩ (O n).1 := fun _ => rfl
-  have hy : ∀ n, ∃ y, y ∈ (O (n + 1)).1 ∧ y ∈ p := fun n =>
-    mem_closure_iff.mp hvp _ (O (n + 1)).2.1 (O (n + 1)).2.2
+    (fun n N => ⟨(Z N).val ∩ interior (B n) ∩ N.val,
+        ((Z N).property.1.inter isOpen_interior).inter N.property.1,
+      ⟨(Z N).property.2, mem_interior_iff_mem_nhds.mpr (hB.mem n)⟩, N.property.2⟩) n
+  have hOs : ∀ n, (O (n + 1)).val = (Z (O n)).val ∩ interior (B n) ∩ (O n).val := fun _ => rfl
+  have hy : ∀ n, ∃ y, y ∈ (O (n + 1)).val ∧ y ∈ p := fun n =>
+    mem_closure_iff.mp hvp _ (O (n + 1)).property.1 (O (n + 1)).property.2
   choose y hyO hyp using hy
   have hyU : ∀ n, y n ∉ Γ.U := fun n => region_subset hp (hyp n)
-  have hpath : ∀ n, ∃ P : Path (y n) (y (n + 1)), ∀ t, P t ∈ (O n).1 ∧ P t ∈ p := by
+  have hpath : ∀ n, ∃ P : Path (y n) (y (n + 1)), ∀ t, P t ∈ (O n).val ∧ P t ∈ p := by
     intro n
-    have h₁ : y n ∈ (Z (O n)).1 := by
-      exact (show y n ∈ (Z (O n)).1 ∩ interior (B n) ∩ (O n).1 from hyO n).1.1
-    have h₂ : y (n + 1) ∈ (Z (O n)).1 := by
-      have h₃ : y (n + 1) ∈ (O (n + 1)).1 :=
-        (show y (n + 1) ∈ (Z (O (n + 1))).1 ∩ interior (B (n + 1)) ∩ (O (n + 1)).1 from hyO
+    have h₁ : y n ∈ (Z (O n)).val := by
+      exact (show y n ∈ (Z (O n)).val ∩ interior (B n) ∩ (O n).val from hyO n).1.1
+    have h₂ : y (n + 1) ∈ (Z (O n)).val := by
+      have h₃ : y (n + 1) ∈ (O (n + 1)).val :=
+        (show y (n + 1) ∈ (Z (O (n + 1))).val ∩ interior (B (n + 1)) ∩ (O (n + 1)).val from hyO
           (n + 1)).2
-      exact (show y (n + 1) ∈ (Z (O n)).1 ∩ interior (B n) ∩ (O n).1 from h₃).1.1
+      exact (show y (n + 1) ∈ (Z (O n)).val ∩ interior (B n) ∩ (O n).val from h₃).1.1
     obtain ⟨A, hA, hAU, hyA, hyA', hAO⟩ := hZ (O n) _ h₁ (hyU n) _ h₂ (hyU (n + 1))
-    have hE : IsOpen ((O n).1 \ Γ.U) := (O n).2.1.sdiff Γ.isClosed_U
-    let E : Set S := connectedComponentIn ((O n).1 \ Γ.U) (y n)
+    have hE : IsOpen ((O n).val \ Γ.U) := (O n).property.1.sdiff Γ.isClosed_U
+    let E : Set S := connectedComponentIn ((O n).val \ Γ.U) (y n)
     have hEo : IsOpen E := hE.connectedComponentIn
-    have hEs : E ⊆ (O n).1 \ Γ.U := connectedComponentIn_subset _ _
-    have hyAs : A ⊆ (O n).1 \ Γ.U := fun z hz => ⟨hAO hz, disjoint_left.mp hAU hz⟩
+    have hEs : E ⊆ (O n).val \ Γ.U := connectedComponentIn_subset _ _
+    have hyAs : A ⊆ (O n).val \ Γ.U := fun z hz => ⟨hAO hz, disjoint_left.mp hAU hz⟩
     have hyE : y n ∈ E := mem_connectedComponentIn (hyAs hyA)
     have hAE : A ⊆ E := hA.subset_connectedComponentIn hyA hyAs
     have hEp : IsPathConnected E := isPathConnected_of_isOpen hS hEo
@@ -294,13 +296,13 @@ theorem exists_path_of_leaf (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S
     obtain ⟨P, hP⟩ := hEp.joinedIn _ hyE _ (hAE hyA')
     exact ⟨P, fun t => ⟨(hEs (hP t)).1, hEr (hP t)⟩⟩
   choose P hP using hpath
-  have hN : ∀ O' ∈ 𝓝 v, ∃ n₀, ∀ n ≥ n₀, (O n).1 ⊆ O' := by
+  have hN : ∀ O' ∈ 𝓝 v, ∃ n₀, ∀ n ≥ n₀, (O n).val ⊆ O' := by
     intro O' hO'
-    obtain ⟨m, -, hm⟩ := hB.1.mem_iff.mp hO'
+    obtain ⟨m, -, hm⟩ := hB.toHasBasis.mem_iff.mp hO'
     refine ⟨m + 1, fun n hn => ?_⟩
     obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
-    exact fun z hz => hm (hB.2 (show m ≤ n' by omega) (interior_subset
-      (show z ∈ (Z (O n')).1 ∩ interior (B n') ∩ (O n').1 from hz).1.2))
+    exact fun z hz => hm (hB.antitone (show m ≤ n' by omega) (interior_subset
+      (show z ∈ (Z (O n')).val ∩ interior (B n') ∩ (O n').val from hz).1.2))
   obtain ⟨g, hg, hg0, hgt⟩ := exists_path_of_steps P hN fun n t => (hP n t).1
   refine ⟨g, hg, hg0, fun t ht => ?_⟩
   obtain ⟨n, s, hs⟩ := hgt t ht

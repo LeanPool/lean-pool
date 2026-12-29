@@ -45,7 +45,7 @@ theorem exists_sqrt_half {z : ℂ} (hz : ‖z‖ ≤ 1) : ∃ w ∈ halfD 1, w ^
 
 theorem up_sq {n _p : ℕ} (_hn : 0 < n) (x : ℝ) : (cis' (Real.pi * x / n)) ^ 2 = per n x := by
   simp only [cis', per]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

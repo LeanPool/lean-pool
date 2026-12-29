@@ -732,7 +732,7 @@ theorem theorem_4_1_proof :
         omega
       have hVA_empty : A.vertexSet = ∅ := by
         by_contra hne
-        obtain ⟨x, hxA⟩ := Set.nonempty_iff_ne_empty.mpr hne
+        obtain ⟨x, hxA⟩ := Set.ne_empty_iff_nonempty.mp hne
         have hxV : x ∈ H₁.V := hsep.left_le.vertexSet_subset hxA
         have hV_eq : H₁.V = {x} := by
           apply Set.Subset.antisymm _ (Set.singleton_subset_iff.mpr hxV)

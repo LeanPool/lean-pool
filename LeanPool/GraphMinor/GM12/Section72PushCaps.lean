@@ -39,8 +39,8 @@ theorem push_cap_fixing (hS : IsClosedSurface S)
     (hF : IsClosed F) (hFA : F ∩ A ⊆ {v}) :
     ∃ h : S ≃ₜ S, (∀ x ∈ G, h x = x) ∧ (h '' F) ∩ D ⊆ {v} := by
   have : CompactSpace S := hS.1
-  have haA : a ∈ A := by obtain ⟨e, _, h1⟩ := hA; exact h1 ▸ (e 1).2
-  have hvA : v ∈ A := by obtain ⟨e, h0, _⟩ := hA; exact h0 ▸ (e 0).2
+  have haA : a ∈ A := by obtain ⟨e, _, h1⟩ := hA; exact h1 ▸ (e 1).property
+  have hvA : v ∈ A := by obtain ⟨e, h0, _⟩ := hA; exact h0 ▸ (e 0).property
   obtain ⟨h, hfix, hpush⟩ := push_disc (fun x => hS.2.2 x) hD hA
     (hAb.trans (Surface.discBd_subset D)) (Or.inl ⟨hAb, hGD⟩) (hAb hvA) (hAb haA)
     hG hvG haG hF (fun _ hx => Or.inl (mem_singleton_iff.mp (hFA hx)))
@@ -68,10 +68,10 @@ theorem push_two_caps_fixing (hS : IsClosedSurface S)
     ∃ h : S ≃ₜ S, (∀ x ∈ G, h x = x) ∧ ((h '' F) ∩ C) ∩ O ⊆ {v} := by
   have ha₀G : a₀ ∈ G := by
     obtain ⟨e, _, h1⟩ := hA₀
-    exact hA₀G (h1 ▸ (e 1).2)
+    exact hA₀G (h1 ▸ (e 1).property)
   have ha₁G : a₁ ∈ G := by
     obtain ⟨e, _, h1⟩ := hA₁
-    exact hA₁G (h1 ▸ (e 1).2)
+    exact hA₁G (h1 ▸ (e 1).property)
   obtain ⟨h₀, hfix₀, hpush₀⟩ := push_cap_fixing hS hD₀ hA₀ ha₀ hAb₀ hG hvG ha₀G hGD₀ hF
     (fun x hx => hFG ⟨hx.1, hA₀G hx.2⟩)
   have hG' : IsClosed (G ∪ D₀) := hG.union hD₀.isClosed

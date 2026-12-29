@@ -1637,8 +1637,8 @@ theorem not_closure_region_subset_of_isDial {S : Type w} [TopologicalSpace S] [T
     have hΔ_univ : Δ = univ := eq_univ_iff_forall.mpr fun x =>
       by_contra fun hx => hEmp ⟨x, hx⟩
     obtain ⟨φ⟩ := hF
-    have hxF : (φ 1).1 ∈ F := (φ 1).2
-    have hx_bd : (φ 1).1 ∈ subBd Δ := hDial.2.1.symm ▸ hxF
+    have hxF : (φ 1).val ∈ F := (φ 1).property
+    have hx_bd : (φ 1).val ∈ subBd Δ := hDial.2.1.symm ▸ hxF
     rw [hΔ_univ, subBd, Set.sdiff_self, closure_empty, inter_empty] at hx_bd
     exact hx_bd
   obtain ⟨y, hy_out, hy_notU⟩ :=
@@ -2493,7 +2493,7 @@ theorem no_walk_between_X₁_X₂
   have ⟨s₁, hs₁, W_left, hW_left⟩ :
       ∃ s₁ ∈ S₁, ∃ W_left : GraphWalk G (η.vMap s₁) a₁, ∀ w ∈ W_left.support, w ∈ X₁ := by
     rcases ha₁ with ⟨s₁, hs₁, rfl⟩ | ⟨y₁, ⟨hy₁H', hy₁Z₁⟩, rfl⟩
-    · exact ⟨s₁, hs₁, .nil (η.imageGraph_le.1 (η.bijOn_v.mapsTo hs₁.1)), fun w hw => by
+    · exact ⟨s₁, hs₁, .nil (η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hs₁.1)), fun w hw => by
         rw [GraphWalk.support_nil, List.mem_singleton] at hw
         subst hw; exact Or.inl ⟨s₁, hs₁, rfl⟩⟩
     · obtain ⟨s₁, W₀, hs₁H, _, ⟨σ₁, hσ₁Z₁, hle4⟩, hW₀_sup⟩ :=
@@ -2507,7 +2507,7 @@ theorem no_walk_between_X₁_X₂
   have ⟨s₂, hs₂, W_right, hW_right⟩ :
       ∃ s₂ ∈ S₂, ∃ W_right : GraphWalk G a₂ (η.vMap s₂), ∀ w ∈ W_right.support, w ∈ X₂ := by
     rcases ha₂ with ⟨s₂, hs₂, rfl⟩ | ⟨y₂, ⟨hy₂H'', hy₂Z₂⟩, rfl⟩
-    · exact ⟨s₂, hs₂, .nil (η.imageGraph_le.1 (η.bijOn_v.mapsTo hs₂.1)), fun w hw => by
+    · exact ⟨s₂, hs₂, .nil (η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hs₂.1)), fun w hw => by
         rw [GraphWalk.support_nil, List.mem_singleton] at hw
         subst hw; exact Or.inl ⟨s₂, hs₂, rfl⟩⟩
     · obtain ⟨s₂, W₀, hs₂H', _, ⟨σ₂, hσ₂Z₂, hle4⟩, hW₀_sup⟩ :=
@@ -2848,7 +2848,7 @@ private theorem combined_drawing_vertex_map_is_injective
         rw [hEq]
         exact Or.inr ⟨v₂, ⟨hv₂H'', hv₂Z₂⟩, rfl⟩
       exact no_walk_between_X₁_X₂ hFlat hθ_lt hlam₁ hlam₂ hlam hRearr₁ hRearr₂ hStep
-        (.nil (η.imageGraph_le.1 (η.bijOn_v.mapsTo hv₁H))) ha₁ ha₂
+        (.nil (η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hv₁H))) ha₁ ha₂
         (fun w hw _ => by
           rw [GraphWalk.support_nil, List.mem_singleton] at hw
           subst hw; exact Or.inl ha₁)
@@ -2871,7 +2871,7 @@ private theorem combined_drawing_vertex_map_is_injective
         rw [← hEq]
         exact Or.inr ⟨v₁, ⟨hv₁H'', hv₁Z₂⟩, rfl⟩
       exact no_walk_between_X₁_X₂ hFlat hθ_lt hlam₁ hlam₂ hlam hRearr₁ hRearr₂ hStep
-        (.nil (η.imageGraph_le.1 (η.bijOn_v.mapsTo hv₂H))) ha₁ ha₂
+        (.nil (η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hv₂H))) ha₁ ha₂
         (fun w hw _ => by
           rw [GraphWalk.support_nil, List.mem_singleton] at hw
           subst hw; exact Or.inl ha₁)
@@ -3810,9 +3810,9 @@ theorem exists_rearranged_H'''_η'''
     rintro _ ⟨v, hv''', rfl⟩
     rcases (hH'''_V v).mp hv''' with ⟨hvH, hvnot⟩ | ⟨hvH'', hvZ₂⟩
     · rw [hvMap'''_notZ₂ v hvnot]
-      exact η.imageGraph_le.1 (η.bijOn_v.mapsTo hvH)
+      exact η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hvH)
     · rw [hvMap'''_Z₂ v hvZ₂]
-      exact η''.imageGraph_le.1 (η''.bijOn_v.mapsTo hvH'')
+      exact η''.imageGraph_le.vertexSet_mono (η''.bijOn_v.mapsTo hvH'')
   have hE_im_eq : E(imageGraph''') = eMap''' '' H'''.E := by
     exact combined_image_graph_edges (α := α) (β := β) (S := S) (G := G) H''' vMap''' eMap'''
       hE_inc_G
@@ -4047,11 +4047,11 @@ private theorem combined_rearrangement_is_rigid
   intro F hF hFU hFV
   have hF_pre : IsPreconnected F := by
     obtain ⟨φ⟩ := hF
-    have h : F = range (fun z : Circle => (φ z).1) := by
+    have h : F = range (fun z : Circle => (φ z).val) := by
       ext x
-      exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ z).2⟩
+      exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, fun ⟨z, hz⟩ => hz ▸ (φ z).property⟩
     rw [h]
-    exact isPreconnected_range (continuous_subtype_val.comp φ.continuous)
+    exact isPreconnected_range (continuous_subtypeVal.comp φ.continuous)
   -- Show `Disjoint F Z₂` or `Disjoint F Z₁_plus`
   have hDisj_or : Disjoint F Z₂ ∨ Disjoint F Z₁_plus := by
     by_contra hnot
@@ -4061,14 +4061,14 @@ private theorem combined_rearrangement_is_rigid
     obtain ⟨x₁, hx₁F, hx₁Z₁p⟩ := Set.not_disjoint_iff.mp hF_Z₁p
     have hband : ∀ i : Fin 3,
         ∃ p ∈ F ∩ H'''.V, ∃ a_p ∈ H.A, p ∈ a_p ∧
-          lam₁ + 4 + 6 * i.1 ≤ d z₁ a_p + 2 ∧ d z₁ a_p ≤ lam₁ + 4 + 6 * i.1 + 3 := by
+          lam₁ + 4 + 6 * i.val ≤ d z₁ a_p + 2 ∧ d z₁ a_p ≤ lam₁ + 4 + 6 * i.val + 3 := by
       intro i
-      let k := lam₁ + 4 + 6 * i.1
+      let k := lam₁ + 4 + 6 * i.val
       let W := atomZone H d z₁ k
       have hsub_W : Z₁_plus ⊆ W := fun x ⟨a, ha, hle, hxa⟩ => ⟨a, ha, by omega, hxa⟩
       have hx₁W : x₁ ∈ F ∩ W := ⟨hx₁F, hsub_W hx₁Z₁p⟩
       have hdisj_W : Disjoint (closure W) (closure Z₂) := by
-        have : i.1 < 3 := i.2
+        have : i.val < 3 := i.isLt
         exact hZone_disj_Z₂ k (by omega)
       have hx₂_notW : x₂ ∈ F \ closure W :=
         ⟨hx₂F, fun hx₂cl => Set.disjoint_left.mp hdisj_W hx₂cl (subset_closure hx₂Z₂)⟩
@@ -4314,9 +4314,9 @@ theorem isRigid_and_isTwoCell_H'''
           have h2 : (F ∩ H'''.V).ncard = 2 := by rw [hJV_eq, Set.ncard_pair hu12]
           omega
       obtain ⟨φ⟩ := hF
-      have hpF : (φ 1).1 ∈ F := (φ 1).2
-      have hpΔ : (φ 1).1 ∈ Δ := by
-        have hp_bd : (φ 1).1 ∈ subBd Δ := hbd_Δ ▸ hpF
+      have hpF : (φ 1).val ∈ F := (φ 1).property
+      have hpΔ : (φ 1).val ∈ Δ := by
+        have hp_bd : (φ 1).val ∈ subBd Δ := hbd_Δ ▸ hpF
         exact hΔ.isClosed.closure_subset hp_bd.1
       have hΔ_r : Δ ⊆ r :=
         subset_region hr hΔ.isPathConnected.isConnected.isPreconnected hΔ_disj hpΔ (hFr hpF)

@@ -47,8 +47,8 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
       a ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K (RatFunc K)
           (ratFuncCanonicalInfinityDivisor K + Finsupp.single p 1) ∧
       ω.toFun a ≠ 0 ∧
-      (∀ v ≠ p, a.1 v = 0) ∧
-      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) =
+      (∀ v ≠ p, a.val v = 0) ∧
+      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p) =
         WithZero.exp (ratFuncCanonicalInfinityDivisor K p + 1) := by
   classical
   let D := ratFuncCanonicalInfinityDivisor K
@@ -67,7 +67,7 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
       MarkoffRiemannRoch.FunctionField.Chart.WeilDifferential.vanishingDivisors ω := by
     intro hE
     have hle := hmax.2 E hE p
-    simp only [E, D, Finsupp.add_apply, Finsupp.single_eq_same] at hle
+    simp only [E, D, add_apply, Finsupp.single_eq_same] at hle
     omega
   change ¬ ∀ a, a ∈
       MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K (RatFunc K) E +
@@ -86,7 +86,7 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
     apply hωx
     rw [← hbd, map_add, hzero, hωd, add_zero]
   let a := MarkoffRiemannRoch.FunctionField.Chart.adeleUpdate K (RatFunc K)
-    (MarkoffRiemannRoch.FunctionField.Chart.zeroAdele K (RatFunc K)) p (b.1 p)
+    (MarkoffRiemannRoch.FunctionField.Chart.zeroAdele K (RatFunc K)) p (b.val p)
   have haE : a ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K (RatFunc K) E := by
     intro v
     by_cases hv : v = p
@@ -114,11 +114,11 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
     have hmap := ω.toFun.map_sub b a
     rw [hωsub, hzero, sub_zero] at hmap
     exact hmap.symm
-  have haSupport : ∀ v ≠ p, a.1 v = 0 := by
+  have haSupport : ∀ v ≠ p, a.val v = 0 := by
     intro v hv
     simp [a, MarkoffRiemannRoch.FunctionField.Chart.adeleUpdate,
       MarkoffRiemannRoch.FunctionField.Chart.zeroAdele, hv]
-  have hap0 : a.1 p ≠ 0 := by
+  have hap0 : a.val p ≠ 0 := by
     intro hzero
     apply hωa
     have haZero : a = 0 := by
@@ -129,12 +129,12 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
         exact hzero
       · exact haSupport v hv
     rw [haZero, map_zero]
-  have haUpper : MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) ≤
+  have haUpper : MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p) ≤
       WithZero.exp (D p + 1) := by
     have := haE p
-    simpa [E, Finsupp.add_apply, Finsupp.single_eq_same] using this
+    simpa [E, add_apply, Finsupp.single_eq_same] using this
   have haNotLower :
-      ¬ MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) ≤
+      ¬ MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p) ≤
       WithZero.exp (D p) := by
     intro hlower
     apply hωa
@@ -147,14 +147,15 @@ theorem ratFuncCanonicalWeil_exists_singlePlace_witness
       exact hlower
     · simp [haSupport v hv]
   have haLower : WithZero.exp (D p) <
-      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) :=
+      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p) :=
     lt_of_not_ge haNotLower
   let m : ℤ := WithZero.log
-    (MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p))
-  have hval0 : MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) ≠ 0 :=
+    (MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p))
+  have hval0 : MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p
+      (a.val p) ≠ 0 :=
     (Valuation.ne_zero_iff _).mpr hap0
   have hvalExp : WithZero.exp m =
-      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.1 p) := by
+      MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p (a.val p) := by
     exact WithZero.exp_log hval0
   have hmLower : D p < m := by
     rw [← hvalExp, WithZero.exp_lt_exp] at haLower
@@ -238,8 +239,8 @@ theorem finiteExtensionFiberLift_mem_adeleFilt_of_supported
     (p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
     (b : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K (RatFunc K))
     (z : L)
-    (hbp : b.1 p = 1)
-    (hbAway : ∀ v ≠ p, b.1 v = 0)
+    (hbp : b.val p = 1)
+    (hbAway : ∀ v ≠ p, b.val v = 0)
     (hz : ∀ q, finiteExtensionUnderPlaceChart K L q = p →
       MarkoffRiemannRoch.FunctionField.Chart.placeValuation K L q z ≤
         WithZero.exp (Btop q)) :
@@ -250,7 +251,7 @@ theorem finiteExtensionFiberLift_mem_adeleFilt_of_supported
       IsScalarTower.of_algebraMap_eq' rfl
     letI : IsScalarTower K K[X] L :=
       IsScalarTower.of_algebraMap_eq' rfl
-    (finiteExtensionFiberLift K L z b).1 ∈
+    (finiteExtensionFiberLift K L z b).val ∈
       MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop := by
   let : Algebra K L :=
     RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
@@ -263,12 +264,12 @@ theorem finiteExtensionFiberLift_mem_adeleFilt_of_supported
   by_cases hq : finiteExtensionUnderPlaceChart K L q = p
   · change MarkoffRiemannRoch.FunctionField.Chart.placeValuation K L q
         (z * algebraMap (RatFunc K) L
-          (b.1 (finiteExtensionUnderPlaceChart K L q))) ≤ _
+          (b.val (finiteExtensionUnderPlaceChart K L q))) ≤ _
     rw [hq, hbp, map_one, mul_one]
     exact hz q hq
   · change MarkoffRiemannRoch.FunctionField.Chart.placeValuation K L q
         (z * algebraMap (RatFunc K) L
-          (b.1 (finiteExtensionUnderPlaceChart K L q))) ≤ _
+          (b.val (finiteExtensionUnderPlaceChart K L q))) ≤ _
     rw [hbAway _ hq, map_zero, mul_zero, Valuation.map_zero]
     exact zero_le
 
@@ -280,8 +281,8 @@ theorem finiteExtensionFiberLift_normalized_trace
     (p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
     (a : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K (RatFunc K))
     (haNonzero : ω.toFun a ≠ 0)
-    (haAway : ∀ v ≠ p, a.1 v = 0)
-    (x : RatFunc K) (hx : x = a.1 p) (hx0 : x ≠ 0)
+    (haAway : ∀ v ≠ p, a.val v = 0)
+    (x : RatFunc K) (hx : x = a.val p) (hx0 : x ≠ 0)
     (z : L) (hzTrace : Algebra.trace (RatFunc K) L z = x) :
     letI : Algebra K L :=
       RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
@@ -291,8 +292,8 @@ theorem finiteExtensionFiberLift_normalized_trace
     letI : IsScalarTower K K[X] L :=
       IsScalarTower.of_algebraMap_eq' rfl
     let b := x⁻¹ • a
-    (b.1 p = 1) ∧
-      (∀ v ≠ p, b.1 v = 0) ∧
+    (b.val p = 1) ∧
+      (∀ v ≠ p, b.val v = 0) ∧
       ω.toFun (finiteExtensionFiberTrace K L
         (finiteExtensionFiberLift K L z b)) ≠ 0 := by
   let : Algebra K L :=
@@ -303,12 +304,12 @@ theorem finiteExtensionFiberLift_normalized_trace
   let : IsScalarTower K K[X] L :=
     IsScalarTower.of_algebraMap_eq' rfl
   dsimp only
-  have hbp : (x⁻¹ • a).1 p = 1 := by
-    change x⁻¹ * a.1 p = 1
+  have hbp : (x⁻¹ • a).val p = 1 := by
+    change x⁻¹ * a.val p = 1
     rw [← hx, inv_mul_cancel₀ hx0]
-  have hbAway : ∀ v ≠ p, (x⁻¹ • a).1 v = 0 := by
+  have hbAway : ∀ v ≠ p, (x⁻¹ • a).val v = 0 := by
     intro v hv
-    change x⁻¹ * a.1 v = 0
+    change x⁻¹ * a.val v = 0
     rw [haAway v hv, mul_zero]
   refine ⟨hbp, hbAway, ?_⟩
   rw [finiteExtensionFiberTrace_lift K L z (x⁻¹ • a), hzTrace,
@@ -340,7 +341,7 @@ theorem finiteExtensionFiberCotrace_detects_finite_excess
     letI : IsScalarTower K K[X] L :=
       IsScalarTower.of_algebraMap_eq' rfl
     ∃ β : finiteExtensionFiberConstantAdeleSubmodule K L,
-      β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
+      β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
       ω.toFun (finiteExtensionFiberTrace K L β) ≠ 0 := by
   let : Algebra K L :=
     RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
@@ -358,7 +359,7 @@ theorem finiteExtensionFiberCotrace_detects_finite_excess
   let p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K) := .inl pChart
   obtain ⟨a, haFilt, hωa, haAway, haVal⟩ :=
     ratFuncCanonicalWeil_exists_singlePlace_witness K ω hω hdiv p
-  let x : RatFunc K := a.1 p
+  let x : RatFunc K := a.val p
   have hpCoeff : ratFuncCanonicalInfinityDivisor K p = 0 := by
     rw [ratFuncCanonicalInfinityDivisor, Finsupp.single_eq_of_ne]
     change Sum.inl pChart ≠ Sum.inr _
@@ -410,11 +411,11 @@ theorem finiteExtensionFiberCotrace_detects_finite_excess
   let b : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K (RatFunc K) := x⁻¹ • a
   have hnorm := finiteExtensionFiberLift_normalized_trace
     K L ω p a hωa haAway x rfl hx0 z hzTrace
-  have hbp : b.1 p = 1 := by simpa only [b] using hnorm.1
-  have hbAway : ∀ v ≠ p, b.1 v = 0 := by
+  have hbp : b.val p = 1 := by simpa only [b] using hnorm.1
+  have hbAway : ∀ v ≠ p, b.val v = 0 := by
     simpa only [b] using hnorm.2.1
   let β := finiteExtensionFiberLift K L z b
-  have hβFilt : β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop := by
+  have hβFilt : β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop := by
     apply finiteExtensionFiberLift_mem_adeleFilt_of_supported
       K L Btop p b z hbp hbAway
     intro q hq
@@ -475,7 +476,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
     letI : IsScalarTower K K[X] L :=
       IsScalarTower.of_algebraMap_eq' rfl
     ∃ β : finiteExtensionFiberConstantAdeleSubmodule K L,
-      β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
+      β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
       ω.toFun (finiteExtensionFiberTrace K L β) ≠ 0 := by
   let : Algebra K L := RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
       (algebraMap K (RatFunc K)))
@@ -495,7 +496,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
   have hpCoeff : ratFuncCanonicalInfinityDivisor K p = -2 := by
     rw [hpCanonical, ratFuncCanonicalInfinityDivisor,
       Finsupp.single_eq_same]
-  let x : RatFunc K := a.1 p
+  let x : RatFunc K := a.val p
   have hx0 : x ≠ 0 := by
     apply (Valuation.ne_zero_iff
       (MarkoffRiemannRoch.FunctionField.Chart.placeValuation K (RatFunc K) p)).mp
@@ -538,10 +539,10 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
   let q₀ : HeightOneSpectrum (RatFuncInfinityIntegralClosure K L) := primeOverHeightOne pInf P₀
   have hq₀Under : q₀.under (RatFuncInfinityIntegers K) = pInf := by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def P₀.1 pInf.asIdeal).symm
+    exact (Ideal.over_def P₀.val pInf.asIdeal).symm
   let n : HeightOneSpectrum (RatFuncInfinityIntegralClosure K L) → ℤ :=
     fun q =>
-      -2 * ((((finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm q).1.ramificationIdx
+      -2 * ((((finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm q).val.ramificationIdx
           (RatFuncInfinityIntegers K)) : ℤ) -
         Btop (finiteExtensionPlaceEquivChart K L
           (.inr ((finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm q)))
@@ -554,17 +555,17 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
           (finiteExtensionCanonicalDifferentDivisor K L
             (finiteExtensionFiniteDifferentIdeal_ne_bot K L)))
             (finiteExtensionPlaceEquivChart K L (.inr P₀)) =
-          (multiplicity P₀.1
+          (multiplicity P₀.val
             (differentIdeal (RatFuncInfinityIntegers K)
               (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-            2 * (P₀.1.ramificationIdx
+            2 * (P₀.val.ramificationIdx
               (RatFuncInfinityIntegers K) : ℤ) := by
       simp [finiteExtensionDivisorEquivChart, Finsupp.domCongr_apply,
         finiteExtensionCanonicalDifferentDivisor_inr]
     rw [hcoeff] at hbad
     have hsymm : (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm q₀ = P₀ := by
       exact (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm_apply_apply P₀
-    have hqIdeal : q₀.asIdeal = P₀.1 := rfl
+    have hqIdeal : q₀.asIdeal = P₀.val := rfl
     dsimp only [n]
     rw [hsymm, hqIdeal]
     omega
@@ -591,11 +592,11 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
   let b : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K (RatFunc K) := x⁻¹ • a
   have hnorm := finiteExtensionFiberLift_normalized_trace
     K L ω p a hωa haAway x rfl hx0 z hzTrace
-  have hbp : b.1 p = 1 := by simpa only [b] using hnorm.1
-  have hbAway : ∀ v ≠ p, b.1 v = 0 := by
+  have hbp : b.val p = 1 := by simpa only [b] using hnorm.1
+  have hbAway : ∀ v ≠ p, b.val v = 0 := by
     simpa only [b] using hnorm.2.1
   let β := finiteExtensionFiberLift K L z b
-  have hβFilt : β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop := by
+  have hβFilt : β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop := by
     apply finiteExtensionFiberLift_mem_adeleFilt_of_supported
       K L Btop p b z hbp hbAway
     intro q hq
@@ -614,7 +615,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
         primeOverHeightOne pInf P
       have hqHUnder : qH.under (RatFuncInfinityIntegers K) = pInf := by
         apply HeightOneSpectrum.ext
-        exact (Ideal.over_def P.1 pInf.asIdeal).symm
+        exact (Ideal.over_def P.val pInf.asIdeal).symm
       let : qH.asIdeal.LiesOver pInf.asIdeal := ⟨by
         have hideal := congrArg HeightOneSpectrum.asIdeal hqHUnder
         exact hideal.symm⟩
@@ -622,7 +623,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
       have hsymm : (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm qH = P := by
         exact (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm_apply_apply P
       have hqCount' :
-          -2 * (P.1.ramificationIdx
+          -2 * (P.val.ramificationIdx
               (RatFuncInfinityIntegers K) : ℤ) -
               Btop (finiteExtensionPlaceEquivChart K L (.inr P)) ≤
             finitePlaceOrder qH z₀ := by
@@ -640,7 +641,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
       have htSquareOrder := finitePlaceOrder_mul_eq_add qH tL tL htL0 htL0
       rw [← pow_two] at htSquareOrder
       have hzOrder := finitePlaceOrder_mul_eq_add qH (tL ^ 2) z₀ (pow_ne_zero 2 htL0) hz₀0
-      have hideal : qH.asIdeal = P.1 := rfl
+      have hideal : qH.asIdeal = P.val := rfl
       have horderBound : -finitePlaceOrder qH z ≤
           Btop (finiteExtensionPlaceEquivChart K L (.inr P)) := by
         dsimp only [z]
@@ -687,7 +688,7 @@ theorem finiteExtensionFiberCotrace_detects_not_le
     letI : IsScalarTower K K[X] L :=
       IsScalarTower.of_algebraMap_eq' rfl
     ∃ β : finiteExtensionFiberConstantAdeleSubmodule K L,
-      β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
+      β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
       ω.toFun (finiteExtensionFiberTrace K L β) ≠ 0 := by
   let : Algebra K L :=
     RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
@@ -802,12 +803,12 @@ theorem finiteExtensionCanonicalDifferent_isCanonical_of_cotrace
     obtain ⟨β, hβFilt, hdetect⟩ :=
       finiteExtensionFiberCotrace_detects_not_le
         K L ωBase hωBase hdivBase B hBle
-    have hβsum : β.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L B +
+    have hβsum : β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L B +
         MarkoffRiemannRoch.FunctionField.Chart.diagonalSubmodule K L := by
       rw [Submodule.add_eq_sup]
       exact Submodule.mem_sup_left hβFilt
-    have hgβ0 : g β.1 = 0 := hBvan β.1 hβsum
-    have hgfβ : g β.1 = f β := by
+    have hgβ0 : g β.val = 0 := hBvan β.val hβsum
+    have hgfβ : g β.val = f β := by
       change (g.comp U.subtype) β = f β
       exact LinearMap.congr_fun hgU β
     have hfβ : f β ≠ 0 := by
