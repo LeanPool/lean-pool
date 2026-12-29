@@ -77,7 +77,7 @@ private theorem measurableSet_joint_avoid {K : Set (Icc (-S) S)} (hK : IsClosed 
   {p | p.2 ∈ jAvoid S T (p.1 1)}
 
 theorem measurableSet_jointJ : MeasurableSet (jointJ S T) :=
-  measurableSet_joint_avoid (K := {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1})
+  measurableSet_joint_avoid (K := {u : Icc (-S) S | u.val ≤ 0 ∨ (T : ℝ) ≤ u.val})
     ((isClosed_le continuous_subtypeVal continuous_const).union
       (isClosed_le continuous_const continuous_subtypeVal))
 
@@ -155,7 +155,7 @@ theorem airyIncrementWindow_le_mix {P : ProbabilityMeasure LineEnsemble}
     intro L
     ext u
     rw [midIncr_apply]
-    change L 0 (0 + u.1) - L 0 0 = L 0 u.1 - L 0 0
+    change L 0 (0 + u.val) - L 0 0 = L 0 u.val - L 0 0
     rw [zero_add]
   have hgibbs := (top_gibbs_lintegral hP hS (fun q => V.indicator 1 q.2)
     ((measurable_one.indicator hV).comp measurable_snd)).2

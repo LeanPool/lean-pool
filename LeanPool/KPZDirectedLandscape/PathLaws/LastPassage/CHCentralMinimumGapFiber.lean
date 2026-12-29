@@ -90,8 +90,8 @@ theorem ch_central_section_inter_mass {s t : ℝ} (hst : s < t)
 
 private def chShiftTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d) :
     C(Icc a b, Icc c d) :=
-  ⟨fun u => ⟨e + u, by rw [← ha]; exact add_le_add_right u.2.1 e,
-    by rw [← hb]; exact add_le_add_right u.2.2 e⟩,
+  ⟨fun u => ⟨e + u, by rw [← ha]; exact add_le_add_right u.property.1 e,
+    by rw [← hb]; exact add_le_add_right u.property.2 e⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 
 private def chShiftPath {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d)
@@ -116,7 +116,7 @@ private theorem ch_map_shiftPath {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     ext u
     have hu : affineIntervalTime 1 e u = chShiftTime e ha hb u := by
       apply Subtype.ext
-      change e + (1 : NNReal) * u.1 = e + u.1
+      change e + (1 : NNReal) * u.val = e + u.val
       rw [NNReal.coe_one, one_mul]
     simp only [affineBridgeRescale, ContinuousMap.coe_mk, NNReal.coe_one, Real.sqrt_one,
       inv_one, one_mul, zero_mul, add_zero, chShiftPath]
@@ -174,8 +174,8 @@ private theorem ch_shiftTime_surjective {a b c d : ℝ} (e : ℝ)
     (ha : e + a = c) (hb : e + b = d) : Function.Surjective (chShiftTime e ha hb) := by
   -- Subtracting the time shift gives an inverse on the closed intervals.
   intro u
-  have hl : a ≤ (u : ℝ) - e := by linarith [u.2.1]
-  have hr : (u : ℝ) - e ≤ b := by linarith [u.2.2]
+  have hl : a ≤ (u : ℝ) - e := by linarith [u.property.1]
+  have hr : (u : ℝ) - e ≤ b := by linarith [u.property.2]
   refine ⟨⟨(u : ℝ) - e, hl, hr⟩, ?_⟩
   apply Subtype.ext
   change e + ((u : ℝ) - e) = u
@@ -479,7 +479,7 @@ theorem ch_central_minimum_gap_fiber (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : �
       (brownianBridgeLaw hst 0 0 standardWienerPathLaw : Measure C(Icc 1 ((T : ℝ) - 1), ℝ))
     let G : Set (CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T) := {q |
       (∀ u, StrictMono (fun i => chCentralReconstructed hs hst htT q i u)) ∧
-      ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ <
+      ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ <
         chCentralReconstructed hs hst htT q 0 u}
     let E := chCentralReconstructedSmallGap hs hst htT n δ
     StrictMono x → StrictMono y → (∀ i, |x i| ≤ H ∧ |y i| ≤ H) →
@@ -494,7 +494,7 @@ theorem ch_central_minimum_gap_fiber (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : �
   have he : 1 + (L : ℝ) = (T : ℝ) - 1 := by change 1 + ((T : ℝ) - 2) = _; ring
   have h := ch_section_bound_at_endpoint n L hL 1 ((T : ℝ) - 1) he.symm hst
     x y hx hy δ H η hδ hH hη hxy
-    (fun u => f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩)
+    (fun u => f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩)
   exact h hacc
 
 end PathLaws.DL

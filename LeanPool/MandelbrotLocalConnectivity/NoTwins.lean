@@ -4046,10 +4046,11 @@ lemma continuousAt {c : ℂ} (h : c ∈ par p Δ) : ContinuousAt (mfun p Δ) c :
   exact hd.hasDerivAt.continuousAt
 
 /-- `μ⁻¹(Δ) → Δ` is a covering map. -/
-theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c.2⟩ : Δ) := by
-  set F : par p Δ → Δ := fun c => ⟨mfun p Δ c, mfun_mem c.2⟩
+theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c.property⟩ : Δ) := by
+  set F : par p Δ → Δ := fun c => ⟨mfun p Δ c, mfun_mem c.property⟩
   have hFc : Continuous F := Continuous.subtype_mk
-    (continuous_iff_continuousAt.2 fun c => (R.continuousAt c.2).comp continuousAt_subtypeVal) _
+    (continuous_iff_continuousAt.2 fun c => (R.continuousAt c.property).comp
+        continuousAt_subtypeVal) _
   have hloc : IsLocalHomeomorph F := by
     refine IsLocalHomeomorph.of_comp (g := ((↑) : Δ → ℂ)) ?_
         R.isOpen.isOpenEmbedding_subtypeVal.isLocalHomeomorph hFc
@@ -4057,7 +4058,7 @@ theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c
     refine IsLocalHomeomorphOn.comp (g := mfun p Δ) (t := par p Δ) (f := ((↑) : par p Δ → ℂ)) ?_
       (isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.1
           R.par_open.isOpenEmbedding_subtypeVal.isLocalHomeomorph)
-      fun c _ => c.2
+      fun c _ => c.property
     refine IsLocalHomeomorphOn.mk _ _ fun c hc => ?_
     obtain ⟨-, d, hd0, hd⟩ := R.strict hc
     have hs := hd.hasStrictFDerivAt_equiv hd0
@@ -4066,7 +4067,7 @@ theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c
   have hcpt : ∀ (u : ℕ → par p Δ) (y : Δ), Tendsto (fun n => F (u n)) atTop (𝓝 y) →
       ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ x : par p Δ, Tendsto (u ∘ φ) atTop (𝓝 x) ∧ F x = y := by
     intro u y hy
-    choose B hB using fun n => (u n).2
+    choose B hB using fun n => (u n).property
     obtain ⟨φ, hφ, c₀, B₀, h1, h2⟩ := cycle_compact R.pos B (fun n => R.lt _ (hB n))
         fun n => R.away _ (hB n)
     have h3 : Tendsto (fun n => (B (φ n)).mult) atTop (𝓝 (y : ℂ)) := by
@@ -4074,7 +4075,7 @@ theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c
       refine this.congr fun n => ?_
       exact R.mfun_eq (B (φ n)) (hB _)
     have h4 : B₀.mult = y := tendsto_nhds_unique h2 h3
-    have h5 : B₀.mult ∈ Δ := h4 ▸ y.2
+    have h5 : B₀.mult ∈ Δ := h4 ▸ y.property
     refine ⟨φ, hφ, ⟨c₀, B₀, h5⟩, tendsto_subtype_rng.2 h1, Subtype.ext ?_⟩
     simp only [F]; rw [R.mfun_eq B₀ h5, h4]
   have hclosed : IsClosedMap F := by
@@ -4140,11 +4141,11 @@ theorem sheet {ξ : ℂ} {ρ : ℝ} (hΔ : Δ = ball ξ ρ) {c₀ : ℂ} (h₀ :
   have hΨ : ∀ y (h : y ∈ Δ), Ψ y = (g ⟨y, h⟩ : par p Δ) := fun y h => dite_eq_left h
   have hr : ∀ y ∈ Δ, Ψ y ∈ par p Δ ∧ mfun p Δ (Ψ y) = y := fun y h => by
     rw [hΨ y h]
-    exact ⟨(g ⟨y, h⟩).2, congrArg Subtype.val (congrFun hg ⟨y, h⟩)⟩
+    exact ⟨(g ⟨y, h⟩).property, congrArg Subtype.val (congrFun hg ⟨y, h⟩)⟩
   have hc : ContinuousOn Ψ Δ := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hΨ _ y.2]; rfl
+    rw [domRestrict_apply, hΨ _ y.property]; rfl
   refine ⟨Ψ, fun y hy => ?_, hr, by rw [hΨ _ hy₀, hg0]⟩
   obtain ⟨-, d, hd0, hd⟩ := R.strict (hr y hy).1
   exact (HasDerivAt.of_local_left_inverse (hc.continuousAt (R.isOpen.mem_nhds hy)) hd.hasDerivAt hd0

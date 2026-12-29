@@ -321,7 +321,7 @@ theorem lim_aff {y : M} (hy : (y : ℂ) ∈ frontier M) (hQ : QL g V' V) (hn : N
     (h : ∀ z, Jt (fun n => D n) E z) (h' : ∀ z, Jt (fun n => (D n).symm) E.symm z) :
     ∃ a : ℂ, a ≠ 0 ∧ (∀ z ∉ Kf g V', E (H z) = a * z) ∧ Tendsto (fun n => deriv (deriv (Gm (p n)
         (D n))) 0) atTop (𝓝 (2 / a)) := by
-  have hyM : (y : ℂ) ∈ M := y.2
+  have hyM : (y : ℂ) ∈ M := y.property
   obtain ⟨K₁, hK₁⟩ := hG.qc
   have hKc : IsCompact (Kf g V') := hQ.isCompact_Kf
   have hKo : IsOpen (Kf g V')ᶜ := hKc.isClosed.isOpen_compl

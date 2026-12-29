@@ -165,12 +165,12 @@ lemma compare (L4 : Lyu417At y) (M5 : McM511) {U₁ Q₁ T₁ U₂ Q₂ T₂ : S
   have hf₁ : ∀ z ∈ closure U₁, fn h₁ z = g z + t * P.eval z := fun z hz =>
     by
     rw [← hg1 z hz, fn_of h₁ hz, fn_of q.1 hz, ← hv₁ ⟨z, hz⟩]
-    change q.1.1 ⟨z, hz⟩ + t * v₁.1 ⟨z, hz⟩ + z ^ 2 = _
+    change q.1.val ⟨z, hz⟩ + t * v₁.val ⟨z, hz⟩ + z ^ 2 = _
     ring
   have hf₂ : ∀ z ∈ closure U₂, fn h₂ z = g z + t * P.eval z := fun z hz =>
     by
     rw [← hg2 z hz, fn_of h₂ hz, fn_of q.2 hz, ← hv₂ ⟨z, hz⟩]
-    change q.2.1 ⟨z, hz⟩ + t * v₂.1 ⟨z, hz⟩ + z ^ 2 = _
+    change q.2.val ⟨z, hz⟩ + t * v₂.val ⟨z, hz⟩ + z ^ 2 = _
     ring
       -- the restriction to the small disk
   obtain ⟨k, hk⟩ := tan_res E.bdd hUU₁ h₁
@@ -976,7 +976,7 @@ lemma small_lemma (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (hL : 2 * (D ^ 2 / b 
       (fun n => by have := A8.three_le (w := w (φ n)) (hi (φ n)); omega) (c := fun n =>
       pt T (w (φ n)) (i (φ n)) (y' (φ n))) (a := fun n => cen T (w (φ n)) (i (φ n)))
       (fun n =>
-        (mem_closedBall_zero_iff.1 (M_subset (T.comp _ (y' (φ n))).2)).trans_lt
+        (mem_closedBall_zero_iff.1 (M_subset (T.comp _ (y' (φ n))).property)).trans_lt
           (by norm_num))
       (fun n => hS (φ n)) hs hlim (fun n => hRep (φ n)) hl1 (half_lt_self (hε l).1) hl2
       (half_pos (hε l).1).le

@@ -212,11 +212,12 @@ private theorem rectLevel_exists_clopen_nbhd_disjoint {K : Type*} [TopologicalSp
   push Not at hcon
   have hne : (Q ∩ ⋂ s : { s : Set K // IsClopen s ∧ x ∈ s }, (s : Set K)).Nonempty := by
     apply hQcompact.inter_iInter_nonempty
-    · intro i; exact i.2.1.1
+    · intro i; exact i.property.1.1
     · intro u
       set C : Set K := ⋂ i ∈ u, (i : Set K) with hC
-      have hCclopen : IsClopen C := by rw [hC]; exact isClopen_biInter_finset (fun i _ => i.2.1)
-      have hxC : x ∈ C := by rw [hC]; exact mem_biInter (fun i _ => i.2.2)
+      have hCclopen : IsClopen C := by
+          rw [hC]; exact isClopen_biInter_finset (fun i _ => i.property.1)
+      have hxC : x ∈ C := by rw [hC]; exact mem_biInter (fun i _ => i.property.2)
       have := hcon C hCclopen hxC
       rw [not_disjoint_iff] at this
       obtain ⟨z, hzC, hzQ⟩ := this
@@ -319,9 +320,9 @@ private theorem rectLevel_split_of_no_continuum {K Bot Top : Set ℂ} (hK : IsCo
     refine hsep (Subtype.val '' S) (hScon.image _ continuous_subtypeVal.continuousOn)
       (Subtype.coe_image_subset _ _) ?_ ?_
     · obtain ⟨z, hzS, hzP⟩ := hSP
-      exact ⟨z.1, ⟨z, hzS, rfl⟩, hzP⟩
+      exact ⟨z.val, ⟨z, hzS, rfl⟩, hzP⟩
     · obtain ⟨z, hzS, hzQ⟩ := hSQ
-      exact ⟨z.1, ⟨z, hzS, rfl⟩, hzQ⟩
+      exact ⟨z.val, ⟨z, hzS, rfl⟩, hzQ⟩
   obtain ⟨U, hUclopen, hPU, hUQ⟩ := rectLevel_exists_isClopen_separating hPc hQc hsep'
   refine ⟨Subtype.val '' U, Subtype.val '' Uᶜ, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact (hUclopen.1.isCompact).image continuous_subtypeVal

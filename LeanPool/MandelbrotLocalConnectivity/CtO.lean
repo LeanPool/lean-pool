@@ -63,20 +63,20 @@ lemma WW_meas : Measurable Y.WW :=
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma WW_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) :
     Y.WW (Y.pos z) =
-      ENNReal.ofReal (sp O q g z.1.1.1.1 (pt z) / dt O q g z.1.1.1.1 (pt z)) :=
+      ENNReal.ofReal (sp O q g z.1.1.val.1 (pt z) / dt O q g z.1.1.val.1 (pt z)) :=
   by
   have hB := Y.pt_mem hz
-  rw [WW, Finset.sum_eq_single z.1.1.1.1]
+  rw [WW, Finset.sum_eq_single z.1.1.val.1]
   · rw [Y.vp_pos z hz]
     exact
       (Y.emb_q _).injective.extend_apply
-        (fun ζ : O z.1.1.1.1 =>
-          ENNReal.ofReal (sp O q g z.1.1.1.1 ζ / dt O q g z.1.1.1.1 ζ))
+        (fun ζ : O z.1.1.val.1 =>
+          ENNReal.ofReal (sp O q g z.1.1.val.1 ζ / dt O q g z.1.1.val.1 ζ))
         0 ⟨pt z, hB⟩
   · intro b _ hb
     refine extend_apply' _ _ _ ?_
     rintro ⟨ζ, hζ⟩
-    refine disjoint_left.1 (Y.disj _ _ hb) ⟨ζ, ζ.2, rfl⟩ ⟨pt z, hB, ?_⟩
+    refine disjoint_left.1 (Y.disj _ _ hb) ⟨ζ, ζ.property, rfl⟩ ⟨pt z, hB, ?_⟩
     rw [show q b ζ = _ from hζ, Y.vp_pos z hz]; rfl
   · intro h; exact absurd (Finset.mem_univ _) h
 
@@ -109,10 +109,10 @@ theorem grad_energy {L₁ : Set (L × Fin e)} (h : MeasurableSet L₁) :
     Y.int_img (Y.DL_meas h) Y.DL_sub (Y.WW_meas.pow_const 2)]
   have h2 :
     ∀ z ∈ Y.DL L₁,
-      Y.WW (Y.pos z) ^ 2 * ENNReal.ofReal (dt O q g z.1.1.1.1 (pt z)) ≤ ENNReal.ofReal κ :=
+      Y.WW (Y.pos z) ^ 2 * ENNReal.ofReal (dt O q g z.1.1.val.1 (pt z)) ≤ ENNReal.ofReal κ :=
     fun z hz => by
     have h3 := Y.dt_pos hz.1
-    have h4 : 0 ≤ sp O q g z.1.1.1.1 (pt z) := norm_nonneg _
+    have h4 : 0 ≤ sp O q g z.1.1.val.1 (pt z) := norm_nonneg _
     rw [Y.WW_pos hz.1, ← ENNReal.ofReal_pow (by positivity), ←
       ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
@@ -159,23 +159,23 @@ lemma coord_deriv {s : ℂ → Sg} {u : ℂ} (hs : ContinuousAt s u)
     (hG : ∀ᶠ v in 𝓝 u, g (Y.vp (s v)) = v) {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm)
     (he : s u = Y.pos z) :
     ∃ B : ℂ →L[ℝ] ℂ,
-      HasFDerivAt (fun v => iq O q z.1.1.1.1 (Y.vp (s v))) B u ∧
-        ∀ v, Df O q g z.1.1.1.1 (pt z) (B v) = v :=
+      HasFDerivAt (fun v => iq O q z.1.1.val.1 (Y.vp (s v))) B u ∧
+        ∀ v, Df O q g z.1.1.val.1 (pt z) (B v) = v :=
   by
   have hB := Y.pt_mem hz
-  have e1 : Y.vp (s u) = q z.1.1.1.1 (pt z) := by rw [he, Y.vp_pos z hz]; rfl
+  have e1 : Y.vp (s u) = q z.1.1.val.1 (pt z) := by rw [he, Y.vp_pos z hz]; rfl
   have hc : ContinuousAt (fun v => Y.vp (s v)) u := Y.vp_cont.continuousAt.comp hs
   obtain ⟨E, hE⟩ :=
-    PlanarPairs.det_ne_equiv (A := Df O q g z.1.1.1.1 (pt z))
+    PlanarPairs.det_ne_equiv (A := Df O q g z.1.1.val.1 (pt z))
       (by rw [Df_det]; exact (Y.dt_pos hz).ne')
   refine ⟨E.symm, ?_, fun v => by rw [← hE]; exact E.apply_symm_apply v⟩
-  refine HasFDerivAt.of_local_left_inverse (f := fun ζ => g (q z.1.1.1.1 ζ)) ?_ ?_ ?_
-  · refine ContinuousAt.comp (g := iq O q z.1.1.1.1) ?_ hc
+  refine HasFDerivAt.of_local_left_inverse (f := fun ζ => g (q z.1.1.val.1 ζ)) ?_ ?_ ?_
+  · refine ContinuousAt.comp (g := iq O q z.1.1.val.1) ?_ hc
     rw [e1]; exact Y.iq_cont hB
   · rw [hE]
-    change HasFDerivAt _ _ (iq O q z.1.1.1.1 (Y.vp (s u)))
+    change HasFDerivAt _ _ (iq O q z.1.1.val.1 (Y.vp (s u)))
     rw [e1, Y.iq_q hB]; exact Y.deriv_at hB
-  · have h1 : q z.1.1.1.1 '' O z.1.1.1.1 ∈ 𝓝 (Y.vp (s u)) := by
+  · have h1 : q z.1.1.val.1 '' O z.1.1.val.1 ∈ 𝓝 (Y.vp (s u)) := by
       rw [e1, ← Y.q_nhds hB]; exact image_mem_map ((Y.O_open _).mem_nhds hB)
     filter_upwards [hc.eventually_mem h1, hG] with v h2 h3
     obtain ⟨ζ, h4, h5⟩ := h2
@@ -232,13 +232,13 @@ lemma push_int {S : Set Sg} (hS : MeasurableSet S) (hi : InjOn (fun z => g (Y.vp
 
 /-- the leaves of one sheet and one rectangle -/
 def DI (L₁ : Set (L × Fin e)) (u : Fin m × Fin e) : Set ((L × Fin e) × ℝ) :=
-  {z | z ∈ Y.DL L₁ ∧ (z.1.1.1.1, z.1.2) = u}
+  {z | z ∈ Y.DL L₁ ∧ (z.1.1.val.1, z.1.2) = u}
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma DI_meas {L₁ : Set (L × Fin e)} (h : MeasurableSet L₁) (u : Fin m × Fin e) :
     MeasurableSet (Y.DI L₁ u) :=
   (Y.DL_meas h).inter
-    (measurableSet_eq_fun (f := fun z : (L × Fin e) × ℝ => (z.1.1.1.1, z.1.2)) (by fun_prop)
+    (measurableSet_eq_fun (f := fun z : (L × Fin e) × ℝ => (z.1.1.val.1, z.1.2)) (by fun_prop)
       (by fun_prop))
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma DI_sub {L₁ : Set (L × Fin e)} {u : Fin m × Fin e} : Y.DI L₁ u ⊆ Y.Dm := fun _ h => h.1.1
@@ -311,8 +311,8 @@ theorem coarea {τ : Sg → Sg} (hτ : Continuous τ) (hG : ∀ x, g (Y.vp (τ x
       obtain ⟨B2, l1, l2⟩ := Y.coord_deriv (s := fun v => τ ((ε (x k.1)).symm v))
           (hτ.continuousAt.comp hsc) (by filter_upwards [hsG] with v hv; rw [hG]; exact hv)
           c1.1.1 (by rw [hsu]; exact d1.symm)
-      have i1 : z1.1.1.1.1 = k.2.1.1 := congrArg Prod.fst b1.2
-      have i2 : z2.1.1.1.1 = k.2.2.1 := congrArg Prod.fst c1.2
+      have i1 : z1.1.1.val.1 = k.2.1.1 := congrArg Prod.fst b1.2
+      have i2 : z2.1.1.val.1 = k.2.2.1 := congrArg Prod.fst c1.2
       let D : ℂ →L[ℝ] ℂ := (Complex.ofRealCLM.comp (Complex.reCLM.comp B1)) +
           ((ContinuousLinearMap.mul ℝ ℂ).flip Complex.I).comp (Complex.ofRealCLM.comp
           (Complex.reCLM.comp B2))
@@ -326,7 +326,7 @@ theorem coarea {τ : Sg → Sg} (hτ : Continuous τ) (hG : ∀ x, g (Y.vp (τ x
         exact m3
       · obtain rfl := hiS k hz' hz e
         have p1 := Y.dt_pos b1.1.1; have p2 := Y.dt_pos c1.1.1
-        have p3 : 0 ≤ sp O q g z1.1.1.1.1 (pt z1) / dt O q g z1.1.1.1.1 (pt z1) :=
+        have p3 : 0 ≤ sp O q g z1.1.1.val.1 (pt z1) / dt O q g z1.1.1.val.1 (pt z1) :=
             div_nonneg (norm_nonneg _) p1.le
         rw [← d1, Y.WW_pos b1.1.1, Y.WW_pos c1.1.1, ← ENNReal.ofReal_mul p3]
         refine ENNReal.ofReal_le_ofReal ?_
@@ -340,24 +340,26 @@ theorem coarea {τ : Sg → Sg} (hτ : Continuous τ) (hG : ∀ x, g (Y.vp (τ x
     refine Y.push_int (hS k) (hiS k) (fun z hz => ?_) hφm fun z hz => hD2 _ ⟨z, hz, rfl⟩ z hz rfl
     obtain ⟨-, ⟨z1, b1, rfl⟩, -⟩ := hz; exact Y.Dm_U _ b1.1.1
   -- all pairs
-  let E : Ix → Set ((L × Fin e) × (L × Fin e)) := fun k => {z | (z.1.1.1.1, z.1.2) =
-      k.2.1 ∧ (z.2.1.1.1, z.2.2) = k.2.2 ∧ (z.1.1.1.2 : ℂ) + z.2.1.1.2 * Complex.I ∈ Ψ k '' (G ''
+  let E : Ix → Set ((L × Fin e) × (L × Fin e)) := fun k => {z | (z.1.1.val.1, z.1.2) =
+      k.2.1 ∧ (z.2.1.val.1, z.2.2) = k.2.2 ∧ (z.1.1.val.2 : ℂ) + z.2.1.val.2 *
+          Complex.I ∈ Ψ k '' (G ''
       S k)}
   have hsub : {z : (L × Fin e) × (L × Fin e) | z.1 ∈ L₁ ∧ z.2 ∈ L₂ ∧ ∃ y y', (z.1, y)
       ∈ Y.Dm ∧ (z.2, y') ∈ Y.Dm ∧ τ (Y.pos (z.1, y)) = Y.pos (z.2, y')} ⊆ ⋃ k, E k := by
     rintro ⟨ℓ, ℓ'⟩ ⟨m1, m2, y, y', n1, n2, e1⟩
     simp only at m1 m2 n1 n2 e1
     obtain ⟨j, hj⟩ := mem_iUnion.1 (show Y.pos (ℓ, y) ∈ ⋃ j, C j by rw [hCU]; exact mem_univ _)
-    refine mem_iUnion.2 ⟨(j, (ℓ.1.1.1, ℓ.2), (ℓ'.1.1.1, ℓ'.2)), rfl, rfl, _, ⟨_, ⟨hj, ⟨(ℓ, y),
+    refine mem_iUnion.2 ⟨(j, (ℓ.1.val.1, ℓ.2), (ℓ'.1.val.1, ℓ'.2)), rfl, rfl, _, ⟨_, ⟨hj, ⟨(ℓ, y),
         ⟨⟨n1, m1⟩, rfl⟩, rfl⟩, (ℓ', y'), ⟨⟨n2, m2⟩, rfl⟩, e1.symm⟩, rfl⟩, ?_⟩
     have hsu : (ε (x j)).symm (G (Y.pos (ℓ, y))) = Y.pos (ℓ, y) :=
         by rw [show G _ = ε (x j) _ from congrFun (hε2 (x j)) _]; exact (ε (x
         j)).left_inv (hCs _ hj)
-    change ((iq O q ℓ.1.1.1 (Y.vp ((ε (x j)).symm (G (Y.pos (ℓ, y)))))).re : ℂ) + (iq O q ℓ'.1.1.1
+    change ((iq O q ℓ.1.val.1 (Y.vp ((ε (x j)).symm (G (Y.pos (ℓ, y)))))).re : ℂ) +
+        (iq O q ℓ'.1.val.1
         (Y.vp (τ ((ε (x j)).symm (G (Y.pos (ℓ, y))))))).re * Complex.I = _
-    have r1 : iq O q ℓ.1.1.1 (Y.vp (Y.pos (ℓ, y))) = pt (ℓ, y) :=
+    have r1 : iq O q ℓ.1.val.1 (Y.vp (Y.pos (ℓ, y))) = pt (ℓ, y) :=
         by rw [Y.vp_pos _ n1]; exact Y.iq_q (Y.pt_mem n1)
-    have r2 : iq O q ℓ'.1.1.1 (Y.vp (Y.pos (ℓ', y'))) = pt (ℓ', y') :=
+    have r2 : iq O q ℓ'.1.val.1 (Y.vp (Y.pos (ℓ', y'))) = pt (ℓ', y') :=
         by rw [Y.vp_pos _ n2]; exact Y.iq_q (Y.pt_mem n2)
     rw [hsu, e1, r1, r2]; simp [pt]
   calc _ ≤ ∑' k, ((ν X L e).prod (ν X L e)) (E k) := (measure_mono hsub).trans (measure_iUnion_le _)

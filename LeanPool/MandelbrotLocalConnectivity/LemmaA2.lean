@@ -4440,14 +4440,15 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
   by_contra hinf
   have hinf : {i | ∃ z ∈ ball (0 : ℂ) 1 ∩ sector θ₁ θ₂, φ i z ∈ sector θ₁ θ₂}.Infinite := hinf
   set i := hinf.natEmbedding
-  have hi : ∀ k, ∃ z ∈ ball (0 : ℂ) 1 ∩ sector θ₁ θ₂, φ (i k).1 z ∈ sector θ₁ θ₂ := fun k => (i k).2
+  have hi : ∀ k, ∃ z ∈ ball (0 : ℂ) 1 ∩ sector θ₁ θ₂, φ (i k).val z ∈ sector θ₁ θ₂ :=
+      fun k => (i k).property
   choose z hz hz' using hi
   let 𝒱 : Ultrafilter ℕ := hyperfilter ℕ
   have hlt : ∀ i, ‖φ i 0‖ < 1 := fun i => by simpa using (ha i).maps h00
   -- limits
-  obtain ⟨ξ, hξ, -⟩ := exists_lim (𝒰 := 𝒱) (u := fun k => φ (i k).1 0) (B := 1)
+  obtain ⟨ξ, hξ, -⟩ := exists_lim (𝒰 := 𝒱) (u := fun k => φ (i k).val 0) (B := 1)
       (Eventually.of_forall fun k => (hlt _).le)
-  obtain ⟨o, ho, -⟩ := exists_lim (𝒰 := 𝒱) (u := fun k => ω (i k).1) (B := 1)
+  obtain ⟨o, ho, -⟩ := exists_lim (𝒰 := 𝒱) (u := fun k => ω (i k).val) (B := 1)
       (Eventually.of_forall fun k => (hω _).le)
   have ho1 : ‖o‖ = 1 := tendsto_nhds_unique ho.norm (by simp only [hω]; exact tendsto_const_nhds)
   have hξ1 : ‖ξ‖ = 1 := by
@@ -4455,25 +4456,25 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
         (le_of_forall_lt fun r hr => ?_)
     obtain ⟨r', h1, h2⟩ := exists_between hr
     refine h1.trans_le (ge_of_tendsto hξ.norm ?_)
-    have h3 : {k | ‖φ (i k).1 0‖ ≤ r'}.Finite := (hd r' h2).preimage fun a _ b _ hab =>
+    have h3 : {k | ‖φ (i k).val 0‖ ≤ r'}.Finite := (hd r' h2).preimage fun a _ b _ hab =>
         i.injective (Subtype.ext hab)
-    have h4 : ∀ᶠ k in (𝒱 : Filter ℕ), k ∉ {k | ‖φ (i k).1 0‖ ≤ r'} := by
+    have h4 : ∀ᶠ k in (𝒱 : Filter ℕ), k ∉ {k | ‖φ (i k).val 0‖ ≤ r'} := by
       exact hyperfilter_le_cofinite h3.compl_mem_cofinite
     filter_upwards [h4] with k hk
     exact (not_le.1 hk).le
   have hξξ : (starRingEnd ℂ) ξ * ξ = 1 := by rw [mul_comm,
     Complex.mul_conj, Complex.normSq_eq_norm_sq, hξ1]; norm_num
-  have hξ' : Tendsto (fun k => (starRingEnd ℂ) (φ (i k).1 0)) 𝒱 (𝓝 ((starRingEnd ℂ) ξ)) :=
+  have hξ' : Tendsto (fun k => (starRingEnd ℂ) (φ (i k).val 0)) 𝒱 (𝓝 ((starRingEnd ℂ) ξ)) :=
     (Complex.continuous_conj.tendsto ξ).comp hξ
   -- the limit of the relation `φ_k(x_k) = y_k`
-  have key : ∀ (x y : ℕ → ℂ) (x₀ y₀ : ℂ), (∀ k, x k ∈ ball (0 : ℂ) 1) → (∀ k, φ (i k).1 (x k) =
+  have key : ∀ (x y : ℕ → ℂ) (x₀ y₀ : ℂ), (∀ k, x k ∈ ball (0 : ℂ) 1) → (∀ k, φ (i k).val (x k) =
       y k) →
       Tendsto x 𝒱 (𝓝 x₀) → Tendsto y 𝒱 (𝓝 y₀) → y₀ = ξ ∨ o * x₀ = -ξ := fun x y x₀ y₀ hx hxy h1 h2
           => by
-    have h3 : Tendsto (fun k => y k * (1 + (starRingEnd ℂ) (φ (i k).1 0) * (ω (i k).1 * x k))) 𝒱
+    have h3 : Tendsto (fun k => y k * (1 + (starRingEnd ℂ) (φ (i k).val 0) * (ω (i k).val * x k))) 𝒱
         (𝓝 (y₀ * (1 + (starRingEnd ℂ) ξ * (o * x₀)))) := h2.mul (tendsto_const_nhds.add (hξ'.mul
             (ho.mul h1)))
-    have h4 : Tendsto (fun k => ω (i k).1 * x k + φ (i k).1 0) 𝒱 (𝓝 (o * x₀ + ξ)) :=
+    have h4 : Tendsto (fun k => ω (i k).val * x k + φ (i k).val 0) 𝒱 (𝓝 (o * x₀ + ξ)) :=
         (ho.mul h1).add hξ
     have h5 : y₀ * (1 + (starRingEnd ℂ) ξ * (o * x₀)) = o * x₀ + ξ := by
       refine tendsto_nhds_unique h3 (h4.congr fun k => ?_)
@@ -4501,9 +4502,10 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
       have := hx k; rw [mem_ball_zero_iff] at this; exact this.le)
     exact ⟨x₀, h⟩
   have hξΛ : P.eval ξ = 0 := by
-    refine hfix (fun k => φ (i k).1 0) ξ (fun k => (ha _).maps h00) hξ ?_
-    obtain ⟨y₀, hy₀⟩ := lim_of (fun k => φ i₀ (φ (i k).1 0)) fun k => (ha _).maps ((ha _).maps h00)
-    rcases key (fun _ => v) (fun k => φ i₀ (φ (i k).1 0)) v y₀ (fun _ => hv) (fun k => hc _ _ 0
+    refine hfix (fun k => φ (i k).val 0) ξ (fun k => (ha _).maps h00) hξ ?_
+    obtain ⟨y₀, hy₀⟩ := lim_of (fun k => φ i₀ (φ (i k).val 0)) fun k => (ha _).maps
+        ((ha _).maps h00)
+    rcases key (fun _ => v) (fun k => φ i₀ (φ (i k).val 0)) v y₀ (fun _ => hv) (fun k => hc _ _ 0
         h00) tendsto_const_nhds hy₀
       with h1 | h1
     · rwa [h1] at hy₀
@@ -4513,7 +4515,7 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
   have hη : ∀ x₀, o * x₀ = -ξ → ‖x₀‖ = 1 ∧ P.eval x₀ = 0 := fun x₀ hx₀ => by
     refine ⟨by have := congrArg norm hx₀; rwa [norm_mul, ho1, one_mul, norm_neg, hξ1] at this, ?_⟩
     have ho0 : o ≠ 0 := norm_pos_iff.1 (by rw [ho1]; exact one_pos)
-    have hu : ∀ k, φ' (i k).1 0 ∈ ball (0 : ℂ) 1 := fun k => (ha _).maps' h00
+    have hu : ∀ k, φ' (i k).val 0 ∈ ball (0 : ℂ) 1 := fun k => (ha _).maps' h00
     obtain ⟨u₀, hu₀⟩ := lim_of _ hu
     have e1 : u₀ = x₀ := by
       rcases key _ (fun _ => 0) u₀ 0 hu (fun k => (ha _).right 0 h00) hu₀ tendsto_const_nhds with
@@ -4522,7 +4524,7 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
       · exact mul_left_cancel₀ ho0 (h1.trans hx₀.symm)
     rw [e1] at hu₀
     refine hfix _ x₀ hu hu₀ ?_
-    have hu' : ∀ k, φ i₀ (φ' (i k).1 0) ∈ ball (0 : ℂ) 1 := fun k => (ha _).maps (hu k)
+    have hu' : ∀ k, φ i₀ (φ' (i k).val 0) ∈ ball (0 : ℂ) 1 := fun k => (ha _).maps (hu k)
     obtain ⟨y₀, hy₀⟩ := lim_of _ hu'
     rcases key _ (fun _ => v) y₀ v hu' (fun k => by rw [hc _ _ _ (hu k), (ha _).right 0 h00])
         hy₀ tendsto_const_nhds
@@ -4532,7 +4534,7 @@ theorem finite_overlap {ι : Type*} {φ φ' : ι → ℂ → ℂ} (ha : ∀ i, A
   -- the contradiction
   have hcl := (isCompact_sector θ₁ θ₂).isClosed
   obtain ⟨x₀, hx₀⟩ := lim_of z fun k => (hz k).1
-  obtain ⟨y₀, hy₀⟩ := lim_of (fun k => φ (i k).1 (z k)) fun k => (ha _).maps (hz k).1
+  obtain ⟨y₀, hy₀⟩ := lim_of (fun k => φ (i k).val (z k)) fun k => (ha _).maps (hz k).1
   have hx₀S := hcl.mem_of_tendsto hx₀ (Eventually.of_forall fun k => (hz k).2)
   have hy₀S := hcl.mem_of_tendsto hy₀ (Eventually.of_forall hz')
   rcases key z _ x₀ y₀ (fun k => (hz k).1) (fun k => rfl) hx₀ hy₀ with h1 | h1
@@ -5366,7 +5368,7 @@ lemma exists_sector {ψ χ : ℂ → ℂ} (hψ : DifferentiableOn ℂ ψ (ball 0
         := by
   classical
   let ι := {a : ℂ // ∃ m g, IsSym 𝒰 B j m a g}
-  choose m g hg using fun i : ι => i.2
+  choose m g hg using fun i : ι => i.property
   choose k b h hh hl hr using fun i : ι => S.sym_inv (hg i)
   have h00 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have haut : ∀ i : ι, Aut (fun z => χ (g i (ψ z))) (fun z => χ (h i (ψ z))) := fun i =>
@@ -5389,7 +5391,7 @@ lemma exists_sector {ψ χ : ℂ → ℂ} (hψ : DifferentiableOn ℂ ψ (ball 0
     · rintro _ ⟨i, hi, rfl⟩
       have hi : ‖χ (g i (ψ 0))‖ ≤ r := hi
       rw [h0, (hg i).zero] at hi
-      refine hR _ ⟨χ i.1, by simpa using hi, h2 _ ((hg i).mem S.zero_mem_W0)⟩
+      refine hR _ ⟨χ i.val, by simpa using hi, h2 _ ((hg i).mem S.zero_mem_W0)⟩
   refine ⟨θ₁, θ₂, (hfin.image Subtype.val).toFinset.card, h12, h12', fun K hK => ?_⟩
   have hsub : Over 𝒰 B j K ⊆ Subtype.val '' {i : ι | ∃ z ∈ ball (0 : ℂ) 1 ∩ sector θ₁ θ₂,
       χ (g i (ψ z)) ∈ sector θ₁ θ₂} := by
@@ -6020,7 +6022,7 @@ lemma sum_range_zmod {p : ℕ} [NeZero p] (F : ZMod p → ℝ) : ∑ i ∈ Finse
   refine Fintype.sum_bijective (fun k : Fin p => ((k : ℕ) : ZMod p)) ?_ _ _ fun _ => rfl
   rw [Fintype.bijective_iff_injective_and_card]
   refine ⟨fun x y h => ?_, by simp [ZMod.card]⟩
-  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt x.2, Nat.mod_eq_of_lt y.2] at h
+  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt x.isLt, Nat.mod_eq_of_lt y.isLt] at h
   exact Fin.ext h
 
 section one

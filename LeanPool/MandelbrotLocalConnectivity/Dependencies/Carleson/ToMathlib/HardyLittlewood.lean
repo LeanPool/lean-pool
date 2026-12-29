@@ -198,7 +198,7 @@ theorem MeasureTheory.MemLp.maximalFunction_lt_top (hp₁ : 0 < p) (hu : MemLp u
   have : MemLp (fun x ↦ ‖u x‖ₑ ^ p) ⊤ μ := by
     rw [← toReal_ofReal hp₁.le,
       show ∞ = ∞ / (ENNReal.ofReal p) from ENNReal.top_div_of_ne_top (by finiteness) |>.symm]
-    exact hu.eNorm_rpow_div _
+    exact hu.eNorm_rpow_div (Or.inl top_ne_zero) ofReal_ne_top
   refine lt_of_le_of_lt maximalFunction_one_le_eLpNormEssSup this.eLpNormEssSup_lt_top
 
 theorem hasStrongType_maximalFunction_top [TopologicalSpace ε] [BorelSpace X] :
@@ -332,7 +332,9 @@ public theorem hasStrongType_maximalFunction [BorelSpace X] [IsFiniteMeasureOnCo
             (fun x ↦ ‖v x‖ₑ ^ (p₁ : ℝ)) _).2
       · rw [ENNReal.coe_div p₁n]
       · rwa [lt_div_iff₀, one_mul]
-      · rw [ENNReal.coe_div p₁n]; exact (mlpv.eNorm_rpow_div p₁).eLpNorm_lt_top
+      · rw [ENNReal.coe_div p₁n]
+        exact (mlpv.eNorm_rpow_div (q := p₁) (Or.inr (coe_ne_zero.mpr p₁n))
+          coe_ne_top).eLpNorm_lt_top
     _ = _ := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
         eLpNorm_eNorm_rpow _ mlpv.aestronglyMeasurable cp₁p, ENNReal.ofReal_coe_nnreal,
@@ -358,7 +360,8 @@ theorem hasWeakType_maximalFunction_equal_exponents [BorelSpace X] [SeparableSpa
       ↑A ^ 2 * eLpNorm (fun x ↦ ‖v x‖ₑ ^ (p : ℝ)) 1 μ :=
     by
     apply (hasWeakType_maximalFunction_one (fun x : X ↦ ‖v x‖ₑ ^ (p : ℝ)) _).2
-    convert! (MemLp.eNorm_rpow_div mlpv p).eLpNorm_lt_top
+    convert! (MemLp.eNorm_rpow_div mlpv (q := p) (Or.inr (coe_ne_zero.mpr p₁n))
+      coe_ne_top).eLpNorm_lt_top
     exact (ENNReal.div_self (coe_ne_zero.mpr p₁n) coe_ne_top).symm
   unfold wnorm wnorm' distribution at hmb_one ⊢
   simp only [one_ne_top, ↓reduceIte, eNorm_eq_self, toReal_one, inv_one, rpow_one,
@@ -412,7 +415,8 @@ theorem maximalFunction_ae_lt_top [BorelSpace X] [ProperSpace X] [IsFiniteMeasur
     {u : X → ε'} (hu : MemLp u p₂ μ) :
     ∀ᵐ x ∂μ, maximalFunction μ 𝓑 c r p₁ u x < ∞ := by
   simpa only [lt_top_iff_ne_top, eNorm_eq_self] using
-    hasWeakType_maximalFunction hp₁ hp₁₂ |>.memWLp hu.eLpNorm_lt_top maximalWeakTypeBound_lt_top |>.ae_ne_top
+    hasWeakType_maximalFunction hp₁ hp₁₂ |>.memWLp hu.eLpNorm_lt_top maximalWeakTypeBound_lt_top
+        |>.ae_ne_top
 
 public lemma maximalStrongTypeBound_defaultA_one_two_eq {a : ℕ} :
     maximalStrongTypeBound (defaultA a) 1 2 = 2 ^ (a + 3 / (2 : ℝ)) := by

@@ -85,7 +85,7 @@ theorem map_ordered_add_chord {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
 
 private noncomputable def ununitTime (T : ℝ≥0) (hT : (0 : ℝ) < T) :
     C(Icc (0 : ℝ) (T : ℝ), Icc (0 : ℝ) 1) :=
-  ⟨fun u => ⟨(u : ℝ) / T, div_nonneg u.2.1 hT.le, (div_le_one hT).2 u.2.2⟩,
+  ⟨fun u => ⟨(u : ℝ) / T, div_nonneg u.property.1 hT.le, (div_le_one hT).2 u.property.2⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 private theorem bridgeUnitTime_ununitTime (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (u : Icc (0 : ℝ) (T : ℝ)) :
@@ -108,8 +108,9 @@ private theorem isClosed_bridge_order (T : ℝ≥0) :
 noncomputable def spacedBridge {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (ε : Ioi (0 : ℝ)) : ProbabilityMeasure (Fin n → BridgePath T) :=
   ⟨orderedBrownianBridgeKernel T hT (fun i => (ε : ℝ) * (i : ℝ))
-    ⟨_, strictMono_spaced_start ε.2⟩,
-    (orderedBrownianBridgeKernel_isMarkov T hT _ (strictMono_spaced_start ε.2)).isProbabilityMeasure
+    ⟨_, strictMono_spaced_start ε.property⟩,
+    (orderedBrownianBridgeKernel_isMarkov T hT _
+        (strictMono_spaced_start ε.property)).isProbabilityMeasure
       _⟩
 private theorem tendsto_bridge_add_constant (T : ℝ≥0)
     (L : ℕ → ProbabilityMeasure (BridgePath T)) (B : ProbabilityMeasure (BridgePath T))
@@ -164,8 +165,8 @@ private theorem coalesced_projected_upper {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
       mul_zero] using hs.const_mul δ
   have hε : Tendsto ε atTop (Filter.comap Subtype.val (𝓝[>] (0 : ℝ))) :=
     tendsto_comap_iff.mpr (tendsto_nhdsWithin_iff.mpr
-      ⟨hε0, Eventually.of_forall fun j => (ε j).2⟩)
-  choose hb U hU₁ hU₂ hUord using fun j => hcouple (ε j) (ε j).2 (hεδ j)
+      ⟨hε0, Eventually.of_forall fun j => (ε j).property⟩)
+  choose hb U hU₁ hU₂ hUord using fun j => hcouple (ε j) (ε j).property (hεδ j)
   simp only [ProbabilityMeasure.toMeasure_map] at hU₁ hU₂
   -- Undo the exact duration-T unit clock in both marginals.
   let I := fun p : C(Icc (0 : ℝ) 1, ℝ) => p.comp (ununitTime T hT)
@@ -223,7 +224,7 @@ private theorem coalesced_projected_upper {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     simp only [Function.comp_def, hIT]
     have hl := map_ordered_add_chord T hT
       (fun i : Fin (r.val + 1) => (ε j : ℝ) * (i : ℝ))
-      (fun i => (ε j : ℝ) * (i : ℝ)) (strictMono_spaced_start (ε j).2)
+      (fun i => (ε j : ℝ) * (i : ℝ)) (strictMono_spaced_start (ε j).property)
       (x r + c j) (y r + c j)
     have hx' (i : Fin (r.val + 1)) :
         (ε j : ℝ) * (i : ℝ) + (x r + c j) =
@@ -331,7 +332,7 @@ private theorem coalesced_neg_top_eq_bottom {k : ℕ} (T : ℝ≥0) (hT : (0 : �
     tendsto_one_div_add_atTop_nhds_zero_nat
   have hε : Tendsto ε atTop (Filter.comap Subtype.val (𝓝[>] (0 : ℝ))) :=
     tendsto_comap_iff.mpr (tendsto_nhdsWithin_iff.mpr
-      ⟨hε0, Eventually.of_forall fun j => (ε j).2⟩)
+      ⟨hε0, Eventually.of_forall fun j => (ε j).property⟩)
   let L := fun j => (spacedBridge (n := k + 1) T hT (ε j)).map (fun X => X 0)
   let c := fun j => -(ε j : ℝ) * (k : ℝ)
   have hc : Tendsto c atTop (𝓝 0) := by
@@ -358,8 +359,8 @@ private theorem coalesced_neg_top_eq_bottom {k : ℕ} (T : ℝ≥0) (hT : (0 : �
           Nat.cast_sub (Nat.le_of_lt_succ i.isLt)]
       rw [hi]
       ring
-    have hR := map_ordered_reflect T hT a a (strictMono_spaced_start (ε j).2)
-    have hS := map_ordered_add_chord T hT a a (strictMono_spaced_start (ε j).2) (c j) (c j)
+    have hR := map_ordered_reflect T hT a a (strictMono_spaced_start (ε j).property)
+    have hS := map_ordered_add_chord T hT a a (strictMono_spaced_start (ε j).property) (c j) (c j)
     simp only [hrev] at hR
     rw [← hS] at hR
     have hmR : Measurable (fun X : Fin (k + 1) → BridgePath T => fun i : Fin (k + 1) => -X i.rev)
@@ -556,9 +557,9 @@ theorem dv_conditioned_signed_increment_le {n : ℕ} (T s : ℝ≥0) (hT : (0 : 
   · intro z g hg hgm
     cases upper
     · simpa only [σ, C, Bool.false_eq_true, ite_false, pinChord, ContinuousMap.coe_mk,
-        w, neg_mul, one_mul] using dv_centered_eval_lower r q hq z.1 y z.2 hy w g hg hgm
+        w, neg_mul, one_mul] using dv_centered_eval_lower r q hq z.val y z.property hy w g hg hgm
     · simpa only [σ, C, ite_true, pinChord, ContinuousMap.coe_mk, w, one_mul] using
-        dv_centered_eval_upper r q hq z.1 y z.2 hy w g hg hgm
+        dv_centered_eval_upper r q hq z.val y z.property hy w g hg hgm
   · intro g hg hgm
     cases upper
     · simpa only [σ, D, Bool.false_eq_true, ite_false, neg_neg, one_mul, pinChord,

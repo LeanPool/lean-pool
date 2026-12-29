@@ -698,13 +698,13 @@ theorem pairs {g : ℕ → ℂ → ℂ} {g₀ : ℂ → ℂ} {U' U : ℕ → Set
       ψ' φ' χ' q W X (a₂ / a) ρ ∧ W ⊆ U' n) (d := fun q ε => ∀ w ∈ ball (0 : ℂ) (a₂ / a),
       ‖q w - p w‖ ≤ ε) (fun q e e' h h' w hw => (h' w hw).trans h) key
   refine ⟨p, a₂ / a, ρ, q, S₀.pair, S₀.zero k0, fun y K h C L => (cls_res hQ₀ S₀.ql hW₀').2
-      (S₀.cls k0 y.2 C L), ?_, ?_⟩
+      (S₀.cls k0 y.property C L), ?_, ?_⟩
   · refine Metric.tendstoUniformlyOn_iff.2 fun ε hε => ?_
     filter_upwards [q2 (ε / 2) (half_pos hε)] with n hn w hw
     rw [dist_comm, dist_eq_norm]; exact (hn w hw).trans_lt (by linarith)
   · filter_upwards [q1] with n hn
     obtain ⟨ψ', φ', χ', W, X, S, hW⟩ := hn
     have k1 := (cls_res (y := 0) (hQ n) S.ql hW).1 (h0 n)
-    exact ⟨S.pair, S.zero k1, fun y K h C L => (cls_res (hQ n) S.ql hW).2 (S.cls k1 y.2 C L)⟩
+    exact ⟨S.pair, S.zero k1, fun y K h C L => (cls_res (hQ n) S.ql hW).2 (S.cls k1 y.property C L)⟩
 
 end MLC.TnE

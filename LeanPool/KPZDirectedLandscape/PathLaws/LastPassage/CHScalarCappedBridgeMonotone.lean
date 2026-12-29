@@ -303,7 +303,7 @@ private theorem bridge_lower_touch_null (T : ℝ≥0) (hT : (0 : ℝ) < T)
     rw [he, brownianBridgePath_end] at ht
     exact hb.ne ht.symm
   exact hw ⟨fun u => by rw [← hgap]; exact sub_nonneg.mpr (hle u),
-    t, lt_of_le_of_ne t.2.1 hzero.symm, lt_of_le_of_ne t.2.2 hend,
+    t, lt_of_le_of_ne t.property.1 hzero.symm, lt_of_le_of_ne t.property.2 hend,
     (hgap w t).symm.trans (sub_eq_zero.mpr ht)⟩
 
 private theorem bridge_negation (T : ℝ≥0) (hT : (0 : ℝ) < T) (a b : ℝ) :
@@ -560,7 +560,7 @@ theorem ch_scalar_bridge_remove_lower_wall {L R : ℝ} (hLR : L < R)
   let T : ℝ≥0 := ⟨R - L, sub_nonneg.mpr hLR.le⟩
   have hT : (0 : ℝ) < T := sub_pos.mpr hLR
   let j : C(Icc (0 : ℝ) (T : ℝ), Icc L R) := ⟨fun t => ⟨L + t.val,
-    by linarith only [t.2.1], by have ht : t.val ≤ R - L := t.2.2; linarith only [ht]⟩,
+    by linarith only [t.property.1], by linarith only [show t.val ≤ R - L from t.property.2]⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
   let U := bridgeTimeChange hLR
   let P := (brownianBridgeLaw hT a b standardWienerPathLaw :

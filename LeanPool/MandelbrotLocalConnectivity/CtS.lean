@@ -166,7 +166,7 @@ lemma gap_liftS {c d : ℝ} (hG : Gap (VisS F K n P t γ a m) c d) {Y : R.Disk}
     Icc c d ⊆ connectedComponentIn (BaseS F K n U γ s) c ∧
       ∃ ψ,
         LiftOnS h C.Q Y γ (connectedComponentIn (BaseS F K n U γ s) c) ψ ∧
-          (ψ c).im = t ∧ (BadS R C t γ c d → h Y.1.1 - η < (ψ d).im) :=
+          (ψ c).im = t ∧ (BadS R C t γ c d → h Y.val.1 - η < (ψ d).im) :=
   by
   have hcd := hG.2.2.1
   have hfree := gap_free H hG
@@ -215,7 +215,7 @@ lemma far_pt {c d : ℝ} (hG : Gap (VisS F K n P t γ a m) c d) (hb : BadS R C t
         rw [h2]
         linarith, by
         simp only [comp_apply]
-        linarith [H.thin.lt Y.1.1]⟩)
+        linarith [H.thin.lt Y.val.1]⟩)
   simp only [comp_apply] at hy'
   refine ⟨y, hy, fun h4 => ?_⟩
   obtain ⟨j, h4⟩ := mem_iUnion.1 h4
@@ -258,7 +258,7 @@ lemma triv_sameS {c d : ℝ} (hG : Gap (VisS F K n P t γ a m) c d) (hb : ¬BadS
       (h1.eq d hdJ) with
     h3 | h3
   · exact h3.1
-  · linarith [H.le_η, H.η_le, H.pos, H.thin.lt Y.1.1]
+  · linarith [H.le_η, H.η_le, H.pos, H.thin.lt Y.val.1]
 
 omit hU in
 /-- Between two visits without a bad gap the disk does not change. -/
@@ -340,8 +340,8 @@ structure WalkS (R : FrameS F x₀ K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ
   lift : ℕ → ℝ → ℂ
   lift_on : ∀ i < N, LiftOnS h C.Q (src i) γ (J i) (lift i)
   lift_start : ∀ i < N, (lift i (c i)).im = t
-  lift_end : ∀ i, i + 1 < N → h (src i).1.1 - η < (lift i (d i)).im
-  lift_last : ∀ i, i + 1 = N → Tendsto (fun y => (lift i y).im) (𝓝[<] s) (𝓝 (h (src i).1.1))
+  lift_end : ∀ i, i + 1 < N → h (src i).val.1 - η < (lift i (d i)).im
+  lift_last : ∀ i, i + 1 = N → Tendsto (fun y => (lift i y).im) (𝓝[<] s) (𝓝 (h (src i).val.1))
 
 section Walk
 variable (T : StripsS R U h P) {hn : (n : ZMod p) = 0} {t₀ η t : ℝ}
@@ -502,7 +502,7 @@ theorem exists_walkS : Nonempty (WalkS R h P C η t γ (R.prim hn i₀) a s) := 
   have hlift : ∀ i, ∃ ψ, i < N → LiftOnS h C.Q (src i) γ (connectedComponentIn (BaseS F K n U γ s)
       (c i)) ψ ∧ (ψ (c i)).im = t ∧ Ico (c i) (d i) ⊆ connectedComponentIn (BaseS F K n U γ s)
       (c i) ∧
-      (i + 1 < N → d i ∈ connectedComponentIn (BaseS F K n U γ s) (c i) ∧ h (src i).1.1 - η < (ψ
+      (i + 1 < N → d i ∈ connectedComponentIn (BaseS F K n U γ s) (c i) ∧ h (src i).val.1 - η < (ψ
           (d i)).im) := fun i => by
     by_cases hi : i < N
     swap
@@ -541,7 +541,7 @@ theorem exists_walkS : Nonempty (WalkS R h P C η t γ (R.prim hn i₀) a s) := 
     have h1 : ∀ᶠ y in 𝓝[<] s, y ∈ connectedComponentIn (BaseS F K n U γ s) (c i) := by
       filter_upwards [Ioo_mem_nhdsLT (hcI i hi').2] with y hy
       exact (hψ i hi').2.2.1 ⟨hy.1.le, by rw [hd2 i hi]; exact hy.2⟩
-    refine im_top (T.cov (src i).1.1) (T.KU _) (h1.mono fun y hy => (hψ i hi').1.mem y hy)
+    refine im_top (T.cov (src i).val.1) (T.KU _) (h1.mono fun y hy => (hψ i hi').1.mem y hy)
         fun A hA hAc => ?_
     filter_upwards [h1, Z.esc A hA hAc] with y hy h2
     rwa [← C.g_Q _ _ ((hψ i hi').1.mem y hy), (hψ i hi').1.eq y hy]

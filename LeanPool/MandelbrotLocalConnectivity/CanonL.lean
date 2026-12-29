@@ -313,14 +313,14 @@ theorem outerCoverExists (hU : PlaneUnif) (hRM : Ident.RiemannMapping) : OuterCo
   refine ⟨h, fun z => τ (Q z), A.h_pos, τd.comp A.diff A.maps, fun z hz => by simp only [A.period
       z hz], ⟨fun z hz => τY _ (A.maps hz), ?_⟩, fun z hz w hw e => ?_, fun C hC hCc => ?_⟩
   · let g : ((N ∪ E)ᶜ : Set ℂ) ≃ₜ (U \ ⋃ i, K i : Set ℂ) :=
-      { toFun := fun v => ⟨τ v, τY v v.2⟩
-        invFun := fun x => ⟨σ x, σY x x.2⟩
-        left_inv := fun v => Subtype.ext (στY v v.2)
-        right_inv := fun x => Subtype.ext (τσ x (YK x.2))
+      { toFun := fun v => ⟨τ v, τY v v.property⟩
+        invFun := fun x => ⟨σ x, σY x x.property⟩
+        left_inv := fun v => Subtype.ext (στY v v.property)
+        right_inv := fun x => Subtype.ext (τσ x (YK x.property))
         continuous_toFun := (τd.continuousOn.comp_continuous continuous_subtypeVal fun v =>
-            v.2).subtype_mk _
+            v.property).subtype_mk _
         continuous_invFun := ((σc.mono YK).comp_continuous continuous_subtypeVal fun v =>
-            v.2).subtype_mk _ }
+            v.property).subtype_mk _ }
     exact (A.covering hYo).homeomorph_comp g
   · have hs : S (h / 2) ⊆ S h := S_mono (by linarith [A.h_pos])
     refine (A.collar Nc Nconn hd).inj z hz w hw ?_

@@ -353,7 +353,7 @@ lemma based_rot {Y : Set ℂ} {α : ℂ} {P Q : ℂ → ℂ} (h : Moving.Based Y
           fun z => z ∈ ball (0 : ℂ) 1) hm)
     refine cast (congrArg (fun g => IsCoveringMapOn g Y) ?_) h1
     funext z
-    exact hQ z (mem_ball_zero_iff.1 z.2)
+    exact hQ z (mem_ball_zero_iff.1 z.property)
   · rw [← hQ u (mem_ball_zero_iff.1 hu)]; exact h.maps _ ((hm u).1 hu)
   · rw [← hQ 0 (by simp), mul_zero]; exact h.zero
 

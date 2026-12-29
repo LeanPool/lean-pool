@@ -3348,7 +3348,7 @@ theorem smallCopy [T.Quarter] {𝒦 : List T.P → M → Set ℂ} (S : SmallJuli
     | cons j v ih => exact (T.cont j).comp ih
   have : PreconnectedSpace M := isPreconnected_iff_preconnectedSpace.1 hM
   refine
-    ⟨T.one_le_wordPeriod _, by rintro _ ⟨x, -, rfl⟩; exact x.2,
+    ⟨T.one_le_wordPeriod _, by rintro _ ⟨x, -, rfl⟩; exact x.property,
       ⟨⟨_, ⟨_, ⟨⟨0, zero_mem_M⟩, rfl⟩, rfl⟩⟩,
         (isPreconnected_range (hcont _)).image _ continuous_subtypeVal.continuousOn⟩,
       ⟨_, ⟨⟨0, zero_mem_M⟩, rfl⟩, rfl⟩, h0, key fun y => ?_, key fun y => ?_,

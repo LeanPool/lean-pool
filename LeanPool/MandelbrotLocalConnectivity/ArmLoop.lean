@@ -321,7 +321,7 @@ lemma _root_.MLC.Cusp.Univ.path_lift (h : Univ X P) (hX : IsOpen X) {γ : I → 
   choose! r hr hrX using fun x (hx : x ∈ X) => Metric.isOpen_iff.1 hX x hx
   obtain ⟨t, t0, tm, ⟨N, hN⟩, ht⟩ :=
     exists_monotone_Icc_subset_open_cover_unitInterval (ι := X) (c := fun x =>
-      γ ⁻¹' ball x.1 (r x.1)) (fun x => isOpen_ball.preimage hγ)
+      γ ⁻¹' ball x.val (r x.val)) (fun x => isOpen_ball.preimage hγ)
       (fun s _ =>
         mem_iUnion.2
           ⟨⟨γ s, hγX s⟩, show γ s ∈ ball (γ s) (r (γ s)) from mem_ball_self (hr _ (hγX s))⟩)
@@ -345,7 +345,7 @@ lemma _root_.MLC.Cusp.Univ.path_lift (h : Univ X P) (hX : IsOpen X) {γ : I → 
       have hm : t m ∈ Icc 0 (t m) := ⟨bot_le, le_rfl⟩
       have hmm : t m ≤ t (m + 1) := tm m.le_succ
       obtain ⟨s, k1, k2, k3, k4⟩ :=
-        h.disk_section (hr _ x.2) (hrX _ x.2) (h2 _ hm).1
+        h.disk_section (hr _ x.property) (hrX _ x.property) (h2 _ hm).1
           (by rw [(h2 _ hm).2]; exact hx ⟨le_rfl, hmm⟩)
       rw [(h2 _ hm).2] at k4
       refine ⟨fun u => if u ≤ t m then δ u else s (γ u), ?_, fun u hu => ?_, by simp [h3]⟩
@@ -382,7 +382,7 @@ theorem _root_.MLC.Cusp.Univ.lift_convex (h : Univ X P) (hX : IsOpen X) {K : Set
   classical
   have hmem : ∀ x : I × K, y₀ + ((x.1 : ℝ) : ℂ) * (x.2 - y₀) ∈ K := fun x =>
     by
-    have := hK hy₀ x.2.2 (sub_nonneg.2 x.1.2.2) x.1.2.1 (by ring)
+    have := hK hy₀ x.2.property (sub_nonneg.2 x.1.property.2) x.1.property.1 (by ring)
     convert this using 1
     simp only [Complex.real_smul]; push_cast; ring
   have hc : Continuous fun x : I × K => g (y₀ + ((x.1 : ℝ) : ℂ) * (x.2 - y₀)) :=
@@ -396,8 +396,8 @@ theorem _root_.MLC.Cusp.Univ.lift_convex (h : Univ X P) (hX : IsOpen X) {K : Set
   have hq : IsLocalHomeomorph q :=
     by
     refine IsLocalHomeomorph.mk _ fun z => ?_
-    have hs := (h.diff.analyticAt (isOpen_ball.mem_nhds z.2)).hasStrictDerivAt
-    let e := (hs.hasStrictFDerivAt_equiv (h.deriv_ne z z.2)).toOpenPartialHomeomorph P
+    have hs := (h.diff.analyticAt (isOpen_ball.mem_nhds z.property)).hasStrictDerivAt
+    let e := (hs.hasStrictFDerivAt_equiv (h.deriv_ne z z.property)).toOpenPartialHomeomorph P
     let i :=
       (isOpen_ball (x := (0 : ℂ)) (ε :=
             1)).isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
@@ -426,7 +426,7 @@ theorem _root_.MLC.Cusp.Univ.lift_convex (h : Univ X P) (hX : IsOpen X) {K : Set
       rw [hG y hy, h3]
       simp, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : K.domRestrict G = fun y => δ y 1 := funext fun y => hG y y.2
+    have : K.domRestrict G = fun y => δ y 1 := funext fun y => hG y y.property
     rw [this]
     exact continuous_subtypeVal.comp (hcont.comp (Continuous.prodMk_right (1 : I)))
   · rw [hG y₀ hy₀, ← h4 ⟨y₀, hy₀⟩]
@@ -944,7 +944,7 @@ lemma exists_log_path {J : ℝ → ℂ} (hJ : ContinuousOn J (Icc 0 1)) {q : ℂ
   set g : ℝ → ℂ := IccExtend (zero_le_one' ℝ) ((Icc 0 1).domRestrict J) with hg
   have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.1 hJ).Icc_extend'
   have hge : ∀ t ∈ Icc (0 : ℝ) 1, g t = J t := fun t ht => IccExtend_of_mem _ _ ht
-  have hne : ∀ t, g t - q ≠ 0 := fun t => sub_ne_zero.2 (hq _ (projIcc 0 1 zero_le_one t).2)
+  have hne : ∀ t, g t - q ≠ 0 := fun t => sub_ne_zero.2 (hq _ (projIcc 0 1 zero_le_one t).property)
   obtain ⟨L, h1, h2⟩ :=
     Complex.exists_continuousOn_eqOn_exp_comp (X := ℝ) (U := univ) simply_univ isOpen_univ
       (g := fun t => g t - q) (by fun_prop) (by rintro ⟨t, -, ht⟩; exact hne t ht)
@@ -1506,13 +1506,13 @@ lemma exists_simple_loop {J : ℝ → ℂ} (hJ : ContinuousOn J (Icc 0 1))
   choose! V hVo hV hVi using hloc
   obtain ⟨δ, hδ, hL⟩ :=
     lebesgue_number_lemma_of_metric (s := Icc (0 : ℝ) 1) (c := fun i : Icc (0 : ℝ) 1 => V i)
-      isCompact_Icc (fun i => hVo i i.2) (fun t ht => mem_iUnion.2 ⟨⟨t, ht⟩, hV t ht⟩)
+      isCompact_Icc (fun i => hVo i i.property) (fun t ht => mem_iUnion.2 ⟨⟨t, ht⟩, hV t ht⟩)
   have hfar : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, J s = J t → s < t → δ ≤ t - s :=
     fun s hs t ht h hst => by
     by_contra! hc
     obtain ⟨i, hi⟩ := hL s hs
     have :=
-      hVi i i.2 ⟨hi (mem_ball_self hδ), hs⟩
+      hVi i i.property ⟨hi (mem_ball_self hδ), hs⟩
         ⟨hi (by rw [mem_ball, Real.dist_eq, abs_of_pos] <;> linarith), ht⟩ h
     linarith
   let K : Set (ℝ × ℝ) :=
@@ -2411,11 +2411,11 @@ theorem loop_of_net (hO : OuterBoundary) {E : Set ℂ} (hE : E.Finite) (hE' : E.
     obtain ⟨ℓ, hℓ, hℓe⟩ := exists_log_disk hg (hgw i)
     -- lift the curve
     have hJc' : Continuous fun t : unitInterval => J t := hJc.comp_continuous
-        continuous_subtypeVal fun t => t.2
+        continuous_subtypeVal fun t => t.property
     obtain ⟨u₀, hu₀, hu₀'⟩ := hJY 0 ⟨le_rfl, zero_le_one⟩
     obtain ⟨δ, hδc, hδ1, hδP, hδ0⟩ := hP.path_lift hYo hJc' (fun t => by
-      obtain ⟨u, h1, h2⟩ := hJY t t.2; rw [← h2]; exact hP.maps (mem_ball1.2 h1)) hu₀ hu₀'
-    choose b hb hbn using fun t : unitInterval => hnear t t.2
+      obtain ⟨u, h1, h2⟩ := hJY t t.property; rw [← h2]; exact hP.maps (mem_ball1.2 h1)) hu₀ hu₀'
+    choose b hb hbn using fun t : unitInterval => hnear t t.property
     have : ∀ t : unitInterval, ∃ a : ℂ, ‖a‖ < 1 ∧ P a = g (b t) ∧ dd (δ t) a ≤ ρ + 3 := fun t =>
       Near.at hP (hδ1 t) (by rw [hδP t]; exact hbn t)
     choose a ha haP had using this
@@ -3769,13 +3769,13 @@ theorem loop_quant (hU : Uniformization) (hJI : JordanIndex) (hO : OuterBoundary
         hPo hPb hPc hΓ
     (ι := {i : ℤ // ¬ (G.n : ℤ) ∣ i - 1}) (w := fun i => G.w i) (Δ := fun i => G.Δ i)
         (fun i => G.W_sub _ ⟨i, rfl⟩)
-    (fun i => (G.windData h i.2).gw) (fun i => (convex_ball _ _).isPreconnected)
+    (fun i => (G.windData h i.property).gw) (fun i => (convex_ball _ _).isPreconnected)
     (fun i => mem_ball_self (div_pos (spacing_pos G.W_finite G.W_nontrivial _) hC0))
     (fun i z hz b hb hnear => hsepc (G.sep hU hC hP hz hb hnear))
     (fun i Φ ℓ hΦ hΦe hℓ hℓe u v b b' hu hv hb hb' e1 e2 hd =>
-      no_winding hJI (G.windData h i.2) (r := 1 / (4 * C)) (by positivity)
+      no_winding hJI (G.windData h i.property) (r := 1 / (4 * C)) (by positivity)
           (by rw [div_le_one (by positivity)]; linarith)
-        (fun b hb P hP h0 => G.inj_at_arm hC hb hP h0) hP hΦ hΦe hℓ hℓe (hvar G i i.2 ℓ hℓ
+        (fun b hb P hP h0 => G.inj_at_arm hC hb hP h0) hP hΦ hΦe hℓ hℓe (hvar G i i.property ℓ hℓ
             hℓe) (by push_cast; exact hcond) hu hv hb hb' e1 e2 hd)
   refine ⟨J, j1, j2, j3, j4, j5, j6, j7.trans ?_⟩
   rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num, ← ENNReal.ofReal_mul (by norm_num)]

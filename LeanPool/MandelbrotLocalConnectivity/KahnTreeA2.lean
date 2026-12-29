@@ -203,7 +203,7 @@ lemma path_X {E : Set ℂ} {K : Set ℂ} {o : ℂ} {Y : Set ℂ} (g : C(I, ℂ))
     fun t =>
     by
     refine closure_mono hs (image_closure_subset_closure_image g.continuous ⟨t, ?_, rfl⟩)
-    rw [closure_Ioo zero_ne_one]; exact ⟨t.2.1, t.2.2⟩
+    rw [closure_Ioo zero_ne_one]; exact ⟨t.property.1, t.property.2⟩
   exact
     ⟨_, ⟨g m, h m ((hI m).1 hm).1 ((hI m).1 hm).2, rfl⟩, hc 0, hc 1, fun t t0 t1 =>
       hs ⟨t, (hI t).2 ⟨t0, t1⟩, rfl⟩⟩
@@ -227,9 +227,9 @@ lemma loop_triv {l : ℕ} {X : Set ℂ} (hX : IsX (fill a) φ 0 (YY a l) (DT a p
   have hcont : Continuous fun z : I × I => c (g z.2) (g 0) (z.1 : ℝ) := by
     refine
       c1.comp_continuous (f := fun z : I × I => (g z.2, g 0, (z.1 : ℝ))) (by fun_prop)
-        fun z => ⟨hgQ _, hq, z.1.2⟩
+        fun z => ⟨hgQ _, hq, z.1.property⟩
   have hself : ∀ s : I, c (g 0) (g 0) s = g 0 := fun s => by
-    have := c2 _ hq _ hq s s.2; rwa [B.A.self (B.A.sub hq)] at this
+    have := c2 _ hq _ hq s s.property; rwa [B.A.self (B.A.sub hq)] at this
   refine
     ⟨inc.comp ⟨_, hcont⟩, fun t => ?_, fun s hs => ⟨?_, ?_, fun t t0 t1 => ?_⟩, fun t => ?_⟩
   · change ((c (g t) (g 0) ((0 : I) : ℝ) : ℂ) : Sph) = _
@@ -242,9 +242,9 @@ lemma loop_triv {l : ℕ} {X : Set ℂ} (hX : IsX (fill a) φ 0 (YY a l) (DT a p
     have hF : c (g t) (g 0) (s : ℝ) ∈ DT a p l := (coe_Fl hS hBJ a p φ Mo l _).1 hF
     have hne : g t ≠ g 0 := fun e => (hX.sub (h t t0 t1)).2 (e ▸ g0.2)
     refine
-      (hX.sub (B.half hX (h t t0 t1) g0.1 (c2 _ (hgQ t) _ hq s s.2) fun e => hs ?_)).2 hF
+      (hX.sub (B.half hX (h t t0 t1) g0.1 (c2 _ (hgQ t) _ hq s s.property) fun e => hs ?_)).2 hF
     have h1 : c (g t) (g 0) s = c (g t) (g 0) 1 := by rw [c4 _ (hgQ t) _ hq]; exact e
-    exact Subtype.ext (c5 _ (hgQ t) _ hq hne s.2 (right_mem_Icc.2 zero_le_one) h1)
+    exact Subtype.ext (c5 _ (hgQ t) _ hq hne s.property (right_mem_Icc.2 zero_le_one) h1)
   · refine (coe_Fl hS hBJ a p φ Mo l _).2 ?_
     change c (g t) (g 0) ((1 : I) : ℝ) ∈ _
     rw [Set.Icc.coe_one, c4 _ (hgQ t) _ hq]; exact g0.2
@@ -289,14 +289,14 @@ lemma ed_arc {l : ℕ} {x y : ℂ} (h : Ed (fill a) φ 0 (YY a l) (DT a p l) x y
   obtain ⟨c, c1, c2, c3, c4, c5⟩ := B.A.geod
   have hcont : Continuous fun t : I => c x y (t : ℝ) :=
     c1.comp_continuous (f := fun t : I => (x, y, (t : ℝ))) (by fun_prop) fun t =>
-      ⟨h.xQ, h.yQ, t.2⟩
+      ⟨h.xQ, h.yQ, t.property⟩
   let e : C(I, ℂ) := ⟨_, hcont⟩
   have e0 : e 0 = x := c3 _ h.xQ _ h.yQ
   have e1 : e 1 = y := c4 _ h.xQ _ h.yQ
   have hinj : Function.Injective e := fun s t hst =>
-    Subtype.ext (c5 _ h.xQ _ h.yQ h.ne s.2 t.2 hst)
+    Subtype.ext (c5 _ h.xQ _ h.yQ h.ne s.property t.property hst)
   have hint : ∀ t, t ≠ 0 → t ≠ 1 → e t ∉ DT a p l := fun t t0 t1 =>
-    h.int _ (c2 _ h.xQ _ h.yQ t t.2) (fun h' => t0 (hinj (h'.trans e0.symm))) fun h' =>
+    h.int _ (c2 _ h.xQ _ h.yQ t t.property) (fun h' => t0 (hinj (h'.trans e0.symm))) fun h' =>
       t1 (hinj (h'.trans e1.symm))
   have hP : Proper ((𝕊).Fl l) (inc.comp e) :=
     ⟨(coe_Fl hS hBJ a p φ Mo l _).2 (e0 ▸ h.xE), (coe_Fl hS hBJ a p φ Mo l _).2 (e1 ▸ h.yE),
@@ -312,7 +312,7 @@ lemma ed_arc {l : ℕ} {x y : ℂ} (h : Ed (fill a) φ 0 (YY a l) (DT a p l) x y
     rw [comp_coe hS hBJ Mo l (e0 ▸ h.xE), comp_coe hS hBJ Mo l (e1 ▸ h.yE), e0, e1] at h1
     exact B.ends' h (jj_inj h1)
   · have h1 : e t ∈ (f a)^[l] ⁻¹' tree a p φ := by
-      rw [pre_tree M hJ hAF]; exact Or.inr (B.A.seg_sub h.xQ h.yQ (c2 _ h.xQ _ h.yQ t t.2))
+      rw [pre_tree M hJ hAF]; exact Or.inr (B.A.seg_sub h.xQ h.yQ (c2 _ h.xQ _ h.yQ t t.property))
     exact ⟨_, h1, (AlignM.it_coe a l _).symm⟩
 
 /-- the edges of the graph `ℋ_l` are the arcs of the tree between two disks -/
@@ -366,9 +366,9 @@ lemma hom_X {l : ℕ} {X : Set ℂ} (hX : IsX (fill a) φ 0 (YY a l) (DT a p l) 
   have hcont : Continuous fun z : I × I => c (g z.2) (g' z.2) (z.1 : ℝ) := by
     refine
       c1.comp_continuous (f := fun z : I × I => (g z.2, g' z.2, (z.1 : ℝ))) (by fun_prop)
-        fun z => ⟨q _, q' _, z.1.2⟩
+        fun z => ⟨q _, q' _, z.1.property⟩
   have hself : ∀ t : I, g t = g' t → ∀ s : I, c (g t) (g' t) s = g t := fun t e s => by
-    have := c2 _ (q t) _ (q' t) s s.2; rw [← e, B.A.self (B.A.sub (q t))] at this; rw [← e];
+    have := c2 _ (q t) _ (q' t) s s.property; rw [← e, B.A.self (B.A.sub (q t))] at this; rw [← e];
     exact this
   refine
     AmpFinal.hom_iff.2
@@ -386,7 +386,7 @@ lemma hom_X {l : ℕ} {X : Set ℂ} (hX : IsX (fill a) φ 0 (YY a l) (DT a p l) 
     exact
       (hX.sub
             (B.A.conv hX.pre (hX.sub.trans sdiff_subset) (h t t0 t1) (h' t t0 t1)
-              (c2 _ (q t) _ (q' t) s s.2))).2
+              (c2 _ (q t) _ (q' t) s s.property))).2
         hF
 
 /-- **`KahnTree.blocks`** [Kah06, 4.3, 4.7]: the graph `ℋ_l` is a tree of complete graphs, and

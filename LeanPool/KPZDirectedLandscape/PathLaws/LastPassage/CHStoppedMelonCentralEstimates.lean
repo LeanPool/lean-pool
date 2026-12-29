@@ -40,8 +40,8 @@ noncomputable def chInnerTime (d : ℝ) (hd : 3 ≤ d) : C(Icc (0 : ℝ) 1, Icc 
       have hspan : 0 ≤ 1 - 1 / d - 1 / d := by linarith
       dsimp [chInnerLeft, chInnerRight]
       constructor
-      · linarith [mul_nonneg hspan u.2.1]
-      · linarith [mul_nonneg hspan (sub_nonneg.mpr u.2.2)]⟩
+      · linarith [mul_nonneg hspan u.property.1]
+      · linarith [mul_nonneg hspan (sub_nonneg.mpr u.property.2)]⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
     fun_prop
@@ -131,8 +131,8 @@ theorem ch_inner_clock_identity {a b : ℝ} (hd : 3 ≤ b - a)
   -- The outer duration is nonzero, so the two affine expressions agree.
   ext u
   simp only [ContinuousMap.comp_apply, hj]
-  change a + (b - a) * (1 / (b - a) + (1 - 1 / (b - a) - 1 / (b - a)) * u.1) =
-    a + 1 + (b - 1 - (a + 1)) * u.1
+  change a + (b - a) * (1 / (b - a) + (1 - 1 / (b - a) - 1 / (b - a)) * u.val) =
+    a + 1 + (b - 1 - (a + 1)) * u.val
   field_simp [show b - a ≠ 0 by linarith]
   ring
 
@@ -219,9 +219,9 @@ private theorem ch_physical_wall_certificate {a b : ℝ} (h : a < b) (K : NNReal
     change wall (bridgeUnitTime h u) ≤ _ at hl hr
     rw [← hf, hends.1] at hl
     rw [← hf, hends.2] at hr
-    change f (a + (b - a) * u.1) ≤ _ at hl hr
-    change f (a + (b - a) * u.1) ≤ f a + (K : ℝ) * (a + (b - a) * u.1 - a) ∧
-      f (a + (b - a) * u.1) ≤ f b + (K : ℝ) * (b - (a + (b - a) * u.1))
+    change f (a + (b - a) * u.val) ≤ _ at hl hr
+    change f (a + (b - a) * u.val) ≤ f a + (K : ℝ) * (a + (b - a) * u.val - a) ∧
+      f (a + (b - a) * u.val) ≤ f b + (K : ℝ) * (b - (a + (b - a) * u.val))
     constructor
     · convert hl using 1; ring
     · convert hr using 1; ring
@@ -239,7 +239,7 @@ taking a countable union of the closed-threshold tests below the cutoff. -/
 theorem measurableSet_chStrictSmallGap {s t : ℝ} (n : ℕ) (δ : ℝ) :
     MeasurableSet (chStrictSmallGap (s := s) (t := t) n δ) := by
   have heq : chStrictSmallGap (s := s) (t := t) n δ =
-      ⋃ q : {q : ℚ // (q : ℝ) < δ}, chCentralSmallGap n (q.1 : ℝ) := by
+      ⋃ q : {q : ℚ // (q : ℝ) < δ}, chCentralSmallGap n (q.val : ℝ) := by
     ext p
     simp only [chStrictSmallGap, chCentralSmallGap, mem_ofPred_eq, mem_iUnion]
     constructor
@@ -247,9 +247,9 @@ theorem measurableSet_chStrictSmallGap {s t : ℝ} (n : ℕ) (δ : ℝ) :
       obtain ⟨q, hq, hδ⟩ := exists_rat_btwn hu
       exact ⟨⟨q, hδ⟩, i, u, hq.le⟩
     · rintro ⟨q, i, u, hu⟩
-      exact ⟨i, u, hu.trans_lt q.2⟩
+      exact ⟨i, u, hu.trans_lt q.property⟩
   rw [heq]
-  exact MeasurableSet.iUnion fun q => measurableSet_chCentralSmallGap n q.1
+  exact MeasurableSet.iUnion fun q => measurableSet_chCentralSmallGap n q.val
 
 private theorem ch_inner_gap_test {n : ℕ} {a b : ℝ} (hd : 3 ≤ b - a)
     (j : C(Icc (a + 1) (b - 1), Icc a b)) (hj : ∀ u, (j u : ℝ) = u)
@@ -275,9 +275,9 @@ noncomputable def chGuardedInnerLowAcceptance {N n : ℕ} {T U V : ℝ} (hT : 0 
     let hg := chGuardedSupport_guards hT hk hU hV M X
     let inc : C(Icc l r, Icc U V) :=
       ⟨inclusion (Icc_subset_Icc hg.1.1.le hg.1.2.2.le), continuous_inclusion _⟩
-    (fun i => (X (rescaledMelonTopRow hk.le i).1).comp inc) ∈
+    (fun i => (X (rescaledMelonTopRow hk.le i).val).comp inc) ∈
       chInnerLowAcceptance hg.2.2.1
-        ((X (rescaledMelonLowerRow hk).1).comp inc) δ}
+        ((X (rescaledMelonLowerRow hk).val).comp inc) δ}
 
 private theorem ch_stopped_good_mass {Ω D S : Type*}
     [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace S]
@@ -363,10 +363,10 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
           let r := chGuardedSupportRight hT hk hU.le hV.le M X
           let hg := (chGuardedSupport_guards hT hk hU hV M X).2
           let sub := Icc_subset_Icc hg.1.le hg.2.2.le
-          (fun i => (X (rescaledMelonTopRow hk.le i).1).comp ⟨inclusion sub, continuous_inclusion
+          (fun i => (X (rescaledMelonTopRow hk.le i).val).comp ⟨inclusion sub, continuous_inclusion
             sub⟩) ∈ chStrictSmallGap (s := l + 1) (t := r - 1) n δ}
         let sub : Icc (-T) T ⊆ Icc U V := Icc_subset_Icc (by linarith) (by linarith)
-        let core := (fun X i => (X (rescaledMelonTopRow hk.le i).1).comp
+        let core := (fun X i => (X (rescaledMelonTopRow hk.le i).val).comp
           ⟨inclusion sub, continuous_inclusion sub⟩) ⁻¹' chStrictSmallGap n δ
         (MeasurableSet low ∧ P.real low < ε) ∧
           (MeasurableSet central ∧ P.real central < ε) ∧ MeasurableSet core ∧ P.real core < ε := by
@@ -401,11 +401,11 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
     ⟨(left X, right X), (hg X).1.le, (hg X).2.1, (hg X).2.2.le⟩
   let q (X : Ω) : {p : ℝ × ℝ // U ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ V} :=
     ⟨(left X, right X), (hg X).1.le, (hg X).2.1.le, (hg X).2.2.le⟩
-  let w (X : Ω) := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) (q X)
-  let Y : Ω → S := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) (q X)
-  let x := fun (X : Ω) i => X (rescaledMelonTopRow hk.le i).1
+  let w (X : Ω) := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) (q X)
+  let Y : Ω → S := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) (q X)
+  let x := fun (X : Ω) i => X (rescaledMelonTopRow hk.le i).val
     ⟨left X, (hg X).1.le, ((hg X).2.1.trans (hg X).2.2).le⟩
-  let y := fun (X : Ω) i => X (rescaledMelonTopRow hk.le i).1
+  let y := fun (X : Ω) i => X (rescaledMelonTopRow hk.le i).val
     ⟨right X, ((hg X).1.trans (hg X).2.1).le, (hg X).2.2.le⟩
   have hx (X : Ω) : (fun i => Y X i ⟨0, by norm_num⟩) = x X := by
     simp only [Y, x, rescaledMelonAffineReadout, ContinuousMap.coe_mk, q, mul_zero, add_zero]
@@ -438,8 +438,8 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
     have hr : T + 2 - 1 / 2 ≤ right X := le_max_right _ _
     linarith
   have hlow : (fun X => (O X, Y X)) ⁻¹' Ltest = low := Set.ext fun X =>
-    ch_inner_low_acceptance_test (hd_all X) ((X (rescaledMelonLowerRow hk).1).comp (inc X))
-      (fun i => (X (rescaledMelonTopRow hk.le i).1).comp (inc X)) δ
+    ch_inner_low_acceptance_test (hd_all X) ((X (rescaledMelonLowerRow hk).val).comp (inc X))
+      (fun i => (X (rescaledMelonTopRow hk.le i).val).comp (inc X)) δ
   have hsample := (hO.mono hm le_rfl).prodMk
     (rescaledMelonStoppingInterior_readout_measurable hk.le U V left right hg hstop)
   have hcentral : (fun X => (O X, Y X)) ⁻¹' Gtest = central := by
@@ -447,7 +447,7 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
     let sub : Icc (left X + 1) (right X - 1) ⊆ Icc (left X) (right X) :=
       Icc_subset_Icc (by linarith) (by linarith)
     exact ch_inner_gap_test (hd_all X) ⟨inclusion sub, continuous_inclusion sub⟩ (fun _ => rfl)
-      (fun i => (X (rescaledMelonTopRow hk.le i).1).comp (inc X)) δ
+      (fun i => (X (rescaledMelonTopRow hk.le i).val).comp (inc X)) δ
   have hcore : MeasurableSet core := (measurableSet_chStrictSmallGap n δ).preimage <|
     Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
       (ContinuousMap.measurable_eval (inclusion coreSub u)).comp (measurable_pi_apply _)
@@ -457,9 +457,10 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
     have hb : chStoppedBoundaryGood n T M (left X) (right X) (w X) (x X) (y X) := hX
     obtain ⟨hd, hu, _⟩ := ch_stoppedBoundaryGood_geometry hT _ _ _ hb
     obtain ⟨_, _, _, _, hs, hox, hoy, hwx, hwy, hrange⟩ := hb
-    let wallX := (X (rescaledMelonLowerRow hk).1).comp (inc X)
+    let wallX := (X (rescaledMelonLowerRow hk).val).comp (inc X)
     let f : ℝ → ℝ := fun t => wallX (projIcc _ _ (hg X).2.1.le t)
-    have hf (u : Icc (left X) (right X)) : f u = wallX u := congrArg wallX (projIcc_of_mem _ u.2)
+    have hf (u : Icc (left X) (right X)) : f u = wallX u :=
+        congrArg wallX (projIcc_of_mem _ u.property)
     have hfx : f (left X) < x X 0 := by
       rw [hf ⟨left X, le_rfl, (hg X).2.1.le⟩]
       simpa only [wallX, ContinuousMap.comp_apply, w, rescaledMelonAffineReadout,
@@ -501,8 +502,7 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
     have hmass (B : Set (D × S)) (hB : MeasurableSet B) : κ X (Prod.mk (O X) ⁻¹' B) = cond (μ (x
         X) (y X)) {z | (∀ u, StrictMono (fun i => z i u)) ∧ ∀ u : Icc (left X) (right X), f u < z
         0 u} (read ⁻¹' (Prod.mk (O X) ⁻¹' B)) := by
-      rw [hκeq X, hlaw, Measure.map_apply hread
-        (hB.preimage (measurable_const.prodMk measurable_id)), havoid]
+      rw [hκeq X, hlaw, Measure.map_apply hread (hB.preimage measurable_prodMk_left), havoid]
     constructor
     · -- For (31), the inner wall and pins are the actual restricted data.
       have hpre : read ⁻¹' (Prod.mk (O X) ⁻¹' Ltest) = chInnerLowAcceptance (by linarith) wallX δ
@@ -549,7 +549,7 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
   have hcoreSub : core ∩ E ⊆ central ∩ E := by
     rintro X ⟨⟨i, u, hu⟩, hX⟩
     have hsub := (ch_stoppedBoundaryGood_geometry hT _ _ _ hX).2.2
-    exact ⟨⟨i, ⟨u, hsub u.2⟩, hu⟩, hX⟩
+    exact ⟨⟨i, ⟨u, hsub u.property⟩, hu⟩, hX⟩
   exact ⟨⟨hlow ▸ hLtest.preimage hsample, ch_add_bad_exterior_budget P low E ε hlowGood hbad⟩,
     ⟨hcentral ▸ hGtest.preimage hsample, ch_add_bad_exterior_budget P central E ε hcentralGood
     hbad⟩, hcore, ch_add_bad_exterior_budget P core E ε ((measureReal_mono hcoreSub).trans_lt
@@ -588,10 +588,10 @@ theorem ch_guarded_shifted_modulus_bad_exterior {N n : ℕ} {T U V : ℝ} (hT : 
     let stop := fun l r (_ : U < l) (_ : l < r) (_ : r < V) =>
       chGuardedSupport_stopping_domain hT hk hU.le hV.le M 1 l r
     let q := fun X => ⟨(left X, right X), (hg X).1.le, (hg X).2.1.le, (hg X).2.2.le⟩
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) (q X)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) (q X)
     let x := fun X i => Y X i ⟨0, by norm_num⟩
     let y := fun X i => Y X i ⟨1, by norm_num⟩
-    let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) (q X)
+    let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) (q X)
     let F := fun X => Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
       (⟨right X - left X, sub_pos.mpr (hg X).2.1⟩, (x X i, y X i))
     let G := {X | (∀ i, |x X i| ≤ B) ∧ (∀ i, |y X i| ≤ B) ∧ ENNReal.ofReal δ ≤
@@ -608,7 +608,7 @@ theorem ch_guarded_shifted_modulus_bad_exterior {N n : ℕ} {T U V : ℝ} (hT : 
   -- Transfer the consumer's normalized acceptance mass to the physical cuts.
   ext X
   let sub : Icc (left X) (right X) ⊆ Icc U V := Icc_subset_Icc (hg X).1.le (hg X).2.2.le
-  let wall := (X (rescaledMelonLowerRow hk).1).comp
+  let wall := (X (rescaledMelonLowerRow hk).val).comp
     (⟨inclusion sub, continuous_inclusion sub⟩ : C(Icc (left X) (right X), Icc U V))
   have hmass := ch_inner_physical_acceptance_mass (hg X).2.1 wall (x X) (y X)
   rw [rescaledMelonFreeBridgeKernel_apply] at hmass

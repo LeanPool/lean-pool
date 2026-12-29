@@ -514,9 +514,9 @@ lemma yoc_turn (hΨ : Boettcher d Ψ) {l : ℕ} (hl0 : 0 < l) (hx : (f d)^[l] x 
       (fun i => hland _)
       (fun i j ⟨m, hm⟩ => by
         rcases lt_trichotomy (i : ℕ) j with h | h | h
-        · exact absurd ⟨m, hm⟩ (hdis _ _ h j.2)
+        · exact absurd ⟨m, hm⟩ (hdis _ _ h j.isLt)
         · exact Fin.ext h
-        · exact absurd ⟨-m, by push_cast; linarith⟩ (hdis _ _ h i.2))
+        · exact absurd ⟨-m, by push_cast; linarith⟩ (hdis _ _ h i.isLt))
       (A := fun i => A' i) (fun i => b1 _) (fun i s => b2 _ s) (Λ := fun _ =>
       q * L - 2 * π * I * ν) (fun i => b3 _)
       (fun i => by

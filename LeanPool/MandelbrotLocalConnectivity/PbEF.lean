@@ -201,7 +201,7 @@ theorem Hh.met (X₁ : Ctx c₁ n y₁ t t' y₁' K₁ Φ₁ b₁ ε₁ N₁)
     ((hM x _).congr one_pos (.of_forall fun a ha => H0_M ha) (H0_M hU)).le (by linarith)
   let P : Option (Fin n) → Set ℂ := fun o =>
     o.elim (Uo c₁ n y₁ y₁' t t')ᶜ fun i =>
-      (f c₁)^[i.1] '' closure (Sec' (Rb c₁) n y₁ y₁' t t')
+      (f c₁)^[i.val] '' closure (Sec' (Rb c₁) n y₁ y₁' t t')
   have hPc : ∀ o, IsClosed (P o) := fun o =>
     by
     rcases o with _ | i
@@ -212,23 +212,23 @@ theorem Hh.met (X₁ : Ctx c₁ n y₁ t t' y₁' K₁ Φ₁ b₁ ε₁ N₁)
     · obtain ⟨i, hi, z, hz, rfl⟩ := ha
       exact ⟨some ⟨i, hi⟩, ⟨z, subset_closure hz, rfl⟩⟩
     · exact ⟨none, ha⟩
-  have hnb : (⋃ o : { o // x ∈ P o }, P o.1) ∈ 𝓝 x :=
+  have hnb : (⋃ o : { o // x ∈ P o }, P o.val) ∈ 𝓝 x :=
     by
-    have h1 : ∀ o : { o // x ∉ P o }, (P o.1)ᶜ ∈ 𝓝 x := fun o =>
-      (hPc o.1).isOpen_compl.mem_nhds o.2
+    have h1 : ∀ o : { o // x ∉ P o }, (P o.val)ᶜ ∈ 𝓝 x := fun o =>
+      (hPc o.val).isOpen_compl.mem_nhds o.property
     filter_upwards [Filter.iInter_mem.2 h1] with a ha
     obtain ⟨o, ho⟩ := hPu a
     by_cases h : x ∈ P o
     · exact mem_iUnion.2 ⟨⟨o, h⟩, ho⟩
     · exact absurd ho (mem_iInter.1 ha ⟨o, h⟩)
   have hSQ :
-    ∀ o : { o // x ∈ P o }, SQ (H0 n t t' c₁ c₂ y₁ y₁' Mm Fh) (P o.1) x 1 (4 * Q) :=
+    ∀ o : { o // x ∈ P o }, SQ (H0 n t t' c₁ c₂ y₁ y₁' Mm Fh) (P o.val) x 1 (4 * Q) :=
     fun o => by
     obtain ⟨o, ho⟩ := o
     rcases o with _ | i
     · exact hC0
     · obtain ⟨z, hz, e⟩ := ho
-      exact pc i.1 i.2 z hz e
+      exact pc i.val i.isLt z hz e
   by_cases hex : ∃ i : Fin n, x ∈ P (some i)
   · -- the ray through the point
     have hray :
@@ -239,21 +239,21 @@ theorem Hh.met (X₁ : Ctx c₁ n y₁ t t' y₁' K₁ Φ₁ b₁ ε₁ N₁)
               ∃ u, 0 < u ∧ x = Rb c₁ θ u :=
       fun i hi => by
       obtain ⟨z, hz, e⟩ := hi
-      have h4 := (X₁.clos' hz).resolve_left fun h => hU ⟨i, i.2, z, h, e⟩
+      have h4 := (X₁.clos' hz).resolve_left fun h => hU ⟨i, i.isLt, z, h, e⟩
       rcases four_pt h4 with rfl | rfl | ⟨θ, hθ, hr, u, hu, rfl⟩
-      · exact absurd (Or.inl ⟨i, i.2, e⟩) hx
-      · exact absurd (Or.inr ⟨i, i.2, e⟩) hx
+      · exact absurd (Or.inl ⟨i, i.isLt, e⟩) hx
+      · exact absurd (Or.inr ⟨i, i.isLt, e⟩) hx
       · refine
-          ⟨2 ^ i.1 * θ, fun v hv => ?_, 2 ^ i.1 * u, by positivity, by
+          ⟨2 ^ i.val * θ, fun v hv => ?_, 2 ^ i.val * u, by positivity, by
             rw [← e, X₁.A.X.step_iter _ _ _ hu]⟩
-        have h5 := hr (v / 2 ^ i.1) (by positivity)
-        have h6 : (f c₁)^[i.1] (Rb c₁ θ (v / 2 ^ i.1)) = Rb c₁ (2 ^ i.1 * θ) v := by
+        have h5 := hr (v / 2 ^ i.val) (by positivity)
+        have h6 : (f c₁)^[i.val] (Rb c₁ θ (v / 2 ^ i.val)) = Rb c₁ (2 ^ i.val * θ) v := by
           rw [X₁.A.X.step_iter _ _ _ (by positivity), mul_div_cancel₀ _ (by positivity)]
         rw [← h6]
-        exact ⟨⟨_, four_clos X₁.A h5, rfl⟩, X₁.four_uo h5 i.2⟩
+        exact ⟨⟨_, four_clos X₁.A h5, rfl⟩, X₁.four_uo h5 i.isLt⟩
     obtain ⟨i₀, hi₀⟩ := hex
     obtain ⟨θ, h1, u, hu, e⟩ := hray i₀ hi₀
-    have hall : ∀ o : { o // x ∈ P o }, ∀ v, 0 < v → Rb c₁ θ v ∈ P o.1 := fun o v hv =>
+    have hall : ∀ o : { o // x ∈ P o }, ∀ v, 0 < v → Rb c₁ θ v ∈ P o.val := fun o v hv =>
       by
       obtain ⟨o, ho⟩ := o
       rcases o with _ | i

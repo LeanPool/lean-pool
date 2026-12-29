@@ -29,7 +29,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_all_factorial_moments (
     let μ : Measure X := Measure.count.prod volume
     let ν := brownianChamberEntranceHistoryLaw N t 1
     let C (Y : Fin 1 → BrownianChamber N) := (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card
     let D (x : Fin m → X) := (Matrix.of fun i j =>
       hermiteExtendedFiniteKernel N 0 (x i).2 (x j).2 *
         (if (x j).2 ∈ B then 1 else 0)).det
@@ -43,20 +43,20 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_all_factorial_moments (
   -- The count is measurable and bounded by the number of particles.
   have hC : Measurable C := by
     have hi (i : Fin N) : MeasurableSet {Y : Fin 1 → BrownianChamber N |
-        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+        (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B} := by
       have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>
-          (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=
+          (Y 0).val i / Real.sqrt (t 0 : ℝ)) :=
         ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
           (measurable_pi_apply (0 : Fin 1)))).div_const _
       exact hm hB
-    have he : C = fun Y => ∑ i : Fin N, if (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
+    have he : C = fun Y => ∑ i : Fin N, if (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext Y
       simp only [C, Finset.card_filter]
     rw [he]
     exact Finset.measurable_sum _ (fun i _ => measurable_const.piecewise (hi i) measurable_const)
   have hCN (Y) : C Y ≤ N := by
     simpa [C] using (Finset.card_filter_le (s := Finset.univ)
-      (p := fun i : Fin N => (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B))
+      (p := fun i : Fin N => (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B))
   let p (j : ℕ) := ν.real {Y | C Y = j}
   let a (j : ℕ) := (1 / (j.factorial : ℝ)) *
     ∫ x : Fin j → X, (Matrix.of fun i k =>
@@ -124,7 +124,7 @@ theorem brownianMelonLaw_ray_count_all_factorial_moments_normalized (N : ℕ)
   let : DecidablePred (fun v : ℝ => v ∈ B) := Classical.decPred _
   let E (w : Fin N → NonnegativePath) (l : Fin 1) (i : Fin N) :=
     w (Fin.rev i) (t l)
-  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).1
+  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).val
   let Q (v : Fin 1 → Fin N → ℝ) := (Finset.univ.filter (fun i : Fin N =>
     v 0 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
   let R (Y : Fin 1 → BrownianChamber N) := Q (V Y)

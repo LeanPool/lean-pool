@@ -188,7 +188,7 @@ private theorem centered_slice_length (A : LineEnsemble) (m : ℕ)
       · simpa only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_last] using
           (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨by norm_num, le_rfl⟩)
       · simpa only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc] using
-          (show t.val k ∈ Icc (0 : ℝ) 1 from ⟨t.2.1.1 k, t.2.1.2 k⟩)
+          (show t.val k ∈ Icc (0 : ℝ) 1 from ⟨t.property.1.1 k, t.property.1.2 k⟩)
   have he (i : Fin (m + 1)) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
       airySlicePassageRows (airyCenteredSlice m (-1) 1 A) i s =
         A i.rev.val (-1 + s) - A i.rev.val (-1) := by

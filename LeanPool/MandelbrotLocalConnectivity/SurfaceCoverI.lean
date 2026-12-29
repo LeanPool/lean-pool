@@ -126,10 +126,11 @@ def Cir (I : Isl) : Type :=
 variable {Y}
 
 /-- the lift of a circle -/
-def Cir.φ {I : Isl} (κ : Y.Cir I) : ℂ → X := κ.2.choose
-lemma Cir.lf {I : Isl} (κ : Y.Cir I) : Y.Lf (Y.own I) κ.φ := κ.2.choose_spec.1
-lemma Cir.mem {I : Isl} (κ : Y.Cir I) : ∀ z ∈ S Y.t₀, κ.φ z ∈ Y.ile I := κ.2.choose_spec.2.1
-lemma Cir.eq {I : Isl} (κ : Y.Cir I) : κ.1 = κ.φ '' {z : ℂ | z.im = Y.t} := κ.2.choose_spec.2.2
+def Cir.φ {I : Isl} (κ : Y.Cir I) : ℂ → X := κ.property.choose
+lemma Cir.lf {I : Isl} (κ : Y.Cir I) : Y.Lf (Y.own I) κ.φ := κ.property.choose_spec.1
+lemma Cir.mem {I : Isl} (κ : Y.Cir I) : ∀ z ∈ S Y.t₀, κ.φ z ∈ Y.ile I := κ.property.choose_spec.2.1
+lemma Cir.eq {I : Isl} (κ : Y.Cir I) : κ.val = κ.φ '' {z : ℂ | z.im = Y.t} :=
+    κ.property.choose_spec.2.2
 /-- its period -/
 def Cir.k {I : Isl} (κ : Y.Cir I) : ℕ := κ.lf.per.choose
 lemma Cir.k_pos {I : Isl} (κ : Y.Cir I) : 0 < κ.k := κ.lf.per.choose_spec.1
@@ -270,7 +271,7 @@ def rim : Rim Y.arch where
     h2 := by
     obtain ⟨φ, hφ, h3, z, hz, rfl⟩ := Y.bdry_Lf h1 h2
     let κ : Y.Cir I := ⟨_, φ, hφ, h3, rfl⟩
-    have h4 : φ z ∈ κ.1 := ⟨z, hz, rfl⟩
+    have h4 : φ z ∈ κ.val := ⟨z, hz, rfl⟩
     rw [κ.eq] at h4
     obtain ⟨w, hw, e⟩ := h4
     have hk : (0 : ℝ) < κ.k := by exact_mod_cast κ.k_pos

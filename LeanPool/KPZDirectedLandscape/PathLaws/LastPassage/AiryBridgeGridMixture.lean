@@ -47,13 +47,13 @@ theorem measurableSet_legalGrids (k ℓ : ℕ) : MeasurableSet (legalGrids k ℓ
 via `concatenatedLaw` (DOV Definition D:bridge-rep). -/
 def conditionalLaw {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (δ : ℝ) (x : legalGrids k ℓ) : Measure (Fin (2 * k) → C(Set.Icc 0 t, ℝ)) :=
-  concatenatedLaw t ht hℓ (adjacency δ x.1) ⟨x.1, rfl, x.2⟩
+  concatenatedLaw t ht hℓ (adjacency δ x.val) ⟨x.val, rfl, x.property⟩
 
 /-- On each legal fiber the sampler agrees with `concatenatedLaw`
 (DOV Definition D:bridge-rep). -/
 theorem conditionalLaw_eq {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (δ : ℝ) (a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool) (x : LegalFiber δ a) :
-    conditionalLaw t ht hℓ δ ⟨x.1, x.2.2⟩ = concatenatedLaw t ht hℓ a x := by
+    conditionalLaw t ht hℓ δ ⟨x.val, x.property.2⟩ = concatenatedLaw t ht hℓ a x := by
   -- Substitute the adjacency equality, which also identifies the dependent inputs.
   rcases x with ⟨x, rfl, hx⟩
   rfl
@@ -63,15 +63,15 @@ theorem conditionalLaw_eq {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
 theorem measurable_conditionalLaw {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (δ : ℝ) : Measurable (conditionalLaw (k := k) t ht hℓ δ) := by
   let A := Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool
-  let embed (a : A) (x : LegalFiber δ a) : legalGrids k ℓ := ⟨x.1, x.2.2⟩
+  let embed (a : A) (x : LegalFiber δ a) : legalGrids k ℓ := ⟨x.val, x.property.2⟩
   -- Each fixed fiber includes as a measurable subset of the legal grids.
   have hEmbed (a : A) : MeasurableEmbedding (embed a) := by
-    let s : Set (legalGrids k ℓ) := {x | adjacency δ x.1 = a}
+    let s : Set (legalGrids k ℓ) := {x | adjacency δ x.val = a}
     have hs : MeasurableSet s :=
       ((measurable_adjacency δ).comp measurable_subtypeVal) (measurableSet_singleton a)
     let e : LegalFiber δ a ≃ᵐ s :=
-      { toFun := fun x => ⟨embed a x, x.2.1⟩
-        invFun := fun x => ⟨x.1.1, x.2, x.1.2⟩
+      { toFun := fun x => ⟨embed a x, x.property.1⟩
+        invFun := fun x => ⟨x.val.val, x.property, x.val.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         measurable_toFun := measurable_subtypeVal.subtype_mk.subtype_mk
@@ -84,10 +84,10 @@ theorem measurable_conditionalLaw {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0
     ext x
     constructor
     · intro hx
-      exact Set.mem_iUnion.mpr ⟨adjacency δ x.1, ⟨⟨x.1, rfl, x.2⟩, hx, rfl⟩⟩
+      exact Set.mem_iUnion.mpr ⟨adjacency δ x.val, ⟨⟨x.val, rfl, x.property⟩, hx, rfl⟩⟩
     · intro hx
       obtain ⟨a, y, hy, rfl⟩ := Set.mem_iUnion.mp hx
-      change conditionalLaw t ht hℓ δ ⟨y.1, y.2.2⟩ ∈ E
+      change conditionalLaw t ht hℓ δ ⟨y.val, y.property.2⟩ ∈ E
       rw [conditionalLaw_eq]
       exact hy
   rw [hpre]
@@ -134,8 +134,8 @@ theorem gridMixture_isProbability (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0
     Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
   -- The conditional law is a pushforward of the compatible probability law.
   have hc (x : legalGrids k ℓ) : IsProbabilityMeasure (conditionalLaw t ht hℓ δ x) := by
-    let a := adjacency δ x.1
-    let y : LegalFiber δ a := ⟨x.1, rfl, x.2⟩
+    let a := adjacency δ x.val
+    let y : LegalFiber δ a := ⟨x.val, rfl, x.property⟩
     let _ := compatibleSampleLaw_isProbability t ht hℓ a y y
     change IsProbabilityMeasure (concatenatedLaw t ht hℓ a y)
     rw [← compatibleConcatenation_map t ht hℓ a y y]
@@ -150,14 +150,14 @@ component coordinate, by `concatenatedLaw_cell_marginal` (DOV Definition D:bridg
 theorem conditionalLaw_cell_marginal {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (δ : ℝ) (a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool) (x : LegalFiber δ a)
     (i : Fin (2 * k)) (r : Fin ℓ) :
-    (conditionalLaw t ht hℓ δ ⟨x.1, x.2.2⟩).map (fun f =>
+    (conditionalLaw t ht hℓ δ ⟨x.val, x.property.2⟩).map (fun f =>
       ((f i).restrict (cell t ℓ r)).comp
         ⟨(cellHomeomorph t ht ℓ hℓ r).symm,
           (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩) =
     (varianceTwoBridgeLaw ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity)
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).1
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).2).map
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).1
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).2).map
       (fun Y => (Y (vertexIndex a x (i, r))).comp (meshCellClock t ℓ r)) := by
   -- Identify the conditional law with its fixed-fiber construction before restricting.
   rw [conditionalLaw_eq]
@@ -183,8 +183,8 @@ theorem map_meshCellClock_brownianBridgeLaw (t : ℝ) (ht : 0 < t)
   let F := fun f : C(Set.Icc 0 (t / ℓ), ℝ) => f.comp (meshCellClock t ℓ r)
   let G := fun f : C(Set.Icc a b, ℝ) => bridgeTimeChange h f
   let I : C(Set.Icc a b, Set.Icc (0 : ℝ) 1) :=
-    ⟨fun u => ⟨(u.1 - a) / (b - a), div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr h).le,
-      (div_le_one (sub_pos.mpr h)).2 (sub_le_sub_right u.2.2 a)⟩, by
+    ⟨fun u => ⟨(u.val - a) / (b - a), div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr h).le,
+      (div_le_one (sub_pos.mpr h)).2 (sub_le_sub_right u.property.2 a)⟩, by
         exact ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _⟩
   let J := fun f : C(Set.Icc (0 : ℝ) 1, ℝ) => f.comp I
   have hF : Measurable F := by
@@ -201,7 +201,7 @@ theorem map_meshCellClock_brownianBridgeLaw (t : ℝ) (ht : 0 < t)
     change f (bridgeUnitTime h (I u)) = f u
     congr 1
     apply Subtype.ext
-    change a + (b - a) * ((u.1 - a) / (b - a)) = u.1
+    change a + (b - a) * ((u.val - a) / (b - a)) = u.val
     rw [mul_comm (b - a), div_mul_cancel₀ _ (sub_pos.mpr h).ne']
     ring
   -- The translated and zero-based paths share the same unit-time parametrization.
@@ -211,7 +211,7 @@ theorem map_meshCellClock_brownianBridgeLaw (t : ℝ) (ht : 0 < t)
     change f (meshCellClock t ℓ r (bridgeUnitTime h u)) = f (bridgeUnitTime hT u)
     congr 1
     apply Subtype.ext
-    change a + (b - a) * u.1 - a = 0 + (t / ℓ - 0) * u.1
+    change a + (b - a) * u.val - a = 0 + (t / ℓ - 0) * u.val
     rw [hd]
     ring
   have hn : Measure.map G (Measure.map F (brownianBridgeLaw hT x y W)) =
@@ -234,7 +234,7 @@ theorem map_varianceTwoBridgeLaw_cell {m : ℕ} (t : ℝ) (ht : 0 < t)
     let T : ℝ≥0 := ⟨t / ℓ, by positivity⟩
     let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
     let h : meshTime t ℓ r.castSucc < meshTime t ℓ r.succ := meshTime_lt t ht ℓ hℓ r
-    let M := (Measure.pi (fun i => (brownianBridgeLaw h (x.1 i) (y.1 i)
+    let M := (Measure.pi (fun i => (brownianBridgeLaw h (x.val i) (y.val i)
       (scaledPathLaw 2 standardWienerPathLaw) :
         Measure C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)))).restrict
           {X | ∀ u, StrictMono (fun i => X i u)}
@@ -252,20 +252,20 @@ theorem map_varianceTwoBridgeLaw_cell {m : ℕ} (t : ℝ) (ht : 0 < t)
   have hd : b - a = (T : ℝ) := meshTime_succ_sub_castSucc t ℓ r
   have hs : Function.Surjective (meshCellClock t ℓ r) := by
     intro u
-    refine ⟨⟨a + u.1, le_add_of_nonneg_right u.2.1, ?_⟩, ?_⟩
-    · have hu := u.2.2
-      change u.1 ≤ (T : ℝ) at hu
+    refine ⟨⟨a + u.val, le_add_of_nonneg_right u.property.1, ?_⟩, ?_⟩
+    · have hu := u.property.2
+      change u.val ≤ (T : ℝ) at hu
       rw [← hd] at hu
       linarith only [hu]
     · apply Subtype.ext
-      change a + u.1 - a = u.1
+      change a + u.val - a = u.val
       ring
   have hpre : P ⁻¹' E = {X | ∀ u, StrictMono (fun i => X i u)} := by
     ext X
     change (∀ u, StrictMono (fun i => X i (meshCellClock t ℓ r u))) ↔ _
     exact ⟨fun h u => by obtain ⟨v, rfl⟩ := hs u; exact h v, fun h u => h _⟩
   -- Move the product factors through the clock before restricting to the order event.
-  have hmap : (varianceTwoBridgeRestricted T hT x.1 y.1).map P = M := by
+  have hmap : (varianceTwoBridgeRestricted T hT x.val y.val).map P = M := by
     rw [varianceTwoBridgeRestricted_eq, ← hpre,
       ← Measure.restrict_map hP (measurableSet_ordered_paths)]
     unfold M
@@ -274,10 +274,10 @@ theorem map_varianceTwoBridgeLaw_cell {m : ℕ} (t : ℝ) (ht : 0 < t)
     rw [Measure.pi_map_pi (fun _ => hF.aemeasurable)]
     congr 1
     funext i
-    exact map_meshCellClock_brownianBridgeLaw t ht ℓ hℓ r (x.1 i) (y.1 i)
+    exact map_meshCellClock_brownianBridgeLaw t ht ℓ hℓ r (x.val i) (y.val i)
   -- Normalization commutes with this mass-preserving pushforward.
-  change (((varianceTwoBridgeRestricted T hT x.1 y.1) Set.univ)⁻¹ •
-    varianceTwoBridgeRestricted T hT x.1 y.1).map P = _
+  change (((varianceTwoBridgeRestricted T hT x.val y.val) Set.univ)⁻¹ •
+    varianceTwoBridgeRestricted T hT x.val y.val).map P = _
   rw [Measure.map_smul _ hP.aemeasurable, hmap]
   congr 1
   rw [← hmap, Measure.map_apply hP MeasurableSet.univ, Set.preimage_univ]
@@ -289,14 +289,14 @@ the conditioned physical bridge product, by `conditionalLaw_cell_marginal` and
 theorem conditionalLaw_physical_cell_marginal {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (δ : ℝ) (a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool) (x : LegalFiber δ a)
     (i : Fin (2 * k)) (r : Fin ℓ) :
-    let v := (vertexLabel a x (i, r)).1
+    let v := (vertexLabel a x (i, r)).val
     let h : meshTime t ℓ r.castSucc < meshTime t ℓ r.succ := meshTime_lt t ht ℓ hℓ r
     let M := (Measure.pi (fun j => (brownianBridgeLaw h
-      ((componentEndpointPair a v x).1.1 j) ((componentEndpointPair a v x).2.1 j)
+      ((componentEndpointPair a v x).1.val j) ((componentEndpointPair a v x).2.val j)
       (scaledPathLaw 2 standardWienerPathLaw) :
         Measure C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)))).restrict
           {X | ∀ u, StrictMono (fun j => X j u)}
-    (conditionalLaw t ht hℓ δ ⟨x.1, x.2.2⟩).map (fun f =>
+    (conditionalLaw t ht hℓ δ ⟨x.val, x.property.2⟩).map (fun f =>
       ((f i).restrict (cell t ℓ r)).comp
         ⟨(cellHomeomorph t ht ℓ hℓ r).symm,
           (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩) =

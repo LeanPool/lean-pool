@@ -597,7 +597,7 @@ lemma Ind.zero (h : It b x l) (m : ℕ) : Ind m 0 x ((𝕋).lvlPeriod l) (2 * π
   by
   obtain ⟨t, t', ρ, y, C⟩ := h.chain
   have h0 := bsh_zero (C 1 le_rfl) (l := 0) one_pos
-  obtain ⟨H, Q, A, hH⟩ := gr_ac x.2 m (h.cont 0) h0
+  obtain ⟨H, Q, A, hH⟩ := gr_ac x.property m (h.cont 0) h0
   refine
     ⟨Om x m, H, Q, Delay.isOpen_Om _ _, Subset.rfl, fun z hz => om_of_zero (h0 hz), A, hH,
       fun j hj => (hj ?_).elim⟩

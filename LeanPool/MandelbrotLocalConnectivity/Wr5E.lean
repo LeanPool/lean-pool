@@ -75,7 +75,7 @@ lemma exp_lift {C : Set ℂ} (hC : Convex ℝ C) {g : ℂ → ℂ} (hg : Continu
   have : LocallyPathConnectedSpace C := hC.locallyPathConnectedSpace
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     isCoveringMap_exp.existsUnique_continuousMap_lifts
-      (⟨fun y : C => (⟨g y, h0 y y.2⟩ : { z : ℂ // z ≠ 0 }),
+      (⟨fun y : C => (⟨g y, h0 y y.property⟩ : { z : ℂ // z ≠ 0 }),
           (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _⟩ :
         C(C, { z : ℂ // z ≠ 0 }))
       (⟨y₀, hy⟩ : C) a (Subtype.ext ha)

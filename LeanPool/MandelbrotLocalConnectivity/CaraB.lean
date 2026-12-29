@@ -211,7 +211,7 @@ theorem inv_lc {σ : ℂ ≃ₜ ℂ} (hσ : U = σ '' ball 0 1) (hw : w ∈ U) :
   have := (convex_closedBall (0 : ℂ) 1).locallyPathConnectedSpace
   have : CompactSpace (closedBall (0 : ℂ) 1) :=
     isCompact_iff_compactSpace.1 (isCompact_closedBall _ _)
-  let Q : closedBall (0 : ℂ) 1 → Kv U w := fun z => ⟨q z, himg ▸ mem_image_of_mem q z.2⟩
+  let Q : closedBall (0 : ℂ) 1 → Kv U w := fun z => ⟨q z, himg ▸ mem_image_of_mem q z.property⟩
   have hQ : Continuous Q := (continuousOn_iff_continuous_domRestrict.1 hqc).subtype_mk _
   have hQs : Surjective Q := fun ⟨x, hx⟩ =>
     by

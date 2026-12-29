@@ -108,7 +108,7 @@ private lemma lintegral_biUnion_inter_le {ι : Type*} {Inn : Set ι}
     (hdis hi hj hij).mono Set.inter_subset_left Set.inter_subset_left
   rw [lintegral_biUnion hInn (fun i _ => (hQ i).inter hS) hdis']
   calc ∑' i : Inn, ∫⁻ z in Q i ∩ S, f z
-      ≤ ∑' i : Inn, C * volume (Q i) := tsum_le_tsum fun i => hbound i i.2
+      ≤ ∑' i : Inn, C * volume (Q i) := tsum_le_tsum fun i => hbound i i.property
     _ = C * ∑' i : Inn, volume (Q i) := ENNReal.tsum_mul_left
     _ = C * volume (⋃ i ∈ Inn, Q i) := by rw [measure_biUnion hInn hdis fun i _ => hQ i]
 

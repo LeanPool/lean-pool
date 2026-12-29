@@ -135,13 +135,14 @@ lemma to_infty {u v : ℂ} {A : Set ℂ} (hA : Arc u v A) (huv : u ≠ v) (hv : 
     have : Icc (0 : ℝ) 1 = Icc 0 (1 / 2) ∪ Icc (1 / 2) 1 := (Icc_union_Icc_eq_Icc (by norm_num)
         (by norm_num)).symm
     rw [this]; exact c1.union_of_isClosed c2 isClosed_Icc isClosed_Icc
-  let γ : C(I, Sph) := ⟨fun t => G t, hcont.comp_continuous continuous_subtypeVal fun t => t.2⟩
+  let γ : C(I, Sph) := ⟨fun t => G t,
+      hcont.comp_continuous continuous_subtypeVal fun t => t.property⟩
   have cs : ∀ t : I, ((t : ℝ) ≤ 1 / 2 ∧ γ t = ((α (l t) : ℂ) : Sph) ∧ l t ∈ Icc a b)
       ∨ (1 / 2 < (t : ℝ) ∧ (t : ℝ) < 1 ∧ γ t = ((((2 - 2 * t)⁻¹ : ℝ) * v : ℂ) : Sph)) ∨ (t =
       1 ∧ γ t = OnePoint.infty) := fun t => by
     rcases le_or_gt (t : ℝ) (1 / 2) with h | h
-    · exact Or.inl ⟨h, g1 _ h, hl _ t.2.1 h⟩
-    · rcases t.2.2.lt_or_eq with h' | h'
+    · exact Or.inl ⟨h, g1 _ h, hl _ t.property.1 h⟩
+    · rcases t.property.2.lt_or_eq with h' | h'
       · exact Or.inr (Or.inl ⟨h, h', g2 _ h h'⟩)
       · exact Or.inr (Or.inr ⟨Subtype.ext h', by change G t = _; rw [h', g3]⟩)
   have hAα : ∀ s ∈ Icc a b, α s ∈ A := fun s hs => e3 ▸ ⟨s, hs, rfl⟩
@@ -183,7 +184,8 @@ lemma to_infty {u v : ℂ} {A : Set ℂ} (hA : Arc u v A) (huv : u ≠ v) (hv : 
 lemma proper_int {F : Set Sph} {x : C(I, Sph)} (h : Proper F x) (t : I) :
     x t ∉ interior F := fun ht =>
   by
-  have h1 : t ∈ closure (Ioo (0 : I) 1) := by rw [closure_Ioo zero_ne_one]; exact ⟨t.2.1, t.2.2⟩
+  have h1 : t ∈ closure (Ioo (0 : I) 1) := by rw [closure_Ioo zero_ne_one]; exact ⟨t.property.1,
+                                                t.property.2⟩
   obtain ⟨s, hs, hs'⟩ := mem_closure_iff.1 h1 _ (isOpen_interior.preimage x.continuous) ht
   exact h.2.2 s hs'.1.ne' hs'.2.ne (interior_subset hs)
 
@@ -203,7 +205,7 @@ lemma arc_of {x : C(I, Sph)} (hi : Function.Injective x) (hx : ∀ t, x t ≠ On
   · ext w; constructor
     · rintro ⟨t, -, rfl⟩; exact ⟨_, (hα t).symm⟩
     · rintro ⟨t, ht⟩
-      exact ⟨t, t.2, OnePoint.coe_injective ((hα t).trans (by rw [projIcc_val]; exact ht))⟩
+      exact ⟨t, t.property, OnePoint.coe_injective ((hα t).trans (by rw [projIcc_val]; exact ht))⟩
 
 private lemma norm_radial_interpolation {ω : ℂ} {t : ℝ} (hω : 0 < ‖ω‖)
     (ht : t ∈ Icc (0 : ℝ) 1) :

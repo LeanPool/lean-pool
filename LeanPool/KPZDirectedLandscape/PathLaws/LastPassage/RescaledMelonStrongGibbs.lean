@@ -24,7 +24,7 @@ clock simultaneously. Source: `brownianMelonLaw_reversed_entranceWindow` and
 `brownianChamberEntranceContinuousLaw_ordered` (DOV SS:brownian). -/
 theorem brownianMelonLaw_reversed_ordered (n : ℕ) :
     ∀ᵐ w ∂(brownianMelonLaw n : Measure (Fin n → NonnegativePath)),
-      ∀ t : {t : ℝ≥0 // 0 < t}, StrictMono (fun i : Fin n => w i.rev t.1) := by
+      ∀ t : {t : ℝ≥0 // 0 < t}, StrictMono (fun i : Fin n => w i.rev t.val) := by
   -- Push the actual reversed paths onto the positive-clock entrance law.
   let F := fun w : Fin n → NonnegativePath =>
     brownianChamberEntrancePositiveRestrict (fun i => w i.rev)
@@ -72,7 +72,7 @@ theorem rescaledMelonNormalizedWindow_ordered (n : ℕ+) {A B : ℝ}
   have ht : 0 < rescaledMelonTime n y := by
     have hinc := rescaledMelonTime_sub n A y
     have hp : 0 ≤ (2 * (n : ℝ) ^ (-(1 / 3 : ℝ))) * ((y : ℝ) - A) :=
-      mul_nonneg (by positivity) (sub_nonneg.mpr y.2.1)
+      mul_nonneg (by positivity) (sub_nonneg.mpr y.property.1)
     linarith
   have hord := hw ⟨⟨rescaledMelonTime n y, ht.le⟩, by exact_mod_cast ht⟩ hij
   change rescaledBrownianMelonRow n (w i.rev) y / Real.sqrt 2 <
@@ -93,8 +93,9 @@ theorem rescaledMelonAffineReadout_ordered {n : ℕ} {A B : ℝ}
       StrictMono (fun i : Fin n => rescaledMelonAffineReadout (X i.rev) p u) := by
   -- The affine time lies in the outer window, where the rows are ordered.
   intro u
-  exact hX ⟨p.1.1 + (p.1.2 - p.1.1) * u.1, by
-    constructor <;> nlinarith [u.2.1, u.2.2, p.2.1, p.2.2.1, p.2.2.2]⟩
+  exact hX ⟨p.val.1 + (p.val.2 - p.val.1) * u.val, by
+    constructor <;> nlinarith [u.property.1, u.property.2, p.property.1, p.property.2.1,
+        p.property.2.2]⟩
 
 /-- The first `k` rows in the descending indexing of
 `rescaledMelonSpatialOrder` (Corwin–Hammond, Section 6). -/
@@ -123,18 +124,18 @@ theorem rescaledMelonTopBlock_observe {N k : ℕ} (hk : k ≤ N + 1) {L R : ℝ}
     let o := rescaledMelonSpatialObserve (rescaledMelonTopBlock N k) L R X
     (∀ i : Fin k,
       o.1 (rescaledMelonTopRow hk i) ⟨L, Or.inl le_rfl, le_rfl, hLR⟩ =
-        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨0, by norm_num⟩ ∧
+        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨0, by norm_num⟩ ∧
       o.1 (rescaledMelonTopRow hk i) ⟨R, Or.inr le_rfl, hLR, le_rfl⟩ =
-        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨1, by norm_num⟩) ∧
-    (∀ h : k < N + 1, o.2 (rescaledMelonLowerRow h) = X (rescaledMelonLowerRow h).1) := by
+        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨1, by norm_num⟩) ∧
+    (∀ h : k < N + 1, o.2 (rescaledMelonLowerRow h) = X (rescaledMelonLowerRow h).val) := by
   intro p o
   -- Evaluate the affine time at zero and one and read the complementary path.
   refine ⟨fun i => ⟨?_, ?_⟩, fun _ => rfl⟩
-  · apply congrArg (X (rescaledMelonTopRow hk i).1)
+  · apply congrArg (X (rescaledMelonTopRow hk i).val)
     apply Subtype.ext
     change L = L + (R - L) * 0
     ring
-  · apply congrArg (X (rescaledMelonTopRow hk i).1)
+  · apply congrArg (X (rescaledMelonTopRow hk i).val)
     apply Subtype.ext
     change R = L + (R - L) * 1
     ring
@@ -173,12 +174,12 @@ theorem rescaledMelonSpatialOrder_iff_topBlock {N k : ℕ} (hk : k ≤ N + 1)
         rescaledMelonAffineReadout (z (rescaledMelonTopRow hk i)) p u)
   -- The affine clock covers the whole physical window.
   let t : Set.Icc (0 : ℝ) 1 → Set.Icc L R := fun u =>
-    ⟨L + (R - L) * u.1, by constructor <;> nlinarith [u.2.1, u.2.2]⟩
+    ⟨L + (R - L) * u.val, by constructor <;> nlinarith [u.property.1, u.property.2]⟩
   have ht : Function.Surjective t := by
     intro y
     have hd : 0 < R - L := sub_pos.mpr hLR
-    refine ⟨⟨(y.val - L) / (R - L), div_nonneg (sub_nonneg.mpr y.2.1) hd.le,
-      (div_le_one₀ hd).2 (sub_le_sub_right y.2.2 _)⟩, ?_⟩
+    refine ⟨⟨(y.val - L) / (R - L), div_nonneg (sub_nonneg.mpr y.property.1) hd.le,
+      (div_le_one₀ hd).2 (sub_le_sub_right y.property.2 _)⟩, ?_⟩
     apply Subtype.ext
     change L + (R - L) * ((y.val - L) / (R - L)) = y.val
     field_simp [hd.ne']
@@ -187,24 +188,24 @@ theorem rescaledMelonSpatialOrder_iff_topBlock {N k : ℕ} (hk : k ≤ N + 1)
   have hm (j : Fin (N + 1)) : j ∈ rescaledMelonTopBlock N k ↔ j.val < k := by
     simp [rescaledMelonTopBlock]
   have hrow (j : {j // j ∈ rescaledMelonTopBlock N k}) :
-      rescaledMelonTopRow hk (⟨j.1.val, (hm j.1).1 j.2⟩ : Fin k).rev = j := by
+      rescaledMelonTopRow hk (⟨j.val.val, (hm j.val).1 j.property⟩ : Fin k).rev = j := by
     apply Subtype.ext
     apply Fin.ext
-    change ((⟨j.1.val, (hm j.1).1 j.2⟩ : Fin k).rev.rev).val = j.1.val
+    change ((⟨j.val.val, (hm j.val).1 j.property⟩ : Fin k).rev.rev).val = j.val.val
     rw [Fin.rev_rev]
   constructor
   · intro hz
     refine ⟨fun u i j hij => ?_, fun h i u => ?_⟩
     · change z (rescaledMelonTopRow hk i) (t u) < z (rescaledMelonTopRow hk j) (t u)
-      have hh := hz (t u) (show (rescaledMelonTopRow hk j).1 <
-          (rescaledMelonTopRow hk i).1 from Fin.rev_lt_rev.mpr hij)
-      simpa only [dite_eq_left (rescaledMelonTopRow hk j).2,
-        dite_eq_left (rescaledMelonTopRow hk i).2] using hh
+      have hh := hz (t u) (show (rescaledMelonTopRow hk j).val <
+          (rescaledMelonTopRow hk i).val from Fin.rev_lt_rev.mpr hij)
+      simpa only [dite_eq_left (rescaledMelonTopRow hk j).property,
+        dite_eq_left (rescaledMelonTopRow hk i).property] using hh
     · change o.2 (rescaledMelonLowerRow h) (t u) < z (rescaledMelonTopRow hk i) (t u)
-      have hh := hz (t u) (show (rescaledMelonTopRow hk i).1 <
-          (rescaledMelonLowerRow h).1 from i.rev.isLt)
-      simpa only [dite_eq_left (rescaledMelonTopRow hk i).2,
-        dite_eq_right (rescaledMelonLowerRow h).2] using hh
+      have hh := hz (t u) (show (rescaledMelonTopRow hk i).val <
+          (rescaledMelonLowerRow h).val from i.rev.isLt)
+      simpa only [dite_eq_left (rescaledMelonTopRow hk i).property,
+        dite_eq_right (rescaledMelonLowerRow h).property] using hh
   · rintro ⟨hs, hb⟩ y a b hab
     obtain ⟨u, rfl⟩ := ht y
     dsimp only
@@ -246,25 +247,25 @@ theorem rescaledMelonSubwindowBoundaryOrder_iff_topBlock {N k : ℕ} (hk : k ≤
     (hX : ∀ y, StrictAnti fun i => X i y)
     (z : {i // i ∈ rescaledMelonTopBlock N k} → C(Set.Icc L R, ℝ)) :
     let I := rescaledMelonTopBlock N k
-    let Y := fun i => (⟨fun y : Set.Icc L R => X i ⟨y.1, hAL.trans y.2.1,
-      y.2.2.trans hRB⟩, by fun_prop⟩ : C(Set.Icc L R, ℝ))
+    let Y := fun i => (⟨fun y : Set.Icc L R => X i ⟨y.val, hAL.trans y.property.1,
+      y.property.2.trans hRB⟩, by fun_prop⟩ : C(Set.Icc L R, ℝ))
     rescaledMelonSubwindowBoundaryOrder hAL hRB (rescaledMelonSubwindowObserve I A B L R X) z ↔
       rescaledMelonTopBlockOrder hk hLR.le (rescaledMelonSpatialObserve I L R Y) z := by
   classical
   intro I Y
   let o := rescaledMelonSubwindowObserve I A B L R X
-  let w := fun i : {i // i ∈ I} => Y i.1
+  let w := fun i : {i // i ∈ I} => Y i.val
   -- The original selected rows witness full spatial order for this observation.
   have hw : rescaledMelonSubwindowOrder hAL hRB o w := by
     intro y a b hab
     have hrow (i : Fin (N + 1)) :
         (if hi : i ∈ I then w ⟨i, hi⟩ y
-          else o.2 ⟨i, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩) = Y i y := by
+          else o.2 ⟨i, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩) = Y i y := by
       split <;> rfl
     change (if hi : b ∈ I then w ⟨b, hi⟩ y
-      else o.2 ⟨b, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩) <
+      else o.2 ⟨b, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩) <
       (if hi : a ∈ I then w ⟨a, hi⟩ y
-      else o.2 ⟨a, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩)
+      else o.2 ⟨a, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩)
     rw [hrow b, hrow a]
     exact hX _ hab
   -- Restrict the complementary paths to the physical window and use the affine order test.
@@ -272,8 +273,8 @@ theorem rescaledMelonSubwindowBoundaryOrder_iff_topBlock {N k : ℕ} (hk : k ≤
   change rescaledMelonSpatialOrder (rescaledMelonSpatialObserve I L R Y) z ↔ _
   apply rescaledMelonSpatialOrder_iff_topBlock hk hLR
   intro y a b hab
-  exact hX ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩
-    (show a.1 < b.1 from hab)
+  exact hX ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩
+    (show a.val < b.val from hab)
 
 /-- The signed dyadic identity with the actual normalized top-block fibers
 from `rescaledMelon_dyadic_gibbs_integral` and
@@ -297,13 +298,13 @@ theorem rescaledMelon_topBlock_dyadic_gibbs_integral {N k : ℕ} (hk : k ≤ N +
     let I := rescaledMelonTopBlock N k
     let δ := (2 : ℝ)⁻¹ ^ m
     let J := ↥(rescaledMelonDyadicPairs A B m)
-    let L : J → ℝ := fun i => δ * (i.1.1 : ℝ)
-    let R : J → ℝ := fun i => δ * (i.1.2 : ℝ)
-    let hAL : ∀ i, A ≤ L i := fun i => (mem_rescaledMelonDyadicPairs.mp i.2).1
+    let L : J → ℝ := fun i => δ * (i.val.1 : ℝ)
+    let R : J → ℝ := fun i => δ * (i.val.2 : ℝ)
+    let hAL : ∀ i, A ≤ L i := fun i => (mem_rescaledMelonDyadicPairs.mp i.property).1
     let hLR : ∀ i, L i < R i := fun i =>
-      mul_lt_mul_of_pos_left (by exact_mod_cast (mem_rescaledMelonDyadicPairs.mp i.2).2.1)
+      mul_lt_mul_of_pos_left (by exact_mod_cast (mem_rescaledMelonDyadicPairs.mp i.property).2.1)
         (by dsimp [δ]; positivity)
-    let hRB : ∀ i, R i ≤ B := fun i => (mem_rescaledMelonDyadicPairs.mp i.2).2.2
+    let hRB : ∀ i, R i ≤ B := fun i => (mem_rescaledMelonDyadicPairs.mp i.property).2.2
     let O := fun i => rescaledMelonSubwindowObserve I A B (L i) (R i)
     let U := fun i => rescaledMelonSubwindowSegment I (hAL i) (hRB i)
     let cell : J → Set (Fin (N + 1) → C(Set.Icc A B, ℝ)) := fun i =>
@@ -324,7 +325,7 @@ theorem rescaledMelon_topBlock_dyadic_gibbs_integral {N k : ℕ} (hk : k ≤ N +
             (o.1 j ⟨R i, Or.inr le_rfl, (hAL i).trans (hLR i).le, hRB i⟩)
             standardWienerPathLaw : Measure C(Set.Icc (L i) (R i), ℝ))
         let Y := fun j => (⟨fun y : Set.Icc (L i) (R i) =>
-          X j ⟨y.1, (hAL i).trans y.2.1, y.2.2.trans (hRB i)⟩, by fun_prop⟩ :
+          X j ⟨y.val, (hAL i).trans y.property.1, y.property.2.trans (hRB i)⟩, by fun_prop⟩ :
             C(Set.Icc (L i) (R i), ℝ))
         let E := {z | rescaledMelonTopBlockOrder hk (hLR i).le
           (rescaledMelonSpatialObserve I (L i) (R i) Y) z}
@@ -368,22 +369,23 @@ theorem rescaledMelonTopBlock_readout_ordered {N k : ℕ} (hk : k ≤ N + 1)
     (hX : ∀ y, StrictMono fun i : Fin (N + 1) => X i.rev y)
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B}) :
     (∀ u : Set.Icc (0 : ℝ) 1,
-      StrictMono (fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p u))
+      StrictMono (fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p
+          u))
         ∧
     (∀ (h : k < N + 1) (i : Fin k) (u : Set.Icc (0 : ℝ) 1),
-      rescaledMelonAffineReadout (X (rescaledMelonLowerRow h).1) p u <
-        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p u) := by
+      rescaledMelonAffineReadout (X (rescaledMelonLowerRow h).val) p u <
+        rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p u) := by
   have hread := rescaledMelonAffineReadout_ordered X hX p
   -- Transport both comparisons from the reversed ambient index order.
   constructor
   · intro u i j hij
-    have hh := hread u (Fin.rev_lt_rev.mpr (show (rescaledMelonTopRow hk j).1 <
-      (rescaledMelonTopRow hk i).1 from Fin.rev_lt_rev.mpr hij))
+    have hh := hread u (Fin.rev_lt_rev.mpr (show (rescaledMelonTopRow hk j).val <
+      (rescaledMelonTopRow hk i).val from Fin.rev_lt_rev.mpr hij))
     dsimp only at hh
     rwa [Fin.rev_rev, Fin.rev_rev] at hh
   · intro h i u
-    have hh := hread u (Fin.rev_lt_rev.mpr (show (rescaledMelonTopRow hk i).1 <
-      (rescaledMelonLowerRow h).1 from i.rev.isLt))
+    have hh := hread u (Fin.rev_lt_rev.mpr (show (rescaledMelonTopRow hk i).val <
+      (rescaledMelonLowerRow h).val from i.rev.isLt))
     dsimp only at hh
     rwa [Fin.rev_rev, Fin.rev_rev] at hh
 
@@ -410,18 +412,18 @@ of unit bridge kernels of the same duration, by `physicalBridgeProduct_eq_unit`
 after identifying the affine clock (Corwin–Hammond (58)). -/
 theorem rescaledMelon_affineBridgeProduct_eq_unit {k : ℕ}
     (d : {l : ℝ≥0 // 0 < l}) (a : ℝ) (x y : Fin k → ℝ) :
-    let h : a + (d.1 : ℝ) * 0 < a + (d.1 : ℝ) * 1 := by
-      have hp : (0 : ℝ) < d.1 := by exact_mod_cast d.2
+    let h : a + (d.val : ℝ) * 0 < a + (d.val : ℝ) * 1 := by
+      have hp : (0 : ℝ) < d.val := by exact_mod_cast d.property
       simpa using add_lt_add_left hp a
     (Measure.pi fun i => (brownianBridgeLaw h (x i) (y i) standardWienerPathLaw :
-      Measure C(Icc (a + (d.1 : ℝ) * 0) (a + (d.1 : ℝ) * 1), ℝ))).map
-        (fun z i => (z i).comp (affineIntervalTime d.1 a)) =
+      Measure C(Icc (a + (d.val : ℝ) * 0) (a + (d.val : ℝ) * 1), ℝ))).map
+        (fun z i => (z i).comp (affineIntervalTime d.val a)) =
       Measure.pi (fun i => unitBridgeKernel standardWienerPathLaw
-        (⟨(d.1 : ℝ), by exact_mod_cast d.2⟩, (x i, y i))) := by
+        (⟨(d.val : ℝ), by exact_mod_cast d.property⟩, (x i, y i))) := by
   intro h
   -- Match the affine clocks and then transport each bridge independently.
-  have hc (z : C(Icc (a + (d.1 : ℝ) * 0) (a + (d.1 : ℝ) * 1), ℝ)) :
-      z.comp (affineIntervalTime d.1 a) = bridgeTimeChange h z := by
+  have hc (z : C(Icc (a + (d.val : ℝ) * 0) (a + (d.val : ℝ) * 1), ℝ)) :
+      z.comp (affineIntervalTime d.val a) = bridgeTimeChange h z := by
     ext u
     apply congrArg z
     apply Subtype.ext
@@ -456,7 +458,7 @@ theorem tendsto_rescaledMelon_proper_unit_expectation {k : ℕ}
     (d : {l : ℝ≥0 // 0 < l}) (ds : ℕ → {l : ℝ≥0 // 0 < l})
     (x y : Fin k → ℝ) (xs ys : ℕ → Fin k → ℝ)
     (wall : C(Icc (0 : ℝ) 1, ℝ)) (walls : ℕ → C(Icc (0 : ℝ) 1, ℝ))
-    (hd : Filter.Tendsto (fun m => (ds m).1) Filter.atTop (nhds d.1))
+    (hd : Filter.Tendsto (fun m => (ds m).val) Filter.atTop (nhds d.val))
     (hx : Filter.Tendsto xs Filter.atTop (nhds x))
     (hy : Filter.Tendsto ys Filter.atTop (nhds y))
     (hw : Filter.Tendsto walls Filter.atTop (nhds wall))
@@ -466,7 +468,7 @@ theorem tendsto_rescaledMelon_proper_unit_expectation {k : ℕ}
     (M : ℝ) (hM : ∀ z, ‖f z‖ ≤ M) :
     let Q := fun (l : {l : ℝ≥0 // 0 < l}) (a b : Fin k → ℝ) =>
       Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
-        (⟨(l.1 : ℝ), by exact_mod_cast l.2⟩, (a i, b i))
+        (⟨(l.val : ℝ), by exact_mod_cast l.property⟩, (a i, b i))
     let E := fun (w : C(Icc (0 : ℝ) 1, ℝ)) =>
       {z : Fin k → C(Icc (0 : ℝ) 1, ℝ) | (∀ i u, w u < z i u) ∧ ∀ u, StrictMono fun i => z i u}
     let P := fun l a b w => ((Q l a b) (E w))⁻¹ • (Q l a b).restrict (E w)

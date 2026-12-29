@@ -276,12 +276,12 @@ theorem exists_finiteVariation_path_of_connected_finite_hausdorff {Γ : Set ℂ}
   have hcs : CompactSpace (↥I) := by rw [hI]; exact isCompact_iff_compactSpace.mp isCompact_Icc
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun k => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => δ k x.1, ((hδcont k).comp continuous_subtypeVal)⟩ with hFdef
+      ⟨fun x => δ k x.val, ((hδcont k).comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ K0 := by
     rintro f x ⟨k, rfl⟩
-    exact hδmemK0 k x.1 x.2
+    exact hδmemK0 k x.val x.property
   have hequi : Equicontinuous
       (fun (x : ↥A) => ⇑(↑x : BoundedContinuousFunction (↥I) ℂ)) := by
     have hlipA : ∀ (c : ↥A),
@@ -502,12 +502,12 @@ theorem geodesicMinimizer_of_connected_finite_hausdorff {Γ : Set ℂ}
   have hcs : CompactSpace (↥I) := by rw [hI]; exact isCompact_iff_compactSpace.mp isCompact_Icc
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun n => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => g n x.1, ((hgcont n).comp continuous_subtypeVal)⟩ with hFdef
+      ⟨fun x => g n x.val, ((hgcont n).comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ Γ := by
     rintro f x ⟨n, rfl⟩
-    exact hgtrace n x.1 x.2
+    exact hgtrace n x.val x.property
   have hequi : Equicontinuous
       (fun (x : ↥A) => ⇑(↑x : BoundedContinuousFunction (↥I) ℂ)) := by
     have hlipA : ∀ (c : ↥A),

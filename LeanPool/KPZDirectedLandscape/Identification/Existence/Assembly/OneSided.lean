@@ -130,7 +130,7 @@ private theorem tendsto_gapProbability (hM2 : RbmGapHitting.{0}) (hM3 : NqrRbmKe
   filter_upwards [eventually_ge_atTop 1, eventually_wedgeBlocksOrdered h hh,
     eventually_nqrObsRow h hh hr x hx] with N hN H ⟨hrows, hanti, _⟩
   have hT : 0 < (nqrEps N).val ^ (-(3 / 2) : ℝ) * r :=
-    mul_pos (Real.rpow_pos_of_pos (nqrEps N).2 _) hr
+    mul_pos (Real.rpow_pos_of_pos (nqrEps N).property _) hr
   have hfirst (i : Fin m) : nqrWedgeFirstRow h (nqrEps N) < nqrObsRow (nqrEps N) r (x i) :=
     (H.firstRow_le (nqrRightmostSite_mem h)).trans_lt (hrows i _ (nqrRightmostSite_mem h))
   obtain ⟨hadm, hgap⟩ := hM2 μ (nqrRowEnv W N (nqrWedgeFirstRow h (nqrEps N)))
@@ -150,7 +150,7 @@ private theorem tendsto_gapProbability (hM2 : RbmGapHitting.{0}) (hM3 : NqrRbmKe
     (fun j => nqrCentre (nqrEps N) r (x j.rev) - (nqrEps N).val ^ (-(1 / 2) : ℝ) * a j.rev)
   have hdet := detOneSub_rbmHitKernel_eq_nqrFredholmSeries (nqrWedgeData h (nqrEps N))
     ((nqrEps N).val ^ (-(3 / 2) : ℝ) * r) (nqrWedgeRows h ⟨r, hr⟩ x (nqrEps N))
-    (fun i => nqrCentre (nqrEps N) r (x i)) (Real.rpow_pos_of_pos (nqrEps N).2 (-(1 / 2))) a
+    (fun i => nqrCentre (nqrEps N) r (x i)) (Real.rpow_pos_of_pos (nqrEps N).property (-(1 / 2))) a
     (nqrRbmScaledKernel h ⟨r, hr⟩ x (nqrEps N))
     (fun p q => nqrRbmScaledKernel_eq h ⟨r, hr⟩ x (nqrEps N) p q) hadm
   rw [← gapEvent_eq_readoutEvent W h hr x a hN H hrows hT.le, Function.comp_apply, ← hdet, ← hgap]
@@ -194,7 +194,7 @@ theorem oneSided_marginal (hM2 : RbmGapHitting.{0}) (hM3 : NqrRbmKernelConvergen
     have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
     have hlt : ((nqrWedgeRow (nqrEps N) j.2.val : ℕ) : ℝ) / N <
         ((nqrObsRow (nqrEps N) r (ξ j.1) : ℕ) : ℝ) / N :=
-      div_lt_div_of_pos_right (by exact_mod_cast hrows j.1 _ j.2.2) hN0
+      div_lt_div_of_pos_right (by exact_mod_cast hrows j.1 _ j.2.property) hN0
     refine ⟨hlt, ?_⟩
     simp only [readoutPoint, hlt, dite_true]
   have hz (j : Fin m × h.sites) : Tendsto (fun N => readoutPoint h hr ξ N j) atTop
@@ -203,8 +203,8 @@ theorem oneSided_marginal (hM2 : RbmGapHitting.{0}) (hM3 : NqrRbmKernelConvergen
       ((eventually_ge_atTop 1).mono fun N hN => nqrWedgeRow_error hN (hh j.2))
       (hrow.mono fun N hN => hN.2.2 j.1)
   have hgrid (j : Fin m × h.sites) : ∀ᶠ N : ℕ in atTop, ∃ p q : ℤ,
-      (readoutPoint h hr ξ N j).1 2 = (p : ℝ) / N ∧
-        (readoutPoint h hr ξ N j).1 3 = (q : ℝ) / N := by
+      (readoutPoint h hr ξ N j).val 2 = (p : ℝ) / N ∧
+        (readoutPoint h hr ξ N j).val 3 = (q : ℝ) / N := by
     filter_upwards [hpt j] with N ⟨hlt, he⟩
     refine ⟨(nqrWedgeRow (nqrEps N) j.2.val : ℕ), (nqrObsRow (nqrEps N) r (ξ j.1) : ℕ), ?_⟩
     rw [he]

@@ -4282,12 +4282,13 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
           s → ((∀ t, q.val.2 t ∈ W s) ∨ ∀ t, q.val.2 t ∈ V) → q ≈ q₀ := fun s V h1 h2 h3 h4 =>
     same_class hDC hCF (hWd s) (hWb s) (hWm s) h1 h2 h4 (S.compact s s.property)
         (S.connK s s.property)
-        (S.full s s.property) (S.zero_mem s s.2) (S.zp_mem s.2) (hKW s) h3 (S.sub_Xp s.2)
-  have hex : ∀ s : N, ∃ q₀ : PathSpace p, q₀.1.1 = s ∧ ∀ t, q₀.1.2 t ∈ W s := fun s => by
+        (S.full s s.property) (S.zero_mem s s.property) (S.zp_mem s.property) (hKW s) h3
+            (S.sub_Xp s.property)
+  have hex : ∀ s : N, ∃ q₀ : PathSpace p, q₀.val.1 = s ∧ ∀ t, q₀.val.2 t ∈ W s := fun s => by
     obtain ⟨q₀, h1, h2, -⟩ := hsame s (W s) (hWd s) (hWb s) (hKW s) (hWm s)
     exact ⟨q₀, h1, fun t => (h2 t).1⟩
   choose Q hQ1 hQ2 using hex
-  have huniq : ∀ s : N, ∀ q : PathSpace p, q.1.1 = s → (∀ t, q.1.2 t ∈ W s) → (⟦Q s⟧ : Cp p) =
+  have huniq : ∀ s : N, ∀ q : PathSpace p, q.val.1 = s → (∀ t, q.val.2 t ∈ W s) → (⟦Q s⟧ : Cp p) =
       ⟦q⟧ := fun s q h1 h2 => by
     obtain ⟨q₀, -, -, h3⟩ := hsame s (W s) (hWd s) (hWb s) (hKW s) (hWm s)
     exact (Quotient.sound (h3 (Q s) (hQ1 s) (Or.inl (hQ2 s)))).trans (Quotient.sound (h3 q h1
@@ -4298,7 +4299,7 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
     intro s₀
     obtain ⟨𝒢, _, _, Φ, h1, -, h3⟩ := graph_motion S hR hΘ
     -- the path with a short segment appended
-    set γ₀ : C(unitInterval, ℂ) := (Q s₀).1.2 with hγ₀
+    set γ₀ : C(unitInterval, ℂ) := (Q s₀).val.2 with hγ₀
     let G : N → C(unitInterval, ℂ) := fun s => ⟨fun t => γ₀ t + ((t : ℝ) : ℂ) * (z (s : ℂ)
         p - z (s₀ : ℂ) p), by fun_prop⟩
     have hGc : Continuous G := by
@@ -4308,10 +4309,10 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
       exact (γ₀.continuous.comp continuous_snd).add ((by fun_prop : Continuous fun x : N ×
           unitInterval => ((x.2 : ℝ) : ℂ)).mul ((hzc.comp continuous_fst).sub continuous_const))
     have hG0 : ∀ s, G s 0 = 0 := fun s => by
-      have : γ₀ 0 = 0 := (Q s₀).2.2.1
+      have : γ₀ 0 = 0 := (Q s₀).property.2.1
       simp [G, this]
     have hG1 : ∀ s, G s 1 = z (s : ℂ) p := fun s => by
-      have : γ₀ 1 = z (s₀ : ℂ) p := by rw [← hQ1 s₀]; exact (Q s₀).2.2.2.1
+      have : γ₀ 1 = z (s₀ : ℂ) p := by rw [← hQ1 s₀]; exact (Q s₀).property.2.2.1
       simp [G, this]
     have hGs : ∀ t, G s₀ t = γ₀ t := fun t => by simp [G]
     -- near `s₀` it stays in the face
@@ -4341,15 +4342,15 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
       exact (isPreconnected_range (G s).continuous).subset_connectedComponentIn ⟨0, hG0 s⟩ h4 ⟨t,
           rfl⟩
     obtain ⟨O, hO, oO, h0O⟩ := _root_.eventually_nhds_iff.1 hnear
-    let q : O → PathSpace p := fun s => ⟨((s : N), G s), S.sub_Xp (s : N).2, hG0 s, hG1 s,
-        fun t i h4 h5 h6 => hWm s i h4 h5 (h6 ▸ hO s s.2 t)⟩
+    let q : O → PathSpace p := fun s => ⟨((s : N), G s), S.sub_Xp (s : N).property, hG0 s, hG1 s,
+        fun t i h4 h5 h6 => hWm s i h4 h5 (h6 ▸ hO s s.property t)⟩
     have hqc : Continuous q := Continuous.subtype_mk ((continuous_subtypeVal.comp
         continuous_subtypeVal).prodMk (hGc.comp continuous_subtypeVal)) _
     have h4 : ContinuousOn (fun s : N => (⟦Q s⟧ : Cp p)) O := by
       rw [continuousOn_iff_continuous_domRestrict]
       have h5 : O.domRestrict (fun s : N => (⟦Q s⟧ : Cp p)) = fun s => ⟦q s⟧ := by
         ext s
-        exact huniq s (q s) rfl (hO s s.2)
+        exact huniq s (q s) rfl (hO s s.property)
       rw [h5]
       exact continuous_quotient_mk'.comp hqc
     exact h4.continuousAt (oO.mem_nhds h0O)

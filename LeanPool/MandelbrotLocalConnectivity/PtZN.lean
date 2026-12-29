@@ -89,7 +89,7 @@ theorem co_conn (P : Po n t t' r) : IsPreconnected (Co n t t' r \ {r}) := by
   · rintro ⟨hz, hzr⟩
     rw [← T.img] at hz
     obtain ⟨_, ⟨x, rfl⟩, rfl⟩ := hz
-    refine ⟨x, ⟨x.2, fun h => hzr ?_⟩, rfl⟩
+    refine ⟨x, ⟨x.property, fun h => hzr ?_⟩, rfl⟩
     have : x = Tun.q4 := Subtype.ext h
     rw [this]; exact T.root
   · rintro ⟨x, ⟨-, hx⟩, rfl⟩
@@ -120,13 +120,13 @@ theorem exists_F0 (P : Po n t t' r) (h₁ : c₁ ∈ Co n t t' r) (hr₁ : c₁ 
       ⟨h₂, hr₂⟩
         -- the family
   let ι := { p : ℝ × ℝ // p.1 ∈ Ico (0 : ℝ) 1 ∧ 0 < p.2 ∧ (δ₀ ≤ p.2 ∨ Gd t t' p.1) }
-  have hdef : ∀ b ∈ W', ∀ i : ι, ∃ s, 0 ≤ s ∧ s < i.1.2 ∧ Def Yb b i.1.1 s := fun b hb i =>
+  have hdef : ∀ b ∈ W', ∀ i : ι, ∃ s, 0 ≤ s ∧ s < i.val.2 ∧ Def Yb b i.val.1 s := fun b hb i =>
     by
     obtain ⟨⟨θ, u⟩, h1, h2, h3 | h3⟩ := i
     · exact ⟨δ, hδ0.le, hδ1.trans_le h3, Def.above I.boe (hsub hb).2.le⟩
     · exact ⟨0, le_rfl, h2, def_gd P (hsub hb).1 h3⟩
   obtain ⟨H, hH, he⟩ :=
-    Pb.transfer (P := fun b (i : ι) => dyr Yb b i.1.1 i.1.2) (W := W')
+    Pb.transfer (P := fun b (i : ι) => dyr Yb b i.val.1 i.val.2) (W := W')
       hWδ.connectedComponentIn isPreconnected_connectedComponentIn
       (fun i b hb => by
         obtain ⟨s, a1, a2, a3⟩ := hdef b hb i
@@ -134,16 +134,16 @@ theorem exists_F0 (P : Po n t t' r) (h₁ : c₁ ∈ Co n t t' r) (hr₁ : c₁ 
       (fun b hb i j e => by
         obtain ⟨s, a1, a2, a3⟩ := hdef b hb i
         obtain ⟨s', b1, b2, b3⟩ := hdef b hb j
-        have e1 : i.1.2 = j.1.2 :=
+        have e1 : i.val.2 = j.val.2 :=
           by
           have h1 := dyr_gr I.boe a3 a1 a2
-          rw [show dyr Yb b i.1.1 i.1.2 = dyr Yb b j.1.1 j.1.2 from e,
+          rw [show dyr Yb b i.val.1 i.val.2 = dyr Yb b j.val.1 j.val.2 from e,
             dyr_gr I.boe b3 b1 b2] at h1
           exact h1.symm
         obtain ⟨-, m, hm⟩ :=
           dyr_inj I.boe (a3.mono (le_max_left s s')) (b3.mono (le_max_right s s'))
             (a1.trans (le_max_left _ _)) (max_lt a2 (e1 ▸ b2)) (max_lt (e1 ▸ a2) b2) e
-        have hi := i.2.1; have hj := j.2.1
+        have hi := i.property.1; have hj := j.property.1
         have h1 : (-1 : ℝ) < m := by linarith [hi.2, hj.1]
         have h2 : (m : ℝ) < 1 := by linarith [hi.1, hj.2]
         have h3 : m = 0 :=

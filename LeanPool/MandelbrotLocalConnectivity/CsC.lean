@@ -60,18 +60,18 @@ lemma gslit : Slit (Pw.gp o : R.Fam → ℂ) R.P R.b where
 
 /-- the family `x ↦ g x` over the base point -/
 def pf (g : Equiv.Perm R.Sheet) : (Pw.gp o : R.Fam → ℂ) ⁻¹' {R.b} :=
-  ⟨⟨fun x => (g x : ℂ), fun x y => (g x).2.trans (g y).2.symm⟩, (g o).2⟩
+  ⟨⟨fun x => (g x : ℂ), fun x y => (g x).property.trans (g y).property.symm⟩, (g o).property⟩
 
 lemma pf_inj : Injective (R.pf o) := fun _ _ e =>
-  Equiv.ext fun x => Subtype.ext (congrFun (congrArg (fun f => f.1.val) e) x)
+  Equiv.ext fun x => Subtype.ext (congrFun (congrArg (fun f => f.val.val) e) x)
 
 lemma mem_fib (f : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) (x : R.Sheet) :
-    R.G (f.1.val x) = R.b :=
-  (Pw.gp_eq o f.1 x).trans f.2
+    R.G (f.val.val x) = R.b :=
+  (Pw.gp_eq o f.val x).trans f.property
 
 /-- sections of the fiber power are families of sections -/
 lemma s_val (f : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) {w : ℂ} (hw : w ∈ Om R.P)
-    (x : R.Sheet) : ((R.gslit o).s f w).val x = R.slit.s ⟨f.1.val x, R.mem_fib o f x⟩ w :=
+    (x : R.Sheet) : ((R.gslit o).s f w).val x = R.slit.s ⟨f.val.val x, R.mem_fib o f x⟩ w :=
   by
   refine
     R.slit.uniq R.slit.conn_Om Om_sub (t := fun w => ((R.gslit o).s f w).val x)
@@ -88,7 +88,7 @@ lemma τ_pf {v : ℂ} (hv : v ∈ R.P) (g : Equiv.Perm R.Sheet) :
   set y := (R.gslit o).τ v (R.pf o g)
   refine Subtype.ext (Pw.val_inj (funext fun x => ?_))
   have hη : (R.gslit o).η = R.slit.η := rfl
-  have h1 : R.slit.Jump v (g x) ⟨y.1.val x, R.mem_fib o y x⟩ (fun w => (t w).val x) :=
+  have h1 : R.slit.Jump v (g x) ⟨y.val.val x, R.mem_fib o y x⟩ (fun w => (t w).val x) :=
     { cont := (Pw.cont_apply x).comp_continuousOn ht.cont
       right := fun w hw => (Pw.gp_eq o _ x).trans (ht.right w hw)
       l := fun w hw h => by
@@ -171,7 +171,7 @@ theorem core {Q : Set ℂ} (hQ : IsOpen Q) (hQc : Convex ℝ Q)
 the identity in the space of families
 `Sheet → ℂ` with values in one fiber of `g`. -/
 noncomputable def Fr : Set R.Fam :=
-  connectedComponentIn (Pw.gp o ⁻¹' (univ \ R.P)) (R.pf o 1).1
+  connectedComponentIn (Pw.gp o ⁻¹' (univ \ R.P)) (R.pf o 1).val
 
 lemma core_univ (g : Equiv.Perm R.Sheet) (y : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) :
     (R.gslit o).s y R.b ∈
@@ -225,7 +225,7 @@ lemma gp_fp (g : R.Mon) {w : ℂ} (hw : w ∈ Om R.P) : Pw.gp o (R.fp o g w) = w
   (R.gslit o).s_right _ hw
 
 lemma fp_mem (g : R.Mon) {w : ℂ} (hw : w ∈ Om R.P) : R.fp o g w ∈ R.Fr o :=
-  (R.label_Fr o hw).2 ⟨g, g.2, rfl⟩
+  (R.label_Fr o hw).2 ⟨g, g.property, rfl⟩
 
 lemma exists_fp {f : R.Fam} (hf : f ∈ R.Fr o) (h : Pw.gp o f ∈ Om R.P) :
     ∃ g : R.Mon, R.fp o g (Pw.gp o f) = f :=
@@ -364,7 +364,7 @@ lemma island_eq {i : ZMod p} {f f' : R.Fam} (hf : f ∈ R.Fr o)
     have h1 :
       connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) f =
         connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) f' :=
-      congrArg (fun q : R.Isl o => q.1.2) h
+      congrArg (fun q : R.Isl o => q.val.2) h
     rw [h1]; exact mem_connectedComponentIn hi'
   · exact fun h => Subtype.ext (congrArg (Prod.mk i) (connectedComponentIn_eq h))
 
@@ -434,9 +434,9 @@ noncomputable instance instMulActionIsl : MulAction R.Mon (R.Isl o)
     where
   smul σ
     I :=
-    ⟨(I.1.1, (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.1.2),
+    ⟨(I.val.1, (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.val.2),
       by
-      obtain ⟨f, hf, hi, h⟩ := I.2
+      obtain ⟨f, hf, hi, h⟩ := I.property
       exact
         ⟨_, R.smul_mem o σ hf, by change Pw.gp o (Pw.act _ f) ∈ _; rw [Pw.gp_act]; exact hi,
           by rw [← h, R.deck_comp o _ _ hi]⟩⟩
@@ -469,24 +469,24 @@ theorem smul_isl (σ : R.Mon) (i : ZMod p) (g : R.Mon) :
 
 /-- the disk below an island: `ϖ(f) = f(o)` -/
 noncomputable def down (I : R.Isl o) : R.Disk :=
-  R.disk I.1.1 (I.2.choose.val o) I.2.choose_spec.2.1.1
+  R.disk I.val.1 (I.property.choose.val o) I.property.choose_spec.2.1.1
 
 lemma down_island {i : ZMod p} {f : R.Fam} (hf : f ∈ R.Fr o)
     (hi : Pw.gp o f ∈ Sq (R.a i) R.δ \ R.P) :
     R.down o (R.island o i f hf hi) = R.disk i (f.val o) hi.1 :=
   by
   set I := R.island o i f hf hi
-  obtain ⟨-, h2, h3⟩ := I.2.choose_spec
+  obtain ⟨-, h2, h3⟩ := I.property.choose_spec
   refine (R.disk_eq _ _).2 ?_
-  have h4 : f ∈ connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.2.choose :=
+  have h4 : f ∈ connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.property.choose :=
     by
-    have h5 : f ∈ I.1.2 :=
+    have h5 : f ∈ I.val.2 :=
       mem_connectedComponentIn (F := Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) hi
     rw [← h3] at h5; exact h5
   have h6 :
     IsPreconnected
       ((fun f : R.Fam => f.val o) ''
-        connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.2.choose) :=
+        connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.property.choose) :=
     isPreconnected_connectedComponentIn.image _ (Pw.cont_apply o).continuousOn
   refine
     h6.subset_connectedComponentIn (F := ft F 0 n ⁻¹' R.W i)

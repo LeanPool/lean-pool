@@ -122,7 +122,7 @@ theorem onto_of (h2 : ChiCont) (hU : Uniq) : Onto := by
     obtain ⟨y, φ, hφ, hy⟩ := CompactSpace.tendsto_subseq fun k => χ (c (ns k))
     refine ⟨φ, ?_⟩
     have hl := (continuous_subtypeVal.tendsto c₀).comp (hc.comp (hns.comp hφ.tendsto_atTop))
-    have e := key (fun k => c (ns (φ k))) c₀ y (fun k => (c _).2) c₀.2 hl hy
+    have e := key (fun k => c (ns (φ k))) c₀ y (fun k => (c _).property) c₀.property hl hy
     change Tendsto (fun k => χ (c (ns (φ k)))) atTop (𝓝 (χ c₀))
     rw [← e]; exact hy
   have hinj : InjOn χ (Co n t t' r) := fun c hc c' hc' h => by
@@ -134,7 +134,7 @@ theorem onto_of (h2 : ChiCont) (hU : Uniq) : Onto := by
   -- the image
   let h : ℂ → ℂ := fun c => (χ c : ℂ)
   have hhc : ContinuousOn h (Co n t t' r) := continuous_subtypeVal.comp_continuousOn hcont
-  have hX : h '' Co n t t' r ⊆ M := by rintro _ ⟨c, -, rfl⟩; exact (χ c).2
+  have hX : h '' Co n t t' r ⊆ M := by rintro _ ⟨c, -, rfl⟩; exact (χ c).property
   have hP : Par ⊆ h '' Co n t t' r := fun y hy => by
     by_cases h4 : y = 1 / 4
     · exact ⟨r, hr, by simp only [h, x0]; exact h4.symm⟩
@@ -145,7 +145,7 @@ theorem onto_of (h2 : ChiCont) (hU : Uniq) : Onto := by
   have hall := full_eq hfull hX (dense_par.trans (closure_minimal hP (h1.image_of_continuousOn
       hhc).isClosed))
   intro y hy
-  obtain ⟨c, hc, e⟩ := hall y.2
+  obtain ⟨c, hc, e⟩ := hall y.property
   have e' : χ c = y := Subtype.ext e
   have hcr : c ≠ r := fun e2 => hy (by rw [← e', e2, x0])
   exact ⟨c, hc, hcr, e' ▸ x1 c hc hcr⟩

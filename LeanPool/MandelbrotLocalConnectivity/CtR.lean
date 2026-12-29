@@ -38,7 +38,7 @@ lemma meas_exists' {m : ℕ} {W : Set (Fin m × ℝ)} (hW : MeasurableSet W) {Z 
   let g : W × Icc u v → Z := fun q => f q.1 q.2
   have hg : Continuous g :=
     hf.comp_continuous (f := fun q : W × Icc u v => ((q.1 : Fin m × ℝ), (q.2 : ℝ)))
-      (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩
+      (by fun_prop) fun q => ⟨q.1.property, q.2.property⟩
   have h1 : IsClosed (Prod.fst '' (g ⁻¹' C)) :=
     isClosedMap_fst_of_compactSpace _ (hC.preimage hg)
   have h2 :
@@ -144,7 +144,7 @@ lemma exhaust {V : Set ℂ} (hV : IsOpen V) :
   let E : CompactExhaustion V := default
   refine
     ⟨fun m => Subtype.val '' E m, fun m =>
-      ⟨(E.isCompact m).image continuous_subtypeVal, by rintro _ ⟨z, -, rfl⟩; exact z.2⟩,
+      ⟨(E.isCompact m).image continuous_subtypeVal, by rintro _ ⟨z, -, rfl⟩; exact z.property⟩,
       fun B hB hBc => ?_⟩
   have h1 : IsCompact (Subtype.val ⁻¹' B : Set V) := by
     rw [Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_right.2 hB]; exact hBc
@@ -159,11 +159,11 @@ theorem meas_Esc (hV : IsOpen V) : MeasurableSet Γ.Esc :=
     Γ.Esc =
       ⋂ m : ℕ,
         ⋃ q : { q : ℚ // (0 : ℝ) < q },
-          ({ℓ | ℓ ∈ Lv D.XH ∧ (q.1 : ℝ) < Γ.s ℓ} \
+          ({ℓ | ℓ ∈ Lv D.XH ∧ (q.val : ℝ) < Γ.s ℓ} \
             ⋃ r : { r : ℚ // (0 : ℝ) < r },
               {ℓ |
-                ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (r.1 : ℝ) < Γ.s ℓ} ∧
-                  ∃ y ∈ Icc (q.1 : ℝ) r.1, Γ.γ (ℓ, y) ∈ A m}) :=
+                ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (r.val : ℝ) < Γ.s ℓ} ∧
+                  ∃ y ∈ Icc (q.val : ℝ) r.val, Γ.γ (ℓ, y) ∈ A m}) :=
     by
     ext ℓ
     simp only [mem_iInter, mem_iUnion]
@@ -186,12 +186,13 @@ theorem meas_Esc (hV : IsOpen V) : MeasurableSet Γ.Esc :=
       exact
         h7
           (mem_iUnion.2
-            ⟨⟨r, (q.2.trans hy.1).trans h8⟩, ⟨h6.1, h9⟩, y, ⟨hy.1.le, h8.le⟩, hm hyB⟩)
+            ⟨⟨r, (q.property.trans hy.1).trans h8⟩, ⟨h6.1, h9⟩, y, ⟨hy.1.le, h8.le⟩, hm hyB⟩)
   rw [h3]
   exact
     .iInter fun m =>
       .iUnion fun q =>
-        (Γ.meas_lt q.2).diff (.iUnion fun r => Γ.meas_hit (h1 m).1.isClosed q.2 r.2)
+        (Γ.meas_lt q.property).diff (.iUnion fun r => Γ.meas_hit (h1 m).1.isClosed q.property
+            r.property)
 
 /-- the heights at which the lift is in `A` -/
 def Vs (A : Set ℂ) (ℓ : Fin D.m × ℝ) : Set ℝ := {y | y ∈ Ioo 0 (Γ.s ℓ) ∧ Γ.γ (ℓ, y) ∈ A}
@@ -214,8 +215,8 @@ theorem meas_last {A : Set ℂ} (hA : IsClosed A) {L : Set (Fin D.m × ℝ)}
       L ∩
         ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ r < q.1 ∧ (0 : ℝ) < q.2 },
           {ℓ |
-            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.1.2 : ℝ) < Γ.s ℓ} ∧
-              ∃ y ∈ Icc (q.1.1 : ℝ) q.1.2, Γ.γ (ℓ, y) ∈ A} :=
+            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.val.2 : ℝ) < Γ.s ℓ} ∧
+              ∃ y ∈ Icc (q.val.1 : ℝ) q.val.2, Γ.γ (ℓ, y) ∈ A} :=
     by
     ext ℓ
     refine and_congr_right fun hℓ => ?_
@@ -233,7 +234,7 @@ theorem meas_last {A : Set ℂ} (hA : IsClosed A) {L : Set (Fin D.m × ℝ)}
           (le_csSup ⟨Γ.s ℓ, fun z hz => hz.1.2.le⟩
             ⟨⟨h3.trans_le hy.1, hy.2.trans_lt h6.2⟩, h7⟩)
   rw [h2]
-  exact hL.inter (.iUnion fun q => Γ.meas_hit hA q.2.1 q.2.2.2)
+  exact hL.inter (.iUnion fun q => Γ.meas_hit hA q.property.1 q.property.2.2)
 
 end Lifts
 end MLC.Ct

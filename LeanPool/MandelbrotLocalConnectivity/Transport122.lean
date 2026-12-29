@@ -422,7 +422,7 @@ theorem eq_12_3 {k nm : ℕ} {c : ℂ} {W : Set ℂ} {a : ℤ → ℂ} {ϖ : ℤ
   have hx0 : 0 < x := by linarith
   have hx1 : x ≤ 1 := by rw [hxd]; linarith [norm_nonneg (U s)]
   have hexJ : ∀ j : Fin k, ∃ J, InvLift c (ϖ i) (ϖ i) (j * nm) (1 - ε) J := fun j => by
-    obtain ⟨J, hJ⟩ := T.exists_inv i (Nat.mul_le_mul_right nm j.2.le)
+    obtain ⟨J, hJ⟩ := T.exists_inv i (Nat.mul_le_mul_right nm j.isLt.le)
     exact ⟨J, by rwa [T.π_congr (i := i) (j := i - ((j : ℕ) * nm : ℕ)) ⟨-((j : ℕ) : ℤ),
         by push_cast; ring⟩] at hJ⟩
   choose J hJ using hexJ
@@ -447,7 +447,7 @@ theorem eq_12_3 {k nm : ℕ} {c : ℂ} {W : Set ℂ} {a : ℤ → ℂ} {ϖ : ℤ
   have hGd : ∀ j, DifferentiableOn ℂ (G j) (ball 0 1) := fun j =>
     (hJ j).diff.comp (hhd.comp (by fun_prop) h9) fun z hz => hhb _ (h3 z hz)
   have hGm : ∀ j, MapsTo (G j) (ball 0 1) (ball 0 1) := fun j z hz => (hJ j).maps (hhb _ (h3 z hz))
-  have hlow := fun (j : Fin k) (z : ℂ) (hz : ‖z‖ ≤ 1 / 3) => inv_deriv_lower T hN j.2.le (hJ j)
+  have hlow := fun (j : Fin k) (z : ℂ) (hz : ‖z‖ ≤ 1 / 3) => inv_deriv_lower T hN j.isLt.le (hJ j)
       (hcm z hz).1
   have key := packing (R := 1 - 1 / 3 * x) (K := 5 / 2) (d := ‖deriv U s‖ * σ / (72 * x)) (m := k)
       (g := fun j z => G j (z / 3))

@@ -52,10 +52,10 @@ variable {F : ℂ → ℂ} {x₀ : ℂ} {p : ℕ} [NeZero p] {K : ZMod p → Set
   {Cerr : ℝ} {D : Canon U K lw Cerr} {hn : (n : ZMod p) = 0} {E : D.Quads h P} {t₀ η τ : ℝ}
 
 /-- the components of `A = Tn F K n` in the disks of `C` -/
-def Hole (R : Frame F x₀ K n) (C : Set R.Disk) : Set ℂ := Tn F K n ∩ ⋃ Y ∈ C, Y.1.2
+def Hole (R : Frame F x₀ K n) (C : Set R.Disk) : Set ℂ := Tn F K n ∩ ⋃ Y ∈ C, Y.val.2
 
 /-- the disks of time `m`: those that meet `A_m = F^{-m}(𝒦)` -/
-def Ct (R : Frame F x₀ K n) (m : ℕ) : Set R.Disk := {Y | (Y.1.2 ∩ Tn F K m).Nonempty}
+def Ct (R : Frame F x₀ K n) (m : ℕ) : Set R.Disk := {Y | (Y.val.2 ∩ Tn F K m).Nonempty}
 
 variable (Z : SegData R hn E t₀ η τ)
 
@@ -68,7 +68,7 @@ a point of height `τ` of the annular cover of the final disk over the end of th
 -/
 def zend (ℓ : Fin D.m × ℝ) (j : ℕ) : ℂ :=
   if hz :
-      ∃ z ∈ Funnel.S (h (fin Z ℓ j).1.1),
+      ∃ z ∈ Funnel.S (h (fin Z ℓ j).val.1),
         z.im = τ ∧ Z.Q (fin Z ℓ j) z = lp D.qh (ℓ, Z.d ℓ j) then
     hz.choose
   else 0

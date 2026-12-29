@@ -22,8 +22,8 @@ open scoped NNReal ENNReal
 
 /-- The physical affine clock used in the scaling in Dauvergne–Virág Proposition 3.5. -/
 def dvBridgeUnitClock (T : ℝ≥0) (u : Icc (0 : ℝ) 1) : Icc (0 : ℝ) (T : ℝ) :=
-  ⟨T * u, mul_nonneg T.coe_nonneg u.2.1,
-    mul_le_of_le_one_right T.coe_nonneg u.2.2⟩
+  ⟨T * u, mul_nonneg T.coe_nonneg u.property.1,
+    mul_le_of_le_one_right T.coe_nonneg u.property.2⟩
 
 /-- The affine clock is continuous, as used in Dauvergne–Virág Proposition 3.5. -/
 theorem continuous_dvBridgeUnitClock (T : ℝ≥0) : Continuous (dvBridgeUnitClock T) := by
@@ -62,15 +62,15 @@ theorem dv_varianceTwo_closed_abs_increment_tail {n : ℕ} (T : ℝ≥0)
     (r : Fin (n + 1)) (a : ℝ) (ha : 0 < a) :
     let h : ℝ := (v : ℝ) - u
     varianceTwoBridgeLaw T hT x y
-      {X | a * Real.sqrt h ≤ |X r v - X r u - (y.1 r - x.1 r) * h / T|} ≤
+      {X | a * Real.sqrt h ≤ |X r v - X r u - (y.val r - x.val r) * h / T|} ≤
       ENNReal.ofReal (Real.exp ((2 + Real.log 4) * (n + 1 : ℝ) - a ^ 2 / 128)) := by
   intro h
   have hh : 0 < h := sub_pos.mpr huv
   have hsqrt : 0 < Real.sqrt h := Real.sqrt_pos.2 hh
   have hsub : {X : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) |
-      a * Real.sqrt h ≤ |X r v - X r u - (y.1 r - x.1 r) * h / T|} ⊆
+      a * Real.sqrt h ≤ |X r v - X r u - (y.val r - x.val r) * h / T|} ⊆
       {X | (a / 2) * Real.sqrt h <
-        |X r v - X r u - (y.1 r - x.1 r) * h / T|} := by
+        |X r v - X r u - (y.val r - x.val r) * h / T|} := by
     intro X hX
     have hhalf : (a / 2) * Real.sqrt h < a * Real.sqrt h := by nlinarith
     exact lt_of_lt_of_le hhalf hX
@@ -97,7 +97,7 @@ theorem dvBridgeUnitSample_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     (u v : Icc (0 : ℝ) 1) (huv : (u : ℝ) < v) (a : ℝ) (ha : 0 ≤ a) :
     varianceTwoBridgeLaw T hT x y
       {X | a * Real.sqrt ((v : ℝ) - u) <
-        |dvBridgeUnitSample T x.1 y.1 r X v - dvBridgeUnitSample T x.1 y.1 r X u|} ≤
+        |dvBridgeUnitSample T x.val y.val r X v - dvBridgeUnitSample T x.val y.val r X u|} ≤
       ENNReal.ofReal ((4 * Real.exp (2 * (n + 1 : ℝ))) * Real.exp (-(1 / 32 : ℝ) * a ^ 2)) := by
   -- The clock sends ordered unit times to ordered physical times.
   let U := dvBridgeUnitClock T u
@@ -108,17 +108,17 @@ theorem dvBridgeUnitSample_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     dsimp [U, V, dvBridgeUnitClock]; ring
   -- Multiplication by the positive square root of the duration identifies the events.
   have hevent : {X | a * Real.sqrt ((v : ℝ) - u) <
-        |dvBridgeUnitSample T x.1 y.1 r X v - dvBridgeUnitSample T x.1 y.1 r X u|} =
+        |dvBridgeUnitSample T x.val y.val r X v - dvBridgeUnitSample T x.val y.val r X u|} =
       {X | a * Real.sqrt ((V : ℝ) - U) <
-        |X r V - X r U - (y.1 r - x.1 r) * ((V : ℝ) - U) / T|} := by
+        |X r V - X r U - (y.val r - x.val r) * ((V : ℝ) - U) / T|} := by
     ext X
     simp only [mem_ofPred_eq, dvBridgeUnitSample, ContinuousMap.coe_mk, hd]
-    have hchord : (y.1 r - x.1 r) * ((T : ℝ) * ((v : ℝ) - u)) / T =
-        (y.1 r - x.1 r) * ((v : ℝ) - u) := by field_simp
+    have hchord : (y.val r - x.val r) * ((T : ℝ) * ((v : ℝ) - u)) / T =
+        (y.val r - x.val r) * ((v : ℝ) - u) := by field_simp
     rw [hchord]
-    have hid : (X r V - x.1 r - (y.1 r - x.1 r) * (v : ℝ)) / Real.sqrt T -
-        (X r U - x.1 r - (y.1 r - x.1 r) * (u : ℝ)) / Real.sqrt T =
-        (X r V - X r U - (y.1 r - x.1 r) * ((v : ℝ) - u)) / Real.sqrt T := by ring
+    have hid : (X r V - x.val r - (y.val r - x.val r) * (v : ℝ)) / Real.sqrt T -
+        (X r U - x.val r - (y.val r - x.val r) * (u : ℝ)) / Real.sqrt T =
+        (X r V - X r U - (y.val r - x.val r) * ((v : ℝ) - u)) / Real.sqrt T := by ring
     rw [hid, abs_div, abs_of_pos hs, lt_div_iff₀ hs, Real.sqrt_mul hT.le]
     constructor <;> intro h <;> nlinarith
   rw [hevent]
@@ -176,7 +176,7 @@ theorem dv_varianceTwo_bridge_log_modulus :
         Measurable M ∧ (∀ X, 0 ≤ M X) ∧
         (∀ᵐ X ∂varianceTwoBridgeLaw T hT x y,
           ∀ (u v : Icc (0 : ℝ) (T : ℝ)), (u : ℝ) < v →
-            |X r v - X r u - (y.1 r - x.1 r) * ((v : ℝ) - u) / T| ≤
+            |X r v - X r u - (y.val r - x.val r) * ((v : ℝ) - u) / T| ≤
               M X * Real.sqrt (((v : ℝ) - u) * Real.log (2 * T / ((v : ℝ) - u)))) ∧
         ∀ m : ℝ, 0 < m →
           varianceTwoBridgeLaw T hT x y {X | m < M X} ≤
@@ -191,17 +191,17 @@ theorem dv_varianceTwo_bridge_log_modulus :
   intro n T hT x y r
   let μ := varianceTwoBridgeLaw T hT x y
   let : IsProbabilityMeasure μ := varianceTwoBridgeLaw_isProbability T hT x y
-  obtain ⟨M, hM, hMpos, hbound, htail⟩ := hmod μ (dvBridgeUnitSample T x.1 y.1 r)
-    (measurable_dvBridgeUnitSample T x.1 y.1 r) (4 * Real.exp (2 * (n + 1 : ℝ)))
+  obtain ⟨M, hM, hMpos, hbound, htail⟩ := hmod μ (dvBridgeUnitSample T x.val y.val r)
+    (measurable_dvBridgeUnitSample T x.val y.val r) (4 * Real.exp (2 * (n + 1 : ℝ)))
     (by positivity) (dvBridgeUnitSample_increment_tail T hT x y r)
   refine ⟨M, hM, hMpos, ?_, ?_⟩
   · filter_upwards [hbound] with X hX
     intro u v huv
     -- Divide physical times by the duration and invert the affine clock.
-    let U : Icc (0 : ℝ) 1 := ⟨(u : ℝ) / T, div_nonneg u.2.1 hT.le,
-      (div_le_one hT).2 u.2.2⟩
-    let V : Icc (0 : ℝ) 1 := ⟨(v : ℝ) / T, div_nonneg v.2.1 hT.le,
-      (div_le_one hT).2 v.2.2⟩
+    let U : Icc (0 : ℝ) 1 := ⟨(u : ℝ) / T, div_nonneg u.property.1 hT.le,
+      (div_le_one hT).2 u.property.2⟩
+    let V : Icc (0 : ℝ) 1 := ⟨(v : ℝ) / T, div_nonneg v.property.1 hT.le,
+      (div_le_one hT).2 v.property.2⟩
     have hUV : (U : ℝ) < V := div_lt_div_of_pos_right huv hT
     have hu : dvBridgeUnitClock T U = u := by
       apply Subtype.ext
@@ -224,9 +224,9 @@ theorem dv_varianceTwo_bridge_log_modulus :
     -- Undo the path and chord normalization in the almost-sure bound.
     have hi := hX U V hUV
     simp only [dvBridgeUnitSample, ContinuousMap.coe_mk, hu, hv] at hi
-    have hid : (X r v - x.1 r - (y.1 r - x.1 r) * (V : ℝ)) / Real.sqrt T -
-        (X r u - x.1 r - (y.1 r - x.1 r) * (U : ℝ)) / Real.sqrt T =
-        (X r v - X r u - (y.1 r - x.1 r) * ((v : ℝ) - u) / T) / Real.sqrt T := by
+    have hid : (X r v - x.val r - (y.val r - x.val r) * (V : ℝ)) / Real.sqrt T -
+        (X r u - x.val r - (y.val r - x.val r) * (U : ℝ)) / Real.sqrt T =
+        (X r v - X r u - (y.val r - x.val r) * ((v : ℝ) - u) / T) / Real.sqrt T := by
       dsimp [U, V]; ring
     rw [hid, abs_div, abs_of_pos hs, div_le_iff₀ hs] at hi
     rw [← hscale]

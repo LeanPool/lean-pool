@@ -52,9 +52,10 @@ theorem disks (hT : Tun.DHT) : Annul.DiskChoice T (KK T) := fun w hw y₀ h0 => 
   · refine ⟨fun _ => ball 0 8, fun y => ball (y : ℂ) 64, Eventually.of_forall fun y => ?_,
       fun C _ h => Eventually.of_forall fun _ => h, fun O _ h => Eventually.of_forall fun _ =>
       subset_closure.trans h⟩
-    have h1 := Primitive.quadLike_of_ql (PrimCopy.f_ql (PrimCopy.norm_two y.2)) isBounded_ball (by
-        rw [kf_ball y.2]; exact fill_connected y.2)
-    rw [kf_ball y.2] at h1
+    have h1 := Primitive.quadLike_of_ql (PrimCopy.f_ql (PrimCopy.norm_two y.property))
+        isBounded_ball (by
+        rw [kf_ball y.property]; exact fill_connected y.property)
+    rw [kf_ball y.property] at h1
     exact h1
   · rw [List.concat_eq_append] at hw h0 ⊢
     have hi : T.satellite i := hw i (by simp)

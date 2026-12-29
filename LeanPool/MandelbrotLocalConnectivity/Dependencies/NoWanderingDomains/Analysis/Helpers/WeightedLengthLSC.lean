@@ -66,12 +66,12 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitzWith {γ : ℕ → ℝ → 
   -- Lift the curves (restricted to the compact `[0,1]`) to bounded continuous functions.
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun n => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => γ n x.1, ((hlip n).continuous.comp continuous_subtypeVal)⟩ with hFdef
+      ⟨fun x => γ n x.val, ((hlip n).continuous.comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ Metric.closedBall (0 : ℂ) R := by
     rintro f x ⟨n, rfl⟩
-    exact hbd n x.1 x.2
+    exact hbd n x.val x.property
   -- Equi-Lipschitz ⇒ equicontinuous.
   have hequi : Equicontinuous
       (fun (x : ↥A) => ⇑(↑x : BoundedContinuousFunction (↥I) ℂ)) := by
@@ -980,7 +980,7 @@ private lemma lipschitzWith_chain_interpolant {n : ℕ} {γ : ℝ → ℂ} {Z : 
 
 private lemma weighted_length_of_chain_interpolant {n : ℕ} (z : Fin (n + 1) → ℂ)
     {γ : ℝ → ℂ} {Z : ℕ → ℂ} {d c : ℕ → ℝ} {S h L : ℝ} (h0 : 0 < h)
-    (hZcs : ∀ i : Fin n, Z i.1 = z i.castSucc) (hZsu : ∀ i : Fin n, Z (i.1 + 1) = z i.succ)
+    (hZcs : ∀ i : Fin n, Z i.val = z i.castSucc) (hZsu : ∀ i : Fin n, Z (i.val + 1) = z i.succ)
     (hd_eq : ∀ i, d i = dist (Z i) (Z (i + 1))) (hZnorm : ∀ i, ‖Z (i + 1) - Z i‖ = d i)
     (hd0 : ∀ i, 0 ≤ d i) (hdh : ∀ i, d i ≤ h)
     (hSdef : S = ∑ i ∈ Finset.range n, d i) (hSpos : 0 < S) (hSL : S ≤ L)
@@ -1152,11 +1152,11 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
   classical
   -- ℕ-indexed vertices, constant beyond index `n`.
   set Z : ℕ → ℂ := fun k => z ⟨min k n, Nat.lt_succ_of_le (min_le_right k n)⟩ with hZdef
-  have hZcs : ∀ i : Fin n, Z i.1 = z i.castSucc := by
+  have hZcs : ∀ i : Fin n, Z i.val = z i.castSucc := by
     intro i
     rw [hZdef]
     exact congrArg z (Fin.ext (min_eq_left i.isLt.le))
-  have hZsu : ∀ i : Fin n, Z (i.1 + 1) = z i.succ := by
+  have hZsu : ∀ i : Fin n, Z (i.val + 1) = z i.succ := by
     intro i
     rw [hZdef]
     exact congrArg z (Fin.ext (min_eq_left (Nat.succ_le_of_lt i.isLt)))

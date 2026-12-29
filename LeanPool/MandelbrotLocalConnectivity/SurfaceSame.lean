@@ -63,19 +63,19 @@ theorem same_base {hn : ((8 * p : ℕ) : ZMod p) = 0} {E : D.Quads h P} {t₀ η
       ∀ ℓ ℓ' : B.Leaf,
         AmpFinal.Hor B ℓ →
           B.walk ℓ' = B.walk ℓ →
-            AlignActual.tlen Z m ℓ'.1 = AlignActual.tlen Z m ℓ.1 ∧
-              ∀ j < AlignActual.tlen Z m ℓ.1,
+            AlignActual.tlen Z m ℓ'.val = AlignActual.tlen Z m ℓ.val ∧
+              ∀ j < AlignActual.tlen Z m ℓ.val,
                 AmpFinal.Hom ((AlignM.sys hS hBJ a p φ Mo).Fl m)
-                  (AlignActual.tseg Z a kk m ℓ'.1 j) (AlignActual.tseg Z a kk m ℓ.1 j) :=
+                  (AlignActual.tseg Z a kk m ℓ'.val j) (AlignActual.tseg Z a kk m ℓ.val j) :=
   by
   intro B m hm ℓ ℓ' hor hwalk
-  have hL : ℓ.1 ∈ Z.L := ℓ.2
-  have hL' : ℓ'.1 ∈ Z.L := ℓ'.2
-  have hN := Z.N_pos ℓ.1 hL
-  have h3 : (Z.tgt ℓ.1 (Z.N ℓ.1 - 1)).isSome :=
+  have hL : ℓ.val ∈ Z.L := ℓ.property
+  have hL' : ℓ'.val ∈ Z.L := ℓ'.property
+  have hN := Z.N_pos ℓ.val hL
+  have h3 : (Z.tgt ℓ.val (Z.N ℓ.val - 1)).isSome :=
     by
     obtain ⟨i, hi⟩ := hor
-    have h4 : Z.sTgt (Z.cls ℓ.1 (Z.N ℓ.1 - 1)) = some (R.prim (by simp) i) := hi
+    have h4 : Z.sTgt (Z.cls ℓ.val (Z.N ℓ.val - 1)) = some (R.prim (by simp) i) := hi
     rw [Z.sTgt_cls T H hL (by omega)] at h4; rw [h4]; rfl
   exact Z.same_tseg T H hDC hS hBJ φ Mo hL hL' hwalk h3 hm (X m hm) (Ln m)
 

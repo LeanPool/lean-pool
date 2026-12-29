@@ -52,7 +52,7 @@ lemma isDisk_unif {ψ : ℂ → ℂ} {V : Set ℂ} {a : ℂ} (h : Unif ψ V a) (
     have hrb : closedBall (0 : ℂ) r ⊆ ball 0 1 := closedBall_subset_ball hr.2
     let φ : closedBall (0 : ℂ) r → ℂ := fun x => ψ x
     have hφ : Continuous φ := h.diff.continuousOn.comp_continuous continuous_subtypeVal fun x =>
-        hrb x.2
+        hrb x.property
     have hran : range φ = ψ '' closedBall 0 r := by rw [image_eq_range]
     have : CompactSpace (closedBall (0 : ℂ) r) := isCompact_iff_compactSpace.1
         (isCompact_closedBall 0 r)
@@ -60,9 +60,9 @@ lemma isDisk_unif {ψ : ℂ → ℂ} {V : Set ℂ} {a : ℂ} (h : Unif ψ V a) (
     refine Pseudo.same_of_log hφ ?_
     have hsm : ∀ (s : unitInterval) (x : closedBall (0 : ℂ) r), (s : ℂ) * (x : ℂ)
         ∈ closedBall (0 : ℂ) r := fun s x => by
-      have h1 := mem_closedBall_zero_iff.1 x.2
-      rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_of_nonneg s.2.1]
-      exact (mul_le_of_le_one_left (norm_nonneg _) s.2.2).trans h1
+      have h1 := mem_closedBall_zero_iff.1 x.property
+      rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_of_nonneg s.property.1]
+      exact (mul_le_of_le_one_left (norm_nonneg _) s.property.2).trans h1
     have hψs : Continuous fun q : unitInterval × closedBall (0 : ℂ) r => ψ ((q.1 : ℂ) * (q.2 : ℂ))
         :=
       h.diff.continuousOn.comp_continuous (by fun_prop) fun q => hrb (hsm q.1 q.2)
@@ -75,7 +75,7 @@ lemma isDisk_unif {ψ : ℂ → ℂ} {V : Set ℂ} {a : ℂ} (h : Unif ψ V a) (
       ((hψs.sub continuous_const).div (hψs.sub continuous_const) fun q => hne v hv _ _)
       (fun q => div_ne_zero (hne u hu _ _) (hne v hv _ _))
       (fun s x y hxy => by
-        have : x = y := Subtype.ext (h.inj (hrb x.2) (hrb y.2) hxy)
+        have : x = y := Subtype.ext (h.inj (hrb x.property) (hrb y.property) hxy)
         rw [this])
       ⟨fun _ => Complex.log ((ψ 0 - u) / (ψ 0 - v)), continuous_const, fun _ _ _ => rfl, fun x => by
         have h0 : ∀ w ∉ range φ, ψ 0 - w ≠ 0 := fun w hw h1 => hw ⟨⟨0, mem_closedBall_self
@@ -516,9 +516,9 @@ lemma linked_iff {p : ℕ} {c a : ℂ} {V : Set ℂ} (ha : a ∈ Thurston.Xp p) 
     exact (joinedIn_iff_joined h4.source_mem h4.target_mem).1 h4 |>.symm
   · rintro ⟨ha, h0, q, rfl, h1, h2⟩
     have h3 := ((Thurston.mem_component_iff _ _).1 h2).symm
-    refine ⟨q.1.2, h1, q.2.2.1, q.2.2.2.1, ?_⟩
+    refine ⟨q.val.2, h1, q.property.2.1, q.property.2.2.1, ?_⟩
     rw [cp_eq]
-    exact (joinedIn_iff_joined q.2 (Thurston.constPath ha h0).2).2 h3
+    exact (joinedIn_iff_joined q.property (Thurston.constPath ha h0).property).2 h3
 
 /-! ## 5. The bounds -/
 
@@ -887,7 +887,7 @@ section copy
 variable {T : TuningData} {𝒦 : List T.P → M → Set ℂ} {R : ℂ → ℝ → ℝ → ℂ} {w : List T.P} {i : T.P}
 
 lemma pt_norm (y : M) : ‖HC.pt T w i y‖ < 4 := by
-  have := M_subset (T.comp (w ++ [i]) y).2
+  have := M_subset (T.comp (w ++ [i]) y).property
   rw [mem_closedBall_zero_iff] at this
   exact this.trans_lt (by norm_num)
 

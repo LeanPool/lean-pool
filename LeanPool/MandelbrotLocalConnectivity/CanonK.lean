@@ -204,7 +204,7 @@ private lemma incidence_bounds
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none :=
     fun k hk => Finset.mem_filter.1 hk
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none := fun a => by
-    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).2
+    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).property
     exact ⟨ha, not_not.1 hf⟩
   -- sums over the listed arcs
   have sumh : ∀ g : Fin m → ℝ, ∑ a, g (kh a) = ∑ k ∈ Hs, g k := fun g => (Equiv.sum_comp kh fun x
@@ -309,9 +309,10 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
   let kh : Fin Hs.card ≃ Hs := Hs.equivFin.symm
   let kv : Fin Vs.card ≃ Vs := Vs.equivFin.symm
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none := fun k hk => Finset.mem_filter.1 hk
-  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none := fun a => Finset.mem_filter.1 (kh a).2
+  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none :=
+      fun a => Finset.mem_filter.1 (kh a).property
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none :=
-      fun a => by simpa using Finset.mem_filter.1 (kv a).2
+      fun a => by simpa using Finset.mem_filter.1 (kv a).property
   choose hs hse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hHm a).1).2.2
   choose ht hte using fun a => Option.ne_none_iff_exists'.1 (hHm a).2
   choose vs vse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hVm a).1).2.2
