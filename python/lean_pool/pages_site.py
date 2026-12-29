@@ -13,8 +13,9 @@ from collections.abc import Iterator
 from pathlib import Path
 
 # Pages limits the tar file a site is uploaded in to "10GB" and does not say which
-# gigabyte. This is the larger reading, so no site that Pages would take is stopped
-# here; the warning starts below the smaller one.
+# gigabyte. The deploy-pages action counts its own "1 GB" as 1073741824 bytes
+# (src/internal/deployment.js at cd2ce8fc), so this is the larger reading. It stops no
+# site that Pages would take, and the warning starts below the smaller one.
 LIMIT_BYTES = 10 * 1024**3
 WARNING_SHARE = 0.9
 TAR_BLOCK_BYTES = 512

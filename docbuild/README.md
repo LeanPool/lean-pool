@@ -129,8 +129,11 @@ GitHub Pages refuses a site whose tar file is over 10 GB, and its error does not
 large the site is. The `Check site size` step
 ([`pages_site.py`](../python/lean_pool/pages_site.py)) measures the tar file before the
 upload. It fails above 10 GiB (10.74 GB) and warns from 90% of that, naming the largest
-projects each time. GitHub does not document whether it counts in GB or GiB. If it
-refuses a site between 10.00 and 10.74 GB, lower `LIMIT_BYTES` in `pages_site.py`.
+projects each time. GitHub does not document whether it counts in GB or GiB. The pinned
+`actions/deploy-pages` suggests GiB: it calls 1,073,741,824 bytes "1 GB" (`ONE_GIGABYTE`
+in `src/internal/deployment.js`). The README of `actions/upload-pages-artifact` calls
+10GB an unofficial absolute maximum. If Pages refuses a site between 10.00 and 10.74 GB,
+lower `LIMIT_BYTES` in `pages_site.py`.
 
 ## Re-running a deployment
 
