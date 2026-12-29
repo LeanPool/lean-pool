@@ -58,19 +58,19 @@ acceptance-mass bound. -/
 theorem stopped_melon_bridge_fiber_eq_physical {N k : ℕ} (hk : k < N + 1)
     {A B : ℝ} (X : Fin (N + 1) → C(Icc A B, ℝ))
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) :
-    let q := ⟨p.1, p.2.1, p.2.2.1.le, p.2.2.2⟩
+    let q := ⟨p.val, p.property.1, p.property.2.1.le, p.property.2.2⟩
     let z := fun i : Fin k => rescaledMelonAffineReadout
-      (X (rescaledMelonTopRow hk.le i).1) q
+      (X (rescaledMelonTopRow hk.le i).val) q
     let x := fun i => z i ⟨0, by norm_num⟩
     let y := fun i => z i ⟨1, by norm_num⟩
-    let w := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) q
+    let w := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) q
     let E : Set (Fin k → C(Icc (0 : ℝ) 1, ℝ)) :=
       {z | (∀ i u, w u < z i u) ∧ ∀ u, StrictMono (fun i => z i u)}
-    let f := fun (z : Fin k → C(Icc p.1.1 p.1.2, ℝ)) i =>
-      bridgeTimeChange p.2.2.1 (z i)
+    let f := fun (z : Fin k → C(Icc p.val.1 p.val.2, ℝ)) i =>
+      bridgeTimeChange p.property.2.1 (z i)
     let P := Measure.pi (fun i : Fin k =>
-      (brownianBridgeLaw p.2.2.1 (x i) (y i) standardWienerPathLaw :
-        Measure C(Icc p.1.1 p.1.2, ℝ)))
+      (brownianBridgeLaw p.property.2.1 (x i) (y i) standardWienerPathLaw :
+        Measure C(Icc p.val.1 p.val.2, ℝ)))
     rescaledMelonTopBlockBridgeLaw hk.le X p =
         Measure.map f ((P (f ⁻¹' E))⁻¹ • P.restrict (f ⁻¹' E)) := by
   intro q z x y w E f P
@@ -78,10 +78,10 @@ theorem stopped_melon_bridge_fiber_eq_physical {N k : ℕ} (hk : k < N + 1)
   have hE : MeasurableSet E :=
     (measurableSet_joint_normalizedBridge_avoiding k).preimage
       (measurable_const.prodMk measurable_id)
-  have h := stopped_physical_bridge_conditioning_eq_unit k p.2.2.1 x y E hE
-  have hd : (⟨((⟨p.1.2 - p.1.1, (sub_pos.mpr p.2.2.1).le⟩ : ℝ≥0) : ℝ),
-      sub_pos.mpr p.2.2.1⟩ : {t : ℝ // 0 < t}) =
-      ⟨p.1.2 - p.1.1, sub_pos.mpr p.2.2.1⟩ := by
+  have h := stopped_physical_bridge_conditioning_eq_unit k p.property.2.1 x y E hE
+  have hd : (⟨((⟨p.val.2 - p.val.1, (sub_pos.mpr p.property.2.1).le⟩ : ℝ≥0) : ℝ),
+      sub_pos.mpr p.property.2.1⟩ : {t : ℝ // 0 < t}) =
+      ⟨p.val.2 - p.val.1, sub_pos.mpr p.property.2.1⟩ := by
     apply Subtype.ext
     rfl
   -- Match durations before comparing the normalized restrictions.
@@ -104,10 +104,10 @@ theorem stopped_melon_good_event_measurable {N k : ℕ} (hk : k < N + 1)
     let p := fun X => ⟨(left X, right X), (hguard X).1.le,
       (hguard X).2.1.le, (hguard X).2.2.le⟩
     let z := fun X (i : Fin k) => rescaledMelonAffineReadout
-      (X (rescaledMelonTopRow hk.le i).1) (p X)
+      (X (rescaledMelonTopRow hk.le i).val) (p X)
     let x := fun X i => z X i ⟨0, by norm_num⟩
     let y := fun X i => z X i ⟨1, by norm_num⟩
-    let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) (p X)
+    let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) (p X)
     let F := fun X => Measure.pi (fun i : Fin k => unitBridgeKernel standardWienerPathLaw
       (⟨right X - left X, sub_pos.mpr (hguard X).2.1⟩, (x X i, y X i)))
     let E := fun X => {z : Fin k → C(Icc (0 : ℝ) 1, ℝ) |
@@ -187,9 +187,9 @@ theorem rescaledMelon_compact_modulus_of_stopped_good_event
             (hguard X).2.2.le⟩ :
             {z : ℝ × ℝ // U ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ V})
         let Y := fun X : Ω => fun i : Fin k =>
-          rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) (p X)
+          rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) (p X)
         let w := fun X : Ω =>
-          rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) (p X)
+          rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) (p X)
         let x := fun X : Ω => fun i : Fin k => Y X i ⟨0, by norm_num⟩
         let y := fun X : Ω => fun i : Fin k => Y X i ⟨1, by norm_num⟩
         let F := fun X : Ω => Measure.pi (fun i : Fin k =>
@@ -202,8 +202,8 @@ theorem rescaledMelon_compact_modulus_of_stopped_good_event
         ∀ q : ℝ≥0∞, P Gᶜ ≤ q →
           μ {f | ∃ i : Fin k, ∃ s t : Icc (-T) T,
             dist s t ≤ d ∧
-              ρ < dist (f (rescaledMelonTopRow hk.le i).1 s.1)
-                (f (rescaledMelonTopRow hk.le i).1 t.1)} ≤ ENNReal.ofReal ε + q
+              ρ < dist (f (rescaledMelonTopRow hk.le i).val s.val)
+                (f (rescaledMelonTopRow hk.le i).val t.val)} ≤ ENNReal.ofReal ε + q
  := by
   -- Choose the unit scale before the index, stopping clocks and outer law.
   have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
@@ -218,7 +218,7 @@ theorem rescaledMelon_compact_modulus_of_stopped_good_event
   obtain ⟨κ, ht, hm, hκfin, hκeq, hprob, hjoint⟩ :=
     rescaledMelon_stopping_gibbs_joint_law hk.le hkpos hU left right hguard hstop
   let K : @Kernel Ω S MeasurableSpace.pi inferInstance := κ.comap id (fun s hs => hm s hs)
-  let : IsFiniteKernel K := ⟨hκfin.1⟩
+  let : IsFiniteKernel K := ⟨hκfin.exists_univ_le⟩
   let : MeasurableSpace Ω := MeasurableSpace.pi
   let : IsProbabilityMeasure μ := inferInstance
   let : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff (μ := μ)
@@ -298,10 +298,10 @@ theorem rescaledMelon_compact_modulus_of_stopped_good_event
   have hr : T ≤ right X := (hwin X).2.1
   have hdur : 0 < right X - left X := sub_pos.mpr (hguard X).2.1
   have hmin : 2 * T ≤ right X - left X := by linarith
-  have hsL : left X ≤ (s : ℝ) := hl.trans s.2.1
-  have hsR : (s : ℝ) ≤ right X := s.2.2.trans hr
-  have htL : left X ≤ (t : ℝ) := hl.trans t.2.1
-  have htR : (t : ℝ) ≤ right X := t.2.2.trans hr
+  have hsL : left X ≤ (s : ℝ) := hl.trans s.property.1
+  have hsR : (s : ℝ) ≤ right X := s.property.2.trans hr
+  have htL : left X ≤ (t : ℝ) := hl.trans t.property.1
+  have htR : (t : ℝ) ≤ right X := t.property.2.trans hr
   -- The inverse clock maps both compact-window points into the unit interval.
   let u : Icc (0 : ℝ) 1 := ⟨((s : ℝ) - left X) / (right X - left X),
     div_nonneg (sub_nonneg.mpr hsL) hdur.le,
@@ -314,25 +314,27 @@ theorem rescaledMelon_compact_modulus_of_stopped_good_event
   have htU : U ≤ (t : ℝ) := (hguard X).1.le.trans htL
   have htV : (t : ℝ) ≤ V := htR.trans (hguard X).2.2.le
   -- Affine readout at the inverse clock recovers the normalized DOV height.
-  have hread_s : Y X i u = f (rescaledMelonTopRow hk.le i).1 s.1 / Real.sqrt 2 := by
-    change X (rescaledMelonTopRow hk.le i).1
-      ⟨left X + (right X - left X) * u.1, _⟩ = _
-    have hc : left X + (right X - left X) * u.1 = (s : ℝ) := by
+  have hread_s : Y X i u = f (rescaledMelonTopRow hk.le i).val s.val / Real.sqrt 2 := by
+    change X (rescaledMelonTopRow hk.le i).val
+      ⟨left X + (right X - left X) * u.val, _⟩ = _
+    have hc : left X + (right X - left X) * u.val = (s : ℝ) := by
       dsimp [u]
       field_simp
       ring
-    have he : (⟨left X + (right X - left X) * u.1, by rw [hc]; exact ⟨hsU, hsV⟩⟩ : Icc U V) = ⟨s.1,
+    have he : (⟨left X + (right X - left X) * u.val, by rw [hc]; exact ⟨hsU,
+                                                          hsV⟩⟩ : Icc U V) = ⟨s.val,
       hsU, hsV⟩ := Subtype.ext hc
     rw [he]
     rfl
-  have hread_t : Y X i v = f (rescaledMelonTopRow hk.le i).1 t.1 / Real.sqrt 2 := by
-    change X (rescaledMelonTopRow hk.le i).1
-      ⟨left X + (right X - left X) * v.1, _⟩ = _
-    have hc : left X + (right X - left X) * v.1 = (t : ℝ) := by
+  have hread_t : Y X i v = f (rescaledMelonTopRow hk.le i).val t.val / Real.sqrt 2 := by
+    change X (rescaledMelonTopRow hk.le i).val
+      ⟨left X + (right X - left X) * v.val, _⟩ = _
+    have hc : left X + (right X - left X) * v.val = (t : ℝ) := by
       dsimp [v]
       field_simp
       ring
-    have he : (⟨left X + (right X - left X) * v.1, by rw [hc]; exact ⟨htU, htV⟩⟩ : Icc U V) = ⟨t.1,
+    have he : (⟨left X + (right X - left X) * v.val, by rw [hc]; exact ⟨htU,
+                                                          htV⟩⟩ : Icc U V) = ⟨t.val,
       htU, htV⟩ := Subtype.ext hc
     rw [he]
     rfl

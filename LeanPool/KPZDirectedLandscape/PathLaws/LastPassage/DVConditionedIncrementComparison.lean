@@ -52,8 +52,8 @@ theorem map_orderedBrownianBridgeKernel_unitClock {n : ℕ} (T : ℝ≥0)
     · intro h u
       let v : Icc (0 : ℝ) 1 := ⟨u / T, by
         constructor
-        · exact div_nonneg u.2.1 hT.le
-        · exact (div_le_one hT).2 u.2.2⟩
+        · exact div_nonneg u.property.1 hT.le
+        · exact (div_le_one hT).2 u.property.2⟩
       have hv := h v
       have ht : bridgeUnitTime hT v = u := by
         apply Subtype.ext
@@ -509,8 +509,8 @@ theorem dv_signed_suffix_lintegral_le {n : ℕ} (T s : ℝ≥0) (hT : (0 : ℝ) 
     let θ := h / (q : ℝ)
     (∀ (z : {z : Fin (n + 1) → ℝ // StrictMono z}) (f : ℝ → ℝ≥0∞),
       Measurable f → Monotone f →
-      (∫⁻ X, f (σ * (X r w - (z.1 r + θ * (y r - z.1 r))))
-        ∂orderedBrownianBridgeKernel q hq z.1 ⟨y, hy⟩) ≤ ∫⁻ c, f c ∂(C : Measure ℝ)) →
+      (∫⁻ X, f (σ * (X r w - (z.val r + θ * (y r - z.val r))))
+        ∂orderedBrownianBridgeKernel q hq z.val ⟨y, hy⟩) ≤ ∫⁻ c, f c ∂(C : Measure ℝ)) →
     (∀ (f : ℝ → ℝ≥0∞), Measurable f → Monotone f →
       (∫⁻ X, f (-σ * (X r u - ell)) ∂orderedBrownianBridgeKernel T hT x ⟨y, hy⟩) ≤
         ∫⁻ d, f d ∂(D : Measure ℝ)) →
@@ -554,8 +554,8 @@ theorem dv_signed_suffix_lintegral_le {n : ℕ} (T s : ℝ≥0) (hT : (0 : ℝ) 
     _ ≤ _ := by
       apply lintegral_mono
       intro z
-      let hMarkov := orderedBrownianBridgeKernel_isMarkov q hq z.1 z.2
-      have hm := hC z (fun c => f (θ * (-σ * (z.1 r - ell)) + c))
+      let hMarkov := orderedBrownianBridgeKernel_isMarkov q hq z.val z.property
+      have hm := hC z (fun c => f (θ * (-σ * (z.val r - ell)) + c))
         (hf.comp (by fun_prop)) (fun a b hab => hmono (add_le_add_right hab _))
       simpa only [F, H, G, hw, halg, lintegral_const, measure_univ, mul_one] using hm
     _ = (∫⁻ X, G (-σ * (X r u - ell)) ∂μ) := hcut'.symm
@@ -575,7 +575,7 @@ theorem dvCoalescedBridge_eval_map (n : ℕ) (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (dvCoalescedBridge n T hT : Measure (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ))).map
       (fun X i => X i u) =
     (brownianChamberEntranceMeasure n 1).map
-      (fun x i => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 i) := by
+      (fun x i => Real.sqrt ((u : ℝ) * (T - u) / T) * x.val i) := by
   let H := exists_brownianCoalescedBridgePathLaw n hT
   let P := H.choose
   obtain ⟨_, _, hP, _, _, _, _, _, _, _, _, hB⟩ := H.choose_spec.choose_spec

@@ -101,7 +101,7 @@ theorem interval_card_le_component {n : ℕ} {δ : ℝ}
     (a : Vertex n 1 → Vertex n 1 → Bool) (x : LegalFiber δ a)
     (c : Fin 1) (i j : Fin n)
     (hedges : ∀ (k : ℕ) (_ : i.val ≤ k) (hk : k < j.val),
-      adjacency δ x.1 (⟨k, by omega⟩, c) (⟨k + 1, by omega⟩, c) = true) :
+      adjacency δ x.val (⟨k, by omega⟩, c) (⟨k + 1, by omega⟩, c) = true) :
     j.val + 1 - i.val ≤ (componentRows a (i, c)).card := by
   classical
   -- Every row in the interval is reached by restricting the edge chain.
@@ -109,7 +109,7 @@ theorem interval_card_le_component {n : ℕ} {δ : ℝ}
     intro r hr
     have hr' := Finset.mem_Icc.mp hr
     apply (mem_componentRows_iff_walk a (i, c) x r).2
-    apply (walk_iff_all_cuts δ x.1 c hr'.1).2
+    apply (walk_iff_all_cuts δ x.val c hr'.1).2
     intro k hik hkr
     exact hedges k hik (lt_of_lt_of_le hkr hr'.2)
   -- Count the inclusive interval and compare it with the component.
@@ -149,11 +149,11 @@ theorem contact_distance_lt {n m : ℕ} {Δ s terminal : ℝ}
     (a b : ℕ) (ha : 0 < a) (hab : a ≤ b) (hb : b ≤ n)
     (hs : 0 < s) (hm : (m : ℝ) * s ≤ Δ)
     (hcap : ∀ v, (componentRows aGraph v).card ≤ m)
-    (hcontact : envelopeSteps x.1 node s terminal a (by omega) =
-      x.1 ⟨n - a, by omega⟩ node)
+    (hcontact : envelopeSteps x.val node s terminal a (by omega) =
+      x.val ⟨n - a, by omega⟩ node)
     (hfree : ∀ (q : ℕ) (_ : a ≤ q) (_ : q + 1 ≤ b),
-      envelopeSteps x.1 node s terminal (q + 1) (by omega) ≠
-        x.1 ⟨n - (q + 1), by omega⟩ node) : b - a < m := by
+      envelopeSteps x.val node s terminal (q + 1) (by omega) ≠
+        x.val ⟨n - (q + 1), by omega⟩ node) : b - a < m := by
   by_contra hn
   have hmpos : 0 < m := by
     let v : Vertex n 1 := (⟨n - a, by omega⟩, 0)
@@ -165,24 +165,24 @@ theorem contact_distance_lt {n m : ℕ} {Δ s terminal : ℝ}
   let i : Fin n := ⟨n - (a + m), by omega⟩
   let j : Fin n := ⟨n - a, by omega⟩
   -- Unfold the final m steps immediately above the contact.
-  have hunfold := envelopeSteps_no_contact_between x.1 node s terminal a (a + m)
+  have hunfold := envelopeSteps_no_contact_between x.val node s terminal a (a + m)
     (by omega) (by omega) (fun q hq hq' => hfree q hq (by omega))
-  have heq : envelopeSteps x.1 node s terminal (a + m) (by omega) =
-      x.1 j node + (m : ℝ) * s := by
+  have heq : envelopeSteps x.val node s terminal (a + m) (by omega) =
+      x.val j node + (m : ℝ) * s := by
     simpa [hcontact, j] using hunfold
   have hpred : a + m - 1 + 1 = a + m := by omega
-  have hdom : x.1 i node ≤ envelopeSteps x.1 node s terminal (a + m) (by omega) := by
-    simpa [i, hpred] using envelopeSteps_dominates x.1 node s terminal (a + m - 1) (by omega)
-  have hne : envelopeSteps x.1 node s terminal (a + m) (by omega) ≠ x.1 i node := by
+  have hdom : x.val i node ≤ envelopeSteps x.val node s terminal (a + m) (by omega) := by
+    simpa [i, hpred] using envelopeSteps_dominates x.val node s terminal (a + m - 1) (by omega)
+  have hne : envelopeSteps x.val node s terminal (a + m) (by omega) ≠ x.val i node := by
     simpa [i, hpred] using hfree (a + m - 1) (by omega) (by omega)
-  have hstrict : x.1 i node < envelopeSteps x.1 node s terminal (a + m) (by omega) :=
+  have hstrict : x.val i node < envelopeSteps x.val node s terminal (a + m) (by omega) :=
     lt_of_le_of_ne hdom (Ne.symm hne)
-  have hdrop : x.1 i node - x.1 j node < (m : ℝ) * s := by linarith
+  have hdrop : x.val i node - x.val j node < (m : ℝ) * s := by linarith
   have hΔ : 0 ≤ Δ := by
     have : 0 ≤ (m : ℝ) * s := mul_nonneg (Nat.cast_nonneg _) (le_of_lt hs)
     linarith
   -- Every edge in this interval is present, so its m+1 rows lie in one component.
-  have hedges := edges_of_endpoint_drop (5 * Δ) x.1 node i j (x.2.2 node) (by linarith)
+  have hedges := edges_of_endpoint_drop (5 * Δ) x.val node i j (x.property.2 node) (by linarith)
   have hc := interval_card_le_component aGraph x 0 i j hedges
   have hsize : j.val + 1 - i.val = m + 1 := by dsimp [i, j]; omega
   rw [hsize] at hc
@@ -198,32 +198,32 @@ theorem envelope_excess_lt_of_contact {n m : ℕ} {Δ s terminal : ℝ}
     (hs : 0 < s) (hm : (m : ℝ) * s ≤ Δ)
     (hcap : ∀ v, (componentRows aGraph v).card ≤ m)
     (hexists : ∃ (a : ℕ) (ha : 0 < a) (_ : a ≤ b),
-      envelopeSteps x.1 node s terminal a (by omega) =
-        x.1 ⟨n - a, by omega⟩ node) :
-    envelopeSteps x.1 node s terminal b hb - x.1 ⟨n - b, by omega⟩ node < Δ := by
+      envelopeSteps x.val node s terminal a (by omega) =
+        x.val ⟨n - a, by omega⟩ node) :
+    envelopeSteps x.val node s terminal b hb - x.val ⟨n - b, by omega⟩ node < Δ := by
   classical
   -- Choose the nearest contact below the cut by minimizing its step distance.
   have hex : ∃ d : ℕ, ∃ (a : ℕ) (_ : 0 < a) (_ : a ≤ b),
-      b - a = d ∧ envelopeSteps x.1 node s terminal a (by omega) =
-        x.1 ⟨n - a, by omega⟩ node := by
+      b - a = d ∧ envelopeSteps x.val node s terminal a (by omega) =
+        x.val ⟨n - a, by omega⟩ node := by
     obtain ⟨a, ha, hab, hc⟩ := hexists
     exact ⟨b - a, a, ha, hab, rfl, hc⟩
   let d := Nat.find hex
   obtain ⟨a, ha, hab, hd, hc⟩ := Nat.find_spec hex
   have hfree : ∀ (q : ℕ) (_ : a ≤ q) (_ : q + 1 ≤ b),
-      envelopeSteps x.1 node s terminal (q + 1) (by omega) ≠
-        x.1 ⟨n - (q + 1), by omega⟩ node := by
+      envelopeSteps x.val node s terminal (q + 1) (by omega) ≠
+        x.val ⟨n - (q + 1), by omega⟩ node := by
     intro q haq hqb hq
     have hmin := Nat.find_min' hex (show ∃ (r : ℕ) (_ : 0 < r) (_ : r ≤ b),
-        b - r = b - (q + 1) ∧ envelopeSteps x.1 node s terminal r (by omega) =
-          x.1 ⟨n - r, by omega⟩ node from ⟨q + 1, by omega, hqb, rfl, hq⟩)
+        b - r = b - (q + 1) ∧ envelopeSteps x.val node s terminal r (by omega) =
+          x.val ⟨n - r, by omega⟩ node from ⟨q + 1, by omega, hqb, rfl, hq⟩)
     dsimp [d] at hd
     omega
   -- The component cap bounds the distance to that contact.
   have hdist := contact_distance_lt aGraph x node a b ha hab hb hs hm hcap hc hfree
-  have hunfold := envelopeSteps_no_contact_between x.1 node s terminal a b hab hb hfree
-  have horder : x.1 ⟨n - a, by omega⟩ node ≤ x.1 ⟨n - b, by omega⟩ node :=
-    (x.2.2 node).antitone (Fin.le_iff_val_le_val.mpr (by change n - b ≤ n - a; omega))
+  have hunfold := envelopeSteps_no_contact_between x.val node s terminal a b hab hb hfree
+  have horder : x.val ⟨n - a, by omega⟩ node ≤ x.val ⟨n - b, by omega⟩ node :=
+    (x.property.2 node).antitone (Fin.le_iff_val_le_val.mpr (by change n - b ≤ n - a; omega))
   have hcast : ((b - a : ℕ) : ℝ) < m := by exact_mod_cast hdist
   have hmul := mul_lt_mul_of_pos_right hcast hs
   rw [hc] at hunfold
@@ -273,31 +273,31 @@ theorem separated_endpoints {n m : ℕ} {Δ s C : ℝ}
     (hs : 0 < s) (hm : (m : ℝ) * s ≤ Δ)
     (hcap : ∀ v, (componentRows aGraph v).card ≤ m)
     (hgap : ∀ node : Fin 2,
-      4 * Δ ≤ x.1 ⟨n - b - 1, by omega⟩ node - x.1 ⟨n - b, by omega⟩ node)
+      4 * Δ ≤ x.val ⟨n - b - 1, by omega⟩ node - x.val ⟨n - b, by omega⟩ node)
     (hsteps : (r : ℝ) * s ≤ C)
     (hreference : ∀ node : Fin 2,
-      terminal node + C < x.1 ⟨n - r, by omega⟩ node) :
-    ∀ node : Fin 2, envelope x.1 node s (terminal node) ⟨n - b, by omega⟩ ≤
-      x.1 ⟨n - b - 1, by omega⟩ node - 3 * Δ := by
+      terminal node + C < x.val ⟨n - r, by omega⟩ node) :
+    ∀ node : Fin 2, envelope x.val node s (terminal node) ⟨n - b, by omega⟩ ≤
+      x.val ⟨n - b - 1, by omega⟩ node - 3 * Δ := by
   intro node
   -- The terminal comparison forces a contact at or below the cut.
-  have hdom : x.1 ⟨n - r, by omega⟩ node ≤
-      envelopeSteps x.1 node s (terminal node) r (by omega) := by
+  have hdom : x.val ⟨n - r, by omega⟩ node ≤
+      envelopeSteps x.val node s (terminal node) r (by omega) := by
     have heq : r - 1 + 1 = r := by omega
-    simpa [heq] using envelopeSteps_dominates x.1 node s (terminal node) (r - 1) (by omega)
+    simpa [heq] using envelopeSteps_dominates x.val node s (terminal node) (r - 1) (by omega)
   have hbound : terminal node + (r : ℝ) * s <
-      envelopeSteps x.1 node s (terminal node) r (by omega) := by
+      envelopeSteps x.val node s (terminal node) r (by omega) := by
     linarith [hreference node]
-  obtain ⟨q, hq, hcontact⟩ := contact_of_terminal_bound x.1 node s (terminal node)
+  obtain ⟨q, hq, hcontact⟩ := contact_of_terminal_bound x.val node s (terminal node)
     r (by omega) hbound
   have hexists : ∃ (a : ℕ) (ha : 0 < a) (_ : a ≤ b),
-      envelopeSteps x.1 node s (terminal node) a (by omega) =
-        x.1 ⟨n - a, by omega⟩ node := ⟨q + 1, by omega, by omega, hcontact⟩
+      envelopeSteps x.val node s (terminal node) a (by omega) =
+        x.val ⟨n - a, by omega⟩ node := ⟨q + 1, by omega, by omega, hcontact⟩
   -- The component cap controls the excess, and the cut supplies the clearance.
   have hexcess := envelope_excess_lt_of_contact aGraph x node b hbpos (by omega)
     hs hm hcap hexists
-  have hrow : envelope x.1 node s (terminal node) ⟨n - b, by omega⟩ =
-      envelopeSteps x.1 node s (terminal node) b (by omega) := by
+  have hrow : envelope x.val node s (terminal node) ⟨n - b, by omega⟩ =
+      envelopeSteps x.val node s (terminal node) b (by omega) := by
     simp only [envelope]
     congr 1
     omega

@@ -56,9 +56,9 @@ theorem map_airyIncrementWindow_shift {P : ProbabilityMeasure LineEnsemble}
     (f i).comp ⟨fun t => t - -a, continuous_id.sub continuous_const⟩ +
       ⟨fun t => -2 * -a * t + (-a) ^ 2, by fun_prop⟩
   let R0 : RowProfiles 0 → C(Icc (0 : ℝ) (ℓ : ℝ), ℝ) := fun f =>
-    ⟨fun u => f 0 (0 + u.1) - f 0 0, by fun_prop⟩
+    ⟨fun u => f 0 (0 + u.val) - f 0 0, by fun_prop⟩
   let Ra : RowProfiles 0 → C(Icc (0 : ℝ) (ℓ : ℝ), ℝ) := fun f =>
-    ⟨fun u => f 0 (a + u.1) - f 0 a, by fun_prop⟩
+    ⟨fun u => f 0 (a + u.val) - f 0 a, by fun_prop⟩
   have hR0 : Measurable R0 := ContinuousMap.measurable_iff_eval.mpr fun u =>
     ((continuous_eval_const _).measurable.comp (measurable_pi_apply 0)).sub
       ((continuous_eval_const _).measurable.comp (measurable_pi_apply 0))

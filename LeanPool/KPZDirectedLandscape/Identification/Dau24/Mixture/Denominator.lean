@@ -59,11 +59,11 @@ theorem wallAvoid_eq_jAvoid_inter (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (g : 
   · intro h
     exact ⟨fun u _ => h u, fun u => h (dau24SplitIncl hS0 hTS u)⟩
   · rintro ⟨h1, h2⟩ u
-    by_cases hu0 : u.1 ≤ 0
+    by_cases hu0 : u.val ≤ 0
     · exact h1 u (Or.inl hu0)
-    by_cases huT : (T : ℝ) ≤ u.1
+    by_cases huT : (T : ℝ) ≤ u.val
     · exact h1 u (Or.inr huT)
-    exact h2 ⟨u.1, le_of_lt (not_le.1 hu0), le_of_lt (not_le.1 huT)⟩
+    exact h2 ⟨u.val, le_of_lt (not_le.1 hu0), le_of_lt (not_le.1 huT)⟩
 
 /-- A path within `1` of a chord whose endpoints are `≥ H` stays above a wall `≤ H - 1`. -/
 theorem tube_subset_wallAvoid {T' : ℝ} (hT : 0 < T') {x' y' H : ℝ} (hx : H ≤ x') (hy : H ≤ y')
@@ -75,12 +75,12 @@ theorem tube_subset_wallAvoid {T' : ℝ} (hT : 0 < T') {x' y' H : ℝ} (hx : H �
     rw [sub_apply, Real.norm_eq_abs] at this
     exact this.trans_lt hZ
   rw [dau24_brownianBridgePath_zero_apply] at hdist
-  have hfrac : 0 ≤ (u.1 - 0) / (T' - 0) ∧ (u.1 - 0) / (T' - 0) ≤ 1 := by
+  have hfrac : 0 ≤ (u.val - 0) / (T' - 0) ∧ (u.val - 0) / (T' - 0) ≤ 1 := by
     rw [sub_zero, sub_zero]
-    exact ⟨div_nonneg u.2.1 hT.le, (div_le_one hT).2 u.2.2⟩
-  have hchord : H ≤ x' + (u.1 - 0) / (T' - 0) * (y' - x') := by
+    exact ⟨div_nonneg u.property.1 hT.le, (div_le_one hT).2 u.property.2⟩
+  have hchord : H ≤ x' + (u.val - 0) / (T' - 0) * (y' - x') := by
     nlinarith [hfrac.1, hfrac.2]
-  have := hg u u.2
+  have := hg u u.property
   have := (abs_lt.1 hdist).1
   linarith
 

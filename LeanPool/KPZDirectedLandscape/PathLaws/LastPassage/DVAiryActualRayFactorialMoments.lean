@@ -212,15 +212,15 @@ private theorem rank_sum_eq_ray_prefix {m : ℕ} (a : ℝ) (v : ℕ → ℝ)
     intro i
     exact (ray_ranks_eq_prefix v hv hd a).subset (hz' i)
   let E : S ≃ (Fin m ↪ Finset.range n) :=
-    { toFun := fun z => ⟨fun i => ⟨z.1 i, Finset.mem_range.mpr (z.2.2 i)⟩,
-        fun i j h => z.2.1 (congrArg Subtype.val h)⟩
+    { toFun := fun z => ⟨fun i => ⟨z.val i, Finset.mem_range.mpr (z.property.2 i)⟩,
+        fun i j h => z.property.1 (congrArg Subtype.val h)⟩
       invFun := fun e => ⟨fun i => (e i).val, fun i j h => e.injective (Subtype.ext h),
-        fun i => Finset.mem_range.mp (e i).2⟩
+        fun i => Finset.mem_range.mp (e i).property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   change (∑' z, g z) = _
   rw [← tsum_subtype_eq_of_support_subset hS, ← E.symm.tsum_eq, tsum_fintype]
-  exact Finset.sum_congr rfl fun e _ => ite_eq_left (E.symm e).2.1
+  exact Finset.sum_congr rfl fun e _ => ite_eq_left (E.symm e).property.1
 
 private theorem lintegral_clock_cube_volume {m : ℕ} (a : ℝ)
     (F : (Fin m → ℝ) → ℝ≥0∞) (hF : Measurable F)
@@ -382,12 +382,12 @@ private theorem measurePreserving_pair_coordinates (n : ℕ) :
 
 private theorem singleton_sumDistinctPoints_eq_rank_tsum (s : ℝ) (m : ℕ)
     (L : PathLaws.LastPassage.AiryIntervalSource s) (f : (Fin m → ℝ) → ℝ≥0∞) :
-    PathLaws.LastPassage.AiryLinePointObservables.sumDistinctPoints ({s} : Finset ℝ) m L.1
+    PathLaws.LastPassage.AiryLinePointObservables.sumDistinctPoints ({s} : Finset ℝ) m L.val
       (fun x => f (fun i => (x i).2)) =
-      ∑' z : Fin m → ℕ, if Function.Injective z then f (fun i => L.1 (z i) s) else 0 := by
+      ∑' z : Fin m → ℕ, if Function.Injective z then f (fun i => L.val (z i) s) else 0 := by
   classical
   let t : ({s} : Finset ℝ) := ⟨s, by simp⟩
-  have ht (u : ({s} : Finset ℝ)) : u = t := Subtype.ext (Finset.mem_singleton.mp u.2)
+  have ht (u : ({s} : Finset ℝ)) : u = t := Subtype.ext (Finset.mem_singleton.mp u.property)
   let E : (Fin m → ({s} : Finset ℝ) × ℕ) ≃ (Fin m → ℕ) :=
     ⟨fun z i => (z i).2, fun z i => (t, z i),
       fun z => funext fun i => Prod.ext (ht (z i).1).symm rfl, fun _ => rfl⟩
@@ -398,7 +398,7 @@ private theorem singleton_sumDistinctPoints_eq_rank_tsum (s : ℝ) (m : ℕ)
   have he : Function.Injective (fun i => (t, z i)) ↔ Function.Injective z :=
     ⟨fun h _ _ hij => h (Prod.ext rfl hij), fun h _ _ hij => h (congrArg Prod.snd hij)⟩
   change (if Function.Injective (fun i => (t, z i)) then
-    f (fun i => L.1 (z i) s) else 0) = _
+    f (fun i => L.val (z i) s) else 0) = _
   by_cases hz : Function.Injective z
   · rw [ite_eq_left (he.mpr hz), ite_eq_left hz]
   · rw [ite_eq_right (mt he.mp hz), ite_eq_right hz]
@@ -435,23 +435,23 @@ theorem detrended_ordered_clock_interval_source (s : ℝ)
         (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
           z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2))))
     (μ : Measure (PathLaws.LastPassage.AiryIntervalSource s))
-    (hμ : μ.map (fun L j => L.1 j s) = (P : Measure (ℕ → ℝ)))
+    (hμ : μ.map (fun L j => L.val j s) = (P : Measure (ℕ → ℝ)))
     (n : ℕ) (f : (Fin 2 × Fin n → ℝ) → ℝ≥0∞) (hf : Measurable f) :
     (∫⁻ L, PathLaws.LastPassage.AiryLinePointObservables.sumDistinctPoints
-      ({s} : Finset ℝ) (2 * n) L.1 (fun x => f (fun i => (x (finProdFinEquiv i)).2)) ∂μ) =
+      ({s} : Finset ℝ) (2 * n) L.val (fun x => f (fun i => (x (finProdFinEquiv i)).2)) ∂μ) =
       ∫⁻ p : Fin n → ℝ × ℝ,
         f (fun i => if i.1 = 0 then (p i.2).1 else (p i.2).2) *
         ENNReal.ofReal ((pairedKernelMatrix (fun j => (p j).1) (fun j => (p j).2)
           (physicalAirySpectralKernel 0)).det)
         ∂(Measure.pi fun _ : Fin n => (volume : Measure ℝ).prod volume) := by
   classical
-  let v (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.1 j s
+  let v (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.val j s
   have hv : Measurable v := Measurable.of_eval fun j =>
     (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtypeVal)
   have hord : ∀ᵐ x ∂(P : Measure (ℕ → ℝ)), StrictAnti x ∧ Tendsto x atTop atBot := by
     rw [← hμ]
     exact (ae_map_iff hv.aemeasurable measurableSet_ranked_clock_good).mpr
-      (ae_of_all _ fun L => L.2)
+      (ae_of_all _ fun L => L.property)
   let E := MeasurableEquiv.piCongrLeft (fun _ : Fin 2 × Fin n => ℝ) finProdFinEquiv.symm
   let g (x : Fin (2 * n) → ℝ) := f (E x)
   have hg : Measurable g := hf.comp E.measurable
@@ -470,7 +470,7 @@ theorem detrended_ordered_clock_interval_source (s : ℝ)
     · simp only [ite_eq_right hz, measurable_const]
   -- Singleton-time labels are precisely the ranks of the evaluated clock.
   have heq : (∫⁻ L, PathLaws.LastPassage.AiryLinePointObservables.sumDistinctPoints
-      ({s} : Finset ℝ) (2 * n) L.1 (fun x => f (fun i => (x (finProdFinEquiv i)).2)) ∂μ) =
+      ({s} : Finset ℝ) (2 * n) L.val (fun x => f (fun i => (x (finProdFinEquiv i)).2)) ∂μ) =
       ∫⁻ x, T x ∂(P : Measure (ℕ → ℝ)) := by
     rw [← hμ, lintegral_map hT hv]
     apply lintegral_congr
@@ -523,7 +523,7 @@ theorem detrended_ordered_clock_interval_factorial_correlation (s a b : ℝ) (ha
         (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
           z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2))))
     (μ : Measure (PathLaws.LastPassage.AiryIntervalSource s))
-    (hμ : μ.map (fun L j => L.1 j s) = (P : Measure (ℕ → ℝ))) :
+    (hμ : μ.map (fun L j => L.val j s) = (P : Measure (ℕ → ℝ))) :
     HasDeterminantalFactorialCorrelation
       (μ.map (PathLaws.LastPassage.intervalConfiguration s a b hab))
       (physicalAirySpectralKernel 0) := by
@@ -560,7 +560,7 @@ theorem exists_detrended_ordered_clock_interval_configuration (s a b : ℝ) (hab
         Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
           (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
             z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2)))) ∧
-      μ.map (fun L j => L.1 j s) = (P : Measure (ℕ → ℝ)) ∧
+      μ.map (fun L j => L.val j s) = (P : Measure (ℕ → ℝ)) ∧
       HasDeterminantalFactorialCorrelation
         (μ.map (PathLaws.LastPassage.intervalConfiguration s a b hab))
         (physicalAirySpectralKernel 0) := by
@@ -568,13 +568,13 @@ theorem exists_detrended_ordered_clock_interval_configuration (s a b : ℝ) (hab
   let G : Set (ℕ → ℝ) := {v | StrictAnti v ∧ Tendsto v atTop atBot}
   let Q := (P : Measure (ℕ → ℝ)).comap (Subtype.val : G → ℕ → ℝ)
   let lift (v : G) : PathLaws.LastPassage.AiryIntervalSource s :=
-    ⟨fun j => ContinuousMap.const ℝ (v.1 j), v.2⟩
+    ⟨fun j => ContinuousMap.const ℝ (v.val j), v.property⟩
   have hlift : Measurable lift := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun j =>
       (ContinuousMap.continuous_const' (X := ℝ)).measurable.comp
         ((measurable_pi_apply j).comp measurable_subtypeVal)
-  let read (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.1 j s
+  let read (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.val j s
   have hread : Measurable read := Measurable.of_eval fun j =>
     (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtypeVal)
   -- Restrict to the full-measure good sequences before lifting the ranks.

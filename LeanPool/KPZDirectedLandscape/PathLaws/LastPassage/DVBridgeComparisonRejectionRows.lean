@@ -36,9 +36,9 @@ noncomputable section
 Dauvergne–Virág Lemma 7.3. -/
 def dvSuffixCellTime (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) :
     C(Icc (0 : ℝ) (t / ℓ), Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ)) :=
-  ⟨fun u => ⟨meshTime t ℓ r.castSucc + u.1,
-    le_add_of_nonneg_right u.2.1, by
-      have hu : (u : ℝ) ≤ t / ℓ := u.2.2
+  ⟨fun u => ⟨meshTime t ℓ r.castSucc + u.val,
+    le_add_of_nonneg_right u.property.1, by
+      have hu : (u : ℝ) ≤ t / ℓ := u.property.2
       have hd := meshTime_succ_sub_castSucc t ℓ r
       linarith only [hu, hd]⟩, by fun_prop⟩
 
@@ -50,11 +50,11 @@ theorem dv_suffix_cell_clocks (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) :
   constructor
   · intro u
     apply Subtype.ext
-    change meshTime t ℓ r.castSucc + u.1 - meshTime t ℓ r.castSucc = u.1
+    change meshTime t ℓ r.castSucc + u.val - meshTime t ℓ r.castSucc = u.val
     ring
   · intro u
     apply Subtype.ext
-    change meshTime t ℓ r.castSucc + (u.1 - meshTime t ℓ r.castSucc) = u.1
+    change meshTime t ℓ r.castSucc + (u.val - meshTime t ℓ r.castSucc) = u.val
     ring
 
 /-- Translating the physical cell to elapsed time transports its conditioned

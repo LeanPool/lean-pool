@@ -44,7 +44,7 @@ theorem actual_centered_path_rank_jammed_readout :
       μ.map Subtype.val = (P : Measure LineEnsemble).map
         (fun L j => L j + ContinuousMap.const ℝ (s ^ 2)) ∧
       IsProbabilityMeasure μ ∧
-      μ.map (fun L j => L.1 j s) =
+      μ.map (fun L j => L.val j s) =
         ((P.map (fun L j => L j s + s ^ 2) : ProbabilityMeasure (ℕ → ℝ)) :
           Measure (ℕ → ℝ)) ∧
       (∀ (i : ℕ+) (m : ℝ), β * Real.log ((i.val : ℝ) + 1) < m →
@@ -57,7 +57,7 @@ theorem actual_centered_path_rank_jammed_readout :
         (hT : 0 < T),
         let hac : -a ≤ -a + L := by linarith
         let ν := μ.map (PathLaws.LastPassage.intervalConfiguration s (-a) (-a + L) hac)
-        ν {z | T < (coordinateJammed z.2.1 δ : ℝ)} ≤
+        ν {z | T < (coordinateJammed z.2.val δ : ℝ)} ≤
           ENNReal.ofReal (2 * Real.exp (-d * T / (1 + a ^ 2 * δ ^ 3 * L)))) := by
   obtain ⟨β, C, hβ, hC, hrank⟩ := detrended_clock_rank_tail
   obtain ⟨d, hd, hjam⟩ := actual_airy_interval_jammed_tail
@@ -310,7 +310,7 @@ private theorem clock_window_bad_event (P : ProbabilityMeasure LineEnsemble)
             (q.val : ℝ) ^ ((2 : ℝ) / 3)|} ≤ R)
     (hjam : let hab : -a ≤ -a + L := le_add_of_nonneg_right hL.le
       (μ.map (intervalConfiguration s (-a) (-a + L) hab))
-        {z | T < (coordinateJammed z.2.1 δ : ℝ)} ≤ ENNReal.ofReal J) :
+        {z | T < (coordinateJammed z.2.val δ : ℝ)} ≤ ENNReal.ofReal J) :
     ∃ B : Set LineEnsemble, MeasurableSet B ∧ (P : Measure LineEnsemble).real B ≤ J + R + R ∧
       (∀ᵐ X ∂(P : Measure LineEnsemble), centerAt s X ∈
         {Y : LineEnsemble | StrictAnti (fun q => Y q s) ∧
@@ -319,7 +319,7 @@ private theorem clock_window_bad_event (P : ProbabilityMeasure LineEnsemble)
           Tendsto (fun q => centerAt s X q s) atTop atBot), X ∉ B →
         (coordinateJammed
           (intervalConfiguration s (-a) (-a + L) (le_add_of_nonneg_right hL.le)
-            ⟨centerAt s X, hX⟩).2.1 δ : ℝ)
+            ⟨centerAt s X, hX⟩).2.val δ : ℝ)
             ≤ T ∧
         ∀ q : ℕ+, q = j ∨ q = i →
           |X (q.val - 1) s + s ^ 2 + (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
@@ -327,7 +327,7 @@ private theorem clock_window_bad_event (P : ProbabilityMeasure LineEnsemble)
   classical
   let hab : -a ≤ -a + L := le_add_of_nonneg_right hL.le
   let c := intervalConfiguration s (-a) (-a + L) hab
-  let F : Set (IntervalConfiguration (-a) (-a + L)) := {z | T < (coordinateJammed z.2.1 δ : ℝ)}
+  let F : Set (IntervalConfiguration (-a) (-a + L)) := {z | T < (coordinateJammed z.2.val δ : ℝ)}
   have hF : MeasurableSet F :=
     measurableSet_lt measurable_const ((measurable_of_countable (Nat.cast : ℕ → ℝ)).comp
       (measurable_configurationJammed δ))
@@ -470,7 +470,7 @@ theorem airy_rank_window_incident_tail (H : ℝ) (hH : 1 ≤ H) :
   let R := C₀ * Real.exp (-u / 5)
   have htail (r : Fin 2) :
       ((μ r).map (intervalConfiguration (s r) (-a) (-a + L) hab))
-        {z | M / 2 < (coordinateJammed z.2.1 δ : ℝ)} ≤ ENNReal.ofReal J := by
+        {z | M / 2 < (coordinateJammed z.2.val δ : ℝ)} ≤ ENNReal.ofReal J := by
     have h := hjam r a L δ (M / 2) ha hL hδ (half_pos hM)
     dsimp only at h
     rw [hcal] at h
@@ -498,7 +498,7 @@ theorem airy_rank_window_incident_tail (H : ℝ) (hH : 1 ≤ H) :
     let Z (r : Fin 2) : AiryIntervalSource (s r) := ⟨centerAt (s r) X, hX r⟩
     have hconfined (r : Fin 2) (w : Fin (2 * k))
         (hw : j ≤ w.val + 1 ∧ w.val + 1 ≤ i) :
-        (Z r).1 w.val (s r) ∈ Icc (-a) (-a + L) := by
+        (Z r).val w.val (s r) ∈ Icc (-a) (-a + L) := by
       have hrig := (hnotbad r X (hX r) (hg r)).2
       have hlo := (abs_lt.mp (hrig i' (Or.inr rfl))).1
       have hhi := (abs_lt.mp (hrig j' (Or.inl rfl))).2
@@ -506,21 +506,21 @@ theorem airy_rank_window_incident_tail (H : ℝ) (hH : 1 ≤ H) :
         X (i - 1) (s r) + s r ^ 2 + κ * (i : ℝ) ^ ((2 : ℝ) / 3) at hlo
       change X (j - 1) (s r) + s r ^ 2 + κ * (j : ℝ) ^ ((2 : ℝ) / 3) <
         u * (j : ℝ) ^ (-(1 : ℝ) / 3) at hhi
-      have hlow : -a ≤ (Z r).1 (i - 1) (s r) := by
+      have hlow : -a ≤ (Z r).val (i - 1) (s r) := by
         change -a ≤ X (i - 1) (s r) + s r ^ 2
         dsimp only [a]
         linarith only [hlo]
-      have hhigh : (Z r).1 (j - 1) (s r) ≤ -a + L := by
+      have hhigh : (Z r).val (j - 1) (s r) ≤ -a + L := by
         change X (j - 1) (s r) + s r ^ 2 ≤ -a + L
         linarith only [hhi, hupper]
-      exact ⟨hlow.trans ((Z r).2.1.antitone (by omega : w.val ≤ i - 1)),
-        ((Z r).2.1.antitone (by omega : j - 1 ≤ w.val)).trans hhigh⟩
+      exact ⟨hlow.trans ((Z r).property.1.antitone (by omega : w.val ≤ i - 1)),
+        ((Z r).property.1.antitone (by omega : j - 1 ≤ w.val)).trans hhigh⟩
     -- Keep both adjacent-rank cases of the full graph, including neighbors outside S.
     have hfit (p q : Fin (2 * k)) (hp : p ∈ S)
         (he : adjacency δ (x X) (p, cell) (q, cell) = true) :
         ∃ r : Fin 2, |x X p (node r) - x X q (node r)| ≤ δ ∧
-          (Z r).1 p.val (s r) ∈ Icc (-a) (-a + L) ∧
-          (Z r).1 q.val (s r) ∈ Icc (-a) (-a + L) := by
+          (Z r).val p.val (s r) ∈ Icc (-a) (-a + L) ∧
+          (Z r).val q.val (s r) ∈ Icc (-a) (-a + L) := by
       have hedge : (q.val + 1 = p.val ∨ p.val + 1 = q.val) ∧
           ∃ r : Fin 2, |x X p (node r) - x X q (node r)| ≤ δ := by
         have h1 : (1 : Fin 2) ≠ 0 := by decide

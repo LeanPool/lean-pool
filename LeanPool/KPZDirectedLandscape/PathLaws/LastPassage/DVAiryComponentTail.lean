@@ -13,8 +13,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAirySameLawCl
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVJammedFactorialTail
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVRigidityWindowUnionBound
 import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryIntervalJammedExponential
-import all LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualRayFactorialMoments -- for
-    the shared clock support
+-- for the shared clock support
+import all LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualRayFactorialMoments
 import Mathlib.Analysis.Convex.Deriv
 
 /-! # DV airy component tail -/
@@ -43,7 +43,7 @@ theorem actual_centered_path_jammed_tail :
     (_hrect : AiryRectangularLimit(P))
     (s : ℝ),
     ∃ μ : Measure (AiryIntervalSource s),
-      μ.map (fun L j => L.1 j s) =
+      μ.map (fun L j => L.val j s) =
         ((P.map (fun L j => L j s + s ^ 2) : ProbabilityMeasure (ℕ → ℝ)) : Measure (ℕ → ℝ)) ∧
       μ.map Subtype.val = (P : Measure LineEnsemble).map
         (fun L j => L j + ContinuousMap.const ℝ (s ^ 2)) ∧
@@ -52,7 +52,7 @@ theorem actual_centered_path_jammed_tail :
         (m : ℕ) (_hm : 6 ≤ m),
         let hac : -a ≤ -a + L := le_add_of_nonneg_right hL
         (μ.map (intervalConfiguration s (-a) (-a + L) hac)).real
-          {z | m ≤ 2 * coordinateJammed z.2.1 δ} ≤
+          {z | m ≤ 2 * coordinateJammed z.2.val δ} ≤
             (C * a ^ 2 * δ ^ 3 * L) ^ (m / 6) := by
   obtain ⟨K, hK, hmoment⟩ := actual_airy_interval_jammed_factorial_moment
   refine ⟨Real.exp 1 * K, by positivity, ?_⟩
@@ -76,7 +76,7 @@ theorem actual_centered_path_jammed_tail :
     have hstirling : ((e : ℝ) / Real.exp 1)^e ≤ (e.factorial : ℝ) :=
       (le_mul_of_one_le_left (by positivity) hsqrt).trans (Stirling.le_factorial_stirling e)
     calc
-      _ ≤ (∫ z, (((coordinateJammed z.2.1 δ / 3).choose e * e.factorial : ℕ) : ℝ) ∂ν) /
+      _ ≤ (∫ z, (((coordinateJammed z.2.val δ / 3).choose e * e.factorial : ℕ) : ℝ) ∂ν) /
           (e.factorial : ℝ) := configuration_jammed_tail_le_factorial_moment ν m hm hI
       _ ≤ (K * e * a^2 * δ^3 * L)^e / (e.factorial : ℝ) :=
         div_le_div_of_nonneg_right hmoment hfac.le
@@ -88,14 +88,14 @@ theorem actual_centered_path_jammed_tail :
         convert h using 2; field_simp
   · -- A configuration in a singleton has no pair of distinct points.
     obtain rfl : L = 0 := le_antisymm (le_of_not_gt hLpos) hL
-    have hempty : {z : IntervalConfiguration (-a) (-a + 0) | m ≤ 2 * coordinateJammed z.2.1 δ}
+    have hempty : {z : IntervalConfiguration (-a) (-a + 0) | m ≤ 2 * coordinateJammed z.2.val δ}
         = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun z hz => by
-      have hpoint (i : Fin z.1) : z.2.1 i = -a := by simpa using z.2.2.2 i
-      have hzero : coordinateJammed z.2.1 δ = 0 := by
+      have hpoint (i : Fin z.1) : z.2.val i = -a := by simpa using z.2.property.2 i
+      have hzero : coordinateJammed z.2.val δ = 0 := by
         refine Finset.sum_eq_zero fun i _ => ite_eq_right ?_
         rintro ⟨j, hj, _⟩
-        exact hj (z.2.2.1.injective ((hpoint j).trans (hpoint i).symm))
-      change m ≤ 2 * coordinateJammed z.2.1 δ at hz
+        exact hj (z.2.property.1.injective ((hpoint j).trans (hpoint i).symm))
+      change m ≤ 2 * coordinateJammed z.2.val δ at hz
       omega
     rw [hempty, measureReal_empty]; positivity
 
@@ -171,24 +171,24 @@ theorem actual_grid_carrier_readout
     ∃ G : Set LineEnsemble, MeasurableSet G ∧
       let μ := (P : Measure LineEnsemble).comap (Subtype.val : G → LineEnsemble)
       μ.map Subtype.val = (P : Measure LineEnsemble) ∧ IsProbabilityMeasure μ ∧
-      ∃ (x : ∀ ω : G, LegalFiber δ (adjacency δ (observations n ℓ t ω.1)))
+      ∃ (x : ∀ ω : G, LegalFiber δ (adjacency δ (observations n ℓ t ω.val)))
         (centered : ∀ (_ω : G) r, AiryIntervalSource (clock r)),
-        (∀ ω q r, (x ω).1 q r = ω.1 q.val (clock r)) ∧
-        (∀ ω r j, (centered ω r).1 j (clock r) = ω.1 j (clock r) + (clock r)^2) ∧
-        (∀ ω r, (centered ω r).1 = fun j => ω.1 j + ContinuousMap.const ℝ ((clock r)^2)) := by
+        (∀ ω q r, (x ω).val q r = ω.val q.val (clock r)) ∧
+        (∀ ω r j, (centered ω r).val j (clock r) = ω.val j (clock r) + (clock r)^2) ∧
+        (∀ ω r, (centered ω r).val = fun j => ω.val j + ContinuousMap.const ℝ ((clock r)^2)) := by
   classical
   intro clock
   obtain ⟨G, hG, hsupport, hmap, hprob⟩ := actual_finite_clock_carrier P hrect clock
   refine ⟨G, hG, hmap, hprob, ?_⟩
-  let x (ω : G) : LegalFiber δ (adjacency δ (observations n ℓ t ω.1)) := by
+  let x (ω : G) : LegalFiber δ (adjacency δ (observations n ℓ t ω.val)) := by
     refine ⟨_, rfl, ?_⟩
     intro r i j hij
-    have h := (hsupport ω.1 ω.2 r).1 hij
+    have h := (hsupport ω.val ω.property r).1 hij
     dsimp [clock, observations] at h ⊢
     linarith
   let centered (ω : G) (r : Fin (ℓ + 1)) : AiryIntervalSource (clock r) :=
-    ⟨fun j => ω.1 j + ContinuousMap.const ℝ ((clock r)^2), by
-      simpa only [add_apply, ContinuousMap.const_apply] using hsupport ω.1 ω.2 r⟩
+    ⟨fun j => ω.val j + ContinuousMap.const ℝ ((clock r)^2), by
+      simpa only [add_apply, ContinuousMap.const_apply] using hsupport ω.val ω.property r⟩
   exact ⟨x, centered, fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ => rfl⟩
 
 
@@ -215,7 +215,7 @@ private theorem centered_source_map_eq {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (P : Measure LineEnsemble) {s : ℝ}
     (f : Ω → LineEnsemble) (hf : Measurable f) (hmap : μ.map f = P)
     (g : Ω → AiryIntervalSource s)
-    (hg : ∀ ω, (g ω).1 = fun j => f ω j + ContinuousMap.const ℝ (s ^ 2))
+    (hg : ∀ ω, (g ω).val = fun j => f ω j + ContinuousMap.const ℝ (s ^ 2))
     (ν : Measure (AiryIntervalSource s))
     (hν : ν.map Subtype.val = P.map (fun L j => L j + ContinuousMap.const ℝ (s ^ 2))) :
     Measurable g ∧ μ.map g = ν := by
@@ -279,7 +279,8 @@ theorem airy_component_rigidity_window_bound :
         m ≤ (componentRows (adjacency δ (observations n ℓ t f)) v).card} ≤
           (n : ℝ) * (ℓ + 1) * (D * Real.exp (-(b * Real.log (n + 1)) / 5)) +
           ∑ q : {q : Fin n // m ≤ q.val + 1}, ∑ _r : Fin (ℓ + 1),
-            (K * A (q.1.val + 1)^2 * δ^3 * W (q.1.val + 1) (q.1.val + 1 - m + 1))^(m / 6) := by
+            (K * A (q.val.val + 1)^2 * δ^3 * W (q.val.val + 1) (q.val.val + 1 - m +
+                1))^(m / 6) := by
   classical
   obtain ⟨β, D, hβ, hD, hrank⟩ := actual_padded_clock_rank_tail
   obtain ⟨K, hK, hjammed⟩ := actual_centered_path_jammed_tail
@@ -318,10 +319,10 @@ theorem airy_component_rigidity_window_bound :
     simp only [Set.compl_ofPred, not_lt]; exact ht
   · -- The centered carrier and the factorial tail have identical full path pushforwards.
     refine Finset.sum_le_sum fun q _ => Finset.sum_le_sum fun r _ => ?_
-    let i := q.1.val + 1
+    let i := q.val.val + 1
     let j := i - m + 1
     have hκ : 1 ≤ κ := Real.one_le_rpow (by linarith [Real.pi_gt_three]) (by norm_num)
-    have hi : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le q.1.val)
+    have hi : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le q.val.val)
     have hlog := Real.log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n))
     have hA : 1 ≤ A i := by
       have hbase : 1 ≤ κ * (i : ℝ) ^ ((2 : ℝ) / 3) :=
@@ -335,7 +336,7 @@ theorem airy_component_rigidity_window_bound :
     let interval := intervalConfiguration (clock r) (-A i) (-A i + W i j)
       (le_add_of_nonneg_right hW)
     let J := {z : IntervalConfiguration (-A i) (-A i + W i j) |
-      m ≤ 2 * coordinateJammed z.2.1 δ}
+      m ≤ 2 * coordinateJammed z.2.val δ}
     have hJ : MeasurableSet J :=
       measurableSet_le measurable_const (measurable_const.mul (measurable_configurationJammed δ))
     have hinterval : Measurable interval := measurable_intervalConfiguration _ _ _ _
@@ -586,7 +587,7 @@ theorem airy_component_tail :
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hdecay hD.le) (by positivity))
     (Finset.sum_le_sum fun q _ => Finset.sum_le_sum fun _ _ =>
       show _ ≤ M^m * ε^(3 * e) from ?_)).trans ?_)
-  · convert hjam (q.1.val + 1) q.2 (Nat.succ_le_of_lt q.1.isLt) using 2;
+  · convert hjam (q.val.val + 1) q.property (Nat.succ_le_of_lt q.val.isLt) using 2;
       dsimp [B]; ring
   · have hcard : (Fintype.card {q : Fin n // m ≤ q.val + 1} : ℝ) ≤ n := by
       exact_mod_cast (Fintype.card_subtype_le (fun q : Fin n => m ≤ q.val + 1)).trans_eq

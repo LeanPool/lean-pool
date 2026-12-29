@@ -26,7 +26,7 @@ open scoped NNReal
 /-- Components consisting of one row in the fixed graph of DOV Definition
 D:bridge-rep. -/
 def SingletonComponent {n ℓ : ℕ} {a : Vertex n ℓ → Vertex n ℓ → Bool}
-    (v : ComponentLabel a) : Prop := (componentRows a v.1).card = 1
+    (v : ComponentLabel a) : Prop := (componentRows a v.val).card = 1
 
 /-- Decide whether the component consists of one row in the fixed graph. -/
 noncomputable local instance {n ℓ : ℕ} {a : Vertex n ℓ → Vertex n ℓ → Bool} :
@@ -43,9 +43,9 @@ theorem componentProductLaw_split {n ℓ : ℕ} {δ : ℝ}
     (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     let E := fun v : ComponentLabel a =>
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)
     let μ := fun v : ComponentLabel a => varianceTwoBridgeLaw T hT
-      (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+      (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
     (componentProductLaw T hT a x).map
       (MeasurableEquiv.piEquivPiSubtypeProd E SingletonComponent) =
       (Measure.pi (fun v : {v : ComponentLabel a // SingletonComponent v} => μ v)).prod
@@ -53,7 +53,7 @@ theorem componentProductLaw_split {n ℓ : ℕ} {δ : ℝ}
   classical
   dsimp only
   let μ := fun v : ComponentLabel a => varianceTwoBridgeLaw T hT
-    (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+    (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   have : ∀ v, IsProbabilityMeasure (μ v) := fun v =>
     varianceTwoBridgeLaw_isProbability T hT _ _
   -- The finite product equivalence separates the two disjoint coordinate sets.
@@ -64,7 +64,7 @@ theorem componentProductLaw_split {n ℓ : ℕ} {δ : ℝ}
 DOV Definition D:bridge-graph. -/
 def singletonCellRow {n ℓ : ℕ} {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (v : {v : ComponentLabel a // SingletonComponent v}) : Fin ℓ × Fin n :=
-  (v.1.1.2, v.1.1.1)
+  (v.val.val.2, v.val.val.1)
 
 /-- Distinct singleton component labels select distinct cell-row coordinates,
 using the least-row `ComponentLabel` in DOV Definition D:bridge-rep. -/
@@ -83,10 +83,10 @@ noncomputable def selectedResidual {n ℓ : ℕ}
     (s : Fin (ℓ + 1) → ℝ≥0)
     (w : Fin n → C(ℝ≥0, ℝ))
     (v : {v : ComponentLabel a // SingletonComponent v}) :
-    C(Icc (0 : ℝ) ((s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) : ℝ), ℝ) :=
-  cellResidual (s v.1.1.2.succ - s v.1.1.2.castSucc)
-    (vectorIncrementPathOn (s v.1.1.2.castSucc)
-      (s v.1.1.2.succ - s v.1.1.2.castSucc) w) v.1.1.1
+    C(Icc (0 : ℝ) ((s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) : ℝ), ℝ) :=
+  cellResidual (s v.val.val.2.succ - s v.val.val.2.castSucc)
+    (vectorIncrementPathOn (s v.val.val.2.castSucc)
+      (s v.val.val.2.succ - s v.val.val.2.castSucc) w) v.val.val.1
 
 /-- The selected residual is measurable in the original Wiener rows, by
 `measurable_vectorIncrementPathOn` and `measurable_cellResidual`
@@ -111,10 +111,10 @@ theorem selectedResidual_marginal {n ℓ : ℕ}
     (Measure.pi (fun j => (W j : Measure C(ℝ≥0, ℝ)))).map
       (fun w => selectedResidual s w v) =
     (brownianBridgeLaw (show (0 : ℝ) <
-      (s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) from
+      (s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) from
       NNReal.coe_pos.mpr (tsub_pos_of_lt (hs Fin.castSucc_lt_succ))) 0 0
-        (scaledPathLaw 2 (W v.1.1.1)) : Measure C(Icc (0 : ℝ)
-          ((s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) : ℝ), ℝ)) := by
+        (scaledPathLaw 2 (W v.val.val.1)) : Measure C(Icc (0 : ℝ)
+          ((s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) : ℝ), ℝ)) := by
   classical
   let P := Measure.pi (fun j => (W j : Measure C(ℝ≥0, ℝ)))
   let R := fun (w : Fin n → C(ℝ≥0, ℝ)) (i : Fin ℓ) => cellResidual (s i.succ - s i.castSucc)
@@ -128,11 +128,11 @@ theorem selectedResidual_marginal {n ℓ : ℕ}
         ((s i.succ - s i.castSucc : ℝ≥0) : ℝ), ℝ)))
   have hRlaw : P.map R = Measure.pi Q := mesh_residual_product_law W hW s hs
   -- Project first the selected cell, then its selected row.
-  change P.map (((fun z => z v.1.1.1) ∘ (fun z => z v.1.1.2)) ∘ R) = _
+  change P.map (((fun z => z v.val.val.1) ∘ (fun z => z v.val.val.2)) ∘ R) = _
   rw [← Measure.map_map ((measurable_pi_apply _).comp (measurable_pi_apply _)) hR, hRlaw]
   rw [← Measure.map_map (measurable_pi_apply _) (measurable_pi_apply _)]
-  rw [(measurePreserving_eval Q v.1.1.2).map_eq]
-  exact (measurePreserving_eval _ v.1.1.1).map_eq
+  rw [(measurePreserving_eval Q v.val.val.2).map_eq]
+  exact (measurePreserving_eval _ v.val.val.1).map_eq
 
 /-- The selected residuals jointly have their independent centered bridge laws,
 by `mesh_residual_product_law` and the injective component selector
@@ -146,10 +146,10 @@ theorem selectedResidual_product_law {n ℓ : ℕ}
       (fun w v => selectedResidual s w v) =
     Measure.pi (fun v : {v : ComponentLabel a // SingletonComponent v} =>
       (brownianBridgeLaw (show (0 : ℝ) <
-        (s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) from
+        (s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) from
         NNReal.coe_pos.mpr (tsub_pos_of_lt (hs Fin.castSucc_lt_succ))) 0 0
-          (scaledPathLaw 2 (W v.1.1.1)) : Measure C(Icc (0 : ℝ)
-            ((s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) : ℝ), ℝ))) := by
+          (scaledPathLaw 2 (W v.val.val.1)) : Measure C(Icc (0 : ℝ)
+            ((s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) : ℝ), ℝ))) := by
   classical
   let P := Measure.pi (fun j => (W j : Measure C(ℝ≥0, ℝ)))
   let R := fun (w : Fin n → C(ℝ≥0, ℝ)) (i : Fin ℓ) =>
@@ -224,11 +224,13 @@ theorem centeredBridge_add_chord {T : ℝ} (hT : 0 < T)
   apply Measure.map_congr
   filter_upwards with w
   ext u
-  change (w ⟨u.1 - 0, sub_nonneg.mpr u.2.1⟩ - (u.1 - 0) / (T - 0) * w ⟨T - 0, sub_nonneg.mpr hT.le⟩
-    + 0 + (u.1 - 0) / (T - 0) * (0 - 0)) +
-    (0 - (u.1 - 0) / (T - 0) * 0 + x + (u.1 - 0) / (T - 0) * (y - x)) =
-    w ⟨u.1 - 0, sub_nonneg.mpr u.2.1⟩ - (u.1 - 0) / (T - 0) * w ⟨T - 0, sub_nonneg.mpr hT.le⟩ + x +
-      (u.1 - 0) / (T - 0) * (y - x)
+  change (w ⟨u.val - 0, sub_nonneg.mpr u.property.1⟩ - (u.val - 0) / (T - 0) * w ⟨T - 0,
+      sub_nonneg.mpr hT.le⟩
+    + 0 + (u.val - 0) / (T - 0) * (0 - 0)) +
+    (0 - (u.val - 0) / (T - 0) * 0 + x + (u.val - 0) / (T - 0) * (y - x)) =
+    w ⟨u.val - 0, sub_nonneg.mpr u.property.1⟩ - (u.val - 0) / (T - 0) * w ⟨T - 0,
+        sub_nonneg.mpr hT.le⟩ + x +
+      (u.val - 0) / (T - 0) * (y - x)
   ring
 
 /-- The singleton sampler adds the observed chord to the residual of the same
@@ -238,11 +240,11 @@ noncomputable def singletonBridge {n ℓ : ℕ} {δ : ℝ}
     (x : LegalFiber δ a) (s : Fin (ℓ + 1) → ℝ≥0) (hs : StrictMono s)
     (w : Fin n → C(ℝ≥0, ℝ))
     (v : {v : ComponentLabel a // SingletonComponent v}) :
-    C(Icc (0 : ℝ) ((s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) : ℝ), ℝ) :=
+    C(Icc (0 : ℝ) ((s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) : ℝ), ℝ) :=
   selectedResidual s w v + brownianBridgePath
-    (show (0 : ℝ) < (s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) from
+    (show (0 : ℝ) < (s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) from
       NNReal.coe_pos.mpr (tsub_pos_of_lt (hs Fin.castSucc_lt_succ)))
-    (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ)
+    (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
     (ContinuousMap.const ℝ≥0 0)
 
 private abbrev SingletonLabel {n ℓ : ℕ} (a : Vertex n ℓ → Vertex n ℓ → Bool) :=
@@ -261,9 +263,9 @@ private noncomputable def chordAddition {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (x : LegalFiber δ a) (s : Fin (ℓ + 1) → ℝ≥0) (hs : StrictMono s)
     (v : SingletonLabel a) :
-    CellPath (duration s v.1.1.2) → CellPath (duration s v.1.1.2) :=
-  fun p => p + brownianBridgePath (duration_pos hs v.1.1.2)
-    (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ)
+    CellPath (duration s v.val.val.2) → CellPath (duration s v.val.val.2) :=
+  fun p => p + brownianBridgePath (duration_pos hs v.val.val.2)
+    (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
     (ContinuousMap.const ℝ≥0 0)
 
 private theorem measurable_chordAddition {n ℓ : ℕ} {δ : ℝ}
@@ -288,19 +290,20 @@ theorem singletonBridge_product_law {n ℓ : ℕ} {δ : ℝ}
         singletonBridge x s hs w v) =
       Measure.pi (fun v : {v : ComponentLabel a // SingletonComponent v} =>
         (brownianBridgeLaw (NNReal.coe_pos.mpr (tsub_pos_of_lt
-          (hs (show v.1.1.2.castSucc < v.1.1.2.succ from Fin.castSucc_lt_succ))))
-          (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ)
+          (hs (show v.val.val.2.castSucc < v.val.val.2.succ from Fin.castSucc_lt_succ))))
+          (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
           (scaledPathLaw 2 standardWienerPathLaw) : Measure C(Icc (0 : ℝ)
-            ((s v.1.1.2.succ - s v.1.1.2.castSucc : ℝ≥0) : ℝ), ℝ))) := by
+            ((s v.val.val.2.succ - s v.val.val.2.castSucc : ℝ≥0) : ℝ), ℝ))) := by
   classical
-  let E := fun v : SingletonLabel a => CellPath (duration s v.1.1.2)
+  let E := fun v : SingletonLabel a => CellPath (duration s v.val.val.2)
   let R : (Fin n → C(ℝ≥0, ℝ)) → (∀ v, E v) := fun w v => selectedResidual s w v
   let F : ∀ v, E v → E v := chordAddition x s hs
   let μ : ∀ v, Measure (E v) := fun v =>
-    brownianBridgeLaw (duration_pos hs v.1.1.2) 0 0 varianceTwoWiener
+    brownianBridgeLaw (duration_pos hs v.val.val.2) 0 0 varianceTwoWiener
   let ν : ∀ v, Measure (E v) := fun v =>
-    brownianBridgeLaw (duration_pos hs v.1.1.2)
-      (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ) varianceTwoWiener
+    brownianBridgeLaw (duration_pos hs v.val.val.2)
+      (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
+          varianceTwoWiener
   have hF (v : SingletonLabel a) : Measurable (F v) := measurable_chordAddition x s hs v
   have hR : Measurable R := Measurable.of_eval (measurable_selectedResidual s)
   -- First select the residuals from the original rows, then add chords coordinatewise.
@@ -322,14 +325,14 @@ theorem singletonBridge_product_law {n ℓ : ℕ} {δ : ℝ}
 
 private theorem singleton_enumeration {n ℓ : ℕ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (v : SingletonLabel a)
-    (i : Fin (componentRows a v.1.1).card) :
-    componentRowEnumeration a v.1.1 i = v.1.1.1 := by
+    (i : Fin (componentRows a v.val.val).card) :
+    componentRowEnumeration a v.val.val i = v.val.val.1 := by
   classical
-  obtain ⟨j, hj⟩ := Finset.card_eq_one.mp v.2
-  have hself : v.1.1.1 ∈ componentRows a v.1.1 := by
+  obtain ⟨j, hj⟩ := Finset.card_eq_one.mp v.property
+  have hself : v.val.val.1 ∈ componentRows a v.val.val := by
     simp only [componentRows, Finset.mem_filter, Finset.mem_univ, true_and]
     exact Relation.ReflTransGen.refl
-  have hi : componentRowEnumeration a v.1.1 i ∈ componentRows a v.1.1 := by
+  have hi : componentRowEnumeration a v.val.val i ∈ componentRows a v.val.val := by
     rw [← Finset.mem_coe, ← componentRowEnumeration_range]
     exact ⟨i, rfl⟩
   rw [hj, Finset.mem_singleton] at hself hi
@@ -338,7 +341,7 @@ private theorem singleton_enumeration {n ℓ : ℕ}
 private theorem singleton_kernel {m : ℕ} (hm : m = 1)
     {U T : ℝ≥0} (h : U = T) (hU : (0 : ℝ) < U) (hT : (0 : ℝ) < T)
     (b c : ℝ) (x y : {z : Fin m → ℝ // StrictMono z})
-    (hx : ∀ i, x.1 i = b) (hy : ∀ i, y.1 i = c) :
+    (hx : ∀ i, x.val i = b) (hy : ∀ i, y.val i = c) :
     let F : CellPath U → (Fin m → CellPath T) := fun p _ => h ▸ p
     (brownianBridgeLaw hU b c varianceTwoWiener : Measure (CellPath U)).map F =
       varianceTwoBridgeLaw T hT x y := by
@@ -355,7 +358,7 @@ private theorem singleton_kernel {m : ℕ} (hm : m = 1)
     have h₂ := congrArg (Measure.map e.symm) h₁
     rw [Measure.map_map e.symm.measurable e.measurable, e.symm_comp_self, Measure.map_id] at h₂
     exact h₂.symm
-  have hrestrict : varianceTwoBridgeRestricted T hT x.1 y.1 = Measure.pi μ := by
+  have hrestrict : varianceTwoBridgeRestricted T hT x.val y.val = Measure.pi μ := by
     rw [varianceTwoBridgeRestricted_eq]
     have horder : {X : Fin 1 → CellPath T | ∀ u, StrictMono (fun i => X i u)} = univ :=
       Set.eq_univ_of_forall fun X u => Subsingleton.strictMono (fun i => X i u)
@@ -396,8 +399,8 @@ increment, transported to the uniform duration of DOV Definition D:bridge-rep. -
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (x : LegalFiber δ a) (w : Fin n → C(ℝ≥0, ℝ))
     (v : {v : ComponentLabel a // SingletonComponent v}) :
-    Fin (componentRows a v.1.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) :=
-  repeatPath (meshNN_duration t ht ℓ hℓ v.1.1.2)
+    Fin (componentRows a v.val.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) :=
+  repeatPath (meshNN_duration t ht ℓ hℓ v.val.val.2)
     (singletonBridge x (meshNN t ht ℓ hℓ) (meshNN_strictMono t ht ℓ hℓ) w v)
 
 private theorem singletonComponents_factor {n ℓ : ℕ} {δ : ℝ}
@@ -406,18 +409,19 @@ private theorem singletonComponents_factor {n ℓ : ℕ} {δ : ℝ}
     let T := meshDuration t ht ℓ
     let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
     let s := meshNN t ht ℓ hℓ
-    let μ : Measure (CellPath (duration s v.1.1.2)) :=
-      brownianBridgeLaw (duration_pos (meshNN_strictMono t ht ℓ hℓ) v.1.1.2)
-        (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ) varianceTwoWiener
-    μ.map (repeatPath (meshNN_duration t ht ℓ hℓ v.1.1.2)) =
-      varianceTwoBridgeLaw T hT (componentEndpointPair a v.1.1 x).1
-        (componentEndpointPair a v.1.1 x).2 := by
+    let μ : Measure (CellPath (duration s v.val.val.2)) :=
+      brownianBridgeLaw (duration_pos (meshNN_strictMono t ht ℓ hℓ) v.val.val.2)
+        (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
+            varianceTwoWiener
+    μ.map (repeatPath (meshNN_duration t ht ℓ hℓ v.val.val.2)) =
+      varianceTwoBridgeLaw T hT (componentEndpointPair a v.val.val x).1
+        (componentEndpointPair a v.val.val x).2 := by
   dsimp only
   -- Every index in the singleton enumeration reads the representative's endpoints.
-  refine singleton_kernel v.2 _ _ _ _ _ _ _ (fun i => ?_) (fun i => ?_)
-  · change x.1 (componentRowEnumeration a v.1.1 i) v.1.1.2.castSucc = _
+  refine singleton_kernel v.property _ _ _ _ _ _ _ (fun i => ?_) (fun i => ?_)
+  · change x.val (componentRowEnumeration a v.val.val i) v.val.val.2.castSucc = _
     rw [singleton_enumeration v i]
-  · change x.1 (componentRowEnumeration a v.1.1 i) v.1.1.2.succ = _
+  · change x.val (componentRowEnumeration a v.val.val i) v.val.val.2.succ = _
     rw [singleton_enumeration v i]
 
 /-- The singleton field has exactly the singleton component product of
@@ -430,23 +434,24 @@ theorem singletonComponents_product_law {n ℓ : ℕ} {δ : ℝ}
     (Measure.pi (fun _ : Fin n => (standardWienerPathLaw : Measure C(ℝ≥0, ℝ)))).map
       (singletonComponents t ht hℓ x) =
       Measure.pi (fun v : {v : ComponentLabel a // SingletonComponent v} =>
-        varianceTwoBridgeLaw T hT (componentEndpointPair a v.1.1 x).1
-          (componentEndpointPair a v.1.1 x).2) := by
+        varianceTwoBridgeLaw T hT (componentEndpointPair a v.val.val x).1
+          (componentEndpointPair a v.val.val x).2) := by
   classical
   intro T hT
   let s := meshNN t ht ℓ hℓ
   let hs := meshNN_strictMono t ht ℓ hℓ
-  let E := fun v : SingletonLabel a => CellPath (duration s v.1.1.2)
-  let D := fun v : SingletonLabel a => Fin (componentRows a v.1.1).card → CellPath T
+  let E := fun v : SingletonLabel a => CellPath (duration s v.val.val.2)
+  let D := fun v : SingletonLabel a => Fin (componentRows a v.val.val).card → CellPath T
   let S : (Fin n → C(ℝ≥0, ℝ)) → (∀ v, E v) := fun w v => singletonBridge x s hs w v
-  let F : ∀ v, E v → D v := fun v => repeatPath (meshNN_duration t ht ℓ hℓ v.1.1.2)
+  let F : ∀ v, E v → D v := fun v => repeatPath (meshNN_duration t ht ℓ hℓ v.val.val.2)
   let G : (∀ v, E v) → (∀ v, D v) := fun z v => F v (z v)
   let μ : ∀ v, Measure (E v) := fun v =>
-    brownianBridgeLaw (duration_pos hs v.1.1.2)
-      (x.1 v.1.1.1 v.1.1.2.castSucc) (x.1 v.1.1.1 v.1.1.2.succ) varianceTwoWiener
+    brownianBridgeLaw (duration_pos hs v.val.val.2)
+      (x.val v.val.val.1 v.val.val.2.castSucc) (x.val v.val.val.1 v.val.val.2.succ)
+          varianceTwoWiener
   let ν : ∀ v, Measure (D v) := fun v =>
-    varianceTwoBridgeLaw T hT (componentEndpointPair a v.1.1 x).1
-      (componentEndpointPair a v.1.1 x).2
+    varianceTwoBridgeLaw T hT (componentEndpointPair a v.val.val x).1
+      (componentEndpointPair a v.val.val x).2
   have hS : Measurable S := Measurable.of_eval fun v =>
     (measurable_chordAddition x s hs v).comp (measurable_selectedResidual s v)
   have hF (v : SingletonLabel a) : Measurable (F v) := measurable_repeatPath _
@@ -456,8 +461,8 @@ theorem singletonComponents_product_law {n ℓ : ℕ} {δ : ℝ}
     singletonComponents_factor t ht hℓ x v
   have (v : SingletonLabel a) : SigmaFinite ((μ v).map (F v)) := by
     rw [hfactor]
-    have := varianceTwoBridgeLaw_isProbability T hT (componentEndpointPair a v.1.1 x).1
-      (componentEndpointPair a v.1.1 x).2
+    have := varianceTwoBridgeLaw_isProbability T hT (componentEndpointPair a v.val.val x).1
+      (componentEndpointPair a v.val.val x).2
     infer_instance
   -- Move the common-duration embedding through the product using the scalar equality.
   change (wienerRows n).map (G ∘ S) = Measure.pi ν
@@ -480,15 +485,15 @@ noncomputable def jointComponentLaw {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (x : LegalFiber δ a) :
     Measure ((Fin n → C(ℝ≥0, ℝ)) × (∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ))) := by
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ))) := by
   classical
   let T : ℝ≥0 := ⟨t / ℓ, by positivity⟩
   let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
-  let D := fun v : ComponentLabel a => Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)
+  let D := fun v : ComponentLabel a => Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (T : ℝ), ℝ)
   let e := MeasurableEquiv.piEquivPiSubtypeProd D SingletonComponent
   let ν := Measure.pi (fun v : {v : ComponentLabel a // ¬ SingletonComponent v} =>
-    varianceTwoBridgeLaw T hT (componentEndpointPair a v.1.1 x).1
-      (componentEndpointPair a v.1.1 x).2)
+    varianceTwoBridgeLaw T hT (componentEndpointPair a v.val.val x).1
+      (componentEndpointPair a v.val.val x).2)
   exact ((Measure.pi (fun _ : Fin n => standardWienerPathLaw.toMeasure)).prod ν).map fun p =>
     (p.1, e.symm (singletonComponents t ht hℓ x p.1, p.2))
 
@@ -507,12 +512,12 @@ theorem jointComponentLaw_marginals {n ℓ : ℕ} {δ : ℝ}
   dsimp only
   let T := meshDuration t ht ℓ
   let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
-  let D := fun v : ComponentLabel a => Fin (componentRows a v.1).card → CellPath T
+  let D := fun v : ComponentLabel a => Fin (componentRows a v.val).card → CellPath T
   let e := MeasurableEquiv.piEquivPiSubtypeProd D SingletonComponent
   let μ := fun v : ComponentLabel a => varianceTwoBridgeLaw T hT
-    (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+    (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   let ν := Measure.pi (fun v : {v : ComponentLabel a // ¬ SingletonComponent v} => μ v)
-  let S : (Fin n → C(ℝ≥0, ℝ)) → (∀ v : SingletonLabel a, D v.1) :=
+  let S : (Fin n → C(ℝ≥0, ℝ)) → (∀ v : SingletonLabel a, D v.val) :=
     singletonComponents t ht hℓ x
   let P := (wienerRows n).prod ν
   let F := Prod.map S (id : (∀ v : {v : ComponentLabel a // ¬ SingletonComponent v},
@@ -546,7 +551,7 @@ theorem jointComponentLaw_marginals {n ℓ : ℕ} {δ : ℝ}
 
 private theorem repeatPath_apply {m : ℕ} {U T : ℝ≥0} (h : U = T)
     (p : CellPath U) (j : Fin m) (u : Icc (0 : ℝ) (T : ℝ)) :
-    repeatPath h p j u = p ⟨u.1, u.2.1, h.symm ▸ u.2.2⟩ := by
+    repeatPath h p j u = p ⟨u.val, u.property.1, h.symm ▸ u.property.2⟩ := by
   subst U
   rfl
 
@@ -556,15 +561,15 @@ theorem singletonComponents_apply {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (x : LegalFiber δ a) (w : Fin n → C(ℝ≥0, ℝ)) (v : {v : ComponentLabel a // SingletonComponent
       v})
-    (j : Fin (componentRows a v.1.1).card) (u : Icc (0 : ℝ) (t / ℓ)) :
-    let i := v.1.1.1
-    let r := v.1.1.2
+    (j : Fin (componentRows a v.val.val).card) (u : Icc (0 : ℝ) (t / ℓ)) :
+    let i := v.val.val.1
+    let r := v.val.val.2
     let L : ℝ≥0 := ⟨meshTime t ℓ r.castSucc, (AiryBridgeCellGluing.meshTime_mem t ht ℓ hℓ _).1⟩
     let U : ℝ≥0 := ⟨meshTime t ℓ r.succ, (AiryBridgeCellGluing.meshTime_mem t ht ℓ hℓ _).1⟩
-    let θ := u.1 / (t / ℓ)
+    let θ := u.val / (t / ℓ)
     singletonComponents t ht hℓ x w v j u =
-      Real.sqrt 2 * (w i (L + ⟨u.1, u.2.1⟩) - w i L - θ * (w i U - w i L)) +
-        (x.1 i r.castSucc + θ * (x.1 i r.succ - x.1 i r.castSucc)) := by
+      Real.sqrt 2 * (w i (L + ⟨u.val, u.property.1⟩) - w i L - θ * (w i U - w i L)) +
+        (x.val i r.castSucc + θ * (x.val i r.succ - x.val i r.castSucc)) := by
   intro i r L U θ
   let s := meshNN t ht ℓ hℓ
   let q := duration s r
@@ -576,12 +581,13 @@ theorem singletonComponents_apply {n ℓ : ℕ} {δ : ℝ}
   erw [repeatPath_apply]
   change cellResidual q (vectorIncrementPathOn L q w) i _ +
     (brownianBridgePath (duration_pos (meshNN_strictMono t ht ℓ hℓ) r)
-      (x.1 i r.castSucc) (x.1 i r.succ) (ContinuousMap.const ℝ≥0 0)) _ = _
+      (x.val i r.castSucc) (x.val i r.succ) (ContinuousMap.const ℝ≥0 0)) _ = _
   rw [cellResidual_increment_apply, hLU]
   have hqreal : (q : ℝ) = t / ℓ := congrArg NNReal.toReal hq
-  change Real.sqrt 2 * (w i (L + ⟨u.1, u.2.1⟩) - w i L - u.1 / (q : ℝ) * (w i U - w i L)) +
-    (0 - (u.1 - 0) / ((q : ℝ) - 0) * 0 + x.1 i r.castSucc +
-      (u.1 - 0) / ((q : ℝ) - 0) * (x.1 i r.succ - x.1 i r.castSucc)) = _
+  change Real.sqrt 2 * (w i (L + ⟨u.val, u.property.1⟩) - w i L - u.val / (q : ℝ) *
+      (w i U - w i L)) +
+    (0 - (u.val - 0) / ((q : ℝ) - 0) * 0 + x.val i r.castSucc +
+      (u.val - 0) / ((q : ℝ) - 0) * (x.val i r.succ - x.val i r.castSucc)) = _
   simp only [hqreal, mul_zero, sub_zero, zero_add, θ]
 
 /-- At each legal observation the original Wiener rows and nonsingleton
@@ -591,17 +597,17 @@ theorem jointComponentLaw_nonsingleton {n ℓ : ℕ} {δ : ℝ} {a : Vertex n �
     let T : ℝ≥0 := ⟨t / ℓ, by positivity⟩
     let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
     (jointComponentLaw t ht hℓ x).map
-      (fun p => (p.1, fun v : {v : ComponentLabel a // ¬ SingletonComponent v} => p.2 v.1)) =
+      (fun p => (p.1, fun v : {v : ComponentLabel a // ¬ SingletonComponent v} => p.2 v.val)) =
       (Measure.pi (fun _ : Fin n => standardWienerPathLaw.toMeasure)).prod (Measure.pi
         (fun v : {v : ComponentLabel a // ¬ SingletonComponent v} =>
-          varianceTwoBridgeLaw T hT (componentEndpointPair a v.1.1 x).1 (componentEndpointPair a
-            v.1.1 x).2)) := by
+          varianceTwoBridgeLaw T hT (componentEndpointPair a v.val.val x).1 (componentEndpointPair a
+            v.val.val x).2)) := by
   classical
   intro T hT
   let e := MeasurableEquiv.piEquivPiSubtypeProd
-    (fun v : ComponentLabel a => Fin (componentRows a v.1).card → CellPath T) SingletonComponent
+    (fun v : ComponentLabel a => Fin (componentRows a v.val).card → CellPath T) SingletonComponent
   let N := ∀ v : {v : ComponentLabel a // ¬ SingletonComponent v},
-    Fin (componentRows a v.1.1).card → CellPath T
+    Fin (componentRows a v.val.val).card → CellPath T
   have hS : Measurable (fun (p : (Fin n → C(ℝ≥0, ℝ)) × N) =>
       (singletonComponents t ht hℓ x p.1, p.2)) :=
     ((measurable_singletonComponents_fixed t ht hℓ x).comp measurable_fst).prodMk measurable_snd
