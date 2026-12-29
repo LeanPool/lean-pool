@@ -173,7 +173,7 @@ theorem isStoppingTime_gridStopAux {ℱ : Filtration ℝ ‹MeasurableSpace Ω�
     · rintro ⟨j, hj, hjle⟩
       exact ⟨⟨j, Nat.lt_succ_of_le hj⟩, hjle⟩
     · rintro ⟨j, hjle⟩
-      exact ⟨j.1, Nat.lt_succ_iff.mp j.2, hjle⟩
+      exact ⟨j.val, Nat.lt_succ_iff.mp j.isLt, hjle⟩
   rw [hset]
   exact MeasurableSet.iUnion fun j => isStoppingTime_stepStop τ hτ (gridPt t n j) i
 

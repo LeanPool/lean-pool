@@ -587,7 +587,6 @@ lemma map₂_swap (B : E →L[ℝ] F →L[ℝ] G) (V : SimpleProcess E 𝓕) (W 
   · simp [W.value.sum_comm, min_comm, max_comm, and_comm]
 
 -- Analogous to LinearMap.finsupp_sum_apply and AddMonoidHom.finsuppSum_apply:
-@[simp]
 lemma _root_.ContinuousLinearMap.finsuppSum_apply {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
     {σ₁₂ : R₁ →+* R₂} {M₁ : Type*} [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type*}
     [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₁ M₁] [Module R₂ M₂] [ContinuousAdd M₂]

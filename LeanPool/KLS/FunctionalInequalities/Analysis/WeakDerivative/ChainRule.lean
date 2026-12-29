@@ -355,7 +355,7 @@ theorem hasWeakDerivAlong_comp_of_compact_bounded {n : ℕ} {η : EuclideanSpace
     refine
       tendsto_integral_bounded_mul_of_l2 hSm hSμ (M := D * (3 * C))
         (fun m => (hΦc.comp (hθ m).1.continuous).aestronglyMeasurable)
-        (fun m x => (hΦb _).trans (mul_le_mul_of_nonneg_left ((hθ m).2.2.2.1 x) D.2))
+        (fun m x => (hΦb _).trans (mul_le_mul_of_nonneg_left ((hθ m).2.2.2.1 x) D.val_nonneg))
         (fun m => fun x hx => (hθ m).2.2.1 (fun h => hx (by simp only [h, hΦzero]))) ?_ hdψmem
         (fun _ => hdψmem) (by simp)
     filter_upwards [hAE] with x hx
@@ -391,9 +391,9 @@ theorem hasWeakDerivAlong_comp_of_compact_bounded {n : ℕ} {η : EuclideanSpace
       ‖S.indicator (fun y => deriv Φ (f y) * ψ y) x‖ ≤ D * Cψ := by
       by_cases hx : x ∈ S
       · rw [Set.indicator_of_mem hx, norm_mul]
-        exact mul_le_mul (hdΦb _) (hCψ x) (norm_nonneg _) D.2
+        exact mul_le_mul (hdΦb _) (hCψ x) (norm_nonneg _) D.val_nonneg
       · rw [Set.indicator_of_notMem hx, norm_zero]
-        exact mul_nonneg D.2 ((norm_nonneg _).trans (hCψ x))
+        exact mul_nonneg D.val_nonneg ((norm_nonneg _).trans (hCψ x))
     refine
       tendsto_integral_bounded_mul_of_l2 hSm hSμ (M := D * Cψ)
         (fun m =>
@@ -564,7 +564,7 @@ theorem hasWeakDerivAlong_comp_of_bounded {n : ℕ} {η : EuclideanSpace ℝ (Fi
       ‖Φ (η x)‖ ≤ ‖Φ (η x) - Φ 0‖ + ‖Φ 0‖ := norm_le_norm_sub_add _ _
       _ ≤ D * C + ‖Φ 0‖ := by
         gcongr
-        exact h.trans (mul_le_mul_of_nonneg_left (hbound x) D.2)
+        exact h.trans (mul_le_mul_of_nonneg_left (hbound x) D.val_nonneg)
   have hfloc : LocallyIntegrable (fun x => Φ (η x)) volume := by
     apply locallyIntegrable_iff.mpr
     intro S hS
