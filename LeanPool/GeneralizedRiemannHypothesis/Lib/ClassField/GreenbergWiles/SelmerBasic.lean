@@ -92,9 +92,9 @@ lemma selmerZ1.finite_unramified_cocycles [Finite V] {S} (hS : S.Finite := by to
         continuous.comp (continuous_subtypeVal.comp continuous_subtypeVal)) (by tauto)
   exact (injOn_iff_map_eq_zero (F := _ →+ _) _ (Z1 V.ρ ⊓ .pi (inertiaAbove Sᶜ) ⊥)).2
     fun z ⟨c, n⟩ h ↦ funext ((cocycleKer V.ρ c.2
-    ).mul_mem_cancel_left congr($h.1 ·) |>.1 (QZChar.eq_zero_of_unramified_off _ e ⟨(z ·),
+    ).mul_mem_cancel_left congr($(h).1 ·) |>.1 (QZChar.eq_zero_of_unramified_off _ e ⟨(z ·),
     c.imp (by fun_prop) (by aesop)⟩ (Γ :=
-    U) (nomatch ·.property.2 ▸ ·.cycCharMod_eq_neg_one) (congr($h.2 ⟨·, ·⟩ ⟨·,
+    U) (nomatch ·.property.2 ▸ ·.cycCharMod_eq_neg_one) (congr($(h).2 ⟨·, ·⟩ ⟨·,
         ·⟩)) (fun w _ ↦ (n · ⟨_, by
     tauto, _, w.isPlaceOver_placeOver.isPlaceOver_below, ·⟩)) ⟨_, by simp [← QuotientGroup.eq]⟩))
 

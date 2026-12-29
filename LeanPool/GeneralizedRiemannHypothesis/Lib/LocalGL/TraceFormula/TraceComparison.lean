@@ -259,7 +259,7 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
         grind) (identDistrib_orbitMeasure_mul_right
     (p.1, 1) (fun ⟨_, _, h, rfl⟩ y ↦ have h := Commute.map (h _ rfl) V.ratEmbed; by simp [c,
       ↓Pi.sub_apply, geometricTerm, Subgroup.smul_def, mul_assoc, h.left_comm, transform,
-      hH (hQ congr(($h.symm.1 w).val.val))]) (hF := by
+      hH (hQ congr(($(h.symm).1 w).val.val))]) (hF := by
       dsimp only [transform]
       fun_prop)).integral_eq))
     (integral_skew_product mapTransform ((h₂.sub h₁).sub h₁) measurableTransform).2)

@@ -189,7 +189,7 @@ lemma EtaleChart.exists_locus_eq_inf [IsSepFunctor X] (b : EtaleChart n X) : ∃
     (algHom_ext _ congr($(injective _ _ ((e _).trans ((Prod.ext H H).trans (e _).symm))).hom')))
     (this.symm.subst (a.isOpenSub.inf b.isOpenSub)), this⟩
   by ext B x; exact .trans ⟨(·.choose_spec ▸ ⟨_, e _⟩), fun ⟨_, H⟩ ↦ ⟨⟨ofHom (liftₐ J _ ((h ..).1 (H
-    ▸ mem_diagonal x)))⟩, X.map_comp_apply .. ▸ congr($H.2)⟩⟩ congr((x,
+    ▸ mem_diagonal x)))⟩, X.map_comp_apply .. ▸ congr($(H).2)⟩⟩ congr((x,
     x) ∈ $(range_pointMap_prod ..).obj _)
 
 omit [IsNoetherianRing k] in

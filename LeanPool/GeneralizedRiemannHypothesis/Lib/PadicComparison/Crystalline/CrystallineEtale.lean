@@ -186,7 +186,7 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree) {T} (
     let ⟨w, a, H⟩ := E.property.existsUnique_witt_lift p_eq_zero_of_algebra_oFlat F
     use! w, (w.comp _).congr_fun ((E.property.existsUnique_witt_lift p_eq_zero_of_algebra_oFlat
       (F.comp _)).unique (a <| ·.map _) ((toPdReduction _).1.2 · |>.trans (c _).symm)), ext_apply a,
-      fun g k ↦ ext_apply (RingHom.congr_fun (H _ (congr($k.1 ·)))))).comp
+      fun g k ↦ ext_apply (RingHom.congr_fun (H _ (congr($(k).1 ·)))))).comp
     ((algBaseChangeAdj.homEquiv ..).bijective.comp ((isBijOnCompletion_completion.comp_bijective
     ((algCompletion.of ..).app _) E.property.complete).comp InducedCategory.homEquiv.bijective)))))
     (.of_bijective fun c ↦ ((ULift.map_bijective.2 (hk.comp_bijective _

@@ -132,8 +132,8 @@ variable {f t s} {ξ : Z P} (z : ValuativeLift s ξ)
 
 lemma mem_fractionGraph {c} : (t, c) ∈ fractionGraph f ↔ f (numerator t) = f (denominator t) * c :=
   ⟨fun ⟨_, ⟨⟨_, rfl⟩, u⟩, _, h⟩ ↦ by
-  erw [← u.mul_right_inj, mul_left_comm, ← congr(_ * $h.2), ← map_mul, ← map_mul f.hom]
-  congr 1 with; exact (congr(_ * $h.1 _).trans (mul_rotate' ..)).symm, fun h ↦ ⟨_, ⟨⟨_, rfl⟩,
+  erw [← u.mul_right_inj, mul_left_comm, ← congr(_ * $(h).2), ← map_mul, ← map_mul f.hom]
+  congr 1 with; exact (congr(_ * $(h).1 _).trans (mul_rotate' ..)).symm, fun h ↦ ⟨_, ⟨⟨_, rfl⟩,
   (isCoprime_denominator_numerator ..).isUnit_of_dvd ⟨c, h⟩⟩, _, Prod.ext (.symm (mul_comm ..)) h⟩⟩
 
 /-- The space of places of z ∈ Z(∏O_j): maps f: ∏O_j → C, identified when they give the same point

@@ -339,12 +339,12 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
       ((LinearMap.applyₗ' k l).comp (f _)) ?_ tangential ?_
     · exact fun ψ ↦ hf ψ u l
     · intro j hj hi
-      exact congr($h₀.2 ⟨⟨_, lt hi⟩, hj⟩)
+      exact congr($(h₀).2 ⟨⟨_, lt hi⟩, hj⟩)
   let π := lift.comp (C := k) (mkₐ k (maximalIdeal C))
   obtain ⟨φ, e⟩ := fac π (x - placeTorsionMap (ofId ..) (placeTorsionMap π x))
     (by simp [↓← placeTorsionMap_comp, ↓map_sub])
   change placeTorsionMap φ u = x - placeTorsionMap (ofId ..) (placeTorsionMap π x) at e
-  simpa [hf, h₁, hf π x l ▸ congr($h₀.1 _)] using congr(f C $e l).symm
+  simpa [hf, h₁, hf π x l ▸ congr($(h₀).1 _)] using congr(f C $e l).symm
 
 variable {k : _} {l} [Field k] [CharP k l] [Fact l.Prime] (f : ℕ) (X Y : Over (Spec ⟨k⟩))
 

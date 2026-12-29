@@ -193,10 +193,10 @@ private lemma trace_galois_descent [Fintype n] {σ : Gal(E'/E)} [IsStep (E := E)
   intro j ω
   have finite g (h : galoisGf σ g = g) : ∃ k : Gf E n, _ ∧ baseChangeGf k = g :=
     mem_range_map _ (adeleMap_injective _) (by simp) _
-      (ext (adeleMap_galois_descent hσ congr($h.1.1 · ·) |>.choose_spec))
+      (ext (adeleMap_galois_descent hσ congr($(h).1.1 · ·) |>.choose_spec))
   have rational g (h : ω g = g) : ∃ k, j k = g :=
     (mem_range_map _ (by simp) (by simp) _
-      (ext (galois_descent_prime hσ congr($h.1.1 · ·) |>.choose_spec))).imp (by tauto)
+      (ext (galois_descent_prime hσ congr($(h).1.1 · ·) |>.choose_spec))).imp (by tauto)
   exact ⟨fun g h ↦ (finite g h).imp (fun _ hx ↦ hx.2), rational⟩
 
 attribute [local simp] _root_.GRH.Gf.atPlace RingHom.comp in

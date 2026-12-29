@@ -44,7 +44,7 @@ private lemma invariant_fock_functional_eq_zero {E a b n : Type} [Field E] [CMTy
   obtain ⟨r, hr, h1⟩ := herm_represents_one isHermitian_one f.ker fun n ↦ have ⟨r, h⟩ :=
     (f.linearEquivOfInjective (.of_ker f (by simpa [
       (dotProduct_star_self_nonneg _).ge_iff_eq'] using n)) (by simp_all)).surjective (0, 1)
-    by simpa [f, frameBasis] using congr($h.1.1 ⬝ᵥ v - $h.2 ⟨i, by simp [*]⟩)
+    by simpa [f, frameBasis] using congr($(h).1.1 ⬝ᵥ v - $(h).2 ⟨i, by simp [*]⟩)
   simp only [ne_eq, LinearMap.ker_prod, Submodule.mem_inf, LinearMap.mem_ker,
     LinearMap.flip_apply, vecMulBilin_apply, funext_iff, vecMul, Pi.zero_apply, of_apply,
     Subtype.forall, LinearMap.funLeft_apply, one_mulVec, dotProduct_comm, f] at hr h1

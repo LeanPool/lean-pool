@@ -170,8 +170,8 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       zmod_eq_natCast_val, cast_smul_eq_nsmul, ← map_nsmul]
     apply congrArg
     ext
-    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($e.1.val.toMul.val ^ l))
-    · simp [by simpa [ne] using congr($e.2)]
+    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($(e).1.val.toMul.val ^ l))
+    · simp [by simpa [ne] using congr($(e).2)]
   · intro ⟨⟨a, v⟩, e⟩
     obtain ⟨⟨⟩, c⟩ := by simpa [j] using congr($e (0, 1)), Module.finBasis (ZMod l) V
     have symbols (y : fixedSUnits N U) :
