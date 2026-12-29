@@ -90,7 +90,7 @@ noncomputable section
 
 /-- Continuation of the statement `boundaryRouteGeometryComparison`. -/
 abbrev boundaryRouteGeometryComparisonTail2
-    (d : ℕ) [NeZero d] (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (hs : (0 : ℝ) < s)
+    (d : ℕ) (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (hs : (0 : ℝ) < s)
     (L : ℤ) (m : ℤ) (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d)
     (u : H1Function (openCubeSet (originCube d m)))
     (hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)

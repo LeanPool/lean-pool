@@ -202,7 +202,7 @@ theorem edFinalDataG_add_boundary_eq_dataOsc {M : ABKModel d} (Cdel Kg Cgag : �
     edFinalDataG M Cdel (Kg * Cgag) m + H =
       1 * (((Annealed.sigmaBar M m : ℝ))⁻¹ *
         ((Annealed.sigmaBar M m : ℝ) * edFinalDataG M Cdel (Kg * Cgag) m) + H) := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   rw [one_mul, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt hpos), one_mul]
 
 /-- **The `W·G` domination at the boundary presentation is an identity.**
@@ -214,7 +214,7 @@ weight.  No estimate, no unit conversion. -/
 theorem sigmaBar_mul_edFinalDataG_eq {M : ABKModel d} (Cdel Kg Cgag : ℝ) (m : ℤ) :
     (Annealed.sigmaBar M m : ℝ) * edFinalDataG M Cdel (Kg * Cgag) m =
       (edFinalDataOscW M Cdel * Cgag) * edFinalDataOscG Kg m := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hpow : Real.rpow (3 : ℝ) ((m : ℝ) / 2) = (3 : ℝ) ^ ((m : ℝ) / 2) := rfl
   rw [edFinalDataG, edFinalKgTop, edFinalDataOscW, edFinalDataOscG, hpow]
   field_simp

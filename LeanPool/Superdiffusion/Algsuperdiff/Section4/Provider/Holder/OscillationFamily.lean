@@ -137,7 +137,7 @@ theorem edFinalDataG_le_oscillationDataConst (d : ℕ) [NeZero d] {M : ABKModel 
     stepFourGagliardoConst_nonneg d stepOneS
   have hleg : (0 : ℝ) ≤
       ((Annealed.sigmaBar M m : ℝ))⁻¹ * Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kg :=
-    mul_nonneg (mul_nonneg (inv_nonneg.mpr (Annealed.sigmaBar M m).2.le)
+    mul_nonneg (mul_nonneg (inv_nonneg.mpr (Annealed.sigmaBar M m).property.le)
       (Real.rpow_nonneg (by norm_num) _)) hKg
   have hW : edFinalDataOscW M (edBoundaryCbd d Cb C k) * stepFourGagliardoConst d stepOneS ≤
       oscillationDataConst d Cb C k := by

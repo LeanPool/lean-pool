@@ -99,15 +99,15 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
   have hspecC := Classical.choose_spec (exists_weakNegDualBounds_of_fluxPair d hd p hp2)
   rw [← cgDualBoundConstFlux_eq d hd p hp2] at hspecC
   obtain ⟨_hCtop, hlegs⟩ := hspecC
-  have hlo : 0 < ((recutOrderHalf : FractionalOrder).val - s'.1) *
+  have hlo : 0 < ((recutOrderHalf : FractionalOrder).val - s'.val) *
       p.conjugate.exponent.toReal := by
     rw [recutOrderHalf_val, hpin2]
     exact mul_pos (by linarith only [hsle, hs0]) (finiteLpExponent_toReal_pos p.conjugate)
-  have hhi : ((recutOrderHalf : FractionalOrder).val - s'.1) *
+  have hhi : ((recutOrderHalf : FractionalOrder).val - s'.val) *
       p.conjugate.exponent.toReal < (d : ℝ) := by
     rw [recutOrderHalf_val, hpin2]
     exact cgOrderWindowHi_half hd hs0 hp2
-  have hs1s : s1'.1 < s'.1 := by
+  have hs1s : s1'.val < s'.val := by
     rw [hpin1, hpin2]; linarith only [hs0]
   have hsc : (originCube d m).scale = m := rfl
   have hjnZ : (0 : ℤ) < (jn : ℤ) := by exact_mod_cast hjn0
@@ -115,7 +115,7 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
     rw [hsc]; omega
   have hjn : (jn : ℤ) = m - ((originCube d m).scale - (jn : ℤ)) := by
     rw [hsc]; ring
-  have hwgap : s.val - s.val / 4 ≤ s'.1 - s1'.1 := by
+  have hwgap : s.val - s.val / 4 ≤ s'.val - s1'.val := by
     rw [hpin1, hpin2]; linarith only [hs0]
   have hframe : ∀ v' : H1Function (openCubeSet (originCube d m)),
       IsDirichletSolutionOn (fun _ => sigmaBarM • (1 : Mat d)) (originCube d m) v' h g →
@@ -231,7 +231,7 @@ def SeamBundleOfRegularityHalfSupGradBudget (d : ℕ)
           SpineDatumCoarseGrainingRecutFluxHalfSupGrad M Cgap
             (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m
             (homSeamBase M hs) ((Annealed.sigmaBar M m : ℝ))
-            (Annealed.sigmaBar M m).2 (KabsF M) omega
+            (Annealed.sigmaBar M m).property (KabsF M) omega
 
 end
 
