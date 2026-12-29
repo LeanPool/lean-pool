@@ -32,7 +32,7 @@ private theorem coeff_sum_monomial_proj (π : K' →ₗ[K] K) (g' : MvPolynomial
     (∑ α ∈ g'.support, monomial α (π (g'.coeff α))).coeff β = π (g'.coeff β) := by
   classical
   rw [coeff_sum]
-  simp only [coeff_monomial, Finset.sum_ite_eq']
+  simp only [coeff_monomial, Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -51,8 +51,8 @@ noncomputable def coeffProj (π : K' →ₗ[K] K) :
     rw [coeff_sum_monomial_proj, coeff_sum_monomial_proj, map_add]
   map_smul' c g := by
     ext β
-    rw [RingHom.id_apply, coeff_smul, coeff_sum_monomial_proj, coeff_sum_monomial_proj,
-      coeff_smul, map_smul]
+    rw [RingHom.id_apply, AddMonoidAlgebra.coeff_smul_apply, coeff_sum_monomial_proj,
+      coeff_sum_monomial_proj, AddMonoidAlgebra.coeff_smul_apply, map_smul]
 
 /-- Blueprint TR0: `(coeffProj π g').coeff α = π (g'.coeff α)`. -/
 @[simp]
@@ -132,7 +132,8 @@ theorem sum_smul_map_coeffProj {β : Type*} (b : Module.Basis β K K')
     ∑ j ∈ s, b j • ι (coeffProj (b.coord j) g') = g' := by
   ext α
   rw [coeff_sum]
-  simp only [coeff_smul, coeff_map, coeff_coeffProj, Module.Basis.coord_apply]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, coeff_map, coeff_coeffProj,
+    Module.Basis.coord_apply]
   have hsub : (b.repr (g'.coeff α)).support ⊆ s := by
     by_cases hα : α ∈ g'.support
     · exact hs α hα

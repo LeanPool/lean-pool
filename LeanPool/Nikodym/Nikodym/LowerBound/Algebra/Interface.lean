@@ -9,6 +9,7 @@ module
 public import Mathlib.RingTheory.KrullDimension.Polynomial
 public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Defs
 public import LeanPool.Nikodym.Nikodym.LowerBound.Jets.Defs
 public import LeanPool.Nikodym.Nikodym.LowerBound.Lines.Basic
