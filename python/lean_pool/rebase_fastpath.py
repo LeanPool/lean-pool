@@ -24,6 +24,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from lean_pool.challenges import PAIR_CACHE
+from lean_pool.ci_artifacts import project_build_files
 from lean_pool.indexes import requires_project_roots, structure_errors
 from lean_pool.registry import card_path, read_revision
 from lean_pool.validation_cache import read_receipts, write_receipts
@@ -349,17 +350,9 @@ def pack(root: Path, base: str, head: str, output: Path) -> None:
         entry = tarfile.TarInfo(MANIFEST)
         entry.size = len(payload)
         archive.addfile(entry, io.BytesIO(payload))
-        for directory in (
-            root / ".lake/build/ir/LeanPool",
-            root / ".lake/build/lib/lean/LeanPool",
-        ):
-            if directory.is_dir():
-                for path in directory.rglob("*"):
-                    relative = PurePosixPath(path.relative_to(root).as_posix())
-                    if path.is_file() and _build_file_for_project(
-                        relative, set(projects)
-                    ):
-                        archive.add(path, arcname=relative.as_posix(), recursive=False)
+        for path in project_build_files(root, projects):
+            name = path.relative_to(root).as_posix()
+            archive.add(path, arcname=name, recursive=False)
 
 
 def _restore_build_files(

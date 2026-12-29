@@ -23,8 +23,9 @@ import os
 import subprocess
 import time
 from collections.abc import Callable, Sequence
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +52,10 @@ QUALITY_INPUTS = (
     "python/lean_pool/indexes.py",
 )
 GLOBAL_INPUTS = SHARED_INPUTS + LINT_INPUTS + QUALITY_INPUTS
+# Statement elaboration can run imported macros and instances.
+COMPILED_SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ir", ".ir.sig")
+# Fewer modules than this are read before worker processes would have started.
+PARALLEL_READ_MODULES = 500
 WORKERS_VARIABLE = "LEAN_POOL_VALIDATION_WORKERS"
 # Quality audits are single-threaded Lean processes with about 1 GB of private
 # memory; imported .olean files are memory-mapped and shared between processes.
@@ -191,21 +196,26 @@ def source_inventory(
     return paths
 
 
-def _challenge_compiled_inputs(root: Path, sources: set[Path]) -> set[Path]:
+def _complete_inventory(root: Path, modules: tuple[str, ...]) -> set[Path] | None:
+    """Read a group's inventories in a worker; ``None`` leaves it to the fallback."""
+    imported_sources: dict[str, Path | None] = {}
+    paths: set[Path] = set()
+    try:
+        for module in modules:
+            paths |= _module_sources(root, module, imported_sources)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return paths
+
+
+def _challenge_compiled_modules(root: Path, sources: set[Path]) -> set[str]:
     """Bind pair receipts to the compiled local modules Lean can load."""
-    modules = [Path("LeanPoolLinters/Challenge")]
+    modules = {"LeanPoolLinters/Challenge"}
     for path in sources:
         relative = path.relative_to(root)
         if relative.parts[0] == "LeanPool" and path.suffix == ".lean":
-            modules.append(relative.with_suffix(""))
-    compiled = root / ".lake/build/lib/lean"
-    # Statement elaboration can run imported macros and instances.
-    suffixes = (".olean", ".olean.private", ".olean.server", ".ir", ".ir.sig")
-    return {
-        (compiled / module).with_suffix(suffix)
-        for module in modules
-        for suffix in suffixes
-    }
+            modules.add(relative.as_posix().removesuffix(".lean"))
+    return modules
 
 
 def _file_digest(path: Path) -> str:
@@ -213,6 +223,13 @@ def _file_digest(path: Path) -> str:
         return "missing"
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _compiled_digest(root: Path, module: str) -> str:
+    """Identify one module's compiled files by the bytes that Lean can load."""
+    compiled = f"{root}/.lake/build/lib/lean/{module}"
+    digests = [_file_digest(Path(compiled + suffix)) for suffix in COMPILED_SUFFIXES]
+    return hashlib.sha256("\n".join(digests).encode()).hexdigest()
 
 
 def read_receipts(path: Path) -> dict[str, dict[str, Any]]:
@@ -256,8 +273,10 @@ class ValidationCache:
         self.units = units
         self.workers = validation_workers() if workers is None else workers
         self.digests: dict[Path, str] = {}
+        self.compiled_digests: dict[str, str] = {}
         # Compilation finishes before validation; reuse inventories and path
         # lookups only within this immutable checkout, never across CI runs.
+        self.group_sources: dict[tuple[str, ...], set[Path]] = {}
         self.inventories: dict[str, set[Path]] = {}
         self.imported_sources: dict[str, Path | None] = {}
         self.fingerprint_inputs: dict[
@@ -289,21 +308,64 @@ class ValidationCache:
     def _fingerprint_inputs(
         self, modules: list[str], global_inputs: tuple[str, ...], *, compiled: bool
     ) -> dict[str, str]:
-        paths = source_inventory(
-            self.root,
-            modules,
-            inventories=self.inventories,
-            imported_sources=self.imported_sources,
-        )
-        if compiled:
-            paths.update(_challenge_compiled_inputs(self.root, paths))
-        paths.update(self.root / name for name in global_inputs)
+        sources = self.group_sources.get(tuple(modules))
+        if sources is None:
+            sources = source_inventory(
+                self.root,
+                modules,
+                inventories=self.inventories,
+                imported_sources=self.imported_sources,
+            )
         inputs = {}
-        for path in sorted(paths):
+        for path in sources | {self.root / name for name in global_inputs}:
             if path not in self.digests:
                 self.digests[path] = _file_digest(path)
             inputs[path.relative_to(self.root).as_posix()] = self.digests[path]
+        if compiled:
+            for module in _challenge_compiled_modules(self.root, sources):
+                if module not in self.compiled_digests:
+                    self.compiled_digests[module] = _compiled_digest(self.root, module)
+                inputs[f"compiled:{module}"] = self.compiled_digests[module]
         return inputs
+
+    def _read_inputs(self, checks: Sequence[Check[Any]]) -> None:
+        """Read the inputs of many checks up front, on every core.
+
+        This only fills the caches that ``fingerprint`` consults: every
+        fingerprint is the same as when it reads its inputs one by one.
+        """
+        groups = {tuple(check.modules) for check in checks} - self.group_sources.keys()
+        if self.workers == 1 or sum(map(len, groups)) < PARALLEL_READ_MODULES:
+            return
+        ordered = sorted(groups, key=len, reverse=True)
+        with ProcessPoolExecutor(max_workers=self.workers) as executor:
+            inventories = executor.map(partial(_complete_inventory, self.root), ordered)
+            complete = {
+                group: sources
+                for group, sources in zip(ordered, inventories, strict=True)
+                if sources is not None
+            }
+            self.group_sources |= complete
+            unread = sorted(set().union(*complete.values()) - self.digests.keys())
+            digests = executor.map(_file_digest, unread, chunksize=64)
+            self.digests |= zip(unread, digests, strict=True)
+            if any(check.kind == "challenge" for check in checks):
+                self._read_compiled(executor, complete)
+
+    def _read_compiled(
+        self, executor: ProcessPoolExecutor, groups: dict[tuple[str, ...], set[Path]]
+    ) -> None:
+        """Hash every compiled module that the challenge pairs can load."""
+        modules = _challenge_compiled_modules(self.root, set().union(*groups.values()))
+        unread = sorted(modules - self.compiled_digests.keys())
+        digests = executor.map(
+            partial(_compiled_digest, self.root), unread, chunksize=16
+        )
+        self.compiled_digests |= zip(unread, digests, strict=True)
+
+    def _covers(self, check: Check[Any]) -> bool:
+        """Whether this run validates the check's unit."""
+        return self.units is None or unit_name(check.modules[0]) in self.units
 
     def check[T](
         self,
@@ -327,8 +389,9 @@ class ValidationCache:
         keys: dict[int, str] = {}
         expected: dict[int, dict[str, Any]] = {}
         missed: list[int] = []
+        self._read_inputs([check for check in checks if self._covers(check)])
         for index, check in enumerate(checks):
-            if self.units is not None and unit_name(check.modules[0]) not in self.units:
+            if not self._covers(check):
                 continue
             digest = self.fingerprint(check.modules, check.metadata, kind=check.kind)
             keys[index] = f"{check.kind}:{check.modules[0]}"
