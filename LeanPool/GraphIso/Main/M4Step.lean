@@ -756,11 +756,11 @@ theorem m4_K_rel (hinv : IsInvariant (GensData.denote N gs) (baseSet n N))
     ∃ π : Perm (Fin (msK (n + j) N)),
       (∀ i, m4E n N j (π i) = baseHom (GensData.denote N gsK) n hKb g (m4E n N j i)) ∧
         π • decodeOut (msK (n + j) N) o = decodeOut (msK (n + j) N) o := by
-  have hg : g.1 ∈ ((MulAction.stabilizer (Perm (Fin (msK (n + j) N)))
+  have hg : g.val ∈ ((MulAction.stabilizer (Perm (Fin (msK (n + j) N)))
       (decodeOut (msK (n + j) N) o)).comap (msPsi (GensData.denote N gsH) (n + j) hinvH)).map
         (GensData.denote N gsH).subtype := by
     rw [← hKden]
-    exact g.2
+    exact g.property
   obtain ⟨h, hh, he⟩ := Subgroup.mem_map.1 hg
   have hinvHn : IsInvariant (GensData.denote N gsH) (baseSet n N) :=
     fun x hx u hu => hinv x (hHle hx) u hu

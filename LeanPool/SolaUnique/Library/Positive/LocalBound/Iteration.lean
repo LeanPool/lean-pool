@@ -678,9 +678,9 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
         rw [hδ]
         field_simp
       rw [this]
-    calc (volume.real (euclidBall x σ : Set (Fin n → ℝ)) * m) ^ (1 / p) ≤ ((2 * σ) ^ n * m) ^
-        (1 / p) := Real.rpow_le_rpow (mul_nonneg hVpos.le hm0)
-        (mul_le_mul_of_nonneg_right hVle hm0) (by positivity)
+    calc (volume.real (euclidBall x σ : Set (Fin n → ℝ)) * m) ^ (1 / p) ≤
+          ((2 * σ) ^ n * m) ^ (1 / p) := Real.rpow_le_rpow (mul_nonneg hVpos.le hm0)
+            (mul_le_mul_of_nonneg_right hVle hm0) (by positivity)
       _ = 2 ^ (1 / δ) * σ ^ (1 / δ) * m ^ (1 / p) := by rw [Real.mul_rpow (by positivity) hm0, he]
   -- the level `k` above the right-hand side
   have key : ∀ k : ℝ, C₀ * (σ / (σ - ρ)) ^ (1 / δ) * m ^ (1 / p) < k →

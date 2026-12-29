@@ -185,7 +185,7 @@ theorem rb_winSet_inv (hW : IsInvariant G W) :
   rintro _ ⟨g, rfl⟩ j hj
   simp only [rbWinSet, Set.mem_ofPred_eq] at hj ⊢
   rw [restrictHom_apply]
-  exact hW g g.2 _ hj
+  exact hW g g.property _ hj
 
 end RestrictSem
 
@@ -408,7 +408,7 @@ theorem rb_win (g : G) (j : Fin (rbU n N w).1.length) (hj : j.val < w.1.length) 
   have hej : ((WinData.reindex hUv j : Fin N) : ℕ) ∈ w.1 := by
     rw [rb_e_val, rb_getD_lt hj, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj]
     exact List.getElem_mem hj
-  have hgw : ((g : Perm (Fin N)) (WinData.reindex hUv j)).val ∈ w.1 := hW g g.2 _ hej
+  have hgw : ((g : Perm (Fin N)) (WinData.reindex hUv j)).val ∈ w.1 := hW g g.property _ hej
   have happ := rb_apply hUv hU g j
   have hlt : (restrictHom hU (WinData.reindex hUv) g j).val < w.1.length := by
     rw [rb_lt_iff hwin (hM _), happ]
@@ -430,7 +430,7 @@ theorem rb_base (hB : IsInvariant G (baseSet n N)) (g : G) (j : Fin (rbU n N w).
   have hej : n ≤ ((WinData.reindex hUv j : Fin N) : ℕ) := by
     rw [rb_e_val, rb_getD_ge hj (hM j)]
     omega
-  have hgb : n ≤ ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := hB g g.2 _ hej
+  have hgb : n ≤ ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := hB g g.property _ hej
   have happ := rb_apply hUv hU g j
   have hge : w.1.length ≤ (restrictHom hU (WinData.reindex hUv) g j).val := by
     by_contra h
@@ -468,7 +468,7 @@ theorem rb_e_win {j : Fin (rbU n N w).1.length} (hj : j.val < w.1.length) :
 
 theorem rb_e_base {j : Fin (rbU n N w).1.length} (hj : w.1.length ≤ j.val) :
     ((WinData.reindex hUv j : Fin N) : ℕ) = n + (j.val - w.1.length) := by
-  have := j.2
+  have := j.isLt
   change j.val < (rbPts n N w).length at this
   rw [rb_length] at this
   rw [rb_e_val, rb_getD_ge hj this]
@@ -575,7 +575,7 @@ theorem rb_equivar {N n : ℕ} {gs : GensData} {w : WinData} {L : LabelData}
     have hj'm := hL.lab_lt _ (rb_getD_mem hi) j' hj'
     rw [hbase j' (by omega) (hlenM j' hj'm)] at hgj
     have hgb : n ≤ ((g : Perm (Fin N)) ⟨n + j', by omega⟩).val :=
-      hB g g.2 _ (show n ≤ n + j' by omega)
+      hB g g.property _ (show n ≤ n + j' by omega)
     exact ⟨j', hj', by omega, by omega⟩
 
 /-- **The restricted instance is a valid hinted instance**, when the base action is a giant on
@@ -636,7 +636,7 @@ theorem rbHInst_valid {O : Oracle (groupSig D)} (hO : MeetsContractOn DV (· = .
   have hWi : Invariant ↥(GensData.denote N gs) (winFinset N w) := by
     intro g u hu
     rw [mem_winFinset] at hu ⊢
-    exact hW g g.2 u hu
+    exact hW g g.property u hu
   have hh := hL.isHint hgv.1 hw hW
   simp only [rbHInst]
   rw [hG']

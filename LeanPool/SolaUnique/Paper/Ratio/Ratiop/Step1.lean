@@ -52,17 +52,18 @@ private theorem construct
     {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     (hA : SatisfiesHomogeneity Q p hp hpn ν Λ hν hνΛ A) (N : Set.Ici (1 : ℝ)) :
     ∃ P : Measure (↥Q' × unitInterval),
-      IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset A E hAE N N.2 P ∧
+      IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset A E hAE N
+        N.property P ∧
       ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
         P {z | (z.1 : Fin n → ℝ) ∈ K} ≤
           ENNReal.ofReal (Λ / N) *
             ∫⁻ x in K ∩ {x | ratioS v₁ v₂ cStar x < 2 * N},
               ENNReal.ofReal (ratioGradSum H₁ H₂ x ^ p) := by
   classical
-  let D := ratioBand Q' v₁ v₂ cStar N N.2
+  let D := ratioBand Q' v₁ v₂ cStar N N.property
   have hd : D ⊆ (Q' : Set (Fin n → ℝ)) := fun _ h => h.1
   rcases isEmpty_or_nonempty ↥Q' with he | hn
-  · have hD : ratioBand Q' v₁ v₂ cStar N N.2 = ∅ :=
+  · have hD : ratioBand Q' v₁ v₂ cStar N N.property = ∅ :=
       Set.eq_empty_of_forall_notMem fun x hx => he.false ⟨x, hd hx⟩
     exact ⟨0, ⟨inferInstance, by simp [hD], by simp [hD]⟩, by simp⟩
   let z₀ : Q' := Classical.choice hn
@@ -140,7 +141,7 @@ private theorem construct
     exact (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
           fun z hz => ⟨z, hz, rfl⟩)).trans_lt
       ((bound B hB).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-        ((hC N N.2).trans_lt ENNReal.ofReal_lt_top)))
+        ((hC N N.property).trans_lt ENNReal.ofReal_lt_top)))
   have ht : ∀ᵐ x ∂μ, w x < ∞ := Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
   have he (φ : C_c(↥Q' × unitInterval, ℝ)) :
       (fun x => (w x).toReal • (φ ∘ G) x) =ᵐ[μ] bandIntegrand Q' A v₁ v₂ cStar H₁ H₂ φ := by
@@ -175,11 +176,11 @@ theorem step1
     (∃ Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval),
       ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
           cStar hset A E hAE
-        N N.2 (Pi N)) ∧
+        N N.property (Pi N)) ∧
     ∀ Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval),
       (∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
           cStar hset A E hAE
-        N N.2 (Pi N)) →
+        N N.property (Pi N)) →
       (∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
         ∃ C : ℝ, ∀ N : Set.Ici (1 : ℝ),
           Pi N {z | (z.1 : Fin n → ℝ) ∈ K} ≤
@@ -209,7 +210,7 @@ theorem step1
       Q' u₁ u₂ cStar hset K hK hq
     refine ⟨C, fun N => ⟨hb N K hK hq, ?_⟩⟩
     have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
-    apply (mul_le_mul_right (hC N N.2) _).trans
+    apply (mul_le_mul_right (hC N N.property) _).trans
     rw [← ENNReal.ofReal_mul (by positivity), show Λ / (N : ℝ) * (C * N) = Λ * C by field_simp]
   · intro s _
     have : ∀ j, IsLocallyFiniteMeasure (π (s j)) := fun j => (hπ _).locallyFinite

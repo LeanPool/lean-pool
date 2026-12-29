@@ -129,7 +129,7 @@ private theorem j_bound (hp : 2 < p) (t : unitInterval) :
         rcases ha.eq_or_lt with rfl | ha
         · rw [Real.zero_rpow (by linarith : p - 1 ≠ 0)]
         simpa using Real.rpow_le_rpow_of_exponent_ge ha ha' (by linarith : 1 ≤ p - 1))
-  have hg := h2 t t.2.1 t.2.2 _ (lem_jc p hp h t).1.1
+  have hg := h2 t t.property.1 t.property.2 _ (lem_jc p hp h t).1.1
   have hh := h2 (1 - (t : ℝ)) (sub_nonneg.mpr t.2.2) (sub_le_self _ t.2.1) _
     (lem_jc p hp h t).1.2
   exact (add_le_add hg hh).trans (by linarith)

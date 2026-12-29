@@ -136,7 +136,7 @@ theorem m5_basePos_injective : Function.Injective (basePos (n := n) (N := N)) :=
 
 /-- The base action depends only on the permutation, not on the subgroup it is taken in. -/
 theorem m5_baseHom_eq {G H : Subgroup (Perm (Fin N))} {hG : IsInvariant G (baseSet n N)}
-    {hH : IsInvariant H (baseSet n N)} (g : G) (h : H) (he : g.1 = h.1) :
+    {hH : IsInvariant H (baseSet n N)} (g : G) (h : H) (he : g.val = h.val) :
     baseHom G n hG g = baseHom H n hH h := by
   ext j
   have := m5_basePos_injective (n := n) (N := N)

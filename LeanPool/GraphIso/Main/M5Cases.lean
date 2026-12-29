@@ -454,7 +454,7 @@ theorem m5_hinstValid_all {J : InstData D} (hv : J.Valid DV) (n₀ : ℕ) :
   · intro g _ u hu
     exact absurd u.2 (by simp only [baseSet, Set.mem_ofPred_eq] at hu; omega)
   · intro g _ hfix
-    exact Equiv.ext fun j => hfix j j.2
+    exact Equiv.ext fun j => hfix j j.property
 
 /-- **From hinted sub-solvers to the pullback's sub-solver.** Every instance of `PbSubP`
 (windows of at most `wl / 2` points), restricted to its window, is a valid hinted instance

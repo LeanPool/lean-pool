@@ -191,7 +191,7 @@ private theorem partitionAverage_error {X : Type*} [MeasurableSpace X] {I : ℕ}
 private theorem discretization_fixed {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (P : Problem)
     (α : SignedMeasure ↥(P.carrier Ω)) (h : ℝ) (hh : 0 < h) :
-    let J := (smoothMeasureDiscretization Ω hΩb h hh).1 P
+    let J := (smoothMeasureDiscretization Ω hΩb h hh).val P
     (ContDiff ℝ ∞ (J α) ∧ HasCompactSupport (J α) ∧
       tsupport (J α) ⊆ (Ω : Set (Fin n → ℝ))) ∧
     (∀ (β : SignedMeasure ↥(P.carrier Ω)) (c : ℝ),
@@ -201,25 +201,25 @@ private theorem discretization_fixed {n : ℕ} (Ω : TopologicalSpace.Opens (Fin
     ((∀ E : Set ↥(P.carrier Ω), MeasurableSet E → 0 ≤ α E) → ∀ x, 0 ≤ J α x) ∧
     ∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
       ENNReal.ofReal |(∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x * J α x) -
-          ∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩ ∂<•α| ≤
+          ∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩ ∂<•α| ≤
         closureModulus φ (3 * h) * α.totalVariation univ := by
   classical
   let : CompactSpace ↥(closure (Ω : Set (Fin n → ℝ))) :=
     isCompact_iff_compactSpace.mp hΩb.isCompact_closure
   obtain ⟨I, E, y, ρ, hEcover, hEdisj, hE, hformula⟩ :=
-    (smoothMeasureDiscretization Ω hΩb h hh).2
+    (smoothMeasureDiscretization Ω hΩb h hh).property
   let F (i : Fin I) : Set ↥(P.carrier Ω) := Subtype.val ⁻¹' E i
   have hF (i : Fin I) : MeasurableSet (F i) := (hE i).2.1.preimage measurable_subtypeVal
   have hFcover : (⋃ i, F i) = univ := by
     rw [eq_univ_iff_forall]
     intro x
-    have hx : (x : Fin n → ℝ) ∈ ⋃ i, E i := hEcover.symm ▸ carrier_subset_closure P Ω x.2
+    have hx : (x : Fin n → ℝ) ∈ ⋃ i, E i := hEcover.symm ▸ carrier_subset_closure P Ω x.property
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     exact mem_iUnion.2 ⟨i, hi⟩
   have hFdisj : Pairwise (Function.onFun Disjoint F) :=
     fun i j hij => (hEdisj hij).preimage Subtype.val
   have hJ (β : SignedMeasure ↥(P.carrier Ω)) (x : Fin n → ℝ) :
-      (smoothMeasureDiscretization Ω hΩb h hh).1 P β x = ∑ i, β (F i) * ρ i x := by
+      (smoothMeasureDiscretization Ω hΩb h hh).val P β x = ∑ i, β (F i) * ρ i x := by
     rw [hformula P]
     exact Finset.sum_congr rfl fun i _ => congrArg (· * ρ i x)
       (VectorMeasure.map_apply β measurable_subtypeVal (hE i).2.1)
@@ -253,7 +253,7 @@ private theorem discretization_fixed {n : ℕ} (Ω : TopologicalSpace.Opens (Fin
   · intro φ
     -- Compare the average on each bump with the value at any point in its cell.
     let q (i : Fin I) := ∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x * ρ i x
-    let g (z : ↥(P.carrier Ω)) := φ ⟨z, carrier_subset_closure P Ω z.2⟩
+    let g (z : ↥(P.carrier Ω)) := φ ⟨z, carrier_subset_closure P Ω z.property⟩
     have hg : α.Integrable g :=
       PLaplace.Radon.R2_integrable_of_bound α
         (φ.continuous.comp (continuous_subtypeVal.subtype_mk _)).measurable ‖φ‖
@@ -264,14 +264,14 @@ private theorem discretization_fixed {n : ℕ} (Ω : TopologicalSpace.Opens (Fin
         (Eventually.of_forall (closureTestExtension_norm_le φ))
     have htest :
         (∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x *
-          (smoothMeasureDiscretization Ω hΩb h hh).1 P α x) = ∑ i, α (F i) * q i := by
+          (smoothMeasureDiscretization Ω hΩb h hh).val P α x) = ∑ i, α (F i) * q i := by
       simp_rw [hJ, Finset.mul_sum, mul_left_comm (closureTestExtension φ _)]
       rw [integral_finsetSum _ (fun i _ => (hprod i).const_mul _)]
       simp_rw [integral_const_mul, q]
     rw [htest]
     refine partitionAverage_error α F hF hFcover hFdisj q hg _
       (closureModulus_ne_top φ _) fun i z hz => ?_
-    refine unitBump_average_sub_le (hbump i) φ ⟨z, carrier_subset_closure P Ω z.2⟩ _ ?_
+    refine unitBump_average_sub_le (hbump i) φ ⟨z, carrier_subset_closure P Ω z.property⟩ _ ?_
     obtain ⟨w, hw, hnear⟩ := (hE i).2.2.2.1
     intro x hx
     have hxy : len (x - (y i : Fin n → ℝ)) < h := (hE i).2.2.2.2.2 hx
@@ -303,8 +303,8 @@ private theorem discretization_weak {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
     (α : SignedMeasure ↥(P.carrier Ω)) (hs : ℕ → ℝ) (hpos : ∀ j, 0 < hs j)
     (hlim : Tendsto hs atTop (𝓝 0)) (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) :
     Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x *
-      (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).1 P α x) atTop
-      (𝓝 (∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩ ∂<•α)) := by
+      (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).val P α x) atTop
+      (𝓝 (∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩ ∂<•α)) := by
   let : CompactSpace ↥(closure (Ω : Set (Fin n → ℝ))) :=
     isCompact_iff_compactSpace.mp hΩb.isCompact_closure
   let T := α.totalVariation univ
@@ -370,7 +370,7 @@ private theorem carrier_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
     let σ : SignedMeasure ↥(P.carrier Ω) := μ.withDensityᵥ (fun z => f (z : Fin n → ℝ))
     σ.totalVariation univ = eLpNorm f 1 (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
     ∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
-      (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•σ) =
+      (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•σ) =
         ∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x * f x := by
   let : CompactSpace ↥(closure (Ω : Set (Fin n → ℝ))) :=
     isCompact_iff_compactSpace.mp hΩb.isCompact_closure
@@ -401,14 +401,14 @@ private theorem carrier_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
     · rw [indicator_of_mem (hsub hx), indicator_of_mem hx]
     · simp [hx, hzero x hx]
   · intro φ
-    have hg : Measurable (fun z : ↥(P.carrier Ω) => φ ⟨z, carrier_subset_closure P Ω z.2⟩) :=
+    have hg : Measurable (fun z : ↥(P.carrier Ω) => φ ⟨z, carrier_subset_closure P Ω z.property⟩) :=
       (φ.continuous.comp (continuous_subtypeVal.subtype_mk _)).measurable
     rw [integral_withSignedDensity hint hg (fun z => φ.norm_coe_le_norm ⟨z, _⟩)]
     calc
       _ = ∫ z : ↥(P.carrier Ω), closureTestExtension φ (z : Fin n → ℝ) * f z ∂μ := by
         refine integral_congr_ae (Eventually.of_forall fun z => ?_)
         classical
-        simp [closureTestExtension, carrier_subset_closure P Ω z.2]
+        simp [closureTestExtension, carrier_subset_closure P Ω z.property]
       _ = _ := by
         rw [show μ = volume.comap Subtype.val from rfl,
           integral_subtype_comap hmeas (fun x => closureTestExtension φ x * f x)]
@@ -418,8 +418,8 @@ private theorem carrier_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
 private theorem carrier_test_convergence {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (P : Problem) (σs : ℕ → SignedMeasure ↥(P.carrier Ω)) (α : SignedMeasure ↥(P.carrier Ω)) :
     (∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
-      Tendsto (fun j => ∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•(σs j)) atTop
-        (𝓝 (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•α))) →
+      Tendsto (fun j => ∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•(σs j)) atTop
+        (𝓝 (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•α))) →
     match P, σs, α with
     | .dirichlet, σs, α => ∀ φ : C_c(↥(Problem.dirichlet.carrier Ω), ℝ),
         Tendsto (fun j => ∫ᵛ z, φ z ∂<•(σs j)) atTop (𝓝 (∫ᵛ z, φ z ∂<•α))
@@ -434,7 +434,7 @@ private theorem carrier_test_convergence {n : ℕ} (Ω : TopologicalSpace.Opens 
     let Φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ) := ⟨ψ ∘ Subtype.val,
       hc.comp continuous_subtypeVal⟩
     have hΦ : (fun z : ↥(Problem.dirichlet.carrier Ω) =>
-        Φ ⟨z, carrier_subset_closure .dirichlet Ω z.2⟩) = φ :=
+        Φ ⟨z, carrier_subset_closure .dirichlet Ω z.property⟩) = φ :=
       funext fun z => Subtype.coe_injective.extend_apply _ _ z
     simpa only [hΦ] using hclosure Φ
   | neumann =>
@@ -462,7 +462,7 @@ theorem lem_Jh {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     let ext (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) (x : Fin n → ℝ) : ℝ :=
       if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0
     (∀ (h : ℝ) (hh : 0 < h),
-      let J := (smoothMeasureDiscretization Ω hΩb h hh).1 P
+      let J := (smoothMeasureDiscretization Ω hΩb h hh).val P
       -- (J1)
       (ContDiff ℝ ∞ (J α) ∧ HasCompactSupport (J α) ∧
         tsupport (J α) ⊆ (Ω : Set (Fin n → ℝ))) ∧
@@ -474,17 +474,17 @@ theorem lem_Jh {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       -- (J2)
       ∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
         ENNReal.ofReal |(∫ x in (Ω : Set (Fin n → ℝ)), ext φ x * J α x) -
-            ∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩ ∂<•α| ≤
+            ∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩ ∂<•α| ≤
           (⨆ (x : ↥(closure (Ω : Set (Fin n → ℝ)))) (y : ↥(closure (Ω : Set (Fin n → ℝ))))
               (_ : len ((x : Fin n → ℝ) - (y : Fin n → ℝ)) ≤ 3 * h),
               ENNReal.ofReal |φ x - φ y|) *
             α.totalVariation Set.univ) ∧
     -- the consequences as `h → 0`
     ∀ (hs : ℕ → ℝ) (hpos : ∀ j, 0 < hs j), Tendsto hs atTop (𝓝 0) →
-      let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).1 P α
+      let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).val P α
       (∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
         Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), ext φ x * J j x) atTop
-          (𝓝 (∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩ ∂<•α))) ∧
+          (𝓝 (∫ᵛ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩ ∂<•α))) ∧
       Tendsto (fun j => eLpNorm (J j) 1 (volume.restrict (Ω : Set (Fin n → ℝ)))) atTop
         (𝓝 (α.totalVariation Set.univ)) ∧
       IsStrictlyConvergent P Ω hΩb
@@ -495,7 +495,7 @@ theorem lem_Jh {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   have _ := hΩL
   refine ⟨discretization_fixed Ω hΩb P α, ?_⟩
   intro hs hpos hlim
-  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).1 P α
+  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (hs j) (hpos j)).val P α
   let ν (j : ℕ) : SignedMeasure ↥(P.carrier Ω) := (volume.comap (Subtype.val : ↥(P.carrier Ω) →
       (Fin n → ℝ))).withDensityᵥ
     (fun z => J j (z : Fin n → ℝ))
@@ -504,10 +504,10 @@ theorem lem_Jh {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     carrier_density Ω hΩb P (hfixed j).1.1.continuous (hfixed j).1.2.1 (hfixed j).1.2.2
   have hweak := discretization_weak Ω hΩb P α hs hpos hlim
   have hclosure (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) :
-      Tendsto (fun j => ∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•(ν j)) atTop
-        (𝓝 (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•α)) := by
+      Tendsto (fun j => ∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•(ν j)) atTop
+        (𝓝 (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•α)) := by
     have hidentity (j : ℕ) :
-        (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.2⟩ ∂<•(ν j)) =
+        (∫ᵛ z, φ ⟨z, carrier_subset_closure P Ω z.property⟩ ∂<•(ν j)) =
           ∫ x in (Ω : Set (Fin n → ℝ)), closureTestExtension φ x * J j x :=
       (hdensity j).2 φ
     simpa only [hidentity] using hweak φ

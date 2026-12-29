@@ -210,7 +210,7 @@ section Decode
 theorem relColEntry_eq (L : Array ℕ) {m : ℕ} (a b : ℕ) (u v : Fin m) :
     relColEntry L m a b u v = relCol (arrRel L m a b) u v := by
   have := relColModel_spec L a b u v
-  rwa [relColModel, get_matrixOf u.2 v.2] at this
+  rwa [relColModel, get_matrixOf u.isLt v.isLt] at this
 
 theorem cp2_enc_two {m : ℕ} (y : Coherent.Tup 2 m) : enc y = (y 1).val * m + (y 0).val := by
   rw [enc_eq_sum, Fin.sum_univ_two]
@@ -221,7 +221,7 @@ theorem cp2_enc_two {m : ℕ} (y : Coherent.Tup 2 m) : enc y = (y 1).val * m + (
 theorem colOf_wlColD (L : Array ℕ) {m : ℕ} (a b : ℕ) (u v : Fin m) :
     colOf m (wlColD m (tcolD L m a b)) u v = wlRel (arrRel L m a b) u v := by
   unfold colOf wlColD transD
-  rw [get_matrixOf u.2 v.2]
+  rw [get_matrixOf u.isLt v.isLt]
   have henc : enc (k := 2) (m := m) ![u, v] = v.val * m + u.val := by
     rw [cp2_enc_two]
     rfl

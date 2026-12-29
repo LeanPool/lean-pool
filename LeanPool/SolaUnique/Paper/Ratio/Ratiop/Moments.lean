@@ -190,14 +190,14 @@ private theorem flux_band
   apply (cutoff_limit (S := S) hs hi (fun j => (hχ (s j)).aestronglyMeasurable)).congr
   intro j
   let N := s j
-  let D := ratioBand Q' v₁ v₂ cStar N N.2
+  let D := ratioBand Q' v₁ v₂ cStar N N.property
   have hd : NullMeasurableSet D μ := Q'.isOpen.measurableSet.nullMeasurableSet.inter
     ((nullMeasurableSet_lt aemeasurable_const hS).inter
       (nullMeasurableSet_lt hS aemeasurable_const))
   have hl : ∃ K : NNReal, LipschitzWith K (fun _ : ℝ => (1 : ℝ)) :=
     ⟨0, LipschitzWith.const _⟩
   have ht := lem_setup.polar_test Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
-    hset N N.2 η hlip hk hsupp (fun _ => 1) (hl.imp fun _ h => h.lipschitzOnWith)
+    hset N N.property η hlip hk hsupp (fun _ => 1) (hl.imp fun _ h => h.lipschitzOnWith)
     (fun _ => 1) hl m hm hpol
   simp only [deriv_const, mul_one, one_mul, smul_zero, zero_smul, add_zero, ← dot_sub_right,
     dot_smul] at ht
@@ -229,7 +229,7 @@ private theorem moment_test
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {P : Measure (↥Q' × unitInterval)}
     (hv : ∀ φ : C_c(↥Q' × unitInterval, ℝ),
@@ -265,7 +265,7 @@ private theorem moment_test
   apply hlim.congr'
   filter_upwards [hs.eventually hi] with j hj
   let N := s j
-  have hd : volume.restrict (ratioBand Q' v₁ v₂ cStar N N.2) ≤
+  have hd : volume.restrict (ratioBand Q' v₁ v₂ cStar N N.property) ≤
       volume.restrict (Q' : Set (Fin n → ℝ)) :=
     Measure.restrict_mono_set _ (fun _ h => h.1)
   dsimp only [Function.comp_apply]
@@ -289,7 +289,7 @@ theorem moments
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {P : Measure (↥Q' × unitInterval)} [IsLocallyFiniteMeasure P]
     (hv : ∀ φ : C_c(↥Q' × unitInterval, ℝ),

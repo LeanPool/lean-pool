@@ -256,7 +256,7 @@ theorem DL1_ext_of_tests {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•r = ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•s) → r = s₀ := by
     intro r hr
     refine huniq r fun f => ?_
-    obtain ⟨φ, hφ, hφx⟩ := DL1_span_tests hΩ _ f.2
+    obtain ⟨φ, hφ, hφx⟩ := DL1_span_tests hΩ _ f.property
     have e : (fun x : ↥(Problem.dirichlet.carrier Ω) =>
         (f : C₀(↥(Problem.dirichlet.carrier Ω), ℝ)) x) =
         fun x : ↥(Problem.dirichlet.carrier Ω) => φ x :=

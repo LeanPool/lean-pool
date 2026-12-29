@@ -344,6 +344,30 @@ private theorem fold_recession {d : ℕ} {Ω Q V : TopologicalSpace.Opens (Fin (
       → ℝ)) := hO.1.1
   exact restrict_recession (hQsrc.trans hsource.subset) hrec
 
+private theorem lipPair_max {n : ℕ} {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
+    {L₁ L₂ : NNReal} (h : LipPair Ψ L₁ L₂) : LipPair Ψ (max L₁ L₂) (max L₁ L₂) := by
+  refine ⟨fun x hx y hy => (h.1 x hx y hy).trans ?_, fun x hx y hy => (h.2 x hx y hy).trans ?_⟩
+  · exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left L₁ L₂) (Real.sqrt_nonneg _)
+  · exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_right L₁ L₂) (Real.sqrt_nonneg _)
+
+/-- A function which vanishes on `Ω \ V` has the same integral over the open sets `V ⊆ Ω`. -/
+private theorem integral_transfer {n : ℕ} {V Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hVΩ : (V : Set (Fin n → ℝ)) ⊆ Ω) (a : (Fin n → ℝ) → ℝ)
+    (ha : IntegrableOn a (V : Set (Fin n → ℝ)))
+    (ha0 : ∀ x ∈ (Ω : Set (Fin n → ℝ)), x ∉ (V : Set (Fin n → ℝ)) → a x = 0) :
+    IntegrableOn a (Ω : Set (Fin n → ℝ)) ∧
+      (∫ x in (V : Set (Fin n → ℝ)), a x) = ∫ x in (Ω : Set (Fin n → ℝ)), a x := by
+  have hi : IntegrableOn ((V : Set (Fin n → ℝ)).indicator a) (Ω : Set (Fin n → ℝ)) := by
+    rw [integrableOn_indicator_iff V.isOpen.measurableSet.nullMeasurableSet,
+      Set.inter_eq_left.2 hVΩ]
+    exact ha
+  refine ⟨hi.congr ?_, (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet
+    hVΩ (fun x hx => ha0 x hx.1 hx.2)).symm⟩
+  filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
+  by_cases hxV : x ∈ (V : Set (Fin n → ℝ))
+  · exact Set.indicator_of_mem hxV _
+  · rw [Set.indicator_of_notMem hxV, ha0 x hx hxV]
+
 /-- `prop:separated#step2`. On a Neumann boundary patch use the folded
 cutoff in the local comparison. The folded left side is twice its counterpart on `Ω`.
 Both terms on each side are integrable. -/
@@ -419,11 +443,7 @@ theorem step2 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
   choose H hH using hu
   obtain ⟨hsource, ⟨L₁, L₂, hLip⟩, _, _, _⟩ := hΨ
   let M := max L₁ L₂
-  have hLipM : LipPair Ψ M M := by
-    refine ⟨fun x hx y hy => (hLip.1 x hx y hy).trans ?_, fun x hx y hy => (hLip.2 x hx y
-        hy).trans ?_⟩
-    · exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left L₁ L₂) (Real.sqrt_nonneg _)
-    · exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_right L₁ L₂) (Real.sqrt_nonneg _)
+  have hLipM : LipPair Ψ M M := lipPair_max hLip
   have hBsub : (B : Set (Fin (d + 1) → ℝ)) ⊆ Ψ.target := subset_closure.trans hB
   have hQsub : (Q : Set (Fin (d + 1) → ℝ)) ⊆ Ψ.source := by
     intro y hy
@@ -438,8 +458,7 @@ theorem step2 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
     (fold_upper_image Ω Ψ O hO).trans hV.symm
   obtain ⟨hζ0, hζL, hζc, hζs⟩ := fold_cutoff (B := B) hBsub hO hLip η hη hηc hηs hη0
   have hs : 1 < sStar (d + 1) p hp hpn := by
-    have := (sStar_spec (d + 1) p hp hpn).1
-    linarith
+    linarith [(sStar_spec (d + 1) p hp hpn).1]
   have hHG (ι : Fin 2) : HasWeakGradient Q (uΨ ι) (H ι) := by
     obtain ⟨_, _, hc, _⟩ := hH ι
     exact (hc 1 le_rfl hs).1.2.2
@@ -543,24 +562,9 @@ theorem step2 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
       rfl
     change trunc k hk (u 0 x - u 1 x) * dot (fluxDifference b G x) (Dη x) = 0
     rw [hd, dot_zero, mul_zero]
-  have transfer (a : (Fin (d + 1) → ℝ) → ℝ) (ha : IntegrableOn a (V : Set (Fin (d + 1) → ℝ)))
-      (ha0 : ∀ x ∈ (Ω : Set (Fin (d + 1) → ℝ)), x ∉ (V : Set (Fin (d + 1) → ℝ)) → a x = 0) :
-      IntegrableOn a (Ω : Set (Fin (d + 1) → ℝ)) ∧ (∫ x in (V : Set (Fin (d + 1) → ℝ)), a x) = ∫
-          x in (Ω : Set (Fin (d + 1) → ℝ)), a x := by
-    have hi : IntegrableOn ((V : Set (Fin (d + 1) → ℝ)).indicator a) (Ω : Set (Fin (d + 1) → ℝ))
-        := by
-      have hVΩ : (V : Set (Fin (d + 1) → ℝ)) ⊆ Ω := Set.inter_subset_right
-      rw [integrableOn_indicator_iff V.isOpen.measurableSet.nullMeasurableSet,
-          Set.inter_eq_left.2 hVΩ]
-      exact ha
-    refine ⟨hi.congr ?_, (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet
-      Set.inter_subset_right (fun x hx => ha0 x hx.1 hx.2)).symm⟩
-    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
-    by_cases hxV : x ∈ (V : Set (Fin (d + 1) → ℝ))
-    · exact Set.indicator_of_mem hxV _
-    · rw [Set.indicator_of_notMem hxV, ha0 x hx hxV]
-  obtain ⟨hiΩ, hiEq⟩ := transfer IΩ hiV hI0
-  obtain ⟨hjΩ, hjEq⟩ := transfer JΩ hjV hJ0
+  have hVΩ : (V : Set (Fin (d + 1) → ℝ)) ⊆ Ω := Set.inter_subset_right
+  obtain ⟨hiΩ, hiEq⟩ := integral_transfer hVΩ IΩ hiV hI0
+  obtain ⟨hjΩ, hjEq⟩ := integral_transfer hVΩ JΩ hjV hJ0
   have hdouble : (∫ y in (Q : Set (Fin (d + 1) → ℝ)), IF y) + (∫ y in (Q : Set (Fin (d + 1) →
       ℝ)), JF y) =
       2 * ((∫ x in (Ω : Set (Fin (d + 1) → ℝ)), IΩ x) + (∫ x in (Ω : Set (Fin (d + 1) → ℝ)), JΩ

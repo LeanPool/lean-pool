@@ -537,7 +537,7 @@ theorem RR4_measure_of_bound {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
           ∫ᵛ x, φ x ∂<•s) ∧
       s.totalVariation.real Set.univ ≤ C := by
   choose φf hφf hφfx using fun f : smoothTestSubmodule Problem.dirichlet Ω hΩ =>
-    exists_smoothTest_of_mem_smoothTestSubmodule hΩ f f.2
+    exists_smoothTest_of_mem_smoothTestSubmodule hΩ f f.property
   have hval : ∀ (f : smoothTestSubmodule Problem.dirichlet Ω hΩ) (x : Fin n → ℝ)
       (hx : x ∈ (Ω : Set (Fin n → ℝ))),
       φf f x = (f : C₀(↥(Problem.dirichlet.carrier Ω), ℝ)) ⟨x, hx⟩ := fun f x hx =>

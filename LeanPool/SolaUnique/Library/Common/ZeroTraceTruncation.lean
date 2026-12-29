@@ -405,7 +405,7 @@ theorem exists_mul_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n → �
       IntegrableOn (fun x i => t.grad x i) L := fun L _ hLB =>
     IntegrableOn.mono_set ((PLaplace.memLp_gradField t).integrable hp1') hLB
   have hw : HasWeakGradient B (fun x => φ x * t.value x) E := by
-    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.2
+    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.property
     have h1 := PLaplace.hasWeakGradient_mul_test hint hintG h0 (hφ.of_le (by simp))
     refine PLaplace.hasWeakGradient_congr_ae_coord h1 (ae_of_all _ fun _ => rfl)
       (ae_of_all _ fun x i => ?_)
@@ -418,7 +418,7 @@ theorem exists_mul_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n → �
     refine mulW_mem_zero (η := φ) (H := Dφ)
       (memLp_top_of_bound hφ.continuous.aestronglyMeasurable Cφ (ae_of_all _ hCφ))
       (memLp_top_of_bound hDφc.aestronglyMeasurable CD (ae_of_all _ hCD))
-      (PLaplace.hasWeakGradient_of_contDiff hφ) θ.2 ⟨hsv, ?_⟩
+      (PLaplace.hasWeakGradient_of_contDiff hφ) θ.property ⟨hsv, ?_⟩
     filter_upwards [hsg] with x hx
     funext i
     rw [hx i, hE]
@@ -542,7 +542,7 @@ theorem posPart_approx {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p
       w.value =ᵐ[volume.restrict (B : Set (Fin n → ℝ))] φ ∧
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         fun x i => fderiv ℝ φ x (Pi.single i 1)} : Submodule ℝ (SobolevSpace B p)) :
-        Set (SobolevSpace B p)) := w.2
+        Set (SobolevSpace B p)) := w.property
   obtain ⟨s, hsS, hslim⟩ := mem_closure_iff_seq_limit.1 h0
   choose φ hφ hφc hφB hsv hsg using fun j => span_smoothTests_dense_zeroTrace (hsS j)
   choose z hzv hzn using fun j =>
@@ -671,7 +671,7 @@ theorem exists_cut_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n → �
         (PLaplace.memLp_of_continuous hg.continuous hVc _),
       fun V _ hVB => ((PLaplace.memLp_gradField t).sub hDgL).mono_measure
         (Measure.restrict_mono (subset_closure.trans hVB) le_rfl), ?_⟩
-    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.2
+    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.property
     exact PLaplace.hasWeakGradient_sub h0 (PLaplace.hasWeakGradient_of_lipschitz hg)
   have J1 := PLaplace.posPart_locJet hp hjet 0
   have J2 := PLaplace.posPart_locJet hp hjet δ
@@ -680,7 +680,7 @@ theorem exists_cut_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n → �
       (fun x i => ((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).grad x i) := by
     have h0 : HasWeakGradient B (⇑((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).value)
         (fun x i => ((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).grad x i) :=
-      ((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).2
+      ((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).property
     exact PLaplace.hasWeakGradient_congr_ae_coord h0 hval (ae_of_all _ fun _ _ => rfl)
   have hl1 : LocallyIntegrableOn
       (fun x i => ((z1 - z2 : zeroTraceSubspace B p) : SobolevSpace B p).grad x i)
@@ -726,13 +726,13 @@ theorem exists_posPart_grad {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ
         (PLaplace.memLp_of_continuous hg.continuous hVc _),
       fun V _ hVB => ((PLaplace.memLp_gradField t).sub hDgL).mono_measure
         (Measure.restrict_mono (subset_closure.trans hVB) le_rfl), ?_⟩
-    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.2
+    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.property
     exact PLaplace.hasWeakGradient_sub h0 (PLaplace.hasWeakGradient_of_lipschitz hg)
   have J1 := PLaplace.posPart_locJet hp hjet 0
   have hθ : HasWeakGradient B (fun x => max (t.value x - g x - 0) 0)
       (fun x i => (z1 : SobolevSpace B p).grad x i) := by
     have h0 : HasWeakGradient B (⇑(z1 : SobolevSpace B p).value)
-        (fun x i => (z1 : SobolevSpace B p).grad x i) := (z1 : SobolevSpace B p).2
+        (fun x i => (z1 : SobolevSpace B p).grad x i) := (z1 : SobolevSpace B p).property
     exact PLaplace.hasWeakGradient_congr_ae_coord h0 hval (ae_of_all _ fun _ _ => rfl)
   have hl1 : LocallyIntegrableOn (fun x i => (z1 : SobolevSpace B p).grad x i)
       (B : Set (Fin n → ℝ)) volume :=

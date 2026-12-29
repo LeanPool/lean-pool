@@ -210,7 +210,7 @@ theorem c1_mem_orbit_range (hF : IsInvariant F (baseSet n N)) (b c : Fin (N - n)
   rw [mem_orbit_iff]
   constructor
   · rintro ⟨⟨_, ⟨f, rfl⟩⟩, hc⟩
-    refine ⟨f.1, f.2, ?_⟩
+    refine ⟨f.val, f.property, ?_⟩
     rw [← baseHom_apply (hG := hF)]
     exact congrArg basePos hc
   · rintro ⟨f, hf, hc⟩
@@ -256,7 +256,7 @@ theorem c1_card_orbit (hF : IsInvariant F (baseSet n N))
     exact Iff.rfl
   rw [hset, Nat.card_coe_set_eq, Set.ncard_coe_finset, ← List.toFinset_card_of_nodup hnd]
   refine Finset.card_nbij' (fun c => n + c.val) (fun u => if h : u - n < N - n then
-    ⟨u - n, h⟩ else ⟨0, by have := b.2; omega⟩) ?_ ?_ ?_ ?_
+    ⟨u - n, h⟩ else ⟨0, by have := b.isLt; omega⟩) ?_ ?_ ?_ ?_
   · intro c hc
     simpa using hc
   · intro u hu
@@ -282,7 +282,7 @@ theorem orbitPartD_spec (hF : IsInvariant F (baseSet n N))
     (hos : IsOrbitPartition F (baseWin n N) os) :
     IsOrbitPart (baseHom F n hF).range (decPart (N - n) (orbitPartD n (N - n) os)) := by
   intro b
-  have hb := b.2
+  have hb := b.isLt
   have hcol : (decPart (N - n) (orbitPartD n (N - n) os)).col b =
       (orbitOfD os (n + b)).length := by
     change get _ b.val = _
@@ -308,7 +308,7 @@ theorem orbitPartD_spec (hF : IsInvariant F (baseSet n N))
     ext c
     rw [Finset.mem_coe, mem_setOf, List.mem_filter, List.mem_range, Set.mem_ofPred_eq,
       c1_card_orbit hF hos c]
-    simp [c.2]
+    simp [c.isLt]
   · rw [ite_eq_right (by simpa using h1), ite_eq_right h1, c1_orbit_eq hF hos b]
     obtain ⟨ho, -, -⟩ := c1_orbitOfD hos (u := n + b) (by omega) (by omega)
     obtain ⟨-, hlt⟩ := c1_orbit_sub hos ho

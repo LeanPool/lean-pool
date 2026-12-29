@@ -292,9 +292,9 @@ theorem RR4_ext_of_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
   have hg := weakGradient_ae_eq (G := fun x i => y.grad x i) (H := fun x i => y'.grad x i)
     (fun i => hloc y i) (fun i => hloc y' i) fun i φ hφ hc hs => by
       have h1 : ∫ x in (Ω : Set (Fin n → ℝ)), y.value x * fderiv ℝ φ x (Pi.single i 1) =
-          -∫ x in (Ω : Set (Fin n → ℝ)), y.grad x i * φ x := (y.2 i φ hφ hc hs).2.2
+          -∫ x in (Ω : Set (Fin n → ℝ)), y.grad x i * φ x := (y.property i φ hφ hc hs).2.2
       have h2 : ∫ x in (Ω : Set (Fin n → ℝ)), y'.value x * fderiv ℝ φ x (Pi.single i 1) =
-          -∫ x in (Ω : Set (Fin n → ℝ)), y'.grad x i * φ x := (y'.2 i φ hφ hc hs).2.2
+          -∫ x in (Ω : Set (Fin n → ℝ)), y'.grad x i * φ x := (y'.property i φ hφ hc hs).2.2
       rw [hv] at h1
       linarith
   have hgr : y.grad = y'.grad := by
@@ -409,7 +409,8 @@ theorem RR4_trunc_limit {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   obtain ⟨K, hK0, hE⟩ := RR4_energy (Ω := Ω) hp hc₀
   -- the truncations `T_k v j` and their energy bound
   choose z hz using fun j => (exists_truncation k hk (v j : SobolevSpace Ω p)).exists
-  have hz0 : ∀ j, z j ∈ zeroTraceSubspace Ω p := fun j => RR4_truncW_mem_zero k hk (v j).2 (hz j)
+  have hz0 : ∀ j, z j ∈ zeroTraceSubspace Ω p :=
+      fun j => RR4_truncW_mem_zero k hk (v j).property (hz j)
   let Z : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z j, hz0 j⟩
   have hA₀ : 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), a₀ x :=
     integral_nonneg_of_ae (hcoer.mono fun x hx => hx.1)

@@ -69,7 +69,7 @@ theorem DE1_memSobolevLoc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
     MemSobolevLoc Ω r hr (⇑w.value) (fun x i => w.grad x i) := by
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hw : MemSobolev Ω r hr (⇑w.value) (fun x i => w.grad x i) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.property⟩
   exact ⟨fun V _ hV => hw.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
     fun V _ hV => hw.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
     hw.2.2⟩

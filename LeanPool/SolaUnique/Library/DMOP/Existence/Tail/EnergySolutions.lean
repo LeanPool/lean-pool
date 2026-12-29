@@ -401,7 +401,7 @@ theorem DE1_exists_approxSolution {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
     refine ⟨hI, ?_⟩
     rw [hE', add_apply, ← (hℓ₁ ⟨z, hz⟩).2, ← (hℓ₂ ⟨z, hz⟩).2]
   exact ⟨W, W.2, heq,
-    DE1_isTail_of_energy (hn := hn) hΩ hp hpn hf hg h W W.2 fun z hz _ => heq z hz⟩
+    DE1_isTail_of_energy (hn := hn) hΩ hp hpn hf hg h W W.property fun z hz _ => heq z hz⟩
 
 end PLaplace.DMOP
 

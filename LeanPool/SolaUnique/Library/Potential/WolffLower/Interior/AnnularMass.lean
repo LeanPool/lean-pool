@@ -229,8 +229,9 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     calc Λ * M * C = ((Λ * M * C) ^ (1 / (p - 1))) ^ (p - 1) := by
           rw [← Real.rpow_mul hK0, one_div, inv_mul_cancel₀ hp1.ne', Real.rpow_one]
       _ ≤ _ := Real.rpow_le_rpow (Real.rpow_nonneg hK0 _) (le_max_right _ _) hp1.le
-  calc ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤ ∫
-      y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ η y (Pi.single i 1)) := hφle
+  calc ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤
+        ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ η y (Pi.single i 1)) :=
+      hφle
     _ ≤ Λ * (M / r) *
           ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (Gc y) ^ (p - 1) := hflux
     _ ≤ Λ * (M / r) * (C * r ^ ((n : ℝ) - p + 1) * (mm - ℓ) ^ (p - 1)) :=

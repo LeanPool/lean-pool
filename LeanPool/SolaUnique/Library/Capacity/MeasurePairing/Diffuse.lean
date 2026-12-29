@@ -115,7 +115,7 @@ theorem EP4_exists_norm_le_grad (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)]
       _ = (C : ℝ) * ‖(w : SobolevSpace D p).grad‖ := by
           rw [ENNReal.toReal_mul, Lp.norm_def, ENNReal.coe_toReal]
   have h1 : ‖w‖ ≤ ‖(w : SobolevSpace D p).value‖ + ‖(w : SobolevSpace D p).grad‖ :=
-    withLp_norm_le_add (w : SobolevSpace D p).1
+    withLp_norm_le_add (w : SobolevSpace D p).val
   linarith
 
 /-- The `Lᵖ(D)` norm of the Euclidean gradient field of a `C¹` function is the `p`-th root of the
@@ -154,7 +154,7 @@ theorem EP4_measure_compact_eq_zero (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp 
   have hK'c : IsCompact K' := hK.image continuous_subtypeVal
   have hK'D : K' ⊆ (D : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hcost : smoothCost D p K' = 0 := by
     rw [← condenser_eq_smoothCost hp D hK'c hK'D]
     exact (condenser_eq_zero_iff hn hp D hD hK'D).2 hpol

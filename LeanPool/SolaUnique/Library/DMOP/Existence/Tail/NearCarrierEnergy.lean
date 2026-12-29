@@ -114,11 +114,9 @@ theorem DE1_ecut {L M : ℝ} (hM : 0 < M) (hLM : M < L + 1) :
           max_le_max le_rfl (min_le_min le_rfl (by linarith))
         exact hanti.deriv_nonpos
 
-/-- The near-carrier test (a Lipschitz profile `h ≥ 0`, constant off `[-K, K]`, with
-`h' ≤ c θ_{L+1}' - 1_{|t|<M}`, and `ψ ≤ χ`): with `Y = a(x, Dw)·Dw - g·Dw + E_g ≥ 0`,
-`∫ ψ 1_{|w|<M} Y ≤ c ∫ θ_{L+1}'(w) χ Y + Lh ∫ ψ E_g + ∫ h(w) (a(x, Dw) - g)·Dψ - ∫ fj h(w) ψ +
-H₀ ∫ ρM ψ`. -/
-theorem DE1_near_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+section NearLe
+
+variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
@@ -151,7 +149,16 @@ theorem DE1_near_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hhb : ∀ t, 0 ≤ h t ∧ h t ≤ H₀) (hhK : ∀ t, K ≤ t → h t = h K)
     (hhk : ∀ t, t ≤ -K → h t = h (-K))
     (hhd : ∀ t, deriv h t ≤ c * deriv (fun t : ℝ => max (-1) (min 0 (t + (L + 1)))) t -
-      (if |t| < M then 1 else 0)) :
+      (if |t| < M then 1 else 0))
+
+include hΩ hp ha hk₀ hgrow hg hEg hEg0 hY hfj hρP hρM w hw hT hχ hχ01 hψ hψc hψs hψ0 hψχ hc hK hhl
+  hhb hhK hhk hhd
+
+/-- The near-carrier test (a Lipschitz profile `h ≥ 0`, constant off `[-K, K]`, with
+`h' ≤ c θ_{L+1}' - 1_{|t|<M}`, and `ψ ≤ χ`): with `Y = a(x, Dw)·Dw - g·Dw + E_g ≥ 0`,
+`∫ ψ 1_{|w|<M} Y ≤ c ∫ θ_{L+1}'(w) χ Y + Lh ∫ ψ E_g + ∫ h(w) (a(x, Dw) - g)·Dψ - ∫ fj h(w) ψ +
+H₀ ∫ ρM ψ`. -/
+theorem DE1_near_le :
     ∫ x in (Ω : Set (Fin n → ℝ)), ψ x * (if |w.value x| < M then
         dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
           dot (g x) (WithLp.ofLp (w.grad x)) + Eg x else 0) ≤
@@ -355,12 +362,11 @@ theorem DE1_near_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   rw [eF, eG] at this
   linarith
 
-/-- The energy of the truncations near the positive carrier is small: for a compact polar `K`
-with a neighbourhood `V` of `μm`-measure `≤ η`, the cutoff `χ` around `K` and capacity cutoffs
-`ψ_m` of `K`, `∫ ψ_m 1_{|w_j|<M} Y_j ≤ (6M + 2) η` eventually in `j`, for all large `m`
-(`DE1_near_le` with the profile `DE1_ecut`, `DE1_tail_le` at a far level, and the limits as in
-`DE1_conc_pos`). -/
-theorem DE1_near_lim {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+end NearLe
+
+section NearLim
+
+variable {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
@@ -410,6 +416,16 @@ theorem DE1_near_lim {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     {K : Set (Fin n → ℝ)} (hKc : IsCompact K) (hKp : IsPolar p K) {V : Set (Fin n → ℝ)}
     (hVo : IsOpen V)
     (hVμm : (μm : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' V) ≤ ENNReal.ofReal η)
+
+include hn hΩ hp hpn ha hΛ hk₀ hgrow hf hfjm hfjle hfjlim hg hEg hEg0 hY hρMm hiP hiM hM hw hC hu
+  hG hUg hM0 hη hKc hKp hVo hVμm
+
+/-- The energy of the truncations near the positive carrier is small: for a compact polar `K`
+with a neighbourhood `V` of `μm`-measure `≤ η`, the cutoff `χ` around `K` and capacity cutoffs
+`ψ_m` of `K`, `∫ ψ_m 1_{|w_j|<M} Y_j ≤ (6M + 2) η` eventually in `j`, for all large `m`
+(`DE1_near_le` with the profile `DE1_ecut`, `DE1_tail_le` at a far level, and the limits as in
+`DE1_conc_pos`). -/
+theorem DE1_near_lim
     {χ : (Fin n → ℝ) → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
     (hχs : tsupport χ ⊆ V ∩ (Ω : Set (Fin n → ℝ))) (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1)
     {r : ℝ} (hr : 0 < r) (hχ1 : ∀ x ∈ Metric.thickening r K, χ x = 1)
@@ -604,6 +620,8 @@ theorem DE1_near_lim {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     have hM2 : (0 : ℝ) ≤ 2 * M := by linarith
     have := mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left hρP0).trans hT2) hM2
     exact (hN.trans (by linarith [this])).trans hj.le
+
+end NearLim
 
 /-- `DE1_near_lim` near the carrier of `μm` (where `w_j → -∞`): the reflection `w ↦ -w`,
 `a ↦ -a(x, -·)`, `fj ↦ -fj`, `g ↦ -g`, `ρP ↔ ρM`; the integrand `Y` is invariant. -/

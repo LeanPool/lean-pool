@@ -66,13 +66,13 @@ theorem lem_integr.step3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
     IntegrableOn (fun x => R x / S x) K →
     IntegrableOn (fun x => P x / S x) K →
     (∀ N : Ici (1 : ℝ), ENNReal.ofReal (1 / (N : ℝ)) *
-        (∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+        (∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
           ENNReal.ofReal (len (ratioZ v₁ v₂ cStar H₁ H₂ x) ^ p +
             len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
             len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn)) ≤
         2 * ∫⁻ x in K ∩ {x | (N : ℝ) < S x}, ENNReal.ofReal ((P x + R x) / S x)) ∧
     Tendsto (fun N : Ici (1 : ℝ) => ENNReal.ofReal (1 / (N : ℝ)) *
-        ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+        ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
           ENNReal.ofReal (len (ratioZ v₁ v₂ cStar H₁ H₂ x) ^ p +
             len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
             len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn))
@@ -107,16 +107,16 @@ theorem lem_integr.step3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
     rw [Measure.restrict_restrict₀ (htail _), inter_comm]
   have hbound (N : Ici (1 : ℝ)) :
       ENNReal.ofReal (1 / (N : ℝ)) *
-        (∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+        (∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
           ENNReal.ofReal (P x + e₁ x + e₂ x)) ≤
         2 * ∫⁻ x in K ∩ {x | (N : ℝ) < S x}, ENNReal.ofReal (f x) := by
-    let B := K ∩ ratioBand Q' v₁ v₂ cStar N N.2
+    let B := K ∩ ratioBand Q' v₁ v₂ cStar N N.property
     have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
-    have hB : NullMeasurableSet (ratioBand Q' v₁ v₂ cStar N N.2) (volume.restrict K) :=
+    have hB : NullMeasurableSet (ratioBand Q' v₁ v₂ cStar N N.property) (volume.restrict K) :=
       (Q'.isOpen.measurableSet.nullMeasurableSet.inter
         ((htail N).inter (nullMeasurableSet_lt hS aemeasurable_const)))
-    have hmem : ∀ᵐ x ∂volume.restrict B, x ∈ ratioBand Q' v₁ v₂ cStar N N.2 := by
-      rw [show B = ratioBand Q' v₁ v₂ cStar N N.2 ∩ K from inter_comm _ _,
+    have hmem : ∀ᵐ x ∂volume.restrict B, x ∈ ratioBand Q' v₁ v₂ cStar N N.property := by
+      rw [show B = ratioBand Q' v₁ v₂ cStar N N.property ∩ K from inter_comm _ _,
         ← Measure.restrict_restrict₀ hB]
       exact ae_restrict_mem₀ hB
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,

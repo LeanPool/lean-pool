@@ -530,7 +530,7 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     linarith
   -- the infimum over `B(x, R)` is a nonnegative real
   set ι := ⨅ y : (euclidBall x R : Set (Fin n → ℝ)), (h y : EReal) with hι
-  have hι0 : 0 ≤ ι := le_iInf fun y => EReal.coe_nonneg.2 (hh0 y (hRD y y.2))
+  have hι0 : 0 ≤ ι := le_iInf fun y => EReal.coe_nonneg.2 (hh0 y (hRD y y.property))
   have hxR : x ∈ (euclidBall x R : Set (Fin n → ℝ)) := by
     change len (x - x) < R
     rw [sub_self, PLaplace.len_zero]
@@ -573,7 +573,7 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
       refine ⟨h y, iInf_le (fun z : {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N} => (h z : EReal))
         ⟨y, hy⟩, ?_⟩
       have hmhι : mh ≤ ι.toReal := by
-        have h1 : (mh : EReal) ≤ ι := le_iInf fun z => EReal.coe_le_coe_iff.2 (hmh z z.2)
+        have h1 : (mh : EReal) ≤ ι := le_iInf fun z => EReal.coe_le_coe_iff.2 (hmh z z.property)
         rw [hιeq] at h1
         exact EReal.coe_le_coe_iff.1 h1
       rw [hSr]

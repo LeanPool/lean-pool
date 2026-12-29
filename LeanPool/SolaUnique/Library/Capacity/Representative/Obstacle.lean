@@ -274,7 +274,7 @@ theorem PR5_energy_sub {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p
 /-- The gradient part of the graph norm. -/
 theorem PR5_norm_grad_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
     (a : SobolevSpace D p) : ‖a.grad‖ ≤ ‖a‖ :=
-  WithLp.norm_snd_le (x := a.1)
+  WithLp.norm_snd_le (x := a.val)
 
 /-- The tail estimate for a sequence with summable consecutive differences. -/
 theorem PR5_tail {a : ℕ → ℝ} {L : ℝ} (ha : Tendsto a atTop (𝓝 L)) {j : ℕ}
@@ -555,8 +555,9 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hΦe : pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤
       ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j) + 12 * (1 / 2 : ℝ) ^ j) := by
     have ha0 : 0 ≤ c₀ * (a + (1 / 4 : ℝ) ^ j) := mul_nonneg hc₀.le (add_nonneg ha (by positivity))
-    calc pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤ pr5Energy D p
-        (fun x => g₀ x + W x + g₃ x) + pr5Energy D p g₄ := PR5_energy_add hA3.1 hg₄s.1.1
+    calc pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤
+          pr5Energy D p (fun x => g₀ x + W x + g₃ x) + pr5Energy D p g₄ :=
+        PR5_energy_add hA3.1 hg₄s.1.1
       _ ≤ pr5Energy D p (fun x => g₀ x + W x) + pr5Energy D p g₃ + pr5Energy D p g₄ := by
           gcongr
           exact PR5_energy_add hA2.1 hg₃s.1.1

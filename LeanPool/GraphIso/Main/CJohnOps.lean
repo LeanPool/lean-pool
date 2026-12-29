@@ -278,7 +278,7 @@ theorem cj_mem_jrest_iff {d : JData} (x : Fin m) :
     rw [cellAt, mem_setOf] at hxA
     exact jcell_none.1 hc i (Finset.mem_range.1 hi) hxA
   · rintro ⟨hV, hc⟩
-    refine ⟨x.2, hV, jcell_none.2 fun i hi hxi => ?_⟩
+    refine ⟨x.isLt, hV, jcell_none.2 fun i hi hxi => ?_⟩
     refine hc (cellAt m d.2.1 i) ?_ (by rw [cellAt, mem_setOf]; exact hxi)
     rw [jdec_Λ, famOf_eq_image]
     exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 hi, rfl⟩

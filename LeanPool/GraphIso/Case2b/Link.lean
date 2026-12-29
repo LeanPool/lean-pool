@@ -123,7 +123,7 @@ theorem phiE_range (v : Fin m) : (∃ i, phiE m Φl Sl i = v) ↔ v ∈ setOf m 
     have := mem_phiSD.1 (List.getElem_mem i.2)
     exact ⟨this.2.1, this.2.2⟩
   · rintro ⟨h1, h2⟩
-    obtain ⟨i, hi, hiv⟩ := List.getElem_of_mem (mem_phiSD.2 ⟨v.2, h1, h2⟩)
+    obtain ⟨i, hi, hiv⟩ := List.getElem_of_mem (mem_phiSD.2 ⟨v.isLt, h1, h2⟩)
     exact ⟨⟨i, hi⟩, Fin.ext hiv⟩
 
 theorem lk_eInv (v : Fin m) : eInv (phiSD m Φl Sl) v = epre (phiE m Φl Sl) v := by
@@ -296,12 +296,12 @@ section Res
 variable {D : Ty} {DV : ℕ → GensData → D.denote → Prop} {O : Oracle (groupSig D)}
 
 theorem lk_baseHom_eq {N n : ℕ} {G : Subgroup (Perm (Fin N))} {hG : IsInvariant G (baseSet n N)}
-    (g : G) (x y : Fin (N - n)) : baseHom G n hG g x = y ↔ g.1 (basePos x) = basePos y := by
+    (g : G) (x y : Fin (N - n)) : baseHom G n hG g x = y ↔ g.val (basePos x) = basePos y := by
   rw [← baseHom_apply (hG := hG)]
   exact ⟨fun h => by rw [h], fun h => basePos_injective h⟩
 
 theorem lk_baseHom_zero {M : ℕ} {G : Subgroup (Perm (Fin M))} {hG : IsInvariant G (baseSet 0 M)}
-    (g : G) : (baseHom G 0 hG g : Perm (Fin M)) = g.1 := by
+    (g : G) : (baseHom G 0 hG g : Perm (Fin M)) = g.val := by
   ext x
   have h := congrArg Fin.val (baseHom_apply (hG := hG) g x)
   have hx : (basePos (n := 0) x : Fin M) = x := Fin.ext (Nat.zero_add _)

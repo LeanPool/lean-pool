@@ -92,7 +92,7 @@ theorem lem_finite {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
             ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
               closure (V : Set (Fin n → ℝ)) ⊆ Q →
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
-                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.2 (u x)) (ENNReal.ofReal p)
+                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.property (u x)) (ENNReal.ofReal p)
                     (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) ∧
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
                   eLpNorm ((k : ℝ)⁻¹ • G k) (ENNReal.ofReal p)

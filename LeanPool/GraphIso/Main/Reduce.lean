@@ -633,7 +633,7 @@ theorem mr_pAt_rebase_ge {B : List ℕ} {H : Subgroup (Perm (Fin N))} (hn : n �
     (hHs : IsInvariant H (strSet n N)) (hw : (WinData.ofPoints N B).Valid N)
     (hGb : PermutesBlocks H (B.map fun p => [p])) (h : ↥H) {y : ℕ} (hy : y < B.length) :
     mrPAt (rebaseHom hn hHs hw mr_isBlockList_singletons hGb h) (n + y) - n =
-      blockMap N (B.map fun p => [p]) h.1 y := by
+      blockMap N (B.map fun p => [p]) h.val y := by
   rw [mr_pAt_of_lt _ (by simp; omega), rebaseHom_ge hn hHs hw mr_isBlockList_singletons hGb h
     (x := ⟨n + y, by simp; omega⟩) (show n ≤ n + y by omega)]
   simp
@@ -812,7 +812,7 @@ theorem m2b_hintValid {gs : GensData} {w : WinData} {L : LabelData}
       rw [mem_winFinset] at hu ⊢
       have hgH : ((g : ↥(GensData.denote N gs)) : Perm (Fin N)) ∈ H := by
         rw [hH]
-        exact Subgroup.mem_map.2 ⟨g.1, g.2, rfl⟩
+        exact Subgroup.mem_map.2 ⟨g.val, g.property, rfl⟩
       exact hOinv _ hgH u hu
     obtain ⟨u, hu, v, hv, hne⟩ :=
       (hint_blockStab hΨ htr hT hh (mem_winFinset.2 hu₀) heq hB₀ hO hOne hOinv').nonconst

@@ -143,7 +143,7 @@ theorem blockMap_eq_self_iff {n N : ℕ} {w : WinData} {bs : List (List ℕ)}
     {t : ℕ} (ht : t < bs.length) :
     blockMap N bs g t = t ↔
       baseHom G n hG g • baseBlockSet n N bs[t] = baseBlockSet n N bs[t] := by
-  obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hGb g.2 ht
+  obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hGb g.property ht
   -- the base action on a point of a block
   have hval : ∀ a : Fin (N - n), n + (baseHom G n hG g a).val = ((g : Perm (Fin N))
       ⟨n + a.val, by omega⟩).val := by
@@ -246,6 +246,55 @@ private theorem block_transversal_length {N t : ℕ} {w : WinData} {bs : List (L
   have := Finset.card_le_card hsub
   rw [List.toFinset_card_of_nodup hnd, Nat.card_Ico, List.length_map] at this
   omega
+
+/-- The truncated transversal elements represent the left cosets of the block stabilizer. -/
+private theorem block_transversal_cover {N t : ℕ} {w : WinData} {bs : List (List ℕ)}
+    {gs egs hs : GensData} (hw : w.Valid N) (hbs : IsBlockList w bs)
+    (hGb : PermutesBlocks (GensData.denote N gs) bs) (hk : N + t < N + bs.length)
+    (hE : GensData.denote (N + bs.length) egs = (extendHom hw hbs hGb).range)
+    {tr : List (ℕ × PermData)}
+    (hfst : ∀ j, j ∈ tr.map Prod.fst ↔
+      SameOrbit (GensData.denote (N + bs.length) egs) (N + t) j)
+    (htr : ∀ vr ∈ tr, PermData.Valid (N + bs.length) vr.2 ∧
+      PermData.denote (N + bs.length) vr.2 ∈ GensData.denote (N + bs.length) egs ∧
+        get vr.2.1 (N + t) = vr.1)
+    (hHden' : GensData.denote N hs =
+      ((pointStab (extendHom hw hbs hGb).range ⟨N + t, hk⟩).comap (extendHom hw hbs hGb)).map
+        (GensData.denote N gs).subtype)
+    (hrep : ∀ vr ∈ tr, ∃ g : GensData.denote N gs,
+      extendHom hw hbs hGb g = PermData.denote (N + bs.length) vr.2 ∧
+        PermData.Valid N (PermData.truncTo N vr.2) ∧
+          PermData.denote N (PermData.truncTo N vr.2) = g) :
+    IsLeftCover (GensData.denote N gs) (GensData.denote N hs)
+      fun i : Fin (tr.map fun vr => PermData.truncTo N vr.2).length =>
+        PermData.denote N ((tr.map fun vr => PermData.truncTo N vr.2).get i) := by
+  refine ⟨fun i => ?_, fun g hg => ?_⟩
+  · have hx := List.get_mem (tr.map fun vr => PermData.truncTo N vr.2) i
+    obtain ⟨vr, hvr, hvre⟩ := List.mem_map.1 hx
+    obtain ⟨g, -, -, hgd⟩ := hrep vr hvr
+    rw [← hvre, hgd]
+    exact g.property
+  · set v := (extendHom hw hbs hGb ⟨g, hg⟩ ⟨N + t, hk⟩).val with hv_def
+    have hso : SameOrbit (GensData.denote (N + bs.length) egs) (N + t) v := by
+      refine ⟨hk, (extendHom hw hbs hGb ⟨g, hg⟩ ⟨N + t, hk⟩).isLt,
+        extendHom hw hbs hGb ⟨g, hg⟩, ?_, rfl⟩
+      rw [hE]
+      exact ⟨_, rfl⟩
+    obtain ⟨vr, hvr, hvr1⟩ := List.mem_map.1 ((hfst v).2 hso)
+    obtain ⟨hvv, -, hvu⟩ := htr vr hvr
+    obtain ⟨gr, hgr, -, hgrd⟩ := hrep vr hvr
+    have hx : PermData.truncTo N vr.2 ∈ tr.map fun vr => PermData.truncTo N vr.2 :=
+      List.mem_map.2 ⟨vr, hvr, rfl⟩
+    obtain ⟨i, hi⟩ := List.mem_iff_get.1 hx
+    refine ⟨i, ?_⟩
+    rw [hi, hgrd, hHden']
+    refine ⟨gr⁻¹ * ⟨g, hg⟩, ?_, rfl⟩
+    rw [SetLike.mem_coe, Subgroup.mem_comap, mem_pointStab]
+    refine ⟨⟨_, rfl⟩, ?_⟩
+    rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr, PermData.denote_apply hvv]
+    apply Fin.ext
+    change v = get vr.2.1 (N + t)
+    rw [hvu, hvr1]
 
 /-- **The setwise stabilizer of a block, with coset representatives.** For a block list `bs`
 of base positions (the blocks of the window `w`) permuted by `G = ⟨gs⟩` and `t < |bs|`, the
@@ -438,33 +487,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O) (hPr
     obtain ⟨_, -, hv, -⟩ := hrep vr hvr
     exact hv
   · -- the cover
-    refine ⟨fun i => ?_, fun g hg => ?_⟩
-    · have hx := List.get_mem (tr.map fun vr => PermData.truncTo N vr.2) i
-      obtain ⟨vr, hvr, hvre⟩ := List.mem_map.1 hx
-      obtain ⟨g, -, -, hgd⟩ := hrep vr hvr
-      rw [← hvre, hgd]
-      exact g.2
-    · set v := (extendHom hw hbs hGb ⟨g, hg⟩ ⟨N + t, hk⟩).val with hv_def
-      have hso : SameOrbit (GensData.denote (N + bs.length) egs) (N + t) v := by
-        refine ⟨hk, (extendHom hw hbs hGb ⟨g, hg⟩ ⟨N + t, hk⟩).2,
-          extendHom hw hbs hGb ⟨g, hg⟩, ?_, rfl⟩
-        rw [hE]
-        exact ⟨_, rfl⟩
-      obtain ⟨vr, hvr, hvr1⟩ := List.mem_map.1 ((hfst v).2 hso)
-      obtain ⟨hvv, -, hvu⟩ := htr vr hvr
-      obtain ⟨gr, hgr, -, hgrd⟩ := hrep vr hvr
-      have hx : PermData.truncTo N vr.2 ∈ tr.map fun vr => PermData.truncTo N vr.2 :=
-        List.mem_map.2 ⟨vr, hvr, rfl⟩
-      obtain ⟨i, hi⟩ := List.mem_iff_get.1 hx
-      refine ⟨i, ?_⟩
-      rw [hi, hgrd, hHden']
-      refine ⟨gr⁻¹ * ⟨g, hg⟩, ?_, rfl⟩
-      rw [SetLike.mem_coe, Subgroup.mem_comap, mem_pointStab]
-      refine ⟨⟨_, rfl⟩, ?_⟩
-      rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr, PermData.denote_apply hvv]
-      apply Fin.ext
-      change v = get vr.2.1 (N + t)
-      rw [hvu, hvr1]
+    exact block_transversal_cover hw hbs hGb hk hE hfst htr hHden' hrep
   · simpa using hcard
 
 end Spec

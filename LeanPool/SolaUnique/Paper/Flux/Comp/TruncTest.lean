@@ -164,7 +164,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
       fun x => Dv x - Dh x := by
     have hG := (memSobolevLoc_of_sobolevSpace hp1.le (W : SobolevSpace B p)).2.1
     have e := ae_eq_of_hasWeakGradient
-      (hasWeakGradient_congr_ae (W : SobolevSpace B p).2 hW Filter.EventuallyEq.rfl) hsub
+      (hasWeakGradient_congr_ae (W : SobolevSpace B p).property hW Filter.EventuallyEq.rfl) hsub
       (locallyIntegrableOn_of_memLpLoc hG)
       (locallyIntegrableOn_of_memLpLoc (hr := hp1.le) (fun V _ hV =>
         (hv.2.1.sub hh.2.1).mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl)))
