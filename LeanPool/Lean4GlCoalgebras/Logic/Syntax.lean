@@ -240,18 +240,26 @@ def lit (Γ : Sequent) : Finset (Nat ⊕ Nat) := Finset.biUnion Γ Formula.lit
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def neg (Γ : Sequent) : Finset Formula := Finset.biUnion Γ (fun φ ↦ {Formula.neg φ})
 
+/-- The fresh variables of the formulas of a nonempty sequent form a nonempty set. -/
+theorem image_freshVar_nonempty {Γ : Finset Formula} (h : ¬ Γ = {}) :
+    (Γ.image Formula.freshVar).Nonempty := by
+  by_contra con
+  simp_all
+
 /- Given a sequent `Γ`, finds a variable not in `Γ`-/
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def freshVar (Γ : Finset Formula) : Nat :=
-  if h : Γ = {} then 0 else Finset.max' (Γ.image (Formula.freshVar)) (by
-    by_contra con
-    simp_all)
+  if h : Γ = {} then 0 else Finset.max' (Γ.image (Formula.freshVar)) (image_freshVar_nonempty h)
+
+/-- `Formula.opUnDi` is injective where it is defined. -/
+theorem opUnDi_injective (φ ψ χ : Formula) (h₁ : χ ∈ φ.opUnDi) (h₂ : χ ∈ ψ.opUnDi) :
+    φ = ψ := by
+  simp_all
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def D (Γ : Sequent) : Sequent := Finset.filter (
   fun x => decide (Formula.isDiamond x)) Γ
-       ∪ Finset.filterMap Formula.opUnDi Γ (by
-  simp_all)
+       ∪ Finset.filterMap Formula.opUnDi Γ opUnDi_injective
 
 lemma form_in_seq_size_le {A : Formula} {Δ : Sequent} : A ∈ Δ → A.length ≤ Δ.length :=
   fun A_in ↦ Finset.sum_le_sum_of_subset_of_nonneg (Finset.singleton_subset_iff.2 A_in) (by simp)
@@ -411,17 +419,20 @@ lemma FL_idem {Δ : SplitSequent} : FL (FL Δ) = FL Δ := by
     exact Finset.mem_biUnion.mpr ⟨χ, χ_in_Δ, SplitFormula.FL_mon ψ_sub_χ φ_sub_ψ⟩
   · exact FL_mon FL_refl
 
-/-- □₄⁻¹ operator for Split Sequents. -/
-def D (Γ : SplitSequent) : SplitSequent
-  := Finset.filter (fun x => decide (SplitFormula.isDiamond x)) Γ
-                         ∪ Finset.filterMap SplitFormula.opUnDi Γ (by
-  intro φ ψ C C_in_A C_in_B
+/-- `SplitFormula.opUnDi` is injective where it is defined. -/
+theorem opUnDi_injective (φ ψ C : SplitFormula) (C_in_A : C ∈ SplitFormula.opUnDi φ)
+    (C_in_B : C ∈ SplitFormula.opUnDi ψ) : φ = ψ := by
   rcases φ with φ | φ <;> rcases ψ with ψ | ψ <;> rcases C with C | C
   all_goals
     simp_all
     cases φ <;> cases ψ
     all_goals
-      simp_all [SplitFormula.opUnDi])
+      simp_all [SplitFormula.opUnDi]
+
+/-- □₄⁻¹ operator for Split Sequents. -/
+def D (Γ : SplitSequent) : SplitSequent
+  := Finset.filter (fun x => decide (SplitFormula.isDiamond x)) Γ
+                         ∪ Finset.filterMap SplitFormula.opUnDi Γ opUnDi_injective
 
 /-! # Basic operations and simp lemmas for Split Sequents -/
 
@@ -453,18 +464,28 @@ lemma opUnDi_eqᵣₗ {φ ψ : Formula} : ¬ (SplitFormula.opUnDi (Sum.inr φ) =
 @[simp]
 noncomputable def filterLeft : SplitSequent → SplitSequent := @Finset.filter _
   (fun | Sum.inl _ => true | Sum.inr _ => false)
-  (fun | Sum.inl _ => isTrue (by simp) | Sum.inr _ => isFalse (by simp))
+  (fun | Sum.inl _ => isTrue rfl | Sum.inr _ => isFalse Bool.false_ne_true)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 @[simp]
 noncomputable def filterRight : SplitSequent → SplitSequent := @Finset.filter _
   (fun | Sum.inl _ => false | Sum.inr _ => true)
-  (fun | Sum.inl _ => isFalse (by simp) | Sum.inr _ => isTrue (by simp))
+  (fun | Sum.inl _ => isFalse Bool.false_ne_true | Sum.inr _ => isTrue rfl)
+
+/-- `Sum.getLeft?` is injective where it is defined. -/
+theorem getLeft?_injective (φ ψ : SplitFormula) (χ : Formula) (h₁ : χ ∈ Sum.getLeft? φ)
+    (h₂ : χ ∈ Sum.getLeft? ψ) : φ = ψ := by
+  aesop
+
+/-- `Sum.getRight?` is injective where it is defined. -/
+theorem getRight?_injective (φ ψ : SplitFormula) (χ : Formula) (h₁ : χ ∈ Sum.getRight? φ)
+    (h₂ : χ ∈ Sum.getRight? ψ) : φ = ψ := by
+  aesop
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
-def left (Γ : SplitSequent) : Sequent := Γ.filterMap (Sum.getLeft?) (by aesop)
+def left (Γ : SplitSequent) : Sequent := Γ.filterMap (Sum.getLeft?) getLeft?_injective
 /-- Auxiliary declaration used in the GL coalgebra development. -/
-def right (Γ : SplitSequent) : Sequent := Γ.filterMap (Sum.getRight?) (by aesop)
+def right (Γ : SplitSequent) : Sequent := Γ.filterMap (Sum.getRight?) getRight?_injective
 
 end SplitSequent
 

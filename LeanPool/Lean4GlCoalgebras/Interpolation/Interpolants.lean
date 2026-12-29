@@ -42,7 +42,7 @@ def Split.Proof.freeVar (𝕏 : Proof) [fin_X : Fintype 𝕏.X] : Nat :=
 
 lemma at_in_lt_freeVar {𝕏 : Proof} [fin_X : Fintype 𝕏.X] {n : Nat}
     (h : at n ∈ 𝕏.Sequent) : n < 𝕏.freeVar := by
-  have 𝕏_ne : 𝕏.Sequent ≠ ∅ := by aesop
+  have 𝕏_ne : 𝕏.Sequent ≠ ∅ := Finset.ne_empty_of_mem h
   simp only [Proof.freeVar, Sequent.freshVar, 𝕏_ne, ↓reduceDIte]
   apply Nat.lt_of_succ_le
   apply Finset.le_max'
@@ -99,6 +99,23 @@ lemma encodeVar_eq {𝕏 : Proof} {Fin_X : Fintype 𝕏.X} {x : 𝕏.X} {n : ℕ
     apply unencodeVar_inv
     exact h2
 
+/-- The number of premises of a rule application. -/
+def Split.RuleApp.premiseCount : RuleApp → ℕ
+  | RuleApp.andₗ _ _ _ _ | RuleApp.andᵣ _ _ _ _ => 2
+  | RuleApp.orₗ _ _ _ _ | RuleApp.orᵣ _ _ _ _ | RuleApp.boxₗ _ _ _ | RuleApp.boxᵣ _ _ _ => 1
+  | _ => 0
+
+/-- A node has at least as many premises as its rule application demands. -/
+theorem Split.Proof.lt_length_premises {𝕏 : Proof} {x : 𝕏.X} {R : RuleApp} {n : ℕ}
+    (rule_def : r 𝕏.α x = R) (hn : n < R.premiseCount) : n < (p 𝕏.α x).length := by
+  have step := 𝕏.step x
+  cases R <;> simp only [rule_def] at step <;> simp only [RuleApp.premiseCount] at hn <;>
+    first
+    | exact absurd hn (Nat.not_lt_zero n)
+    | have length_eq := congrArg List.length step
+      simp only [List.length_map, List.length_cons, List.length_nil] at length_eq
+      omega
+
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def equation {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X) :
     Formula := match r : r 𝕏.α x with
@@ -109,35 +126,19 @@ noncomputable def equation {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X) 
   | RuleApp.axᵣₗ _ k _ => at k
   | RuleApp.axᵣᵣ _ _ _ => ⊤
   | RuleApp.orₗ _ _ _ _ =>
-      at (encodeVar ((p 𝕏.α x)[0]'(by have := 𝕏.step x; simp only [r] at this; aesop)))
+      at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.one_pos)))
   | RuleApp.orᵣ _ _ _ _ =>
-      at (encodeVar ((p 𝕏.α x)[0]'(by have := 𝕏.step x; simp only [r] at this; aesop)))
+      at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.one_pos)))
   | RuleApp.andₗ _ _ _ _ =>
-      at (encodeVar ((p 𝕏.α x)[0]'(by
-        have := 𝕏.step x
-        simp only [r] at this
-        apply congrArg List.length at this
-        simp_all [List.length_map]))) v
-        at (encodeVar ((p 𝕏.α x)[1]'(by
-          have := 𝕏.step x
-          simp only [r] at this
-          apply congrArg List.length at this
-          simp_all [List.length_map])))
+      at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.two_pos))) v
+        at (encodeVar ((p 𝕏.α x)[1]'(Proof.lt_length_premises r Nat.one_lt_two)))
   | RuleApp.andᵣ _ _ _ _ =>
-      at (encodeVar ((p 𝕏.α x)[0]'(by
-        have := 𝕏.step x
-        simp only [r] at this
-        apply congrArg List.length at this
-        simp_all [List.length_map]))) &
-        at (encodeVar ((p 𝕏.α x)[1]'(by
-          have := 𝕏.step x
-          simp only [r] at this
-          apply congrArg List.length at this
-          simp_all [List.length_map])))
+      at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.two_pos))) &
+        at (encodeVar ((p 𝕏.α x)[1]'(Proof.lt_length_premises r Nat.one_lt_two)))
   | RuleApp.boxₗ _ _ _ =>
-      ◇ at (encodeVar ((p 𝕏.α x)[0]'(by have := 𝕏.step x; simp [r] at this; aesop)))
+      ◇ at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.one_pos)))
   | RuleApp.boxᵣ _ _ _ =>
-      □ at (encodeVar ((p 𝕏.α x)[0]'(by have := 𝕏.step x; simp [r] at this; aesop)))
+      □ at (encodeVar ((p 𝕏.α x)[0]'(Proof.lt_length_premises r Nat.one_pos)))
 
 lemma encodeVar_helper₁ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] {Y : Finset 𝕏.X} {n : ℕ}
     (h : n ∈ Finset.image encodeVar Y) : n - 𝕏.freeVar < Fintype.card 𝕏.X := by
@@ -441,18 +442,18 @@ private theorem interpolant_strong_prop_loop_other {𝕏 : Proof} [fin_X : Finty
   (τ_prop : ∀ n : {n // n ∈ (Y \ {box_in_Y.choose}).image encodeVar},
       ((interpolantStrong Z_sub n =
         partial_ (interpolantStrong Z_sub)
-          (equation (unencodeVar n (encodeVar_helper₁ n.2))))
+          (equation (unencodeVar n (encodeVar_helper₁ n.property))))
        ∨ (interpolantStrong Z_sub n ≅
         partial_ (interpolantStrong Z_sub)
-          (equation (unencodeVar n (encodeVar_helper₁ n.2)))))
+          (equation (unencodeVar n (encodeVar_helper₁ n.property)))))
     ∧ (∀ m ∈ (interpolantStrong Z_sub n).vocab,
         m ∈ ((SplitSequent.left (f (r 𝕏.α
-              (unencodeVar n (encodeVar_helper₁ n.2))))).vocab ∩
+              (unencodeVar n (encodeVar_helper₁ n.property))))).vocab ∩
              (SplitSequent.right (f (r 𝕏.α
-              (unencodeVar n (encodeVar_helper₁ n.2))))).vocab) ∪
+              (unencodeVar n (encodeVar_helper₁ n.property))))).vocab) ∪
              (fin_X.elems.image encodeVar \ (Y \ {box_in_Y.choose}).image encodeVar))
     ∧ (∀ y : 𝕏.X, encodeVar y ∈ (partial_ (interpolantStrong Z_sub) (at n)).vocab →
-          Relation.ReflTransGen (edge 𝕏.α) (unencodeVar n (encodeVar_helper₁ n.2)) y))
+          Relation.ReflTransGen (edge 𝕏.α) (unencodeVar n (encodeVar_helper₁ n.property)) y))
   (ψ : Formula)
   (ψ_not_box : encodeVar box_in_Y.choose ∉ Formula.vocab ψ)
   (ψ_vocab :
@@ -604,15 +605,16 @@ private theorem interpolant_strong_prop_leaf_other {𝕏 : Proof} [fin_X : Finty
   (Z_sub : Y \ {leaf_in_Y.choose} ⊆ fin_X.elems)
   (τ_prop : ∀ n : {n // n ∈ (Y \ {leaf_in_Y.choose}).image encodeVar},
       ((interpolantStrong Z_sub n = partial_ (interpolantStrong Z_sub)
-          (equation (unencodeVar n (encodeVar_helper₁ n.2))))
+          (equation (unencodeVar n (encodeVar_helper₁ n.property))))
        ∨ (interpolantStrong Z_sub n ≅ partial_ (interpolantStrong Z_sub)
-          (equation (unencodeVar n (encodeVar_helper₁ n.2)))))
+          (equation (unencodeVar n (encodeVar_helper₁ n.property)))))
     ∧ (∀ m ∈ (interpolantStrong Z_sub n).vocab, m ∈ ((SplitSequent.left (f (r 𝕏.α
-              (unencodeVar n (encodeVar_helper₁ n.2))))).vocab ∩
-             (SplitSequent.right (f (r 𝕏.α (unencodeVar n (encodeVar_helper₁ n.2))))).vocab) ∪
+              (unencodeVar n (encodeVar_helper₁ n.property))))).vocab ∩
+             (SplitSequent.right (f (r 𝕏.α (unencodeVar n (encodeVar_helper₁ n.property))))).vocab)
+                 ∪
              (fin_X.elems.image encodeVar \ (Y \ {leaf_in_Y.choose}).image encodeVar))
     ∧ (∀ y : 𝕏.X, encodeVar y ∈ (partial_ (interpolantStrong Z_sub) (at n)).vocab →
-          Relation.ReflTransGen (edge 𝕏.α) (unencodeVar n (encodeVar_helper₁ n.2)) y))
+          Relation.ReflTransGen (edge 𝕏.α) (unencodeVar n (encodeVar_helper₁ n.property)) y))
   (y_ne_box : n ≠ encodeVar leaf_in_Y.choose) :
       (single (encodeVar leaf_in_Y.choose) (equation leaf_in_Y.choose)
           (partial_ (interpolantStrong Z_sub) (at n)) =
@@ -839,13 +841,14 @@ open Classical in
 /-- Proves that `interpolantStrong` satisfies the necessary properties. -/
 theorem interpolant_strong_prop {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (Y : Finset 𝕏.X) (Y_sub : Y ⊆
   fin_X.elems) : ∀ n : {n // n ∈ Y.image encodeVar}, ((interpolantStrong Y_sub n = partial_
-  (interpolantStrong Y_sub) (equation (unencodeVar n (encodeVar_helper₁ n.2)))) ∨
+  (interpolantStrong Y_sub) (equation (unencodeVar n (encodeVar_helper₁ n.property)))) ∨
   (interpolantStrong Y_sub n ≅ partial_ (interpolantStrong Y_sub) (equation (unencodeVar n
-  (encodeVar_helper₁ n.2))))) ∧ (∀ m ∈ (interpolantStrong Y_sub n).vocab, m ∈ ((SplitSequent.left
-  (f (r 𝕏.α (unencodeVar n (encodeVar_helper₁ n.2))))).vocab ∩ (SplitSequent.right (f (r 𝕏.α
-  (unencodeVar n (encodeVar_helper₁ n.2))))).vocab) ∪ (fin_X.elems.image encodeVar \ Y.image
+  (encodeVar_helper₁ n.property))))) ∧ (∀ m ∈ (interpolantStrong Y_sub n).vocab, m ∈
+      ((SplitSequent.left
+  (f (r 𝕏.α (unencodeVar n (encodeVar_helper₁ n.property))))).vocab ∩ (SplitSequent.right (f (r 𝕏.α
+  (unencodeVar n (encodeVar_helper₁ n.property))))).vocab) ∪ (fin_X.elems.image encodeVar \ Y.image
   encodeVar)) ∧ (∀ y : 𝕏.X, encodeVar y ∈ (partial_ (interpolantStrong Y_sub) (at n)).vocab →
-  (Relation.ReflTransGen (edge 𝕏.α)) (unencodeVar n (encodeVar_helper₁ n.2)) y) := by
+  (Relation.ReflTransGen (edge 𝕏.α)) (unencodeVar n (encodeVar_helper₁ n.property)) y) := by
   unfold interpolantStrong
   intro ⟨n, n_in⟩
   by_cases em_con : Y = ∅
@@ -1033,7 +1036,7 @@ decreasing_by
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def interpolant (𝕏 : Proof) [fin_X : Fintype 𝕏.X] : Formula → Formula
-  := partial_ <| @interpolantStrong 𝕏 _ fin_X.elems (by aesop)
+  := partial_ <| @interpolantStrong 𝕏 _ fin_X.elems (Finset.Subset.refl _)
 
 theorem interpolant_prop {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X) :
     (interpolant 𝕏 (at (encodeVar x)) = interpolant 𝕏 (equation x)
