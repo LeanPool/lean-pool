@@ -7,8 +7,10 @@ summary: >-
   h > 0 and 425 h² < 4, no normalized positive-frequency transverse tangent
   packet reaches zero overlap in fewer than four ticks. An explicit
   spectral-edge pair reaches the limit at four ticks for an analytically
-  selected stable step. The formalization also proves the angle bound at
-  every tick and a fixed-step two-mode resonance law.
+  selected stable step. Under the same uniform stability bound, the
+  formalization also proves the angle bound at every tick for normalized
+  positive-frequency transverse tangent packets, and separately proves a
+  fixed-step two-mode resonance law.
 branch: mathematical physics
 entry_module: LeanPool.C19QuantumSpeedLimit
 authors:
@@ -41,7 +43,8 @@ main_results:
     for the first time at four ticks at a strictly stable step, where it
     attains equality in the frequency-variance bound.
 - declaration: C19SpeedLimit.native_packet_angle
-  informal: For a normalized positive-frequency transverse tangent packet,
+  informal: Under the uniform stability bound h > 0 and 425 h^2 < 4, for a
+    normalized positive-frequency transverse tangent packet,
     the arccosine of the magnitude of the native matter overlap is bounded
     above by elapsed coordinate time times the standard deviation of the
     centered phase frequencies at every tick.
