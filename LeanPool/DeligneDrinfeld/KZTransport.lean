@@ -2480,4 +2480,3 @@ end ConjugateComparison
 end DeligneDrinfeld
 
 end
-

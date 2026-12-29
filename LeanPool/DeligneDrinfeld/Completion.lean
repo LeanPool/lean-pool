@@ -591,4 +591,3 @@ theorem main : MainStatement := CategoricalValues.main_of_oddSolutions odd_solut
 end DeligneDrinfeld
 
 end
-

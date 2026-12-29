@@ -1742,4 +1742,3 @@ end KZRealLog
 end DeligneDrinfeld
 
 end
-

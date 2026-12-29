@@ -2892,4 +2892,3 @@ end ImageBound
 end DeligneDrinfeld
 
 end
-

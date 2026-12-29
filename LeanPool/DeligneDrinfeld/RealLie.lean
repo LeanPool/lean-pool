@@ -1782,4 +1782,3 @@ end Differentiation
 end RealDeligneDrinfeld
 
 end
-

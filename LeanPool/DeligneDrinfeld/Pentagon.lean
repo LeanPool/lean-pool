@@ -646,4 +646,3 @@ theorem coefficient_solution (N : ℕ) : q N∈W := by
 end RealDeligneDrinfeld.KZHomogeneous
 
 end
-

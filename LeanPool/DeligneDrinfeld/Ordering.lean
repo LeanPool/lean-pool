@@ -1467,7 +1467,7 @@ theorem op_bad (k : Slot) {p : A K Letter} (hp : p ∈ badSpace) :
   rw [he]
   apply raw_mem_space
   intro t ht
-  simp only 
+  simp only
   exact ⟨fun h => hw.1 (ht.sublist.subset h),step_bad k ht hw.1 hw.2⟩
 
 theorem word_action_bad (v : FreeMonoid Slot) {p : A K Letter} (hp : p ∈ badSpace) :
@@ -2451,7 +2451,7 @@ theorem op_support (κ : α → α → α → R) (l r : α) (P : α → Prop)
   rw [he]
   apply raw_mem_space
   intro t ht
-  simp only 
+  simp only
   exact fun a ha => hw a (ht.sublist.subset ha)
 
 theorem action_word_support (κ : β → α → α → α → R) (l r : α) (P : α → Prop)
@@ -3159,4 +3159,3 @@ end ExactPentagon
 end DeligneDrinfeld
 
 end
-

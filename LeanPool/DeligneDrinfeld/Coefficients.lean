@@ -706,4 +706,3 @@ theorem derivation_embed (k : ℕ) (v : α → Q) (hv : ∀ a, v a ∈ filtratio
 end DeligneDrinfeld.PresentedCutoff
 
 end
-

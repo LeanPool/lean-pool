@@ -794,4 +794,3 @@ end IntegralFamily
 end DeligneDrinfeld
 
 end
-

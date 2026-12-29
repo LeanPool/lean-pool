@@ -1412,4 +1412,3 @@ theorem bulk_arc_identity (F : NilpotentFiltration A) {X Y : A}
 end DeligneDrinfeld.ComplexKZ
 
 end
-

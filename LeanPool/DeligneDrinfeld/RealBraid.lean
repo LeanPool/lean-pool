@@ -937,4 +937,3 @@ def ofSolution {n : ℕ} {q : L} (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) 
 end RealDeligneDrinfeld.CategoricalValues
 
 end
-

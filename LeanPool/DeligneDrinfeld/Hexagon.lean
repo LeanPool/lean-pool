@@ -946,4 +946,3 @@ end ComplexComparison
 end DeligneDrinfeld
 
 end
-

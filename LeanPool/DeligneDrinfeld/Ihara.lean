@@ -1477,4 +1477,3 @@ end LowWeight
 end DeligneDrinfeld
 
 end
-

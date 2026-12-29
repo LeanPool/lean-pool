@@ -612,4 +612,3 @@ end WordCoordinates
 end DeligneDrinfeld
 
 end
-

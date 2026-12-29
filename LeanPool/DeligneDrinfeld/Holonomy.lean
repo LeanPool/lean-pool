@@ -1399,4 +1399,3 @@ end FourFrames
 end DeligneDrinfeld
 
 end
-

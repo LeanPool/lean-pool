@@ -640,4 +640,3 @@ theorem exp_difference_unit {a u : V} (ha : a - u ∈ F.step 1) :
 end DeligneDrinfeld.CategoryExp
 
 end
-

@@ -883,4 +883,3 @@ theorem fundamental_derivative (F : NilpotentFiltration A)
 end DeligneDrinfeld.StraightKZ
 
 end
-

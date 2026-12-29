@@ -938,4 +938,3 @@ end T4Derivation
 end DeligneDrinfeld
 
 end
-
