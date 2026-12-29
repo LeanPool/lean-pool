@@ -139,7 +139,8 @@ theorem selectionInitial_taylor (d : SelectionData n) {t₀ s₀ : ℝ} (ht' : t
   have hB : ∀ s : ℝ, HasDerivAt (fun s : ℝ => c / 2 * s ^ 2) (c * s) s := by
     intro s
     convert (hasDerivAt_pow 2 s).const_mul (c / 2) using 1
-    simp
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+    ring
   have hres := image_norm_le_of_norm_deriv_right_le_deriv_boundary hcont hderiv
     (B := fun s : ℝ => c / 2 * s ^ 2) (B' := fun s => c * s)
     (by simp [φ]) hB (by
