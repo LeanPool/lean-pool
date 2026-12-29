@@ -178,7 +178,8 @@ lemma rise (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
     exact mul_le_mul ((b g hg).trans (le_abs_self _)) (bd x g) (norm_nonneg _) (abs_nonneg _)
   · intro g
     refine ⟨_,beam_holo N (sky g),fun h => ?_⟩
-    rw [← glow_sky g.2 h.2, mul_left_comm, ← coefficient _ (mul_mem (inv_mem g.2) h.2)]
+    rw [← glow_sky g.property h.property, mul_left_comm,
+        ← coefficient _ (mul_mem (inv_mem g.property) h.property)]
     unfold W
     rw [← stationary, ← integral_const_mul]
     exact integral_congr_ae (.of_forall fun x => by simp only [H,map_mul]; ring)

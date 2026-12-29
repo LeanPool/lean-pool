@@ -38,7 +38,7 @@ lemma one : Octave p 1 := ⟨0,(pow_zero _).symm⟩
 lemma pow (p : Primes) (k) : Octave p (p.val ^ k) := ⟨k,rfl⟩
 
 lemma pos (e : Octave p n) : 0 < n := by
-  obtain ⟨_,rfl⟩ := e; exact pow_pos p.2.pos _
+  obtain ⟨_,rfl⟩ := e; exact pow_pos p.property.pos _
 
 lemma ne (e : Octave p n) : n ≠ 0 := e.pos.ne'
 
@@ -92,7 +92,7 @@ lemma Fine.hushed {R m} (t : Fine q ⊤ R m) (pq : p ≠ q) (h : w ∈ hushAt p 
 /-- Kernel at mast, for `R` in Glacier. -/
 abbrev asleep (p q : Primes) := hushAt p (mast q).dust
 
-lemma helm_cv (g : Reel q) : cxCV (helm g) = Glacier.tab q g.1 (Reel.det g) :=
+lemma helm_cv (g : Reel q) : cxCV (helm g) = Glacier.tab q g.val (Reel.det g) :=
   Duo.ext (show (helm g).ga = hereG q _ by rw [helm_ga,hereG_kin])
     (show resC (helm g).base = 1 by rw [helm_base,map_one])
 

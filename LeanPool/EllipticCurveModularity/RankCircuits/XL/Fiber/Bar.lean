@@ -124,17 +124,17 @@ def rib (A : Page q) (g : Kq q) := A.peg (act g e₁)
 
 variable {A : Page q}
 
-lemma rib_one {g} {s : Reel q} (e : line A.n s.1 ≠ line A.n g) :
+lemma rib_one {g} {s : Reel q} (e : line A.n s.val ≠ line A.n g) :
     (whirl s).w (A.rib g) = 1 :=
   A.peg_one (line_eq_iff.not.mp (Ne.symm e))
 
-lemma rib_small {g} {s : Reel q} (e : line A.n s.1 = line A.n g) :
+lemma rib_small {g} {s : Reel q} (e : line A.n s.val = line A.n g) :
     (whirl s).w (A.rib g) < 1 :=
   (A.peg_small ..).mpr (line_eq_iff.mp e.symm)
 
 /-- At minimal constants, the value corresponds to a uniformizer. -/
 lemma rib_wall (m : A.Minimal) (p : A.n ≠ 0) {g} {s : Reel q}
-    (e : line A.n s.1 = line A.n g) :
+    (e : line A.n s.val = line A.n g) :
     (whirl s).w (A.rib g) = (whirl s).w A.z := by
   rw [rib,peg_w,← act_mul,act_e₁,dew_eq,ite_eq_left (line_eq.mp e.symm),
     ← neg_sub, AbsoluteValue.map_neg, A.z_eq, Sail.const]
@@ -143,7 +143,7 @@ lemma rib_wall (m : A.Minimal) (p : A.n ≠ 0) {g} {s : Reel q}
   exact (A.uniform.2.2.2 _ k.1 k.2.2.1).antisymm (k.2.2.2 _ A.uniform.1 A.uniform.2.2.1)
 
 lemma rib_spin (A : Page q) (s : Reel q) (g) :
-    helm s • A.rib g = A.rib (s.1*g) := by
+    helm s • A.rib g = A.rib (s.val*g) := by
   rw [rib,peg_spin,rib,act_mul]
 
 namespace Point
@@ -155,7 +155,7 @@ lemma Clear.rib (c : x.Clear) (g) : A.rib g ∈ x.R := c.peg _
 lemma Knot.rib (k : x.Knot) (g) : A.rib g ∈ x.m := k.all _
 
 lemma Knot.bar (k : x.Knot) (m : A.Minimal) (g) :
-    x.Bar (A.rib g) (fun s => line A.n s.1 = line A.n g) where
+    x.Bar (A.rib g) (fun s => line A.n s.val = line A.n g) where
   mem := k.clear.rib g
   seat r e := by
     obtain ⟨s,_,j⟩ := k.seen g
@@ -167,7 +167,7 @@ lemma Knot.bar (k : x.Knot) (m : A.Minimal) (g) :
 lemma Knot.cover (k : x.Knot) (m : A.Minimal)
     {ι : Type*} [Fintype ι] (f : ι → Kq q)
     (sep : ∀ i j, line A.n (f i) = line A.n (f j) → i = j) :
-    x.Bar (∏ i, A.rib (f i)) (fun s => ∃ i, line A.n s.1 = line A.n (f i)) :=
+    x.Bar (∏ i, A.rib (f i)) (fun s => ∃ i, line A.n s.val = line A.n (f i)) :=
   Bar.product _ _ (fun _ => k.bar m _) fun _ _ _ a b => sep _ _ (a.symm.trans b)
 
 lemma Knot.complete (k : x.Knot) (m : A.Minimal)

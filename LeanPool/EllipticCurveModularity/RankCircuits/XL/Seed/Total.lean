@@ -10,6 +10,7 @@ module
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Drip
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Mirror
 public import LeanPool.EllipticCurveModularity.RankCircuits.Analytic.Zeta.Mellin
+public import Mathlib.Data.Finsupp.Encodable
 
 /-! # Counting infinite places and the completed L-function -/
 

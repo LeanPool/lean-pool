@@ -76,11 +76,11 @@ include r
 lemma Ripe.cycl {ζ : ℂ} (h : IsPrimitiveRoot ζ (q.val ^ A.n)) :
     v q (ζ-1) = v q A.π ^ (d * (q.val+1)) := by
   have e := v_pow_primitive q (by rw [r.depth]; decide) h
-  rw [r.depth,pow_one,Nat.totient_prime q.2] at e
-  apply (pow_left_inj₀ (by mist only) (by mist only) (Nat.sub_ne_zero_of_lt q.2.one_lt)).mp
+  rw [r.depth,pow_one,Nat.totient_prime q.property] at e
+  apply (pow_left_inj₀ (by mist only) (by mist only) (Nat.sub_ne_zero_of_lt q.property.one_lt)).mp
   rw [e,pow_mul,← pow_mul _ (q.val+1),mul_comm (q.val+1),← fac,← map_pow,r.value]
 
-lemma Ripe.wall {s : Reel q} {g : Kq q} (e : line A.n s.1 = line A.n g) :
+lemma Ripe.wall {s : Reel q} {g : Kq q} (e : line A.n s.val = line A.n g) :
     (whirl s).w (A.rib g) = (whirl s).w (A.z ^ (d * (q.val+1))) := by
   rw [rib,peg_w,← act_mul,act_e₁,dew_eq,ite_eq_left (line_eq.mp e.symm),
     ← neg_sub, AbsoluteValue.map_neg, map_pow,A.z_eq,Sail.const]
@@ -105,7 +105,7 @@ lemma circuit :
     rw [map_prod,map_pow,s.z,one_pow]
     exact Finset.prod_eq_one (fun _ _ => seat _)
   intro s _
-  obtain ⟨i,c,u⟩ : ∃! i : Fin (q.val+1), line A.n s.1 = line A.n (rotor q ^ i.val) := by
+  obtain ⟨i,c,u⟩ : ∃! i : Fin (q.val+1), line A.n s.val = line A.n (rotor q ^ i.val) := by
     rw [r.depth]
     exact Rotor.cycle ..
   rw [map_prod,Fintype.prod_eq_single i,r.wall c]
@@ -138,7 +138,7 @@ lemma watt :
 
 lemma petal : Petal x.R x.m A.posX A.posY A.z d (q.val+1) where
   dp := r.pos
-  big := Nat.succ_lt_succ q.2.pos
+  big := Nat.succ_lt_succ q.property.pos
   tame := by silk [x.fine.nat_unit (cool_plus q),x.ring]
   ne := by silk [x.z,A.nz]
   gen := k.pos_gen

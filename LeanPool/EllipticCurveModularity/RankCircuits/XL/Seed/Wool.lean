@@ -137,7 +137,7 @@ lemma Flat.weave {p : Nat.Primes} (h : Flat K p) (f : Emb K → ZMod p) :
     intro v
     by_cases m : v ∈ above K p
     · obtain ⟨a,rfl⟩ := send (mem_above.mp m)
-      rw [Finsupp.coe_zero,Pi.zero_apply,post_halo,zpow_zero]
+      rw [FunLike.coe_zero,Pi.zero_apply,post_halo,zpow_zero]
       exact (ok a).1
     · exact fun _ ↦ l v m
   refine ⟨y,eq.symm ▸ ok,fun a ↦ ?_⟩
