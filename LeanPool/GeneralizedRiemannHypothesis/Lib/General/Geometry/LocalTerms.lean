@@ -45,7 +45,7 @@ abbrev CommAlg k [CommRing k] := CommAlgCat.{0, 0} k
 
 /-- For k-algebras A and T, a ring homomorphism f: A → T compatible with the structure maps from
 k, viewed as a morphism of k-algebras. -/
-abbrev CommAlg.homOfRingHom {A T : CommAlg k} f e := 
+abbrev CommAlg.homOfRingHom {A T : CommAlg k} f e :=
   (ConcreteCategory.ofHom { toRingHom := f, commutes' := e } : A ⟶ T)
 
 variable (k k') [CommRing.{0} k'] [Algebra k k'] (R : CommRingCat.{0}) [Algebra R k]

@@ -103,7 +103,8 @@ lemma localArtin_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Fi
   A, ψ g = g') → abelianLift χ (localArtin Γ' _ _ x) = 1 → ∃ y, localNorm k w y = x := by
   set u := w.below k
   algebraize [locMap _ (refl u), evalAt u, (locMap _ rfl).comp (evalAt u)]
-  let π := (⟨evalAt w, by aesop⟩ : _ →ₐ[𝔸f k] _).toLinearMap.liftBaseChange (LocField u)
+  let evaluation : _ →ₐ[𝔸f k] _ := { toRingHom := evalAt w, commutes' := by aesop }
+  let π := evaluation.toLinearMap.liftBaseChange (LocField u)
   let ε := π.quotKerEquivOfSurjective (⟨1 ⊗ₜ singleAdele w ·, by aesop⟩)
   have N {y} : localNorm k w y = y.map (Algebra.norm (LocField u)) :=
     let M := (mulLeft (𝔸f k) (locIdele w y).val).baseChange (LocField u)
@@ -120,7 +121,7 @@ lemma localArtin_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Fi
   obtain ⟨_, _, _, a, i, ⟨F⟩⟩ := Finite.equiv ε, h.exists_isCompletionEmb Γ
   algebraize [a.algebraMap.comp (locMap _ (refl u))]
   obtain ⟨_, ⟨f⟩⟩ := F.toIsLocalGalois.toIsProGalois, nonempty_isCompletionEmb_of_isPadicAt Γ' (v :=
-    u) (i.comp j) ⟨F.continuous.comp (by fun_prop), congr(($F.valRingBelow_eq).comap _).trans
+    u) (i.comp j) ⟨F.continuous.comp (by fun_prop), congr(($(F.valRingBelow_eq)).comap _).trans
     (by ext; apply v_locMap_le_one), congr(($F.comap_eq).comap j),
     by simp_all [F.map_algebraMap, ← locMap_algebraMap]; tauto⟩
   obtain ⟨_, ⟨φ, hφ⟩, E, -⟩ := f.toIsLocalGalois.toIsProGalois, exists_galois_restrict _ (G :=

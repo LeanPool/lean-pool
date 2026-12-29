@@ -155,7 +155,7 @@ omit [Finite E] [Finite Γ] [Finite G] in
 lemma IsRootChoice.restrict_subgroup H {H₀} (c : comap j H = H₀) (m : ∀ γ ∈ H₀, r γ ∈ H) :
   IsRootChoice (G := H₀) (π.comp H.subtype) σ (j.restrict c.ge) (⟨_, m _ ·.property⟩) where
   injective _ _ h := Subtype.ext (R.injective congr($(h).val))
-  pow_eq γ := ⟨(R.pow_eq γ).1, Subtype.ext (R.pow_eq γ).property⟩
+  pow_eq γ := ⟨(R.pow_eq γ).left, Subtype.ext (R.pow_eq γ).right⟩
   map_conj v γ := Subtype.ext (R.map_conj v γ)
   mem_range_of_conj x γ δ h e := (R.mem_range_of_conj x γ δ h congr($(e).val)).elim fun y k ↦
     ⟨⟨y, c.le (show j y ∈ H from k ▸ x.property)⟩, Subtype.ext k⟩

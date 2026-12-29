@@ -151,7 +151,7 @@ lemma mem_normPairClosure_of_pow_eq {ζ} (N : ‖ζ‖ = 1) (h : ζ ^ primeNorm 
   set q := primeNorm d p
   have T {x y} (e : residue (valRingCp p) x = ⟦y⟧) (N : ‖y.val‖ = 1) :=
     (((@continuousAddCharEquiv_of_norm_mul p _ ℂ_[p] _ (.compHom _ Coe.ringHom)
-    ⟨(dist_smul_pair ·.1), (dist_pair_smul ·.1 ·.1)⟩).invFun ⟨(x - y) / y, by
+    ⟨(dist_smul_pair ·.val), (dist_pair_smul ·.val ·.val)⟩).invFun ⟨(x - y) / y, by
     simpa [N] using! residue_eq_iff_valuation_sub_lt_one.1 e⟩).property.seqContinuous
     (@tendsto_pow_atTop_nhds_zero_of_norm_lt_one _ _
     ↑q (by simp [q, apply_ite, ↓norm_natCast_lt_one_iff]))).mul_const y.val
@@ -161,7 +161,7 @@ lemma mem_normPairClosure_of_pow_eq {ζ} (N : ‖ζ‖ = 1) (h : ζ ^ primeNorm 
     ← nsmul_one, -nsmul_eq_mul, norm_pos_iff.1, RingHom.codRestrict, div_pow,
     pow_succ'] using ((T e N).prodMk_nhds ((T e N).mul (T f (by simp [N]))))⟩
 
-attribute [-simp] RingHom.mem_range map_smul
+attribute [-simp] map_smul
 
 @[simp] lemma mv_constantCoeff_eq (g : ℂ_[p']⟦X⟧) : MvPowerSeries.constantCoeff g =
   constantCoeff g := rfl

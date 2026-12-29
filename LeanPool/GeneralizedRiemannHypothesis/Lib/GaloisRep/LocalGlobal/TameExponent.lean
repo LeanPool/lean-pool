@@ -90,7 +90,7 @@ lemma exists_isTameExponent (hA : IsPlaceOver A w) f :
     IsFaithfulMulChar.injective).isPrimitiveRoot_iff.1 (Complex.isPrimitiveRoot_exp _ n.out)
   apply g.pow_of_coprime at G
   have r s h {a} e : IsTameExponent w A T _ s a := ⟨hA, by simp, h, ρ, π, z, (g.toInteger ^ j) ^
-     a, by grw [← comap_ker, ← ker_le_comap, mk_ker], (lift.2 <| mk _ ·), u, hz, e, by
+     a, by grw [← comap_ker, ← ker_le_comap, mk_ker], (lift.commutes' <| mk _ ·), u, hz, e, by
        simp only [map_pow]
        exact congrArg (fun z : ℂ ↦ z ^ a) k⟩
   use ⟨_, r _ (hA.tameGenerator ^ j).property (inertia_pow_smul_div hA.tameGenerator.property hv hz
