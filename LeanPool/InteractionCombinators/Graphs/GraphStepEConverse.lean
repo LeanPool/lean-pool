@@ -232,20 +232,80 @@ end Graph
 -- 3. Main result: an interaction of graphs is an interaction of texts
 -- ============================================================================================
 
+/-- Erasing the stubs of the remaining cells turns the flattened wires `W` into the wires that
+`Graph.preInteract` cuts at the active pair. -/
+private theorem map_stubBack_flatName_wires {c d B n : ℕ} {α β : S.Sym} {C : Multiset (ℕ × S.Sym)}
+    {W : Multiset (Sym2 (End ℕ))} {left : Fin (S.arity α) → ℕ} {right : Fin (S.arity β) → ℕ}
+    (hGwf : (⟨(c, α) ::ₘ (d, β) ::ₘ C, s(.port c 0, .port d 0) ::ₘ W, n⟩ : Graph S ℕ).WF)
+    (hWB : ∀ y, End.name y ∈ W.bind Graph.wireEnds → y < B)
+    (leftPort : ∀ i, left i = Graph.realPn B c (i.val + 1))
+    (rightPort : ∀ j, right j = Graph.realPn B d (j.val + 1)) :
+    (W.map (Sym2.map fun e => End.name (e.flatName (Graph.realPn B)))).map
+        (Sym2.map (Graph.stubBack B (C.bind Graph.cellPorts))) =
+      W.map (Sym2.map (Graph.cutEnd c d left right)) := by
+  have hcd := Graph.WF.pair_ne hGwf
+  have hcC := Graph.WF.pair_notMem_left hGwf
+  have hdC := Graph.WF.pair_notMem_right hGwf
+  obtain ⟨hc0, hd0⟩ := Graph.WF.port_zero_notMem hGwf
+  rw [Multiset.map_map, ← Sym2.map_comp]
+  refine Graph.map_wires_congr_ends fun z hz => ?_
+  simp only [Function.comp_apply]
+  cases z with
+  | name y =>
+    have hy := hWB y hz
+    simp only [End.flatName_name, Graph.stubBack, Graph.unflat_low hy, Graph.cutEnd]
+    split_ifs <;> rfl
+  | port x i =>
+    obtain ⟨γ, hγ, hi⟩ := hGwf.cell x i (by
+      rw [Graph.ends_pair]
+      exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem hz))
+    simp only [End.flatName_port, Graph.stubBack, Graph.unflat_pn]
+    rcases Multiset.mem_cons.1 hγ with he | he
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
+      cases i with
+      | zero => exact absurd hz hc0
+      | succ k =>
+        have hk : k < S.arity γ := by omega
+        rw [ite_eq_right_of_eq_false _ _ (eq_false fun hm => hcC (by
+          obtain ⟨δ, hδ, -⟩ := Graph.mem_bind_cellPorts.1 hm
+          exact Multiset.mem_map_of_mem Prod.fst hδ))]
+        simp [Graph.cutEnd, hk, leftPort]
+    · rcases Multiset.mem_cons.1 he with he | he
+      · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
+        cases i with
+        | zero => exact absurd hz hd0
+        | succ k =>
+          have hk : k < S.arity γ := by omega
+          rw [ite_eq_right_of_eq_false _ _ (eq_false fun hm => hdC (by
+            obtain ⟨δ, hδ, -⟩ := Graph.mem_bind_cellPorts.1 hm
+            exact Multiset.mem_map_of_mem Prod.fst hδ))]
+          simp [Graph.cutEnd, hk, rightPort, Ne.symm hcd]
+      · have hxc : x ≠ c := fun h => hcC (h ▸ Multiset.mem_map_of_mem Prod.fst he)
+        have hxd : x ≠ d := fun h => hdC (h ▸ Multiset.mem_map_of_mem Prod.fst he)
+        rw [ite_eq_left_of_eq_true _ _ (eq_true (Graph.mem_bind_cellPorts.2 ⟨γ, he, hi⟩)),
+          Graph.cutEnd_port_of_ne hxc hxd]
+
 /-- Reconstruct a text's graph from the contractions after the active pair is removed. -/
-private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym} {C : Multiset (ℕ ×
-    S.Sym)} {W : Multiset (Sym2 (End ℕ))} {r : Rule S (S.arity α) (S.arity β)} {Lr : List (Term S
-    (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal) × Term S (Fin (S.arity α) ⊕ Fin (S.arity
-    β) ⊕ Fin r.internal))} {R' : Graph S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal)} {H'
-    : Graph S ℕ} {f : Fin r.internal → ℕ} {g' : Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal
-    → ℕ} (hGwf : (⟨(c, α) ::ₘ (d, β) ::ₘ C, s(.port c 0, .port d 0) ::ₘ W, n⟩ : Graph S ℕ).WF)
-    (hLr : r.net = Net.ofList Lr) (hR'c : Relation.ReflTransGen Graph.Contract (Graph.raw D Lr)
-    R') (hH' : Relation.ReflTransGen Graph.Contract (Graph.preInteract c d C W n R' id g') H')
-    (hH'1 : ∀ x, H'.ends.count (.name x) ≤ 1) (hWB : ∀ y, End.name y ∈ W.bind Graph.wireEnds → y <
-    B) (hDG : ∀ x ∈ ((c, α) ::ₘ (d, β) ::ₘ C).map Prod.fst, x < D) (hg'P : ∀ e ∈ C.bind
-    Graph.cellPorts, ∀ w, g' w ≠ e.flatName (Graph.realPn B)) (leftPort : ∀ i, g' (.inl i) =
-    Graph.realPn B c (i.val + 1)) (rightPort : ∀ j, g' (.inr (.inl j)) = Graph.realPn B d (j.val +
-    1)) (wirePort : ∀ w, g' (.inr (.inr w)) = f w) :
+private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym}
+    {C : Multiset (ℕ × S.Sym)} {W : Multiset (Sym2 (End ℕ))}
+    {r : Rule S (S.arity α) (S.arity β)}
+    {Lr : List (Term S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal) ×
+      Term S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal))}
+    {R' : Graph S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal)} {H' : Graph S ℕ}
+    {f : Fin r.internal → ℕ}
+    {g' : Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal → ℕ}
+    (hGwf : (⟨(c, α) ::ₘ (d, β) ::ₘ C, s(.port c 0, .port d 0) ::ₘ W, n⟩ :
+      Graph S ℕ).WF)
+    (hLr : r.net = Net.ofList Lr)
+    (hR'c : Relation.ReflTransGen Graph.Contract (Graph.raw D Lr) R')
+    (hH' : Relation.ReflTransGen Graph.Contract (Graph.preInteract c d C W n R' id g') H')
+    (hH'1 : ∀ x, H'.ends.count (.name x) ≤ 1)
+    (hWB : ∀ y, End.name y ∈ W.bind Graph.wireEnds → y < B)
+    (hDG : ∀ x ∈ ((c, α) ::ₘ (d, β) ::ₘ C).map Prod.fst, x < D)
+    (hg'P : ∀ e ∈ C.bind Graph.cellPorts, ∀ w, g' w ≠ e.flatName (Graph.realPn B))
+    (leftPort : ∀ i, g' (.inl i) = Graph.realPn B c (i.val + 1))
+    (rightPort : ∀ j, g' (.inr (.inl j)) = Graph.realPn B d (j.val + 1))
+    (wirePort : ∀ w, g' (.inr (.inr w)) = f w) :
     let xs : Fin (S.arity α) → Term S ℕ := fun i => var (Graph.realPn B c (i.val + 1))
     let ys : Fin (S.arity β) → Term S ℕ := fun j => var (Graph.realPn B d (j.val + 1))
     let Γ := Graph.flat (Graph.realPn B) (Graph.realLn B) (⟨C, W, n⟩ : Graph S ℕ)
@@ -255,10 +315,8 @@ private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym
   set xs : Fin (S.arity α) → Term S ℕ := fun i => var (Graph.realPn B c (i.val + 1))
   set ys : Fin (S.arity β) → Term S ℕ := fun j => var (Graph.realPn B d (j.val + 1))
   set Γ := Graph.flat (Graph.realPn B) (Graph.realLn B) (⟨C, W, n⟩ : Graph S ℕ)
-  have hcd := Graph.WF.pair_ne hGwf
   have hcC := Graph.WF.pair_notMem_left hGwf
   have hdC := Graph.WF.pair_notMem_right hGwf
-  obtain ⟨hc0, hd0⟩ := Graph.WF.port_zero_notMem hGwf
   have hndC : (C.map Prod.fst).Nodup := by
     have hnd := hGwf.nodup
     simp only [Multiset.map_cons, Multiset.nodup_cons] at hnd
@@ -394,44 +452,8 @@ private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym
     obtain ⟨j, rfl⟩ := hLpends z hz
     simp only [Graph.stubBack, Graph.unflat_ln]
     rw [ite_eq_right_of_eq_false _ _ (eq_false (Graph.name_notMem_bind_cellPorts C _))]
-  have hbW : Wn.map (Sym2.map (Graph.stubBack B P)) = W.map (Sym2.map cut') := by
-    rw [hWn, Multiset.map_map, ← Sym2.map_comp]
-    refine Graph.map_wires_congr_ends fun z hz => ?_
-    simp only [Function.comp_apply]
-    cases z with
-    | name y =>
-      have hy := hWB y hz
-      simp only [End.flatName_name, Graph.stubBack, Graph.unflat_low hy, hcut', Graph.cutEnd]
-      split_ifs <;> rfl
-    | port x i =>
-      obtain ⟨γ, hγ, hi⟩ := hGwf.cell x i (by
-        rw [Graph.ends_pair]
-        exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem hz))
-      simp only [End.flatName_port, Graph.stubBack, Graph.unflat_pn]
-      rcases Multiset.mem_cons.1 hγ with he | he
-      · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
-        cases i with
-        | zero => exact absurd hz hc0
-        | succ k =>
-          have hk : k < S.arity γ := by omega
-          rw [ite_eq_right_of_eq_false _ _ (eq_false fun hm => hcC (by
-            obtain ⟨δ, hδ, -⟩ := Graph.mem_bind_cellPorts.1 hm
-            exact Multiset.mem_map_of_mem Prod.fst hδ))]
-          simp [hcut', Graph.cutEnd, hk, leftPort]
-      · rcases Multiset.mem_cons.1 he with he | he
-        · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
-          cases i with
-          | zero => exact absurd hz hd0
-          | succ k =>
-            have hk : k < S.arity γ := by omega
-            rw [ite_eq_right_of_eq_false _ _ (eq_false fun hm => hdC (by
-              obtain ⟨δ, hδ, -⟩ := Graph.mem_bind_cellPorts.1 hm
-              exact Multiset.mem_map_of_mem Prod.fst hδ))]
-            simp [hcut', Graph.cutEnd, hk, rightPort, Ne.symm hcd]
-        · have hxc : x ≠ c := fun h => hcC (h ▸ Multiset.mem_map_of_mem Prod.fst he)
-          have hxd : x ≠ d := fun h => hdC (h ▸ Multiset.mem_map_of_mem Prod.fst he)
-          rw [ite_eq_left_of_eq_true _ _ (eq_true (Graph.mem_bind_cellPorts.2 ⟨γ, he, hi⟩)), hcut',
-            Graph.cutEnd_port_of_ne hxc hxd]
+  have hbW : Wn.map (Sym2.map (Graph.stubBack B P)) = W.map (Sym2.map cut') :=
+    map_stubBack_flatName_wires hGwf hWB leftPort rightPort
   -- the cyclic wires
   have hloops := Graph.contracts_loops (R'.cells + C) (Graph.realLn B) n R'.loops
     (W.map (Sym2.map cut') + R'w)
