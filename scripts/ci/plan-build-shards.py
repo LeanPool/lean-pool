@@ -53,6 +53,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -224,6 +225,52 @@ def validation_inputs(path: Path = VALIDATION_CACHE_PATH) -> set[str]:
             if name in {"SHARED_INPUTS", "LINT_INPUTS", "QUALITY_INPUTS"}:
                 values[name] = tuple(ast.literal_eval(node.value))
     return {name for names in values.values() for name in names}
+
+
+def validation_is_stale(validated_commit: str) -> bool:
+    """Whether main has yet to validate the checker inputs this run uses.
+
+    A merge that changes a checker input makes every saved lint and quality
+    result invalid, and main's own run for that merge is what saves new
+    ones. Until it has succeeded, a run whose own change touches no checker
+    input would plan one job and validate the whole pool in it: on
+    2026-12-29 the merge groups behind such a merge did that twice, for two
+    hours each time. So the inputs are compared with the commit of main's
+    newest successful run, and a difference plans the sharded validation.
+
+    Args:
+        validated_commit: The head of main's newest successful Lean CI run,
+            or empty when it is not known.
+
+    Returns:
+        False when the commit is unknown or cannot be read: then the plan
+        is the one this run's own change asks for, as before.
+    """
+    if not validated_commit:
+        return False
+    try:
+        changed = subprocess.run(
+            [
+                "git",
+                "diff",
+                "--name-only",
+                "--no-renames",
+                validated_commit,
+                "HEAD",
+                "--",
+                *sorted(validation_inputs()),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        print(
+            f"warning: cannot compare checker inputs with {validated_commit}",
+            file=sys.stderr,
+        )
+        return False
+    return bool(changed.strip())
 
 
 def unit_sources() -> dict[str, list[Path]]:
@@ -433,8 +480,16 @@ def main() -> None:
     file_counts = {name: len(paths) for name, paths in sources.items()}
     global_change = bool(GLOBAL_BUILD_INPUTS.intersection(changed_files))
     validation_change = bool(validation_inputs().intersection(changed_files))
+    stale_validation = not validation_change and validation_is_stale(
+        os.environ.get("VALIDATED_COMMIT", "")
+    )
     full = (
-        cold or force_full or global_change or validation_change or not diff_available
+        cold
+        or force_full
+        or global_change
+        or validation_change
+        or stale_validation
+        or not diff_available
     )
 
     if full:
@@ -447,6 +502,8 @@ def main() -> None:
             reason = "shared compiler or build inputs changed"
         elif validation_change:
             reason = "lint or quality checker inputs changed"
+        elif stale_validation:
+            reason = "main has not validated the current checker inputs yet"
         else:
             reason = "no diff available for this event"
     else:
