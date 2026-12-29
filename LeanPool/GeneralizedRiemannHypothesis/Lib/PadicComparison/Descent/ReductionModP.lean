@@ -184,8 +184,9 @@ open PadicTest Int PrimeSpectrum Function Module LinearMap Flat Ainf AlgebraTens
 
 /-- The functor sending a commutative S-algebra to its p-adic completion. -/
 def algCompletion : CommAlg S ⥤ CommAlg S := by
-  refine ⟨_, (ofHom { toRingHom := adicMap (I := span {↑p}) ·.hom.toRingHom (by
-      simp), commutes' := ?_ }), ?_, ?_⟩ <;> intros <;>
+  refine ⟨_, (ofHom {
+      toRingHom := adicMap (I := span {↑p}) ·.hom.toRingHom (by simp)
+      commutes' := ?_ }), ?_, ?_⟩ <;> intros <;>
     (try ext x : 2; cases x using induction_on) <;> apply ext_evalₐ <;> simp
 
 variable {p S}

@@ -181,8 +181,8 @@ lemma isIdempotentKernel_psiInFrame [Nonempty n]
     (hg : l.HasLargeGap A) : IsIdempotentKernel (l.formalDegree *
   l.psiInFrame ·) := have h := HCParam.HasLargeGap.isIdempotentKernel_dsKernel hg.neg
   by simpa [dsKernel, formalDegree] using! show IsIdempotentKernel ((-l).dsKernel <| frameEquiv
-    ·) by use by
-    fun_prop, measurePreserving_frameEquiv.integrable_comp_of_integrable h.integrable <;>
+    ·) by
+    use by fun_prop, measurePreserving_frameEquiv.integrable_comp_of_integrable h.integrable <;>
     simp [h.apply_one_ne_zero, ← h.apply_inv, ← h.convolution_eq, ← integral_comp_frameEquiv]
 
 end

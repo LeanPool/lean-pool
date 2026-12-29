@@ -119,7 +119,7 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
   (F.floorQuadric b) := ⟨by fun_prop, b.lastCases
   (by simp [floorMeasure, theta_spec]) fun a ↦ ext_of_lintegral _ fun Φ _ ↦ by
   rw [← ((isDisintegration_quadricMeasure (IsHermitian.submatrix ‹IsHermUnit _›.conjTranspose_eq
-      (·.1))).map _
+      (·.val))).map _
     ((gram_inclMatrix (![.inl a, eStar a] ⊕ᵥ @Subtype.val _ (a + 1 ≤ floorOf ·)) 1).trans _)).unique
     (F.isDisintegration_floorVolume _ (map_inclMatrix_eq_floorVolume _ _ _))]
   any_goals simp [gram_inclMatrix, ← ext_iff]; grind
@@ -137,7 +137,7 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
         smul_eq_mul, mul_one, map_pow, floorOf.eq_1, Fin.is_lt, or_self,
         splitGram_eq_ite_oppositeIndex, oppositeIndex.eq_1, reduceCtorEq, ↓reduceIte,
         smul_mulVec, one_mulVec, Fin.eta]
-  · congr! 3; rw [lintegral_sub_left_eq_self (Φ <| heisenbergElem a ⟨_, ·⟩ |>.1.1 *ᵥ _)]
+  · congr! 3; rw [lintegral_sub_left_eq_self (Φ <| heisenbergElem a ⟨_, ·⟩ |>.val.val *ᵥ _)]
     congr!; simp [↓heisenbergElem_mulVec, flatChart, inclMatrix_val_mulVec, -inverse_star_unit,
       floorWeyl, weylOn, level, ← Pi.single_apply, col_apply', ↓splitGram_col, ← gram_inclMatrix]
     simp [funext_iff, inclMatrix, mulVec_apply_eq_sum, ← mulVec_smul, star_mulVec_dotProduct]

@@ -28,7 +28,7 @@ variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε s N} {V : Space E
 
 /-- The numbering of the basis indices used for triangularity: 4i + 1 on the i-th string vector
 (0 ≤ i < s) and 2s on the indices of X. -/
-def flagOrder i := (e.symm i).elim (fun _ ↦ 2 * s) (4 * ·.1 + 1)
+def flagOrder i := (e.symm i).elim (fun _ ↦ 2 * s) (4 * ·.val + 1)
 
 attribute [local simp] blockTriangular_inv_of_blockTriangular ideleLogVal mul_assoc v_inv
 
@@ -58,7 +58,8 @@ def Grading.HasNearLines a (Q : Finset _) (n k : ℕ) x := ∃ b β, Y.IsAdapted
 
 lemma Grading.exists_isAdaptedAt : ∃ b β, Y.IsAdaptedAt y b β :=
   (isValuationPair_Ohat.exists_isPrimitiveMatrix_mul ⟨_, (V.xFin * y).mul_inv⟩ _).imp fun b H ↦
-  ⟨(.mkOfMulEqOne _ _ <| by rw [← mul_apply_string_of_blockTriangular H.1 _ ·, b.3] <;> aesop), H.1,
+  ⟨(.mkOfMulEqOne _ _ <| by rw [← mul_apply_string_of_blockTriangular H.1 _ ·, b.val_inv] <;>
+      aesop), H.1,
   inv_mem_iff.1 (exists_eq_right.1 (mod_cast isPrimitiveMatrix_iff.1 H.2)), by simp⟩
 
 variable {w} {Y : Grading V N X s} {y : Gf E ι} {b β g g' b' β'} (h : Y.IsAdaptedBasis g b β) (h' :
@@ -76,7 +77,7 @@ lemma Grading.IsAdaptedAt.gram_string_entry [Finite X] (h : Y.IsAdaptedAt y b β
     <;> grind [IsAdaptedBasis, flagOrder, BlockTriangular, star_zero, Algebra.smul_def]
 
 lemma Grading.IsAdaptedBasis.inv (h : Y.IsAdaptedBasis g b β) : Y.IsAdaptedBasis b⁻¹ b⁻¹ β⁻¹ :=
-  ⟨by simp [h.triangular], by simp, (Units.eq_inv_of_mul_eq_one_right <| by simp [← h.3 ·,
+  ⟨by simp [h.triangular], by simp, (Units.eq_inv_of_mul_eq_one_right <| by simp [← h.diag_eq ·,
   ← mul_apply_string_of_blockTriangular, h.triangular])⟩
 
 include h h'

@@ -643,8 +643,8 @@ lemma IsRelAffine.hasCohomDenseImage_of_lifts {X Y p Λ} (hp : @IsRelAffine X Y 
     g ↦ (J.exists_le_maximal T).elim fun q ⟨M, l⟩ ↦
     (A.property.exists_valuationSubring_atPrime q).2.2.elim
     fun _ ⟨_, _, O, _, _⟩ ↦ .of_bijective fun _ ↦ bijective_iff_has_inverse.2 ⟨fun ⟨f, z⟩ ↦
-    ⟨⟨_, (unitPoints_le_range_reprMap O q.primeCompl).trans (fun | _, _,
-        ⟨_, rfl⟩ => U.map _ (h ..)) _
+    ⟨⟨_, (unitPoints_le_range_reprMap O q.primeCompl).trans (fun
+      | _, _, ⟨_, rfl⟩ => U.map _ (h ..)) _
     fun b i ↦ (exists_idempotent_dvd_of_notMem A.property.isComparableRing M i).elim fun _
     ⟨n, j, d⟩ ↦ isUnit_of_dvd_unit (map_dvd _ d) ((sub_mem_ker_iff _).1 ((g _ j).elim (by tauto)
     (z _)) ▸ by simp)⟩, z⟩, by tauto⟩).bij).eqv

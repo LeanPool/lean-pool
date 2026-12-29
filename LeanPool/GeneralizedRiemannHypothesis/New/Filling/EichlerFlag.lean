@@ -125,7 +125,7 @@ lemma SieveSystem.pi (K : SieveSystem u ι n J ψ En Λ β) [SFinite (@volume C 
   next t e =>
     exact univ.induction (by simp [K.posSemidef, e]) (fun v _ _ ↦ by
         simpa [mul_assoc, *] using! ((H v).posSemidef _ (t.1 v) (by simp [e])).hadamard)
-  · obtain _ := (H · |>.4), K.continuous
+  · obtain _ := (H · |>.continuous), K.continuous
     fun_prop
   all_goals solve_by_elim* (maxDepth := 40) [norm_mul_le_of_le, (norm_prod ..).trans_le,
     prod_le_prod₀, off_diagonal, norm_bot_le, norm_nonneg]

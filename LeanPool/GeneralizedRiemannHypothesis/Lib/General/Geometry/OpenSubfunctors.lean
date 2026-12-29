@@ -195,8 +195,8 @@ variable (d X)
 
 /-- X is covered by charts with d étale coordinates: every point of X with values in a k-algebra
 that is a field lies in such a chart. -/
-class IsChartCovered where exists_chart K : IsField K.carrier → ∀ x, ∃ a : EtaleChart d X,
-    x ∈ a.locus K
+class IsChartCovered where
+  exists_chart K : IsField K.carrier → ∀ x, ∃ a : EtaleChart d X, x ∈ a.locus K
 
 /-- X is separated and has finitely many charts, each with exactly d étale coordinates, that
 contain every field-valued point. -/

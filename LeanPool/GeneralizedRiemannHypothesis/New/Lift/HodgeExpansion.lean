@@ -140,10 +140,12 @@ lemma valueAt_coordRetract_sub_mem_hodgeFil (hμ : μ ∈ forms) (y : L.kisinLoc
 
 lemma coordRetract_mem_withExponents y (e : y.val ∈ L.withExponents i c) :
   (coordRetract y).val ∈ L.withExponents i c :=
-  ⟨⟨(coordRetract y).property.1, by simpa [mem_letterPart_iff_mulZeta]
-  using mulZeta.map_coordRetract y (k.letterTeich i • y) (mem_letterPart_iff_mulZeta.1 e.1.2)⟩,
-  fun a u v μ m ↦ by simpa using
-  valueAt_coordRetract_sub_mem_hodgeFil m.1 y (zero_mem _) (by simp_all [withExponents])⟩
+  ⟨⟨(coordRetract y).property.1, by
+    simpa [mem_letterPart_iff_mulZeta] using
+      mulZeta.map_coordRetract y (k.letterTeich i • y) (mem_letterPart_iff_mulZeta.1 e.1.2)⟩,
+  fun a u v μ m ↦ by
+    simpa using
+      valueAt_coordRetract_sub_mem_hodgeFil m.1 y (zero_mem _) (by simp_all [withExponents])⟩
 
 lemma phi_pow_mem_withExponents (hx : x ∈ withExponents (i.stepBack l) c) :
   φ ^ l • x ∈ withExponents i (frobExponent l 0 c) :=

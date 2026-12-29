@@ -92,7 +92,8 @@ lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c
   choose σ hσ using fun v : FinPlace K ↦ v.isPlaceOver_placeOver.exists_isFrob Γ
   let n v := orderOf (abelianLift ξ (artinAt Γ v (ideleAt v (principalIdele x))))
   let H (i : Σ _, ℕ) := (Submodule.torsion' ℤ _ (Submonoid.mk ⟨{k | i.2.Coprime k}, .mul_right⟩
-    i.2.gcd_one_right)).toAddSubgroup.comap (.mk' (n i.1 • ·.1.1 (σ i.1) : (AddSubgroup.pi (range
+    i.2.gcd_one_right)).toAddSubgroup.comap
+    (.mk' (n i.1 • ·.val.val (σ i.1) : (AddSubgroup.pi (range
     (artinMap Γ ∘ principalIdele)) ⊥).comap
     (.mk' (abelianLift · · |>.toAdd) (by intros; ext ⟨⟩; rfl)) → _) (by simp))
   refine (abelianLift_artinMap_eq_finprod ..).trans ((em' _).elim finprod_of_infinite_mulSupport

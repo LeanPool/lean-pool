@@ -123,9 +123,9 @@ variable {O} [CommRing O] [ValuativeArc O] {A} [AddObj A] {V V'} [FinComplexSpac
   [FinComplexSpace V'] (u : Uniformisation (O := O) A V)
 
 lemma Uniformisation.linear_ext {F G : V' →L[ℂ] _} (h : ∀ z, u.expMap (F z) = u.expMap (G z)) : F =
-  G := F.ext (by simpa using
-  TotallyDisconnectedSpace.eq_of_continuous (β := u.L) _ ((F - G).cont.subtype_mk (by
-  simp [*])) · 0)
+  G := F.ext (by
+    simpa using TotallyDisconnectedSpace.eq_of_continuous (β := u.L) _
+      ((F - G).cont.subtype_mk (by simp [*])) · 0)
 
 /-- Let L be a lattice in a finite-dimensional complex space V and F an injective ℂ-linear
 endomorphism of V with F(L) ⊂ L. Then the index of L in F⁻¹(L) equals det F times its

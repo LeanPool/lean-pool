@@ -40,9 +40,9 @@ for all a in Λ and idempotents e of A, the function equal to a on D(e) and 0 el
 lemma locallyConstant_mem_of_indicator {Λ} [AddCommGroup Λ] {S :
   AddSubgroup (LocallyConstant _ Λ)} (h : ∀ a (e : A)
   i, indicator (const _ a) (PrimeSpectrum.isClopen_iff.2 ⟨e, i, rfl⟩) ∈ S) y : y ∈ S := by
-  choose e i H using (PrimeSpectrum.isClopen_iff.1 <| y.2.isClopen_fiber ·)
+  choose e i H using (PrimeSpectrum.isClopen_iff.1 <| y.isLocallyConstant.isClopen_fiber ·)
   convert sum_mem (t := y.range_finite.toFinset) fun a _ ↦ h a _ (i a)
-  ext; erw [map_sum (FunLike.evalAddMonoidHom _ _)]; simp [Set.indicator, ← H]
+  ext; classical simp [Set.indicator, ← H]
 
 /-- Let φ: A → B be a ring map, where of any two elements of A one divides the other. Every x in
 the extended ideal φ(J)B is divisible by φ(i) for some i ∈ J. -/
@@ -55,10 +55,11 @@ lemma isTest_of_preValuationRing [IsDomain A] [PreValuationRing A] [IsAIC A] : I
 
 /-- A product of any family of test rings (`IsTest`) is a test ring. -/
 lemma IsTest.pi {ι} {K : ι → _} [∀ i, CommRing (K i)] (h : ∀ i, IsTest (K i) := by
-    exact fun _ ↦ isTest_of_preValuationRing) : IsTest (∀ i, K i) := have := (h · |>.3)
+    exact fun _ ↦ isTest_of_preValuationRing) : IsTest (∀ i, K i) := have := (h · |>.isReduced)
   ⟨⟨fun P m d ↦ by simpa [P.eval₂_eq_sum_range, Polynomial.eval, funext_iff, Classical.skolem] using
     (h · |>.exists_eval₂_eq_zero (Pi.evalRingHom ..) m d)⟩, fun _ _ ↦ by simpa [IsIdempotentElem,
-    funext_iff, pi_dvd_iff, Classical.skolem, forall_and] using (h · |>.2 ..), inferInstance⟩
+    funext_iff, pi_dvd_iff, Classical.skolem, forall_and] using (h · |>.isComparableRing ..),
+        inferInstance⟩
 
 lemma IsTest.isComparableRing_of_associated (h : IsTest A) (g : ∀ y, ∃ x, Associated (f x) y) :
   IsComparableRing f := fun y z ↦ by

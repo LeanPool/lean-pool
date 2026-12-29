@@ -148,7 +148,7 @@ def specOver.map : specOver R D ⟶ specOver R C :=
 @[simp] lemma specOver.map_id : map (.id R C) = 𝟙 _ := OverMorphism.ext (Spec.map_id _)
 
 lemma specOver.map_bijective : (map : (C →ₐ[R] D) → _).Bijective := ((Equiv.mk
-  (CommAlgCat.ofHom · |>.op) (·.1.1)).trans (@algSpec.fullyFaithful ⟨R⟩).homEquiv).bijective
+  (CommAlgCat.ofHom · |>.op) (·.unop.hom')).trans (@algSpec.fullyFaithful ⟨R⟩).homEquiv).bijective
 
 variable {R : _} [CommRing R] {A B : Over (Spec ⟨R⟩)} {f : A ⟶ B}
 

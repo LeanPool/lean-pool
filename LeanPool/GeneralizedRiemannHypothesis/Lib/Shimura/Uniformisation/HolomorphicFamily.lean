@@ -239,9 +239,10 @@ lemma HolomorphicAt.exists_isJet (h : HolomorphicAt φ w₀) ℓ : ∃ τ, IsJet
     use! fun s ↦ inl (PointFn.ofSection s _ (φ w₀)) + inr (ℓ (fderiv ℂ (PointFn.ofSection s _ <|
       φ ·) w₀)) <;> simp [C ((H a 0).1.mono fun _ ↦ (ofSection_eq · 1 ▸ map_one _)), fderiv_fun_add,
       (H a _).2.differentiableAt]
-  ⟨map (colimit.desc _ ⟨_, by use (ofHom <| j ·.1.2), fun _ V _ ↦ by
-      ext; exact C ((H V.unop.property
-    0).1.mono fun _ ↦ ofSection_map _ _)⟩) ≫ X.fromSpecStalk _, fun _ _ b ↦ have a :=
+  ⟨map (colimit.desc _ ⟨_, by
+      use (ofHom <| j ·.1.2), fun _ V _ ↦ by
+        ext; exact C ((H V.unop.property 0).1.mono fun _ ↦ ofSection_map _ _)⟩) ≫
+    X.fromSpecStalk _, fun _ _ b ↦ have a :=
       (landsIn_fromSpecStalk (landsIn_iff_mem.1 b)); ⟨a.comp _, by erw [isRegularOn_ofSection,
       ofSection_fromSpecStalk, colimit.ι_desc_apply] <;> tauto⟩⟩
 

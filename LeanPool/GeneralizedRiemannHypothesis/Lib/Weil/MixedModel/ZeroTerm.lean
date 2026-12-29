@@ -745,18 +745,14 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.
 lemma IsAdapted.omega_name_of_isMixedLaw (hS : S.IsConjDisjoint) (hΨ : IsSchwartzBruhat S Ψ) :
   T (t.val⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.name S Ψ f)) = V₀.name S (D.sliceDatum S g t Ψ x)
   (T (t.val⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • x)) (V.ω g (V.projOn S f))) := by
-  obtain ⟨c, rfl : ∑ _ ∈ _, _ = _⟩ := exists_schrodingerComb_eq hS hΨ
+  obtain ⟨c, rfl : ∑ y ∈ c.support, c y • schrodingerAct S y (boxIndicator n S) = _⟩ :=
+    exists_schrodingerComb_eq hS hΨ
   rw [show D.sliceDatum S g t _ x = ∑ y ∈ _, c y • D.sliceDatum S g t _ x by
     simpa [mul_left_comm (psi₀ E _), finFrameVector, add_comm (_ *ᵥ x), add_assoc] using fun _ ↦
       integral_finsetSum _ fun y _ ↦ (IsSchwartzBruhat.comp ((t⁻¹.val * D.kCoord * g.mat).map snd)
       (by simp [← coe_snd]) _).integrableOn (by fun_prop)]
-  simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
-      LinearEquiv.coe_toLinearMap,
-    LinearEquiv.invFun_eq_symm, Equiv.symm_mk, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
-    AddEquiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, AddEquiv.coe_mk, Equiv.coe_fn_mk,
-    LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coe_smulRight, one_apply_eq_self, map_sum,
-    map_smul, sum_apply, _root_.smul_apply, name_schrodingerAct_boxIndicator, compl_sup,
-    Set.star_preimage, hS]
+  simp only [map_sum, map_smul, sum_apply, _root_.smul_apply, name_schrodingerAct_boxIndicator,
+    compl_sup, Set.star_preimage, hS]
   congr!
   obtain ⟨a, w, b, rfl⟩ := D.exists_eq_finFrameVector g t ‹_›
   simp_rw [smul_finFrameVector, hT.apply_omega_rho_finFrameVector, h.omega_projOn_of_isMixedLaw hT
@@ -857,9 +853,11 @@ lemma exists_tsum_mixedTerm_le : ∃ B, IsCompact B ∧ ∃ M : NNReal,
   ∀ {ι} [AddGroup ι] (φ : ι →+ _) f, ∑' ξ, ‖D.mixedTerm (φ ξ) f‖ₑ ≤ (φ ⁻¹' B).encard * M * ‖f‖ₑ :=
   ((D.exists_isAdapted_and_frame_eq 1).choose_spec.1.exists_omega_vacElem_of_isMixedLaw
   D.isMixedLaw_mixedTerm).elim fun c hc ↦ (wiener_bound D.zeroTerm (right_ne_zero_of_mul_eq_one
-  (conj_delta_mul_weilRep_vacElem ..)) (⟨D.lAdelic.toLin', by
-    simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
-    fun_prop⟩ : _ →L[_] _)
+  (conj_delta_mul_weilRep_vacElem ..)) ({
+    toFun := (D.lAdelic *ᵥ ·)
+    map_zero' := mulVec_zero _
+    map_add' := mulVec_add _
+    continuous_toFun := by fun_prop } : (p → 𝔸 E) →ₜ+ (n → 𝔸 E))
   (((integrable_norm_sq (stdSpace ..).vacElem).ofReal.const_mul c).smul_const V₀.vacElem)
   D.lCoord.mulVec (by intros; erw [← mixedTerm_zero, isMixedLaw_mixedTerm, hc]; simp [← ofReal_norm,
   norm_smul, vacElem]) :)

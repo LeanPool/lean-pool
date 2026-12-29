@@ -45,7 +45,7 @@ lemma TameLocalChar.norm_eq_one {t} (u : IsIntegralUnit t) : ‖χ
 
 lemma TameLocalChar.isLocallyConstant_invOnUnits : IsLocallyConstant (invOnUnits χ) :=
   isLocallyConstant_of_eventually_add (.mono ((SemilocalField.isOpen_O.preimage_of_continuous
-  (f := (SemilocalField.ϖ.2 * ·))).mem_nhds (by simp)) fun _ ↦
+  (f := (SemilocalField.ϖ.inv * ·))).mem_nhds (by simp)) fun _ ↦
   (by simpa [add_comm] using h.invOnUnits_unif_mul_add ·))
 
 lemma invOnUnits_mul {F} [V : SemilocalField F] {χ x y} (hx : x ∈ V.O) (hy : y ∈ V.O) :

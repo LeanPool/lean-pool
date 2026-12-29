@@ -70,7 +70,7 @@ variable {𝔰} (y : 𝔰.G₁) (a : Fin (𝔰.ϱ + 1)) {j}
 
 /-- For y in G₁, the a-th vector y⁻¹f_a of the frame moved by y⁻¹, as a vector of the standard
 Euclidean space. -/
-def frameVector : EuclideanSpace ℂ 𝔰.BesselIndex := .toLp 2 (y⁻¹.1 · (𝔰.besselFrame a))
+def frameVector : EuclideanSpace ℂ 𝔰.BesselIndex := .toLp 2 (y⁻¹.val · (𝔰.besselFrame a))
 
 /-- For y∈G₁, the (ϱ+1)×(ϱ+1) complex matrix Z(y) of products h(f_j, y f_l) of the frame with
 its translate. -/
@@ -153,7 +153,7 @@ lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → �
         erw [lintegral_lintegral, lintegral_lintegral, ← (((A _).prod ((A _).comp
           (volume_preserving_pi fun _ ↦ conjLIE.measurePreserving.prod (.id _)))).comp
           ((measurePreserving_sumPiEquivProdPi _).comp ((measurePreserving_piCongrLeft _
-          (.ofBijective ((⟨·.1.map succ succ, by grind⟩) ⊕ᵥ (⟨⟨0, succ ·⟩, by simp⟩))
+          (.ofBijective ((⟨·.val.map succ succ, by grind⟩) ⊕ᵥ (⟨⟨0, succ ·⟩, by simp⟩))
           (.of_existsUnique _ ?_))).trans (A _)).symm)).lintegral_comp (α := UpperEntries _ × _)]
         focus congr!
     all_goals first

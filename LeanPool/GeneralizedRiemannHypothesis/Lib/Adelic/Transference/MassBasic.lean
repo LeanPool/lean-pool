@@ -192,8 +192,9 @@ variable {E n : Type*} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : S
 
 instance Space.hasFiniteType_of_isLevel {K} [l : IsLevel K] : HasFiniteType V.Γf K :=
   V.exists_isCompact_finitePart.elim fun _ ⟨c, h⟩ ↦ ⟨(finite_quotient_image_of_isCompact l.isOpen
-  c).of_surjective (⟦·.1.out⟧) (Quot.ind (h · |> fun ⟨_, o, e⟩ ↦
-  ⟨⟨_, _, e, rfl⟩, .symm ((DoubleCoset.eq ..).2 ⟨_, o, (mk_out_eq_mul ..).imp' _ (⟨·.2, ·⟩)⟩)⟩)),
+  c).of_surjective (⟦·.val.out⟧) (Quot.ind (h · |> fun ⟨_, o, e⟩ ↦
+  ⟨⟨_, _, e, rfl⟩,
+      .symm ((DoubleCoset.eq ..).2 ⟨_, o, (mk_out_eq_mul ..).imp' _ (⟨·.property, ·⟩)⟩)⟩)),
   (ConjAct.toConjAct ·⁻¹ |> l.isCompact.preimage_smul |>.inter_left
     V.Γf.isClosed_of_discreteTopology
   |>.finite (.mono ⟨mod_cast inferInstance⟩ inf_le_left)), l.isOpen, l.isCompact⟩
