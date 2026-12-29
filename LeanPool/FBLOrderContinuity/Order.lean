@@ -176,11 +176,11 @@ private theorem weakDual_neighborhood_finite (φ : WeakDual ℝ E)
       ∀ ψ : WeakDual ℝ E, (∀ x ∈ s, |ψ x - φ x| < δ) → ψ ∈ U := by
   classical
   have hEmb : Topology.IsEmbedding (fun θ : WeakDual ℝ E => (θ : E → ℝ)) :=
-    WeakBilin.isEmbedding (by
+    LinearMap.IsWeak.isEmbedding (B := WeakDual.pairing ℝ E) (by
       intro a b hab
       apply ContinuousLinearMap.ext
       intro x
-      simpa only [topDualPairing_apply] using congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
+      exact congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
   rw [hEmb.isInducing.nhds_eq_comap φ] at hU
   obtain ⟨V, hV, hVU⟩ := Filter.mem_comap.mp hU
   rw [nhds_pi] at hV
@@ -1387,12 +1387,11 @@ private theorem weakDual_mem_closure_of_finite_agreement (A : Set (WeakDual ℝ 
   rw [mem_closure_iff_nhds]
   intro U hU
   have hEmb : Topology.IsEmbedding (fun θ : WeakDual ℝ E => (θ : E → ℝ)) :=
-    WeakBilin.isEmbedding (by
+    LinearMap.IsWeak.isEmbedding (B := WeakDual.pairing ℝ E) (by
       intro a b hab
       apply ContinuousLinearMap.ext
       intro x
-      simpa only [topDualPairing_apply] using
-        congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
+      exact congrArg (fun l : E →ₗ[ℝ] ℝ => l x) hab)
   rw [hEmb.isInducing.nhds_eq_comap φ] at hU
   obtain ⟨V, hV, hVU⟩ := Filter.mem_comap.mp hU
   rw [nhds_pi] at hV
@@ -1624,7 +1623,7 @@ theorem compactSupport_continuous {K : Set E} (hK : IsCompact K) :
           dist_zero_right] using φ.2
       exact_mod_cast h)
   · intro x
-    exact (WeakDual.eval_continuous x).comp continuous_subtypeVal
+    exact (WeakDual.continuous_eval continuous_id x).comp continuous_subtypeVal
 
 private theorem compactSupport_le {K : Set E} (hK : IsCompact K)
     (φ : Dual E) {x : E} (hx : x ∈ K) : |φ x| ≤ compactSupport K φ :=
@@ -1676,7 +1675,7 @@ private theorem weakDual_closed_of_pullback [CompleteSpace E] [CompleteSpace F]
   let R : WeakDual ℝ E → WeakDual ℝ F :=
     fun φ => StrongDual.toWeakDual (φ.toStrongDual.comp T)
   have hR : Continuous R := WeakDual.continuous_of_continuous_eval
-    (fun x => WeakDual.eval_continuous (T x))
+    (fun x => WeakDual.continuous_eval continuous_id (T x))
   intro r
   have heq : D ∩ weakDualNormBall r =
       R '' ((R ⁻¹' D) ∩ weakDualNormBall (C * max r 0)) ∩ weakDualNormBall r := by
