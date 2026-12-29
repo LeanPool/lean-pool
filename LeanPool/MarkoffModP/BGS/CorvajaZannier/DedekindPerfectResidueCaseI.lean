@@ -35,6 +35,20 @@ noncomputable section
 open scoped Matrix BigOperators
 open IsDedekindDomain Multiplicative WithZero
 
+/-- If the quotient by a maximal ideal is finite, then the residue field at the maximal ideal of
+a discrete valuation ring localized at that ideal is perfect. -/
+theorem perfectField_residueField_maximalIdeal_of_finite_quotient {A : Type*} [CommRing A]
+    (I : Ideal A) [I.IsMaximal] (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    [Algebra A B] [IsLocalization.AtPrime B I] [Finite (A ⧸ I)] :
+    PerfectField (IsDiscreteValuationRing.maximalIdeal B).asIdeal.ResidueField := by
+  let e := IsLocalization.AtPrime.equivQuotMaximalIdeal I B
+  have : Finite (B ⧸ (IsDiscreteValuationRing.maximalIdeal B).asIdeal) :=
+    Finite.of_injective e.symm e.symm.injective
+  let Q := B ⧸ (IsDiscreteValuationRing.maximalIdeal B).asIdeal
+  have : Finite (IsDiscreteValuationRing.maximalIdeal B).asIdeal.ResidueField :=
+    IsLocalization.finite Q (nonZeroDivisors Q)
+  exact PerfectField.ofFinite
+
 variable {R L : Type*} [CommRing R] [IsDedekindDomain R]
   [IsDiscreteValuationRing R] [Field L] [Algebra R L]
   [IsFractionRing R L]

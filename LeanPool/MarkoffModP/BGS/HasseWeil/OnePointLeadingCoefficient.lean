@@ -469,6 +469,12 @@ local instance onePointCancellationInfinityConstantTowerToField :
   rw [IsScalarTower.algebraMap_apply K (RatFunc K) L]
   rfl
 
+/-- A height-one order on a fraction field agrees with the order on the canonical fraction ring. -/
+private theorem finitePlaceOrder_fractionRing_symm {R F : Type*} [CommRing R] [IsDedekindDomain R]
+    [Field F] [Algebra R F] [IsFractionRing R F] (q : HeightOneSpectrum R) (x : F) :
+    finitePlaceOrder q ((FractionRing.algEquiv R F).symm x) = finitePlaceOrder q x := by
+  rw [← fractionRingAlgEquiv_finitePlaceOrder_eq (L := F) q, AlgEquiv.apply_symm_apply]
+
 omit [DecidableEq K] in
 omit [Fintype K] in
 private theorem finiteExtensionPrincipalDivisor_inr_eq_finitePlaceOrder
@@ -478,12 +484,7 @@ private theorem finiteExtensionPrincipalDivisor_inr_eq_finitePlaceOrder
         (primeOverHeightOne (ratFuncInfinityPlace K) P) x := by
   classical
   rw [finiteExtensionPrincipalDivisor_inr]
-  symm
-  simpa [ratFuncInfinityIntegralClosureFractionRingEquiv] using
-    fractionRingAlgEquiv_finitePlaceOrder_eq
-      (R := RatFuncInfinityIntegralClosure K L) (L := L)
-      (primeOverHeightOne (ratFuncInfinityPlace K) P)
-      ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm x)
+  exact finitePlaceOrder_fractionRing_symm (primeOverHeightOne (ratFuncInfinityPlace K) P) x
 
 omit [Fintype K] in
 /-- At a degree-one exhaustive place, equal-order nonzero functions admit a
