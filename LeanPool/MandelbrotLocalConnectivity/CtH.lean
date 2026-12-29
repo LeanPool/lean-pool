@@ -110,19 +110,19 @@ theorem level (i : ZMod p) : ∀ (n : ℕ) (z : ℂ), ft F 0 n z ∈ R.W i → C
       · obtain ⟨g1, g2⟩ := (R.dbl n).card_pre f1 hc
         exact ⟨g1, by rw [g2]; omega⟩
 
-lemma Disk.cell (Y : R.Disk) : Cell Y.1.2 := by
-  obtain ⟨z, hz, h⟩ := Y.2
+lemma Disk.cell (Y : R.Disk) : Cell Y.val.2 := by
+  obtain ⟨z, hz, h⟩ := Y.property
   rw [← h]
   exact (R.level _ n z hz).1
 
-lemma Disk.fib (Y : R.Disk) (w : ℂ) : (Y.1.2 ∩ ft F 0 n ⁻¹' {w}).Finite ∧ (Y.1.2 ∩ ft F 0 n ⁻¹'
-    {w}).ncard ≤ 2 ^ #{k ∈ Finset.range n | ((k : ℕ) + 1 : ZMod p) = Y.1.1} := by
-  obtain ⟨z, hz, h⟩ := Y.2
+lemma Disk.fib (Y : R.Disk) (w : ℂ) : (Y.val.2 ∩ ft F 0 n ⁻¹' {w}).Finite ∧ (Y.val.2 ∩ ft F 0 n ⁻¹'
+    {w}).ncard ≤ 2 ^ #{k ∈ Finset.range n | ((k : ℕ) + 1 : ZMod p) = Y.val.1} := by
+  obtain ⟨z, hz, h⟩ := Y.property
   rw [← h]
   exact (R.level _ n z hz).2 w
 
-lemma fib_le_deg (Y : R.Disk) (w : ℂ) : (Y.1.2 ∩ ft F 0 n ⁻¹' { w }).ncard ≤ R.deg Y :=
-  le_ciSup (f := fun w => (Y.1.2 ∩ ft F 0 n ⁻¹' { w }).ncard)
+lemma fib_le_deg (Y : R.Disk) (w : ℂ) : (Y.val.2 ∩ ft F 0 n ⁻¹' { w }).ncard ≤ R.deg Y :=
+  le_ciSup (f := fun w => (Y.val.2 ∩ ft F 0 n ⁻¹' { w }).ncard)
     ⟨_, by rintro _ ⟨w, rfl⟩; exact (Y.fib R w).2⟩ w
 
 /-- **`DiskGoal` holds.** -/

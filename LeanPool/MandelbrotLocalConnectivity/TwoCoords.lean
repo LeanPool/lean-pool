@@ -14,6 +14,7 @@ public import Mathlib.Topology.LocalAtTarget
 public import LeanPool.MandelbrotLocalConnectivity.Passage
 public import LeanPool.MandelbrotLocalConnectivity.FirstStep
 public import LeanPool.MandelbrotLocalConnectivity.Chains
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! # The incoming coordinate and the outgoing function at the root
 
@@ -406,12 +407,12 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
     (hp : F p ∈ V') (hloc : IsLocalHomeomorphOn F (connectedComponentIn (F ⁻¹' V') p)) :
     IsCoveringMap
       (fun x : connectedComponentIn (F ⁻¹' V') p =>
-        (⟨F x, connectedComponentIn_subset (F ⁻¹' V') p x.2⟩ : V')) :=
+        (⟨F x, connectedComponentIn_subset (F ⁻¹' V') p x.property⟩ : V')) :=
   by
   set V := connectedComponentIn (F ⁻¹' V') p with hV
   have hVo : IsOpen V := (hV'.preimage hFc).connectedComponentIn
   have hVs : V ⊆ F ⁻¹' V' := connectedComponentIn_subset _ _
-  set q : V → V' := fun x => ⟨F x, hVs x.2⟩ with hq
+  set q : V → V' := fun x => ⟨F x, hVs x.property⟩ with hq
   have hqc : Continuous q := (hFc.comp continuous_subtypeVal).subtype_mk _
   have hclosed : IsClosedMap q :=
     by
@@ -426,7 +427,7 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
         rw [hV, connectedComponentIn_eq_image (show p ∈ F ⁻¹' V' from hp)]
         simp only [mem_ofPred_eq, mem_image, Subtype.exists, exists_and_right,
           exists_eq_right]
-        exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.2, h⟩⟩
+        exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.property, h⟩⟩
       rw [this]; exact isClosed_connectedComponent
     exact h1.comp h2
   have hf : ∀ x ∈ (univ : Set V'), (q ⁻¹' { x }).Finite := fun x _ =>
@@ -440,7 +441,7 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
     have h2 :=
       hloc.comp (f := ((↑) : V → ℂ)) (s := univ)
         hVo.isOpenEmbedding_subtypeVal.isLocalHomeomorph.isLocalHomeomorphOn
-        (fun x _ => x.2)
+        (fun x _ => x.property)
     exact isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.2 h2
   exact
     isCoveringMap_iff_isCoveringMapOn_univ.2
@@ -465,7 +466,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
   have hVo : IsOpen V := hpre.connectedComponentIn
   have hVs : V ⊆ P.eval ⁻¹' V' := connectedComponentIn_subset _ _
   have hpV : p ∈ V := mem_connectedComponentIn hp
-  let q : V → V' := fun x => ⟨P.eval x, hVs x.2⟩
+  let q : V → V' := fun x => ⟨P.eval x, hVs x.property⟩
   have hcov : IsCoveringMap q :=
     comp_covering hPc P.isClosedMap_eval (fiber_finite P hP) hφ.isOpen hp fun x hx =>
       ⟨((P.hasStrictDerivAt x).hasStrictFDerivAt_equiv (hne x hx)).toOpenPartialHomeomorph
@@ -477,7 +478,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
   have : ContractibleSpace Hp := convex_Hp.contractibleSpace ⟨I, I_mem⟩
   have : LocallyPathConnectedSpace Hp := isOpen_Hp.locallyPathConnectedSpace
   let g : C(Hp, V') :=
-    ⟨fun w => ⟨φ w, hφ.mem w.2⟩,
+    ⟨fun w => ⟨φ w, hφ.mem w.property⟩,
       (continuousOn_iff_continuous_domRestrict.1 hφ.diff.continuousOn).subtype_mk _⟩
   have ha : Conf.inv φ (P.eval p) ∈ Hp := hφ.inv_mem hp
   obtain ⟨Λ, ⟨hΛ0, hΛ⟩, -⟩ :=
@@ -485,7 +486,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
       (Subtype.ext (hφ.map_inv hp).symm)
   let ψ : ℂ → ℂ := fun w => if h : w ∈ Hp then (Λ ⟨w, h⟩ : ℂ) else 0
   have hψ : ∀ w (h : w ∈ Hp), ψ w = Λ ⟨w, h⟩ := fun w h => dite_eq_left h
-  have hψV : ∀ w ∈ Hp, ψ w ∈ V := fun w h => by rw [hψ w h]; exact (Λ ⟨w, h⟩).2
+  have hψV : ∀ w ∈ Hp, ψ w ∈ V := fun w h => by rw [hψ w h]; exact (Λ ⟨w, h⟩).property
   have hPψ : ∀ w ∈ Hp, P.eval (ψ w) = φ w := fun w h => by
     rw [hψ w h]
     exact congrArg Subtype.val (congrFun hΛ ⟨w, h⟩)
@@ -493,7 +494,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
     by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp Λ.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hψ _ y.2]; rfl
+    rw [domRestrict_apply, hψ _ y.property]; rfl
   have hψi : InjOn ψ Hp := fun a ha b hb h => hφ.inj ha hb (by rw [← hPψ a ha, h, hPψ b hb])
   have hψd : DifferentiableOn ℂ ψ Hp := fun w hw => by
     -- `P ∘ ψ = φ` with `P' ≠ 0`
@@ -1516,7 +1517,7 @@ PROVED where used (`RootActual.rootHyp`); the labels give the origin. -/
 structure RootHyp {ι : Type*} (R : ι → Root) (S : ι → ℕ → Comp) (r : ℝ) : Prop where
   h_pos : ∀ i, 0 < (R i).h
   h_lt : ∀ i, (R i).h < (R i).n
-  passage : PassageHyp (fun p : {p : ι × ℕ // p.2 < (R p.1).n} => S p.1.1 p.1.2) r
+  passage : PassageHyp (fun p : {p : ι × ℕ // p.2 < (R p.1).n} => S p.val.1 p.val.2) r
   k_eq : ∀ i m, (S i m).k = (R i).k
   F_root : ∀ i m, (S i m).F 0 = (R i).F
   z0_root : ∀ i m, (S i m).z0 0 = (R i).z m
@@ -5297,10 +5298,10 @@ lemma Conf.isSimplyConnected {φ : ℂ → ℂ} {V : Set ℂ} (h : Conf φ V) : 
     have : ContractibleSpace Hp := convex_Hp.contractibleSpace ⟨I, I_mem⟩
     exact (inferInstance : SimplyConnectedSpace Hp)
   have h2 : Hp ≃ₜ V :=
-    { toFun := fun z => ⟨φ z, h.mem z.2⟩
-      invFun := fun z => ⟨Conf.inv φ z, h.inv_mem z.2⟩
-      left_inv := fun z => Subtype.ext (h.inv_map z.2)
-      right_inv := fun z => Subtype.ext (h.map_inv z.2)
+    { toFun := fun z => ⟨φ z, h.mem z.property⟩
+      invFun := fun z => ⟨Conf.inv φ z, h.inv_mem z.property⟩
+      left_inv := fun z => Subtype.ext (h.inv_map z.property)
+      right_inv := fun z => Subtype.ext (h.map_inv z.property)
       continuous_toFun := (h.diff.continuousOn.domRestrict).subtype_mk _
       continuous_invFun := (h.inv_diff.continuousOn.domRestrict).subtype_mk _ }
   exact (h2.toHomotopyEquiv.simplyConnectedSpace_iff).1 h1

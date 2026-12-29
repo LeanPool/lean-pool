@@ -665,7 +665,7 @@ private lemma globalMaximalFunction_preimage_finite
     (hα : 0 < α) (hf : BoundedFiniteSupport f) :
     volume (globalMaximalFunction volume 1 f ⁻¹' Ioi α) < ∞ := by
   have : eLpNorm (globalMaximalFunction _ _ _) _ volume < ∞ :=
-    hasStrongType_maximalFunction one_pos one_lt_two f (hf.memLp 2) |>.2.trans_lt <|
+    hasStrongType_maximalFunction one_pos one_lt_two f (hf.memLp 2).eLpNorm_lt_top |>.2.trans_lt <|
     mul_lt_top coe_lt_top (hf.memLp 2).eLpNorm_lt_top
   contrapose! this
   set s := (globalMaximalFunction volume 1 f ⁻¹' Ioi α)

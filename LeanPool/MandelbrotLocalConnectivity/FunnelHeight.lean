@@ -699,7 +699,7 @@ theorem apriori_of_amplification (h31 : Theorem31) :
   refine ⟨b, hb, Ds, hDs, fun T hT w i hi y => ?_⟩
   obtain ⟨K, h, P, χ, J, m, H⟩ := hT w i hi y
   have hc : ‖((T.comp (w ++ [i]) y : M) : ℂ)‖ ≤ 2 := by
-    simpa using M_subset (T.comp (w ++ [i]) y).2
+    simpa using M_subset (T.comp (w ++ [i]) y).property
   obtain ⟨H1, H2⟩ := H.hyps hc
   obtain ⟨V, V', R⟩ := key _ _ _ _ _ _ _ _ _ _ _ H1 H2 le_rfl hκs.le hb
   have hp0 := H.funnels.p_pos

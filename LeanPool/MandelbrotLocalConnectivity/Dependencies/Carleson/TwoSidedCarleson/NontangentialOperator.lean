@@ -918,7 +918,7 @@ theorem simple_nontangential_operator (ha : 4 ≤ a)
     HasStrongType (globalMaximalFunction (X := X) (ε := ℂ) volume 1) 2 2 _ _ _ :=
     hasStrongType_maximalFunction (p₁ := 1) zero_lt_one one_lt_two
   norm_cast at hst_gmf
-  have hst_gmf_g := hst_gmf g (hg.memLp 2)
+  have hst_gmf_g := hst_gmf g (hg.memLp 2).eLpNorm_lt_top
   have aesm_gmf_g :=
     hst_gmf_g.1 -- for fun_prop
   have hst_gmf_czg := hst_gmf (czOperator K r g) ((hT r hr).memLp hg)
