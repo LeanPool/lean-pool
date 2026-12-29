@@ -101,7 +101,7 @@ private theorem upper_det_representative (P : Measure (Config 1)) (b : UpperZero
   exact EReal.coe_eq_coe_iff.mpr (hk.symm.trans (congrArg (fun f : Field => f z) eqVU))
 
 private theorem upper_penalized_limit_convex_part1 (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (_hF : UsefulLaw F) (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
+    (_hF : UsefulLaw F) (P : Measure (Config (1 : ℕ)))
     (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ)
     (σ : ℤ) (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (N : ℕ → ℕ) (h : ℝ) (_hh : (0 : ℝ) < h)
     (mode : ScPenaltyChoice) (lam : ℝ)

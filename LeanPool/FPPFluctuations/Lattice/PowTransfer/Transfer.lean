@@ -164,7 +164,7 @@ private abbrev PowTransferOfRegularContactOfPredictableCopyOfInputsConclusion
 
 open scoped Classical in
 private theorem pow_transfer_of_regularContact_of_predictableCopy_of_inputs_core_part1
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (F : Measure ℝ≥0)
     (_hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
     (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
     [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (κ a : ℝ)
