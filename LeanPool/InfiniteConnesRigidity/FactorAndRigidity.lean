@@ -2707,20 +2707,20 @@ private theorem invariantDual_detection_measure
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private def boxDetectionSet (N : ℕ) : Set (X × Y) :=
   ⋃ v : {v : V // ∀ i, v i ∈ Polynomial.degreeLT (ZMod 2) N},
-    dualDetectionSet v.1
+    dualDetectionSet v.val
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem boxDetectionSet_measurable (N : ℕ) :
     MeasurableSet (boxDetectionSet N) := by
   exact MeasurableSet.iUnion fun v ↦
-    dualDetectionSet_measurable v.1
+    dualDetectionSet_measurable v.val
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem monotone_boxDetectionSet : Monotone boxDetectionSet := by
   intro n m hnm z hz
   obtain ⟨v, hv⟩ := Set.mem_iUnion.mp hz
   exact Set.mem_iUnion.mpr
-    ⟨⟨v.1, fun i ↦ Polynomial.degreeLT_mono hnm (v.2 i)⟩, hv⟩
+    ⟨⟨v.val, fun i ↦ Polynomial.degreeLT_mono hnm (v.property i)⟩, hv⟩
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem exists_boundedPolynomialVector (v : V) :
@@ -2764,7 +2764,7 @@ private theorem iUnion_boxDetectionSet :
     have hzzero : z = (0, 0) := by simpa only [mem_singleton_iff] using hzero
     obtain ⟨N, hzN⟩ := Set.mem_iUnion.mp hz
     obtain ⟨v, hv⟩ := Set.mem_iUnion.mp hzN
-    change dualDetects z v.1 at hv
+    change dualDetects z v.val at hv
     simp only [dualDetects, hzzero, LinearMap.zero_apply, ne_eq, not_true_eq_false, or_self] at hv
   · intro hz
     have hne : z ≠ (0, 0) := by simpa only [ne_eq, mem_compl_iff, mem_singleton_iff] using hz
@@ -2823,7 +2823,7 @@ private theorem invariantDual_boxDetection_bound
             (polynomialVectorVal v))).card := by
     intro z hz
     obtain ⟨w, hw⟩ := Set.mem_iUnion.mp hz
-    let v : BinaryPolynomialVector N := fun i ↦ ⟨w.1 i, w.2 i⟩
+    let v : BinaryPolynomialVector N := fun i ↦ ⟨w.val i, w.property i⟩
     have hv : z ∈ dualDetectionSet (polynomialVectorVal v) := hw
     have hseventh := character_truncated_detection_primitive_seventh
       N hN z ⟨v, hv⟩
@@ -4086,7 +4086,7 @@ private theorem groupFactorUnitary_vacuum
         map_one, SemidirectProduct.left_inr, mul_one, SemidirectProduct.one_left, ofAdd_eq_one,
         SemidirectProduct.mul_right, SemidirectProduct.right_inr, one_mul,
         SemidirectProduct.one_right, hh, and_false, not_false_eq_true, Pi.single_eq_of_ne,
-        ZeroMemClass.coe_zero, Pi.zero_apply]
+        FunLike.coe_zero, Pi.zero_apply]
     rw [hcoord, map_zero]
     simp only [crossedVacuum, lp.single_apply, ne_eq, hh, not_false_eq_true, Pi.single_eq_of_ne]
 
