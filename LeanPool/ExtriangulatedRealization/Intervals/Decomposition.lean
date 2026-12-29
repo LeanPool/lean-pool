@@ -50,7 +50,7 @@ instance (U : Set (WithBot I)) [U.OrdConnected] (t : WithBot I) :
 
 lemma intervalRep_subsingleton {U : Set (WithBot I)} [U.OrdConnected] {t : WithBot I}
     (ht : t ∉ U) : Subsingleton ((intervalRep U : Rep k I).obj t) :=
-  ⟨fun _ _ => funext fun x => absurd x.2 ht⟩
+  ⟨fun _ _ => funext fun x => absurd x.property ht⟩
 
 /-- An interval whose trace on `I` is `{t ≤ e}` with `e ∈ E` is good. -/
 lemma isGood_intervalRep_of_trace (U : Set (WithBot I)) [U.OrdConnected] (e : I) (he : e ∈ E)
