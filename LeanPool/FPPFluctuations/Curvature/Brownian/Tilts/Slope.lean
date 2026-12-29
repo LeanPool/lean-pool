@@ -275,7 +275,7 @@ private theorem respTilt_slope_scales_of_useful_of_inputs_part1 (μ : PtNorm (1 
                     r ≤ s →
                       c * (s / r) ^ aux1 * scaleR μ r t ≤ scaleR μ s t ∧
                         scaleR μ s t ≤ C * (s / r) ^ aux2 * scaleR μ r t)
-    (_hd : Differentiable ℝ (slopeCost μ)) (a : ℝ) (ha : (0 : ℝ) < a)
+    (hd : Differentiable ℝ (slopeCost μ)) (a : ℝ) (ha : (0 : ℝ) < a)
     (hgrowth : ∀ (t : ℝ),
           |t| ≤ (5 / 4 : ℝ) →
             ∀ (r s : ℝ),
@@ -285,43 +285,43 @@ private theorem respTilt_slope_scales_of_useful_of_inputs_part1 (μ : PtNorm (1 
                     scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧
                       a * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t) :
     let g : ℝ → ℝ := deriv (slopeCost μ)
-    ∀ (_hg : Monotone g),
+    ∀ (hg : Monotone g),
     ∀ (A : ℝ),
-    ∀ (_hA : (1 : ℝ) ≤ A),
-    ∀ (_hA0 : (0 : ℝ) < A),
+    ∀ (hA : (1 : ℝ) ≤ A),
+    ∀ (hA0 : (0 : ℝ) < A),
     let δ : ℝ := min ((1 / 4 : ℝ) / A) (u₀ / (A + (1 : ℝ)))
     ∀ (S : ℝ),
-    ∀ (_hS : ∀ (b : ℝ), S ≤ b → B * b ^ (-γ) ≤ δ),
+    ∀ (hS : ∀ (b : ℝ), S ≤ b → B * b ^ (-γ) ≤ δ),
     let s₀ : ℝ := max (1 : ℝ) S
-    ∀ (_hs₀ : (1 : ℝ) ≤ s₀),
-    ∀ (_hsmall : ∀ (s : ℝ), s₀ ≤ s → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → scaleU μ s t ≤ δ),
+    ∀ (hs₀ : (1 : ℝ) ≤ s₀),
+    ∀ (hsmall : ∀ (s : ℝ), s₀ ≤ s → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → scaleU μ s t ≤ δ),
     ∀ (k₀ : ℕ),
-    ∀ (_hk₀ : ∀ (b : ℕ), k₀ ≤ b → s₀ ≤ ↑b ^ (20 : ℕ)),
+    ∀ (hk₀ : ∀ (b : ℕ), k₀ ≤ b → s₀ ≤ ↑b ^ (20 : ℕ)),
     let M : ℝ := max (1 : ℝ) (max (B * √s₀ / a) (C * (C * (A + (1 : ℝ)) ^ q) / c))
-    ∀ (_hM : (1 : ℝ) ≤ M),
-    ∀ (_hM0 : (0 : ℝ) < M),
-    ∀ (_hSM : B * √s₀ / a ≤ M),
-    ∀ (_hCM : C * (C * (A + (1 : ℝ)) ^ q) / c ≤ M),
+    ∀ (hM : (1 : ℝ) ≤ M),
+    ∀ (hM0 : (0 : ℝ) < M),
+    ∀ (hSM : B * √s₀ / a ≤ M),
+    ∀ (hCM : C * (C * (A + (1 : ℝ)) ^ q) / c ≤ M),
     ∀ (k : ℕ),
-    ∀ (_hk : k₀ ≤ k),
+    ∀ (hk : k₀ ≤ k),
     ∀ (t : ℝ),
-    ∀ (_ht : |t| ≤ (1 : ℝ)),
+    ∀ (ht : |t| ≤ (1 : ℝ)),
     let n : ℝ := ↑k ^ (20 : ℕ)
-    ∀ (_hnS : s₀ ≤ n),
-    ∀ (_ht' : |t| ≤ (5 / 4 : ℝ)),
+    ∀ (hnS : s₀ ≤ n),
+    ∀ (ht' : |t| ≤ (5 / 4 : ℝ)),
     let v : ℝ := A * scaleU μ n t
-    ∀ (_hnv : scaleU μ n t ≤ δ),
-    ∀ (_hvquarter : v ≤ (1 / 4 : ℝ)),
-    ∀ (_hlarge : ∀ (s : ℝ),
+    ∀ (hnv : scaleU μ n t ≤ δ),
+    ∀ (hvquarter : v ≤ (1 / 4 : ℝ)),
+    ∀ (hlarge : ∀ (s : ℝ),
           s₀ ≤ s → ∀ (w : ℝ), |w| ≤ (5 / 4 : ℝ) → (A + (1 : ℝ)) * scaleU μ s w ≤ u₀),
     ∀ (tq : ℝ),
-    ∀ (_htq : tq ∈ Icc (t - v) (t + v)),
-    ∀ (_hdist : |tq - t| ≤ v),
-    ∀ (_hq : |tq| ≤ (5 / 4 : ℝ)),
+    ∀ (htq : tq ∈ Icc (t - v) (t + v)),
+    ∀ (hdist : |tq - t| ≤ v),
+    ∀ (hq : |tq| ≤ (5 / 4 : ℝ)),
     ∀ (s : ℝ),
-    ∀ (_hs : (1 : ℝ) ≤ s),
-    ∀ (_hsn : s ≤ n),
-    ∀ (_hs0 : (0 : ℝ) < s),
+    ∀ (hs : (1 : ℝ) ≤ s),
+    ∀ (hsn : s ≤ n),
+    ∀ (hs0 : (0 : ℝ) < s),
     scaleR μ s tq ≤ M * scaleR μ s t ∧ scaleR μ s t ≤ M * scaleR μ s tq := by
   intro g hg A hA hA0 δ S hS s₀ hs₀ hsmall k₀ hk₀ M hM hM0 hSM hCM k hk t ht n hnS ht' v hnv
     hvquarter hlarge tq htq hdist hq s hs hsn hs0

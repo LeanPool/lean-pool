@@ -155,7 +155,7 @@ private abbrev ScTightLocFarConclusion (P : Measure (Config 1)) (μ : PtNorm 1)
 
 private theorem sc_tight_loc_far_core_hE (F : Measure ℝ≥0)
     (hexp : ∃ (b : ℝ), 0 < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
-    (hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < 1 / 2) (P : Measure (Config 1))
+    (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < 1 / 2) (P : Measure (Config 1))
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (d H B D : ℝ) (hd : 0 < d) (hH : 0 < H) (C : ℝ)
     (hconc : ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ (x y :
@@ -168,22 +168,22 @@ private theorem sc_tight_loc_far_core_hE (F : Measure ℝ≥0)
         (↑(passageTime ω x y) : ℝ) ∂P ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point y - point x)
         + aux2 * √‖point y - point x‖ * Real.log (2 + ‖point y - point x‖)) :
     let e : ℝ := 1 / (1 + 6 * H / d)
-    ∀ (κ : ℝ) (u₀ : ℝ) (hκ : 0 < κ)
-      (hgap : ∀ (t u a b : ℝ), |t| ≤ 2 → 0 < u → u ≤ u₀ → 0 ≤ a → e * (|a| + |b|) ≤ |b - t * a| →
+    ∀ (κ : ℝ) (u₀ : ℝ) (_hκ : 0 < κ)
+      (_hgap : ∀ (t u a b : ℝ), |t| ≤ 2 → 0 < u → u ≤ u₀ → 0 ≤ a → e * (|a| + |b|) ≤ |b - t * a| →
           a * slopeCost μ t + symmSecant μ t u * (b - t * a) + κ * (|a| + |b|) ≤ ((↑μ : Seminorm ℝ
           (Pt 1)) : Pt 1 → ℝ) (pt2 a b)),
     let J : ℝ := 1 + (2 * H + 2) * (8 / d)
-    ∀ (hJ : 0 < J) (δ : ℝ) (hδ : 0 < δ)
-      (hscale : ∀ {R r : ℝ}, 0 ≤ r → r ≤ R → C * (√(r * (δ * R)) + δ * R) ≤ κ / 2 * R),
+    ∀ (_hJ : 0 < J) (δ : ℝ) (_hδ : 0 < δ)
+      (_hscale : ∀ {R r : ℝ}, 0 ≤ r → r ≤ R → C * (√(r * (δ * R)) + δ * R) ≤ κ / 2 * R),
     let g : ℤ → ℝ := fun (k : ℤ) ↦ Real.exp (-(δ / J) * |(↑k : ℝ)|)
-    ∀ (T : ℝ) (n₀ : ℕ) (hn₀ : max T (J / δ) ≤ (↑n₀ : ℝ)) (c : ScStripFrame) (hn : n₀ ≤ c.n)
-      (ht : |c.t| ≤ 2) (o : Vertex 1) (a : ℤ) (ha : 0 ≤ a) (haH : (↑a : ℝ) ≤ H * (↑c.n : ℝ))
+    ∀ (T : ℝ) (n₀ : ℕ) (_hn₀ : max T (J / δ) ≤ (↑n₀ : ℝ)) (c : ScStripFrame) (_hn : n₀ ≤ c.n)
+      (_ht : |c.t| ≤ 2) (o : Vertex 1) (a : ℤ) (_ha : 0 ≤ a) (_haH : (↑a : ℝ) ≤ H * (↑c.n : ℝ))
       (rev : Bool),
     let n : ℝ := (↑c.n : ℝ)
     let w : ℝ := c.width μ
-    ∀ (hn₁ : 1 ≤ n) (hnpos : 0 < n) (hwpos : 0 < w) (hu : c.width μ / n ≤ u₀)
-      (hBw₁ : B * c.width μ ≤ n) (hBw₂ : B * c.width μ ≤ d * n / 2)
-      (hDQ : D * c.Q ≤ κ * d * n / 16) (hnn : (↑n₀ : ℝ) ≤ n) (hnJ : J / δ ≤ n),
+    ∀ (_hn₁ : 1 ≤ n) (_hnpos : 0 < n) (_hwpos : 0 < w) (_hu : c.width μ / n ≤ u₀)
+      (_hBw₁ : B * c.width μ ≤ n) (_hBw₂ : B * c.width μ ≤ d * n / 2)
+      (_hDQ : D * c.Q ≤ κ * d * n / 16) (_hnn : (↑n₀ : ℝ) ≤ n) (_hnJ : J / δ ≤ n),
     let E : ℤ × ℤ → ℤ → Set (Config 1) := fun (il : ℤ × ℤ) (k : ℤ) ↦ {ω : Config 1 |
         let i := il.1;
         let l := il.2;

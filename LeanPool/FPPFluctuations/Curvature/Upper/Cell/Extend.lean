@@ -221,34 +221,34 @@ private theorem extend_combine_tails {p₁ p₂ p₃ : ℝ≥0∞} {C G v : ℝ}
   apply ENNReal.ofReal_le_ofReal
   nlinarith only [mul_le_mul_of_nonneg_right hC (Real.exp_nonneg (-v))]
 
-private theorem extend_core_hboundB (μ : PtNorm (1 : ℕ)) (ρ c : ℝ) (_hc : (0 : ℝ) < c) :
+private theorem extend_core_hboundB (μ : PtNorm (1 : ℕ)) (ρ c : ℝ) (hc : (0 : ℝ) < c) :
     let L : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
     ∀ (N₀ : ℕ),
-    ∀ (_hN₀ : (1 : ℕ) ≤ N₀),
+    ∀ (hN₀ : (1 : ℕ) ≤ N₀),
     ∀ (N : ℕ),
     ∀ (n : ℕ),
     ∀ (Z : ℝ),
     ∀ (t : ℝ),
-    ∀ (_hn : max N₀ N ≤ n),
-    ∀ (_hZ : (1 : ℝ) ≤ Z),
+    ∀ (hn : max N₀ N ≤ n),
+    ∀ (hZ : (1 : ℝ) ≤ Z),
     let Q : ℝ := envelopeB μ ρ Z (↑n : ℝ) t
     let w : ℝ := scWidth μ (↑n : ℝ) t Q
     ∀ (b : ℝ),
-    ∀ (_hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨
+    ∀ (hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨
           ∀ (j : ℝ), slopeCost μ t + b * (j - t) ≤ slopeCost μ j),
-    ∀ (_hn₀ : N₀ ≤ n),
-    ∀ (_hn₁ : (1 : ℕ) ≤ n),
-    ∀ (_hnR : (0 : ℝ) < (↑n : ℝ)),
+    ∀ (hn₀ : N₀ ≤ n),
+    ∀ (hn₁ : (1 : ℕ) ≤ n),
+    ∀ (hnR : (0 : ℝ) < (↑n : ℝ)),
     let z : ℝ := Z
-    ∀ (_hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t),
-    ∀ (_hp : |symmSecant μ t
+    ∀ (hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t),
+    ∀ (hp : |symmSecant μ t
                 (scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) / (↑n : ℝ))| +
             envelopeB μ ρ z (↑n : ℝ) t /
               scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) ≤
           ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))),
-    ∀ (_hQ : (0 : ℝ) < Q),
-    ∀ (_hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q),
-    ∀ (_heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q),
+    ∀ (hQ : (0 : ℝ) < Q),
+    ∀ (hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q),
+    ∀ (heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q),
     |b| ≤ L := by
   intro L N₀ hN₀ N n Z t hn hZ Q w b hb hn₀ hn₁ hnR z hQlow hp hQ hw heq
   rcases hb with rfl | hsupp
@@ -259,16 +259,15 @@ private theorem extend_core_hboundB (μ : PtNorm (1 : ℕ)) (ρ c : ℝ) (_hc : 
     rw [sub_sub_cancel] at htri
     linarith only [htri, hgap, hp]
 
-private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 : ℝ) < ρ)
-    (_hρ' : ρ < (1 / 2 : ℝ)) (c₁ : ℝ) (_hc₁ : (0 : ℝ) < c₁)
-    (G Bpair : ℝ) (_hBpair : (0 : ℝ) < Bpair)
-    (c : ℝ) (_hc : (0 : ℝ) < c) :
+private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (hρ : (0 : ℝ) < ρ)
+    (hρ' : ρ < (1 / 2 : ℝ)) (c₁ : ℝ) (hc₁ : (0 : ℝ) < c₁) (G Bpair : ℝ) (hBpair : (0 : ℝ) < Bpair)
+    (c : ℝ) (hc : (0 : ℝ) < c) :
     let M : ℝ := (2 : ℝ) * Bpair * ((1 : ℝ) + c⁻¹)
     ∀ (θ : ℝ),
     ∀ (a₀ : ℝ),
-    ∀ (_ha₀ : (0 : ℝ) < a₀),
+    ∀ (ha₀ : (0 : ℝ) < a₀),
     ∀ (N₀ : ℕ),
-    ∀ (_hN₀ : (1 : ℕ) ≤ N₀),
+    ∀ (hN₀ : (1 : ℕ) ≤ N₀),
     let T : ℝ := max ((20 : ℝ) / (c₁ * a₀)) ((2 : ℝ) / (θ * a₀))
     ∀ (N : ℕ),
     ∀ (n : ℕ),
@@ -276,9 +275,9 @@ private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ :
     ∀ (x : ℝ),
     ∀ (t : ℝ),
     ∀ (a : ℝ),
-    ∀ (_hn : max N₀ N ≤ n),
-    ∀ (_ha₀a : a₀ ≤ a),
-    ∀ (_hZ : (1 : ℝ) ≤ Z),
+    ∀ (hn : max N₀ N ≤ n),
+    ∀ (ha₀a : a₀ ≤ a),
+    ∀ (hZ : (1 : ℝ) ≤ Z),
     let Q : ℝ := envelopeB μ ρ Z (↑n) t
     let w : ℝ := scWidth μ (↑n) t Q
     ∀ (b : ℝ),
@@ -289,32 +288,32 @@ private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ :
     ∀ (y₂ : ℝ),
     let r : ℝ := r₂ - r₁ + (2 : ℝ) * a
     let y : ℝ := y₂ - y₁
-    ∀ (_hr : c₁ * a ≤ r),
+    ∀ (hr : c₁ * a ≤ r),
     ∀ (v : ℝ),
-    ∀ (_hn₀ : N₀ ≤ n),
-    ∀ (_hn₁ : (1 : ℕ) ≤ n),
-    ∀ (_hnR : (0 : ℝ) < ↑n),
-    ∀ (_ha : (0 : ℝ) < a),
-    ∀ (_hr₀ : (0 : ℝ) < r),
+    ∀ (hn₀ : N₀ ≤ n),
+    ∀ (hn₁ : (1 : ℕ) ≤ n),
+    ∀ (hnR : (0 : ℝ) < ↑n),
+    ∀ (ha : (0 : ℝ) < a),
+    ∀ (hr₀ : (0 : ℝ) < r),
     let z : ℝ := Z
-    ∀ (_hz : (1 : ℝ) ≤ z),
-    ∀ (_hQlow : c * z ^ (2 : ℕ) * ↑n ^ ρ ≤ envelopeB μ ρ z (↑n) t),
-    ∀ (_hQ : (0 : ℝ) < Q),
-    ∀ (_hnT : T ≤ ↑n),
+    ∀ (hz : (1 : ℝ) ≤ z),
+    ∀ (hQlow : c * z ^ (2 : ℕ) * ↑n ^ ρ ≤ envelopeB μ ρ z (↑n) t),
+    ∀ (hQ : (0 : ℝ) < Q),
+    ∀ (hnT : T ≤ ↑n),
     let S : ℝ := ↑n * r
-    ∀ (_hS : (20 : ℝ) ≤ S),
+    ∀ (hS : (20 : ℝ) ≤ S),
     let p₁ : Vertex (1 : ℕ) := scCellRound (↑n) t w (r₁ - a, y₁)
     let p₂ : Vertex (1 : ℕ) := scCellRound (↑n) t w (r₂ + a, y₂)
     let d : Vertex (1 : ℕ) := p₂ - p₁
     let k : ℤ := d.2 (0 : Fin (1 : ℕ))
     let s : ℕ := d.1.toNat
-    ∀ (_hR : |↑s - ↑n * r| ≤ (1 : ℝ)),
-    ∀ (_hsR₁ : (1 : ℝ) ≤ ↑s),
-    ∀ (_hratio : ↑s / ↑n ≤ (2 : ℝ) * r),
+    ∀ (hR : |↑s - ↑n * r| ≤ (1 : ℝ)),
+    ∀ (hsR₁ : (1 : ℝ) ≤ ↑s),
+    ∀ (hratio : ↑s / ↑n ≤ (2 : ℝ) * r),
     let B : ℝ := max (v / x) ((v / x) ^ (2 : ℕ))
-    ∀ (_hB : (0 : ℝ) ≤ B),
+    ∀ (hB : (0 : ℝ) ≤ B),
     let W : ℝ := scPairWeight ρ r y
-    ∀ (_hpairError : Bpair * B *
+    ∀ (hpairError : Bpair * B *
             (scPairWeight ρ (↑s / ↑n) y * envelopeB μ ρ z (↑n) t +
               z * max (1 : ℝ) ((↑s / ↑n) ^ (((1 : ℝ) - ρ) / (4 : ℝ)))) ≤
           (2 : ℝ) * Bpair * ((1 : ℝ) + c⁻¹) * B * scPairWeight ρ r y *
@@ -332,7 +331,7 @@ private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ :
               z * max (1 : ℝ) ((↑s / ↑n) ^ (((1 : ℝ) - ρ) / (4 : ℝ)))) <
           |↑(passageTime ω (o + p₁) (o + p₂)) - ↑s * slopeCost μ (↑k / ↑s)|}
     ∀ (ω : Config (1 : ℕ)),
-    ∀ (_hgood : (ω ∉ connBad p₁ (1 : ℝ) ∧ ω ∉ connBad p₂ (-1 : ℝ)) ∧ ω ∉ pairBad),
+    ∀ (hgood : (ω ∉ connBad p₁ (1 : ℝ) ∧ ω ∉ connBad p₂ (-1 : ℝ)) ∧ ω ∉ pairBad),
     ↑s * slopeCost μ (↑k / ↑s) - ↑(passageTime ω (o + p₁) (o + p₂)) ≤ M * B * W * Q := by
   intro M θ a₀ ha₀ N₀ hN₀ T N n Z x t a hn ha₀a hZ Q w b o r₁ y₁ r₂ y₂ r y hr v hn₀ hn₁ hnR ha hr₀
     z hz hQlow hQ hnT S hS p₁ p₂ d k s hR hsR₁ hratio B hB W hpairError H connBad pairBad ω hgood
@@ -344,23 +343,23 @@ private theorem extend_core_hcostPair (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ :
   rw [neg_sub] at hneg
   exact hneg.trans (habs.trans hpairError)
 
-private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 : ℝ) < ρ)
-    (_hρ' : ρ < (1 / 2 : ℝ)) (K c₁ : ℝ) (_hc₁ : (0 : ℝ) < c₁) (G : ℝ) (hG : (0 : ℝ) < G) (Bpair : ℝ)
-    (_hBpair : (0 : ℝ) < Bpair) (c : ℝ) (_hc : (0 : ℝ) < c) :
+private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (hρ : (0 : ℝ) < ρ)
+    (hρ' : ρ < (1 / 2 : ℝ)) (K c₁ : ℝ) (hc₁ : (0 : ℝ) < c₁) (G : ℝ) (hG : (0 : ℝ) < G) (Bpair : ℝ)
+    (hBpair : (0 : ℝ) < Bpair) (c : ℝ) (hc : (0 : ℝ) < c) :
     let L : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
     let M : ℝ := (2 : ℝ) * Bpair * ((1 : ℝ) + c⁻¹)
-    ∀ (_hM : (0 : ℝ) < M),
+    ∀ (hM : (0 : ℝ) < M),
     let C : ℝ := (4 : ℝ) * G + M + ((2 : ℝ) * |K| + (10 : ℝ)) * L + (1 : ℝ)
-    ∀ (_hRounding : (0 : ℝ) ≤ ((2 : ℝ) * |K| + (10 : ℝ)) * L),
-    ∀ (_hCK : (4 : ℝ) * G ≤ C),
-    ∀ (_hCM : M ≤ C),
-    ∀ (_hCL : ((2 : ℝ) * |K| + (10 : ℝ)) * L ≤ C),
+    ∀ (hRounding : (0 : ℝ) ≤ ((2 : ℝ) * |K| + (10 : ℝ)) * L),
+    ∀ (hCK : (4 : ℝ) * G ≤ C),
+    ∀ (hCM : M ≤ C),
+    ∀ (hCL : ((2 : ℝ) * |K| + (10 : ℝ)) * L ≤ C),
     ∀ (θ : ℝ),
     ∀ (a₀ : ℝ),
-    ∀ (_hθ : (0 : ℝ) < θ),
-    ∀ (_ha₀ : (0 : ℝ) < a₀),
+    ∀ (hθ : (0 : ℝ) < θ),
+    ∀ (ha₀ : (0 : ℝ) < a₀),
     ∀ (N₀ : ℕ),
-    ∀ (_hN₀ : (1 : ℕ) ≤ N₀),
+    ∀ (hN₀ : (1 : ℕ) ≤ N₀),
     let T : ℝ := max ((20 : ℝ) / (c₁ * a₀)) ((2 : ℝ) / (θ * a₀))
     ∀ (N : ℕ),
     ∀ (n : ℕ),
@@ -368,15 +367,15 @@ private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 
     ∀ (x : ℝ),
     ∀ (t : ℝ),
     ∀ (a : ℝ),
-    ∀ (_hn : max N₀ N ≤ n),
-    ∀ (_ha₀a : a₀ ≤ a),
-    ∀ (_hZ : (1 : ℝ) ≤ Z),
-    ∀ (_hx : (1 : ℝ) ≤ x),
-    ∀ (_ht : |t| ≤ (1 : ℝ)),
+    ∀ (hn : max N₀ N ≤ n),
+    ∀ (ha₀a : a₀ ≤ a),
+    ∀ (hZ : (1 : ℝ) ≤ Z),
+    ∀ (hx : (1 : ℝ) ≤ x),
+    ∀ (ht : |t| ≤ (1 : ℝ)),
     let Q : ℝ := envelopeB μ ρ Z (↑n : ℝ) t
     let w : ℝ := scWidth μ (↑n : ℝ) t Q
     ∀ (b : ℝ),
-    ∀ (_hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨
+    ∀ (hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨
           ∀ (j : ℝ), slopeCost μ t + b * (j - t) ≤ slopeCost μ j),
     ∀ (o : Vertex (1 : ℕ)),
     ∀ (r₁ : ℝ),
@@ -386,56 +385,56 @@ private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 
     let r : ℝ := r₂ - r₁ + (2 : ℝ) * a
     let y : ℝ := y₂ - y₁
     let τ : ℝ := t + w / (↑n : ℝ) * (y / r)
-    ∀ (_hr : c₁ * a ≤ r),
-    ∀ (_hτ : |τ| ≤ K),
+    ∀ (hr : c₁ * a ≤ r),
+    ∀ (hτ : |τ| ≤ K),
     ∀ (v : ℝ),
-    ∀ (_hv : (1 : ℝ) ≤ v),
-    ∀ (_ht₂ : |t| ≤ (2 : ℝ)),
-    ∀ (_hτ' : |τ| ≤ |K|),
-    ∀ (_hn₀ : N₀ ≤ n),
-    ∀ (_hn₁ : (1 : ℕ) ≤ n),
-    ∀ (_hnR : (0 : ℝ) < (↑n : ℝ)),
-    ∀ (_ha : (0 : ℝ) < a),
-    ∀ (_hr₀ : (0 : ℝ) < r),
+    ∀ (hv : (1 : ℝ) ≤ v),
+    ∀ (ht₂ : |t| ≤ (2 : ℝ)),
+    ∀ (hτ' : |τ| ≤ |K|),
+    ∀ (hn₀ : N₀ ≤ n),
+    ∀ (hn₁ : (1 : ℕ) ≤ n),
+    ∀ (hnR : (0 : ℝ) < (↑n : ℝ)),
+    ∀ (ha : (0 : ℝ) < a),
+    ∀ (hr₀ : (0 : ℝ) < r),
     let z : ℝ := Z
-    ∀ (_hz : (1 : ℝ) ≤ z),
-    ∀ (_hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t),
-    ∀ (_hwlow : c * envelopeB μ ρ z (↑n : ℝ) t ≤
+    ∀ (hz : (1 : ℝ) ≤ z),
+    ∀ (hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t),
+    ∀ (hwlow : c * envelopeB μ ρ z (↑n : ℝ) t ≤
           scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t)),
-    ∀ (_hp : |symmSecant μ t
+    ∀ (hp : |symmSecant μ t
                 (scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) / (↑n : ℝ))| +
             envelopeB μ ρ z (↑n : ℝ) t /
               scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) ≤
           ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))),
-    ∀ (_hQ : (0 : ℝ) < Q),
-    ∀ (_hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q),
-    ∀ (_heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q),
-    ∀ (_hboundB : |b| ≤ L),
-    ∀ (_hnT : T ≤ (↑n : ℝ)),
-    ∀ (_hwT' : T ≤ c * (c * (↑n : ℝ) ^ ρ)),
-    ∀ (_hwT : T ≤ w),
-    ∀ (_hnθ : (2 : ℝ) / (θ * a₀) ≤ (↑n : ℝ)),
-    ∀ (_hwθ : (2 : ℝ) / (θ * a₀) ≤ w),
-    ∀ (_hroundR : (1 / 2 : ℝ) / (↑n : ℝ) ≤ θ * a),
-    ∀ (_hroundY : (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q ≤ θ * a),
+    ∀ (hQ : (0 : ℝ) < Q),
+    ∀ (hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q),
+    ∀ (heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q),
+    ∀ (hboundB : |b| ≤ L),
+    ∀ (hnT : T ≤ (↑n : ℝ)),
+    ∀ (hwT' : T ≤ c * (c * (↑n : ℝ) ^ ρ)),
+    ∀ (hwT : T ≤ w),
+    ∀ (hnθ : (2 : ℝ) / (θ * a₀) ≤ (↑n : ℝ)),
+    ∀ (hwθ : (2 : ℝ) / (θ * a₀) ≤ w),
+    ∀ (hroundR : (1 / 2 : ℝ) / (↑n : ℝ) ≤ θ * a),
+    ∀ (hroundY : (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q ≤ θ * a),
     let S : ℝ := (↑n : ℝ) * r
-    ∀ (_hS : (20 : ℝ) ≤ S),
+    ∀ (hS : (20 : ℝ) ≤ S),
     let p₁ : Vertex (1 : ℕ) := scCellRound (↑n : ℝ) t w (r₁ - a, y₁)
     let p₂ : Vertex (1 : ℕ) := scCellRound (↑n : ℝ) t w (r₂ + a, y₂)
     let d : Vertex (1 : ℕ) := p₂ - p₁
     let k : ℤ := d.2 (0 : Fin (1 : ℕ))
     let s : ℕ := d.1.toNat
-    ∀ (_hR : |(↑s : ℝ) - (↑n : ℝ) * r| ≤ (1 : ℝ)),
-    ∀ (_hY : |(↑k : ℝ) - t * (↑s : ℝ) - w * y| ≤ (3 : ℝ)),
-    ∀ (_hsR₁ : (1 : ℝ) ≤ (↑s : ℝ)),
-    ∀ (_hspos : (0 : ℝ) < (↑s : ℝ)),
-    ∀ (_hτS : (τ - t) * S = w * y),
-    ∀ (_hratio : (↑s : ℝ) / (↑n : ℝ) ≤ (2 : ℝ) * r),
+    ∀ (hR : |(↑s : ℝ) - (↑n : ℝ) * r| ≤ (1 : ℝ)),
+    ∀ (hY : |(↑k : ℝ) - t * (↑s : ℝ) - w * y| ≤ (3 : ℝ)),
+    ∀ (hsR₁ : (1 : ℝ) ≤ (↑s : ℝ)),
+    ∀ (hspos : (0 : ℝ) < (↑s : ℝ)),
+    ∀ (hτS : (τ - t) * S = w * y),
+    ∀ (hratio : (↑s : ℝ) / (↑n : ℝ) ≤ (2 : ℝ) * r),
     let B : ℝ := max (v / x) ((v / x) ^ (2 : ℕ))
-    ∀ (_hB : (0 : ℝ) ≤ B),
+    ∀ (hB : (0 : ℝ) ≤ B),
     let W : ℝ := scPairWeight ρ r y
-    ∀ (_hW : (0 : ℝ) ≤ W),
-    ∀ (_hpairError : Bpair * B *
+    ∀ (hW : (0 : ℝ) ≤ W),
+    ∀ (hpairError : Bpair * B *
             (scPairWeight ρ ((↑s : ℝ) / (↑n : ℝ)) y * envelopeB μ ρ z (↑n : ℝ) t +
               z * max (1 : ℝ) (((↑s : ℝ) / (↑n : ℝ)) ^ (((1 : ℝ) - ρ) / (4 : ℝ)))) ≤
           (2 : ℝ) * Bpair * ((1 : ℝ) + c⁻¹) * B * scPairWeight ρ r y *
@@ -456,39 +455,39 @@ private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 
     ∀ (ω : Config (1 : ℕ)),
     ∀ (q₁ : Vertex (1 : ℕ)),
     ∀ (q₂ : Vertex (1 : ℕ)),
-    ∀ (_hq₁R : |scCoordR (↑n : ℝ) (q₁ - o) - r₁| ≤ θ * a),
-    ∀ (_hq₁Y : |scCoordY t w (q₁ - o) - y₁| ≤ θ * a),
-    ∀ (_hq₂R : |scCoordR (↑n : ℝ) (q₂ - o) - r₂| ≤ θ * a),
-    ∀ (_hq₂Y : |scCoordY t w (q₂ - o) - y₂| ≤ θ * a),
-    ∀ (_hbad : ((↑(passageTime ω q₁ q₂) : ℝ) - scLinear μ t b (q₂ - q₁)) / Q <
+    ∀ (hq₁R : |scCoordR (↑n : ℝ) (q₁ - o) - r₁| ≤ θ * a),
+    ∀ (hq₁Y : |scCoordY t w (q₁ - o) - y₁| ≤ θ * a),
+    ∀ (hq₂R : |scCoordR (↑n : ℝ) (q₂ - o) - r₂| ≤ θ * a),
+    ∀ (hq₂Y : |scCoordY t w (q₂ - o) - y₂| ≤ θ * a),
+    ∀ (hbad : ((↑(passageTime ω q₁ q₂) : ℝ) - scLinear μ t b (q₂ - q₁)) / Q <
           r *
                   ((slopeCost μ τ - slopeCost μ t - b * (τ - t)) /
                     secondDiff μ t (w / (↑n : ℝ))) -
                 C * θ * a -
               C * max (v / x) ((v / x) ^ (2 : ℕ)) * (a ^ ρ + scPairWeight ρ r y) -
             C / Q),
-    ∀ (_hgood : (ω ∉ connBad p₁ (1 : ℝ) ∧ ω ∉ connBad p₂ (-1 : ℝ)) ∧ ω ∉ pairBad),
-    ∀ (_hp₁R : |scCoordR (↑n : ℝ) p₁ - (r₁ - a)| ≤ (1 / 2 : ℝ) / (↑n : ℝ)),
-    ∀ (_hp₁Y : |scCoordY t w p₁ - y₁| ≤ (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q),
-    ∀ (_hp₂R : |scCoordR (↑n : ℝ) p₂ - (r₂ + a)| ≤ (1 / 2 : ℝ) / (↑n : ℝ)),
-    ∀ (_hp₂Y : |scCoordY t w p₂ - y₂| ≤ (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q),
-    ∀ (_aux : ∀ (q p : Vertex (1 : ℕ)), q - (o + p) = q - o - p),
-    ∀ (_hcost₁ : (↑(passageTime ω (o + p₁) q₁) : ℝ) - scLinear μ t b (q₁ - (o + p₁)) ≤ H),
-    ∀ (_hcost₂ : (↑(passageTime ω (o + p₂) q₂) : ℝ) + scLinear μ t b (q₂ - (o + p₂)) ≤ H),
-    ∀ (_hcostPair : (↑s : ℝ) * slopeCost μ ((↑k : ℝ) / (↑s : ℝ)) -
+    ∀ (hgood : (ω ∉ connBad p₁ (1 : ℝ) ∧ ω ∉ connBad p₂ (-1 : ℝ)) ∧ ω ∉ pairBad),
+    ∀ (hp₁R : |scCoordR (↑n : ℝ) p₁ - (r₁ - a)| ≤ (1 / 2 : ℝ) / (↑n : ℝ)),
+    ∀ (hp₁Y : |scCoordY t w p₁ - y₁| ≤ (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q),
+    ∀ (hp₂R : |scCoordR (↑n : ℝ) p₂ - (r₂ + a)| ≤ (1 / 2 : ℝ) / (↑n : ℝ)),
+    ∀ (hp₂Y : |scCoordY t w p₂ - y₂| ≤ (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q),
+    ∀ (aux : ∀ (q p : Vertex (1 : ℕ)), q - (o + p) = q - o - p),
+    ∀ (hcost₁ : (↑(passageTime ω (o + p₁) q₁) : ℝ) - scLinear μ t b (q₁ - (o + p₁)) ≤ H),
+    ∀ (hcost₂ : (↑(passageTime ω (o + p₂) q₂) : ℝ) + scLinear μ t b (q₂ - (o + p₂)) ≤ H),
+    ∀ (hcostPair : (↑s : ℝ) * slopeCost μ ((↑k : ℝ) / (↑s : ℝ)) -
             (↑(passageTime ω (o + p₁) (o + p₂)) : ℝ) ≤
           M * B * W * Q),
-    ∀ (_hshape : (↑n : ℝ) * r * (slopeCost μ τ - slopeCost μ t - b * (τ - t)) -
+    ∀ (hshape : (↑n : ℝ) * r * (slopeCost μ τ - slopeCost μ t - b * (τ - t)) -
             ((2 : ℝ) * |K| + (10 : ℝ)) *
               ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) ≤
           (↑s : ℝ) * slopeCost μ ((↑k : ℝ) / (↑s : ℝ)) -
             ((↑s : ℝ) * slopeCost μ t + b * ((↑k : ℝ) - t * (↑s : ℝ)))),
-    ∀ (_htri : (↑(passageTime ω (o + p₁) (o + p₂)) : ℝ) -
+    ∀ (htri : (↑(passageTime ω (o + p₁) (o + p₂)) : ℝ) -
             ((↑s : ℝ) * slopeCost μ t + b * ((↑k : ℝ) - t * (↑s : ℝ))) ≤
           (↑(passageTime ω (o + p₁) q₁) : ℝ) - scLinear μ t b (q₁ - (o + p₁)) +
               ((↑(passageTime ω q₁ q₂) : ℝ) - scLinear μ t b (q₂ - q₁)) +
             ((↑(passageTime ω (o + p₂) q₂) : ℝ) + scLinear μ t b (q₂ - (o + p₂)))),
-    let _E : ℝ := slopeCost μ τ - slopeCost μ t - b * (τ - t)
+    let E : ℝ := slopeCost μ τ - slopeCost μ t - b * (τ - t)
     False := by
   intro L M hM C hRounding hCK hCM hCL θ a₀ hθ ha₀ N₀ hN₀ T N n Z x t a hn ha₀a hZ hx ht Q w b hb
     o r₁ y₁ r₂ y₂ r y τ hr hτ v hv ht₂ hτ' hn₀ hn₁ hnR ha hr₀ z hz hQlow hwlow hp hQ hw heq
@@ -518,8 +517,8 @@ private theorem extend_core_part3 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (_hρ : (0 
   change S * E - (2 * |K| + 10) * L ≤ _ at hshape
   linarith only [hshape, htri, hcostPair, hcost₁, hcost₂, hbad', hsum]
 
-private theorem extend_core_part4 (μ : PtNorm (1 : ℕ)) (ρ c₁ G c : ℝ) (_hc : (0 : ℝ) < c)
-    (θ a₀ : ℝ) (_hθ : (0 : ℝ) < θ) (_ha₀ : (0 : ℝ) < a₀) (N₀ : ℕ) (_hN₀ : (1 : ℕ) ≤ N₀) :
+private theorem extend_core_part4 (μ : PtNorm (1 : ℕ)) (ρ c₁ G c : ℝ) (hc : (0 : ℝ) < c)
+    (θ a₀ : ℝ) (hθ : (0 : ℝ) < θ) (ha₀ : (0 : ℝ) < a₀) (N₀ : ℕ) (hN₀ : (1 : ℕ) ≤ N₀) :
     let T : ℝ := max ((20 : ℝ) / (c₁ * a₀)) ((2 : ℝ) / (θ * a₀))
     ∀ (N : ℕ),
     ∀ (n : ℕ),
@@ -527,9 +526,9 @@ private theorem extend_core_part4 (μ : PtNorm (1 : ℕ)) (ρ c₁ G c : ℝ) (_
     ∀ (x : ℝ),
     ∀ (t : ℝ),
     ∀ (a : ℝ),
-    ∀ (_hn : max N₀ N ≤ n),
-    ∀ (_ha₀a : a₀ ≤ a),
-    ∀ (_hZ : (1 : ℝ) ≤ Z),
+    ∀ (hn : max N₀ N ≤ n),
+    ∀ (ha₀a : a₀ ≤ a),
+    ∀ (hZ : (1 : ℝ) ≤ Z),
     let Q : ℝ := envelopeB μ ρ Z (↑n) t
     let w : ℝ := scWidth μ (↑n) t Q
     ∀ (b : ℝ),
@@ -537,21 +536,21 @@ private theorem extend_core_part4 (μ : PtNorm (1 : ℕ)) (ρ c₁ G c : ℝ) (_
     ∀ (r₁ : ℝ),
     ∀ (y₁ : ℝ),
     ∀ (v : ℝ),
-    ∀ (_hn₀ : N₀ ≤ n),
-    ∀ (_hn₁ : (1 : ℕ) ≤ n),
-    ∀ (_hnR : (0 : ℝ) < ↑n),
+    ∀ (hn₀ : N₀ ≤ n),
+    ∀ (hn₁ : (1 : ℕ) ≤ n),
+    ∀ (hnR : (0 : ℝ) < ↑n),
     let z : ℝ := Z
-    ∀ (_hz : (1 : ℝ) ≤ z),
-    ∀ (_hQlow : c * z ^ (2 : ℕ) * ↑n ^ ρ ≤ envelopeB μ ρ z (↑n) t),
-    ∀ (_hwlow : c * envelopeB μ ρ z (↑n) t ≤ scWidth μ (↑n) t (envelopeB μ ρ z (↑n) t)),
-    ∀ (_hw : (0 : ℝ) < scWidth μ (↑n) t Q),
-    ∀ (_hnT : T ≤ ↑n),
-    ∀ (_hwT' : T ≤ c * (c * ↑n ^ ρ)),
-    ∀ (_hwT : T ≤ w),
-    ∀ (_hnθ : (2 : ℝ) / (θ * a₀) ≤ ↑n),
-    ∀ (_hwθ : (2 : ℝ) / (θ * a₀) ≤ w),
-    ∀ (_hroundR : (1 / 2 : ℝ) / ↑n ≤ θ * a),
-    ∀ (_hroundY : (3 / 2 : ℝ) / scWidth μ (↑n) t Q ≤ θ * a),
+    ∀ (hz : (1 : ℝ) ≤ z),
+    ∀ (hQlow : c * z ^ (2 : ℕ) * ↑n ^ ρ ≤ envelopeB μ ρ z (↑n) t),
+    ∀ (hwlow : c * envelopeB μ ρ z (↑n) t ≤ scWidth μ (↑n) t (envelopeB μ ρ z (↑n) t)),
+    ∀ (hw : (0 : ℝ) < scWidth μ (↑n) t Q),
+    ∀ (hnT : T ≤ ↑n),
+    ∀ (hwT' : T ≤ c * (c * ↑n ^ ρ)),
+    ∀ (hwT : T ≤ w),
+    ∀ (hnθ : (2 : ℝ) / (θ * a₀) ≤ ↑n),
+    ∀ (hwθ : (2 : ℝ) / (θ * a₀) ≤ w),
+    ∀ (hroundR : (1 / 2 : ℝ) / ↑n ≤ θ * a),
+    ∀ (hroundY : (3 / 2 : ℝ) / scWidth μ (↑n) t Q ≤ θ * a),
     let p₁ : Vertex (1 : ℕ) := scCellRound (↑n) t w (r₁ - a, y₁)
     let B : ℝ := max (v / x) ((v / x) ^ (2 : ℕ))
     let H : ℝ := (G * ((2 : ℝ) * θ) * a + G * a ^ ρ * B) * Q
@@ -563,12 +562,12 @@ private theorem extend_core_part4 (μ : PtNorm (1 : ℕ)) (ρ c₁ G c : ℝ) (_
                 H < ↑(passageTime ω (o + p) q) - σ * scLinear μ t b (q - (o + p))}
     ∀ (ω : Config (1 : ℕ)),
     ∀ (q₁ : Vertex (1 : ℕ)),
-    ∀ (_hq₁R : |scCoordR (↑n) (q₁ - o) - r₁| ≤ θ * a),
-    ∀ (_hq₁Y : |scCoordY t w (q₁ - o) - y₁| ≤ θ * a),
-    ∀ (_hp₁R : |scCoordR (↑n) p₁ - (r₁ - a)| ≤ (1 / 2 : ℝ) / ↑n),
-    ∀ (_hp₁Y : |scCoordY t w p₁ - y₁| ≤ (3 / 2 : ℝ) / scWidth μ (↑n) t Q),
-    ∀ (_aux : ∀ (q p : Vertex (1 : ℕ)), q - (o + p) = q - o - p),
-    ∀ (_hlt : H < ↑(passageTime ω (o + p₁) q₁) - scLinear μ t b (q₁ - (o + p₁))),
+    ∀ (hq₁R : |scCoordR (↑n) (q₁ - o) - r₁| ≤ θ * a),
+    ∀ (hq₁Y : |scCoordY t w (q₁ - o) - y₁| ≤ θ * a),
+    ∀ (hp₁R : |scCoordR (↑n) p₁ - (r₁ - a)| ≤ (1 / 2 : ℝ) / ↑n),
+    ∀ (hp₁Y : |scCoordY t w p₁ - y₁| ≤ (3 / 2 : ℝ) / scWidth μ (↑n) t Q),
+    ∀ (aux : ∀ (q p : Vertex (1 : ℕ)), q - (o + p) = q - o - p),
+    ∀ (hlt : H < ↑(passageTime ω (o + p₁) q₁) - scLinear μ t b (q₁ - (o + p₁))),
     ω ∈ connBad p₁ (1 : ℝ) := by
   intro T N n Z x t a hn ha₀a hZ Q w b o r₁ y₁ v hn₀ hn₁ hnR z hz hQlow hwlow hw hnT hwT' hwT hnθ
     hwθ hroundR hroundY p₁ B H connBad ω q₁ hq₁R hq₁Y hp₁R hp₁Y aux hlt

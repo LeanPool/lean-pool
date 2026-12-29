@@ -65,32 +65,32 @@ private theorem upper_local_mesh_rate {b U : ℝ} (hb : 0 < b) (hU : (b⁻¹) ^ 
   simpa only [mul_inv_cancel₀ hb.ne'] using mul_le_mul_of_nonneg_left hp hb.le
 
 private theorem upper_local_near_tail_of_inputs_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ)
-    (_hρ : (0 : ℝ) < ρ) (_hρ' : ρ < (1 / 2 : ℝ)) {Cw H T ε q₀ : ℝ} (hCw : (0 : ℝ) < Cw)
+    (hρ : (0 : ℝ) < ρ) (hρ' : ρ < (1 / 2 : ℝ)) {Cw H T ε q₀ : ℝ} (hCw : (0 : ℝ) < Cw)
     (hH : (0 : ℝ) < H) (hT : (1 : ℝ) ≤ T) (hε : (0 : ℝ) < ε) (hq₀ : (0 : ℝ) < q₀) :
     let a : ℝ := T + Cw + (2 : ℝ)
-    ∀ (_ha : (1 : ℝ) ≤ a),
-    ∀ (_ha₀ : (0 : ℝ) < a),
+    ∀ (ha : (1 : ℝ) ≤ a),
+    ∀ (ha₀ : (0 : ℝ) < a),
     ∀ (C : ℝ),
     ∀ (θ₀ : ℝ),
-    ∀ (_hC : (0 : ℝ) < C),
-    ∀ (_hθ₀ : (0 : ℝ) < θ₀),
+    ∀ (hC : (0 : ℝ) < C),
+    ∀ (hθ₀ : (0 : ℝ) < θ₀),
     let θ : ℝ := min θ₀ a⁻¹
-    ∀ (_hθ : (0 : ℝ) < θ),
+    ∀ (hθ : (0 : ℝ) < θ),
     ∀ (N : ℕ),
-    ∀ (_hN : (1 : ℕ) ≤ N),
+    ∀ (hN : (1 : ℕ) ≤ N),
     let e : ℝ := θ * a
-    ∀ (_he : (0 : ℝ) < e),
-    ∀ (_he' : e ≤ (1 : ℝ)),
+    ∀ (he : (0 : ℝ) < e),
+    ∀ (he' : e ≤ (1 : ℝ)),
     let Rmax : ℝ := (2 : ℝ) * H + T + (2 : ℝ) + (2 : ℝ) * a
     let K : ℝ := (3 : ℝ) * Rmax
-    ∀ (_hK : (0 : ℝ) < K),
+    ∀ (hK : (0 : ℝ) < K),
     let M : ℝ := (1 : ℝ) + ((2 : ℝ) * H + (4 : ℝ) * e + Cw + (1 : ℝ)) / e
     let η : ℝ := min (1 : ℝ) ε
-    ∀ (_hη : (0 : ℝ) < η),
+    ∀ (hη : (0 : ℝ) < η),
     let b₀ : ℝ := min (1 : ℝ) (η / ((4 : ℝ) * C * K * M))
-    ∀ (_hb₀ : (0 : ℝ) < b₀),
-    ∀ (_hb₁ : b₀ ≤ (1 : ℝ)),
-    ∀ (_hbM : C * K * b₀ * M ≤ η / (4 : ℝ)),
+    ∀ (hb₀ : (0 : ℝ) < b₀),
+    ∀ (hb₁ : b₀ ≤ (1 : ℝ)),
+    ∀ (hbM : C * K * b₀ * M ≤ η / (4 : ℝ)),
     let L : ℝ := (1 : ℝ) + b₀⁻¹ ^ (4 : ℕ) + (2 : ℝ) * ((2 : ℝ) * e + (2 : ℝ) * Rmax + C * e + C /
       q₀)
     ∀ (n : ℕ),
@@ -98,27 +98,27 @@ private theorem upper_local_near_tail_of_inputs_part1 (μ : PtNorm (1 : ℕ)) (�
     ∀ (x : ℝ),
     ∀ (t : ℝ),
     ∀ (σ : ℤ),
-    ∀ (_hn : N ≤ n),
-    ∀ (_hx : (1 : ℝ) ≤ x),
-    ∀ (_hσ : |↑σ| ≤ (1 : ℝ)),
-    ∀ (_hlam : (1 : ℝ) ≤ (1 : ℝ) + ↑σ * t),
+    ∀ (hn : N ≤ n),
+    ∀ (hx : (1 : ℝ) ≤ x),
+    ∀ (hσ : |↑σ| ≤ (1 : ℝ)),
+    ∀ (hlam : (1 : ℝ) ≤ (1 : ℝ) + ↑σ * t),
     let Q : ℝ := envelopeB μ ρ Z (↑n) t
     let w : ℝ := upperWidth μ ρ Z n t
     let p : ℝ := upperSecant μ ρ Z n t
-    ∀ (_hQ : q₀ ≤ Q),
-    ∀ (_hwN : w ≤ Cw * ↑n),
+    ∀ (hQ : q₀ ≤ Q),
+    ∀ (hwN : w ≤ Cw * ↑n),
     ∀ (c : ℝ),
-    ∀ (_hc : c ≤ (1 : ℝ)),
+    ∀ (hc : c ≤ (1 : ℝ)),
     ∀ (o : Vertex (1 : ℕ)),
     ∀ (l : ℝ),
-    ∀ (_hl : L ≤ l),
-    ∀ (_hn₀ : (0 : ℝ) < ↑n),
-    ∀ (_hQ₀ : (0 : ℝ) < Q),
-    ∀ (_hw : (0 : ℝ) < w),
-    ∀ (_hspec : ↑n * secondDiff μ t (w / ↑n) = Q),
-    ∀ (_hd : (0 : ℝ) < secondDiff μ t (w / ↑n)),
-    ∀ (_hlu : (1 : ℝ) ≤ l),
-    ∀ (_hsmall : (2 : ℝ) * e + (2 : ℝ) * Rmax + C * e + C / q₀ ≤ l / (2 : ℝ)),
+    ∀ (hl : L ≤ l),
+    ∀ (hn₀ : (0 : ℝ) < ↑n),
+    ∀ (hQ₀ : (0 : ℝ) < Q),
+    ∀ (hw : (0 : ℝ) < w),
+    ∀ (hspec : ↑n * secondDiff μ t (w / ↑n) = Q),
+    ∀ (hd : (0 : ℝ) < secondDiff μ t (w / ↑n)),
+    ∀ (hlu : (1 : ℝ) ≤ l),
+    ∀ (hsmall : (2 : ℝ) * e + (2 : ℝ) * Rmax + C * e + C / q₀ ≤ l / (2 : ℝ)),
     let R : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ upperAdaptedR σ (↑n) t (q - o)
     let Y : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ upperAdaptedY σ (↑n) t w (q - o)
     let X : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ scCoordR (↑n) (q - o)
@@ -129,32 +129,32 @@ private theorem upper_local_near_tail_of_inputs_part1 (μ : PtNorm (1 : ℕ)) (�
     let r : ℝ := e * ↑k - e * ↑i + (2 : ℝ) * a
     let y : ℝ := e * ↑m - e * ↑j
     let U : ℝ := (1 : ℝ) + l + |↑i| + |↑j| + |↑k| + |↑m|
-    ∀ (_hU : (1 : ℝ) ≤ U),
-    ∀ (_hyU : |y| ≤ U),
+    ∀ (hU : (1 : ℝ) ≤ U),
+    ∀ (hyU : |y| ≤ U),
     let v : ℝ := b₀ * U ^ (1 / 4 : ℝ)
-    ∀ (_hv : (1 : ℝ) ≤ v),
-    ∀ (_hr : a ≤ r),
-    ∀ (_hr' : r ≤ Rmax),
-    ∀ (_hr₀ : (0 : ℝ) < r),
-    ∀ (_hshape : |y| - (2 : ℝ) * r ≤ r * reducedSlopeCost μ t (w / ↑n) (y / r)),
-    ∀ (_hW : a ^ ρ + scPairWeight ρ r y ≤ (3 : ℝ) * Rmax * √U),
-    ∀ (_herror : C * max (b₀ * U ^ (1 / 4 : ℝ) / x) ((b₀ * U ^ (1 / 4 : ℝ) / x) ^ (2 : ℕ)) *
+    ∀ (hv : (1 : ℝ) ≤ v),
+    ∀ (hr : a ≤ r),
+    ∀ (hr' : r ≤ Rmax),
+    ∀ (hr₀ : (0 : ℝ) < r),
+    ∀ (hshape : |y| - (2 : ℝ) * r ≤ r * reducedSlopeCost μ t (w / ↑n) (y / r)),
+    ∀ (hW : a ^ ρ + scPairWeight ρ r y ≤ (3 : ℝ) * Rmax * √U),
+    ∀ (herror : C * max (b₀ * U ^ (1 / 4 : ℝ) / x) ((b₀ * U ^ (1 / 4 : ℝ) / x) ^ (2 : ℕ)) *
             (a ^ ρ + scPairWeight ρ r y) ≤
           C * K * b₀ * U),
     ∀ (ω : Config (1 : ℕ)),
     ∀ (u₁ : Vertex (1 : ℕ)),
     ∀ (u₂ : Vertex (1 : ℕ)),
-    ∀ (_hbad : (↑(passageTime ω u₁ u₂) - upperForm μ t p (point (u₂ - u₁))) / Q <
+    ∀ (hbad : (↑(passageTime ω u₁ u₂) - upperForm μ t p (point (u₂ - u₁))) / Q <
           c * |Y u₂ - Y u₁| - ε * (|Y u₁| + |Y u₂|) - l),
-    ∀ (_h₁' : -H ≤ R u₁),
-    ∀ (_h₁₂' : R u₁ ≤ R u₂),
-    ∀ (_h₂' : R u₂ ≤ H),
-    ∀ (_hi' : |X u₁ - e * ↑i| ≤ e),
-    ∀ (_hj' : |Y u₁ - e * ↑j| ≤ e),
-    ∀ (_hk' : |X u₂ - e * ↑k| ≤ e),
-    ∀ (_hm' : |Y u₂ - e * ↑m| ≤ e),
+    ∀ (h₁' : -H ≤ R u₁),
+    ∀ (h₁₂' : R u₁ ≤ R u₂),
+    ∀ (h₂' : R u₂ ≤ H),
+    ∀ (hi' : |X u₁ - e * ↑i| ≤ e),
+    ∀ (hj' : |Y u₁ - e * ↑j| ≤ e),
+    ∀ (hk' : |X u₂ - e * ↑k| ≤ e),
+    ∀ (hm' : |Y u₂ - e * ↑m| ≤ e),
     let S : ℝ := |Y u₁| + |Y u₂|
-    ∀ (_hS : (0 : ℝ) ≤ S),
+    ∀ (hS : (0 : ℝ) ≤ S),
     (↑(passageTime ω u₁ u₂) -
           scLinear μ t (symmSecant μ t (scWidth μ (↑n) t (envelopeB μ ρ Z (↑n) t) / ↑n))
             (u₂ - u₁)) /

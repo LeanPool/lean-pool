@@ -110,9 +110,9 @@ private theorem ends_bound_budgets {c C J M : ℝ} (hc : 0 < c) (hC : 0 < C) (hJ
   change 1 + (J + M * z / c + (2 * C / c) * (z + X) ^ C) ^ 2 ≤ (M + 1 + K ^ 2) * z ^ (2 * p)
   nlinarith only [hsq, hz.trans hzPP, mul_nonneg hM.le (Real.rpow_nonneg hz₀ (2 * p))]
 
-/-- **l:ends** (pl:3740–3744), conditional on g:compact and l:one. -/
-theorem layerEnds_holdsWOP_of_inputs
-    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_profile_compact_of_useful` in `layerEnds_holdsWOP_of_inputs`. -/
+private abbrev ProfileCompactOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s →
@@ -123,8 +123,11 @@ theorem layerEnds_holdsWOP_of_inputs
                   |(stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y -
                     x)| +
                   |(passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x)|} ≤
-            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_intervalZ_tail : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_intervalZ_tail` in `layerEnds_holdsWOP_of_inputs`. -/
+private abbrev IntervalZTailInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
@@ -139,9 +142,13 @@ theorem layerEnds_holdsWOP_of_inputs
                     intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
               ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε
                 Cε ω} ≤
-                  ENNReal.ofReal (C * Real.exp (-c * s ^ κ)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+                  ENNReal.ofReal (C * Real.exp (-c * s ^ κ))
+
+/-- The proof of `layerEnds_holdsWOP_of_inputs`, stated with names for its long hypotheses. -/
+private theorem layerEnds_holdsWOP_of_inputs_core
+    (h_profile_compact_of_useful : ProfileCompactOfUsefulInput)
+    (h_intervalZ_tail : IntervalZTailInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
       HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
@@ -333,5 +340,60 @@ theorem layerEnds_holdsWOP_of_inputs
   · simpa only [s, t, h, v, k, L, ends_line, Nat.cast_pow] using hxw
   · simpa only [s, t, k, L, Nat.cast_pow] using hτc'
   · simpa only [s, t, h, v, k, L, ends_line, Nat.cast_pow] using hyw
+
+/-- **l:ends** (pl:3740–3744), conditional on g:compact and l:one. -/
+theorem layerEnds_holdsWOP_of_inputs
+    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s →
+        ∀ a : ℤ, ∀ h v : ℝ, 1 ≤ v →
+        P {ω | ∃ x y : Vertex 1, x.1 = a ∧ y.1 = a + s ∧
+              |lineOffset t h x| ≤ B * scaleW μ s t ∧ |lineOffset t h y| ≤ B * scaleW μ s t ∧
+              v * scaleR μ s t <
+                  |(stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y -
+                    x)| +
+                  |(passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x)|} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_intervalZ_tail : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+      ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+        ∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+            ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 :
+              ℝ)) → ∀ h : ℝ,
+              Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧
+              (∀ ω ω' : Config 1, (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e) →
+                    ω e = ω' e) →
+                  intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω =
+                    intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
+              ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε
+                Cε ω} ≤
+                  ENNReal.ofReal (C * Real.exp (-c * s ^ κ)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+        {ω | ∀ (i : ℤ) (v : Vertex 1), |(v.1 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
+          |(v.2 0 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
+          i * ((q.1.1 : ℤ) ^ 19) ≤ v.1 → v.1 ≤ (i + 1) * ((q.1.1 : ℤ) ^ 19) →
+          (∃ π : (latticeGraph 1).Walk
+              (cutSite ((q.1.1 ^ 19)) i (round ((v.2 0 : ℝ) - q.1.2 * (v.1 - i * (q.1.1 ^ 19))))) v,
+            IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
+              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
+              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+          (∃ π : (latticeGraph 1).Walk v
+              (cutSite ((q.1.1 ^ 19)) (i + 1)
+                (round ((v.2 0 : ℝ) + q.1.2 * ((i + 1) * (q.1.1 ^ 19) - v.1)))),
+            IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
+              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
+              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2)} :=
+  layerEnds_holdsWOP_of_inputs_core h_profile_compact_of_useful h_intervalZ_tail F hU P hP μ hμ
 
 end FPPCurvature
