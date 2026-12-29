@@ -570,7 +570,8 @@ private theorem exists_reflected_source_row_setup
           eLpNorm_normalizedCubeMeasure_succ_originCube_cubeDirichletOddReflectionScalar F q
   have hrq : MemLp r.toFun q.exponent
       ((normalizedCubeMeasure (originCube d (m + 1))).restrict U) :=
-    lt_of_le_of_lt hrnorm hBtop
+    (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans q.one_lt).ne').mpr
+      (lt_of_le_of_lt hrnorm hBtop)
   refine ⟨r, b, hrow, hb, hrowid, ?_, hbq, hbnorm, hrq, hrnorm⟩
   rfl
 

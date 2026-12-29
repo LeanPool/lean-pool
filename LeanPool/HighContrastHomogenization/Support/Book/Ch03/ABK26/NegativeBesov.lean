@@ -46,11 +46,11 @@ noncomputable def cubeEuclideanNegativeBesovDepthEnergy {d : ℕ}
   classical
   exact ENNReal.ofReal
       (Real.rpow 3
-        (s.1 * p.exponent.toReal *
+        (s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ)))) *
     ((descendantsAtScale Q (Q.scale - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
       (descendantsAtScale Q (Q.scale - (j : ℤ))).attach.sum (fun R =>
-        (ENNReal.ofReal ‖cubeAverageVec R.1 F.toField‖) ^
+        (ENNReal.ofReal ‖cubeAverageVec R.val F.toField‖) ^
           p.exponent.toReal)
 
 /-- The source-facing concrete negative Besov seminorm.  Its running-scale
@@ -64,11 +64,11 @@ noncomputable def cubeEuclideanNegativeBesovESeminorm {d : ℕ}
   exact (∑' j : ℕ,
     ENNReal.ofReal
         (Real.rpow 3
-          (s.1 * p.exponent.toReal *
+          (s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ)))) *
       ((descendantsAtScale Q (Q.scale - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
         (descendantsAtScale Q (Q.scale - (j : ℤ))).attach.sum (fun R =>
-          (ENNReal.ofReal ‖cubeAverageVec R.1 F.toField‖) ^
+          (ENNReal.ofReal ‖cubeAverageVec R.val F.toField‖) ^
             p.exponent.toReal)) ^ (1 / p.exponent.toReal)
 
 /-- Exact depth decomposition of the source-facing negative Besov seminorm. -/
@@ -98,7 +98,7 @@ theorem cubeEuclideanNegativeBesovDepthEnergy_zero {d : ℕ}
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) :
     cubeEuclideanNegativeBesovDepthEnergy Q s p F 0 =
       ENNReal.ofReal
-          (Real.rpow 3 (s.1 * p.exponent.toReal * (Q.scale : ℝ))) *
+          (Real.rpow 3 (s.val * p.exponent.toReal * (Q.scale : ℝ))) *
         (ENNReal.ofReal ‖cubeAverageVec Q F.toField‖) ^ p.exponent.toReal := by
   classical
   unfold cubeEuclideanNegativeBesovDepthEnergy
@@ -133,9 +133,9 @@ theorem cubeEuclideanNegativeBesovESeminorm_congr_ae {d : ℕ}
   apply Finset.sum_congr rfl
   intro R _
   have hscale : Q.scale - (j : ℤ) ≤ Q.scale := by omega
-  have hsub : cubeSet R.1 ⊆ cubeSet Q :=
-    cubeSet_subset_of_mem_descendantsAtScale hscale R.2
-  have hR : F.toField =ᵐ[volume.restrict (cubeSet R.1)] G.toField := by
+  have hsub : cubeSet R.val ⊆ cubeSet Q :=
+    cubeSet_subset_of_mem_descendantsAtScale hscale R.property
+  have hR : F.toField =ᵐ[volume.restrict (cubeSet R.val)] G.toField := by
     rw [cubeMeasure] at hcube
     exact ae_restrict_of_ae_restrict_of_subset hsub hcube
   rw [cubeAverageVec_eq_of_ae_eq_on_cubeSet hR]

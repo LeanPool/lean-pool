@@ -129,16 +129,16 @@ theorem measurable_inner_toScalarL2_matrixL2Entry_toMatrixL2_localMeasurableSpac
           (QuantitativeEllipticSlice.matrixL2Entry (U := U) i j
             (QuantitativeEllipticSlice.toMatrixL2 a))) =
         fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-          ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume by
+          ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume by
         funext a
         calc
           inner ℝ (toScalarL2 hφL2)
               (QuantitativeEllipticSlice.matrixL2Entry (U := U) i j
                 (QuantitativeEllipticSlice.toMatrixL2 a))
-              = ∫ x in U, φ x * a.1 x i j ∂MeasureTheory.volume :=
+              = ∫ x in U, φ x * a.val x i j ∂MeasureTheory.volume :=
             QuantitativeEllipticSlice.inner_toScalarL2_matrixL2Entry_toMatrixL2_eq_setIntegral
               hφL2 i j a
-          _ = ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume := by
+          _ = ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume := by
             apply MeasureTheory.integral_congr_ae
             filter_upwards with x
             ring]
@@ -164,16 +164,16 @@ theorem measurable_inner_toScalarL2_hilbertMatrixL2Entry_toHilbertMatrixL2_local
           (QuantitativeEllipticSlice.hilbertMatrixL2Entry (U := U) i j
             (QuantitativeEllipticSlice.toHilbertMatrixL2 a))) =
         fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-          ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume by
+          ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume by
         funext a
         calc
           inner ℝ (toScalarL2 hφL2)
               (QuantitativeEllipticSlice.hilbertMatrixL2Entry (U := U) i j
                 (QuantitativeEllipticSlice.toHilbertMatrixL2 a))
-              = ∫ x in U, φ x * a.1 x i j ∂MeasureTheory.volume :=
+              = ∫ x in U, φ x * a.val x i j ∂MeasureTheory.volume :=
             QuantitativeEllipticSlice.inner_scalarL2_matrixEntry_eq_setIntegral
               hφL2 i j a
-          _ = ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume := by
+          _ = ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume := by
             apply MeasureTheory.integral_congr_ae
             filter_upwards with x
             ring]
@@ -437,9 +437,9 @@ theorem exists_dense_smoothProbeSequence_of_dense_smoothProbeSet
   have : Nonempty S := hS_nonempty.to_subtype
   rcases TopologicalSpace.exists_dense_seq S with ⟨v, hv⟩
   refine ⟨fun n => (v n : H), ?_, ?_⟩
-  · exact hDenseS.denseRange_val.comp hv continuous_subtypeVal
+  · exact hDenseS.denseRange_subtypeVal.comp hv continuous_subtypeVal
   · intro n
-    simpa [S, H] using (v n).2
+    simpa [S, H] using (v n).property
 
 theorem measurable_toHilbertMatrixL2_of_dense_smoothProbeSet
     {d : ℕ} {U : Set (Vec d)} {k : ℕ} [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
@@ -488,7 +488,7 @@ theorem
           (QuantitativeEllipticSlice.hilbertMatrixL2Entry (U := U) i j
             (EssentialQuantitativeEllipticSlice.toHilbertMatrixL2 a))) =
         fun a : {a : CoeffField d // EssentialQuantitativeEllipticSlice U k a} =>
-          ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume by
+          ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume by
         funext a
         calc
           inner ℝ (toScalarL2 hφL2)
@@ -498,17 +498,17 @@ theorem
                   ∂volumeMeasureOn U :=
             QuantitativeEllipticSlice.inner_toScalarL2_hilbertMatrixL2Entry_eq_integral
               hφL2 i j (EssentialQuantitativeEllipticSlice.toHilbertMatrixL2 a)
-          _ = ∫ x, φ x * restrictCoeffField U a.1 x i j ∂volumeMeasureOn U := by
+          _ = ∫ x, φ x * restrictCoeffField U a.val x i j ∂volumeMeasureOn U := by
             refine MeasureTheory.integral_congr_ae ?_
             filter_upwards [EssentialQuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a]
               with x hx
             rw [hx]
-          _ = ∫ x in U, φ x * a.1 x i j ∂MeasureTheory.volume := by
+          _ = ∫ x in U, φ x * a.val x i j ∂MeasureTheory.volume := by
             unfold volumeMeasureOn
             refine MeasureTheory.integral_congr_ae ?_
-            filter_upwards [MeasureTheory.ae_restrict_mem a.2.1] with x hxU
+            filter_upwards [MeasureTheory.ae_restrict_mem a.property.1] with x hxU
             simp [restrictCoeffField, hxU]
-          _ = ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume := by
+          _ = ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume := by
             apply MeasureTheory.integral_congr_ae
             filter_upwards with x
             ring]
@@ -676,7 +676,7 @@ theorem measurable_inner_toScalarL2_hilbertMatrixL2Entry_toHilbertMatrixL2_aeeLo
           (QuantitativeEllipticSlice.hilbertMatrixL2Entry (U := U) i j
             (AEEQuantitativeEllipticSlice.toHilbertMatrixL2 a))) =
         fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
-          ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume by
+          ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume by
         funext a
         calc
           inner ℝ (toScalarL2 hφL2)
@@ -686,17 +686,17 @@ theorem measurable_inner_toScalarL2_hilbertMatrixL2Entry_toHilbertMatrixL2_aeeLo
                   ∂volumeMeasureOn U :=
             QuantitativeEllipticSlice.inner_toScalarL2_hilbertMatrixL2Entry_eq_integral
               hφL2 i j (AEEQuantitativeEllipticSlice.toHilbertMatrixL2 a)
-          _ = ∫ x, φ x * restrictCoeffField U a.1 x i j ∂volumeMeasureOn U := by
+          _ = ∫ x, φ x * restrictCoeffField U a.val x i j ∂volumeMeasureOn U := by
             refine MeasureTheory.integral_congr_ae ?_
             filter_upwards [AEEQuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a]
               with x hx
             rw [hx]
-          _ = ∫ x in U, φ x * a.1 x i j ∂MeasureTheory.volume := by
+          _ = ∫ x in U, φ x * a.val x i j ∂MeasureTheory.volume := by
             unfold volumeMeasureOn
             refine MeasureTheory.integral_congr_ae ?_
-            filter_upwards [MeasureTheory.ae_restrict_mem a.2.measurableSet] with x hxU
+            filter_upwards [MeasureTheory.ae_restrict_mem a.property.measurableSet] with x hxU
             simp [restrictCoeffField, hxU]
-          _ = ∫ x in U, a.1 x i j * φ x ∂MeasureTheory.volume := by
+          _ = ∫ x in U, a.val x i j * φ x ∂MeasureTheory.volume := by
             apply MeasureTheory.integral_congr_ae
             filter_upwards with x
             ring]
