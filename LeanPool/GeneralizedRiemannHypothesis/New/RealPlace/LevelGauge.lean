@@ -122,7 +122,10 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
       (·.val))).map _
     ((gram_inclMatrix (![.inl a, eStar a] ⊕ᵥ @Subtype.val _ (a + 1 ≤ floorOf ·)) 1).trans _)).unique
     (F.isDisintegration_floorVolume _ (map_inclMatrix_eq_floorVolume _ _ _))]
-  any_goals simp [gram_inclMatrix, ← ext_iff]; grind
+  any_goals
+    first
+    | simp [gram_inclMatrix, ← ext_iff]; done
+    | simp; grind
   simp (disch := with_unfolding_all fun_prop) only [floorMeasure, heisenbergMeasure, lintegral_map,
     mconv, lintegral_prod, lintegral_withDensity_eq_lintegral_mul, volume_eq_prod, Fin.val_castSucc,
     Nat.succ_eq_add_one, Nat.reduceAdd, besselFrame_castSucc, Fin.is_lt, ↓reduceIte, dite_true,
@@ -137,7 +140,7 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
         smul_eq_mul, mul_one, map_pow, floorOf.eq_1, Fin.is_lt, or_self,
         splitGram_eq_ite_oppositeIndex, oppositeIndex.eq_1, reduceCtorEq, ↓reduceIte,
         smul_mulVec, one_mulVec, Fin.eta]
-  · congr! 3; rw [lintegral_sub_left_eq_self (Φ <| heisenbergElem a ⟨_, ·⟩ |>.val.val *ᵥ _)]
+  · congr! 3; rw [lintegral_sub_left_eq_self fun z ↦ Φ ((heisenbergElem a ⟨_, z⟩).val.val *ᵥ _)]
     congr!; simp [↓heisenbergElem_mulVec, flatChart, inclMatrix_val_mulVec, -inverse_star_unit,
       floorWeyl, weylOn, level, ← Pi.single_apply, col_apply', ↓splitGram_col, ← gram_inclMatrix]
     simp [funext_iff, inclMatrix, mulVec_apply_eq_sum, ← mulVec_smul, star_mulVec_dotProduct]
@@ -273,8 +276,10 @@ lemma lintegral_mul_left_eq_of_factor (e : F.groupMeasure = ρ ∗ₘ ν) (a : �
       ENNReal.div_mul_cancel (stackMeasure_ne_zero ∘ e.trans ∘ by
       simp +contextual (disch := fun_prop) [EventuallyEq, (f0 _).ne']) k.ne] <;>
       first | fun_prop | simp_all [← mul_assoc, i _, ← lintegral_mconv_dirac (f <| · * g)]
+  have shifted : F.groupMeasure = ρ ∗ₘ (dirac s ∗ₘ ν) := by
+    rw [← mconv_assoc, ← c, mconv_assoc, ← e, dirac_mconv, map_mul_left_eq_self]
   rw [← lintegral_dirac_mconv]
-  grind [_=_ mconv_assoc, dirac_mconv, map_mul_left_eq_self F.groupMeasure]
+  exact (E _ shifted).symm.trans (E _ e)
 
 /-- Let 𝐌 be a Haar measure, j ≤ ϱ+2, and w_p the Weyl element of length j. For measurable left
 H_j-invariant Φ ≥ 0, ∫ Φ(w_p⁻¹g) d𝐦_j(g) = ∫ Φ(g) d𝐦_j(g). -/
