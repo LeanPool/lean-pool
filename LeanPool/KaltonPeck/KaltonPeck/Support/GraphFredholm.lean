@@ -352,7 +352,7 @@ theorem canonicalL2Quotient_strictlySingular_of_subspace_obstruction
 private lemma squareSummable_coe (x : CanonicalL2) :
     IsSquareSummable (fun n ↦ x n) := by
   rw [IsSquareSummable]
-  have hx := (memℓp_gen_iff (p := (2 : ENNReal)) (by norm_num)).mp x.2
+  have hx := (memℓp_gen_iff (p := (2 : ENNReal)) (by norm_num)).mp x.memℓp'
   simpa [Real.norm_eq_abs, sq_abs] using hx
 
 private def centralizerLiftVector
@@ -2816,8 +2816,8 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
       (∀ t, (kaltonPeckAlternatingPath hX T t).toDual =
         ω.toDual.toContinuousLinearMap.comp (1 + t • (ω.adjoint T * T))) ∧
       Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
-        (kaltonPeckAlternatingPath hX T t.1).toDual) ∧
-      ∀ t : Set.Icc (0 : ℝ) 1, IsFredholm (kaltonPeckAlternatingPath hX T t.1).toDual := by
+        (kaltonPeckAlternatingPath hX T t.val).toDual) ∧
+      ∀ t : Set.Icc (0 : ℝ) 1, IsFredholm (kaltonPeckAlternatingPath hX T t.val).toDual := by
   dsimp only
   let ω := transportedKaltonSwansonForm hX
   have heval : ∀ t x y, (kaltonPeckAlternatingPath hX T t).toDual x y =
@@ -2841,21 +2841,21 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
   refine ⟨heval, hop, ?_, ?_⟩
   · change Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
       ω.toDual.toContinuousLinearMap +
-        t.1 • (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T))
+        t.val • (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T))
     let : NormedAddCommGroup (X →L[ℝ] StrongDual ℝ X) :=
       ContinuousLinearMap.toNormedAddCommGroup
     have hω : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         ω.toDual.toContinuousLinearMap) := continuous_const
-    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.1) := continuous_subtypeVal
+    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.val) := continuous_subtypeVal
     have hQ : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T)) := continuous_const
     exact hω.add (ht.smul hQ)
   · intro t
-    let s := Real.sqrt t.1
+    let s := Real.sqrt t.val
     let S : X →L[ℝ] X := s • T
-    let G : X →L[ℝ] X := 1 + t.1 • (ω.adjoint T * T)
-    have ht : 0 ≤ t.1 := t.2.1
-    have hs : s * s = t.1 := by
+    let G : X →L[ℝ] X := 1 + t.val • (ω.adjoint T * T)
+    have ht : 0 ≤ t.val := t.property.1
+    have hs : s * s = t.val := by
       exact Real.mul_self_sqrt ht
     have hS := graphFredholm hX S
     have hG : IsFredholm G := by
@@ -2866,7 +2866,7 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
       exact hS
     have hcomp := (Fredholm.isFredholm_equiv_comp G ω.toDual
       (ContinuousLinearEquiv.refl ℝ X)).1 hG
-    rw [hop t.1]
+    rw [hop t.val]
     simpa [G] using hcomp
 
 /-- The graph Fredholm operator has finite, even-dimensional kernel.
@@ -2882,7 +2882,7 @@ theorem evenGraphKernel {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     exact graphFredholm hX T
   refine ⟨hG, ?_⟩
   let eta : Set.Icc (0 : ℝ) 1 → ContinuousAlternatingForm X :=
-    fun t ↦ kaltonPeckAlternatingPath hX T t.1
+    fun t ↦ kaltonPeckAlternatingPath hX T t.val
   let t₀ : Set.Icc (0 : ℝ) 1 := ⟨0, le_rfl, zero_le_one⟩
   let t₁ : Set.Icc (0 : ℝ) 1 := ⟨1, zero_le_one, le_rfl⟩
   have hspec := kaltonPeckAlternatingPath_spec hX T
