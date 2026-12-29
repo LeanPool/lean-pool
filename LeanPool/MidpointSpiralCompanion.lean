@@ -17,7 +17,7 @@ public import LeanPool.MidpointSpiralCompanion.Sequential
 # A conserved center for sequential quadrilateral midpoint sweeps
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/3dca1643ba074ada4759f4f731e3d01339ad31e6/LeanPool/MidpointSpiralCompanion
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.MidpointSpiralCompanion.midpointWindow_recurrence`,
   `LeanPool.MidpointSpiralCompanion.midpointWindow_sweeps`,
