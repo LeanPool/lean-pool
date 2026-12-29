@@ -83,8 +83,9 @@ theorem distributionPairingℂ_real_continuous (f : TestFunctionℂ) :
     Continuous (fun ω : FieldConfiguration => distributionPairingℂReal ω f) := by
   -- distributionPairingℂReal ω f = ω f_re + I * ω f_im; each evaluation is continuous.
   simp only [distributionPairingℂReal, complexTestFunctionDecompose]
-  exact (Complex.continuous_ofReal.comp (WeakDual.eval_continuous _)).add
-    (continuous_const.mul (Complex.continuous_ofReal.comp (WeakDual.eval_continuous _)))
+  exact (Complex.continuous_ofReal.comp (WeakDual.continuous_eval continuous_id _)).add
+    (continuous_const.mul
+      (Complex.continuous_ofReal.comp (WeakDual.continuous_eval continuous_id _)))
 
 /-- The complex pairing is measurable in ω (cylinder σ-algebra version).
     This follows from the measurability of the evaluation map on WeakDual.
