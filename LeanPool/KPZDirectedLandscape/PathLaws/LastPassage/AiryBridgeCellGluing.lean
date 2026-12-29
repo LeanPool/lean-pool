@@ -274,7 +274,8 @@ theorem concatenate_physical_restrict (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ :
   -- Restriction recovers the precomposed path, and the equivalences cancel.
   rw [concatenate_restrict]
   ext x
-  simp [physicalCells]
+  change f r (cellHomeomorph t ht ℓ hℓ r ((cellHomeomorph t ht ℓ hℓ r).symm x)) = f r x
+  rw [Homeomorph.apply_symm_apply]
 
 /-- Physical paths concatenate measurably on their legal adjacent-matching
 subtype (DOV Definition D:bridge-rep). -/

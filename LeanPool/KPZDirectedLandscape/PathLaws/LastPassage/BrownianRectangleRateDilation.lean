@@ -98,20 +98,20 @@ theorem measurable_rectangleInputDilation (n : ℕ+) (a : ℝ) (ha : 0 < a) :
       ((measurable_pi_apply i).comp measurable_snd)
 
 private noncomputable def dilateJumpSimplex {k : ℕ} (c T : ℝ≥0) (hc : 0 < c) :
-    jumpSimplex k (horizontalInterval T T.2) ≃
-      jumpSimplex k (horizontalInterval (c * T) (c * T).2) where
+    jumpSimplex k (horizontalInterval T T.val_nonneg) ≃
+      jumpSimplex k (horizontalInterval (c * T) (c * T).val_nonneg) where
   toFun γ := ⟨fun i => (c : ℝ) * γ.val i, by
-    refine ⟨⟨fun i => mul_nonneg c.2 (γ.property.1.1 i), ?_⟩, ?_⟩
-    · exact fun i => mul_le_mul_of_nonneg_left (γ.property.1.2 i) c.2
-    · exact fun i j hij => mul_le_mul_of_nonneg_left (γ.property.2 hij) c.2⟩
+    refine ⟨⟨fun i => mul_nonneg c.val_nonneg (γ.property.1.1 i), ?_⟩, ?_⟩
+    · exact fun i => mul_le_mul_of_nonneg_left (γ.property.1.2 i) c.val_nonneg
+    · exact fun i j hij => mul_le_mul_of_nonneg_left (γ.property.2 hij) c.val_nonneg⟩
   invFun γ := ⟨fun i => γ.val i / (c : ℝ), by
     have hc' : (0 : ℝ) < c := hc
-    refine ⟨⟨fun i => div_nonneg (γ.property.1.1 i) c.2, ?_⟩, ?_⟩
+    refine ⟨⟨fun i => div_nonneg (γ.property.1.1 i) c.val_nonneg, ?_⟩, ?_⟩
     · intro i
       apply (div_le_iff₀ hc').2
       change γ.val i ≤ (T : ℝ) * c
       simpa only [horizontalInterval, mul_comm] using γ.property.1.2 i
-    · exact fun i j hij => div_le_div_of_nonneg_right (γ.property.2 hij) c.2⟩
+    · exact fun i j hij => div_le_div_of_nonneg_right (γ.property.2 hij) c.val_nonneg⟩
   left_inv γ := by
     apply Subtype.ext
     funext i
@@ -122,7 +122,7 @@ private noncomputable def dilateJumpSimplex {k : ℕ} (c T : ℝ≥0) (hc : 0 < 
     exact mul_div_cancel₀ _ (show (c : ℝ) ≠ 0 from ne_of_gt hc)
 
 private theorem withEndpoints_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
-    (γ : jumpSimplex k (horizontalInterval T T.2)) (j : Fin (k + 2)) :
+    (γ : jumpSimplex k (horizontalInterval T T.val_nonneg)) (j : Fin (k + 2)) :
     Simplex.withEndpoints k 0 ((c * T : ℝ≥0) : ℝ) (dilateJumpSimplex c T hc γ).val j =
       (c : ℝ) * Simplex.withEndpoints k 0 (T : ℝ) γ.val j := by
   -- This also handles the empty tuple: only its two endpoints remain.
@@ -134,7 +134,7 @@ private theorem withEndpoints_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
         dilateJumpSimplex, Equiv.coe_fn_mk]
 
 private theorem endpoint_nonneg {k : ℕ} (T : ℝ≥0)
-    (γ : jumpSimplex k (horizontalInterval T T.2)) (j : Fin (k + 2)) :
+    (γ : jumpSimplex k (horizontalInterval T T.val_nonneg)) (j : Fin (k + 2)) :
     0 ≤ Simplex.withEndpoints k 0 (T : ℝ) γ.val j := by
   refine Fin.cases ?_ (fun i => ?_) j
   · exact le_rfl
@@ -147,18 +147,18 @@ private theorem endpoint_nonneg {k : ℕ} (T : ℝ≥0)
 private theorem sSup_image_div (a : ℝ) (ha : 0 < a) (S : Set ℝ)
     (hne : S.Nonempty) (hb : BddAbove S) :
     sSup ((fun x => x / a) '' S) = sSup S / a :=
-  ((OrderIso.divRight₀ a ha).isLUB_image'.2 (isLUB_csSup hne hb)).csSup_eq
+  ((OrderIso.divRight₀ a ha).isLUB_image'.2 (isLUB_csSup hne hb)).sSup_eq
     (hne.image _)
 
 private theorem lastPassage_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
     (a : ℝ) (ha : 0 < a) (f g : RowProfiles k)
     (h : ∀ i t, 0 ≤ t → f i t = g i ((c : ℝ) * t) / a) :
-    lastPassage f (horizontalInterval T T.2) =
-      lastPassage g (horizontalInterval (c * T) (c * T).2) / a := by
+    lastPassage f (horizontalInterval T T.val_nonneg) =
+      lastPassage g (horizontalInterval (c * T) (c * T).val_nonneg) / a := by
   -- Transport the same weak tuple, and divide each row increment by a.
-  have hl (γ : jumpSimplex k (horizontalInterval T T.2)) :
-      pathLength f (horizontalInterval T T.2) γ =
-        pathLength g (horizontalInterval (c * T) (c * T).2)
+  have hl (γ : jumpSimplex k (horizontalInterval T T.val_nonneg)) :
+      pathLength f (horizontalInterval T T.val_nonneg) γ =
+        pathLength g (horizontalInterval (c * T) (c * T).val_nonneg)
           (dilateJumpSimplex c T hc γ) / a := by
     unfold pathLength
     rw [Finset.sum_div]
@@ -174,9 +174,9 @@ private theorem lastPassage_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
       h j _ (endpoint_nonneg T γ j.castSucc)]
     rw [withEndpoints_dilate, withEndpoints_dilate, sub_div]
   -- The tuple equivalence identifies the two literal ranges of lengths.
-  have hr : Set.range (pathLength f (horizontalInterval T T.2)) =
+  have hr : Set.range (pathLength f (horizontalInterval T T.val_nonneg)) =
       (fun x => x / a) '' Set.range
-        (pathLength g (horizontalInterval (c * T) (c * T).2)) := by
+        (pathLength g (horizontalInterval (c * T) (c * T).val_nonneg)) := by
     ext x
     constructor
     · rintro ⟨γ, rfl⟩
@@ -186,7 +186,7 @@ private theorem lastPassage_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
       rw [hl, Equiv.apply_symm_apply]
   -- Compact extrema supply nonemptiness and boundedness, even when T=0.
   obtain ⟨hne, _, hb, _⟩ := pathLength_range_compact_bounded_ordinary g
-    (horizontalInterval (c * T) (c * T).2)
+    (horizontalInterval (c * T) (c * T).val_nonneg)
   unfold lastPassage
   rw [hr, sSup_image_div a ha _ hne hb]
 
@@ -194,8 +194,8 @@ private theorem lastPassage_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
 theorem lastPassage_dilate_of_profiles {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
     (a : ℝ) (ha : 0 < a) (f g : RowProfiles k)
     (h : ∀ i t, 0 ≤ t → f i t = g i ((c : ℝ) * t) / a) :
-    lastPassage f (horizontalInterval T T.2) =
-      lastPassage g (horizontalInterval (c * T) (c * T).2) / a :=
+    lastPassage f (horizontalInterval T T.val_nonneg) =
+      lastPassage g (horizontalInterval (c * T) (c * T).val_nonneg) / a :=
   lastPassage_dilate c T hc a ha f g h
 
 /-- Pointwise parabolic dilation of the accepted finite rectangle, for every
@@ -214,9 +214,9 @@ theorem rateRectangleValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a) (T : ℝ≥0
       (Real.toNNReal_mul (NNReal.coe_nonneg c) (q := t))
   have hh : lastPassage (rateOneHorizontalProfiles n
       (rectangleDriftInputs n a (rectangleInputDilation n a ha eg).2))
-        (horizontalInterval T T.2) =
+        (horizontalInterval T T.val_nonneg) =
       lastPassage (rateOneHorizontalProfiles n eg.2)
-        (horizontalInterval (c * T) (c * T).2) / a := by
+        (horizontalInterval (c * T) (c * T).val_nonneg) / a := by
     apply lastPassage_dilate c T hc a ha
     intro i t ht
     simp only [rateOneHorizontalProfiles, rectangleDriftInputs, rectangleInputDilation,
@@ -232,9 +232,9 @@ theorem rateRectangleValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a) (T : ℝ≥0
   have hv (q : {q : Fin (n.val + 1) // q < Fin.last n.val}) :
       lastPassage (rateOneVerticalProfiles n
         (rectangleDriftInputs n a (rectangleInputDilation n a ha eg).2) q.val)
-          (horizontalInterval T T.2) =
+          (horizontalInterval T T.val_nonneg) =
         lastPassage (rateOneVerticalProfiles n eg.2 q.val)
-          (horizontalInterval (c * T) (c * T).2) / a := by
+          (horizontalInterval (c * T) (c * T).val_nonneg) / a := by
     apply lastPassage_dilate c T hc a ha
     intro i t ht
     have hi : (⟨n.val - q.val.val + i.val, by omega⟩ : Fin (n.val + 1)) ≠ 0 := by
@@ -254,10 +254,10 @@ theorem rateRectangleValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a) (T : ℝ≥0
         (rectangleInputDilation n a ha eg).1 ⟨i.val, by omega⟩) +
       lastPassage (rateOneVerticalProfiles n
         (rectangleDriftInputs n a (rectangleInputDilation n a ha eg).2) q.val)
-          (horizontalInterval T T.2) =
+          (horizontalInterval T T.val_nonneg) =
       ((∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
         lastPassage (rateOneVerticalProfiles n eg.2 q.val)
-          (horizontalInterval (c * T) (c * T).2)) / a := by
+          (horizontalInterval (c * T) (c * T).val_nonneg)) / a := by
     rw [hv q]
     dsimp only [rectangleInputDilation]
     rw [← Finset.sum_div, add_div]
@@ -266,18 +266,18 @@ theorem rateRectangleValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a) (T : ℝ≥0
   have hbranches := congrArg Set.range (funext hbranch)
   rw [hbranches]
   let S := insert
-    (lastPassage (rateOneHorizontalProfiles n eg.2) (horizontalInterval (c * T) (c * T).2))
+    (lastPassage (rateOneHorizontalProfiles n eg.2) (horizontalInterval (c * T) (c * T).val_nonneg))
     (Set.range fun q : {q : Fin (n.val + 1) // q < Fin.last n.val} =>
       (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
         lastPassage (rateOneVerticalProfiles n eg.2 q.val)
-          (horizontalInterval (c * T) (c * T).2))
+          (horizontalInterval (c * T) (c * T).val_nonneg))
   have he : insert
       (lastPassage (rateOneHorizontalProfiles n eg.2)
-        (horizontalInterval (c * T) (c * T).2) / a)
+        (horizontalInterval (c * T) (c * T).val_nonneg) / a)
       (Set.range fun q : {q : Fin (n.val + 1) // q < Fin.last n.val} =>
         ((∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
           lastPassage (rateOneVerticalProfiles n eg.2 q.val)
-            (horizontalInterval (c * T) (c * T).2)) / a) =
+            (horizontalInterval (c * T) (c * T).val_nonneg)) / a) =
         (fun x => x / a) '' S := by
     simp only [S, Set.image_insert_eq, ← Set.range_comp, Function.comp_def]
   rw [he]

@@ -123,8 +123,8 @@ theorem airySheet_difference_law_of_couplings
   let A : LineEnsemble × C(ℝ × ℝ, ℝ) → D → ℝ := fun w p =>
     w.2 (p.1, p.2.1) - w.2 (p.1, p.2.2)
   let R (I : Finset D) (n : ℕ) (L : LineEnsemble) : I → ℝ := fun p =>
-    -airySheetOffsetDifference p.1.1 p.1.2.1 p.1.2.2
-      (by exact_mod_cast p.1.1.property) n L
+    -airySheetOffsetDifference p.val.1 p.val.2.1 p.val.2.2
+      (by exact_mod_cast p.val.1.property) n L
   have hA : Measurable A := by
     apply Measurable.of_eval
     intro p
@@ -154,10 +154,10 @@ theorem airySheet_difference_law_of_couplings
         ∀ᵐ w ∂(ρ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))), Tendsto (fun n => (R I n ∘ Prod.fst) w)
           atTop (𝓝 (F w)) := by
       have ha : ∀ᵐ w ∂(ρ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))), ∀ p : I, ∀ᶠ n : ℕ in atTop,
-          airySheetOffsetDifference p.1.1 p.1.2.1 p.1.2.2
-            (by exact_mod_cast p.1.1.property) n w.1 =
-            w.2 (p.1.1, p.1.2.2) - w.2 (p.1.1, p.1.2.1) :=
-        ae_all_iff.mpr fun p => hρ p.1
+          airySheetOffsetDifference p.val.1 p.val.2.1 p.val.2.2
+            (by exact_mod_cast p.val.1.property) n w.1 =
+            w.2 (p.val.1, p.val.2.2) - w.2 (p.val.1, p.val.2.1) :=
+        ae_all_iff.mpr fun p => hρ p.val
       filter_upwards [ha] with w hw
       -- Intersect the finitely many coordinate tails to get one common tail.
       have hvector : ∀ᶠ n : ℕ in atTop, (R I n ∘ Prod.fst) (w) = F w := by
