@@ -196,7 +196,9 @@ def test_cold_plan_covers_pool_in_balanced_shards(
     plan = _plan(monkeypatch, capsys, COLD="true")
     shards = plan["matrix"]["include"]
     assert plan["mode"] == "sharded"
-    assert len(shards) == plan["shard_count"] == PLANNER["MAX_SHARDS"]
+    assert len(shards) == plan["shard_count"]
+    # Files alone ask for `MAX_SHARDS`; predicted cost may ask for more.
+    assert PLANNER["MAX_SHARDS"] <= plan["shard_count"] <= PLANNER["SHARD_LIMIT"]
     members = [shard["projects"].split() for shard in shards]
     sources = PLANNER["unit_sources"]()
     assert sorted(name for names in members for name in names) == sorted(sources)
