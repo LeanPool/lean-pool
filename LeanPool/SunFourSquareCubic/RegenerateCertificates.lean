@@ -35,12 +35,25 @@ The committed Lean files supply the proof and formatting templates. The converte
 data declarations by name, restores the ordered numeric fields from the upstream output,
 and builds the balanced cut trees from the original lists. The packing pass encodes runs
 of at least ten zeroes or hexadecimal `f` digits. It fills both inline strings and named
-masks with the same encoding. Each of the 34 pruning layers is read from its upstream
-family declaration and written to its own module. The family import facades are rebuilt
-from the layer count. The tool checks the layout and data
-coverage, writes the reconstructed modules into a new directory, and fails on any
-byte difference from the committed files. To inspect a difference, compare the named
-output file with its template. A usual Lean build still checks the emitted proofs.
+masks with the same encoding. It also checks that every ordered cut alias names its own batch.
+
+The six four-prime families use the JavaScript inputs generated above. Each of their 34
+pruning layers is restored from its upstream family declaration. The converter rebuilds the
+layer import facades from the layer counts.
+
+For the other families, the converter uses the checked-in upstream Lean sources. Panel
+subtrees follow their addresses in the original four-child subdivision. The converter emits
+the split proof from one template and restores the geometry used by each subtree checker.
+Three-prime face proofs are emitted with the checked direction-table evaluator. Their
+direction masks are recomputed from the pinned direction tables. Pruning rows restore the
+original ordered records, divide them into the groups used by the port, and recompute the
+numeric masks for the group and batch checks. The range replay computes the radial and
+row masks and emits the interval checks and joins. The strip and witness partitions restore
+the ordered upstream records.
+
+The command writes reconstructed modules into a new directory and fails on byte drift.
+Use the Lean Pool checkout for the proof layouts. A regular Lean build checks the emitted
+certificates.
 -/
 
 namespace Sun273568.CertificateRegeneration
@@ -181,29 +194,42 @@ private def bindingName (line : String) : Option String :=
 
 private def boundary (line : String) : Bool :=
   (bindingName line).isSome || line.isEmpty ||
-    ["theorem ", "private theorem ", "lemma ", "private lemma ", "end ", "/-", "--"].any
-      (fun command => line.startsWith command)
+    ["theorem ", "private theorem ", "lemma ", "private lemma ", "end ", "/-", "--",
+      "set_option ", "#", "open "].any (fun command => line.startsWith command)
 
 private inductive Section where
   | plain (line : String)
   | binding (name contents : String)
+  | proof (name contents : String)
+
+private def blockStart (line : String) : Option (String × Bool) :=
+  if let some name := bindingName line then some (name, false)
+  else
+    let words := (line.splitToList Char.isWhitespace).dropWhile (· == "private")
+    match words with
+    | "theorem" :: name :: _ | "lemma" :: name :: _ => some (name, true)
+    | _ => none
+
+private def finishBlock (name : String) (isProof : Bool) (lines : Array String) : Section :=
+  let text := String.intercalate "\n" lines.toList
+  if isProof then .proof name text else .binding name text
 
 private def sections (source : String) : Array Section := Id.run do
   let mut result := #[]
-  let mut name := none
+  let mut active := none
   let mut body := #[]
   for line in source.splitOn "\n" do
     if boundary line then
-      if let some previous := name then
-        result := result.push (.binding previous (String.intercalate "\n" body.toList))
-      name := bindingName line
+      if let some (name, isProof) := active then
+        result := result.push (finishBlock name isProof body)
+      active := blockStart line
       body := #[]
-    if name.isSome then
+    if active.isSome then
       body := body.push line
     else
       result := result.push (.plain line)
-  if let some previous := name then
-    result := result.push (.binding previous (String.intercalate "\n" body.toList))
+  if let some (name, isProof) := active then
+    result := result.push (finishBlock name isProof body)
   return result
 
 private def bindingParts (contents : String) : IO (String × String) :=
@@ -291,8 +317,10 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
         let name := localName moduleName portName
         let (header, layout) ← bindingParts contents
         if layout.trimAsciiEnd.toString.endsWith ".toList" && bindings.contains name then
+          require (layout.trimAscii.toString == portName ++ "Batch.toList")
+            s!"Cut alias {portName} does not refer to its own checked batch"
           seen := seen.insert name ()
-          updated := updated.push block
+          updated := updated.push (.binding portName (header ++ " " ++ portName ++ "Batch.toList"))
         else if portName.endsWith "Batch" && (header.splitOn "CutBatch").length == 2 then
           let some source := bindings[(name.dropEnd 5).toString]?
             | throw (IO.userError s!"Missing original cut list for {portName}")
@@ -316,7 +344,7 @@ private def render (converted : ConvertedModule) (masks : Std.HashMap String Str
   let mut maskCount := 0
   for block in converted.sections do
     match block with
-    | .plain line => result := result.push line
+    | .plain line | .proof _ line => result := result.push line
     | .binding name contents =>
       if name.startsWith "certificate" then
         let some value := masks[name]? | throw (IO.userError s!"Unused packed mask {name}")
@@ -379,7 +407,592 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
     writeLayerIndex name bindings.size (templates / file) (output / file)
   return (converted.size, bindings.size)
 
-/-- Recreate the four-prime data modules and check them against the Lean Pool templates. -/
+private def proofSources (source : String) : Std.HashMap String String := Id.run do
+  let mut proofs := {}
+  for block in sections source do
+    if let .proof name contents := block then
+      proofs := proofs.insert name contents
+  return proofs
+
+private def entryToken (kind : Char) (token : String) : Bool :=
+  match token.toList with
+  | first :: next :: _ => first == kind && next.isDigit
+  | _ => false
+
+private def treeTokens (kind : Char) (source : String) : Array String :=
+  ((words source).filter fun word => word == "split" || word == "leaf" || entryToken kind word
+    ).toArray
+
+private def restoreTree (kind : Char) (name : String) (expected : Array String) (layout : String) :
+    IO String := do
+  let mut index := 0
+  let mut rendered := #[]
+  for token in lexemes layout do
+    if token == "split" || token == "leaf" || entryToken kind token then
+      let some original := expected[index]?
+        | throw (IO.userError s!"Extra tree entry in {name}")
+      require ((token == "split") == (original == "split") &&
+        (token == "leaf") == (original == "leaf")) s!"Changed tree constructor in {name}"
+      rendered := rendered.push (camel original)
+      index := index + 1
+    else rendered := rendered.push token
+  require (index == expected.size) s!"Missing tree entries in {name}"
+  return String.join rendered.toList
+
+private inductive PanelTree where
+  | leaf (entries : Array String)
+  | split (first second third fourth : PanelTree)
+  deriving Inhabited
+
+private def parsePanel (tokens : Array String) (start : Nat) :
+    Nat → Except String (PanelTree × Nat)
+  | 0 => .error "Panel subdivision depth exceeded"
+  | fuel + 1 => do
+    match tokens[start]? with
+    | some "leaf" =>
+      let mut endIndex := start + 1
+      while endIndex < tokens.size && entryToken 'e' tokens[endIndex]! do
+        endIndex := endIndex + 1
+      pure (.leaf (tokens.extract (start + 1) endIndex), endIndex)
+    | some "split" =>
+      let (first, afterFirst) ← parsePanel tokens (start + 1) fuel
+      let (second, afterSecond) ← parsePanel tokens afterFirst fuel
+      let (third, afterThird) ← parsePanel tokens afterSecond fuel
+      let (fourth, afterFourth) ← parsePanel tokens afterThird fuel
+      pure (.split first second third fourth, afterFourth)
+    | _ => .error s!"Expected a panel subdivision at position {start}"
+
+private def PanelTree.tokens : PanelTree → Array String
+  | .leaf entries => #["leaf"] ++ entries
+  | .split first second third fourth =>
+    #["split"] ++ first.tokens ++ second.tokens ++ third.tokens ++ fourth.tokens
+
+private abbrev Direction := Int × Int × Int
+
+private def directions : Array Direction := #[(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
+
+private def panelChild (center radius sign : Direction) : Direction :=
+  (2 * center.1 + sign.1 * radius.1,
+    2 * center.2.1 + sign.2.1 * radius.2.1, 2 * center.2.2 + sign.2.2 * radius.2.2)
+
+private def panelAt (address : List Char) (tree : PanelTree) (center radius : Direction) :
+    Except String (PanelTree × Direction) :=
+  match address with
+  | [] => pure (tree, center)
+  | digit :: rest => do
+    let .split first second third fourth := tree
+      | throw "A split path descends past the end of an upstream panel"
+    let index := digit.toNat - '0'.toNat
+    let some child := (#[first, second, third, fourth])[index]?
+      | throw "Invalid panel child index"
+    panelAt rest child (panelChild center radius directions[index]!) radius
+
+private def proved (contents : String) : IO (String × String) :=
+  match contents.splitOn ":=" with
+  | statement :: proof :: trailing => pure (statement, String.intercalate ":=" (proof :: trailing))
+  | _ => throw (IO.userError s!"Missing certificate check in {contents.take 60}")
+
+private def writeReplay (template output : System.FilePath) (contents : String) : IO Unit := do
+  let some name := template.fileName | throw (IO.userError "Missing replay file name")
+  IO.FS.writeFile (output / name) contents
+  require (contents == (← IO.FS.readFile template)) s!"Regenerated files differ: {name}"
+
+private def directionAt (numbers : Array String) (index : Nat) : Direction :=
+  ((numbers[index]!).toInt!, (numbers[index + 1]!).toInt!,
+    (numbers[index + 2]!).toInt!)
+
+private def directionText (v : Direction) : String := s!"({v.1}, {v.2.1}, {v.2.2})"
+
+private def panelStatement (name portName source layout : String) (address : List Char)
+    (splitModule : Bool) : IO String := do
+  let (raw, _) ← proved source
+  let numbers := originalNumbers raw
+  require (numbers.size == 11) s!"Invalid panel statement for {name}"
+  let center := directionAt numbers 5
+  let radius := directionAt numbers 8
+  let positioned := address.foldl
+    (fun current digit => panelChild current radius directions[digit.toNat - '0'.toNat]!) center
+  let parity := if (words raw).contains "false" then "false" else "true"
+  let prime := numbers[0]!
+  let hypothesis := s!"certify {prime} ds{prime} {numbers[1]!} {parity} " ++
+    s!"{directionText (directionAt numbers 2)} {directionText positioned} {directionText radius} "
+  let expected := hypothesis ++ portName ++ " = true"
+  let (statement, proofLayout) ← proved layout
+  let [_prefix, body] := statement.splitOn ("theorem ok" ++ portName ++ " :")
+    | throw (IO.userError s!"Missing statement for {portName}")
+  require ((body.toList.filter (!·.isWhitespace)) == (expected.toList.filter (!·.isWhitespace)))
+    s!"Changed panel checker statement for {portName}"
+  if splitModule then
+    let identifiers := (Array.range 4).map fun i =>
+      portName ++ (if address.isEmpty then "Part" else "") ++ toString i
+    let calls := String.intercalate "\n" (identifiers.toList.map fun child => "    ok" ++ child)
+    return statement ++ ":= by\n  unfold " ++ portName ++
+      "\n  exact certify_split_of_true\n" ++ calls
+  let [spacing, suffix] := proofLayout.splitOn "decide +kernel"
+    | throw (IO.userError s!"Missing kernel replay for {portName}")
+  require (spacing.trimAscii.toString == "by" && suffix.trimAscii.isEmpty)
+    s!"Changed kernel replay for {portName}"
+  return statement ++ ":=" ++ spacing ++ "decide +kernel" ++ suffix
+
+private def panelDefinition (portName definition : String) (data : Std.HashMap String String) :
+    IO (String × String × List Char × Bool) := do
+  let (name, address) := match portName.splitOn "Part" with
+    | [root, route] => (root, route.toList)
+    | _ => (portName, [])
+  let (header, layout) ← bindingParts definition
+  let some raw := data[name]? | throw (IO.userError s!"Missing original panel {name}")
+  let tokens := treeTokens 'e' raw
+  let (tree, endIndex) ← IO.ofExcept (parsePanel tokens 0 40)
+  require (endIndex == tokens.size) s!"Extra upstream entries in {name}"
+  let (subtree, _) ← IO.ofExcept (panelAt address tree (0, 0, 0) (0, 0, 0))
+  let splitModule := !(treeTokens 'e' layout).contains "leaf"
+  let body ← if splitModule then
+      let kids := (Array.range 4).map fun index =>
+        portName ++ (if address.isEmpty then "Part" else "") ++ toString index
+      pure ("\n  .split " ++ String.intercalate "\n    " kids.toList)
+    else restoreTree 'e' portName subtree.tokens layout
+  return (header ++ body, name, address, splitModule)
+
+private def panelFile (file output : System.FilePath) (data proofs : Std.HashMap String String) :
+    IO Unit := do
+  let contents ← IO.FS.readFile file
+  let mut result := #[]
+  let mut savedProof := none
+  for block in sections contents do
+    match block with
+    | .binding portName definition =>
+      let (body, name, address, splitModule) ← panelDefinition portName definition data
+      result := result.push body
+      savedProof := some (name, portName, address, splitModule)
+    | .proof _ proof =>
+      let some (name, portName, address, splitModule) := savedProof
+        | throw (IO.userError "Panel proof has no paired data")
+      let some source := proofs["ok" ++ name]? | throw (IO.userError s!"Missing proof of {name}")
+      result := result.push (← panelStatement name portName source proof address splitModule)
+    | .plain line => result := result.push line
+  writeReplay file output (String.intercalate "\n" result.toList)
+
+private def tripleFile (file output : System.FilePath)
+    (data proofs : Std.HashMap String String) : IO Unit := do
+  let mut rendered := #[]
+  for block in sections (← IO.FS.readFile file) do
+    match block with
+    | .binding name definition =>
+      let (header, layout) ← bindingParts definition
+      let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
+      rendered := rendered.push (header ++
+        (← restoreTree 'o' name (treeTokens 'o' raw) layout))
+    | .proof name proof =>
+      let some original := proofs[name]? | throw (IO.userError s!"Missing original proof {name}")
+      let (statement, _) ← proved proof
+      let (raw, _) ← proved original
+      let (body, _) ← renderBody name raw statement {}
+      let some prime := (originalNumbers raw)[0]?
+        | throw (IO.userError s!"Missing triple modulus in {name}")
+      rendered := rendered.push (body ++ s!":= by\n  rw [← fastCovered_eq masks{prime}_checked]" ++
+        "\n  decide +kernel")
+    | .plain line => rendered := rendered.push line
+  writeReplay file output (String.intercalate "\n" rendered.toList)
+
+private def hexDigits (fuel width value : Nat) : String :=
+  match fuel with
+  | 0 => ""
+  | remaining + 1 =>
+    if width ≤ 16 then
+      let digits := Nat.toDigits 16 value
+      String.ofList (List.replicate (width - digits.length) '0' ++ digits)
+    else
+      let lowerWidth := width / 2
+      let lowerBits := 4 * lowerWidth
+      hexDigits remaining (width - lowerWidth) (value >>> lowerBits) ++
+        hexDigits remaining lowerWidth (value &&& ((1 <<< lowerBits) - 1))
+
+private def asHex (value : Nat) : String :=
+  "0x" ++ hexDigits 32 (value.log2 / 4 + 1) value
+
+private def restoreNumericDefinition (name contents source : String) : IO String := do
+  let (header, body) ← bindingParts contents
+  let (rendered, _) ← renderBody name source body {}
+  return header ++ rendered
+
+private def entriesInCutList (source : String) : Array String :=
+  ((source.splitOn "⟨").drop 1).toArray.map fun block =>
+    (block.splitOn "⟩").headD ""
+
+private def indexedSuffix (separator name : String) : Option (String × Nat) := do
+  let [base, suffix] := name.splitOn separator | none
+  let index ← suffix.toNat?
+  pure (base, index)
+
+private def chunkEntries (cuts : Array String) (index : Nat) : Array String :=
+  cuts.extract (index * 24) ((index + 1) * 24)
+
+private def removedMask (cuts : Array String) : IO Nat := do
+  let mut mask := 0
+  for cut in cuts do
+    let some position := ((originalNumbers cut)[0]?.bind String.toNat?)
+      | throw (IO.userError "A cut has no numeric bit position")
+    mask := mask ||| (1 <<< position)
+  return mask
+
+private def restoreCheckMask (contents : String) (value : Nat) : IO String := do
+  let [before, after] := contents.splitOn "sunMask%"
+    | throw (IO.userError "Expected one mask in the replay check")
+  let [layout, tailText] := after.splitOn "]"
+    | throw (IO.userError "Invalid packed mask in the replay check")
+  return before ++ (← renderMask layout (asHex value)) ++ tailText
+
+private def groupProof (row name contents : String) (index size : Nat) : IO String := do
+  let (statement, _) ← proved contents
+  let group := (name.dropEnd "_checked".length).toString
+  let checks := (Array.range size).map fun localIndex =>
+    s!"{row}Chunk{index * 5 + localIndex}_checked"
+  if let #[check] := checks then
+    return statement ++ s!":= by\n  exact {check}"
+  let commaChecks := checks.mapIdx fun position check =>
+    if position + 1 < checks.size then check ++ "," else check
+  return statement ++ s!":= by\n  simp only [{group}, removed_append,\n" ++
+    wrapped commaChecks 4 91 ++ s!"]\n  unfold {group}Mask\n  decide +kernel"
+
+private def pruningBlock (cuts : Array String) (block : Section) : IO String := do
+  match block with
+  | .plain line => pure line
+  | .binding name contents =>
+    if let some (_, index) := indexedSuffix "Chunk" name then
+      let chunk := chunkEntries cuts index
+      require (!chunk.isEmpty) s!"Empty or missing cut chunk {name}"
+      restoreNumericDefinition name contents (String.intercalate ", " chunk.toList)
+    else if name.endsWith "Mask" then
+      let some (_, index) := indexedSuffix "Group" (name.dropEnd 4).toString
+        | throw (IO.userError s!"Missing cut group for {name}")
+      let group := cuts.extract (index * 120) ((index + 1) * 120)
+      restoreNumericDefinition name contents (asHex (← removedMask group))
+    else pure contents
+  | .proof name contents =>
+    let base := (name.dropEnd "_checked".length).toString
+    if let some (_, index) := indexedSuffix "Chunk" base then
+      let replaced ← restoreCheckMask contents (← removedMask (chunkEntries cuts index))
+      let (statement, _) ← proved replaced
+      return statement ++ ":= by\n  decide +kernel"
+    else if let some (row, index) := indexedSuffix "Group" base then
+      let count := min 120 (cuts.size - index * 120)
+      groupProof row name contents index ((count + 23) / 24)
+    else pure contents
+
+private def partitionedPruning (file output : System.FilePath) (cuts : Array String) : IO Unit := do
+  let blocks := sections (← IO.FS.readFile file)
+  let rendered ← blocks.mapM (pruningBlock cuts)
+  writeReplay file output (String.intercalate "\n" rendered.toList)
+
+private def allBits (width : Nat) : Nat := (1 <<< width) - 1
+
+private def radialMask (residue radius : Nat) : Nat :=
+  (List.range radius).foldl (fun mask index =>
+    mask ||| (1 <<< ((3 * index + residue) ^ 2 / 3))) 0
+
+private def stripMask (radials : Array Nat) (bound t z : Nat) : Nat :=
+  let offset := (2 * t ^ 2 + 3 * z ^ 2 + 2) / 3
+  let negative := radials[(2 * t) % 3]! &&& allBits ((2 * t) ^ 2 / 3 + 1)
+  let positive := radials[t % 3]! &&& allBits (t ^ 2 / 3 + 1)
+  ((negative ||| positive) &&& allBits (bound - offset)) <<< offset
+
+private def rowValues (radials : Array Nat) (bound length parameter : Nat) : Array Nat :=
+  (Array.range length).map fun z => stripMask radials bound (2 * parameter ^ 3 + 2 * z) z
+
+private def unionMasks (values : Array Nat) : Nat := values.foldl (· ||| ·) 0
+
+private def retainProof (_name contents : String) : IO String := pure contents
+
+private def kernelCheck (contents : String) : IO String := do
+  let (statement, layout) ← proved contents
+  let [spacing, suffix] := layout.splitOn "decide +kernel"
+    | throw (IO.userError s!"Missing kernel replay in {statement.take 70}")
+  require (spacing.trimAscii.toString == "by" && suffix.trimAscii.isEmpty)
+    s!"Changed kernel replay in {statement.take 70}"
+  return statement ++ ":=" ++ spacing ++ "decide +kernel" ++ suffix
+
+private def restoreValues (file output : System.FilePath) (values : Std.HashMap String String)
+    (proof : String → String → IO String := retainProof) : IO Unit := do
+  let source ← IO.FS.readFile file
+  let mut result := #[]
+  let mut count := 0
+  for block in sections source do
+    match block with
+    | .binding name contents =>
+      match values[name]? with
+      | some upstream =>
+        result := result.push (← restoreNumericDefinition name contents upstream)
+        count := count + 1
+      | none => result := result.push contents
+    | .proof name text => result := result.push (← proof name text)
+    | .plain text => result := result.push text
+  require (count == values.size) s!"Missing replacement declarations in {file}"
+  writeReplay file output (String.intercalate "\n" result.toList)
+
+private def radialProof (name contents : String) : IO String :=
+  if name.startsWith "radial_" && name.endsWith "_checked" then kernelCheck contents
+  else pure contents
+
+private def rowProof (parameter : Nat) (name _contents : String) : IO String := do
+  let value := 2 * parameter ^ 3
+  if name == s!"rowMask{parameter}_checked" then
+    let starts := #[0, 64, 128, 192, 256, 320, 384, 448]
+    let steps := starts.reverse.toList.map fun start =>
+      let stop := min 501 (start + 64)
+      s!"  rw [show {stop} = {start} + {stop - start} from rfl,\n" ++
+        s!"    rows_append_block, mask{parameter}From{start}_checked]\n"
+    return s!"theorem {name} : rows 917504 554 {value} 501 = rowMask{parameter} := by\n" ++
+      String.join steps ++ "  decide +kernel"
+  let mask := (name.dropEnd "_checked".length).toString
+  let some (_, start) := indexedSuffix "From" mask
+    | throw (IO.userError s!"Unknown range partition proof {name}")
+  let width := min 64 (501 - start)
+  return s!"private theorem {name} :\n" ++
+    s!"    rowBlock 917504 554 {value} {start} {width} = {mask} := by\n" ++
+    "  rw [block_fixed]\n  decide +kernel"
+
+private def packedProof (parameter : Nat) (name _contents : String) : IO String := do
+  require (name == s!"packed{parameter}_checked") s!"Unknown assembled mask proof {name}"
+  let previous := parameter - 1
+  let startText := if parameter == 1 then "0" else s!"packed{parameter - 2}"
+  return s!"theorem {name} :\n" ++
+    s!"    ({startText} ||| rows 917504 554 (2 * {previous} ^ 3) 501 |||\n" ++
+    s!"      rows 917504 554 (2 * {parameter} ^ 3) 501) = packed{parameter} := by\n" ++
+    s!"  rw [show 2 * {previous} ^ 3 = {2 * previous ^ 3} from rfl,\n" ++
+    s!"    show 2 * {parameter} ^ 3 = {2 * parameter ^ 3} from rfl, " ++
+    s!"rowMask{previous}_checked, rowMask{parameter}_checked]\n  decide +kernel"
+
+private def rangeFiles (upstream templates output : System.FilePath) : IO Nat := do
+  let source ← IO.FS.readFile (upstream / "A273568Data.lean")
+  require ((source.splitOn "rows 917504 554").length > 1 &&
+    (source.splitOn "501").length > 1) "Unexpected upstream range parameters"
+  let radials := (Array.range 3).map (radialMask · 554)
+  let names := #["certifiedRadialZero", "certifiedRadialOne", "certifiedRadialTwo"]
+  let radialValues := (Array.range names.size).foldl (fun result index =>
+    result.insert names[index]! (asHex radials[index]!)) ({} : Std.HashMap String String)
+  restoreValues (templates / "A273568DataRadial.lean") output radialValues radialProof
+  let mut packed := 0
+  for parameter in [:8] do
+    let rows := rowValues radials 917504 501 parameter
+    let complete := unionMasks rows
+    let mut fields : Std.HashMap String String := {}
+    fields := fields.insert s!"rowMask{parameter}" (asHex complete)
+    for start in [0:501:64] do
+      let value := unionMasks (rows.extract start (start + 64))
+      fields := fields.insert s!"mask{parameter}From{start}" (asHex value)
+    restoreValues (templates / s!"A273568DataRows{parameter}.lean") output fields
+      (rowProof parameter)
+    packed := packed ||| complete
+    if parameter % 2 == 1 then
+      let value := ({} : Std.HashMap String String).insert s!"packed{parameter}" (asHex packed)
+      restoreValues (templates / s!"A273568DataPacked{parameter}.lean") output value
+        (packedProof parameter)
+  return 13
+
+private def directionPairs (count : Nat) : Array (Nat × Nat) := Id.run do
+  let mut pairs := #[]
+  for first in [:count] do
+    for second in [first + 1:count] do
+      pairs := pairs.push (first, second)
+  return pairs.reverse
+
+private def stripe (width : Nat) (pairs : Array (Nat × Nat)) (index : Nat) : Nat :=
+  if index == 0 then allBits (width * pairs.size)
+  else (Array.range pairs.size).foldl (fun mask position =>
+    let (first, second) := pairs[position]!
+    if index - 1 == first || index - 1 == second then
+      mask ||| (allBits width <<< (width * position))
+    else mask) 0
+
+private def repeatStripe (width depth value : Nat) : Nat :=
+  (List.range depth).foldl (fun mask level => mask ||| (mask <<< (width * 2 ^ level))) value
+
+private def directionCount (upstream : System.FilePath) (prime : Nat) : IO Nat := do
+  let source ← IO.FS.readFile (upstream / s!"A273568Field{prime}.lean")
+  let bindings ← upstreamBindings source
+  let some table := bindings[s!"dirs{prime}"]?
+    | throw (IO.userError s!"Missing directions modulo {prime}")
+  let entries := originalNumbers table
+  require (entries.size % 3 == 0) s!"Invalid directions modulo {prime}"
+  return entries.size / 3
+
+private def tripleMaskFile (upstream templates output : System.FilePath) (prime : Nat) :
+    IO Unit := do
+  let first ← directionCount upstream 3
+  let second ← directionCount upstream 5
+  let third ← directionCount upstream prime
+  let pairs := directionPairs third
+  let width := pairs.size
+  let masks₁ := (Array.range (first + 1)).map (stripe (width * 15) (directionPairs first))
+  let masks₂ := (Array.range (second + 1)).map fun index =>
+    repeatStripe (width * 15) 3 (stripe width (directionPairs second) index)
+  let masks₃ := (Array.range (third + 1)).map fun index =>
+    repeatStripe width 7 (stripe 1 pairs index)
+  let values := (masks₁ ++ masks₂ ++ masks₃).toList.map fun n =>
+    if n < 100000 then toString n else asHex n
+  let fields := ({} : Std.HashMap String String).insert s!"masks{prime}"
+    (String.intercalate " " values)
+  restoreValues (templates / s!"A273568TripleMasks{prime}.lean") output fields
+    (fun name _ => pure
+      (s!"theorem {name} : checkMasks dirs{prime} masks{prime} = true := by decide +kernel"))
+
+private def treeFamily (name marker : String) : Bool :=
+  name.startsWith ("A273568" ++ marker) &&
+    (((name.drop ("A273568" ++ marker).length).toString.toList.headD ' ').isDigit)
+
+private def emitPlain (file output : System.FilePath) (converted : ConvertedModule)
+    (masks : Std.HashMap String String) : IO Nat := do
+  let (body, maskCount) ← render converted masks
+  writeReplay file output body
+  return maskCount
+
+private def plainParts (name : String) (files : Array IO.FS.DirEntry)
+    (data : Std.HashMap String String) (templates output : System.FilePath) : IO Nat := do
+  let keyed := files.filter fun entry => entry.fileName.startsWith (name ++ "Part")
+  let index := templates / (name ++ ".lean")
+  let parts := (keyed.map (·.path)).push index
+  let (converted, masks) ← convert name parts data
+  let totals ← converted.mapM fun item => emitPlain item.file output item masks
+  require (totals.foldl (· + ·) 0 == masks.size) s!"Missing packed masks in {name}"
+  if !keyed.isEmpty then
+    let source ← IO.FS.readFile index
+    let numbered := keyed.filter fun entry =>
+      (((entry.path.fileStem.getD "").drop (name ++ "Part").length).toString.toNat?).isSome
+    let expected := (Array.range numbered.size).map fun index =>
+      s!"public import LeanPool.SunFourSquareCubic.{name}Part{index}"
+    let imports := ((source.splitOn "\n").filter fun line => line.startsWith "public import "
+      ).toArray
+    require (imports == expected) s!"Changed partition index for {name}"
+  return parts.size
+
+private def filterFiles (files : Array IO.FS.DirEntry) (name segment : String) :
+    Array IO.FS.DirEntry :=
+  files.filter fun entry => entry.fileName.startsWith (name ++ segment)
+
+private def faceModules (name : String) (files : Array IO.FS.DirEntry)
+    (upstream : String) (templates output : System.FilePath) (isPanel : Bool) : IO Nat := do
+  let faces := filterFiles files name "Face"
+  let data ← upstreamBindings upstream
+  let proofs := proofSources upstream
+  if faces.isEmpty && isPanel then
+    panelFile (templates / (name ++ ".lean")) output data proofs
+    return 1
+  require (faces.size ≥ 6) s!"Missing face templates for {name}"
+  for file in faces do
+    if isPanel then panelFile file.path output data proofs
+    else tripleFile file.path output data proofs
+  let path := templates / (name ++ ".lean")
+  let template ← IO.FS.readFile path
+  let imports := (Array.range 6).map fun index =>
+    s!"public import LeanPool.SunFourSquareCubic.{name}Face{index}"
+  for line in imports do
+    require ((template.splitOn "\n").contains line) s!"Missing face import in {name}"
+  writeReplay path output template
+  return faces.size + 1
+
+private def pruningName (moduleName : String) : Option String := do
+  let tailName := (moduleName.drop "A273568Prune".length).toString
+  let offset := (tailName.toList.takeWhile Char.isDigit).length
+  let row := (tailName.drop offset).toString
+  let ['r', _] := (row.take 2).toString.toList | none
+  let [round, representative] := (row.drop 1).toString.splitOn "x" | none
+  if round.toNat?.isSome && representative.toNat?.isSome then some row else none
+
+private def upstreamCuts (source : String) (bindings : Std.HashMap String String) :
+    IO (Array String) := do
+  let direct := entriesInCutList source
+  if !direct.isEmpty then return direct
+  let mut cuts := #[]
+  for chunk in (words source).filter (·.startsWith "part") do
+    let some body := bindings[camel chunk]?
+      | throw (IO.userError s!"Unknown upstream cut list {chunk}")
+    cuts := cuts ++ entriesInCutList body
+  return cuts
+
+private def pruningModules (name row : String) (files : Array IO.FS.DirEntry)
+    (source : String) (templates output : System.FilePath) : IO Nat := do
+  let bindings ← upstreamBindings source
+  let some original := bindings[row]? | throw (IO.userError s!"Missing original cuts for {name}")
+  let cuts ← upstreamCuts original bindings
+  let batches := filterFiles files name "Batch"
+  let groups := filterFiles files name "Group"
+  let target := templates / (name ++ ".lean")
+  if batches.isEmpty then
+    plainParts name #[] bindings templates output
+  else
+    let mut used : Std.HashMap Nat Unit := {}
+    for batch in batches do
+      let blocks := sections (← IO.FS.readFile batch.path)
+      for block in blocks do
+        if let .binding label _ := block then
+          if let some (_, index) := indexedSuffix "Chunk" label then
+            require (!used.contains index && !(chunkEntries cuts index).isEmpty)
+              s!"Duplicate or out-of-range cut chunk {label}"
+            used := used.insert index ()
+      partitionedPruning batch.path output cuts
+    require (used.size == (cuts.size + 23) / 24) s!"Missing original cuts for {name}"
+    for group in groups do
+      partitionedPruning group.path output cuts
+    partitionedPruning target output cuts
+    return 1 + batches.size + groups.size
+
+private def witnessProof (name contents : String) : IO String :=
+  if name.endsWith "_ok" && ((name.splitOn "Chunk").length == 2) then kernelCheck contents
+  else pure contents
+
+private def witnessModules (upstream templates output : System.FilePath)
+    (files : Array IO.FS.DirEntry) : IO Nat := do
+  let bindings ← upstreamBindings (← IO.FS.readFile (upstream / "A273568Witnesses.lean"))
+  let groups := filterFiles files "A273568Witness" "Group"
+  let mut restored := 0
+  for group in groups do
+    let mut values : Std.HashMap String String := {}
+    for block in sections (← IO.FS.readFile group.path) do
+      if let .binding name _ := block then
+        if let some (packName, index) := indexedSuffix "Chunk" name then
+          let some original := bindings[packName]?
+            | throw (IO.userError s!"Missing upstream witness records for {packName}")
+          let records := (originalNumbers original).extract (index * 32) ((index + 1) * 32)
+          require (!records.isEmpty) s!"Empty witness chunk {name}"
+          restored := restored + records.size
+          values := values.insert name (String.intercalate " " records.toList)
+    restoreValues group.path output values witnessProof
+  let mut expected := 0
+  for (name, body) in bindings.toArray do
+    if name.startsWith "pack" && (name.drop 4).toString.toNat?.isSome then
+      expected := expected + (originalNumbers body).size
+  require (restored == expected) "Missing upstream witness records"
+  let main := templates / "A273568Witnesses.lean"
+  writeReplay main output (← IO.FS.readFile main)
+  return groups.size + 1
+
+private def isPlainReplay (name : String) : Bool :=
+  ["PanelMoves", "TripleMoves", "PruneLayers", "Prune19Layers", "Prune23Layers", "Prune29Layers",
+    "StripData", "Heads", "Moves"].any fun keyword => name.startsWith ("A273568" ++ keyword)
+
+private def remainingFiles (upstream templates output : System.FilePath) : IO Nat := do
+  let files ← templates.readDir
+  let data ← (upstream / "src").readDir
+  let mut count := 0
+  for entry in data do
+    if entry.path.extension != some "lean" then continue
+    let some name := entry.path.fileStem | continue
+    if treeFamily name "Panelg" || treeFamily name "Tripleq" then
+      let source ← IO.FS.readFile entry.path
+      count := count + (← faceModules name files source templates output (treeFamily name "Panelg"))
+    else if let some row := pruningName name then
+      let source ← IO.FS.readFile entry.path
+      count := count + (← pruningModules name row files source templates output)
+    else if isPlainReplay name then
+      let bindings ← upstreamBindings (← IO.FS.readFile entry.path)
+      count := count + (← plainParts name files bindings templates output)
+  for prime in [17, 19, 23, 29] do
+    tripleMaskFile (upstream / "src") templates output prime
+  count := count + 4 + (← rangeFiles (upstream / "src") templates output)
+  count := count + (← witnessModules (upstream / "src") templates output files)
+  return count
+
+/-- Recreate the certificate data modules and check them against the Lean Pool templates. -/
 public def regenerate (upstream output : System.FilePath) : IO Unit := do
   let revision ← IO.Process.run {
     cmd := "git", cwd := some upstream, args := #["rev-parse", "HEAD"]
@@ -401,5 +1014,9 @@ public def regenerate (upstream output : System.FilePath) : IO Unit := do
   require (outputCount == 1632 && bindingCount == 67354) "Incomplete certificate regeneration"
   IO.println s!"Regenerated {outputCount} data modules and six layer indexes"
   IO.println s!"Replayed {bindingCount} upstream data declarations with no source drift"
+  let remaining ← remainingFiles upstream templates output
+  require (remaining == 2127)
+    s!"Incomplete regeneration outside the four-prime families: {remaining}"
+  IO.println s!"Regenerated {remaining} additional certificate and partition modules"
 
 end Sun273568.CertificateRegeneration
