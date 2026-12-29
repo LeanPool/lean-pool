@@ -53,7 +53,8 @@ private theorem PeriodTorusHigherHomology.connectingMap_cycleClass
   have h₃ :=
     SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClassOfCycle_of_next S.X₃ (n + 1) c
       n hnext hc
-  have hδ := SingularMayerVietoris.connectingMap_homologyClassOfCycle hS n c.val hc z₂ hz₂ z₁.val hz₁
+  have hδ :=
+    SingularMayerVietoris.connectingMap_homologyClassOfCycle hS n c.val hc z₂ hz₂ z₁.val hz₁
   have h₁ :=
     SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClassOfCycle_of_next S.X₁ n z₁
       ((ComplexShape.down ℕ).next n) rfl
