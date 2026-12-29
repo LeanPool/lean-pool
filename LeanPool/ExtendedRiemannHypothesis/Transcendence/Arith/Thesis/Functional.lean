@@ -199,7 +199,7 @@ lemma exists_exp (x : ℝ) :
   · rw [moduleCharacter_single, Place.moduleCharacter_def, Units.val_pow_eq_pow_val, norm_pow]
     have : ‖z.val‖ = y :=
       (norm_algebraMap' _ _).trans (by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)])
-    rw [this, show y = _ from rfl, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [this, show y = _ from rfl, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     have : (v.deg : ℝ) ≠ 0 := by exact_mod_cast v.deg_pos.ne'
     congr 1
     push_cast

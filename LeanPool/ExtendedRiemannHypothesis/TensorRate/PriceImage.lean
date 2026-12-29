@@ -48,15 +48,15 @@ open scoped Classical in
 /-- Restrict a point over the larger field by evaluating base-changed tensors. -/
 def Point.base (σ : K →+* F) (φ : Point F S) : Point K S :=
   ⟨fun x => φ (Obj.base σ x), {
-    zero := by rw [map_zero,φ.2.zero]
-    one := by rw [map_one,φ.2.one]
+    zero := by rw [map_zero,φ.property.zero]
+    one := by rw [map_one,φ.property.one]
     nonneg := fun _ => φ.nonneg _
     res := fun h => φ.res (h.base σ)
     mul := fun _ _ => by rw [map_mul,Point.mul]
     direct := fun L t h => by
       change φ (Raw.of L (fun i => σ ((∑ j, t j) i))).obj = _
       rw [show (fun i => σ ((∑ j, t j) i)) = ∑ j, σ ∘ t j by ext; simp]
-      exact φ.2.direct L _ (fun s j k x y hx hy => h s j k x y
+      exact φ.property.direct L _ (fun s j k x y hx hy => h s j k x y
         (by simpa using hx) (by simpa using hy))
   }⟩
 

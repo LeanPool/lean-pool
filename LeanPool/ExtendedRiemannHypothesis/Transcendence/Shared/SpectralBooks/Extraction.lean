@@ -423,7 +423,7 @@ private lemma coeff_pair (f g : ℤ → ℤ) (d e B w : ℤ)
       by_contra hn
       exact hd (hf _ hn)
     simp [hfd, hfb]
-  · rw [ite_eq_right he]
+  · rw [ite_eq_right (Ne.symm he)]
     have hgw : g w = 0 := by
       by_contra hn
       exact he (hg _ hn)
@@ -484,7 +484,7 @@ private theorem coeff_supercomm {N : ℕ} (i j : State) (hi : i.Nonempty)
   intro a _
   congr 1
   simp only [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_sign_mul, Matrix.mul_apply,
-    AddMonoidAlgebra.coeff_sum, Finset.sum_apply']
+    AddMonoidAlgebra.coeff_sum, sum_apply]
   let L := order (weight i) (weight j)
   have hL := two_mul_order_add hi hij
   have hb : -1-(L : ℤ)-(s-a) = -s-1-L+a := by ring
