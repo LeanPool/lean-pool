@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Two live binding frequencies on a cubic lattice point source
+  description: >-
+    Weak-source convergence of two binding phase readouts on the same prepared
+    point-source history of the centered, reciprocal two-field C19 update.
+    The result concerns the exact transverse first variation.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 81Q05
+  - 35Q55
+sources:
+- title: LeanRydbergDerivation
+  id: https://github.com/gpartin/LeanRydbergDerivation
+  relationship: other
+  note: Public owner baseline for the action bridge and radial reference.
+    The convergence proof is included in this LeanPool project.
+- title: Paola Cappellaro, Energy Levels, section 4.3
+  id: https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/0a4bf410a9a79121d6c945b75495a725_MIT22_02S12_lec_ch4.pdf
+  relationship: other
+  note: Classical continuum Coulomb spectrum used to identify the two-mode comparison.
+related_formalizations:
+- name: LeanPool C19 Field Sectors
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19FieldSectors
+  relationship: other
+  note: Accepted point-source, Green kernel, and stencil modules invoked directly by the port.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
