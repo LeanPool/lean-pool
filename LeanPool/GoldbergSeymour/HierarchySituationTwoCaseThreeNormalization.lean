@@ -44,12 +44,8 @@ private noncomputable def helperGoodShort1489.{u_1, u_2} :
   (ett : ExtendedTashkinovTree G k e0 input T phi) →
   (base : HierarchyBase ett phi) →
   (C : HierarchyCounterexample base) →
-  (ctx :
-      HierarchyMinimumCounterexampleContext G k e0 input T phi ett
-        base C) →
-  (D :
-      HierarchySituationTwoCaseThreeData G k e0 input T phi ett
-        base C ctx) →
+  (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C) →
+  (D : HierarchySituationTwoCaseThreeData G k e0 input T phi ett base C ctx) →
   let H : TashkinovHierarchy ett base := C.hierarchy;
   let q : Fin (H.dividerCount + (1 : ℕ)) :=
     Fin.last H.dividerCount;
@@ -69,197 +65,67 @@ private noncomputable def helperGoodShort1489.{u_1, u_2} :
   (hlenB : B.length = T.length - (2 : ℕ)) →
   (hBT : TreeSequenceInitialSegment B T) →
   D.alpha ≠ beta →
-  (segTrans :
-      ∀ {S U W : TreeSequence G e0},
-        TreeSequenceInitialSegment S U →
+  (segTrans : ∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S U →
           TreeSequenceInitialSegment U W →
             TreeSequenceInitialSegment S W) →
-  (equalTrees :
-      ∀ {S U : TreeSequence G e0},
-        TreeSequenceInitialSegment S U →
+  (equalTrees : ∀ {S U : TreeSequence G e0}, TreeSequenceInitialSegment S U →
           S.length = U.length → S = U) →
   (m : ℕ) →
   (1 : ℕ) ≤ m →
   (pv : Fin (m + (1 : ℕ)) → V) →
   let R : TreeSequence G e0 :=
-    if
-        pv (0 : Fin (m + (1 : ℕ))) =
-          T.vertex
-            D.penultimateVertexIndex then
+    if pv (0 : Fin (m + (1 : ℕ))) = T.vertex D.penultimateVertexIndex then
       Bplus
     else B;
   TreeSequenceInitialSegment B R →
   TreeSequenceInitialSegment R T →
   (Utree : TreeSequence G e0) →
   TreeSequenceInitialSegment R Utree →
-  (∀ (r : Fin Utree.length),
-      R.length ≤ (↑r : ℕ) →
-        Utree.vertex r.succ ∉
-            TreeSequenceVertexSet
-              R ∧
-          Sum.inr (Utree.edge r) ∈
-              TwoColorComponent G
-                phi D.alpha beta
-                (Sum.inl
-                  (T.vertex
+  (∀ (r : Fin Utree.length), R.length ≤ (↑r : ℕ) → Utree.vertex r.succ ∉ TreeSequenceVertexSet R ∧
+          Sum.inr (Utree.edge r) ∈ TwoColorComponent G phi D.alpha beta (Sum.inl (T.vertex
                     D.terminalVertexIndex)) ∧
-            Sum.inl
-                  (Utree.vertex
-                    r.succ) ∈
-                TwoColorComponent G
-                  phi D.alpha beta
-                  (Sum.inl
+            Sum.inl (Utree.vertex r.succ) ∈ TwoColorComponent G phi D.alpha beta (Sum.inl
                     (T.vertex
                       D.terminalVertexIndex)) ∧
-              (phi (Utree.edge r) =
-                    some D.alpha ∨
-                  phi
-                      (Utree.edge
-                        r) =
-                    some beta) ∧
-                G.ends
+              (phi (Utree.edge r) = some D.alpha ∨ phi (Utree.edge r) = some beta) ∧ G.ends
                     (Utree.edge r) =
-                  if
-                      (↑r : ℕ) =
-                        R.length then
-                    s(pv
-                        (0 :
-                          Fin
-                            (m +
-                              (1 :
-                                ℕ))),
-                      Utree.vertex
-                        r.succ)
+                  if (↑r : ℕ) = R.length then
+                    s(pv (0 : Fin (m + (1 : ℕ))), Utree.vertex r.succ)
                   else
-                    s(Utree.vertex
-                        r.castSucc,
-                      Utree.vertex
-                        r.succ)) →
-  (hBU :
-      TreeSequenceInitialSegment B
-        Utree) →
-  (hAU :
-      TreeSequenceInitialSegment
-        A Utree) →
-  (corrU :
-      CorrespondingExtendedTashkinovTree
-        G k e0 ett phi
-        Utree) →
-  (baseU :
-      HierarchyBase
-        corrU.replacementETT
-        phi) →
-  (hcoreU :
-      baseU.core =
-        base.core) →
+                    s(Utree.vertex r.castSucc, Utree.vertex r.succ)) →
+  (hBU : TreeSequenceInitialSegment B Utree) →
+  (hAU : TreeSequenceInitialSegment A Utree) →
+  (corrU : CorrespondingExtendedTashkinovTree G k e0 ett phi Utree) →
+  (baseU : HierarchyBase corrU.replacementETT phi) →
+  (hcoreU : baseU.core = base.core) →
   baseU.closure =
       base.closure →
-  (terminalData :
-      corrU.replacementETT.series.data.tree
-            (Fin.last
+  (terminalData : corrU.replacementETT.series.data.tree (Fin.last
                 corrU.replacementETT.rounds).castSucc =
           Tn ∧
-        corrU.replacementETT.series.data.kind
-            (Fin.last
-              corrU.replacementETT.rounds) =
+        corrU.replacementETT.series.data.kind (Fin.last corrU.replacementETT.rounds) =
           ett.series.data.kind
             n) →
-  (ordinaryToA :
-      ∀
-        (j :
-          Fin
-            (H.dividerCount +
-              (1 :
-                ℕ))),
-        TreeSequenceInitialSegment
-          (H.stage
+  (ordinaryToA : ∀ (j : Fin (H.dividerCount + (1 : ℕ))), TreeSequenceInitialSegment (H.stage
             j.castSucc)
           A) →
-  (hAUstrict :
-      A.length <
-        Utree.length) →
-  let newStage :
-    Fin
-        (H.dividerCount +
-          (2 :
-            ℕ)) →
-      TreeSequence
+  (hAUstrict : A.length < Utree.length) →
+  let newStage : Fin (H.dividerCount + (2 : ℕ)) → TreeSequence
         G e0 :=
-    fun
-      (j :
-        Fin
-          (H.dividerCount +
-            (2 :
-              ℕ))) ↦
-    if
-        (↑j :
-            ℕ) =
-          H.dividerCount +
-            (1 :
-              ℕ) then
+    fun (j : Fin (H.dividerCount + (2 : ℕ))) ↦
+    if (↑j : ℕ) = H.dividerCount + (1 : ℕ) then
       Utree
     else
       H.stage j;
-  (stageOld :
-      ∀
-        (j :
-          Fin
-            (H.dividerCount +
-              (1 :
-                ℕ))),
-        newStage
-            j.castSucc =
-          H.stage
-            j.castSucc) →
-  (stageLast :
-      newStage
-          (Fin.last
-            (H.dividerCount +
-              (1 :
-                ℕ))) =
-        Utree) →
-  (stageAt :
-      ∀
-        (j :
-          Fin
-            (H.dividerCount +
-              (2 :
-                ℕ))),
-        (↑j :
-              ℕ) ≤
-            H.dividerCount →
-          newStage
-              j =
+  (stageOld : ∀ (j : Fin (H.dividerCount + (1 : ℕ))), newStage j.castSucc = H.stage j.castSucc) →
+  (stageLast : newStage (Fin.last (H.dividerCount + (1 : ℕ))) = Utree) →
+  (stageAt : ∀ (j : Fin (H.dividerCount + (2 : ℕ))), (↑j : ℕ) ≤ H.dividerCount → newStage j =
             H.stage
               j) →
-  (divBound :
-      ∀
-        (i :
-          Fin
-            H.dividerCount),
-        (↑(H.dividerPosition
-                i) :
-            ℕ) ≤
-          B.length) →
-  let
-    K :
-    TashkinovHierarchy
-      corrU.replacementETT
+  (divBound : ∀ (i : Fin H.dividerCount), (↑(H.dividerPosition i) : ℕ) ≤ B.length) →
+  let K : TashkinovHierarchy corrU.replacementETT
       baseU :=
-    HierarchyCaseThreePreparation.helperK553
-      G
-      k
-      e0
-      input
-      T
-      phi
-      ett
-      base
-      C
-      ctx
-      D
-      hlenB
-      hBT
+    HierarchyCaseThreePreparation.helperK553 G k e0 input T phi ett base C ctx D hlenB hBT
       segTrans
       equalTrees
       m
@@ -277,126 +143,27 @@ private noncomputable def helperGoodShort1489.{u_1, u_2} :
       stageLast
       stageAt
       divBound;
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 :
-              ℕ))),
-      K.stage
-          j.castSucc =
-        H.stage
-          j.castSucc) →
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 :
-              ℕ))),
-      HierarchyStarredStage
-          K
-          j =
-        HierarchyStarredStage
-          H
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), K.stage j.castSucc = H.stage j.castSucc) →
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), HierarchyStarredStage K j = HierarchyStarredStage H
           j) →
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 :
-              ℕ))),
-      HierarchyStoredColorsAt
-          K
-          j =
-        HierarchyStoredColorsAt
-          H
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), HierarchyStoredColorsAt K j = HierarchyStoredColorsAt H
           j) →
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 :
-              ℕ))),
-      HierarchyStageMissingColors
-          K
-          j =
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), HierarchyStageMissingColors K j =
         HierarchyStageMissingColors
           H
           j) →
-  (∀
-      (i :
-        Fin
-          H.dividerCount)
-      (eta :
-        Fin
-          k),
-      HierarchySegmentColors
-          K
-          i.castSucc
-          eta =
-        HierarchySegmentColors
-          H
-          i.castSucc
-          eta) →
+  (∀ (i : Fin H.dividerCount) (eta : Fin k), HierarchySegmentColors K i.castSucc eta =
+        HierarchySegmentColors H i.castSucc eta) →
   beta ∉
       Gamma →
-  (∀
-      (S :
-        TreeSequence
-          G
-          e0)
-      (c :
-        Fin
-          k)
-      (i :
-        Fin
-          (S.length +
-            (1 :
-              ℕ))),
-      c ∈
-          MissingColors
-            G
-            phi
+  (∀ (S : TreeSequence G e0) (c : Fin k) (i : Fin (S.length + (1 : ℕ))), c ∈ MissingColors G phi
             (S.vertex
               i) →
-        (↑(HierarchyFirstMissingPosition
-                phi
-                S
-                c) :
-            ℕ) ≤
-          (↑i :
-            ℕ)) →
-  (∀
-      (c :
-        Fin
-          k),
-      (↑(HierarchyFirstMissingPosition
-                phi
-                T
-                c) :
-            ℕ) <
-          T.length →
-        c ∈
-          MissingColors
-            G
+        (↑(HierarchyFirstMissingPosition phi S c) : ℕ) ≤ (↑i : ℕ)) →
+  (∀ (c : Fin k), (↑(HierarchyFirstMissingPosition phi T c) : ℕ) < T.length → c ∈ MissingColors G
             phi
-            (T.vertex
-              (HierarchyFirstMissingPosition
-                phi
-                T
-                c))) →
-  (∀
-      eta ∈
-        Dnq,
-      D.alpha ∈
-          C.good.gamma
-            q
-            eta →
-        (↑(HierarchyFirstMissingPosition
-                phi
-                T
-                eta) :
-            ℕ) ≤
+            (T.vertex (HierarchyFirstMissingPosition phi T c))) →
+  (∀ eta ∈ Dnq, D.alpha ∈ C.good.gamma q eta → (↑(HierarchyFirstMissingPosition phi T eta) : ℕ) ≤
           B.length) →
   GoodHierarchy
     K := by

@@ -139,30 +139,11 @@ noncomputable abbrev helperGoodT2426.{u_1, u_2} :
           K j =
         HierarchyStageMissingColors
           H j) →
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 : ℕ))),
-      ∀
-        eta ∈
-          HierarchyStoredColorsAt
-            H j,
-        ∀
-          c ∈
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), ∀ eta ∈ HierarchyStoredColorsAt H j, ∀ c ∈
             C.good.gamma j eta,
           c ≠ alpha ∧
             c ≠ beta) →
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (1 : ℕ))),
-      ∀
-        eta ∈
-          HierarchyStoredColorsAt
-            H j,
-        ∀ (c : Fin k),
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), ∀ eta ∈ HierarchyStoredColorsAt H j, ∀ (c : Fin k),
           c ≠ alpha →
             c ≠ beta →
               c ∈

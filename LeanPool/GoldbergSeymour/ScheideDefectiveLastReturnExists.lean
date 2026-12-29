@@ -140,18 +140,13 @@ private theorem helper_hf1Ends_230.{u_1, u_2} :
     · exact Or.inr ⟨hua.symm, hva.symm⟩
     · exact (hvu (hva.trans hua.symm)).elim
 
-theorem ScheideDefectiveLastReturnExists {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (phi : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (C : ScheideReducedConfiguration G k e0 phi T)
-    (D : ScheideDefectiveSetup G k e0 phi T C)
-    (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
-    (w : V) (hw : w ∈ TreeSequenceVertexSet T)
-    (hcomponent : Sum.inl w ∈ TwoColorComponent G phi
-      (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d)))
-    (hne : w ≠ D.v0 d) :
-    Nonempty (ScheideDefectiveReturnData G k e0 phi T C D d) := by
+theorem ScheideDefectiveLastReturnExists {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (phi : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (C : ScheideReducedConfiguration G k e0 phi T) (D :
+    ScheideDefectiveSetup G k e0 phi T C) (d : {delta // delta ∈ DefectiveColors G phi
+    (TreeSequenceVertexSet T)}) (w : V) (hw : w ∈ TreeSequenceVertexSet T) (hcomponent : Sum.inl w
+    ∈ TwoColorComponent G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))) (hne : w ≠ D.v0
+    d) : Nonempty (ScheideDefectiveReturnData G k e0 phi T C D d) := by
   classical
   let X := TreeSequenceVertexSet T
   let p := D.replacementPath d
@@ -160,8 +155,7 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
     change Sum.inl w ∈ {x | x ∈ p.support}
     rw [hp.2.2.2]
     exact hcomponent
-  obtain ⟨iw, hiw, hiwLe⟩ :=
-    SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hwSupport
+  obtain ⟨iw, hiw, hiwLe⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hwSupport
   let indices : Finset (Fin (p.length + 1)) :=
     Finset.univ.filter (fun r => ∃ x : V, p.getVert r.val = Sum.inl x ∧ x ∈ X)
   have hindices : indices.Nonempty := by
@@ -274,8 +268,7 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
   have hv1Exit : v1 ∈ ScheideExitVertices T phi := by
     simp only [ScheideExitVertices, Finset.mem_filter, Finset.mem_univ, true_and]
     exact hv1ExitProp
-  have hv1Base : v1 ∈ Finset.univ.image C.y :=
-    ScheideStructuralExitsInBase G k e0 phi T C hv1Exit
+  have hv1Base : v1 ∈ Finset.univ.image C.y := ScheideStructuralExitsInBase G k e0 phi T C hv1Exit
   obtain ⟨j, hjMissing, hjUnique⟩ := C.exit_exactly_one v1 hv1Exit
   have hjNe : j ≠ D.gammaIndex d := by
     intro heq
@@ -296,10 +289,8 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
       exact hddef
     exact Finset.card_pos.mp (by omega)
   obtain ⟨fd, hfd⟩ := hdeltaBoundaryExists
-  have hfdBoundary : fd ∈ BoundaryEdges G X :=
-    (Finset.mem_filter.mp hfd).1
-  have hfdColor : phi fd = some d.val :=
-    (Finset.mem_filter.mp hfd).2
+  have hfdBoundary : fd ∈ BoundaryEdges G X := (Finset.mem_filter.mp hfd).1
+  have hfdColor : phi fd = some d.val := (Finset.mem_filter.mp hfd).2
   have hdeltaNotMissing : ∀ v ∈ X, d.val ∉ MissingColors G phi v := by
     intro v hv
     exact hclosed hfdBoundary hv hfdColor

@@ -1004,22 +1004,18 @@ private theorem helper_continuation_1031.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 input T phi ett hpositive hPE sigma _ _ base
   set terminal : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds
-  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ :
-                    Fin ett.rounds)
+  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds)
   intro hStableTerminal gamma secondStable choice currentColoring currentEdges currentKind
       currentVertex currentDelta currentGamma hTerminalEq hTerminalLast hTreeEq hSupportTree
       hGammaDelta boundaryIncident hPreviousElementary hSecondStable hSecondElementary
       hDeltaNotTreeSecond hOnlyIncidentComponent hDeltaCurrentMissing hMissingAway
       hMissingSupportOfNeDelta
-  have hCurrentElementary : ColoredVertexSetElementary G
-      (ett.series.data.coloring terminal)
-      (TreeSequenceVertexSet
-        (ett.series.data.tree terminal.castSucc)) := by
+  have hCurrentElementary : ColoredVertexSetElementary G (ett.series.data.coloring terminal)
+      (TreeSequenceVertexSet (ett.series.data.tree terminal.castSucc)) := by
     exact @helper_hCurrentElementary_640 V E inferInstance inferInstance
         inferInstance G k e0 input T phi ett hpositive secondStable choice hSupportTree
         hSecondElementary hDeltaNotTreeSecond hMissingAway hMissingSupportOfNeDelta
-  have hSigmaElementary : ColoredVertexSetElementary G sigma
-      (TreeSequenceVertexSet
+  have hSigmaElementary : ColoredVertexSetElementary G sigma (TreeSequenceVertexSet
         (ett.series.data.tree terminal.castSucc)) := by
     intro u hu v hv huv
     rw [hStableTerminal.2 u hu, hStableTerminal.2 v hv]
@@ -1033,15 +1029,13 @@ private theorem helper_continuation_1031.{u_1, u_2} :
     currentKind currentEdges currentDelta currentGamma currentVertex
   have hPreviousElementaryBoundary : ColoredVertexSetElementary G
       (ett.series.data.coloring previous.castSucc)
-      (TreeSequenceVertexSet
-        (ett.series.data.tree previous.succ.castSucc)) := by
+      (TreeSequenceVertexSet (ett.series.data.tree previous.succ.castSucc)) := by
     intro u hu v hv huv
     apply hPreviousElementary
     · simpa only [hTreeEq] using hu
     · simpa only [hTreeEq] using hv
     · exact huv
-  have hGammaNotCurrent : gamma ∉ TreeMissingColors
-      (ett.series.data.coloring terminal)
+  have hGammaNotCurrent : gamma ∉ TreeMissingColors (ett.series.data.coloring terminal)
         (ett.series.data.tree terminal.castSucc) := by
     intro hmissing
     have hempty := hBoundaryFacts.2.2 hPreviousElementaryBoundary gamma
@@ -1066,13 +1060,9 @@ private theorem helper_continuation_1031.{u_1, u_2} :
     exact (Finset.mem_filter.mp hChoiceBoundaryColor).2.symm.trans
       choice.edgeColor
   subst edgeColor
-  have hBoundaryCard : 1 <
-      (BoundaryColorEdges G choice.selected
-        (TreeSequenceVertexSet
+  have hBoundaryCard : 1 < (BoundaryColorEdges G choice.selected (TreeSequenceVertexSet
           (ett.series.data.tree terminal.castSucc)) choice.color).card := by
-    have hcard : 2 ≤
-        (BoundaryColorEdges G choice.selected
-          (TreeSequenceVertexSet
+    have hcard : 2 ≤ (BoundaryColorEdges G choice.selected (TreeSequenceVertexSet
             (ett.series.data.tree terminal.castSucc)) choice.color).card := by
       unfold DefectiveColor at hDefectiveColor
       simpa only [hTreeEq] using hDefectiveColor

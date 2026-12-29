@@ -212,16 +212,14 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
    (original : ExtendedTashkinovTree G k e0 input T generating)
    (presentation : RutgersClosedPresentation G k e0 original)
    (counterexample : RutgersCounterexample G k e0 original presentation),
-   let R :
-    ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
+   let R : ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
      presentation.sigma :=
     presentation.corresponding.replacementETT;
    let U : TreeSequence G e0 := presentation.U;
    let sigma : PartialEdgeColoring E k := presentation.sigma;
    let n : Fin (R.rounds + (1 : ℕ)) := Fin.last R.rounds;
    let Tn : TreeSequence G e0 := R.series.data.tree n.castSucc;
-   ∀ (seed : TreeSequence G e0)
-    (hseed :
+   ∀ (seed : TreeSequence G e0) (hseed :
      R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn ∨
       (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
         R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
@@ -244,8 +242,7 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
           original.series.data.kind (Fin.last original.rounds) ∧
          A40.replacementETT.series.data.connectingEdges (Fin.last A40.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds))
-      (agree0 :
-       presentation.corresponding.replacementETT.series.data.tree
+      (agree0 : presentation.corresponding.replacementETT.series.data.tree
           (Fin.last presentation.corresponding.replacementETT.rounds).castSucc =
          original.series.data.tree (Fin.last original.rounds).castSucc ∧
         presentation.corresponding.replacementETT.series.data.kind
@@ -254,16 +251,12 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
          presentation.corresponding.replacementETT.series.data.connectingEdges
            (Fin.last presentation.corresponding.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds)),
-      let newPresentation : RutgersClosedPresentation G k e0 original :=
-       {
+      let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute :=
-         id
-          (have htree :
+        terminalRoute := id (have htree :
            A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
-          have hkind :
-           A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
+          have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
            Eq.trans agree40.right.left (Eq.symm agree0.right.left);
           have hedges :
@@ -271,14 +264,11 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
             R.series.data.connectingEdges n :=
            Eq.trans agree40.right.right (Eq.symm agree0.right.right);
           Or.casesOn hseed
-           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦
-            Or.inl
+           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦ Or.inl
              (⟨Eq.trans hkind hPE.left,
                Eq.mpr
                 (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W) htree))
-                (Eq.mpr
-                 (id
-                  (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
+                (Eq.mpr (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
                    (Eq.symm hPE.right)))
                  (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                   TashkinovAugmentationSequence mu4 seed W ∧
@@ -288,9 +278,7 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
                TashkinovClosure mu4
                 (A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc)
                 W))
-           fun
-            (hSER :
-             (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
+           fun (hSER : (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
                R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
               ∃ (f : E),
                R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
@@ -300,17 +288,11 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
             And.casesOn h
              fun (he : R.series.data.connectingEdges n = { f })
               (ha : TreeSequenceAdjoinEdge Tn f seed) ↦
-             Or.inr
-              (⟨Eq.mpr
-                 (id
-                  (congr
+             Or.inr (⟨Eq.mpr (id (congr
                    (congrArg Or (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.SE)))
                    (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.RE))))
                  hSER.left,
-                Exists.intro f
-                 (Exists.intro seed
-                  (⟨Eq.trans hedges he,
-                    (⟨Eq.mpr
+                Exists.intro f (Exists.intro seed (⟨Eq.trans hedges he, (⟨Eq.mpr
                        (id (congrFun' (congrFun' (congrArg TreeSequenceAdjoinEdge htree) f) seed))
                        ha,
                       (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
@@ -370,19 +352,14 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
        ∀ (_ : (∀ x ∈ L1.support, x ∉ L2.support)) (_ : (∀ x ∈ L1.support, x ∉ L3.support))
         (_ : (∀ x ∈ L2.support, x ∉ L3.support))
         (_ : L1.length + L2.length + L3.length < RutgersCounterexampleMeasure counterexample),
-        let Package : Type (max u_1 u_2) :=
-         (a : V) ×
-          (b : V) ×
+        let Package : Type (max u_1 u_2) := (a : V) × (b : V) ×
            (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
             E;
         let Good : Package → Prop := fun (p : Package) ↦
          TreeExitPath W mu4 counterexample.beta gamma p.fst p.snd.fst p.snd.snd.1 ∧
           p.snd.snd.2 ∈ BoundaryColorEdges G mu4 (TreeSequenceVertexSet W) gamma ∧
            Incident G p.snd.fst p.snd.snd.2 ∧ Sum.inr p.snd.snd.2 ∈ p.snd.snd.1.support;
-        let pack1 : Package :=
-         (⟨counterexample.a1,
-           (⟨c1, (L1, g1)⟩ :
-            (b : V) ×
+        let pack1 : Package := (⟨counterexample.a1, (⟨c1, (L1, g1)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a1) (Sum.inl b) ×
               E)⟩ :
@@ -390,10 +367,7 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
            (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack2 : Package :=
-         (⟨counterexample.a2,
-           (⟨c2, (L2, g2)⟩ :
-            (b : V) ×
+        let pack2 : Package := (⟨counterexample.a2, (⟨c2, (L2, g2)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a2) (Sum.inl b) ×
               E)⟩ :
@@ -401,10 +375,7 @@ private abbrev helperBranch871Conditions.{u_1, u_2} : Prop :=
            (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack3 : Package :=
-         (⟨counterexample.a3,
-           (⟨c3, (L3, g3)⟩ :
-            (b : V) ×
+        let pack3 : Package := (⟨counterexample.a3, (⟨c3, (L3, g3)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a3) (Sum.inl b) ×
               E)⟩ :
@@ -438,24 +409,21 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
    (original : ExtendedTashkinovTree G k e0 input T generating)
    (presentation : RutgersClosedPresentation G k e0 original)
    (counterexample : RutgersCounterexample G k e0 original presentation),
-   let R :
-    ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
+   let R : ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
      presentation.sigma :=
     presentation.corresponding.replacementETT;
    let U : TreeSequence G e0 := presentation.U;
    let sigma : PartialEdgeColoring E k := presentation.sigma;
    let n : Fin (R.rounds + (1 : ℕ)) := Fin.last R.rounds;
    let Tn : TreeSequence G e0 := R.series.data.tree n.castSucc;
-   ∀ (seed : TreeSequence G e0)
-    (hseed :
+   ∀ (seed : TreeSequence G e0) (hseed :
      R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn ∨
       (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
         R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
        ∃ (f : E), R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed)
     (gamma : Fin k),
     let mu3 : PartialEdgeColoring E k := OutsideTreeColorSwap U sigma counterexample.alpha gamma;
-    ∀
-     (_ :
+    ∀ (_ :
       (TwoColorIncidenceGraph G mu3 gamma counterexample.beta).Walk (Sum.inl counterexample.a1)
        (Sum.inl counterexample.b1))
      (_ :
@@ -480,8 +448,7 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
           original.series.data.kind (Fin.last original.rounds) ∧
          A40.replacementETT.series.data.connectingEdges (Fin.last A40.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds))
-      (agree0 :
-       presentation.corresponding.replacementETT.series.data.tree
+      (agree0 : presentation.corresponding.replacementETT.series.data.tree
           (Fin.last presentation.corresponding.replacementETT.rounds).castSucc =
          original.series.data.tree (Fin.last original.rounds).castSucc ∧
         presentation.corresponding.replacementETT.series.data.kind
@@ -490,16 +457,12 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
          presentation.corresponding.replacementETT.series.data.connectingEdges
            (Fin.last presentation.corresponding.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds)),
-      let newPresentation : RutgersClosedPresentation G k e0 original :=
-       {
+      let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute :=
-         id
-          (have htree :
+        terminalRoute := id (have htree :
            A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
-          have hkind :
-           A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
+          have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
            Eq.trans agree40.right.left (Eq.symm agree0.right.left);
           have hedges :
@@ -507,14 +470,10 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
             R.series.data.connectingEdges n :=
            Eq.trans agree40.right.right (Eq.symm agree0.right.right);
           Or.casesOn hseed
-           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦
-            Or.inl
-             (⟨Eq.trans hkind hPE.left,
-               Eq.mpr
+           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦ Or.inl
+             (⟨Eq.trans hkind hPE.left, Eq.mpr
                 (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W) htree))
-                (Eq.mpr
-                 (id
-                  (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
+                (Eq.mpr (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
                    (Eq.symm hPE.right)))
                  (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                   TashkinovAugmentationSequence mu4 seed W ∧
@@ -524,44 +483,32 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
                TashkinovClosure mu4
                 (A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc)
                 W))
-           fun
-            (hSER :
-             (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
+           fun (hSER : (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
                R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
               ∃ (f : E),
                R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
-           Exists.casesOn hSER.right
-            fun (f : E)
+           Exists.casesOn hSER.right fun (f : E)
              (h : R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
-            And.casesOn h
-             fun (he : R.series.data.connectingEdges n = { f })
+            And.casesOn h fun (he : R.series.data.connectingEdges n = { f })
               (ha : TreeSequenceAdjoinEdge Tn f seed) ↦
-             Or.inr
-              (⟨Eq.mpr
-                 (id
-                  (congr
+             Or.inr (⟨Eq.mpr (id (congr
                    (congrArg Or (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.SE)))
                    (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.RE))))
                  hSER.left,
-                Exists.intro f
-                 (Exists.intro seed
-                  (⟨Eq.trans hedges he,
-                    (⟨Eq.mpr
+                Exists.intro f (Exists.intro seed (⟨Eq.trans hedges he, (⟨Eq.mpr
                        (id (congrFun' (congrFun' (congrArg TreeSequenceAdjoinEdge htree) f) seed))
                        ha,
                       (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                        TashkinovAugmentationSequence mu4 seed W ∧
                         ColoredVertexSetClosed G mu4 (TreeSequenceVertexSet W))⟩ :
-                     TreeSequenceAdjoinEdge
-                       (A40.replacementETT.series.data.tree
+                     TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                         (Fin.last A40.replacementETT.rounds).castSucc)
                        f seed ∧
                       TashkinovClosure mu4 seed W)⟩ :
                    A40.replacementETT.series.data.connectingEdges
                       (Fin.last A40.replacementETT.rounds) =
                      { f } ∧
-                    TreeSequenceAdjoinEdge
-                      (A40.replacementETT.series.data.tree
+                    TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                        (Fin.last A40.replacementETT.rounds).castSucc)
                       f seed ∧
                      TashkinovClosure mu4 seed W))⟩ :
@@ -573,14 +520,12 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
                  A40.replacementETT.series.data.connectingEdges
                     (Fin.last A40.replacementETT.rounds) =
                    { f } ∧
-                  TreeSequenceAdjoinEdge
-                    (A40.replacementETT.series.data.tree
+                  TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                      (Fin.last A40.replacementETT.rounds).castSucc)
                     f seed ∧
                    TashkinovClosure mu4 seed W)) :
         RutgersClosedPresentation G k e0 original };
-      ∀
-       (Q1 :
+      ∀ (Q1 :
         (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl counterexample.a1)
          (Sum.inl counterexample.b1))
        (Q2 :
@@ -606,41 +551,28 @@ private abbrev helperBranch1326Conditions.{u_1, u_2} : Prop :=
        ∀ (_ : (∀ x ∈ L1.support, x ∉ L2.support)) (_ : (∀ x ∈ L1.support, x ∉ L3.support))
         (_ : (∀ x ∈ L2.support, x ∉ L3.support))
         (_ : L1.length + L2.length + L3.length < RutgersCounterexampleMeasure counterexample),
-        let Package : Type (max u_1 u_1 u_2) :=
-         (a : V) ×
-          (b : V) ×
+        let Package : Type (max u_1 u_1 u_2) := (a : V) × (b : V) ×
            (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
             E;
         let Good : Package → Prop := fun (p : Package) ↦
          TreeExitPath W mu4 counterexample.beta gamma p.fst p.snd.fst p.snd.snd.1 ∧
           p.snd.snd.2 ∈ BoundaryColorEdges G mu4 (TreeSequenceVertexSet W) gamma ∧
            Incident G p.snd.fst p.snd.snd.2 ∧ Sum.inr p.snd.snd.2 ∈ p.snd.snd.1.support;
-        let pack1 : Package :=
-         (⟨counterexample.a1,
-           (⟨c1, (L1, g1)⟩ :
-            (b : V) ×
+        let pack1 : Package := (⟨counterexample.a1, (⟨c1, (L1, g1)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a1) (Sum.inl b) ×
               E)⟩ :
-          (a : V) ×
-           (b : V) ×
+          (a : V) × (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack2 : Package :=
-         (⟨counterexample.a2,
-           (⟨c2, (L2, g2)⟩ :
-            (b : V) ×
+        let pack2 : Package := (⟨counterexample.a2, (⟨c2, (L2, g2)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a2) (Sum.inl b) ×
               E)⟩ :
-          (a : V) ×
-           (b : V) ×
+          (a : V) × (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack3 : Package :=
-         (⟨counterexample.a3,
-           (⟨c3, (L3, g3)⟩ :
-            (b : V) ×
+        let pack3 : Package := (⟨counterexample.a3, (⟨c3, (L3, g3)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a3) (Sum.inl b) ×
               E)⟩ :
@@ -674,16 +606,14 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
    (original : ExtendedTashkinovTree G k e0 input T generating)
    (presentation : RutgersClosedPresentation G k e0 original)
    (counterexample : RutgersCounterexample G k e0 original presentation),
-   let R :
-    ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
+   let R : ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
      presentation.sigma :=
     presentation.corresponding.replacementETT;
    let U : TreeSequence G e0 := presentation.U;
    let sigma : PartialEdgeColoring E k := presentation.sigma;
    let n : Fin (R.rounds + (1 : ℕ)) := Fin.last R.rounds;
    let Tn : TreeSequence G e0 := R.series.data.tree n.castSucc;
-   ∀ (seed : TreeSequence G e0)
-    (hseed :
+   ∀ (seed : TreeSequence G e0) (hseed :
      R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn ∨
       (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
         R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
@@ -706,8 +636,7 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
           original.series.data.kind (Fin.last original.rounds) ∧
          A40.replacementETT.series.data.connectingEdges (Fin.last A40.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds))
-      (agree0 :
-       presentation.corresponding.replacementETT.series.data.tree
+      (agree0 : presentation.corresponding.replacementETT.series.data.tree
           (Fin.last presentation.corresponding.replacementETT.rounds).castSucc =
          original.series.data.tree (Fin.last original.rounds).castSucc ∧
         presentation.corresponding.replacementETT.series.data.kind
@@ -716,16 +645,12 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
          presentation.corresponding.replacementETT.series.data.connectingEdges
            (Fin.last presentation.corresponding.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds)),
-      let newPresentation : RutgersClosedPresentation G k e0 original :=
-       {
+      let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute :=
-         id
-          (have htree :
+        terminalRoute := id (have htree :
            A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
-          have hkind :
-           A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
+          have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
            Eq.trans agree40.right.left (Eq.symm agree0.right.left);
           have hedges :
@@ -733,14 +658,11 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
             R.series.data.connectingEdges n :=
            Eq.trans agree40.right.right (Eq.symm agree0.right.right);
           Or.casesOn hseed
-           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦
-            Or.inl
+           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦ Or.inl
              (⟨Eq.trans hkind hPE.left,
                Eq.mpr
                 (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W) htree))
-                (Eq.mpr
-                 (id
-                  (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
+                (Eq.mpr (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
                    (Eq.symm hPE.right)))
                  (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                   TashkinovAugmentationSequence mu4 seed W ∧
@@ -750,9 +672,7 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
                TashkinovClosure mu4
                 (A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc)
                 W))
-           fun
-            (hSER :
-             (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
+           fun (hSER : (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
                R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
               ∃ (f : E),
                R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
@@ -762,17 +682,11 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
             And.casesOn h
              fun (he : R.series.data.connectingEdges n = { f })
               (ha : TreeSequenceAdjoinEdge Tn f seed) ↦
-             Or.inr
-              (⟨Eq.mpr
-                 (id
-                  (congr
+             Or.inr (⟨Eq.mpr (id (congr
                    (congrArg Or (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.SE)))
                    (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.RE))))
                  hSER.left,
-                Exists.intro f
-                 (Exists.intro seed
-                  (⟨Eq.trans hedges he,
-                    (⟨Eq.mpr
+                Exists.intro f (Exists.intro seed (⟨Eq.trans hedges he, (⟨Eq.mpr
                        (id (congrFun' (congrFun' (congrArg TreeSequenceAdjoinEdge htree) f) seed))
                        ha,
                       (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
@@ -832,19 +746,14 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
        ∀ (_ : (∀ x ∈ L1.support, x ∉ L2.support)) (_ : (∀ x ∈ L1.support, x ∉ L3.support))
         (_ : (∀ x ∈ L2.support, x ∉ L3.support))
         (_ : L1.length + L2.length + L3.length < RutgersCounterexampleMeasure counterexample),
-        let Package : Type (max u_1 u_2) :=
-         (a : V) ×
-          (b : V) ×
+        let Package : Type (max u_1 u_2) := (a : V) × (b : V) ×
            (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
             E;
         let Good : Package → Prop := fun (p : Package) ↦
          TreeExitPath W mu4 counterexample.beta gamma p.fst p.snd.fst p.snd.snd.1 ∧
           p.snd.snd.2 ∈ BoundaryColorEdges G mu4 (TreeSequenceVertexSet W) gamma ∧
            Incident G p.snd.fst p.snd.snd.2 ∧ Sum.inr p.snd.snd.2 ∈ p.snd.snd.1.support;
-        let pack1 : Package :=
-         (⟨counterexample.a1,
-           (⟨c1, (L1, g1)⟩ :
-            (b : V) ×
+        let pack1 : Package := (⟨counterexample.a1, (⟨c1, (L1, g1)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a1) (Sum.inl b) ×
               E)⟩ :
@@ -852,10 +761,7 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
            (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack2 : Package :=
-         (⟨counterexample.a2,
-           (⟨c2, (L2, g2)⟩ :
-            (b : V) ×
+        let pack2 : Package := (⟨counterexample.a2, (⟨c2, (L2, g2)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a2) (Sum.inl b) ×
               E)⟩ :
@@ -863,10 +769,7 @@ private abbrev helperBranch1689Conditions.{u_1, u_2} : Prop :=
            (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack3 : Package :=
-         (⟨counterexample.a3,
-           (⟨c3, (L3, g3)⟩ :
-            (b : V) ×
+        let pack3 : Package := (⟨counterexample.a3, (⟨c3, (L3, g3)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a3) (Sum.inl b) ×
               E)⟩ :
@@ -900,24 +803,21 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
    (original : ExtendedTashkinovTree G k e0 input T generating)
    (presentation : RutgersClosedPresentation G k e0 original)
    (counterexample : RutgersCounterexample G k e0 original presentation),
-   let R :
-    ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
+   let R : ExtendedTashkinovTree G k e0 presentation.corresponding.replacementInput presentation.U
      presentation.sigma :=
     presentation.corresponding.replacementETT;
    let U : TreeSequence G e0 := presentation.U;
    let sigma : PartialEdgeColoring E k := presentation.sigma;
    let n : Fin (R.rounds + (1 : ℕ)) := Fin.last R.rounds;
    let Tn : TreeSequence G e0 := R.series.data.tree n.castSucc;
-   ∀ (seed : TreeSequence G e0)
-    (hseed :
+   ∀ (seed : TreeSequence G e0) (hseed :
      R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn ∨
       (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
         R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
        ∃ (f : E), R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed)
     (gamma : Fin k),
     let mu3 : PartialEdgeColoring E k := OutsideTreeColorSwap U sigma counterexample.alpha gamma;
-    ∀
-     (_ :
+    ∀ (_ :
       (TwoColorIncidenceGraph G mu3 gamma counterexample.beta).Walk (Sum.inl counterexample.a1)
        (Sum.inl counterexample.b1))
      (_ :
@@ -942,8 +842,7 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
           original.series.data.kind (Fin.last original.rounds) ∧
          A40.replacementETT.series.data.connectingEdges (Fin.last A40.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds))
-      (agree0 :
-       presentation.corresponding.replacementETT.series.data.tree
+      (agree0 : presentation.corresponding.replacementETT.series.data.tree
           (Fin.last presentation.corresponding.replacementETT.rounds).castSucc =
          original.series.data.tree (Fin.last original.rounds).castSucc ∧
         presentation.corresponding.replacementETT.series.data.kind
@@ -952,16 +851,12 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
          presentation.corresponding.replacementETT.series.data.connectingEdges
            (Fin.last presentation.corresponding.replacementETT.rounds) =
           original.series.data.connectingEdges (Fin.last original.rounds)),
-      let newPresentation : RutgersClosedPresentation G k e0 original :=
-       {
+      let newPresentation : RutgersClosedPresentation G k e0 original := {
         sigma := mu4, U := W, corresponding := A40, maximum := max40,
-        terminalRoute :=
-         id
-          (have htree :
+        terminalRoute := id (have htree :
            A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc = Tn :=
            Eq.trans agree40.left (Eq.symm agree0.left);
-          have hkind :
-           A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
+          have hkind : A40.replacementETT.series.data.kind (Fin.last A40.replacementETT.rounds) =
             R.series.data.kind n :=
            Eq.trans agree40.right.left (Eq.symm agree0.right.left);
           have hedges :
@@ -969,14 +864,10 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
             R.series.data.connectingEdges n :=
            Eq.trans agree40.right.right (Eq.symm agree0.right.right);
           Or.casesOn hseed
-           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦
-            Or.inl
-             (⟨Eq.trans hkind hPE.left,
-               Eq.mpr
+           (fun (hPE : R.series.data.kind n = some TashkinovExtensionKind.PE ∧ seed = Tn) ↦ Or.inl
+             (⟨Eq.trans hkind hPE.left, Eq.mpr
                 (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W) htree))
-                (Eq.mpr
-                 (id
-                  (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
+                (Eq.mpr (id (congrArg (fun (_a : TreeSequence G e0) ↦ TashkinovClosure mu4 _a W)
                    (Eq.symm hPE.right)))
                  (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                   TashkinovAugmentationSequence mu4 seed W ∧
@@ -986,44 +877,32 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
                TashkinovClosure mu4
                 (A40.replacementETT.series.data.tree (Fin.last A40.replacementETT.rounds).castSucc)
                 W))
-           fun
-            (hSER :
-             (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
+           fun (hSER : (R.series.data.kind n = some TashkinovExtensionKind.SE ∨
                R.series.data.kind n = some TashkinovExtensionKind.RE) ∧
               ∃ (f : E),
                R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
-           Exists.casesOn hSER.right
-            fun (f : E)
+           Exists.casesOn hSER.right fun (f : E)
              (h : R.series.data.connectingEdges n = { f } ∧ TreeSequenceAdjoinEdge Tn f seed) ↦
-            And.casesOn h
-             fun (he : R.series.data.connectingEdges n = { f })
+            And.casesOn h fun (he : R.series.data.connectingEdges n = { f })
               (ha : TreeSequenceAdjoinEdge Tn f seed) ↦
-             Or.inr
-              (⟨Eq.mpr
-                 (id
-                  (congr
+             Or.inr (⟨Eq.mpr (id (congr
                    (congrArg Or (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.SE)))
                    (congrFun' (congrArg Eq hkind) (some TashkinovExtensionKind.RE))))
                  hSER.left,
-                Exists.intro f
-                 (Exists.intro seed
-                  (⟨Eq.trans hedges he,
-                    (⟨Eq.mpr
+                Exists.intro f (Exists.intro seed (⟨Eq.trans hedges he, (⟨Eq.mpr
                        (id (congrFun' (congrFun' (congrArg TreeSequenceAdjoinEdge htree) f) seed))
                        ha,
                       (⟨route4W, fun {_ : E} {_ : Fin k} {_ : V} ↦ hW.right⟩ :
                        TashkinovAugmentationSequence mu4 seed W ∧
                         ColoredVertexSetClosed G mu4 (TreeSequenceVertexSet W))⟩ :
-                     TreeSequenceAdjoinEdge
-                       (A40.replacementETT.series.data.tree
+                     TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                         (Fin.last A40.replacementETT.rounds).castSucc)
                        f seed ∧
                       TashkinovClosure mu4 seed W)⟩ :
                    A40.replacementETT.series.data.connectingEdges
                       (Fin.last A40.replacementETT.rounds) =
                      { f } ∧
-                    TreeSequenceAdjoinEdge
-                      (A40.replacementETT.series.data.tree
+                    TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                        (Fin.last A40.replacementETT.rounds).castSucc)
                       f seed ∧
                      TashkinovClosure mu4 seed W))⟩ :
@@ -1035,14 +914,12 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
                  A40.replacementETT.series.data.connectingEdges
                     (Fin.last A40.replacementETT.rounds) =
                    { f } ∧
-                  TreeSequenceAdjoinEdge
-                    (A40.replacementETT.series.data.tree
+                  TreeSequenceAdjoinEdge (A40.replacementETT.series.data.tree
                      (Fin.last A40.replacementETT.rounds).castSucc)
                     f seed ∧
                    TashkinovClosure mu4 seed W)) :
         RutgersClosedPresentation G k e0 original };
-      ∀
-       (Q1 :
+      ∀ (Q1 :
         (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl counterexample.a1)
          (Sum.inl counterexample.b1))
        (Q2 :
@@ -1068,30 +945,21 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
        ∀ (_ : (∀ x ∈ L1.support, x ∉ L2.support)) (_ : (∀ x ∈ L1.support, x ∉ L3.support))
         (_ : (∀ x ∈ L2.support, x ∉ L3.support))
         (_ : L1.length + L2.length + L3.length < RutgersCounterexampleMeasure counterexample),
-        let Package : Type (max u_1 u_1 u_2) :=
-         (a : V) ×
-          (b : V) ×
+        let Package : Type (max u_1 u_1 u_2) := (a : V) × (b : V) ×
            (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
             E;
         let Good : Package → Prop := fun (p : Package) ↦
          TreeExitPath W mu4 counterexample.beta gamma p.fst p.snd.fst p.snd.snd.1 ∧
           p.snd.snd.2 ∈ BoundaryColorEdges G mu4 (TreeSequenceVertexSet W) gamma ∧
            Incident G p.snd.fst p.snd.snd.2 ∧ Sum.inr p.snd.snd.2 ∈ p.snd.snd.1.support;
-        let pack1 : Package :=
-         (⟨counterexample.a1,
-           (⟨c1, (L1, g1)⟩ :
-            (b : V) ×
+        let pack1 : Package := (⟨counterexample.a1, (⟨c1, (L1, g1)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a1) (Sum.inl b) ×
               E)⟩ :
-          (a : V) ×
-           (b : V) ×
+          (a : V) × (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack2 : Package :=
-         (⟨counterexample.a2,
-           (⟨c2, (L2, g2)⟩ :
-            (b : V) ×
+        let pack2 : Package := (⟨counterexample.a2, (⟨c2, (L2, g2)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a2) (Sum.inl b) ×
               E)⟩ :
@@ -1099,10 +967,7 @@ private abbrev helperBranch1588Conditions.{u_1, u_2} : Prop :=
            (b : V) ×
             (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk (Sum.inl a) (Sum.inl b) ×
              E);
-        let pack3 : Package :=
-         (⟨counterexample.a3,
-           (⟨c3, (L3, g3)⟩ :
-            (b : V) ×
+        let pack3 : Package := (⟨counterexample.a3, (⟨c3, (L3, g3)⟩ : (b : V) ×
              (TwoColorIncidenceGraph G mu4 counterexample.beta gamma).Walk
                (Sum.inl counterexample.a3) (Sum.inl b) ×
               E)⟩ :

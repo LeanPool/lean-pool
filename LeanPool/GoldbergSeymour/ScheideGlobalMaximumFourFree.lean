@@ -20,6 +20,29 @@ Adapted from Wesley Pegden’s Trellis formalization at
 
 namespace GoldbergSeymour
 
+private theorem ScheideGlobalMaximumFourFree_hJ.{u_1, u_2} {V : Type u_1} {E : Type u_2}
+    [Fintype V] [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
+    (phi : PartialEdgeColoring E k) (T : TreeSequence G e0) :
+    let J : Finset (Fin T.length) := {j : Fin T.length | (1 : ℕ) ≤ ↑j}
+    J.card = T.length - (1 : ℕ) := by
+  intro J
+  have hje : J = (Finset.univ : Finset (Fin T.length)).erase ⟨0, T.positive⟩ := by
+    ext j
+    simp only [J, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase,
+      Finset.mem_univ, true_and, and_true]
+    constructor
+    · intro hj hz
+      subst j
+      simp at hj
+    · intro hj
+      by_contra hz
+      apply hj
+      apply Fin.ext
+      have hz' : j.val = 0 := by omega
+      simp [hz']
+  rw [hje, Finset.card_erase_of_mem (Finset.mem_univ _)]
+  simp
+
 theorem ScheideGlobalMaximumFourFree {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
@@ -181,22 +204,7 @@ theorem ScheideGlobalMaximumFourFree {V E : Type*}
       apply Finset.mem_image.mpr
       exact ⟨⟨j, by exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj'⟩⟩, by simp [he]⟩
     have hJ : J.card = T.length - 1 := by
-      have hje : J = (Finset.univ : Finset (Fin T.length)).erase ⟨0, T.positive⟩ := by
-        ext j
-        simp only [J, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase,
-          Finset.mem_univ, true_and, and_true]
-        constructor
-        · intro hj hz
-          subst j
-          simp at hj
-        · intro hj
-          by_contra hz
-          apply hj
-          apply Fin.ext
-          have hz' : j.val = 0 := by omega
-          simp [hz']
-      rw [hje, Finset.card_erase_of_mem (Finset.mem_univ _)]
-      simp
+      exact ScheideGlobalMaximumFourFree_hJ G k e0 phi T
     have hX : X.card = T.length + 1 := by
       dsimp [X, TreeSequenceVertexSet]
       rw [Finset.card_image_iff.mpr (by

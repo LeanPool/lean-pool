@@ -395,12 +395,11 @@ noncomputable abbrev helperReplacementChoice5196.{u_1, u_2} :=
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperBranch5026Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq
-        E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
-        e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma : PartialEdgeColoring E
-        k) (_ : TreeSequence G e0),
+ open scoped Classical in ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E]
+    [inst_2 : DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input :
+    PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett :
+    ExtendedTashkinovTree G k e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma :
+    PartialEdgeColoring E k) (_ : TreeSequence G e0),
     let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ),
     by
      have := GoldbergSeymour.TreeSequence.positive T
@@ -603,13 +602,12 @@ abbrev helperBranch5026Conditions.{u_1, u_2} : Prop :=
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperBranch5085Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq
-        E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
-        e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma : PartialEdgeColoring E
-        k), IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 →
-    ∀ (_ : TreeSequence G e0),
+ open scoped Classical in ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E]
+    [inst_2 : DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input :
+    PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett :
+    ExtendedTashkinovTree G k e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma :
+    PartialEdgeColoring E k), IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 → ∀ (_ :
+    TreeSequence G e0),
     let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ),
     by
      have := GoldbergSeymour.TreeSequence.positive T

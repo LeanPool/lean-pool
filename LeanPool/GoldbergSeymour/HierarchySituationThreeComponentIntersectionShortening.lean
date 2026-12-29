@@ -247,8 +247,7 @@ private abbrev componentIntersectionFromSpliceFactsStatement.{u_1, u_2} : Prop :
   (
   let j := j;
   let X := HierarchyFullTailPrefix C (j - 1);
-  ∃ u ∈ TreeSequenceVertexSet X,
-   Sum.inl u ∈
+  ∃ u ∈ TreeSequenceVertexSet X, Sum.inl u ∈
     TwoColorComponent G P.coloring alpha beta (Sum.inl (T.vertex (Fin.last T.length)))) →
   HierarchyPathNumber C.hierarchy = j →
   2 ≤ j →
@@ -276,13 +275,11 @@ private abbrev componentIntersectionFromSpliceFactsStatement.{u_1, u_2} : Prop :
   Fin (a + 2) →
   TreeSequence G e0) (t :
   Fin (b + 2) →
-  TreeSequence G e0)
-      (u v : TreeSequence G e0),
+  TreeSequence G e0) (u v : TreeSequence G e0),
   a = b →
   s ≍ t →
   u = v →
-  Fin.cases (motive := fun _ => TreeSequence G e0) u (fun i ↦ s i.succ.castSucc)
-    (Fin.last a) =
+  Fin.cases (motive := fun _ => TreeSequence G e0) u (fun i ↦ s i.succ.castSucc) (Fin.last a) =
    Fin.cases (motive := fun _ => TreeSequence G e0) v (fun i ↦ t i.succ.castSucc)
     (Fin.last b)) →
   HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) = A →
@@ -324,93 +321,53 @@ private abbrev componentIntersectionFromSpliceFactsStatement.{u_1, u_2} : Prop :
   X.length < T.length →
   y ∉ TreeSequenceVertexSet X →
   y ∉ TreeSequenceVertexSet B →
-  alpha ∈
-    MissingColors G P.coloring
-     (T.vertex (Fin.last T.length)) →
-  alpha ∈
-    TreeMissingColors P.coloring
-     (HierarchyFullTailPrefix C (j - 2)) →
-  ((alpha ∉
-     (HierarchyStoredColorsAt P.counterexample.hierarchy
-         (Fin.last
+  alpha ∈ MissingColors G P.coloring (T.vertex (Fin.last T.length)) →
+  alpha ∈ TreeMissingColors P.coloring (HierarchyFullTailPrefix C (j - 2)) →
+  ((alpha ∉ (HierarchyStoredColorsAt P.counterexample.hierarchy (Fin.last
           P.counterexample.hierarchy.dividerCount)).biUnion
-       (P.counterexample.good.gamma
-        (Fin.last
-         P.counterexample.hierarchy.dividerCount)) ∪
+       (P.counterexample.good.gamma (Fin.last P.counterexample.hierarchy.dividerCount)) ∪
       (TreeSequenceVertexSet P.replacementBase.core \
          TreeSequenceVertexSet
           (P.corresponding.replacementETT.series.data.tree
            (Fin.last
              P.corresponding.replacementETT.rounds).castSucc)).biUnion
        fun v ↦ MissingColors G P.coloring v) ∨
-    ∃
-     eta ∈
-      HierarchyStoredColorsAt P.counterexample.hierarchy
+    ∃ eta ∈ HierarchyStoredColorsAt P.counterexample.hierarchy
        (Fin.last P.counterexample.hierarchy.dividerCount),
-     alpha ∈
-       P.counterexample.good.gamma
-        (Fin.last P.counterexample.hierarchy.dividerCount)
-        eta ∧
+     alpha ∈ P.counterexample.good.gamma (Fin.last P.counterexample.hierarchy.dividerCount) eta ∧
       ↑(HierarchyFirstMissingPosition P.coloring T eta) ≤
        (HierarchyFullTailPrefix C (j - 2)).length) →
   beta ≠ alpha →
-  beta ∈
-    TreeMissingColors P.coloring
-     (HierarchyFullTailPrefix C (j - 2)) →
-  beta ∉
-    (HierarchyStoredColorsAt P.counterexample.hierarchy
-       (Fin.last
+  beta ∈ TreeMissingColors P.coloring (HierarchyFullTailPrefix C (j - 2)) →
+  beta ∉ (HierarchyStoredColorsAt P.counterexample.hierarchy (Fin.last
         P.counterexample.hierarchy.dividerCount)).biUnion
-     (P.counterexample.good.gamma
-      (Fin.last
-       P.counterexample.hierarchy.dividerCount)) →
+     (P.counterexample.good.gamma (Fin.last P.counterexample.hierarchy.dividerCount)) →
   beta ∉
     (Finset.univ.filter fun c =>
-     ∃ r : Fin T.length,
-      (HierarchyStarredStage P.counterexample.hierarchy
-          (Fin.last
+     ∃ r : Fin T.length, (HierarchyStarredStage P.counterexample.hierarchy (Fin.last
            P.counterexample.hierarchy.dividerCount)).length ≤
         ↑r ∧
-       ↑r <
-         (HierarchyStarredStage
-            P.counterexample.hierarchy
-            (Fin.last
+       ↑r < (HierarchyStarredStage P.counterexample.hierarchy (Fin.last
              P.counterexample.hierarchy.dividerCount)).length +
           j ∧
         P.coloring (T.edge r) = some c) →
-  beta ∉
-     ((TreeSequenceVertexSet P.replacementBase.core \
-         TreeSequenceVertexSet
+  beta ∉ ((TreeSequenceVertexSet P.replacementBase.core \ TreeSequenceVertexSet
           (P.corresponding.replacementETT.series.data.tree
            (Fin.last
              P.corresponding.replacementETT.rounds).castSucc)).biUnion
        fun v ↦ MissingColors G P.coloring v) ∪
-      HierarchyStoredColorsAt
-       P.counterexample.hierarchy
-       (Fin.last
+      HierarchyStoredColorsAt P.counterexample.hierarchy (Fin.last
         P.counterexample.hierarchy.dividerCount) ∨
-    beta ∈
-      HierarchyStoredColorsAt
-       P.counterexample.hierarchy
-       (Fin.last
+    beta ∈ HierarchyStoredColorsAt P.counterexample.hierarchy (Fin.last
         P.counterexample.hierarchy.dividerCount) ∧
-     Disjoint
-      (P.counterexample.good.gamma
-        (Fin.last
-         P.counterexample.hierarchy.dividerCount)
+     Disjoint (P.counterexample.good.gamma (Fin.last P.counterexample.hierarchy.dividerCount)
         beta ∪
        { beta })
       (Finset.univ.filter fun c =>
-       ∃ r : Fin T.length,
-        (HierarchyStarredStage
-            P.counterexample.hierarchy
-            (Fin.last
+       ∃ r : Fin T.length, (HierarchyStarredStage P.counterexample.hierarchy (Fin.last
              P.counterexample.hierarchy.dividerCount)).length ≤
           ↑r ∧
-         ↑r <
-           (HierarchyStarredStage
-              P.counterexample.hierarchy
-              (Fin.last
+         ↑r < (HierarchyStarredStage P.counterexample.hierarchy (Fin.last
                P.counterexample.hierarchy.dividerCount)).length +
             j ∧
           P.coloring (T.edge r) = some c) →
@@ -437,21 +394,13 @@ private abbrev componentIntersectionFromSpliceFactsStatement.{u_1, u_2} : Prop :
   ∀ (W : TreeSequence G e0) (c : Fin k),
   ↑(HierarchyFirstMissingPosition mu W c) <
     W.length →
-  c ∈
-   MissingColors G mu
-    (W.vertex
-     (HierarchyFirstMissingPosition mu W
-      c))) →
+  c ∈ MissingColors G mu (W.vertex (HierarchyFirstMissingPosition mu W c))) →
   (
   ∀ {W Z : TreeSequence G e0},
   TreeSequenceInitialSegment W Z →
-  ∀ c ∈ TreeMissingColors mu W,
-   ↑(HierarchyFirstMissingPosition mu Z c) ≤
-    W.length) →
+  ∀ c ∈ TreeMissingColors mu W, ↑(HierarchyFirstMissingPosition mu Z c) ≤ W.length) →
   (
-  ∀ (W : TreeSequence G e0)
-   (D : Finset (Fin k))
-   (rho sigma : PartialEdgeColoring E k),
+  ∀ (W : TreeSequence G e0) (D : Finset (Fin k)) (rho sigma : PartialEdgeColoring E k),
   IsProperEdgeColoring G rho →
   IsOneEdgeUncolored rho e0 →
   IsProperEdgeColoring G sigma →
@@ -472,10 +421,7 @@ private abbrev componentIntersectionFromSpliceFactsStatement.{u_1, u_2} : Prop :
   j = 2 →
   R.series.data.kind n ≠
     some TashkinovExtensionKind.PE →
-  ¬∃ u ∈ TreeSequenceVertexSet B,
-    Sum.inl u ∈
-     TwoColorComponent G mu alpha beta
-      (Sum.inl y)) →
+  ¬∃ u ∈ TreeSequenceVertexSet B, Sum.inl u ∈ TwoColorComponent G mu alpha beta (Sum.inl y)) →
   False
 
 private abbrev helperContinuation2763Conditions.{u_1, u_2} : Prop :=
@@ -763,14 +709,7 @@ private noncomputable abbrev helperK2280.{u_1, u_2} :
     (hp : (1 : ℕ) ≤ p)
     (hpB :
       p ≤ B.length),
-  TreeSequencePrefix
-      U p hp
-      (LE.le.trans
-        hpB hBU.1) =
-    TreeSequencePrefix
-      T p hp
-      (LE.le.trans
-        hpB
+  TreeSequencePrefix U p hp (LE.le.trans hpB hBU.1) = TreeSequencePrefix T p hp (LE.le.trans hpB
         hBT.1)) →
   let newStage :
   Fin
@@ -789,23 +728,9 @@ private noncomputable abbrev helperK2280.{u_1, u_2} :
             (1 : ℕ) then
       U
     else H.stage i;
-  (newStageLast :
-      newStage
-          (Fin.last
-            (H.dividerCount +
-              (1 :
-                ℕ))) =
-        U) →
+  (newStageLast : newStage (Fin.last (H.dividerCount + (1 : ℕ))) = U) →
   (newStageAt :
-  ∀
-    (i :
-      Fin
-        (H.dividerCount +
-          (2 :
-            ℕ)))
-    (_ :
-      (↑i : ℕ) ≤
-        H.dividerCount),
+  ∀ (i : Fin (H.dividerCount + (2 : ℕ))) (_ : (↑i : ℕ) ≤ H.dividerCount),
   newStage i =
     H.stage i) →
   (newNested :
