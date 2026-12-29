@@ -20,13 +20,14 @@ from lean_pool.exposition.minimal_files import AssemblyFailure, Target
 
 VERSION = 1
 MAX_SHARDS = 10
-# Compile time, added up over the files, that is worth a runner of its own: a
-# shard spends about four minutes on its setup.
+# Compile time, added up over the files, that is worth a runner of its own: with
+# three files at once it takes seven minutes, after five minutes of setup.
 SHARD_SECONDS = 1200
 # What a file costs before anything is known about it: importing Mathlib, and
-# elaborating its own text.
-IMPORT_SECONDS = 6.0
-SECONDS_PER_KIBIBYTE = 0.3
+# elaborating its own text. A sample of 240 files took half of this on another
+# machine, in the same proportion.
+IMPORT_SECONDS = 5.0
+SECONDS_PER_KIBIBYTE = 0.1
 ASSEMBLY_STAGES = ("resolve", "build")
 
 

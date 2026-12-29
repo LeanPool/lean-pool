@@ -241,7 +241,9 @@ def test_a_fresh_run_compiles_what_it_could_reuse(workspace: Path) -> None:
 
 
 @needs_node
-@pytest.mark.parametrize("changed", minimal_results.ENVIRONMENT_INPUTS)
+@pytest.mark.parametrize(
+    "changed", ["lean-toolchain", "lake-manifest.json", "lakefile.toml"]
+)
 def test_a_changed_environment_reuses_nothing(workspace: Path, changed: str) -> None:
     """A result holds only for the toolchain and dependencies it came from."""
     _compile(_prepare())
@@ -550,6 +552,9 @@ def _archive(results: dict) -> bytes:
     return payload.getvalue()
 
 
+FOUND = {"pull": {"stage": "compile"}}
+
+
 def test_the_queue_reads_its_pull_requests_results(tmp_path, monkeypatch) -> None:
     """A pull request's own cache is out of reach, so its artifact is read."""
     destination = tmp_path / "results/passes.json"
@@ -557,7 +562,7 @@ def test_the_queue_reads_its_pull_requests_results(tmp_path, monkeypatch) -> Non
     requests = _queue(
         monkeypatch,
         [{"id": 7, "conclusion": "failure"}, {"id": 9, "conclusion": "success"}],
-        _archive({"pull": {"stage": "compile"}}),
+        _archive(FOUND),
     )
     minimal_results.restore_queued(tmp_path, "owner/pool", "b", "h", destination)
     assert minimal_results.load_results(destination) == {
@@ -571,9 +576,12 @@ def test_the_queue_reads_its_pull_requests_results(tmp_path, monkeypatch) -> Non
 @pytest.mark.parametrize(
     ("runs", "archive"),
     [
-        ([], b""),
-        ([{"id": 7, "conclusion": "success"}, {"id": 9, "conclusion": "failure"}], b""),
-        ([{"id": 9, "conclusion": None}], b""),
+        ([], _archive(FOUND)),
+        (
+            [{"id": 7, "conclusion": "success"}, {"id": 9, "conclusion": "failure"}],
+            _archive(FOUND),
+        ),
+        ([{"id": 9, "conclusion": None}], _archive(FOUND)),
         ([{"id": 9, "conclusion": "success"}], b"not a ZIP archive"),
     ],
 )
