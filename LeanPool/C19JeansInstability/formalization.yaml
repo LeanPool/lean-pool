@@ -3,9 +3,12 @@ version: v0.4
 project:
   name: Density instability and the cold-wave Jeans cutoff on a cubic lattice
   description: >-
-    Exact first variation of occupied two-field cubic-lattice histories yields
-    growing and oscillating density modes, a real growing-mode cutoff, and
-    resolved-axis convergence to the cold-wave Jeans dispersion.
+    On a prepared polarized orbit of the exact centered two-field cubic-lattice
+    update, the density first variation grows for a longer ripple and oscillates
+    for a shorter ripple. A polynomial characterizes the real growing branch.
+    In the weak-occupation limit, the rescaled temporal parameters of exact roots
+    can approach the cold coherent-wave Jeans dispersion at nonzero resolved axis
+    wave numbers.
   authors:
   - G. D. Partin
   license: MIT
@@ -16,13 +19,13 @@ classification:
   - 35Q55
 sources:
 - title: LeanJeansDerivation
-  id: https://github.com/gpartin/LeanJeansDerivation
+  id: https://github.com/gpartin/LeanJeansDerivation/tree/2e951cf3c679f26bfd233023913093be4ff5c7f7
   relationship: other
   note: Original MIT-licensed formalization at owner commit 2e951cf3c679f26bfd233023913093be4ff5c7f7.
-- title: Mendonça and Bingham, Wave-kinetic approach to the Schrödinger–Newton equation
+- title: J. T. Mendonça, Wave-kinetic approach to the Schrödinger–Newton equation
   id: https://doi.org/10.1088/1367-2630/ab0045
   relationship: other
-  note: Cold coherent-wave continuum dispersion used for comparison.
+  note: Equation (20) gives the cold coherent-wave continuum dispersion used for comparison.
 related_formalizations:
 - name: LeanPool C19Core
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
