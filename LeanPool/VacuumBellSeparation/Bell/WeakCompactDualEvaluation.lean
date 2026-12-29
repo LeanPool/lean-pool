@@ -79,7 +79,7 @@ theorem exists_unitBall_preimage_of_isCompact_evaluation
   let : Module ℝ (WeakDual ℂ P) := Module.restrictScalars ℝ ℂ (WeakDual ℂ P)
   let : IsScalarTower ℝ ℂ (WeakDual ℂ P) := IsScalarTower.restrictScalars _ _ _
   let : LocallyConvexSpace ℝ (WeakDual ℂ P) :=
-    (topDualPairing ℂ P).weakBilin_withSeminorms.toLocallyConvexSpace
+    (LinearMap.IsWeak.withSeminorms (WeakDual.pairing ℂ P)).toLocallyConvexSpace
   let W : E →ₗ[ℂ] WeakDual ℂ P := StrongDual.toWeakDual.toLinearMap.comp J
   have hconv : Convex ℝ (W '' Metric.closedBall (0 : E) 1) :=
     (convex_closedBall (0 : E) 1).linear_image (W.restrictScalars ℝ)
@@ -88,7 +88,8 @@ theorem exists_unitBall_preimage_of_isCompact_evaluation
     by_contra hn
     obtain ⟨ell, u, hs, ht⟩ := RCLike.geometric_hahn_banach_closed_point
       (𝕜 := ℂ) (E := WeakDual ℂ P) hconv hc'.isClosed hn
-    obtain ⟨p, hp⟩ := LinearMap.IsCompatibleDual.toStrongDual_surjective (topDualPairing ℂ P) ell
+    obtain ⟨p, hp⟩ := LinearMap.IsCompatibleDual.toStrongDual_surjective
+      (WeakDual.pairing ℂ P) ell
     have he (z : WeakDual ℂ P) : ell z = z p := by
       rw [← hp]
       rfl

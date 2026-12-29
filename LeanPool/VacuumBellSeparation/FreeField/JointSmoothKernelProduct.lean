@@ -26,28 +26,28 @@ open MeasureTheory FourierTransform Set
 open scoped SchwartzMap FourierTransform ComplexConjugate
 
 theorem hasCompactSupport_jointSpatialTestProduct (f g : SpatialTestFunction) :
-    HasCompactSupport (fun x : JointKernelSpace => (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ)) := by
+    HasCompactSupport (fun x : JointKernelSpace => (f.val x.fst : ℂ) * (g.val x.snd : ℂ)) := by
   let e := WithLp.prodContinuousLinearEquiv 2 ℝ
     (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3))
   apply HasCompactSupport.of_support_subset_isCompact
-    ((f.2.2.isCompact.prod g.2.2.isCompact).image e.symm.continuous)
+    ((f.property.2.isCompact.prod g.property.2.isCompact).image e.symm.continuous)
   intro x hx
-  have hfg : (f.1 x.fst : ℂ) ≠ 0 ∧ (g.1 x.snd : ℂ) ≠ 0 := mul_ne_zero_iff.mp hx
-  refine ⟨(x.fst, x.snd), ⟨subset_tsupport f.1 ?_, subset_tsupport g.1 ?_⟩, rfl⟩
+  have hfg : (f.val x.fst : ℂ) ≠ 0 ∧ (g.val x.snd : ℂ) ≠ 0 := mul_ne_zero_iff.mp hx
+  refine ⟨(x.fst, x.snd), ⟨subset_tsupport f.val ?_, subset_tsupport g.val ?_⟩, rfl⟩
   · exact_mod_cast hfg.1
   · exact_mod_cast hfg.2
 
 /-- Joint spatial test product. -/
 def jointSpatialTestProduct (f g : SpatialTestFunction) : SchwartzMap JointKernelSpace ℂ :=
   (hasCompactSupport_jointSpatialTestProduct f g).toSchwartzMap
-    (((Complex.ofRealCLM.contDiff.comp f.2.1).comp
+    (((Complex.ofRealCLM.contDiff.comp f.property.1).comp
       (WithLp.fstL 2 ℝ (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3))).contDiff).mul
-      ((Complex.ofRealCLM.contDiff.comp g.2.1).comp
+      ((Complex.ofRealCLM.contDiff.comp g.property.1).comp
         (WithLp.sndL 2 ℝ (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3))).contDiff))
 
 @[simp] theorem jointSpatialTestProduct_apply (f g : SpatialTestFunction)
     (x : JointKernelSpace) :
-    jointSpatialTestProduct f g x = (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) := rfl
+    jointSpatialTestProduct f g x = (f.val x.fst : ℂ) * (g.val x.snd : ℂ) := rfl
 
 theorem integral_jointKernel_ofLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (F : (EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) → G) :
@@ -63,9 +63,9 @@ theorem fourier_jointSpatialTestProduct (f g : SpatialTestFunction) (ξ : JointK
       (𝓕 (spatialSchwartz f)) ξ.fst * (𝓕 (spatialSchwartz g)) ξ.snd := by
   simp only [SchwartzMap.fourier_coe, Real.fourier_eq', smul_eq_mul]
   let a := fun x : EuclideanSpace ℝ (Fin 3) =>
-    Complex.exp (((-2 * Real.pi * inner ℝ x ξ.fst : ℝ) : ℂ) * Complex.I) * (f.1 x : ℂ)
+    Complex.exp (((-2 * Real.pi * inner ℝ x ξ.fst : ℝ) : ℂ) * Complex.I) * (f.val x : ℂ)
   let b := fun y : EuclideanSpace ℝ (Fin 3) =>
-    Complex.exp (((-2 * Real.pi * inner ℝ y ξ.snd : ℝ) : ℂ) * Complex.I) * (g.1 y : ℂ)
+    Complex.exp (((-2 * Real.pi * inner ℝ y ξ.snd : ℝ) : ℂ) * Complex.I) * (g.val y : ℂ)
   have hphase (x : JointKernelSpace) :
       Complex.exp (((-2 * Real.pi * inner ℝ x ξ : ℝ) : ℂ) * Complex.I) *
         jointSpatialTestProduct f g x = a x.fst * b x.snd := by
@@ -78,7 +78,7 @@ theorem fourier_jointSpatialTestProduct (f g : SpatialTestFunction) (ξ : JointK
       ring
     change Complex.exp (((-2 * Real.pi *
       (inner ℝ x.fst ξ.fst + inner ℝ x.snd ξ.snd) : ℝ) : ℂ) * Complex.I) *
-        ((f.1 x.fst : ℂ) * (g.1 x.snd : ℂ)) = a x.fst * b x.snd
+        ((f.val x.fst : ℂ) * (g.val x.snd : ℂ)) = a x.fst * b x.snd
     rw [he, Complex.exp_add]
     dsimp only [a, b]
     ring
@@ -110,7 +110,7 @@ theorem integrable_jointTestFrequencyWeight (f : SpatialTestFunction) :
     exact (hden.inv₀ (fun p =>
       (show 0 < 1 + (2 * Real.pi) ^ 2 * ‖p‖ ^ 2 by positivity).ne')).mul
         ((𝓕 (spatialSchwartz f)).continuous.norm.pow 2)
-  apply (((𝓕 (spatialSchwartz f)).memLp 2).norm.integrable_sq).mono'
+  apply (((𝓕 (spatialSchwartz f)).memLp 2 two_ne_zero).norm.integrable_sq).mono'
     hc.aestronglyMeasurable
   exact Filter.Eventually.of_forall fun p => by
     rw [Real.norm_of_nonneg (mul_nonneg (jointTestFrequencyWeight_nonneg p) (sq_nonneg _))]
@@ -147,7 +147,7 @@ theorem integral_inverseWeight_jointSpatialTestProduct (f g : SpatialTestFunctio
 /-- The real compact-test kernel form, with no abstract pairing hypothesis. -/
 theorem jointKernel_real_test_pairing_le (K : SchwartzMap JointKernelSpace ℂ)
     (f g : SpatialTestFunction) :
-    ‖∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * K x‖ ≤
+    ‖∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * K x‖ ≤
       Real.sqrt (jointKernelDerivativeEnergy K) *
         Real.sqrt ((∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz f)) p‖ ^ 2) *
           (∫ q, jointTestFrequencyWeight q * ‖(𝓕 (spatialSchwartz g)) q‖ ^ 2)) := by

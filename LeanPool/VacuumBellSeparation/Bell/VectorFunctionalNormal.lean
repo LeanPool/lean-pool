@@ -34,18 +34,18 @@ theorem strong_tendsto_of_isLUB_positive (M : VonNeumannAlgebra H)
     {s : Set M.toStarSubalgebra} (hs : s.Nonempty) (hdir : DirectedOn (· ≤ ·) s)
     (hpos : ∀ T ∈ s, 0 ≤ T) {X : M.toStarSubalgebra} (hX : IsLUB s X)
     (x : H) :
-    Tendsto (fun i : s => (i.1 : H →L[ℂ] H) x) atTop
+    Tendsto (fun i : s => (i.val : H →L[ℂ] H) x) atTop
       (𝓝 ((X : H →L[ℂ] H) x)) := by
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hdir.isDirectedOrder
-  let A : s → H →L[ℂ] H := fun i => i.1
+  let A : s → H →L[ℂ] H := fun i => i.val
   have hmono : Monotone A := fun _ _ h => h
-  have hApos (i : s) : 0 ≤ A i := hpos i.1 i.2
-  have hAbound (i : s) : A i ≤ (X : H →L[ℂ] H) := hX.1 i.2
+  have hApos (i : s) : 0 ≤ A i := hpos i.val i.property
+  have hAbound (i : s) : A i ≤ (X : H →L[ℂ] H) := hX.1 i.property
   obtain ⟨B, hB, _, hsup⟩ := Gaussian.exists_strongLimit_of_monotone_nonneg_bounded
     A hmono hApos (X : H →L[ℂ] H) hAbound
   have hBM : B ∈ M := mem_vonNeumannAlgebra_of_strong_tendsto M
-    (Filter.Eventually.of_forall fun i : s => i.1.2) hB
+    (Filter.Eventually.of_forall fun i : s => i.val.property) hB
   have heq : B = (X : H →L[ℂ] H) := by
     apply le_antisymm
     · exact hsup.2 (by rintro _ ⟨i, rfl⟩; exact hAbound i)
@@ -61,7 +61,7 @@ theorem vectorFunctional_isNormal (M : VonNeumannAlgebra H) (Ω : H) :
   intro s hs hdir hpos X hX
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hdir.isDirectedOrder
-  have ht : Tendsto (fun i : s => (vectorFunctional M Ω i.1).re) atTop
+  have ht : Tendsto (fun i : s => (vectorFunctional M Ω i.val).re) atTop
       (𝓝 ((vectorFunctional M Ω X).re)) :=
     Complex.continuous_re.continuousAt.tendsto.comp
       (tendsto_const_nhds.inner (strong_tendsto_of_isLUB_positive M hs hdir hpos hX Ω))
@@ -72,14 +72,14 @@ theorem vectorFunctional_isNormal (M : VonNeumannAlgebra H) (Ω : H) :
     simpa [vectorFunctional, inner_sub_right, sub_nonneg] using h
   · intro r hr
     apply le_of_tendsto ht
-    exact Filter.Eventually.of_forall fun i : s => hr ⟨i.1, i.2, rfl⟩
+    exact Filter.Eventually.of_forall fun i : s => hr ⟨i.val, i.property, rfl⟩
 
 /-- The actual positive complex-linear map underlying the vector functional. -/
 def vectorPositiveLinearMap (M : VonNeumannAlgebra H) (Ω : H) :
     M.toStarSubalgebra →ₚ[ℂ] ℂ where
   toFun := vectorFunctional M Ω
   map_add' X Y := inner_add_right Ω ((X : H →L[ℂ] H) Ω) ((Y : H →L[ℂ] H) Ω)
-  map_smul' c X := by simp [vectorFunctional]
+  map_smul' c X := by simp [vectorFunctional, inner_smul_right]
   monotone' := by
     intro X Y hXY
     apply sub_nonneg.mp

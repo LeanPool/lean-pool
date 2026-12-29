@@ -97,8 +97,8 @@ the origin and `G` in the unit double cone at `s 𝐞₁`, `s ≥ 2`, `Im c_{iθ
 `x ∈ tsupport F`, `y ∈ tsupport G`. -/
 theorem im_boostPhaseCLM_nonneg {m s θ : ℝ} (hs : 2 ≤ s) (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi)
     (p : EuclideanSpace ℝ (Fin 3)) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) :
-    ∀ x ∈ tsupport F.1, ∀ y ∈ tsupport G.1,
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) :
+    ∀ x ∈ tsupport F.val, ∀ y ∈ tsupport G.val,
       0 ≤ (boostPhaseCLM m ((θ : ℂ) * Complex.I) p (y - x)).im := by
   intro x hx y hy
   have h := boostPhase_im_nonneg m 0 θ p (y - x) hθ₀ hθπ
@@ -113,10 +113,10 @@ theorem im_boostPhaseCLM_nonneg {m s θ : ℝ} (hs : 2 ≤ s) (hθ₀ : 0 ≤ θ
 supported in the two unit double cones (`s ≥ 2`),
 `|Φ(𝐩, iθ)| ≤ (2/ω_m(𝐩))³ ‖F‖₁ max_j ‖∂_{e_j}³ G‖₁`. -/
 theorem norm_boostPhaseIntegral_mul_I_le {m s θ : ℝ} (hm : m ≠ 0) (hs : 2 ≤ s) (hθ₀ : 0 ≤ θ)
-    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) (p : EuclideanSpace ℝ (Fin 3)) :
+    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) (p : EuclideanSpace ℝ (Fin 3)) :
     ‖boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I)‖ ≤
-      (2 / dispersion m p) ^ 3 * (∫ x : Spacetime, |F.1 x|) * maxCoordDerivNorm G 3 := by
+      (2 / dispersion m p) ^ 3 * (∫ x : Spacetime, |F.val x|) * maxCoordDerivNorm G 3 := by
   have hsum : dispersion m p ^ 2 ≤
       ∑ j : Fin 4, ‖boostPhaseCLM m ((θ : ℂ) * Complex.I) p (coordDir j)‖ ^ 2 := by
     rw [sum_norm_sq_boostPhaseCLM_coordDir]
@@ -165,11 +165,11 @@ supported in the two unit double cones (`s ≥ 2`), the integrand of `𝒢(iθ)`
 `8 ‖F‖₁ max_j ‖∂_{e_j}³ G‖₁ / (2(2π)³) · ω_m(𝐩)⁻⁴`, independently of `θ`. -/
 theorem norm_boostPhaseIntegral_mul_weight_le {m s θ : ℝ} (hm : m ≠ 0) (hs : 2 ≤ s)
     (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     (p : EuclideanSpace ℝ (Fin 3)) :
     ‖boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I) *
         ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p) : ℝ) : ℂ)‖ ≤
-      8 * (∫ x : Spacetime, |F.1 x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
+      8 * (∫ x : Spacetime, |F.val x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
         (dispersion m p ^ 4)⁻¹ := by
   have hω := dispersion_pos hm p
   have hc : 0 < 2 * (2 * Real.pi) ^ 3 := by positivity
@@ -177,11 +177,11 @@ theorem norm_boostPhaseIntegral_mul_weight_le {m s θ : ℝ} (hm : m ≠ 0) (hs 
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hwt]
   calc ‖boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I)‖ *
         (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p))
-      ≤ (2 / dispersion m p) ^ 3 * (∫ x : Spacetime, |F.1 x|) * maxCoordDerivNorm G 3 *
+      ≤ (2 / dispersion m p) ^ 3 * (∫ x : Spacetime, |F.val x|) * maxCoordDerivNorm G 3 *
           (1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p)) :=
         mul_le_mul_of_nonneg_right (norm_boostPhaseIntegral_mul_I_le hm hs hθ₀ hθπ hF hG p)
           hwt.le
-    _ = 8 * (∫ x : Spacetime, |F.1 x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
+    _ = 8 * (∫ x : Spacetime, |F.val x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
           (dispersion m p ^ 4)⁻¹ := by
         ring
 
@@ -219,36 +219,36 @@ theorem continuous_boostPhase_momentum (m : ℝ) (ζ : ℂ) (w : Spacetime) :
 supported in the two unit double cones (`s ≥ 2`):
 `|e^{iψ(iθ, 𝐩, y - x)} F(x) G(y)| ≤ |F(x)| |G(y)|`. -/
 theorem norm_boostPhaseIntegrand_mul_I_le {m s θ : ℝ} (hs : 2 ≤ s) (hθ₀ : 0 ≤ θ)
-    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) (p : EuclideanSpace ℝ (Fin 3))
+    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) (p : EuclideanSpace ℝ (Fin 3))
     (z : Spacetime × Spacetime) :
     ‖Complex.exp (Complex.I * boostPhase m ((θ : ℂ) * Complex.I) p (z.2 - z.1)) *
-        ((F.1 z.1 : ℝ) : ℂ) * ((G.1 z.2 : ℝ) : ℂ)‖ ≤ |F.1 z.1| * |G.1 z.2| := by
+        ((F.val z.1 : ℝ) : ℂ) * ((G.val z.2 : ℝ) : ℂ)‖ ≤ |F.val z.1| * |G.val z.2| := by
   rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
     Real.norm_eq_abs]
-  by_cases hx : z.1 ∈ tsupport F.1
-  · by_cases hy : z.2 ∈ tsupport G.1
+  by_cases hx : z.1 ∈ tsupport F.val
+  · by_cases hy : z.2 ∈ tsupport G.val
     · have hw := abs_fst_sub_le_of_mem_doubleCone hs (hF hx) (hG hy)
       have h1 := norm_exp_I_mul_boostPhase_le_one m 0 θ p (z.2 - z.1) hθ₀ hθπ hw
       rw [Complex.ofReal_zero, zero_add] at h1
-      have h2 := mul_le_mul_of_nonneg_right h1 (abs_nonneg (F.1 z.1))
-      have h3 := mul_le_mul_of_nonneg_right h2 (abs_nonneg (G.1 z.2))
+      have h2 := mul_le_mul_of_nonneg_right h1 (abs_nonneg (F.val z.1))
+      have h3 := mul_le_mul_of_nonneg_right h2 (abs_nonneg (G.val z.2))
       rwa [one_mul] at h3
-    · have h0 : G.1 z.2 = 0 := image_eq_zero_of_notMem_tsupport hy
+    · have h0 : G.val z.2 = 0 := image_eq_zero_of_notMem_tsupport hy
       simp [h0]
-  · have h0 : F.1 z.1 = 0 := image_eq_zero_of_notMem_tsupport hx
+  · have h0 : F.val z.1 = 0 := image_eq_zero_of_notMem_tsupport hx
     simp [h0]
 
 /-- For `θ ∈ [0, π]` and test functions supported in the two unit double cones (`s ≥ 2`),
 `𝐩 ↦ Φ(𝐩, iθ)` is continuous. -/
 theorem continuous_boostPhaseIntegral_mul_I {m s θ : ℝ} (hs : 2 ≤ s) (hθ₀ : 0 ≤ θ)
-    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) :
+    (hθπ : θ ≤ Real.pi) {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) :
     Continuous fun p : EuclideanSpace ℝ (Fin 3) =>
       boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I) := by
   unfold boostPhaseIntegral
   refine continuous_of_dominated
-    (bound := fun z : Spacetime × Spacetime => |F.1 z.1| * |G.1 z.2|)
+    (bound := fun z : Spacetime × Spacetime => |F.val z.1| * |G.val z.2|)
     (fun p => (integrable_boostPhaseIntegrand m F G p _).aestronglyMeasurable)
     (fun p => Filter.Eventually.of_forall fun z =>
       norm_boostPhaseIntegrand_mul_I_le hs hθ₀ hθπ hF hG p z)
@@ -261,13 +261,13 @@ theorem continuous_boostPhaseIntegral_mul_I {m s θ : ℝ} (hs : 2 ≤ s) (hθ�
 /-- For test functions supported in the two unit double cones (`s ≥ 2`), `θ ↦ Φ(𝐩, iθ)` is
 continuous on `[0, π]` (continuity of a parametric integral with the majorant `|F(x)| |G(y)|`). -/
 theorem continuousOn_boostPhaseIntegral_mul_I {m s : ℝ} (hs : 2 ≤ s) {F G : RealTestFunction}
-    (hF : tsupport F.1 ⊆ doubleCone 0 1) (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1)
+    (hF : tsupport F.val ⊆ doubleCone 0 1) (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1)
     (p : EuclideanSpace ℝ (Fin 3)) :
     ContinuousOn (fun θ : ℝ => boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I))
       (Set.Icc 0 Real.pi) := by
   unfold boostPhaseIntegral
   refine continuousOn_of_dominated
-    (bound := fun z : Spacetime × Spacetime => |F.1 z.1| * |G.1 z.2|)
+    (bound := fun z : Spacetime × Spacetime => |F.val z.1| * |G.val z.2|)
     (fun θ _ => (integrable_boostPhaseIntegrand m F G p _).aestronglyMeasurable)
     (fun θ hθ => Filter.Eventually.of_forall fun z =>
       norm_boostPhaseIntegrand_mul_I_le hs hθ.1 hθ.2 hF hG p z)
@@ -283,13 +283,13 @@ theorem continuousOn_boostPhaseIntegral_mul_I {m s : ℝ} (hs : 2 ≤ s) {F G : 
 cones (`s ≥ 2`), `θ ↦ 𝒢(iθ) = ∫ Φ(𝐩, iθ) dν(𝐩)` is continuous on `[0, π]` (dominated
 convergence with the majorant `C ω_m(𝐩)⁻⁴` of `norm_boostPhaseIntegral_mul_weight_le`). -/
 theorem continuousOn_integral_boostPhaseIntegral_mul_I {m s : ℝ} (hm : 0 < m) (hs : 2 ≤ s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) :
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) :
     ContinuousOn (fun θ : ℝ => ∫ p, boostPhaseIntegral m F G p ((θ : ℂ) * Complex.I) *
         ((1 / (2 * (2 * Real.pi) ^ 3 * dispersion m p) : ℝ) : ℂ)) (Set.Icc 0 Real.pi) := by
   refine continuousOn_of_dominated
     (bound := fun p : EuclideanSpace ℝ (Fin 3) =>
-      8 * (∫ x : Spacetime, |F.1 x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
+      8 * (∫ x : Spacetime, |F.val x|) * maxCoordDerivNorm G 3 / (2 * (2 * Real.pi) ^ 3) *
         (dispersion m p ^ 4)⁻¹)
     (fun θ hθ => ((continuous_boostPhaseIntegral_mul_I hs hθ.1 hθ.2 hF hG).mul
       (continuous_shellWeight hm.ne')).aestronglyMeasurable)
@@ -306,8 +306,8 @@ cones**: for `m > 0`, `s > 2`, `F` supported in the unit double cone at the orig
 unit double cone at `s 𝐞₁`, `Im ⟨κ_m F, κ_m G⟩ = 0` (`𝒢` is constant on the open strip, stage E,
 and continuous on `[0, π]`, stage F, so `𝒢(0) = 𝒢(iπ)`). -/
 theorem im_oneParticleInner_eq_zero_of_doubleCone {m s : ℝ} (hm : 0 < m) (hs : 2 < s)
-    {F G : RealTestFunction} (hF : tsupport F.1 ⊆ doubleCone 0 1)
-    (hG : tsupport G.1 ⊆ doubleCone (0, s • e₁) 1) :
+    {F G : RealTestFunction} (hF : tsupport F.val ⊆ doubleCone 0 1)
+    (hG : tsupport G.val ⊆ doubleCone (0, s • e₁) 1) :
     (oneParticleInner m F G).im = 0 :=
   im_oneParticleInner_eq_zero_of_continuousOn hm hs hF hG
     (continuousOn_integral_boostPhaseIntegral_mul_I hm hs.le hF hG)

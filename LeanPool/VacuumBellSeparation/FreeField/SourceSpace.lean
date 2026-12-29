@@ -38,11 +38,11 @@ variable {m : ℝ} (hm : 0 < m) (U : Set (EuclideanSpace ℝ (Fin 3)))
 
 /-- The completed norm is the covariance norm, not an auxiliary test-function norm. -/
 theorem sourceTestSpace_norm_sq (u : SourceTestSpace hm U) :
-    ‖u‖ ^ 2 = timeZeroFourierCovariance m u.1 u.1 :=
-  norm_timeZeroL2_sq hm u.1
+    ‖u‖ ^ 2 = timeZeroFourierCovariance m u.val u.val :=
+  norm_timeZeroL2_sq hm u.val
 
 theorem sourceEmbedding_coe (u : SourceTestSpace hm U) :
-    sourceEmbedding hm U (u : SourceHilbert hm U) = timeZeroL2 hm u.1 :=
+    sourceEmbedding hm U (u : SourceHilbert hm U) = timeZeroL2 hm u.val :=
   (sourceTestIsometry hm U).fromCompletion_apply_coe u
 
 theorem isClosed_range_sourceEmbedding : IsClosed (Set.range (sourceEmbedding hm U)) :=
@@ -81,7 +81,7 @@ theorem norm_sourceCommutation_le_two : ‖sourceCommutation hm U‖ ≤ 2 :=
 /-- On test sources the completed operator represents the position-space symplectic integral. -/
 theorem sourceCommutation_symplectic (u v : SourceTestSpace hm U) :
     ⟪(u : SourceHilbert hm U), sourceCommutation hm U (v : SourceHilbert hm U)⟫_ℝ =
-      timeZeroSymplectic u.1 v.1 := by
+      timeZeroSymplectic u.val v.val := by
   erw [sourceCommutation, inner_realCommutation, sourceEmbedding_coe, sourceEmbedding_coe,
     inner_timeZeroL2_gram]
   simp [Complex.mul_im]

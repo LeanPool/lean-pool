@@ -88,7 +88,7 @@ theorem integrableOn_spatialHeat_weighted_derivative {m : ℝ} (hm : 0 < m)
 
 theorem integrableOn_spatialHeat_three_halves {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     IntegrableOn (fun t : ℝ =>
       ((t ^ (-(3 / 2 : ℝ)) * Real.exp (-(m ^ 2) * t) : ℝ) : ℂ) *
         spatialHeatFourierPairing f g t) (Ioi 0) := by

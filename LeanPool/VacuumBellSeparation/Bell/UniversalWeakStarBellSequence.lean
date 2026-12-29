@@ -39,9 +39,9 @@ theorem isSelfAdjoint_of_mem_jointNormalizedBellOperators
   norm_num
 
 theorem state_scalar_one_real (M : VonNeumannAlgebra H)
-    (φ : StateSpace M) (c : ℝ) : (φ.1 ((c : ℂ) • 1)).re = c := by
-  obtain ⟨ψ, hψ, he⟩ := φ.2
-  have h1 : φ.1 1 = 1 := (he 1).symm.trans hψ
+    (φ : StateSpace M) (c : ℝ) : (φ.val ((c : ℂ) • 1)).re = c := by
+  obtain ⟨ψ, hψ, he⟩ := φ.property
+  have h1 : φ.val 1 = 1 := (he 1).symm.trans hψ
   simp [h1]
 
 theorem coefficientWeak_Bell_sequence_limit
@@ -49,7 +49,7 @@ theorem coefficientWeak_Bell_sequence_limit
     (T : ℕ → (jointAlgebra A B).toStarSubalgebra)
     (hT : ∀ n, T n ∈ jointNormalizedBellOperators A B)
     (hlim : ∀ φ : NormalStateSpace (jointAlgebra A B),
-      Tendsto (fun n => (φ.1 (T n)).re) atTop (𝓝 (Real.sqrt 2))) :
+      Tendsto (fun n => (φ.val (T n)).re) atTop (𝓝 (Real.sqrt 2))) :
     Tendsto (β := CoefficientWeakAlgebra (jointAlgebra A B)) (fun n => T n) atTop
       (nhds (X := CoefficientWeakAlgebra (jointAlgebra A B))
         (((Real.sqrt 2 : ℝ) : ℂ) • (1 : (jointAlgebra A B).toStarSubalgebra))) := by
@@ -76,13 +76,13 @@ theorem coefficientWeak_Bell_sequence_limit
     (fun n => isSelfAdjoint_of_mem_jointNormalizedBellOperators A B hcomm (hT n)) hL
     2 (fun n => norm_le_two_of_mem_jointNormalizedBellOperators A B (hT n)) hbL
   intro φ
-  simpa only [L, state_scalar_one_real M ⟨φ.1, φ.2.1⟩] using hlim φ
+  simpa only [L, state_scalar_one_real M ⟨φ.val, φ.property.1⟩] using hlim φ
 
 theorem all_normal_maximal_iff_coefficientWeak_Bell_sequence
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B) :
     (∀ φ : NormalStateSpace (jointAlgebra A B),
-      jointSignedBellCorrelation A B φ.1 = Real.sqrt 2) ↔
+      jointSignedBellCorrelation A B φ.val = Real.sqrt 2) ↔
     ∃ T : ℕ → (jointAlgebra A B).toStarSubalgebra,
       (∀ n, T n ∈ jointNormalizedBellOperators A B) ∧
       Tendsto (β := CoefficientWeakAlgebra (jointAlgebra A B)) (fun n => T n) atTop
@@ -95,21 +95,21 @@ theorem all_normal_maximal_iff_coefficientWeak_Bell_sequence
   · rintro ⟨T, hT, hlim⟩
     refine ⟨T, hT, ?_⟩
     intro φ
-    have hc := continuous_coefficientWeak_of_mem (jointAlgebra A B) φ.1
+    have hc := continuous_coefficientWeak_of_mem (jointAlgebra A B) φ.val
       (normalState_mem_coefficientPredual _ φ)
-    have he : Tendsto (fun n => (φ.1 (T n)).re) atTop
-        (𝓝 (φ.1 (((Real.sqrt 2 : ℝ) : ℂ) •
+    have he : Tendsto (fun n => (φ.val (T n)).re) atTop
+        (𝓝 (φ.val (((Real.sqrt 2 : ℝ) : ℂ) •
           (1 : (jointAlgebra A B).toStarSubalgebra))).re) :=
       Complex.continuous_re.continuousAt.tendsto.comp
         (hc.continuousAt.tendsto.comp hlim)
-    simpa only [state_scalar_one_real _ ⟨φ.1, φ.2.1⟩] using he
+    simpa only [state_scalar_one_real _ ⟨φ.val, φ.property.1⟩] using he
 
 /-- Actual WeakDual convergence through the proved canonical dual identification. -/
 theorem exists_weakStar_Bell_sequence_of_all_normal_maximal
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (hmax : ∀ φ : NormalStateSpace (jointAlgebra A B),
-      jointSignedBellCorrelation A B φ.1 = Real.sqrt 2) :
+      jointSignedBellCorrelation A B φ.val = Real.sqrt 2) :
     ∃ T : ℕ → (jointAlgebra A B).toStarSubalgebra,
       (∀ n, T n ∈ jointNormalizedBellOperators A B) ∧
       Tendsto (fun n => coefficientWeakDualHomeomorph (jointAlgebra A B) (T n)) atTop

@@ -31,7 +31,7 @@ theorem hasDerivAt_complexSpatialFourier_curve (f : SpatialTestFunction)
     HasDerivAt (fun z => complexSpatialFourier f (q z).2)
       (∫ x : EuclideanSpace ℝ (Fin 3),
         ((-Complex.I) * complexSpatialPhase x (dq ζ)) *
-          Complex.exp ((-Complex.I) * complexSpatialPhase x (q ζ)) * (f.1 x : ℂ)) ζ := by
+          Complex.exp ((-Complex.I) * complexSpatialPhase x (q ζ)) * (f.val x : ℂ)) ζ := by
   have h := hasDerivAt_spatialTest_integral f
     (fun z x => Complex.exp ((-Complex.I) * complexSpatialPhase x (q z)))
     (fun z x => ((-Complex.I) * complexSpatialPhase x (dq z)) *

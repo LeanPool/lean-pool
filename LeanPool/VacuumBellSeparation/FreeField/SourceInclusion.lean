@@ -27,7 +27,7 @@ variable {m : ℝ} (hm : 0 < m)
 
 /-- Inclusion of localized test pairs with their actual covariance norms. -/
 noncomputable def sourceTestInclusion : SourceTestSpace hm U →ₗᵢ[ℝ] SourceTestSpace hm V where
-  toFun u := ⟨u.1, localizedTimeZeroSources_mono hUV u.2⟩
+  toFun u := ⟨u.val, localizedTimeZeroSources_mono hUV u.property⟩
   map_add' _ _ := Subtype.ext rfl
   map_smul' _ _ := Subtype.ext rfl
   norm_map' _ := rfl

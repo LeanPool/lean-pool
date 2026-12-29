@@ -37,7 +37,7 @@ theorem jointFieldKernelOperator_pairing {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (K : SchwartzMap JointKernelSpace ℂ)
     (u v : SourceTestSpace hμ U) :
     inner ℝ (u : SourceHilbert hμ U) (jointFieldKernelOperator hμ U K (v : SourceHilbert hμ U)) =
-      (∫ x : JointKernelSpace, (u.1.1.1 x.fst : ℂ) * (v.1.1.1 x.snd : ℂ) * K x).re := by
+      (∫ x : JointKernelSpace, (u.val.1.val x.fst : ℂ) * (v.val.1.val x.snd : ℂ) * K x).re := by
   unfold jointFieldKernelOperator
   rw [Gaussian.inner_completedRealFormOperator_coe]
   rfl
@@ -65,7 +65,7 @@ theorem jointMomentumKernelOperator_pairing {μ : ℝ} (hμ : 0 < μ)
     inner ℝ (u : SourceHilbert hμ (Metric.ball a 1 ∪ Metric.ball b 1))
       (jointMomentumKernelOperator hμ a b K
         (v : SourceHilbert hμ (Metric.ball a 1 ∪ Metric.ball b 1))) =
-      (∫ x : JointKernelSpace, (u.1.2.1 x.fst : ℂ) * (v.1.2.1 x.snd : ℂ) * K x).re := by
+      (∫ x : JointKernelSpace, (u.val.2.val x.fst : ℂ) * (v.val.2.val x.snd : ℂ) * K x).re := by
   unfold jointMomentumKernelOperator
   rw [Gaussian.inner_completedRealFormOperator_coe]
   rfl

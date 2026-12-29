@@ -28,7 +28,7 @@ noncomputable section
 namespace VacuumBellSeparation.Gaussian
 
 open Matrix Filter Set
-open scoped MatrixOrder Matrix.Norms.L2Operator Topology
+open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -70,7 +70,7 @@ theorem eventually_eigenvalues_in_signed_interval
   have he := (upperHemicontinuous_spectrum ℝ (Matrix ι ι ℂ)).forall_isOpen
     (A : Matrix ι ι ℂ) G hG hspec
   have hc : Continuous (fun B : HermitianMatrixSpace ι => (B : Matrix ι ι ℂ)) :=
-    continuous_subtype_val
+    continuous_subtypeVal
   filter_upwards [(hc.tendsto A).eventually he] with B hB j
   exact hB ((hermitianMatrix_isHermitian B).eigenvalues_mem_spectrum_real j)
 

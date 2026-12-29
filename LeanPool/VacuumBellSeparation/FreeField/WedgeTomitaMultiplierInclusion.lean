@@ -54,7 +54,7 @@ private theorem physicalWedgeReflection_sub_I {m : ℝ} (hm : 0 < m)
 
 private theorem wedgeWave_reflection_mem_physicalRapidityHalf_graph
     {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (hF : tsupport F.val ⊆ leftWedge 0) :
     (oneParticleL2 hm F, physicalWedgeReflection hm (oneParticleL2 hm F)) ∈
       (physicalRapidityExponential hm (1 / 2)).graph :=
   Eq.mp (congrArg (fun ψ => (oneParticleL2 hm F, ψ) ∈
@@ -78,7 +78,7 @@ theorem wedgeSpacetimeTomitaTestGraph_subset_rapidityGraph {m : ℝ} (hm : 0 < m
     (α := RealTestFunction) (E := Lp ℂ 2 (oneParticleMeasure m))
     (physicalRapidityExponential hm (1 / 2)).graph
     (physicalWedgeReflection hm) (oneParticleL2 hm)
-    (fun F => tsupport F.1 ⊆ leftWedge 0)
+    (fun F => tsupport F.val ⊆ leftWedge 0)
     (physicalWedgeReflection_sub_I hm)
     (wedgeWave_reflection_mem_physicalRapidityHalf_graph hm)
 

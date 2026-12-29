@@ -60,12 +60,12 @@ theorem integrable_matrixGaussian_iff {P : Matrix ι ι ℝ} (hP : P.IsHermitian
     let U : Matrix ι ι ℝ := hP.eigenvectorUnitary
     have hU : IsUnit U := Unitary.isUnit_coe
     have hd : U.det ≠ 0 := isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det U).mp hU)
-    have hmap : Measurable (Matrix.toLin' U) := (LinearMap.continuous_on_pi _).measurable
-    have hi : Integrable (matrixGaussian P) (Measure.map (Matrix.toLin' U) volume) := by
+    have hmap : Measurable (Matrix.mulVecLin U) := (LinearMap.continuous_on_pi _).measurable
+    have hi : Integrable (matrixGaussian P) (Measure.map (Matrix.mulVecLin U) volume) := by
       rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hd]
       exact h.smul_measure ENNReal.ofReal_ne_top
     have hc := hi.comp_measurable hmap
-    have heq : matrixGaussian P ∘ Matrix.toLin' U =
+    have heq : matrixGaussian P ∘ Matrix.mulVecLin U =
         fun x : ι → ℝ => ∏ i, Real.exp (-(hP.eigenvalues i / 2) * (x i) ^ 2) := by
       funext x
       exact matrixGaussian_eigenvector_coordinates hP x

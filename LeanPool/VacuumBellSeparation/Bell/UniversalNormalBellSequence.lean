@@ -80,29 +80,29 @@ theorem exists_normalizedBellOperator_of_signed_value
 theorem normalizedBellOperator_state_upper (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (φ : StateSpace (jointAlgebra A B))
     {T : (jointAlgebra A B).toStarSubalgebra}
-    (hT : T ∈ jointNormalizedBellOperators A B) : (φ.1 T).re ≤ Real.sqrt 2 := by
-  have hv := le_csSup (jointSignedBellValues_bddAbove A B φ.1)
-    (eval_mem_jointSignedBellValues_of_normalized A B φ.1 hT)
-  exact hv.trans ((jointSignedBellCorrelation_le A B φ.1).trans
+    (hT : T ∈ jointNormalizedBellOperators A B) : (φ.val T).re ≤ Real.sqrt 2 := by
+  have hv := le_csSup (jointSignedBellValues_bddAbove A B φ.val)
+    (eval_mem_jointSignedBellValues_of_normalized A B φ.val hT)
+  exact hv.trans ((jointSignedBellCorrelation_le A B φ.val).trans
     (jointBellCorrelation_bounds A B hcomm φ).2)
 
 theorem exists_universal_normal_Bell_sequence_of_faithful
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (ω : NormalStateSpace (jointAlgebra A B))
     (hf : ∀ a : (jointAlgebra A B).toStarSubalgebra,
-      ω.1 (star a * a) = 0 → a = 0)
-    (hmax : jointSignedBellCorrelation A B ω.1 = Real.sqrt 2) :
+      ω.val (star a * a) = 0 → a = 0)
+    (hmax : jointSignedBellCorrelation A B ω.val = Real.sqrt 2) :
     ∃ T : ℕ → (jointAlgebra A B).toStarSubalgebra,
       (∀ n, T n ∈ jointNormalizedBellOperators A B) ∧
       ∀ φ : NormalStateSpace (jointAlgebra A B),
-        Tendsto (fun n => (φ.1 (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
+        Tendsto (fun n => (φ.val (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
   obtain ⟨r, _, hr, hmem⟩ := exists_seq_tendsto_sSup
-    (jointSignedBellValues_nonempty A B ω.1) (jointSignedBellValues_bddAbove A B ω.1)
-  change Tendsto r atTop (𝓝 (jointSignedBellCorrelation A B ω.1)) at hr
+    (jointSignedBellValues_nonempty A B ω.val) (jointSignedBellValues_bddAbove A B ω.val)
+  change Tendsto r atTop (𝓝 (jointSignedBellCorrelation A B ω.val)) at hr
   rw [hmax] at hr
-  choose T hT he using fun n => exists_normalizedBellOperator_of_signed_value A B ω.1 (hmem n)
+  choose T hT he using fun n => exists_normalizedBellOperator_of_signed_value A B ω.val (hmem n)
   refine ⟨T, hT, ?_⟩
-  have hω : Tendsto (fun n => (ω.1 (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
+  have hω : Tendsto (fun n => (ω.val (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
     simpa only [he] using hr
   exact normalState_evaluation_tendsto_upper_of_faithful (jointAlgebra A B) ω hf
     T (Real.sqrt 2) 2 (fun n => norm_le_two_of_mem_jointNormalizedBellOperators A B (hT n))
@@ -115,21 +115,21 @@ theorem all_normal_maximal_iff_universal_normal_Bell_sequence
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B) :
     (∀ φ : NormalStateSpace (jointAlgebra A B),
-      jointSignedBellCorrelation A B φ.1 = Real.sqrt 2) ↔
+      jointSignedBellCorrelation A B φ.val = Real.sqrt 2) ↔
     ∃ T : ℕ → (jointAlgebra A B).toStarSubalgebra,
       (∀ n, T n ∈ jointNormalizedBellOperators A B) ∧
       ∀ φ : NormalStateSpace (jointAlgebra A B),
-        Tendsto (fun n => (φ.1 (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
+        Tendsto (fun n => (φ.val (T n)).re) atTop (𝓝 (Real.sqrt 2)) := by
   constructor
   · intro h
     obtain ⟨ω, hf⟩ := exists_faithful_mem_normalStateSpace (jointAlgebra A B)
     exact exists_universal_normal_Bell_sequence_of_faithful A B hcomm ω hf (h ω)
   · rintro ⟨T, hT, hlim⟩ φ
     apply le_antisymm
-    · exact (jointSignedBellCorrelation_le A B φ.1).trans
-        (jointBellCorrelation_bounds A B hcomm ⟨φ.1, φ.2.1⟩).2
+    · exact (jointSignedBellCorrelation_le A B φ.val).trans
+        (jointBellCorrelation_bounds A B hcomm ⟨φ.val, φ.property.1⟩).2
     · apply le_of_tendsto (hlim φ)
-      exact Eventually.of_forall fun n => le_csSup (jointSignedBellValues_bddAbove A B φ.1)
-        (eval_mem_jointSignedBellValues_of_normalized A B φ.1 (hT n))
+      exact Eventually.of_forall fun n => le_csSup (jointSignedBellValues_bddAbove A B φ.val)
+        (eval_mem_jointSignedBellValues_of_normalized A B φ.val (hT n))
 
 end VacuumBellSeparation.Bipartite

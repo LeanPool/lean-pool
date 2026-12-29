@@ -85,8 +85,8 @@ theorem isLUB_inclusion_image_positive {M N : VonNeumannAlgebra H}
       (strong_tendsto_of_isLUB_positive M hs hdir hpos hX)
       (fun _ => tendsto_const_nhds)
       (Filter.Eventually.of_forall fun i : s =>
-        (show (i.1 : H →L[ℂ] H) ≤ (Y : H →L[ℂ] H) from
-          hY ⟨i.1, i.2, rfl⟩))
+        (show (i.val : H →L[ℂ] H) ≤ (Y : H →L[ℂ] H) from
+          hY ⟨i.val, i.property, rfl⟩))
 
 /-- Arbitrary directed-set normality passes to a concrete VNA restriction. -/
 theorem IsNormalFunctional.restrict {M N : VonNeumannAlgebra H}
@@ -122,9 +122,9 @@ theorem hasProductFactorization_iff_bundled (A B : VonNeumannAlgebra H)
           f (jointLeft A B X) * f (jointRight A B Y) := by
   constructor
   · intro h X Y
-    exact h _ _ X.2 Y.2
+    exact h _ _ X.property Y.property
   · intro h X Y hX hY
-    exact h (⟨X.1, hX⟩ : A.toStarSubalgebra) (⟨Y.1, hY⟩ : B.toStarSubalgebra)
+    exact h (⟨X.val, hX⟩ : A.toStarSubalgebra) (⟨Y.val, hY⟩ : B.toStarSubalgebra)
 
 /-- Any normalized factor states must equal the actual marginal restrictions. -/
 theorem product_marginals_unique (A B : VonNeumannAlgebra H)

@@ -76,8 +76,8 @@ theorem continuous_coefficientWeak_inclusion {M N : VonNeumannAlgebra H}
       (fun a => StarSubalgebra.inclusion h a) := by
   apply WeakBilin.continuous_of_continuous_eval (coefficientPairing N)
   intro f
-  exact continuous_coefficientWeak_of_mem M (f.1.comp (vnaInclusionCLM h))
-    (coefficientPredual_restrict h f.1 f.2)
+  exact continuous_coefficientWeak_of_mem M (f.val.comp (vnaInclusionCLM h))
+    (coefficientPredual_restrict h f.val f.property)
 
 theorem tendsto_coefficientWeak_inclusion {ι : Type*} {l : Filter ι}
     {M N : VonNeumannAlgebra H} (h : M.toStarSubalgebra ≤ N.toStarSubalgebra)

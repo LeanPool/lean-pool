@@ -26,8 +26,8 @@ open scoped FourierTransform
 open FourierTransform
 
 theorem tsupport_spatialSchwartz_subset (f : SpatialTestFunction) :
-    tsupport (spatialSchwartz f) ⊆ tsupport f.1 :=
-  tsupport_comp_subset Complex.ofReal_zero f.1
+    tsupport (spatialSchwartz f) ⊆ tsupport f.val :=
+  tsupport_comp_subset Complex.ofReal_zero f.val
 
 @[simp] theorem spatialSchwartzConjugate_spatialSchwartz (f : SpatialTestFunction) :
     spatialSchwartzConjugate (spatialSchwartz f) = spatialSchwartz f := by
@@ -38,9 +38,9 @@ theorem tsupport_spatialSchwartz_subset (f : SpatialTestFunction) :
 theorem exists_spacetimeSource_of_timeZeroSource {m r R ε : ℝ}
     (hm : 0 < m) (hr : 0 ≤ r) (hε : 0 < ε) (hR : r + 2 * ε < R)
     (x₀ : EuclideanSpace ℝ (Fin 3)) (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ Metric.closedBall x₀ r)
-    (hg : tsupport u.2.1 ⊆ Metric.closedBall x₀ r) :
-    ∃ F : RealTestFunction, tsupport F.1 ⊆ doubleCone (0, x₀) R ∧
+    (hf : tsupport u.1.val ⊆ Metric.closedBall x₀ r)
+    (hg : tsupport u.2.val ⊆ Metric.closedBall x₀ r) :
+    ∃ F : RealTestFunction, tsupport F.val ⊆ doubleCone (0, x₀) R ∧
       ∀ p, oneParticle m F p = timeZeroOneParticle m u p := by
   let f : SpatialSchwartz := -spatialSchwartz u.2
   let g : SpatialSchwartz := spatialSchwartz u.1
@@ -70,9 +70,9 @@ theorem exists_spacetimeSource_of_timeZeroSource {m r R ε : ℝ}
 theorem exists_spacetimeSource_of_timeZeroSource_radius_lt {m r R : ℝ}
     (hm : 0 < m) (hr : 0 ≤ r) (hR : r < R)
     (x₀ : EuclideanSpace ℝ (Fin 3)) (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ Metric.closedBall x₀ r)
-    (hg : tsupport u.2.1 ⊆ Metric.closedBall x₀ r) :
-    ∃ F : RealTestFunction, tsupport F.1 ⊆ doubleCone (0, x₀) R ∧
+    (hf : tsupport u.1.val ⊆ Metric.closedBall x₀ r)
+    (hg : tsupport u.2.val ⊆ Metric.closedBall x₀ r) :
+    ∃ F : RealTestFunction, tsupport F.val ⊆ doubleCone (0, x₀) R ∧
       ∀ p, oneParticle m F p = timeZeroOneParticle m u p := by
   apply exists_spacetimeSource_of_timeZeroSource hm hr
     (show 0 < (R - r) / 4 by linarith) (show r + 2 * ((R - r) / 4) < R by linarith)

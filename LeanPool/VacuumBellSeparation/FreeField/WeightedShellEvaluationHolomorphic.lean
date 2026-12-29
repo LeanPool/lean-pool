@@ -32,20 +32,20 @@ theorem hasFDerivAt_spatialTest_integral
     (hK : Continuous (fun q : E × EuclideanSpace ℝ (Fin 3) => K q.1 q.2))
     (hD : Continuous (fun q : E × EuclideanSpace ℝ (Fin 3) => D q.1 q.2))
     (hd : ∀ z x, HasFDerivAt (fun w => K w x) (D z x) z) (z₀ : E) :
-    HasFDerivAt (fun z => ∫ x, K z x * (f.1 x : ℂ))
-      (∫ x, (f.1 x : ℂ) • D z₀ x) z₀ := by
-  have hint (z : E) : Integrable (fun x => K z x * (f.1 x : ℂ)) :=
+    HasFDerivAt (fun z => ∫ x, K z x * (f.val x : ℂ))
+      (∫ x, (f.val x : ℂ) • D z₀ x) z₀ := by
+  have hint (z : E) : Integrable (fun x => K z x * (f.val x : ℂ)) :=
     ((hK.comp (continuous_const.prodMk continuous_id)).mul
-      (Complex.continuous_ofReal.comp f.2.1.continuous)).integrable_of_hasCompactSupport
-        ((f.2.2.comp_left Complex.ofReal_zero).mul_left)
-  have hdf : Continuous (fun x => (f.1 x : ℂ) • D z₀ x) :=
-    (Complex.continuous_ofReal.comp f.2.1.continuous).smul
+      (Complex.continuous_ofReal.comp f.property.1.continuous)).integrable_of_hasCompactSupport
+        ((f.property.2.comp_left Complex.ofReal_zero).mul_left)
+  have hdf : Continuous (fun x => (f.val x : ℂ) • D z₀ x) :=
+    (Complex.continuous_ofReal.comp f.property.1.continuous).smul
       (hD.comp (continuous_const.prodMk continuous_id))
-  obtain ⟨C, hC⟩ := ((isCompact_closedBall z₀ 1).prod f.2.2).exists_bound_of_continuousOn
+  obtain ⟨C, hC⟩ := ((isCompact_closedBall z₀ 1).prod f.property.2).exists_bound_of_continuousOn
     hD.continuousOn
   have hb (x : EuclideanSpace ℝ (Fin 3)) (z : E) (hz : z ∈ Metric.ball z₀ 1) :
-      ‖(f.1 x : ℂ) • D z x‖ ≤ C * |f.1 x| := by
-    by_cases hx : x ∈ tsupport f.1
+      ‖(f.val x : ℂ) • D z x‖ ≤ C * |f.val x| := by
+    by_cases hx : x ∈ tsupport f.val
     · rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, mul_comm]
       exact mul_le_mul_of_nonneg_right
         (hC (z, x) ⟨Metric.ball_subset_closedBall hz, hx⟩) (abs_nonneg _)
@@ -53,13 +53,13 @@ theorem hasFDerivAt_spatialTest_integral
       simp only [image_eq_zero_of_notMem_tsupport hx, Complex.ofReal_zero,
         norm_zero, zero_mul, abs_zero, mul_zero, le_refl]
   exact hasFDerivAt_integral_of_dominated_of_fderiv_le
-    (F := fun z x => K z x * (f.1 x : ℂ))
-    (F' := fun z x => (f.1 x : ℂ) • D z x) (bound := fun x => C * |f.1 x|)
+    (F := fun z x => K z x * (f.val x : ℂ))
+    (F' := fun z x => (f.val x : ℂ) • D z x) (bound := fun x => C * |f.val x|)
     (Metric.ball_mem_nhds z₀ (by norm_num))
     (Eventually.of_forall fun z => (hint z).aestronglyMeasurable)
     (hint z₀) hdf.aestronglyMeasurable (Eventually.of_forall hb)
-    ((f.2.1.continuous.integrable_of_hasCompactSupport f.2.2).abs.const_mul C)
-    (Eventually.of_forall fun x z _ => (hd z x).mul_const (f.1 x : ℂ))
+    ((f.property.1.continuous.integrable_of_hasCompactSupport f.property.2).abs.const_mul C)
+    (Eventually.of_forall fun x z _ => (hd z x).mul_const (f.val x : ℂ))
 
 theorem continuous_complexSpatialPhase_map :
     Continuous (complexSpatialPhase : EuclideanSpace ℝ (Fin 3) →
@@ -69,7 +69,7 @@ theorem continuous_complexSpatialPhase_map :
 
 theorem hasFDerivAt_complexSpatialFourier (f : SpatialTestFunction) (z : ComplexSpacetime) :
     HasFDerivAt (fun w : ComplexSpacetime => complexSpatialFourier f w.2)
-      (∫ x : EuclideanSpace ℝ (Fin 3), (f.1 x : ℂ) •
+      (∫ x : EuclideanSpace ℝ (Fin 3), (f.val x : ℂ) •
         ((Complex.exp ((-Complex.I) * complexSpatialPhase x z) * (-Complex.I)) •
           complexSpatialPhase x)) z := by
   have h := hasFDerivAt_spatialTest_integral f

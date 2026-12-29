@@ -38,9 +38,9 @@ theorem jointPolynomial_monomial_coordinates (d : Fin 6 →₀ ℕ) (x : JointKe
 theorem integrable_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
     (f g : SpatialTestFunction) :
     Integrable (fun x : JointKernelSpace =>
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointComplexCoordinates x) P) := by
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointComplexCoordinates x) P) := by
   have hc : Continuous (fun x : JointKernelSpace =>
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointComplexCoordinates x) P) :=
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointComplexCoordinates x) P) :=
     (jointSpatialTestProduct f g).continuous.mul
       (P.continuous_eval.comp jointComplexCoordinates.continuous)
   exact hc.integrable_of_hasCompactSupport
@@ -49,14 +49,14 @@ theorem integrable_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
 theorem integral_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
     (f g : SpatialTestFunction) :
     (∫ x : JointKernelSpace,
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointComplexCoordinates x) P) =
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointComplexCoordinates x) P) =
       ∑ d ∈ P.support, P.coeff d * spatialTestMoment f (spatialSixLeftExponent d) *
         spatialTestMoment g (spatialSixRightExponent d) := by
   let T := fun (d : Fin 6 →₀ ℕ) (x : JointKernelSpace) =>
-    P.coeff d * ((spatialMonomial (spatialSixLeftExponent d) x.fst * (f.1 x.fst : ℂ)) *
-      (spatialMonomial (spatialSixRightExponent d) x.snd * (g.1 x.snd : ℂ)))
+    P.coeff d * ((spatialMonomial (spatialSixLeftExponent d) x.fst * (f.val x.fst : ℂ)) *
+      (spatialMonomial (spatialSixRightExponent d) x.snd * (g.val x.snd : ℂ)))
   have he (x : JointKernelSpace) :
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointComplexCoordinates x) P =
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointComplexCoordinates x) P =
         ∑ d ∈ P.support, T d x := by
     rw [eval_eq']
     simp only [Finset.mul_sum, jointPolynomial_monomial_coordinates]
@@ -68,8 +68,8 @@ theorem integral_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
     have hc : Continuous (T d) := by
       have hα := continuous_spatialMonomial (spatialSixLeftExponent d)
       have hβ := continuous_spatialMonomial (spatialSixRightExponent d)
-      have hf := f.2.1.continuous
-      have hg := g.2.1.continuous
+      have hf := f.property.1.continuous
+      have hg := g.property.1.continuous
       dsimp only [T]
       fun_prop
     apply hc.integrable_of_hasCompactSupport
@@ -78,7 +78,7 @@ theorem integral_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
     intro x hx
     apply subset_tsupport
     by_contra hn
-    have hn' : (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) = 0 := by
+    have hn' : (f.val x.fst : ℂ) * (g.val x.snd : ℂ) = 0 := by
       simpa only [Function.mem_support, not_not] using hn
     rcases mul_eq_zero.mp hn' with hf | hg
     · exact hx (by simp only [T, hf, mul_zero, zero_mul])
@@ -91,28 +91,28 @@ theorem integral_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
   rw [integral_const_mul]
   change P.coeff d * (∫ x : JointKernelSpace,
     (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-        (spatialMonomial (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ)))
+      (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+        (spatialMonomial (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ)))
       (WithLp.ofLp x)) = _
   rw [integral_jointKernel_ofLp (G := ℂ)
     (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-        (spatialMonomial (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ)))]
+      (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+        (spatialMonomial (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ)))]
   change P.coeff d * (∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-    (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-      (spatialMonomial (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ))
+    (spatialMonomial (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+      (spatialMonomial (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ))
         ∂(volume.prod volume)) = _
   rw [integral_prod_mul (μ := volume) (ν := volume)
     (fun x : EuclideanSpace ℝ (Fin 3) =>
-      spatialMonomial (spatialSixLeftExponent d) x * (f.1 x : ℂ))
+      spatialMonomial (spatialSixLeftExponent d) x * (f.val x : ℂ))
     (fun y : EuclideanSpace ℝ (Fin 3) =>
-      spatialMonomial (spatialSixRightExponent d) y * (g.1 y : ℂ))]
+      spatialMonomial (spatialSixRightExponent d) y * (g.val y : ℂ))]
   simp only [spatialTestMoment, mul_assoc]
 
 theorem re_integral_jointPolynomial_test (P : MvPolynomial (Fin 6) ℂ)
     (f g : SpatialTestFunction) :
     (∫ x : JointKernelSpace,
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointComplexCoordinates x) P).re =
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointComplexCoordinates x) P).re =
       ∑ d ∈ P.support, (P.coeff d).re * spatialRealTestMoment f (spatialSixLeftExponent d) *
         spatialRealTestMoment g (spatialSixRightExponent d) := by
   rw [integral_jointPolynomial_test]
@@ -124,7 +124,7 @@ theorem jointPolynomial_field_pairing {μ : ℝ} (hμ : 0 < μ)
     (P : MvPolynomial (Fin 6) ℂ) (x y : SourceTestSpace hμ U) :
     inner ℝ (x : SourceHilbert hμ U)
       (jointPolynomialMomentOperator (𝕜 := ℝ) v.field P (y : SourceHilbert hμ U)) =
-        (∫ z : JointKernelSpace, (x.1.1.1 z.fst : ℂ) * (y.1.1.1 z.snd : ℂ) *
+        (∫ z : JointKernelSpace, (x.val.1.val z.fst : ℂ) * (y.val.1.val z.snd : ℂ) *
           eval (jointComplexCoordinates z) P).re := by
   rw [inner_jointPolynomialMomentOperator_real, re_integral_jointPolynomial_test]
   simp only [v.field_pairing]
@@ -134,7 +134,7 @@ theorem jointPolynomial_momentum_pairing {μ : ℝ} (hμ : 0 < μ)
     (P : MvPolynomial (Fin 6) ℂ) (x y : SourceTestSpace hμ U) :
     inner ℝ (x : SourceHilbert hμ U)
       (jointPolynomialMomentOperator (𝕜 := ℝ) v.momentum P (y : SourceHilbert hμ U)) =
-        (∫ z : JointKernelSpace, (x.1.2.1 z.fst : ℂ) * (y.1.2.1 z.snd : ℂ) *
+        (∫ z : JointKernelSpace, (x.val.2.val z.fst : ℂ) * (y.val.2.val z.snd : ℂ) *
           eval (jointComplexCoordinates z) P).re := by
   rw [inner_jointPolynomialMomentOperator_real, re_integral_jointPolynomial_test]
   simp only [v.momentum_pairing]

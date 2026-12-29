@@ -23,38 +23,38 @@ open MeasureTheory
 namespace VacuumBellSeparation
 
 theorem contDiff_dilate (c : ℝ) (F : RealTestFunction) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : Spacetime => c ^ 3 * F.1 (c • y)) := by
-  exact contDiff_const.mul (F.2.1.comp (contDiff_const_smul c))
+    ContDiff ℝ (⊤ : ℕ∞) (fun y : Spacetime => c ^ 3 * F.val (c • y)) := by
+  exact contDiff_const.mul (F.property.1.comp (contDiff_const_smul c))
 
 theorem hasCompactSupport_dilate (c : ℝ) (F : RealTestFunction) :
-    HasCompactSupport (fun y : Spacetime => c ^ 3 * F.1 (c • y)) := by
+    HasCompactSupport (fun y : Spacetime => c ^ 3 * F.val (c • y)) := by
   by_cases hc : c = 0
-  · have h0 : (fun y : Spacetime => c ^ 3 * F.1 (c • y)) = 0 := by
+  · have h0 : (fun y : Spacetime => c ^ 3 * F.val (c • y)) = 0 := by
       funext y
-      change c ^ 3 * F.1 (c • y) = 0
+      change c ^ 3 * F.val (c • y) = 0
       rw [hc]
       ring1
     rw [h0]
     exact HasCompactSupport.zero
-  · exact (F.2.2.comp_smul hc).mul_left
+  · exact (F.property.2.comp_smul hc).mul_left
 
 /-- The dilation `(D_c F)(y) = c³ F(c y)` of a real test function. -/
 noncomputable def dilate (c : ℝ) (F : RealTestFunction) : RealTestFunction :=
-  ⟨fun y => c ^ 3 * F.1 (c • y), contDiff_dilate c F, hasCompactSupport_dilate c F⟩
+  ⟨fun y => c ^ 3 * F.val (c • y), contDiff_dilate c F, hasCompactSupport_dilate c F⟩
 
 
 theorem dilate_add (c : ℝ) (F G : RealTestFunction) :
     dilate c (F + G) = dilate c F + dilate c G := by
   apply Subtype.ext
   funext y
-  change c ^ 3 * (F.1 (c • y) + G.1 (c • y)) = c ^ 3 * F.1 (c • y) + c ^ 3 * G.1 (c • y)
+  change c ^ 3 * (F.val (c • y) + G.val (c • y)) = c ^ 3 * F.val (c • y) + c ^ 3 * G.val (c • y)
   ring
 
 theorem dilate_inv_dilate {c : ℝ} (hc : c ≠ 0) (F : RealTestFunction) :
     dilate c⁻¹ (dilate c F) = F := by
   apply Subtype.ext
   funext y
-  change c⁻¹ ^ 3 * (c ^ 3 * F.1 (c • c⁻¹ • y)) = F.1 y
+  change c⁻¹ ^ 3 * (c ^ 3 * F.val (c • c⁻¹ • y)) = F.val y
   rw [smul_inv_smul₀ hc y, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hc, one_pow, one_mul]
 
 
@@ -89,9 +89,9 @@ theorem oneParticle_dilate (m : ℝ) {R : ℝ} (hR : 0 < R) (F : RealTestFunctio
       rw [real_inner_smul_right]
       ring1
     change Complex.exp (Complex.I * ((dispersion (m * R) (R • p) * y.1 - ⟪R • p, y.2⟫_ℝ : ℝ) : ℂ)) *
-        ((R ^ 3 * F.1 (R • y) : ℝ) : ℂ) =
+        ((R ^ 3 * F.val (R • y) : ℝ) : ℂ) =
       ((R ^ 3 : ℝ) : ℂ) * (Complex.exp (Complex.I *
-        ((dispersion m p * (R • y).1 - ⟪p, (R • y).2⟫_ℝ : ℝ) : ℂ)) * ((F.1 (R • y) : ℝ) : ℂ))
+        ((dispersion m p * (R • y).1 - ⟪p, (R • y).2⟫_ℝ : ℝ) : ℂ)) * ((F.val (R • y) : ℝ) : ℂ))
     rw [harg, Complex.ofReal_mul]
     ring
   -- Change of variables `x = R y` in `d⁴x`.  The statement keeps `Module.finrank ℝ Spacetime`
@@ -212,8 +212,6 @@ noncomputable def FreeFieldVacuum.dilated {m : ℝ} (V : FreeFieldVacuum m H) {R
     exact V.weyl_mul (dilate R⁻¹ F) (dilate R⁻¹ G)
   vacuum_norm := V.vacuum_norm
   vacuum_weyl F := by
-    change ⟪V.vacuum, V.weyl (dilate R⁻¹ F) V.vacuum⟫_ℂ =
-      ((Real.exp (-((oneParticleInner (m * R) F F).re / 2)) : ℝ) : ℂ)
     rw [← oneParticleInner_dilate_inv m hR F F]
     exact V.vacuum_weyl (dilate R⁻¹ F)
   cyclic := by
