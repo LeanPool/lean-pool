@@ -36,29 +36,29 @@ def pairContentSym (p : Fin n → Fin k × Fin k) :
 theorem pair_exists_content (s : Sym (Fin k × Fin k) n) :
     ∃ p : Fin n → Fin k × Fin k, pairContentSym p = s := by
   classical
-  have hlen : s.1.toList.length = n := by
+  have hlen : s.val.toList.length = n := by
     rw [Multiset.length_toList]
     exact s.2
-  refine ⟨fun i => s.1.toList.get ⟨i.1, by omega⟩,
+  refine ⟨fun i => s.val.toList.get ⟨i.1, by omega⟩,
     Subtype.ext ?_⟩
   rw [show (pairContentSym (fun i : Fin n =>
-      s.1.toList.get ⟨i.1, by omega⟩)).1 =
+      s.val.toList.get ⟨i.val, by omega⟩)).val =
     Finset.univ.val.map (fun i : Fin n =>
-      s.1.toList.get ⟨i.1, by omega⟩) from rfl]
+      s.val.toList.get ⟨i.val, by omega⟩) from rfl]
   rw [Fin.univ_val_map]
   rw [show (List.ofFn fun i : Fin n =>
-      s.1.toList.get ⟨↑i, by omega⟩) = s.1.toList from by
+      s.val.toList.get ⟨↑i, by omega⟩) = s.val.toList from by
     apply List.ext_get
     · simp
     · intro i hi₁ hi₂
       simp]
-  exact Multiset.coe_toList s.1
+  exact Multiset.coe_toList s.val
 
 /-- Margins are determined by the content. -/
 theorem margin_fst_of_content (p : Fin n → Fin k × Fin k)
     (a : Fin k) :
     fibreCard (fun i => (p i).1) a =
-      ∑ b : Fin k, (pairContentSym p).1.count (a, b) := by
+      ∑ b : Fin k, (pairContentSym p).val.count (a, b) := by
   classical
   rw [fibreCard_fst_eq_sum]
   exact Finset.sum_congr rfl fun b _ => pairFibre_eq_count p (a, b)
@@ -67,7 +67,7 @@ theorem margin_fst_of_content (p : Fin n → Fin k × Fin k)
 theorem margin_snd_of_content (p : Fin n → Fin k × Fin k)
     (b : Fin k) :
     fibreCard (fun i => (p i).2) b =
-      ∑ a : Fin k, (pairContentSym p).1.count (a, b) := by
+      ∑ a : Fin k, (pairContentSym p).val.count (a, b) := by
   classical
   rw [fibreCard_snd_eq_sum]
   exact Finset.sum_congr rfl fun a _ => pairFibre_eq_count p (a, b)
@@ -81,8 +81,8 @@ theorem pair_count_sum (α β : Fin k → ℕ) :
         (∀ b, fibreCard (fun i => (p i).2) b = β b) ∧
         p ∘ π = p)).card) =
       n.factorial * Fintype.card {s : Sym (Fin k × Fin k) n //
-        (∀ a, (∑ b : Fin k, s.1.count (a, b)) = α a) ∧
-        (∀ b, (∑ a : Fin k, s.1.count (a, b)) = β b)} := by
+        (∀ a, (∑ b : Fin k, s.val.count (a, b)) = α a) ∧
+        (∀ b, (∑ a : Fin k, s.val.count (a, b)) = β b)} := by
   classical
   -- ═══════ STAGE 1: FUBINI ON THE TWO SUMS ═══════
   have h1 : (∑ π : Equiv.Perm (Fin n),
@@ -152,20 +152,20 @@ theorem pair_count_sum (α β : Fin k → ℕ) :
       ∏ c : Fin k × Fin k, (pairFibre p c).factorial) =
     ∑ p : Fin n → Fin k × Fin k,
       (if (∀ a, (∑ b : Fin k,
-            (pairContentSym p).1.count (a, b)) = α a) ∧
+            (pairContentSym p).val.count (a, b)) = α a) ∧
           (∀ b, (∑ a : Fin k,
-            (pairContentSym p).1.count (a, b)) = β b)
+            (pairContentSym p).val.count (a, b)) = β b)
         then ∏ c : Fin k × Fin k,
-          ((pairContentSym p).1.count c).factorial
+          ((pairContentSym p).val.count c).factorial
         else 0) from by
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun p _ => ?_
     have hiff : ((∀ a, fibreCard (fun i => (p i).1) a = α a) ∧
         (∀ b, fibreCard (fun i => (p i).2) b = β b)) ↔
         ((∀ a, (∑ b : Fin k,
-            (pairContentSym p).1.count (a, b)) = α a) ∧
+            (pairContentSym p).val.count (a, b)) = α a) ∧
           (∀ b, (∑ a : Fin k,
-            (pairContentSym p).1.count (a, b)) = β b)) := by
+            (pairContentSym p).val.count (a, b)) = β b)) := by
       constructor
       · intro hm
         exact ⟨fun a => by
@@ -186,42 +186,42 @@ theorem pair_count_sum (α β : Fin k → ℕ) :
     · rw [ite_eq_right hm, ite_eq_right (fun hc => hm (hiff.mpr hc))]]
   rw [← Fintype.sum_fiberwise pairContentSym
     (fun p => (if (∀ a, (∑ b : Fin k,
-          (pairContentSym p).1.count (a, b)) = α a) ∧
+          (pairContentSym p).val.count (a, b)) = α a) ∧
         (∀ b, (∑ a : Fin k,
-          (pairContentSym p).1.count (a, b)) = β b)
+          (pairContentSym p).val.count (a, b)) = β b)
       then ∏ c : Fin k × Fin k,
-        ((pairContentSym p).1.count c).factorial
+        ((pairContentSym p).val.count c).factorial
       else 0))]
   -- ═══════ STAGE 4: EVALUATE ONE CONTENT CLASS ═══════
   have hclass : ∀ s : Sym (Fin k × Fin k) n,
       (∑ p : {p : Fin n → Fin k × Fin k // pairContentSym p = s},
         (if (∀ a, (∑ b : Fin k,
-              (pairContentSym p.1).1.count (a, b)) = α a) ∧
+              (pairContentSym p.val).val.count (a, b)) = α a) ∧
             (∀ b, (∑ a : Fin k,
-              (pairContentSym p.1).1.count (a, b)) = β b)
+              (pairContentSym p.val).val.count (a, b)) = β b)
           then ∏ c : Fin k × Fin k,
-            ((pairContentSym p.1).1.count c).factorial
+            ((pairContentSym p.val).val.count c).factorial
           else 0)) =
-      if (∀ a, (∑ b : Fin k, s.1.count (a, b)) = α a) ∧
-          (∀ b, (∑ a : Fin k, s.1.count (a, b)) = β b)
+      if (∀ a, (∑ b : Fin k, s.val.count (a, b)) = α a) ∧
+          (∀ b, (∑ a : Fin k, s.val.count (a, b)) = β b)
         then n.factorial else 0 := by
     intro s
     obtain ⟨p₀, hp₀⟩ := pair_exists_content s
     rw [Finset.sum_congr rfl
       (fun (p : {p : Fin n → Fin k × Fin k //
           pairContentSym p = s}) (_ : p ∈ Finset.univ) => by
-        rw [p.2])]
+        rw [p.property])]
     rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
-    by_cases hm : (∀ a, (∑ b : Fin k, s.1.count (a, b)) = α a) ∧
-        (∀ b, (∑ a : Fin k, s.1.count (a, b)) = β b)
+    by_cases hm : (∀ a, (∑ b : Fin k, s.val.count (a, b)) = α a) ∧
+        (∀ b, (∑ a : Fin k, s.val.count (a, b)) = β b)
     · rw [ite_eq_left hm, ite_eq_left hm]
       have h := pair_orbit_stab p₀
-      have hv : pairContent p₀ = s.1 := congrArg Subtype.val hp₀
+      have hv : pairContent p₀ = s.val := congrArg Subtype.val hp₀
       rw [hv] at h
       have hc : Fintype.card
           {p : Fin n → Fin k × Fin k // pairContentSym p = s} =
           Fintype.card
-            {p : Fin n → Fin k × Fin k // pairContent p = s.1} :=
+            {p : Fin n → Fin k × Fin k // pairContent p = s.val} :=
         Fintype.card_congr (Equiv.subtypeEquivRight fun p =>
           ⟨fun h' => congrArg Subtype.val h',
             fun h' => Subtype.ext h'⟩)

@@ -40,12 +40,12 @@ private lemma orbFibre_of_fixed {i : Fin n} (hi : π i = i) :
 
 /-- The fibre of a non-fixed-point orbit equals the `cycleOf` support. -/
 private lemma orbFibre_of_nonfixed {i : Fin n} (hi : π i ≠ i) :
-    orbFibre π (orbitOf π i) = (π.cycleOf i).support := by
+    orbFibre π (orbitOf π i) = (π.cycleOf i).supportFinset := by
   classical
   ext j
   simp only [mem_orbFibre]
   rw [eq_comm, orbitOf_eq_iff]
-  exact (mem_support_cycleOf_iff' hi).symm
+  exact (mem_supportFinset_cycleOf_iff' hi).symm
 
 /-- An orbit has size 1 iff its representative is a fixed point. -/
 private lemma orbCard_orbitOf_eq_one (i : Fin n) :
@@ -55,13 +55,13 @@ private lemma orbCard_orbitOf_eq_one (i : Fin n) :
   · intro h
     by_contra hi
     rw [orbCard, orbFibre_of_nonfixed π hi] at h
-    exact absurd h (Nat.ne_of_gt (isCycle_cycleOf π hi).two_le_card_support)
+    exact absurd h (Nat.ne_of_gt (isCycle_cycleOf π hi).two_le_card_supportFinset)
   · intro hi
     rw [orbCard, orbFibre_of_fixed π hi, card_singleton]
 
 /-- A non-fixed-point orbit has size equal to the support of its `cycleOf`. -/
 private lemma orbCard_eq_cycleOf_support {i : Fin n} (hi : π i ≠ i) :
-    orbCard π (orbitOf π i) = (π.cycleOf i).support.card := by
+    orbCard π (orbitOf π i) = (π.cycleOf i).supportFinset.card := by
   classical
   rw [orbCard, orbFibre_of_nonfixed π hi]
 
@@ -79,30 +79,30 @@ private lemma card_singleton_orbits :
       n - π.cycleType.sum := by
   -- n - cycleType.sum = supportᶜ.card
   suffices h : ((Finset.univ : Finset (OrbitSpace π)).filter
-      (fun O => orbCard π O = 1)).card = π.supportᶜ.card by
+      (fun O => orbCard π O = 1)).card = π.supportFinsetᶜ.card by
     rwa [Finset.card_compl, Fintype.card_fin, ← sum_cycleType] at h
   symm
   apply Finset.card_bij (fun i _ => orbitOf π i)
   · intro i hi
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    rw [Finset.mem_compl, mem_support, not_not] at hi
+    rw [Finset.mem_compl, mem_supportFinset_iff, not_not] at hi
     exact (orbCard_orbitOf_eq_one π i).mpr hi
   · intro i hi j hj hij
-    rw [Finset.mem_compl, mem_support, not_not] at hi hj
+    rw [Finset.mem_compl, mem_supportFinset_iff, not_not] at hi hj
     exact ((orbitOf_eq_iff π).mp hij).eq_of_left hi
   · intro O hO
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hO
     obtain ⟨i, hi⟩ := orbFibre_nonempty π O
     rw [mem_orbFibre] at hi
     refine ⟨i, ?_, hi⟩
-    rw [Finset.mem_compl, mem_support, not_not]
+    rw [Finset.mem_compl, mem_supportFinset_iff, not_not]
     exact (orbCard_orbitOf_eq_one π i).mp (hi ▸ hO)
 
 /-- Big orbits (size ≥ 2) biject with cycle factors, preserving sizes. -/
 private lemma card_big_orbits_count (m : ℕ) (hm : 2 ≤ m) :
     ((Finset.univ : Finset (OrbitSpace π)).filter (fun O => orbCard π O =
       m)).card =
-    (π.cycleFactorsFinset.filter (fun c => c.support.card = m)).card := by
+    (π.cycleFactorsFinset.filter (fun c => c.supportFinset.card = m)).card := by
   apply Finset.card_bij (fun O _ => π.cycleOf (orbRep π O))
   · -- MapsTo
     intro O hO
@@ -110,11 +110,11 @@ private lemma card_big_orbits_count (m : ℕ) (hm : 2 ≤ m) :
     rw [Finset.mem_filter]
     set r := orbRep π O
     have hr := orbRep_mem π O
-    have hr_supp : r ∈ π.support := by
-      rw [mem_support]; intro heq
+    have hr_supp : r ∈ π.supportFinset := by
+      rw [mem_supportFinset_iff]; intro heq
       have := hr ▸ (orbCard_orbitOf_eq_one π r).mpr heq; omega
     refine ⟨cycleOf_mem_cycleFactorsFinset_iff.mpr hr_supp, ?_⟩
-    rw [← orbCard_eq_cycleOf_support π (mem_support.mp hr_supp), hr, hO]
+    rw [← orbCard_eq_cycleOf_support π (mem_supportFinset_iff.mp hr_supp), hr, hO]
   · -- Injective
     intro O₁ hO₁ O₂ hO₂ heq
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hO₁ hO₂
@@ -122,25 +122,25 @@ private lemma card_big_orbits_count (m : ℕ) (hm : 2 ≤ m) :
     set r₂ := orbRep π O₂
     have hr₁ := orbRep_mem π O₁
     have hr₂ := orbRep_mem π O₂
-    have hs₁ : r₁ ∈ π.support := by
-      rw [mem_support]
+    have hs₁ : r₁ ∈ π.supportFinset := by
+      rw [mem_supportFinset_iff]
       intro h
       have := hr₁ ▸ (orbCard_orbitOf_eq_one π r₁).mpr h
       omega
-    have hmem : r₁ ∈ (π.cycleOf r₂).support := by
-      rw [← heq, mem_support_cycleOf_iff' (mem_support.mp hs₁)]
-    rw [mem_support_cycleOf_iff] at hmem
+    have hmem : r₁ ∈ (π.cycleOf r₂).supportFinset := by
+      rw [← heq, mem_supportFinset_cycleOf_iff' (mem_supportFinset_iff.mp hs₁)]
+    rw [mem_supportFinset_cycleOf_iff] at hmem
     rw [← hr₁, ← hr₂, (orbitOf_eq_iff π).mpr hmem.1.symm]
   · -- Surjective
     intro c hc
     rw [Finset.mem_filter] at hc
     obtain ⟨hc_mem, hc_card⟩ := hc
-    obtain ⟨a, ha⟩ := (mem_cycleFactorsFinset_iff.mp hc_mem).1.nonempty_support
-    have ha_supp : a ∈ π.support := mem_cycleFactorsFinset_support_le hc_mem ha
+    obtain ⟨a, ha⟩ := (mem_cycleFactorsFinset_iff.mp hc_mem).1.nonempty_supportFinset
+    have ha_supp : a ∈ π.supportFinset := mem_cycleFactorsFinset_supportFinset_le hc_mem ha
     have hO_mem : orbitOf π a ∈ (Finset.univ : Finset (OrbitSpace π)).filter
         (fun O => orbCard π O = m) := by
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [orbCard_eq_cycleOf_support π (mem_support.mp ha_supp),
+      rw [orbCard_eq_cycleOf_support π (mem_supportFinset_iff.mp ha_supp),
           ← cycle_is_cycleOf ha hc_mem, hc_card]
     refine ⟨orbitOf π a, hO_mem, ?_⟩
     set r := orbRep π (orbitOf π a)
@@ -197,9 +197,9 @@ theorem orbCard_multiset (π : Equiv.Perm (Fin n)) :
     rw [ite_eq_right (fun h : (1 : ℕ) = m => hm1 h.symm), add_zero]
     rw [cycleType_def, Multiset.count_map]
     have hconv2 : (Multiset.filter (fun a => m = (Finset.card ∘
-      Equiv.Perm.support) a)
+      Equiv.Perm.supportFinset) a)
         π.cycleFactorsFinset.val).card =
-        (π.cycleFactorsFinset.filter (fun c => c.support.card = m)).card := by
+        (π.cycleFactorsFinset.filter (fun c => c.supportFinset.card = m)).card := by
       congr 1; exact Multiset.filter_congr (fun _ _ => by simp [eq_comm])
     rw [hconv2]
     exact card_big_orbits_count π m hm_ge2

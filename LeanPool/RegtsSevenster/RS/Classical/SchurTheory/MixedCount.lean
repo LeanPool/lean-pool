@@ -40,7 +40,7 @@ theorem colourChar_viaEmbedding {m n N : ℕ} (h : m ≤ n)
   set ι := Equiv.Perm.viaEmbeddingHom (Fin.castLEEmb h) σ with ι_def
   -- fibreCard decomposes through mixedFixedEquiv
   have fib_decomp : ∀ (f : {f : Fin n → Fin N // f ∘ ⇑ι = f}) (a : Fin N),
-      fibreCard f.1 a = fibreCard ((mixedFixedEquiv h σ f).1).1 a +
+      fibreCard f.val a = fibreCard ((mixedFixedEquiv h σ f).1).val a +
         (univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} =>
           (mixedFixedEquiv h σ f).2 i = a)).card := by
     intro f a
@@ -108,7 +108,7 @@ theorem colourChar_viaEmbedding {m n N : ℕ} (h : m ≤ n)
     have fibre_eq :
         S.filter (fun p => cmap p = w) =
         (univ.filter (fun g : {g : Fin m → Fin N // g ∘ ⇑σ = g} =>
-          ∀ a, fibreCard g.1 a = α a - w a)) ×ˢ
+          ∀ a, fibreCard g.val a = α a - w a)) ×ˢ
         (univ.filter (fun t : {i : Fin n // m ≤ (i : ℕ)} → Fin N =>
           ∀ a, (univ.filter (fun i : {i : Fin n // m ≤ (i : ℕ)} => t i =
             a)).card = w a)) := by

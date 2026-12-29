@@ -43,7 +43,7 @@ instance isIso_sigmaComparison_stage
     (S : Finset (Discrete α)) :
     IsIso (sigmaComparison G fun x : S =>
       (Discrete.functor f).obj x) := by
-  rw [← PreservesCoproduct.inv_hom]
+  rw [← PreservesCoproduct.iso_inv]
   infer_instance
 
 /-- The stage-level comparison computation, restated at the exact

@@ -245,7 +245,7 @@ theorem mPsiLin_injective [Group G] [Fintype G]
   intro a b hab
   have hd : mPsiLin S (a - b) = 0 := by
     rw [map_sub, hab, sub_self]
-  obtain ⟨w, hw⟩ := (a - b).2
+  obtain ⟨w, hw⟩ := (a - b).property
   have h1 : nPsi S (nProjector S * w) = 0 := by
     rw [show nProjector S * w = ((a - b : natBlock S) :
       MonoidAlgebra ℂ G) from hw]
@@ -301,7 +301,7 @@ theorem nProjector_block_faithful [Group G] [Fintype G]
       ((u i : MonoidAlgebra ℂ G) * (nProjector S * x) *
         (w i : MonoidAlgebra ℂ G)) ∈ natBlock S := by
     intro i
-    obtain ⟨a, ha⟩ := (u i).2
+    obtain ⟨a, ha⟩ := (u i).property
     exact ⟨a * (nProjector S * x) * (w i : MonoidAlgebra ℂ G),
       by
         rw [← ha]

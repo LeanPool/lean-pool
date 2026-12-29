@@ -74,7 +74,7 @@ theorem exists_split_of_matrix_idem {n : ℕ}
     ∃ (r : ℕ) (S : Matrix (Fin n) (Fin r) ℂ)
       (T : Matrix (Fin r) (Fin n) ℂ), S * T = M ∧ T * S = 1 := by
   obtain ⟨r, s, t, hst, hts⟩ :=
-    exists_split_of_linear_idem (Matrix.toLin' M)
+    exists_split_of_linear_idem M.mulVecLin
       (by rw [← Matrix.mulVecLin_mul, hM])
   refine ⟨r, LinearMap.toMatrix' s, LinearMap.toMatrix' t, ?_, ?_⟩
   · rw [← LinearMap.toMatrix'_comp, hst, Matrix.toMatrix'_mulVecLin]

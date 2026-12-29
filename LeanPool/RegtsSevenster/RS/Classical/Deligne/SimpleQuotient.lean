@@ -187,13 +187,13 @@ def SubIndex [SmallCategory C] [Abelian C]
 noncomputable def SubIndex.val [SmallCategory C] [Abelian C]
     {A : Ind C} {s : Set (Subobject A)}
     (j : SubIndex s) : Subobject A :=
-  ((equivShrink ↥s).symm j).1
+  ((equivShrink ↥s).symm j).val
 
 /-- The subobject named by an index belongs to the family. -/
 theorem SubIndex.val_mem [SmallCategory C] [Abelian C]
     {A : Ind C} {s : Set (Subobject A)}
     (j : SubIndex s) : SubIndex.val j ∈ s :=
-  ((equivShrink ↥s).symm j).2
+  ((equivShrink ↥s).symm j).property
 
 /-- Every member of the family is named by an index. -/
 theorem SubIndex.val_index [SmallCategory C] [Abelian C]

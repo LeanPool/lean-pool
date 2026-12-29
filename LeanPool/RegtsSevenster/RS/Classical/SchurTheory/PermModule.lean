@@ -43,15 +43,15 @@ noncomputable instance colourClass.decidableEq (n : ℕ) {N : ℕ}
 with the inverse permutation. -/
 instance colourClass.mulAction {n N : ℕ} (α : Fin N → ℕ) :
     MulAction (Equiv.Perm (Fin n)) (colourClass n α) where
-  smul π g := ⟨g.1 ∘ ⇑π⁻¹, fun j => by
-    rw [fibreCard_comp_perm]; exact g.2 j⟩
+  smul π g := ⟨g.val ∘ ⇑π⁻¹, fun j => by
+    rw [fibreCard_comp_perm]; exact g.property j⟩
   one_smul g := by
     apply Subtype.ext
-    change g.1 ∘ ⇑(1 : Equiv.Perm (Fin n))⁻¹ = g.1
+    change g.val ∘ ⇑(1 : Equiv.Perm (Fin n))⁻¹ = g.val
     simp
   mul_smul π ρ g := by
     apply Subtype.ext
-    change g.1 ∘ ⇑(π * ρ)⁻¹ = (⟨(g.1 ∘ ⇑ρ⁻¹) ∘ ⇑π⁻¹, _⟩ : colourClass n α).1
+    change g.val ∘ ⇑(π * ρ)⁻¹ = (⟨(g.val ∘ ⇑ρ⁻¹) ∘ ⇑π⁻¹, _⟩ : colourClass n α).val
     rw [mul_inv_rev]
     rfl
 

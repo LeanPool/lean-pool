@@ -82,8 +82,8 @@ multisets matching the column margins. -/
 theorem pair_tuple_card {n k : ℕ} (α β : Fin k → ℕ)
     (hα : ∑ a : Fin k, α a = n) :
     Fintype.card {s : Sym (Fin k × Fin k) n //
-      (∀ a, (∑ b : Fin k, s.1.count (a, b)) = α a) ∧
-      (∀ b, (∑ a : Fin k, s.1.count (a, b)) = β b)} =
+      (∀ a, (∑ b : Fin k, s.val.count (a, b)) = α a) ∧
+      (∀ b, (∑ a : Fin k, s.val.count (a, b)) = β b)} =
     Fintype.card {W : ∀ a : Fin k, Sym (Fin k) (α a) //
       ∀ b : Fin k, (∑ a : Fin k, (W a).1.count b) = β b} := by
   apply Fintype.card_congr
