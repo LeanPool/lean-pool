@@ -434,7 +434,8 @@ theorem ginv_splitStart {s : Core} {A : Abs} {gh : GGh} {g : Nat} (hI : INV s A)
     · rw [o4, r2]; exact F.rSrc
     · rw [o3, l6, o6]; exact F.lC
     · rw [o4, r6, o6]; exact F.rC
-  refine { sz := ?_, fam := ?_, ovf := ?_, notDead := ?_, quiet := ?_, split := ?_, gaps := ?_,
+  refine {
+      sz := ?_, fam := ?_, ovf := ?_, notDead := ?_, quiet := ?_, split := ?_, gaps := ?_,
       range := ?_, ghQ := ?_, ghO := ?_, ghS := ?_ }
   · intro z hz
     rw [hRun]

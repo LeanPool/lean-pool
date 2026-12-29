@@ -214,7 +214,7 @@ theorem stage2_exists_chart_normalization
   let er : A ≃+* A₀ := RingEquiv.subringCongr hsub
   let : Algebra C₀ A :=
     (er.symm.toRingHom.comp (algebraMap C₀ A₀)).toAlgebra
-  let ea : A₀ ≃ₐ[C₀] A := AlgEquiv.ofCommutes (f := er.symm) (fun _ => rfl)
+  let ea : A₀ ≃ₐ[C₀] A := AlgEquiv.ofCommutes er.symm (fun _ => rfl)
   let : IsScalarTower k C₀ A := IsScalarTower.of_algebraMap_eq fun _ => by
     apply Subtype.ext
     rfl

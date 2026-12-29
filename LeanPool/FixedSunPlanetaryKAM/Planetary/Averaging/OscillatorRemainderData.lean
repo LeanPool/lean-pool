@@ -101,7 +101,7 @@ theorem firstBlock_single_cast (j : Fin n) :
 theorem firstBlock_single_nat (k : Fin m) :
     firstBlock (b := m) (Pi.single (Fin.natAdd n k) (1 : ℂ) : Fin (n + m) → ℂ) = 0 := by
   funext i
-  have := i.2
+  have := i.isLt
   simp [firstBlock, Pi.single_apply, Fin.ext_iff]
   omega
 

@@ -117,7 +117,7 @@ theorem exponential_of_square_compensator (hU : Martingale U F P)
   have Zi (r : ℝ≥0) : Integrable (Z r) P := by
     simp_rw [funext (e r)]
     exact (phase_integrable hU r).const_mul _
-  refine ⟨Zm, fun s t hst => ?_⟩
+  refine ⟨Zm, fun {s t} hst => ?_⟩
   apply Filter.EventuallyEq.symm
   refine
     ae_eq_condExp_of_forall_setIntegral_eq (F.le s) (Zi t) (fun _ _ _ => (Zi s).integrableOn)

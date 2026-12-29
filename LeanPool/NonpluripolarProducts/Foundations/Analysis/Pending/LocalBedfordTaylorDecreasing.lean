@@ -406,7 +406,8 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A) (hBU : 
     (union_subset (collarCore_subset_ball hA z₀ R) hφB)
   have hχc : HasCompactSupport χ := (isCompact_closedBall z₀ R).of_isClosed_subset
     (isClosed_tsupport χ) (hχB.trans ball_subset_closedBall)
-  let χ' : 𝓓(U, ℝ) := { toFun := χ, contDiff' := hχ, hasCompactSupport' := hχc,
+  let χ' : 𝓓(U, ℝ) := {
+      toFun := χ, contDiff' := hχ, hasCompactSupport' := hχc,
       tsupport_subset' := (hχB.trans ball_subset_closedBall).trans hKU }
   have hχ'_apply : ∀ x, χ' x = χ x := fun x => rfl
   have hχ0 : ∀ x ∉ ball z₀ R, χ x = 0 := fun x hx =>
