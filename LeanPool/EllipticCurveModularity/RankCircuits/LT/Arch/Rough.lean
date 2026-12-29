@@ -56,14 +56,12 @@ lemma Rough.push {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup 
   rw [← push_point hp, ← push_mul _ _ hp, ← push_sub]
   exact hg.push _
 
-omit [IsTopologicalGroup G] in
 lemma Rough.zero (t : GL2 F → G) : (0 : Amp G).Rough t :=
   ⟨0, le_rfl, ∅, isCompact_empty, Eventually.of_forall fun _ ↦ by simpa using bound_zero _⟩
 
 lemma Rough.smul (h : A.Rough t) (c : ℂ) : (c • A).Rough t := by
   simpa using h.mul (c • 1)
 
-omit [IsTopologicalGroup G] in
 lemma Rough.add (h : A.Rough t) (h' : B.Rough t) : (A + B).Rough t := by
   obtain ⟨C,hC,K,hK,r⟩ := h
   obtain ⟨D,hD,U,hU,r'⟩ := h'

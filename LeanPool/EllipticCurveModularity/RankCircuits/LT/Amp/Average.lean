@@ -132,7 +132,6 @@ lemma Avg.factor {J : Subgroup G} (h : D.Avg J) (a : A.Avg K) (b : B.Avg L)
   rwa [h.mass,one_smul,a.mul_of_left (fun x hx => h.left x (k hx)),
     b.mul_of_right (fun x hx => h.right x (l hx))] at r
 
-omit [IsTopologicalGroup G] in
 lemma avg_one : (1 : Amp G).Avg ⊥ := by
   refine ⟨within_point 1,mass_one,?_⟩
   rintro x (rfl : x = 1)

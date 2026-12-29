@@ -35,7 +35,6 @@ lemma amp (n : E.SouthRow) (g) (x : ι → QL p) :
 
 variable [Finite ι]
 
-omit [Finite ι] in
 lemma offset_across : S.I.Across S.offset := by
   refine ⟨(bias_cont p).smul continuous_const, fun _ => S.I.sm _ S.I.pval, fun g h => ?_⟩
   rw [diff_one]
@@ -43,12 +42,10 @@ lemma offset_across : S.I.Across S.offset := by
   rw [← sub_smul,← sub_smul,bias_mul,sub_sub,add_sub_cancel_left,mul_assoc,mul_smul]
   exact S.I.span (show 9 ≤ 6+6 by decide) _ (S.I.sm _ S.I.pval)
 
-omit [Finite ι] in
 lemma offset_zero : S.offset (R.flat 0) - pii ∈ S.I 12 := by
   rw [← one_smul ℤ_[p] pii,offset, ← sub_smul]
   exact S.I.redzero (by rw [map_sub,R.bias_flat,ite_eq_left rfl,map_one,sub_self]) S.I.pval
 
-omit [Finite ι] in
 lemma offset_one : S.offset (R.flat 1) ∈ S.I 12 :=
   S.I.redzero (by rw [R.bias_flat,ite_eq_right one_ne_zero]) S.I.pval
 

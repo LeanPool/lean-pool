@@ -26,7 +26,6 @@ lemma V.p_cofinite : Tendsto (V.p (K := K)) cofinite cofinite := by
   exact ((mem_cofinite.mp hs).biUnion (fun p _ ↦ (above K p).finite_toSet)).subset
     (fun v hv ↦ Set.mem_iUnion₂.mpr ⟨v.p,hv,mem_above.mpr rfl⟩)
 
-omit [NumberField K] in
 open scoped Classical in
 lemma V.above_cofinite {P : V K → Prop} (h : ∀ᶠ v in cofinite, P v) :
     ∀ᶠ p in cofinite, ∀ v : V K, v.p = p → P v :=

@@ -23,7 +23,6 @@ open Rotor Wash
 variable {E : Face p} {R : Rotor E} {ι : Type} (S : Crew R ι)
 variable [Finite ι]
 
-omit [Finite ι] in
 lemma forge (d e : ℕ) (eq : d + 1 = e)
     (l m : Word R.Slot)
     (hl : R.weight.mass l = d) (hm : R.weight.mass m = d)
