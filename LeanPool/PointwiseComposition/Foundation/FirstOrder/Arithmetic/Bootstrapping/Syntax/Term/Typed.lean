@@ -148,17 +148,22 @@ lemma SemitermVec.val_nth_eq (v : SemitermVec V L k n) (i : Fin k) :
     · simp; rfl
     · simp [*]; rfl
 
+lemma Semiterm.isSemiterm_bvar (z : Fin n) : IsSemiterm L (n : V) ^#(z : V) := by simp
+
+lemma Semiterm.isSemiterm_func (f : L.Func k) (v : SemitermVec V L k n) :
+    IsSemiterm L (n : V) (^func ↑k ⌜f⌝ v.val) := by simp
+
 /-- The bvar construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiterm`. -/
 noncomputable def Semiterm.bvar (z : Fin n) : Semiterm V L n :=
-  ⟨^#z, by simp⟩
+  ⟨^#z, Semiterm.isSemiterm_bvar z⟩
 
 /-- The fvar construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiterm`. -/
 noncomputable def Semiterm.fvar (x : V) : Semiterm V L n :=
-  ⟨^&x, by simp⟩
+  ⟨^&x, IsSemiterm.fvar _ x⟩
 
 /-- The func construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiterm`. -/
 noncomputable def Semiterm.func (f : L.Func k) (v : SemitermVec V L k n) : Semiterm V L n :=
-  ⟨^func ↑k ⌜f⌝ v.val, by simp⟩
+  ⟨^func ↑k ⌜f⌝ v.val, Semiterm.isSemiterm_func f v⟩
 
 /-- The bv construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiterm`. -/
 noncomputable abbrev Semiterm.bv (x : Fin n) : Semiterm V L n :=
@@ -388,7 +393,7 @@ variable {k n m : ℕ}
 /--
 The typed Numeral construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.ObjectArithmetic`. -/
 noncomputable def typedNumeral (m : V) : Semiterm V ℒₒᵣ n :=
-  ⟨numeral m, by simp⟩
+  ⟨numeral m, numeral_semiterm _ m⟩
 
 /-- The «termℕᵗ » construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.ObjectArithmetic`. -/
 scoped prefix:max "ℕᵗ" => typedNumeral
