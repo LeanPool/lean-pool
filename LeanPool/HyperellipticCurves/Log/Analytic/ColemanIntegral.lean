@@ -298,7 +298,7 @@ theorem hasSum_algebraMap_Lam (hf : f.Monic) (hdeg : 0 < f.natDegree)
         coeff d' ((ftauFoldFGLFrac hu hne hv hw hbez hf hfdeg hroot hcc ha hbv hd hram
             hsplit hunit).log i)
           * d'.prod fun s j ↦ algebraMap O (FractionRing O)
-              ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).1 s) ^ j)
+              ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).val s) ^ j)
       (algebraMap O (FractionRing O)
         (Lam hu hne hv hw hbez hf hdeg hfdeg hsq hroot hcc ha hbv
           hsplit hunit hd hram hpe c i)) := by

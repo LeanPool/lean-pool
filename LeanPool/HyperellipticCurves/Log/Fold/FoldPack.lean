@@ -202,7 +202,7 @@ theorem exists_isFoldCerts_isFoldAvoid
   choose s t hst using hcopj
   -- the pack
   set d : FoldCertData F g := fun j ↦ if hj : (j : ℕ) = 0 then ⟨0, β, α⟩
-    else ⟨s j (Nat.pos_of_ne_zero hj) j.2, t j (Nat.pos_of_ne_zero hj) j.2, 0⟩ with hddef
+    else ⟨s j (Nat.pos_of_ne_zero hj) j.isLt, t j (Nat.pos_of_ne_zero hj) j.isLt, 0⟩ with hddef
   -- the value certificate of the computed scalar at a disjoint step
   have hHval : ∀ m, m + 1 < 2 * g →
       (foldChain f xs H U₀ V₀ (m + 1)).2.eval (xs (m + 1))
@@ -239,14 +239,14 @@ theorem exists_isFoldCerts_isFoldAvoid
         simp only [foldPipeStep, hddef, Nat.succ_ne_zero, dite_eq_right, not_false_iff]
         rw [hcomp]
   refine ⟨d, fun j ↦ ?_, fun j hj ↦ ?_⟩
-  · rw [hpipe j j.2.le]
+  · rw [hpipe j j.isLt.le]
     simp only [hddef]
     split_ifs with hj0
     · dsimp only
       rw [hj0, foldChain_zero]
       linear_combination hαβ
     · dsimp only
-      linear_combination hst j (Nat.pos_of_ne_zero hj0) j.2
+      linear_combination hst j (Nat.pos_of_ne_zero hj0) j.isLt
   · rw [hpipe j hj]
     exact hav j hj
 

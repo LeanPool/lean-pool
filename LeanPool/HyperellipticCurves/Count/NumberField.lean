@@ -264,7 +264,7 @@ noncomputable def residueFieldEquiv : (A ⧸ v.asIdeal) ≃+* ResidueField A_[v]
       have hs : residue A_[v] (algebraMap A A_[v] s) ≠ 0 := by
         rw [ne_eq, residue_eq_zero_iff,
           IsLocalization.AtPrime.to_map_mem_maximal_iff A_[v] v.asIdeal]
-        exact s.2
+        exact s.property
       refine ⟨Ideal.Quotient.mk _ a / Ideal.Quotient.mk _ (s : A), ?_⟩
       rw [map_div₀, Ideal.Quotient.lift_mk, Ideal.Quotient.lift_mk, RingHom.comp_apply,
         RingHom.comp_apply, div_eq_iff hs, ← map_mul, IsLocalization.mk'_spec]⟩
@@ -369,7 +369,7 @@ theorem isLocalHom_locFactor : IsLocalHom (locFactor K h) := by
     have h1 := congrArg (locFactor K h) (IsLocalization.mk'_spec A_[v] r s)
     rwa [map_mul, locFactor_algebraMap, locFactor_algebraMap] at h1
   have hrunit : IsUnit (resO p ε r) :=
-    hspec ▸ ha.mul (h.isUnit_resO_of_notMem s.2)
+    hspec ▸ ha.mul (h.isUnit_resO_of_notMem s.property)
   have hmax : (v.asIdeal.map (resO p ε)).IsMaximal := h.isMaximal_map
   exact hmax.ne_top (Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hr𝔭) hrunit)
 

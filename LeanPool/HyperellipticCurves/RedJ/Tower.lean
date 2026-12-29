@@ -317,14 +317,15 @@ theorem exists_finset_maxPowDividing {I : Ideal (HypRing F g)} (hI : I ≠ 0) :
     ∃ s : Finset (IsDedekindDomain.HeightOneSpectrum (HypRing F g)),
       (∏ v ∈ s, v.maxPowDividing I = I) ∧ (∀ v ∈ s, v.maxPowDividing I ≠ 0) ∧
         (∀ v ∈ s, I ≤ v.asIdeal) := by
-  have hfin := Ideal.hasFiniteMulSupport hI
+  have hfin := Ideal.hasFiniteMulSupport I
   refine ⟨hfin.toFinset, ?_, fun v _ ↦ ?_, fun v hv ↦ ?_⟩
   · rw [← finprod_eq_prod _ hfin, Ideal.finprod_heightOneSpectrum_factorization hI]
   · rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, Ne, Submodule.zero_eq_bot]
     exact pow_ne_zero _ v.ne_bot
   · replace hv := Function.mem_mulSupport.mp ((Set.Finite.mem_toFinset hfin).mp hv)
     have hc : (Associates.mk v.asIdeal).count (Associates.mk I).factors ≠ 0 := fun h0 ↦ hv (by
-      rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, h0, pow_zero])
+      rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing,
+        ← Ideal.count_associates_factors_eq_multiplicity, h0, pow_zero])
     exact Ideal.dvd_iff_le.mp ((Associates.count_ne_zero_iff_dvd hI v.irreducible).mp hc)
 
 end Factorization
@@ -544,7 +545,7 @@ theorem redIdealBar_pointIdeal_of_not_isIntegral
       ≤ 1 := by
     intro hle
     obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hle
-    exact hx (ht ▸ (t.2 : IsIntegral O (t : L)))
+    exact hx (ht ▸ (t.property : IsIntegral O (t : L)))
   rw [redIdealBar, h1, redIdeal_pointIdeal_of_redPoint_eq_infinity hxy'
     (redPoint_eq_infinity_of_lt hxy' (not_le.mp hvx)), Ideal.map_top]
 
