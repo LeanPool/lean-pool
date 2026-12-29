@@ -161,7 +161,7 @@ theorem exists_row_basis {F m k : Type*} [Field F] [Finite m] [Fintype k]
   obtain ⟨b, -, -, hsp, hli⟩ := exists_linearIndepOn_extension (K := F) (v := M.row)
     (s := (∅ : Set m)) (t := Set.univ) (linearIndepOn_empty F M.row) (Set.empty_subset _)
   refine ⟨b.toFinset, ?_, by simpa using hsp⟩
-  rw [rank_eq_finrank_span_row]
+  rw [← finrank_span_range_row]
   have heq : Submodule.span F (Set.range M.row) = Submodule.span F (M.row '' b) :=
     le_antisymm (Submodule.span_le.mpr (by simpa using hsp))
       (Submodule.span_mono (Set.image_subset_range _ _))
@@ -205,7 +205,7 @@ theorem exists_row_basis' {F m k : Type*} [Field F] [Finite m] [Fintype k]
   classical
   obtain ⟨b, hb, hsp⟩ := exists_row_basis M
   refine ⟨b, hb, ?_⟩
-  rw [rank_eq_finrank_span_row, hb, rank_eq_finrank_span_row]
+  rw [← finrank_span_range_row, hb, ← finrank_span_range_row]
   have hr : Set.range (M.submatrix ((↑) : b → m) id).row = M.row '' (b : Set m) := by
     ext w
     simp only [Set.mem_range, Set.mem_image, mem_coe, Subtype.exists]
