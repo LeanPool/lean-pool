@@ -231,7 +231,9 @@ def test_recovered_receipt_preserves_matching_main_candidate(
 
     monkeypatch.setattr(ci_validation_artifacts, "source_runs", lambda *_: [(1, True)])
     monkeypatch.setattr(
-        ci_validation_artifacts, "download_receipts", lambda *_: old.used
+        ci_validation_artifacts,
+        "download_receipt_files",
+        lambda *_: {"passes.json": old.used},
     )
     assert ci_validation_artifacts.restore_receipts(
         repository, "owner/repo", "push", "head"
