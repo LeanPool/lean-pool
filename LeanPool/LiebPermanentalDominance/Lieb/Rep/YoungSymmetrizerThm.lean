@@ -362,7 +362,7 @@ theorem coeff_mul_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant
     y.coeff (q * r) = ((Perm.sign q : ℤ) : ℂ) * y.coeff 1 := by
   have h := congrArg (fun z => z.coeff (q * 1 * r)) (hy q hq r hr)
   rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, mul_one, coeff_smul,
-    Finsupp.smul_apply, smul_eq_mul] at h
+    smul_apply, smul_eq_mul] at h
   rw [h, ← mul_assoc, sign_mul_self_complex, one_mul]
 
 theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y)
@@ -376,7 +376,7 @@ theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invar
     exact swap_mem_rowStab cell hrow
   have h := congrArg (fun z => z.coeff (swap a b * τ * (τ⁻¹ * swap a b * τ))) (hy _ ht _ hr)
   rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, coeff_smul,
-    Finsupp.smul_apply, smul_eq_mul] at h
+    smul_apply, smul_eq_mul] at h
   have he : swap a b * τ * (τ⁻¹ * swap a b * τ) = τ := by
     simp only [mul_assoc, mul_inv_cancel_left, swap_mul_self_mul]
   rw [he, Perm.sign_swap hab] at h
@@ -389,9 +389,9 @@ theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invar
 theorem coeff_ysym (τ : Perm α) :
     (ysym cell).coeff τ = ∑ q ∈ colStab cell, ∑ r ∈ rowStab cell,
       if q * r = τ then ((Perm.sign q : ℤ) : ℂ) else 0 := by
-  rw [ysym, colAntisym, rowSym, Finset.sum_mul_sum, coeff_sum, Finsupp.finsetSum_apply]
+  rw [ysym, colAntisym, rowSym, Finset.sum_mul_sum, coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [single_mul_single, mul_one, coeff_single, Finsupp.single_apply]
 
@@ -420,7 +420,7 @@ Lemma 4.21(3), with products reversed by permutation inversion. The invariance c
 theorem eq_smul_ysym_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y) :
     y = y.coeff 1 • ysym cell := by
   ext τ
-  rw [coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [coeff_smul, smul_apply, smul_eq_mul]
   by_cases hτ : IsDecomp cell τ
   · obtain ⟨q, r, hq, hr, rfl⟩ := hτ
     have hq' : q ∈ colStab cell := (mem_colStab cell).2 hq
@@ -1746,7 +1746,7 @@ theorem trace_spechtAct (p : Nat.Partition n) (y : MonoidAlgebra ℂ (Perm (Fin 
       LinearMap.ext fun v => Subtype.ext (add_mul _ _ _)
     rw [this, map_add, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun g _ => ?_
-    rw [coeff_add, Finsupp.add_apply, add_mul]
+    rw [coeff_add, add_apply, add_mul]
   | single g r =>
     have : spechtAct p (single g r) = r • spechtRep p g := LinearMap.ext fun v => Subtype.ext (by
       rw [spechtAct_apply_coe, LinearMap.smul_apply, Submodule.coe_smul, spechtRep_apply_coe,
@@ -1762,7 +1762,7 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
     (hz : ∀ p : Nat.Partition n, ∀ v ∈ spechtSpace p, z * v = 0) : z = 0 := by
   have hn : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)
   ext g
-  rw [coeff_zero, Finsupp.zero_apply]
+  rw [coeff_zero, zero_apply]
   set y := z * single g⁻¹ (1 : ℂ)
   have hy1 : y.coeff 1 = z.coeff g := by
     simp [y, coeff_mul_single_apply]
@@ -1793,11 +1793,11 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
 
 theorem coeff_centralIdempotent (p : Nat.Partition n) (g : Perm (Fin n)) :
     (centralIdempotent p).coeff g = spechtChar p 1 / (n.factorial : ℂ) * spechtChar p g := by
-  rw [centralIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul, coeff_sum,
-    Finsupp.finsetSum_apply, Finset.sum_eq_single g]
-  · rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  rw [centralIdempotent, coeff_smul, smul_apply, smul_eq_mul, coeff_sum,
+    sum_apply, Finset.sum_eq_single g]
+  · rw [coeff_smul, smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intro h _ hh
-    rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
+    rw [coeff_smul, smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
       smul_zero]
   · simp
 

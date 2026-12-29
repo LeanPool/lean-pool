@@ -50,7 +50,7 @@ theorem volForm_gram {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible) :
   have hw : v (θ ∘ w) = v E4.basis * E4.basis.toBasis.det (θ ∘ w) :=
     DFunLike.congr_fun (AlternatingMap.eq_smul_basis_det E4.basis.toBasis v.toAlternatingMap) _
   change v (θ ∘ w) = _
-  rw [hw, hv, ContinuousAlternatingMap.smul_apply, smul_eq_mul, omega_sq_apply]
+  rw [hw, hv, smul_apply, smul_eq_mul, omega_sq_apply]
   ring
 
 variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
@@ -77,7 +77,7 @@ theorem Valid.den_eq (h : Valid o g a x) (hω : ω ∈ (a x).axis) (L : (Fin 4 �
   obtain ⟨_,_,hp⟩ := h
   rw [← Gram.abs_volForm_col _ (o x) (rank_of_inv hp.inv)]
   change |g.volumeForm o 4 x _| = _
-  rw [hv, ContinuousAlternatingMap.smul_apply, smul_eq_mul, ← div_eq_inv_mul]
+  rw [hv, smul_apply, smul_eq_mul, ← div_eq_inv_mul]
 
 end Yamabe.Monopole.TwistedAlmostKahler
 

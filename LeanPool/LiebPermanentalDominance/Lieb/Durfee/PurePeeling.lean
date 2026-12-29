@@ -472,7 +472,7 @@ private theorem Phi_YZ_nonneg {Z : Finset (ℕ × ℕ)} (hZ : LegalInit P Z) (d 
 private theorem coeff_one_YZ {Z : Finset (ℕ × ℕ)} (hZ : LegalInit P Z) :
     (YZ P hZ).coeff 1 = 0 := by
   unfold YZ
-  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [MonoidAlgebra.coeff_sum, _root_.sum_apply]
   refine Finset.sum_eq_zero fun x _ => ?_
   rw [MonoidAlgebra.coeff_smul_apply, coeff_one_colZ, smul_zero]
 
@@ -820,7 +820,7 @@ private theorem trace_tensorAction_mul_centralProj {n d : ℕ} (ν : Nat.Partiti
       refine Finset.sum_congr rfl fun π _ => ?_
       rw [← mul_add]
       congr 1
-      simp only [tau, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul, Finset.sum_add_distrib]
+      simp only [tau, MonoidAlgebra.coeff_add, _root_.add_apply, add_mul, Finset.sum_add_distrib]
     | single σ r =>
       rw [tensorAction_single, Matrix.trace_smul, smul_eq_mul, htr_perm, Finset.mul_sum]
       refine Finset.sum_congr rfl fun π _ => ?_
@@ -1044,7 +1044,7 @@ private theorem tau_colPart_expression {N m : ℕ} (hm : m ≤ N)
   have hlin : ∀ (s : Finset (Perm (Fin m))) (F : Perm (Fin m) → MonoidAlgebra ℂ (Perm (Fin N))),
       tau γ (∑ a ∈ s, F a) = ∑ a ∈ s, tau γ (F a) := by
     intro s F
-    simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+    simp only [tau, MonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_mul]
     exact Finset.sum_comm
   rw [hlin]
   have hlin2 : ∀ (σ : Perm (Fin m)),
@@ -1057,7 +1057,7 @@ private theorem tau_colPart_expression {N m : ℕ} (hm : m ≤ N)
           (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) *
           spechtChar γ (blockPerm hm σ τ) := by
     intro σ
-    simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+    simp only [tau, MonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun τ _ => htau_single _ _
   simp_rw [hlin2]
@@ -2753,7 +2753,7 @@ private theorem trace_blockPerm_mul_pieri_weightProj {N m r : ℕ} (hm : m ≤ N
     have hzero : ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar α a = 0 := by
       have := congrArg (fun z : MonoidAlgebra ℂ (Perm (Fin m)) => z.coeff σ⁻¹)
         (centralIdempotent_mul_of_ne (p := β) (q := α) hα.symm)
-      simp only [MonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+      simp only [MonoidAlgebra.coeff_zero, _root_.zero_apply] at this
       rw [centralIdempotent, centralIdempotent, smul_mul_smul_comm,
         MonoidAlgebra.coeff_smul_apply,
         smul_eq_mul, coeff_mul_fintype] at this
@@ -2767,7 +2767,7 @@ private theorem trace_blockPerm_mul_pieri_weightProj {N m r : ℕ} (hm : m ≤ N
           (∑ x : Perm (Fin m), spechtChar p x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
             spechtChar p g := fun p g => by
         classical
-        simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+        simp [MonoidAlgebra.coeff_sum, _root_.sum_apply,
           MonoidAlgebra.coeff_single, Finsupp.single_apply]
       simp_rw [hcoeff] at hsum0
       rw [← hsum0]
@@ -2822,7 +2822,7 @@ private theorem trace_blockPerm_mul_pieri_weightProj {N m r : ℕ} (hm : m ≤ N
             (∑ x : Perm (Fin m), spechtChar β x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
               spechtChar β g := fun g => by
           classical
-          simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+          simp [MonoidAlgebra.coeff_sum, _root_.sum_apply,
             MonoidAlgebra.coeff_single, Finsupp.single_apply]
         simp_rw [hcoeff] at this
         have hne_c : spechtChar β 1 / (m.factorial : ℂ) ≠ 0 :=
@@ -4285,7 +4285,7 @@ private theorem tau_blockLeft_mul_blockRight_colPart {M k : ℕ} (hk : k ≤ M)
   rw [hL, hR, Finset.sum_mul]
   have hlin : ∀ {ι : Type} (s : Finset ι) (F : ι → MonoidAlgebra ℂ (Perm (Fin M))),
       tau γ (∑ x ∈ s, F x) = ∑ x ∈ s, tau γ (F x) := fun s F => by
-    simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+    simp only [tau, MonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_mul]
     exact Finset.sum_comm
   rw [hlin Finset.univ]
   have hterm : ∀ σ : Perm (Fin k),
@@ -7024,7 +7024,7 @@ theorem pure_peeling_immanant_le {n p : ℕ} (hp : 1 ≤ p)
     exact Finset.sum_nonneg fun d _ => mul_nonneg (Complex.zero_le_real.2 (hw_nn d))
       (Phi_YZ_nonneg P (hZ d) d0 v B hB)
   have hcoeff1 : Y.coeff 1 = 0 := by
-    simp only [Y, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    simp only [Y, MonoidAlgebra.coeff_sum, _root_.sum_apply]
     refine Finset.sum_eq_zero fun d _ => ?_
     rw [MonoidAlgebra.coeff_smul_apply, coeff_one_YZ, smul_zero]
   let cF : Nat.Partition (a + p + p) → ℝ := fun ν =>

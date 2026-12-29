@@ -100,18 +100,18 @@ theorem isSemipositiveOneOne_norm_smul_kahlerForm {β : RealForm n 2} (hβ : IsO
       Complex.norm_I, one_mul, Real.norm_eq_abs] at h
     nlinarith [h]
   refine ⟨⟨fun u v => ?_, fun v => ?_⟩, ⟨fun u v => ?_, fun v => ?_⟩⟩
-  · simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [sub_apply, smul_apply,
       smul_eq_mul]
     rw [show standardHermitianTwoForm n = Kahler.fundamentalFormAlt from rfl, hω u v, hβ u v]
-  · simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [sub_apply, smul_apply,
       smul_eq_mul, standardHermitianTwoForm_apply_I_smul_self]
     have := hbound v
     rw [abs_le] at this
     linarith [this.2]
-  · simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [add_apply, smul_apply,
       smul_eq_mul]
     rw [show standardHermitianTwoForm n = Kahler.fundamentalFormAlt from rfl, hω u v, hβ u v]
-  · simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+  · simp only [add_apply, smul_apply,
       smul_eq_mul, standardHermitianTwoForm_apply_I_smul_self]
     have := hbound v
     rw [abs_le] at this

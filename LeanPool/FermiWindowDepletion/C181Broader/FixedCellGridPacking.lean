@@ -217,7 +217,7 @@ private theorem fixedCell_gridTrial_frequency_width {d m Q : ℕ}
     by_contra! no
     have hz : S.coeff v = 0 := by
       change (∑ j, AddMonoidAlgebra.single ((Q : ℤ) • fixedCellGridTrialMode j) (a j)).coeff v = 0
-      rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+      rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
       apply Finset.sum_eq_zero
       intro j _
       rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (no j)]

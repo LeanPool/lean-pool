@@ -1946,7 +1946,7 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
       | add x y hx hy =>
         rw [map_add, Matrix.add_mul, Matrix.trace_add, hx, hy, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun π _ => ?_
-        rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul]
+        rw [MonoidAlgebra.coeff_add, _root_.add_apply, add_mul]
       | single π r =>
         rw [tensorAction_single, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
         rw [Finset.sum_eq_single π]
@@ -1991,7 +1991,7 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
             ∑ σ : Perm (Fin t), spechtChar η σ • MonoidAlgebra.single σ (1 : ℂ) := by
         ext σ
         rw [coeff_centralIdempotent, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_sum,
-          Finsupp.smul_apply, Finsupp.finsetSum_apply]
+          _root_.smul_apply, _root_.sum_apply]
         rw [Finset.sum_eq_single σ]
         · simp [smul_eq_mul, MonoidAlgebra.coeff_single]
         · intro ρ _ hne; simp [MonoidAlgebra.coeff_single, hne]
@@ -2008,18 +2008,18 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun τ _ => ?_
       rw [smul_mul_assoc, MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, one_mul]
-    rw [hprod, smul_mul_assoc, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [hprod, smul_mul_assoc, MonoidAlgebra.coeff_smul, _root_.smul_apply, smul_eq_mul]
     congr 1
-    rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, _root_.sum_apply]
     have hinv_sum : ∑ σ : Perm (Fin t),
           ((∑ τ : Perm (Fin (N - t)), spechtChar η σ • MonoidAlgebra.single (blockPerm ht σ τ)
             (1 : ℂ)) * z).coeff 1 =
         ∑ σ : Perm (Fin t), ∑ τ : Perm (Fin (N - t)),
           spechtChar η σ * z.coeff (blockPerm ht σ⁻¹ τ⁻¹) := by
       refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+      rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, _root_.sum_apply]
       refine Finset.sum_congr rfl fun τ _ => ?_
-      rw [smul_mul_assoc, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [smul_mul_assoc, MonoidAlgebra.coeff_smul, _root_.smul_apply, smul_eq_mul]
       congr 1
       have hsingle_mul : (MonoidAlgebra.single (blockPerm ht σ τ) (1 : ℂ) * z).coeff 1 =
           z.coeff (blockPerm ht σ τ)⁻¹ := by
@@ -2754,7 +2754,7 @@ private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I]
           simp only [b, eRK, Module.Basis.map_apply, Module.Basis.prod_apply]
           change (R.subtype.coprod K.subtype) (0, bK j) = (bK j).1; simp
         rw [hb]; exact LinearMap.mem_ker.1 (bK j).2
-      rw [hzero, map_zero, Finsupp.zero_apply]
+      rw [hzero, map_zero, _root_.zero_apply]
     simp_rw [hL, hR]
     simp
   have hfr : Module.finrank ℂ ↥R = 1 := by

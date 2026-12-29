@@ -442,7 +442,7 @@ def jInvariant (p : ℕ) : Submodule ℝ (RealForm n p) where
     have h1 := DFunLike.congr_fun hA v
     have h2 := DFunLike.congr_fun hB v
     simp only [ContinuousAlternatingMap.compContinuousLinearMap_apply] at h1 h2 ⊢
-    simp only [ContinuousAlternatingMap.add_apply, h1, h2]
+    simp only [add_apply, h1, h2]
   zero_mem' := by
     change (0 : RealForm n p).compContinuousLinearMap (complexJ n) = 0
     ext v
@@ -452,7 +452,7 @@ def jInvariant (p : ℕ) : Submodule ℝ (RealForm n p) where
     ext v
     have h1 := DFunLike.congr_fun hA v
     simp only [ContinuousAlternatingMap.compContinuousLinearMap_apply] at h1 ⊢
-    simp only [ContinuousAlternatingMap.smul_apply, h1]
+    simp only [smul_apply, h1]
 
 theorem mem_jInvariant_iff {p : ℕ} (A : RealForm n p) :
     A ∈ jInvariant n p ↔ A.compContinuousLinearMap (complexJ n) = A := Iff.rfl
@@ -597,7 +597,7 @@ theorem wedgeTo_oneForm_eq_oneWedge (h : 1 + p = p + 1) (ℓ : E →L[ℝ] ℝ) 
     show (u ∘ Fin.cast h) ∘ π ∘ finSumFinEquiv ∘ Sum.inr =
       u ∘ Fin.cast h ∘ π ∘ finSumFinEquiv ∘ Sum.inr from rfl, e1, e2]
   simp only [oneForm_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
 
 /-- A linear map into forms, expanded in the coordinate forms: `f = ∑_a e^a ⊗ f(b_a)`. -/
 theorem eq_sum_smulRight (f : E →L[ℝ] RealForm n p) :
@@ -639,7 +639,7 @@ theorem oneWedge_compContinuousLinearMap (ℓ : E →L[ℝ] ℝ) (A : RealForm n
   ext v
   simp only [ContinuousAlternatingMap.compContinuousLinearMap_apply, oneWedge,
     ContinuousAlternatingMap.alternatizeUncurryFin_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.comp_apply, ContinuousAlternatingMap.smul_apply, Function.comp_apply]
+    ContinuousLinearMap.comp_apply, smul_apply, Function.comp_apply]
   rfl
 
 theorem sum_compContinuousLinearMap {ι : Type*} (s : Finset ι) (F : ι → RealForm n p)

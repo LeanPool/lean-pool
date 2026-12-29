@@ -56,7 +56,7 @@ private theorem rn_insert {n : ℕ} (A : Alternating (Rn (n + 1)) ℝ (n + 1))
     Alternating.contract v A (fun i => Rn.basis (n + 1) i.succ) = v 0 := by
   conv_lhs => rw [← Rn.sum_smul_basis v]
   rw [Alternating.contract_sum_left, ContinuousAlternatingMap.sum_apply, Fin.sum_univ_succ]
-  simp only [Alternating.contract_smul_left, ContinuousAlternatingMap.smul_apply,
+  simp only [Alternating.contract_smul_left, smul_apply,
     Alternating.contract_apply]
   rw [Finset.sum_eq_zero, add_zero]
   · change _ • A (Fin.cons _ (Fin.tail (Rn.basis (n + 1)))) = _

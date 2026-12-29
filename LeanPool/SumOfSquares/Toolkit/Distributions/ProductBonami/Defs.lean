@@ -98,10 +98,10 @@ theorem weightedSqNorm_add_X_mul (c : ℝ) {A : MvPolynomial ι (MvPolynomial σ
   classical
   set U := B.support.image (· + Finsupp.single e 1)
   have hcA : ∀ β, β e = 0 → (A + X e * B).coeff β = A.coeff β := fun β h ↦ by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_X_mul',
+    rw [AddMonoidAlgebra.coeff_add, add_apply, coeff_X_mul',
       ite_eq_right (by simpa using h), add_zero]
   have hcB : ∀ γ, (A + X e * B).coeff (γ + Finsupp.single e 1) = B.coeff γ := fun γ ↦ by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_comm γ, coeff_X_mul,
+    rw [AddMonoidAlgebra.coeff_add, add_apply, add_comm γ, coeff_X_mul,
       notMem_support_iff.1 fun h ↦ by simpa using hA _ h, zero_add]
   have hsub : (A + X e * B).support ⊆ A.support ∪ U := fun β hβ ↦ by
     rw [mem_support_iff] at hβ

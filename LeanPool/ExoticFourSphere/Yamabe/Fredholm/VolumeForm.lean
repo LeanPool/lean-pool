@@ -55,13 +55,13 @@ theorem PositiveForm.pull {b : Alternating F ℝ n} (hb : p.PositiveForm b) (h :
 theorem PositiveForm.smul (ha : o.PositiveForm a) {r : ℝ} (hr : 0 < r) :
     o.PositiveForm (r • a) := by
   intro e he
-  rw [ContinuousAlternatingMap.smul_apply, smul_eq_mul, mul_left_comm]
+  rw [smul_apply, smul_eq_mul, mul_left_comm]
   exact mul_pos hr (ha _ he)
 
 theorem PositiveForm.smul_units (ha : o.PositiveForm a) (s : ℤˣ) :
     (s • o).PositiveForm (((s : ℤ) : ℝ) • a) := by
   intro e he
-  rw [sgn_smul, ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+  rw [sgn_smul, smul_apply, smul_eq_mul]
   rcases Int.units_eq_one_or s with rfl | rfl <;> simpa using ha e he
 
 variable [FiniteDimensional ℝ E]
@@ -163,7 +163,7 @@ theorem volForm_smul (g : Gram E) (o : LinearOrientation E)
     (hn : Module.finrank ℝ E = n) (s : ℤˣ) :
     volForm g (s • o) n = ((s : ℤ) : ℝ) • volForm g o n := by
   apply Alternating.ext_col (Density.someFrame_bijective hn)
-  rw [ContinuousAlternatingMap.smul_apply, smul_eq_mul, volForm_col _ _ hn,
+  rw [smul_apply, smul_eq_mul, volForm_col _ _ hn,
     volForm_col _ _ hn, LinearOrientation.sgn_smul, mul_assoc]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -240,7 +240,7 @@ theorem volForm_relativeDensity (g : Gram E) {h : Gram E} (o : LinearOrientation
     (hn : Module.finrank ℝ E = n) (hh : IsGram h) :
     volForm g o n = g.relativeDensity h • volForm h o n := by
   apply Alternating.ext_col (Density.someFrame_bijective hn)
-  rw [ContinuousAlternatingMap.smul_apply, smul_eq_mul, volForm_col _ _ hn,
+  rw [smul_apply, smul_eq_mul, volForm_col _ _ hn,
     volForm_col _ _ hn, mul_left_comm (g.relativeDensity h), hh.rel_mul_density _ g hn]
 
 theorem volForm_cross (o : LinearOrientation E) (p : LinearOrientation F)

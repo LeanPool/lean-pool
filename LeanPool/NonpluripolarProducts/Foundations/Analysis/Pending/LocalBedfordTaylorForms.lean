@@ -312,7 +312,7 @@ theorem oneWedge_sum_smul {p : ℕ} (ℓ : E →L[ℝ] ℝ) {ι : Type*} (s : Fi
   ext v
   simp only [oneWedge, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     ContinuousLinearMap.smulRight_apply, sum_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.smul_sum]
+    smul_apply, smul_eq_mul, Finset.mul_sum, Finset.smul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp only [zsmul_eq_mul]

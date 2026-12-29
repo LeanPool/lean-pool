@@ -94,11 +94,11 @@ theorem expXY_eq (k l : Fin s → ι →₀ ℕ) :
     expXY k l = (expX k).mapDomain ex + (expX l).mapDomain ey := by
   ext ⟨⟨b, i⟩, c⟩
   cases b
-  · rw [Finsupp.add_apply, show ((false, i), c) = ex (i, c) from rfl,
+  · rw [add_apply, show ((false, i), c) = ex (i, c) from rfl,
       Finsupp.mapDomain_apply_of_injective ex_injective,
       Finsupp.mapDomain_of_notMem_range _ _ (ex_notMem_range_ey _)]
     rfl
-  · rw [Finsupp.add_apply, show ((true, i), c) = ey (i, c) from rfl,
+  · rw [add_apply, show ((true, i), c) = ey (i, c) from rfl,
       Finsupp.mapDomain_apply_of_injective ey_injective,
       Finsupp.mapDomain_of_notMem_range _ _ (ey_notMem_range_ex _), zero_add]
     rfl
@@ -118,11 +118,11 @@ theorem coeff_expXY_rename_mul {K : Type*} [CommSemiring K] (k l : Fin s → ι 
   classical
   induction F using MvPolynomial.induction_on' with
   | add F F' hF hF' =>
-    simp only [map_add, add_mul, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hF, hF']
+    simp only [map_add, add_mul, AddMonoidAlgebra.coeff_add, add_apply, hF, hF']
   | monomial a r =>
     induction G using MvPolynomial.induction_on' with
     | add G G' hG hG' =>
-      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hG, hG']
+      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, add_apply, hG, hG']
     | monomial b r' =>
       rw [rename_monomial, rename_monomial, monomial_mul_monomial, coeff_monomial, coeff_monomial,
         coeff_monomial, expXY_eq]

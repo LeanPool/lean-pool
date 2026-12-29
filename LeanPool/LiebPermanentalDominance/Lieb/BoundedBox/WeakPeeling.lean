@@ -1365,8 +1365,8 @@ theorem isSA_centralIdempotent {k : ℕ} (l : Nat.Partition k) : IsSA (centralId
 theorem coeff_sum_single {G ι : Type*} [DecidableEq G] [Fintype ι] (c : ι → ℂ) (φ : ι → G) (g : G) :
     (∑ i, c i • MonoidAlgebra.single (φ i) (1 : ℂ)).coeff g =
       ∑ i, if φ i = g then c i else 0 := by
-  simp only [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, MonoidAlgebra.coeff_smul,
-    MonoidAlgebra.coeff_single, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite,
+  simp only [MonoidAlgebra.coeff_sum, _root_.sum_apply, MonoidAlgebra.coeff_smul,
+    MonoidAlgebra.coeff_single, _root_.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite,
     mul_one, mul_zero]
 
 theorem isSA_blockLeftAlg_centralIdempotent {k m : ℕ} (hk : k ≤ m) (l : Nat.Partition k) :
@@ -1860,10 +1860,10 @@ theorem sum_coeff_mul_spechtChar (ν : Nat.Partition n) (x : MonoidAlgebra ℂ (
       Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     field_simp
   | add x y hx hy =>
-    simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul, Finset.sum_add_distrib, hx, hy,
+    simp only [MonoidAlgebra.coeff_add, _root_.add_apply, add_mul, Finset.sum_add_distrib, hx, hy,
       map_add, Matrix.trace_add, mul_add]
   | smul r x hx =>
-    simp only [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul, mul_assoc,
+    simp only [MonoidAlgebra.coeff_smul, _root_.smul_apply, smul_eq_mul, mul_assoc,
       ← Finset.mul_sum, hx, map_smul, Matrix.trace_smul]
     ring
 
@@ -5473,7 +5473,7 @@ theorem SuppIn.mul {N : ℕ} {x y : MonoidAlgebra ℂ (Perm (Fin n))} (hx : Supp
 theorem SuppIn.add {P : Perm (Fin n) → Prop} {x y : MonoidAlgebra ℂ (Perm (Fin n))}
     (hx : SuppIn P x) (hy : SuppIn P y) : SuppIn P (x + y) := by
   intro g hg
-  rw [MonoidAlgebra.coeff_add, Finsupp.add_apply] at hg
+  rw [MonoidAlgebra.coeff_add, _root_.add_apply] at hg
   by_contra hP
   exact hg (by rw [show x.coeff g = 0 by by_contra h'; exact hP (hx g h'),
     show y.coeff g = 0 by by_contra h'; exact hP (hy g h'), add_zero])
@@ -5567,7 +5567,7 @@ variable {n : ℕ}
 theorem lin_sum_smul {ι : Type*} (s : Finset ι) (w : ι → ℂ) (z : ι → MonoidAlgebra ℂ (Perm (Fin n)))
     (F : Perm (Fin n) → ℂ) :
     ∑ g, (∑ i ∈ s, w i • z i).coeff g * F g = ∑ i ∈ s, w i * ∑ g, (z i).coeff g * F g := by
-  simp only [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, MonoidAlgebra.coeff_smul_apply,
+  simp only [MonoidAlgebra.coeff_sum, _root_.sum_apply, MonoidAlgebra.coeff_smul_apply,
     smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun g _ => by ring
@@ -6659,7 +6659,7 @@ theorem Phi_Y_nonneg (d : ℕ) (v : Fin n → Fin d → ℂ) (A : Matrix (Fin n)
 
 theorem coeff_one_Y : P.Y.coeff 1 = 0 := by
   unfold Y
-  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [MonoidAlgebra.coeff_sum, _root_.sum_apply]
   refine Finset.sum_eq_zero fun x _ => ?_
   rw [MonoidAlgebra.coeff_smul_apply, coeff_one_col, smul_zero]
 

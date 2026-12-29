@@ -56,14 +56,14 @@ theorem normalizedHermitianMatrix_add (A B : CoordinateRealTwoForm n) :
       normalizedHermitianMatrix A + normalizedHermitianMatrix B := by
   funext j k
   simp only [normalizedHermitianMatrix, Matrix.add_apply,
-    ContinuousAlternatingMap.add_apply, Complex.ofReal_add]
+    _root_.add_apply, Complex.ofReal_add]
   ring
 
 theorem normalizedHermitianMatrix_smul (r : ℝ) (A : CoordinateRealTwoForm n) :
     normalizedHermitianMatrix (r • A) = r • normalizedHermitianMatrix A := by
   funext j k
   simp only [normalizedHermitianMatrix, Matrix.smul_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul, Complex.ofReal_mul,
+    _root_.smul_apply, smul_eq_mul, Complex.ofReal_mul,
     Complex.real_smul]
   ring
 

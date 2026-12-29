@@ -78,7 +78,7 @@ theorem coeff_list_sum_mul_self_nonneg {L : List (MvPolynomial σ ℝ)} {γ : σ
   induction L with
   | nil => simp
   | cons p L ih =>
-    simp only [List.map_cons, List.sum_cons, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [List.map_cons, List.sum_cons, AddMonoidAlgebra.coeff_add, add_apply]
     refine add_nonneg ?_ (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq))
     rw [coeff_mul]
     refine Finset.sum_nonneg fun x hx ↦ ?_

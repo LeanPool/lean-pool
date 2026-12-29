@@ -2967,7 +2967,7 @@ theorem torsionFreeHomologySpace : TorsionFreeHomologySpace (Bouquet ι) := by
     have h0 : k • φ x = 0 := by rw [← map_nsmul, hkx, map_zero]
     ext i
     have hi := Finsupp.ext_iff.mp h0 i
-    simp only [Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply, nsmul_eq_mul] at hi
+    simp only [FunLike.coe_smul, Pi.smul_apply, FunLike.coe_zero, Pi.zero_apply, nsmul_eq_mul] at hi
     exact (mul_eq_zero.mp hi).resolve_left (Nat.cast_ne_zero.mpr hk)
   | m + 2 =>
     have := singularHomology_ge_two_subsingleton (ι := ι) ℤ (n := m + 2) (by omega)

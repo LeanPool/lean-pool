@@ -739,7 +739,7 @@ private theorem weights_stdFaceMap_apply {n : ℕ} (k : Fin (n + 2))
     (stdFaceMap k t).weights j =
       ∑ i : Fin (n + 1), if k.succAbove i = j then t.weights i else 0 := by
   change (StdSimplex.map k.succAbove t).weights j = _
-  rw [StdSimplex.weights_map, Finsupp.mapDomain_fintype, Finsupp.coe_finsetSum, Finset.sum_apply]
+  rw [StdSimplex.weights_map, Finsupp.mapDomain_fintype, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Finsupp.single_apply]
 
@@ -1828,7 +1828,7 @@ private theorem mem_support_finset_sum {α ι M : Type*} [AddCommMonoid M]
   by_contra h
   push Not at h
   have h0 : (∑ i ∈ S, f i) x = 0 := by
-    rw [Finsupp.coe_finsetSum, Finset.sum_apply, Finset.sum_eq_zero]
+    rw [FunLike.coe_sum, Finset.sum_apply, Finset.sum_eq_zero]
     intro i hi
     exact Finsupp.notMem_support_iff.mp (h i hi)
   exact Finsupp.mem_support_iff.mp hx h0

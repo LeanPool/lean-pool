@@ -54,7 +54,7 @@ theorem stress_equilibrium_at_vertex {B : Set (Sym2 E)} {ω : B →₀ ℝ}
     hinj (Sym2.congr_right.1 (congrArg Subtype.val h))
   have h0 := congrArg (fun f : E →₀ E ↦ f x) (LinearMap.mem_ker.1 hω)
   simp only [equilibriumMap, Finsupp.linearCombination_apply, Finsupp.sum_apply,
-    Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply] at h0
+    smul_apply, FunLike.coe_zero, Pi.zero_apply] at h0
   have hsum : ∑ e ∈ ω.support, ω e • barRow (e : Sym2 E) x =
       ∑ i, ω (φ i) • barRow (φ i : Sym2 E) x := by
     calc ∑ e ∈ ω.support, ω e • barRow (e : Sym2 E) x
@@ -72,7 +72,7 @@ theorem stress_equilibrium_at_vertex {B : Set (Sym2 E)} {ω : B →₀ ℝ}
       _ = ∑ i, ω (φ i) • barRow (φ i : Sym2 E) x := Finset.sum_image fun i _ j _ h ↦ hφ h
   rw [Finsupp.sum, hsum] at h0
   have hrow : ∀ i, barRow (φ i : Sym2 E) x = x - b i := fun i ↦ by
-    simp only [φ, barRow_mk, Finsupp.add_apply, Finsupp.single_apply, ite_true, hbx i,
+    simp only [φ, barRow_mk, add_apply, Finsupp.single_apply, ite_true, hbx i,
       ite_false, add_zero]
   simp only [hrow] at h0
   rw [← neg_eq_zero, ← h0, ← Finset.sum_neg_distrib]

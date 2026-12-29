@@ -163,7 +163,7 @@ private theorem bonamiOn_insert [Fintype ι] [DecidableEq ι] {m : ι → ℕ �
   have hAm : ∀ j, ∀ β ∈ (A j).support, ∀ i, β i ≤ 1 := fun j β hβ ↦ hF j β (hA j β hβ).2
   have hBm : ∀ j, ∀ β ∈ (B j).support, ∀ i, β i ≤ 1 := fun j β hβ i ↦ by
     have := hF j _ (hB j β hβ).2 i
-    rw [Finsupp.add_apply] at this
+    rw [add_apply] at this
     omega
   have hAD : ∀ j, ∀ β ∈ (A j).support, ∀ i ∉ D, β i = 0 := fun j β hβ i hi ↦ by
     by_cases hie : i = e
@@ -173,7 +173,7 @@ private theorem bonamiOn_insert [Fintype ι] [DecidableEq ι] {m : ι → ℕ �
     by_cases hie : i = e
     · exact hie ▸ (hB j β hβ).1
     · have := hD j _ (hB j β hβ).2 i (by simp [hie, hi])
-      rw [Finsupp.add_apply] at this
+      rw [add_apply] at this
       omega
   set G : Finset (Fin s) → Fin s → MvPolynomial ι (MvPolynomial σ ℝ) :=
     fun J j ↦ if j ∈ J then B j else A j

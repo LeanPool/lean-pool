@@ -7281,7 +7281,7 @@ theorem downstreamCorrectedDerivative_fischer_cross_recurrence
         lam i j hij p _ k]
     ring
   · simp only [SpherePacking.Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero, neg_zero]
+      FunLike.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero, neg_zero]
 
 theorem downstreamCorrectedDerivative_fischer_cross_sum_recurrence
     {r n : ℕ} (lam : Fin (r + 1) → ℕ)
@@ -7888,7 +7888,7 @@ theorem projectedCoordinateLower_basis_eq_downstreamCorrectedDerivative
         (q : PolynomialSpace r n)).mp q.property).2.2.2 a j haj
     rw [hhighest]
     simp only [SpherePacking.Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
+      FunLike.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
   · simp only [SpherePacking.Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero,
       Finsupp.sum_zero_index]
 

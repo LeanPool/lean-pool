@@ -1169,7 +1169,7 @@ def gramPairExponent {r : ℕ}
     (z : UpperGramPair r) (i : Fin (r + 1)) :
     gramPairExponent z i = gramPairRowDegree z i := by
   classical
-  simp only [gramPairExponent, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, eq_comm,
+  simp only [gramPairExponent, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, eq_comm,
     gramPairRowDegree]
 
 /-- The sum of the row-degree exponent vectors of a finite family of Gram pairs. -/
@@ -1180,7 +1180,7 @@ def gramFamilyExponent {r : ℕ}
 @[simp] theorem gramFamilyExponent_apply {r : ℕ}
     (s : Finset (UpperGramPair r)) (i : Fin (r + 1)) :
     gramFamilyExponent s i = gramFamilyRowDegree s i := by
-  simp only [gramFamilyExponent, Finsupp.coe_finsetSum, Finset.sum_apply, gramPairExponent_apply,
+  simp only [gramFamilyExponent, FunLike.coe_sum, Finset.sum_apply, gramPairExponent_apply,
     gramFamilyRowDegree]
 
 /-- The product of `1 - Xᵢ * Xⱼ` over the upper Gram pairs. -/
@@ -1503,11 +1503,11 @@ theorem coeff_ambientBinomialPolynomial_mul_axisDifferenceProduct
   · apply Finset.prod_congr rfl
     intro i hi
     have hnot : i ∉ t := (Finset.mem_sdiff.mp hi).2
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.indicator_apply, hi, ↓reduceDIte, hnot,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.indicator_apply, hi, ↓reduceDIte, hnot,
       add_zero]
   · apply Finset.prod_congr rfl
     intro i hi
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.indicator_apply, Finset.mem_sdiff,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.indicator_apply, Finset.mem_sdiff,
       Finset.mem_univ, hi, not_true_eq_false, and_false, ↓reduceDIte, zero_add]
 
 theorem coeff_ambientBinomialPolynomial_mul_det_separable

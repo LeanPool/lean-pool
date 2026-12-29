@@ -25,7 +25,7 @@ def truncate (n : ℕ) (x : CompleteErdosSpace) : CompleteErdosSpace :=
     have he : (∑ i ∈ Finset.range n, lp.single 2 i (x.val i)) k =
         if k < n then x.val k else 0 := by
       change (∑ i ∈ Finset.range n, (lp.single 2 i (x.val i) : ℓ²(ℕ, ℝ))) k = _
-      simp only [lp.coeFn_sum, Finset.sum_apply, lp.single_apply]
+      simp only [FunLike.coe_sum, Finset.sum_apply, lp.single_apply]
       simp
     rw [he]
     split_ifs
@@ -35,7 +35,7 @@ def truncate (n : ℕ) (x : CompleteErdosSpace) : CompleteErdosSpace :=
 @[simp] theorem truncate_apply (n : ℕ) (x : CompleteErdosSpace) (k : ℕ) :
     (truncate n x).val k = if k < n then x.val k else 0 := by
   change (∑ i ∈ Finset.range n, (lp.single 2 i (x.val i) : ℓ²(ℕ, ℝ))) k = _
-  simp only [lp.coeFn_sum, Finset.sum_apply, lp.single_apply]
+  simp only [FunLike.coe_sum, Finset.sum_apply, lp.single_apply]
   simp
 
 /-- Finite-coordinate truncation is continuous. -/

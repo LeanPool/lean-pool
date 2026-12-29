@@ -119,7 +119,7 @@ private theorem coeff_aeval_C_mul_X (a : ℝ) (p : MvPolynomial (Fin 1) ℝ) (n 
         hmn (Finsupp.single_injective 0 h)
       simp only [h, ↓reduceIte, mul_zero]
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, mul_add]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq, mul_add]
 
 private theorem aeval_neg_boxPoly (n : ℕ) :
     aeval (fun _ ↦ C (-1) * X 0 : Fin 1 → MvPolynomial (Fin 1) ℝ) (boxPoly n) = boxPoly n := by

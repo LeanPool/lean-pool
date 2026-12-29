@@ -66,19 +66,19 @@ theorem coordinateWedge_add_left (A A' : RealForm n p) (B : RealForm n q) :
     coordinateWedge (A + A') B = coordinateWedge A B + coordinateWedge A' B := by
   ext v
   simp only [coordinateWedge_apply, coordinateWedgeSum_apply,
-    ContinuousAlternatingMap.add_apply, add_mul, mul_add, Finset.sum_add_distrib]
+    add_apply, add_mul, mul_add, Finset.sum_add_distrib]
 
 theorem coordinateWedge_add_right (A : RealForm n p) (B B' : RealForm n q) :
     coordinateWedge A (B + B') = coordinateWedge A B + coordinateWedge A B' := by
   ext v
   simp only [coordinateWedge_apply, coordinateWedgeSum_apply,
-    ContinuousAlternatingMap.add_apply, mul_add, Finset.sum_add_distrib]
+    add_apply, mul_add, Finset.sum_add_distrib]
 
 theorem coordinateWedge_smul_left (c : ℝ) (A : RealForm n p) (B : RealForm n q) :
     coordinateWedge (c • A) B = c • coordinateWedge A B := by
   ext v
   simp only [coordinateWedge_apply, coordinateWedgeSum_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul, Finset.mul_sum]
+    smul_apply, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   ring
 
@@ -86,7 +86,7 @@ theorem coordinateWedge_smul_right (c : ℝ) (A : RealForm n p) (B : RealForm n 
     coordinateWedge A (c • B) = c • coordinateWedge A B := by
   ext v
   simp only [coordinateWedge_apply, coordinateWedgeSum_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul, Finset.mul_sum]
+    smul_apply, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   ring
 
@@ -114,15 +114,15 @@ theorem zero : IsSemipositiveOneOne (0 : RealForm n 2) :=
 theorem add {β γ : RealForm n 2} (hβ : IsSemipositiveOneOne β)
     (hγ : IsSemipositiveOneOne γ) : IsSemipositiveOneOne (β + γ) := by
   refine ⟨fun u v => ?_, fun v => ?_⟩
-  · simp only [ContinuousAlternatingMap.add_apply, hβ.1 u v, hγ.1 u v]
-  · simp only [ContinuousAlternatingMap.add_apply]
+  · simp only [add_apply, hβ.1 u v, hγ.1 u v]
+  · simp only [add_apply]
     exact add_nonneg (hβ.2 v) (hγ.2 v)
 
 theorem smul {β : RealForm n 2} (hβ : IsSemipositiveOneOne β) {c : ℝ} (hc : 0 ≤ c) :
     IsSemipositiveOneOne (c • β) := by
   refine ⟨fun u v => ?_, fun v => ?_⟩
-  · simp only [ContinuousAlternatingMap.smul_apply, hβ.1 u v]
-  · simp only [ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+  · simp only [smul_apply, hβ.1 u v]
+  · simp only [smul_apply, smul_eq_mul]
     exact mul_nonneg hc (hβ.2 v)
 
 /-- Pullback along a real-linear map commuting with `i` (the derivative of a holomorphic

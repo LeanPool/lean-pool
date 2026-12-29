@@ -27,8 +27,8 @@ variable {E : Type} [NormedAddCommGroup E]
 /-- Unit sphere. -/
 abbrev unitSphere (E : Type) [NormedAddCommGroup E] : Type := sphere (0 : E) 1
 
-lemma unitSphere.unit (x : unitSphere E) : ‖x.1‖= 1 := mem_sphere_zero_iff_norm.mp x.2
-lemma unitSphere.ne (x : unitSphere E) : x.1 ≠ 0 := by
+lemma unitSphere.unit (x : unitSphere E) : ‖x.val‖= 1 := mem_sphere_zero_iff_norm.mp x.property
+lemma unitSphere.ne (x : unitSphere E) : x.val ≠ 0 := by
  intro e; have h := x.unit; simp [e] at h
 
 variable [InnerProductSpace ℝ E] {z : E}

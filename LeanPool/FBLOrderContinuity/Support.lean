@@ -1325,7 +1325,7 @@ private theorem lpSupport_finite (p : Exponent) (hp : p.IsFinite) (x : ℕ → E
       ∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n)) := by
     ext k
     change φ ((∑ n ∈ Finset.range N, lp.single p.1 n (x n)) k) = _
-    simp only [lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
+    simp only [FunLike.coe_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
     split_ifs <;> simp
   rw [heq]
   change ‖∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n))‖ =

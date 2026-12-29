@@ -389,7 +389,7 @@ theorem coeff_embedPerm_ysym
     have hY := congrArg (fun z => z.coeff (embedPerm (Nat.le_succ n) ρ))
       (YoungTab.invariant_ysym cellP _ (embedPerm_mem_colStab cellQ cellP H ha) _
         (embedPerm_mem_rowStab cellQ cellP H hb))
-    simp only [coeff_mul_single_apply, coeff_single_mul_apply, coeff_smul, Finsupp.smul_apply,
+    simp only [coeff_mul_single_apply, coeff_single_mul_apply, coeff_smul, smul_apply,
       smul_eq_mul, one_mul, mul_one, sign_embedPerm] at hY ⊢
     rw [hy, hy, ← hY, embedPerm_mul, embedPerm_mul, embedPerm_inv, embedPerm_inv]
   have h1 := YoungTab.eq_smul_ysym_of_invariant cellQ hinv
@@ -417,7 +417,7 @@ theorem sum_coeff_mapDomain_mul (x : MonoidAlgebra ℂ (Perm (Fin l)))
   | zero => simp
   | add x y hx hy =>
     rw [mapDomain_add]
-    simp only [coeff_add, Finsupp.add_apply, add_mul, Finset.sum_add_distrib, hx, hy]
+    simp only [coeff_add, add_apply, add_mul, Finset.sum_add_distrib, hx, hy]
   | single σ r =>
     rw [mapDomain_single, sum_coeff_single_mul, sum_coeff_single_mul, embedHom_apply]
 
@@ -428,8 +428,8 @@ theorem coeff_mapDomain_mul_embed (x : MonoidAlgebra ℂ (Perm (Fin l)))
   induction x using MonoidAlgebra.induction_linear with
   | zero => simp
   | add x x' hx hx' =>
-    rw [mapDomain_add, add_mul, add_mul, coeff_add, coeff_add, Finsupp.add_apply,
-      Finsupp.add_apply, hx, hx']
+    rw [mapDomain_add, add_mul, add_mul, coeff_add, coeff_add, add_apply,
+      add_apply, hx, hx']
   | single σ r =>
     rw [mapDomain_single, coeff_single_mul_apply, coeff_single_mul_apply, embedHom_apply,
       ← embedPerm_inv, ← embedPerm_mul, hY]

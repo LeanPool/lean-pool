@@ -559,7 +559,7 @@ private theorem coeff_pderiv_of_le_one (hp : ∀ m ∈ p.support, m e ≤ 1) (γ
   · rw [h, Nat.cast_zero, zero_add, mul_one]
   · rw [notMem_support_iff.1 fun hm ↦ h ?_, zero_mul]
     have := hp _ hm
-    rw [Finsupp.add_apply, Finsupp.single_eq_same] at this
+    rw [add_apply, Finsupp.single_eq_same] at this
     omega
 
 /-- For `p` of degree at most `1` in `xₑ`, `p - xₑ ∂ₑ p` is `p` at `xₑ = 0`: its coefficients are
@@ -613,7 +613,7 @@ theorem le_one_of_mem_support_sub_X_mul_pderiv (hp : ∀ m ∈ p.support, ∀ i,
 /-- `∂ₑ p` is multilinear for multilinear `p`. -/
 theorem le_one_of_mem_support_pderiv (hp : ∀ m ∈ p.support, ∀ i, m i ≤ 1) (e : σ) :
     ∀ γ ∈ (pderiv e p).support, ∀ i, γ i ≤ 1 := fun _ hγ i ↦
-  (le_self_add.trans_eq (Finsupp.add_apply _ _ i).symm).trans
+  (le_self_add.trans_eq (add_apply _ _ i).symm).trans
     (hp _ (mem_support_pderiv (fun m hm ↦ hp m hm e) hγ).2 i)
 
 /-- `p - xₑ ∂ₑ p` has degree at most that of `p`, for `p` of degree at most `1` in `xₑ`. -/

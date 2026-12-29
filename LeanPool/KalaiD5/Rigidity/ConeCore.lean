@@ -184,7 +184,7 @@ private theorem sum_barRow_cone_mem_eqLoads {y₀ : E} (hy₀ : y₀ ∈ Y) (σ 
   · obtain ⟨v, -, hv⟩ := Finset.mem_biUnion.1 (Finsupp.support_finsetSum hz)
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hv)]
     exact v.2
-  · rw [Finsupp.finsetSum_apply]
+  · rw [sum_apply]
     refine sum_mem fun v _ => ?_
     rw [Finsupp.single_apply]
     split_ifs

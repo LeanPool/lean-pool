@@ -126,7 +126,7 @@ omit [Module ℝ E] in
 private theorem barRow_apply (a b p : E) :
     barRow s(a, b) p = (if p = a then a - b else 0) + (if p = b then b - a else 0) := by
   classical
-  rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply]
   simp only [eq_comm]
 
 /-- Evaluating a combination of the rows of the polygon bars at the vertex `v (m + 1)`. -/
@@ -137,7 +137,7 @@ private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
       coefA n g m • (v (m + 1) - v 0) + coefB n g m • (v (m + 1) - v (m + 2)) +
         (if m = 0 then 0 else coefB n g (m - 1)) • (v (m + 1) - v m) := by
   classical
-  rw [Finsupp.finsetSum_apply, Fintype.sum_sum_type]
+  rw [sum_apply, Fintype.sum_sum_type]
   have hfan : ∀ k : Fin (n + 2), (g (.inl k) • barRow (polyBar n v (.inl k))) (v (m + 1)) =
       if (k : ℕ) = m then coefA n g m • (v (m + 1) - v 0) else 0 := by
     intro k
@@ -145,7 +145,7 @@ private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
       have := hv _ _ (by omega) (by omega) h
       omega
     have hk : g (.inl k) = coefA n g k := by simp [coefA, k.2]
-    simp only [polyBar, Finsupp.smul_apply, barRow_apply, h0, ite_false, zero_add, hk]
+    simp only [polyBar, smul_apply, barRow_apply, h0, ite_false, zero_add, hk]
     by_cases hkm : (k : ℕ) = m
     · subst hkm
       simp
@@ -158,7 +158,7 @@ private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
         (if (k : ℕ) + 1 = m then coefB n g k • (v (m + 1) - v m) else 0) := by
     intro k
     have hk : g (.inr k) = coefB n g k := by simp [coefB, k.2]
-    simp only [polyBar, Finsupp.smul_apply, barRow_apply, hk, smul_add, smul_ite, smul_zero]
+    simp only [polyBar, smul_apply, barRow_apply, hk, smul_add, smul_ite, smul_zero]
     have e1 : v (m + 1) = v (k + 1) ↔ (k : ℕ) = m := by
       constructor
       · intro h

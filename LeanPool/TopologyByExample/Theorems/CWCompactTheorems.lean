@@ -1378,7 +1378,7 @@ theorem singularHomology_zero_torsionFree {X : Type u} [TopologicalSpace X]
     rw [← map_nsmul, ← map_nsmul, hkx, map_zero, map_zero]
   ext p
   have hp := congrArg (fun f : Q →₀ ℤ ↦ f p) h0
-  simp only [Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply] at hp
+  simp only [FunLike.coe_smul, Pi.smul_apply, FunLike.coe_zero, Pi.zero_apply] at hp
   have hkZ : (k : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hk
   exact (mul_eq_zero.mp (by simpa [nsmul_eq_mul] using hp)).resolve_left hkZ
 

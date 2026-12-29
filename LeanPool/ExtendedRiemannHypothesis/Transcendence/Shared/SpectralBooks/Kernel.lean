@@ -627,7 +627,7 @@ theorem coeff_clear_pow (Q : LaurentPolynomial ℤ) (L : ℕ) (s : ℤ) :
   | zero => simp
   | succ L ih =>
     rw [pow_succ', mul_assoc, sub_mul, one_mul, Function.iterate_succ_apply']
-    rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     simp only [kernelDifference, T, AddMonoidAlgebra.coeff_single_mul_apply, one_mul, ← ih]
     rw [show -(1 : ℤ) + s = s - 1 by omega]
 

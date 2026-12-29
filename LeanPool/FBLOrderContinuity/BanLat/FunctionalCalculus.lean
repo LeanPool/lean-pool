@@ -229,10 +229,10 @@ noncomputable def posHomFunctions (n : ℕ) :
         simp
       add_mem' := by
         intro f g hf hg c hc x
-        simp only [ContinuousMap.add_apply, hf c hc x, hg c hc x, smul_add]
+        simp only [add_apply, hf c hc x, hg c hc x, smul_add]
       smul_mem' := by
         intro a f hf c hc x
-        simp only [ContinuousMap.smul_apply, hf c hc x, smul_smul, mul_comm]
+        simp only [smul_apply, hf c hc x, smul_smul, mul_comm]
     }
   sup_mem' := by
     intro f g hf hg c hc x

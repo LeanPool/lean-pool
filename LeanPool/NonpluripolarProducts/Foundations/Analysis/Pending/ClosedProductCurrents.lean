@@ -84,7 +84,7 @@ def pi11 (A : RealForm n 2) : RealForm n 2 :=
 
 theorem pi11_apply (A : RealForm n 2) (u v : ComplexModel n) :
     pi11 A ![u, v] = (A ![u, v] + A ![Complex.I • u, Complex.I • v]) / 2 := by
-  simp only [pi11, ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.add_apply,
+  simp only [pi11, smul_apply, add_apply,
     ContinuousAlternatingMap.compContinuousLinearMap_apply, comp_two, complexJ_apply,
     smul_eq_mul]
   ring
@@ -121,12 +121,12 @@ def pi11CLM : RealForm n 2 →L[ℝ] RealForm n 2 :=
     { toFun := pi11
       map_add' := fun A B => by
         ext w
-        simp only [pi11, ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.add_apply,
+        simp only [pi11, smul_apply, add_apply,
           ContinuousAlternatingMap.compContinuousLinearMap_apply, smul_eq_mul]
         ring
       map_smul' := fun c A => by
         ext w
-        simp only [pi11, ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.add_apply,
+        simp only [pi11, smul_apply, add_apply,
           ContinuousAlternatingMap.compContinuousLinearMap_apply, smul_eq_mul, RingHom.id_apply]
         ring }
 
@@ -149,7 +149,7 @@ theorem oneWedge_apply_two (ℓ m : ComplexModel n →L[ℝ] ℝ) (u v : Complex
     oneWedge ℓ (ContinuousAlternatingMap.ofSubsingleton ℝ (ComplexModel n) ℝ (0 : Fin 1) m)
         ![u, v] = ℓ u * m v - ℓ v * m u := by
   rw [oneWedge, ContinuousAlternatingMap.alternatizeUncurryFin_apply, Fin.sum_univ_two]
-  simp only [ContinuousLinearMap.smulRight_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [ContinuousLinearMap.smulRight_apply, smul_apply,
     ContinuousAlternatingMap.ofSubsingleton_apply_apply, Fin.val_zero, pow_zero, one_smul,
     Fin.val_one, pow_one, neg_smul, smul_eq_mul]
   simp [Fin.removeNth]

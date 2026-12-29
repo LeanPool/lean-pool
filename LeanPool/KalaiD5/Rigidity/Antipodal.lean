@@ -57,17 +57,17 @@ noncomputable def loadNeg : (E →₀ E) →ₗ[ℝ] (E →₀ E) :=
 
 @[simp]
 theorem loadNeg_apply (f : E →₀ E) (x : E) : loadNeg f x = -f (-x) := by
-  rw [loadNeg, LinearMap.neg_apply, Finsupp.neg_apply, Finsupp.lmapDomain_apply,
+  rw [loadNeg, LinearMap.neg_apply, neg_apply, Finsupp.lmapDomain_apply,
     mapDomain_neg_apply]
 
 /-- The even loads `L^ev(E)`: the loads with `f(-x) = f(x)`. -/
 def evenLoads : Submodule ℝ (E →₀ E) where
   carrier := {f | ∀ x, f (-x) = f x}
   add_mem' {f g} hf hg x := by
-    rw [Finsupp.add_apply, Finsupp.add_apply, hf x, hg x]
+    rw [add_apply, add_apply, hf x, hg x]
   zero_mem' _ := rfl
   smul_mem' c f hf x := by
-    rw [Finsupp.smul_apply, Finsupp.smul_apply, hf x]
+    rw [smul_apply, smul_apply, hf x]
 
 theorem mem_evenLoads_iff {f : E →₀ E} : f ∈ evenLoads ↔ ∀ x, f (-x) = f x :=
   Iff.rfl
@@ -75,7 +75,7 @@ theorem mem_evenLoads_iff {f : E →₀ E} : f ∈ evenLoads ↔ ∀ x, f (-x) =
 /-- A load satisfies `J f = -f` exactly when it is even. -/
 theorem loadNeg_eq_neg_iff {f : E →₀ E} : loadNeg f = -f ↔ f ∈ evenLoads := by
   rw [mem_evenLoads_iff, Finsupp.ext_iff]
-  simp only [loadNeg_apply, Finsupp.neg_apply, neg_inj]
+  simp only [loadNeg_apply, neg_apply, neg_inj]
 
 /-- The row of a negated bar: `ρ_{-e} = J ρ_e`. -/
 theorem barRow_map_neg (e : Sym2 E) : barRow (e.map Neg.neg) = loadNeg (barRow e) := by
@@ -83,7 +83,7 @@ theorem barRow_map_neg (e : Sym2 E) : barRow (e.map Neg.neg) = loadNeg (barRow e
   | h x y =>
     classical
     ext z
-    simp only [Sym2.map_mk, barRow_mk, loadNeg_apply, Finsupp.add_apply]
+    simp only [Sym2.map_mk, barRow_mk, loadNeg_apply, add_apply]
     rw [Finsupp.single_apply, Finsupp.single_apply, Finsupp.single_apply, Finsupp.single_apply]
     simp only [neg_eq_iff_eq_neg (a := x), neg_eq_iff_eq_neg (a := y)]
     split_ifs <;> abel
@@ -110,20 +110,20 @@ structure IsAntipodal (B : Set (Sym2 E)) : Prop where
 def evenWeights (B : Set (Sym2 E)) : Submodule ℝ (B →₀ ℝ) where
   carrier := {ω | ∀ e (he : e ∈ B) (he' : e.map Neg.neg ∈ B), ω ⟨e.map Neg.neg, he'⟩ = ω ⟨e, he⟩}
   add_mem' {ω ω'} hω hω' e he he' := by
-    rw [Finsupp.add_apply, Finsupp.add_apply, hω e he he', hω' e he he']
+    rw [add_apply, add_apply, hω e he he', hω' e he he']
   zero_mem' _ _ _ := rfl
   smul_mem' c ω hω e he he' := by
-    rw [Finsupp.smul_apply, Finsupp.smul_apply, hω e he he']
+    rw [smul_apply, smul_apply, hω e he he']
 
 /-- The weights `ω ∈ ℝ^(B)` with `ω_{-e} = -ω_e` whenever `e, -e ∈ B` (the space `O` of the
 proof of the sector-count lemma, the `-1` eigenspace of `α` for an antipodal framework). -/
 def oddWeights (B : Set (Sym2 E)) : Submodule ℝ (B →₀ ℝ) where
   carrier := {ω | ∀ e (he : e ∈ B) (he' : e.map Neg.neg ∈ B), ω ⟨e.map Neg.neg, he'⟩ = -ω ⟨e, he⟩}
   add_mem' {ω ω'} hω hω' e he he' := by
-    rw [Finsupp.add_apply, Finsupp.add_apply, hω e he he', hω' e he he', neg_add]
+    rw [add_apply, add_apply, hω e he he', hω' e he he', neg_add]
   zero_mem' _ _ _ := by simp
   smul_mem' c ω hω e he he' := by
-    rw [Finsupp.smul_apply, Finsupp.smul_apply, hω e he he', smul_neg]
+    rw [smul_apply, smul_apply, hω e he he', smul_neg]
 
 /-- The positive stress sector `S^+(B)`: stresses with
 `ω_{-e} = ω_e`. -/
@@ -238,7 +238,7 @@ theorem posStressSpace_sup_negStressSpace (hB : IsAntipodal B) :
   have hα := hB.weightNeg_mem_stressSpace hω
   have key : ω = (1 / 2 : ℝ) • (ω + hB.weightNeg ω) + (1 / 2 : ℝ) • (ω - hB.weightNeg ω) := by
     ext e
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.sub_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, sub_apply, smul_eq_mul]
     ring
   rw [key]
   exact Submodule.add_mem_sup
@@ -256,7 +256,7 @@ theorem disjoint_posStressSpace_negStressSpace (hB : IsAntipodal B) :
   have h2' := hB.mem_oddWeights_iff.1 (Submodule.mem_inf.1 h2).2
   ext e
   have := (h1' e).symm.trans (h2' e)
-  rw [Finsupp.coe_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   linarith
 
 /-! ### Signed extension -/

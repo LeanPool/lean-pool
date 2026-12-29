@@ -111,10 +111,10 @@ lemma curv_cut (hx : x ≠ 0) (hg : SmoothWithin ⊤ g univ x)
     ((Bundle.smoothConnectionWithin_one_iff.mp ((smooth_act hg (smooth_zero x)).of_le
       le_top)).alternatingTensors_of1)]
   simp only [
-    Nat.reduceAdd, Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
+    Nat.reduceAdd, Alternating.castDegree_rfl, add_apply,
     Alternating.scalarWedge_one_one, Alternating.to1_of1, Fin.isValue, Matrix.cons_val_zero,
     diff_radial hx hc, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    ContinuousAlternatingMap.coe_smul, Pi.smul_apply, mc hg w z, smul_neg, smul_apply, map_smul]
+    FunLike.coe_smul, Pi.smul_apply, mc hg w z, smul_neg, smul_apply, map_smul]
   rw [smul_smul, sub_smul, sq]
   abel
 

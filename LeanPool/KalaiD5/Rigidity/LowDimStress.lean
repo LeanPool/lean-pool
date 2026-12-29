@@ -109,7 +109,7 @@ theorem stressSpace_twoSkeleton_of_finrank_le_three (hX : PolytopeSet X)
     have hne := (isEdge_iff_isFaceOf_segment.1 hxy).1
     intro h0
     have := congrArg (fun f => f x) h0
-    simp only [barRow_mk, Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply,
+    simp only [barRow_mk, add_apply, FunLike.coe_zero, Pi.zero_apply,
       Finsupp.single_eq_same, Finsupp.single_eq_of_ne hne, add_zero] at this
     exact hne (sub_eq_zero.1 this)
   · exact stressSpace_twoSkeleton_of_finrank_eq_two hX h a

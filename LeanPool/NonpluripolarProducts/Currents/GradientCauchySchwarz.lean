@@ -109,7 +109,7 @@ theorem testForm_sum_smul (a : Fin (n * 2)) (c : Fin (n * 2) → ℝ)
     testForm a (∑ b, c b • ℓ b) = ∑ b, c b • testForm a (ℓ b) := by
   ext w
   rw [ClosedProductCurrents.eq_vec_two w, testForm_apply]
-  simp only [sum_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [sum_apply, smul_apply,
     testForm_apply, FunLike.coe_sum, Finset.sum_apply,
     FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib,
@@ -205,7 +205,7 @@ def quadTwoForm (ξ : Fin (n * 2) → ℝ) : RealForm n 2 :=
 theorem quadTwoForm_apply_line (ξ : Fin (n * 2) → ℝ) (v : (ComplexModel n)) :
     quadTwoForm ξ ![v, Complex.I • v] =
       (∑ a, ξ a * coordCLM n a v) ^ 2 + (∑ a, ξ a * coordCLM n a (Complex.I • v)) ^ 2 := by
-  simp only [quadTwoForm, sum_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [quadTwoForm, sum_apply, smul_apply,
     coeffForm_apply, I_smul_I_smul, map_neg, smul_eq_mul, sq, Finset.sum_mul_sum,
     ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
@@ -215,7 +215,7 @@ theorem isSemipositiveOneOne_quadTwoForm (ξ : Fin (n * 2) → ℝ) :
     IsSemipositiveOneOne (quadTwoForm ξ) := by
   refine ⟨fun u v => ?_, fun v => ?_⟩
   · simp only [quadTwoForm, sum_apply,
-      ContinuousAlternatingMap.smul_apply, isOneOne_coeffForm _ _ u v]
+      smul_apply, isOneOne_coeffForm _ _ u v]
   · change 0 ≤ quadTwoForm ξ ![v, Complex.I • v]
     rw [quadTwoForm_apply_line]
     positivity

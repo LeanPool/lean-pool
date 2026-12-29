@@ -950,7 +950,7 @@ private theorem continuousMap_approximate_retraction
     apply ((P (T f) - f).norm_le hε.le).mpr
     intro y
     have heq : (P (T f) - f) y = ∑ i : t, ρ i y * (f i - f y) := by
-      simp only [ContinuousMap.sub_apply, hPval, heval]
+      simp only [sub_apply, hPval, heval]
       simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hsum, one_mul]
     rw [Real.norm_eq_abs, heq]
     calc
