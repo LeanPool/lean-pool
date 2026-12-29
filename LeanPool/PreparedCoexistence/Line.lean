@@ -193,7 +193,21 @@ theorem coexist_intercept_bounds (S0 x y : Rat)
     have hsum := (common_tangent_reflected S0 x y h).1
     grind
   have heqx : compF S0 x + 361 * x / 2
-      = (S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6 := by grind
+      = (S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6 := by
+    calc
+      compF S0 x + 361 * x / 2 =
+          (S0 ^ 2 + 361 ^ 2) / 4
+            + (x - 361) ^ 6 / (4 * 19 ^ 8) - (x - 361) ^ 2 / 4 := hidx
+      _ = (S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6 := by
+        have hpow : (x - 361) ^ 6 / (4 * 19 ^ 8) =
+            (x - 361) ^ 2 / 12 := by
+          have hpow4 : (x - 361) ^ 4 = (19 : Rat) ^ 8 / 3 := by
+            grind
+          rw [show (x - 361) ^ 6 = (x - 361) ^ 2 * (x - 361) ^ 4 by grind,
+            hpow4]
+          grind
+        rw [hpow]
+        grind
   have heqy : compF S0 y + 361 * y / 2
       = (S0 ^ 2 + 361 ^ 2) / 4 - (x - 361) ^ 2 / 6 := by grind
   have hlow : 75240 / 6 < (x - 361) ^ 2 / 6 := by
