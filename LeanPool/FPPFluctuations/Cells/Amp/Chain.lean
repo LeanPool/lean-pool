@@ -119,7 +119,7 @@ private theorem amp_exp_chain_of_steps {Ω : Type*} [MeasurableSpace Ω] {P : Me
     {K p η Q : ℝ} (hK : 0 ≤ K) (hp : 0 < p) (hη : 0 < η)
     (Z : Fin n → ℤ → ℤ → Ω → ℝ) (hm : ∀ i j k, Measurable (Z i j k))
     (hi : ∀ (j k : Fin n → ℤ) (r : Fin b),
-      iIndepFun (fun i : {i // color i = r} => Z i.1 (j i.1) (k i.1)) P)
+      iIndepFun (fun i : {i // color i = r} => Z i.val (j i.val) (k i.val)) P)
     (hmom : ∀ i j k, ∫⁻ ω, ENNReal.ofReal (Real.exp ((b : ℝ) * (η * Z i j k ω / Q))) ∂P ≤ 2)
     (Y : Ω → ℝ)
     (hY : ∀ᵐ ω ∂P, Y ω / Q ≤ ∑ i, Z i 0 0 ω / Q ∧
@@ -144,7 +144,7 @@ private theorem amp_exp_chain_of_steps {Ω : Type*} [MeasurableSpace Ω] {P : Me
   have hR (j k : Fin n → ℤ) : ∫⁻ ω, R j k ω ∂P ≤ (2 : ℝ≥0∞) ^ n := by
     let f (i : Fin n) (ω : Ω) := η * Z i (j i) (k i) ω / Q
     have hf (i : Fin n) : Measurable (f i) := ((hm i _ _).const_mul η).div_const Q
-    have hfi (r : Fin b) : iIndepFun (fun i : {i // color i = r} => f i.1) P :=
+    have hfi (r : Fin b) : iIndepFun (fun i : {i // color i = r} => f i.val) P :=
       (hi j k r).comp (fun _ x => η * x / Q) (fun _ => (measurable_id.const_mul η).div_const Q)
     exact amp_lintegral_exp_colored hb color f hf hfi (fun i => hmom i _ _)
   let F (d : Fin n → ℤ) (ω : Ω) :=

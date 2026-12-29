@@ -28,7 +28,7 @@ theorem gauge (π : RoadPair P g n) (c : RoadCopy Λ)
     Measurable (fun x => gaugeAt π c x (u x)) := by
   let _ := worldMeasurableSpace π.U Λ
   have hr := copyMeasurable_walk π c
-  have ht : Measurable (fun x => (copyWalk π c x).1.2 (u x)) :=
+  have ht : Measurable (fun x => (copyWalk π c x).val.2 (u x)) :=
     continuous_eval.measurable.comp ((measurable_snd.comp hr).prodMk hu)
   have hi := Int.measurable_floor.comp ht
   have hc (t : ℝ) := Roads.measurable_cutParameter hr t
@@ -82,8 +82,8 @@ theorem link_eq (π : RoadPair P g n) (φ : ℝ) (j k : ℤ)
     open scoped Classical in
     link π φ j k x =
       ⨅ (a : ℤ) (b : ℤ) (u : ℤ × ℤ) (v : ℤ × ℤ) (γ : grid.Walk u v),
-        open scoped Classical in if (copyWalk π (gridRoad g n φ (true, j)) x).1.1 a = u ∧
-          (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 b = v ∧
+        open scoped Classical in if (copyWalk π (gridRoad g n φ (true, j)) x).val.1 a = u ∧
+          (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 b = v ∧
           IsAdmissibleCrossing g n φ j k γ
         then (cost π φ j k a b γ x : EReal) else ⊤ := by
   classical

@@ -42,7 +42,7 @@ theorem strictConvex_shapeNorm
     (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
     (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
-    StrictConvex ℝ {x : Plane | μ.1 x ≤ 1} :=
+    StrictConvex ℝ {x : Plane | μ.val x ≤ 1} :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
   by
     exact AhlbergHoffman.Strict.Improvement.Main.strictConvex_shapeNorm P F hPF p hp hMoment hAtom

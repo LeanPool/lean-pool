@@ -33,7 +33,7 @@ theorem profileRoot_prefix_upper (μ : PtNorm 1) (t : ℝ) (N m : ℕ) {j : ℤ}
     (hbot : ⊥ < regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω)
     (K : ℝ) (hω : ProfileRootRadialGood μ N m K (vtx 0 0) ω) (k : ℕ)
     (hwidth : 10 * (2 * max (m : ℝ) ‖point (π.getVert k) - point (vtx 0 0)‖) ^ (9 / 10 : ℝ) ≤ N) :
-    (walkCost ω (π.take k) : ℝ) ≤ μ.1 (point (π.getVert k) - point (vtx 0 0)) +
+    (walkCost ω (π.take k) : ℝ) ≤ μ.val (point (π.getVert k) - point (vtx 0 0)) +
       K * (max (m : ℝ) ‖point (π.getVert k) - point (vtx 0 0)‖) ^ (9 / 10 : ℝ) := by
   let x := vtx 0 0
   let y := π.getVert k
@@ -50,7 +50,7 @@ theorem profileRoot_prefix_upper (μ : PtNorm 1) (t : ℝ) (N m : ℕ) {j : ℤ}
       le_iInf₂ fun ρ hρ => ENNReal.coe_le_coe.mpr (profileRoot_prefix_le μ t N ω π hπ hbot k ρ hρ)
     simpa only [ENNReal.coe_toReal] using ENNReal.toReal_mono hfin.ne hle
   have hstrip' (hs : IsStripWalk 0 N π) :
-      (walkCost ω (π.take k) : ℝ) ≤ μ.1 (point y - point x) +
+      (walkCost ω (π.take k) : ℝ) ≤ μ.val (point y - point x) +
         K * (max (m : ℝ) ‖point y - point x‖) ^ (9 / 10 : ℝ) := by
     have hh := h.2 hx (contact_support_inStrip π hs hx (π.getVert_mem_support k)) hwidth
     linarith only [hstrip hs, (abs_le.mp hh).2]
@@ -72,7 +72,7 @@ theorem profileRoot_nested_defect (μ : PtNorm 1) (t : ℝ) (N m : ℕ) {j : ℤ
     (v : ℕ → Pt 1) (hv : ∀ i, v i = point (π.getVert i) - point (vtx 0 0))
     {i k : ℕ} (hik : i ≤ k)
     (hwidth : 10 * (2 * max (m : ℝ) ‖v k‖) ^ (9 / 10 : ℝ) ≤ N) :
-    μ.1 (v i) + μ.1 (v k - v i) - μ.1 (v k) ≤
+    μ.val (v i) + μ.val (v k - v i) - μ.val (v k) ≤
       3 * K * (max (m : ℝ) (‖v i‖ + ‖v k‖)) ^ (9 / 10 : ℝ) := by
   let z := π.getVert i
   let y := π.getVert k

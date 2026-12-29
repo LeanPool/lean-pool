@@ -55,22 +55,22 @@ theorem corTube_measure_schedule {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (u : Fin d → Vertex 1) (hu : ∀ i, u i ∈ corBox k 0 m)
     (w t : Fin d → ℝ) (hw : ∀ i, 0 ≤ w i)
     (hB : (∑ i, w i) ≤ (B : ℝ) / m)
-    (hv : (∑ i, w i • point (u i)) = (corRadius k z.1 : ℝ)⁻¹ • point z.1)
+    (hv : (∑ i, w i • point (u i)) = (corRadius k z.val : ℝ)⁻¹ • point z.val)
     (h : ℝ) (hh : ((B + 2 * d + 1 : ℕ) : ℝ) * m ≤ h) :
-    let n (i : Fin d) := ⌊(corRadius k z.1 : ℝ) * w i⌋₊
+    let n (i : Fin d) := ⌊(corRadius k z.val : ℝ) * w i⌋₊
     let x := corTubePosition u n
-    corRadius k (x - z.1) ≤ d * m ∧
+    corRadius k (x - z.val) ≤ d * m ∧
       (∏ i, P (corTubeSegment k m 0 (u i) (t i)) ^ n i) ≤
-        P (corCheapPath (corInternalEdges (corTube k z.1 h)) 0 x (∑ i, (n i : ℝ) * t i)) := by
-  let ℓ := corRadius k z.1
+        P (corCheapPath (corInternalEdges (corTube k z.val h)) 0 x (∑ i, (n i : ℝ) * t i)) := by
+  let ℓ := corRadius k z.val
   let s (j : ℕ) := min (j * m) ℓ
   let n (j : ℕ) (i : Fin d) := ⌊(s j : ℝ) * w i⌋₊
   let x (j : ℕ) := corTubePosition u (n j)
-  let A := corInternalEdges (corTube k z.1 h)
+  let A := corInternalEdges (corTube k z.val h)
   let p (i : Fin d) := P (corTubeSegment k m 0 (u i) (t i))
-  have hℓ : 0 < (ℓ : ℝ) := by exact_mod_cast corRadius_pos k z.2
+  have hℓ : 0 < (ℓ : ℝ) := by exact_mod_cast corRadius_pos k z.property
   have htrack (j : ℕ) :
-      corPointRadius k (point (x j) - ((s j : ℝ) / ℓ) • point z.1) ≤ d * m := by
+      corPointRadius k (point (x j) - ((s j : ℝ) / ℓ) • point z.val) ≤ d * m := by
     simpa only [x, n, hv, smul_smul, div_eq_mul_inv] using
       corTube_floor_position_error u hu w hw hv (Nat.cast_nonneg (s j))
   have hnmono (j : ℕ) (i : Fin d) : n j i ≤ n (j + 1) i := by

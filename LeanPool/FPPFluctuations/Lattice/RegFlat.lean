@@ -96,7 +96,7 @@ theorem regFlat_attained_integrable_of_atom_lt_half (F : Measure ℝ≥0) [IsPro
   let ζ := regHeightSelector f x
   let ρ := stripRestrict (min a a') (max a a')
   have hmζ : Measurable ζ := regHeightSelector_measurable hmf x
-  have hmρ : Measurable ρ := measurable_pi_iff.mpr fun e => measurable_pi_apply e.1
+  have hmρ : Measurable ρ := measurable_pi_iff.mpr fun e => measurable_pi_apply e.val
   have hgood (n : ℕ) (ω : Config 1) (hn : ω ∉ E n) :
       (∀ y : ℤ, ((c * |(y : ℝ) - x| - (B + n) : ℝ) : EReal) ≤
         regStripCost μ t b a a' x y ω) ∧

@@ -123,10 +123,10 @@ theorem le_timeConstant_of_measure_walkCost_le {P : Measure (Config 1)} [IsProba
       (walkCost ω γ : ℝ) ≤ k * (l1Dist 0 v : ℝ)} ≤
         ENNReal.ofReal (Real.exp (-(D₀ * (l1Dist 0 v : ℝ)))))
     {μ : PtNorm 1} (hμ : IsTimeConstant P μ) (z : Vertex 1) :
-    k * (l1Dist 0 z : ℝ) ≤ μ.1 (point z) := by
+    k * (l1Dist 0 z : ℝ) ≤ μ.val (point z) := by
   by_cases hz : l1Dist 0 z = 0
   · rw [hz, Nat.cast_zero, mul_zero]
-    exact apply_nonneg μ.1 _
+    exact apply_nonneg μ.val _
   let d : ℝ := l1Dist 0 z
   have hd : 0 < d := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hz)
   let B (n : ℕ) := {ω | ∃ γ : (latticeGraph 1).Walk 0 (n • z),

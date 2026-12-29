@@ -106,7 +106,7 @@ theorem reaches_level_of_orientedBlockedSet_exit {ω : Edge 1 → Bool} {n : ℕ
 
 /-- The edges of the cone with at least one endpoint outside `S`. -/
 @[expose] def orientedBlockedEdges (n : ℕ) (S : Finset (Vertex 1)) : Set (Edge 1) :=
-  {e | e.1 ∈ coneEdges 0 n ∧ e.1 ∉ edgesWithin (S : Set (Vertex 1))}
+  {e | e.val ∈ coneEdges 0 n ∧ e.val ∉ edgesWithin (S : Set (Vertex 1))}
 
 /-- A walk to level `n` starting in the cone is open in either configuration exactly when it is
 open in the other, provided they agree on the cone edges outside the blocked set's interior. -/

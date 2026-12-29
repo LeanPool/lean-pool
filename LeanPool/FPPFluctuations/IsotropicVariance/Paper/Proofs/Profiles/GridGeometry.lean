@@ -389,7 +389,7 @@ lemma abs_J_le {b : ℝ} (_hb : X.IsUpperBound b) {M : ℕ} {s W : ℝ} (hs : 0 
   rw [J_apply X hW]
   refine (abs_floor_le _).trans ?_
   have h := abs_tr_lexMinimizer_le X (b := b) hs.le ω i l
-  have hi : ((i : ℕ) : ℝ) ≤ M := by exact_mod_cast Nat.lt_succ_iff.mp i.2
+  have hi : ((i : ℕ) : ℝ) ≤ M := by exact_mod_cast Nat.lt_succ_iff.mp i.isLt
   have h' : |Pt.tr (lexMinimizer b (X.ρ ω) M s 0 i) l| ≤ M * (s / 4) :=
     h.trans (mul_le_mul_of_nonneg_right hi (by positivity))
   rw [abs_div, abs_of_pos hW]

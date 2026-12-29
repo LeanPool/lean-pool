@@ -84,12 +84,12 @@ private theorem domain_reference_cost (μ : PtNorm 1) {N : ℕ} {ω : Config 1}
     {s t β M C a b u v L S η r : ℝ} (hs : 1 ≤ s) (hNpos : 0 < N)
     (hM₀ : 0 ≤ M) (hab : a ≤ b) (huv : u ≤ v) (hS : 0 ≤ S)
     (hηle : η ≤ r) (hsr : 1 ≤ s ^ r) :
-    let V := μ.1 (pt2 0 1)
+    let V := μ.val (pt2 0 1)
     let q := scaleR μ s t
     let j₀ := round (t * N)
     let U := L + S + V + M * V / 2 + C * M * (|a| + |u|)
     |β| ≤ V → 0 < q → q ≤ C * s ^ r → |(j₀ : ℝ) - t * N| ≤ 1 / 2 →
-    (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) - μ.1 (pt2 N j₀) ≤ L * s ^ r →
+    (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) - μ.val (pt2 N j₀) ≤ L * s ^ r →
     (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal ≤
       (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η →
     q * M * Metric.infDist 0 (Icc a b) + (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal +
@@ -121,12 +121,12 @@ private theorem domain_reference_cost (μ : PtNorm 1) {N : ℕ} {ω : Config 1}
 theorem int_nomeet_domain_eventually_eq (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4)) {C ξ κ : ℝ}
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4)) {C ξ κ : ℝ}
     (hC : 0 < C) (hξ : 0 < ξ) (hξ' : ξ ≤ 1 / 6) (hκ : 0 < κ)
     (hupper : ∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 → scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ))
     (h M a b d e u v p : ℝ) (hh : 0 < h) (hM : 10 ≤ M) (hab : a ≤ b) (hde : d ≤ e) (huv : u ≤ v)
     (m : ℕ) : ∀ᶠ n : ℕ+ in atTop, ∀ (t γ : ℝ), |t| ≤ 1 → |γ| ≤ 1 →
-      |intNomeetTilt μ n t γ| ≤ μ.1 (pt2 0 1) - 4 * κ →
+      |intNomeetTilt μ n t γ| ≤ μ.val (pt2 0 1) - 4 * κ →
       ∃ E : Set (Config 1), MeasurableSet E ∧ P E ≤ ENNReal.ofReal (3 * ((n : ℕ) : ℝ) ^ (-p)) ∧
         ∀ ω ∉ E, ∀ δ : ℝ, δ ≤ 1 → ∀ c ∈ intNomeetLagWindow (scaleR μ (n : ℕ) t) δ,
           (intNomeetCompetition μ n t γ h ξ M m (Icc a b) (Icc d e) (Icc u v)).U ω c =
@@ -134,8 +134,8 @@ theorem int_nomeet_domain_eventually_eq (F : Measure ℝ≥0) [IsProbabilityMeas
   let η := ξ / 4
   let r := 1 / 2 + η
   let T : ℝ := 1 + m
-  let V := μ.1 (pt2 0 1)
-  let H := μ.1 (pt2 1 0)
+  let V := μ.val (pt2 0 1)
+  let H := μ.val (pt2 1 0)
   have hη : 0 < η := by dsimp [η]; positivity
   have hr : r < 1 := by dsimp [r, η]; linarith only [hξ']
   have hM₀ : 0 ≤ M := by linarith
@@ -214,9 +214,9 @@ theorem int_nomeet_domain_eventually_eq (F : Measure ℝ≥0) [IsProbabilityMeas
     dsimp only [T]
     linarith only [hA₀, hs, mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg m : 0 ≤ (m : ℝ))]
   let E₁ := {ω : Config 1 | ∃ i ∈ D', ∃ j ∈ J, L * s ^ r <
-    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.1 (pt2 N ((j : ℝ) - i))|}
+    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.val (pt2 N ((j : ℝ) - i))|}
   let E₂ := {ω : Config 1 | ∃ i ∈ D', ∃ j : ℤ, (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
-      μ.1 (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - B * (1 + s)}
+      μ.val (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - B * (1 + s)}
   let E₃ := {ω : Config 1 | (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η <
     (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal}
   have hp₁ : P E₁ ≤ ENNReal.ofReal (s ^ (-p)) := by

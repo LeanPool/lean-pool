@@ -268,7 +268,7 @@ private abbrev StrictConvexInput
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_int_free_connect` in `int_measure_windowed_caps_of_inputs`. -/
 private abbrev IntFreeConnectInput
@@ -536,7 +536,7 @@ theorem int_measure_windowed_caps_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F), AssumptionW 1 F)

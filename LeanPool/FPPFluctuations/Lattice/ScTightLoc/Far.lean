@@ -271,7 +271,7 @@ private theorem sc_tight_loc_far_core_hE (F : Measure ℝ≥0)
     have hnorm : ‖point v - point u‖ ≤ S := by
       rw [← point_sub]
       exact sc_tight_loc_norm_le z
-    have hsh : scLinear μ c.t (c.secant μ) (v - u) + κ * S ≤ μ.1 (point v - point u) := by
+    have hsh : scLinear μ c.t (c.secant μ) (v - u) + κ * S ≤ μ.val (point v - point u) := by
       rw [← point_sub, sc_tight_loc_point_coords]
       exact hshape
     have hv : 1 ≤ δ * S := by

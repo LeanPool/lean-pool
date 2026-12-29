@@ -253,7 +253,7 @@ private theorem transfer_one_walk (μ : PtNorm 1) (t : ℝ) (L d : ℕ)
     rw [hcut, add_sub_right_comm, options_layerKernel_eq, ← hmcost, ← hmcost']
     exact iInf_le (fun p : OptionsLayerWalk L i' (↑i' + 1)
       (W.y₁ - boolShift d κ.dispCut + s) (W.y₂ + s) => (kernelCost μ t (κ'.field L t d i' φ' aux')
-        p.1 : EReal))
+        p.val : EReal))
       ⟨m'', hm''⟩
   have hD : arrival μ t L pr J φ c₁ u ≤
       arrival μ t L pr J φ 0 W.y₀ + (kernelCost μ t φ p : EReal) := by
@@ -377,7 +377,7 @@ private theorem transfer_edge_unshift (L : ℕ) (k s : ℤ) (e : Edge 1) :
   have he : vtx ((-k) * L) (-s) = -vtx (k * L) s := by rw [neg_mul]; rfl
   rw [he]
   apply Subtype.ext
-  change Sym2.map (· + -vtx (k * L) s) (Sym2.map (· + vtx (k * L) s) e.1) = e.1
+  change Sym2.map (· + -vtx (k * L) s) (Sym2.map (· + vtx (k * L) s) e.val) = e.val
   simp only [Sym2.map_map, Function.comp_def, add_assoc, add_neg_cancel, add_zero, Sym2.map_id',
     id_eq]
 
@@ -539,13 +539,13 @@ theorem optionMin_transfer (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (bL : ℝ) (hbL
   change P < T J ∨ P' < T' J at hshort
   change P' = P + (A J : EReal)
   have hI : P = ⨅ W : {W : OptionWalk L d pr.m o.1 κ // W.y₁ = y ∧ W.y₂ = w},
-      optionValue μ t L d pr J (primaryField ω) (auxField ω) W.1 := by
+      optionValue μ t L d pr J (primaryField ω) (auxField ω) W.val := by
     rw [iInf_subtype]
     exact optionMin_eq_iInf_optionValue μ t L d pr J _ _ _ hm κ y w
       (continuation_ne_bot_of_levelMin_ne_bot μ t L pr J _ (hfin J).1 _ _)
   have hI' : P' = ⨅ W : {W : OptionWalk L d pr'.m o'.1 (κ.shift s) //
       W.y₁ = y + s ∧ W.y₂ = w + s},
-      optionValue μ t L d pr' J (primaryField ω') (auxField ω') W.1 := by
+      optionValue μ t L d pr' J (primaryField ω') (auxField ω') W.val := by
     rw [iInf_subtype]
     exact optionMin_eq_iInf_optionValue μ t L d pr' J _ _ _ hm' _ (y + s) (w + s)
       (continuation_ne_bot_of_levelMin_ne_bot μ t L pr' J _ (hfin J).2.2.1 _ _)

@@ -58,7 +58,7 @@ theorem sc_upper_of_atom_lt_half_of_inputs
         Tendsto (fun j => P {ω |
           ((2 * (match mode with
           | .symm M => M * lam
-          | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
+          | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
             (c j).penalized μ 0 (N j) ((c j).penalty μ mode lam) ω 0}) atTop (𝓝 0))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)

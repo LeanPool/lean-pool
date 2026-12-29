@@ -50,7 +50,7 @@ theorem exists_chainInfo_measurable_J (X : Setting m) {b : ℝ} (hb : X.IsUpperB
   have hSVc (ω : X.Ω) : Continuous (SV ω) :=
     continuous_finsetSum _ fun i _ =>
       (hVc i ω).comp ((continuous_apply i.castSucc).prodMk (continuous_apply i.succ))
-  let G : X.Ω → flatSet M s (0 : Pt m) → ℝ := fun ω y => SV ω (unflatten y.1)
+  let G : X.Ω → flatSet M s (0 : Pt m) → ℝ := fun ω y => SV ω (unflatten y.val)
   have hGc (ω : X.Ω) : Continuous (G ω) :=
     (hSVc ω).comp (continuous_unflatten.comp continuous_subtypeVal)
   have hGm (y : flatSet M s (0 : Pt m)) : Measurable[chainInfo X s M] fun ω => G ω y := by
@@ -61,7 +61,7 @@ theorem exists_chainInfo_measurable_J (X : Setting m) {b : ℝ} (hb : X.IsUpperB
   obtain ⟨sel, hselm, hsel⟩ := (let _ : MeasurableSpace X.Ω := chainInfo X s M
     Infra.Selection.exists_measurable_lexMinimizer (flatSet M s (0 : Pt m))
       (isCompact_flatSet hs.le) (nonempty_flatSet hs.le) G hGc hGm)
-  let g : X.Ω → Fin (M + 1) → Pt m := fun ω => unflatten (sel ω).1
+  let g : X.Ω → Fin (M + 1) → Pt m := fun ω => unflatten (sel ω).val
   have hg : Measurable[chainInfo X s M] g := by
     let _ : MeasurableSpace X.Ω := chainInfo X s M
     exact continuous_unflatten.measurable.comp (measurable_subtypeVal.comp hselm)

@@ -66,7 +66,7 @@ theorem exists_isRecord_of_lt (X : Setting.{u} 1) {M : ℝ} (hM : X.IsUpperBound
   have hsup (w : ℝ) (hw : 1 ≤ w) (hwt : w ≤ t) :
       (⨆ x : Icc (1 : ℝ) w, f x) ≤ f v := by
     have : Nonempty (Icc (1 : ℝ) w) := ⟨⟨1, le_rfl, hw⟩⟩
-    exact ciSup_le fun x => hmax ⟨x.2.1, x.2.2.trans hwt⟩
+    exact ciSup_le fun x => hmax ⟨x.property.1, x.property.2.trans hwt⟩
   have hs₁ : 1 ≤ envelope X s / s ^ rhoExp := by
     rw [envelope_div_eq_max X hs]
     exact le_max_left _ _

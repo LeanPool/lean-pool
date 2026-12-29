@@ -53,7 +53,7 @@ theorem sc_tight_exists_scale_lower (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < ρ) (h
     (hQ : ∀ j, (c j).Q = envelopeB μ ρ (A j * x j) (c j).n (c j).t) :
     ∃ q : ℝ, 0 < q ∧ ∀ j, q * ((c j).n : ℝ) ^ ρ ≤ (c j).Q ∧
       q * (c j).Q ≤ (c j).width μ ∧
-      |(c j).secant μ| + (c j).Q / (c j).width μ ≤ μ.1 (pt2 0 1) := by
+      |(c j).secant μ| + (c j).Q / (c j).width μ ≤ μ.val (pt2 0 1) := by
   obtain ⟨q, hq, hbounds⟩ := scWidth_bounds μ hρ hρ'.le
   refine ⟨q, hq, fun j => ?_⟩
   have hz := one_le_mul_of_one_le_of_one_le (hA j) (hx j)

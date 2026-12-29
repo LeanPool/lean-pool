@@ -70,17 +70,17 @@ theorem blockSumStatement_holds : BlockSumStatement.{u} := by
       ∑' z : {z : Fin m → ℤ | IsBlockIndex L (o i) z},
           ∫⁻ p, ENNReal.ofReal ((X.F b K (ℓ / K) 0 (p.2 ((i : ℕ), (z : Fin m → ℤ))) -
               X.F b K (ℓ / K) 0 p.1) ^ 2)
-            ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1 ≤
+            ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val ≤
         (2 * ENNReal.ofReal (Q K A (ℓ / K) ^ 2)) *
           ∫⁻ p, X.Y b (ℓ / K) (W K A (ℓ / K)) (Q K A (ℓ / K)) i
               (X.J b K (ℓ / K) (W K A (ℓ / K)) 0 p.1 i.castSucc)
               (X.J b K (ℓ / K) (W K A (ℓ / K)) 0 p.1 i.succ)
               {z | IsBlockIndex L (o i) z} Prod.fst
               (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z)) p
-            ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1 := fun i =>
+            ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val := fun i =>
     Responses.tsum_lintegral_F_sub_sq_le_selected_reward_of_isBlockCoupling hb hn hW hQ hWm hL
       (o i) i (new := fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z))
-      fun z _ => X.isBlockCoupling_blockResampling _ _ L i z (σ.2 ((i : ℕ), z))
+      fun z _ => X.isBlockCoupling_blockResampling _ _ L i z (σ.property ((i : ℕ), z))
   have h2 : ENNReal.ofReal (2 * Q K A (ℓ / K) ^ 2) = 2 * ENNReal.ofReal (Q K A (ℓ / K) ^ 2) := by
     rw [ENNReal.ofReal_mul (by norm_num)]
     simp

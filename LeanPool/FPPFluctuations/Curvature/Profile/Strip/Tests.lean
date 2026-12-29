@@ -83,7 +83,7 @@ theorem exists_measure_profileStrip_radial_test_fail (F : Measure ℝ≥0) [IsPr
     ∃ (m₀ : ℕ) (B c C : ℝ), 1 ≤ m₀ ∧ 0 < B ∧ 0 < c ∧ 0 < C ∧
       ∀ (m : ℕ), m₀ ≤ m → ∀ x : Vertex 1,
         P {ω | ¬ ∀ u v : Vertex 1,
-          |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+          |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
             B * (max (m : ℝ) (‖point u - point x‖ + ‖point v - point x‖)) ^ (9 / 10 : ℝ)} ≤
         ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ (3 / 5 : ℝ)))) := by
   obtain ⟨K, r₀, A, c, C, δ₀, hK, hr₀, hA, hc, hC, hδ₀, _, hprob, hbounds⟩ :=
@@ -123,7 +123,7 @@ theorem exists_measure_profileStrip_radial_test_fail (F : Measure ℝ≥0) [IsPr
     rw [← Real.rpow_mul_natCast (hrpos j).le, ← Real.rpow_add_one (hrpos j).ne']
     norm_num
   have hsub : {ω | ¬ ∀ u v : Vertex 1,
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
         2 * A * (max (m : ℝ) (‖point u - point x‖ + ‖point v - point x‖)) ^ (9 / 10 : ℝ)}
       ⊆ ⋃ j, E j := by
     intro ω hω

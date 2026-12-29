@@ -137,7 +137,7 @@ theorem int_support_correction_cost (μ : PtNorm 1) {P : Measure (Config 1)}
 
 theorem int_support_cheap_of_free (μ : PtNorm 1) {n : ℕ} (hn : 0 < (n : ℝ))
     (t : ℝ) (h : ℚ) (hq : 0 < scaleR μ n t)
-    (hlarge : μ.1 (pt2 0 1) / 2 ≤ scaleR μ n t) :
+    (hlarge : μ.val (pt2 0 1) / 2 ≤ scaleR μ n t) :
     {ω | intFreeCost μ t (symmSecant μ t (scaleR μ n t ^ 2 / n)) (scaleR μ n t) hq ω 0
       (vtx (intDuration h n) (round ((intDuration h n : ℝ) * t))) ≤ -3} ⊆
         intCheapEvent μ n t h 1 := by
@@ -150,7 +150,7 @@ theorem int_support_cheap_of_free (μ : PtNorm 1) {n : ℕ} (hn : 0 < (n : ℝ))
   have hround := intCut_round_error m t
   have hlin : b * ((k : ℝ) - t * m) ≤ q := calc
     _ ≤ |b * ((k : ℝ) - t * m)| := le_abs_self _
-    _ ≤ μ.1 (pt2 0 1) * (1 / 2) := by
+    _ ≤ μ.val (pt2 0 1) * (1 / 2) := by
       rw [abs_mul]
       exact mul_le_mul hb hround (abs_nonneg _) (apply_nonneg _ _)
     _ ≤ q := by linarith only [hlarge]

@@ -150,8 +150,9 @@ end Record
 of a
 `WindowAgree`. -/
 theorem windowAgree_reindex {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ : ℤ}
-    (h : CopyWindowLocal.WindowAgree p q ω ω' A B κ) {k : ℤ} (hA : A ≤ p.1.2 k) (hB : p.1.2 k ≤ B) :
-    q.1.1 (k + κ) = p.1.1 k ∧ q.1.2 ((k + κ : ℤ) : ℝ) = p.1.2 k := by
+    (h : CopyWindowLocal.WindowAgree p q ω ω' A B κ) {k : ℤ} (hA : A ≤ p.val.2 k) (hB : p.val.2 k ≤
+        B) :
+    q.val.1 (k + κ) = p.val.1 k ∧ q.val.2 ((k + κ : ℤ) : ℝ) = p.val.2 k := by
   have h1 : cutParameter p A ≤ (k : ℝ) := (cutParameter_le_iff p A k).mpr hA
   have h2 : (k : ℝ) ≤ lastParameter p B := (le_lastParameter_iff p B k).mpr hB
   refine ⟨h.vertex k (Finset.mem_Icc.mpr ⟨?_, ?_⟩), ?_⟩
@@ -167,10 +168,10 @@ clock lies in the window, by a shift `κ` and its inverse `κ'`. -/
 theorem window_reindex {p q : ParametrizedWalk} {A B : ℝ} (hAB : A < B)
     (h : roadRecord p A B hAB.le = roadRecord q A B hAB.le) :
     ∃ κ κ' : ℤ, κ + κ' = 0 ∧
-      (∀ k : ℤ, A ≤ p.1.2 k → p.1.2 k ≤ B →
-        q.1.1 (k + κ) = p.1.1 k ∧ q.1.2 ((k + κ : ℤ) : ℝ) = p.1.2 k) ∧
-      (∀ k : ℤ, A ≤ q.1.2 k → q.1.2 k ≤ B →
-        p.1.1 (k + κ') = q.1.1 k ∧ p.1.2 ((k + κ' : ℤ) : ℝ) = q.1.2 k) := by
+      (∀ k : ℤ, A ≤ p.val.2 k → p.val.2 k ≤ B →
+        q.val.1 (k + κ) = p.val.1 k ∧ q.val.2 ((k + κ : ℤ) : ℝ) = p.val.2 k) ∧
+      (∀ k : ℤ, A ≤ q.val.2 k → q.val.2 k ≤ B →
+        p.val.1 (k + κ') = q.val.1 k ∧ p.val.2 ((k + κ' : ℤ) : ℝ) = q.val.2 k) := by
   obtain ⟨κ, hκ⟩ := CopyWindowLocal.windowAgree_of_record_eq (ω := fun _ => (0 : ℝ≥0))
     (ω' := fun _ => (0 : ℝ≥0)) hAB h (fun _ _ => rfl)
   exact ⟨κ, -κ, by omega, fun k hA hB => windowAgree_reindex hκ hA hB,
@@ -182,14 +183,15 @@ theorem window_reindex {p q : ParametrizedWalk} {A B : ℝ} (hAB : A < B)
 its clock is within
 `R` of `tA` and its vertex is a vertex occurrence of the `B`-walk with clock within `R` of `tB`. -/
 def crossOkA (pA pB : ParametrizedWalk) (tA tB R : ℝ) (kA : ℤ) : Prop :=
-  |pA.1.2 kA - tA| ≤ R ∧ ∃ kB : ℤ, pB.1.1 kB = pA.1.1 kA ∧ |pB.1.2 kB - tB| ≤ R
+  |pA.val.2 kA - tA| ≤ R ∧ ∃ kB : ℤ, pB.val.1 kB = pA.val.1 kA ∧ |pB.val.2 kB - tB| ≤ R
 
 open Classical in
 /-- The search of `crossingVertex` on two walks. -/
 noncomputable def crossSearch (pA pB : ParametrizedWalk) (tA tB R : ℝ) : Option (ℤ × ℤ) :=
   if ∃ kA, crossOkA pA pB tA tB R kA then
     some (sInf {k | crossOkA pA pB tA tB R k},
-      sInf {k | pB.1.1 k = pA.1.1 (sInf {k | crossOkA pA pB tA tB R k}) ∧ |pB.1.2 k - tB| ≤ R})
+      sInf {k | pB.val.1 k = pA.val.1 (sInf {k | crossOkA pA pB tA tB R k}) ∧ |pB.val.2 k - tB| ≤
+          R})
   else none
 
 variable {μ : PlaneNorm} {f : FlatFace μ} {P : Measure Config} [IsProbabilityMeasure P]
@@ -205,17 +207,17 @@ theorem crossingVertex_eq_crossSearch (π : RoadPair P g n) (cA cB : RoadCopy Λ
 selected vertex of
 the `A`-walk in the search. -/
 theorem crossSearch_vertex_eq {p p' q q' : ParametrizedWalk} {tA tB R : ℝ} {κ κ' ν ν' : ℤ}
-    (hp : ∀ k : ℤ, |p.1.2 k - tA| ≤ R →
-      p'.1.1 (k + κ) = p.1.1 k ∧ p'.1.2 ((k + κ : ℤ) : ℝ) = p.1.2 k)
-    (hp' : ∀ k : ℤ, |p'.1.2 k - tA| ≤ R →
-      p.1.1 (k + κ') = p'.1.1 k ∧ p.1.2 ((k + κ' : ℤ) : ℝ) = p'.1.2 k)
-    (hq : ∀ k : ℤ, |q.1.2 k - tB| ≤ R →
-      q'.1.1 (k + ν) = q.1.1 k ∧ q'.1.2 ((k + ν : ℤ) : ℝ) = q.1.2 k)
-    (hq' : ∀ k : ℤ, |q'.1.2 k - tB| ≤ R →
-      q.1.1 (k + ν') = q'.1.1 k ∧ q.1.2 ((k + ν' : ℤ) : ℝ) = q'.1.2 k)
+    (hp : ∀ k : ℤ, |p.val.2 k - tA| ≤ R →
+      p'.val.1 (k + κ) = p.val.1 k ∧ p'.val.2 ((k + κ : ℤ) : ℝ) = p.val.2 k)
+    (hp' : ∀ k : ℤ, |p'.val.2 k - tA| ≤ R →
+      p.val.1 (k + κ') = p'.val.1 k ∧ p.val.2 ((k + κ' : ℤ) : ℝ) = p'.val.2 k)
+    (hq : ∀ k : ℤ, |q.val.2 k - tB| ≤ R →
+      q'.val.1 (k + ν) = q.val.1 k ∧ q'.val.2 ((k + ν : ℤ) : ℝ) = q.val.2 k)
+    (hq' : ∀ k : ℤ, |q'.val.2 k - tB| ≤ R →
+      q.val.1 (k + ν') = q'.val.1 k ∧ q.val.2 ((k + ν' : ℤ) : ℝ) = q'.val.2 k)
     (hκ : κ + κ' = 0) :
-    (crossSearch p' q' tA tB R).map (fun k => p'.1.1 k.1) =
-      (crossSearch p q tA tB R).map (fun k => p.1.1 k.1) := by
+    (crossSearch p' q' tA tB R).map (fun k => p'.val.1 k.1) =
+      (crossSearch p q tA tB R).map (fun k => p.val.1 k.1) := by
   classical
   have E1 : ∀ k : ℤ, crossOkA p q tA tB R k → crossOkA p' q' tA tB R (k + κ) := by
     rintro k ⟨hk, kB, hv, hc⟩

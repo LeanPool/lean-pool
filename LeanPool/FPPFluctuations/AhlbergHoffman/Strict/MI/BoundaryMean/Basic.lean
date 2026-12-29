@@ -47,7 +47,7 @@ theorem finite_vertexBox (L : ℝ≥0) :
 
 theorem bddAbove_boundaryDeviation (μ : PlaneNorm) (ω : Config) (L : ℝ≥0) :
     BddAbove (range (fun y : {z : ℤ × ℤ // ∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)} =>
-      |(passageTime ω 0 y.val : ℝ) - μ.1 (toPlane y.val)|)) := by
+      |(passageTime ω 0 y.val : ℝ) - μ.val (toPlane y.val)|)) := by
   have : Finite {z : ℤ × ℤ // ∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)} :=
     (finite_vertexBox L).to_subtype
   exact (Set.finite_range _).bddAbove
@@ -61,7 +61,7 @@ theorem boundaryDeviation_nonneg (μ : PlaneNorm) (ω : Config) (L : ℝ≥0) :
 
 theorem boundaryDeviation_le {μ : PlaneNorm} {ω : Config} {L : ℝ≥0} {C : ℝ}
     (h : ∀ z : ℤ × ℤ, (∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)) →
-      |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| ≤ C) :
+      |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| ≤ C) :
     boundaryDeviation μ ω L ≤ C := by
   have : Nonempty {z : ℤ × ℤ // ∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)} :=
     ⟨⟨0, by intro i; fin_cases i <;> simp [toPlane]⟩⟩
@@ -88,7 +88,7 @@ theorem integrable_boundaryDeviation {P : Measure Config} [IsProbabilityMeasure 
   let B := {z : ℤ × ℤ | ∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)}
   let : Fintype B := (finite_vertexBox L).fintype
   have hi : Integrable (fun ω => ∑ z : B,
-      |(passageTime ω 0 z.val : ℝ) - μ.1 (toPlane z.val)|) P :=
+      |(passageTime ω 0 z.val : ℝ) - μ.val (toPlane z.val)|) P :=
     integrable_finsetSum _ fun z _ =>
       ((Shape.integrable_passageTime hP hMoment 0 z.val).sub (integrable_const _)).abs
   apply hi.mono' (measurable_boundaryDeviation μ L).aestronglyMeasurable
@@ -97,39 +97,40 @@ theorem integrable_boundaryDeviation {P : Measure Config} [IsProbabilityMeasure 
   rw [Real.norm_eq_abs, abs_of_nonneg (boundaryDeviation_nonneg μ ω L)]
   apply boundaryDeviation_le
   intro z hz
-  exact Finset.single_le_sum (f := fun y : B =>
-    |(passageTime ω 0 y.val : ℝ) - μ.1 (toPlane y.val)|)
-    (fun y _ => abs_nonneg _) (Finset.mem_univ (⟨z, hz⟩ : B))
+  have hsum := Finset.single_le_sum (s := (Finset.univ : Finset B)) (f := fun y : B =>
+    |(passageTime ω 0 y.val : ℝ) - μ.val (toPlane y.val)|)
+    (fun y _ => abs_nonneg _) (Finset.mem_univ ⟨z, hz⟩)
+  exact hsum
 
 /-- A cofinite shape error has a global affine bound with arbitrarily small slope. -/
 theorem exists_error_bound {μ : PlaneNorm} {ω : Config}
-    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| /
+    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| /
       ‖toPlane z‖) cofinite (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℤ × ℤ,
-      |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| ≤ ε * ‖toPlane z‖ + C := by
+      |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| ≤ ε * ‖toPlane z‖ + C := by
   classical
-  let S := {z : ℤ × ℤ | ¬ (|(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| /
+  let S := {z : ℤ × ℤ | ¬ (|(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| /
     ‖toPlane z‖ < ε)}
   have hS : S.Finite := (eventually_cofinite.1 (h.eventually (gt_mem_nhds hε)))
   let C := ∑ z ∈ insert 0 hS.toFinset,
-    |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)|
+    |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)|
   have hC : 0 ≤ C := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine ⟨C, hC, fun z => ?_⟩
   by_cases hz : z ∈ insert 0 hS.toFinset
   · exact (Finset.single_le_sum (f := fun z : ℤ × ℤ =>
-      |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)|) (fun _ _ => abs_nonneg _) hz).trans
+      |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)|) (fun _ _ => abs_nonneg _) hz).trans
       (le_add_of_nonneg_left (mul_nonneg hε.le (norm_nonneg _)))
   · have hz0 : z ≠ 0 := fun heq => hz (by simp [heq])
     have hnorm : 0 < ‖toPlane z‖ := norm_pos_iff.2 (Shape.toPlane_ne_zero hz0)
     have hzS : z ∉ S := fun hm => hz (Finset.mem_insert_of_mem (hS.mem_toFinset.2 hm))
-    have he : |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| < ε * ‖toPlane z‖ :=
+    have he : |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| < ε * ‖toPlane z‖ :=
       (div_lt_iff₀ hnorm).1 (not_not.1 hzS)
     exact he.le.trans (le_add_of_nonneg_right hC)
 
 /-- Uniform shape convergence implies vanishing normalized vertex-box error,
 for all nonnegative real radii. -/
 theorem tendsto_boundaryDeviation_div {μ : PlaneNorm} {ω : Config}
-    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| /
+    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| /
       ‖toPlane z‖) cofinite (𝓝 0)) :
     Tendsto (fun L : ℝ≥0 => boundaryDeviation μ ω L / (L : ℝ)) atTop (𝓝 0) := by
   apply Metric.tendsto_atTop.2

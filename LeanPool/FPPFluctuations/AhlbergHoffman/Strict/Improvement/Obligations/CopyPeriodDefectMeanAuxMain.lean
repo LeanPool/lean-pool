@@ -70,7 +70,8 @@ theorem ae_forward_eq (π : RoadPair P g n) (c : RoadCopy Λ)
     (R : AdmissibleRoad P n g.frame (copyDirection g c) ((g.s : ℝ) / 1000) π.U)
     (hrule : ∀ x : World π.U Λ, copyWalk π c x = translateWalk (R.rule (copyInput π c x)) c.shift)
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift) :
     ∀ᵐ x ∂(worldLaw P π.U Λ),
       forwardExcess f.h n x.1 (copyWalk π c x) (copyCut π c x 0) (copyCut π c x 1) =
@@ -83,8 +84,8 @@ theorem ae_forward_eq (π : RoadPair P g n) (c : RoadCopy Λ)
     c.shift) x.1
     (x.2 c.label).2) (copyWalk π c x) (fun k => (mixConfig_of_mem (hx k) _ _).symm)]
   rw [hrule x]
-  have hv : ∀ m : ℤ, (translateWalk (R.rule (copyInput π c x)) c.shift).1.1 (m + (0 : ℤ)) =
-      (R.rule (copyInput π c x)).1.1 m + c.shift := fun m => by
+  have hv : ∀ m : ℤ, (translateWalk (R.rule (copyInput π c x)) c.shift).val.1 (m + (0 : ℤ)) =
+      (R.rule (copyInput π c x)).val.1 m + c.shift := fun m => by
     simp only [add_zero]
     rfl
   have := forwardExcess_reindex f.h n
@@ -102,7 +103,8 @@ theorem integral_defect_zero {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
       π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞) :
     ∫ x, occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x 0) (copyCut π c x 1)
@@ -172,7 +174,8 @@ theorem integral_defect_eq {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF :
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
       π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞) (i : ℤ) :
     ∫ x, occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x i) (copyCut π c x (i + 1))

@@ -97,7 +97,7 @@ private theorem upperLarge_chord_indep {F : Measure ℝ≥0} [IsProbabilityMeasu
 
 private theorem upperLarge_chord_cover (F : Measure ℝ≥0) (α a c : ℝ) (μ : PtNorm 1)
     (n k : ℕ) (y : ℤ) (hk : k ≠ 0) (hnk : 4 ≤ (n : ℝ) / k) (ht : |(y : ℝ) / n| ≤ 2)
-    {Q : ℝ} (hQ₀ : 0 < Q) (hR : (k : ℝ) * (3 * μ.1 (pt2 0 1)) ≤ Q / 8) :
+    {Q : ℝ} (hQ₀ : 0 < Q) (hR : (k : ℝ) * (3 * μ.val (pt2 0 1)) ≤ Q / 8) :
     let t := (y : ℝ) / n
     let p := scLargeUpperVertex n k y
     let centre (i : Fin k) := (scLargeUpperLength n k i : ℝ) *
@@ -107,7 +107,7 @@ private theorem upperLarge_chord_cover (F : Measure ℝ≥0) (α a c : ℝ) (μ 
     {ω | Q / 4 < (passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ t} ⊆
       {ω | (1 : ℝ) / 8 < ∑ i, max 0 (E i ω)} := by
   intro t p centre U E
-  let R : ℝ := (k : ℝ) * (3 * μ.1 (pt2 0 1))
+  let R : ℝ := (k : ℝ) * (3 * μ.val (pt2 0 1))
   let d : ℝ := 1 / 8
   intro ω hω
   have hp := scLargeUpper_passage_le_sum p ω k
@@ -266,7 +266,7 @@ theorem upper_large_upperDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let η := κ / (2 * k * b * ((k : ℝ) ^ ρ * d))
   let ε : ℝ := min (1 / (4 * (k : ℝ))) η
   have hε : 0 < ε := lt_min (by positivity) (by positivity)
-  let R : ℝ := (k : ℝ) * (3 * μ.1 (pt2 0 1))
+  let R : ℝ := (k : ℝ) * (3 * μ.val (pt2 0 1))
   -- A large record amplitude enforces the ratio bound and absorbs rounding.
   let A₁ := max 1
     (max (3 * B₀ * (1 / ε + 1) / q) (max (8 * R / q) (3 * ((k : ℝ) ^ ρ) ^ 2 / q ^ 2)))

@@ -62,13 +62,13 @@ theorem anyWalk_eq_translate {a b a' b' : ℤ × ℤ} (z : ℤ × ℤ) (γ : gri
 variable {π : RoadPair P g n} {φ : ℝ} {z : ℤ × ℤ} {kb kG : ℤ} {w : World π.U (Bool × ℤ)}
 
 theorem Good.vertex_wall (hg : Good π φ z kb kG w) (j a : ℤ) :
-    (copyWalk π (gridRoad g n φ (true, j + kb)) w).1.1 a =
-      (copyWalk π (gridRoad g n φ (true, j)) (Tg π z kb w)).1.1 a + z := by
+    (copyWalk π (gridRoad g n φ (true, j + kb)) w).val.1 a =
+      (copyWalk π (gridRoad g n φ (true, j)) (Tg π z kb w)).val.1 a + z := by
   simpa using (hg.walls j).walk.1 a
 
 theorem Good.vertex_wall_succ (hg : Good π φ z kb kG w) (j a : ℤ) :
-    (copyWalk π (gridRoad g n φ (true, j + kb + 1)) w).1.1 a =
-      (copyWalk π (gridRoad g n φ (true, j + 1)) (Tg π z kb w)).1.1 a + z := by
+    (copyWalk π (gridRoad g n φ (true, j + kb + 1)) w).val.1 a =
+      (copyWalk π (gridRoad g n φ (true, j + 1)) (Tg π z kb w)).val.1 a + z := by
   rw [show j + kb + 1 = j + 1 + kb by ring]
   exact hg.vertex_wall (j + 1) a
 

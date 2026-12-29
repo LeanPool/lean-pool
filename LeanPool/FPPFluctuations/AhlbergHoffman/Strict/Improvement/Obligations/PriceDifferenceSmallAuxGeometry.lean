@@ -85,7 +85,7 @@ theorem abCoord_midpoint (g : RoadGeometry f) (c : ℝ) (a b : ℤ × ℤ) (i : 
   rw [this, CommonPointExistsAux.coord_smul, abCoord_add]
   ring
 
-theorem abCoord_edgeMidpoint (g : RoadGeometry f) (c : ℝ) {e : Edge} {a b : ℤ × ℤ} (h : e.1 = s(a,
+theorem abCoord_edgeMidpoint (g : RoadGeometry f) (c : ℝ) {e : Edge} {a b : ℤ × ℤ} (h : e.val = s(a,
   b))
     (i : Fin 2) :
     abCoord g (c • edgeMidpoint e) i = (abCoord g (c • toPlane a) i + abCoord g (c • toPlane b) i)
@@ -128,7 +128,7 @@ theorem region_edge_coords (g : RoadGeometry f) (n : ℕ+) (j : ℤ) {R : ℤ ×
         abCoord g ((1 / (n : ℝ)) • toPlane v) 0 - (j : ℝ) ≤ 1 / 4 ∧
         |uyCoord g ((1 / (n : ℝ)) • toPlane v) 1 - ((j : ℝ) + 7 / 16) * (g.s : ℝ)| ≤
           (g.s : ℝ) / 40))
-    {e : Edge} (he : ∀ v ∈ e.1, R v) :
+    {e : Edge} (he : ∀ v ∈ e.val, R v) :
     (j : ℝ) + 1 / 8 ≤ abCoord g ((1 / (n : ℝ)) • edgeMidpoint e) 0 ∧
       abCoord g ((1 / (n : ℝ)) • edgeMidpoint e) 0 ≤ (j : ℝ) + 1 / 4 ∧
       (3 / 16 - 1 / 40) * (g.s : ℝ) ≤ abCoord g ((1 / (n : ℝ)) • edgeMidpoint e) 1 := by
@@ -201,7 +201,7 @@ theorem geom_of_region (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (j : ℤ) {R :
         40))
     (hex : ∀ (j' : ℤ) (i : Fin 2), ∃ z : ℤ, ((n : ℝ) • ((j' : ℝ) • directionA g + φ • directionB g))
     i = z)
-    (hKs : 10 * latticeConstant g ≤ (g.s : ℝ) * n) {E : Set Edge} (hE : ∀ e ∈ E, ∀ v ∈ e.1, R v) :
+    (hKs : 10 * latticeConstant g ≤ (g.s : ℝ) * n) {E : Set Edge} (hE : ∀ e ∈ E, ∀ v ∈ e.val, R v) :
     Geom g n φ j E := by
   have hs := s_lt_quarter g
   have hs0 := s_pos' g
@@ -264,20 +264,21 @@ theorem frame_step_le (g : RoadGeometry f) {u v : ℤ × ℤ} (h : grid.Adj u v)
 theorem wall_vertex_xi (π : RoadPair P g n) (φ : ℝ) (j : ℤ) {w : World π.U (Bool × ℤ)}
     (hex : ∀ i : Fin 2, ∃ z : ℤ, ((n : ℝ) • ((j : ℝ) • directionA g + φ • directionB g)) i = z)
     (htr : Track π (gridRoad g n φ (true, j)) w) (a : ℤ) :
-    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a)) 0 - j| ≤
+    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a)) 0 - j|
+        ≤
       2 * ((g.s : ℝ) / 1000) + 3 * latticeConstant g / n := by
   have hn : (0 : ℝ) < n := by positivity
   obtain ⟨t, ht⟩ := htr a
-  have hmid : edgeMidpoint (⟨s((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a,
-        (copyWalk π (gridRoad g n φ (true, j)) w).1.1 (a + 1)),
-        (copyWalk π (gridRoad g n φ (true, j)) w).2.1 a⟩ : Edge) =
-      midpoint ℝ (toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a))
-        (toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 (a + 1))) :=
+  have hmid : edgeMidpoint (⟨s((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a,
+        (copyWalk π (gridRoad g n φ (true, j)) w).val.1 (a + 1)),
+        (copyWalk π (gridRoad g n φ (true, j)) w).property.1 a⟩ : Edge) =
+      midpoint ℝ (toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a))
+        (toPlane ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 (a + 1))) :=
     CopyWindowLocal.edgeMidpoint_eq rfl
   rw [hmid, copyDirection_wall] at ht
-  have hadj := (copyWalk π (gridRoad g n φ (true, j)) w).2.1 a
-  generalize (copyWalk π (gridRoad g n φ (true, j)) w).1.1 a = u at ht hadj ⊢
-  generalize (copyWalk π (gridRoad g n φ (true, j)) w).1.1 (a + 1) = v at ht hadj ⊢
+  have hadj := (copyWalk π (gridRoad g n φ (true, j)) w).property.1 a
+  generalize (copyWalk π (gridRoad g n φ (true, j)) w).val.1 a = u at ht hadj ⊢
+  generalize (copyWalk π (gridRoad g n φ (true, j)) w).val.1 (a + 1) = v at ht hadj ⊢
   have h1 := abs_abCoord_zero_le g ((1 / (n : ℝ)) • midpoint ℝ (toPlane u) (toPlane v) -
     ((1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j)).shift + t • directionB g))
   have e1 : abCoord g ((1 / (n : ℝ)) • midpoint ℝ (toPlane u) (toPlane v) -

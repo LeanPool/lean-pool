@@ -91,7 +91,7 @@ theorem crossingVertex_eq_of_agree (π : RoadPair P g n) (cA cB : RoadCopy Λ) (
 -/
 theorem forward_reindex {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ : ℤ}
     (h : WindowAgree p q ω ω' A B κ) (hh : Plane →L[ℝ] ℝ) (n : ℕ+) {a b : ℤ}
-    (ha : A ≤ p.1.2 a) (hab : a ≤ b) (hb : p.1.2 b < B) :
+    (ha : A ≤ p.val.2 a) (hab : a ≤ b) (hb : p.val.2 b < B) :
     forwardExcess hh n ω' q ((a + κ : ℤ) : ℝ) ((b + κ : ℤ) : ℝ) = forwardExcess hh n ω p a b := by
   have h1 : cutParameter p A ≤ (a : ℝ) := (cutParameter_le_iff p A a).mpr ha
   have h2 : (a : ℝ) ≤ b := by exact_mod_cast hab
@@ -126,9 +126,10 @@ theorem tB_add (g : RoadGeometry f) (n : ℕ+) (i j j' : ℤ) :
 clocks.
 -/
 theorem le_of_clock_sep {p : ParametrizedWalk} {a b : ℤ} {ta tb r : ℝ} (hr : 12 * r < 1)
-    (ha : |p.1.2 a - ta| ≤ 6 * r) (hb : |p.1.2 b - tb| ≤ 6 * r) (hsep : ta + 1 ≤ tb) : a ≤ b := by
+    (ha : |p.val.2 a - ta| ≤ 6 * r) (hb : |p.val.2 b - tb| ≤ 6 * r) (hsep : ta + 1 ≤ tb) : a ≤
+        b := by
   by_contra hcon
-  have h1 : p.1.2 ((b : ℤ) : ℝ) ≤ p.1.2 ((a : ℤ) : ℝ) := by
+  have h1 : p.val.2 ((b : ℤ) : ℝ) ≤ p.val.2 ((a : ℤ) : ℝ) := by
     apply clock_monotone p
     exact_mod_cast (not_le.mp hcon).le
   have := abs_le.mp ha
@@ -172,16 +173,17 @@ j')
       ((i' : ℝ) • directionA g + (j' : ℝ) • directionB g) y with _ | ⟨a₃, b₃⟩
   · simp
   simp only [Option.map_some]
-  have hs1a : |(copyWalk π (gridRoad g n 0 (false, j)) y).1.2 a₁ - tA g n j i| ≤ 6 * ((g.s : ℝ) /
+  have hs1a : |(copyWalk π (gridRoad g n 0 (false, j)) y).val.2 a₁ - tA g n j i| ≤ 6 * ((g.s : ℝ) /
   1000) :=
     (crossingIdx_spec (r := (g.s : ℝ) / 1000) hc1).1
-  have hs2a : |(copyWalk π (gridRoad g n 0 (false, j)) y).1.2 a₂ - tA g n j i'| ≤ 6 * ((g.s : ℝ) /
+  have hs2a : |(copyWalk π (gridRoad g n 0 (false, j)) y).val.2 a₂ - tA g n j i'| ≤ 6 * ((g.s : ℝ) /
   1000) :=
     (crossingIdx_spec (r := (g.s : ℝ) / 1000) hc2).1
-  have hs2b : |(copyWalk π (gridRoad g n 0 (true, i')) y).1.2 b₂ - tB g n i' j| ≤ 6 * ((g.s : ℝ) /
+  have hs2b : |(copyWalk π (gridRoad g n 0 (true, i')) y).val.2 b₂ - tB g n i' j| ≤ 6 * ((g.s : ℝ) /
   1000) :=
     (crossingIdx_spec (r := (g.s : ℝ) / 1000) hc2).2
-  have hs3b : |(copyWalk π (gridRoad g n 0 (true, i')) y).1.2 b₃ - tB g n i' j'| ≤ 6 * ((g.s : ℝ) /
+  have hs3b : |(copyWalk π (gridRoad g n 0 (true, i')) y).val.2 b₃ - tB g n i' j'| ≤ 6 *
+      ((g.s : ℝ) /
   1000) :=
     (crossingIdx_spec (r := (g.s : ℝ) / 1000) hc3).2
   have h6 := six_mul_le_one g
@@ -226,7 +228,7 @@ j')
 def Tracks (g : RoadGeometry f) (n : ℕ+) (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U Λ) :
 Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c y) u -
-    (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c y).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
+    (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c y).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
     1000
 
 /-- If the radius-`11` tubes of the four grid roads miss `I`, the grid journey excess of `mergeWorld

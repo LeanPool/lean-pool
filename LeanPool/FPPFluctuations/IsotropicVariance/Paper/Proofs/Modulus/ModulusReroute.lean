@@ -264,10 +264,12 @@ theorem modulusSup_le_phi (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) {Bd 
     Real.iSup_le (fun v₁ => Real.iSup_le (fun hd => ?_) hc) hc) hc) hc) hc
   rw [abs_le]
   constructor
-  · have := modulus_one_side_phi (δ := δ) X hb hBd hBd0 H hR₁ hR₂ ω hgood u.2 u₁.2 v.2 v₁.2
+  · have := modulus_one_side_phi (δ := δ) X hb hBd hBd0 H hR₁ hR₂ ω hgood u.property u₁.property
+        v.property v₁.property
       (by rw [dist_comm]; exact hd.1) (by rw [dist_comm]; exact hd.2)
     linarith only [this]
-  · have := modulus_one_side_phi X hb hBd hBd0 H hR₁ hR₂ ω hgood u₁.2 u.2 v₁.2 v.2 hd.1 hd.2
+  · have := modulus_one_side_phi X hb hBd hBd0 H hR₁ hR₂ ω hgood u₁.property u.property v₁.property
+        v.property hd.1 hd.2
     linarith only [this]
 
 end IsotropicVariance.Paper.Proofs.Modulus

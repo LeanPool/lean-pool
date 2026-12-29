@@ -55,7 +55,7 @@ private theorem corCross_exists_small_window (F : Measure ℝ≥0) [IsProbabilit
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {r : ℝ} (hr : 0 < r) :
     ∃ B : ℝ, 0 < B ∧ ∀ k : ℤ, |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0},
@@ -80,15 +80,15 @@ private theorem corCross_exists_small_window (F : Measure ℝ≥0) [IsProbabilit
   have hA₁ : aMax / 2 < A := hmid.trans_le (min_le_left _ _)
   have hA₂ : aMax / 2 < A' := hmid.trans_le (min_le_right _ _)
   have hboundTerm (n : ℕ) : corRateTerm P μ k z (aMax / 2) n ≤ (Λ : EReal) := by
-    let d : ℝ := (n + 1 : ℝ) * corRadius k z.1
-    have hd : 0 < d := mul_pos (by positivity) (Nat.cast_pos.mpr (corRadius_pos k z.2))
-    have hpow : p ^ (3 * corRadius k z.1 * (n + 1)) ≤
-        P (corFreeEvent 0 ((n + 1) • z.1)
-          (((n + 1 : ℕ) : ℝ) * (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1))) :=
-      (pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.1 _ hA₁ (n + 1))
+    let d : ℝ := (n + 1 : ℝ) * corRadius k z.val
+    have hd : 0 < d := mul_pos (by positivity) (Nat.cast_pos.mpr (corRadius_pos k z.property))
+    have hpow : p ^ (3 * corRadius k z.val * (n + 1)) ≤
+        P (corFreeEvent 0 ((n + 1) • z.val)
+          (((n + 1 : ℕ) : ℝ) * (μ.val (point z.val) - (aMax / 2) * corRadius k z.val))) :=
+      (pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.val _ hA₁ (n + 1))
     have hlog := ENNReal.log_monotone hpow
     rw [ENNReal.log_pow, ENNReal.log_pos_real hp.ne' hpTop] at hlog
-    have hcost : corFreeCost P z.1 (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1)
+    have hcost : corFreeCost P z.val (μ.val (point z.val) - (aMax / 2) * corRadius k z.val)
         (n + 1) ≤ ((Λ * d : ℝ) : EReal) := by
       have h := EReal.neg_le_neg_iff.mpr hlog
       rw [← EReal.coe_coe_eq_natCast, ← EReal.coe_mul, ← EReal.coe_neg] at h
@@ -138,27 +138,27 @@ private theorem corCross_exists_small_window (F : Measure ℝ≥0) [IsProbabilit
 
 private theorem corCross_endpoint_bound {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) {B : ℝ} (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.1 x ≤ B * ‖x‖)
+    (μ : PtNorm 1) {B : ℝ} (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.val x ≤ B * ‖x‖)
     (hzero : ∀ (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ), a < 0 →
       Tendsto (corRateTerm P μ 0 z a) atTop (𝓝 0))
     {k : ℤ} (hk : |k| ≤ 1) (z : {z : Vertex 1 // z ≠ 0})
     {b h S M₀ : ℝ} (hh : 0 < h) (hb : 0 < b)
-    (hr : (((99 / 100 : ℝ) * b * h / corRadius k z.1 : ℝ) : EReal) ≤
-      corRate P μ k z ((S - (M₀ + 12 * B + 2) * h) / corRadius k z.1))
-    {u v : Vertex 1} (hu : u ∈ corTube k z.1 h) (hv : v ∈ corTube k z.1 h) :
-    P (corFreeEvent u v (μ.1 (point (v - u)) - (S - M₀ * h) + h)) ≤
+    (hr : (((99 / 100 : ℝ) * b * h / corRadius k z.val : ℝ) : EReal) ≤
+      corRate P μ k z ((S - (M₀ + 12 * B + 2) * h) / corRadius k z.val))
+    {u v : Vertex 1} (hu : u ∈ corTube k z.val h) (hv : v ∈ corTube k z.val h) :
+    P (corFreeEvent u v (μ.val (point (v - u)) - (S - M₀ * h) + h)) ≤
       ENNReal.ofReal (Real.exp (-((98 / 100 : ℝ) * b * h))) := by
-  let ℓ : ℝ := corRadius k z.1
+  let ℓ : ℝ := corRadius k z.val
   let a' := (S - (M₀ + 12 * B + 2) * h) / ℓ
-  have hℓ : 0 < ℓ := Nat.cast_pos.mpr (corRadius_pos k z.2)
+  have hℓ : 0 < ℓ := Nat.cast_pos.mpr (corRadius_pos k z.property)
   have hwork (x y : Vertex 1)
-      (hg : μ.1 (point (y - x)) + μ.1 (point (z.1 - (y - x))) ≤
-        μ.1 (point z.1) + (12 * B) * h) :
-      P (corFreeEvent x y (μ.1 (point (y - x)) - (S - M₀ * h) + h)) ≤
+      (hg : μ.val (point (y - x)) + μ.val (point (z.val - (y - x))) ≤
+        μ.val (point z.val) + (12 * B) * h) :
+      P (corFreeEvent x y (μ.val (point (y - x)) - (S - M₀ * h) + h)) ≤
         ENNReal.ofReal (Real.exp (-((98 / 100 : ℝ) * b * h))) := by
     rw [corCross_freeEvent_translate hP]
-    have hbudget : μ.1 (point (y - x)) - (S - M₀ * h) + h +
-        (μ.1 (point (z.1 - (y - x))) + h) ≤ μ.1 (point z.1) - a' * ℓ := by
+    have hbudget : μ.val (point (y - x)) - (S - M₀ * h) + h +
+        (μ.val (point (z.val - (y - x))) + h) ≤ μ.val (point z.val) - a' * ℓ := by
       dsimp only [a']
       rw [div_mul_cancel₀ _ hℓ.ne']
       linarith only [hg]
@@ -169,7 +169,7 @@ private theorem corCross_endpoint_bound {F : Measure ℝ≥0} [IsProbabilityMeas
   rcases corCross_chord_cost μ hB hμ hk hu hv with hg | hg
   · exact hwork u v hg
   · rw [corCross_freeEvent_reverse u v]
-    have he : μ.1 (point (v - u)) = μ.1 (point (u - v)) := by
+    have he : μ.val (point (v - u)) = μ.val (point (u - v)) := by
       have E : point (v - u) = -point (u - v) := by
         rw [point_sub, point_sub, neg_sub]
       rw [E, map_neg_eq_map]
@@ -181,25 +181,25 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ M₀ : ℝ, 1 ≤ M₀ →
     ∃ aMax C M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ M₀ ≤ M ∧
       ∀ k : ℤ, |k| ≤ 1 → ∀ (b L h : ℝ), 0 < b → b ≤ 1 → 2 ≤ L →
       C * (L / b) ^ D ≤ h →
-      ∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ⌈L * h⌉₊ →
+      ∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ⌈L * h⌉₊ →
       ∀ a ∈ Ioo 0 aMax,
         corRate P μ k z a = ((b * h / ⌈L * h⌉₊ : ℝ) : EReal) →
         (∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
           corRate P μ k z t ≤ corRate P μ k z s +
             ((b / (100 * M) * (t - s) : ℝ) : EReal)) →
         let S : ℝ := a * ⌈L * h⌉₊
-        2 * M₀ * h ≤ S ∧ S ≤ μ.1 (point z.1) / 2 ∧
+        2 * M₀ * h ≤ S ∧ S ≤ μ.val (point z.val) / 2 ∧
         ENNReal.ofReal (Real.exp (-((11 / 10 : ℝ) * b * h))) ≤
-          P (corCheapPath (corInternalEdges (corTube k z.1 h)) 0 z.1
-            (μ.1 (point z.1) - S + h)) ∧
-        P (corCheapPair μ univ (corTube k z.1 h) (S - M₀ * h)) ≤
+          P (corCheapPath (corInternalEdges (corTube k z.val h)) 0 z.val
+            (μ.val (point z.val) - S + h)) ∧
+        P (corCheapPair μ univ (corTube k z.val h) (S - M₀ * h)) ≤
           ENNReal.ofReal (Real.exp (-((17 / 10 : ℝ) * b * h))) := by
   obtain ⟨At, rMax, Ct, Dt, hAt, hrMax, _, _, htube⟩ :=
     corCheapPath_tube_lower F hexp hzero hgap P hP μ hμ
@@ -220,8 +220,8 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
   have hMK : M₀ ≤ M := by dsimp [M, K]; linarith only [hB]
   refine ⟨A, C, M, hA, hC, hMK, ?_⟩
   intro k hk b L h hb hb₁ hL hh z hz a ha haRate hsec S
-  let ℓ : ℝ := corRadius k z.1
-  have hℓ : 0 < ℓ := Nat.cast_pos.mpr (corRadius_pos k z.2)
+  let ℓ : ℝ := corRadius k z.val
+  have hℓ : 0 < ℓ := Nat.cast_pos.mpr (corRadius_pos k z.property)
   have hz' : ℓ = (⌈L * h⌉₊ : ℝ) := congrArg (fun n : ℕ => (n : ℝ)) hz
   have hS : S = a * ℓ := by dsimp only [S]; rw [hz']
   have hr : corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) := by rwa [hz']
@@ -247,10 +247,10 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
   have hs₀ : 2 * M₀ * h ≤ S := by
     refine le_trans (mul_le_mul_of_nonneg_right ?_ hh₀.le) hlarge
     linarith only [hMK, hM₀]
-  have hs₁ : S ≤ μ.1 (point z.1) / 2 := by
-    have hrad := corCross_radius_le_norm hk (point z.1)
+  have hs₁ : S ≤ μ.val (point z.val) / 2 := by
+    have hrad := corCross_radius_le_norm hk (point z.val)
     rw [corPointRadius_point] at hrad
-    have hnorm' := (hnorm (point z.1)).1
+    have hnorm' := (hnorm (point z.val)).1
     have ha' : a ≤ lo / 4 := ha.2.le.trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
     rw [hS]
@@ -267,8 +267,8 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))⟩
     have hlow := htube k hk z a haAt δ hδ h hwidth hhℓ (hwindow k hk z a haAw)
     change ENNReal.ofReal (Real.exp (-ℓ * ((corRate P μ k z a).toReal + δ))) ≤
-      P (corCheapPath (corInternalEdges (corTube k z.1 h)) 0 z.1
-        (μ.1 (point z.1) - a * ℓ + δ * ℓ)) at hlow
+      P (corCheapPath (corInternalEdges (corTube k z.val h)) 0 z.val
+        (μ.val (point z.val) - a * ℓ + δ * ℓ)) at hlow
     have hprice : -ℓ * ((corRate P μ k z a).toReal + δ) = -(b * h) - δ * ℓ := by
       rw [hr, EReal.toReal_coe]
       field_simp
@@ -303,21 +303,21 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
         ((EReal.bot_lt_coe 0).trans_le (hfin s hsa).1).ne', EReal.coe_le_coe_iff]
       linarith only [hsec', show (99 / 100 : ℝ) * b * h / ℓ =
         b * h / ℓ - (b * h / ℓ) / 100 by ring]
-    let T := corTube k z.1 h
+    let T := corTube k z.val h
     let p := ENNReal.ofReal (Real.exp (-((98 / 100 : ℝ) * b * h)))
-    have hsub : T ⊆ corBox k 0 (2 * corRadius k z.1) := corCross_tube_subset_box hhℓ
+    have hsub : T ⊆ corBox k 0 (2 * corRadius k z.val) := corCross_tube_subset_box hhℓ
     have hT : T.Finite := (corBox_finite _ _ _).subset hsub
-    have hp (u v : T) : P (corFreeEvent u.1 v.1
-        (μ.1 (point (v.1 - u.1)) - (S - M₀ * h) + h)) ≤ p :=
+    have hp (u v : T) : P (corFreeEvent u.val v.val
+        (μ.val (point (v.val - u.val)) - (S - M₀ * h) + h)) ≤ p :=
       corCross_endpoint_bound hP μ hB.le (fun x => (hnorm x).2) hzero hk z hh₀ hb
-        hrate u.2 v.2
-    have hcard : T.ncard ≤ (4 * corRadius k z.1 + 1) ^ 2 := by
+        hrate u.property v.property
+    have hcard : T.ncard ≤ (4 * corRadius k z.val + 1) ^ 2 := by
       apply (Set.ncard_le_ncard hsub (corBox_finite _ _ _)).trans
-      convert corBox_ncard_le k 0 (2 * corRadius k z.1) using 2
+      convert corBox_ncard_le k 0 (2 * corRadius k z.val) using 2
       ring
     have hcount : (T.ncard : ℝ≥0∞) ^ 4 ≤ ENNReal.ofReal ((4 * ℓ + 1) ^ 8) := by
       calc
-        _ ≤ ((((4 * corRadius k z.1 + 1) ^ 2 : ℕ) : ℝ≥0∞)) ^ 4 :=
+        _ ≤ ((((4 * corRadius k z.val + 1) ^ 2 : ℕ) : ℝ≥0∞)) ^ 4 :=
           pow_le_pow_left (by exact_mod_cast hcard) _
         _ = _ := by
           rw [← Nat.cast_pow, ← ENNReal.ofReal_natCast]
@@ -336,10 +336,10 @@ theorem cor_exists_one_vs_two (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         let L := Real.exp (b ^ (-D))
         ∀ h : ℝ, L ^ E ≤ h → ∀ k : ℤ, |k| ≤ 1 →
         ∀ z : Vertex 1, corRadius k z = ⌈L * h⌉₊ →
-          ∃ S : ℝ, 2 * M * h ≤ S ∧ S ≤ μ.1 (point z) / 2 ∧
+          ∃ S : ℝ, 2 * M * h ≤ S ∧ S ≤ μ.val (point z) / 2 ∧
             ENNReal.ofReal (Real.exp (-((11 / 10 : ℝ) * b * h))) ≤
               P (corCheapPath (corInternalEdges (corTube k z h)) 0 z
-                (μ.1 (point z) - S + h)) ∧
+                (μ.val (point z) - S + h)) ∧
             P (corCheapPair μ univ (corTube k z h) (S - M * h)) ≤
               ENNReal.ofReal (Real.exp (-((17 / 10 : ℝ) * b * h))) := by
   obtain ⟨A, d₀, hA, hd₀, hsec⟩ := corRate_small_secants F hexp hatom P hP μ hμ

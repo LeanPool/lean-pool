@@ -163,12 +163,12 @@ theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht�
       (hfin : angle (σ • (point y - point p)) (pt2 1 t₀) ≤ F' * ‖point y - point p‖ ^ (-β))
       (hup : ∀ j ≤ γ.length, ∀ R : ℝ, l ≤ R → ‖point (γ.getVert j) - point p‖ ≤ R →
         |(point (γ.getVert j) - point p).snd 0| ≤ 2 * |(point (γ.getVert j) - point p).fst| →
-        (walkCost ω (γ.take j) : ℝ) ≤ μ.1 (point (γ.getVert j) - point p) + (A + H) * R ^ a)
+        (walkCost ω (γ.take j) : ℝ) ≤ μ.val (point (γ.getVert j) - point p) + (A + H) * R ^ a)
       (z : Vertex 1) (hz : z ∈ γ.support) (hzl : l ≤ ‖point z - point p‖) :
       angle (σ • (point z - point p)) (pt2 1 t₀) ≤ ‖point z - point p‖ ^ (-η) := by
     have hs : |σ| = 1 := by rcases hσ with rfl | rfl <;> norm_num
     have hn (w : Pt 1) : ‖σ • w‖ = ‖w‖ := by rw [norm_smul, Real.norm_eq_abs, hs, one_mul]
-    have hμ (w : Pt 1) : μ.1 (σ • w) = μ.1 w := by
+    have hμ (w : Pt 1) : μ.val (σ • w) = μ.val w := by
       rw [map_smul_eq_mul, Real.norm_eq_abs, hs, one_mul]
     let x (i : ℕ) := σ • (point (γ.getVert i) - point p)
     have hrad (i : ℕ) : ‖x i‖ = ‖point (γ.getVert i) - point p‖ := hn _

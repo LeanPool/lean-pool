@@ -64,7 +64,7 @@ private theorem powContact_tsum_dyadic (j : ℕ) (g : ℕ → ℝ≥0∞) :
   classical
   let e : ℕ ≃ {i : ℕ // j ≤ i} :=
     { toFun := fun i => ⟨j + i, Nat.le_add_right j i⟩
-      invFun := fun i => i.1 - j
+      invFun := fun i => i.val - j
       left_inv := fun i => by change j + i - j = i; omega
       right_inv := fun i => Subtype.ext (by
         change j + (i.val - j) = i.val
@@ -115,7 +115,7 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
       F {0} < ENNReal.ofReal (bondCriticalProb 1) →
       (∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
         ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) →
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) →
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
       IsIIDWeights P F → ∀ (μ : PtNorm 1), IsTimeConstant P μ →
       ∀ (κ : ℝ), 0 < κ →
@@ -128,7 +128,7 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
             let R : ℕ := 2 ^ j
             let ℓ := ⌈L * h⌉₊
             C * ℓ ≤ (R : ℝ) →
-            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
               ∃ a ∈ Ioo 0 aMax,
                 corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
                 ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
@@ -232,7 +232,7 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
     have hx₀ : 0 < x := zero_lt_one.trans_le hx₁
     have hLx : 0 < L x * x := mul_pos ((by norm_num : (0 : ℝ) < 2).trans_le hL) hx₀
     have hℓ : 0 < (ℓ : ℝ) := hLx.trans_le (Nat.le_ceil _)
-    have hrate (z : {z : Vertex 1 // z ≠ 0}) (_hz : corRadius k z.1 = ℓ) :
+    have hrate (z : {z : Vertex 1 // z ≠ 0}) (_hz : corRadius k z.val = ℓ) :
         ∃ v ∈ Ioo 0 m₁, corRate P μ k z v = ((b x * x / ℓ : ℝ) : EReal) ∧
           ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ v →
             corRate P μ k z t ≤ corRate P μ k z s +

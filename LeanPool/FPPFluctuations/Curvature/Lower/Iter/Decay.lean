@@ -501,7 +501,7 @@ theorem windowWidth_initial_of_useful_of_inputs
           BddBelow (derivWindow μ q l) ∧
           deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
           deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-          (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+          (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
           c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
           windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
           ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -570,7 +570,7 @@ theorem windowWidth_final_of_contactBound_of_inputs
           BddBelow (derivWindow μ q l) ∧
           deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
           deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-          (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+          (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
           c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
           windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
           ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →

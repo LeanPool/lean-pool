@@ -84,7 +84,8 @@ private theorem pressure_cellMin_attained (X : Setting.{u} 1) (L A r h : ℝ) (h
   refine ⟨p.1, hp.1, p.2, hp.2, le_antisymm ?_ ?_⟩
   · exact pressure_cellInf_le hc ⟨p.1, by rw [← pressureCell_zero]; exact hp.1⟩ ⟨p.2, hp.2⟩
   · refine le_pressure_cellInf (by linarith only [hh]) (by linarith only [hh]) fun x y => ?_
-    exact hmin ⟨by change ↑x ∈ pressureCell h 0; rw [pressureCell_zero]; exact x.2, y.2⟩
+    exact hmin ⟨by change ↑x ∈ pressureCell h 0; rw [pressureCell_zero]; exact x.property,
+        y.property⟩
 
 private theorem pressure_grid_center_slope {h q W B r L : ℝ} {j : ℤ}
     (hh : 0 < h) (hq : 0 < q) (hW : 0 ≤ W)

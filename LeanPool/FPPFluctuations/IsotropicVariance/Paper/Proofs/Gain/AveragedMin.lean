@@ -149,7 +149,7 @@ theorem exists_F_version {b : ℝ} (hb : X.IsUpperBound b) (M : ℕ) {s : ℝ} (
   have heq : (fun x : A => slabSum b (X.ρ ω) M s τ x) = f ω := by
     funext x
     refine Finset.sum_congr rfl fun i _ => ?_
-    obtain ⟨h₁, h₂⟩ := mem_chainSlab_set_of_isAdmissible x.2 i
+    obtain ⟨h₁, h₂⟩ := mem_chainSlab_set_of_isAdmissible x.property i
     rw [IsotropicVariance.Paper.Proofs.Gain.chainSlab_of_lon_eq_zero s hτ] at h₁ h₂ ⊢
     rw [hω i _ h₁ _ h₂, max_eq_left (slabTime_nonneg X b _ ω _ _)]
     rfl

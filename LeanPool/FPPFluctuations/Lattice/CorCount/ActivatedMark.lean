@@ -124,7 +124,7 @@ theorem corCount_exists_mark_of_activated {k N : ℤ} {S T : Finset ℤ}
     {μ : PtNorm 1} {K₀ ℓ R C₃ : ℕ} {p : Vertex 1}
     (hk : |k| ≤ 1) (hN : 2 ≤ N) (hK₀ : 2 ≤ K₀) (hC₀ : 0 ≤ C₀)
     (hε : 0 ≤ ε) (ha : 0 < a) (hεa : 2 * ε ≤ a / 2)
-    (hμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.1 (point z))
+    (hμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.val (point z))
     (hC : 2 ≤ C) (hh : 1 ≤ h) (hhℓ : h ≤ ℓ) (hℓR : ℓ ≤ R) (hC₃ : 1 ≤ C₃)
     (hbox : C₂ + C ≤ a / 2 * C₃)
     (hp : corContact k N S T G H f h c ω p)

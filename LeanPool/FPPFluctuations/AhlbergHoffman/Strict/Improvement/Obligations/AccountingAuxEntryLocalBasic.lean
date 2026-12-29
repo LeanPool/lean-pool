@@ -308,8 +308,8 @@ parameters.
 -/
 theorem gridCrossing_spec (π : RoadPair P g n) {i j : ℤ} {k : ℤ × ℤ} {y : World π.U (Bool × ℤ)}
     (hk : gridCrossing π i j y = some k) :
-    |(copyWalk π (gridRoad g n 0 (false, j)) y).1.2 k.1 - tA g n j i| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π (gridRoad g n 0 (true, i)) y).1.2 k.2 - tB g n i j| ≤ 6 * ((g.s : ℝ) / 1000) :=
+    |(copyWalk π (gridRoad g n 0 (false, j)) y).val.2 k.1 - tA g n j i| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π (gridRoad g n 0 (true, i)) y).val.2 k.2 - tB g n i j| ≤ 6 * ((g.s : ℝ) / 1000) :=
       by
   obtain ⟨a, b⟩ := k
   exact crossingIdx_spec (r := (g.s : ℝ) / 1000) hk

@@ -71,8 +71,8 @@ private theorem reg_round_reciprocal {n : ℕ} (hn : 1 ≤ n) {t : ℝ} (ht : 1 
 
 private theorem reg_narrow_chart {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} (hP : IsIIDWeights P F) (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {K : ℝ} (hK : 1 ≤ K)
     (hrec : ∀ t : ℝ, 1 ≤ |t| → |t| ≤ 2 → ∀ s : ℝ, 1 ≤ s →
       scaleR μ s (|t|⁻¹) ≤ K * scaleR μ s t ∧ scaleR μ s t ≤ K * scaleR μ s (|t|⁻¹))
@@ -116,7 +116,7 @@ private theorem reg_narrow_chart {F : Measure ℝ≥0} [IsProbabilityMeasure F]
           slopeCost_eq_abs_mul_slopeCost_inv μ hswap hrefl (abs_pos.mp (zero_lt_one.trans ht₁'))
       · have htt : t < 0 := lt_of_le_of_ne ht₀ (abs_pos.mp (zero_lt_one.trans ht₁'))
         have hrefl' : slopeCost μ t⁻¹ = slopeCost μ u := by
-          change μ.1 (pt2 1 t⁻¹) = μ.1 (pt2 1 |t|⁻¹)
+          change μ.val (pt2 1 t⁻¹) = μ.val (pt2 1 |t|⁻¹)
           rw [abs_of_neg htt, inv_neg]
           exact hrefl 1 _
         rw [slopeCost_eq_abs_mul_slopeCost_inv μ hswap hrefl
@@ -211,14 +211,14 @@ theorem reg_passageTime_scaleR_bounds_wide_chart_of_inputs
     c ≤ c * L := le_mul_of_one_le_right hc.le hL
     _ = c₀ / 2 := hcL
     _ ≤ c₀ := half_le_self hc₀.le
-  let D := slopeCost μ 0 + μ.1 (pt2 0 1)
-  have hV : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  let D := slopeCost μ 0 + μ.val (pt2 0 1)
+  have hV : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   have hD : 0 ≤ D := add_nonneg (apply_nonneg _ _) hV
   have hcost (u : ℝ) (hu : |u| ≤ 1) : slopeCost μ u ≤ D := by
     have h := (le_abs_self (slopeCost μ u - slopeCost μ 0)).trans (abs_slopeCost_sub_le μ u 0)
     rw [sub_zero] at h
     have hmul := (mul_le_mul_of_nonneg_left hu hV).trans_eq (mul_one _)
-    change slopeCost μ u ≤ slopeCost μ 0 + μ.1 (pt2 0 1)
+    change slopeCost μ u ≤ slopeCost μ 0 + μ.val (pt2 0 1)
     linarith only [h, hmul]
   have hqpos : 0 < (c₀ / 2) * q := mul_pos (half_pos hc₀) hq
   have htend : Tendsto (fun s : ℝ => s ^ (1 / 4 : ℝ)) atTop atTop :=

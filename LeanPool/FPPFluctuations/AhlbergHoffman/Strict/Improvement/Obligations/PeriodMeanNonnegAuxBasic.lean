@@ -64,15 +64,15 @@ theorem measurable_cutPotential (h : Plane →L[ℝ] ℝ) (R : AdmissibleRoad P 
 containing both
 endpoints of the occurrence edge. -/
 theorem occurrencePotential_le_sum (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
-    (u : ℝ) (S : Finset (ℤ × ℤ)) (h0 : p.1.1 ⌊u⌋ ∈ S) (h1 : p.1.1 (⌊u⌋ + 1) ∈ S) :
+    (u : ℝ) (S : Finset (ℤ × ℤ)) (h0 : p.val.1 ⌊u⌋ ∈ S) (h1 : p.val.1 (⌊u⌋ + 1) ∈ S) :
     occurrencePotential h n ω p u ≤ ∑ z ∈ S, potential h n ω z := by
   have hθ0 : 0 ≤ u - (⌊u⌋ : ℤ) := Roads.occurrenceFraction_nonneg u
   have hθ1 : u - (⌊u⌋ : ℤ) ≤ 1 := Roads.occurrenceFraction_le_one u
   have hsum : ENNReal.ofReal (1 - (u - (⌊u⌋ : ℤ))) + ENNReal.ofReal (u - (⌊u⌋ : ℤ)) = 1 := by
     rw [← ENNReal.ofReal_add (sub_nonneg.2 hθ1) hθ0, sub_add_cancel, ENNReal.ofReal_one]
-  have e0 : potential h n ω (p.1.1 ⌊u⌋) ≤ ∑ z ∈ S, potential h n ω z :=
+  have e0 : potential h n ω (p.val.1 ⌊u⌋) ≤ ∑ z ∈ S, potential h n ω z :=
     Finset.single_le_sum (f := fun z => potential h n ω z) (fun _ _ => zero_le) h0
-  have e1 : potential h n ω (p.1.1 (⌊u⌋ + 1)) ≤ ∑ z ∈ S, potential h n ω z :=
+  have e1 : potential h n ω (p.val.1 (⌊u⌋ + 1)) ≤ ∑ z ∈ S, potential h n ω z :=
     Finset.single_le_sum (f := fun z => potential h n ω z) (fun _ _ => zero_le) h1
   unfold occurrencePotential
   calc
@@ -114,7 +114,7 @@ configuration.
 -/
 theorem occurrencePotential_reindex (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config)
     {p q : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
-    (hv : ∀ j : ℤ, p.1.1 (j + k) = q.1.1 j + z) (u : ℝ) :
+    (hv : ∀ j : ℤ, p.val.1 (j + k) = q.val.1 j + z) (u : ℝ) :
     occurrencePotential h n ω p (u + k) =
       occurrencePotential h n (ω ∘ Bridge.edgeShift z) q u := by
   have hf : u + (k : ℝ) - ((⌊u⌋ + k : ℤ) : ℝ) = u - (⌊u⌋ : ℤ) := by

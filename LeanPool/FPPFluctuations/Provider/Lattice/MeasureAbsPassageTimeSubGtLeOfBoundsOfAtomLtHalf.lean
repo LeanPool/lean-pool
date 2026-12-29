@@ -143,11 +143,11 @@ private theorem tails_large_threshold (F : Measure ℝ≥0) [IsProbabilityMeasur
   have hR : 0 ≤ R := norm_nonneg _
   have hRn : R ≤ 3 * n := by
     simpa only [R, point_zero, sub_zero] using tails_norm_point_vtx_le n y hy
-  have hcenter : μ.1 (point (vtx n y) - point 0) = g := by
+  have hcenter : μ.val (point (vtx n y) - point 0) = g := by
     rw [point_zero, sub_zero, norm_point_vtx_eq_mul_slopeCost μ n hn y]
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ 0 (vtx n y) hv
-  change μ.1 (point (vtx n y) - point 0) ≤ m at hlo
-  change m ≤ μ.1 (point (vtx n y) - point 0) + M * Real.sqrt R * Real.log (2 + R) at hhi
+  change μ.val (point (vtx n y) - point 0) ≤ m at hlo
+  change m ≤ μ.val (point (vtx n y) - point 0) + M * Real.sqrt R * Real.log (2 + R) at hhi
   rw [hcenter] at hlo hhi
   -- Above N the nonrandom error uses at most half the threshold.
   by_cases hnN : N ≤ (n : ℝ)

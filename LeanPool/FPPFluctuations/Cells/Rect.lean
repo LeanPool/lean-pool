@@ -110,7 +110,7 @@ private theorem rect_cellDev_aemeasurable {X : Setting.{u} 1} {M s : ℝ}
   intro ω
   refine ⟨(M + 1) * (2 * s), ?_⟩
   rintro _ ⟨⟨u, v⟩, rfl⟩
-  have huv := hd u u.2 v v.2
+  have huv := hd u u.property v v.property
   have hpass := (passTime_le_mul_dist hM hM₀ ω u v).trans
     (mul_le_mul_of_nonneg_left huv hM₀)
   change |X.passTime ω u v - dist (u : Pt 1) v| ≤ _

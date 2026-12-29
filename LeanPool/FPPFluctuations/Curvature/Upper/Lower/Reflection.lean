@@ -64,7 +64,7 @@ theorem upperLower_reflected_gap (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hζ : g ≤ slopeCost μ t - t * b₀) (hb : |b - b₀| ≤ Q / w) {z : Vertex 1}
     (hr : scCoordR n z ≤ -η) (hrneg : scCoordR n z < 0)
     (hy : |scCoordY t w z| ≤ H) :
-    scLinear μ t b z + 2 * g * η * n - Q * H ≤ μ.1 (point z) := by
+    scLinear μ t b z + 2 * g * η * n - Q * H ≤ μ.val (point z) := by
   have hz : (z.1 : ℝ) < 0 := by
     have h := (div_lt_iff₀ hn).mp hrneg
     simpa only [zero_mul] using h
@@ -125,7 +125,7 @@ theorem upperLower_measure_crude_box (F : Measure ℝ≥0) [IsProbabilityMeasure
     ∃ a : ℝ, 0 < a ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       P {ω | ∃ p z : Vertex 1, ‖point p‖ ≤ K * n ∧ ‖point z‖ ≤ K * n ∧
         η * n ≤ ‖point z - point p‖ ∧
-        (passageTime ω p z : ℝ) < μ.1 (point z - point p) - ε * ‖point z - point p‖} ≤
+        (passageTime ω p z : ℝ) < μ.val (point z - point p) - ε * ‖point z - point p‖} ≤
       ENNReal.ofReal (Real.exp (-(a * n))) := by
   obtain ⟨B, b, hB, hb, htail⟩ := crude_measure_free_lower F hF.assumptionW hε
   let a := b * η / 2
@@ -141,7 +141,7 @@ theorem upperLower_measure_crude_box (F : Measure ℝ≥0) [IsProbabilityMeasure
   let r := ⌈K * n⌉₊
   let V := stripCompareBox 0 r
   let E (p z : Vertex 1) : Set (Config 1) := {ω | η * n ≤ ‖point z - point p‖ ∧
-    (passageTime ω p z : ℝ) < μ.1 (point z - point p) - ε * ‖point z - point p‖}
+    (passageTime ω p z : ℝ) < μ.val (point z - point p) - ε * ‖point z - point p‖}
   have hsub : {ω | ∃ p z : Vertex 1, ‖point p‖ ≤ K * n ∧ ‖point z‖ ≤ K * n ∧ ω ∈ E p z} ⊆
       ⋃ p ∈ V, ⋃ z ∈ V, E p z := by
     rintro ω ⟨p, z, hp, hz, he⟩
@@ -196,7 +196,7 @@ theorem upperLower_good_backward (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hζ : g ≤ slopeCost μ t - t * b₀) (hb : |b - b₀| ≤ Q / w)
     (hgood : ω ∉ {ω | ∃ p z : Vertex 1, ‖point p‖ ≤ K * n ∧ ‖point z‖ ≤ K * n ∧
         η * n ≤ ‖point z - point p‖ ∧
-        (passageTime ω p z : ℝ) < μ.1 (point z - point p) - ε * ‖point z - point p‖})
+        (passageTime ω p z : ℝ) < μ.val (point z - point p) - ε * ‖point z - point p‖})
     {p z : Vertex 1}
     (hp : max |scCoordR n p| |scCoordY t w p| ≤ H)
     (hz : max |scCoordR n z| |scCoordY t w z| ≤ H)
@@ -216,7 +216,7 @@ theorem upperLower_good_backward (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     rw [CurvatureVariance.Infra.FPP.point_sub] at hfst
     exact (show η * n ≤ -((z - p).1 : ℝ) by linarith only [hh]).trans
       ((neg_le_abs _).trans hfst)
-  have hlo : μ.1 (point z - point p) - ε * ‖point z - point p‖ ≤ (passageTime ω p z : ℝ) :=
+  have hlo : μ.val (point z - point p) - ε * ‖point z - point p‖ ≤ (passageTime ω p z : ℝ) :=
     le_of_not_gt (fun h => hgood ⟨p, z, hpK, hzK, hsep, h⟩)
   have hgap := upperLower_reflected_gap F P hP μ hμ hn hw hg hη.le hb₀ hζ hb hr
     (hr.trans_lt (neg_neg_of_pos hη)) ((le_max_right _ _).trans hd)

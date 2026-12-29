@@ -55,10 +55,10 @@ near `z`.
 theorem clock_near (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) (hex :
   ExactShifts g n)
     (ht : Tracks π w ℓ) (z : ℤ × ℤ) (K : ℕ) (a : ℤ)
-    (hγa : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).1.1
+    (hγa : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).val.1
       a)) i -
       cellCoord z i| ≤ 3 * (K : ℝ)) :
-    |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1 ∧
+    |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1 ∧
       |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1 := by
   obtain ⟨h1, h2⟩ := vertex_ab π w ℓ hex ht a
   have hδ := delta_le_one g
@@ -74,13 +74,14 @@ theorem clock_near (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : B
 `[z_∥ - S/2 - 1, z_∥ + S/2 + 4]` is at most the wall sum. -/
 theorem wall_bound (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) (S : ℕ) (z : ℤ ×
 ℤ) {u u' : ℝ}
-    (h1 : (longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ) - 1 ≤ (copyWalk π (gridRoad g n 0 ℓ) w).1.2
+    (h1 : (longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ) - 1 ≤ (copyWalk π (gridRoad g n 0 ℓ) w).val.2
     u)
-    (h2 : (copyWalk π (gridRoad g n 0 ℓ) w).1.2 u ≤ (longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) : ℝ) +
+    (h2 : (copyWalk π (gridRoad g n 0 ℓ) w).val.2 u ≤ (longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) : ℝ) +
     4)
-    (h3 : (longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ) - 1 ≤ (copyWalk π (gridRoad g n 0 ℓ) w).1.2
+    (h3 : (longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ) - 1 ≤ (copyWalk π (gridRoad g n 0 ℓ) w).val.2
     u')
-    (h4 : (copyWalk π (gridRoad g n 0 ℓ) w).1.2 u' ≤ (longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) : ℝ) +
+    (h4 : (copyWalk π (gridRoad g n 0 ℓ) w).val.2 u' ≤ (longitudinal ℓ.1 z : ℝ) +
+        ((S / 2 : ℕ) : ℝ) +
     4) :
     |correctedCost π (gridRoad g n 0 ℓ) w u u'| ≤ wallSum π S z ℓ w := by
   have key := abs_correctedCost_le_sum π (gridRoad g n 0 ℓ) w h1 h2 h3 h4
@@ -107,21 +108,25 @@ theorem entry_piece (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : 
     (hKS : 3 * K + 10 ≤ S / 2) (z : ℤ × ℤ) (ℓ : Bool × ℤ) (hTW : Tracks π w ℓ)
     (hTP : Tracks π w (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ)))
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1) {kp ke me a : ℤ} {pv : ℤ × ℤ}
-    (hpv : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).1.1 kp =
+    (hpv : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).val.1 kp =
     pv)
-    (hrel : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).1.1 ke =
-      (copyWalk π (gridRoad g n 0 ℓ) w).1.1 me)
-    (hkp : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).1.2 kp -
+    (hrel : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).val.1 ke
+        =
+      (copyWalk π (gridRoad g n 0 ℓ) w).val.1 me)
+    (hkp : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).val.2 kp
+        -
       ((transverse ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ))| ≤ 6 * ((g.s : ℝ) / 1000))
-    (hke : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).1.2 ke -
+    (hke : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ))) w).val.2 ke
+        -
     ℓ.2| ≤
       6 * ((g.s : ℝ) / 1000))
-    (hme : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 me - ((longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) :
+    (hme : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 me - ((longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) :
     ℝ))| ≤
       6 * ((g.s : ℝ) / 1000))
-    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1) :
+    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) +
+        1) :
     kp ≤ ke ∧ me ≤ a ∧
-      ∃ γ : grid.Walk pv ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a),
+      ∃ γ : grid.Walk pv ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a),
         (∀ d ∈ γ.darts, d.fst ∈ boxVertices g n S z ∧ d.snd ∈ boxVertices g n S z) ∧
         walkExcess f.h n w.1 γ =
           forwardExcess f.h n w.1 (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 :
@@ -132,8 +137,8 @@ theorem entry_piece (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : 
   have hK : (3 * K + 10 : ℝ) ≤ ((S / 2 : ℕ) : ℝ) := by exact_mod_cast hKS
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
   have hmonoP := (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z - ((S / 2 : ℕ) : ℤ)))
-  w).2.2.1
-  have hmonoW := (copyWalk π (gridRoad g n 0 ℓ) w).2.2.1
+  w).property.2.1
+  have hmonoW := (copyWalk π (gridRoad g n 0 ℓ) w).property.2.1
   rw [abs_le] at hkp hke hme hca hτ
   have hkpke : kp ≤ ke := by
     by_contra hlt
@@ -182,21 +187,24 @@ theorem exit_piece (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : E
     (hKS : 3 * K + 10 ≤ S / 2) (z : ℤ × ℤ) (ℓ : Bool × ℤ) (hTW : Tracks π w ℓ)
     (hTQ : Tracks π w (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ)))
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1) {a me ke kq : ℤ} {qv : ℤ × ℤ}
-    (hqv : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).1.1 kq =
+    (hqv : (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).val.1 kq =
     qv)
-    (hrel : (copyWalk π (gridRoad g n 0 ℓ) w).1.1 me =
-      (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).1.1 ke)
-    (hme : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 me - ((longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) :
+    (hrel : (copyWalk π (gridRoad g n 0 ℓ) w).val.1 me =
+      (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).val.1 ke)
+    (hme : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 me - ((longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) :
     ℝ))| ≤
       6 * ((g.s : ℝ) / 1000))
-    (hke : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).1.2 ke -
+    (hke : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).val.2 ke
+        -
     ℓ.2| ≤
       6 * ((g.s : ℝ) / 1000))
-    (hkq : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).1.2 kq -
+    (hkq : |(copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ))) w).val.2 kq
+        -
       ((transverse ℓ.1 z : ℝ) + ((S / 2 : ℕ) : ℝ))| ≤ 6 * ((g.s : ℝ) / 1000))
-    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1) :
+    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) +
+        1) :
     a ≤ me ∧ ke ≤ kq ∧
-      ∃ γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a) qv,
+      ∃ γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a) qv,
         (∀ d ∈ γ.darts, d.fst ∈ boxVertices g n S z ∧ d.snd ∈ boxVertices g n S z) ∧
         walkExcess f.h n w.1 γ =
           forwardExcess f.h n w.1 (copyWalk π (gridRoad g n 0 ℓ) w) (a : ℝ) (me : ℝ) +
@@ -207,8 +215,8 @@ theorem exit_piece (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : E
   have hK : (3 * K + 10 : ℝ) ≤ ((S / 2 : ℕ) : ℝ) := by exact_mod_cast hKS
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
   have hmonoQ := (copyWalk π (gridRoad g n 0 (!ℓ.1, longitudinal ℓ.1 z + ((S / 2 : ℕ) : ℤ)))
-  w).2.2.1
-  have hmonoW := (copyWalk π (gridRoad g n 0 ℓ) w).2.2.1
+  w).property.2.1
+  have hmonoW := (copyWalk π (gridRoad g n 0 ℓ) w).property.2.1
   rw [abs_le] at hkq hke hme hca hτ
   have hame : a ≤ me := by
     by_contra hlt

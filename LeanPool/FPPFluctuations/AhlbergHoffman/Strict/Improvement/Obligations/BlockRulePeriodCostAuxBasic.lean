@@ -71,9 +71,9 @@ theorem roadPeriodCost_nonneg (ω : Config) (p : ParametrizedWalk) (i : ℤ) : 0
 of the level `i` is at most
 the raw cost of the edge occurrences from `u₀` to `u₁`. -/
 theorem roadPeriodCost_le_sum_Ico (ω : Config) (p : ParametrizedWalk) (i u₀ u₁ : ℤ)
-    (h₀ : p.1.2 (u₀ : ℝ) < i) (h₁ : (i : ℝ) + 1 < p.1.2 (u₁ : ℝ)) :
+    (h₀ : p.val.2 (u₀ : ℝ) < i) (h₁ : (i : ℝ) + 1 < p.val.2 (u₁ : ℝ)) :
     roadPeriodCost ω p i ≤
-      ∑ j ∈ Finset.Ico u₀ u₁, (ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ : ℝ) := by
+      ∑ j ∈ Finset.Ico u₀ u₁, (ω ⟨s(p.val.1 j, p.val.1 (j + 1)), p.property.1 j⟩ : ℝ) := by
   classical
   have hl : (u₀ : ℝ) < cutParameter p i := by
     by_contra hcon
@@ -83,7 +83,7 @@ theorem roadPeriodCost_le_sum_Ico (ω : Config) (p : ParametrizedWalk) (i u₀ u
     (Roads.cutParameter_le_iff p _ _).2 h₁.le
   set l := cutParameter p i with hldef
   set r := cutParameter p ((i : ℝ) + 1) with hrdef
-  set wt : ℤ → ℝ := fun j => (ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ : ℝ) with hwt
+  set wt : ℤ → ℝ := fun j => (ω ⟨s(p.val.1 j, p.val.1 (j + 1)), p.property.1 j⟩ : ℝ) with hwt
   have hwt0 : ∀ j, 0 ≤ wt j := fun j => NNReal.coe_nonneg _
   have hterm : ∀ k : ℤ, k ∉ Finset.Ico u₀ u₁ → Roads.occurrenceOverlap l r k * wt k = 0 := by
     intro k hk
@@ -151,18 +151,20 @@ theorem sum_Ico_int_eq_range (F : ℤ → ℝ) (a : ℤ) (n : ℕ) :
 
 /-- The raw cost of the edge occurrences of a block that reads the walk `w`. -/
 theorem sum_Ico_eq_walkCost (ω : Config) (p : ParametrizedWalk) (w : AnyWalk) (a : ℤ)
-    (hv : ∀ i : ℕ, i ≤ w.length → p.1.1 (a + (i : ℤ)) = w.2.2.getVert i) :
-    ∑ j ∈ Finset.Ico a (a + (w.length : ℤ)), (ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ : ℝ) =
+    (hv : ∀ i : ℕ, i ≤ w.length → p.val.1 (a + (i : ℤ)) = w.2.2.getVert i) :
+    ∑ j ∈ Finset.Ico a (a + (w.length : ℤ)), (ω ⟨s(p.val.1 j, p.val.1 (j + 1)),
+        p.property.1 j⟩ : ℝ) =
       (walkCost ω w.2.2 : ℝ) := by
   rw [Roads.walkCost_eq_sum_getVert, Finset.sum_fin_eq_sum_range,
-    sum_Ico_int_eq_range (fun j => (ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ : ℝ)) a w.length]
+    sum_Ico_int_eq_range (fun j => (ω ⟨s(p.val.1 j, p.val.1 (j + 1)),
+        p.property.1 j⟩ : ℝ)) a w.length]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i < w.length := Finset.mem_range.1 hi
   have hi'' : i < w.2.2.length := hi'
   simp only [hi'', ↓reduceDIte]
   have h1 := hv i hi'.le
   have h2 := hv (i + 1) hi'
-  have e1 : p.1.1 (a + (i : ℤ) + 1) = w.2.2.getVert (i + 1) := by
+  have e1 : p.val.1 (a + (i : ℤ) + 1) = w.2.2.getVert (i + 1) := by
     have e : a + (i : ℤ) + 1 = a + ((i + 1 : ℕ) : ℤ) := by push_cast; ring
     rw [e]
     exact h2
@@ -223,20 +225,20 @@ theorem roadPeriodCost_le_blocks (ω : Config) (p : ParametrizedWalk) (i : ℤ) 
 (hD : 0 < D)
     (k : ℤ) (idx : ℤ → ℤ) (W : ℤ → AnyWalk) (T : ℤ → ℤ)
     (hT : ∀ m, T m = m * blockLength L ∨ T m = m * blockLength L + blockShift L)
-    (hclock : ∀ m, p.1.2 ((idx m + k : ℤ) : ℝ) = (T m : ℝ) / (D : ℝ))
+    (hclock : ∀ m, p.val.2 ((idx m + k : ℤ) : ℝ) = (T m : ℝ) / (D : ℝ))
     (hidx : ∀ m, idx (m + 1) = idx m + (W m).length)
-    (hv : ∀ m, ∀ i : ℕ, i ≤ (W m).length → p.1.1 (idx m + k + (i : ℤ)) = (W m).2.2.getVert i) :
+    (hv : ∀ m, ∀ i : ℕ, i ≤ (W m).length → p.val.1 (idx m + k + (i : ℤ)) = (W m).2.2.getVert i) :
     roadPeriodCost ω p i ≤ ∑ m ∈ Finset.Ico (blockLo L D i) (blockHi L D i), (walkCost ω (W m).2.2 :
     ℝ) := by
   have hDr : (0 : ℝ) < (D : ℝ) := by exact_mod_cast hD
   have hmono : ∀ m, idx m + k ≤ idx (m + 1) + k := fun m => by
     have := hidx m
     omega
-  have hlo : p.1.2 ((idx (blockLo L D i) + k : ℤ) : ℝ) < i := by
+  have hlo : p.val.2 ((idx (blockLo L D i) + k : ℤ) : ℝ) < i := by
     rw [hclock, div_lt_iff₀ hDr]
     have := end_lt_of_le_blockLo (D := D) hL i (hT (blockLo L D i)) le_rfl
     exact_mod_cast this
-  have hhi : (i : ℝ) + 1 < p.1.2 ((idx (blockHi L D i) + k : ℤ) : ℝ) := by
+  have hhi : (i : ℝ) + 1 < p.val.2 ((idx (blockHi L D i) + k : ℤ) : ℝ) := by
     rw [hclock, lt_div_iff₀ hDr]
     have := lt_end_of_blockHi_le (D := D) hL i (hT (blockHi L D i)) le_rfl
     have h' : ((i + 1) * (D : ℤ) : ℤ) < T (blockHi L D i) := this
@@ -244,7 +246,8 @@ theorem roadPeriodCost_le_blocks (ω : Config) (p : ParametrizedWalk) (i : ℤ) 
     push_cast at h''
     linarith
   refine (roadPeriodCost_le_sum_Ico ω p i _ _ hlo hhi).trans ?_
-  rw [sum_Ico_blocks (fun j => (ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ : ℝ)) (fun m => idx m + k)
+  rw [sum_Ico_blocks (fun j => (ω ⟨s(p.val.1 j, p.val.1 (j + 1)),
+      p.property.1 j⟩ : ℝ)) (fun m => idx m + k)
   hmono _ _
     (blockLo_le_blockHi L D hL i)]
   refine le_of_eq (Finset.sum_congr rfl fun m _ => ?_)

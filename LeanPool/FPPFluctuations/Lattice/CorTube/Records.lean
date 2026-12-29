@@ -37,7 +37,7 @@ private def corTubeRecordEvent {k : ℤ} {m T q : ℕ} (a : CorTubeRecord k m T 
     ∃ γ : (i : Fin q) → (latticeGraph 1).Walk (x i) (x i + u i),
       Pairwise (fun i j => List.Disjoint (γ i).edges (γ j).edges) ∧
       ∀ i, (γ i).IsPath ∧ corWalkIn (corInternalEdges (corBox k (x i) m)) (γ i) ∧
-        (walkCost ω (γ i) : ℝ) ≤ a.2.1 i}
+        (walkCost ω (γ i) : ℝ) ≤ a.2.val i}
 
 private theorem corTube_short_subset_records {k : ℤ} (hk : |k| ≤ 1) {m Q L T : ℕ}
     (hm : 0 < m) (hL : L / m + 1 ≤ Q) (y : Vertex 1) (b : ℝ)
@@ -119,7 +119,7 @@ theorem corTube_exists_record {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   classical
   let I := (q : Fin (Q + 1)) × CorTubeRecord k m T q.val
   let S : Finset I := Finset.univ.filter fun a => (∑ i, (a.2.1 i).val) = y
-  let prod (a : I) := ∏ i, P (corTubeSegment k m 0 (a.2.1 i).val (a.2.2.1 i))
+  let prod (a : I) := ∏ i, P (corTubeSegment k m 0 (a.2.1 i).val (a.2.2.val i))
   have hsub : corTubeShortEvent y L b ⊆ ⋃ a ∈ S, corTubeRecordEvent a.2 y := by
     intro ω hω
     obtain ⟨a, ha⟩ := mem_iUnion.mp (corTube_short_subset_records hk hm hL y b hT hω)
@@ -132,8 +132,8 @@ theorem corTube_exists_record {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   obtain ⟨a, ha, hmax⟩ := S.exists_max_image prod hS
   have hcard : S.card ≤ (4 * (2 * m + 1) ^ 2 * m) ^ Q * 2 ^ (T / m) :=
     (Finset.card_le_univ _).trans (corTube_card_records_le k hm)
-  refine ⟨a.1.val, a.2.1, a.2.2.1, Nat.le_of_lt_succ a.1.isLt,
-    (Finset.mem_filter.mp ha).2, a.2.2.2, hmeasure.trans ?_⟩
+  refine ⟨a.1.val, a.2.1, a.2.2.val, Nat.le_of_lt_succ a.1.isLt,
+    (Finset.mem_filter.mp ha).2, a.2.2.property, hmeasure.trans ?_⟩
   calc
     ∑ a' ∈ S, P (corTubeRecordEvent a'.2 y) ≤ ∑ _a' ∈ S, prod a := by
       refine Finset.sum_le_sum fun a' ha' => le_trans ?_ (hmax _ ha')

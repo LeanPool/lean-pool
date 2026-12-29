@@ -45,13 +45,13 @@ private theorem upper_penalized_tight_part1 (μ : PtNorm 1) (ρ : ℝ) (n : ℕ 
     ∀ (δ : ℝ),
     let φ : ℕ → Fin 2 → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ (ScPenaltyChoice.asymm δ) lam (p j)
         (w j / Q j)
-    ∀ (hδ : 0 < δ) (hδd : 4 * δ < d) (hdpos : 0 < d),
+    ∀ (_hδ : 0 < δ) (_hδd : 4 * δ < d) (_hdpos : 0 < d),
     let V : ℝ := ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1)
     let C : ℝ := 4 * V / d + 1
     ∀ (hC : 0 ≤ C) (j : ℕ) (_hround : |((↑⌊v j⌋ : ℝ) - v j) / W j| ≤ 1)
-      (hΛ : 1 ≤ 1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hΛ : 1 ≤ 1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
       (_hQ : 0 < envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
-      (hW : 0 < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) *
+      (_hW : 0 < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) *
           ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) (_hw : 0 < w j)
       (_hmδ : 0 ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - δ)
       (_hCp : w j / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) * (((↑μ :
@@ -115,7 +115,7 @@ private theorem upper_penalized_tight_part2 (P : Measure (Config 1)) (μ : PtNor
           (ω : Config 1) ∂P, ∀ (z : EuclideanSpace ℝ (Fin 2)), D b ω (z.ofLp 0) (z.ofLp 1) = (↑((U
           ω : EuclideanSpace ℝ (Fin 2) → ℝ) z) : EReal)),
     let U : ℕ → Config 1 → C(EuclideanSpace ℝ (Fin 2), ℝ) := fun (j : ℕ) ↦ if hj : j₀ ≤ j then
-        Classical.choose (hj₀ j hj) else fun (x : Config 1) ↦ ContinuousMap.const (EuclideanSpace
+        Classical.choose (hj₀ j hj) else fun (_x : Config 1) ↦ ContinuousMap.const (EuclideanSpace
         ℝ (Fin 2)) 0
     ∀
       (_hU : ∀ (j : ℕ), Measurable (U j) ∧ ∀ (ω : Config 1), LipschitzWith (2 * K) (⇑(U j ω) :
@@ -198,7 +198,7 @@ private theorem upper_penalized_tight_part3 (μ : PtNorm 1) (ρ : ℝ) (n : ℕ 
     let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
     let v : ℕ → ℝ := fun (j : ℕ) ↦ t j * (↑(N j) : ℝ) / Λ j
     ∀
-      (hWt : Tendsto (fun (j : ℕ) ↦ (fun (j : ℕ) ↦ upperWidth μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (n
+      (_hWt : Tendsto (fun (j : ℕ) ↦ (fun (j : ℕ) ↦ upperWidth μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (n
           j) ((fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j / (fun (j : ℕ) ↦ 1 + (↑σ : ℝ) *
           (fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j) j) atTop atTop)
       (_hround : ∀ᶠ (j : ℕ) in atTop, |((↑⌊v j⌋ : ℝ) - v j) / W j| ≤ 1) (M : ℝ)
@@ -232,8 +232,8 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -313,7 +313,7 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     | asymm δ =>
       obtain ⟨_, hδ, hδd⟩ := hmode
       have hdpos : 0 < d := (by positivity : 0 < 4 * δ).trans hδd
-      let V := μ.1 (pt2 0 1)
+      let V := μ.val (pt2 0 1)
       let C := 4 * V / d + 1
       have hC : 0 ≤ C := by dsimp [C, V]; positivity
       refine ⟨⟨C, hC⟩, ?_⟩

@@ -155,13 +155,13 @@ theorem timeConstant_add_l1Dist_le_of_fewHeavy {P : Measure (Config 1)} [IsProba
     (hbound : ∀ m : ℕ, 1 ≤ m → P (fewHeavy v θ {0} m) ≤ ENNReal.ofReal (C * Real.exp (-(c * m))))
     {μ μp : PtNorm 1} (hμ : IsTimeConstant P μ) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp)
     (x : Vertex 1) :
-    μ.1 (point x) + θ * (l1Dist 0 x : ℝ) ≤ μp.1 (point x) := by
+    μ.val (point x) + θ * (l1Dist 0 x : ℝ) ≤ μp.val (point x) := by
   by_cases hx : x = 0
   · simp [hx]
   have hmap : MeasurePreserving (bumpConfig v) P (P.map (bumpConfig v)) :=
     ⟨measurable_bumpConfig v, rfl⟩
   have hlim : ∀ᵐ ω ∂P, Tendsto (fun n : ℕ =>
-      (passageTime (bumpConfig v ω) 0 (n • x) : ℝ) / n) atTop (𝓝 (μp.1 (point x))) :=
+      (passageTime (bumpConfig v ω) 0 (n • x) : ℝ) / n) atTop (𝓝 (μp.val (point x))) :=
     hmap.quasiMeasurePreserving.ae (hμp x)
   obtain ⟨ω, hω, h₁, h₂⟩ :=
     ((ae_eventually_not_fewHeavy hc hC hbound).and ((hμ x).and hlim)).exists
@@ -179,7 +179,7 @@ theorem l1Dist_mul_le_timeConstant_of_fewHeavy {P : Measure (Config 1)} [IsProba
     {v τ : ℝ≥0} {θ c C : ℝ} (hτv : τ ≤ v) (hθ : 0 ≤ θ) (hc : 0 < c) (hC : 0 ≤ C)
     (hbound : ∀ m : ℕ, 1 ≤ m → P (fewHeavy v θ {0} m) ≤ ENNReal.ofReal (C * Real.exp (-(c * m))))
     (hτ : ∀ᵐ ω ∂P, ∀ e, τ ≤ ω e) {μ : PtNorm 1} (hμ : IsTimeConstant P μ) (x : Vertex 1) :
-    ((τ : ℝ) + θ * ((v : ℝ) - τ)) * (l1Dist 0 x : ℝ) ≤ μ.1 (point x) := by
+    ((τ : ℝ) + θ * ((v : ℝ) - τ)) * (l1Dist 0 x : ℝ) ≤ μ.val (point x) := by
   by_cases hx : x = 0
   · simp [hx]
   obtain ⟨ω, hω, hτω, hlim⟩ :=

@@ -850,7 +850,7 @@ private theorem measure_aperture_lower_of_cuts_hcover (c : ApertureChart) (μ : 
     let cap : ℕ := M * k
     let T : ℝ := (3 : ℝ) * (↑M : ℝ) + (6 : ℝ)
     let A : ℝ := apertureLowerTailFactor C
-    ∀ (_hA : (0 : ℝ) < apertureLowerTailFactor C) (hkR : (0 : ℝ) < (↑k : ℝ)) (_hh : (0 : ℝ) < h)
+    ∀ (_hA : (0 : ℝ) < apertureLowerTailFactor C) (_hkR : (0 : ℝ) < (↑k : ℝ)) (_hh : (0 : ℝ) < h)
       (_hh₁ : h ≤ (1 / 4 : ℝ)),
     let b : Bool → ℝ := fun (full : Bool) ↦ if full = true then c.secant μ else b₀
     let I : Type := apLowerLists M k s

@@ -305,7 +305,7 @@ theorem gaugeWindow_subset (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant
 /-- The midpoint of an edge between two points of the band of column `j` lies in the strip of `j`.
 -/
 theorem edgeMidpoint_mem_columnRegion (g : RoadGeometry f) (n : ℕ+) (j : ℤ) {e : Edge} {a b : ℤ × ℤ}
-    (he : e.1 = s(a, b))
+    (he : e.val = s(a, b))
     (ha : (j : ℝ) * (1 - (g.s : ℝ) ^ 2) - backAllowance g ≤ uyCoord g ((1 / (n : ℝ)) • toPlane a) 0
     ∧
       uyCoord g ((1 / (n : ℝ)) • toPlane a) 0 ≤ ((j : ℝ) + 1) * (1 - (g.s : ℝ) ^ 2) + backAllowance
@@ -335,7 +335,7 @@ theorem edgeMidpoint_mem_columnRegion (g : RoadGeometry f) (n : ℕ+) (j : ℤ) 
   constructor <;> nlinarith [ha.1, ha.2, hb.1, hb.2]
 
 /-- Walking one step along an occurrence index gives the lattice point as `walkPoint`. -/
-theorem walkPoint_intCast (p : ParametrizedWalk) (a : ℤ) : walkPoint p (a : ℝ) = toPlane (p.1.1 a)
+theorem walkPoint_intCast (p : ParametrizedWalk) (a : ℤ) : walkPoint p (a : ℝ) = toPlane (p.val.1 a)
 := by
   simp [walkPoint]
 
@@ -347,24 +347,27 @@ theorem abs_clock_sub_le {P : Measure Config} [IsProbabilityMeasure P] {g : Road
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n φ (true, i)) x)
     u -
       (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, i)).shift -
-      (copyWalk π (gridRoad g n φ (true, i)) x).1.2 u • copyDirection g (gridRoad g n φ (true, i)))‖
+      (copyWalk π (gridRoad g n φ (true, i)) x).val.2 u • copyDirection g (gridRoad g n φ
+          (true, i)))‖
       ≤
         (g.s : ℝ) / 1000)
     (a : ℤ)
-    (hband : |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, i)) x).1.1 a))
+    (hband : |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, i)) x).val.1
+        a))
     1 -
       rowHeight g k| ≤ bandWidth g) :
-    |(copyWalk π (gridRoad g n φ (true, i)) x).1.2 a - (rowHeight g k - (i : ℝ) * (g.s : ℝ) - φ)| ≤
+    |(copyWalk π (gridRoad g n φ (true, i)) x).val.2 a - (rowHeight g k - (i : ℝ) *
+        (g.s : ℝ) - φ)| ≤
     3 := by
   have ht := htrack (a : ℝ)
   rw [walkPoint_intCast, copyDirection_gridRoad] at ht
   rw [uyCoord_one] at hband
   obtain ⟨b0, b1⟩ := frame_directionB' g
   have h2 := abs_frame_shift_one_sub_le g n hn φ i
-  generalize (1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, i)) x).1.1 a) = V
+  generalize (1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, i)) x).val.1 a) = V
     at ht hband
   generalize (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, i)).shift = S at ht h2
-  generalize (copyWalk π (gridRoad g n φ (true, i)) x).1.2 a = τ at ht ⊢
+  generalize (copyWalk π (gridRoad g n φ (true, i)) x).val.2 a = τ at ht ⊢
   have h1 := (norm_le_pi_norm (g.frame (V - S - τ • directionB g)) 1).trans ht
   rw [Real.norm_eq_abs] at h1
   simp only [map_sub, map_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, b1, mul_one] at h1

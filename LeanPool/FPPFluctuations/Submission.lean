@@ -181,7 +181,7 @@ public theorem problem_passageTime_oneThird_of_curvatureBounds_of_atom_lt_half :
             ∀ n : ℕ, 1 ≤ n → ∀ u : ℝ, 1 ≤ u →
               P {ω | u * (n : ℝ) ^ ((1 : ℝ) / 3) <
                   |(passageTime ω 0 (vtx n (round ((n : ℝ) * t₀))) : ℝ) -
-                    μ.1 (point (vtx n (round ((n : ℝ) * t₀))))|} ≤
+                    μ.val (point (vtx n (round ((n : ℝ) * t₀))))|} ≤
                 ENNReal.ofReal
                   (C * Real.exp (-(c * min (u ^ ((3 : ℝ) / 2)) (u * (n : ℝ) ^ ((1 : ℝ) / 3))))) :=
   FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half
@@ -202,8 +202,8 @@ public theorem problem_evariance_and_mean_passageTime_oneThird_of_useful :
                 evariance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
             evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
                 ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ∧
-            c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-            (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) :=
+            c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+            (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) :=
   FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful
 
 public theorem problem_measure_abs_passageTime_sub_gt_le_of_useful :
@@ -216,7 +216,7 @@ public theorem problem_measure_abs_passageTime_sub_gt_le_of_useful :
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 → ∀ v : ℝ, 1 ≤ v →
             P {ω | C * v ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 3) <
-                |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
+                |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
   FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful
 
 public theorem problem_contDiff_two_slopeCost_of_useful :

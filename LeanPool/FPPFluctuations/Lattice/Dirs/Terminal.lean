@@ -52,7 +52,7 @@ theorem dirs_term_compare {N : ℤ} (hN : 2 ≤ N) (ω : Config 1)
   exact iInf_le _ k
 
 private theorem dirs_vertical_lower (μ : PtNorm 1) {D b : ℝ} (hD : 0 ≤ D) :
-    μ.1 (pt2 0 1) * |b| - μ.1 (pt2 1 0) * D ≤ μ.1 (pt2 D b) := by
+    μ.val (pt2 0 1) * |b| - μ.val (pt2 1 0) * D ≤ μ.val (pt2 D b) := by
   have he : pt2 D b + (-D) • pt2 1 0 = b • pt2 0 1 := by
     rw [apGeom_pt2_smul, apGeom_pt2_smul]
     apply pt_ext
@@ -62,16 +62,16 @@ private theorem dirs_vertical_lower (μ : PtNorm 1) {D b : ℝ} (hD : 0 ≤ D) :
       fin_cases i
       change b + -D * 0 = b * 1
       ring
-  have hh := map_add_le_add μ.1 (pt2 D b) ((-D) • pt2 1 0)
+  have hh := map_add_le_add μ.val (pt2 D b) ((-D) • pt2 1 0)
   rw [he, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_neg, abs_of_nonneg hD] at hh
   linarith only [hh]
 
 private theorem dirs_rounded_chord_cost (μ : PtNorm 1) {D Dμ t₀ b' : ℝ}
     (hD : 0 ≤ D) (hDμ : 0 ≤ Dμ)
-    (hμ : μ.1 (pt2 0 (b' - D * t₀)) ≤ Dμ * ‖pt2 0 (b' - D * t₀)‖)
+    (hμ : μ.val (pt2 0 (b' - D * t₀)) ≤ Dμ * ‖pt2 0 (b' - D * t₀)‖)
     (hround : |b' - D * t₀| ≤ 1) :
-    μ.1 (pt2 D b') ≤ D * slopeCost μ t₀ + Dμ := by
+    μ.val (pt2 D b') ≤ D * slopeCost μ t₀ + Dμ := by
   have heq : pt2 D b' = D • pt2 1 t₀ + pt2 0 (b' - D * t₀) := by
     rw [apGeom_pt2_smul]
     apply pt_ext
@@ -84,7 +84,7 @@ private theorem dirs_rounded_chord_cost (μ : PtNorm 1) {D Dμ t₀ b' : ℝ}
   have hnorm : ‖pt2 0 (b' - D * t₀)‖ ≤ 1 :=
     (dirs_norm_pt2_le _ _).trans (by simpa using hround)
   rw [heq]
-  refine (map_add_le_add μ.1 _ _).trans ?_
+  refine (map_add_le_add μ.val _ _).trans ?_
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg (hD)]
   have hh := mul_le_mul_of_nonneg_left hnorm (hDμ)
   exact add_le_add_right (hμ.trans (by simpa only [mul_one] using hh)) _
@@ -135,7 +135,7 @@ private theorem dirs_angle_bound {c E D P β s : ℝ} {x v : Pt 1}
 private theorem dirs_exists_terminal_bounds_part1 (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (b₀ α L : ℝ) (hL : 0 < L) (v : ℝ≥0) (θ aS C c₁ Cs a β : ℝ) (haS : 1 / 2 < aS)
     (haS₁ : aS < (0.6 : ℝ)) (ha : aS < a) (hβ : 0 < β) (hβa : a ≤ 1 - 2 * β) (hβα : 2 * β ≤ α)
-    (A T₁ : ℝ) (hA : 1 ≤ A) (hT₁ : 1 ≤ T₁) (H T₂ : ℝ) (hH : 1 ≤ H)
+    (A T₁ : ℝ) (hA : 1 ≤ A) (_hT₁ : 1 ≤ T₁) (H T₂ : ℝ) (hH : 1 ≤ H)
     (hchord : ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (l : ℝ), T₂ ≤ l → ∀ (ω : Config 1), RegAbove μ v
         θ aS C c₁ Cs N p l ω → ∀ (R : ℝ), l ≤ R → ∀ (x y : Vertex 1), ‖point x - point p‖ ≤ R →
         ‖point y - point p‖ ≤ R → InStrip 0 N x → InStrip 0 N y → |(↑(y.2 0 - x.2 0) : ℝ)| ≤ 2 *
@@ -144,46 +144,46 @@ private theorem dirs_exists_terminal_bounds_part1 (μ : PtNorm 1) (t₀ : ℝ) (
     (hμ : ∀ (w : Pt 1), ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) w ≤ Dμ * ‖w‖) (c : ℝ) (hc : 0 < c)
     (hangle : ∀ (a b : ℝ), c * ‖pt2 a b‖ * angle (pt2 a b) (pt2 1 t₀) ^ 2 ≤ ((↑μ : Seminorm ℝ (Pt
         1)) : Pt 1 → ℝ) (pt2 a b) - ((slopeCost μ t₀ - b₀ * t₀) * a + b₀ * b)) (κ ρ : ℝ)
-    (hκ : 0 < κ) (hρ : 0 < ρ)
-    (hvertical : ∀ (t : ℝ), |t - t₀| ≤ ρ → ∀ (p : ℝ), (∀ (s : ℝ), slopeCost μ t + p * (s - t) ≤
+    (hκ : 0 < κ) (_hρ : 0 < ρ)
+    (_hvertical : ∀ (t : ℝ), |t - t₀| ≤ ρ → ∀ (p : ℝ), (∀ (s : ℝ), slopeCost μ t + p * (s - t) ≤
         slopeCost μ s) → |p| ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ)
-    (hq : ∀ (u : ℝ), slopeCost μ t₀ + b₀ * (u - t₀) ≤ slopeCost μ u)
-    (hgap : |b₀| ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) (T₄ T₅ : ℝ) :
+    (_hq : ∀ (u : ℝ), slopeCost μ t₀ + b₀ * (u - t₀) ≤ slopeCost μ u)
+    (_hgap : |b₀| ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) (T₄ T₅ : ℝ) :
     let P : ℝ := 1 + 4 * (2 * A + ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 1 0) + κ / 2) / κ
-    ∀ (hP : 1 ≤ P),
+    ∀ (_hP : 1 ≤ P),
     let J : ℝ := 2 * A + (|b₀| + κ / 2) * P
     let E : ℝ := Dμ + |b₀| + H * 3 ^ a + A * P ^ aS + L * (P + 2)
-    ∀ (hE : 0 < E),
+    ∀ (_hE : 0 < E),
     let B : ℝ := √(E / c) * P ^ β
     let T : ℝ := max T₁ (max T₂ (max T₃ (max T₄ T₅)))
-    ∀ (hT : 1 ≤ T) (hTT₂ : T₂ ≤ T) (N : ℤ) (hN : 2 ≤ N) (p : Vertex 1) (hp : InStrip 0 N p)
-      (l : ℝ) (hl : T ≤ l) (hD : 4 * l ≤ (↑(N - p.1) : ℝ)) (ω : Config 1)
-      (hreg : RegAbove μ v θ aS C c₁ Cs N p l ω) (f : ℤ → ℝ)
-      (hf : ∀ (i j : ℤ), |f i + b₀ * (↑i : ℝ) - (f j + b₀ * (↑j : ℝ))| ≤ L * (↑N : ℝ) ^ (-α) *
+    ∀ (_hT : 1 ≤ T) (_hTT₂ : T₂ ≤ T) (N : ℤ) (_hN : 2 ≤ N) (p : Vertex 1) (_hp : InStrip 0 N p)
+      (l : ℝ) (_hl : T ≤ l) (_hD : 4 * l ≤ (↑(N - p.1) : ℝ)) (ω : Config 1)
+      (_hreg : RegAbove μ v θ aS C c₁ Cs N p l ω) (f : ℤ → ℝ)
+      (_hf : ∀ (i j : ℤ), |f i + b₀ * (↑i : ℝ) - (f j + b₀ * (↑j : ℝ))| ≤ L * (↑N : ℝ) ^ (-α) *
           |(↑i : ℝ) - (↑j : ℝ)|) (j : ℤ) (γ : (latticeGraph 1).Walk p (vtx N j))
-      (hmin : (↑((↑(walkCost ω γ) : ℝ) + f j) : EReal) = termCost N ω f p),
+      (_hmin : (↑((↑(walkCost ω γ) : ℝ) + f j) : EReal) = termCost N ω f p),
     let i : ℤ := p.2 0
     let D : ℝ := (↑(N - p.1) : ℝ)
     let y : Vertex 1 := vtx N j
     let s : ℝ := ‖point y - point p‖
     let b : ℝ := (↑j : ℝ) - (↑i : ℝ)
-    ∀ (hD₀' : 1 ≤ D) (hDl : l ≤ D) (hDN : D ≤ (↑N : ℝ)) (hy : point y - point p = pt2 D b)
-      (hDs : D ≤ s) (hsb : s ≤ D + |b|) (habs : |b| ≤ s)
-      (hfreelower : -(A * s ^ aS) ≤ (↑(passageTime ω p y) : ℝ) - ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1
-          → ℝ) (pt2 D b)) (hfreecost : (↑(passageTime ω p (vtx N j)) : ℝ) ≤ (↑(walkCost ω γ) : ℝ))
-      (hhorizontal : ‖point (vtx N i) - point p‖ = D)
-      (htest : (stripTime 0 N ω p (vtx N i)).toReal ≤ A * (‖point (vtx N i) - point p‖ + D ^ aS) ∧
+    ∀ (_hD₀' : 1 ≤ D) (_hDl : l ≤ D) (_hDN : D ≤ (↑N : ℝ)) (_hy : point y - point p = pt2 D b)
+      (_hDs : D ≤ s) (_hsb : s ≤ D + |b|) (_habs : |b| ≤ s)
+      (_hfreelower : -(A * s ^ aS) ≤ (↑(passageTime ω p y) : ℝ) - ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1
+          → ℝ) (pt2 D b)) (_hfreecost : (↑(passageTime ω p (vtx N j)) : ℝ) ≤ (↑(walkCost ω γ) : ℝ))
+      (_hhorizontal : ‖point (vtx N i) - point p‖ = D)
+      (_htest : (stripTime 0 N ω p (vtx N i)).toReal ≤ A * (‖point (vtx N i) - point p‖ + D ^ aS) ∧
           ((A * D) ^ (0.9 : ℝ) ≤ (↑N : ℝ) → |(stripTime 0 N ω p (vtx N i)).toReal - ((↑μ :
           Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point (vtx N i) - point p)| ≤ A * D ^ (0.85 : ℝ)))
-      (hcost₀ : (↑(walkCost ω γ) : ℝ) + f j ≤ contactDist N ω p (vtx N i) + f i)
-      (hpowD : D ^ aS ≤ D) (hcost₁ : (↑(walkCost ω γ) : ℝ) + f j ≤ 2 * A * D + f i)
-      (hpen : -(L * (↑N : ℝ) ^ (-α) * |(↑j : ℝ) - (↑i : ℝ)|) ≤ f j + b₀ * (↑j : ℝ) - (f i + b₀ *
-          (↑i : ℝ))) (hsep : f i - f j ≤ b₀ * b + κ / 2 * |b|) (hpw : A * s ^ aS ≤ κ / 4 * s)
-      (hvis : ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) * |b| - ((↑μ : Seminorm ℝ (Pt 1)) :
+      (_hcost₀ : (↑(walkCost ω γ) : ℝ) + f j ≤ contactDist N ω p (vtx N i) + f i)
+      (_hpowD : D ^ aS ≤ D) (_hcost₁ : (↑(walkCost ω γ) : ℝ) + f j ≤ 2 * A * D + f i)
+      (_hpen : -(L * (↑N : ℝ) ^ (-α) * |(↑j : ℝ) - (↑i : ℝ)|) ≤ f j + b₀ * (↑j : ℝ) - (f i + b₀ *
+          (↑i : ℝ))) (_hsep : f i - f j ≤ b₀ * b + κ / 2 * |b|) (_hpw : A * s ^ aS ≤ κ / 4 * s)
+      (_hvis : ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) * |b| - ((↑μ : Seminorm ℝ (Pt 1)) :
           Pt 1 → ℝ) (pt2 1 0) * D ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 D b))
-      (hbilin : b₀ * b ≤ |b₀| * |b|)
-      (hgapb : |b₀| * |b| ≤ (((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) * |b|)
-      (hsP : s ≤ P * D) (hcost : (↑(walkCost ω γ) : ℝ) ≤ J * D),
+      (_hbilin : b₀ * b ≤ |b₀| * |b|)
+      (_hgapb : |b₀| * |b| ≤ (((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) * |b|)
+      (_hsP : s ≤ P * D) (_hcost : (↑(walkCost ω γ) : ℝ) ≤ J * D),
     angle (point (vtx N j) - point p) (pt2 1 t₀) ≤ B * ‖point (vtx N j) - point p‖ ^ (-β) := by
   intro P hP J E hE B T hT hTT₂ N hN p hp l hl hD ω hreg f hf j γ hmin i D y s b hD₀' hDl hDN hy
     hDs hsb habs hfreelower hfreecost hhorizontal htest hcost₀ hpowD hcost₁ hpen hsep hpw hvis
@@ -294,10 +294,10 @@ theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀|
     (show 0 < κ / 2 by positivity) hα)
   obtain ⟨T₅, h₅⟩ := eventually_atTop.mp (dirs_eventually_mul_rpow_le (C := A)
     (show 0 < κ / 4 by positivity) (show (0 : ℝ) < 1 - aS by linarith))
-  let P := 1 + 4 * (2 * A + μ.1 (pt2 1 0) + κ / 2) / κ
+  let P := 1 + 4 * (2 * A + μ.val (pt2 1 0) + κ / 2) / κ
   have hP : 1 ≤ P := by
     dsimp [P]
-    have h : 0 ≤ 4 * (2 * A + μ.1 (pt2 1 0) + κ / 2) / κ := by positivity
+    have h : 0 ≤ 4 * (2 * A + μ.val (pt2 1 0) + κ / 2) / κ := by positivity
     linarith
   let J := 2 * A + (|b₀| + κ / 2) * P
   have hJ : 0 < J := by dsimp [J]; positivity
@@ -380,7 +380,7 @@ theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀|
   have hsP : s ≤ P * D := by
     have hsκ := mul_le_mul_of_nonneg_left hsb (show 0 ≤ κ / 2 by positivity)
     have hPD : (κ / 4) * (P * D) =
-        (2 * A + μ.1 (pt2 1 0) + κ / 2) * D + κ / 4 * D := by dsimp [P]; field_simp; ring
+        (2 * A + μ.val (pt2 1 0) + κ / 2) * D + κ / 4 * D := by dsimp [P]; field_simp; ring
     apply le_of_mul_le_mul_left _ (show 0 < κ / 4 by positivity)
     rw [hPD]
     linarith only [hfreelower, hfreecost, hcost₁, hsep, hpw, hvis, hbilin, hgapb, hsκ,

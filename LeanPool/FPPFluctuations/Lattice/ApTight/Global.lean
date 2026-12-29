@@ -54,7 +54,7 @@ private theorem apTight_shape_mul (c : ApertureChart) (μ : PtNorm 1) {r : ℝ} 
     congr 1
     · ring
     · linear_combination c.width μ * hmul
-  have he := map_smul_eq_mul μ.1 r (pt2 c.length (c.slope * c.length + c.width μ * (y / r)))
+  have he := map_smul_eq_mul μ.val r (pt2 c.length (c.slope * c.length + c.width μ * (y / r)))
   rw [hpt, Real.norm_eq_abs, abs_of_pos hr] at he
   rw [he, show r * (c.length * slopeCost μ c.slope + c.secant μ * c.width μ * (y / r)) =
       c.length * r * slopeCost μ c.slope + c.secant μ * c.width μ * y by
@@ -693,10 +693,10 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
   obtain ⟨d, hd, hdev⟩ := sc_tight_loc_concentration_scale hC (half_pos hκ)
   let e₀ := min (κ / 4) (1 / 2)
   have he₀ : 0 < e₀ := lt_min (by positivity) (by norm_num)
-  let U := μ.1 (pt2 0 1)
+  let U := μ.val (pt2 0 1)
   have hU : 0 ≤ U := apply_nonneg _ _
   let M := slopeCost μ 0 + 4 * U + 2
-  have hM : 1 ≤ M := by dsimp only [M, slopeCost]; linarith only [apply_nonneg μ.1 (pt2 1 0 : Pt
+  have hM : 1 ≤ M := by dsimp only [M, slopeCost]; linarith only [apply_nonneg μ.val (pt2 1 0 : Pt
     1), hU]
   obtain ⟨J, hJ⟩ := exists_nat_ge (16 * (4 * M + 2 * H) + 16 * H)
   let p (m : ℕ) := 1 / (m : ℝ) ^ (2 : ℝ)

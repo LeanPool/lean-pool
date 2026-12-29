@@ -91,7 +91,7 @@ theorem pow_direction_le_log_of_width_of_inputs
         powWidth μ t l ≤ C * Real.exp (-Real.exp (c * (Real.log l) ^ σ))) :
     ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
   have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
     convert h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num)
       (by norm_num) using 1

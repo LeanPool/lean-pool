@@ -37,7 +37,7 @@ theorem int_pin_clipped_gain_of_inputs {Adm : (F : Measure ℝ≥0) → [IsProba
     (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
-    (_hμ : IsTimeConstant P μ), StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (_hμ : IsTimeConstant P μ), StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_secondDiff_le_rpow_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
@@ -177,7 +177,7 @@ theorem int_pin_clipped_gain_of_inputs {Adm : (F : Measure ℝ≥0) → [IsProba
     refine (int_pin_tilt_error μ hn₀ hγ hdt).trans ?_
     have hq' := (div_le_iff₀ hρ).mp ((le_max_right _ _).trans hqj)
     exact (div_le_iff₀ hq₀).mpr (by simpa only [mul_comm] using hq')
-  have hp : |p| + |lam| ≤ μ.1 (pt2 0 1) - κ := by
+  have hp : |p| + |lam| ≤ μ.val (pt2 0 1) - κ := by
     have hh := abs_sub_abs_le_abs_sub p (deriv (slopeCost μ) (t j))
     have hg : gap = 4 * κ := by dsimp [κ]; ring
     rw [hg] at hder

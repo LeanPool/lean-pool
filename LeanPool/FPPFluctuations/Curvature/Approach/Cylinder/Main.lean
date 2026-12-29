@@ -102,25 +102,18 @@ private theorem cylinder_union_bound {P : Measure (Config 1)} {A B C : Set (Conf
       congr 1
       ring
 
-/-- o:cylinder (pl:4100–4110): there is `Γ` such that for large `H` and `k ≥ k₀`, `s/L = m ≥ H^Γ`
-and
-`0 ≤ v ≤ H^{−Γ}`, the conclusions `CylinderTight` hold with probability at least `1 − C/H`,
-uniformly over the prices (and hence conditionally on any exterior that determines them; the
-cylinder problem reads only the weights of the cylinder). Prices are real or `+∞` (never `⊥`); the
-attainment premise ("a finite attained minimum almost surely when crossings are available",
-pl:4101) is stated on the configurations with an available crossing (one inside the cylinder with a
-finite price on its end pair). -/
-theorem cylinderTight_of_useful_of_inputs
-    (h_twinEvent_le_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_twinEvent_le_of_useful` in `cylinderTight_of_useful_of_inputs`. -/
+private abbrev TwinEventLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ γ c C κ : ℝ, 0 < γ ∧ 0 < c ∧ 0 < C ∧ 0 < κ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
           ∀ m : ℕ, m₀ ≤ m → ∀ n : ℕ, C * (m : ℝ) ^ 2 ≤ n → ∀ (a : ℤ) (h : ℝ),
-          P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ))))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+          P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ)))
+
+/-- The conclusion of `cylinderTight_of_useful_of_inputs`. -/
+private abbrev CylinderTightOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ Γ C H₀ : ℝ, 0 < Γ ∧ 0 < C ∧ 0 < H₀ ∧ ∃ k₀ : ℕ, ∀ H : ℝ, H₀ ≤ H → ∀ k : ℕ, k₀ ≤ k →
       ∀ m : ℕ, H ^ Γ ≤ (m : ℝ) → ((m * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
       ∀ v : ℝ, 0 ≤ v → v ≤ H ^ (-Γ) → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ (κ : ℤ) (h : ℝ) (D : EReal)
@@ -136,7 +129,110 @@ theorem cylinderTight_of_useful_of_inputs
           (∀ w ∈ π.support, w ∈ cylinderRegion μ t (k ^ 19) m κ h D) ∧ φ y₀ y₁ ≠ ⊤ ∧
           φ y₀ y₁ + ((reducedCost μ t (deriv (slopeCost μ) t) ω π : ℝ) : EReal) =
             cylinderValue μ t (k ^ 19) m κ h D φ ω) →
-      P {ω | ¬ CylinderTight μ t (k ^ 19) m κ h D φ H v ω} ≤ ENNReal.ofReal (C / H) := by
+      P {ω | ¬ CylinderTight μ t (k ^ 19) m κ h D φ H v ω} ≤ ENNReal.ofReal (C / H)
+
+private theorem cylinderTight_of_useful_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (_N _n₀ k₀ : ℕ)
+    (_hk₀ : (1 : ℕ) ≤ k₀) (γt : ℝ) (_nt₀ : ℕ) (Cc g : ℝ) (_hg : (0 : ℝ) < g)
+    (_hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → g * (s / r) ^ (1
+        / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ g * s ^
+        (1 / 4 : ℝ) ≤ scaleR μ s t) (G E : ℕ) (H : ℝ) (k : ℕ) (_hk : k₀ ≤ k) (m : ℕ) (v t : ℝ)
+    (_ht : |t| ≤ (5 / 4 : ℝ)) (κ : ℤ) (h : ℝ) (D : EReal) (φ : ℤ → ℤ → EReal)
+    (hφ : ∀ (y₀ y₁ : ℤ), φ y₀ y₁ ≠ ⊥) (h100 : (100 : ℝ) ≤ H) (_hH₁ : (1 : ℝ) ≤ H)
+    (hH : (0 : ℝ) < H) :
+    let L : ℕ := k ^ (19 : ℕ)
+    let s : ℕ := m * L
+    let a : ℤ := κ * (↑L : ℤ)
+    ∀ (_hL : (1 : ℕ) ≤ L),
+    let J : ℝ := H ^ ((2 : ℕ) * G + (3 : ℕ))
+    let M : ℕ := ⌈J ^ (40 : ℕ)⌉₊
+    let n : ℕ := ⌈J ^ E⌉₊
+    let Mt : ℕ := ⌈(8 : ℝ) * H⌉₊
+    let nt : ℕ := ⌈H ^ G⌉₊
+    let q : ℕ := m / M
+    let qt : ℕ := m / Mt
+    let l : ℕ := q * L
+    let ltwin : ℕ := qt * L
+    ∀ (_hHJ : H ≤ H ^ ((2 : ℕ) * G + (3 : ℕ))) (_hM : (2 : ℕ) ≤ M) (_hmM : (2 : ℕ) * M ≤ m)
+      (_hMt : (0 : ℕ) < Mt) (_hmMt : (2 : ℕ) * Mt ≤ m) (_hJ : (0 : ℝ) < J) (_hMp : (0 : ℕ) < M)
+      (_hl : (1 : ℕ) ≤ m / M * L) (_hls : m / M * L ≤ m * L)
+      (_hlU : (↑(m / M * L) : ℝ) ≤ (↑(m * L) : ℝ) / (↑M : ℝ)) (_hspos : (0 : ℕ) < s)
+      (_hsR : (0 : ℝ) < (↑s : ℝ)) (_hlR : (1 : ℝ) ≤ (↑l : ℝ)) (_hlsR : (↑l : ℝ) ≤ (↑s : ℝ)),
+    let Q : ℝ := scaleR μ (↑s : ℝ) t
+    let Ql : ℝ := scaleR μ (↑l : ℝ) t
+    let Qt : ℝ := scaleR μ (↑ltwin : ℝ) t
+    let W : ℝ := scaleW μ (↑s : ℝ) t
+    ∀ (_hpositive : ∀ {r : ℝ}, (1 : ℝ) ≤ r → (0 : ℝ) < scaleR μ r t) (_hQ : (0 : ℝ) < Q)
+      (_hQl : (0 : ℝ) < Ql) (_hW : (0 : ℝ) < W)
+      (_hsW : scaleW μ (↑(m * L) : ℝ) t = scaleW μ ((↑m : ℝ) * (↑L : ℝ)) t)
+      (_hsQ : scaleR μ (↑(m * L) : ℝ) t = scaleR μ ((↑m : ℝ) * (↑L : ℝ)) t),
+    let R : ℝ := Q ^ (2 : ℕ) / ((10 : ℝ) * J * Ql ^ (2 : ℕ))
+    let d : ℝ := Ql / ((20 : ℝ) * √(↑n : ℝ))
+    let δ : ℝ := W / ((100 : ℝ) * J)
+    let K : ℕ := ⌈(100 : ℝ) * H * J⌉₊ + (1 : ℕ)
+    ∀
+      (_hcost : Cc * H * Q ≤ Q ^ (2 : ℕ) / ((10 : ℝ) * H ^ ((2 : ℕ) * G + (3 : ℕ)) * Ql ^ (2 : ℕ))
+          * Ql) (_hvd : v * Q ≤ Ql / ((20 : ℝ) * √(↑n : ℝ)))
+      (_hmod : Cc * H * (↑M : ℝ) ^ (-(1 / 10 : ℝ)) * Q ^ (2 : ℕ) ≤ Q ^ (2 : ℕ) / ((100 : ℝ) * H ^
+          ((2 : ℕ) * G + (3 : ℕ)))) (_hδ : (0 : ℝ) < δ) (_hδeq : (100 : ℝ) * δ = W / J)
+      (_hroom : (21 : ℝ) * δ ≤ H⁻¹ * W) (_hReq : R * scaleW μ (↑l : ℝ) t = (10 : ℝ) * δ)
+      (_hgrid : H * W < (↑K : ℝ) * δ) (_htpos : H * Q ^ (2 : ℕ) ≤ (↑nt : ℝ) ^ γt * Qt ^ (2 : ℕ))
+      (_htcost : Cc * H * Q ≤ (↑nt : ℝ) ^ γt * Qt)
+      (_htclose : Q ^ (2 : ℕ) / H ^ ((2 : ℕ) * G + (3 : ℕ)) ≤ Qt ^ (2 : ℕ) / (↑nt : ℝ) ^ (2 : ℕ)),
+    let EF : Fin ((2 : ℕ) * M + (1 : ℕ)) × Fin ((2 : ℕ) * K + (1 : ℕ)) → Set (Config (1 : ℕ)) :=
+        fun (ij : Fin ((2 : ℕ) * M + (1 : ℕ)) × Fin ((2 : ℕ) * K + (1 : ℕ))) ↦
+        cylinderComparisonBad μ t L m κ h D φ (cylinderBandStart κ m q (↑ij.1 : ℕ) * (↑L : ℤ)) l
+        (h + ((↑(↑ij.2 : ℕ) : ℝ) - (↑K : ℝ)) * δ) R d
+    let ET : Fin ((2 : ℕ) * Mt + (1 : ℕ)) → Set (Config (1 : ℕ)) := fun (i : Fin ((2 : ℕ) * Mt +
+        (1 : ℕ))) ↦ twinEvent μ t h (cylinderBandStart κ m qt (↑i : ℕ) * (↑L : ℤ)) ltwin (↑nt : ℝ)
+        γt
+    let EC : Set (Config (1 : ℕ)) := (visitControlEvent μ t h a s M H Cc)ᶜ
+    ∀ (ω : Config (1 : ℕ))
+      (_hminω : (∀ (w : CylinderCandidate μ t L m κ h D φ), (cylinderValue μ t L m κ h D φ
+          ω).toReal ≤ cylinderCandidateCost w ω) ∧ (∃ (w : CylinderCandidate μ t L m κ h D φ),
+          cylinderCandidateCost w ω = (cylinderValue μ t L m κ h D φ ω).toReal) ∧ ∃ (w :
+          CylinderCandidate μ t L m κ h D φ), (↑(cylinderCandidateCost w ω) : EReal) =
+          cylinderValue μ t L m κ h D φ ω) (_hbad : ¬CylinderTight μ t L m κ h D φ H v ω)
+      (_hgood : ω ∉ (⋃ (ij : Fin ((2 : ℕ) * M + (1 : ℕ)) × Fin ((2 : ℕ) * K + (1 : ℕ))), EF ij) ∪
+          ((⋃ (i : Fin ((2 : ℕ) * Mt + (1 : ℕ))), ET i) ∪ EC)),
+    False := by
+  intro L s a hL J M n Mt nt q qt l ltwin hHJ hM hmM hMt hmMt hJ hMp hl hls hlU hspos hsR hlR hlsR
+    Q Ql Qt W hpositive hQ hQl hW hsW hsQ R d δ K hcost hvd hmod hδ hδeq hroom hReq hgrid htpos
+      htcost htclose EF ET EC ω hminω hbad hgood
+  have hgoodF : ∀ i j, ω ∉ EF (i, j) :=
+    fun i j hij => hgood (Or.inl (mem_iUnion.mpr ⟨(i, j), hij⟩))
+  have hgoodT : ∀ i, ω ∉ ET i :=
+    fun i hi => hgood (Or.inr (Or.inl (mem_iUnion.mpr ⟨i, hi⟩)))
+  have hgoodC : ω ∈ visitControlEvent μ t h a s M H Cc := by
+    by_contra hno
+    exact hgood (Or.inr (Or.inr hno))
+  have hlen : (l : ℝ) ≤ 2 * (s : ℝ) / M := hlU.trans (by
+    rw [mul_div_assoc]
+    exact le_mul_of_one_le_left (by positivity) (by norm_num))
+  have hcdiam := cylinder_close_of_good hL hMp hmM
+    (by simpa only [W, s, Nat.cast_mul] using hW) hδ
+    (by simpa only [W, s, Nat.cast_mul] using hgrid)
+    (by rw [← hsW]; exact hmod)
+    hlen hReq (by simpa only [W, s, Nat.cast_mul] using hroom)
+    (by rw [← hsQ]; exact hcost)
+    (by simpa only [Q, d, s, Nat.cast_mul] using hvd)
+    hφ hgoodC hminω.1 hminω.2.2 hgoodF
+  have hδH : 100 * δ ≤ scaleW μ (m * L) t / H := by
+    rw [hδeq, ← hsW]
+    exact div_le_div_of_nonneg_left hW.le hH hHJ
+  have htM : 2 * H ≤ (Mt : ℝ) := (by linarith only [hH] : 2 * H ≤ 8 * H).trans (Nat.le_ceil _)
+  exact hbad (cylinder_tight_from_bands hL hmMt hMt hH htM hgoodC hδH
+    (by rw [hδeq]; exact htclose)
+    (by rw [← hsW]; exact htpos) (by rw [← hsQ]; exact htcost)
+    (fun w w' hw hw' _ hz _ hz' he => hcdiam w w' hw hw' hz hz' he) hgoodT)
+
+/-- The proof of `cylinderTight_of_useful_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem cylinderTight_of_useful_of_inputs_core
+    (h_twinEvent_le_of_useful : TwinEventLeOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    CylinderTightOfUsefulOfInputsConclusion P μ := by
+  unfold CylinderTightOfUsefulOfInputsConclusion
   obtain ⟨γ, A, hγ, hA, N, n₀, k₀, hN, _, hk₀, hcompare⟩ :=
     cylinder_bandEvent_le_of_useful F hU P hP μ hμ
   obtain ⟨γt, ct, Ct, kt, hγt, hct, hCt, hkt, nt₀, htwin⟩ := h_twinEvent_le_of_useful F hU P hP μ hμ
@@ -189,7 +285,8 @@ theorem cylinderTight_of_useful_of_inputs
       ∃ w : CylinderCandidate μ t L m κ h D φ,
         (cylinderCandidateCost w ω : EReal) = cylinderValue μ t L m κ h D φ ω := by
     filter_upwards [hatt] with ω hw
-    obtain ⟨a, b, p, hl, hr, htop, hp⟩ := hw ⟨_, _, w₀.1.2.2, w₀.2.1, w₀.2.2.2.1, w₀.2.2.2.2⟩
+    obtain ⟨a, b, p, hl, hr, htop, hp⟩ := hw ⟨_, _, w₀.val.2.2, w₀.property.1, w₀.property.2.2.1,
+        w₀.property.2.2.2⟩
     obtain ⟨hb, w, hw⟩ := cylinder_candidate_minimum p hl hr htop hφ ω hp
     refine ⟨hb, ⟨w, hw⟩, w, ?_⟩
     rw [← hp, ← EReal.coe_toReal htop (hφ a b), ← EReal.coe_add] at hw ⊢
@@ -306,33 +403,48 @@ theorem cylinderTight_of_useful_of_inputs
       ω ∈ (⋃ ij, EF ij) ∪ ((⋃ i, ET i) ∪ EC) := by
     filter_upwards [hmin] with ω hminω hbad
     by_contra hgood
-    have hgoodF : ∀ i j, ω ∉ EF (i, j) :=
-      fun i j hij => hgood (Or.inl (mem_iUnion.mpr ⟨(i, j), hij⟩))
-    have hgoodT : ∀ i, ω ∉ ET i :=
-      fun i hi => hgood (Or.inr (Or.inl (mem_iUnion.mpr ⟨i, hi⟩)))
-    have hgoodC : ω ∈ visitControlEvent μ t h a s M H Cc := by
-      by_contra hno
-      exact hgood (Or.inr (Or.inr hno))
-    have hlen : (l : ℝ) ≤ 2 * (s : ℝ) / M := hlU.trans (by
-      rw [mul_div_assoc]
-      exact le_mul_of_one_le_left (by positivity) (by norm_num))
-    have hcdiam := cylinder_close_of_good hL hMp hmM
-      (by simpa only [W, s, Nat.cast_mul] using hW) hδ
-      (by simpa only [W, s, Nat.cast_mul] using hgrid)
-      (by rw [← hsW]; exact hmod)
-      hlen hReq (by simpa only [W, s, Nat.cast_mul] using hroom)
-      (by rw [← hsQ]; exact hcost)
-      (by simpa only [Q, d, s, Nat.cast_mul] using hvd)
-      hφ hgoodC hminω.1 hminω.2.2 hgoodF
-    have hδH : 100 * δ ≤ scaleW μ (m * L) t / H := by
-      rw [hδeq, ← hsW]
-      exact div_le_div_of_nonneg_left hW.le hH hHJ
-    have htM : 2 * H ≤ (Mt : ℝ) := (by linarith only [hH] : 2 * H ≤ 8 * H).trans (Nat.le_ceil _)
-    exact hbad (cylinder_tight_from_bands hL hmMt hMt hH htM hgoodC hδH
-      (by rw [hδeq]; exact htclose)
-      (by rw [← hsW]; exact htpos) (by rw [← hsQ]; exact htcost)
-      (fun w w' hw hw' _ hz _ hz' he => hcdiam w w' hw hw' hz hz' he) hgoodT)
+    exact cylinderTight_of_useful_of_inputs_core_part1 μ N n₀ k₀ hk₀ γt nt₀ Cc g hg hgrowth G E H
+      k hk m v t ht κ h D φ hφ h100 hH₁ hH hL hHJ hM hmM hMt hmMt hJ hMp hl hls hlU hspos hsR hlR
+      hlsR hpositive hQ hQl hW hsW hsQ hcost hvd hmod hδ hδeq hroom hReq hgrid htpos htcost
+      htclose ω hminω hbad hgood
   exact (measure_mono_ae hCover).trans
     (cylinder_union_bound hH (by positivity) boundF boundT boundC)
+
+/-- o:cylinder (pl:4100–4110): there is `Γ` such that for large `H` and `k ≥ k₀`, `s/L = m ≥ H^Γ`
+and
+`0 ≤ v ≤ H^{−Γ}`, the conclusions `CylinderTight` hold with probability at least `1 − C/H`,
+uniformly over the prices (and hence conditionally on any exterior that determines them; the
+cylinder problem reads only the weights of the cylinder). Prices are real or `+∞` (never `⊥`); the
+attainment premise ("a finite attained minimum almost surely when crossings are available",
+pl:4101) is stated on the configurations with an available crossing (one inside the cylinder with a
+finite price on its end pair). -/
+theorem cylinderTight_of_useful_of_inputs
+    (h_twinEvent_le_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ γ c C κ : ℝ, 0 < γ ∧ 0 < c ∧ 0 < C ∧ 0 < κ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+          ∀ m : ℕ, m₀ ≤ m → ∀ n : ℕ, C * (m : ℝ) ^ 2 ≤ n → ∀ (a : ℤ) (h : ℝ),
+          P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ))))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ Γ C H₀ : ℝ, 0 < Γ ∧ 0 < C ∧ 0 < H₀ ∧ ∃ k₀ : ℕ, ∀ H : ℝ, H₀ ≤ H → ∀ k : ℕ, k₀ ≤ k →
+      ∀ m : ℕ, H ^ Γ ≤ (m : ℝ) → ((m * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      ∀ v : ℝ, 0 ≤ v → v ≤ H ^ (-Γ) → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ (κ : ℤ) (h : ℝ) (D : EReal)
+      (φ : ℤ → ℤ → EReal),
+      (∀ y₀ y₁ : ℤ, φ y₀ y₁ ≠ ⊥) →
+      (∀ᵐ ω ∂P, (∃ (y₀ y₁ : ℤ) (π : (latticeGraph 1).Walk (cutSite (k ^ 19) κ y₀)
+            (cutSite (k ^ 19) (κ + m) y₁)),
+          IsLayeredWalk (k ^ 19) κ (κ + m) π ∧
+          (∀ w ∈ π.support, w ∈ cylinderRegion μ t (k ^ 19) m κ h D) ∧ φ y₀ y₁ ≠ ⊤) →
+        ∃ (y₀ y₁ : ℤ) (π : (latticeGraph 1).Walk (cutSite (k ^ 19) κ y₀)
+            (cutSite (k ^ 19) (κ + m) y₁)),
+          IsLayeredWalk (k ^ 19) κ (κ + m) π ∧
+          (∀ w ∈ π.support, w ∈ cylinderRegion μ t (k ^ 19) m κ h D) ∧ φ y₀ y₁ ≠ ⊤ ∧
+          φ y₀ y₁ + ((reducedCost μ t (deriv (slopeCost μ) t) ω π : ℝ) : EReal) =
+            cylinderValue μ t (k ^ 19) m κ h D φ ω) →
+      P {ω | ¬ CylinderTight μ t (k ^ 19) m κ h D φ H v ω} ≤ ENNReal.ofReal (C / H) :=
+  cylinderTight_of_useful_of_inputs_core h_twinEvent_le_of_useful F hU P hP μ hμ
 
 end FPPCurvature

@@ -188,12 +188,12 @@ majorant `U`. -/
 def Majorant (w : World π.U (Bool × ℤ)) (S : Finset (RoadCopy (Bool × ℤ)))
     (lo hi : RoadCopy (Bool × ℤ) → ℝ) (U : ℝ≥0∞) : Prop :=
   (∀ c ∈ S, ∀ u u' : ℝ,
-      lo c ≤ (copyWalk π c w).1.2 u → (copyWalk π c w).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c w).1.2 u' → (copyWalk π c w).1.2 u' ≤ hi c →
+      lo c ≤ (copyWalk π c w).val.2 u → (copyWalk π c w).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c w).val.2 u' → (copyWalk π c w).val.2 u' ≤ hi c →
       ENNReal.ofReal |correctedCost π c w u u'| ≤ U) ∧
   (∀ c ∈ S, ∀ c' ∈ S, ∀ u u' : ℝ,
-      lo c ≤ (copyWalk π c w).1.2 u → (copyWalk π c w).1.2 u ≤ hi c →
-      lo c' ≤ (copyWalk π c' w).1.2 u' → (copyWalk π c' w).1.2 u' ≤ hi c' →
+      lo c ≤ (copyWalk π c w).val.2 u → (copyWalk π c w).val.2 u ≤ hi c →
+      lo c' ≤ (copyWalk π c' w).val.2 u' → (copyWalk π c' w).val.2 u' ≤ hi c' →
       walkPoint (copyWalk π c w) u = walkPoint (copyWalk π c' w) u' →
       ENNReal.ofReal |gaugeAt π c w u - gaugeAt π c' w u'| ≤ U)
 
@@ -206,9 +206,9 @@ of `G` and `W_j`, the two roads visit the same vertex there, and the clock of `G
 the wall within `6 r` of `-φ` (`r = s / 1000`). -/
 def NodeFacts (φ : ℝ) (j : ℤ) (w : World π.U (Bool × ℤ)) (kA kB : ℤ) : Prop :=
   crossingVertex π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g) w = some (kA, kB) ∧
-  (copyWalk π (wall g n φ j) w).1.1 kB = (copyWalk π (longRoad g n) w).1.1 kA ∧
-  |(copyWalk π (longRoad g n) w).1.2 kA - j| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-  |(copyWalk π (wall g n φ j) w).1.2 kB + φ| ≤ 6 * ((g.s : ℝ) / 1000)
+  (copyWalk π (wall g n φ j) w).val.1 kB = (copyWalk π (longRoad g n) w).val.1 kA ∧
+  |(copyWalk π (longRoad g n) w).val.2 kA - j| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+  |(copyWalk π (wall g n φ j) w).val.2 kB + φ| ≤ 6 * ((g.s : ℝ) / 1000)
 
 /-- The crossing parameter of the wall `W_j` at `j A` is `-φ`, when its origin is exact. -/
 theorem wall_param (φ : ℝ) (j : ℤ)
@@ -226,9 +226,9 @@ theorem goodNode_ae (φ : ℝ) (j : ℤ)
       letI := worldMeasurableSpace π.U Λ
       ∀ᵐ x ∂(worldLaw P π.U Λ), ∃ kA kB : ℤ,
         crossingVertex π cA cB o x = some (kA, kB) ∧
-        (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-        |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) :
+        (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+        |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) :
     letI := worldMeasurableSpace π.U (Bool × ℤ)
     ∀ᵐ y ∂(worldLaw P π.U (Bool × ℤ)), ∃ kA kB, NodeFacts π φ j y kA kB := by
   let _ := worldMeasurableSpace π.U (Bool × ℤ)

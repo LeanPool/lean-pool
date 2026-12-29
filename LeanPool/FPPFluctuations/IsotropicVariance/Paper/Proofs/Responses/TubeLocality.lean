@@ -77,8 +77,8 @@ theorem IsBlockCoupling.ae_exists_cell_of_blockGain_ne_zero {X : Setting m} {b :
   have hzero : X.blockGain b s W i j k (old ω) (new ω) ≤ 0 := by
     refine Real.iSup_le (fun u => Real.iSup_le (fun v => ?_) le_rfl) le_rfl
     apply max_le _ le_rfl
-    exact sub_nonpos.mpr (hω u (SmallMean.gridCube_subset_set hs _ i j u.2)
-      v (SmallMean.gridCube_succ_subset_set hs _ i k v.2) (hfar u u.2 v v.2))
+    exact sub_nonpos.mpr (hω u (SmallMean.gridCube_subset_set hs _ i j u.property)
+      v (SmallMean.gridCube_succ_subset_set hs _ i k v.property) (hfar u u.property v v.property))
   exact hgain (le_antisymm hzero (blockGain_nonneg X b s W i j k _ _))
 
 end IsotropicVariance.Paper.Proofs.Responses

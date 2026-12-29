@@ -28,11 +28,11 @@ namespace AhlbergHoffman.Strict.Roads
 /-- Total edge cost on a real interval, weighted by the fraction of each edge traversed. -/
 def fractionalOccurrenceCost (ω : Config) (p : ParametrizedWalk) (a b : ℝ) : ℝ :=
   ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, occurrenceOverlap a b k *
-    (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)
+    (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)
 
 /-- Signed accumulated edge cost along the parametrized walk at integer occurrence indices. -/
 def costPrimitive (ω : Config) (p : ParametrizedWalk) : ℤ → ℝ :=
-  integerPrimitive (fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ))
+  integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ))
 
 /-- Fractional edge cost minus the potential increment over the same real interval. -/
 def intervalDefect (B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ)
@@ -42,14 +42,14 @@ def intervalDefect (B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ)
 /-- Affine interpolation of accumulated edge cost minus vertex potential along the walk. -/
 def defectPrimitive (B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ)
     (ω : Config) (p : ParametrizedWalk) : ℝ → ℝ :=
-  interpolateSequence (fun k => costPrimitive ω p k - B ω 0 (p.1.1 k))
+  interpolateSequence (fun k => costPrimitive ω p k - B ω 0 (p.val.1 k))
 
 theorem fractionalOccurrenceCost_eq_primitive (ω : Config) (p : ParametrizedWalk)
     {a b : ℝ} (hab : a ≤ b) :
     fractionalOccurrenceCost ω p a b =
       interpolateSequence (costPrimitive ω p) b - interpolateSequence (costPrimitive ω p) a := by
   have he (k : ℤ) : costPrimitive ω p (k + 1) - costPrimitive ω p k =
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) := by
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) := by
     unfold costPrimitive
     rw [integerPrimitive_add_one]
     ring
@@ -64,8 +64,8 @@ theorem intervalDefect_eq_primitive (B : Config → (ℤ × ℤ) → (ℤ × ℤ
 
 theorem monotone_defectPrimitive {B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ}
     {ω : Config} {p : ParametrizedWalk}
-    (hB : ∀ k, B ω 0 (p.1.1 (k + 1)) - B ω 0 (p.1.1 k) ≤
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) :
+    (hB : ∀ k, B ω 0 (p.val.1 (k + 1)) - B ω 0 (p.val.1 k) ≤
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) :
     Monotone (defectPrimitive B ω p) := by
   apply monotone_interpolateSequence
   apply monotone_int_of_le_succ
@@ -76,16 +76,16 @@ theorem monotone_defectPrimitive {B : Config → (ℤ × ℤ) → (ℤ × ℤ) �
 
 theorem intervalDefect_nonneg {B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ}
     {ω : Config} {p : ParametrizedWalk}
-    (hB : ∀ k, B ω 0 (p.1.1 (k + 1)) - B ω 0 (p.1.1 k) ≤
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) {a b : ℝ} (hab : a ≤ b) :
+    (hB : ∀ k, B ω 0 (p.val.1 (k + 1)) - B ω 0 (p.val.1 k) ≤
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) {a b : ℝ} (hab : a ≤ b) :
     0 ≤ intervalDefect B ω p a b := by
   rw [intervalDefect_eq_primitive B ω p hab]
   exact sub_nonneg.2 (monotone_defectPrimitive hB hab)
 
 theorem intervalDefect_mono {B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ}
     {ω : Config} {p : ParametrizedWalk}
-    (hB : ∀ k, B ω 0 (p.1.1 (k + 1)) - B ω 0 (p.1.1 k) ≤
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ))
+    (hB : ∀ k, B ω 0 (p.val.1 (k + 1)) - B ω 0 (p.val.1 k) ≤
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ))
     {a b c d : ℝ} (hca : c ≤ a) (hab : a ≤ b) (hbd : b ≤ d) :
     intervalDefect B ω p a b ≤ intervalDefect B ω p c d := by
   rw [intervalDefect_eq_primitive B ω p hab,
@@ -104,7 +104,7 @@ theorem ae_all_intervalDefect_nonneg {P : Measure Config} {h : Plane →L[ℝ] �
     ∀ᵐ ω ∂P, ∀ (p : ParametrizedWalk) (a b : ℝ), a ≤ b → 0 ≤ intervalDefect B ω p a b := by
   filter_upwards [hB.ae_edge_domination] with ω hω
   intro p a b hab
-  exact intervalDefect_nonneg (fun k => (le_abs_self _).trans (hω _ _ (p.2.1 k))) hab
+  exact intervalDefect_nonneg (fun k => (le_abs_self _).trans (hω _ _ (p.property.1 k))) hab
 
 theorem periodDefect_eq_intervalDefect {P : Measure Config} [IsProbabilityMeasure P]
     {n : ℕ+} {frame : Plane ≃L[ℝ] (Fin 2 → ℝ)} {d : Plane} {r : ℝ} {U : PrivateField}
@@ -135,8 +135,8 @@ theorem intervalDefect_le_sum_periodDefect {P : Measure Config} [IsProbabilityMe
     {n : ℕ+} {frame : Plane ≃L[ℝ] (Fin 2 → ℝ)} {d : Plane} {r : ℝ} {U : PrivateField}
     (B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ) (R : AdmissibleRoad P n frame d r U)
     (q : Config × (U.Index → U.Sample))
-    (hB : ∀ k, B q.1 0 ((R.rule q).1.1 (k + 1)) - B q.1 0 ((R.rule q).1.1 k) ≤
-      (q.1 ⟨s((R.rule q).1.1 k, (R.rule q).1.1 (k + 1)), (R.rule q).2.1 k⟩ : ℝ))
+    (hB : ∀ k, B q.1 0 ((R.rule q).val.1 (k + 1)) - B q.1 0 ((R.rule q).val.1 k) ≤
+      (q.1 ⟨s((R.rule q).val.1 k, (R.rule q).val.1 (k + 1)), (R.rule q).property.1 k⟩ : ℝ))
     {a b : ℤ} (hab : a ≤ b) {u v : ℝ} (huv : u ≤ v)
     (hu : cutParameter (R.rule q) a ≤ u) (hv : v ≤ cutParameter (R.rule q) (b + 1)) :
     intervalDefect B q.1 (R.rule q) u v ≤ ∑ i ∈ Finset.Icc a b, periodDefect B R q i := by

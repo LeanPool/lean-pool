@@ -75,7 +75,7 @@ theorem int_nomeet_domain_eventually_moment_tail
       scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ))
     (h M a b d e u v : ℝ) (hh : 0 < h) (hM : 0 ≤ M) (hab : a ≤ b) (huv : u ≤ v) (m : ℕ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ+ in atTop, ∀ (t γ : ℝ), |t| ≤ 1 →
-      |intNomeetTilt μ n t γ| ≤ μ.1 (pt2 0 1) - 4 * κ →
+      |intNomeetTilt μ n t γ| ≤ μ.val (pt2 0 1) - 4 * κ →
       ∀ δ : ℝ, δ ≤ 1 → ∀ c ∈ intNomeetLagWindow (scaleR μ (n : ℕ) t) δ,
         ∀ x : ℝ, 1 ≤ x →
           let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) (Icc u v)
@@ -85,8 +85,8 @@ theorem int_nomeet_domain_eventually_moment_tail
   obtain ⟨A, τ, hA, hτ, hwalk⟩ := measure_walkCost_gt_le F hW.1
   obtain ⟨D, J, σ, hD, hJ, hσ, hlow⟩ := int_nomeet_measure_lower_bad F hW P hP μ hμ κ hκ
   let T : ℝ := 1 + m
-  let V := μ.1 (pt2 0 1)
-  let H := μ.1 (pt2 1 0)
+  let V := μ.val (pt2 0 1)
+  let H := μ.val (pt2 1 0)
   have hT : 0 ≤ T := by dsimp [T]; positivity
   have hV : 0 ≤ V := apply_nonneg _ _
   have hH : 0 ≤ H := apply_nonneg _ _
@@ -157,7 +157,7 @@ theorem int_nomeet_domain_eventually_moment_tail
   let E₁ := {ω : Config 1 | A * π.length + w < (walkCost ω π : ℝ)}
   let E₂ := {ω : Config 1 | ∃ i ∈ D', ∃ j : ℤ,
     (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
-      μ.1 (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - D * (1 + w)}
+      μ.val (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - D * (1 + w)}
   have hp₁ := hwalk P hP π hpath.isTrail w (zero_le_one.trans hw)
   have hp₂ := hlow D' N w (zero_le_one.trans hw)
   have hρs : 1 ≤ ρ * s := by
@@ -174,7 +174,7 @@ theorem int_nomeet_domain_eventually_moment_tail
   let Lo := -(b₀ * s + D * w)
   let Hi := b₁ * s + w
   have hcost (i j : ℤ) (hi : i ∈ D') :
-      μ.1 (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - D * (1 + w) ≤
+      μ.val (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - D * (1 + w) ≤
         (stripTime 0 N ω (vtx 0 i) (vtx N j)).toReal := by
     refine (le_of_not_gt fun hf => hb₂' ⟨i, hi, j, hf⟩).trans ?_
     simpa only [ENNReal.coe_toReal] using ENNReal.toReal_mono (int_nomeet_stripTime_ne_top hN ω i j)
@@ -232,7 +232,7 @@ theorem int_nomeet_domain_eventually_moment_tail
       (-(N : ℝ) * slopeCost μ t + β * (t * N) +
         q * M * Metric.infDist (-(t * N) / q ^ 2) (Icc u v)) ≤ b₁ * s + w
     have hshape : 0 ≤ (N : ℝ) * slopeCost μ t :=
-      mul_nonneg (Nat.cast_nonneg N) (apply_nonneg μ.1 (pt2 1 t))
+      mul_nonneg (Nat.cast_nonneg N) (apply_nonneg μ.val (pt2 1 t))
     dsimp only [b₁]
     linarith only [hw', hcost', mul_le_mul_of_nonneg_left hlen' hA.le, hlin, hpenI, hpenY, hqi,
       mul_le_mul_of_nonneg_right hqlin (show 0 ≤ M * (|a| + |u|) by positivity),

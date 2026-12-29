@@ -42,7 +42,7 @@ theorem move_save_of_useful_of_inputs
           ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m → ContactBound P μ 200 →
           ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
           ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
-          |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
           (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
           let f := fun y : ℤ => -p * y + ψ y
           PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -70,7 +70,7 @@ theorem move_save_of_useful_of_inputs
       ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
       ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
-      |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -102,8 +102,8 @@ private theorem final_orderedOffers_of_le {μ : PtNorm 1} {κ' κ : ℝ} (hκ : 
     {I₁ I₂ : Finset ℤ} {g₁ g₂ f : ℤ → ℝ} (h : PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f) :
     PowOrderedOffers μ κ' I₁ I₂ g₁ g₂ f := by
   have weaken (g : ℤ → ℝ)
-      (hg : ∀ a b : ℤ, |g a - g b| ≤ (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b|) :
-      ∀ a b : ℤ, |g a - g b| ≤ (μ.1 (pt2 0 1) - κ') * |(a : ℝ) - b| :=
+      (hg : ∀ a b : ℤ, |g a - g b| ≤ (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b|) :
+      ∀ a b : ℤ, |g a - g b| ≤ (μ.val (pt2 0 1) - κ') * |(a : ℝ) - b| :=
     fun a b => (hg a b).trans (mul_le_mul_of_nonneg_right (sub_le_sub_left hκ _) (abs_nonneg _))
   refine ⟨weaken f h.1, ?_⟩
   rcases h.2 with hsingle | ⟨i, j, hij, h₁, h₂, hmono, hg₁, hg₂⟩
@@ -125,7 +125,7 @@ theorem pow_move_save_of_useful_of_inputs
           ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m → ContactBound P μ 200 →
           ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
           ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
-          |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
           (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
           let f := fun y : ℤ => -p * y + ψ y
           PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -149,7 +149,7 @@ theorem pow_move_save_of_useful_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (T : ℝ) (κ : ℝ) (hκ : 0 < κ) :
@@ -194,11 +194,11 @@ theorem pow_move_save_of_useful_of_inputs
   have hgap' := hgap t ht
   have hp' := hp.trans (min_le_right η (κT / 4))
   have hκ'le : κ' ≤ κT / 4 := min_le_right ..
-  have hpvertical : |p| ≤ μ.1 (pt2 0 1) - 2 * κ' := by
+  have hpvertical : |p| ≤ μ.val (pt2 0 1) - 2 * κ' := by
     calc
       |p| ≤ |p - deriv (slopeCost μ) t| + |deriv (slopeCost μ) t| := by
         simpa only [sub_zero] using abs_sub_le p (deriv (slopeCost μ) t) 0
-      _ ≤ μ.1 (pt2 0 1) - 2 * κ' := by linarith only [hgap', hp', hκ'le, hκT]
+      _ ≤ μ.val (pt2 0 1) - 2 * κ' := by linarith only [hgap', hp', hκ'le, hκT]
   exact hsave n hn I₁ I₂ g₁ g₂ p ψ hpvertical
     (fun a b => (hψ a b).trans (mul_le_mul_of_nonneg_right (min_le_left ..) (abs_nonneg _)))
     (final_orderedOffers_of_le (min_le_left κ (κT / 4)) hordered)

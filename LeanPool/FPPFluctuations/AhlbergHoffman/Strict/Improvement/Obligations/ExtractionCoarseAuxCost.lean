@@ -173,9 +173,9 @@ private theorem retained_cost_part1 {P : Measure Config} [IsProbabilityMeasure P
     ∀
       (_htail : maxCutExcessTail π (apOf π S rObs K Hw m) x (lam * (↑(↑n : ℕ) : ℝ) / an) (A * Nn)
           ≤ ENNReal.ofReal (D * (↑Nn : ℝ) * π.value / an)) (_han : (0 : ℝ) < an)
-      (hc : ∀ i < m', c i < c (i + (1 : ℕ))) (hcl : ∀ i ≤ m', c i < γ.support.length)
+      (_hc : ∀ i < m', c i < c (i + (1 : ℕ))) (_hcl : ∀ i ≤ m', c i < γ.support.length)
       (_hcle : ∀ i < m', c i ≤ c (i + (1 : ℕ))) (_hcm : c m' ≤ γ.length)
-      (hends : (∀ k ≤ c (0 : ℕ), abDist g n (γ.support.getD (0 : ℕ) (0 : ℤ × ℤ)) (γ.support.getD k
+      (_hends : (∀ k ≤ c (0 : ℕ), abDist g n (γ.support.getD (0 : ℕ) (0 : ℤ × ℤ)) (γ.support.getD k
           (0 : ℤ × ℤ)) ≤ (3 : ℝ) * (↑K : ℝ)) ∧ ∀ (k : ℕ), c m' ≤ k → k < γ.support.length → abDist
           g n (γ.support.getD (c m') (0 : ℤ × ℤ)) (γ.support.getD k (0 : ℤ × ℤ)) ≤ (3 : ℝ) * (↑K :
           ℝ))
@@ -185,7 +185,7 @@ private theorem retained_cost_part1 {P : Measure Config} [IsProbabilityMeasure P
           (γ.support.getD (t i) (0 : ℤ × ℤ)) ∈ β.support) (_hβA : β.length ≤ A * Nn),
     let marked : Finset ℕ := {i ∈ Finset.range m' | IsMarkedCell g n CK (cellOf g n
         (γ.support.getD (c i) (0 : ℤ × ℤ))) x.1}
-    ∀ (_hmarked_sub : marked ⊆ Finset.range m') (hcellC : (0 : ℝ) < MarksOnPathAux.cellConst g),
+    ∀ (_hmarked_sub : marked ⊆ Finset.range m') (_hcellC : (0 : ℝ) < MarksOnPathAux.cellConst g),
     let Mk : ℝ := MarksOnPathAux.cellConst g * (↑(↑n : ℕ) : ℝ) ^ (2 : ℕ) * (τ * (↑Nn : ℝ) / (↑(↑n
         : ℕ) : ℝ) ^ (3 : ℕ))
     ∀ (_hmarkedcard : (↑marked.card : ℝ) ≤ Mk) (_hMk0 : (0 : ℝ) ≤ Mk),
