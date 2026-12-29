@@ -40,8 +40,8 @@ theorem Cxt_le {T t : ℝ} (hT : 6e6 ≤ T) (ht2 : 2 ≤ t) (htT : t ≤ T / 3) 
     rw [hL, Real.le_log_iff_exp_le (by positivity)]
     have h1 : rexp 2.6 ≤ 13.47 := by
       have : rexp 2.6 ^ 5 ≤ 13.47 ^ 5 := by
-        rw [← Real.exp_nat_mul]
-        calc rexp ((5 : ℕ) * 2.6) = rexp 1 ^ 13 := by rw [← Real.exp_nat_mul]; norm_num
+        rw [← Real.exp_natCast_mul]
+        calc rexp ((5 : ℕ) * 2.6) = rexp 1 ^ 13 := by rw [← Real.exp_natCast_mul]; norm_num
           _ ≤ 2.7182818286 ^ 13 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 13
           _ ≤ 13.47 ^ 5 := by norm_num
       exact le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) this
@@ -65,7 +65,7 @@ theorem Cxt_le {T t : ℝ} (hT : 6e6 ≤ T) (ht2 : 2 ≤ t) (htT : t ≤ T / 3) 
       have h1 : 9 * T / (2.004 * t) < rexp 5 := by
         rw [hL] at h5; exact (Real.log_lt_iff_lt_exp (by positivity)).1 h5
       have h2 : rexp 5 ≤ 148.42 := by
-        calc rexp 5 = rexp 1 ^ 5 := by rw [← Real.exp_nat_mul]; norm_num
+        calc rexp 5 = rexp 1 ^ 5 := by rw [← Real.exp_natCast_mul]; norm_num
           _ ≤ 2.7182818286 ^ 5 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 5
           _ ≤ 148.42 := by norm_num
       have h3 : 181500 ≤ t := by
@@ -75,8 +75,8 @@ theorem Cxt_le {T t : ℝ} (hT : 6e6 ≤ T) (ht2 : 2 ≤ t) (htT : t ≤ T / 3) 
       rw [hu, Real.le_log_iff_exp_le ht0]
       have : rexp 12.1 ≤ 181500 := by
         have : rexp 12.1 ^ 10 ≤ 181500 ^ 10 := by
-          rw [← Real.exp_nat_mul]
-          calc rexp ((10 : ℕ) * 12.1) = rexp 1 ^ 121 := by rw [← Real.exp_nat_mul]; norm_num
+          rw [← Real.exp_natCast_mul]
+          calc rexp ((10 : ℕ) * 12.1) = rexp 1 ^ 121 := by rw [← Real.exp_natCast_mul]; norm_num
             _ ≤ 2.7182818286 ^ 121 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 121
             _ ≤ 181500 ^ 10 := by norm_num
         exact le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) this

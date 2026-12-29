@@ -81,7 +81,7 @@ theorem exp_36533_le : Real.exp 3.6533 ≤ 38.7 := by
   norm_num [Finset.sum_range_succ, Nat.factorial] at h
   have he := Real.exp_one_lt_d9
   have e : Real.exp 3.6533 = Real.exp 1 ^ 3 * Real.exp 0.6533 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   rw [e]
   have h3 : Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 3
   have h0 := Real.exp_pos 0.6533

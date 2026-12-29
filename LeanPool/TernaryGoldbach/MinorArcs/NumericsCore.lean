@@ -254,7 +254,7 @@ theorem tail_le {x L₁ c : ℝ} (hx : 4.9e26 ≤ x) (hL : Real.log x ≤ L₁) 
   have hl60 : 60 ≤ Real.log x := by
     rw [Real.le_log_iff_exp_le hx0]
     have := Real.exp_one_lt_d9
-    calc rexp 60 = rexp 1 ^ 60 := by rw [← Real.exp_nat_mul]; norm_num
+    calc rexp 60 = rexp 1 ^ 60 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 2.7182818286 ^ 60 := by gcongr
       _ ≤ 4.9e26 := by norm_num
       _ ≤ x := hx
