@@ -89,15 +89,18 @@ lemma etale_polyEval_iff [FiniteType k R] : (polyEval x).Etale ↔ ∀ ⦃A B⦄
     { toRingHom := _, commutes' := (funext hb ▸ comp_aeval_apply _ ζ.hom' :) }
     { toRingHom := _, commutes' := comp_aeval_apply _ _ } l ⟨2, h⟩
   exact ⟨ofHom (.restrictScalars ..), ⟨hom_ext (ext e), (by erw [← E ·, AlgHom.commutes, aeval_X])⟩,
-    fun t ⟨p, q⟩ ↦ congr(ofHom ⟨$(ext' _ ⟨2, h⟩ ⟨_, (funext q ▸ comp_aeval_apply _ _ :)⟩ _
-    (e · ▸ congr($p _))), _, _⟩)⟩, fun h ↦ let := (polyEval x).toAlgebra
+    fun t ⟨p, q⟩ ↦ congr(ofHom ⟨$(ext' _ ⟨2, h⟩
+      { toRingHom := _, commutes' := (funext q ▸ comp_aeval_apply _ _ :) } _ (e · ▸
+          congr($p _))), _, _⟩)⟩, fun h ↦ let := (polyEval x).toAlgebra
     ⟨.iff_comp_bijective.2 fun _ _ j I i ↦ .of_existsUnique _ fun ζ ↦ by
   algebraize [j.algebraMap.comp C]
   exact (h (ofHom (mkₐ ..)) ⟨exists_rep, I.mk_ker ▸ i⟩ (ofHom (.restrictScalars ..)) _
-    (E · ▸ (ζ.commutes' _).symm)).elim fun s ⟨c, _⟩ H ↦ ⟨⟨_, AlgHom.congr_fun (by
-    aesop : s.hom'.comp (aeval x)
-    = algHom ..)⟩, congr(⟨$(c).hom', _⟩), fun t _ ↦ congr(⟨$(H (ofHom (.restrictScalars ..)) ⟨by
-    bound, (E · ▸ t.2 _)⟩).hom', _⟩)⟩, .of_finiteType.1 (.of_restrictScalars_finiteType k ..)⟩⟩
+    (E · ▸ (ζ.commutes' _).symm)).elim fun s ⟨c, _⟩ H ↦ ⟨{
+      toRingHom := _
+      commutes' := AlgHom.congr_fun (by
+        aesop : s.hom'.comp (aeval x) = algHom ..) }, congr(⟨$(c).hom', _, _⟩), fun t _ ↦
+    congr(⟨$(H (ofHom (.restrictScalars ..)) ⟨by bound, (E · ▸ t.commutes' _)⟩).hom', _,
+        _⟩)⟩, .of_finiteType.1 (.of_restrictScalars_finiteType k ..)⟩⟩
 
 lemma EtaleChart.lift_unique {π : B ⟶ A} (h : IsSquareZero π) {s t} (e : s ≫ π = t ≫ π) (H : ∀ i,
   s (a.coordinate i) = t (a.coordinate i)) :
@@ -211,8 +214,10 @@ lemma EtaleChart.exists_eq_iff_coordinate_eq : ∃ e, ∀ C (χ : a.R ⊗ a.R �
       ConcreteCategory.hom_ofHom, lift_comp_includeLeft, lift_comp_includeRight', _root_.map_sum,
       lift_tmul, _root_.map_sub, map_one, mul_one, one_mul, sub_eq_zero]
     use (· ▸ by simpa [lmul_elem] using congr(IsUnit (p (lmul' _ $e)))), fun ⟨u, E⟩ ↦
-      ext fun s ↦ u.mul_right_cancel (by simpa [e] using (congr(productMap ⟨_, comp_aeval_apply
-      _ _⟩ ⟨_, (funext E ▸ comp_aeval_apply _ q :)⟩ $(one_tmul_mul_elem s))).symm)⟩
+      ext fun s ↦ u.mul_right_cancel (by simpa [e] using (congr(productMap
+      { toRingHom := _, commutes' := comp_aeval_apply _ _ }
+      { toRingHom := _, commutes' := (funext E ▸ comp_aeval_apply _ q :) } $(one_tmul_mul_elem
+          s))).symm)⟩
 
 omit [IsNoetherianRing k] in
 lemma EtaleChart.locus_comap {y} (h : u _ y = a.point) : .range (pointMap y) =

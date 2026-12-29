@@ -201,7 +201,8 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
       · _))
     obtain ⟨x, ⟨⟩⟩ := toIntegralClosure_bijective_of_smooth (B := F).2.comp
       (includeLeft_surjective A
-      A (isIntegral_iff.1 ·.2 |>.imp (by bound))) ⟨v, .tower_bot inj (hv ▸ .map χ (.of_finite ..))⟩
+      A (isIntegral_iff.1 ·.property |>.imp (by bound))) ⟨v, .tower_bot inj (hv ▸
+          .map χ (.of_finite ..))⟩
     use x, sub_eq_zero.1 (nilpotent_iff_mem_prime.2 fun q i ↦ (exists_ideal_over_prime_of_isIntegral
       (q.under A) (ker χ) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦ (O (_ ≫ u) hp.w
       ⟨Q, j⟩ ⟨q, i⟩ congr(u ⟨$e.symm, _⟩)).elim fun g e ↦ congr($(p.injective (congr($(h0 g) _
@@ -267,7 +268,7 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
       t := Quotient.eq.trans (exists_congr fun w ↦ Prod.ext_iff.trans (.symm (and_congr_left fun e ↦
       .trans (by simp [hs.2, h.2, ← e]) (QuotientGroup.eq.symm.trans comm))))
     have hc {p z δ} (e : X.point i p ≫ _ = z) := g.comp_eq δ ▸ (reassoc_of% e) _
-    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.down).x, r s) = cl (p.x, t)}.BijOn (·.2.1)
+    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.down).x, r s) = cl (p.x, t)}.BijOn (·.2.down)
       (.range
       fun u : (∀ j, Q p.x t.1 j) × _ ↦
         X.point i {p with P j := (u.1 j).out} ≫ (X.deck i u.2).asHom) :=

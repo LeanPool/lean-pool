@@ -77,19 +77,22 @@ lemma SplitPlaces.hasFewCocycles_of_central {K R ι} [Field K] [EmbeddedNumberFi
       (isShortExact_submodule _ _ ι.range.apply_mem_toSubmodule).2.2⟩ k.1
       ((hn _ le_rfl (S.cyc_eq_one ·) k.1 (k.2
     (Pi.single 1 1) (by simp [inv_mul_eq_one]))).2 e (isTotallyComplex_of_algebra K _)).ge).2
-  simp [mul_pow, o.card_eq_mul, mul_div_mul_comm, card_eq_of_isShortExact _ I o,
-    (map _ I π).range_eq_top.2 fun ⟨⟨a, x⟩, _, p⟩
-    ↦ match T.1.ge (mem_univ ⟨(a, (x ·)), by fun_prop, by tauto⟩), o.2.2 (∑ g : _ ⧸ B.toSubgroup,
-    x g.out),
-    u.isCoprime with | ⟨⟨q, v⟩, e⟩, ⟨m, _⟩, ⟨_, n, E⟩ => ⟨⟨_, zsmul_mem (sub_mem (corestrict_mem B
-    (s.mem_and_conj_mem · · |>.imp_left (F ·)) v) (y := (fun _ ↦ m,
-    _)) ⟨(coboundary _ m).property.1, by
-    simp +contextual [k.2.2.1 _ (s.mem_and_conj_mem ..).1]⟩) n⟩, (fun (P : trivialisedCocycles ..)
-    (e : P.val.1 = a) ↦ show P = _ by
+  have onto : (map (PlaceAboveS N) I π).range = ⊤ := by
+    refine AddMonoidHom.range_eq_top.2 fun ⟨⟨a, x⟩, _, p⟩ ↦ ?_
+    obtain ⟨⟨q, v⟩, e⟩ := T.1.ge (mem_univ ⟨(a, (x ·)), by fun_prop, fun g ↦ p.1 g.val,
+      fun g ↦ p.2 g.val⟩)
+    obtain ⟨m, _⟩ := o.2.2 (∑ g : _ ⧸ B.toSubgroup, x g.out)
+    obtain ⟨_, n, E⟩ := u.isCoprime
+    refine ⟨⟨_, zsmul_mem (sub_mem (corestrict_mem B
+      (s.mem_and_conj_mem · · |>.imp_left (F ·)) v) (y := (fun _ ↦ m, _))
+      ⟨(coboundary _ m).property.1, by
+        simp +contextual [k.2.2.1 _ (s.mem_and_conj_mem ..).1]⟩) n⟩, ?_⟩
+    refine (fun (P : trivialisedCocycles ..) (e : P.val.1 = a) ↦ show P = _ by
       ext g
       · simp [*]
-      · simpa [*] using (P.property.2.1 g Classical.ofNonempty).symm) _
-    (by simpa [trivialisedCocycles.map, π.isIntertwining, (k.of_isShortExact o).2.2,
-    (congr($(e).val.1 _) : π _ = _), *, index, mul_smul] using congr($E • a))⟩]
+      · simpa [*] using (P.property.2.1 g Classical.ofNonempty).symm) _ ?_
+    simpa [trivialisedCocycles.map, π.isIntertwining, (k.of_isShortExact o).2.2,
+      (congr($(e).val.1 _) : π _ = _), *, index, mul_smul] using congr($E • a)
+  simp [mul_pow, o.card_eq_mul, mul_div_mul_comm, card_eq_of_isShortExact _ I o, onto]
 
 end GRH

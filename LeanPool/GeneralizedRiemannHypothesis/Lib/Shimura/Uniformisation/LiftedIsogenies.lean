@@ -237,7 +237,8 @@ lemma isLinear_and_pairing_eq_of_reduction : IsLinear f ∧ (∀ {T} y, y ≫ f 
   use ⟨fun c ↦ (epi_of_epi_left (ringChar k • 𝟙 _)).left_cancellation _ _ (sub_eq_zero.1 (by simpa
     [← smul_sub] using (AgreeModEps.ringChar_smul_and_smul_eq_zero hq' (by simp [AgreeModEps,
     ← assoc, F, smul_comm c])).1))⟩, fun _ h _ _ t ↦ by simpa [← assoc, F, -map_smul] using t ≫= h,
-    (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.1 (ringChar k • 𝟙 _) f f _ _ fun T y z ↦ ?_)
+    (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.isPullback (ringChar k • 𝟙 _) f f _ _ fun T y z ↦
+        ?_)
   let X := CategoryTheory.Over.mk (T.hom ≫ (specOver k _).hom)
   have U {x : ThetaObject Y _} y : _ • x.lineBundle.picClass.atPoint y =
     x.lineBundle.picClass.atPoint ((homMk _ (by
