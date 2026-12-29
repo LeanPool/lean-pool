@@ -267,6 +267,411 @@ lemma spec_q {F : Family} {p q : Nat} {D E : List Vec} (hs : Shape F p q D E) :
   rw [Projective.spec, ho]
   simp
 
+private theorem canCut_bounds {P Q : Nat} {mt : MoveTable} {Lold : QuadLayer}
+    {ix t d c f e kind : Nat} (hcut : canCut P Q mt Lold ix t d c f e kind = true) :
+    d < c ∧ c < P ∧ f < e ∧ e < Q := by
+  unfold canCut at hcut
+  split at hcut
+  · contradiction
+  · next h =>
+    simp only [Bool.not_eq_true', Bool.and_eq_false_iff, decide_eq_false_iff_not, not_or,
+      not_not] at h
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+
+private theorem validMove_of_table {p q : Nat} {D E : List Vec} {mt : MoveTable}
+    {ix : Nat} (hmt : validMoveTable p q D E mt = true) (hix : ix < 12)
+    (k l : Nat) (hk : k < 4) (hl : l < (dirsOf D E k).length) :
+    validMove p q D E ix k l (mt.get 11 (ix * 128 + k * 32 + l)) = true := by
+  have h1 := List.all_eq_true.mp hmt ix (List.mem_range.mpr hix)
+  have h2 := List.all_eq_true.mp h1 k (List.mem_range.mpr hk)
+  exact List.all_eq_true.mp h2 l (List.mem_range.mpr hl)
+
+private theorem not_cut_bounds_failure {P Q d c f e : Nat}
+    (hbounds : d < c ∧ c < P ∧ f < e ∧ e < Q) :
+    ¬ !(d < c && c < P && f < e && e < Q) := by
+  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
+  simp [hdc, hc, hfe, he]
+
+private theorem canCut_sound_three {F : Family} {p q : Nat} {D E : List Vec}
+    {mt : MoveTable} {Lold : QuadLayer}
+    (hs : Shape F p q D E)
+    (hmt : validMoveTable p q D E mt = true)
+    (hsafe : SafeQuad F p q D E Lold)
+    {ix t d c f e : Nat}
+    (hix : ix < 12) (ht : t < 24)
+    (hcut : canCut D.length E.length mt Lold ix t d c f e 0 = true) :
+    Banned F (repAt ix) (stateBundle p q D E t d c f e) := by
+  have hbounds := canCut_bounds hcut
+  unfold canCut at hcut
+  rw [ite_eq_right (not_cut_bounds_failure hbounds)] at hcut
+  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
+  have hd : d < D.length := Nat.lt_trans hdc hc
+  have hf : f < E.length := Nat.lt_trans hfe he
+  have ha : t % 4 < 4 := by omega
+  have hb : t / 4 < 6 := by omega
+  simp only [beq_self_eq_true, ↓reduceIte] at hcut
+  set m := mt.get 11 (ix * 128 + t % 4)
+  have hvm : validMove p q D E ix 0 (t % 4) m = true :=
+    validMove_of_table hmt hix 0 (t % 4) (by decide) (show t % 4 < dirs3.length from ha)
+  simp only [validMove, primeOf, dirsOf,
+    beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
+    decide_eq_true_eq, beq_iff_eq,
+    show (0 == 1) = false from rfl, show (0 == 2) = false from rfl,
+    show (0 == 3) = false from rfl] at hvm
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi1⟩, hi2,
+    hinj2⟩, hi3, hinj3⟩ := hvm
+  have h3len : dirs3.length = 4 := rfl
+  have hbIdx4 : m.bIdx < 4 := by omega
+  obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
+  obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
+  obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
+  obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
+  obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
+  have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
+    checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
+  have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
+    checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
+  set b' := unpackImg 3 m.img1 (t / 4)
+  set d' := unpackImg 5 m.img2 d
+  set c' := unpackImg 5 m.img2 c
+  set f' := unpackImg 5 m.img3 f
+  set e' := unpackImg 5 m.img3 e
+  have hb'6 : b' < 6 := hb'lt
+  have ht' : b' * 4 + m.bIdx < 24 := by omega
+  have ht'mod : (b' * 4 + m.bIdx) % 4 = m.bIdx := by omega
+  have ht'div : (b' * 4 + m.bIdx) / 4 = b' := by omega
+  have hlive : LiveAt Lold m.yIdx (b' * 4 + m.bIdx) E.length
+      (min d' c') (max d' c') (min f' e') (max f' e') = false := by
+    unfold LiveAt bitPos
+    rw [← sortPair_min_max hneDC, ← sortPair_min_max hneFE]
+    simpa only [Bool.not_eq_true', b', d', c', f', e', unpackImg] using hcut
+  have hdst := hsafe m.yIdx hy (b' * 4 + m.bIdx) ht'
+    (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
+    (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
+  let K : Bundle := [(5, dir5At b'), (p, dirAt D d'), (p, dirAt D c'), (q, dirAt E e'), (q,
+    dirAt E f')]
+  have hjump : jump (modulus F) 3 (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
+      (dir3At (t % 4)) (dir3At m.bIdx) m.c m.mat = true := by
+    unfold jump
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
+      List.all_eq_true]
+    refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by decide, dvd_mod_3 hs⟩, horth⟩, by simp [stateBundle]⟩,
+      hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
+    intro a ha'
+    simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
+    rcases ha' with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
+  apply propagate hjump
+  apply Lines.extend hdst
+  intro a ha'
+  simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
+  rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
+  · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
+  · simp [K]
+  · simp [K]
+  · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
+
+private theorem canCut_sound_five {F : Family} {p q : Nat} {D E : List Vec}
+    {mt : MoveTable} {Lold : QuadLayer}
+    (hs : Shape F p q D E)
+    (hmt : validMoveTable p q D E mt = true)
+    (hsafe : SafeQuad F p q D E Lold)
+    {ix t d c f e : Nat}
+    (hix : ix < 12) (ht : t < 24)
+    (hcut : canCut D.length E.length mt Lold ix t d c f e 1 = true) :
+    Banned F (repAt ix) (stateBundle p q D E t d c f e) := by
+  have hbounds := canCut_bounds hcut
+  unfold canCut at hcut
+  rw [ite_eq_right (not_cut_bounds_failure hbounds)] at hcut
+  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
+  have hd : d < D.length := Nat.lt_trans hdc hc
+  have hf : f < E.length := Nat.lt_trans hfe he
+  have ha : t % 4 < 4 := by omega
+  have hb : t / 4 < 6 := by omega
+  rw [ite_eq_right (by decide : ¬ ((1 : Nat) == 0))] at hcut
+  simp only [beq_self_eq_true, ↓reduceIte] at hcut
+  set m := mt.get 11 (ix * 128 + 32 + t / 4)
+  have hvm : validMove p q D E ix 1 (t / 4) m = true :=
+    validMove_of_table hmt hix 1 (t / 4) (by decide) (show t / 4 < dirs5.length from hb)
+  simp only [validMove, primeOf, dirsOf,
+    beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
+    decide_eq_true_eq, beq_iff_eq,
+    show (1 == 0) = false from rfl, show (1 == 2) = false from rfl,
+    show (1 == 3) = false from rfl] at hvm
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi2,
+    hinj2⟩, hi3, hinj3⟩ := hvm
+  have h5len : dirs5.length = 6 := rfl
+  have hbIdx6 : m.bIdx < 6 := by omega
+  obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
+  obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
+  obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
+  obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
+  obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
+  have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
+    checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
+  have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
+    checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
+  set a' := unpackImg 2 m.img0 (t % 4)
+  set d' := unpackImg 5 m.img2 d
+  set c' := unpackImg 5 m.img2 c
+  set f' := unpackImg 5 m.img3 f
+  set e' := unpackImg 5 m.img3 e
+  have ha'4 : a' < 4 := ha'lt
+  have ht' : m.bIdx * 4 + a' < 24 := by omega
+  have ht'mod : (m.bIdx * 4 + a') % 4 = a' := by omega
+  have ht'div : (m.bIdx * 4 + a') / 4 = m.bIdx := by omega
+  have hlive : LiveAt Lold m.yIdx (m.bIdx * 4 + a') E.length
+      (min d' c') (max d' c') (min f' e') (max f' e') = false := by
+    unfold LiveAt bitPos
+    rw [← sortPair_min_max hneDC, ← sortPair_min_max hneFE]
+    simpa only [Bool.not_eq_true', a', d', c', f', e', unpackImg] using hcut
+  have hdst := hsafe m.yIdx hy (m.bIdx * 4 + a') ht'
+    (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
+    (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
+  let K : Bundle := [(3, dir3At a'), (p, dirAt D d'), (p, dirAt D c'), (q, dirAt E e'), (q,
+    dirAt E f')]
+  have hjump : jump (modulus F) 5 (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
+      (dir5At (t / 4)) (dir5At m.bIdx) m.c m.mat = true := by
+    unfold jump
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
+      List.all_eq_true]
+    refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by decide, dvd_mod_5 hs⟩, horth⟩, by simp [stateBundle]⟩,
+      hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
+    intro a ha'
+    simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
+    rcases ha' with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
+  apply propagate hjump
+  apply Lines.extend hdst
+  intro a ha'
+  simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
+  rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
+  · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
+  · simp [K]
+  · simp [K]
+  · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
+
+private theorem canCut_sound_left {F : Family} {p q : Nat} {D E : List Vec}
+    {mt : MoveTable} {Lold : QuadLayer}
+    (hs : Shape F p q D E) (hp : p.Prime) (htp : table p D = true)
+    (hmt : validMoveTable p q D E mt = true)
+    (hsafe : SafeQuad F p q D E Lold)
+    {ix t d c f e kind : Nat}
+    (hix : ix < 12) (ht : t < 24) (hk23 : kind = 2 ∨ kind = 3)
+    (hcut : canCut D.length E.length mt Lold ix t d c f e kind = true) :
+    Banned F (repAt ix) (stateBundle p q D E t d c f e) := by
+  have hbounds := canCut_bounds hcut
+  unfold canCut at hcut
+  rw [ite_eq_right (not_cut_bounds_failure hbounds)] at hcut
+  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
+  have hd : d < D.length := Nat.lt_trans hdc hc
+  have hf : f < E.length := Nat.lt_trans hfe he
+  have ha : t % 4 < 4 := by omega
+  have hb : t / 4 < 6 := by omega
+  have hk0 : kind ≠ 0 := by omega
+  have hk1 : kind ≠ 1 := by omega
+  rw [ite_eq_right (by simp [hk0]), ite_eq_right (by simp [hk1])] at hcut
+  have hcond : (kind == 2 || kind == 3) = true := by rcases hk23 with rfl | rfl <;> rfl
+  rw [ite_eq_left hcond] at hcut
+  set l := if kind == 2 then d else c
+  have hl : l < D.length := by rcases hk23 with rfl | rfl <;> simp [l, hd, hc]
+  have hlMem : ((p : Int), dirAt D l) ∈ stateBundle p q D E t d c f e := by
+    rcases hk23 with rfl | rfl <;> simp [l, stateBundle]
+  set m := mt.get 11 (ix * 128 + 64 + l)
+  have hvm : validMove p q D E ix 2 l m = true :=
+    validMove_of_table hmt hix 2 l (by decide) hl
+  simp only [validMove, primeOf, dirsOf,
+    beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
+    decide_eq_true_eq, beq_iff_eq,
+    show (2 == 0) = false from rfl, show (2 == 1) = false from rfl,
+    show (2 == 3) = false from rfl] at hvm
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi1⟩,
+    hi3, hinj3⟩ := hvm
+  obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
+  obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
+  obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
+  obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
+  have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
+    checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
+  set a' := unpackImg 2 m.img0 (t % 4)
+  set b' := unpackImg 3 m.img1 (t / 4)
+  set f' := unpackImg 5 m.img3 f
+  set e' := unpackImg 5 m.img3 e
+  have ha'4 : a' < 4 := ha'lt
+  have hb'6 : b' < 6 := hb'lt
+  have ht' : b' * 4 + a' < 24 := by omega
+  have ht'mod : (b' * 4 + a') % 4 = a' := by omega
+  have ht'div : (b' * 4 + a') / 4 = b' := by omega
+  let K : Bundle := [(3, dir3At a'), (5, dir5At b'), (q, dirAt E e'), (q, dirAt E f')]
+  have hjump : jump (modulus F) p (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
+      (dirAt D l) (dirAt D m.bIdx) m.c m.mat = true := by
+    unfold jump
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
+      List.all_eq_true]
+    refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by exact_mod_cast hp.pos, dvd_mod_p hs⟩, horth⟩, hlMem⟩,
+      hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
+    intro a ha'
+    simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
+    rcases ha' with rfl | rfl | rfl | rfl
+    · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
+    · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
+  apply propagate hjump
+  apply Lines.complete (spec_p hs) hp htp
+  intro g hg hne
+  obtain ⟨gIdx, hgIdx, rfl⟩ := List.mem_iff_getElem.mp hg
+  have hgEq : D[gIdx] = dirAt D gIdx := by
+    rw [dirAt, List.getElem?_eq_getElem hgIdx, Option.getD_some]
+  have hneIdx : gIdx ≠ m.bIdx := by
+    intro heq; apply hne; rw [hgEq, heq]
+  have hall := List.all_eq_true.mp hcut gIdx (List.mem_range.mpr hgIdx)
+  simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hall
+  have hbit : (Lold.get 9 (m.yIdx * 24 + (b' * 4 + a'))).testBit
+      (qPairs E.length * sortPair m.bIdx gIdx + sortPair f' e') = false :=
+    hall.resolve_left hneIdx
+  have hlive : LiveAt Lold m.yIdx (b' * 4 + a') E.length
+      (min m.bIdx gIdx) (max m.bIdx gIdx) (min f' e') (max f' e') = false := by
+    unfold LiveAt bitPos
+    rw [← sortPair_min_max (Ne.symm hneIdx), ← sortPair_min_max hneFE]
+    exact hbit
+  have hdst := hsafe m.yIdx hy (b' * 4 + a') ht'
+    (min m.bIdx gIdx) (max m.bIdx gIdx) (min_lt_max (Ne.symm hneIdx)) (max_lt hbIdx hgIdx)
+    (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
+  apply Lines.extend hdst
+  intro a ha'
+  simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
+  rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
+  · rcases mem_pair_min_max (D := D) (min m.bIdx gIdx) (.inl rfl) with h | h
+    · simp [K, h]
+    · simp [K, h, ← hgEq]
+  · rcases mem_pair_min_max (D := D) (max m.bIdx gIdx) (.inr rfl) with h | h
+    · simp [K, h]
+    · simp [K, h, ← hgEq]
+  · simp [K]
+  · simp [K]
+  · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
+
+private theorem canCut_sound_right {F : Family} {p q : Nat} {D E : List Vec}
+    {mt : MoveTable} {Lold : QuadLayer}
+    (hs : Shape F p q D E) (hq : q.Prime) (htq : table q E = true)
+    (hmt : validMoveTable p q D E mt = true)
+    (hsafe : SafeQuad F p q D E Lold)
+    {ix t d c f e kind : Nat}
+    (hix : ix < 12) (ht : t < 24) (hk45 : kind = 4 ∨ kind = 5)
+    (hcut : canCut D.length E.length mt Lold ix t d c f e kind = true) :
+    Banned F (repAt ix) (stateBundle p q D E t d c f e) := by
+  have hbounds := canCut_bounds hcut
+  unfold canCut at hcut
+  rw [ite_eq_right (not_cut_bounds_failure hbounds)] at hcut
+  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
+  have hd : d < D.length := Nat.lt_trans hdc hc
+  have hf : f < E.length := Nat.lt_trans hfe he
+  have ha : t % 4 < 4 := by omega
+  have hb : t / 4 < 6 := by omega
+  have hk0 : kind ≠ 0 := by omega
+  have hk1 : kind ≠ 1 := by omega
+  have hnot23 : (kind == 2 || kind == 3) = false := by
+    rcases hk45 with rfl | rfl <;> rfl
+  rw [ite_eq_right (by simp [hk0]), ite_eq_right (by simp [hk1]),
+    ite_eq_right (by simp [hnot23])] at hcut
+  have hcond : (kind == 4 || kind == 5) = true := by rcases hk45 with rfl | rfl <;> rfl
+  rw [ite_eq_left hcond] at hcut
+  set l := if kind == 4 then f else e
+  have hl : l < E.length := by rcases hk45 with rfl | rfl <;> simp [l, hf, he]
+  have hlMem : ((q : Int), dirAt E l) ∈ stateBundle p q D E t d c f e := by
+    rcases hk45 with rfl | rfl <;> simp [l, stateBundle]
+  set m := mt.get 11 (ix * 128 + 96 + l)
+  have hvm : validMove p q D E ix 3 l m = true :=
+    validMove_of_table hmt hix 3 l (by decide) hl
+  simp only [validMove, primeOf, dirsOf,
+    beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
+    decide_eq_true_eq, beq_iff_eq,
+    show (3 == 0) = false from rfl, show (3 == 1) = false from rfl,
+    show (3 == 2) = false from rfl] at hvm
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi1⟩,
+    hi2, hinj2⟩ := hvm
+  obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
+  obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
+  obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
+  obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
+  have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
+    checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
+  set a' := unpackImg 2 m.img0 (t % 4)
+  set b' := unpackImg 3 m.img1 (t / 4)
+  set d' := unpackImg 5 m.img2 d
+  set c' := unpackImg 5 m.img2 c
+  have ha'4 : a' < 4 := ha'lt
+  have hb'6 : b' < 6 := hb'lt
+  have ht' : b' * 4 + a' < 24 := by omega
+  have ht'mod : (b' * 4 + a') % 4 = a' := by omega
+  have ht'div : (b' * 4 + a') / 4 = b' := by omega
+  let K : Bundle := [(3, dir3At a'), (5, dir5At b'), (p, dirAt D d'), (p, dirAt D c')]
+  have hjump : jump (modulus F) q (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f
+    e) K
+      (dirAt E l) (dirAt E m.bIdx) m.c m.mat = true := by
+    unfold jump
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
+      List.all_eq_true]
+    refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by exact_mod_cast hq.pos, dvd_mod_q hs⟩, horth⟩, hlMem⟩,
+      hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
+    intro a ha'
+    simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
+    rcases ha' with rfl | rfl | rfl | rfl
+    · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
+    · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
+    · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
+  apply propagate hjump
+  apply Lines.complete (spec_q hs) hq htq
+  intro g hg hne
+  obtain ⟨gIdx, hgIdx, rfl⟩ := List.mem_iff_getElem.mp hg
+  have hgEq : E[gIdx] = dirAt E gIdx := by
+    rw [dirAt, List.getElem?_eq_getElem hgIdx, Option.getD_some]
+  have hneIdx : gIdx ≠ m.bIdx := by
+    intro heq; apply hne; rw [hgEq, heq]
+  have hall := List.all_eq_true.mp hcut gIdx (List.mem_range.mpr hgIdx)
+  simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hall
+  have hbit : (Lold.get 9 (m.yIdx * 24 + (b' * 4 + a'))).testBit
+      (qPairs E.length * sortPair d' c' + sortPair m.bIdx gIdx) = false :=
+    hall.resolve_left hneIdx
+  have hlive : LiveAt Lold m.yIdx (b' * 4 + a') E.length
+      (min d' c') (max d' c') (min m.bIdx gIdx) (max m.bIdx gIdx) = false := by
+    unfold LiveAt bitPos
+    rw [← sortPair_min_max hneDC, ← sortPair_min_max (Ne.symm hneIdx)]
+    exact hbit
+  have hdst := hsafe m.yIdx hy (b' * 4 + a') ht'
+    (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
+    (min m.bIdx gIdx) (max m.bIdx gIdx) (min_lt_max (Ne.symm hneIdx)) (max_lt hbIdx hgIdx)
+      hlive
+  apply Lines.extend hdst
+  intro a ha'
+  simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
+  rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
+  · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
+  · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
+  · simp [K]
+  · simp [K]
+  · rcases mem_pair_min_max (D := E) (max m.bIdx gIdx) (.inr rfl) with h | h
+    · simp [K, h]
+    · simp [K, h, ← hgEq]
+  · rcases mem_pair_min_max (D := E) (min m.bIdx gIdx) (.inl rfl) with h | h
+    · simp [K, h]
+    · simp [K, h, ← hgEq]
+
 theorem canCut_sound {F : Family} {p q : Nat} {D E : List Vec}
     {mt : MoveTable} {Lold : QuadLayer}
     (hs : Shape F p q D E)
@@ -279,347 +684,25 @@ theorem canCut_sound {F : Family} {p q : Nat} {D E : List Vec}
     (hcut : canCut D.length E.length mt Lold ix t d c f e kind = true) :
     d < c ∧ c < D.length ∧ f < e ∧ e < E.length ∧
     Banned F (repAt ix) (stateBundle p q D E t d c f e) := by
-  have hbounds : d < c ∧ c < D.length ∧ f < e ∧ e < E.length := by
-    unfold canCut at hcut
-    split at hcut
-    · contradiction
-    · next h =>
-      simp only [Bool.not_eq_true', Bool.and_eq_false_iff, decide_eq_false_iff_not, not_or,
-        not_not] at h
-      exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+  have hbounds := canCut_bounds hcut
   refine ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hbounds.2.2.2, ?_⟩
-  obtain ⟨hdc, hc, hfe, he⟩ := hbounds
-  have hd : d < D.length := Nat.lt_trans hdc hc
-  have hf : f < E.length := Nat.lt_trans hfe he
-  have ha : t % 4 < 4 := by omega
-  have hb : t / 4 < 6 := by omega
-  have getVM : ∀ (k l : Nat), k < 4 → l < (dirsOf D E k).length →
-      validMove p q D E ix k l (mt.get 11 (ix * 128 + k * 32 + l)) = true := by
-    intro k l hk hl
-    have h1 := List.all_eq_true.mp hmt ix (List.mem_range.mpr hix)
-    have h2 := List.all_eq_true.mp h1 k (List.mem_range.mpr hk)
-    exact List.all_eq_true.mp h2 l (List.mem_range.mpr hl)
-  unfold canCut at hcut
-  have hnb : ¬ !(d < c && c < D.length && f < e && e < E.length) := by
-    simp [hdc, hc, hfe, he]
-  rw [ite_eq_right hnb] at hcut
   by_cases hk0 : kind = 0
-  · -- Single jump along prime 3
-    subst hk0
-    simp only [beq_self_eq_true, ↓reduceIte] at hcut
-    set m := mt.get 11 (ix * 128 + t % 4)
-    have hvm : validMove p q D E ix 0 (t % 4) m = true :=
-      getVM 0 (t % 4) (by decide) (show t % 4 < dirs3.length from ha)
-    simp only [validMove, primeOf, dirsOf,
-      beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
-      decide_eq_true_eq, beq_iff_eq,
-      show (0 == 1) = false from rfl, show (0 == 2) = false from rfl,
-      show (0 == 3) = false from rfl] at hvm
-    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi1⟩, hi2,
-      hinj2⟩, hi3, hinj3⟩ := hvm
-    have h3len : dirs3.length = 4 := rfl
-    have hbIdx4 : m.bIdx < 4 := by omega
-    obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
-    obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
-    obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
-    obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
-    obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
-    have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
-      checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
-    have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
-      checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
-    set b' := unpackImg 3 m.img1 (t / 4)
-    set d' := unpackImg 5 m.img2 d
-    set c' := unpackImg 5 m.img2 c
-    set f' := unpackImg 5 m.img3 f
-    set e' := unpackImg 5 m.img3 e
-    have hb'6 : b' < 6 := hb'lt
-    have ht' : b' * 4 + m.bIdx < 24 := by omega
-    have ht'mod : (b' * 4 + m.bIdx) % 4 = m.bIdx := by omega
-    have ht'div : (b' * 4 + m.bIdx) / 4 = b' := by omega
-    have hlive : LiveAt Lold m.yIdx (b' * 4 + m.bIdx) E.length
-        (min d' c') (max d' c') (min f' e') (max f' e') = false := by
-      unfold LiveAt bitPos
-      rw [← sortPair_min_max hneDC, ← sortPair_min_max hneFE]
-      simpa only [Bool.not_eq_true', b', d', c', f', e', unpackImg] using hcut
-    have hdst := hsafe m.yIdx hy (b' * 4 + m.bIdx) ht'
-      (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
-      (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
-    let K : Bundle := [(5, dir5At b'), (p, dirAt D d'), (p, dirAt D c'), (q, dirAt E e'), (q,
-      dirAt E f')]
-    have hjump : jump (modulus F) 3 (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
-        (dir3At (t % 4)) (dir3At m.bIdx) m.c m.mat = true := by
-      unfold jump
-      simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
-        List.all_eq_true]
-      refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by decide, dvd_mod_3 hs⟩, horth⟩, by simp [stateBundle]⟩,
-        hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
-      intro a ha'
-      simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
-      rcases ha' with rfl | rfl | rfl | rfl | rfl
-      · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
-      · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
-      · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
-      · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
-      · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
-    apply propagate hjump
-    apply Lines.extend hdst
-    intro a ha'
-    simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
-    rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
-    · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
-    · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
-    · simp [K]
-    · simp [K]
-    · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
-    · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
-  · rw [ite_eq_right (by simp [hk0])] at hcut
-    by_cases hk1 : kind = 1
-    · -- Single jump along prime 5
-      subst hk1
-      simp only [beq_self_eq_true, ↓reduceIte] at hcut
-      set m := mt.get 11 (ix * 128 + 32 + t / 4)
-      have hvm : validMove p q D E ix 1 (t / 4) m = true :=
-        getVM 1 (t / 4) (by decide) (show t / 4 < dirs5.length from hb)
-      simp only [validMove, primeOf, dirsOf,
-        beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
-        decide_eq_true_eq, beq_iff_eq,
-        show (1 == 0) = false from rfl, show (1 == 2) = false from rfl,
-        show (1 == 3) = false from rfl] at hvm
-      obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi2,
-        hinj2⟩, hi3, hinj3⟩ := hvm
-      have h5len : dirs5.length = 6 := rfl
-      have hbIdx6 : m.bIdx < 6 := by omega
-      obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
-      obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
-      obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
-      obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
-      obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
-      have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
-        checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
-      have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
-        checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
-      set a' := unpackImg 2 m.img0 (t % 4)
-      set d' := unpackImg 5 m.img2 d
-      set c' := unpackImg 5 m.img2 c
-      set f' := unpackImg 5 m.img3 f
-      set e' := unpackImg 5 m.img3 e
-      have ha'4 : a' < 4 := ha'lt
-      have ht' : m.bIdx * 4 + a' < 24 := by omega
-      have ht'mod : (m.bIdx * 4 + a') % 4 = a' := by omega
-      have ht'div : (m.bIdx * 4 + a') / 4 = m.bIdx := by omega
-      have hlive : LiveAt Lold m.yIdx (m.bIdx * 4 + a') E.length
-          (min d' c') (max d' c') (min f' e') (max f' e') = false := by
-        unfold LiveAt bitPos
-        rw [← sortPair_min_max hneDC, ← sortPair_min_max hneFE]
-        simpa only [Bool.not_eq_true', a', d', c', f', e', unpackImg] using hcut
-      have hdst := hsafe m.yIdx hy (m.bIdx * 4 + a') ht'
-        (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
-        (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
-      let K : Bundle := [(3, dir3At a'), (p, dirAt D d'), (p, dirAt D c'), (q, dirAt E e'), (q,
-        dirAt E f')]
-      have hjump : jump (modulus F) 5 (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
-          (dir5At (t / 4)) (dir5At m.bIdx) m.c m.mat = true := by
-        unfold jump
-        simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
-          List.all_eq_true]
-        refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by decide, dvd_mod_5 hs⟩, horth⟩, by simp [stateBundle]⟩,
-          hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
-        intro a ha'
-        simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
-        rcases ha' with rfl | rfl | rfl | rfl | rfl
-        · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
-        · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
-        · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
-        · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
-        · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
-      apply propagate hjump
-      apply Lines.extend hdst
-      intro a ha'
-      simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
-      rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
-      · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
-      · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
-      · simp [K]
-      · simp [K]
-      · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
-      · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
-    · rw [ite_eq_right (by simp [hk1])] at hcut
-      by_cases hk23 : kind = 2 ∨ kind = 3
-      · -- Split jump along prime p
-        have hcond : (kind == 2 || kind == 3) = true := by rcases hk23 with rfl | rfl <;> rfl
-        rw [ite_eq_left hcond] at hcut
-        set l := if kind == 2 then d else c
-        have hl : l < D.length := by rcases hk23 with rfl | rfl <;> simp [l, hd, hc]
-        have hlMem : ((p : Int), dirAt D l) ∈ stateBundle p q D E t d c f e := by
-          rcases hk23 with rfl | rfl <;> simp [l, stateBundle]
-        set m := mt.get 11 (ix * 128 + 64 + l)
-        have hvm : validMove p q D E ix 2 l m = true :=
-          getVM 2 l (by decide) hl
-        simp only [validMove, primeOf, dirsOf,
-          beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
-          decide_eq_true_eq, beq_iff_eq,
-          show (2 == 0) = false from rfl, show (2 == 1) = false from rfl,
-          show (2 == 3) = false from rfl] at hvm
-        obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi1⟩,
-          hi3, hinj3⟩ := hvm
-        obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
-        obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
-        obtain ⟨hf'lt, hpushE1⟩ := checkImg_spec hi3 hf
-        obtain ⟨he'lt, hpushE2⟩ := checkImg_spec hi3 he
-        have hneFE : unpackImg 5 m.img3 f ≠ unpackImg 5 m.img3 e :=
-          checkInjective_spec hinj3 hf he (Nat.ne_of_lt hfe)
-        set a' := unpackImg 2 m.img0 (t % 4)
-        set b' := unpackImg 3 m.img1 (t / 4)
-        set f' := unpackImg 5 m.img3 f
-        set e' := unpackImg 5 m.img3 e
-        have ha'4 : a' < 4 := ha'lt
-        have hb'6 : b' < 6 := hb'lt
-        have ht' : b' * 4 + a' < 24 := by omega
-        have ht'mod : (b' * 4 + a') % 4 = a' := by omega
-        have ht'div : (b' * 4 + a') / 4 = b' := by omega
-        let K : Bundle := [(3, dir3At a'), (5, dir5At b'), (q, dirAt E e'), (q, dirAt E f')]
-        have hjump : jump (modulus F) p (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f e) K
-            (dirAt D l) (dirAt D m.bIdx) m.c m.mat = true := by
-          unfold jump
-          simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
-            List.all_eq_true]
-          refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by exact_mod_cast hp.pos, dvd_mod_p hs⟩, horth⟩, hlMem⟩,
-            hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
-          intro a ha'
-          simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
-          rcases ha' with rfl | rfl | rfl | rfl
-          · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
-          · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
-          · exact ⟨dvd_mod_q hs, pushed_mono hpushE2 (by simp [stateBundle])⟩
-          · exact ⟨dvd_mod_q hs, pushed_mono hpushE1 (by simp [stateBundle])⟩
-        apply propagate hjump
-        apply Lines.complete (spec_p hs) hp htp
-        intro g hg hne
-        obtain ⟨gIdx, hgIdx, rfl⟩ := List.mem_iff_getElem.mp hg
-        have hgEq : D[gIdx] = dirAt D gIdx := by
-          rw [dirAt, List.getElem?_eq_getElem hgIdx, Option.getD_some]
-        have hneIdx : gIdx ≠ m.bIdx := by
-          intro heq; apply hne; rw [hgEq, heq]
-        have hall := List.all_eq_true.mp hcut gIdx (List.mem_range.mpr hgIdx)
-        simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hall
-        have hbit : (Lold.get 9 (m.yIdx * 24 + (b' * 4 + a'))).testBit
-            (qPairs E.length * sortPair m.bIdx gIdx + sortPair f' e') = false :=
-          hall.resolve_left hneIdx
-        have hlive : LiveAt Lold m.yIdx (b' * 4 + a') E.length
-            (min m.bIdx gIdx) (max m.bIdx gIdx) (min f' e') (max f' e') = false := by
-          unfold LiveAt bitPos
-          rw [← sortPair_min_max (Ne.symm hneIdx), ← sortPair_min_max hneFE]
-          exact hbit
-        have hdst := hsafe m.yIdx hy (b' * 4 + a') ht'
-          (min m.bIdx gIdx) (max m.bIdx gIdx) (min_lt_max (Ne.symm hneIdx)) (max_lt hbIdx hgIdx)
-          (min f' e') (max f' e') (min_lt_max hneFE) (max_lt hf'lt he'lt) hlive
-        apply Lines.extend hdst
-        intro a ha'
-        simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
-        rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
-        · rcases mem_pair_min_max (D := D) (min m.bIdx gIdx) (.inl rfl) with h | h
-          · simp [K, h]
-          · simp [K, h, ← hgEq]
-        · rcases mem_pair_min_max (D := D) (max m.bIdx gIdx) (.inr rfl) with h | h
-          · simp [K, h]
-          · simp [K, h, ← hgEq]
-        · simp [K]
-        · simp [K]
-        · rcases mem_pair_min_max (D := E) (max f' e') (.inr rfl) with h | h <;> simp [K, h]
-        · rcases mem_pair_min_max (D := E) (min f' e') (.inl rfl) with h | h <;> simp [K, h]
-      · -- Split jump along prime q
-        have hnot23 : (kind == 2 || kind == 3) = false := by
-          cases h2 : (kind == 2) <;> cases h3 : (kind == 3) <;> simp_all
-        rw [ite_eq_right (by simp [hnot23])] at hcut
-        by_cases hk45 : kind = 4 ∨ kind = 5
-        · have hcond : (kind == 4 || kind == 5) = true := by rcases hk45 with rfl | rfl <;> rfl
-          rw [ite_eq_left hcond] at hcut
-          set l := if kind == 4 then f else e
-          have hl : l < E.length := by rcases hk45 with rfl | rfl <;> simp [l, hf, he]
-          have hlMem : ((q : Int), dirAt E l) ∈ stateBundle p q D E t d c f e := by
-            rcases hk45 with rfl | rfl <;> simp [l, stateBundle]
-          set m := mt.get 11 (ix * 128 + 96 + l)
-          have hvm : validMove p q D E ix 3 l m = true :=
-            getVM 3 l (by decide) hl
-          simp only [validMove, primeOf, dirsOf,
-            beq_self_eq_true, Bool.true_or, Bool.false_or, Bool.and_true, Bool.and_eq_true,
-            decide_eq_true_eq, beq_iff_eq,
-            show (3 == 0) = false from rfl, show (3 == 1) = false from rfl,
-            show (3 == 2) = false from rfl] at hvm
-          obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hy, hbIdx⟩, horth⟩, hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, hi0⟩, hi1⟩,
-            hi2, hinj2⟩ := hvm
-          obtain ⟨ha'lt, hpush3⟩ := checkImg_spec hi0 ha
-          obtain ⟨hb'lt, hpush5⟩ := checkImg_spec hi1 hb
-          obtain ⟨hd'lt, hpushD1⟩ := checkImg_spec hi2 hd
-          obtain ⟨hc'lt, hpushD2⟩ := checkImg_spec hi2 hc
-          have hneDC : unpackImg 5 m.img2 d ≠ unpackImg 5 m.img2 c :=
-            checkInjective_spec hinj2 hd hc (Nat.ne_of_lt hdc)
-          set a' := unpackImg 2 m.img0 (t % 4)
-          set b' := unpackImg 3 m.img1 (t / 4)
-          set d' := unpackImg 5 m.img2 d
-          set c' := unpackImg 5 m.img2 c
-          have ha'4 : a' < 4 := ha'lt
-          have hb'6 : b' < 6 := hb'lt
-          have ht' : b' * 4 + a' < 24 := by omega
-          have ht'mod : (b' * 4 + a') % 4 = a' := by omega
-          have ht'div : (b' * 4 + a') / 4 = b' := by omega
-          let K : Bundle := [(3, dir3At a'), (5, dir5At b'), (p, dirAt D d'), (p, dirAt D c')]
-          have hjump : jump (modulus F) q (repAt ix) (repAt m.yIdx) (stateBundle p q D E t d c f
-            e) K
-              (dirAt E l) (dirAt E m.bIdx) m.c m.mat = true := by
-            unfold jump
-            simp only [Bool.and_eq_true, decide_eq_true_eq, List.contains_iff_mem, beq_iff_eq,
-              List.all_eq_true]
-            refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨by exact_mod_cast hq.pos, dvd_mod_q hs⟩, horth⟩, hlMem⟩,
-              hal1⟩, hal2⟩, hal3⟩, hx11⟩, h2⟩, hbc⟩, ?_⟩
-            intro a ha'
-            simp only [K, List.mem_cons, List.not_mem_nil, or_false] at ha'
-            rcases ha' with rfl | rfl | rfl | rfl
-            · exact ⟨dvd_mod_3 hs, pushed_mono hpush3 (by simp [stateBundle, dir3At, dirAt])⟩
-            · exact ⟨dvd_mod_5 hs, pushed_mono hpush5 (by simp [stateBundle, dir5At, dirAt])⟩
-            · exact ⟨dvd_mod_p hs, pushed_mono hpushD1 (by simp [stateBundle])⟩
-            · exact ⟨dvd_mod_p hs, pushed_mono hpushD2 (by simp [stateBundle])⟩
-          apply propagate hjump
-          apply Lines.complete (spec_q hs) hq htq
-          intro g hg hne
-          obtain ⟨gIdx, hgIdx, rfl⟩ := List.mem_iff_getElem.mp hg
-          have hgEq : E[gIdx] = dirAt E gIdx := by
-            rw [dirAt, List.getElem?_eq_getElem hgIdx, Option.getD_some]
-          have hneIdx : gIdx ≠ m.bIdx := by
-            intro heq; apply hne; rw [hgEq, heq]
-          have hall := List.all_eq_true.mp hcut gIdx (List.mem_range.mpr hgIdx)
-          simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hall
-          have hbit : (Lold.get 9 (m.yIdx * 24 + (b' * 4 + a'))).testBit
-              (qPairs E.length * sortPair d' c' + sortPair m.bIdx gIdx) = false :=
-            hall.resolve_left hneIdx
-          have hlive : LiveAt Lold m.yIdx (b' * 4 + a') E.length
-              (min d' c') (max d' c') (min m.bIdx gIdx) (max m.bIdx gIdx) = false := by
-            unfold LiveAt bitPos
-            rw [← sortPair_min_max hneDC, ← sortPair_min_max (Ne.symm hneIdx)]
-            exact hbit
-          have hdst := hsafe m.yIdx hy (b' * 4 + a') ht'
-            (min d' c') (max d' c') (min_lt_max hneDC) (max_lt hd'lt hc'lt)
-            (min m.bIdx gIdx) (max m.bIdx gIdx) (min_lt_max (Ne.symm hneIdx)) (max_lt hbIdx hgIdx)
-              hlive
-          apply Lines.extend hdst
-          intro a ha'
-          simp only [stateBundle, ht'mod, ht'div, List.mem_cons, List.not_mem_nil, or_false] at ha'
-          rcases ha' with rfl | rfl | rfl | rfl | rfl | rfl
-          · rcases mem_pair_min_max (D := D) (min d' c') (.inl rfl) with h | h <;> simp [K, h]
-          · rcases mem_pair_min_max (D := D) (max d' c') (.inr rfl) with h | h <;> simp [K, h]
-          · simp [K]
-          · simp [K]
-          · rcases mem_pair_min_max (D := E) (max m.bIdx gIdx) (.inr rfl) with h | h
-            · simp [K, h]
-            · simp [K, h, ← hgEq]
-          · rcases mem_pair_min_max (D := E) (min m.bIdx gIdx) (.inl rfl) with h | h
-            · simp [K, h]
-            · simp [K, h, ← hgEq]
-        · have hnot45 : (kind == 4 || kind == 5) = false := by
-            cases h4 : (kind == 4) <;> cases h5 : (kind == 5) <;> simp_all
-          rw [ite_eq_right (by simp [hnot45])] at hcut
-          contradiction
+  · subst kind
+    exact canCut_sound_three hs hmt hsafe hix ht hcut
+  by_cases hk1 : kind = 1
+  · subst kind
+    exact canCut_sound_five hs hmt hsafe hix ht hcut
+  by_cases hk23 : kind = 2 ∨ kind = 3
+  · exact canCut_sound_left hs hp htp hmt hsafe hix ht hk23 hcut
+  by_cases hk45 : kind = 4 ∨ kind = 5
+  · exact canCut_sound_right hs hq htq hmt hsafe hix ht hk45 hcut
+  have hnot23 : (kind == 2 || kind == 3) = false := by simpa using hk23
+  have hnot45 : (kind == 4 || kind == 5) = false := by simpa using hk45
+  unfold canCut at hcut
+  rw [ite_eq_right (not_cut_bounds_failure hbounds),
+    ite_eq_right (by simp [hk0]), ite_eq_right (by simp [hk1]),
+    ite_eq_right (by simp [hnot23]), ite_eq_right (by simp [hnot45])] at hcut
+  contradiction
 
 /-! ### Round Advancement via Packed Cut Lists -/
 lemma removedCell_sound {F : Family} {p q : Nat} {D E : List Vec}

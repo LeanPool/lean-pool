@@ -110,51 +110,51 @@ theorem faces6 (x : Vec) (hx : x ∈ book0.reps) : Six 19 29 dirs19 dirs29 x (ex
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
   unfold Six
   rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R00.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R00.PosX.complete,
     Sun273568.Quad.Geo6.R00.NegX.complete, Sun273568.Quad.Geo6.R00.PosY.complete,
     Sun273568.Quad.Geo6.R00.NegY.complete, Sun273568.Quad.Geo6.R00.PosZ.complete,
     Sun273568.Quad.Geo6.R00.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R01.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R01.PosX.complete,
     Sun273568.Quad.Geo6.R01.NegX.complete, Sun273568.Quad.Geo6.R01.PosY.complete,
     Sun273568.Quad.Geo6.R01.NegY.complete, Sun273568.Quad.Geo6.R01.PosZ.complete,
     Sun273568.Quad.Geo6.R01.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R02.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R02.PosX.complete,
     Sun273568.Quad.Geo6.R02.NegX.complete, Sun273568.Quad.Geo6.R02.PosY.complete,
     Sun273568.Quad.Geo6.R02.NegY.complete, Sun273568.Quad.Geo6.R02.PosZ.complete,
     Sun273568.Quad.Geo6.R02.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R03.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R03.PosX.complete,
     Sun273568.Quad.Geo6.R03.NegX.complete, Sun273568.Quad.Geo6.R03.PosY.complete,
     Sun273568.Quad.Geo6.R03.NegY.complete, Sun273568.Quad.Geo6.R03.PosZ.complete,
     Sun273568.Quad.Geo6.R03.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R04.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R04.PosX.complete,
     Sun273568.Quad.Geo6.R04.NegX.complete, Sun273568.Quad.Geo6.R04.PosY.complete,
     Sun273568.Quad.Geo6.R04.NegY.complete, Sun273568.Quad.Geo6.R04.PosZ.complete,
     Sun273568.Quad.Geo6.R04.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R05.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R05.PosX.complete,
     Sun273568.Quad.Geo6.R05.NegX.complete, Sun273568.Quad.Geo6.R05.PosY.complete,
     Sun273568.Quad.Geo6.R05.NegY.complete, Sun273568.Quad.Geo6.R05.PosZ.complete,
     Sun273568.Quad.Geo6.R05.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R06.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R06.PosX.complete,
     Sun273568.Quad.Geo6.R06.NegX.complete, Sun273568.Quad.Geo6.R06.PosY.complete,
     Sun273568.Quad.Geo6.R06.NegY.complete, Sun273568.Quad.Geo6.R06.PosZ.complete,
     Sun273568.Quad.Geo6.R06.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R07.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R07.PosX.complete,
     Sun273568.Quad.Geo6.R07.NegX.complete, Sun273568.Quad.Geo6.R07.PosY.complete,
     Sun273568.Quad.Geo6.R07.NegY.complete, Sun273568.Quad.Geo6.R07.PosZ.complete,
     Sun273568.Quad.Geo6.R07.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R08.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R08.PosX.complete,
     Sun273568.Quad.Geo6.R08.NegX.complete, Sun273568.Quad.Geo6.R08.PosY.complete,
     Sun273568.Quad.Geo6.R08.NegY.complete, Sun273568.Quad.Geo6.R08.PosZ.complete,
     Sun273568.Quad.Geo6.R08.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R09.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R09.PosX.complete,
     Sun273568.Quad.Geo6.R09.NegX.complete, Sun273568.Quad.Geo6.R09.PosY.complete,
     Sun273568.Quad.Geo6.R09.NegY.complete, Sun273568.Quad.Geo6.R09.PosZ.complete,
     Sun273568.Quad.Geo6.R09.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R10.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R10.PosX.complete,
     Sun273568.Quad.Geo6.R10.NegX.complete, Sun273568.Quad.Geo6.R10.PosY.complete,
     Sun273568.Quad.Geo6.R10.NegY.complete, Sun273568.Quad.Geo6.R10.PosZ.complete,
     Sun273568.Quad.Geo6.R10.NegZ.complete⟩
-  · simp [exception6]; exact ⟨Sun273568.Quad.Geo6.R11.PosX.complete,
+  · exact ⟨Sun273568.Quad.Geo6.R11.PosX.complete,
     Sun273568.Quad.Geo6.R11.NegX.complete, Sun273568.Quad.Geo6.R11.PosY.complete,
     Sun273568.Quad.Geo6.R11.NegY.complete, Sun273568.Quad.Geo6.R11.PosZ.complete,
     Sun273568.Quad.Geo6.R11.NegZ.complete⟩
