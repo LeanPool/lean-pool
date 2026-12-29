@@ -123,7 +123,7 @@ theorem memLp_top_on_unitCube {f : Vec d → ℝ} (hf : Continuous f) :
 
 theorem continuous_entry (g : ShellField d) (i j : Fin d) :
     Continuous fun x : Vec d => g x i j := by
-  exact (entryCLM i j).continuous.comp g.1.1.continuous
+  exact (entryCLM i j).continuous.comp g.val.1.continuous
 
 theorem continuous_deriv_entry (g : ShellField d) (k i j : Fin d) :
     Continuous fun x : Vec d => ShellField.deriv g x (basisVec k) i j := by
@@ -219,7 +219,7 @@ theorem shellFieldUnitCube_secondDeriv (g : ShellField d) (x : Vec d) :
 
 @[simp]
 theorem shellFieldUnitCube_value (g : ShellField d) (x : Vec d) :
-    (shellFieldUnitCube g).toLInfSkewMatrixFieldOn.1.1 x = g x :=
+    (shellFieldUnitCube g).toLInfSkewMatrixFieldOn.val.val x = g x :=
   rfl
 
 /-! ## The frozen Section 2.4 matrix-derivative norms are the shell-field ones -/

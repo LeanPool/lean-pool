@@ -414,7 +414,7 @@ private theorem ofRealTwo : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by
 theorem memLp_two_rpow_two_of_memLp_four {Omega : Type*} [MeasurableSpace Omega]
     {mu : Measure Omega} {f : Omega → ℝ} (hf : ∀ omega, 0 ≤ f omega)
     (hfm : MemLp f 4 mu) : MemLp (fun omega => f omega ^ (2 : ℝ)) 2 mu := by
-  have hbase := hfm.norm_rpow_div (2 : ℝ≥0∞)
+  have hbase := hfm.norm_rpow_div (q := (2 : ℝ≥0∞)) (Or.inr two_ne_zero) ENNReal.ofNat_ne_top
   have hdiv : (4 : ℝ≥0∞) / (2 : ℝ≥0∞) = (2 : ℝ≥0∞) := by
     rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num,
       ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)]
