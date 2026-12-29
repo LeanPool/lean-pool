@@ -61,20 +61,49 @@ which made every project merged since look changed and be rebuilt.
 ### Validation in shards
 
 Lint and the quality audits reuse per-project pass receipts, so an ordinary PR
-validates only the project it touches. A change to any checker input (the
-workflow, `validation_cache.py`, `quality.py`, the no-lint lists, the pins)
-invalidates every receipt. One job then linted the pool for about 36 minutes and
-audited it for about 68, one project at a time.
+validates only the project it touches. A change to any checker input
+(`validation_cache.py`, `quality.py`, the no-lint lists, the pins) invalidates
+every receipt. One job then linted the pool for about 36 minutes and audited it
+for about 68, one project at a time.
 
 In-job concurrency does not fix that: PR #785 measured that a single lint
-process already saturates a 4-vCPU runner. Instead the planner now shards the
-whole pool when checker inputs change, even with a warm build cache, and every
+process already saturates a 4-vCPU runner. Instead the planner shards the whole
+pool when most receipts are void, even with a warm build cache, and every
 shard job lints and audits the projects it built
 (`python -m lean_pool.shard_validation --units ...`). Shards upload only their pass receipts.
 `finalize` merges them (`validation_cache merge`) and then runs the unchanged
 Lint and quality steps, which recompute every fingerprint, reuse matching passes,
 and run anything a shard did not pass. A shard's validation step can therefore
 neither fail nor pass the run by itself.
+
+### Which saved results still count
+
+Until December 29, 2026 the planner sharded the validation when the run's own
+diff touched a checker input. That missed the runs behind such a merge: until
+main has validated the pool with the new checkers, about 105 minutes, no saved
+result counts, yet a queued project PR changes no checker. Two merge groups in a
+row then linted the whole pool in one job, for over 75 minutes each before they
+were cancelled.
+
+Every receipt now names the checkers that produced it (`checker_digest`). The
+plan job gathers the receipts that the validating job will find and counts the
+projects without a pass from the current checkers; above a quarter of the pool
+(`UNVALIDATED_SHARE`) it shards. The fingerprint alone still decides whether a
+receipt is reused, so a wrong count costs time, never a check.
+
+The same count works in the other direction. A pull request that edits a checker
+validates the pool once. Its queue group and main's run afterwards find those
+results, so they no longer shard and validate everything two more times. A group
+stacked on another one also reads the results of the pull requests ahead of it
+(`receipts_base`).
+
+The workflow file is no longer a checker input. It was the most frequent reason
+for a full validation, and it only starts the commands: what decides a verdict is
+in the checkers, the pins and the sources, all of which are fingerprinted.
+`test_the_workflow_sets_nothing_that_a_check_reads` fails if a step passes a
+check anything else. A pull request that edits the workflow builds its two
+cheapest projects in shards, so that both the sharded and the single-job path run
+before it lands.
 
 File count asks for at most 14 shards (`MAX_SHARDS`). Predicted cost raises the
 number: one shard for every 12 hours of module build time (`SHARD_SECONDS`), up

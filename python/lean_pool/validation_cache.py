@@ -32,6 +32,9 @@ from typing import Any
 from lean_pool.indexes import is_challenge_source
 
 LOGGER = logging.getLogger(__name__)
+# Files that decide a check's verdict besides the sources it covers. The CI
+# workflow is not one: it only starts the commands below, and a test keeps it
+# from setting anything that they read.
 SHARED_INPUTS = (
     "lean-toolchain",
     "lake-manifest.json",
@@ -42,7 +45,6 @@ SHARED_INPUTS = (
     "python/lean_pool/shard_validation.py",
     "python/pyproject.toml",
     "python/uv.lock",
-    ".github/workflows/lean_action_ci.yml",
 )
 LINT_INPUTS = ("scripts/nolints.json", "scripts/ci/lint-project.lean")
 QUALITY_INPUTS = (
@@ -118,6 +120,33 @@ def checker_inputs(kind: str | None) -> tuple[str, ...]:
     if kind in {"axioms", "backdoors", "declarations", "messages"}:
         return SHARED_INPUTS + QUALITY_INPUTS
     return GLOBAL_INPUTS
+
+
+def checker_digest(root: Path, kind: str | None = None) -> str:
+    """Hash one check's own inputs, without the sources it covers.
+
+    Every receipt records it, so a run can tell which receipts an edited checker
+    has voided before the pool is built. The fingerprint alone decides reuse.
+    """
+    inputs = {name: _file_digest(root / name) for name in checker_inputs(kind)}
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
+def unvalidated_units(root: Path, receipts: dict[str, dict[str, Any]]) -> set[str]:
+    """The pool units without a lint or audit pass from the current checkers.
+
+    A unit counts as validated even if its sources changed since: those are in
+    the diff of the run that asks.
+    """
+    current = {kind: checker_digest(root, kind) for kind in ("lint", "axioms")}
+    return {
+        unit_name(modules[0])
+        for modules in pool_units(root)
+        if any(
+            receipts.get(f"{kind}:{modules[0]}", {}).get("checker") != digest
+            for kind, digest in current.items()
+        )
+    }
 
 
 def unit_name(module: str) -> str:
@@ -281,6 +310,7 @@ class ValidationCache:
         self.workers = validation_workers() if workers is None else workers
         self.digests: dict[Path, str] = {}
         self.compiled_digests: dict[str, str] = {}
+        self.checker_digests: dict[str, str] = {}
         # Compilation finishes before validation; reuse inventories and path
         # lookups only within this immutable checkout, never across CI runs.
         self.group_sources: dict[tuple[str, ...], set[Path]] = {}
@@ -371,6 +401,11 @@ class ValidationCache:
         )
         self.compiled_digests |= zip(unread, digests, strict=True)
 
+    def _checker_digest(self, kind: str) -> str:
+        if kind not in self.checker_digests:
+            self.checker_digests[kind] = checker_digest(self.root, kind)
+        return self.checker_digests[kind]
+
     def _covers(self, module: str) -> bool:
         """Whether this run validates the unit that owns the module."""
         return self.units is None or unit_name(module) in self.units
@@ -421,6 +456,7 @@ class ValidationCache:
                 "fingerprint": digest,
                 "modules": check.modules,
                 "passed": True,
+                "checker": self._checker_digest(check.kind),
             }
             if not self.refresh and (
                 self.receipts.get(keys[index]) == expected[index]
@@ -523,9 +559,9 @@ def merge_receipts(directory: Path, fragments: list[Path]) -> int:
 
 
 def main() -> int:
-    """Run the cached declaration linter or repository quality checker."""
+    """Run a cached check, merge receipts, or print the checkers' digest."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("lint", "quality", "merge"))
+    parser.add_argument("check", choices=("lint", "quality", "merge", "checkers"))
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--cache", type=Path, default=Path(".lake/validation-cache/v1"))
     parser.add_argument("--refresh", action="store_true")
@@ -543,6 +579,9 @@ def main() -> int:
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="validation: %(message)s")
     root = arguments.repo.resolve()
+    if arguments.check == "checkers":
+        print(checker_digest(root))
+        return 0
     if arguments.check == "merge":
         added = merge_receipts(root / arguments.cache, arguments.fragments)
         LOGGER.info("Merged %d shard receipts", added)
