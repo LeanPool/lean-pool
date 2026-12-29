@@ -256,7 +256,11 @@ def _forbidden_lines() -> list[str]:
         "-- {}",
         '"{}"',
     )
-    return [context.format(word) for word in sorted(words) for context in contexts]
+    return [
+        "Option.set opts name value",
+        "Lean.Option.set opts name value",
+        *(context.format(word) for word in sorted(words) for context in contexts),
+    ]
 
 
 def test_literal_search_finds_exactly_what_the_patterns_match(tmp_path: Path) -> None:

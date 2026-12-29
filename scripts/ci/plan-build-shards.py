@@ -11,14 +11,14 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 
 `skip` handles a change that the Lean jobs never read: an exact README-only
 change, or a pull request or queue group that touches only documentation,
-other workflows and Python the Lean jobs cannot import (`is_lean_input`;
-anything unrecognized counts as an input). `projects` is for a pull request
-that touches only pool content: its job builds and checks the changed projects
-and all that import them, without the pool build, which takes longer to restore
-than most projects take to compile (`affected_projects`). Checks of the
-repository as a whole still read every source, and the merge queue still builds
-and checks the whole pool. `single` keeps the classic one-job pipeline, for
-other small changes. `sharded` splits the build across
+other workflows and explicitly listed review tooling. Unknown paths count
+as inputs. `projects` is for a pull request that touches only pool content: its
+job builds and checks the changed projects and all that import them, without
+the pool build, which takes longer to restore than most projects take to
+compile (`affected_projects`). Checks of the repository as a whole still read
+every source, and the merge queue still builds and checks the whole pool.
+`single` keeps the classic one-job pipeline, for other small changes. `sharded`
+splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
 toolchain/manifest bump, a refactor touching many projects, or a change to
 the lint and quality checkers' own inputs. That last case replays the build
@@ -99,9 +99,6 @@ NON_INPUTS = re.compile(
     r"[^/]+\.md|NOTICE|NOTICE\.extra\.yml|\.github/.+\.md"
     r"|\.github/workflows/[^/]+\.yml"
 )
-# Python that following imports can rule out. Everything else under `python/`
-# (conftest.py, fixtures, schemas, the lock file) counts as an input.
-TRACED_PYTHON = re.compile(r"python/(?:lean_pool/.+|tests/test_[^/]+)\.py")
 PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
 PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
 CARD_PROJECT = re.compile(r"^entry_module: LeanPool\.(\w+)", re.MULTILINE)
@@ -109,6 +106,13 @@ POOL_IMPORT = (
     r"^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+"
     r"(all[[:space:]]+)?LeanPool\.[^.[:space:]]+"
 )
+# A dependency scan can require a build for these known review entry points.
+# Every other Python path needs a build because imports may be dynamic.
+REVIEW_ONLY_PYTHON = {
+    path
+    for module in ("queue_guard", "review")
+    for path in (f"python/lean_pool/{module}.py", f"python/tests/test_{module}.py")
+}
 MODULE_MENTION = re.compile(r"\blean_pool((?:[./]\w+)+)")
 TEST_MENTION = re.compile(r"\bpython/tests/test_\w+\.py\b")
 
@@ -147,6 +151,12 @@ def _imported_files(path: Path, root: Path) -> set[str]:
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
             # `python -m lean_pool.<module>` in a subprocess call.
             names = [node.value] if MODULE_MENTION.fullmatch(node.value) else []
+        if (
+            any(name.split(".")[0] == "importlib" for name in names)
+            or isinstance(node, ast.Name)
+            and node.id == "__import__"
+        ):
+            files.update(REVIEW_ONLY_PYTHON)
         for name in names:
             if name.split(".")[0] == "lean_pool":
                 files |= _module_files(name)
@@ -154,12 +164,10 @@ def _imported_files(path: Path, root: Path) -> set[str]:
 
 
 def lean_job_python(root: Path = REPOSITORY) -> set[str]:
-    """Python files that the Lean jobs can execute, following every import.
+    """Follow statically visible dependencies of Lean jobs and their tests.
 
-    Starts from each module and test that the workflow, the composite actions
-    and the build scripts name, so new steps and imports count without a list
-    to maintain. A name without a file stays in the result, so deleting a
-    module that is still imported counts as an input change.
+    A name without a file stays in the result, so a deleted static dependency
+    still counts as an input.
     """
     entries = [
         root / LEAN_WORKFLOW,
@@ -183,27 +191,31 @@ def is_lean_input(path: str, python: set[str]) -> bool:
     """Whether the Lean jobs may read a changed path; unknown paths count."""
     if path == LEAN_WORKFLOW:
         return True
-    if TRACED_PYTHON.fullmatch(path):
+    if path in REVIEW_ONLY_PYTHON:
         return path in python
     return NON_INPUTS.fullmatch(path) is None
 
 
 def skip_reason(changed_files: list[str]) -> str | None:
     """Why this change needs no Lean job, or None when it needs one."""
-    if changed_files == ["README.md"]:
-        return "README-only change"
     event = os.environ.get("EVENT_NAME")
     # A cold queue group follows a queued toolchain bump. Main reuses the build
     # of the last group in the queue, so that group has to produce one.
     cold_queue = event == "merge_group" and os.environ.get("COLD") == "true"
-    if (
-        not changed_files
-        or event not in SKIPPABLE_EVENTS
-        or cold_queue
-        or os.environ.get("MINIMAL_BUILD") == "true"
-    ):
+    if cold_queue or os.environ.get("MINIMAL_BUILD") == "true":
         return None
-    python = lean_job_python()
+    if changed_files == ["README.md"]:
+        return "README-only change"
+    if not changed_files or event not in SKIPPABLE_EVENTS:
+        return None
+    try:
+        python = (
+            lean_job_python()
+            if REVIEW_ONLY_PYTHON.intersection(changed_files)
+            else set()
+        )
+    except (OSError, SyntaxError, UnicodeError):
+        return None
     if any(is_lean_input(path, python) for path in changed_files):
         return None
     return f"the Lean jobs read none of the {len(changed_files)} changed files"

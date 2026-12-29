@@ -217,8 +217,14 @@ jobs:
           esac
           echo "diff_base=$diff_base" >> "$GITHUB_OUTPUT"
           minimal_build=false
-          if [ "$EVENT_NAME" = pull_request ] && grep -Eq '^(python/lean_pool/(exposition/|ci_artifacts.py$)|scripts/exposition/|.github/workflows/exposition-verify.yml$)' "$changed_files"; then
-            minimal_build=true
+          if [ "$EVENT_NAME" = pull_request ]; then
+            # Match Exposition Verify's event-base comparison. Its base can
+            # trail the tested merge commit's first parent.
+            exposition_files="$RUNNER_TEMP/exposition-changed-files.txt"
+            git diff --name-only "$BASE_SHA"...HEAD > "$exposition_files"
+            if grep -Eq '^(python/lean_pool/(exposition/|ci_artifacts.py$)|scripts/exposition/|.github/workflows/exposition-verify.yml$)' "$changed_files" "$exposition_files"; then
+              minimal_build=true
+            fi
           fi
           echo "minimal_build=$minimal_build" >> "$GITHUB_OUTPUT"
           dependency_tests=true

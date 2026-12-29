@@ -430,6 +430,50 @@ def test_change_without_lean_inputs_skips_only_when_no_build_is_needed(
     assert plan["mode"] == mode
 
 
+@pytest.mark.parametrize(
+    ("environment", "mode"),
+    [
+        ({"EVENT_NAME": "merge_group", "COLD": "true"}, "sharded"),
+        ({"EVENT_NAME": "merge_group"}, "skip"),
+        ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
+    ],
+)
+def test_required_build_guard_precedes_readme_shortcut(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    environment: dict[str, str],
+    mode: str,
+) -> None:
+    """A README-only change still produces an artifact when another job needs it."""
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        ["README.md"],
+        CHANGED_FILES_PATH=str(tmp_path / "changed.txt"),
+        **environment,
+    )
+    assert plan["mode"] == mode
+
+
+def test_dynamic_python_dependency_is_a_build_input(tmp_path: Path) -> None:
+    """A relative dynamic import cannot make a changed helper skippable."""
+    package = tmp_path / "python/lean_pool"
+    package.mkdir(parents=True)
+    workflow = tmp_path / PLANNER["LEAN_WORKFLOW"]
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text("run: python -m lean_pool.entry\n")
+    (package / "entry.py").write_text(
+        "from importlib import import_module\nimport_module('.helper', __package__)\n"
+    )
+    (package / "helper.py").touch()
+    reached = PLANNER["lean_job_python"](tmp_path)
+    helper = "python/lean_pool/helper.py"
+    assert PLANNER["is_lean_input"](helper, reached)
+    for path in PLANNER["REVIEW_ONLY_PYTHON"]:
+        assert PLANNER["is_lean_input"](path, reached)
+
+
 def test_one_lean_input_among_skippable_files_builds(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],

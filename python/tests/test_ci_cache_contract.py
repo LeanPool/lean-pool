@@ -405,7 +405,7 @@ def test_required_scoped_checks_fail_closed_when_classification_fails() -> None:
                 assert (process.returncode == 0) == accepted
 
 
-def test_minimal_verifier_pr_has_an_explicit_project_build_producer(tmp_path):
+def test_minimal_verifier_pr_has_an_explicit_project_build_producer(scope_repository):
     """Minimal verification overlays only the PR's projects and retains its gate."""
     lean = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     minimal = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
@@ -421,8 +421,9 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(tmp_path):
         .split("minimal_build=false", 1)[1]
         .split("dependency_tests=true", 1)[0]
     )
-    changed = tmp_path / "changed-files.txt"
-    output = tmp_path / "output.txt"
+    root, base = scope_repository
+    changed = root / "changed-files.txt"
+    output = root / "output.txt"
     for path, event, expected in (
         ("python/lean_pool/ci_artifacts.py", "pull_request", "true"),
         ("python/lean_pool/exposition/verify.py", "pull_request", "true"),
@@ -436,11 +437,14 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(tmp_path):
         output.write_text("")
         subprocess.run(
             ["bash", "-e", "-c", classification],
+            cwd=root,
             env={
                 **os.environ,
                 "changed_files": str(changed),
                 "GITHUB_OUTPUT": str(output),
                 "EVENT_NAME": event,
+                "RUNNER_TEMP": str(root),
+                "BASE_SHA": base,
             },
             check=True,
         )
@@ -708,6 +712,73 @@ def _scope_commit(root: Path) -> None:
         cwd=root,
         check=True,
     )
+
+
+def test_stale_event_base_still_requests_exposition_build(scope_repository) -> None:
+    """The consumer can need a build even when the tested PR changes only Markdown."""
+    root, stale_base = scope_repository
+    subprocess.run(["git", "switch", "-qc", "contributor"], cwd=root, check=True)
+    (root / "CONTRIBUTING.md").write_text("The PR changes only this document.\n")
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    _scope_commit(root)
+    subprocess.run(
+        ["git", "switch", "-qc", "test-base", stale_base], cwd=root, check=True
+    )
+    exposition_file = root / "python/lean_pool/exposition/verify.py"
+    exposition_file.parent.mkdir(parents=True)
+    exposition_file.write_text("# Main added an exposition input.\n")
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    _scope_commit(root)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.com",
+            "merge",
+            "--no-ff",
+            "-qm",
+            "tested merge",
+            "contributor",
+        ],
+        cwd=root,
+        check=True,
+    )
+    output = root / "output"
+    environment = {
+        **os.environ,
+        "EVENT": "pull_request",
+        "EVENT_NAME": "pull_request",
+        "BASE": stale_base,
+        "BASE_SHA": stale_base,
+        "PR_HEAD": subprocess.check_output(
+            ["git", "rev-parse", "contributor"], cwd=root, text=True
+        ).strip(),
+        "RUNNER_TEMP": str(root),
+        "GITHUB_OUTPUT": str(output),
+    }
+    verify = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
+    subprocess.run(
+        ["bash", "-e", "-c", verify["scope"]["steps"][-1]["run"]],
+        cwd=root,
+        env=environment,
+        check=True,
+    )
+    assert output.read_text().strip() == "applicable=true"
+    output.write_text("")
+    lean = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    planner = next(
+        step["run"] for step in lean["plan"]["steps"] if step.get("id") == "plan"
+    )
+    subprocess.run(
+        ["bash", "-c", planner.split("dependency_tests=true", 1)[0]],
+        cwd=root,
+        env=environment,
+        check=True,
+    )
+    assert "minimal_build=true" in output.read_text().splitlines()
+    assert (root / "changed-files.txt").read_text().splitlines() == ["CONTRIBUTING.md"]
 
 
 def _move_scope_file(root: Path, original: str) -> str:
