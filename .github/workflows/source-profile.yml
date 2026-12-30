@@ -184,8 +184,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo sysctl -q kernel.perf_event_paranoid=1
-          git clone -q "$PROFILER" "$RUNNER_TEMP/profiler"
-          git -C "$RUNNER_TEMP/profiler" checkout -q "${{ needs.plan.outputs.profiler }}"
+          git init -q "$RUNNER_TEMP/profiler"
+          git -C "$RUNNER_TEMP/profiler" fetch -q --depth 1 "$PROFILER" "${{ needs.plan.outputs.profiler }}"
+          git -C "$RUNNER_TEMP/profiler" checkout -q FETCH_HEAD
           cd "$RUNNER_TEMP/profiler" && npm ci --silent && npm run build
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -230,8 +231,9 @@ jobs:
       - name: Merge and export
         run: |
           set -euo pipefail
-          git clone -q "$PROFILER" "$RUNNER_TEMP/profiler"
-          git -C "$RUNNER_TEMP/profiler" checkout -q "${{ needs.plan.outputs.profiler }}"
+          git init -q "$RUNNER_TEMP/profiler"
+          git -C "$RUNNER_TEMP/profiler" fetch -q --depth 1 "$PROFILER" "${{ needs.plan.outputs.profiler }}"
+          git -C "$RUNNER_TEMP/profiler" checkout -q FETCH_HEAD
           (cd "$RUNNER_TEMP/profiler" && npm ci --silent && npm run build)
           for part in "$RUNNER_TEMP"/downloads/*/; do
             number=${part%/}; number=${number##*-}
