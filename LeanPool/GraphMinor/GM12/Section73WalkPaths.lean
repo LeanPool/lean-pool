@@ -45,7 +45,7 @@ theorem exists_edge_paths
     obtain ⟨p, hp0, hp1⟩ := isLine_closure h.1 (hloopless e x y h) h.2.2.2
     let q : Path x y := {
       toFun := fun t => (p t).val
-      continuous_toFun := continuous_subtype_val.comp p.continuous
+      continuous_toFun := continuous_subtypeVal.comp p.continuous
       source' := hp0
       target' := hp1 }
     refine ⟨q, ?_⟩

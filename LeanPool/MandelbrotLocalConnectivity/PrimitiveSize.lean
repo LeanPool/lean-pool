@@ -398,16 +398,16 @@ theorem hyperbolic_diameter (hM : IsPreconnected M) (I : SizeInput T Ω B L) :
     have hSne : S.Nonempty := by
       obtain ⟨y, hy, -⟩ := mem_iUnion₂.1 (hS hy₀); exact ⟨y, hy⟩
     obtain ⟨m, hm, hmax⟩ := S.exists_max_image (fun y => ϱ y) hSne
-    refine ⟨max 0 (ϱ m), max_lt one_pos (hϱ m m.2), le_max_left _ _, fun y hy => ?_⟩
+    refine ⟨max 0 (ϱ m), max_lt one_pos (hϱ m m.property), le_max_left _ _, fun y hy => ?_⟩
     obtain ⟨y', hy', hyy⟩ := mem_iUnion₂.1 (hS hy)
-    exact (h1 y' y'.2 y hyy).mono ((hmax y' hy').trans (le_max_right _ _))
+    exact (h1 y' y'.property y hyy).mono ((hmax y' hy').trans (le_max_right _ _))
   -- the disk about `0`, by the maximum principle
   have hall : ∀ y : M, Within T Ω ρ y₀ y := by
     intro y
     by_cases hy : y ∈ Y
     · exact hρ y hy
     have hyb : (y : ℂ) ∈ ball (0 : ℂ) (1 / 8) := by
-      by_contra h; exact hy ⟨y.2, h⟩
+      by_contra h; exact hy ⟨y.property, h⟩
     intro w i hi ω hω
     obtain ⟨F, hF, hFτ⟩ := I.holo w i hi
     obtain ⟨g, hgd, hgm, hgl, hgr⟩ := hω.exists_inv

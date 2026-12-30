@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Geometry.Minima
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Successive minima: attainment

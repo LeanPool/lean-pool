@@ -28,8 +28,8 @@ variable {m : ℝ} (hm : 0 < m) (U : Set (EuclideanSpace ℝ (Fin 3)))
 /-- Source Tomita test graph. -/
 def sourceTomitaTestGraph : Set (Lp ℂ 2 (oneParticleMeasure m) × Lp ℂ 2 (oneParticleMeasure m)) :=
   {p | ∃ u v : SourceTestSpace hm U,
-    p = (timeZeroL2 hm u.1 + Complex.I • timeZeroL2 hm v.1,
-      timeZeroL2 hm u.1 - Complex.I • timeZeroL2 hm v.1)}
+    p = (timeZeroL2 hm u.val + Complex.I • timeZeroL2 hm v.val,
+      timeZeroL2 hm u.val - Complex.I • timeZeroL2 hm v.val)}
 
 theorem sourceTomitaTestGraph_subset : sourceTomitaTestGraph hm U ⊆ sourceTomitaGraph hm U := by
   rintro p ⟨u, v, rfl⟩

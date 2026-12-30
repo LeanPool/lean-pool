@@ -105,9 +105,9 @@ theorem DE1_Hcut {L M : ℝ} (hM : 0 < M) (hML : M ≤ L) :
           ring
 
 /-- The scalar inequality behind the Boccardo–Murat step, at one point: with `Y = A_D - G_D + E`,
-`0 ≤ Y`, `0 ≤ E`, `|d| ≤ 2M`, `|φ₂| ≤ M ψ̄`, `0 ≤ ψ̄ ≤ 1`, the strip term `s ∈ {0, A_D - G_D}`
+`0 ≤ Y`, `0 ≤ E`, `|d| ≤ 2M`, `|φ₂| ≤ M ψ‾`, `0 ≤ ψ‾ ≤ 1`, the strip term `s ∈ {0, A_D - G_D}`
 (nonzero only on the strip, where `ζ' = m = 1`) and `|k'| ≤ 1` (nonzero only on the strip),
-`(ρP - ρM) ψ̄ d + M ψ̄ s + φ₂ k' (A_D - G_D) ≤ 2M (ρP + ρM) ψ̄ + 2M ψ̄ ζ' Y + 2M m E`. -/
+`(ρP - ρM) ψ‾ d + M ψ‾ s + φ₂ k' (A_D - G_D) ≤ 2M (ρP + ρM) ψ‾ + 2M ψ‾ ζ' Y + 2M m E`. -/
 theorem DE1_bm_scalar {M ψb d φ₂ k' rP rM AD GD E ζ' m s : ℝ} (hM : 0 < M)
     (hψ0 : 0 ≤ ψb) (hψ1 : ψb ≤ 1) (hd : |d| ≤ 2 * M) (hφ : |φ₂| ≤ M * ψb) (hk : |k'| ≤ 1)
     (hrP : 0 ≤ rP) (hrM : 0 ≤ rM) (hE : 0 ≤ E) (hY : 0 ≤ AD - GD + E) (hζ0 : 0 ≤ ζ')
@@ -353,13 +353,45 @@ private theorem DE1_bm_strip_alternative {n : ℕ} {L t : ℝ} (hL1 : 1 ≤ L)
         refine ⟨?_, hcd0 _ (Or.inr (not_le.1 h3))⟩
         rw [e, e, hS0, hdot0, hdot0, sub_self]
 
-/-- The Boccardo–Murat test of one approximant away from the carriers: testing with
-`(1 - Ψ) h_L(w) (T_M w - V)`, `V = T_M u`, written as `H(w) (1 - Ψ) - h_L(w) (1 - Ψ) V`,
-`H = T_M - M (T_{L+1} - T_L) = h_L T_M`, gives
-`∫ (1 - Ψ) a(x, Dw)·DT_M w ≤ ∫ (1 - Ψ) g·DT_M w + ∫ h_L(w) (1 - Ψ) (a(x, Dw) - g)·DV +
-∫ (H(w) - h_L(w) V) (a(x, Dw) - g)·DΨ + ∫ fj (1 - Ψ) (H(w) - h_L(w) V) + 2M ∫ (ρP + ρM) (1 - Ψ) +
-2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m̃(w) E_g` (`DE1_bm_scalar` pointwise). -/
-theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+private theorem DE1_abs_sub_mul_le {M H h V : ℝ} (hH : |H| ≤ M) (hh : |h| ≤ 1) (hV : |V| ≤ M) :
+    |H - h * V| ≤ 2 * M := by
+  have h2 : |h * V| ≤ M := by
+    rw [abs_mul]
+    nlinarith [abs_nonneg h, abs_nonneg V]
+  calc |H - h * V| ≤ |H| + |h * V| := abs_sub _ _
+    _ ≤ 2 * M := by linarith
+
+/-- The integral of the pointwise bound of the test, term by term. -/
+private theorem DE1_integral_bound_terms {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {f₁ f₂ f₃ f₄ f₅ f₆ f₇ C : (Fin n → ℝ) → ℝ} {c : ℝ} (h₁ : Integrable f₁ μ)
+    (h₂ : Integrable f₂ μ) (h₃ : Integrable f₃ μ) (h₄ : Integrable f₄ μ) (h₅ : Integrable f₅ μ)
+    (h₆ : Integrable f₆ μ) (h₇ : Integrable f₇ μ) (hC : Integrable C μ)
+    (hC0 : ∫ x, C x ∂μ = 0) :
+    Integrable (fun x => f₁ x + f₂ x + f₃ x + f₄ x + c * f₅ x + c * f₆ x + c * f₇ x + C x) μ ∧
+      ∫ x, (f₁ x + f₂ x + f₃ x + f₄ x + c * f₅ x + c * f₆ x + c * f₇ x + C x) ∂μ =
+        ∫ x, f₁ x ∂μ + ∫ x, f₂ x ∂μ + ∫ x, f₃ x ∂μ + ∫ x, f₄ x ∂μ + c * ∫ x, f₅ x ∂μ +
+          c * ∫ x, f₆ x ∂μ + c * ∫ x, f₇ x ∂μ := by
+  have s1 := h₁.add h₂
+  have s2 := s1.add h₃
+  have s3 := s2.add h₄
+  have s4 := s3.add (h₅.const_mul c)
+  have s5 := s4.add (h₆.const_mul c)
+  have s6 := s5.add (h₇.const_mul c)
+  refine ⟨s6.add hC, ?_⟩
+  have e0 := integral_add s6 hC
+  have e1 := integral_add s5 (h₇.const_mul c)
+  have e2 := integral_add s4 (h₆.const_mul c)
+  have e3 := integral_add s3 (h₅.const_mul c)
+  have e4 := integral_add s2 h₄
+  have e5 := integral_add s1 h₃
+  have e6 := integral_add h₁ h₂
+  simp only [Pi.add_apply] at e0 e1 e2 e3 e4 e5 e6
+  rw [e0, hC0, add_zero, e1, e2, e3, e4, e5, e6, integral_const_mul, integral_const_mul,
+    integral_const_mul]
+
+section DE1BmLe
+
+variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
@@ -389,6 +421,16 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         (fun x => if |w.value x| < k then w.grad x else 0))
     {M L : ℝ} (hM : 0 < M) (hML : M ≤ L) (hL1 : 1 ≤ L)
     (vM : SobolevSpace Ω p)
+
+include hΩ hp ha hk₀ hgrow hg hEg hEg0 hY hfj hρP hρM w hw0 hw hT hM hML hL1 vM
+
+/-- The Boccardo–Murat test of one approximant away from the carriers: testing with
+`(1 - Ψ) h_L(w) (T_M w - V)`, `V = T_M u`, written as `H(w) (1 - Ψ) - h_L(w) (1 - Ψ) V`,
+`H = T_M - M (T_{L+1} - T_L) = h_L T_M`, gives
+`∫ (1 - Ψ) a(x, Dw)·DT_M w ≤ ∫ (1 - Ψ) g·DT_M w + ∫ h_L(w) (1 - Ψ) (a(x, Dw) - g)·DV +
+∫ (H(w) - h_L(w) V) (a(x, Dw) - g)·DΨ + ∫ fj (1 - Ψ) (H(w) - h_L(w) V) + 2M ∫ (ρP + ρM) (1 - Ψ) +
+2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m~(w) E_g` (`DE1_bm_scalar` pointwise). -/
+theorem DE1_bm_le
     (hvMv : vM.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc M hM (w.value x)))
     (V : SobolevSpace Ω p) (hV0 : V ∈ zeroTraceSubspace Ω p)
     (hVb : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |V.value x| ≤ M)
@@ -441,15 +483,8 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (continuous_const.sub hΨ.continuous).aestronglyMeasurable
   have hΨb : ∀ x, |1 - Ψ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hΨ01 x], by linarith [hΨ01 x]⟩
   have hdb : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      |Hf (w.value x) - hc (w.value x) * V.value x| ≤ 2 * M := by
-    filter_upwards [hVb] with x hx
-    have h1 := hHb (w.value x)
-    have h2 : |hc (w.value x) * V.value x| ≤ M := by
-      rw [abs_mul]
-      nlinarith [hcb' (w.value x), abs_nonneg (hc (w.value x)), abs_nonneg (V.value x)]
-    calc |Hf (w.value x) - hc (w.value x) * V.value x|
-        ≤ |Hf (w.value x)| + |hc (w.value x) * V.value x| := abs_sub _ _
-      _ ≤ 2 * M := by linarith
+      |Hf (w.value x) - hc (w.value x) * V.value x| ≤ 2 * M :=
+    hVb.mono fun x hx => DE1_abs_sub_mul_le (hHb _) (hcb' _) hx
   have hdm : AEStronglyMeasurable (fun x => Hf (w.value x) - hc (w.value x) * V.value x)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (hHl.continuous.comp_aestronglyMeasurable hwm).sub
@@ -594,27 +629,14 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     have hφ : |(1 - Ψ x) * V.value x| ≤ M * (1 - Ψ x) := by
       rw [abs_mul, abs_of_nonneg (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)]
       nlinarith [hΨ01 x]
-    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)
-      (by linarith [hΨ01 x] : 1 - Ψ x ≤ 1) hdbx hφ (hcd (w.value x)) (ρP x).2 (ρM x).2 (hEg0 x)
-      (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
+    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x) (by linarith [hΨ01 x])
+      hdbx hφ (hcd (w.value x)) (ρP x).val_nonneg (ρM x).val_nonneg
+      (hEg0 x) (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
   -- integrate
-  have s1 := j1.add j2
-  have s2 := s1.add j3
-  have s3 := s2.add j4
-  have s4 := s3.add (j5.const_mul (2 * M))
-  have s5 := s4.add (j6.const_mul (2 * M))
-  have s6 := s5.add (j7.const_mul (2 * M))
-  refine (integral_mono_ae jL (s6.add hC') hpt).trans (le_of_eq ?_)
-  have e0 := integral_add s6 hC'
-  have e1 := integral_add s5 (j7.const_mul (2 * M))
-  have e2 := integral_add s4 (j6.const_mul (2 * M))
-  have e3 := integral_add s3 (j5.const_mul (2 * M))
-  have e4 := integral_add s2 j4
-  have e5 := integral_add s1 j3
-  have e6 := integral_add j1 j2
-  simp only [Pi.add_apply] at e0 e1 e2 e3 e4 e5 e6 ⊢
-  rw [e0, hC'0, add_zero, e1, e2, e3, e4, e5, e6,
-    integral_const_mul, integral_const_mul, integral_const_mul]
+  obtain ⟨hi, he⟩ := DE1_integral_bound_terms (c := 2 * M) j1 j2 j3 j4 j5 j6 j7 hC' hC'0
+  exact (integral_mono_ae jL hi hpt).trans he.le
+
+end DE1BmLe
 
 end PLaplace.DMOP
 

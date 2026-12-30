@@ -268,7 +268,8 @@ theorem energy_bound_exp (r : ℚ) (hH : ∀ n, HeineBound r n) (hF : FstarInput
     apply pow_le_pow_left₀ (integral_nonneg fun y => by unfold tailFun; positivity)
     exact (integral_tailFun_le B hm3).trans (le_max_right _ _)
   have hKpow : K ^ (3*n) = Real.exp (3 * (n:ℝ) * Real.log K) := by
-    rw [← Real.exp_log (by linarith : (0:ℝ) < K), ← Real.exp_nat_mul, Real.exp_log (by linarith)]
+    rw [← Real.exp_log (by linarith : (0:ℝ) < K), ← Real.exp_natCast_mul,
+        Real.exp_log (by linarith)]
     push_cast; ring_nf
   refine (hC1 n hn (hH n) _ hint hdom).trans ?_
   refine (mul_le_mul_of_nonneg_left hInt (Real.exp_pos _).le).trans ?_

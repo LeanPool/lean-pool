@@ -30,7 +30,7 @@ theorem back_grid (a : ℤ) (q : ℕ) (hq : 0 < q) (m : ℕ)
     (j.val.choose (t.1 ()) : ℤ) * z (Finsupp.single () j.val, t.2), ?_⟩
   funext t
   simp only [Pi.smul_apply, smul_eq_mul, Nat.cast_mul, Nat.cast_pow, back_coefficients,
-    map_sum, Finsupp.finsetSum_apply, map_rat_smul, Finsupp.smul_apply, Rat.smul_def,
+    map_sum, sum_apply, map_rat_smul, smul_apply, Rat.smul_def,
     Int.cast_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -46,8 +46,8 @@ theorem back_slow (a : ℤ) (q : ℕ) (hq : 0 < q)
     F.PolynomialSlowBound e wt (fun _ => H) ((s + 1 : ℝ) * ((B * 2) ^ s * M))
       (pull F.realification (-(a : ℚ) / q) (q : ℚ)⁻¹ p) := by
   intro α i
-  simp only [unit_scale, back_coefficients, map_sum, Finsupp.finsetSum_apply,
-    map_rat_smul, Finsupp.smul_apply, Rat.smul_def]
+  simp only [unit_scale, back_coefficients, map_sum, sum_apply,
+    map_rat_smul, smul_apply, Rat.smul_def]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   calc
     _ ≤ ∑ _j : Fin (s + 1), ((B * 2) ^ s * M) / H ^ (α ()) := by

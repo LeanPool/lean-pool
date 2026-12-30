@@ -70,7 +70,8 @@ lemma normLength_defect_le {k : ℕ} (hT : IsPotCrys L.ρ) {S} {y : NNReal} (hk 
       ENNReal.coe_natCast, ENNReal.coe_ofNat]
     exact_mod_cast le_of_mul_le_mul_left (by grw [← mul_assoc, finrank_mul_finrank, (finrank_eq hT
       H).2, countP_le_card, r, ← one_add_mul, Nat.one_le_of_lt (toGp.range.quotient_finite_of_isOpen
-      𝒥.2.1).card_pos, ← finrank_mul_finrank _ O]; linarith!) (finrank_pos : _ < finrank ℤ_[ℓ] O)
+      𝒥.isOpen_range.out).card_pos, ← finrank_mul_finrank _ O]; linarith!) (finrank_pos : _ <
+      finrank ℤ_[ℓ] O)
   · simp_all [set_smul_le_iff, submoduleOf]
 
 end GRH

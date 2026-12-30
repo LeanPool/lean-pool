@@ -34,12 +34,12 @@ theorem infra_78s_sb_regular {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) {J : Type
   have hc : #J < (Order.succ θ).ord.cof := by
     rw [(Cardinal.isRegular_succ hθ).cof_ord]
     exact hJ.trans_lt (Order.lt_succ_of_not_isMax (not_isMax θ))
-  have hs := Ordinal.iSup_add_one_lt_of_lt_cof hc (fun a => (Ordinal.ToType.toOrd (f a)).2)
+  have hs := Ordinal.iSup_add_one_lt_of_lt_cof hc (fun a => (Ordinal.ToType.toOrd (f a)).property)
   refine ⟨Ordinal.ToType.mk ⟨_, hs⟩, fun a => ?_⟩
   rw [← Ordinal.ToType.mk.symm.lt_iff_lt, OrderIso.symm_apply_apply]
-  change (Ordinal.ToType.toOrd (f a)).1 < ⨆ i, (Ordinal.ToType.toOrd (f i)).1 + 1
+  change (Ordinal.ToType.toOrd (f a)).val < ⨆ i, (Ordinal.ToType.toOrd (f i)).val + 1
   exact (Order.lt_add_one_iff.2 le_rfl).trans_le
-    (le_ciSup (f := fun i => (Ordinal.ToType.toOrd (f i)).1 + 1) (Ordinal.bddAbove_of_small (s :=
+    (le_ciSup (f := fun i => (Ordinal.ToType.toOrd (f i)).val + 1) (Ordinal.bddAbove_of_small (s :=
       Set.range _)) a)
 
 end

@@ -373,8 +373,9 @@ lemma exists_finite (h : IsMot A m) (E : Finset A) {r : ℝ} (hr0 : 0 < r) (hr1 
           ∀ a ∈ E, ∀ s ∈ ball (0 : ℂ) 1, G s a = m (r * s) a :=
   by
   obtain ⟨H, h1, h2, h3, h4⟩ :=
-    finite_ext (ι := E) (F := fun a s => m s (a : A)) (fun a => h.hol _ a.1.2)
-      (fun a b hab s hs e => hab (Subtype.ext (Subtype.ext (h.inj s hs a.1.2 b.1.2 e)))) hr0
+    finite_ext (ι := E) (F := fun a s => m s (a : A)) (fun a => h.hol _ a.val.property)
+      (fun a b hab s hs e => hab (Subtype.ext (Subtype.ext (h.inj s hs a.val.property b.val.property
+          e)))) hr0
       hr1
   have hmem : ∀ s ∈ ball (0 : ℂ) 1, (r : ℂ) * s ∈ ball (0 : ℂ) r := fun s hs => by
     rw [mem_ball_zero_iff] at hs ⊢; rw [norm_mul, norm_real, Real.norm_of_nonneg hr0.le];
@@ -385,7 +386,7 @@ lemma exists_finite (h : IsMot A m) (E : Finset A) {r : ℝ} (hr0 : 0 < r) (hr1 
         (h3 _ (hmem s hs)).1.injOn⟩,
       fun s hs => (h3 _ (hmem s hs)).2, fun a ha s hs => ?_⟩
   have := h4 ⟨a, ha⟩ _ (hmem s hs)
-  simpa only [h.start _ a.2] using this
+  simpa only [h.start _ a.property] using this
 
 /--
 **Słodkowski's theorem**, for motions with `∞` fixed: a holomorphic motion over the unit disk of

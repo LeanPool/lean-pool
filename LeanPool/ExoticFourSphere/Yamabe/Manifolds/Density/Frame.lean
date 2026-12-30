@@ -109,7 +109,7 @@ lemma splitAppend_symm_apply (x) :
 
 /-- Head and tail. -/
 def splitCons (n : ℕ) : (Fin (n + 1) → ℝ) ≃L[ℝ] ℝ × (Fin n → ℝ) :=
-  (Fin.consEquivL ℝ (fun _ => ℝ)).symm
+  (Fin.consLinearEquiv ℝ (fun _ => ℝ)).symm.toContinuousLinearEquiv
 
 lemma splitCons_apply (x) : splitCons n x = (x 0, fun i => x i.succ) := rfl
 
@@ -117,7 +117,8 @@ lemma splitCons_symm_apply (x) :
     (splitCons n).symm x = Fin.cons x.1 x.2 := rfl
 
 /-- In dimension 1. -/
-def realEquiv : (Fin 1 → ℝ) ≃L[ℝ] ℝ := .funUnique _ _ _
+def realEquiv : (Fin 1 → ℝ) ≃L[ℝ] ℝ :=
+  (LinearEquiv.funUnique (Fin 1) ℝ ℝ).toContinuousLinearEquiv
 
 lemma realEquiv_apply (x) : realEquiv x = x 0 := rfl
 /-- Real frame defined by `realEquiv.toContinuousLinearMap`. -/

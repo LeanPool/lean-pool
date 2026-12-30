@@ -56,7 +56,7 @@ private theorem center_profile_of_chord_tests (μ : PtNorm 1) (t : ℝ) {l L w v
     (hv : |v - L * (w / l)| ≤ 1 / 2) (hK : 0 ≤ profileK μ t l w)
     (h : (1 - ε) * profileK μ t (l + L) (w + v) - E₁ ≤
       (1 + ε) * profileK μ t L v + E₂ + A) :
-    (1 - 3 * ε) * profileK μ t l w - (E₁ + E₂ + 2 * μ.1 (pt2 0 1)) ≤ A := by
+    (1 - 3 * ε) * profileK μ t l w - (E₁ + E₂ + 2 * μ.val (pt2 0 1)) ≤ A := by
   exact center_chord_padding_budget μ t hL hLl hε hε' hv hK (by rwa [add_sub_cancel])
 
 /-- Shape lower bound on a portion whose arbitrary first visit may use the preceding layer.
@@ -74,7 +74,7 @@ theorem center_shape_padded_left {μ : PtNorm 1} {t u ε c lmax : ℝ} {L : ℕ}
     let W := lineOffset t 0 (Y - x)
     let v := lineOffset t 0 (x - x')
     l + L ≤ lmax → |v| ≤ u * L → |v - L * (W / l)| ≤ 1 / 2 → 0 ≤ profileK μ t l W →
-      (1 - 3 * ε) * profileK μ t l W - (E (l + L) x' Y + E L x' x + 2 * μ.1 (pt2 0 1)) ≤
+      (1 - 3 * ε) * profileK μ t l W - (E (l + L) x' Y + E L x' x + 2 * μ.val (pt2 0 1)) ≤
         reducedCost μ t (deriv (slopeCost μ) t) ω π := by
   dsimp only
   intro hl hv hround hK
@@ -123,7 +123,7 @@ theorem center_shape_padded_right {μ : PtNorm 1} {t u ε c lmax : ℝ} {L : ℕ
     let W := lineOffset t 0 (Y - x)
     let v := lineOffset t 0 (Y' - Y)
     l + L ≤ lmax → |v| ≤ u * L → |v - L * (W / l)| ≤ 1 / 2 → 0 ≤ profileK μ t l W →
-      (1 - 3 * ε) * profileK μ t l W - (E (l + L) x Y' + E L Y Y' + 2 * μ.1 (pt2 0 1)) ≤
+      (1 - 3 * ε) * profileK μ t l W - (E (l + L) x Y' + E L Y Y' + 2 * μ.val (pt2 0 1)) ≤
         reducedCost μ t (deriv (slopeCost μ) t) ω π := by
   dsimp only
   intro hl hv hround hK

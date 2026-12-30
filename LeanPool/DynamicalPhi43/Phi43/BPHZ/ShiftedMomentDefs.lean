@@ -116,16 +116,16 @@ def GammaShiftBounds (N : ℕ) (ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ) (κ : K
 symbol below `gamma κ`, and the shifted Γ-entry bounds, uniformly in the shift `‖c‖ ≤ B`. The
 parameter constraints are those of the unshifted Cauchy argument for the BPHZ models. -/
 structure ShiftedBphzInputs (N : ℕ) (κ : Kappa) : Prop where
-  pi : ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.1 / 2 →
+  pi : ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.val / 2 →
     ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic → (phi43RegularityStructure κ).deg i < gamma κ →
       PiShiftSingleBound.{u} N ρ κ κbar q i B C₀
   pi_sub : ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic → (phi43RegularityStructure κ).deg i < gamma κ →
       PiShiftSubBound.{u} N ρ ρ' κ κbar θ q i B C₀
   gamma : ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-    0 ≤ κbar → κbar ≤ κ.1 / 2 → 0 < θ → θ < κ.1 - κbar → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+    0 ≤ κbar → κbar ≤ κ.val / 2 → 0 < θ → θ < κ.val - κbar → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ GammaShiftBounds.{u} N ρ ρ' κ κbar θ q B C₀
 
 end RegularityStructures.Phi43

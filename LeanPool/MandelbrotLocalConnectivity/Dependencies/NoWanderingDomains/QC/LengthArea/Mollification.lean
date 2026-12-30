@@ -1023,8 +1023,7 @@ theorem mollified_fderiv_ball_energy_tendsto_zero_of_memW12loc {f : ℂ → ℂ}
     rw [MeasureTheory.memLp_indicator_iff_restrict measurableSet_ball.nullMeasurableSet]
     have hcb : MeasureTheory.MemLp g 2 (MeasureTheory.volume.restrict
         (Metric.closedBall (0 : ℂ) (R + 1))) :=
-      hg (Metric.closedBall (0 : ℂ) (R + 1)) (Set.subset_univ _)
-        (isCompact_closedBall _ _)
+      hg (Metric.closedBall (0 : ℂ) (R + 1)) (Set.subset_univ _) (isCompact_closedBall _ _)
     exact hcb.mono_measure (MeasureTheory.Measure.restrict_mono
       Metric.ball_subset_closedBall le_rfl)
   have hgxR_memLp : MeasureTheory.MemLp gxR 2 MeasureTheory.volume := hmemLp_trunc hLpgx
@@ -1061,14 +1060,12 @@ theorem mollified_fderiv_ball_energy_tendsto_zero_of_memW12loc {f : ℂ → ℂ}
   have hev_rout : ∀ᶠ n in Filter.atTop, (φ n).rOut ≤ 1 := by
     have := hφrout.eventually (eventually_le_nhds (show (0 : ℝ) < 1 by norm_num))
     filter_upwards [this] with n hn using hn
-  have hdom : ∀ᶠ n in Filter.atTop,
-      (∫⁻ z in Metric.ball (0 : ℂ) R,
+  have hdom : ∀ᶠ n in Filter.atTop, (∫⁻ z in Metric.ball (0 : ℂ) R,
         (‖fderiv ℝ (fn n) z - fderiv ℝ f z‖₊ : ℝ≥0∞) ^ 2) ≤ D n := by
     filter_upwards [hev_rout] with n hrout1
     -- (5) On `ball 0 R`, the mollified partial = mollified truncation.
     have hconv_eq : ∀ {g : ℂ → ℂ}, ∀ z ∈ Metric.ball (0 : ℂ) R,
-        MeasureTheory.convolution (ρ n) g (ContinuousLinearMap.lsmul ℝ ℝ)
-            MeasureTheory.volume z
+        MeasureTheory.convolution (ρ n) g (ContinuousLinearMap.lsmul ℝ ℝ) MeasureTheory.volume z
           = MeasureTheory.convolution (ρ n) ((Metric.ball (0 : ℂ) (R + 1)).indicator g)
             (ContinuousLinearMap.lsmul ℝ ℝ) MeasureTheory.volume z := by
       intro g z hz
@@ -1125,8 +1122,7 @@ theorem mollified_fderiv_ball_energy_tendsto_zero_of_memW12loc {f : ℂ → ℂ}
       filter_upwards [hptbd] with z hz using hz
     -- Compute the RHS as `D n` via `(eLpNorm · 2)^2 = ∫⁻ ‖·‖ₑ^2`.
     have heLpSq : ∀ (h : ℂ → ℂ), AEStronglyMeasurable h MeasureTheory.volume →
-        (eLpNorm h 2 MeasureTheory.volume) ^ 2
-        = ∫⁻ z, (‖h z‖₊ : ℝ≥0∞) ^ 2 := by
+        (eLpNorm h 2 MeasureTheory.volume) ^ 2 = ∫⁻ z, (‖h z‖₊ : ℝ≥0∞) ^ 2 := by
       intro h hh
       rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hh]
       rw [show ((2 : ℝ≥0∞).toReal) = (2 : ℝ) by norm_num]
@@ -1144,23 +1140,20 @@ theorem mollified_fderiv_ball_energy_tendsto_zero_of_memW12loc {f : ℂ → ℂ}
     -- The two convolutions are continuous (`ρ n` smooth, compact support).
     have hconvx_cont : Continuous (MeasureTheory.convolution (ρ n) gxR
         (ContinuousLinearMap.lsmul ℝ ℝ) MeasureTheory.volume) :=
-      HasCompactSupport.continuous_convolution_left _ (hρsupp n)
-        (hρsm n).continuous hgxR_LI
+      HasCompactSupport.continuous_convolution_left _ (hρsupp n) (hρsm n).continuous hgxR_LI
     -- AEMeasurability of the `x`-integrand `‖conv - gxR‖₊²`.
     have hmeasx : AEMeasurable (fun z =>
         (‖MeasureTheory.convolution (ρ n) gxR (ContinuousLinearMap.lsmul ℝ ℝ)
             MeasureTheory.volume z - gxR z‖₊ : ℝ≥0∞) ^ 2) MeasureTheory.volume :=
       ((hconvx_cont.aestronglyMeasurable.sub
           hgxR_memLp.aestronglyMeasurable).aemeasurable.nnNorm.coe_nnreal_ennreal).pow_const 2
-    calc (∫⁻ z in Metric.ball (0 : ℂ) R,
-          (‖fderiv ℝ (fn n) z - fderiv ℝ f z‖₊ : ℝ≥0∞) ^ 2)
+    calc (∫⁻ z in Metric.ball (0 : ℂ) R, (‖fderiv ℝ (fn n) z - fderiv ℝ f z‖₊ : ℝ≥0∞) ^ 2)
         ≤ ∫⁻ z in Metric.ball (0 : ℂ) R,
             2 * ((‖MeasureTheory.convolution (ρ n) gxR (ContinuousLinearMap.lsmul ℝ ℝ)
                   MeasureTheory.volume z - gxR z‖₊ : ℝ≥0∞) ^ 2
               + (‖MeasureTheory.convolution (ρ n) gyR (ContinuousLinearMap.lsmul ℝ ℝ)
                   MeasureTheory.volume z - gyR z‖₊ : ℝ≥0∞) ^ 2) := hint_bd
-      _ ≤ ∫⁻ z,
-            2 * ((‖MeasureTheory.convolution (ρ n) gxR (ContinuousLinearMap.lsmul ℝ ℝ)
+      _ ≤ ∫⁻ z, 2 * ((‖MeasureTheory.convolution (ρ n) gxR (ContinuousLinearMap.lsmul ℝ ℝ)
                   MeasureTheory.volume z - gxR z‖₊ : ℝ≥0∞) ^ 2
               + (‖MeasureTheory.convolution (ρ n) gyR (ContinuousLinearMap.lsmul ℝ ℝ)
                   MeasureTheory.volume z - gyR z‖₊ : ℝ≥0∞) ^ 2) :=

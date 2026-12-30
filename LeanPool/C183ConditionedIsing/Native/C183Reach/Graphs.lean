@@ -52,9 +52,9 @@ open Classical Finset C183Cold C183Walls C183Skeleton C183Aniso C183Color C183Co
 open C183Dipole in
 theorem ordered_occurrence_factor (β J t : ℝ) (a B : Mark L)
     (F : Finset (Grid L)) (sig : ↥F → Bool) (u : ↥F) :
-    pocketColored β J t a B F u.1 (sig u)=
-      nativeOneActivity β J t a B u.1 (sig u) *
-        ∏ v : ↥F,if u≠v then orderedColorFactor v.1 u.1 (sig u) else 1 := by
+    pocketColored β J t a B F u.val (sig u)=
+      nativeOneActivity β J t a B u.val (sig u) *
+        ∏ v : ↥F,if u≠v then orderedColorFactor v.val u.val (sig u) else 1 := by
   cases h : sig u
   · simp [pocketColored,nativeOneActivity,orderedColorFactor]
   · simp only [pocketColored,nativeOneActivity,orderedColorFactor,ite_true]

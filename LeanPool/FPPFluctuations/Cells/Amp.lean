@@ -249,7 +249,7 @@ theorem lintegral_exp_chain_le (m M : ℝ) : ∃ θ C : ℝ, 0 < θ ∧ ∀ (X :
         intro ω
         refine ENNReal.ofReal_le_ofReal ?_
         dsimp only [F]
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         exact Real.exp_le_exp.mpr (hstep ω)
       _ ≤ _ := by
         rw [lintegral_const, measure_univ, mul_one]

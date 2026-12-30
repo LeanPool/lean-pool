@@ -8,6 +8,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
 public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!

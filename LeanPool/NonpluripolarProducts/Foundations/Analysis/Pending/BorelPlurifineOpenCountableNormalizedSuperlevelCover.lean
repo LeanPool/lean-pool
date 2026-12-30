@@ -121,10 +121,10 @@ theorem exists_countable_normalized_cover
   obtain ⟨b, hbasis⟩ := TopologicalSpace.exists_seq_basis Ω
   let B : ℕ → Opens (ComplexModel n) := fun j ↦
     ⟨Subtype.val '' b j,
-      Ω.isOpen.isOpenMap_subtype_val _ (hbasis.isOpen (mem_range_self j))⟩
+      Ω.isOpen.isOpenMap_subtypeVal _ (hbasis.isOpen (mem_range_self j))⟩
   have hBΩ (j : ℕ) : B j ≤ Ω := by
     rintro x ⟨y, hy, rfl⟩
-    exact y.2
+    exact y.property
   let H : ℕ → Set (ComplexModel n → ℝ) := fun j ↦
     {h | PlurisubharmonicOn (fun x ↦ (h x : EReal)) Ω ∧
       (∀ x ∈ B j, -1 ≤ h x ∧ h x ≤ 1) ∧
@@ -160,7 +160,7 @@ theorem exists_countable_normalized_cover
     refine ⟨j, ⟨⟨x, hFΩ hx⟩, hxv, rfl⟩, h, ?_, hvalue⟩
     refine ⟨hpsh, ?_, ?_⟩
     · rintro z ⟨w, hw, rfl⟩
-      exact ⟨hlo w.val w.2, hup w (hvO hw)⟩
+      exact ⟨hlo w.val w.property, hup w (hvO hw)⟩
     · rintro z ⟨⟨w, hw, rfl⟩, hp⟩
       exact hsub ⟨hvO hw, hp⟩
   have hseq : ∀ j, ∃ g : ℕ → ComplexModel n → ℝ,

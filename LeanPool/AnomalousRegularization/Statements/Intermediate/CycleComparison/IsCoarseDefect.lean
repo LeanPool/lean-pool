@@ -28,9 +28,9 @@ def IsCoarseDefect {ι : Type*} [Fintype ι] {h : ι → Type*}
       CompleteSpace (h i)]
     (t₀ t₁ B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H k N : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (f : ∀ v, TorusHk N (h v))
     (W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v))

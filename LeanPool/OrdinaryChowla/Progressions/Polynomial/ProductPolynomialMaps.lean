@@ -34,7 +34,7 @@ theorem piRealOrbit_projection_log {ι σ : Type*} [Fintype ι]
   apply coefficients.injective
   ext α
   simp only [coefficients_map, piRealOrbit, polynomialOrbitOfLog_log, map_sum,
-    Finsupp.finsetSum_apply]
+    sum_apply]
   rw [Finset.sum_eq_single a]
   · exact realProductSingle_projection a _
   · intro j _ hja

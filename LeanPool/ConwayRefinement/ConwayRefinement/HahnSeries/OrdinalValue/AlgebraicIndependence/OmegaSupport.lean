@@ -82,7 +82,7 @@ theorem exists_mem_support_Ioc_of_wpow_le {δ : NatOrdinal} (p : Series K) {γ �
     ∃ x ∈ (p : K⟦ℝ⟧).support, θ < x ∧ x ≤ γ := by
   have h := wpow_le_supportOrderType_truncGT_truncLE p hθγ hγ
   have hne : (truncGT θ (truncLE γ (p : K⟦ℝ⟧))).support.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hempty
     have h0 : (truncGT θ (truncLE γ (p : K⟦ℝ⟧))).supportOrderType = 0 := by
       rw [supportOrderType_eq_setOrderType]
@@ -198,14 +198,14 @@ theorem cutoffsGE_inter_Iic_finite_of_neg {δ : NatOrdinal} (p : Series K)
   -- a strictly increasing sequence in `cutoffsGE δ p` bounded by `ξ₀`
   let f := hinf.natEmbedding
   obtain ⟨g, hg⟩ := (cutoffsGE_isPWO δ p).exists_monotone_subseq
-    (f := fun n ↦ ((f n : ↥(cutoffsGE δ p ∩ Set.Iic ξ₀)) : ℝ)) fun n ↦ (f n).2.1
+    (f := fun n ↦ ((f n : ↥(cutoffsGE δ p ∩ Set.Iic ξ₀)) : ℝ)) fun n ↦ (f n).property.1
   set γ : ℕ → ℝ := fun k ↦ ((f (g k) : ↥(cutoffsGE δ p ∩ Set.Iic ξ₀)) : ℝ) with hγdef
   have hmono : StrictMono γ := by
     refine Monotone.strictMono_of_injective (fun ⦃_ _⦄ hmn ↦ hg hmn) ?_
     intro m n hmn
     exact g.injective (f.injective (Subtype.val_injective hmn))
-  have hmem : ∀ k, γ k ∈ cutoffsGE δ p := fun k ↦ (f (g k)).2.1
-  have hle : ∀ k, γ k ≤ ξ₀ := fun k ↦ (f (g k)).2.2
+  have hmem : ∀ k, γ k ∈ cutoffsGE δ p := fun k ↦ (f (g k)).property.1
+  have hle : ∀ k, γ k ≤ ξ₀ := fun k ↦ (f (g k)).property.2
   -- support of order type `ω^(δ+1)` below `ξ₀` …
   have hbelow : (ω^ (δ + 1)).val ≤ (truncLE ξ₀ (p : K⟦ℝ⟧)).supportOrderType :=
     NatOrdinal.val.monotone (wpow_add_one_le_supportOrderType_truncLE p γ hmono hmem hle)
@@ -244,13 +244,13 @@ theorem cutoffsGE_finite_of_supportOrderType_lt {δ : NatOrdinal} (p : Series K)
   rw [Set.not_finite] at hinf
   let f := hinf.natEmbedding
   obtain ⟨g, hg⟩ := (cutoffsGE_isPWO δ p).exists_monotone_subseq
-    (f := fun n ↦ ((f n : ↥(cutoffsGE δ p)) : ℝ)) fun n ↦ (f n).2
+    (f := fun n ↦ ((f n : ↥(cutoffsGE δ p)) : ℝ)) fun n ↦ (f n).property
   set γ : ℕ → ℝ := fun k ↦ ((f (g k) : ↥(cutoffsGE δ p)) : ℝ) with hγdef
   have hmono : StrictMono γ := by
     refine Monotone.strictMono_of_injective (fun ⦃_ _⦄ hmn ↦ hg hmn) ?_
     intro m n hmn
     exact g.injective (f.injective (Subtype.val_injective hmn))
-  have hmem : ∀ k, γ k ∈ cutoffsGE δ p := fun k ↦ (f (g k)).2
+  have hmem : ∀ k, γ k ∈ cutoffsGE δ p := fun k ↦ (f (g k)).property
   have hle : ∀ k, γ k ≤ 0 := fun k ↦ (mem_cutoffsGE_iff.mp (hmem k)).1.le
   have h := wpow_add_one_le_supportOrderType_truncLE p γ hmono hmem hle
   have htrunc : truncLE (0 : ℝ) (p : K⟦ℝ⟧) = p := by

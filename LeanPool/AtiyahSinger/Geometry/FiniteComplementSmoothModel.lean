@@ -289,7 +289,7 @@ private theorem exists_smooth_model_of_atlas
     let e := EuclideanSpace.equiv (Fin (A.rank j)) ℂ
     have hcol := (e.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff
       |>.comp_contMDiffOn (A.contMDiffOn_coordChange i j a)
-    exact ((ContinuousLinearMap.smulRightL ℂ
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ
       (EuclideanSpace ℂ (Fin (A.rank i))) (EuclideanSpace ℂ (Fin (A.rank j)))
       ((ContinuousLinearMap.proj a).comp
         (EuclideanSpace.equiv (Fin (A.rank i)) ℂ).toContinuousLinearMap)).restrictScalars ℝ)

@@ -77,6 +77,14 @@ private def ToricSpace.displacementMatrix (C : ℂ → Matrix (Fin 2) (Fin 2) �
     Matrix (Fin 2) (Fin 2) ℝ :=
   !![0, 1; -1, 0] + (Real.log ‖t‖)⁻¹ • driftMatrix C t
 
+private theorem ToricSpace.realCuspVector_zero (y : Fin 2 → ℝ) :
+    ToricSpace.realCuspVector y 0 = y 1 := by
+  rfl
+
+private theorem ToricSpace.realCuspVector_one (y : Fin 2 → ℝ) :
+    ToricSpace.realCuspVector y 1 = -y 0 := by
+  rfl
+
 private theorem ToricSpace.displacementMatrix_mulVec (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (t : ℂ)
     (y : Fin 2 → ℝ) : displacementMatrix C t *ᵥ y = displacement C t y := by
   rw [displacementMatrix, Matrix.add_mulVec, Matrix.smul_mulVec]
@@ -85,7 +93,8 @@ private theorem ToricSpace.displacementMatrix_mulVec (C : ℂ → Matrix (Fin 2)
       realCuspVector y + (Real.log ‖t‖)⁻¹ • (driftMatrix C t *ᵥ y)
   congr 1
   ext i
-  fin_cases i <;> simp [realCuspVector, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;>
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, realCuspVector_zero, realCuspVector_one]
 
 private def ToricSpace.inverseDisplacement (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (t : ℂ) :
     (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
@@ -382,7 +391,7 @@ private theorem ToricSpace.compactTorusUnits_continuous : Continuous compactToru
   intro i
   apply Units.continuous_iff.mpr
   have h : Continuous (fun u : CompactTorus => (u i : ℂ)) :=
-    continuous_subtype_val.comp (continuous_apply i)
+    continuous_subtypeVal.comp (continuous_apply i)
   exact ⟨h, h.inv₀ (fun u => (u i).coe_ne_zero)⟩
 
 private def ToricSpace.compactTorusAction (u : CompactTorus) (x : Space) : Space :=
@@ -506,7 +515,7 @@ private def ToricSpace.polarMultiplication (p : CompactTorus × PositivePart) : 
 
 private theorem ToricSpace.polarMultiplication_continuous : Continuous polarMultiplication := by
   have h : Continuous (fun p : CompactTorus × PositivePart => (p.1, (p.2 : Space))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   change
     Continuous
       ((fun p : CompactTorus × Space => compactTorusAction p.1 p.2) ∘
@@ -573,7 +582,7 @@ private def ToricSpace.closedPolarMap (η : ℝ) :
 
 @[simp]
 private theorem ToricSpace.closedPolarMap_coe (η : ℝ) (p : CompactTorus × ClosedPositiveTube η) :
-    (closedPolarMap η p : Space) = compactTorusAction p.1 (p.2.1 : Space) :=
+    (closedPolarMap η p : Space) = compactTorusAction p.1 (p.2.val : Space) :=
   rfl
 
 private theorem ToricSpace.closedPolarMap_continuous (η : ℝ) : Continuous (closedPolarMap η) :=
@@ -603,9 +612,9 @@ private theorem ToricSpace.closedModulusRetraction_closedPolarMap (η : ℝ)
     closedModulusRetraction η (closedPolarMap η p) = p.2 := by
   apply Subtype.ext
   apply Subtype.ext
-  change modulus (compactTorusAction p.1 (p.2.1 : Space)) = (p.2.1 : Space)
+  change modulus (compactTorusAction p.1 (p.2.val : Space)) = (p.2.val : Space)
   rw [modulus_compactTorusAction]
-  exact p.2.1.property
+  exact p.2.val.property
 
 private def ToricSpace.phaseShear (v : Fin 2 → ℤ) (u : CompactTorus) : CompactTorus :=
   ![u 0 * u 2 ^ v 0, u 1 * u 2 ^ v 1, u 2]
@@ -870,11 +879,12 @@ private instance CuspHoneycombHexagon.square_compactSpace : CompactSpace Square 
 
 private def CuspHoneycombHexagon.SquareRel (i j : Fin 6) (p q : Square) : Prop :=
   (i = j ∧ p = q) ∨
-    (j = i + 1 ∧ p.1 0 = 1 ∧ q.1 1 = 1 ∧ q.1 0 = p.1 1) ∨
-      (i = j + 1 ∧ p.1 1 = 1 ∧ q.1 0 = 1 ∧ q.1 1 = p.1 0) ∨ ((∀ k, p.1 k = 1) ∧ (∀ k, q.1 k = 1))
+    (j = i + 1 ∧ p.val 0 = 1 ∧ q.val 1 = 1 ∧ q.val 0 = p.val 1) ∨
+      (i = j + 1 ∧ p.val 1 = 1 ∧ q.val 0 = 1 ∧ q.val 1 = p.val 0) ∨
+        ((∀ k, p.val k = 1) ∧ (∀ k, q.val k = 1))
 
-private theorem CuspHoneycombHexagon.square_eq_of_all_one (p q : Square) (hp : ∀ k, p.1 k = 1)
-    (hq : ∀ k, q.1 k = 1) : p = q := by
+private theorem CuspHoneycombHexagon.square_eq_of_all_one (p q : Square) (hp : ∀ k, p.val k = 1)
+    (hq : ∀ k, q.val k = 1) : p = q := by
   apply Subtype.ext
   funext k
   exact (hp k).trans (hq k).symm
@@ -893,7 +903,7 @@ private theorem CuspHoneycombHexagon.squareRel_self (i : Fin 6) (p q : Square) :
 
 @[simp]
 private theorem CuspHoneycombHexagon.squareRel_next (i : Fin 6) (p q : Square) :
-    SquareRel i (i + 1) p q ↔ p.1 0 = 1 ∧ q.1 1 = 1 ∧ q.1 0 = p.1 1 := by
+    SquareRel i (i + 1) p q ↔ p.val 0 = 1 ∧ q.val 1 = 1 ∧ q.val 0 = p.val 1 := by
   have hne : i ≠ i + 1 := (show ∀ i : Fin 6, i ≠ i + 1 by decide) i
   have hne₂ : i ≠ (i + 1) + 1 := (show ∀ i : Fin 6, i ≠ (i + 1) + 1 by decide) i
   constructor
@@ -906,7 +916,7 @@ private theorem CuspHoneycombHexagon.squareRel_next (i : Fin 6) (p q : Square) :
 
 @[simp]
 private theorem CuspHoneycombHexagon.squareRel_prev (i : Fin 6) (p q : Square) :
-    SquareRel i (i + 5) p q ↔ p.1 1 = 1 ∧ q.1 0 = 1 ∧ q.1 1 = p.1 0 := by
+    SquareRel i (i + 5) p q ↔ p.val 1 = 1 ∧ q.val 0 = 1 ∧ q.val 1 = p.val 0 := by
   have hne : i ≠ i + 5 := (show ∀ i : Fin 6, i ≠ i + 5 by decide) i
   have hnext : i + 5 ≠ i + 1 := (show ∀ i : Fin 6, i + 5 ≠ i + 1 by decide) i
   have hprev : i = (i + 5) + 1 := (show ∀ i : Fin 6, i = (i + 5) + 1 by decide) i
@@ -921,26 +931,26 @@ private theorem CuspHoneycombHexagon.squareRel_prev (i : Fin 6) (p q : Square) :
 private theorem
     CuspHoneycombHexagon.squareRel_nonadjacent (i j : Fin 6) (p q : Square) (hij : i ≠ j)
     (hnext : j ≠ i + 1) (hprev : i ≠ j + 1) :
-    SquareRel i j p q ↔ (∀ k, p.1 k = 1) ∧ (∀ k, q.1 k = 1) := by
+    SquareRel i j p q ↔ (∀ k, p.val k = 1) ∧ (∀ k, q.val k = 1) := by
   simp only [SquareRel, hij, hnext, hprev, false_and, false_or]
 
 @[simp]
 private theorem CuspHoneycombHexagon.squareRel_add_two (i : Fin 6) (p q : Square) :
-    SquareRel i (i + 2) p q ↔ (∀ k, p.1 k = 1) ∧ (∀ k, q.1 k = 1) :=
+    SquareRel i (i + 2) p q ↔ (∀ k, p.val k = 1) ∧ (∀ k, q.val k = 1) :=
   squareRel_nonadjacent i (i + 2) p q ((show ∀ i : Fin 6, i ≠ i + 2 by decide) i)
     ((show ∀ i : Fin 6, i + 2 ≠ i + 1 by decide) i)
     ((show ∀ i : Fin 6, i ≠ (i + 2) + 1 by decide) i)
 
 @[simp]
 private theorem CuspHoneycombHexagon.squareRel_add_three (i : Fin 6) (p q : Square) :
-    SquareRel i (i + 3) p q ↔ (∀ k, p.1 k = 1) ∧ (∀ k, q.1 k = 1) :=
+    SquareRel i (i + 3) p q ↔ (∀ k, p.val k = 1) ∧ (∀ k, q.val k = 1) :=
   squareRel_nonadjacent i (i + 3) p q ((show ∀ i : Fin 6, i ≠ i + 3 by decide) i)
     ((show ∀ i : Fin 6, i + 3 ≠ i + 1 by decide) i)
     ((show ∀ i : Fin 6, i ≠ (i + 3) + 1 by decide) i)
 
 @[simp]
 private theorem CuspHoneycombHexagon.squareRel_add_four (i : Fin 6) (p q : Square) :
-    SquareRel i (i + 4) p q ↔ (∀ k, p.1 k = 1) ∧ (∀ k, q.1 k = 1) :=
+    SquareRel i (i + 4) p q ↔ (∀ k, p.val k = 1) ∧ (∀ k, q.val k = 1) :=
   squareRel_nonadjacent i (i + 4) p q ((show ∀ i : Fin 6, i ≠ i + 4 by decide) i)
     ((show ∀ i : Fin 6, i + 4 ≠ i + 1 by decide) i)
     ((show ∀ i : Fin 6, i ≠ (i + 4) + 1 by decide) i)
@@ -1000,10 +1010,10 @@ private theorem
     (hBA : B * A = 1) {z : CoordinateSpace 3} (hz : z ∈ domain A) :
     zeroCount z ≤ zeroCount (monomial A z) := by
   have hcol (j : { j : Fin 3 // z j = 0 }) : ∃ k : Fin 3, ∀ i, A i j = if i = k then 1 else 0 :=
-    column_single_of_zero hA hz j.2
+    column_single_of_zero hA hz j.property
   choose f hf using hcol
   let g : { j : Fin 3 // z j = 0 } → { k : Fin 3 // monomial A z k = 0 } := fun j =>
-    ⟨f j, monomial_zero_of_column_single j.2 (hf j)⟩
+    ⟨f j, monomial_zero_of_column_single j.property (hf j)⟩
   apply Nat.card_le_card_of_injective g
   intro j k h
   have hfk : f j = f k := congrArg Subtype.val h
@@ -1370,12 +1380,12 @@ private def ToricComponent.planeHomeomorph {v : Fin 2 → ℤ} (c : ChartIndex v
     have hw :
       ToricSpace.inclusion c.triangle (w : ToricCharts.CoordinateSpace 3) ∈
         ToricSpace.rayDivisor v :=
-      w.2
+      w.property
     exact
       (ToricSpace.mem_rayDivisor_vertex c.triangle c.coordinate w).mp
         (by simpa only [c.vertex_eq] using hw)
   · exact (insertZero_holomorphic c.coordinate).continuous.subtype_mk _
-  · exact (removeCoordinate_holomorphic c.coordinate).continuous.comp continuous_subtype_val
+  · exact (removeCoordinate_holomorphic c.coordinate).continuous.comp continuous_subtypeVal
 
 private def ToricComponent.affineInclusion {v : Fin 2 → ℤ} (c : ChartIndex v)
     (z : ToricCharts.CoordinateSpace 2) : ToricSpace.rayDivisor v :=
@@ -1391,7 +1401,7 @@ private theorem ToricComponent.affineInclusion_jointly_surjective {v : Fin 2 →
     (x : ToricSpace.rayDivisor v) :
     ∃ c : ChartIndex v, ∃ z : ToricCharts.CoordinateSpace 2, affineInclusion c z = x := by
   obtain ⟨s, z, hz⟩ := ToricSpace.inclusion_jointly_surjective (x : ToricSpace.Space)
-  have hx : ToricSpace.inclusion s z ∈ ToricSpace.rayDivisor v := by rw [hz]; exact x.2
+  have hx : ToricSpace.inclusion s z ∈ ToricSpace.rayDivisor v := by rw [hz]; exact x.property
   obtain ⟨j, hj, hv⟩ := (ToricSpace.mem_rayDivisor_inclusion v s z).mp hx
   refine ⟨⟨s, j, hv⟩, removeCoordinate j z, ?_⟩
   apply Subtype.ext
@@ -1453,7 +1463,7 @@ private def CuspQuotient.componentLift (ε : ℝ) (hε : 0 < ε) (x : ToricSpace
     ToricSpace.Tube (disc ε) :=
   ⟨x, by
     change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-    rw [ToricSpace.time_eq_zero_of_mem_rayDivisor x.2]
+    rw [ToricSpace.time_eq_zero_of_mem_rayDivisor x.property]
     simpa using hε⟩
 
 private theorem ToricSpace.rayDivisors_locallyFinite : LocallyFinite rayDivisor := by
@@ -1582,39 +1592,41 @@ private def CuspHoneycombHexagon.cornerOne : Square :=
   ⟨fun _ => 1, fun _ => ⟨zero_le_one, le_rfl⟩⟩
 
 private def CuspHoneycombHexagon.tile (i : Fin 6) (p : Square) : Plane :=
-  (1 - Max.max (p.1 0) (p.1 1)) • vertex i +
-      Max.max (p.1 1 - p.1 0) 0 • CuspHoneycombHexagon.midpoint i +
-    Max.max (p.1 0 - p.1 1) 0 • CuspHoneycombHexagon.midpoint (i + 1)
+  (1 - Max.max (p.val 0) (p.val 1)) • vertex i +
+      Max.max (p.val 1 - p.val 0) 0 • CuspHoneycombHexagon.midpoint i +
+    Max.max (p.val 0 - p.val 1) 0 • CuspHoneycombHexagon.midpoint (i + 1)
 
 private theorem CuspHoneycombHexagon.tile_continuous (i : Fin 6) : Continuous (tile i) := by
-  have h0 : Continuous (fun p : Square => p.1 0) :=
-    (continuous_apply 0).comp continuous_subtype_val
-  have h1 : Continuous (fun p : Square => p.1 1) :=
-    (continuous_apply 1).comp continuous_subtype_val
+  have h0 : Continuous (fun p : Square => p.val 0) :=
+    (continuous_apply 0).comp continuous_subtypeVal
+  have h1 : Continuous (fun p : Square => p.val 1) :=
+    (continuous_apply 1).comp continuous_subtypeVal
   exact
     (((continuous_const.sub (h0.max h1)).smul continuous_const).add
           (((h1.sub h0).max continuous_const).smul continuous_const)).add
       (((h0.sub h1).max continuous_const).smul continuous_const)
 
-private theorem CuspHoneycombHexagon.tile_of_le (i : Fin 6) (p : Square) (hp : p.1 0 ≤ p.1 1) :
-    tile i p = (1 - p.1 1) • vertex i + (p.1 1 - p.1 0) • CuspHoneycombHexagon.midpoint i := by
+private theorem CuspHoneycombHexagon.tile_of_le (i : Fin 6) (p : Square) (hp : p.val 0 ≤ p.val 1) :
+    tile i p =
+      (1 - p.val 1) • vertex i + (p.val 1 - p.val 0) • CuspHoneycombHexagon.midpoint i := by
   simp only [tile, max_eq_right hp, max_eq_left (sub_nonneg.mpr hp),
     max_eq_right (sub_nonpos.mpr hp), zero_smul, add_zero]
 
-private theorem CuspHoneycombHexagon.tile_of_ge (i : Fin 6) (p : Square) (hp : p.1 1 ≤ p.1 0) :
-    tile i p = (1 - p.1 0) • vertex i + (p.1 0 - p.1 1) • CuspHoneycombHexagon.midpoint (i + 1) :=
+private theorem CuspHoneycombHexagon.tile_of_ge (i : Fin 6) (p : Square) (hp : p.val 1 ≤ p.val 0) :
+    tile i p =
+      (1 - p.val 0) • vertex i + (p.val 0 - p.val 1) • CuspHoneycombHexagon.midpoint (i + 1) :=
   by
   simp only [tile, max_eq_left hp, max_eq_right (sub_nonpos.mpr hp),
     max_eq_left (sub_nonneg.mpr hp), zero_smul, add_zero]
 
-private theorem CuspHoneycombHexagon.tile_fst_one (i : Fin 6) (p : Square) (hp : p.1 0 = 1) :
-    tile i p = (1 - p.1 1) • CuspHoneycombHexagon.midpoint (i + 1) := by
-  rw [tile_of_ge i p (by simpa only [hp] using (p.2 1).2)]
+private theorem CuspHoneycombHexagon.tile_fst_one (i : Fin 6) (p : Square) (hp : p.val 0 = 1) :
+    tile i p = (1 - p.val 1) • CuspHoneycombHexagon.midpoint (i + 1) := by
+  rw [tile_of_ge i p (by simpa only [hp] using (p.property 1).2)]
   simp only [hp, sub_self, zero_smul, zero_add]
 
-private theorem CuspHoneycombHexagon.tile_fst_zero (i : Fin 6) (p : Square) (hp : p.1 0 = 0) :
-    tile i p = (1 - p.1 1) • vertex i + p.1 1 • CuspHoneycombHexagon.midpoint i := by
-  rw [tile_of_le i p (by simpa only [hp] using (p.2 1).1)]
+private theorem CuspHoneycombHexagon.tile_fst_zero (i : Fin 6) (p : Square) (hp : p.val 0 = 0) :
+    tile i p = (1 - p.val 1) • vertex i + p.val 1 • CuspHoneycombHexagon.midpoint i := by
+  rw [tile_of_le i p (by simpa only [hp] using (p.property 1).1)]
   simp only [hp, sub_zero]
 
 @[simp]
@@ -1865,16 +1877,16 @@ private theorem
     simp only [Hexagon, Set.mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one, abs_le]
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-private theorem CuspHoneycombHexagon.tile_zero_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 0 p = ![1 - p.1 0, (p.1 0 - p.1 1) / 2] := by
+private theorem CuspHoneycombHexagon.tile_zero_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 0 p = ![1 - p.val 0, (p.val 0 - p.val 1) / 2] := by
   rw [tile_of_le 0 p h]
   have hindex : (0 : Fin 6) - 1 = 5 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_five, vertex_zero]
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_zero_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 0 p = ![1 - (p.1 0 + p.1 1) / 2, (p.1 0 - p.1 1) / 2] := by
+private theorem CuspHoneycombHexagon.tile_zero_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 0 p = ![1 - (p.val 0 + p.val 1) / 2, (p.val 0 - p.val 1) / 2] := by
   rw [tile_of_ge 0 p h]
   have hadd : (0 : Fin 6) + 1 = 1 := by decide
   have hindex : (1 : Fin 6) - 1 = 0 := by decide
@@ -1882,16 +1894,16 @@ private theorem CuspHoneycombHexagon.tile_zero_ge (p : Square) (h : p.1 1 ≤ p.
   ext k
   fin_cases k <;> norm_num <;> ring
 
-private theorem CuspHoneycombHexagon.tile_one_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 1 p = ![(p.1 1 - p.1 0) / 2, 1 - (p.1 0 + p.1 1) / 2] := by
+private theorem CuspHoneycombHexagon.tile_one_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 1 p = ![(p.val 1 - p.val 0) / 2, 1 - (p.val 0 + p.val 1) / 2] := by
   rw [tile_of_le 1 p h]
   have hindex : (1 : Fin 6) - 1 = 0 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_zero, vertex_one]
   ext k
   fin_cases k <;> norm_num <;> ring
 
-private theorem CuspHoneycombHexagon.tile_one_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 1 p = ![(p.1 1 - p.1 0) / 2, 1 - p.1 1] := by
+private theorem CuspHoneycombHexagon.tile_one_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 1 p = ![(p.val 1 - p.val 0) / 2, 1 - p.val 1] := by
   rw [tile_of_ge 1 p h]
   have hadd : (1 : Fin 6) + 1 = 2 := by decide
   have hindex : (2 : Fin 6) - 1 = 1 := by decide
@@ -1899,16 +1911,16 @@ private theorem CuspHoneycombHexagon.tile_one_ge (p : Square) (h : p.1 1 ≤ p.1
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_two_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 2 p = ![(p.1 0 + p.1 1) / 2 - 1, 1 - p.1 0] := by
+private theorem CuspHoneycombHexagon.tile_two_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 2 p = ![(p.val 0 + p.val 1) / 2 - 1, 1 - p.val 0] := by
   rw [tile_of_le 2 p h]
   have hindex : (2 : Fin 6) - 1 = 1 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_one, vertex_two]
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_two_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 2 p = ![p.1 1 - 1, 1 - (p.1 0 + p.1 1) / 2] := by
+private theorem CuspHoneycombHexagon.tile_two_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 2 p = ![p.val 1 - 1, 1 - (p.val 0 + p.val 1) / 2] := by
   rw [tile_of_ge 2 p h]
   have hadd : (2 : Fin 6) + 1 = 3 := by decide
   have hindex : (3 : Fin 6) - 1 = 2 := by decide
@@ -1916,16 +1928,16 @@ private theorem CuspHoneycombHexagon.tile_two_ge (p : Square) (h : p.1 1 ≤ p.1
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_three_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 3 p = ![p.1 0 - 1, (p.1 1 - p.1 0) / 2] := by
+private theorem CuspHoneycombHexagon.tile_three_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 3 p = ![p.val 0 - 1, (p.val 1 - p.val 0) / 2] := by
   rw [tile_of_le 3 p h]
   have hindex : (3 : Fin 6) - 1 = 2 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_two, vertex_three]
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_three_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 3 p = ![(p.1 0 + p.1 1) / 2 - 1, (p.1 1 - p.1 0) / 2] := by
+private theorem CuspHoneycombHexagon.tile_three_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 3 p = ![(p.val 0 + p.val 1) / 2 - 1, (p.val 1 - p.val 0) / 2] := by
   rw [tile_of_ge 3 p h]
   have hadd : (3 : Fin 6) + 1 = 4 := by decide
   have hindex : (4 : Fin 6) - 1 = 3 := by decide
@@ -1933,16 +1945,16 @@ private theorem CuspHoneycombHexagon.tile_three_ge (p : Square) (h : p.1 1 ≤ p
   ext k
   fin_cases k <;> norm_num <;> ring
 
-private theorem CuspHoneycombHexagon.tile_four_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 4 p = ![(p.1 0 - p.1 1) / 2, (p.1 0 + p.1 1) / 2 - 1] := by
+private theorem CuspHoneycombHexagon.tile_four_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 4 p = ![(p.val 0 - p.val 1) / 2, (p.val 0 + p.val 1) / 2 - 1] := by
   rw [tile_of_le 4 p h]
   have hindex : (4 : Fin 6) - 1 = 3 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_three, vertex_four]
   ext k
   fin_cases k <;> norm_num <;> ring
 
-private theorem CuspHoneycombHexagon.tile_four_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 4 p = ![(p.1 0 - p.1 1) / 2, p.1 1 - 1] := by
+private theorem CuspHoneycombHexagon.tile_four_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 4 p = ![(p.val 0 - p.val 1) / 2, p.val 1 - 1] := by
   rw [tile_of_ge 4 p h]
   have hadd : (4 : Fin 6) + 1 = 5 := by decide
   have hindex : (5 : Fin 6) - 1 = 4 := by decide
@@ -1950,16 +1962,16 @@ private theorem CuspHoneycombHexagon.tile_four_ge (p : Square) (h : p.1 1 ≤ p.
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_five_le (p : Square) (h : p.1 0 ≤ p.1 1) :
-    tile 5 p = ![1 - (p.1 0 + p.1 1) / 2, p.1 0 - 1] := by
+private theorem CuspHoneycombHexagon.tile_five_le (p : Square) (h : p.val 0 ≤ p.val 1) :
+    tile 5 p = ![1 - (p.val 0 + p.val 1) / 2, p.val 0 - 1] := by
   rw [tile_of_le 5 p h]
   have hindex : (5 : Fin 6) - 1 = 4 := by decide
   rw [CuspHoneycombHexagon.midpoint, hindex, vertex_four, vertex_five]
   ext k
   fin_cases k <;> norm_num; ring
 
-private theorem CuspHoneycombHexagon.tile_five_ge (p : Square) (h : p.1 1 ≤ p.1 0) :
-    tile 5 p = ![1 - p.1 1, (p.1 0 + p.1 1) / 2 - 1] := by
+private theorem CuspHoneycombHexagon.tile_five_ge (p : Square) (h : p.val 1 ≤ p.val 0) :
+    tile 5 p = ![1 - p.val 1, (p.val 0 + p.val 1) / 2 - 1] := by
   rw [tile_of_ge 5 p h]
   have hadd : (5 : Fin 6) + 1 = 0 := by decide
   have hindex : (0 : Fin 6) - 1 = 5 := by decide
@@ -1968,7 +1980,7 @@ private theorem CuspHoneycombHexagon.tile_five_ge (p : Square) (h : p.1 1 ≤ p.
   fin_cases k <;> norm_num; ring
 
 private theorem CuspHoneycombHexagon.eq_cornerOne_iff (p : Square) :
-    p = cornerOne ↔ p.1 0 = 1 ∧ p.1 1 = 1 := by
+    p = cornerOne ↔ p.val 0 = 1 ∧ p.val 1 = 1 := by
   constructor
   · rintro rfl
     exact ⟨rfl, rfl⟩
@@ -1978,14 +1990,15 @@ private theorem CuspHoneycombHexagon.eq_cornerOne_iff (p : Square) :
     fin_cases k <;> assumption
 
 private theorem CuspHoneycombHexagon.tile_zero_eq_one_iff (p q : Square) :
-    tile 0 p = tile 1 q ↔ p.1 0 = 1 ∧ q.1 1 = 1 ∧ q.1 0 = p.1 1 := by
+    tile 0 p = tile 1 q ↔ p.val 0 = 1 ∧ q.val 1 = 1 ∧ q.val 0 = p.val 1 := by
   constructor
   · intro h
     have hp0 := (p.property 0).2
     have hp1 := (p.property 1).2
     have hq0 := (q.property 0).2
     have hq1 := (q.property 1).2
-    rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+    rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+      rcases le_total (q.val 0) (q.val 1) with hq | hq
     all_goals
       first
       | rw [tile_zero_le p hp] at h
@@ -1998,21 +2011,22 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_one_iff (p q : Square) :
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hx hy
       refine ⟨?_, ?_, ?_⟩ <;> linarith only [hp, hq, hx, hy, hp0, hp1, hq0, hq1]
   · rintro ⟨hp, hq, hqp⟩
-    have hp' : p.1 1 ≤ p.1 0 := by simpa only [hp] using (p.property 1).2
-    have hq' : q.1 0 ≤ q.1 1 := by simpa only [hq] using (q.property 0).2
+    have hp' : p.val 1 ≤ p.val 0 := by simpa only [hp] using (p.property 1).2
+    have hq' : q.val 0 ≤ q.val 1 := by simpa only [hq] using (q.property 0).2
     rw [tile_zero_ge p hp', tile_one_le q hq']
     ext k
     fin_cases k <;> simp [hp, hq, hqp] <;> ring
 
 private theorem CuspHoneycombHexagon.tile_zero_eq_five_iff (p q : Square) :
-    tile 0 p = tile 5 q ↔ p.1 1 = 1 ∧ q.1 0 = 1 ∧ p.1 0 = q.1 1 := by
+    tile 0 p = tile 5 q ↔ p.val 1 = 1 ∧ q.val 0 = 1 ∧ p.val 0 = q.val 1 := by
   constructor
   · intro h
     have hp0 := (p.property 0).2
     have hp1 := (p.property 1).2
     have hq0 := (q.property 0).2
     have hq1 := (q.property 1).2
-    rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+    rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+      rcases le_total (q.val 0) (q.val 1) with hq | hq
     all_goals
       first
       | rw [tile_zero_le p hp] at h
@@ -2025,8 +2039,8 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_five_iff (p q : Square) :
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hx hy
       refine ⟨?_, ?_, ?_⟩ <;> linarith only [hp, hq, hx, hy, hp0, hp1, hq0, hq1]
   · rintro ⟨hp, hq, hpq⟩
-    have hp' : p.1 0 ≤ p.1 1 := by simpa only [hp] using (p.property 0).2
-    have hq' : q.1 1 ≤ q.1 0 := by simpa only [hq] using (q.property 1).2
+    have hp' : p.val 0 ≤ p.val 1 := by simpa only [hp] using (p.property 0).2
+    have hq' : q.val 1 ≤ q.val 0 := by simpa only [hq] using (q.property 1).2
     rw [tile_zero_le p hp', tile_five_ge q hq']
     ext k
     fin_cases k <;> simp [hp, hq, hpq]; ring
@@ -2040,7 +2054,8 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_two_iff (p q : Square) :
     have hq0 := (q.property 0).2
     have hq1 := (q.property 1).2
     rw [eq_cornerOne_iff, eq_cornerOne_iff]
-    rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+    rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+      rcases le_total (q.val 0) (q.val 1) with hq | hq
     all_goals
       first
       | rw [tile_zero_le p hp] at h
@@ -2064,7 +2079,8 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_three_iff (p q : Square) :
     have hq0 := (q.property 0).2
     have hq1 := (q.property 1).2
     rw [eq_cornerOne_iff, eq_cornerOne_iff]
-    rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+    rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+      rcases le_total (q.val 0) (q.val 1) with hq | hq
     all_goals
       first
       | rw [tile_zero_le p hp] at h
@@ -2088,7 +2104,8 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_four_iff (p q : Square) :
     have hq0 := (q.property 0).2
     have hq1 := (q.property 1).2
     rw [eq_cornerOne_iff, eq_cornerOne_iff]
-    rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+    rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+      rcases le_total (q.val 0) (q.val 1) with hq | hq
     all_goals
       first
       | rw [tile_zero_le p hp] at h
@@ -2106,7 +2123,8 @@ private theorem CuspHoneycombHexagon.tile_zero_eq_four_iff (p q : Square) :
 private theorem CuspHoneycombHexagon.tile_zero_injective : Function.Injective (tile 0) := by
   intro p q h
   apply Subtype.ext
-  rcases le_total (p.1 0) (p.1 1) with hp | hp <;> rcases le_total (q.1 0) (q.1 1) with hq | hq
+  rcases le_total (p.val 0) (p.val 1) with hp | hp <;>
+    rcases le_total (q.val 0) (q.val 1) with hq | hq
   all_goals
     first
     | rw [tile_zero_le p hp] at h
@@ -2119,9 +2137,9 @@ private theorem CuspHoneycombHexagon.tile_zero_injective : Function.Injective (t
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hx hy
     ext k
     fin_cases k
-    · change p.1 0 = q.1 0
+    · change p.val 0 = q.val 0
       linarith only [hp, hq, hx, hy]
-    · change p.1 1 = q.1 1
+    · change p.val 1 = q.val 1
       linarith only [hp, hq, hx, hy]
 
 private theorem CuspHoneycombHexagon.rotate_iterate_tile (n : ℕ) (i : Fin 6) (p : Square) :
@@ -2155,7 +2173,7 @@ private theorem CuspHoneycombHexagon.squareRel_sub (i j : Fin 6) (p q : Square) 
   simp only [SquareRel, h0, h1, h2]
 
 private theorem
-    CuspHoneycombHexagon.eq_cornerOne_iff_all (p : Square) : p = cornerOne ↔ ∀ k, p.1 k = 1 :=
+    CuspHoneycombHexagon.eq_cornerOne_iff_all (p : Square) : p = cornerOne ↔ ∀ k, p.val k = 1 :=
   by
   constructor
   · rintro rfl
@@ -2189,9 +2207,10 @@ private theorem CuspHoneycombHexagon.tile_eq_iff (i j : Fin 6) (p q : Square) :
   (tile_eq_iff_sub i j p q).trans ((tile_zero_eq_iff (j - i) p q).trans (squareRel_sub i j p q))
 
 private theorem
-    CuspHoneycombHexagon.tile_sector_of_le (i : Fin 6) (p : Square) (hp : p.1 0 ≤ p.1 1) :
+    CuspHoneycombHexagon.tile_sector_of_le (i : Fin 6) (p : Square) (hp : p.val 0 ≤ p.val 1) :
     tile i p =
-      ((p.1 1 - p.1 0) / 2) • vertex (i - 1) + (1 - (p.1 0 + p.1 1) / 2) • vertex ((i - 1) + 1) :=
+      ((p.val 1 - p.val 0) / 2) • vertex (i - 1) +
+        (1 - (p.val 0 + p.val 1) / 2) • vertex ((i - 1) + 1) :=
   by
   rw [tile_of_le i p hp, CuspHoneycombHexagon.midpoint, sub_add_cancel]
   ext k
@@ -2199,8 +2218,9 @@ private theorem
   ring
 
 private theorem
-    CuspHoneycombHexagon.tile_sector_of_ge (i : Fin 6) (p : Square) (hp : p.1 1 ≤ p.1 0) :
-    tile i p = (1 - (p.1 0 + p.1 1) / 2) • vertex i + ((p.1 0 - p.1 1) / 2) • vertex (i + 1) := by
+    CuspHoneycombHexagon.tile_sector_of_ge (i : Fin 6) (p : Square) (hp : p.val 1 ≤ p.val 0) :
+    tile i p =
+      (1 - (p.val 0 + p.val 1) / 2) • vertex i + ((p.val 0 - p.val 1) / 2) • vertex (i + 1) := by
   rw [tile_of_ge i p hp, CuspHoneycombHexagon.midpoint, add_sub_cancel_right]
   ext k
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -2208,9 +2228,9 @@ private theorem
 
 private theorem
     CuspHoneycombHexagon.tile_mem_hexagon (i : Fin 6) (p : Square) : tile i p ∈ Hexagon := by
-  have hp0 := p.2 0
-  have hp1 := p.2 1
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  have hp0 := p.property 0
+  have hp1 := p.property 1
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_sector_of_le i p hp]
     apply sector_mem_hexagon (i - 1) <;> linarith [hp0.1, hp0.2, hp1.1, hp1.2]
   · rw [tile_sector_of_ge i p hp]
@@ -2229,7 +2249,7 @@ private theorem
           constructor <;> linarith
         · change 0 ≤ 1 - α - β ∧ 1 - α - β ≤ 1
           constructor <;> linarith⟩
-    have hp : p.1 1 ≤ p.1 0 := by
+    have hp : p.val 1 ≤ p.val 0 := by
       change 1 - α - β ≤ 1 - α + β
       linarith only [hβ]
     refine ⟨i, p, ?_⟩
@@ -2246,7 +2266,7 @@ private theorem
           constructor <;> linarith
         · change 0 ≤ 1 + α - β ∧ 1 + α - β ≤ 1
           constructor <;> linarith⟩
-    have hp : p.1 0 ≤ p.1 1 := by
+    have hp : p.val 0 ≤ p.val 1 := by
       change 1 - α - β ≤ 1 + α - β
       linarith only [hα]
     refine ⟨i + 1, p, ?_⟩
@@ -2258,16 +2278,16 @@ private theorem
 
 private theorem CuspHoneycombHexagon.tile_jointly_surjective (x : Hexagon) :
     ∃ i : Fin 6, ∃ p : Square, tile i p = x.val := by
-  obtain ⟨i, α, β, hα, hβ, hαβ, hx⟩ := sector_decomposition x.2
+  obtain ⟨i, α, β, hα, hβ, hαβ, hx⟩ := sector_decomposition x.property
   obtain ⟨j, p, hp⟩ := exists_tile_of_sector i α β hα hβ hαβ
   exact ⟨j, p, hp.trans hx.symm⟩
 
 private theorem CuspHoneycombHexagon.tile_zero_side_zero_eq_one_iff (p : Square) :
-    sideFunctional 0 (tile 0 p) = 1 ↔ p.1 0 = 0 := by
+    sideFunctional 0 (tile 0 p) = 1 ↔ p.val 0 = 0 := by
   rw [sideFunctional_zero]
   have hp0 := (p.property 0).1
   have hp1 := (p.property 1).1
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_zero]
     constructor <;> intro h <;> linarith only [hp, hp0, hp1, h]
@@ -2276,11 +2296,11 @@ private theorem CuspHoneycombHexagon.tile_zero_side_zero_eq_one_iff (p : Square)
     constructor <;> intro h <;> linarith only [hp, hp0, hp1, h]
 
 private theorem CuspHoneycombHexagon.tile_zero_side_one_eq_one_iff (p : Square) :
-    sideFunctional 1 (tile 0 p) = 1 ↔ p.1 1 = 0 := by
+    sideFunctional 1 (tile 0 p) = 1 ↔ p.val 1 = 0 := by
   rw [sideFunctional_one]
   have hp0 := (p.property 0).1
   have hp1 := (p.property 1).1
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     constructor <;> intro h <;> linarith only [hp, hp0, hp1, h]
@@ -2293,7 +2313,7 @@ private theorem CuspHoneycombHexagon.tile_zero_side_two_lt_one (p : Square) :
   rw [sideFunctional_two]
   have hp0 := (p.property 0).2
   have hp1 := (p.property 1).1
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     linarith only [hp0, hp1]
@@ -2306,7 +2326,7 @@ private theorem CuspHoneycombHexagon.tile_zero_side_three_lt_one (p : Square) :
   rw [sideFunctional_three]
   have hp0 := (p.property 0).2
   have hp1 := (p.property 1).2
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_zero]
     linarith only [hp0, hp1]
@@ -2319,7 +2339,7 @@ private theorem CuspHoneycombHexagon.tile_zero_side_four_lt_one (p : Square) :
   rw [sideFunctional_four]
   have hp0 := (p.property 0).2
   have hp1 := (p.property 1).2
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     linarith only [hp0, hp1]
@@ -2332,7 +2352,7 @@ private theorem CuspHoneycombHexagon.tile_zero_side_five_lt_one (p : Square) :
   rw [sideFunctional_five]
   have hp0 := (p.property 0).1
   have hp1 := (p.property 1).2
-  rcases le_total (p.1 0) (p.1 1) with hp | hp
+  rcases le_total (p.val 0) (p.val 1) with hp | hp
   · rw [tile_zero_le p hp]
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     linarith only [hp0, hp1]
@@ -2341,7 +2361,7 @@ private theorem CuspHoneycombHexagon.tile_zero_side_five_lt_one (p : Square) :
     linarith only [hp0, hp1]
 
 private theorem CuspHoneycombHexagon.tile_zero_side_eq_one_iff (p : Square) (k : Fin 6) :
-    sideFunctional k (tile 0 p) = 1 ↔ (k = 0 ∧ p.1 0 = 0) ∨ (k = 1 ∧ p.1 1 = 0) := by
+    sideFunctional k (tile 0 p) = 1 ↔ (k = 0 ∧ p.val 0 = 0) ∨ (k = 1 ∧ p.val 1 = 0) := by
   fin_cases k
   · simpa only [Fin.zero_eta, true_and, or_false,
       show (0 : Fin 6) = 0 ↔ True from iff_true_intro rfl,
@@ -2404,7 +2424,7 @@ private theorem CuspHoneycombHexagon.sideFunctional_tile_sub (i k : Fin 6) (p : 
   simpa only [rotate_iterate_tile, Fin.cast_val_eq_self, sub_add_cancel, zero_add] using h
 
 private theorem CuspHoneycombHexagon.tile_mem_side_iff (i k : Fin 6) (p : Square) :
-    tile i p ∈ side k ↔ (k = i ∧ p.1 0 = 0) ∨ (k = i + 1 ∧ p.1 1 = 0) := by
+    tile i p ∈ side k ↔ (k = i ∧ p.val 0 = 0) ∨ (k = i + 1 ∧ p.val 1 = 0) := by
   have h1 : k - i = (1 : Fin 6) ↔ k = i + 1 := by rw [sub_eq_iff_eq_add, add_comm (1 : Fin 6) i]
   change (tile i p ∈ Hexagon ∧ sideFunctional k (tile i p) = 1) ↔ _
   rw [sideFunctional_tile_sub]
@@ -2486,14 +2506,15 @@ private def
   toFun
     y :=
     ⟨dualStandardPlaneHomeomorph.symm y,
-      (dualStandardPlaneHomeomorph_symm_mem_baseCell y).mpr y.2⟩
-  invFun x := ⟨dualStandardPlaneHomeomorph x, (dualStandardPlaneHomeomorph_mem_hexagon x).mpr x.2⟩
+      (dualStandardPlaneHomeomorph_symm_mem_baseCell y).mpr y.property⟩
+  invFun x :=
+    ⟨dualStandardPlaneHomeomorph x, (dualStandardPlaneHomeomorph_mem_hexagon x).mpr x.property⟩
   left_inv y := Subtype.ext (dualStandardPlaneHomeomorph.apply_symm_apply y)
   right_inv x := Subtype.ext (dualStandardPlaneHomeomorph.symm_apply_apply x)
   continuous_toFun :=
-    (dualStandardPlaneHomeomorph.symm.continuous.comp continuous_subtype_val).subtype_mk _
+    (dualStandardPlaneHomeomorph.symm.continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (dualStandardPlaneHomeomorph.continuous.comp continuous_subtype_val).subtype_mk _
+    (dualStandardPlaneHomeomorph.continuous.comp continuous_subtypeVal).subtype_mk _
 
 @[simp]
 private theorem
@@ -2797,25 +2818,28 @@ private def CuspHoneycombTiling.cellTranslationHomeomorph (v : CuspHoneycombTili
     baseCell ≃ₜ cell v
     where
   toFun
-    x := ⟨(x : Plane) + latticePoint v, by simpa only [mem_cell, add_sub_cancel_right] using x.2⟩
-  invFun y := ⟨(y : Plane) - latticePoint v, y.2⟩
+    x :=
+      ⟨(x : Plane) + latticePoint v, by
+        simpa only [mem_cell, add_sub_cancel_right] using x.property⟩
+  invFun y := ⟨(y : Plane) - latticePoint v, y.property⟩
   left_inv x := Subtype.ext (add_sub_cancel_right (x : Plane) (latticePoint v))
   right_inv y := Subtype.ext (sub_add_cancel (y : Plane) (latticePoint v))
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 private def CuspHoneycombTiling.cellShiftHomeomorph (v w : CuspHoneycombTiling.Lattice) :
     cell v ≃ₜ cell (v + w)
     where
-  toFun x := ⟨(x : Plane) + latticePoint w, (add_latticePoint_mem_cell_iff v w x).mpr x.2⟩
+  toFun x :=
+    ⟨(x : Plane) + latticePoint w, (add_latticePoint_mem_cell_iff v w x).mpr x.property⟩
   invFun
     y :=
     ⟨(y : Plane) - latticePoint w,
-      (sub_latticePoint_mem_cell_iff w v y).mpr (by simpa only [add_comm w v] using y.2)⟩
+      (sub_latticePoint_mem_cell_iff w v y).mpr (by simpa only [add_comm w v] using y.property)⟩
   left_inv x := Subtype.ext (add_sub_cancel_right (x : Plane) (latticePoint w))
   right_inv y := Subtype.ext (sub_add_cancel (y : Plane) (latticePoint w))
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 @[simp]
 private theorem CuspHoneycombTiling.cellShiftHomeomorph_coe (v w : CuspHoneycombTiling.Lattice)
@@ -3045,8 +3069,8 @@ private abbrev CuspHoneycombHexagon.PositiveQuadrant :=
 private def
     CuspHoneycombHexagon.positiveAffineInclusion {v : Fin 2 → ℤ} (c : ToricComponent.ChartIndex v)
     (r : PositiveQuadrant) : PositiveComponent v :=
-  ⟨ToricComponent.affineInclusion c (fun i => (r.1 i : ℂ)),
-    (affineInclusion_mem_positive_iff c _).mpr ⟨r.1, r.2, rfl⟩⟩
+    ⟨ToricComponent.affineInclusion c (fun i => (r.val i : ℂ)),
+    (affineInclusion_mem_positive_iff c _).mpr ⟨r.val, r.property, rfl⟩⟩
 
 private theorem CuspHoneycombHexagon.twistedTranslate_zero_correction (v : Fin 2 → ℤ)
     (x : ToricSpace.Space) :
@@ -3069,7 +3093,7 @@ private theorem CuspHoneycombHexagon.zeroComponent_bounded_chart (x : ToricSpace
   obtain ⟨ε, hε, _, hε1, hR, hCε⟩ := CuspQuotient.exists_admissible_radius C (by norm_num) hC
   let a : ToricSpace.Tube (CuspQuotient.disc ε) := CuspQuotient.componentLift ε hε x
   have ha0 : ToricSpace.time (a : ToricSpace.Space) = 0 :=
-    ToricSpace.time_eq_zero_of_mem_rayDivisor x.2
+    ToricSpace.time_eq_zero_of_mem_rayDivisor x.property
   have hrep :=
     CuspQuotient.mem_quotientRepresentatives C ε hε hε1 hCε hR (half_pos hε) (half_lt_self hε)
       (x := a)
@@ -3094,7 +3118,8 @@ private theorem CuspHoneycombHexagon.zeroComponent_bounded_chart (x : ToricSpace
     ToricSpace.inclusion (s.shift (-ToricSpace.cuspVector g.toAdd)) z = (x : ToricSpace.Space) := by
     rw [← ToricSpace.translate_inclusion, hzb, ← hgb, ToricSpace.translate_add]
     simp only [neg_add_cancel, ToricSpace.translate_zero]
-  obtain ⟨j, hj, hv⟩ := (ToricSpace.mem_rayDivisor_inclusion 0 _ z).mp (hx.symm ▸ x.2)
+  obtain ⟨j, hj, hv⟩ :=
+    (ToricSpace.mem_rayDivisor_inclusion 0 _ z).mp (hx.symm ▸ x.property)
   let c : ToricComponent.ChartIndex 0 := ⟨s.shift (-ToricSpace.cuspVector g.toAdd), j, hv⟩
   obtain ⟨i, hi⟩ := ToricComponent.zeroChart_surjective c
   refine ⟨i, ToricComponent.removeCoordinate j z, ?_, ?_⟩
@@ -3113,17 +3138,17 @@ private theorem CuspHoneycombHexagon.zeroComponent_bounded_chart (x : ToricSpace
 
 private theorem CuspHoneycombHexagon.positiveE0_bounded_chart (x : PositiveE0) :
     ∃ (i : Fin 6) (r : PositiveQuadrant),
-      (∀ k, r.1 k ≤ 1) ∧ positiveAffineInclusion (ToricComponent.zeroChart i) r = x := by
-  obtain ⟨i, z, hz, he⟩ := zeroComponent_bounded_chart x.1
+      (∀ k, r.val k ≤ 1) ∧ positiveAffineInclusion (ToricComponent.zeroChart i) r = x := by
+  obtain ⟨i, z, hz, he⟩ := zeroComponent_bounded_chart x.val
   have hp :
     ToricComponent.affineInclusion (ToricComponent.zeroChart i) z ∈ positiveComponentSet 0 :=
-    he.symm ▸ x.2
+    he.symm ▸ x.property
   obtain ⟨r, hr, hzr⟩ := (affineInclusion_mem_positive_iff (ToricComponent.zeroChart i) z).mp hp
   refine ⟨i, ⟨r, hr⟩, ?_, Subtype.ext ?_⟩
   · intro k
     have hk := (norm_le_pi_norm z k).trans hz
     rwa [hzr, Complex.norm_of_nonneg (hr k)] at hk
-  · change ToricComponent.affineInclusion (ToricComponent.zeroChart i) (fun k => (r k : ℂ)) = x.1
+  · change ToricComponent.affineInclusion (ToricComponent.zeroChart i) (fun k => (r k : ℂ)) = x.val
     rw [← hzr]
     exact he
 

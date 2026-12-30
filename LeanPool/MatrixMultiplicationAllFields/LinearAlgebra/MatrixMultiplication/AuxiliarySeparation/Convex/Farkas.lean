@@ -50,7 +50,7 @@ theorem exists_normalized_nonneg_linear_of_no_nat_certificate_of_isClosed
       (Submodule.mem_span_range_iff_exists_fun (Nonneg ℝ)).1 hmem
     have hreal : ∃ x : I → ℝ, (∀ i, 0 ≤ x i) ∧
         ∀ j, ∑ i, x i * (A i j : ℝ) = ((-u j : ℤ) : ℝ) := by
-      refine ⟨fun i ↦ (x i : ℝ), fun i ↦ (x i).property, fun j ↦ ?_⟩
+      refine ⟨fun i ↦ (x i : ℝ), fun i ↦ (x i).val_nonneg, fun j ↦ ?_⟩
       have hj := congrFun hx j
       simpa only [Finset.sum_apply, Pi.smul_apply, ← Nonneg.coe_smul,
         smul_eq_mul, Pi.neg_apply, Int.cast_neg] using hj

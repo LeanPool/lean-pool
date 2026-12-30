@@ -86,12 +86,11 @@ noncomputable def exactConstantExtensionConstantAlgEquivOverBase
     ExactConstantExtension C N S ≃ₐ[L] ExactConstantExtension C N S := by
   letI := exactConstantExtensionBaseAlgebra C L N S
   exact
-    { tensorConstantAlgEquiv C S N σ with
-      commutes' := fun l => by
+    AlgEquiv.ofCommutes (tensorConstantAlgEquiv C S N σ).toRingEquiv fun l => by
         change tensorConstantAlgEquiv C S N σ
             (Algebra.TensorProduct.includeRight (algebraMap L N l)) =
           Algebra.TensorProduct.includeRight (algebraMap L N l)
-        simp }
+        simp
 
 /-- A function-field automorphism acting on the right tensor factor and
 fixing `S`, viewed as an automorphism over `L`. -/
@@ -105,11 +104,10 @@ noncomputable def exactConstantExtensionFunctionAlgEquivOverBase
       ExactConstantExtension C N S :=
     Algebra.TensorProduct.congr (AlgEquiv.refl : S ≃ₐ[C] S) gC
   exact
-    { eC with
-      commutes' := fun l => by
+    AlgEquiv.ofCommutes eC.toRingEquiv fun l => by
         change eC (Algebra.TensorProduct.includeRight (algebraMap L N l)) =
           Algebra.TensorProduct.includeRight (algebraMap L N l)
-        simp [eC, gC, Algebra.TensorProduct.includeRight_apply] }
+        simp [eC, gC, Algebra.TensorProduct.includeRight_apply]
 
 /-- The constant-field action as a homomorphism into automorphisms over
 `L`. -/

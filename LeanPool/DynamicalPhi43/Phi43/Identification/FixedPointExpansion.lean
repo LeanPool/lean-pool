@@ -59,14 +59,14 @@ theorem phi43_expansion_of_fixedPoint (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : 
     (hU : phi43AnsatzF a φ c₃ c₂ ψ =
       -RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg (gamma κ) K + v)
     (hK : K - phi43IntegrationF (RegularityStructures.blockProj phi43XiFreeF
-        (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+        (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
           ((phi43ProductF κ).mul (phi43AnsatzF a φ c₃ c₂ ψ)
             ((phi43ProductF κ).mul (phi43AnsatzF a φ c₃ c₂ ψ) (phi43AnsatzF a φ c₃ c₂ ψ))))) ∈
       (phi43PolynomialSectorF κ).subspace)
     (hv : v - phi43EF .psi ∈ (phi43PolynomialSectorF κ).subspace) :
     a = 1 ∧ c₃ = -1 ∧ c₂ = -3 * φ := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hcube := lowerProj_cube_ansatz κ a φ c₃ c₂ ψ 0 (fun _ _ => rfl)
   simp only [add_zero] at hcube
   rw [hcube] at hK

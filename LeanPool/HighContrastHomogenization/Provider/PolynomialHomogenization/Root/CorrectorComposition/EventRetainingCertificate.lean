@@ -133,7 +133,7 @@ theorem correctorFamilyHole_of_reconciledRootGoodScaleOn (d : ℕ) [NeZero d] (c
           reconciledRootGoodScaleOn d cStar g κ abar a x →
           ∀ e : Vec d,
             HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-              IsWeakSolutionOn (fun y => a.1 y) Set.univ
+              IsWeakSolutionOn (fun y => a.val y) Set.univ
                 (fun y => e + gradPhi e a y) :=
   Root.correctorFamilyHole_of_blockRow d
     (rootGoodScaleOn d g (cStar g) κ)

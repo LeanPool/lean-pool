@@ -94,7 +94,7 @@ theorem cantorBendixson_translateTruncGT_subset_singleton
     apply (mem_closedSupport _ _).mpr
     exact closure_mono (support_truncGT_subset c (w : HahnSeries G R))
       ((mem_closedSupport _ _).mp hm)
-  have hzero : 0 ∈ (translatedTruncLE η w : Nonpositive G R).1.closedSupport := by
+  have hzero : 0 ∈ (translatedTruncLE η w : Nonpositive G R).val.closedSupport := by
     have hm := ((truncLE η (w : HahnSeries G R)).mem_closedSupport_translate (-η) η).mpr
       ((w : HahnSeries G R).mem_closedSupport_truncLE η |>.mpr hηmem)
     apply (mem_closedSupport _ _).mpr
@@ -103,7 +103,7 @@ theorem cantorBendixson_translateTruncGT_subset_singleton
   have hdegree := hcut η hcη hη0
   rw [cantorBendixsonDegreeValuation_of_mem (translatedTruncLE η w) hzero,
     WithBot.coe_lt_coe] at hdegree
-  have hsr : ((translatedTruncLE η w : Nonpositive G R).1).cantorBendixsonRank 0 =
+  have hsr : ((translatedTruncLE η w : Nonpositive G R).val).cantorBendixsonRank 0 =
       (w : HahnSeries G R).cantorBendixsonRank η := by
     simpa only [coe_translatedTruncLE] using
       (w : HahnSeries G R).cantorBendixsonRank_translated_truncLE η

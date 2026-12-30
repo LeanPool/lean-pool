@@ -155,7 +155,7 @@ theorem exists_cgExcess_atomTail_of_floor (d : ℕ) (C0 : ℝ) :
   have hcs32 : Disorder.cstar M ≤ 3 / 2 :=
     Algsuperdiff.Section3.Provider.Disorder.cstar_le_three_halves M
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   obtain ⟨u, hudef⟩ : ∃ x : ℝ, x = (Support.cgEllipLowerConstant d)⁻¹ *
       (((E : ℝ))⁻¹) ^ (2 : ℕ) * M.gamma⁻¹ := ⟨_, rfl⟩
   have hu0 : 0 < u := by

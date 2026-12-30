@@ -88,7 +88,7 @@ theorem PolytopeSet.finiteDimensional_vectorSpan (hP : PolytopeSet P) :
     FiniteDimensional ℝ (vectorSpan ℝ P) := by
   obtain ⟨S, rfl⟩ := hP
   rw [← direction_affineSpan, affineSpan_convexHull, direction_affineSpan]
-  exact finiteDimensional_vectorSpan_of_finite ℝ S.finite_toSet
+  exact finite_vectorSpan_of_finite ℝ S.finite_toSet
 
 namespace Face
 
@@ -99,7 +99,7 @@ theorem rank_strictMono (hP : PolytopeSet P) : StrictMono (Face.rank : Face P �
   have hle : (F : Set E) ⊆ G := hFG.le
   have hne : (F : Set E) ≠ G := fun h ↦ hFG.ne (SetLike.coe_injective h)
   have hG : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro hG
     exact hne (hG ▸ subset_empty_iff.1 (hG ▸ hle))
   rcases (F : Set E).eq_empty_or_nonempty with hF | hF
@@ -204,7 +204,7 @@ theorem rank_eq_one_iff (hP : PolytopeSet P) (G : Face P) :
     G.rank = 1 ↔ ∃ v ∈ Set.extremePoints ℝ P, (G : Set E) = {v} := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨v, hv⟩ : (G : Set E).Nonempty :=
-      nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
+      ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
     rw [rank_eq_finrank_vectorSpan_add_one G ⟨v, hv⟩, Nat.add_eq_right] at h
     have : FiniteDimensional ℝ (vectorSpan ℝ (G : Set E)) :=
       (G.isFaceOf.polytopeSet hP).finiteDimensional_vectorSpan
@@ -227,7 +227,7 @@ theorem rank_eq_two_iff (hP : PolytopeSet P) (G : Face P) :
       v ≠ w ∧ (G : Set E) = segment ℝ v w := by
   refine ⟨fun h ↦ ?_, fun ⟨v, _, w, _, hvw, hG⟩ ↦ (G.rank_eq_two_iff_of_coe_eq_segment hG).2 hvw⟩
   have hGne : (G : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
   rw [rank_eq_finrank_vectorSpan_add_one G hGne] at h
   have hfin : Module.finrank ℝ (vectorSpan ℝ (G : Set E)) = 1 := by omega
   have hGpoly : PolytopeSet (G : Set E) := G.isFaceOf.polytopeSet hP
@@ -311,24 +311,25 @@ namespace PolytopeSet
 (surjectivity is `Face.rank_eq_one_iff`). -/
 noncomputable def extremePointsEquivRankOne (hP : PolytopeSet P) :
     Set.extremePoints ℝ P ≃ {G : Face P // G.rank = 1} :=
-  Equiv.ofBijective (fun v ↦ ⟨Face.ofExtremePoint v.2, Face.rank_ofExtremePoint v.2⟩)
+  Equiv.ofBijective (fun v ↦ ⟨Face.ofExtremePoint v.property, Face.rank_ofExtremePoint v.property⟩)
     ⟨fun v w h ↦ Subtype.ext (singleton_eq_singleton_iff.1
-        (congrArg (fun G : {G : Face P // G.rank = 1} ↦ (G.1 : Set E)) h)),
+        (congrArg (fun G : {G : Face P // G.rank = 1} ↦ (G.val : Set E)) h)),
       fun G ↦ by
-        obtain ⟨v, hv, hG⟩ := (Face.rank_eq_one_iff hP G.1).1 G.2
+        obtain ⟨v, hv, hG⟩ := (Face.rank_eq_one_iff hP G.val).1 G.property
         exact ⟨⟨v, hv⟩, Subtype.ext (SetLike.coe_injective hG.symm)⟩⟩
 
 /-- `extremePointsEquivRankOne` sends a vertex `v` to the face `{v}`. -/
 @[simp]
 theorem extremePointsEquivRankOne_apply_coe (hP : PolytopeSet P)
-    (v : Set.extremePoints ℝ P) : (hP.extremePointsEquivRankOne v).1 = Face.ofExtremePoint v.2 :=
+    (v : Set.extremePoints ℝ P) : (hP.extremePointsEquivRankOne v).val =
+        Face.ofExtremePoint v.property :=
   rfl
 
 /-- A face of rank `1` of a polytope is the singleton of the vertex it corresponds to under
 `extremePointsEquivRankOne`. -/
 theorem coe_extremePointsEquivRankOne_symm_apply (hP : PolytopeSet P)
     (G : {G : Face P // G.rank = 1}) :
-    (G.1 : Set E) = {((hP.extremePointsEquivRankOne.symm G : Set.extremePoints ℝ P) : E)} := by
+    (G.val : Set E) = {((hP.extremePointsEquivRankOne.symm G : Set.extremePoints ℝ P) : E)} := by
   conv_lhs => rw [← hP.extremePointsEquivRankOne.apply_symm_apply G]
   rfl
 

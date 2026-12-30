@@ -32,7 +32,7 @@ namespace MIPStarRE.LDT.SelfImprovement
 open MIPStarRE.LDT
 open MIPStarRE.LDT.GlobalVariance
 open MIPStarRE.LDT.MakingMeasurementsProjective
-open scoped BigOperators MatrixOrder Matrix
+open scoped BigOperators MatrixOrder Matrix ComplexOrder
 
 /-- Paper origin: `references/ldt-paper/self_improvement.tex:82-88`
 (`\label{lem:sdp}`, `\label{eq:slater}`);

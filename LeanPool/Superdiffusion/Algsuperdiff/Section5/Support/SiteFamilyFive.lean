@@ -116,12 +116,12 @@ theorem rescaledLatticePoint_apply (n : ℤ) (z : Fin d → ℤ) (i : Fin d) :
 def largeScaleShellTerm (M : ABKModel d) (n k : ℤ) (y : Vec d)
     (omega : Cutoff.CutoffSample d) : ℝ :=
   Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-    Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 k))
+    Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val k))
 
 /-- The scales `k ≥ n` of the large-scale sum, enumerated as `k = n + L`. -/
 def shellIndexEquiv (n : ℤ) : ℕ ≃ {k : ℤ // n ≤ k} where
   toFun L := ⟨n + (L : ℤ), by omega⟩
-  invFun k := (k.1 - n).toNat
+  invFun k := (k.val - n).toNat
   left_inv L := by simp
   right_inv k := by
     ext
@@ -139,7 +139,7 @@ theorem mem_largeScaleEvent_iff_tsum (M : ABKModel d) (n : ℤ) (y : Vec d) (the
     (fun k : {k : ℤ // n ≤ k} =>
       ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
         Section4.Support.shellW1InfGradNorm n
-          ((Cutoff.translateCutoffSample y omega).1 k.1)))
+          ((Cutoff.translateCutoffSample y omega).val k.val)))
   rw [mem_largeScaleEvent_iff]
   simp only [largeScaleEventBase, Set.mem_ofPred_eq]
   rw [← hre]
@@ -330,7 +330,7 @@ theorem measurable_largeScaleShellTerm (M : ABKModel d) (n k : ℤ) (y : Vec d) 
   Measurable.const_mul
     (((Section4.Support.measurable_shellW1InfGradNorm n).comp
         (ShellField.measurable_translate y)).comp
-      ((measurable_pi_apply k).comp measurable_subtype_coe)) _
+      ((measurable_pi_apply k).comp measurable_subtypeVal)) _
 
 /-- **The shell term of the cube `y + □_n` reads only the shell `k` on the
 closed cube.** -/
@@ -343,7 +343,7 @@ theorem measurable_largeScaleShellTerm_shellLocal (M : ABKModel d) (n k : ℤ) (
     exact hU
   have hcoord : @Measurable (Cutoff.CutoffSample d) (ShellField d)
       (Provider.BadEvents.shellCoordinateLocalSigma k U)
-      (ShellField.lihLocalSigma U) (fun omega => omega.1 k) :=
+      (ShellField.lihLocalSigma U) (fun omega => omega.val k) :=
     Measurable.of_comap_le le_rfl
   have hfirst := Provider.BadEvents.measurable_localCubeDerivNorm_translate_lihLocalSigma
     (U := U) n y hball
@@ -353,10 +353,10 @@ theorem measurable_largeScaleShellTerm_shellLocal (M : ABKModel d) (n k : ℤ) (
   have hrw : largeScaleShellTerm M n k y = fun omega : Cutoff.CutoffSample d =>
       Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
         max (Provider.Stream.localCubeSecondDerivNorm n
-              (ShellField.translate y (omega.1 k)))
+              (ShellField.translate y (omega.val k)))
           ((3 : ℝ) ^ (-n) *
             Provider.Stream.localCubeDerivNorm n
-              (ShellField.translate y (omega.1 k))) := rfl
+              (ShellField.translate y (omega.val k))) := rfl
   rw [hrw]
   exact Measurable.const_mul
     ((hsecond.comp hcoord).max ((hfirst.comp hcoord).const_mul _)) _

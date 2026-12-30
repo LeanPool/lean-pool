@@ -282,7 +282,7 @@ lemma stableBlockProbability_moment (ns : List ℕ) (hn : ∀ n ∈ ns, 1 ≤ n)
       split_ifs
       · simp
       · rw [stableMassKernel_atom_eq η hf hp hx,ENNReal.ofReal_div_of_pos hp,
-          ih hns (Fin.cons x z),div_eq_mul_inv,mul_pow,Real.exp_nat_mul,ENNReal.ofReal_pow
+          ih hns (Fin.cons x z),div_eq_mul_inv,mul_pow,Real.exp_natCast_mul,ENNReal.ofReal_pow
             (Real.exp_pos _).le,
           pow_add,← hn',pow_succ]
         simp only [Nat.add_sub_cancel]

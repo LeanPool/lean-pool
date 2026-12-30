@@ -125,7 +125,7 @@ private theorem gMap_std (x : ℕ) : @gMap L ℕ (standardMid c g T) x = g x := 
 
 private theorem treeTuple_firstIdx (n : ℕ) (σ : Fin n → Bool) (τ : Fin n → ℕ) (i : Fin n) :
     @treeTuple L ℕ (standardMid c g T) n σ τ (firstIdx n i) = cond (σ i) 1 0 := by
-  have h : ((firstIdx n i : Fin (2 * n)) : ℕ) < n := i.2
+  have h : ((firstIdx n i : Fin (2 * n)) : ℕ) < n := i.isLt
   change (if h : ((firstIdx n i : Fin (2 * n)) : ℕ) < n
       then @numMap L ℕ (standardMid c g T) (cond (σ ⟨_, h⟩) 1 0)
       else @numMap L ℕ (standardMid c g T) (τ ⟨_, _⟩)) = _
@@ -147,7 +147,7 @@ private theorem treeTuple_secondIdx (n : ℕ) (σ : Fin n → Bool) (τ : Fin n 
 
 private theorem pathTuple_firstIdx (n : ℕ) (i : Fin n) :
     @pathTuple L ℕ (standardMid c g T) n (firstIdx n i) = cond (queryCode c (i : ℕ)) 1 0 := by
-  have h : ((firstIdx n i : Fin (2 * n)) : ℕ) < n := i.2
+  have h : ((firstIdx n i : Fin (2 * n)) : ℕ) < n := i.isLt
   change (if ((firstIdx n i : Fin (2 * n)) : ℕ) < n
       then @fMap L ℕ (standardMid c g T) (@numMap L ℕ (standardMid c g T) _)
       else _) = _

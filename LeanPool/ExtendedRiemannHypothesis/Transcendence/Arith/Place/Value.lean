@@ -184,9 +184,9 @@ lemma abv_le_one_of_isIntegral {R : Type*} [CommRing R] [Nontrivial R]
     {x : R} (hx : IsIntegral ℤ x) : w x ≤ 1 := by
   let u : Valuation R ℝ≥0 :=
     { toFun := fun x => ⟨w x, w.nonneg x⟩
-      map_zero' := Subtype.ext (map_zero w)
-      map_one' := Subtype.ext (map_one w)
-      map_mul' := fun x y => Subtype.ext (map_mul w x y)
+      map_zero' := Nonneg.ext (map_zero w)
+      map_one' := Nonneg.ext (map_one w)
+      map_mul' := fun x y => Nonneg.ext (map_mul w x y)
       map_add_le_max' := fun x y => by
         rcases le_max_iff.mp (hw x y) with h | h
         · exact le_max_iff.mpr (Or.inl (NNReal.coe_le_coe.mp h))

@@ -45,7 +45,7 @@ theorem sc_sq_le_of_slices {X : ENNReal} {GF Gd Ge N : ℝ} (hGd : 0 ≤ Gd) (hG
   have hA2 : A ^ 2 = GF := Real.sq_sqrt hGF0
   have hB2 : B ^ 2 = ((2 * Real.pi)⁻¹) ^ 2 * N := by
     rw [hB, mul_pow, Real.sq_sqrt hN]
-  have h1 : X ^ 2 ≤ (ENNReal.ofReal A + ENNReal.ofReal B) ^ 2 := pow_le_pow_left' hX 2
+  have h1 : X ^ 2 ≤ (ENNReal.ofReal A + ENNReal.ofReal B) ^ 2 := pow_le_pow_left hX 2
   rw [← ENNReal.ofReal_add hA0 hB0, ← ENNReal.ofReal_pow (add_nonneg hA0 hB0)] at h1
   refine h1.trans ?_
   rw [← ENNReal.ofReal_add (by positivity) (by positivity)]

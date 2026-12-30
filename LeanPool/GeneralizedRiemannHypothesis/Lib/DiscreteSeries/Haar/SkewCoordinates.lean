@@ -45,10 +45,11 @@ lemma det_mulLeft_mulRight_real {m} [Fintype m] P Q : (mulRightLinearMap m ℝ Q
 
 lemma exists_U_coe_eq : xᴴ * J * x = J → ∃ g : U J, g = x := (⟨U.of isUnit x ·, rfl⟩)
 
-lemma isClosedEmbedding_U : IsClosedEmbedding (·.1.1 : U J → _) := U.isClosedEmbedding_mat isUnit
+lemma isClosedEmbedding_U : IsClosedEmbedding (·.val.val : U J → _) :=
+    U.isClosedEmbedding_mat isUnit
 
 lemma continuous_U_iff_matrix {X} [TopologicalSpace X] {f : X → U J} : Continuous f ↔
-  Continuous (f · |>.1.1) := isClosedEmbedding_U.continuous_iff
+  Continuous (f · |>.val.val) := isClosedEmbedding_U.continuous_iff
 
 section
 

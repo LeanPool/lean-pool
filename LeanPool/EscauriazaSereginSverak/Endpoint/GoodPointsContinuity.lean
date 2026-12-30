@@ -48,7 +48,7 @@ private theorem goodPointPressureDensity_lintegrableOn_compact
     simpa [goodPointDomain, CKN.spaceTimeSet] using hKsub
   have hp := pressure_memLp_threeHalves_on_compact_of_data hdata hK hKsub'
   have hmeas := hp.aestronglyMeasurable
-  have hp' := memLp_iff.mp hp
+  have hp' := hp.eLpNorm_lt_top
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by norm_num : ENNReal.ofReal (3 / 2 : ℝ) ≠ 0)
       ENNReal.ofReal_ne_top hmeas,

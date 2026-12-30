@@ -46,7 +46,7 @@ theorem actual_quantum_exact_critical_factorization (β J t : ℝ) :
   have ex (n : ℕ) (x : ℝ) (h : -12*β*J+x= -β*criticalActivation J t+(-4*β*t)*(n:ℝ)) :
       B*Real.exp x=E*q^n := by
     unfold B E q
-    rw [← Real.exp_add, ← Real.exp_nat_mul, ← Real.exp_add, h]
+    rw [← Real.exp_add, ← Real.exp_natCast_mul, ← Real.exp_add, h]
     congr 1
     ring
   have e0 := ex 4 (-(8*β*t)) (by unfold criticalActivation; norm_num; ring)

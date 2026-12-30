@@ -547,34 +547,25 @@ theorem exists_good_band_mean_tuned_finite_trace_split
     (hstate : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     {sigma Cup : ℝ} (hsigma0 : 0 < sigma)
     (hsigma : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (Cup / sigma))
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
+    (hmax : max (Real.exp (Cup / sigma)) (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
     (hEgamma : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)))
     (houtput : probeSharpBandMeanTunedOutputConst d ≤ Cup) :
-    ∃ ordinary rare : CutoffSample d → ℝ,
-      ∃ rareScale : ℝ,
-        (∀ omega, 0 ≤ ordinary omega) ∧
+    ∃ ordinary rare : CutoffSample d → ℝ, ∃ rareScale : ℝ, (∀ omega, 0 ≤ ordinary omega) ∧
         Measurable ordinary ∧
         (∀ omega, 0 ≤ rare omega) ∧
         Measurable rare ∧
-        (∀ omega,
-          (∑ j : Fin d,
-            probeSharpFramedBandMeanTunedCoordinateWhitneySum
+        (∀ omega, (∑ j : Fin d, probeSharpFramedBandMeanTunedCoordinateWhitneySum
               M m R (E : ℝ) j omega) ≤
             ordinary omega + rare omega) ∧
-        (∀ omega,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ omega, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun _eta => waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
                 (collarBandMeanDepth M (E : ℝ)) ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) =
-            ENNReal.ofReal
-              (∑ j : Fin d,
-                probeSharpFramedBandMeanTunedCoordinateWhitneySum
+            ENNReal.ofReal (∑ j : Fin d, probeSharpFramedBandMeanTunedCoordinateWhitneySum
                   M m R (E : ℝ) j omega)) ∧
-        (∀ omega,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ omega, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun _eta => waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
@@ -582,12 +573,9 @@ theorem exists_good_band_mean_tuned_finite_trace_split
               (translateCutoffSample (triadicCubeShift R) omega))) ≤
             ENNReal.ofReal (ordinary omega) + ENNReal.ofReal (rare omega)) ∧
         (∀ omega, ordinary omega ≤ Cup) ∧
-        IsBigOWith (cutoffSampleLaw M).toMeasure
-          (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
+        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
         0 ≤ rareScale ∧
-        rareScale ≤
-          (Real.exp (-(Cup⁻¹ *
-            ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) ^ 8 := by
+        rareScale ≤ (Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) ^ 8 := by
   have hd : 2 ≤ d := M.shellPrefix.dimension
   let j₀ : Fin d := ⟨0, lt_of_lt_of_le Nat.zero_lt_two hd⟩
   let shift : Vec d := triadicCubeShift R
@@ -595,64 +583,48 @@ theorem exists_good_band_mean_tuned_finite_trace_split
   let D : ℝ := (d : ℝ) * C
   let ordinary : CutoffSample d → ℝ := fun _omega => (d : ℝ) * (2 * C)
   let rare : CutoffSample d → ℝ := fun omega => D *
-    probeSharpAfterBandHsepResidual M R.scale (E : ℝ)
-      (translateCutoffSample shift omega)
+    probeSharpAfterBandHsepResidual M R.scale (E : ℝ) (translateCutoffSample shift omega)
   let rareScale : ℝ := D * upperHsepResidualScale sigma M.gamma
-  have hCup0 : 0 < Cup :=
-    (probeSharpBandMeanTunedOutputConst_pos hd).trans_le houtput
-  have haux : profileAuxiliaryConst d ≤ Cup :=
-    (le_max_left _ _).trans houtput
+  have hCup0 : 0 < Cup := (probeSharpBandMeanTunedOutputConst_pos hd).trans_le houtput
+  have haux : profileAuxiliaryConst d ≤ Cup := (le_max_left _ _).trans houtput
   have hmaxAux : max (Real.exp (profileAuxiliaryConst d / sigma))
       (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ) := by
     refine max_le ?_ ((le_max_right _ _).trans hmax)
-    exact (Real.exp_le_exp.mpr
-      ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
+    exact (Real.exp_le_exp.mpr ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
         ((le_max_left _ _).trans hmax)
   have hC0 : 0 ≤ C := by
     dsimp only [C]
-    exact probeSharpBandMeanTunedCoordinateCoeff_nonneg
-      M (E : ℝ) k j₀
+    exact probeSharpBandMeanTunedCoordinateCoeff_nonneg M (E : ℝ) k j₀
   have hD0 : 0 ≤ D := by
     dsimp only [D]
     exact mul_nonneg (Nat.cast_nonneg d) hC0
-  have hcoeffEq (j : Fin d) :
-      probeSharpBandMeanTunedCoordinateCoeff M (E : ℝ) k j = C := by
+  have hcoeffEq (j : Fin d) : probeSharpBandMeanTunedCoordinateCoeff M (E : ℝ) k j = C := by
     dsimp only [C, probeSharpBandMeanTunedCoordinateCoeff]
     simp only [vecNormSq_basisVec]
   have hordinaryNonneg : ∀ omega, 0 ≤ ordinary omega := by
     intro omega
     dsimp only [ordinary]
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (mul_nonneg (by norm_num) hC0)
+    exact mul_nonneg (Nat.cast_nonneg d) (mul_nonneg (by norm_num) hC0)
   have hrareNonneg : ∀ omega, 0 ≤ rare omega := by
     intro omega
     dsimp only [rare]
-    exact mul_nonneg hD0
-      (probeSharpAfterBandHsepResidual_nonneg M R.scale (E : ℝ)
+    exact mul_nonneg hD0 (probeSharpAfterBandHsepResidual_nonneg M R.scale (E : ℝ)
         (translateCutoffSample shift omega))
   have hordinaryMeasurable : Measurable ordinary := measurable_const
   have hrareMeasurable : Measurable rare := by
     dsimp only [rare]
-    exact ((measurable_probeSharpAfterBandHsepResidual
-      M R.scale (E : ℝ)).comp
+    exact ((measurable_probeSharpAfterBandHsepResidual M R.scale (E : ℝ)).comp
         (measurable_translateCutoffSample shift)).const_mul _
-  have hpoint : ∀ omega,
-      (∑ j : Fin d,
-        probeSharpFramedBandMeanTunedCoordinateWhitneySum
+  have hpoint : ∀ omega, (∑ j : Fin d, probeSharpFramedBandMeanTunedCoordinateWhitneySum
           M m R (E : ℝ) j omega) ≤
         ordinary omega + rare omega := by
     intro omega
     calc
-      (∑ j : Fin d,
-          probeSharpFramedBandMeanTunedCoordinateWhitneySum
-            M m R (E : ℝ) j omega) ≤
-          ∑ j : Fin d,
-            (2 * probeSharpBandMeanTunedCoordinateCoeff
-                M (E : ℝ) k j +
+      (∑ j : Fin d, probeSharpFramedBandMeanTunedCoordinateWhitneySum M m R (E : ℝ) j omega) ≤
+          ∑ j : Fin d, (2 * probeSharpBandMeanTunedCoordinateCoeff M (E : ℝ) k j +
               probeSharpAfterBandHsepResidual M R.scale (E : ℝ)
                   (translateCutoffSample shift omega) *
-                probeSharpBandMeanTunedCoordinateCoeff
-                  M (E : ℝ) k j) := by
+                probeSharpBandMeanTunedCoordinateCoeff M (E : ℝ) k j) := by
         exact Finset.sum_le_sum fun j _ =>
           probeSharpFramedBandMeanTunedCoordinateWhitneySum_le_split
             M hR hstate hsigma0 hsigma hmaxAux hEgamma j omega
@@ -662,8 +634,7 @@ theorem exists_good_band_mean_tuned_finite_trace_split
           nsmul_eq_mul, ordinary, rare, D, shift]
         ring
   have hENNRealEq := @bandMeanTrace_ofReal_eq_layerSum (d) (M) (m) (k) (R) (hR) (E) (hd)
-  have hENNRealDom : ∀ omega,
-      (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+  have hENNRealDom : ∀ omega, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
         (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
           (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
           (fun _eta => waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
@@ -671,8 +642,7 @@ theorem exists_good_band_mean_tuned_finite_trace_split
           (translateCutoffSample (triadicCubeShift R) omega))) ≤
         ENNReal.ofReal (ordinary omega) + ENNReal.ofReal (rare omega) := by
     intro omega
-    rw [hENNRealEq omega,
-      ← ENNReal.ofReal_add (hordinaryNonneg omega) (hrareNonneg omega)]
+    rw [hENNRealEq omega, ← ENNReal.ofReal_add (hordinaryNonneg omega) (hrareNonneg omega)]
     exact ENNReal.ofReal_le_ofReal (hpoint omega)
   have hcoordinateBound : 2 * C ≤
       probeSharpBandMeanCoordinateShiftConst d := by
@@ -682,8 +652,7 @@ theorem exists_good_band_mean_tuned_finite_trace_split
   have htraceBound : (d : ℝ) * (2 * C) ≤
       probeSharpBandMeanTraceShiftConst d := by
     calc
-      (d : ℝ) * (2 * C) ≤
-          (d : ℝ) * probeSharpBandMeanCoordinateShiftConst d :=
+      (d : ℝ) * (2 * C) ≤ (d : ℝ) * probeSharpBandMeanCoordinateShiftConst d :=
         mul_le_mul_of_nonneg_left hcoordinateBound (Nat.cast_nonneg d)
       _ = probeSharpBandMeanTraceShiftConst d := by
         rw [probeSharpBandMeanTraceShiftConst]
@@ -695,38 +664,31 @@ theorem exists_good_band_mean_tuned_finite_trace_split
           upperHsepResidualRate⁻¹) ≤ Cup :=
       (le_max_right _ _).trans houtput
     linarith
-  have htraceBudget : probeSharpBandMeanTraceShiftConst d ≤ Cup :=
-    (le_max_left _ _).trans hbudget
+  have htraceBudget : probeSharpBandMeanTraceShiftConst d ≤ Cup := (le_max_left _ _).trans hbudget
   have hordinaryBound : ∀ omega, ordinary omega ≤ Cup := by
     intro omega
     exact htraceBound.trans htraceBudget
-  obtain ⟨_hfactor, hresidual⟩ :=
-    probeSharpAfterBandHsep_split_of_profileAuxiliaryMaxGate
+  obtain ⟨_hfactor, hresidual⟩ := probeSharpAfterBandHsep_split_of_profileAuxiliaryMaxGate
       M hR hstate hsigma0 hsigma hmaxAux hEgamma
   have hresidual' : IsBigOWith (cutoffSampleLaw M).toMeasure
       (gammaSigma (upperProfileHsepTau sigma))
       (probeSharpAfterBandHsepResidual M R.scale (E : ℝ))
       (upperHsepResidualScale sigma M.gamma) := by
     simpa only [upperHsepResidualScale] using hresidual
-  have htau : 0 < upperProfileHsepTau sigma :=
-    upperProfileHsepTau_pos hsigma0 hsigma
+  have htau : 0 < upperProfileHsepTau sigma := upperProfileHsepTau_pos hsigma0 hsigma
   have htargetTau : upperProfileTargetSigma sigma ≤
       upperProfileHsepTau sigma := by
     refine (upperProfileTargetSigma_le_hsep_mul_one hsigma0 hsigma).trans ?_
     rw [div_le_iff₀ (add_pos htau one_pos)]
     nlinarith [sq_nonneg (upperProfileHsepTau sigma)]
-  have hresidualTarget :=
-    HCPolySupport.Book.Ch04.IsBigOWith.gammaSigma_mono_exponent
+  have hresidualTarget := HCPolySupport.Book.Ch04.IsBigOWith.gammaSigma_mono_exponent
       htargetTau hresidual'
-  have htranslated :=
-    Algsuperdiff.Section3.Provider.Stream.isBigOWith_comp_translateCutoffSample
-      M shift (measurable_probeSharpAfterBandHsepResidual
-        M R.scale (E : ℝ)) hresidualTarget
+  have htranslated := Algsuperdiff.Section3.Provider.Stream.isBigOWith_comp_translateCutoffSample
+      M shift (measurable_probeSharpAfterBandHsepResidual M R.scale (E : ℝ)) hresidualTarget
   have hrareOrlicz : IsBigOWith (cutoffSampleLaw M).toMeasure
       (gammaSigma ((1 - sigma) / 3)) rare rareScale := by
     have hscaled := htranslated.const_mul hD0
-    simpa only [rare, rareScale, upperProfileTargetSigma, D, shift]
-      using hscaled
+    simpa only [rare, rareScale, upperProfileTargetSigma, D, shift] using hscaled
   have hrareScale0 : 0 ≤ rareScale := by
     dsimp only [rareScale]
     exact mul_nonneg hD0 (upperHsepResidualScale_pos sigma M.gamma).le
@@ -739,30 +701,21 @@ theorem exists_good_band_mean_tuned_finite_trace_split
       _ ≤ probeSharpBandMeanTraceShiftConst d := htraceBound
   let X : ℝ := (E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹
   let eps : ℝ := Real.exp (-(Cup⁻¹ * X))
-  let K : ℝ := probeSharpBandMeanTraceShiftConst d *
-    upperHsepResidualConst
+  let K : ℝ := probeSharpBandMeanTraceShiftConst d * upperHsepResidualConst
   have hresScale := upperHsepResidualScale_le_exp
     hsigma0 hsigma E.property M.shellPrefix.gamma_pos
-  have hrareExp : rareScale ≤
-      K * Real.exp (-(upperHsepResidualRate * X)) := by
+  have hrareExp : rareScale ≤ K * Real.exp (-(upperHsepResidualRate * X)) := by
     dsimp only [rareScale, K, X]
     calc
-      D * upperHsepResidualScale sigma M.gamma ≤
-          probeSharpBandMeanTraceShiftConst d *
+      D * upperHsepResidualScale sigma M.gamma ≤ probeSharpBandMeanTraceShiftConst d *
             upperHsepResidualScale sigma M.gamma :=
-        mul_le_mul_of_nonneg_right hCTrace
-          (upperHsepResidualScale_pos sigma M.gamma).le
-      _ ≤ probeSharpBandMeanTraceShiftConst d *
-          (upperHsepResidualConst *
-            Real.exp (-(upperHsepResidualRate *
-              ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) :=
-        mul_le_mul_of_nonneg_left hresScale
-          (probeSharpBandMeanTraceShiftConst_nonneg hd)
+        mul_le_mul_of_nonneg_right hCTrace (upperHsepResidualScale_pos sigma M.gamma).le
+      _ ≤ probeSharpBandMeanTraceShiftConst d * (upperHsepResidualConst *
+            Real.exp (-(upperHsepResidualRate * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) :=
+        mul_le_mul_of_nonneg_left hresScale (probeSharpBandMeanTraceShiftConst_nonneg hd)
       _ = (probeSharpBandMeanTraceShiftConst d * upperHsepResidualConst) *
-          Real.exp (-(upperHsepResidualRate *
-            ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) := by ring
-  have hgamma : M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) :=
-    gamma_le_zpow_neg_five_of_frozenGate E.property
+          Real.exp (-(upperHsepResidualRate * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) := by ring
+  have hgamma : M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) := gamma_le_zpow_neg_five_of_frozenGate E.property
       M.shellPrefix.gamma_pos hEgamma
   have hX : Cup ≤ X := by
     dsimp only [X]
@@ -772,8 +725,7 @@ theorem exists_good_band_mean_tuned_finite_trace_split
     simpa only [K] using probeSharpBandMeanTuned_output_choice houtput
   have hK0 : 0 ≤ K := by
     dsimp only [K]
-    exact mul_nonneg (probeSharpBandMeanTraceShiftConst_nonneg hd)
-      upperHsepResidualConst_pos.le
+    exact mul_nonneg (probeSharpBandMeanTraceShiftConst_nonneg hd) upperHsepResidualConst_pos.le
   have hrareBound : rareScale ≤ eps ^ 8 := by
     refine hrareExp.trans ?_
     dsimp only [eps]

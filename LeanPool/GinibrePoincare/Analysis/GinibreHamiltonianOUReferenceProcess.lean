@@ -78,7 +78,7 @@ theorem ginibreHamiltonianOUValue_measurable (n : ℕ) (α : ℝ) (z : Configura
         ∫ s in (0 : ℝ)..(t : ℝ), Real.exp ((2*α/(n : ℝ))*s) • N s)) :=
     (continuous_eval_const (t : ℝ)).measurable.add (hInner.const_smul (Real.exp (-(2*α/(n : ℝ))*(t :
         ℝ))))
-  have hsub : Continuous (fun N : GinibreContinuousNoise n => N.val) := continuous_subtype_val
+  have hsub : Continuous (fun N : GinibreContinuousNoise n => N.val) := continuous_subtypeVal
   exact hV.comp hsub.measurable
 
 /-- The Ornstein–Uhlenbeck reference process started at `z` and driven by the Brownian noise
@@ -125,7 +125,7 @@ theorem ginibreHamiltonianOUReferenceProcess_stronglyAdapted {Ω : Type*} [mAmbi
       (ginibreBrownianFullPastContinuousNoise n B α s ω)) =ᵐ[μ]
       ginibreHamiltonianOUReferenceProcess n α z B s := by
     filter_upwards [hAE] with ω hω
-    apply drivenOUPath_congr_nonneg _ z _ _ (s : ℝ) s.property
+    apply drivenOUPath_congr_nonneg _ z _ _ (s : ℝ) s.val_nonneg
     intro u hu
     rw [hω.2 u, hω.1 u, min_eq_left hu.2]
   exact ((aemeasurable_iff_measurable (μ := μ)).mp
@@ -151,7 +151,7 @@ theorem ginibreHamiltonianOUReferenceProcess_original_equation {Ω : Type*} [Mea
   intro s hs
   have hs0 : 0 ≤ s := by
     have hh : s ∈ Icc (0 : ℝ) (t : ℝ) := by simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from
-                                              t.property)] using hs
+                                              t.val_nonneg)] using hs
     exact hh.1
   unfold ginibreHamiltonianOUReferenceProcess ginibreHamiltonianOUValue
   dsimp only

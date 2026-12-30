@@ -138,14 +138,14 @@ theorem measurable_Mu_coefficientCutoff_cutoffSampleLocal (M : ABKModel d) (m : 
     intro k
     refine HCPolySupport.measurable_Mu_comp_aeeSlice_of_measurable_entryTest
       (k := k) R (A := fun x : cover k => coefficientCutoff M.nu m (x : CutoffSample d))
-      (fun x => x.2) ?_ P0
+      (fun x => x.property) ?_ P0
     intro i j φ hφ_cont hφ_compact hsupp
     have hφ_probe : IsProbeR φ := IsProbeR.of_smooth hφ_cont hφ_compact
     have hφ_support : Function.support φ ⊆ U :=
       ((Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hsupp).trans hRU
     exact ((HCPolySupport.measurable_entryTestR_localSigmaR i j hφ_probe
         hφ_support).comp (measurable_coefficientCutoff_local M m U)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have heq : (fun omega : CutoffSample d =>
       Mu (cubeSet R) P0 (coefficientCutoff M.nu m omega).toFun) =
       Set.liftCover cover f hagree hcover := by
@@ -484,7 +484,7 @@ theorem measurable_cubeLowerEllipticityInvLiteral_cutoffSampleLocal (M : ABKMode
   let : MeasurableSpace (CutoffSample d) := cutoffSampleLocalSigma M m U
   have hfun : cubeLowerEllipticityInvLiteral M R m s q =
       fun omega : CutoffSample d =>
-        (Ch04.lambdaSqCoeffField R s q.1 (coefficientCutoff M.nu m omega))⁻¹ := rfl
+        (Ch04.lambdaSqCoeffField R s q.val (coefficientCutoff M.nu m omega))⁻¹ := rfl
   rw [hfun]
   obtain ⟨q1, hq1⟩ := q
   cases q1 with
@@ -533,7 +533,7 @@ theorem measurable_cubeUpperEllipticityLiteral_cutoffSampleLocal (M : ABKModel d
   let : MeasurableSpace (CutoffSample d) := cutoffSampleLocalSigma M m U
   have hfun : cubeUpperEllipticityLiteral M R m s q =
       fun omega : CutoffSample d =>
-        Ch04.LambdaSqCoeffField R s q.1 (coefficientCutoff M.nu m omega) := rfl
+        Ch04.LambdaSqCoeffField R s q.val (coefficientCutoff M.nu m omega) := rfl
   rw [hfun]
   obtain ⟨q1, hq1⟩ := q
   cases q1 with
@@ -628,7 +628,7 @@ theorem measurableSet_cutoffSampleLocalSigma_of_ae_eq (M : ABKModel d) (m : ℤ)
   obtain ⟨B, hBmeas, hBpre⟩ := MeasurableSpace.measurableSet_comap.1 hN1meas
   have hB0 : M.P.toMeasure B = 0 := by
     rw [← map_cutoffSampleLaw_val M,
-      Measure.map_apply measurable_subtype_coe hBmeas, hBpre]
+      Measure.map_apply measurable_subtypeVal hBmeas, hBpre]
     exact hN1zero
   set t1 : Set (ShellSeq d) :=
     (t0 \ B) ∪ Subtype.val '' (s ∩ (Subtype.val ⁻¹' B)) with ht1def

@@ -125,17 +125,17 @@ theorem weak_positive_sequence_to_slot_lift {N H U : ℕ} {P : WeakPositiveParam
     {D : OCData} {Dm j₀ : ℕ} {bw : ℝ} {i : ℕ} {G : GenStage D ScalarH Dm bw j₀}
     {π : CompIn G.comps → ℝ} {slot : OddSlot} {ρ : ℝ}
     (A : WeakPositiveSlot P i G π slot ρ)
-    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hc : IsLiftSequence (weakPositiveNativeData i G slot ρ) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc) :
-    IsLiftSequence A.Q sX sZ (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc := by
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc) :
+    IsLiftSequence A.Q sX sZ (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc := by
   obtain ⟨hzero, hheight, hcut, horder, hsym, hbox, hfield⟩ := hc
   refine ⟨hzero, hheight, hcut, horder, hsym, hbox, ?_⟩
   intro hh hhh n hn hnN a₀ ha₀ X
   have hi := hfield hh hhh n hn hnN a₀ ha₀ X
   rw [← A.metric_eq, ← A.drift_eq] at hi
   apply cellFieldInverse_source_congr_on (fun t => Matrix.of (A.Q.G t X)) A.Q.v sZ
-    (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) (fun _ => 0)
+    (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) (fun _ => 0)
     (fun t z => liftCellSource (weakPositiveNativeData i G slot ρ) Cc (fun _ => a₀) hh n t X z)
     (fun t z => liftCellSource A.Q Cc (fun _ => a₀) hh n t X z)
     (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t X z) _ hi
@@ -219,23 +219,23 @@ theorem weak_parent_eddy_identity_exists {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     exact ⟨hletter, by simp only [wordsOfLength, Finset.mem_singleton]⟩
   have hsrc : s.srcComp G.level ∈ G'.comps := by
     rw [hcomps]
-    change succComp G.level v.1 [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
+    change succComp G.level v.val [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
     simp only [succComp]
-    exact Finset.mem_union_left _ v.2
+    exact Finset.mem_union_left _ v.property
   have htgt : s.tgtComp G.level ∈ G'.comps := by
     rw [hcomps]
     apply Finset.mem_union_right
     exact Finset.mem_image.mpr
-      ⟨(v.1, [WordLetter.eddy (Mn.N + 1)]), Finset.mem_product.mpr ⟨v.2, hword⟩, rfl⟩
+      ⟨(v.val, [WordLetter.eddy (Mn.N + 1)]), Finset.mem_product.mpr ⟨v.property, hword⟩, rfl⟩
   let u' : CompIn G'.comps := ⟨s.srcComp G.level, hsrc⟩
   let v' : CompIn G'.comps := ⟨s.tgtComp G.level, htgt⟩
   let γ : G'.fam.Γ v' u' := (e v' u').symm ⟨s, hvalid, rfl, rfl⟩
-  have hs : (e v' u' γ).1 = s :=
+  have hs : (e v' u' γ).val = s :=
     congrArg Subtype.val ((e v' u').apply_symm_apply ⟨s, hvalid, rfl, rfl⟩)
   have ho := (ht v' u' γ).2
   rw [(he v' u' γ).1] at ho
   change (G'.fam.identity v' u' γ).maxOrder =
-    ((e v' u' γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v' u' γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [hs] at ho
   exact ⟨v', u', γ, ho⟩
 
@@ -268,23 +268,23 @@ theorem weak_parent_inherited_order_le_ambient {D : OCData} {Dm j₀ : ℕ} {bw 
     simpa only [succComp, weakExtComps, StagePath.src, Nat.zero_lt_succ, dite_true, π] using
       (Finset.mem_union_left
         ((G.comps ×ˢ wordsUpTo (weakAlphabet Mn.N) Mn.R).image
-          (fun x => succComp G.level x.1 x.2)) u.2)
+          (fun x => succComp G.level x.1 x.2)) u.property)
   have htgt : s.tgtComp G.level ∈ G'.comps := by
     rw [hcomps]
     change succComp G.level π.tgt [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
     simpa only [succComp, weakExtComps, StagePath.tgt, Nat.zero_lt_succ, dite_true, π] using
       (Finset.mem_union_left
         ((G.comps ×ˢ wordsUpTo (weakAlphabet Mn.N) Mn.R).image
-          (fun x => succComp G.level x.1 x.2)) v.2)
+          (fun x => succComp G.level x.1 x.2)) v.property)
   let u' : CompIn G'.comps := ⟨s.srcComp G.level, hsrc⟩
   let v' : CompIn G'.comps := ⟨s.tgtComp G.level, htgt⟩
   let γ : G'.fam.Γ v' u' := (e v' u').symm ⟨s, hvalid, rfl, rfl⟩
-  have hs : (e v' u' γ).1 = s :=
+  have hs : (e v' u' γ).val = s :=
     congrArg Subtype.val ((e v' u').apply_symm_apply ⟨s, hvalid, rfl, rfl⟩)
   have ho := (ht v' u' γ).2
   rw [(he v' u' γ).1] at ho
   change (G'.fam.identity v' u' γ).maxOrder =
-    ((e v' u' γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v' u' γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [hs] at ho
   change (G'.fam.identity v' u' γ).maxOrder = Mn.N + Din at ho
   rw [← ho]
@@ -365,7 +365,7 @@ theorem weak_parent_case_empty_zero {B : WeakParentBase} {R : WeakParentMenu B} 
     (C.D.termRW R.σ C.M) C.stage C.construction C.i C.hi.le C.hiJ
   intro v u
   refine ⟨fun γ => ?_⟩
-  have hv := hb v.1 v.2
+  have hv := hb v.val v.property
   have hs := he v u γ
   simp only [hR, mul_zero] at hv
   omega
@@ -374,7 +374,7 @@ open scoped Classical in
 /-- Every actual native source vanishes above the data-independent finite menu cap. -/
 theorem weak_parent_case_native_cap {B : WeakParentBase} {R : WeakParentMenu B} {sX sZ : ℕ}
     (C : WeakParentCase R sX sZ) (slot : OddSlot) (v u : CompIn C.G.comps)
-    (d : Finset.Icc 2 C.Dm) (hd : weakParentCap R < d.1) :
+    (d : Finset.Icc 2 C.Dm) (hd : weakParentCap R < d.val) :
     (weakPositiveNativeData C.i C.G slot).edge v u d = [] := by
   have hb := weakConstruction_stage_maxOrderBound C.PW
     (⟨R.N, R.R, sX, sZ, R.η, C.M + R.J⟩ : WeakMenu) C.M R.J 0
@@ -385,7 +385,7 @@ theorem weak_parent_case_native_cap {B : WeakParentBase} {R : WeakParentMenu B} 
     have ho := hb v u γ
     change (C.G.fam.identity v u γ).maxOrder ≤ 1 + R.J * R.N at ho
     have hbound : 1 + R.J * R.N ≤ weakParentCap R := le_max_right _ _
-    have hn : ¬d.1 ≤ (C.G.fam.identity v u γ).maxOrder := by omega
+    have hn : ¬d.val ≤ (C.G.fam.identity v u γ).maxOrder := by omega
     simp only [hn, dite_false]
   simp only [weakPositiveNativeData, familyLiftData, liftEdges, hfiber, List.map_nil]
 
@@ -670,7 +670,7 @@ theorem weak_positive_slot_coefficient_slow_shift {N H U : ℕ} {P : WeakPositiv
     (A : WeakPositiveSlot P i G π slot ρ) (hcell1 : D.cellScaleSq 1 ≠ 0) (hlevel : G.level = i)
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (i - 1)))
     (p : Fin 2 → ℤ) (hh : ℕ) (hhh : hh ≤ H) (n m : ℕ) (α : DerivativeWord2 m)
-    (t : ℝ) (ht : t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1))
+    (t : ℝ) (ht : t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val))
     (X z : Vec 2) (v u : CompIn G.comps) :
     A.coeff hh n m α t (X + ρ⁻¹ • latticeShift p) z v u = A.coeff hh n m α t X z v u := by
   let T := ρ⁻¹ • latticeShift p
@@ -678,13 +678,13 @@ theorem weak_positive_slot_coefficient_slow_shift {N H U : ℕ} {P : WeakPositiv
       (weakPositiveNativeData i G slot ρ).G s Y a b := by
     intro s Y a b
     by_cases hi : 1 ≤ i
-    · exact congrFun (congrFun (native_familyLiftData_metric_shift D i hi slot.1
+    · exact congrFun (congrFun (native_familyLiftData_metric_shift D i hi slot.val
         A.setting.ρ_pos.ne' (G.fam.fiber slot (G.actual slot)) p s Y) a) b
     · have hi0 : i = 0 := by omega
       let s' := D.cellScaleSq 0 * s / D.cellScaleSq 1
       have ht : D.cellScaleSq 1 * s' = D.cellScaleSq 0 * s := by
         dsimp only [s']; field_simp [hcell1]
-      have hmetric := congrFun (congrFun (native_familyLiftData_metric_shift D 1 le_rfl slot.1
+      have hmetric := congrFun (congrFun (native_familyLiftData_metric_shift D 1 le_rfl slot.val
         A.setting.ρ_pos.ne' (G.fam.fiber slot (G.actual slot)) p s' Y) a) b
       simpa only [weakPositiveNativeData, familyLiftData, nativeChain, Nat.reduceSub, ht, hi0, T]
         using hmetric
@@ -693,14 +693,14 @@ theorem weak_positive_slot_coefficient_slow_shift {N H U : ℕ} {P : WeakPositiv
     intro v' u' d γ hγ β s Y w
     have htorus' : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := by
       simpa only [hlevel] using htorus
-    have hγ' : γ ∈ (familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+    have hγ' : γ ∈ (familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
         (G.fam.fiber slot (G.actual slot))).edge v' u' d := by
       simpa only [weakPositiveNativeData, hlevel] using hγ
     exact native_familyLiftData_edge_coeff_shift G htorus' slot A.setting.ρ_pos.ne'
       p v' u' d γ hγ' β s Y w
   have hs := isLiftSequence_slowShift (weakPositiveNativeData i G slot ρ)
     (P.slowOrder + A.cap + 2) (max (P.fastOrder + 1) (P.fastOrder + 2))
-    (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H A.coeff A.ambient T hg he
+    (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H A.coeff A.ambient T hg he
   have hQ := weak_positive_sequence_to_slot_lift A _ _ (slowShiftSequence T A.coeff) hs
   have hu := liftSequence_coefficients_unique A.setting
     (P.slowOrder + A.cap + 2) (max (P.fastOrder + 1) (P.fastOrder + 2))
@@ -801,15 +801,15 @@ open scoped Classical in
 /-- An active physical pulse lies in the original cell-time window. -/
 theorem weak_positive_chart_active_time {N H U : ℕ} {P : WeakPositiveParameters N H U}
     (C : WeakPositiveChartCase P) (slot : OddSlot)
-    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.1 C.t ≠ 0) :
+    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.val C.t ≠ 0) :
     (C.D.cellScaleSq C.i)⁻¹ * C.t ∈
-      Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1) := by
+      Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val) := by
   have hΛ : 1 ≤ C.D.Λ := by have := C.geometry.Λ_ge; omega
   have hc := weakData_cellScaleSq_pos C.D hΛ C.geometry.fast C.geometry.band C.i
   have hτ := Construction.Stream.ocTau_pos (α := C.D.α) (q := C.D.q) (m := C.i) hΛ
   have hp := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcut
-  change C.D.slotStart C.i slot.1 / C.D.cellScaleSq C.i ≤ _ ∧
-    _ ≤ (((slot.1 : ℝ) + 61 / 48) * ocTau C.D.α C.D.q C.D.Λ C.i) / C.D.cellScaleSq C.i
+  change C.D.slotStart C.i slot.val / C.D.cellScaleSq C.i ≤ _ ∧
+    _ ≤ (((slot.val : ℝ) + 61 / 48) * ocTau C.D.α C.D.q C.D.Λ C.i) / C.D.cellScaleSq C.i
   rw [mul_comm, ← div_eq_mul_inv]
   exact ⟨(div_le_div_iff_of_pos_right hc).mpr hp.1,
     (div_le_div_iff_of_pos_right hc).mpr hp.2⟩
@@ -818,9 +818,9 @@ open scoped Classical in
 /-- Active positive pulses are regular and physically periodic before finite convex gluing. -/
 theorem weak_positive_chart_pulse_regular {N H U : ℕ} {P : WeakPositiveParameters N H U}
     (C : WeakPositiveChartCase P) (slot : OddSlot)
-    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.1 C.t ≠ 0) :
-    (∀ v, ContDiff ℝ (C.K : ℕ) (fun Y => weakPositiveChartPulse C slot.1 Y v)) ∧
-      IsZ2Periodic (weakPositiveChartPulse C slot.1) := by
+    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.val C.t ≠ 0) :
+    (∀ v, ContDiff ℝ (C.K : ℕ) (fun Y => weakPositiveChartPulse C slot.val Y v)) ∧
+      IsZ2Periodic (weakPositiveChartPulse C slot.val) := by
   obtain ⟨hf, hfper⟩ := weak_positive_chart_input_regular C
   have hΛ : 1 ≤ C.D.Λ := by have := C.geometry.Λ_ge; omega
   have hc := weakData_cellScaleSq_pos C.D hΛ C.geometry.fast C.geometry.band C.i
@@ -842,7 +842,7 @@ theorem weak_positive_chart_pulse_regular {N H U : ℕ} {P : WeakPositiveParamet
     by_cases hn0 : n = 0
     · simp only [positiveLiftCoefficients, hn0, ite_true, Pi.zero_apply]
       exact IsBoxSmooth.zero
-    · have he : (fun X z => positiveLiftCoefficients C.coeff slot.1 hh n m α
+    · have he : (fun X z => positiveLiftCoefficients C.coeff slot.val hh n m α
           ((C.D.cellScaleSq C.i)⁻¹ * C.t) X z v' u') =
         fun X z => (C.slotLift slot).coeff hh n m α ((C.D.cellScaleSq C.i)⁻¹ * C.t) X z v' u' := by
         funext X z
@@ -869,8 +869,9 @@ theorem weak_positive_chart_pulse_regular {N H U : ℕ} {P : WeakPositiveParamet
         exact fun _ _ => rfl
       · simp only [positiveLiftCoefficients, hn0, ite_false]
         intro p z
-        change C.coeff slot.1 hh n m α ((C.D.cellScaleSq C.i)⁻¹ * C.t) X
-          (z + latticeShift p) v u = C.coeff slot.1 hh n m α ((C.D.cellScaleSq C.i)⁻¹ * C.t) X z v u
+        change C.coeff slot.val hh n m α ((C.D.cellScaleSq C.i)⁻¹ * C.t) X
+          (z + latticeShift p) v u = C.coeff slot.val hh n m α ((C.D.cellScaleSq C.i)⁻¹
+            * C.t) X z v u
         rw [hid hh hhh n m α _ ht, hid hh hhh n m α _ ht]
         exact ((C.slotLift slot).ambient.2.2.2.2.2.1 hh hhh n m α v u _ ht).2 X p z
 

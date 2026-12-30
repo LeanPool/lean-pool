@@ -24,6 +24,22 @@ zero outside the range n ≥ 16 and r > 0 used by the paper.
 
 namespace BurnsideX.Proof
 
+/-- A boundary residual is charged only when it is too short for an old credit. -/
+theorem boundary_residual_charge (residual : ℕ) {period bound : ℕ}
+    (hperiod : 0 < period) (hbound : 0 < bound) (credited : Prop) [Decidable credited]
+    (hshort : ¬credited → residual < bound * period) :
+    let measure : ℚ := (residual : ℚ) / period
+    (if credited then 0 else measure) < (bound : ℚ) ∧
+      (if credited then 0 else measure) ≤ measure := by
+  by_cases h : credited
+  · simpa only [ite_eq_left h] using And.intro (Nat.cast_pos'.mpr hbound : (0 : ℚ) < bound)
+      (div_nonneg (Nat.cast_nonneg' residual) (Nat.cast_nonneg' period) :
+        (0 : ℚ) ≤ (residual : ℚ) / period)
+  · have hlt : (residual : ℚ) / period < bound := by
+      apply (div_lt_iff₀ (Nat.cast_pos'.mpr hperiod)).mpr
+      exact_mod_cast hshort h
+    simpa only [ite_eq_right h] using And.intro hlt (le_refl ((residual : ℚ) / period))
+
 open ART -- Pinned upstream proof declarations
 
 /-- The sum of actual fractional measures of maximal rank-r occurrences

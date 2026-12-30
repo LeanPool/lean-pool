@@ -92,17 +92,17 @@ private lemma inclXFin_sub_one_eq {u : unitary (𝔸f E)} (hL : Y.SpansLattice a
 
 /-- The grading inclusion carries the indicated congruence subgroup into the finite level. -/
 lemma Grading.inclXFin_mem_Kf {P u h} (hL : Y.SpansLattice a π u) (p : IsSplitSquarefree P N π)
-    (H : h.1 ∈ congruenceGL (Ô E ∙ ↑π) .inr) : Y.inclXFin h ∈ Kf .. := by
+    (H : h.val ∈ congruenceGL (Ô E ∙ ↑π) .inr) : Y.inclXFin h ∈ Kf .. := by
   obtain ⟨R, integral, matrix⟩ := inclXFin_sub_one_eq Y hL
   have entries := matrix h
   by_cases odd : Odd s
   · have step := isIntMatrix_scaleAt_sub_one π (Sum.inr ()) (by grind [IsSplitSquarefree]) H
     simp only [ite_eq_left odd] at entries
-    rw [mem_Kf, ← sub_add_cancel (Y.inclXFin h).1.1 1, entries]
+    rw [mem_Kf, ← sub_add_cancel (Y.inclXFin h).val.val 1, entries]
     exact (integral.isInt_conjTranspose.mul (step.mul integral)).add .one
   · have step := H.1.isIntMatrix.sub .one
     simp only [ite_eq_right odd] at entries
-    rw [mem_Kf, ← sub_add_cancel (Y.inclXFin h).1.1 1, entries]
+    rw [mem_Kf, ← sub_add_cancel (Y.inclXFin h).val.val 1, entries]
     exact (integral.isInt_conjTranspose.mul (step.mul integral)).add .one
 
 end GRH

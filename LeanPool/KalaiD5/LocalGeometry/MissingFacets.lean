@@ -63,7 +63,7 @@ theorem sum_smul_depCoord_eq_zero_iff (ν : ι → Module.Dual ℝ W) (μ : ι �
       simpa [hΦ] using this
     · intro h
       ext t
-      simpa [hΦ] using h t t.2
+      simpa [hΦ] using h t t.property
   rw [key, depDir, ← LinearMap.range_dualMap_eq_dualAnnihilator_ker]
   constructor
   · rintro ⟨ψ, hψ⟩
@@ -100,7 +100,7 @@ omit [Fintype ι] in
 private theorem mem_facet_iff (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 0 < t ∧ t • x ∈ F)
     {x : W} (hx : x ∈ F) (i : ι) :
     x ∈ ((e i : Face F) : Set W) ↔ facetNormal F ((e i : Face F) : Set W) x = 1 := by
-  have hG := coe_eq_setOf_facetNormal hF h0 (e i).2
+  have hG := coe_eq_setOf_facetNormal hF h0 (e i).property
   exact ⟨fun h ↦ (hG.subset h).2, fun h ↦ hG.superset ⟨hx, h⟩⟩
 
 /-- Part (b), first half: a nonzero nonnegative dependency of the
@@ -174,7 +174,7 @@ private theorem isPosCircuit_missing (hF : PolytopeSet F)
       {i | v ∉ ((e i : Face F) : Set W)} := by
   have hvF : v ∈ F := extremePoints_subset hv
   refine ⟨fun i ↦ 1 - facetNormal F ((e i : Face F) : Set W) v, fun i ↦ ?_, ?_, ?_, ?_⟩
-  · linarith [facetNormal_le_one hF h0 (e i).2 v hvF]
+  · linarith [facetNormal_le_one hF h0 (e i).property v hvF]
   · ext i
     simp only [mem_ofPred_eq, ne_eq, sub_eq_zero, mem_facet_iff e hF h0 hvF i]
     exact ⟨fun h h' ↦ h h'.symm, fun h h' ↦ h h'.symm⟩
@@ -182,7 +182,7 @@ private theorem isPosCircuit_missing (hF : PolytopeSet F)
     rw [vectorSpan_eq_top_of_core h0, finrank_top] at hR
     obtain ⟨i, hi⟩ := e.surjective ⟨R, hR⟩
     refine ⟨i, ?_⟩
-    have : ((e i : Face F) : Set W) = R := congrArg (fun G : {G : Face F // _} ↦ (G.1 : Set W)) hi
+    have : ((e i : Face F) : Set W) = R := congrArg (fun G : {G : Face F // _} ↦ (G.val : Set W)) hi
     change v ∉ ((e i : Face F) : Set W)
     rw [this]
     exact hvR

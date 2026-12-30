@@ -26,7 +26,7 @@ def IsContinuousBrownianIntegral
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (f : elementaryIntegralDomain ℱ T P) (I : Set.Iic T → Ω → ℝ) : Prop :=
-  (∀ u : Set.Iic T, Measurable[ℱ u.1] (I u)) ∧
+  (∀ u : Set.Iic T, Measurable[ℱ u.val] (I u)) ∧
     (∀ᵐ ω ∂P, Continuous (fun u : Set.Iic T => I u ω)) ∧
     ∀ u : Set.Iic T,
       I u =ᵐ[P] (brownianIntegralL2 hB i u f : Ω → ℝ)

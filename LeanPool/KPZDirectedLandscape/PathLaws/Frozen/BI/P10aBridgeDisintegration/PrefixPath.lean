@@ -23,8 +23,8 @@ open scoped NNReal
 /-- Restrict a path on `[0, T]` to the initial interval `[0, a]`. -/
 def prefixPath {T a : ℝ≥0} (ha : a ≤ T)
     (X : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) : C(Set.Icc (0 : ℝ) (a : ℝ), ℝ) :=
-  ⟨fun u => X ⟨u.1, u.2.1,
-      u.2.2.trans (show (a : ℝ) ≤ (T : ℝ) from ha)⟩,
+  ⟨fun u => X ⟨u.val, u.property.1,
+      u.property.2.trans (show (a : ℝ) ≤ (T : ℝ) from ha)⟩,
     by fun_prop⟩
 
 end PathLaws

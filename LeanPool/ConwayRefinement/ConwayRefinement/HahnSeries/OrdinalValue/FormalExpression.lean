@@ -45,14 +45,14 @@ abbrev FormalExpression (K : Type v) [Field K] := Multiset (SeriesWithOrdinalVal
 namespace FormalExpression
 
 /-- The product of the factors of a formal expression. -/
-def eval (w : FormalExpression K) : Series K := (w.map (·.1)).prod
+def eval (w : FormalExpression K) : Series K := (w.map (·.val)).prod
 
-theorem eval_eq (w : FormalExpression K) : eval w = (w.map (·.1)).prod := (rfl)
+theorem eval_eq (w : FormalExpression K) : eval w = (w.map (·.val)).prod := (rfl)
 
 theorem eval_zero : (0 : FormalExpression K).eval = 1 := (rfl)
 
 theorem eval_cons (x : SeriesWithOrdinalValueAboveOne K) (w : FormalExpression K) :
-    eval (x ::ₘ w) = x.1 * eval w := by
+    eval (x ::ₘ w) = x.val * eval w := by
   rw [eval, eval, Multiset.map_cons, Multiset.prod_cons]
 
 /-- Berarducci, Definition 9.3: `x` is the selected factor of `w`. Among the factors of minimal
@@ -61,23 +61,23 @@ structure IsSelected (w : FormalExpression K) (x : SeriesWithOrdinalValueAboveOn
   mem : x ∈ w
   min_principalValue : ∀ y ∈ w, x.principalValue ≤ y.principalValue
   max_ordinalValue : ∀ y ∈ w, y.principalValue = x.principalValue →
-    ordinalValue y.1 ≤ ordinalValue x.1
-  least : ∀ y ∈ w, y.principalValue = x.principalValue → ordinalValue y.1 = ordinalValue x.1 →
+    ordinalValue y.val ≤ ordinalValue x.val
+  least : ∀ y ∈ w, y.principalValue = x.principalValue → ordinalValue y.val = ordinalValue x.val →
     ¬ WellOrderingRel y x
 
 theorem existsUnique_isSelected {w : FormalExpression K} (hw : w ≠ 0) :
     ∃! x, IsSelected w x := by
   classical
   have hne : w.toFinset.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     exact hw (Multiset.toFinset_eq_empty.mp h)
   obtain ⟨x₀, hx₀, hx₀min⟩ :=
     w.toFinset.exists_min_image (fun y ↦ y.principalValue) hne
   set A := w.toFinset.filter fun y ↦ y.principalValue = x₀.principalValue with hAdef
   have hAne : A.Nonempty := ⟨x₀, by simp [hAdef, hx₀]⟩
-  obtain ⟨x₁, hx₁, hx₁max⟩ := A.exists_max_image (fun y ↦ ordinalValue y.1) hAne
-  set B := A.filter fun y ↦ ordinalValue y.1 = ordinalValue x₁.1 with hBdef
+  obtain ⟨x₁, hx₁, hx₁max⟩ := A.exists_max_image (fun y ↦ ordinalValue y.val) hAne
+  set B := A.filter fun y ↦ ordinalValue y.val = ordinalValue x₁.val with hBdef
   have hBne : (↑B : Set (SeriesWithOrdinalValueAboveOne K)).Nonempty :=
     ⟨x₁, by simp [hBdef, hx₁]⟩
   have hwf : WellFounded (WellOrderingRel (α := SeriesWithOrdinalValueAboveOne K)) :=
@@ -87,7 +87,7 @@ theorem existsUnique_isSelected {w : FormalExpression K} (hw : w ≠ 0) :
   have hxA : x ∈ A := (Finset.mem_filter.mp hxB).1
   have hxw : x ∈ w := Multiset.mem_toFinset.mp (Finset.mem_filter.mp hxA).1
   have hxprin : x.principalValue = x₀.principalValue := (Finset.mem_filter.mp hxA).2
-  have hxord : ordinalValue x.1 = ordinalValue x₁.1 := (Finset.mem_filter.mp hxB).2
+  have hxord : ordinalValue x.val = ordinalValue x₁.val := (Finset.mem_filter.mp hxB).2
   refine ⟨x, ⟨hxw, ?_, ?_, ?_⟩, ?_⟩
   · intro y hy
     rw [hxprin]
@@ -120,7 +120,7 @@ theorem existsUnique_isSelected {w : FormalExpression K} (hw : w ≠ 0) :
         exact hwf.not_lt_min _ hzB
     have hprin : y.principalValue = x.principalValue :=
       le_antisymm (hy.min_principalValue x hxw) (hsel.min_principalValue y hy.mem)
-    have hord : ordinalValue y.1 = ordinalValue x.1 :=
+    have hord : ordinalValue y.val = ordinalValue x.val :=
       le_antisymm (hsel.max_ordinalValue y hy.mem hprin) (hy.max_ordinalValue x hxw hprin.symm)
     rcases trichotomous_of
       (WellOrderingRel : SeriesWithOrdinalValueAboveOne K → _ → Prop) y x with h | h | h
@@ -180,13 +180,14 @@ open Classical in
 ordinal value is at least that of the selected factor. The source indexes these by the distinct
 factors, so multiplicities are discarded. -/
 noncomputable def relevantValues (w : FormalExpression K) (hw : w ≠ 0) : Multiset Ordinal :=
-  (w.toFinset.filter fun y ↦ ordinalValue (selected w hw).1 ≤ ordinalValue y.1).val.map
-    fun y ↦ (ordinalValue y.1).val
+  (w.toFinset.filter fun y ↦ ordinalValue (selected w hw).val ≤ ordinalValue y.val).val.map
+    fun y ↦ (ordinalValue y.val).val
 
 open Classical in
 theorem relevantValues_eq_map (w : FormalExpression K) (hw : w ≠ 0) :
-    relevantValues w hw = (w.toFinset.filter fun y ↦
-      ordinalValue (selected w hw).1 ≤ ordinalValue y.1).val.map fun y ↦ (ordinalValue y.1).val :=
+    relevantValues w hw =
+      (w.toFinset.filter fun y ↦ ordinalValue (selected w hw).val ≤ ordinalValue y.val).val.map
+        fun y ↦ (ordinalValue y.val).val :=
   (rfl)
 
 open Classical in
@@ -194,10 +195,10 @@ open Classical in
 are present, so duplicating or deleting other factors does not change them. -/
 theorem relevantValues_congr {w w' : FormalExpression K} (hw : w ≠ 0) (hw' : w' ≠ 0)
     (hsel : selected w hw = selected w' hw')
-    (hmem : ∀ y, ordinalValue (selected w hw).1 ≤ ordinalValue y.1 → (y ∈ w ↔ y ∈ w')) :
+    (hmem : ∀ y, ordinalValue (selected w hw).val ≤ ordinalValue y.val → (y ∈ w ↔ y ∈ w')) :
     relevantValues w hw = relevantValues w' hw' := by
-  have hfilter : (w.toFinset.filter fun y ↦ ordinalValue (selected w hw).1 ≤ ordinalValue y.1)
-      = w'.toFinset.filter fun y ↦ ordinalValue (selected w hw).1 ≤ ordinalValue y.1 := by
+  have hfilter : (w.toFinset.filter fun y ↦ ordinalValue (selected w hw).val ≤ ordinalValue y.val)
+      = w'.toFinset.filter fun y ↦ ordinalValue (selected w hw).val ≤ ordinalValue y.val := by
     ext y
     simp only [Finset.mem_filter, Multiset.mem_toFinset]
     exact and_congr_left fun h ↦ hmem y h

@@ -61,7 +61,7 @@ private theorem neg_window_dom {β : Type} [MeasurableSpace β] {μ : Measure β
       ∫⁻ σ, (brownianLaw 2 σ : Measure C(ℝ, ℝ)) (ContinuousMap.restrict (Icc (0 : ℝ) 1) ⁻¹' S)
         ∂(ρ.map Neg.neg) := by
   let ι : C(Icc (0 : ℝ) 1, Icc (-1 : ℝ) 1) :=
-    ⟨fun x => ⟨x.1, by linarith [x.2.1], x.2.2⟩, by fun_prop⟩
+    ⟨fun x => ⟨x.val, by linarith [x.property.1], x.property.2⟩, by fun_prop⟩
   let g : C(Icc (-1 : ℝ) 1, ℝ) → C(Icc (0 : ℝ) 1, ℝ) := fun w => -(w.comp ι)
   have hg : Measurable g := (ContinuousMap.continuous_precomp ι).neg.measurable
   have hr : Measurable (ContinuousMap.restrict (Icc (0 : ℝ) 1) : C(ℝ, ℝ) → _) :=

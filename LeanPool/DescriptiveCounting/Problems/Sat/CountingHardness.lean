@@ -340,11 +340,11 @@ noncomputable def sharpModelEquiv (A : Type) [L.Structure A] [LinearOrder A] {a�
     {ν : (sharpTseitinInterp B φ).Map A → Prop //
         SatModel ((sharpTseitinInterp B φ).Map A) ν} ≃
       {μ : B.Assignment A // RealizeWith μ φ finZeroElim} where
-  toFun ν := ⟨padAssign a₀ fun vt x => ν.1 (sharpOldPt (tseitinVarPt vt x)),
-    (tseitin_gates_of_clauses B φ ha₀ (fun y => ν.1 (sharpOldPt y))
-      (sharp_old_clauses ν.2.1)).2⟩
-  invFun μ := ⟨fun e => sharpVal μ.1 e ∧ SatOccurs ((sharpTseitinInterp B φ).Map A) e,
-    satModel_restrict (sharpVal_clauses ha₀ μ.1 μ.2)⟩
+  toFun ν := ⟨padAssign a₀ fun vt x => ν.val (sharpOldPt (tseitinVarPt vt x)),
+    (tseitin_gates_of_clauses B φ ha₀ (fun y => ν.val (sharpOldPt y))
+      (sharp_old_clauses ν.property.1)).2⟩
+  invFun μ := ⟨fun e => sharpVal μ.val e ∧ SatOccurs ((sharpTseitinInterp B φ).Map A) e,
+    satModel_restrict (sharpVal_clauses ha₀ μ.val μ.property)⟩
   left_inv := by
     rintro ⟨ν, hν⟩
     refine Subtype.ext (funext fun e => propext ?_)

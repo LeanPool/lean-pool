@@ -31,10 +31,10 @@ noncomputable def arcRep (β : ℝ) [Fact (0 < β)] (q : ℝ) (θ : AddCircle β
   (AddCircle.equivIoc β q θ : ℝ)
 
 theorem measurable_arcRep (q : ℝ) : Measurable (arcRep β q) :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIoc β q).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIoc β q).measurable
 
 theorem arcRep_mem (q : ℝ) (θ : AddCircle β) : q < arcRep β q θ ∧ arcRep β q θ ≤ q + β :=
-  (AddCircle.equivIoc β q θ).2
+  (AddCircle.equivIoc β q θ).property
 
 theorem coe_arcRep (q : ℝ) (θ : AddCircle β) : ((arcRep β q θ : ℝ) : AddCircle β) = θ :=
   AddCircle.coe_equivIoc

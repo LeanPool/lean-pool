@@ -96,7 +96,7 @@ theorem KT3_integral_test_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → 
   have : IsLocallyFiniteMeasure μ := hlf
   obtain ⟨Cφ, hCφ⟩ := hφ.continuous.bounded_above_of_compact_support hφc
   have hφm : Measurable (fun y : Q => φ y) :=
-    (hφ.continuous.comp continuous_subtype_val).measurable
+    (hφ.continuous.comp continuous_subtypeVal).measurable
   have hIntμ : Integrable (fun y : Q => (if u y = ⊤ then cPlus else if u y = ⊥ then cMinus
       else h (u y).toReal) * φ y) μ := by
     refine KT3_integrable_of_bdd μ (KT3_measure_tsupport_lt_top μ hφc hφQ)

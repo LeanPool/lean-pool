@@ -77,21 +77,29 @@ noncomputable def PiMat.transposeStarAlgEquiv
   map_smul' _ _ := rfl
   map_star' _ := rfl
 
+theorem Matrix.toEuclideanLin_map_mul {n : Type*} [Fintype n] [DecidableEq n]
+    (x y : Matrix n n ℂ) :
+    Matrix.toEuclideanLin (x * y) =
+      Matrix.toEuclideanLin x * Matrix.toEuclideanLin y := by
+  simp only [Matrix.toLpLin_eq_toLin,
+    Matrix.toLin_mul (PiLp.basisFun 2 ℂ n) (PiLp.basisFun 2 ℂ n)]
+  rfl
+
+theorem Matrix.toEuclideanLin_map_star {n : Type*} [Fintype n] [DecidableEq n]
+    (x : Matrix n n ℂ) :
+    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul) (star x) =
+      star ((AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul) x) := by
+  simp only [AlgEquiv.ofLinearEquiv_apply, Matrix.toEuclideanLin_eq_toLin_orthonormal,
+    LinearMap.star_eq_adjoint, Matrix.star_eq_conjTranspose,
+    Matrix.toLin_conjTranspose]
+
 /-- Matrix algebra as endomorphisms of Euclidean space, as a star-algebra equivalence. -/
 noncomputable abbrev Matrix.toEuclideanStarAlgEquiv
   {n : Type*} [Fintype n] [DecidableEq n] :
     (Matrix n n ℂ) ≃⋆ₐ[ℂ] (EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n) :=
   StarAlgEquiv.ofAlgEquiv
-    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin)
-      (Matrix.toLpLin_one (p := (2 : ENNReal)))
-      (fun x y => by
-        simp only [Matrix.toLpLin_eq_toLin,
-          Matrix.toLin_mul (PiLp.basisFun 2 ℂ n) (PiLp.basisFun 2 ℂ n)]
-        rfl))
-    (fun _ => by
-      simp only [AlgEquiv.ofLinearEquiv_apply, Matrix.toEuclideanLin_eq_toLin_orthonormal,
-        LinearMap.star_eq_adjoint, Matrix.star_eq_conjTranspose,
-        Matrix.toLin_conjTranspose])
+    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul)
+    Matrix.toEuclideanLin_map_star
 theorem Matrix.toEuclideanStarAlgEquiv_coe {n : Type*} [Fintype n] [DecidableEq n] :
   ⇑(Matrix.toEuclideanStarAlgEquiv :
     Matrix n n ℂ ≃⋆ₐ[ℂ] EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n) =
@@ -333,7 +341,7 @@ theorem QuantumGraph.dimOfPiMatSubmodule_eq_trace_counit :
     StarAlgEquiv.lTensor_toLinearMap]
   rw [LinearMap.comp_assoc, LinearMap.map_comp_lTensor]
   simp only [one_div, QuantumSet.Psi_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   congr 1
   ext; simp
 
@@ -350,7 +358,8 @@ theorem Coalgebra.counit_self_tensor_mulOpposite_eq_bra_one
     Coalgebra.inner_eq_counit', Coalgebra.counit_mulOpposite_eq,
     MulOpposite.inner_eq, MulOpposite.unop_one,
     TensorProduct.AlgebraTensorModule.map_tmul]
-  simp only [LinearEquiv.coe_coe, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul, mul_comm]
+  simp only [LinearEquiv.coe_toLinearMap, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul,
+      mul_comm]
 
 lemma QuantumGraph.NumOfEdges_apply {A : Type*} [starAlgebra A] [QuantumSet A]
   (f : A →ₗ[ℂ] A) : NumOfEdges f = inner ℂ 1 (f 1) :=
@@ -379,7 +388,7 @@ private lemma Coalgebra.counit_self_tensor_mulOpposite_eq_bra_one_piMat :
   apply TensorProduct.ext'
   intro x y
   simp only [TensorProduct.instCoalgebraStruct'_counit, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, TensorProduct.AlgebraTensorModule.map_tmul,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, TensorProduct.AlgebraTensorModule.map_tmul,
     counit_mulOpposite_eq, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul,
     mul_comm, Algebra.TensorProduct.one_def, ContinuousLinearMap.toLinearMap_innerSL_apply,
     innerₛₗ_apply_apply, TensorProduct.inner_tmul, MulOpposite.inner_eq,
@@ -716,7 +725,7 @@ theorem QuantumGraph.trivialGraph :
   exact ⟨Qam.Nontracial.TrivialGraph.qam⟩
 
 omit [Fintype ι] [DecidableEq ι]
-  [Nonempty ι] [∀ (i : ι), Nontrivial (p i)] in
+  [Nonempty ι] [∀ (i : ι), Nontrivial (p i)] [(i : ι) → DecidableEq (p i)] in
 theorem PiMat.piAlgEquiv_trace_apply
   (f : (i : ι) → (Matrix (p i) (p i) ℂ ≃ₐ[ℂ] Matrix (p i) (p i) ℂ))
   (x : PiMat ℂ ι p) (a : ι) :
@@ -912,7 +921,7 @@ theorem QuantumGraph.Real.piMat_conj_unitary :
   intro A hA U hU
   constructor
   · rw [← StarAlgEquiv.toAlgEquiv_toAlgHom_toLinearMap,
-      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hA.1]
+      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hA.isIdempotentElem]
   · have hadj := innerAutStarAlg_adjoint_eq_symm_of hU
     simp_rw [hadj]
     change LinearMap.IsReal
@@ -1016,7 +1025,8 @@ theorem unitaryTensorEuclidean_symm_apply {U : (i : ι) → Matrix.unitaryGroup 
   simp_rw [unitaryTensorEuclidean, LinearIsometryEquiv.symm_trans, LinearIsometryEquiv.trans_apply,
     LinearIsometryEquiv.symm_apply_apply]
   simp only [LinearIsometryEquiv.piLpCongrRight_symm, LinearIsometryEquiv.symm_symm,
-    LinearIsometryEquiv.TensorProduct.map_symm_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    LinearIsometryEquiv.TensorProduct.map_symm_apply, TensorProduct.map_tmul,
+        LinearEquiv.coe_toLinearMap,
       EmbeddingLike.apply_eq_iff_eq]
   apply congrArg₂ (fun a b => a ⊗ₜ[ℂ] b)
   · exact Matrix.UnitaryGroup.toEuclideanLinearIsometryEquiv_apply' (U i.1) x
@@ -1461,7 +1471,7 @@ lemma Matrix.trace_piMatTensorProductEquiv_lTensor_unop_map_modAut
     AlgEquiv.toLinearMap_apply]
   apply Finset.sum_congr rfl
   intro value _
-  rw [AlgEquiv.op_apply_apply, LinearEquiv.coe_coe, unop_apply, MulOpposite.unop_op]
+  rw [AlgEquiv.op_apply_apply, LinearEquiv.coe_toLinearMap, unop_apply, MulOpposite.unop_op]
   simp_rw [PiMat.modAut_trace_apply]
   rfl
 
@@ -1475,9 +1485,9 @@ lemma Matrix.trace_piMatTensorProductEquiv_lTensor_unop_tenSwap
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset x
   rw [← LinearEquiv.coe_toLinearMap]
   simp_rw [hS, map_sum, Finset.sum_apply, Matrix.trace_sum,
-    LinearEquiv.coe_coe, tenSwap_apply,
+    LinearEquiv.coe_toLinearMap, tenSwap_apply,
     LinearMap.lTensor_tmul, PiMatTensorProductEquiv_tmul, Matrix.trace_kronecker,
-    LinearEquiv.coe_coe, unop_apply]
+    LinearEquiv.coe_toLinearMap, unop_apply]
   apply Finset.sum_congr rfl
   intro value _
   rw [mul_comm]

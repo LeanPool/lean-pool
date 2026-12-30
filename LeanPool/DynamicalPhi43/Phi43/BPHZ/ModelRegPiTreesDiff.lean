@@ -50,7 +50,7 @@ theorem ae_integrable_semigroupPeriodised_mul {Ω : Type*} [MeasurableSpace Ω] 
 /-- **Difference of the `q`-th moments of the regularised `Ψ`-coordinate of two models.** -/
 theorem regPi_psi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκbar : 0 ≤ κbar)
-    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -68,8 +68,8 @@ theorem regPi_psi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.psi + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hκ1 : κ.1 < 1 / 16 := κ.2.2
-  have hκ0 : 0 < κ.1 := κ.2.1
+  have hκ1 : κ.val < 1 / 16 := κ.property.2
+  have hκ0 : 0 < κ.val := κ.property.1
   obtain ⟨C₀, hC₀, h2⟩ := hairerPsiField_sub_semigroupPeriodised_second_moment_le N hρ hρ' hθ (by
     linarith)
   obtain ⟨A, hA, hAm⟩ := hairerPsiField_sub_semigroupPeriodised_integrable_pow_le.{u} q hq
@@ -98,7 +98,7 @@ theorem regPi_psi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
 /-- **Difference of the `q`-th moments of the regularised `Ψ²`-coordinate of two models.** -/
 theorem regPi_psiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκbar : 0 ≤ κbar)
-    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -116,8 +116,8 @@ theorem regPi_psiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.psiSq + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hκ1 : κ.1 < 1 / 16 := κ.2.2
-  have hκ0 : 0 < κ.1 := κ.2.1
+  have hκ1 : κ.val < 1 / 16 := κ.property.2
+  have hκ0 : 0 < κ.val := κ.property.1
   obtain ⟨C₀, hC₀, h2⟩ := hairerPsiWickSquare_sub_semigroupPeriodised_second_moment_le N hρ hρ' hθ
     (by linarith)
   obtain ⟨A, hA, hAm⟩ := hairerPsiWickSquare_sub_semigroupPeriodised_integrable_pow_le.{u} q hq
@@ -146,7 +146,7 @@ theorem regPi_psiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3
 /-- **Difference of the `q`-th moments of the regularised `Ψ³`-coordinate of two models.** -/
 theorem regPi_psiCube_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκbar : 0 ≤ κbar)
-    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -164,8 +164,8 @@ theorem regPi_psiCube_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.psiCube + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hκ1 : κ.1 < 1 / 16 := κ.2.2
-  have hκ0 : 0 < κ.1 := κ.2.1
+  have hκ1 : κ.val < 1 / 16 := κ.property.2
+  have hκ0 : 0 < κ.val := κ.property.1
   obtain ⟨C₀, hC₀, h2⟩ := hairerPsiWickCube_sub_semigroupPeriodised_second_moment_le N hρ hρ' hθ
     (by linarith)
   obtain ⟨A, hA, hAm⟩ := hairerPsiWickCube_sub_semigroupPeriodised_integrable_pow_le.{u} q hq

@@ -159,7 +159,7 @@ theorem valuation_algebraMap_eq_one (v : Place F K) {a : F} (ha : a ≠ 0) :
   have h := valuation_algebraMap_le_one v a⁻¹
   rw [map_inv₀, map_inv₀] at h
   have h0 : 0 < v.toValuationSubring.valuation (algebraMap F K a) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]
     exact (_root_.map_ne_zero _).mpr ha
   exact (inv_le_one₀ h0).mp h
 
@@ -625,7 +625,7 @@ theorem restrictAlong_placeOfPoint_some_of_eq (h2 : (2 : F) ≠ 0)
     rwa [ξ, add_sub_cancel_left] at this
   rw [← O.valuation_le_one_iff, map_div₀, valuation_algebraMap_eq_one _ ht, one_div] at hu
   have h0 : 0 < O.valuation (xK W.toAffine - algebraMap F _ x) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hB0
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact hB0
   exact absurd ((inv_le_one₀ h0).mp hu) (not_le.mpr hB)
 
 variable [(W.veluQuotient2 x₀ y₀).IsElliptic]

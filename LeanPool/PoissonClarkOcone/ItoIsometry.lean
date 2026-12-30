@@ -659,33 +659,33 @@ private lemma exists_memLp_two_tendsto_of_eLpNorm_sub_eq {α Ω : Type*} [Measur
     (hiso : ∀ n m, eLpNorm (F n - F m) 2 P = eLpNorm (f n - f m) 2 ν)
     (hlim : Tendsto (fun n ↦ eLpNorm (f n - g) 2 ν) atTop (𝓝 0)) :
     ∃ Z : Ω → ℝ, MemLp Z 2 P ∧ Tendsto (fun n ↦ eLpNorm (F n - Z) 2 P) atTop (𝓝 0) := by
-  let mod : ℕ → ℝ≥0∞ := fun N₀ ↦ 2 * ⨆ (k : {k : ℕ // N₀ ≤ k}), eLpNorm (f k.1 - g) 2 ν
+  let mod : ℕ → ℝ≥0∞ := fun N₀ ↦ 2 * ⨆ (k : {k : ℕ // N₀ ≤ k}), eLpNorm (f k.val - g) 2 ν
   have hmod_tendsto : Tendsto mod atTop (𝓝 0) := by
     refine ENNReal.tendsto_atTop_zero.mpr fun ε hε ↦ ?_
     obtain ⟨N₀, hN₀⟩ := (ENNReal.tendsto_atTop_zero.mp hlim) (ε / 2)
       (ENNReal.div_pos hε.ne' ENNReal.ofNat_ne_top)
     refine ⟨N₀, fun N₁ hN₁ ↦ ?_⟩
-    have hsup : (⨆ (k : {k : ℕ // N₁ ≤ k}), eLpNorm (f k.1 - g) 2 ν) ≤ ε / 2 :=
+    have hsup : (⨆ (k : {k : ℕ // N₁ ≤ k}), eLpNorm (f k.val - g) 2 ν) ≤ ε / 2 :=
       iSup_le fun ⟨k, hk⟩ ↦ hN₀ k (hN₁.trans hk)
     calc mod N₁ ≤ 2 * (ε / 2) := mul_le_mul_of_nonneg_left hsup bot_le
       _ = ε := ENNReal.mul_div_cancel (by norm_num) (by norm_num)
   have hcauchy : ∀ N₀ n m, N₀ ≤ n → N₀ ≤ m → eLpNorm (F n - F m) 2 P ≤ mod N₀ := by
     intro N₀ n m hn hm
     have hle (k : ℕ) (hk : N₀ ≤ k) : eLpNorm (f k - g) 2 ν ≤
-        ⨆ (k : {k : ℕ // N₀ ≤ k}), eLpNorm (f k.1 - g) 2 ν :=
-      le_iSup (fun (k : {k : ℕ // N₀ ≤ k}) ↦ eLpNorm (f k.1 - g) 2 ν) ⟨k, hk⟩
+        ⨆ (k : {k : ℕ // N₀ ≤ k}), eLpNorm (f k.val - g) 2 ν :=
+      le_iSup (fun (k : {k : ℕ // N₀ ≤ k}) ↦ eLpNorm (f k.val - g) 2 ν) ⟨k, hk⟩
     rw [hiso n m, ← sub_sub_sub_cancel_right (f n) (f m) g]
     exact (eLpNorm_sub_le one_le_two).trans
       ((add_le_add (hle n hn) (hle m hm)).trans_eq (two_mul _).symm)
-  obtain ⟨Z, hZm, hZ_L2⟩ := TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound
-    (f := F) one_le_two (fun n ↦ (hF n).aestronglyMeasurable) hmod_tendsto hcauchy
+  obtain ⟨Z, hZm, -, hZ_L2⟩ := TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound
+    (f := F) (Frequently.of_forall fun n ↦ (hF n).aestronglyMeasurable) hmod_tendsto hcauchy
   refine ⟨Z, ?_, hZ_L2⟩
   obtain ⟨N₀, hN₀⟩ := (ENNReal.tendsto_atTop_zero.mp hZ_L2) 1 zero_lt_one
   have hmem0 : MemLp (Z - F N₀) 2 P := by
     have h0 : eLpNorm (Z - F N₀) 2 P < ∞ := by
       rw [← neg_sub (F N₀) Z, eLpNorm_neg]
       exact (hN₀ N₀ le_rfl).trans_lt ENNReal.one_lt_top
-    exact h0
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr h0
   exact sub_add_cancel Z (F N₀) ▸ hmem0.add (hF N₀)
 
 /-- Convergence in `L²` implies convergence of the `L²` norms. -/
@@ -864,7 +864,7 @@ private lemma memLp_two_of_bounded_integrable {α : Type*} [MeasurableSpace α]
   have hlt : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) < ∞ :=
     ((lintegral_mono hle).trans_eq (lintegral_const_mul' _ _ ENNReal.ofReal_ne_top)).trans_lt
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf1.2)
-  change eLpNorm f 2 μ < ∞
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
     hf1.aestronglyMeasurable]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hlt.ne

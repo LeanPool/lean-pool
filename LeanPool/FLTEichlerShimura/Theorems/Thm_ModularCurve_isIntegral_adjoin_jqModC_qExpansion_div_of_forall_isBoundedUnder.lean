@@ -548,8 +548,8 @@ theorem T_mem_SL : ModularGroup.T ∈ (⊤ : Subgroup SL(2, ℤ)) := Subgroup.me
 theorem Δ₀_ne_zero : Δ₀ (⊤ : Subgroup SL(2, ℤ)) ≠ 0 := by
   intro e
   have := congrArg (fun f : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 12 =>
-    (f : ℍ → ℂ) I) e
-  exact ModularForm.discriminant_ne_zero I (by simpa using this)
+    (f : ℍ → ℂ) UpperHalfPlane.I) e
+  exact ModularForm.discriminant_ne_zero UpperHalfPlane.I (by simpa using this)
 
 theorem qL_discriminant_ne_zero : qL ModularForm.discriminant ≠ 0 := by
   rw [← coe_Δ₀ (⊤ : Subgroup SL(2, ℤ))]

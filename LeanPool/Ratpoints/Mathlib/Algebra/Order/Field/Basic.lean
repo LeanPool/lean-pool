@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Field.Basic
 
 import Mathlib.Data.Int.Cast.Field
 import Mathlib.Data.Nat.Cast.Field
+public import Mathlib.Algebra.Order.Ring.Cast
 
 /-!
 # Quotients of integers in a field

@@ -207,7 +207,7 @@ private theorem exists_tail_approx_aux [T1Space X] (q : X) {W : Set X} (hW : IsO
         mem_ordGe_iff.2 (le_of_eq (ord_tailGerm_self q (-d')).symm)
       have hψ₁m : (ψ₁ : RS.MeroGermOn X ((chartAt ℂ q).source)) ∈ ordGe q (-d') := by
         rw [mem_ordGe_iff]
-        refine le_trans ?_ (mem_ordGe_iff.1 ψ₁.2)
+        refine le_trans ?_ (mem_ordGe_iff.1 ψ₁.property)
         exact_mod_cast (show (-d' : ℤ) ≤ -(d' - 1) by omega)
       refine ⟨⟨c • tailGerm q (-d') + (ψ₁ : RS.MeroGermOn X _),
         Submodule.add_mem _ (Submodule.smul_mem _ c htm) hψ₁m⟩, ?_⟩
@@ -273,7 +273,7 @@ theorem windowDefect_ord_congr {V : Opens X} {q : X} {T : Set X} (hT : IsOpen T)
     (windowDefect γ ψ).ord q =
       (RS.MeroGermOn.restrict hTV γ - RS.MeroGermOn.restrict hTs ψ).ord q := by
   have hsub : T ⊆ (V : Set X) ∩ (chartAt ℂ q).source := Set.subset_inter hTV hTs
-  rw [← RS.MeroGermOn.ord_restrict hsub hT (V.2.inter (chartAt ℂ q).open_source) hqT
+  rw [← RS.MeroGermOn.ord_restrict hsub hT (V.is_open'.inter (chartAt ℂ q).open_source) hqT
     (windowDefect γ ψ)]
   congr 1
   rw [windowDefect, map_sub, RS.MeroGermOn.restrict_restrict, RS.MeroGermOn.restrict_restrict]
@@ -283,7 +283,7 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem windowDefect_ord_restrict {V V' : Opens X} {q : X} (hVV' : V' ≤ V) (hq : q ∈ V')
     (γ : RS.MeroGermOn X (V : Set X)) (ψ : RS.MeroGermOn X ((chartAt ℂ q).source)) :
     (windowDefect (RS.MeroGermOn.restrict hVV' γ) ψ).ord q = (windowDefect γ ψ).ord q := by
-  rw [windowDefect_ord_congr (V'.2.inter (chartAt ℂ q).open_source)
+  rw [windowDefect_ord_congr (V'.is_open'.inter (chartAt ℂ q).open_source)
     (fun x hx => hVV' hx.1) Set.inter_subset_right ⟨hq, mem_chart_source ℂ q⟩ γ ψ]
   congr 1
   rw [windowDefect]
@@ -307,7 +307,7 @@ theorem windowDefect_bound_of_mk_eq {V : Opens X} {q : X} (hq : q ∈ V) {dq d'q
       ((ψ₀ : RS.MeroGermOn X ((chartAt ℂ q).source)) -
         (ψ : RS.MeroGermOn X ((chartAt ℂ q).source))).ord q := hz
   have hopen : IsOpen ((V : Set X) ∩ (chartAt ℂ q).source) :=
-    V.2.inter (chartAt ℂ q).open_source
+    V.is_open'.inter (chartAt ℂ q).open_source
   have hqmem : q ∈ (V : Set X) ∩ (chartAt ℂ q).source := ⟨hq, mem_chart_source ℂ q⟩
   have hdec : windowDefect γ (ψ : RS.MeroGermOn X ((chartAt ℂ q).source)) =
       windowDefect γ (ψ₀ : RS.MeroGermOn X ((chartAt ℂ q).source)) +
@@ -390,7 +390,7 @@ theorem memLD_of_isAdapted {𝒲 : FinCover (⊤ : Opens X)} (hadapt : 𝒲.IsAd
     have hxDeq : D x = D' x := by
       by_contra hne
       exact hadapt.not_mem_inf (mem_diffSupp_iff.2 hne) hij hx
-    have hbound := (RS.mem_linSysOn_iff_of_isOpen (𝒲.U i ⊓ 𝒲.U j).isOpen).1 (f (i, j)).2 x hx
+    have hbound := (RS.mem_linSysOn_iff_of_isOpen (𝒲.U i ⊓ 𝒲.U j).isOpen).1 (f (i, j)).property x hx
     rwa [hxDeq]
 
 -- **The six-term fragment, part (g)**: `H1Incl` is surjective — no `H²`, no long exact
@@ -410,7 +410,7 @@ class. -/
 private theorem H1Incl_toH1_retype (h : D ≤ D') {𝒲 : FinCover (⊤ : Opens X)} (g : Z1 D' 𝒲)
     (hmemld : (g : C1 D' 𝒲).MemLD D) :
     H1Incl D h (toH1 D 𝒲 (H1Cover.mk D 𝒲
-        ⟨C1.retype (g : C1 D' 𝒲) hmemld, C1.retype_mem_Z1' g.2 hmemld⟩)) =
+        ⟨C1.retype (g : C1 D' 𝒲) hmemld, C1.retype_mem_Z1' g.property hmemld⟩)) =
       toH1 D' 𝒲 (H1Cover.mk D' 𝒲 g) := by
   exact H1Incl_toH1 D h 𝒲 _
 
@@ -424,7 +424,7 @@ theorem H1Incl_surjective (h : D ≤ D') : Function.Surjective (H1Incl D h) := b
   -- `chosenRefIdx hle` visible makes `whnf` unfold the choice term on every rewrite below.
   obtain ⟨τ, hτspec⟩ : ∃ τ, IsRefIdx 𝒰₀ 𝒲 τ := ⟨chosenRefIdx hle, chosenRefIdx_spec hle⟩
   obtain ⟨g', hg'_def⟩ : ∃ g', g' = resZ1 D' τ hτspec f' := ⟨_, rfl⟩
-  have hgmem : (g' : C1 D' 𝒲) ∈ Z1 D' 𝒲 := g'.2
+  have hgmem : (g' : C1 D' 𝒲) ∈ Z1 D' 𝒲 := g'.property
   have hmemld : (g' : C1 D' 𝒲).MemLD D := memLD_of_isAdapted hadapt hgmem
   refine ⟨toH1 D 𝒲 (H1Cover.mk D 𝒲 ⟨C1.retype (g' : C1 D' 𝒲) hmemld,
     C1.retype_mem_Z1' hgmem hmemld⟩), ?_⟩
@@ -486,14 +486,14 @@ theorem Realizes.add {𝒰 : FinCover (⊤ : Opens X)} {g g' : C0 D' 𝒰} {w w'
     abel
   rw [hsum]
   exact le_trans (le_min hb₁ hb₂) (RS.MeroGermOn.ord_add
-    ((𝒰.U i).2.inter (chartAt ℂ (q : X)).open_source) ⟨hqi, mem_chart_source ℂ (q : X)⟩ _ _)
+    ((𝒰.U i).is_open'.inter (chartAt ℂ (q : X)).open_source) ⟨hqi, mem_chart_source ℂ (q : X)⟩ _ _)
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem Realizes.smul {𝒰 : FinCover (⊤ : Opens X)} (a : ℂ) {g : C0 D' 𝒰} {w : Window D D'}
     (hr : Realizes 𝒰 g w) : Realizes 𝒰 (a • g) (a • w) := by
   intro q ψ hψ i hqi
   have hopen : IsOpen ((𝒰.U i : Set X) ∩ (chartAt ℂ (q : X)).source) :=
-    (𝒰.U i).2.inter (chartAt ℂ (q : X)).open_source
+    (𝒰.U i).is_open'.inter (chartAt ℂ (q : X)).open_source
   have hqmem : (q : X) ∈ (𝒰.U i : Set X) ∩ (chartAt ℂ (q : X)).source :=
     ⟨hqi, mem_chart_source ℂ (q : X)⟩
   rcases eq_or_ne a 0 with rfl | ha
@@ -564,7 +564,7 @@ theorem mlClass_eq_of_realizes {𝒰 𝒰' : FinCover (⊤ : Opens X)} {g : C0 D
       have hb := hrG ⟨x, hxS⟩ ψ hψ k hx
       have hb' := hrG' ⟨x, hxS⟩ ψ hψ k hx
       have hopen : IsOpen (((𝒰.meet 𝒰').U k : Set X) ∩ (chartAt ℂ x).source) :=
-        ((𝒰.meet 𝒰').U k).2.inter (chartAt ℂ x).open_source
+        ((𝒰.meet 𝒰').U k).is_open'.inter (chartAt ℂ x).open_source
       have hxmem : x ∈ ((𝒰.meet 𝒰').U k : Set X) ∩ (chartAt ℂ x).source :=
         ⟨hx, mem_chart_source ℂ x⟩
       have hdiff : windowDefect (G k : RS.MeroGermOn X ((𝒰.meet 𝒰').U k : Set X))
@@ -578,13 +578,13 @@ theorem mlClass_eq_of_realizes {𝒰 𝒰' : FinCover (⊤ : Opens X)} {g : C0 D
         abel
       have hbound := le_ord_sub hopen hxmem hb hb'
       rw [hdiff] at hbound
-      rwa [RS.MeroGermOn.ord_restrict Set.inter_subset_left hopen ((𝒰.meet 𝒰').U k).2 hxmem]
+      rwa [RS.MeroGermOn.ord_restrict Set.inter_subset_left hopen ((𝒰.meet 𝒰').U k).is_open' hxmem]
         at hbound
     · have hDx : D x = D' x := by
         by_contra hne
         exact hxS (mem_diffSupp_iff.2 hne)
       have hmem' := Submodule.sub_mem (RS.LinSysOn D' (((𝒰.meet 𝒰').U k : Opens X) : Set X))
-        (G k).2 (G' k).2
+        (G k).property (G' k).property
       have hb := (RS.mem_linSysOn_iff_of_isOpen ((𝒰.meet 𝒰').U k).isOpen).1 hmem' x hx
       rw [hDx]
       exact hb
@@ -655,7 +655,7 @@ theorem exists_realization (_h : D ≤ D') (w : Window D D') :
   have hOc : ∀ q : diffSupp D D', O (q : X) = N q ⊓ compOpens (S'.erase (q : X)) := by
     intro q
     simp only [hOdef]
-    rw [dite_eq_left q.2, Subtype.coe_eta]
+    rw [dite_eq_left q.property, Subtype.coe_eta]
   have hO : ∀ p ∈ diffSupp D D', p ∈ O p := by
     intro p hp
     rw [show O p = N ⟨p, hp⟩ ⊓ compOpens (S'.erase p) from hOc ⟨p, hp⟩]
@@ -666,7 +666,7 @@ theorem exists_realization (_h : D ≤ D') (w : Window D D') :
   have hmem_zone : ∀ (q : diffSupp D D') (k : Fin 𝒱.n), (q : X) ∈ 𝒱.U k →
       𝒱.U k ≤ N q ∧ ∀ x ∈ (𝒱.U k : Set X), x ≠ (q : X) → x ∉ S' := by
     intro q k hqk
-    have hsub := hOcl (q : X) q.2 k hqk
+    have hsub := hOcl (q : X) q.property k hqk
     rw [hOc q] at hsub
     refine ⟨le_trans hsub inf_le_left, fun x hx hxq => ?_⟩
     have hxc : x ∈ compOpens (S'.erase (q : X)) := (le_trans hsub inf_le_right) hx
@@ -684,10 +684,10 @@ theorem exists_realization (_h : D ≤ D') (w : Window D D') :
     intro k hk
     rw [RS.mem_linSysOn_iff_of_isOpen (𝒱.U k).isOpen]
     intro x hx
-    rw [RS.MeroGermOn.ord_restrict (hsubk k hk.choose hk.choose_spec) (𝒱.U k).2
+    rw [RS.MeroGermOn.ord_restrict (hsubk k hk.choose hk.choose_spec) (𝒱.U k).is_open'
       (chartAt ℂ (hk.choose : X)).open_source hx]
     rcases eq_or_ne x (hk.choose : X) with rfl | hne
-    · exact mem_ordGe_iff.1 (ψ hk.choose).2
+    · exact mem_ordGe_iff.1 (ψ hk.choose).property
     · have h0 : 0 ≤
           (ψ hk.choose : RS.MeroGermOn X ((chartAt ℂ (hk.choose : X)).source)).ord x :=
         hNord hk.choose x ((hmem_zone hk.choose k hk.choose_spec).1 hx) hne
@@ -717,11 +717,11 @@ theorem exists_realization (_h : D ≤ D') (w : Window D D') :
       apply Subtype.ext
       by_contra hne
       have hqO : (q : X) ∈ O (hk.choose : X) :=
-        hOcl (hk.choose : X) hk.choose.2 i hk.choose_spec hqi
+        hOcl (hk.choose : X) hk.choose.property i hk.choose_spec hqi
       rw [hOc hk.choose] at hqO
       have hqc : (q : X) ∈ compOpens (S'.erase (hk.choose : X)) := hqO.2
       rw [mem_compOpens] at hqc
-      exact hqc (Finset.mem_erase_of_ne_of_mem (fun heq => hne heq.symm) (hSS' q.2))
+      exact hqc (Finset.mem_erase_of_ne_of_mem (fun heq => hne heq.symm) (hSS' q.property))
     have hgi : g i = ⟨RS.MeroGermOn.restrict (hsubk i hk.choose hk.choose_spec)
         (ψ hk.choose : RS.MeroGermOn X ((chartAt ℂ (hk.choose : X)).source)),
         hmemg i hk⟩ := by
@@ -739,7 +739,7 @@ theorem exists_realization (_h : D ≤ D') (w : Window D D') :
       (windowDefect (g i : RS.MeroGermOn X (𝒱.U i : Set X))
         (ψ q : RS.MeroGermOn X ((chartAt ℂ (q : X)).source))).ord (q : X) := by
     rw [hdz, RS.MeroGermOn.ord_zero,
-      ite_eq_left ⟨(𝒱.U i).2.inter (chartAt ℂ (q : X)).open_source, hqi,
+      ite_eq_left ⟨(𝒱.U i).is_open'.inter (chartAt ℂ (q : X)).open_source, hqi,
         mem_chart_source ℂ (q : X)⟩]
     exact le_top
   exact windowDefect_bound_of_mk_eq hqi ((hψ q).trans hψ'.symm) hb0
@@ -807,7 +807,7 @@ private theorem ord_sub_global_eq_defect {𝒰 : FinCover (⊤ : Opens X)} {i : 
       (windowDefect γ (restrictToChart D' q φ :
         RS.MeroGermOn X ((chartAt ℂ q).source))).ord q := by
   have hopen : IsOpen ((𝒰.U i : Set X) ∩ (chartAt ℂ q).source) :=
-    (𝒰.U i).2.inter (chartAt ℂ q).open_source
+    (𝒰.U i).is_open'.inter (chartAt ℂ q).open_source
   have hqmem : q ∈ (𝒰.U i : Set X) ∩ (chartAt ℂ q).source := ⟨hqi, mem_chart_source ℂ q⟩
   have hgerm : windowDefect γ (restrictToChart D' q φ :
       RS.MeroGermOn X ((chartAt ℂ q).source)) =
@@ -817,7 +817,7 @@ private theorem ord_sub_global_eq_defect {𝒰 : FinCover (⊤ : Opens X)} {i : 
     rw [windowDefect, restrictToChart_apply_coe, map_sub, RS.MeroGermOn.restrict_restrict]
     congr 1
     exact (RS.MeroGermOn.restrict_restrict _ _ (φ : RS.MeroGermOn X (Set.univ : Set X))).symm
-  rw [hgerm, RS.MeroGermOn.ord_restrict Set.inter_subset_left hopen (𝒰.U i).2 hqmem]
+  rw [hgerm, RS.MeroGermOn.ord_restrict Set.inter_subset_left hopen (𝒰.U i).is_open' hqmem]
 
 /-- **Exactness at `Window D D'` (§6.9(e))**: `windowConnect h w = 0` iff `w` is the window
 vector of a global section of `L(D')`. -/
@@ -841,7 +841,7 @@ theorem exact_windowMap_windowConnect (h : D ≤ D') :
       rw [← ord_sub_global_eq_defect hqi]
       exact hφ i (q : X) hqi
     have hopen : IsOpen ((𝒰.U i : Set X) ∩ (chartAt ℂ (q : X)).source) :=
-      (𝒰.U i).2.inter (chartAt ℂ (q : X)).open_source
+      (𝒰.U i).is_open'.inter (chartAt ℂ (q : X)).open_source
     have hqmem : (q : X) ∈ (𝒰.U i : Set X) ∩ (chartAt ℂ (q : X)).source :=
       ⟨hqi, mem_chart_source ℂ (q : X)⟩
     have hsub := le_ord_sub hopen hqmem hbφ hb
@@ -889,10 +889,10 @@ theorem exact_windowMap_windowConnect (h : D ≤ D') :
           RS.LinSysOn D' (Set.univ : Set X) := by
         rw [RS.mem_linSysOn_iff_of_isOpen isOpen_univ]
         intro y _
-        exact RS.mem_linSys_iff.1 φ.2 y
-      have hmem' := Submodule.sub_mem (RS.LinSysOn D' (𝒰.U i : Set X)) (g i).2
-        (RS.restrict_mem_linSysOn (𝒰.le_base i) (𝒰.U i).2 isOpen_univ hφmem0)
-      have hb := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).2).1 hmem' x hx
+        exact RS.mem_linSys_iff.1 φ.property y
+      have hmem' := Submodule.sub_mem (RS.LinSysOn D' (𝒰.U i : Set X)) (g i).property
+        (RS.restrict_mem_linSysOn (𝒰.le_base i) (𝒰.U i).is_open' isOpen_univ hφmem0)
+      have hb := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).is_open').1 hmem' x hx
       rw [hDx]
       exact hb
 
@@ -917,7 +917,7 @@ theorem exact_windowConnect_H1Incl (h : D ≤ D') :
     have hmemld : (d0 D' 𝒱 g').MemLD D := by
       intro p
       rw [hg'd0']
-      exact ((f : C1 D 𝒱) p).2
+      exact ((f : C1 D 𝒱) p).property
     -- read off the window vector of `g'` via tail approximation
     have hbase : ∀ q : diffSupp D D', ∃ (i : Fin 𝒱.n) (_ : (q : X) ∈ 𝒱.U i)
         (ψ : ordGe (q : X) (-(D' (q : X)))),
@@ -927,7 +927,7 @@ theorem exact_windowConnect_H1Incl (h : D ≤ D') :
       intro q
       obtain ⟨i, hi⟩ := 𝒱.covers (q : X) trivial
       have hopen : IsOpen ((𝒱.U i : Set X) ∩ (chartAt ℂ (q : X)).source) :=
-        (𝒱.U i).2.inter (chartAt ℂ (q : X)).open_source
+        (𝒱.U i).is_open'.inter (chartAt ℂ (q : X)).open_source
       have hqmem : (q : X) ∈ (𝒱.U i : Set X) ∩ (chartAt ℂ (q : X)).source :=
         ⟨hi, mem_chart_source ℂ (q : X)⟩
       have hIL : (𝒱.U i : Set X) ∩ (chartAt ℂ (q : X)).source ⊆ (𝒱.U i : Set X) :=
@@ -935,8 +935,8 @@ theorem exact_windowConnect_H1Incl (h : D ≤ D') :
       have hγord : ((-(D' (q : X)) : ℤ) : WithTop ℤ) ≤
           (RS.MeroGermOn.restrict hIL
             (g' i : RS.MeroGermOn X (𝒱.U i : Set X))).ord (q : X) := by
-        rw [RS.MeroGermOn.ord_restrict hIL hopen (𝒱.U i).2 hqmem]
-        exact (RS.mem_linSysOn_iff_of_isOpen (𝒱.U i).2).1 (g' i).2 (q : X) hi
+        rw [RS.MeroGermOn.ord_restrict hIL hopen (𝒱.U i).is_open' hqmem]
+        exact (RS.mem_linSysOn_iff_of_isOpen (𝒱.U i).is_open').1 (g' i).property (q : X) hi
       obtain ⟨ψ, hψb⟩ := exists_tail_approx (q : X) hopen Set.inter_subset_right hqmem
         (Function.locallyFinsuppWithin.le_def.1 h (q : X))
         (RS.MeroGermOn.restrict hIL

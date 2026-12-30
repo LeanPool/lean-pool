@@ -58,12 +58,12 @@ theorem directionNeighborhood (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
     (hee : (e = f.a ∧ e' = f.b) ∨ (e = f.b ∧ e' = f.a)) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ q_s : ℕ, q_s % 8000 = 1 → ∀ η : ℝ, 0 < η →
       ∃ (ε_f δ_dir : ℝ) (U : Set Plane), 0 < ε_f ∧ ε_f ≤ 1 / 4 ∧ 0 < δ_dir ∧ δ_dir ≤ δ₀ ∧
-        (∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) ∧ e ∈ U ∧
+        (∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) ∧ e ∈ U ∧
         ∀ g : RoadGeometry f, (g.s : ℝ) = 8000 / (q_s : ℝ) → ‖frameV g - e‖ ≤ δ_dir →
           ‖frameW g - e'‖ ≤ δ_dir →
-          ∀ z : Plane, z ≠ 0 → (μ.1 z)⁻¹ • z ∈ U →
+          ∀ z : Plane, z ≠ 0 → (μ.val z)⁻¹ • z ∈ U →
             0 ≤ uyCoord g z 0 ∧ |uyCoord g z 1| ≤ ε_f * uyCoord g z 0 ∧
-            ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.1 z ∧
+            ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.val z ∧
             0 ≤ abCoord g z 0 ∧
             |abCoord g z 1| ≤ ((g.s : ℝ) + (1 - (g.s : ℝ) ^ 2) * ε_f) * abCoord g z 0 := by
   exact DirectionNeighborhoodAux.main μ f e e' hee

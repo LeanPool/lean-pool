@@ -86,7 +86,7 @@ theorem reproducing_of_radial [NeZero d] {u : 𝔼 → ℝ} (hu : ContDiff ℝ 2
     intro s _
     have hfe : (fun ω : sphere (0 : 𝔼) 1 => K (s • (ω : 𝔼))) = fun _ => K (s • e) := by
       funext ω
-      exact hKrad (by rw [norm_smul, norm_smul, he, mem_sphere_zero_iff_norm.mp ω.2])
+      exact hKrad (by rw [norm_smul, norm_smul, he, mem_sphere_zero_iff_norm.mp ω.property])
     rw [hfe, integral_const, smul_eq_mul]
   have hKmass' :
       (∫ s in Ioi (0 : ℝ), s ^ (d - 1) • ((sphereMeasure d).real univ * K (s • e))) = 1 := by
@@ -106,7 +106,7 @@ theorem reproducing_of_radial [NeZero d] {u : 𝔼 → ℝ} (hu : ContDiff ℝ 2
           = fun ω : sphere (0 : 𝔼) 1 => K (s • e) * u (x + s • (ω : 𝔼)) := by
         funext ω
         rw [hKrad (show ‖s • (ω : 𝔼)‖ = ‖s • e‖ from by
-          rw [norm_smul, norm_smul, he, mem_sphere_zero_iff_norm.mp ω.2])]
+          rw [norm_smul, norm_smul, he, mem_sphere_zero_iff_norm.mp ω.property])]
       rw [hfe, integral_const_mul, integral_sphere_eq_measureReal_smul_sphereAverage]
     rw [hcong]
     by_cases hc0 : K (s • e) = 0

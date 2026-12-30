@@ -142,7 +142,7 @@ lemma volume_image_le {b : ℝ} (hb : 0 < b) {Λ : ℂ} (hΛ : 0 < Λ.re) {ℓ :
   rw [Set.not_disjoint_iff] at hnd
   obtain ⟨z, ⟨_, ⟨s, hs, rfl⟩, h1⟩, ⟨_, ⟨s', hs', rfl⟩, h2⟩⟩ := hnd
   have hmem : ∃ u ∈ Submodule.span ℤ (Set.range (latBasis hΛ)), u = (y : ℂ) - x :=
-    ⟨_, (y - x).2, rfl⟩
+    ⟨_, (y - x).property, rfl⟩
   obtain ⟨u, hmem, hu⟩ := hmem
   rw [coe_latBasis, Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, union_empty,
     singleton_union, Submodule.mem_span_pair] at hmem
@@ -298,9 +298,10 @@ theorem lemma_3_6 {β : ℝ} (hβ : 1 < β) {lam : ℂ} (hlam : 1 < ‖lam‖) (
   refine cylinder_bound hb (by rw [hΛ]; exact Real.log_pos hlam) hd
     (fun s hs => by rw [← hconst s hs]; ring) fun s hs s' hs' m n h => ?_
   obtain ⟨k, hk⟩ := hEinj _ _ (him s hs) (him s' hs') n (by
-    rw [← hℓ s hs, ← hℓ s' hs', ← exp_sub, h, exp_add, exp_int_mul, exp_int_mul, exp_two_pi_mul_I,
+    rw [← hℓ s hs, ← hℓ s' hs', ← exp_sub, h, exp_add, exp_intCast_mul, exp_intCast_mul,
+        exp_two_pi_mul_I,
       one_zpow, one_mul, exp_log hlam0])
-  rw [← exp_sub, ← hexpb, ← exp_int_mul, exp_eq_exp_iff_exists_int] at hk
+  rw [← exp_sub, ← hexpb, ← exp_intCast_mul, exp_eq_exp_iff_exists_int] at hk
   obtain ⟨j, hj⟩ := hk
   refine ⟨k, ?_⟩
   -- the imaginary parts differ by less than `π`, so there is no extra `2πi`

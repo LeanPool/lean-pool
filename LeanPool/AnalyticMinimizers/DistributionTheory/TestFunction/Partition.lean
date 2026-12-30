@@ -49,7 +49,7 @@ theorem exists_finset_sum_subordinate
   · ext x
     rw [show (∑ i ∈ hs.toFinset, ψ i) x = ∑ i ∈ hs.toFinset, ψ i x from
       by simpa only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply] using
-        congrFun (map_sum (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens E), ℝ) E ℝ)
+        congrFun (map_sum (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens E), ℝ) E (fun _ ↦ ℝ))
           ψ hs.toFinset) x]
     by_cases hx : φ x = 0
     · simp [ψ, hx]

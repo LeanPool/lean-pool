@@ -324,7 +324,7 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
   have hs0 : 0 < s := by linarith
   set G : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) := fun x i => w.grad x i with hG
   have hmem : MemSobolev (dt1Half k) s hs (⇑w.value) G := by
-    refine ⟨Lp.memLp _, ?_, w.2⟩
+    refine ⟨Lp.memLp _, ?_, w.property⟩
     exact (EuclideanSpace.equiv (Fin (k + 1)) ℝ).toContinuousLinearMap.comp_memLp'
       (Lp.memLp w.grad)
   have hacl := ((jet_iff_acl_on_boxes (by omega) s hs _ _ _).1 hmem).2.2
@@ -479,7 +479,7 @@ theorem DT1_restrict {n : ℕ} {Ω V : TopologicalSpace.Opens (Fin n → ℝ)}
     (Lp.memLp u.value).mono_measure hle
   have hg : MemLp (⇑u.grad) (ENNReal.ofReal s) (volume.restrict (V : Set (Fin n → ℝ))) :=
     (Lp.memLp u.grad).mono_measure hle
-  have hu : HasWeakGradient Ω (⇑u.value) (fun x i => u.grad x i) := u.2
+  have hu : HasWeakGradient Ω (⇑u.value) (fun x i => u.grad x i) := u.property
   have hW : HasWeakGradient V (⇑(hv.toLp _)) (fun x i => (hg.toLp _) x i) := by
     intro i φ hφ hφc hφV
     obtain ⟨h1, h2, h3⟩ := hu i φ hφ hφc (hφV.trans hV)
@@ -519,7 +519,7 @@ theorem DT1_restrict {n : ℕ} {Ω V : TopologicalSpace.Opens (Fin n → ℝ)}
   have hp : 0 < (ENNReal.ofReal s).toReal := by
     rw [ENNReal.toReal_ofReal (by linarith [(Fact.out : 1 ≤ s)])]
     linarith [(Fact.out : 1 ≤ s)]
-  change ‖WithLp.toLp (ENNReal.ofReal s) (hv.toLp _, hg.toLp _)‖ ≤ ‖u.1‖
+  change ‖WithLp.toLp (ENNReal.ofReal s) (hv.toLp _, hg.toLp _)‖ ≤ ‖u.val‖
   rw [WithLp.prod_norm_eq_add hp, WithLp.prod_norm_eq_add hp]
   refine Real.rpow_le_rpow (by positivity) (add_le_add ?_ ?_) (by positivity)
   · exact Real.rpow_le_rpow (norm_nonneg _)
@@ -732,7 +732,8 @@ theorem DT1_trace_ineq {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
             mul_one_div_cancel hs0.ne', ENNReal.rpow_one]
   have hfin : M ^ (1 / s) * ENNReal.ofReal (C3 * ‖u‖) ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg (by positivity) hMt) ENNReal.ofReal_ne_top
-  refine ⟨lt_of_le_of_lt hbound (lt_top_iff_ne_top.2 hfin), fun hm => ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero hp0).2
+    (lt_of_le_of_lt hbound (lt_top_iff_ne_top.2 hfin)), fun hm => ?_⟩
   rw [Lp.norm_toLp]
   calc (eLpNorm f (ENNReal.ofReal s) (surfaceMeasure Ω)).toReal
       ≤ (M ^ (1 / s) * ENNReal.ofReal (C3 * ‖u‖)).toReal := ENNReal.toReal_mono hfin hbound
@@ -763,13 +764,13 @@ noncomputable def dt1D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (
 /-- A chosen representative continuous on `closure Ω`. -/
 noncomputable def dt1Rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u : dt1D Ω s) : (Fin n → ℝ) → ℝ :=
-  Classical.choose u.2
+  Classical.choose u.property
 
 theorem DT1_rep_spec {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u : dt1D Ω s) :
     ContinuousOn (dt1Rep u) (closure (Ω : Set (Fin n → ℝ))) ∧
       (u : SobolevSpace Ω s).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] dt1Rep u :=
-  Classical.choose_spec u.2
+  Classical.choose_spec u.property
 
 theorem DT1_memLp {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

@@ -294,8 +294,8 @@ theorem denoteSet_twinGens {r : ℕ} :
     rw [← toFinset_nbL, ← toFinset_nbL]
     exact seteqB_iff.1 hs
   · rintro ⟨w, w', hlw, hlw', hne, hnb, rfl⟩
-    refine ⟨swapData N w w', ⟨w, mem_levList.2 ⟨w.2, hlw⟩, w', mem_levList.2 ⟨w'.2, hlw'⟩,
-      fun e => hne (Fin.ext e), ?_, rfl⟩, denote_swapData w.2 w'.2⟩
+    refine ⟨swapData N w w', ⟨w, mem_levList.2 ⟨w.isLt, hlw⟩, w', mem_levList.2 ⟨w'.isLt, hlw'⟩,
+      fun e => hne (Fin.ext e), ?_, rfl⟩, denote_swapData w.isLt w'.isLt⟩
     rw [seteqB_iff, toFinset_nbL, toFinset_nbL]
     exact hnb
 

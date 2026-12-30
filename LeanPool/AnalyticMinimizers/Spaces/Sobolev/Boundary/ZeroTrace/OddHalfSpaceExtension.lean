@@ -204,17 +204,17 @@ private theorem oddExtendAmbient_testFunction_eq
         (testFunctionToH1 (n := n) (Ω := ℝ^n₊) φΩ :
             WkpAmbientOn n 1 2 ℝ^n₊) =
       (testFunctionToH1 (n := n) (Ω := Set.univ)
-        (⟨Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.1, subset_univ _⟩ :
+        (⟨Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.val, subset_univ _⟩ :
           TestFunctionOn n Set.univ) : WkpAmbientOn n 1 2 Set.univ) := by
   classical
   apply PiLp.ext
   intro a
   apply MeasureTheory.Lp.ext
   let hUpper := _root_.SobolevSpace.HalfSpace.measurableSet_upper (n := n)
-  let ψodd := Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.1
+  let ψodd := Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.val
   have hlocal :=
     mkWkpSpaceOnOfContDiff_apply_ae (n := n) (k := 1) (p := 2) (Ω := ℝ^n₊)
-      φΩ.1.toFun φΩ.1.contDiff φΩ.1.hasCompactSupport (a := a)
+      φΩ.val.toFun φΩ.val.contDiff φΩ.val.hasCompactSupport (a := a)
   have hglobal :=
     mkWkpSpaceOnOfContDiff_apply_ae (n := n) (k := 1) (p := 2)
       (Ω := (Set.univ : Set (ℝ^n)))
@@ -225,12 +225,12 @@ private theorem oddExtendAmbient_testFunction_eq
         (((testFunctionToH1 (n := n) (Ω := ℝ^n₊) φΩ :
             WkpAmbientOn n 1 2 ℝ^n₊) (baseIndex n 1) :
               DerivLp n 2 ℝ^n₊) : ℝ^n → ℝ)
-          =ᵐ[domainMeasure n ℝ^n₊] φΩ.1.toFun := by
+          =ᵐ[domainMeasure n ℝ^n₊] φΩ.val.toFun := by
       simpa [testFunctionToH1, iteratedPartialDeriv] using hlocal
     have hreflected := oddExtendLp_apply_ae_of_test_representative
       (n := n)
       (((testFunctionToH1 (n := n) (Ω := ℝ^n₊) φΩ :
-        WkpAmbientOn n 1 2 ℝ^n₊) (baseIndex n 1))) φΩ.1 φΩ.2 hlocalBase
+        WkpAmbientOn n 1 2 ℝ^n₊) (baseIndex n 1))) φΩ.val φΩ.property hlocalBase
     have hglobalBase :
         ((((testFunctionToH1 (n := n) (Ω := Set.univ)
             (⟨ψodd, subset_univ _⟩ : TestFunctionOn n Set.univ) :
@@ -242,13 +242,13 @@ private theorem oddExtendAmbient_testFunction_eq
       hreflected.trans hglobalBase.symm
   · subst a
     let ψ : 𝓓((⊤ : Opens (ℝ^n)), ℝ) :=
-      _root_.TestFunction.lineDerivCLM ℝ (EuclideanSpace.single i (1 : ℝ)) φΩ.1
-    have hψ : ψ.toFun = fun x ↦ (∂[i] φΩ.1.toFun) x :=
-      funext (lineDerivCLM_single_apply (n := n) φΩ.1 i)
+      _root_.TestFunction.lineDerivCLM ℝ (EuclideanSpace.single i (1 : ℝ)) φΩ.val
+    have hψ : ψ.toFun = fun x ↦ (∂[i] φΩ.val.toFun) x :=
+      funext (lineDerivCLM_single_apply (n := n) φΩ.val i)
     have hψsupport : tsupport ψ.toFun ⊆ ℝ^n₊ := by
       rw [hψ]
       simpa [partialDeriv] using (tsupport_fderiv_apply_subset ℝ
-        (EuclideanSpace.single i (1 : ℝ)) (f := φΩ.1.toFun)).trans φΩ.2
+        (EuclideanSpace.single i (1 : ℝ)) (f := φΩ.val.toFun)).trans φΩ.property
     have hlocalDeriv :
         (((testFunctionToH1 (n := n) (Ω := ℝ^n₊) φΩ :
             WkpAmbientOn n 1 2 ℝ^n₊) (singleDerivIndex n i) :
@@ -269,7 +269,7 @@ private theorem oddExtendAmbient_testFunction_eq
       have hparity (x : ℝ^n) : (∂[PDE.Common.lastIndex (n := n)] ψodd.toFun) x =
           (Extension.GraphSpace.HalfSpace.evenPartTestFunction (n := n) ψ).toFun x :=
         (lineDerivCLM_single_apply (n := n) ψodd _ x).symm.trans
-          (Extension.GraphSpace.HalfSpace.lineDerivCLM_oddPartTestFunction_last (n := n) φΩ.1 x)
+          (Extension.GraphSpace.HalfSpace.lineDerivCLM_oddPartTestFunction_last (n := n) φΩ.val x)
       simpa [oddExtendAmbient_apply, oddExtendLpAt, domainMeasure] using
         (evenExtendLp_apply_ae_of_test_representative (n := n) _ ψ hψsupport hlocalDeriv).trans
           (hglobalDeriv.trans (.of_forall hparity)).symm
@@ -278,7 +278,7 @@ private theorem oddExtendAmbient_testFunction_eq
           (Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) ψ).toFun x :=
         (lineDerivCLM_single_apply (n := n) ψodd i x).symm.trans
           (Extension.GraphSpace.HalfSpace.lineDerivCLM_oddPartTestFunction_of_ne_last
-            (n := n) i hi φΩ.1 x)
+            (n := n) i hi φΩ.val x)
       simpa [oddExtendAmbient_apply, oddExtendLpAt, hi, domainMeasure] using
         (oddExtendLp_apply_ae_of_test_representative (n := n) _ ψ hψsupport hlocalDeriv).trans
           (hglobalDeriv.trans (.of_forall hparity)).symm
@@ -312,7 +312,7 @@ theorem oddExtendAmbient_mem_globalH1
         Submodule ℝ (WkpAmbientOn n 1 2 Set.univ))
     rw [oddExtendAmbient_testFunction_eq (n := n) φΩ]
     exact (testFunctionToH1 (n := n) (Ω := Set.univ)
-      (⟨Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.1, subset_univ _⟩ :
+      (⟨Extension.GraphSpace.HalfSpace.oddPartTestFunction (n := n) φΩ.val, subset_univ _⟩ :
         TestFunctionOn n Set.univ)).property
   exact H10SpaceOn.closed_property_of_CcSmooth
     (n := n) (Ω := ℝ^n₊) hSclosed hCc u

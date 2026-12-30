@@ -76,10 +76,10 @@ theorem tree_physical_error_scalar_envelope {d : ℕ} (hd : 3 ≤ d) {γ η : �
   have hrate : ENNReal.ofReal (L^(-gamma1 d γ)) ≤ ENNReal.ofReal (L^(-gamma1 d γ+2*η)) :=
     ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_exponent_le hL1 (by linarith))
   have hQN : ENNReal.ofReal (Q Agev)^n ≤ ENNReal.ofReal D^n :=
-    pow_le_pow_left' (ENNReal.ofReal_le_ofReal ((le_max_left _ _).trans (le_max_right _ _))) _
+    pow_le_pow_left (ENNReal.ofReal_le_ofReal ((le_max_left _ _).trans (le_max_right _ _))) _
   have hQW : (4:ℝ≥0∞)^n*ENNReal.ofReal (Q (4*Agev))^n ≤ ENNReal.ofReal D^n := by
     rw [← mul_pow,← ENNReal.ofReal_ofNat 4,← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4)]
-    exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal ((le_max_right _ _).trans (le_max_right _ _)))
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal ((le_max_right _ _).trans (le_max_right _ _)))
       _
   have hmassW' : (∫⁻ lam, wL η lam*ENNReal.ofReal (Ew lam)) ≤
       ENNReal.ofReal (L^(-gamma1 d γ+2*η))*ENNReal.ofReal D^n := by

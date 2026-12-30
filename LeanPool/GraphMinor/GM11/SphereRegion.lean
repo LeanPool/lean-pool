@@ -139,7 +139,7 @@ theorem sphere_outside (hS : IsClosedSurface S) (hsph : IsSphere S) {Q : Set S} 
       (disjoint_left.mpr fun x hx hxF => region_subset hq' (hF hxF) hx)
     obtain ⟨z, hz⟩ : F.Nonempty := by
       obtain ⟨φ⟩ := hO
-      exact ⟨(φ 1).1, (φ 1).2⟩
+      exact ⟨(φ 1).val, (φ 1).property⟩
     have hzΔ : z ∈ Δ := discBd_subset Δ (h₂ ▸ hz)
     refine ⟨Δ, subset_region hq' (IsClosedDisc.isPathConnected h₁).isConnected.isPreconnected h₃
       hzΔ (hF hz), h₁, h₂⟩

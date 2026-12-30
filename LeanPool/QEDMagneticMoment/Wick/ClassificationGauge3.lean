@@ -36,7 +36,7 @@ private theorem fv_injective : Function.Injective fv := fun _ _ h => congrArg Su
 private theorem ps_injective : Function.Injective ps := fun _ _ h => congrArg Sigma.fst h
 
 /-- Every fermion vertex of `gauge3` is `fv t`. -/
-private theorem fv_val (x : FermionVertex gauge3) : fv x.1 = x := rfl
+private theorem fv_val (x : FermionVertex gauge3) : fv x.val = x := rfl
 
 /-- Every photon field of `gauge3` is `ps t`. -/
 private theorem ps_fst (x : PhotonSlot gauge3) : ps x.1 = x := by
@@ -57,7 +57,7 @@ private theorem option_fv_cases (x : Option (FermionVertex gauge3)) :
     x = none ∨ ∃ t, x = some (fv t) := by
   rcases x with _ | x
   · exact Or.inl rfl
-  · exact Or.inr ⟨x.1, rfl⟩
+  · exact Or.inr ⟨x.val, rfl⟩
 
 /-- A photon field of the contraction of `gauge3`: the external `A(z)` or a vertex field. -/
 private theorem option_ps_cases (x : Option (PhotonSlot gauge3)) :
@@ -70,7 +70,8 @@ variable {C : Contraction gauge3}
 
 /-- A crossing internal photon line of `gauge3` at `v` uses the photon field of `v`. -/
 theorem PhotonLine.mem_of_crosses_gauge3 (g : PhotonLine C) {v : Fin 3}
-    (h : Line.Crosses (Sum.inr g : Line C) v) : g.1 = ps v ∨ C.1.2 (some g.1) = some (ps v) := by
+    (h : Line.Crosses (Sum.inr g : Line C) v) : g.val = ps v ∨ C.val.2 (some g.val) =
+        some (ps v) := by
   obtain ⟨x, y, hy, hk⟩ := g
   rw [Line.crosses_inr_iff _ hy] at h
   dsimp only at h ⊢
@@ -79,33 +80,34 @@ theorem PhotonLine.mem_of_crosses_gauge3 (g : PhotonLine C) {v : Fin 3}
   · exact Or.inr (by rw [hy, ← h, ps_fst])
 
 /-- No internal photon line ends at the vertex whose photon field is contracted with `A(z)`. -/
-theorem PhotonLine.not_crosses_of_external {b : Fin 3} (hb : C.1.2 none = some (ps b))
+theorem PhotonLine.not_crosses_of_external {b : Fin 3} (hb : C.val.2 none = some (ps b))
     (g : PhotonLine C) : ¬ Line.Crosses (Sum.inr g : Line C) b := by
   intro h
   obtain ⟨x, y, hy, hk⟩ := g
   rcases PhotonLine.mem_of_crosses_gauge3 _ h with h | h
   · dsimp only at h hy
     subst h
-    rw [← hb, (C.2 none).1] at hy
+    rw [← hb, (C.property none).1] at hy
     exact Option.some_ne_none _ hy.symm
   · dsimp only at h
     rw [← hb] at h
-    exact Option.some_ne_none _ (C.1.2.injective h)
+    exact Option.some_ne_none _ (C.val.2.injective h)
 
 /-- A crossing internal fermion line of `gauge3`, in terms of vertex labels. -/
 theorem FermionLine.exists_of_crosses_gauge3 (f : FermionLine C) {v : Fin 3}
     (h : Line.Crosses (Sum.inl f : Line C) v) :
-    ∃ t s : Fin 3, f.1 = fv t ∧ C.1.1 (some (fv t)) = some (fv s) ∧ s ≠ t ∧ (s = v ∨ t = v) := by
-  obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp f.2
+    ∃ t s : Fin 3, f.val = fv t ∧ C.val.1 (some (fv t)) = some (fv s) ∧ s ≠ t ∧ (s = v ∨ t =
+        v) := by
+  obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp f.property
   rw [Line.crosses_inl_iff _ hs] at h
-  exact ⟨f.1.1, s.1, rfl, hs, h.1, h.2⟩
+  exact ⟨f.val.val, s.val, rfl, hs, h.1, h.2⟩
 
 /-- At the vertex `b` whose photon field is contracted with `A(z)`, a 1PI contraction has an
 internal fermion line in and out of `b`. -/
 theorem IsOnePI.vertex_external_photon (hC : IsOnePI C) {b : Fin 3}
-    (hb : C.1.2 none = some (ps b)) :
-    (∃ s, s ≠ b ∧ C.1.1 (some (fv b)) = some (fv s)) ∧
-      ∃ t, t ≠ b ∧ C.1.1 (some (fv t)) = some (fv b) := by
+    (hb : C.val.2 none = some (ps b)) :
+    (∃ s, s ≠ b ∧ C.val.1 (some (fv b)) = some (fv s)) ∧
+      ∃ t, t ≠ b ∧ C.val.1 (some (fv t)) = some (fv b) := by
   obtain ⟨w, hw⟩ : ∃ w, b ≠ w := ⟨b + 1, by omega⟩
   obtain ⟨f₁, f₂, hne, h₁, h₂⟩ := hC.exists_crosses_ne hw
   rcases f₁ with f₁ | g₁
@@ -118,7 +120,7 @@ theorem IsOnePI.vertex_external_photon (hC : IsOnePI C) {b : Fin 3}
     rintro rfl
     exact hne (congrArg Sum.inl (Subtype.ext (hf₁.trans hf₂.symm)))
   rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
-  · exact absurd (fv_injective (Option.some_injective _ (C.1.1.injective
+  · exact absurd (fv_injective (Option.some_injective _ (C.val.1.injective
       (by rw [hs₁, hs₂, h₁, h₂])))) ht
   · rw [h₂] at hs₂ hst₂
     rw [h₁] at hs₁ hst₁
@@ -131,16 +133,16 @@ theorem IsOnePI.vertex_external_photon (hC : IsOnePI C) {b : Fin 3}
 /-- At the vertex `a` whose `Ψ_bar` is contracted with `Ψ(x)`, the `Ψ` of a 1PI contraction is
 contracted with the `Ψ_bar` of another vertex. -/
 theorem IsOnePI.vertex_external_psibar (hC : IsOnePI C) {a : Fin 3}
-    (ha : C.1.1 none = some (fv a)) : ∃ s, s ≠ a ∧ C.1.1 (some (fv a)) = some (fv s) := by
+    (ha : C.val.1 none = some (fv a)) : ∃ s, s ≠ a ∧ C.val.1 (some (fv a)) = some (fv s) := by
   obtain ⟨w, hw⟩ : ∃ w, a ≠ w := ⟨a + 1, by omega⟩
   obtain ⟨f₁, f₂, hne, h₁, h₂⟩ := hC.exists_crosses_ne hw
   have hinl : ∀ f : FermionLine C, Line.Crosses (Sum.inl f : Line C) a →
-      ∃ s, s ≠ a ∧ C.1.1 (some (fv a)) = some (fv s) := by
+      ∃ s, s ≠ a ∧ C.val.1 (some (fv a)) = some (fv s) := by
     intro f hf
     obtain ⟨t, s, -, hs, hst, h⟩ := FermionLine.exists_of_crosses_gauge3 f hf
     rcases h with h | h
     · rw [h, ← ha] at hs
-      exact absurd (C.1.1.injective hs) (Option.some_ne_none _)
+      exact absurd (C.val.1.injective hs) (Option.some_ne_none _)
     · rw [h] at hs hst
       exact ⟨s, hst, hs⟩
   rcases f₁ with f₁ | g₁
@@ -152,23 +154,23 @@ theorem IsOnePI.vertex_external_psibar (hC : IsOnePI C) {a : Fin 3}
 
 /-- A 1PI contraction of three gauge vertices is a vertex correction. -/
 theorem IsOnePI.exists_isChain (hC : IsOnePI C) : ∃ a b c, IsChain C a b c := by
-  obtain ⟨a, ha⟩ : ∃ a, C.1.1 none = some (fv a) := by
-    rcases option_fv_cases (C.1.1 none) with h | h
+  obtain ⟨a, ha⟩ : ∃ a, C.val.1 none = some (fv a) := by
+    rcases option_fv_cases (C.val.1 none) with h | h
     · exact absurd h hC.1
     · exact h
-  obtain ⟨b, hb⟩ : ∃ b, C.1.2 none = some (ps b) := by
-    rcases option_ps_cases (C.1.2 none) with h | h
-    · exact absurd h (C.2 none).2
+  obtain ⟨b, hb⟩ : ∃ b, C.val.2 none = some (ps b) := by
+    rcases option_ps_cases (C.val.2 none) with h | h
+    · exact absurd h (C.property none).2
     · exact h
-  obtain ⟨c, hc⟩ : ∃ c, C.1.1 (some (fv c)) = none := by
-    rcases option_fv_cases (C.1.1.symm none) with h | ⟨c, hc⟩
+  obtain ⟨c, hc⟩ : ∃ c, C.val.1 (some (fv c)) = none := by
+    rcases option_fv_cases (C.val.1.symm none) with h | ⟨c, hc⟩
     · exact absurd ((Equiv.symm_apply_eq _).mp h).symm hC.1
     · exact ⟨c, by rw [← hc, Equiv.apply_symm_apply]⟩
   obtain ⟨⟨s, hsb, hs⟩, ⟨t, -, ht⟩⟩ := hC.vertex_external_photon hb
   obtain ⟨s', hs'a, hs'⟩ := hC.vertex_external_psibar ha
   have hab : a ≠ b := by
     rintro rfl
-    exact Option.some_ne_none _ (C.1.1.injective (ht.trans ha.symm))
+    exact Option.some_ne_none _ (C.val.1.injective (ht.trans ha.symm))
   have hbc : b ≠ c := by
     rintro rfl
     rw [hs] at hc
@@ -180,7 +182,7 @@ theorem IsOnePI.exists_isChain (hC : IsOnePI C) : ∃ a b c, IsChain C a b c := 
   have hsc : s = c := by
     rcases fin_three_eq_or hab hbc hac s with h | h | h
     · rw [h] at hs
-      exact absurd (C.1.1.injective (hs.trans ha.symm)) (Option.some_ne_none _)
+      exact absurd (C.val.1.injective (hs.trans ha.symm)) (Option.some_ne_none _)
     · exact absurd h hsb
     · exact h
   rw [hsc] at hs
@@ -189,18 +191,18 @@ theorem IsOnePI.exists_isChain (hC : IsOnePI C) : ∃ a b c, IsChain C a b c := 
     · exact absurd h hs'a
     · exact h
     · rw [h, ← hs] at hs'
-      exact absurd (fv_injective (Option.some_injective _ (C.1.1.injective hs'))) hab
+      exact absurd (fv_injective (Option.some_injective _ (C.val.1.injective hs'))) hab
   rw [hs'b] at hs'
-  have hτ : C.1.2 (some (ps a)) = some (ps c) := by
-    have hτb : C.1.2 (some (ps b)) = none := by rw [← hb, (C.2 none).1]
-    rcases option_ps_cases (C.1.2 (some (ps a))) with h | ⟨y, hy⟩
+  have hτ : C.val.2 (some (ps a)) = some (ps c) := by
+    have hτb : C.val.2 (some (ps b)) = none := by rw [← hb, (C.property none).1]
+    rcases option_ps_cases (C.val.2 (some (ps a))) with h | ⟨y, hy⟩
     · rw [← hτb] at h
-      exact absurd (ps_injective (Option.some_injective _ (C.1.2.injective h))) hab
+      exact absurd (ps_injective (Option.some_injective _ (C.val.2.injective h))) hab
     · rcases fin_three_eq_or hab hbc hac y with h | h | h
       · rw [h] at hy
-        exact absurd hy (C.2 _).2
+        exact absurd hy (C.property _).2
       · rw [h, ← hb] at hy
-        exact absurd (C.1.2.injective hy) (Option.some_ne_none _)
+        exact absurd (C.val.2.injective hy) (Option.some_ne_none _)
       · rw [hy, h]
   exact ⟨a, b, c, hab, hbc, hac, ha, hs', hs, hc, hb, hτ⟩
 
@@ -215,7 +217,7 @@ theorem IsChain.isOnePI {a b c : Fin 3} (h : IsChain C a b c) : IsOnePI C := by
   obtain ⟨Lp, hLp⟩ : ∃ Lp : Line C, Line.ends Lp = (a, c) ∨ Line.ends Lp = (c, a) := by
     rcases lt_or_gt_of_ne hac with hlt | hlt
     · exact ⟨_, Or.inl (Line.ends_inr ⟨ps a, ps c, h6, by simp only [photonKey_ps]; omega⟩ h6)⟩
-    · have h6' : C.1.2 (some (ps c)) = some (ps a) := by rw [← h6, (C.2 _).1]
+    · have h6' : C.val.2 (some (ps c)) = some (ps a) := by rw [← h6, (C.property _).1]
       exact ⟨_, Or.inr (Line.ends_inr ⟨ps c, ps a, h6', by simp only [photonKey_ps]; omega⟩ h6')⟩
   have hab' : La ≠ Lb := fun h => hbc (congrArg Prod.fst (hLa.symm.trans (h ▸ hLb)))
   have hpa : Lp ≠ La := by
@@ -263,7 +265,7 @@ theorem isOnePI_iff_exists_isChain (C : Contraction gauge3) :
 /-- The fermion pairing of a vertex correction `c → b → a` is the 4-cycle
 `none ↦ a ↦ b ↦ c ↦ none`, a product of three transpositions. -/
 theorem IsChain.perm_eq {a b c : Fin 3} (h : IsChain C a b c) :
-    C.1.1 = Equiv.swap none (some (fv c)) * Equiv.swap none (some (fv b)) *
+    C.val.1 = Equiv.swap none (some (fv c)) * Equiv.swap none (some (fv b)) *
       Equiv.swap none (some (fv a)) := by
   obtain ⟨hab, hbc, hac, h1, h2, h3, h4, -, -⟩ := h
   ext1 x
@@ -303,10 +305,10 @@ theorem IsChain.ext {C' : Contraction gauge3} {a b c : Fin 3} (h : IsChain C a b
     (h' : IsChain C' a b c) : C = C' := by
   obtain ⟨hab, hbc, hac, h1, h2, h3, h4, h5, h6⟩ := h
   obtain ⟨-, -, -, h1', h2', h3', h4', h5', h6'⟩ := h'
-  have h7 : C.1.2 (some (ps b)) = none := by rw [← h5, (C.2 none).1]
-  have h7' : C'.1.2 (some (ps b)) = none := by rw [← h5', (C'.2 none).1]
-  have h8 : C.1.2 (some (ps c)) = some (ps a) := by rw [← h6, (C.2 _).1]
-  have h8' : C'.1.2 (some (ps c)) = some (ps a) := by rw [← h6', (C'.2 _).1]
+  have h7 : C.val.2 (some (ps b)) = none := by rw [← h5, (C.property none).1]
+  have h7' : C'.val.2 (some (ps b)) = none := by rw [← h5', (C'.property none).1]
+  have h8 : C.val.2 (some (ps c)) = some (ps a) := by rw [← h6, (C.property _).1]
+  have h8' : C'.val.2 (some (ps c)) = some (ps a) := by rw [← h6', (C'.property _).1]
   apply Subtype.ext
   apply Prod.ext <;> ext1 x
   · rcases option_fv_cases x with rfl | ⟨t, rfl⟩
@@ -329,7 +331,7 @@ theorem IsChain.unique {a b c a' b' c' : Fin 3} (h : IsChain C a b c)
   obtain ⟨-, -, -, h1', -, -, h4', h5', -⟩ := h'
   exact ⟨fv_injective (Option.some_injective _ (h1.symm.trans h1')),
     ps_injective (Option.some_injective _ (h5.symm.trans h5')),
-    fv_injective (Option.some_injective _ (C.1.1.injective (h4.trans h4'.symm)))⟩
+    fv_injective (Option.some_injective _ (C.val.1.injective (h4.trans h4'.symm)))⟩
 
 /-- There are six orderings of the three vertices. -/
 theorem card_distinct_triples :

@@ -31,11 +31,10 @@ def candidate25IndexedGrouped030MediumBasis : Fin 8 → BinaryWindowBasis :=
     sharedBinaryWindowBasisR128Via512, sharedBinaryWindowBasisR256Via512,
     sharedBinaryWindowBasisR128Via512, sharedBinaryWindowBasisR128Via512]
 
-/-- The candidate 25 indexed grouped 030 medium entry data used in the quadratic-form certificates.
--/
-def candidate25IndexedGrouped030MediumEntry (r : Fin 51) :
-    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
-  (#[⟨146, (1, 12, 37), 572, 0, ⟨-1, -9, -3, -3, 5, 13, 29⟩, 4, 4439, 11,
+/-- Chunk 0 of the table `candidate25IndexedGrouped030MediumEntry`. -/
+def candidate25IndexedGrouped030MediumEntryChunk0 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨146, (1, 12, 37), 572, 0, ⟨-1, -9, -3, -3, 5, 13, 29⟩, 4, 4439, 11,
             [(0, 0), (1, 0), (-1, 1), (0, 1), (-2, 1), (2, 0), (1, 1), (-2, 2), (-3, 1),
               (-1, 2), (-3, 2), (3, 0), (2, 1)],
             []⟩,
@@ -146,8 +145,12 @@ def candidate25IndexedGrouped030MediumEntry (r : Fin 51) :
           ⟨556, (4, 12, 28), 2177, 0, ⟨-1, -6, -3, -3, 5, 4, 29⟩, 5, 16892, 13,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (2, 1), (3, 0), (-2, 1),
               (3, 1), (-3, 1), (4, 0), (4, 1), (0, 2), (1, 2), (-1, 2), (2, 2), (5, 0)],
-            []⟩,
-          ⟨574, (5, 10, 32), 2252, 0, ⟨-1, -5, -3, -5, 5, 8, 29⟩, 5, 17474, 13,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate25IndexedGrouped030MediumEntry`. -/
+def candidate25IndexedGrouped030MediumEntryChunk1 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨574, (5, 10, 32), 2252, 0, ⟨-1, -5, -3, -5, 5, 8, 29⟩, 5, 17474, 13,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (1, 1), (-2, 1), (3, 0), (2, 1),
               (-3, 1), (4, 0), (3, 1), (-4, 1), (0, 2), (-1, 2), (5, 0), (-6, 1)],
             []⟩,
@@ -255,7 +258,15 @@ def candidate25IndexedGrouped030MediumEntry (r : Fin 51) :
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (3, 0), (-1, 1), (2, 1), (-2, 1),
               (3, 1), (4, 0), (-3, 1), (4, 1), (5, 0), (-4, 1), (5, 1), (0, 2), (1, 2),
               (-1, 2), (-5, 1)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 25 indexed grouped 030 medium entry data used in the quadratic-form certificates.
+-/
+def candidate25IndexedGrouped030MediumEntry (r : Fin 51) :
+    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
+    (
+        (candidate25IndexedGrouped030MediumEntryChunk0 ++
+          candidate25IndexedGrouped030MediumEntryChunk1).toArray :
         Array (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848)).getD
     r.val
     ⟨146, (1, 12, 37), 572, 0, ⟨-1, -9, -3, -3, 5, 13, 29⟩, 4, 4439, 11,

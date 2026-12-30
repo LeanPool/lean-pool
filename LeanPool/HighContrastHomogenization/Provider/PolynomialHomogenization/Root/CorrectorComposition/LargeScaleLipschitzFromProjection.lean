@@ -94,13 +94,13 @@ theorem exists_largeScaleLipschitz_of_goodScaleProjection (d : ℕ) [NeZero d]
                 GoodScale g c κc abar a x →
                 ∀ R : ℝ, x ≤ R →
                   ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                    MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-                    IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+                    MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+                    IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
                       ∀ r : ℝ, r ∈ Icc x R →
-                        weightedGradNorm (fun y ↦ a.1 y)
+                        weightedGradNorm (fun y ↦ a.val y)
                             (ellipsoid abar r) Du ≤
                           ENNReal.ofReal C *
-                            weightedGradNorm (fun y ↦ a.1 y)
+                            weightedGradNorm (fun y ↦ a.val y)
                               (ellipsoid abar R) Du := by
   intro g hg
   obtain ⟨Crec, cD, hCrec, hcD, hcDRange, hindexed⟩ :=

@@ -117,7 +117,7 @@ theorem gammaMap_single_emb {P : PolynomialSector 𝒯 N'} (hM : M.IsPolyCompati
   change _ = P.polyEmbed _
   have hmem : M.gammaMap x y (Pi.single (P.emb k) 1) ∈ P.subspace := by
     intro i hi
-    refine P.invariant (M.gamma x y).1 (M.gamma x y).2 _ (fun j hj => ?_) i hi
+    refine P.invariant (M.gamma x y).val (M.gamma x y).property _ (fun j hj => ?_) i hi
     simp [show j ≠ P.emb k from fun h => hj ⟨k, h.symm⟩]
   have hd : M.gammaMap x y (Pi.single (P.emb k) 1) -
       P.polyEmbed (polyTranslate (parabolicCoords (x - y)) (Pi.single k 1)) = 0 := by

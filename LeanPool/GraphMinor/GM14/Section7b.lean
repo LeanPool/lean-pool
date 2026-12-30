@@ -280,12 +280,12 @@ theorem isPreconnected_of_isPathBetween [T2Space S] {P : Drawing S} {v u : S}
     | cons h r =>
       exact absurd r.end_mem_support (List.nodup_cons.mp hW).1
   · obtain ⟨φ, -⟩ := isLine_of_isPathBetween hP hvu
-    have h_eq : P.U = (fun z => (φ z).1) '' univ := by
+    have h_eq : P.U = (fun z => (φ z).val) '' univ := by
       ext x
       exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, mem_univ _, by simp⟩,
-        fun ⟨z, _, hz⟩ => hz ▸ (φ z).2⟩
+        fun ⟨z, _, hz⟩ => hz ▸ (φ z).property⟩
     rw [h_eq]
-    exact isPreconnected_univ.image _ (continuous_subtype_val.comp φ.continuous).continuousOn
+    exact isPreconnected_univ.image _ (continuous_subtypeVal.comp φ.continuous).continuousOn
 
 /-- If `(A, B)` is a separation of `H.toHypergraph` and `P` is a path of `H` with initial vertex
 `v ∈ A.vertexSet` and `Disjoint P.V (A ∩ B).vertexSet`, then `P.V ⊆ A.vertexSet \ B.vertexSet`. -/

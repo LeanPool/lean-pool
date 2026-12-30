@@ -233,7 +233,7 @@ theorem cycleFun_expand {n : ℕ} (t : ℕ → ℂ)
     rw [show (∑ μ : Shape n, a μ • Shape.e P μ).coeff g =
         ∑ μ : Shape n, (a μ • Shape.e P μ).coeff g from by
       rw [MonoidAlgebra.coeff_sum]
-      exact Finsupp.finsetSum_apply _ _ _] at h
+      exact _root_.sum_apply _ _ _] at h
     rw [Finset.sum_congr rfl (fun μ _ => show
         (a μ • Shape.e P μ).coeff g =
           a μ * (Shape.e P μ).coeff g from

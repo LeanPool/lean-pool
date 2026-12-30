@@ -40,7 +40,7 @@ noncomputable def stepT (ν : Measure (RingSpace d β)) (z : Fin d → ℤ) (t :
 
 /-- `w` is the other end of the edge at `z` ringing at the next ring time. -/
 def StepP (ν : Measure (RingSpace d β)) (z : Fin d → ℤ) (t : ℝ) (w : Fin d → ℤ) : Prop :=
-  ∃ e ∈ Ez d z, e.1 = s(z, w) ∧ HasRing ν {e} ∧ nxt ν {e} t = nxt ν (Ez d z) t
+  ∃ e ∈ Ez d z, e.val = s(z, w) ∧ HasRing ν {e} ∧ nxt ν {e} t = nxt ν (Ez d z) t
 
 open scoped Classical in
 /-- The position after the jump. -/
@@ -69,7 +69,7 @@ theorem stepW_eq_iff (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) (hH : HasRing
   have hn : Nice ν := good_nice hν
   have hl := isLeast_nxt hn (Ez_finite z) t hH
   obtain ⟨e, he, hr⟩ := hl.1.2
-  obtain ⟨w0, hw0⟩ := Sym2.mem_iff_exists.mp (show z ∈ e.1 from he)
+  obtain ⟨w0, hw0⟩ := Sym2.mem_iff_exists.mp (show z ∈ e.val from he)
   have key : StepP ν z t w0 :=
     ⟨e, he, hw0, ⟨_, e, rfl, hr⟩, nxt_single_eq hν z t hH he hr⟩
   have hex : ∃ w, StepP ν z t w := ⟨w0, key⟩
@@ -95,14 +95,14 @@ theorem stepW_eq_iff (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) (hH : HasRing
 theorem step_spec (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) :
     t < stepT ν z t ∧ (∀ u, t < u → u < stepT ν z t → ¬ RingAt ν z u) ∧
       SwapRule ν (stepT ν z t) z (stepW ν z t) ∧
-      ((∃ e : Edge d, e.1 = s(z, stepW ν z t) ∧ Rings ν e (stepT ν z t)) ∨
+      ((∃ e : Edge d, e.val = s(z, stepW ν z t) ∧ Rings ν e (stepT ν z t)) ∨
         (stepT ν z t = t + 1 ∧ stepW ν z t = z ∧ ∀ u, ¬ RingAt ν z u)) := by
   have hn : Nice ν := good_nice hν
   by_cases hH : HasRing ν (Ez d z)
   · have hl := isLeast_nxt hn (Ez_finite z) t hH
     have hT : stepT ν z t = nxt ν (Ez d z) t := nxtJ_of_hasRing t hH
     obtain ⟨e, he, hr⟩ := hl.1.2
-    obtain ⟨w0, hw0⟩ := Sym2.mem_iff_exists.mp (show z ∈ e.1 from he)
+    obtain ⟨w0, hw0⟩ := Sym2.mem_iff_exists.mp (show z ∈ e.val from he)
     have hW : stepW ν z t = w0 :=
       (stepW_eq_iff hν z t hH w0).mpr ⟨e, he, hw0, ⟨_, e, rfl, hr⟩, nxt_single_eq hν z t hH he hr⟩
     rw [hT, hW]

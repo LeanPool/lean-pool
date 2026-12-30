@@ -149,7 +149,7 @@ theorem exists_enumerates (hκ : ℵ₁ ≤ κ) (hξ : ∀ γ, Served (ξs γ)) 
     refine (mk_le_mk_of_subset hsub).trans ((mk_iUnion_le _).trans ?_)
     have hfin : (⨆ i : (ctrl κ β).A0 × Omega1 × Kap κ,
         #((nbhdCol ξs i.1 i.2.1 i.2.2).t1 : Set (Stage κ))) ≤ ℵ₀ :=
-      ciSup_le' fun i ↦ (Finset.finite_toSet _).lt_aleph0.le
+      ciSup_le' fun i ↦ (Finset.finite_toSet _).mk_lt_aleph0.le
     have hι : #((ctrl κ β).A0 × Omega1 × Kap κ) ≤ κ := by
       simp only [mk_prod, lift_id, mk_ord_toType, hβ.card_A0]
       calc κ * (ℵ₁ * κ) ≤ κ * (κ * κ) := by gcongr

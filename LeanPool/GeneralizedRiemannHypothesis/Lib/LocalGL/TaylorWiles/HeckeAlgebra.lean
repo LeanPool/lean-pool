@@ -34,10 +34,10 @@ instance : FiniteDimensional ℂ (D.formsOfLevel L) := have ⟨_, χ, o, H⟩ :=
 
 noncomputable instance : Fintype (D.Eigensystem L) := by
   let vector (x : D.Eigensystem L) : D.formsOfLevel L :=
-    ⟨x.2.choose, x.2.choose_spec.1.2⟩
+    ⟨x.property.choose, x.property.choose_spec.1.2⟩
   have independent : LinearIndependent ℂ ((D.formsOfLevel L).subtype ∘ vector) :=
-    Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ x.2.choose_spec.1.1)
-      (fun x ↦ x.2.choose_spec.2)
+    Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ x.property.choose_spec.1.1)
+      (fun x ↦ x.property.choose_spec.2)
   exact Set.Finite.fintype (LinearIndependent.of_comp _ independent).finite
 
 omit [PadicIso ℓ] in
@@ -46,7 +46,7 @@ w ∤ ℓ, and, if w splits, each isotypic form of level L is spherical at w wit
 eigenvalues of its system. -/
 lemma eventually_isOffLevel : ∀ᶠ w in .cofinite, D.IsOffLevel (ℓ := ℓ) L w := by
   simpa [IsOffLevel, Set.toFinite, FG.of_finite, fun x : Isotypic V κ ↦ fg_induction (motive :=
-    fun U _ ↦ U ≤ x.1 → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
+    fun U _ ↦ U ≤ x.val → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
     (by simp [Isotypic.mem_iff_eventually]) (by simp_all [-Filter.eventually_cofinite]),
     -Filter.eventually_cofinite] using eventually_notMem_star_notMem ..
 
@@ -57,37 +57,62 @@ lemma formsOfLevel_le_levelSpace : D.formsOfLevel L ≤ levelSpace (V.formTransl
 /-- For a function t from systems to QBar_ℓ, a chosen endomorphism of the space of forms acting on
 the isotypic space of each system x by the scalar ι⁻¹(t(x)). -/
 @[irreducible] noncomputable def diagOp : End ℂ (V.forms κ) := DFinsupp.lsum ℕ
-    (fun x ↦ ιℓ.symm (t x) • x.1.1.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.1.1.subtype)).leftInverse
+    (fun x ↦ ιℓ.symm (t x) • x.val.val.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.val.val.subtype)).leftInverse
 
 omit [Finite J] in
-lemma diagOp_apply x {f} (m : f ∈ x.1.1) : diagOp t f =
+lemma diagOp_apply x {f} (m : f ∈ x.val.val) : diagOp t f =
   ιℓ.symm (t x) • f := by simp [diagOp, by simpa using (leftInverse_apply_of_inj
   (ker_eq_bot.2 Isotypic.iSupIndep_val.dfinsupp_lsum_injective) (.single x ⟨f, m⟩))]
 
 /-- The space `BaseLevel.formsOfLevel` is spanned by its eigenforms: a subspace N containing its
 intersection with every isotypic space of level L contains all of it. -/
-lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.1.1 ⊓ D.formsOfLevel L ≤ N) :
+lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.val.val ⊓ D.formsOfLevel L ≤
+    N) :
   D.formsOfLevel L ≤ N := (le_span_isSphericalOff _ formsOfLevel_le_levelSpace fun w _ a b _ _ h ↦
   ⟨D.map_mem_Y _ (fun _ ↦ by ext; simp_all [heckeSplit_comm_of_trivialOn]) h.1, fun k ↦ by
-  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.2), ← heckeSplit_comm_of_atPlace_mem,
+  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.property), ← heckeSplit_comm_of_atPlace_mem,
     levelSpace_le_sphericalAt a b (formsOfLevel_le_levelSpace h)]⟩).trans (span_le.2 fun _ ⟨a, _,
   h⟩ ↦ (exists_isotypic_of_isSphericalOff h).elim (H ⟨·, _, by tauto⟩ ⟨·.1, a⟩))
 
-lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈ x.1.1 → a y = b y) : a =
+lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈ x.val.val → a y =
+    b y) : a =
   b := a.ext fun y ↦ by simpa using formsOfLevel_le_of_eigensystem (N :=
-  (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.2
+  (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.property
+
+/-- The scalar operator of a function on systems preserves `BaseLevel.formsOfLevel`. -/
+lemma diagOp_mem_formsOfLevel : ∀ f ∈ D.formsOfLevel L, diagOp t f ∈ D.formsOfLevel L :=
+  formsOfLevel_le_of_eigensystem fun x _ ⟨p, q⟩ ↦
+    mem_comap.2 (diagOp_apply t x p ▸ smul_mem _ _ q)
+
+/-- Restricted scalar operators are multiplicative in the function on systems. -/
+lemma restrict_diagOp_mul (a b : D.Eigensystem L → PadicAlgCl ℓ) :
+    ((diagOp (a * b)).restrict (diagOp_mem_formsOfLevel (a * b)) : D.FormEnd L) =
+      (diagOp a).restrict (diagOp_mem_formsOfLevel a) *
+        (diagOp b).restrict (diagOp_mem_formsOfLevel b) :=
+  formEnd_ext fun x f m ↦ by
+    ext
+    simp [diagOp_apply _ x m, mul_left_comm, mul_assoc]
+
+/-- Restricted scalar operators are linear over O in the function on systems. -/
+lemma restrict_diagOp_smul (r : EllAdicIntegers) (a : D.Eigensystem L → PadicAlgCl ℓ) :
+    ((diagOp (r • a)).restrict (diagOp_mem_formsOfLevel (r • a)) : D.FormEnd L) =
+      r • (diagOp a).restrict (diagOp_mem_formsOfLevel a) :=
+  formEnd_ext fun x f m ↦ by
+    ext
+    simp [diagOp_apply _ x m, ← iota_ell_algebraMap, Algebra.smul_def, mul_assoc]
 
 /-- The O-algebra map sending a function t from systems to QBar_ℓ to the operator on
 `BaseLevel.formsOfLevel` L that multiplies forms of the system x by ι⁻¹(t(x)). -/
 noncomputable def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd
   L := by
-  use! fun t ↦ (diagOp t).restrict (formsOfLevel_le_of_eigensystem fun x f ⟨p, q⟩ ↦
-    mem_comap.2 (diagOp_apply t x p ▸ smul_mem _ _ q))
+  use! fun t ↦ (diagOp t).restrict (diagOp_mem_formsOfLevel t)
+  case map_mul' => exact restrict_diagOp_mul
+  case map_smul' => exact restrict_diagOp_smul
   all_goals
     intros
     exact formEnd_ext fun x f m ↦ by
       ext
-      simp [diagOp_apply _ x m, ← iota_ell_algebraMap, add_mul, mul_left_comm, mul_assoc]
+      simp [diagOp_apply _ x m, ← iota_ell_algebraMap, add_mul]
 
 /-- The Hecke algebra: functions t from systems to QBar_ℓ such that scaling the x-component by
 ι⁻¹(t(x)), for each system x, keeps integral forms of `BaseLevel.formsOfLevel` integral. -/
@@ -96,7 +121,7 @@ noncomputable def heckeAlgebra L := (D.integralEnd (J := J) L).comap systemActio
 /-- The O-algebra homomorphism sending t in the Hecke algebra to the lattice-preserving operator
 that multiplies forms of the system x by ι⁻¹(t(x)). -/
 noncomputable def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
-  (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.2)
+  (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.property)
 
 /-- The Hecke algebra is closed in the space of QBar_ℓ-valued functions on systems. -/
 lemma isClosed_heckeAlgebra :

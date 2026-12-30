@@ -108,7 +108,7 @@ theorem potentialTruncation_square_family_smooth (v : Space × ℝ → Space)
 /-- The continuous time map used to recover the original compact time interval. -/
 def sqrtTimeMap (T : ℝ) : C(Icc (0 : ℝ) T, Icc (0 : ℝ) (Real.sqrt T)) where
   toFun t := ⟨Real.sqrt t, Real.sqrt_nonneg _, Real.sqrt_le_sqrt t.property.2⟩
-  continuous_toFun := (Real.continuous_sqrt.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (Real.continuous_sqrt.comp continuous_subtypeVal).subtype_mk _
 
 @[simp] theorem sqrtTimeMap_apply (T : ℝ) (t : Icc (0 : ℝ) T) :
     (sqrtTimeMap T t : ℝ) = Real.sqrt t := rfl

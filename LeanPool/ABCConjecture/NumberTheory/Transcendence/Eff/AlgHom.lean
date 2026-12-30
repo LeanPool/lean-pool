@@ -109,7 +109,7 @@ local macro "ALGS " r:ident xs:(ppSpace ident)+ ", " b:term : term => do
 
 @[effect] theorem can_algHom_mk :
     Can (ALGS R A B, getE (@AlgHom.mk R A B _ _ _ _ _)) := by
-  eff_intro' R A B (f,h) _
+  eff_intro' R A B (f,h) _ _
   eff_apply h
 
 @[effect] theorem can_algHom_ofLinearMap :
@@ -191,7 +191,7 @@ local macro "ALGS " r:ident xs:(ppSpace ident)+ ", " b:term : term => do
   eff_apply h eff_fst
 
 @[effect] theorem can_algEquiv_toRingEquiv :
-    Can (ALGS R A B, getE (@AlgEquiv.toRingEquiv R A B _ _ _ _ _)) := by
+    Can (ALGS R A B, getE (@AlgEquiv.toRingEquiv R A B _ _ _ _ _ _)) := by
   eff_intro' R A B (f,h)
   eff_apply h
 
@@ -201,7 +201,7 @@ local macro "ALGS " r:ident xs:(ppSpace ident)+ ", " b:term : term => do
   eff_apply h
 
 @[effect] theorem can_algEquiv_toEquiv :
-    Can (ALGS R A B, getE (@AlgEquiv.toEquiv R A B _ _ _ _ _)) := by
+    Can (ALGS R A B, getE (@AlgEquiv.toEquiv R A B _ _ _ _ _ _)) := by
   eff_intro' R A B (f,h)
   eff_apply h
 
@@ -211,7 +211,7 @@ local macro "ALGS " r:ident xs:(ppSpace ident)+ ", " b:term : term => do
   eff_apply h eff_fst
 
 @[effect] theorem can_algEquiv_symm :
-    Can (ALGS R A B, getE (@AlgEquiv.symm R A B _ _ _ _ _)) := by
+    Can (ALGS R A B, getE (@AlgEquiv.symm R A B _ _ _ _ _ _)) := by
   eff_intro' R A B (f,h)
   eff_split
   · eff_apply h eff_snd
@@ -231,7 +231,7 @@ local macro "ALGS " r:ident xs:(ppSpace ident)+ ", " b:term : term => do
   eff
 
 @[effect] theorem can_algEquiv_trans :
-    Can (ALGS R A B C, getE (@AlgEquiv.trans R A B C _ _ _ _ _ _ _)) := by
+    Can (ALGS R A B C, getE (@AlgEquiv.trans R A B C _ _ _ _ _ _ _ _ _)) := by
   eff_intro' R A B C f g
   eff_change getE (f.toEquiv.trans g.toEquiv)
   eff

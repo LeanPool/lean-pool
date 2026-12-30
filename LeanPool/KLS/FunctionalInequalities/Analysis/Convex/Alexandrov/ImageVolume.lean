@@ -600,7 +600,7 @@ theorem le_neg_of_lower_alexandrov_bound {n : ℕ} (hn : 0 < n) {v : EuclideanSp
       linarith [hfr x hxf, hwfront x hxf]
   have hGempty : G = ∅ := by
     by_contra hGne
-    have hGnonempty : G.Nonempty := nonempty_iff_ne_empty.mpr hGne
+    have hGnonempty : G.Nonempty := Set.ne_empty_iff_nonempty.mp hGne
     have hGpos : 0 < (volume : Measure E) G := IsOpen.measure_pos volume hGopen hGnonempty
     have hGtop : (volume : Measure E) G < ∞ := hGb.measure_lt_top
     have hcomp : subgradientImage v G ⊆ subgradientImage w G :=
@@ -724,7 +724,7 @@ theorem subgradientImage_open_measure_of_compact_eq {E : Type*} [NormedAddCommGr
   let : LocallyCompactSpace G := hG.locallyCompactSpace
   let S : ℕ → Set E := fun n => Subtype.val '' compactCovering G n
   have hScompact (n : ℕ) : IsCompact (S n) :=
-    (isCompact_compactCovering G n).image continuous_subtype_val
+    (isCompact_compactCovering G n).image continuous_subtypeVal
   have hSmono : Monotone S := fun _ _ hij => Set.image_mono (compactCovering_subset G hij)
   have hSunion : (⋃ n, S n) = G := by
     change (⋃ n, Subtype.val '' compactCovering G n) = G
@@ -865,12 +865,12 @@ private lemma inverse_subgradient_isClosed {u : E → ℝ} (hu : Continuous u)
     IsClosed {x | ∃ p ∈ S, ∀ y, u x + ⟪p, y - x⟫ ≤ u y} := by
   let : CompactSpace S := isCompact_iff_compactSpace.mp hS
   let A : Set (S × E) :=
-    ⋂ y : E, {q | u q.2 + ⟪q.1.1, y - q.2⟫ ≤ u y}
+    ⋂ y : E, {q | u q.2 + ⟪q.1.val, y - q.2⟫ ≤ u y}
   have hA : IsClosed A := by
     refine isClosed_iInter fun y => ?_
     exact isClosed_le
       ((hu.comp continuous_snd).add
-        ((continuous_subtype_val.comp continuous_fst).inner
+        ((continuous_subtypeVal.comp continuous_fst).inner
           (continuous_const.sub continuous_snd)))
       continuous_const
   have himage :
@@ -878,7 +878,7 @@ private lemma inverse_subgradient_isClosed {u : E → ℝ} (hu : Continuous u)
     ext x
     constructor
     · rintro ⟨⟨p, z⟩, hz, rfl⟩
-      exact ⟨p.1, p.2, mem_iInter.mp hz⟩
+      exact ⟨p.val, p.property, mem_iInter.mp hz⟩
     · rintro ⟨p, hp, hx⟩
       exact ⟨(⟨p, hp⟩, x), mem_iInter.mpr hx, rfl⟩
   rw [← himage]
@@ -894,7 +894,7 @@ private lemma inverse_subgradient_measurableSet
   let : LocallyCompactSpace G := hG.locallyCompactSpace
   let S : ℕ → Set E := fun n => Subtype.val '' compactCovering G n
   have hScompact (n : ℕ) : IsCompact (S n) :=
-    (isCompact_compactCovering G n).image continuous_subtype_val
+    (isCompact_compactCovering G n).image continuous_subtypeVal
   have hSunion : (⋃ n, S n) = G := by
     change (⋃ n, Subtype.val '' compactCovering G n) = G
     rw [← image_iUnion, iUnion_compactCovering, image_univ, Subtype.range_coe]

@@ -132,8 +132,8 @@ admissible crossing.
 -/
 noncomputable def dataSet (π : RoadPair P g n) (φ : ℝ) (j k : ℤ)
     (x : World π.U (Bool × ℤ)) : Set MinData :=
-  {d | (copyWalk π (gridRoad g n φ (true, j)) x).1.1 d.1 = d.2.2.1 ∧
-    (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 d.2.1 = d.2.2.2.1 ∧
+  {d | (copyWalk π (gridRoad g n φ (true, j)) x).val.1 d.1 = d.2.2.1 ∧
+    (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 d.2.1 = d.2.2.2.1 ∧
     d.2.2.2.2.IsPath ∧ IsAdmissibleCrossing g n φ j k d.2.2.2.2}
 
 /-- The cost of a datum. -/

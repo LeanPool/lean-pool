@@ -267,9 +267,9 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 /-- The jet constant of the classical total flux. -/
 def fluxJetConst (P D H : ℕ) : ℝ :=
   ((∑ _l : Fin 2, (1 : ℝ)) +
-      ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.1 - 1), (2 : ℝ) ^ (P + 1)) +
+      ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.val - 1), (2 : ℝ) ^ (P + 1)) +
     ∑ _r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-      (2 : ℝ) ^ (P + 1) * wordLpConst (h u) (d.1 - 1)
+      (2 : ℝ) ^ (P + 1) * wordLpConst (h u) (d.val - 1)
 
 theorem fluxJetConst_nonneg (P D H : ℕ) : 0 ≤ fluxJetConst (h := h) P D H := by
   unfold fluxJetConst
@@ -293,9 +293,9 @@ theorem defectJetConst_nonneg (P D H : ℕ) : 0 ≤ defectJetConst (h := h) P D 
 bounded by `fluxJetConst P D H * Cco * A`. -/
 theorem classicalTotalFlux_jetBounded {D H P : ℕ} (hD : 2 ≤ D)
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {s Cco A : ℝ}
     (hCco : 0 ≤ Cco) (ha : JetBoundedBy (P + D) (a s) A)
@@ -306,15 +306,15 @@ theorem classicalTotalFlux_jetBounded {D H P : ℕ} (hD : 2 ≤ D)
       (fluxJetConst (h := h) P D H * (Cco * A)) := by
   have hA : 0 ≤ A := ha.nonneg
   -- the word jets and the first derivatives of the components
-  have hw : ∀ (u : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.1 - 1)),
+  have hw : ∀ (u : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.val - 1)),
       JetBoundedBy (P + 1) (orderedDerivative α (fun y => a s y u)) A := fun u d α => by
-    have hd := Finset.mem_Icc.1 d.2
-    exact ((ha.component u).mono (by omega : P + 1 + (d.1 - 1) ≤ P + D) le_rfl).word α
+    have hd := Finset.mem_Icc.1 d.property
+    exact ((ha.component u).mono (by omega : P + 1 + (d.val - 1) ≤ P + D) le_rfl).word α
   have hd1 : ∀ l : Fin 2, JetBoundedBy (P + 1)
       (fun x => fderiv ℝ (fun y => a s y v) x (basisVec l)) A := fun l =>
     ((ha.component v).mono (by omega : P + 1 + 1 ≤ P + D) le_rfl).fderiv_basis l
   -- the scalar coefficients of grade `0`
-  have hcoef : ∀ (d : Finset.Icc 2 D) (c : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)),
+  have hcoef : ∀ (d : Finset.Icc 2 D) (c : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)),
       ‖c‖ ≤ 1 → JetBoundedBy (P + 1) (fun x => AD d s x c j) Cco := fun d c hc =>
     (((hAD d).clm_comp (ContinuousLinearMap.apply ℝ (PiLp 2 (fun _ : Fin 2 => ℝ)) c)).piLp_component
       j).mono le_rfl (mul_le_of_le_one_left hCco ((norm_applyCLM_le c).trans hc))
@@ -326,10 +326,10 @@ theorem classicalTotalFlux_jetBounded {D H P : ℕ} (hD : 2 ≤ D)
       ((hd1 l).const_smul (Jm s j l)).mono le_rfl
         (by rw [one_mul]; exact mul_le_mul_of_nonneg_right (hJ j l) hA)
   have h2 : JetBoundedBy (P + 1)
-      (fun x => ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+      (fun x => ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
         (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) •
           orderedDerivative α (fun y => a s y v) x)
-      ((∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.1 - 1), (2 : ℝ) ^ (P + 1)) *
+      ((∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.val - 1), (2 : ℝ) ^ (P + 1)) *
         (Cco * A)) :=
     JetBoundedBy.sum_mul Finset.univ fun d _ =>
       JetBoundedBy.sum_const_mul Finset.univ fun α _ =>
@@ -339,15 +339,15 @@ theorem classicalTotalFlux_jetBounded {D H P : ℕ} (hD : 2 ≤ D)
       (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
         (CE r v u d s x (WithLp.toLp 2 fun α => orderedDerivative α (fun y => a s y u) x)) j)
       ((∑ _r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        (2 : ℝ) ^ (P + 1) * wordLpConst (h u) (d.1 - 1)) * (Cco * A)) :=
+        (2 : ℝ) ^ (P + 1) * wordLpConst (h u) (d.val - 1)) * (Cco * A)) :=
     JetBoundedBy.sum_mul _ fun r hr => JetBoundedBy.sum_mul Finset.univ fun u _ =>
       JetBoundedBy.sum_mul Finset.univ fun d _ =>
         (((hCE r hr v u d).clm_apply (JetBoundedBy.toLp (JetBoundedBy.of_components hA
-          (f := fun x (α : DerivativeWord2 (d.1 - 1)) => orderedDerivative α (fun y => a s y u) x)
+          (f := fun x (α : DerivativeWord2 (d.val - 1)) => orderedDerivative α (fun y => a s y u) x)
           fun α => hw u d α))).piLp_component j).mono le_rfl (mul_mul_mul_comm _ _ _ _).le
   have he : (fun x => classicalTotalFlux D H AD CE Jm a s v x j) = fun x =>
       ((∑ l : Fin 2, Jm s j l • fderiv ℝ (fun y => a s y v) x (basisVec l)) +
-        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) •
             orderedDerivative α (fun y => a s y v) x) +
       ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
@@ -364,9 +364,9 @@ and `|J(s)| ≤ Cco`, then the jets of order `≤ P` of the components of `g₁(
 `defectJetConst P D H * Cco * A`. -/
 theorem classicalDefectField_jetBounded {D H P : ℕ} (hD : 2 ≤ D) {b : ℝ → Vec 2 → Vec 2}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {s Cco A : ℝ}
     (hCco : 0 ≤ Cco) (ha : JetBoundedBy (P + D) (a s) A) (hb : JetBoundedBy P (b s) Cco)
@@ -399,9 +399,9 @@ theorem classicalDefectField_jetBounded {D H P : ℕ} (hD : 2 ≤ D) {b : ℝ �
 /-- **The classical defect field is linear** in the coarse field. -/
 theorem classicalDefectField_sub {b : ℝ → Vec 2 → Vec 2} {D H : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a a' : ℝ → Vec 2 → ∀ i, h i} {s : ℝ}
     (ha : ContDiff ℝ (D : ℕ∞) (a s)) (ha' : ContDiff ℝ (D : ℕ∞) (a' s)) (hD : 1 ≤ D)
@@ -424,11 +424,11 @@ theorem classicalDefectField_sub {b : ℝ → Vec 2 → Vec 2} {D H : ℕ}
     fun w q hq => (contDiff_pi.1 ha w).of_le (by exact_mod_cast hq)
   have hcd' : ∀ (w : ι) (q : ℕ), q ≤ D → ContDiff ℝ (q : ℕ∞) (fun y => a' s y w) :=
     fun w q hq => (contDiff_pi.1 ha' w).of_le (by exact_mod_cast hq)
-  have hword : ∀ (w : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.1 - 1)) (y : Vec 2),
+  have hword : ∀ (w : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.val - 1)) (y : Vec 2),
       orderedDerivative α (fun y => a s y w - a' s y w) y =
         orderedDerivative α (fun y => a s y w) y - orderedDerivative α (fun y => a' s y w) y :=
     fun w d α y => by
-      have hd : d.1 - 1 ≤ D := by have := Finset.mem_Icc.1 d.2; omega
+      have hd : d.val - 1 ≤ D := by have := Finset.mem_Icc.1 d.property; omega
       exact congrFun (AVRegularity.orderedDerivative_sub α (hcd w _ hd) (hcd' w _ hd)) y
   -- the flux of the difference is the difference of the fluxes
   have hflux : ∀ (u : ι) (k : Fin 2) (y : Vec 2),
@@ -468,9 +468,9 @@ the jets of order `≤ Pb` of `𝐛(s)`, those of order `≤ Pc` of `A_d(s)` and
 `|J(s)|`. -/
 theorem exists_coeff_jetBounded [Finite ι] {D H Pb Pc : ℕ} (b : ℝ → Vec 2 → Vec 2)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (s : ℝ)
     (hb : ContDiff ℝ (Pb : ℕ∞) (b s)) (hbp : AVenhance.IsZ2Periodic (b s))
@@ -584,7 +584,7 @@ theorem aestronglyMeasurable_massNormSq (K : ι → ℕ) (ρ : ℝ) (π : ι →
       rw [factorialWeightedJetCLM_apply, factorialWeightedJet_normSq]
     rw [e]
     exact (((factorialWeightedJetCLM ρ (K i)).continuous.comp
-      continuous_subtype_val).norm).pow 2
+      continuous_subtypeVal).norm).pow 2
   exact (hc.comp_aestronglyMeasurable (hq i)).const_mul _
 
 omit [∀ (i : ι), BorelSpace (E i)] [(i : ι) → MeasurableSpace (E i)] in

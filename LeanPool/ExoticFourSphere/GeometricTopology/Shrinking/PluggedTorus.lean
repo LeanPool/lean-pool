@@ -92,7 +92,7 @@ omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
 lemma crush_cont : Continuous (collapseMap (E := E) (F := F) h d) := by
   -- push continuity
   refine (Continuous.comp (show Continuous (push r : E×F→ E×F) from ?_)
-    continuous_subtype_val).subtype_mk _
+    continuous_subtypeVal).subtype_mk _
   unfold push radialScale
   fun_prop (disch :=
     first
@@ -296,8 +296,8 @@ lemma radiallyClosed_image : RadiallyClosed (collapseMap h d '' A) := by
 theorem collapsible : Collapsible A := by
   have e : centralDisk r ⊆ A := fun x h => p.contains_centralDisk _ h.1 h.2
   have F : RadiallyClosed (centralDisk r : Set B) := ⟨((isClosed_le ((continuous_fst.comp
-    continuous_subtype_val).norm)
-    continuous_const).inter (isClosed_eq (continuous_snd.comp continuous_subtype_val)
+    continuous_subtypeVal).norm)
+    continuous_const).inter (isClosed_eq (continuous_snd.comp continuous_subtypeVal)
       continuous_const)).isCompact,
     ⟨by simpa [center] using h.le, rfl⟩, fun x y t v a => ?_⟩
   · apply Collapsible.layer e (collapses_centralDisk h d)

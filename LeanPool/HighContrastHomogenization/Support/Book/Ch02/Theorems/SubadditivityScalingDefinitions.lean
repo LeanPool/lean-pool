@@ -49,7 +49,7 @@ structure DomainPartition {d : ℕ} (U : Domain d) where
       (U : Set (Vec d)) = openCubeSet root ∧
         ∃ e : Cell ≃ {R : TriadicCube d // R ∈ descendantsAtDepth root depth},
           ∀ i : Cell,
-            (cell i : Set (Vec d)) = openCubeSet ((e i).1) ∧
+            (cell i : Set (Vec d)) = openCubeSet ((e i).val) ∧
               weight i = ((Fintype.card Cell : ℝ)⁻¹)
 
 namespace DomainPartition

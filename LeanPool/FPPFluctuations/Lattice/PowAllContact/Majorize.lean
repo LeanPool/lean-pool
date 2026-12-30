@@ -28,7 +28,7 @@ theorem powAllContact_first_term {C B x r : ℝ} (hC : 0 ≤ C) (hB : 9 ≤ B)
   calc
     _ ≤ C * (2 * Real.exp x) ^ 6 * Real.exp ((6 / 5 : ℝ) * x) := by gcongr
     _ = (64 * C) * Real.exp (6 * x) * Real.exp ((6 / 5 : ℝ) * x) := by
-      rw [mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, ← Real.exp_natCast_mul]
       push_cast
       ring
     _ ≤ Real.exp x * Real.exp (6 * x) * Real.exp ((6 / 5 : ℝ) * x) := by gcongr

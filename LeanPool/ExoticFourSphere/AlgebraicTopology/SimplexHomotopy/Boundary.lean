@@ -40,7 +40,7 @@ lemma isClosed_faceUnion (U : Set (Fin (n + 1))) : IsClosed (faceUnion U) := by
  let Y (i : Fin (n + 1)) := {x : DomainSimplex n| x i = 0}; have H : faceUnion U = ⋃ i ∈ U, Y i
    := by ext; simp [Y, faceUnion]
  rw [H]; exact U.toFinite.isClosed_biUnion (fun x _ => isClosed_eq ((continuous_apply x).comp
-   continuous_subtype_val) continuous_const)
+   continuous_subtypeVal) continuous_const)
 lemma isClosed_boundary : IsClosed
     (boundary n) := by rw [← faceUnion_univ]; exact isClosed_faceUnion _
 lemma mem_range_facet (x : DomainSimplex (n + 1)) (i : Fin (n + 2)) : x ∈ range (facet i) ↔ x i = 0

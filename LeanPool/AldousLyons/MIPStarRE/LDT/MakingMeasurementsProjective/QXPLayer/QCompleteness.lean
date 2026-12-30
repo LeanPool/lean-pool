@@ -96,6 +96,27 @@ private lemma rankReduction_distance_eq {Outcome ι : Type*}
             rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
     _ = _ := by rw [hdiagQ_eq]
 
+private lemma two_sqrt_roundingToProjectiveError_le (ζ : Error) (hζ : 0 ≤ ζ) :
+    2 * Real.sqrt (roundingToProjectiveError ζ) ≤ 8 * zetaQuarterRoot ζ := by
+  have hsqrt_rpow :
+      Real.sqrt (ζ ^ (1 / (2 : Error))) = zetaQuarterRoot ζ := by
+    rw [Real.sqrt_eq_rpow, zetaQuarterRoot, ← Real.rpow_mul hζ]
+    congr 1
+    ring
+  have hsqrt_eq :
+      Real.sqrt (roundingToProjectiveError ζ) =
+        Real.sqrt (12 : Error) * zetaQuarterRoot ζ := by
+    dsimp [roundingToProjectiveError, spectralTruncationError]
+    rw [Real.sqrt_mul (by positivity), hsqrt_rpow]
+  have hzqr_nonneg : 0 ≤ zetaQuarterRoot ζ := zetaQuarterRoot_nonneg hζ
+  have hsqrt : Real.sqrt (12 : Error) ≤ 4 := by
+    have hsq : (Real.sqrt (12 : Error)) ^ 2 ≤ (4 : Error) ^ 2 := by norm_num
+    nlinarith [Real.sq_sqrt (show 0 ≤ (12 : Error) by positivity), hsq]
+  have hsqrt_bound : Real.sqrt (roundingToProjectiveError ζ) ≤ 4 * zetaQuarterRoot ζ := by
+    rw [hsqrt_eq]
+    exact mul_le_mul_of_nonneg_right hsqrt hzqr_nonneg
+  nlinarith
+
 /-- **Completeness of `Q`** (`lem:Q-completeness`).
 
 If `Q_a` is the rank-reduced family from `lem:projective-low-rank-sum`, then
@@ -275,26 +296,7 @@ lemma qCompleteness {Outcome : Type*}
     simpa [Real.rpow_one] using
       (Real.rpow_le_rpow_of_exponent_ge' hζ hζ1 (by positivity)
         (by norm_num : (1 : Error) ≥ 1 / 4))
-  have hround_term :
-      2 * Real.sqrt (roundingToProjectiveError ζ) ≤ 8 * zetaQuarterRoot ζ := by
-    have hsqrt_rpow :
-        Real.sqrt (ζ ^ (1 / (2 : Error))) = zetaQuarterRoot ζ := by
-      rw [Real.sqrt_eq_rpow, zetaQuarterRoot, ← Real.rpow_mul hζ]
-      congr 1
-      ring
-    have hsqrt_eq :
-        Real.sqrt (roundingToProjectiveError ζ) =
-          Real.sqrt (12 : Error) * zetaQuarterRoot ζ := by
-      dsimp [roundingToProjectiveError, spectralTruncationError]
-      rw [Real.sqrt_mul (by positivity), hsqrt_rpow]
-    have hzqr_nonneg : 0 ≤ zetaQuarterRoot ζ := zetaQuarterRoot_nonneg hζ
-    have hsqrt : Real.sqrt (12 : Error) ≤ 4 := by
-      have hsq : (Real.sqrt (12 : Error)) ^ 2 ≤ (4 : Error) ^ 2 := by norm_num
-      nlinarith [Real.sq_sqrt (show 0 ≤ (12 : Error) by positivity), hsq]
-    have hsqrt_bound : Real.sqrt (roundingToProjectiveError ζ) ≤ 4 * zetaQuarterRoot ζ := by
-      rw [hsqrt_eq]
-      exact mul_le_mul_of_nonneg_right hsqrt hzqr_nonneg
-    nlinarith
+  have hround_term := two_sqrt_roundingToProjectiveError_le ζ hζ
   calc
     ev ψ (QTotal data) = qMass := rfl
     _ ≥ diagA - 2 * Real.sqrt (roundingToProjectiveError ζ) := hq_lb
@@ -351,7 +353,7 @@ private lemma one_sub_spectralTruncationError_smul_le_sqrt
   have hxb : (x : Error) ≤ 1 + 2 * ε := by
     have := hspec_le x hx
     exact_mod_cast this
-  have hx_nonneg : 0 ≤ (x : Error) := by exact_mod_cast x.2
+  have hx_nonneg : 0 ≤ (x : Error) := by exact_mod_cast x.val_nonneg
   have hsq :
       ((c : Error) * (x : Error)) ^ (2 : Nat) ≤
         (Real.sqrt (x : Error)) ^ (2 : Nat) := by

@@ -92,7 +92,7 @@ theorem foldlem.vague {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
   have hKc : IsCompact K := hΦc.union (hΦc.image X4_continuous_reflectLast)
   have hK : IsClosed (Subtype.val ⁻¹' (⇑Ψ '' K) : Set D) :=
     (hKc.image_of_continuousOn (Ψ.continuousOn.mono (hKs.trans hSs))).isClosed.preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   have hψ : Continuous ψ := hΦ.add (hΦ.comp X4_continuous_reflectLast)
   have hψK {y : Fin (k + 1) → ℝ} (hy : ψ y ≠ 0) : y ∈ K := by
     by_contra hn
@@ -113,23 +113,23 @@ theorem foldlem.vague {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
     obtain ⟨y, hy, he⟩ := (closure_minimal hgs hK) hx
     have ht : (x : Fin (k + 1) → ℝ) ∈ Ψ.target := he ▸ Ψ.map_source (hSs (hKs hy))
     have hn : ∀ᶠ z : D in 𝓝 x, (z : Fin (k + 1) → ℝ) ∈ Ψ.target :=
-      (Ψ.open_target.preimage continuous_subtype_val).mem_nhds ht
+      (Ψ.open_target.preimage continuous_subtypeVal).mem_nhds ht
     have hc : ContinuousAt (fun z : D => ψ (Ψ.symm z)) x :=
       hψ.continuousAt.comp (((Ψ.continuousOn_symm.continuousAt
-        (Ψ.open_target.mem_nhds ht))).comp continuous_subtype_val.continuousAt)
+        (Ψ.open_target.mem_nhds ht))).comp continuous_subtypeVal.continuousAt)
     exact hc.congr (hn.mono fun z hz => (ite_eq_left hz).symm)
   have hgO {x : D} (hx : (x : Fin (k + 1) → ℝ) ∉ O) : g x = 0 := by
     by_cases ht : (x : Fin (k + 1) → ℝ) ∈ Ψ.target
     · rw [show g x = ψ (Ψ.symm x) from ite_eq_left ht]
       by_contra! hn
-      obtain ⟨z, hz, he⟩ := nonneg_mem_image hO (hKs (hψK hn)) (target_nonneg hO.1 ht x.2)
+      obtain ⟨z, hz, he⟩ := nonneg_mem_image hO (hKs (hψK hn)) (target_nonneg hO.1 ht x.property)
       have := congrArg (⇑Ψ) he
       rw [Ψ.right_inv (hO.2.1 hz).1, Ψ.right_inv ht] at this
       exact hx (this ▸ hz)
     · exact ite_eq_right ht
   have hOm : MeasurableSet (Subtype.val ⁻¹' O : Set D) := by
     obtain ⟨W, hW, rfl⟩ := hO.2.2
-    exact measurable_subtype_coe (hW.measurableSet.inter isClosed_closure.measurableSet)
+    exact measurable_subtypeVal (hW.measurableSet.inter isClosed_closure.measurableSet)
   obtain ⟨C, hC⟩ := hΦc.exists_bound_of_continuous hΦ
   have heq (μ : SignedMeasure D) :
       ∫ᵛ y, Φ y ∂<•(foldMeasure Ω Ψ O hO μ) = ∫ᵛ x, g x ∂<•μ := by
@@ -137,7 +137,7 @@ theorem foldlem.vague {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
       (s := S) (foldedPatch_isOpen Ω Ψ O hO).measurableSet
       (fun y hy => image_eq_zero_of_notMem_tsupport (fun hs => hy (hΦs hs)))]
     have h := (foldMeasure_integral Ω Ψ O hO μ Φ
-      (hΦ.comp continuous_subtype_val).measurable ⟨C, fun y _ => hC y⟩).2.2
+      (hΦ.comp continuous_subtypeVal).measurable ⟨C, fun y _ => hC y⟩).2.2
     refine h.trans ((VectorMeasure.setIntegral_congr_fun (fun x hx => ?_)).trans
       (VectorMeasure.setIntegral_eq_integral_of_forall_compl_eq_zero hOm (fun _ hx => hgO hx)))
     exact (ite_eq_left (hO.2.1 hx).1).symm

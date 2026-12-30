@@ -83,43 +83,30 @@ private theorem parabolicCylinder_two_subset_exterior
   linarith only [htri, hx₁, hdistlt]
 
 private theorem essLocal_all_inner_points_good
-    {u : ParabolicPoint → Vec3} {p : ParabolicPoint → ℝ}
-    (ε₀ : ℝ) (hε₀ : 0 < ε₀)
+    {u : ParabolicPoint → Vec3} {p : ParabolicPoint → ℝ} (ε₀ : ℝ) (hε₀ : 0 < ε₀)
     (hKregion : ∀ z ∈ closure (parabolicCylinder (0 : Vec3) 0 (1 / 2 : ℝ)),
-      vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧
-        z.2 ∈ Icc (-(1 / 4 : ℝ)) 0)
-    (hBlowup : ∀ (ε : ℝ), 0 < ε →
-      ∀ (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ),
-        x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ)) →
-        t₀ ∈ Icc (-(1 / 4 : ℝ)) 0 →
+      vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧ z.2 ∈ Icc (-(1 / 4 : ℝ)) 0)
+    (hBlowup : ∀ (ε : ℝ), 0 < ε → ∀ (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ),
+        x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ)) → t₀ ∈ Icc (-(1 / 4 : ℝ)) 0 →
         ¬ IsGoodPoint ε u p (x₀, t₀) →
         (∀ k, 0 < r k) → Tendsto r atTop (nhds 0) →
-        ∃ (U : ParabolicPoint → Vec3)
-          (DU : ParabolicPoint → Fin 3 → Vec3)
+        ∃ (U : ParabolicPoint → Vec3) (DU : ParabolicPoint → Fin 3 → Vec3)
           (q : ParabolicPoint → ℝ),
           Measurable U ∧
-          (∀ (R a : ℝ), 0 < R → a < 0 →
-            IsSuitableWeakSolution (vec3Ball 0 R) (Ioo a 0) 3
+          (∀ (R a : ℝ), 0 < R → a < 0 → IsSuitableWeakSolution (vec3Ball 0 R) (Ioo a 0) 3
               U DU q (0 : ParabolicPoint → Vec3)) ∧
-          (∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)),
-            ∀ i : Fin 3,
-              HasWeakGradientOn Set.univ
+          (∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)), ∀ i : Fin 3, HasWeakGradientOn Set.univ
                 (fun x : Vec3 => U (x, t) i)
                 (fun x : Vec3 => DU (x, t) i)) ∧
-          (∀ T : ℝ, 0 < T →
-            essSup (fun t : ℝ => eLpNorm
+          (∀ T : ℝ, 0 < T → essSup (fun t : ℝ => eLpNorm
               (fun x : Vec3 => vec3EuclideanNorm (U (x, t)))
               (3 : ℝ≥0∞) volume)
               (volume.restrict (Ioo (-T) 0)) < ⊤) ∧
-          (∀ T : ℝ, 0 < T →
-            MemLp q (3 / 2 : ℝ≥0∞)
+          (∀ T : ℝ, 0 < T → MemLp q (3 / 2 : ℝ≥0∞)
               (volume.restrict (spaceTimeSet Set.univ (Ioo (-T) 0)))) ∧
           HasZeroDistributionalVelocityTrace U ∧
-          (U =ᵐ[volume.restrict
-              (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 →
-            Tendsto (fun k =>
-              goodPointEnergy (blowupVelocity x₀ t₀ (r k) u)
-                (blowupPressure x₀ t₀ (r k) p) 0 0 1)
+          (U =ᵐ[volume.restrict (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 → Tendsto (fun k =>
+              goodPointEnergy (blowupVelocity x₀ t₀ (r k) u) (blowupPressure x₀ t₀ (r k) p) 0 0 1)
               atTop (nhds 0))) :
     ∀ z ∈ closure (parabolicCylinder (0 : Vec3) 0 (1 / 2 : ℝ)),
       IsGoodPoint ε₀ u p z := by
@@ -131,35 +118,27 @@ private theorem essLocal_all_inner_points_good
     simpa only [Set.mem_ofPred_eq, sub_zero] using hzregion.1
   have ht₀ : z.2 ∈ Icc (-(1 / 4 : ℝ)) 0 := hzregion.2
   obtain ⟨r, hr, hr0⟩ := goodPoint_bad_scale_sequence
-  have hbadEnergy := blowup_limit_bad_point_lower_bound
-    ε₀ u p z.1 z.2 r hx₀ ht₀ hnotgood hr hr0
-  have henergyContradiction
-      (hdecay : Tendsto (fun k =>
-        goodPointEnergy (blowupVelocity z.1 z.2 (r k) u)
-          (blowupPressure z.1 z.2 (r k) p) 0 0 1)
+  have hbadEnergy := blowup_limit_bad_point_lower_bound ε₀ u p z.1 z.2 r hx₀ ht₀ hnotgood hr hr0
+  have henergyContradiction (hdecay : Tendsto (fun k =>
+        goodPointEnergy (blowupVelocity z.1 z.2 (r k) u) (blowupPressure z.1 z.2 (r k) p) 0 0 1)
           atTop (nhds 0)) : False :=
     goodPoint_energy_decay_conflict hε₀ hbadEnergy hdecay
   apply henergyContradiction
-  obtain ⟨U, DU, q, hUmeas, hUSuitable, hUGrad, hUL3, hqLp,
-    hUtrace, hdecay⟩ :=
+  obtain ⟨U, DU, q, hUmeas, hUSuitable, hUGrad, hUL3, hqLp, hUtrace, hdecay⟩ :=
     hBlowup ε₀ hε₀ z.1 z.2 r hx₀ ht₀ hnotgood hr hr0
   apply hdecay
   have hSliceL3 : ∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)),
       MemLp (fun x : Vec3 => U (x, t)) (3 : ℝ≥0∞) volume :=
-    essLocal_slices_memLp_of_euclidean_essSup U hUmeas
-      (Ioo (-2 : ℝ) 0) (hUL3 2 (by norm_num))
+    essLocal_slices_memLp_of_euclidean_essSup U hUmeas (Ioo (-2 : ℝ) 0) (hUL3 2 (by norm_num))
   have hSliceDiv : ∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)),
       CKN.DistributionalDivergenceFree (fun x : Vec3 => U (x, t)) :=
-    essLocal_slices_divergenceFree_of_local_suitable
-      U DU q hUSuitable hSliceL3
-  have hUSuitableGlobal :
-      IsSuitableWeakSolution Set.univ (Ioo (-12 : ℝ) 0) 3 U DU q
+    essLocal_slices_divergenceFree_of_local_suitable U DU q hUSuitable hSliceL3
+  have hUSuitableGlobal : IsSuitableWeakSolution Set.univ (Ioo (-12 : ℝ) 0) 3 U DU q
         (0 : ParabolicPoint → Vec3) :=
     essLocal_globalSuitable_of_local U DU q hUSuitable (-12) (by norm_num)
   have hRegularTimes := timeProjection_regularNeighborhoods_of_suitable
     (Ioo (-12 : ℝ) 0) U DU q hUSuitableGlobal
-  have hRegularLocalVelocityBounds :=
-    essLocal_regularTimes_localVelocityBound hRegularTimes
+  have hRegularLocalVelocityBounds := essLocal_regularTimes_localVelocityBound hRegularTimes
   obtain ⟨εA, γA, C4, hεA, hγA, hγAle, hC4, hTheoremA⟩ :=
     epsilonRegularityL3_rescaled 3 (by norm_num)
   let J : Set ℝ := Ioo (-12 : ℝ) 0
@@ -173,13 +152,10 @@ private theorem essLocal_all_inner_points_good
   have hR₂ : 2 < R₂ := by dsimp [R₂]; exact_mod_cast (by omega : 2 < N + 3)
   let M : ℝ := C4 / 2
   have hM : 0 ≤ M := by dsimp [M]; positivity
-  have hUExteriorBound : ∀ (x₁ : Vec3) (t₁ : ℝ),
-      R₂ < vec3EuclideanNorm x₁ → t₁ ∈ Ioo (-2 : ℝ) 0 →
-      ∀ᵐ z ∂(volume.restrict (parabolicCylinder x₁ t₁ 1)),
-        vec3EuclideanNorm (U z) ≤ M := by
+  have hUExteriorBound : ∀ (x₁ : Vec3) (t₁ : ℝ), R₂ < vec3EuclideanNorm x₁ → t₁ ∈ Ioo (-2 : ℝ) 0 →
+      ∀ᵐ z ∂(volume.restrict (parabolicCylinder x₁ t₁ 1)), vec3EuclideanNorm (U z) ≤ M := by
     intro x₁ t₁ hx₁ ht₁
-    have hQ2time : parabolicCylinder x₁ t₁ 2 ⊆
-        spaceTimeSet Set.univ J := by
+    have hQ2time : parabolicCylinder x₁ t₁ 2 ⊆ spaceTimeSet Set.univ J := by
       intro z hz
       rcases (mem_parabolicCylinder.mp hz) with ⟨_hx, htlo, hthi⟩
       change z.1 ∈ Set.univ ∧ z.2 ∈ J
@@ -190,15 +166,13 @@ private theorem essLocal_all_inner_points_good
           simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using htlo
         linarith only [htime, ht₁.1]
       · exact lt_of_le_of_lt hthi ht₁.2
-    have hQ2tail := parabolicCylinder_two_subset_exterior N x₁ t₁
-      (by simpa [R₂] using hx₁)
+    have hQ2tail := parabolicCylinder_two_subset_exterior N x₁ t₁ (by simpa [R₂] using hx₁)
     have hmass : goodPointEnergy U q x₁ t₁ 2 < ENNReal.ofReal εA := by
       have hbound := hNtail N (le_rfl)
       have hprod := essLocal_setIntegral_eq_productTimeRestriction J
         (parabolicCylinder x₁ t₁ 2) hQ2time
         (fun z : Vec3 × ℝ =>
-          ENNReal.ofReal (vec3EuclideanNorm (U z)) ^ (3 : ℝ) +
-            ENNReal.ofReal |q z| ^ (3 / 2 : ℝ))
+          ENNReal.ofReal (vec3EuclideanNorm (U z)) ^ (3 : ℝ) + ENNReal.ofReal |q z| ^ (3 / 2 : ℝ))
       unfold goodPointEnergy
       change (∫⁻ z in parabolicCylinder x₁ t₁ 2,
         ENNReal.ofReal (vec3EuclideanNorm (U z)) ^ (3 : ℝ) +
@@ -216,15 +190,12 @@ private theorem essLocal_all_inner_points_good
     have hsmall : goodPointEnergy U q x₁ t₁ 2 *
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ 2) < ENNReal.ofReal εA := by
       calc
-        _ ≤ goodPointEnergy U q x₁ t₁ 2 * 1 :=
-          mul_le_mul_of_nonneg_left (by norm_num :
+        _ ≤ goodPointEnergy U q x₁ t₁ 2 * 1 := mul_le_mul_of_nonneg_left (by norm_num :
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ 2) ≤ 1) bot_le
         _ = goodPointEnergy U q x₁ t₁ 2 := by simp
         _ < ENNReal.ofReal εA := hmass
     obtain ⟨w, hwAE, hwBound, _hwHolder⟩ :=
-      hTheoremA Set.univ (Ioo (-12 : ℝ) 0) U DU q hUSuitableGlobal
-        x₁ t₁ 2 (by norm_num)
-        (by
+      hTheoremA Set.univ (Ioo (-12 : ℝ) 0) U DU q hUSuitableGlobal x₁ t₁ 2 (by norm_num) (by
           intro z hz
           rw [closure_parabolicCylinder (by norm_num : (0 : ℝ) < 2)] at hz
           rcases hz with ⟨_hx, ht⟩
@@ -259,10 +230,8 @@ private theorem essLocal_all_inner_points_good
       ∃ (Ω : Set Vec3) (I : Set ℝ), IsOpen Ω ∧ IsOpen I ∧
         closure (parabolicCylinder x₁ t₁ 1) ⊆ spaceTimeSet Ω I ∧
         IsSuitableWeakSolution Ω I 3 U DU q (0 : ParabolicPoint → Vec3) ∧
-        (∀ᵐ z ∂(volume.restrict (parabolicCylinder x₁ t₁ 1)),
-          vec3EuclideanNorm (U z) ≤ M) ∧
-        (∫⁻ z in parabolicCylinder x₁ t₁ 1,
-          ‖DU z‖ₑ ^ (2 : ℝ)) ≤ ENNReal.ofReal (E ^ 2) := by
+        (∀ᵐ z ∂(volume.restrict (parabolicCylinder x₁ t₁ 1)), vec3EuclideanNorm (U z) ≤ M) ∧
+        (∫⁻ z in parabolicCylinder x₁ t₁ 1, ‖DU z‖ₑ ^ (2 : ℝ)) ≤ ENNReal.ofReal (E ^ 2) := by
     intro x₁ t₁ _hx₁ ht₁
     refine ⟨Set.univ, Ioo (-12 : ℝ) 0, isOpen_univ, isOpen_Ioo, ?_,
       hUSuitableGlobal, hUExteriorBound x₁ t₁ _hx₁ ht₁,
@@ -271,27 +240,22 @@ private theorem essLocal_all_inner_points_good
     rw [closure_parabolicCylinder (by norm_num : (0 : ℝ) < 1)] at hz
     rcases hz with ⟨_hx, htI⟩
     change z.1 ∈ Set.univ ∧ z.2 ∈ Ioo (-12 : ℝ) 0
-    exact ⟨Set.mem_univ _, ⟨by linarith only [htI.1, ht₁.1],
-      lt_of_le_of_lt htI.2 ht₁.2⟩⟩
+    exact ⟨Set.mem_univ _, ⟨by linarith only [htI.1, ht₁.1], lt_of_le_of_lt htI.2 ht₁.2⟩⟩
   have hUSuitableT : IsSuitableWeakSolution Set.univ (Ioo (-4 * 3) 0) 3
       U DU q (0 : ParabolicPoint → Vec3) := by
     simpa only [show (-4 : ℝ) * 3 = -12 by norm_num] using hUSuitableGlobal
-  have hUL3T : essSup (fun t : ℝ => eLpNorm
-      (fun x : Vec3 => vec3EuclideanNorm (U (x, t)))
+  have hUL3T : essSup (fun t : ℝ => eLpNorm (fun x : Vec3 => vec3EuclideanNorm (U (x, t)))
       (3 : ℝ≥0∞) volume) (volume.restrict (Ioo (-4 * 3) 0)) < ⊤ := by
     simpa only [show (-4 : ℝ) * 3 = -12 by norm_num] using hUL3 12 (by norm_num)
-  obtain ⟨Cext, hCext, ω, Dω, D2ω, Dtω,
-    hωAE, hωCont, hωtop, hωbound, hωderiv, hωL2, hωineq⟩ :=
-    vorticityTopExtension 3 R₂ M E (by norm_num)
-      (lt_trans (by norm_num : (0 : ℝ) < 2) hR₂) hM hE
+  obtain ⟨Cext, hCext, ω, Dω, D2ω, Dtω, hωAE, hωCont, hωtop, hωbound, hωderiv, hωL2, hωineq⟩ :=
+    vorticityTopExtension 3 R₂ M E (by norm_num) (lt_trans (by norm_num : (0 : ℝ) < 2) hR₂) hM hE
       U DU q hUSuitableT hUL3T hUtrace hExteriorLocalData
   have hVorticityZero : ∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)),
       (fun x : Vec3 => weakVorticity DU (x, t)) =ᵐ[volume] 0 := by
     have hR₂pos : 0 < R₂ := lt_trans (by norm_num : (0 : ℝ) < 2) hR₂
     have hHalf := essLocal_exteriorVorticityZero_halfSpace R₂ Cext hR₂pos hCext
       ω Dω D2ω Dtω hωCont hωtop hωbound hωderiv hωL2 hωineq
-    have hseed : ∀ᵐ z ∂(volume.restrict
-        (spaceTimeSet {x : Vec3 | R₂ < x 2} (Ioo (-2 : ℝ) 0))),
+    have hseed : ∀ᵐ z ∂(volume.restrict (spaceTimeSet {x : Vec3 | R₂ < x 2} (Ioo (-2 : ℝ) 0))),
         weakVorticity DU z = 0 := by
       have hsub : spaceTimeSet {x : Vec3 | R₂ < x 2} (Ioo (-2 : ℝ) 0) ⊆
           spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0) := by
@@ -301,8 +265,7 @@ private theorem essLocal_all_inner_points_good
         have hz1' : R₂ < z.1 2 := hz1
         change R₂ < vec3EuclideanNorm z.1
         linarith only [hcoord, hz1', le_abs_self (z.1 2)]
-      have hmeas : MeasurableSet
-          (spaceTimeSet {x : Vec3 | R₂ < x 2} (Ioo (-2 : ℝ) 0)) :=
+      have hmeas : MeasurableSet (spaceTimeSet {x : Vec3 | R₂ < x 2} (Ioo (-2 : ℝ) 0)) :=
         (isOpen_spaceTimeSet _ _ (isOpen_lt continuous_const (continuous_apply 2))
           isOpen_Ioo).measurableSet
       filter_upwards [ae_restrict_of_ae_restrict_of_subset hsub hωAE,

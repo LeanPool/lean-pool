@@ -209,9 +209,9 @@ theorem realPlane_zeroResidual_model :
   have hcompLower : TauCeti.LinearPMap.SemiboundedBelow
       (TauCeti.LinearPMap.reducingRestriction A Uᗮ hred.orthogonal) 1 := by
     intro x
-    have hzero : ((x.1 : RealPlane)) = 0 :=
+    have hzero : ((x.val : RealPlane)) = 0 :=
       inner_self_eq_zero.mp
-        (Submodule.inner_right_of_mem_orthogonal (K := U) Submodule.mem_top x.1.2)
+        (Submodule.inner_right_of_mem_orthogonal (K := U) Submodule.mem_top x.val.property)
     have hx : x = 0 := Subtype.ext (Subtype.ext hzero)
     rw [hx]
     simp

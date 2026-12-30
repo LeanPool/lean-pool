@@ -62,7 +62,7 @@ theorem cycPath_prob_eq_srw {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpac
     filter_upwards [hgood] with ω hω
     funext s
     simp only [sub_zero]
-    exact (cycWalk_eq_cycPath hω s.1).symm
+    exact (cycWalk_eq_cycPath hω s.val).symm
   have hR' : Measurable fun ω => restrictIic b (canonical d N₀ ω) :=
     (measurable_restrictIic b).comp (measurable_canonical hN₀.measurable)
   have hE := measurable_extStop (d := d) b T hTb

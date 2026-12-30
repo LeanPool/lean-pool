@@ -22,7 +22,7 @@ theorem jointKernelTestPair_sub_kernel (K L : SchwartzMap JointKernelSpace ℂ)
     (f g : SpatialTestFunction) :
     jointKernelTestPair (K - L) f g = jointKernelTestPair K f g - jointKernelTestPair L f g := by
   unfold jointKernelTestPair
-  change (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * (K x - L x)).re = _
+  change (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * (K x - L x)).re = _
   simp only [mul_sub]
   rw [integral_sub (integrable_jointKernelTest K f g) (integrable_jointKernelTest L f g),
     Complex.sub_re]
@@ -34,7 +34,7 @@ theorem jointFieldKernelOperator_sub {μ : ℝ} (hμ : 0 < μ)
   apply Gaussian.completionOperator_eq_of_test_pairings
   intro u v
   simp only [sub_apply, inner_sub_right, jointFieldKernelOperator_pairing]
-  exact jointKernelTestPair_sub_kernel K L u.1.1 v.1.1
+  exact jointKernelTestPair_sub_kernel K L u.val.1 v.val.1
 
 theorem jointMomentumKernelOperator_sub {μ : ℝ} (hμ : 0 < μ)
     (p q : EuclideanSpace ℝ (Fin 3)) (K L : SchwartzMap JointKernelSpace ℂ) :
@@ -43,7 +43,7 @@ theorem jointMomentumKernelOperator_sub {μ : ℝ} (hμ : 0 < μ)
   apply Gaussian.completionOperator_eq_of_test_pairings
   intro u v
   simp only [sub_apply, inner_sub_right, jointMomentumKernelOperator_pairing]
-  exact jointKernelTestPair_sub_kernel K L u.1.2 v.1.2
+  exact jointKernelTestPair_sub_kernel K L u.val.2 v.val.2
 
 theorem jointFourFieldKernelOperator_sub {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3)))

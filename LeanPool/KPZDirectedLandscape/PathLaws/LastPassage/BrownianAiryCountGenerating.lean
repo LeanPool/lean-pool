@@ -226,7 +226,7 @@ theorem brownianChamberEntranceHistoryLaw_edge_fredholm_count (N k r : ℕ)
     let q (l : Fin (k + 1)) (v : ℝ) := ∏ j : Fin r, if u l j < v then z l j else 1
     let H (Y : Fin (k + 1) → BrownianChamber N) :=
       ∏ l : Fin (k + 1), ∏ j : Fin r, (z l j) ^
-        (Finset.univ.filter (fun i : Fin N => center l + Real.sqrt h * u l j < (Y l).1 i)).card
+        (Finset.univ.filter (fun i : Fin N => center l + Real.sqrt h * u l j < (Y l).val i)).card
     let K (x w : X) := Real.exp ((N : ℝ) * (s w.1 - s x.1)) *
       (Real.sqrt h / Real.sqrt (1 + 2 * y w.1 * h)) *
       hermiteExtendedFiniteKernel N (s w.1 - s x.1) (φ x.1 x.2) (φ w.1 w.2) * (1 - q w.1 w.2)
@@ -261,7 +261,7 @@ theorem brownianChamberEntranceHistoryLaw_edge_fredholm_count (N k r : ℕ)
   have hH (Y : Fin (k + 1) → BrownianChamber N) :
       (∏ l : Fin (k + 1), ∏ j : Fin r, (z l j) ^
         (Finset.univ.filter (fun i : Fin N =>
-          φ l (u l j) < (Y l).1 i / Real.sqrt (t l : ℝ))).card) = H Y := by
+          φ l (u l j) < (Y l).val i / Real.sqrt (t l : ℝ))).card) = H Y := by
     simp only [H, φ, div_lt_div_iff_of_pos_right (Real.sqrt_pos.mpr (htpos _))]
   -- Match the masks entrywise and cancel the exponential gauge in the determinant.
   have hdet (m : ℕ) (x : Fin m → X) :
@@ -511,7 +511,7 @@ theorem brownianMelonLaw_reversed_history (N k : ℕ) (t : ℕ → ℝ≥0)
     (brownianMelonLaw N : Measure (Fin N → NonnegativePath)).map
       (fun w (l : Fin (k + 1)) i => w (Fin.rev i) (t l)) =
       (brownianChamberEntranceHistoryLaw N t (k + 1)).map
-        (fun Y l => (Y l).1) := by
+        (fun Y l => (Y l).val) := by
   -- Push the melon onto positive paths, reversing the rows to put them in chamber order.
   let R (w : Fin N → NonnegativePath) :=
     brownianChamberEntrancePositiveRestrict (fun i => w (Fin.rev i))
@@ -582,12 +582,12 @@ theorem brownianMelonLaw_edge_fredholm_count (N k r : ℕ)
       (hq l).comp ((measurable_pi_apply i).comp (measurable_pi_apply l))
   let E (w : Fin N → NonnegativePath) (l : Fin (k + 1)) (i : Fin N) :=
     w (Fin.rev i) (t l)
-  let V (Y : Fin (k + 1) → BrownianChamber N) (l : Fin (k + 1)) := (Y l).1
+  let V (Y : Fin (k + 1) → BrownianChamber N) (l : Fin (k + 1)) := (Y l).val
   change Measure.map E _ = Measure.map V _ at hobs
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   -- The positive affine scale preserves strict tests and Fin.revPerm preserves their counts.
   have hh : 0 < Real.sqrt h := Real.sqrt_pos.mpr
     (Real.rpow_pos_of_pos (by exact_mod_cast hN) _)

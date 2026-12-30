@@ -33,10 +33,10 @@ namespace GeometricTriangulation
 variable {S : Type*} [TopologicalSpace S] (T : GeometricTriangulation S)
 
 private noncomputable def realizationVertex
-    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) :
+    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) :
     T.realization :=
   ⟨Pi.single v 1, single_mem_stdSimplex ℝ v, by
-    refine ⟨f.1, f.2, ?_⟩
+    refine ⟨f.val, f.property, ?_⟩
     intro w hw
     have hwv : w ≠ v := by
       intro h
@@ -46,8 +46,8 @@ private noncomputable def realizationVertex
 
 @[simp]
 private theorem realizationVertex_val
-    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) :
-    (T.realizationVertex v f hvf).1 = Pi.single v 1 :=
+    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) :
+    (T.realizationVertex v f hvf).val = Pi.single v 1 :=
   rfl
 
 private noncomputable def approachRatio (n : ℕ) : ℝ :=
@@ -75,7 +75,7 @@ private theorem tendsto_approachRatio :
           Filter.atTop (𝓝 0)))
 
 private noncomputable def approachPoint
-    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) (hwf : w ∈ f.1)
+    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) (hwf : w ∈ f.val)
     (n : ℕ) : T.realization :=
   ⟨AffineMap.lineMap (k := ℝ)
       (Pi.single v (1 : ℝ) : T.Vertex → ℝ)
@@ -89,14 +89,14 @@ private noncomputable def approachPoint
           stdSimplex ℝ T.Vertex :=
       (convex_stdSimplex ℝ T.Vertex).lineMap_mem
         (single_mem_stdSimplex ℝ v) (single_mem_stdSimplex ℝ w) hr
-    refine ⟨hstd, f.1, f.2, ?_⟩
+    refine ⟨hstd, f.val, f.property, ?_⟩
     intro u hu
     have huv : u ≠ v := fun h ↦ hu (h ▸ hvf)
     have huw : u ≠ w := fun h ↦ hu (h ▸ hwf)
     simp [AffineMap.lineMap_apply, huv, huw]⟩
 
 private theorem tendsto_approachPoint
-    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) (hwf : w ∈ f.1) :
+    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) (hwf : w ∈ f.val) :
     Filter.Tendsto (T.approachPoint v w f hvf hwf)
       Filter.atTop (𝓝 (T.realizationVertex v f hvf)) := by
   rw [tendsto_subtype_rng]
@@ -116,28 +116,28 @@ private theorem tendsto_approachPoint
     hcontinuous.continuousAt.tendsto.comp tendsto_approachRatio
 
 private theorem approachPoint_mem_faceCarrier
-    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) (hwf : w ∈ f.1)
+    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) (hwf : w ∈ f.val)
     (n : ℕ) :
-    T.approachPoint v w f hvf hwf n ∈ T.toIntrinsic.faceCarrier f.1 := by
+    T.approachPoint v w f hvf hwf n ∈ T.toIntrinsic.faceCarrier f.val := by
   intro u hu
   have huv : u ≠ v := fun h ↦ hu (h ▸ hvf)
   have huw : u ≠ w := fun h ↦ hu (h ▸ hwf)
   simp [approachPoint, AffineMap.lineMap_apply, huv, huw]
 
 private theorem approachPoint_ne_vertex
-    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) (hwf : w ∈ f.1)
+    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) (hwf : w ∈ f.val)
     (hvw : v ≠ w) (n : ℕ) :
     T.approachPoint v w f hvf hwf n ≠ T.realizationVertex v f hvf := by
   intro h
-  have hcoord := congrArg (fun x : T.realization ↦ x.1 w) h
+  have hcoord := congrArg (fun x : T.realization ↦ x.val w) h
   have hwv : w ≠ v := Ne.symm hvw
   simp [approachPoint, AffineMap.lineMap_apply, realizationVertex, hwv,
     approachRatio_pos n |>.ne'] at hcoord
 
 private theorem approachPoint_mem_openStar
-    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1) (hwf : w ∈ f.1)
+    (v w : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val) (hwf : w ∈ f.val)
     (hvw : v ≠ w) (n : ℕ) :
-    0 < (T.approachPoint v w f hvf hwf n).1 v := by
+    0 < (T.approachPoint v w f hvf hwf n).val v := by
   have hwv : w ≠ v := Ne.symm hvw
   simp only [approachPoint, AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add, Pi.add_apply,
     Pi.smul_apply, Pi.sub_apply, ne_eq, hwv, not_false_eq_true, Pi.single_eq_of_ne',
@@ -146,9 +146,9 @@ private theorem approachPoint_mem_openStar
   exact approachRatio_lt_one n
 
 private theorem exists_other_vertex
-    (v : T.Vertex) (f : T.Triangle) (_hvf : v ∈ f.1) :
-    ∃ w ∈ f.1, v ≠ w := by
-  have hcard : 1 < f.1.card := by
+    (v : T.Vertex) (f : T.Triangle) (_hvf : v ∈ f.val) :
+    ∃ w ∈ f.val, v ≠ w := by
+  have hcard : 1 < f.val.card := by
     rw [T.triangle_card f]
     decide
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hcard
@@ -158,19 +158,19 @@ private theorem exists_other_vertex
 
 private theorem card_inter_le_one_of_not_reachable
     (v : T.Vertex) (root q r : T.Triangle)
-    (hvq : v ∈ q.1) (hvr : v ∈ r.1)
+    (hvq : v ∈ q.val) (hvr : v ∈ r.val)
     (hq :
       Relation.ReflTransGen
         (TriangleFamily.FaceAdjacentAtVertex T.faces v) root q)
     (hr :
       ¬ Relation.ReflTransGen
         (TriangleFamily.FaceAdjacentAtVertex T.faces v) root r) :
-    (q.1 ∩ r.1).card ≤ 1 := by
+    (q.val ∩ r.val).card ≤ 1 := by
   by_contra hcard
-  have hlt : 1 < (q.1 ∩ r.1).card := by omega
+  have hlt : 1 < (q.val ∩ r.val).card := by omega
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hlt
   let w := if a = v then b else a
-  have hwinter : w ∈ q.1 ∩ r.1 := by
+  have hwinter : w ∈ q.val ∩ r.val := by
     dsimp [w]
     split
     · exact hb
@@ -198,13 +198,13 @@ private theorem card_inter_le_one_of_not_reachable
   exact hr (hq.tail hadj)
 
 private theorem vertexPoint_eq_realizationVertex_of_positive
-    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.1)
+    (v : T.Vertex) (f : T.Triangle) (hvf : v ∈ f.val)
     (u : T.toIntrinsic.UsedVertex)
-    (hpos : 0 < (T.toIntrinsic.vertexPoint u).1 v) :
+    (hpos : 0 < (T.toIntrinsic.vertexPoint u).val v) :
     T.toIntrinsic.vertexPoint u = T.realizationVertex v f hvf := by
-  have huv : u.1 = v := by
+  have huv : u.val = v := by
     by_contra hne
-    have : (T.toIntrinsic.vertexPoint u).1 v = 0 := by
+    have : (T.toIntrinsic.vertexPoint u).val v = 0 := by
       simp [Moise.IntrinsicTwoComplex.vertexPoint, hne]
     linarith
   apply Subtype.ext
@@ -226,12 +226,12 @@ theorem faces_isStrongVertexStarConnected
   · exact hfg
   let pR : T.realization := T.realizationVertex v f hvf
   let U : TopologicalSpace.Opens S :=
-    ⟨{x | 0 < (T.homeo.symm x).1 v}, by
+    ⟨{x | 0 < (T.homeo.symm x).val v}, by
       exact isOpen_lt continuous_const
         ((continuous_apply v).comp
-          (continuous_subtype_val.comp T.homeo.symm.continuous))⟩
+          (continuous_subtypeVal.comp T.homeo.symm.continuous))⟩
   let p : U := ⟨T.homeo pR, by
-    change 0 < (T.homeo.symm (T.homeo pR)).1 v
+    change 0 < (T.homeo.symm (T.homeo pR)).val v
     simp [pR, realizationVertex]⟩
   obtain ⟨c, _hcfaithful, hcore⟩ :=
     Moise.exists_moiseChart_core_mem_nhds U p
@@ -243,10 +243,10 @@ theorem faces_isStrongVertexStarConnected
   let Reach : T.Triangle → Prop :=
     fun q ↦ Relation.ReflTransGen Adj f q
   let C : T.Triangle → Set U :=
-    fun q ↦ {z | T.homeo.symm z.1 ∈ T.toIntrinsic.faceCarrier q.1}
+    fun q ↦ {z | T.homeo.symm z.val ∈ T.toIntrinsic.faceCarrier q.val}
   have hCclosed (q : T.Triangle) : IsClosed (C q) := by
-    exact (T.toIntrinsic.faceCarrier_closed q.1).preimage
-      (T.homeo.symm.continuous.comp continuous_subtype_val)
+    exact (T.toIntrinsic.faceCarrier_closed q.val).preimage
+      (T.homeo.symm.continuous.comp continuous_subtypeVal)
   let A : Set U := ⋃ q ∈ {q | Reach q}, C q
   let B : Set U := ⋃ q ∈ {q | ¬ Reach q}, C q
   have hAclosed : IsClosed A := by
@@ -257,8 +257,8 @@ theorem faces_isStrongVertexStarConnected
       (fun q _ ↦ hCclosed q)
   have hWcover : W ⊆ A ∪ B := by
     intro z hz
-    let x : T.realization := T.homeo.symm z.1
-    rcases x.2.2 with ⟨q, hq, hxq⟩
+    let x : T.realization := T.homeo.symm z.val
+    rcases x.property.2 with ⟨q, hq, hxq⟩
     let q' : T.Triangle := ⟨q, hq⟩
     by_cases hreach : Reach q'
     · left
@@ -271,44 +271,44 @@ theorem faces_isStrongVertexStarConnected
     simp only [A, B, Set.mem_iUnion, exists_prop] at hzA hzB
     obtain ⟨q, hqReach, hzq⟩ := hzA
     obtain ⟨r, hrReach, hzr⟩ := hzB
-    have hzpos : 0 < (T.homeo.symm z.1).1 v := z.2
-    have hvq : v ∈ q.1 := by
+    have hzpos : 0 < (T.homeo.symm z.val).val v := z.property
+    have hvq : v ∈ q.val := by
       by_contra hv
       have hzzero := hzq v hv
       linarith
-    have hvr : v ∈ r.1 := by
+    have hvr : v ∈ r.val := by
       by_contra hv
       have hzzero := hzr v hv
       linarith
-    have hcard : (q.1 ∩ r.1).card ≤ 1 :=
+    have hcard : (q.val ∩ r.val).card ≤ 1 :=
       T.card_inter_le_one_of_not_reachable v f q r hvq hvr hqReach hrReach
     have hzinter :
-        T.homeo.symm z.1 ∈ T.toIntrinsic.faceCarrier (q.1 ∩ r.1) := by
+        T.homeo.symm z.val ∈ T.toIntrinsic.faceCarrier (q.val ∩ r.val) := by
       rw [← T.toIntrinsic.faceCarrier_inter]
       exact ⟨hzq, hzr⟩
     obtain ⟨u, hu⟩ :=
       T.toIntrinsic.exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
         q Finset.inter_subset_left hcard hzinter
-    have huPos : 0 < (T.toIntrinsic.vertexPoint u).1 v := by
+    have huPos : 0 < (T.toIntrinsic.vertexPoint u).val v := by
       rw [← hu]
       exact hzpos
     have hup :
         T.toIntrinsic.vertexPoint u = T.realizationVertex v f hvf :=
       T.vertexPoint_eq_realizationVertex_of_positive v f hvf u huPos
-    have hzR : T.homeo.symm z.1 = pR := by
+    have hzR : T.homeo.symm z.val = pR := by
       exact hu.trans hup
     have hzp : z = p := by
       apply Subtype.ext
       apply T.homeo.symm.injective
       simpa [p] using hzR
     exact hzW.2 (by simp [hzp])
-  have exists_face_point (q : T.Triangle) (hvq : v ∈ q.1) :
+  have exists_face_point (q : T.Triangle) (hvq : v ∈ q.val) :
       ∃ z : U, z ∈ W ∧ z ∈ C q := by
     obtain ⟨w, hwq, hvw⟩ := T.exists_other_vertex v q hvq
     let zseq : ℕ → U := fun n ↦
       ⟨T.homeo (T.approachPoint v w q hvq hwq n), by
         change 0 <
-          (T.homeo.symm (T.homeo (T.approachPoint v w q hvq hwq n))).1 v
+          (T.homeo.symm (T.homeo (T.approachPoint v w q hvq hwq n))).val v
         simpa using T.approachPoint_mem_openStar v w q hvq hwq hvw n⟩
     have hzseq : Filter.Tendsto zseq Filter.atTop (𝓝 p) := by
       rw [tendsto_subtype_rng]
@@ -328,7 +328,7 @@ theorem faces_isStrongVertexStarConnected
     obtain ⟨n, hn⟩ := heventually.exists
     refine ⟨zseq n, ⟨hn, ?_⟩, ?_⟩
     · intro hnp
-      have hval : (zseq n).1 = p.1 :=
+      have hval : (zseq n).val = p.val :=
         congrArg Subtype.val (Set.mem_singleton_iff.mp hnp)
       have hhomeo :
           T.homeo (T.approachPoint v w q hvq hwq n) =
@@ -336,7 +336,7 @@ theorem faces_isStrongVertexStarConnected
         simpa [zseq, p, pR, realizationVertex] using hval
       exact T.approachPoint_ne_vertex v w q hvq hwq hvw n
         (T.homeo.injective hhomeo)
-    · change T.homeo.symm (zseq n).1 ∈ T.toIntrinsic.faceCarrier q.1
+    · change T.homeo.symm (zseq n).val ∈ T.toIntrinsic.faceCarrier q.val
       simpa [zseq] using T.approachPoint_mem_faceCarrier v w q hvq hwq n
   obtain ⟨za, hzaW, hzaC⟩ := exists_face_point f hvf
   obtain ⟨zb, hzbW, hzbC⟩ := exists_face_point g hvg

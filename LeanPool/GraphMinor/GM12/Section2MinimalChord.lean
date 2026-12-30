@@ -38,10 +38,10 @@ theorem exists_minimal_chord_between_components {S : Type*} [TopologicalSpace S]
       connectedComponentIn (F ∩ r) a ≠ connectedComponentIn (F ∩ r) b := by
   classical
   let A : Set r := (Subtype.val : r → S) ⁻¹' F
-  have hA : IsClosed A := hF.preimage continuous_subtype_val
+  have hA : IsClosed A := hF.preimage continuous_subtypeVal
   have hnot : ¬ IsPreconnected A := by
     intro hp
-    have hm := hp.image Subtype.val continuous_subtype_val.continuousOn
+    have hm := hp.image Subtype.val continuous_subtypeVal.continuousOn
     rw [Subtype.image_preimage_coe, inter_comm] at hm
     exact hdisconn hm
   rw [isPreconnected_closed_iff] at hnot
@@ -68,7 +68,7 @@ theorem exists_minimal_chord_between_components {S : Type*} [TopologicalSpace S]
   obtain ⟨s, t, hst, hsC, htD, hgap⟩ := exists_parameter_gap (hC.preimage hg)
     (hD.preimage hg) hCD h0 h1
   let q : unitInterval → S := fun u => (g u).val
-  have hq : Continuous q := continuous_subtype_val.comp hg
+  have hq : Continuous q := continuous_subtypeVal.comp hg
   have hqi : Function.Injective q := Subtype.val_injective.comp hgi
   have hsF : q s ∈ F ∩ r := ⟨hsC.1, (g s).property⟩
   have htF : q t ∈ F ∩ r := ⟨htD.1, (g t).property⟩

@@ -53,7 +53,7 @@ theorem lpsLeray_memLp_spatialDeriv_test {φ : Vec3 → ℝ} (hφ : ContDiff ℝ
 (`prop:lps-smoothing`). -/
 @[expose] def lpsTestGradient (φ : LpsTestFunction) : LpsL2Field :=
   WithLp.toLp 2 fun i =>
-    (lpsLeray_memLp_spatialDeriv_test φ.2.1 φ.2.2 i).toLp (spatialDeriv φ.1 i)
+    (lpsLeray_memLp_spatialDeriv_test φ.property.1 φ.property.2 i).toLp (spatialDeriv φ.val i)
 
 /-- The weakly divergence-free fields in `L²(ℝ³; ℝ³)`: the orthogonal
 complement of the test gradients (`prop:lps-smoothing`). -/
@@ -75,10 +75,10 @@ theorem lpsLeray_inner_toLp (f : Lp ℝ 2 (volume : Measure Vec3)) {ψ : Vec3 �
 
 /-- Pairing a field with a test gradient (`prop:lps-smoothing`). -/
 theorem lpsLeray_inner_testGradient (g : LpsL2Field) (φ : LpsTestFunction) :
-    inner ℝ g (lpsTestGradient φ) = ∑ i, ∫ x, g i x * spatialDeriv φ.1 i x := by
+    inner ℝ g (lpsTestGradient φ) = ∑ i, ∫ x, g i x * spatialDeriv φ.val i x := by
   rw [PiLp.inner_apply]
   exact Finset.sum_congr rfl fun i _ =>
-    lpsLeray_inner_toLp (g i) (lpsLeray_memLp_spatialDeriv_test φ.2.1 φ.2.2 i)
+    lpsLeray_inner_toLp (g i) (lpsLeray_memLp_spatialDeriv_test φ.property.1 φ.property.2 i)
 
 /-- Membership in the solenoidal subspace, tested on test gradients
 (`prop:lps-smoothing`). -/
@@ -111,7 +111,7 @@ theorem mem_lpsSolenoidal_iff (g : LpsL2Field) :
     exact h _
   · intro h φ
     rw [lpsLeray_inner_testGradient]
-    exact h φ.1 φ.2.1 φ.2.2
+    exact h φ.val φ.property.1 φ.property.2
 
 /-- Existence of convolutions of `L²` functions with continuous compactly
 supported kernels. -/
@@ -224,24 +224,24 @@ theorem lpsLeray_hasCompactSupport_reflect {θ : Vec3 → ℝ} (hθc : HasCompac
 theorem lpsConvField_testGradient {θ : Vec3 → ℝ} (hθ : Continuous θ)
     (hθc : HasCompactSupport θ) (φ : LpsTestFunction) :
     lpsConvField θ hθ hθc (lpsTestGradient φ) =
-      lpsTestGradient ⟨θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] φ.1,
-        lpsLeray_contDiff_conv_test hθ φ.2.1 φ.2.2,
-        lpsLeray_hasCompactSupport_conv hθc φ.2.2⟩ := by
+      lpsTestGradient ⟨θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] φ.val,
+        lpsLeray_contDiff_conv_test hθ φ.property.1 φ.property.2,
+        lpsLeray_hasCompactSupport_conv hθc φ.property.2⟩ := by
   ext i : 1
   rw [lpsConvField_apply]
   apply Lp.ext
   have hcongr : θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] ⇑((lpsTestGradient φ) i) =
-      θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] spatialDeriv φ.1 i :=
+      θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] spatialDeriv φ.val i :=
     convolution_congr (L := ContinuousLinearMap.lsmul ℝ ℝ) (h1 := EventuallyEq.rfl)
-      (h2 := MemLp.coeFn_toLp (lpsLeray_memLp_spatialDeriv_test φ.2.1 φ.2.2 i))
+      (h2 := MemLp.coeFn_toLp (lpsLeray_memLp_spatialDeriv_test φ.property.1 φ.property.2 i))
   filter_upwards [lpsConvL2_coeFn θ hθ hθc ((lpsTestGradient φ) i),
     MemLp.coeFn_toLp (lpsLeray_memLp_spatialDeriv_test
-      (lpsLeray_contDiff_conv_test hθ φ.2.1 φ.2.2)
-      (lpsLeray_hasCompactSupport_conv hθc φ.2.2) i)] with x hx hy
+      (lpsLeray_contDiff_conv_test hθ φ.property.1 φ.property.2)
+      (lpsLeray_hasCompactSupport_conv hθc φ.property.2) i)] with x hx hy
   change _ = ((lpsLeray_memLp_spatialDeriv_test
-      (lpsLeray_contDiff_conv_test hθ φ.2.1 φ.2.2)
-      (lpsLeray_hasCompactSupport_conv hθc φ.2.2) i).toLp _) x
-  rw [hx, hy, hcongr, lpsLeray_spatialDeriv_conv_test hθ φ.2.1 φ.2.2 i x]
+      (lpsLeray_contDiff_conv_test hθ φ.property.1 φ.property.2)
+      (lpsLeray_hasCompactSupport_conv hθc φ.property.2) i).toLp _) x
+  rw [hx, hy, hcongr, lpsLeray_spatialDeriv_conv_test hθ φ.property.1 φ.property.2 i x]
 
 /-- Convolution with a continuous compactly supported kernel preserves the
 solenoidal subspace (`prop:lps-smoothing`). -/

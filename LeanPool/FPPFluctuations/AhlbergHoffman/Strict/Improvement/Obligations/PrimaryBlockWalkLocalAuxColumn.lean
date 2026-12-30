@@ -146,10 +146,11 @@ variable {κG κ0 κ1 : ℤ}
 theorem band_window (hr : roundErr g n ≤ 1 / 2) (j k : ℤ) (z : World π.U (Bool × ℤ))
     (hz : Tracks π (wall g n φ j) z)
     (hl : -2 ≤ wallLevel g φ j k ∧ wallLevel g φ j k ≤ 1) :
-    ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ j) z).1.1 a)) 1 -
+    ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ j) z).val.1 a)) 1 -
       rowHeight g k| ≤
         bandWidth g →
-      (-3 : ℝ) ≤ (copyWalk π (wall g n φ j) z).1.2 a ∧ (copyWalk π (wall g n φ j) z).1.2 a ≤ 2 := by
+      (-3 : ℝ) ≤ (copyWalk π (wall g n φ j) z).val.2 a ∧ (copyWalk π (wall g n φ j) z).val.2 a ≤
+          2 := by
   intro a ha
   have := band_level g n φ j k hr _ hz a ha
   constructor <;> linarith [this.1, this.2, hl.1, hl.2]
@@ -219,7 +220,7 @@ theorem gLongWalk_shift (hA : Agree π φ i R w v κG κ0 κ1 (-3) 2) (hP : Para
   simp only [Option.map_some]
   obtain ⟨⟨hg1, hg2⟩, ⟨hg1', hg2'⟩, -, -⟩ := node_clocks hP hc0 hc1
   refine occSegment_shift κG fun c hc1' hc2' => ?_
-  have hmono := (copyWalk π (longRoad g n) w).2.2.1
+  have hmono := (copyWalk π (longRoad g n) w).property.2.1
   have a1 := hmono (Int.cast_le.mpr hc1' : (gj : ℝ) ≤ c)
   have a2 := hmono (Int.cast_le.mpr hc2' : (c : ℝ) ≤ gj')
   exact (CrossingTripLocal.agree_index_eq_left hA.long ⟨by linarith, by linarith⟩).1
@@ -228,14 +229,14 @@ theorem gLongWalk_shift (hA : Agree π φ i R w v κG κ0 κ1 (-3) 2) (hP : Para
 -/
 theorem gRowWalk_shift (hA : Agree π φ i R w v κG κ0 κ1 (-3) 2) (hP : Params π φ i (-3) 2) (upper :
   Bool)
-    (hb0 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ i) w).1.1 a)) 1 -
+    (hb0 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ i) w).val.1 a)) 1 -
         rowHeight g (primaryRow i upper)| ≤ bandWidth g →
-      (-3 : ℝ) ≤ (copyWalk π (wall g n φ i) w).1.2 a ∧ (copyWalk π (wall g n φ i) w).1.2 a ≤ 2)
-    (hb1 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ (i + 1)) w).1.1
+      (-3 : ℝ) ≤ (copyWalk π (wall g n φ i) w).val.2 a ∧ (copyWalk π (wall g n φ i) w).val.2 a ≤ 2)
+    (hb1 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ (i + 1)) w).val.1
       a)) 1 -
         rowHeight g (primaryRow i upper)| ≤ bandWidth g →
-      (-3 : ℝ) ≤ (copyWalk π (wall g n φ (i + 1)) w).1.2 a ∧ (copyWalk π (wall g n φ (i + 1))
-        w).1.2 a ≤ 2)
+      (-3 : ℝ) ≤ (copyWalk π (wall g n φ (i + 1)) w).val.2 a ∧ (copyWalk π (wall g n φ (i + 1))
+        w).val.2 a ≤ 2)
     (hmin : (crossingMinimizer π φ i (primaryRow i upper) w = none ∧
         crossingMinimizer π φ i (primaryRow i upper) (mergeWorld R w v) = none) ∨
       ∃ (t : CrossingTriple π φ i w) (t' : CrossingTriple π φ i (mergeWorld R w v)),
@@ -265,7 +266,7 @@ theorem gRowWalk_shift (hA : Agree π φ i R w v κG κ0 κ1 (-3) 2) (hP : Param
         occSegment (copyWalk π (wall g n φ i) w) wj t.1 := by
       rw [e1]
       refine occSegment_shift κ0 fun c hc1' hc2' => ?_
-      have hmono := (copyWalk π (wall g n φ i) w).2.2.1
+      have hmono := (copyWalk π (wall g n φ i) w).property.2.1
       have a1 := hmono (Int.cast_le.mpr hc1' : (wj : ℝ) ≤ c)
       have a2 := hmono (Int.cast_le.mpr hc2' : (c : ℝ) ≤ t.1)
       exact (CrossingTripLocal.agree_index_eq_left hA.wall0 ⟨by linarith, by linarith⟩).1
@@ -273,7 +274,7 @@ theorem gRowWalk_shift (hA : Agree π φ i R w v κG κ0 κ1 (-3) 2) (hP : Param
         occSegment (copyWalk π (wall g n φ (i + 1)) w) t.2.1 wj' := by
       rw [e2]
       refine occSegment_shift κ1 fun c hc1' hc2' => ?_
-      have hmono := (copyWalk π (wall g n φ (i + 1)) w).2.2.1
+      have hmono := (copyWalk π (wall g n φ (i + 1)) w).property.2.1
       have a1 := hmono (Int.cast_le.mpr hc1' : (t.2.1 : ℝ) ≤ c)
       have a2 := hmono (Int.cast_le.mpr hc2' : (c : ℝ) ≤ wj')
       exact (CrossingTripLocal.agree_index_eq_left hA.wall1 ⟨by linarith, by linarith⟩).1

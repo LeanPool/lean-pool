@@ -226,9 +226,9 @@ theorem exists_zpow_mul_zpow_hasLogOn {T : Type u} [TopologicalSpace T] {A B : S
     ((continuousOn_const.mul c1A).add (continuousOn_const.mul c2A))
     (((continuousOn_const.mul c1B).add (continuousOn_const.mul c2B)).add continuousOn_const)
     (fun x hx => by
-      simp only [e1A x hx, e2A x hx, exp_add, exp_int_mul])
+      simp only [e1A x hx, e2A x hx, exp_add, exp_intCast_mul])
     (fun x hx => by
-      simp only [e1B x hx, e2B x hx, exp_add, exp_int_mul, hexpc, mul_one]) ?_
+      simp only [e1B x hx, e2B x hx, exp_add, exp_intCast_mul, hexpc, mul_one]) ?_
   rw [hinter]
   rintro x (rfl | rfl)
   · simp only [c]
@@ -257,19 +257,19 @@ theorem hasLogOn_diff_point {T : Type u} [TopologicalSpace T] {F : Set T} (φ : 
     HasLogOn (F \ {x}) f := by
   set w : Circle := φ.symm ⟨x, hx⟩ * Circle.exp Real.pi with hw
   let u : ℝ → ℂ := fun t => f (φ (w * Circle.exp t) : T)
-  have hu : Continuous u := hf.comp_continuous (by fun_prop) fun t => (φ _).2
-  obtain ⟨l, hl, hul⟩ := hasLogOn_univ_of_ne_zero hu fun t => hne _ (φ _).2
+  have hu : Continuous u := hf.comp_continuous (by fun_prop) fun t => (φ _).property
+  obtain ⟨l, hl, hul⟩ := hasLogOn_univ_of_ne_zero hu fun t => hne _ (φ _).property
   have hlc : Continuous l := continuousOn_univ.mp hl
-  let c : (F \ {x} : Set T) → Circle := fun y => φ.symm ⟨y.1, y.2.1⟩ * w⁻¹
+  let c : (F \ {x} : Set T) → Circle := fun y => φ.symm ⟨y.val, y.property.1⟩ * w⁻¹
   have hc : Continuous c := by fun_prop
   have hsl : ∀ y, ((c y : Circle) : ℂ) ∈ slitPlane := by
     intro y
-    refine circle_mem_slitPlane fun h => y.2.2 ?_
+    refine circle_mem_slitPlane fun h => y.property.2 ?_
     have h1 : c y = Circle.exp Real.pi := by
       apply Circle.ext
       rw [h, Circle.coe_exp, exp_pi_mul_I]
-    have h2 : φ.symm ⟨y.1, y.2.1⟩ = φ.symm ⟨x, hx⟩ := by
-      have h3 : φ.symm ⟨y.1, y.2.1⟩ = c y * w := by simp [c]
+    have h2 : φ.symm ⟨y.val, y.property.1⟩ = φ.symm ⟨x, hx⟩ := by
+      have h3 : φ.symm ⟨y.val, y.property.1⟩ = c y * w := by simp [c]
       rw [h3, h1, hw, mul_comm, mul_assoc]
       have h4 : Circle.exp Real.pi * Circle.exp Real.pi = 1 := by
         rw [← Circle.exp_add, ← two_mul, Circle.exp_two_pi]
@@ -283,7 +283,7 @@ theorem hasLogOn_diff_point {T : Type u} [TopologicalSpace T] {F : Set T} (φ : 
     exact ContinuousAt.comp (f := fun y => ((c y : Circle) : ℂ)) (g := arg)
       (continuousAt_arg (hsl y)) hcc.continuousAt
   · have h1 := hul (arg (c y)) (mem_univ _)
-    have h2 : w * Circle.exp (arg (c y)) = φ.symm ⟨y.1, y.2.1⟩ := by
+    have h2 : w * Circle.exp (arg (c y)) = φ.symm ⟨y.val, y.property.1⟩ := by
       rw [Circle.exp_arg]
       simp [c]
     simp only [u, h2, Homeomorph.apply_symm_apply] at h1
@@ -311,8 +311,8 @@ private theorem semicircle_inter {s t : 𝕀} (h : Circle.exp (Real.pi * s) =
     (s = 0 ∧ t = 0) ∨ (s = 1 ∧ t = 1) := by
   obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp h
   have hpi := Real.pi_pos
-  have hs := s.2
-  have ht := t.2
+  have hs := s.property
+  have ht := t.property
   have hst : (s : ℝ) + t = 2 * m := by
     have : Real.pi * ((s : ℝ) + t) = Real.pi * (2 * m) := by linarith
     exact mul_left_cancel₀ hpi.ne' this
@@ -332,36 +332,36 @@ private theorem semicircle_inter {s t : 𝕀} (h : Circle.exp (Real.pi * s) =
 
 /-- The upper semicircle of the `O`-arc given by `φ`. -/
 noncomputable def upperArc (φ : Circle ≃ₜ F) : C(𝕀, ℂ) :=
-  ⟨fun t => (φ (Circle.exp (Real.pi * t))).1, by fun_prop⟩
+  ⟨fun t => (φ (Circle.exp (Real.pi * t))).val, by fun_prop⟩
 
 /-- The lower semicircle of the `O`-arc given by `φ`. -/
 noncomputable def lowerArc (φ : Circle ≃ₜ F) : C(𝕀, ℂ) :=
-  ⟨fun t => (φ (Circle.exp (-(Real.pi * t)))).1, by fun_prop⟩
+  ⟨fun t => (φ (Circle.exp (-(Real.pi * t)))).val, by fun_prop⟩
 
 theorem lowerArc_zero (φ : Circle ≃ₜ F) : lowerArc φ 0 = upperArc φ 0 := by
-  change (φ (Circle.exp (-(Real.pi * ((0 : 𝕀) : ℝ))))).1 = (φ (Circle.exp (Real.pi *
-    ((0 : 𝕀) : ℝ)))).1
+  change (φ (Circle.exp (-(Real.pi * ((0 : 𝕀) : ℝ))))).val = (φ (Circle.exp (Real.pi *
+    ((0 : 𝕀) : ℝ)))).val
   simp
 
 theorem lowerArc_one (φ : Circle ≃ₜ F) : lowerArc φ 1 = upperArc φ 1 := by
   have h3 : Circle.exp (-(Real.pi * ((1 : 𝕀) : ℝ))) = Circle.exp (Real.pi * ((1 : 𝕀) : ℝ)) :=
     Circle.exp_eq_exp.mpr ⟨-1, by push_cast; ring⟩
-  change (φ (Circle.exp (-(Real.pi * ((1 : 𝕀) : ℝ))))).1 = (φ (Circle.exp (Real.pi *
-    ((1 : 𝕀) : ℝ)))).1
+  change (φ (Circle.exp (-(Real.pi * ((1 : 𝕀) : ℝ))))).val = (φ (Circle.exp (Real.pi *
+    ((1 : 𝕀) : ℝ)))).val
   rw [h3]
 
 theorem range_upper_union_lower (φ : Circle ≃ₜ F) :
     range (upperArc φ) ∪ range (lowerArc φ) = F := by
   ext x
   constructor
-  · rintro (⟨t, rfl⟩ | ⟨t, rfl⟩) <;> exact (φ _).2
+  · rintro (⟨t, rfl⟩ | ⟨t, rfl⟩) <;> exact (φ _).property
   · intro hx
     obtain ⟨t, ht | ht⟩ := exists_semicircle (φ.symm ⟨x, hx⟩)
     · refine Or.inl ⟨t, ?_⟩
-      change (φ (Circle.exp (Real.pi * t))).1 = x
+      change (φ (Circle.exp (Real.pi * t))).val = x
       rw [← ht]; simp
     · refine Or.inr ⟨t, ?_⟩
-      change (φ (Circle.exp (-(Real.pi * t)))).1 = x
+      change (φ (Circle.exp (-(Real.pi * t)))).val = x
       rw [← ht]; simp
 
 theorem range_upper_inter_lower (φ : Circle ≃ₜ F) :
@@ -410,17 +410,17 @@ private theorem hasLogOn_semicircles (φ : Circle ≃ₜ F) {f : ℂ → ℂ} (h
     have := congr_arg Subtype.val h
     norm_num [m] at this
   constructor
-  · refine (hasLogOn_diff_point φ hf hne (x := lowerArc φ m) (φ _).2).mono ?_
+  · refine (hasLogOn_diff_point φ hf hne (x := lowerArc φ m) (φ _).property).mono ?_
     rintro _ ⟨t, rfl⟩
-    refine ⟨(φ _).2, fun h => ?_⟩
+    refine ⟨(φ _).property, fun h => ?_⟩
     have h' : Circle.exp (Real.pi * t) = Circle.exp (-(Real.pi * m)) :=
       φ.injective (Subtype.ext h)
     rcases semicircle_inter h' with ⟨-, h2⟩ | ⟨-, h2⟩
     · exact hm0 h2
     · exact hm1 h2
-  · refine (hasLogOn_diff_point φ hf hne (x := upperArc φ m) (φ _).2).mono ?_
+  · refine (hasLogOn_diff_point φ hf hne (x := upperArc φ m) (φ _).property).mono ?_
     rintro _ ⟨t, rfl⟩
-    refine ⟨(φ _).2, fun h => ?_⟩
+    refine ⟨(φ _).property, fun h => ?_⟩
     have h' : Circle.exp (Real.pi * m) = Circle.exp (-(Real.pi * t)) :=
       (φ.injective (Subtype.ext h)).symm
     rcases semicircle_inter h' with ⟨h2, -⟩ | ⟨h2, -⟩

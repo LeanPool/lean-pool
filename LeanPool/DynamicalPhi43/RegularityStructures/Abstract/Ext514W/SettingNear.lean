@@ -69,7 +69,7 @@ theorem ExtSettingWNear.gammaMap_single_mem (S : ExtSettingWNear M h N γ P I V 
     (hi : 𝒯.deg i < γ) (hVi : (Pi.single i 1 : ι → ℝ) ∈ V) (x y : ParabolicSpace) :
     M.gammaMap y x (Pi.single i 1) ∈ V ∧
       M.gammaMap y x (Pi.single i 1) ∈ lowerSubspace 𝒯.deg γ :=
-  ⟨S.sector.invariant _ (M.gamma y x).2 _ hVi,
+  ⟨S.sector.invariant _ (M.gamma y x).property _ hVi,
     (M.isGradedUnipotent_gammaMap y x).map_lowerSubspace (single_mem_lowerSubspace hi 1)⟩
 
 /-- A nonzero coordinate `τ_j` of `τ = Γ_{yx} e_i` has `e_j ∈ V`, `deg j ≤ deg i`. -/

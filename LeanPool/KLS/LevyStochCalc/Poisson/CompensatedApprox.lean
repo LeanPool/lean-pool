@@ -167,7 +167,7 @@ lemma exists_truncate_close (h_meas : Measurable (fun p : Ω × ℝ × E => φ p
       (‖ψ ω s e‖₊ : ℝ≥0∞) ^ 2 ∂ν ∂volume ∂P < ⊤ := by
     refine lt_of_le_of_lt ?_ h_sq_int
     refine lintegral_mono fun ω => lintegral_mono fun s => lintegral_mono fun e => ?_
-    exact pow_le_pow_left' (nnnorm_clip_le (Nat.cast_nonneg M) _) 2
+    exact pow_le_pow_left (nnnorm_clip_le (Nat.cast_nonneg M) _) 2
   obtain ⟨j, hj⟩ := ((mark_truncation_L2_converges ψ hψ_meas hψ_sq
     (measurableSet_spanningSets ν) (iUnion_spanningSets ν)).eventually (Iio_mem_nhds hε4)).exists
   set S : Set E := ⋃ m ∈ Finset.range j, spanningSets ν m with hS

@@ -61,7 +61,8 @@ private theorem double_measure_union_exp_le {Ω : Type*} [MeasurableSpace Ω] (P
 theorem double_flat_attained_integrable (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤ μ.1 (pt2 0 1) -
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤
+        μ.val (pt2 0 1) -
       κ)
     (a a' x : ℤ) (ha : 2 ≤ |a' - a|) :
     (∀ k : ℕ, Integrable (fun ω => |(regFlat μ t b a a' x ω).toReal| ^ k) P) ∧
@@ -100,7 +101,7 @@ theorem double_flat_attained_integrable (F : Measure ℝ≥0) [IsProbabilityMeas
   let ζ := regHeightSelector f x
   let ρ := stripRestrict (min a a') (max a a')
   have hmζ : Measurable ζ := regHeightSelector_measurable hmf x
-  have hmρ : Measurable ρ := measurable_pi_iff.mpr fun e => measurable_pi_apply e.1
+  have hmρ : Measurable ρ := measurable_pi_iff.mpr fun e => measurable_pi_apply e.val
   have hgood (n : ℕ) (ω : Config 1) (hn : ω ∉ E n) :
       (∀ y : ℤ, ((c * |(y : ℝ) - x| - (B + n) : ℝ) : EReal) ≤
         regStripCost μ t b a a' x y ω) ∧
@@ -145,7 +146,8 @@ theorem double_flat_attained_integrable (F : Measure ℝ≥0) [IsProbabilityMeas
 private theorem double_flat_ae_bot_lt (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤ μ.1 (pt2 0 1) -
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤
+        μ.val (pt2 0 1) -
       κ) :
     ∀ᵐ ω ∂P, ∀ a : ℤ, 2 ≤ a → ⊥ < regFlat μ t b 0 a 0 ω := by
   rw [ae_all_iff]
@@ -294,7 +296,8 @@ at every positive multiple of the width. -/
 theorem double_exists_greedy_strip_crossings (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤ μ.1 (pt2 0 1) -
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤
+        μ.val (pt2 0 1) -
     κ)
     (n : ℕ) (hn : 2 ≤ n) :
     ∃ Y : ℕ → Config 1 → ℤ,

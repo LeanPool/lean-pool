@@ -513,17 +513,13 @@ theorem measureReal_shellSensitivityFailure_le (M : ABKModel d) {Ccg : ℝ}
   have hg : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hgq : M.gamma ≤ 1 / 4 := M.shellPrefix.gamma_le_quarter
   have hnkR : (n : ℝ) + 1 ≤ (k : ℝ) := by exact_mod_cast hnk
-  have hpgap : scaleGapPos Q.scale n = (n : ℝ) - (Q.scale : ℝ) :=
-    scaleGapPos_of_le hmn
-  have hsqc : (0 : ℝ) < Real.sqrt (Algsuperdiff.Section3.Disorder.cstar M) :=
-    Real.sqrt_pos.2 hc
+  have hpgap : scaleGapPos Q.scale n = (n : ℝ) - (Q.scale : ℝ) := scaleGapPos_of_le hmn
+  have hsqc : (0 : ℝ) < Real.sqrt (Algsuperdiff.Section3.Disorder.cstar M) := Real.sqrt_pos.2 hc
   have hsqg : (0 : ℝ) < (Real.sqrt M.gamma)⁻¹ := inv_pos.2 (Real.sqrt_pos.2 hg)
   -- the amplitude of `e.nabla.jk.O` at the cube, and the square root of the rate
-  have hApos : (0 : ℝ) <
-      (3 : ℝ) ^ (Q.scale : ℝ) * (3 : ℝ) ^ ((M.gamma - 1) * (k : ℝ)) :=
+  have hApos : (0 : ℝ) < (3 : ℝ) ^ (Q.scale : ℝ) * (3 : ℝ) ^ ((M.gamma - 1) * (k : ℝ)) :=
     mul_pos (three_rpow_pos _) (three_rpow_pos _)
-  have hBpos : (0 : ℝ) < (1 / 60 : ℝ) *
-      ((sensitivityConstMax d)⁻¹ * Ccg⁻¹ *
+  have hBpos : (0 : ℝ) < (1 / 60 : ℝ) * ((sensitivityConstMax d)⁻¹ * Ccg⁻¹ *
         Real.sqrt (Algsuperdiff.Section3.Disorder.cstar M) *
         (Real.sqrt M.gamma)⁻¹) *
       (3 : ℝ) ^ ((1 / 2 : ℝ) * scaleGapPos Q.scale n) *
@@ -532,8 +528,7 @@ theorem measureReal_shellSensitivityFailure_le (M : ABKModel d) {Ccg : ℝ}
     have h2 := three_rpow_pos ((1 / 2 : ℝ) * ((k : ℝ) - (n : ℝ)))
     positivity
   -- the square of `B` is the displayed rate at this shell
-  have hBsq : ((1 / 60 : ℝ) *
-      ((sensitivityConstMax d)⁻¹ * Ccg⁻¹ *
+  have hBsq : ((1 / 60 : ℝ) * ((sensitivityConstMax d)⁻¹ * Ccg⁻¹ *
         Real.sqrt (Algsuperdiff.Section3.Disorder.cstar M) *
         (Real.sqrt M.gamma)⁻¹) *
       (3 : ℝ) ^ ((1 / 2 : ℝ) * scaleGapPos Q.scale n) *
@@ -605,9 +600,7 @@ theorem measureReal_shellSensitivityFailure_le (M : ABKModel d) {Ccg : ℝ}
                 (3 : ℝ) ^ (-(1 / 5 : ℝ) * ((k : ℝ) - (n : ℝ)))) *
               (2 * (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)) :=
             mul_le_mul_of_nonneg_left hsigma hfacpos
-        _ = (1 / 5 : ℝ) *
-              ((sensitivityConstMax d)⁻¹ *
-                ((1 / 2 : ℝ) * Ccg⁻¹ *
+        _ = (1 / 5 : ℝ) * ((sensitivityConstMax d)⁻¹ * ((1 / 2 : ℝ) * Ccg⁻¹ *
                   (3 : ℝ) ^ (-(1 / 2 : ℝ) * scaleGapPos Q.scale n) *
                   ((Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)))) *
               (3 : ℝ) ^ (-(1 / 5 : ℝ) * ((k : ℝ) - (n : ℝ))) := by ring

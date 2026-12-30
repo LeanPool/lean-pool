@@ -142,40 +142,41 @@ theorem isAnchored_of_line {Γ : Painting S} {K : Drawing S} {a b : S} (hl : IsL
     (hb : b ∈ Γ.V) : IsAnchored Γ K := by
   obtain ⟨f, rfl, rfl⟩ := hl
   intro u x hx hne
-  have hc : Continuous fun t ↦ (f t).1 := continuous_subtype_val.comp f.continuous
+  have hc : Continuous fun t ↦ (f t).val := continuous_subtypeVal.comp f.continuous
   let p := f.symm ⟨x, hx⟩
-  have hp : (f p).1 = x := by simp [p]
+  have hp : (f p).val = x := by simp [p]
   by_cases hu : u ∈ K.U
   · let q := f.symm ⟨u, hu⟩
-    have hq : (f q).1 = u := by simp [q]
-    have hinj : ∀ t, (f t).1 = u → t = q := fun t ht ↦ f.injective (Subtype.ext (ht.trans hq.symm))
+    have hq : (f q).val = u := by simp [q]
+    have hinj : ∀ t, (f t).val = u → t = q :=
+        fun t ht ↦ f.injective (Subtype.ext (ht.trans hq.symm))
     rcases le_total p q with hpq | hpq
-    · refine ⟨(fun t ↦ (f t).1) '' Iic p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Iic.image _
+    · refine ⟨(fun t ↦ (f t).val) '' Iic p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Iic.image _
       hc.continuousOn,
-        ⟨(f 0).1, ⟨0, unitInterval.nonneg _, rfl⟩, ha⟩⟩
+        ⟨(f 0).val, ⟨0, unitInterval.nonneg _, rfl⟩, ha⟩⟩
       rintro _ ⟨t, ht, rfl⟩
-      refine ⟨(f t).2, fun htu ↦ hne ?_⟩
+      refine ⟨(f t).property, fun htu ↦ hne ?_⟩
       have := hinj t htu
       subst this
       rw [← hp, le_antisymm hpq ht]
       exact hq
-    · refine ⟨(fun t ↦ (f t).1) '' Ici p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Ici.image _
+    · refine ⟨(fun t ↦ (f t).val) '' Ici p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Ici.image _
       hc.continuousOn,
-        ⟨(f 1).1, ⟨1, unitInterval.le_one _, rfl⟩, hb⟩⟩
+        ⟨(f 1).val, ⟨1, unitInterval.le_one _, rfl⟩, hb⟩⟩
       rintro _ ⟨t, ht, rfl⟩
-      refine ⟨(f t).2, fun htu ↦ hne ?_⟩
+      refine ⟨(f t).property, fun htu ↦ hne ?_⟩
       have := hinj t htu
       subst this
       rw [← hp, le_antisymm (show p ≤ _ from ht) hpq]
       exact hq
-  · refine ⟨K.U, fun y hy ↦ ⟨hy, fun h ↦ hu (h ▸ hy)⟩, hx, ?_, ⟨(f 0).1, (f 0).2, ha⟩⟩
-    have : K.U = (fun t ↦ (f t).1) '' univ := by
+  · refine ⟨K.U, fun y hy ↦ ⟨hy, fun h ↦ hu (h ▸ hy)⟩, hx, ?_, ⟨(f 0).val, (f 0).property, ha⟩⟩
+    have : K.U = (fun t ↦ (f t).val) '' univ := by
       ext y
       constructor
       · intro hy
         exact ⟨f.symm ⟨y, hy⟩, trivial, by simp⟩
       · rintro ⟨t, -, rfl⟩
-        exact (f t).2
+        exact (f t).property
     rw [this]
     exact isPreconnected_univ.image _ hc.continuousOn
 
@@ -186,7 +187,8 @@ theorem frameData_of_cut (hS : IsSurface S) {Φ : Frame S} {Γ : Painting S}
     (hlines : ∀ e ∈ arcComponentsIn (K.U \ K.V), ∃ u v, u ≠ v ∧ closure e ∩ K.V = {u, v} ∧
       IsLineWithEnds (closure e) u v)
     {Y : Type} [TopologicalSpace Y] [T2Space Y] {ψ : Y → S} (hY : IsSurface Y) (hψ : IsCutMap ψ K.U)
-    (hsheet : HasSheets ψ K) (y : Y) : FrameData Φ Γ K (fun x : connectedComponent y ↦ ψ x.1) := by
+    (hsheet : HasSheets ψ K) (y : Y) : FrameData Φ Γ K (fun x : connectedComponent y ↦ ψ x.val) :=
+        by
   have hKbd : K.U ∩ bd S ⊆ K.V := fun x hx ↦ (hinter ⟨Γ.bd_subset hx.2, hx.1⟩).2
   refine ⟨⟨hS, isCuttingFragment_of_cut hS hY hψ (K := K) rfl y, hinter,
     two_of_cut hS hY hψ hsheet hlines hKbd subset_union_right (fun C' ↦ ?_) y⟩, hfit,

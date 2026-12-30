@@ -54,7 +54,7 @@ theorem accelerationPath_smul : D.accelerationPath P (a • f) = a • D.acceler
   intro t
   have hv : D.velocityPath P (pathLp T D.time_pos.le (a • f)) t =
       a • D.velocityPath P (pathLp T D.time_pos.le f) t :=
-    (DFunLike.congr_fun (D.continuousVelocity_smul P a f) t).trans (ContinuousMap.smul_apply _ _ _)
+    (DFunLike.congr_fun (D.continuousVelocity_smul P a f) t).trans (smul_apply _ _ _)
   exact apply_sub_two_smul_of_eq_smul
     (gramInverse (D.frame P t) D.lower D.lower_pos (D.frame_lower P t))
     (adjoint (𝕜 := ℝ) (E := CylinderL2 P U) (F := CylinderL2 P E) (D.frame P t))
@@ -65,7 +65,7 @@ theorem physicalVelocity_smul : D.physicalVelocity P (a • f) = a • D.physica
   intro t
   change D.frame P t (D.velocityPath P (pathLp T D.time_pos.le (a • f)) t) =
     a • D.frame P t (D.velocityPath P (pathLp T D.time_pos.le f) t)
-  simp only [D.continuousVelocity_smul P a f, ContinuousMap.smul_apply, map_smul]
+  simp only [D.continuousVelocity_smul P a f, smul_apply, map_smul]
 
 theorem physicalDerivative_smul : D.physicalDerivative P (a • f) = a • D.physicalDerivative P f :=
     by
@@ -76,7 +76,7 @@ theorem physicalDerivative_smul : D.physicalDerivative P (a • f) = a • D.phy
     a • (D.frameDerivative P t (D.velocityPath P (pathLp T D.time_pos.le f) t) +
       D.frame P t (D.accelerationPath P f t))
   simp only [D.continuousVelocity_smul P a f, D.accelerationPath_smul P a f,
-    ContinuousMap.smul_apply, map_smul, smul_add]
+    smul_apply, map_smul, smul_add]
 
 end EulerCylinderDirichlet.Coefficients
 
@@ -256,7 +256,7 @@ theorem forwardInitial_eq_smul : (forwardInitial τ hτ hτT B H).value =
   apply Subtype.ext
   rw [Submodule.coe_smul, forwardInitial_eq, forwardInitial_eq,
     B.coordinatePath_eq_smul (G.initial τ hτ hτT.le) (H.initial τ hτ hτT.le) a
-    (initial_forcing_eq_smul τ hτ hτT G H a h),ContinuousMap.smul_apply]
+    (initial_forcing_eq_smul τ hτ hτT G H a h),smul_apply]
 
 theorem pastVelocity_eq_smul : pastVelocity τ hτ hτT B H = a • pastVelocity τ hτ hτT B G := by
   unfold pastVelocity
@@ -287,25 +287,25 @@ theorem futureDerivative_eq_smul : futureDerivative τ hτ hτT B H = a • futu
 theorem velocityPath_eq_smul : velocityPath τ hτ hτT B H = a • velocityPath τ hτ hτT B G := by
   apply ContinuousMap.ext
   intro t
-  rw [ContinuousMap.smul_apply]
+  rw [smul_apply]
   by_cases ht : (t : ℝ) ≤ τ
   · let th : Icc (0 : ℝ) τ := ⟨t,t.property.1,ht⟩
     rw [velocityPath_left τ hτ hτT B H th,velocityPath_left τ hτ hτT B G th,
-      pastVelocity_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      pastVelocity_eq_smul τ hτ hτT B G H a h,smul_apply]
   · let tr : Icc τ D.T := ⟨t,(not_le.mp ht).le,t.property.2⟩
     rw [velocityPath_right τ hτ hτT B H tr,velocityPath_right τ hτ hτT B G tr,
-      futureVelocity_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      futureVelocity_eq_smul τ hτ hτT B G H a h,smul_apply]
 
 theorem derivativePath_eq_smul : derivativePath τ hτ hτT B H = a • derivativePath τ hτ hτT B G := by
   apply ContinuousMap.ext
   intro t
-  rw [ContinuousMap.smul_apply]
+  rw [smul_apply]
   by_cases ht : (t : ℝ) ≤ τ
   · let th : Icc (0 : ℝ) τ := ⟨t,t.property.1,ht⟩
     rw [derivativePath_left τ hτ hτT B H th,derivativePath_left τ hτ hτT B G th,
-      pastDerivative_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      pastDerivative_eq_smul τ hτ hτT B G H a h,smul_apply]
   · let tr : Icc τ D.T := ⟨t,(not_le.mp ht).le,t.property.2⟩
     rw [derivativePath_right τ hτ hτT B H tr,derivativePath_right τ hτ hτT B G tr,
-      futureDerivative_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      futureDerivative_eq_smul τ hτ hτT B G H a h,smul_apply]
 
 end EulerTransversePacketJoin

@@ -239,7 +239,7 @@ theorem isNormalTensor_of_bondDim_one_of_transferMap_eq_id {α : Type*} [Fintype
   · rw [hA]
     change spectralRadius ℂ
       (1 : Matrix (Fin 1) (Fin 1) ℂ →L[ℂ] Matrix (Fin 1) (Fin 1) ℂ) = 1
-    exact spectrum.spectralRadius_one
+    exact spectralRadius_one
   · rw [hA]
     apply isPrimitive_of_unique_norm_one LinearMap.id
       (1 : Matrix (Fin 1) (Fin 1) ℂ)

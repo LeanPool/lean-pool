@@ -48,51 +48,35 @@ theorem abs_centeredJMinusCutoffWeightedChildAtScale_le_jUpperWeakNormManuscript
       ∀ R ∈ descendantsAtDepth (originCube d m) (Int.toNat (m - k)),
         |1 - cubeAverage R φ| ≤ C)
     (hφ_int : IntegrableOn φ (cubeSet (originCube d m)) volume)
-    (hRem_int :
-      IntegrableOn
-        (fun x => (1 - φ x) *
-          topHalfEnergyDensityOnCube (originCube d m)
+    (hRem_int : IntegrableOn (fun x => (1 - φ x) * topHalfEnergyDensityOnCube (originCube d m)
             ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
               (originCube d m))
             p q x)
         (cubeSet (originCube d m)) volume)
-    (hProduct_int :
-      IntegrableOn
-        (fun x => φ x *
-          centeredProductDensityOnCube (originCube d m)
+    (hProduct_int : IntegrableOn (fun x => φ x * centeredProductDensityOnCube (originCube d m)
             ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
               (originCube d m))
             p q p0 q0 x)
         (cubeSet (originCube d m)) volume)
-    (hGradLinear_int :
-      IntegrableOn
-        (fun x => φ x *
+    (hGradLinear_int : IntegrableOn (fun x => φ x *
           centeredGradientLinearDensityOnCube (originCube d m)
             ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
               (originCube d m))
             p q p0 q0 x)
         (cubeSet (originCube d m)) volume)
-    (hFluxLinear_int :
-      IntegrableOn
-        (fun x => φ x *
+    (hFluxLinear_int : IntegrableOn (fun x => φ x *
           centeredFluxLinearDensityOnCube (originCube d m)
             ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
               (originCube d m))
             p q p0 q0 x)
         (cubeSet (originCube d m)) volume)
-    (hGradField :
-      ∀ i : Fin d,
-        IntegrableOn
-          (fun x =>
+    (hGradField : ∀ i : Fin d, IntegrableOn (fun x =>
             (φ x • canonicalMaximizerGradientDefectOnCube (originCube d m)
               ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
                 (originCube d m))
               p q p0 x) i)
           (cubeSet (originCube d m)) volume)
-    (hFluxField :
-      ∀ i : Fin d,
-        IntegrableOn
-          (fun x =>
+    (hFluxField : ∀ i : Fin d, IntegrableOn (fun x =>
             (φ x • canonicalMaximizerFluxDefectOnCube (originCube d m)
               ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
                 (originCube d m))
@@ -112,12 +96,8 @@ theorem abs_centeredJMinusCutoffWeightedChildAtScale_le_jUpperWeakNormManuscript
     (hs_pos : 0 < s) (hs_lt_one : s < 1) (ht_pos : 0 < t)
     (hst : s + t ≤ 1)
     (hBφS : 0 ≤ BφS) (hBφT : 0 ≤ BφT)
-    (hφDualS :
-      ∀ N : ℕ,
-        cubeBesovDualTestNorm (originCube d m) s (2 : ℝ≥0∞) (1 : ℝ≥0∞) N φ ≤ BφS)
-    (hφDualT :
-      ∀ N : ℕ,
-        cubeBesovDualTestNorm (originCube d m) t (2 : ℝ≥0∞) (1 : ℝ≥0∞) N φ ≤ BφT)
+    (hφDualS : ∀ N : ℕ, cubeBesovDualTestNorm (originCube d m) s (2 : ℝ≥0∞) (1 : ℝ≥0∞) N φ ≤ BφS)
+    (hφDualT : ∀ N : ℕ, cubeBesovDualTestNorm (originCube d m) t (2 : ℝ≥0∞) (1 : ℝ≥0∞) N φ ≤ BφT)
     (hφMem : CubeBesovDualLocalMemLpGlobal (originCube d m) (2 : ℝ≥0∞) φ)
     (hcutoffGradient :
       MemLp (scalarCutoffGradientField φ) ∞ (normalizedCubeMeasure (originCube d m)))

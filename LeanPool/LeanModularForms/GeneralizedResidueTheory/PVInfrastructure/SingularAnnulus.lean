@@ -574,9 +574,7 @@ lemma singular_annulus_bound_explicit
     lt_min (sub_pos.mpr ht₀_mem.1) (sub_pos.mpr ht₀_mem.2)
   let δ := min (min δ_meas ρ)
     (min (‖L‖ * min (t₀ - a) (b - t₀)) (‖L‖ * δ₀'))
-  have hδ_pos : 0 < δ :=
-    lt_min (lt_min hδ_meas_pos hρ_pos)
-      (lt_min (mul_pos hL_pos h_dist_pos)
+  have hδ_pos : 0 < δ := lt_min (lt_min hδ_meas_pos hρ_pos) (lt_min (mul_pos hL_pos h_dist_pos)
               (mul_pos hL_pos hδ₀'_pos))
   let Csing := 4 * Kmeas / ‖L‖^2
   have hCsing_pos : 0 < Csing := by positivity
@@ -592,9 +590,7 @@ lemma singular_annulus_bound_explicit
     lt_of_lt_of_le hε₁_lt (le_trans (min_le_right _ _) (min_le_left _ _))
   have hε₁_lt_Lδ₀' : ε₁ < ‖L‖ * δ₀' :=
     lt_of_lt_of_le hε₁_lt (le_trans (min_le_right _ _) (min_le_right _ _))
-  have h_localize :
-      ∀ t ∈ Set.Icc a b,
-      ‖γ t - γ t₀‖ ≤ ε₁ → |t - t₀| < δ₁ := by
+  have h_localize : ∀ t ∈ Set.Icc a b, ‖γ t - γ t₀‖ ≤ ε₁ → |t - t₀| < δ₁ := by
     intro t ht hγt
     by_contra h_not_lt
     push Not at h_not_lt
@@ -634,14 +630,9 @@ lemma singular_annulus_bound_explicit
     intervalIntegrable_of_aesm_bound hab.le hf_lin_meas.aestronglyMeasurable.restrict
       (Filter.Eventually.of_forall (fun x => hf_lin_bound x))
   have hf_γ_eq : ∀ t, f_γ t = d t + f_lin t := fun t => by simp only [hd_def]; ring
-  have h_norm_cont :
-      ContinuousOn (fun t => ‖γ t - γ t₀‖)
-        (Set.Icc a b) :=
+  have h_norm_cont : ContinuousOn (fun t => ‖γ t - γ t₀‖) (Set.Icc a b) :=
     (hγ_cont.sub continuousOn_const).norm
-  have h_norm_aesm :
-      AEStronglyMeasurable
-        (fun t => ‖γ t - γ t₀‖)
-        (MeasureTheory.volume.restrict
+  have h_norm_aesm : AEStronglyMeasurable (fun t => ‖γ t - γ t₀‖) (MeasureTheory.volume.restrict
           (Set.Icc a b)) :=
     h_norm_cont.aestronglyMeasurable
       measurableSet_Icc
@@ -649,23 +640,16 @@ lemma singular_annulus_bound_explicit
     with hh'_def
   have hh'_sm : StronglyMeasurable h' :=
     h_norm_aesm.stronglyMeasurable_mk
-  have hh'_ae :
-      ∀ᵐ t ∂(MeasureTheory.volume.restrict
-        (Set.Icc a b)),
-      ‖γ t - γ t₀‖ = h' t :=
+  have hh'_ae : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc a b)), ‖γ t - γ t₀‖ = h' t :=
     h_norm_aesm.ae_eq_mk
   set f_γ' : ℝ → ℂ := fun t =>
     if ε₂ < h' t ∧ h' t ≤ ε₁
     then (↑(t - t₀) : ℂ)⁻¹ else 0 with hf_γ'_def
   have hf_γ'_meas : Measurable f_γ' := singular_annulus_fγ'_measurable hh'_sm
-  have hf_γ_ae_eq :
-      ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc a b)),
-      f_γ t = f_γ' t := by
+  have hf_γ_ae_eq : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc a b)), f_γ t = f_γ' t := by
     filter_upwards [hh'_ae] with t ht_eq
     simp only [hf_γ_def, hf_γ'_def, ht_eq]
-  have hf_γ_aesm :
-      AEStronglyMeasurable f_γ
-        (MeasureTheory.volume.restrict (Set.Ioc a b)) :=
+  have hf_γ_aesm : AEStronglyMeasurable f_γ (MeasureTheory.volume.restrict (Set.Ioc a b)) :=
     (hf_γ'_meas.aestronglyMeasurable.congr
       (Filter.EventuallyEq.symm hf_γ_ae_eq)).mono_measure
       (MeasureTheory.Measure.restrict_mono Set.Ioc_subset_Icc_self le_rfl)

@@ -51,7 +51,7 @@ theorem inverseScaledBasis_bracket (e : Basis ι ℝ L) (d : ι → ℝ)
       ⁅inverseScaledBasis e d hd i, inverseScaledBasis e d hd j⁆ k =
         e.repr ⁅e i, e j⁆ k := by
   rw [inverseScaledBasis_repr, inverseScaledBasis_apply, inverseScaledBasis_apply]
-  simp only [smul_lie, lie_smul, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  simp only [smul_lie, lie_smul, map_smul, smul_apply, smul_eq_mul]
   by_cases h : e.repr ⁅e i, e j⁆ k = 0
   · simp only [h, mul_zero]
   · rw [hcompat i j k h]

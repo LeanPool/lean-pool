@@ -35,9 +35,41 @@ namespace Yamabe.Uhlenbeck.Estimates
 variable {X E F : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
   [NormedAddCommGroup F]
 
+/-- Finiteness of the Lp seminorm, including at exponent zero. -/
+def MemLpSeminorm (f : X → E) (p : ℝ≥0∞) (μ : Measure X) : Prop :=
+  eLpNorm f p μ < ∞
+
+namespace MemLpSeminorm
+
+variable {f : X → E} {μ : Measure X} {p : ℝ≥0∞}
+
+lemma eLpNorm_lt_top (h : MemLpSeminorm f p μ) : eLpNorm f p μ < ∞ := h
+
+lemma aestronglyMeasurable (h : MemLpSeminorm f p μ) : AEStronglyMeasurable f μ :=
+  aestronglyMeasurable_of_eLpNorm_lt_top h.eLpNorm_lt_top
+
+lemma toMemLp (h : MemLpSeminorm f p μ) (hp : p ≠ 0) : MemLp f p μ :=
+  (memLp_iff_eLpNorm_of_ne_zero hp).2 h.eLpNorm_lt_top
+
+lemma ofMemLp (h : MemLp f p μ) : MemLpSeminorm f p μ := h.eLpNorm_lt_top
+
+lemma toMemLpOfFiniteMeasure [IsFiniteMeasure μ] (h : MemLpSeminorm f p μ) :
+    MemLp f p μ := (memLp_iff_eLpNorm_of_isFiniteMeasure).2 h.eLpNorm_lt_top
+
+lemma norm (h : MemLpSeminorm f p μ) : MemLpSeminorm (fun x => ‖f x‖) p μ := by
+  change eLpNorm (fun x => ‖f x‖) p μ < ∞
+  rw [eLpNorm_norm f h.aestronglyMeasurable]
+  exact h.eLpNorm_lt_top
+
+lemma ofReal_lpNorm (h : MemLpSeminorm f p μ) :
+    ENNReal.ofReal (lpNorm f p μ) = eLpNorm f p μ := by
+  rw [← toReal_eLpNorm, ENNReal.ofReal_toReal h.eLpNorm_lt_top.ne]
+
+end MemLpSeminorm
+
 /-- Bounded in Lp by C (via an a.e. measurable majorant). -/
 def LpBound (μ : Measure X) (p : ℝ≥0∞) (f : X → E) (C : ℝ) : Prop :=
-  ∃ g : X → ℝ, (∀ᵐ x ∂μ, ‖f x‖ ≤ g x) ∧ MemLp g p μ ∧ lpNorm g p μ ≤ C
+  ∃ g : X → ℝ, (∀ᵐ x ∂μ, ‖f x‖ ≤ g x) ∧ MemLpSeminorm g p μ ∧ lpNorm g p μ ≤ C
 
 /-- Eventual uniform Lp bound. -/
 def UniformLpBound {ι : Type*} (l : Filter ι) (μ : Measure X) (p : ℝ≥0∞)

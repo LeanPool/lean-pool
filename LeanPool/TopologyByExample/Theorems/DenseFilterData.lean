@@ -106,7 +106,7 @@ theorem coreData_nonempty [T1Space X] [Nontrivial X] [PreconnectedSpace X]
   obtain ⟨b, hb⟩ := exists_surjective_nat (countableBasis G)
   let B (n : ℕ) : Set X := Subtype.val '' ((b (Nat.unpair n).1).val)
   have hB n : IsOpen (B n) :=
-    ho.isOpenMap_subtype_val _ (isOpen_of_mem_countableBasis (b _).property)
+    ho.isOpenMap_subtypeVal _ (isOpen_of_mem_countableBasis (b _).property)
   have hi n : (B n).Infinite := by
     intro hfin
     obtain ⟨x, hx⟩ := (nonempty_of_mem_countableBasis (b (Nat.unpair n).1).property).image
@@ -124,7 +124,7 @@ theorem coreData_nonempty [T1Space X] [Nontrivial X] [PreconnectedSpace X]
     obtain ⟨x, hxG, hxU⟩ := hd.exists_mem_open hu hU
     obtain ⟨V, hV, _, hVU⟩ := (isBasis_countableBasis G).exists_subset_of_mem_open
       (a := (⟨x,hxG⟩ : G)) (show (⟨x,hxG⟩ : G) ∈ Subtype.val ⁻¹' U from hxU)
-      (hu.preimage continuous_subtype_val)
+      (hu.preimage continuous_subtypeVal)
     obtain ⟨i, hii⟩ := hb ⟨V, hV⟩
     let n := Nat.pair i k
     have hV' : B n = Subtype.val '' V := by simp [B, n, hii]

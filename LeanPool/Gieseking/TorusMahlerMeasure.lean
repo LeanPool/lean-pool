@@ -57,8 +57,8 @@ lemma F_fatia (φ θ : ℝ) : F (θ, φ) = Real.log ‖circleMap 0 1 θ - (-(1 +
   ring
 
 lemma fatia_integravel (φ : ℝ) : IntegrableOn (fun θ => F (θ, φ)) (Ioc 0 (2 * π)) := by
-  have h : CircleIntegrable (fun z => Real.log ‖z - (-(1 + circleMap 0 1 φ))‖) 0 1 :=
-    circleIntegrable_log_norm_sub_const 1
+  have h : CircleIntegrable (fun z => Real.log ‖z - (-(1 + circleMap 0 1 φ))‖) 0 1 := by
+    fun_prop
   rw [← intervalIntegrable_iff_integrableOn_Ioc_of_le (by positivity)]
   simp only [F_fatia]
   exact h

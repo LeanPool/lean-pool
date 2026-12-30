@@ -72,7 +72,8 @@ theorem carre2_eq {V f : M → ℝ} (hV : MSmooth F V) (hf : MSmooth F f) (x : M
     rfl
   have h3 := TauCeti.Manifold.hessian_symm (I := 𝓘(ℝ, F)) x
     ((hf.of_le (show (2 : ℕ∞ω) ≤ ∞ by simp)) x) (mgrad F V x) (mgrad F f x)
-  simp only [TauCeti.Manifold.hessian_def, ← mgrad_eq_mgradient] at h3
+  simp only [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,
+    ← mgrad_eq_mgradient] at h3
   have h4 := real_inner_comm (CovariantDerivative.leviCivitaConnection 𝓘(ℝ, F) M
     (mgrad F f) x (mgrad F f x)) (mgrad F V x)
   unfold carre2

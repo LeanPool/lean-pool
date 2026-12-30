@@ -928,7 +928,7 @@ theorem reducedNativeSection_real_coordinate (x : F.quotientTop.RealPolynomialSy
     ((Ba).baseChange ℝ).repr ((F.reducedNativeSection b ω hF w).baseChange ℝ x)
       (reducedNativeIndex s w ω z) = ((Bq).baseChange ℝ).repr x z := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul,
       F.reducedNativeSection_coordinate]
@@ -937,7 +937,7 @@ theorem reducedNativeSection_real_coordinate_zero (x : F.quotientTop.RealPolynom
     (z : AdaptedBasisIndex w ω) (hz : ∀ j, reducedNativeIndex s w ω j ≠ z) :
     ((Ba).baseChange ℝ).repr ((F.reducedNativeSection b ω hF w).baseChange ℝ x) z = 0 := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, add_zero]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, add_zero]
   | tmul a x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       F.reducedNativeSection_coordinate_zero b ω hF w x z hz]

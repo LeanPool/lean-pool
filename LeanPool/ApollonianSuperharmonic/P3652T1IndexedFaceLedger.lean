@@ -2118,11 +2118,9 @@ theorem P3652T1IndexedFaceLedger {n : Nat} {p : P3381T1PolygonBoundary n}
           S.ir_injective.image_injective (by simpa only [Set.range_comp] using h)
         exact congrArg (Fin.natAdd L.count) (R.face_distinct hh)
   · intro i
-    have hi : i ∈ (List.ofFn (fun j : Fin (n + 3) => j)).rotate S.rotation :=
-        IndexedFaceLedgerProof.hiAt215 n p S i
+    have hi := IndexedFaceLedgerProof.hiAt215 n p S i
     rw [S.parent_order] at hi
-    have hmem : i ∈ List.ofFn S.il ∨ i ∈ List.ofFn S.ir := IndexedFaceLedgerProof.hmemAt219 n p S
-        i hi
+    have hmem := IndexedFaceLedgerProof.hmemAt219 n p S i hi
     simp only [List.mem_ofFn] at hmem
     rcases hmem with ⟨j, rfl⟩ | ⟨j, rfl⟩
     · obtain ⟨k, z, hz⟩ := L.vertex_used j
@@ -2138,12 +2136,9 @@ theorem P3652T1IndexedFaceLedger {n : Nat} {p : P3381T1PolygonBoundary n}
     have hlenP := IndexedFaceLedgerProof.hlenP n p S
     have hlenL := IndexedFaceLedgerProof.hlenL n p S
     have hlenR := IndexedFaceLedgerProof.hlenR n p S
-    have hleftcoord (x : Fin (S.leftParameter + 3)) := IndexedFaceLedgerProof.hleftcoord n p S hlenP
-        hlenL hlenR x
+    have hleftcoord := IndexedFaceLedgerProof.hleftcoord n p S hlenP hlenL hlenR
     have haCoord := IndexedFaceLedgerProof.haCoord n p S hlenP hlenL hlenR
-    have hrightcoord (y : Fin (S.rightParameter + 3)) := IndexedFaceLedgerProof.hrightcoord n p S
-        hlenP
-        hlenL hlenR haCoord y
+    have hrightcoord := IndexedFaceLedgerProof.hrightcoord n p S hlenP hlenL hlenR haCoord
     have hmodShift {m r x y : Nat} (hm : 0 < m) (hx : x < m) (hy : y < m)
         (he : (r + x) % m = (r + y) % m) := IndexedFaceLedgerProof.hmodShift (m := m) (r :=
             r) (x := x) (y := y) hm hx hy he
@@ -2159,9 +2154,8 @@ theorem P3652T1IndexedFaceLedger {n : Nat} {p : P3381T1PolygonBoundary n}
     have hleftOrd (x y : Fin (S.leftParameter + 3)) := IndexedLedgerAssembly.hleftOrd n p S hlenP
         hlenL
         hlenR hleftcoord hmodShift hmodSucc hparentSuccVal x y
-    have hdiagPair (i j : Fin (n + 3)) (hij : i ≠ j) := IndexedFaceLedgerProof.hdiagPair n p S
-        hleftA hleftB hrightB hrightA i j hij
-    have husedSplit (i j : Fin (n + 3)) := IndexedFaceLedgerProof.husedSplit n p S XL XR L R i j
+    have hdiagPair := IndexedFaceLedgerProof.hdiagPair n p S hleftA hleftB hrightB hrightA
+    have husedSplit := IndexedFaceLedgerProof.husedSplit n p S XL XR L R
     have hleftCountMapped (i j : Fin (n + 3))
         (hi : i ∈ Set.range S.il) (hj : j ∈ Set.range S.il) (hij : i ≠ j) :=
             IndexedLedgerAssembly.hleftCountMapped n p S XL L hfinAdj hleftA hleftB hleftOrd i j
@@ -2170,15 +2164,9 @@ theorem P3652T1IndexedFaceLedger {n : Nat} {p : P3381T1PolygonBoundary n}
         (hi : i ∈ Set.range S.ir) (hj : j ∈ Set.range S.ir) (hij : i ≠ j) :=
             IndexedLedgerAssembly.hrightCountMapped n p S XR R hlenP hlenL hlenR hrightcoord
             hmodShift hmodSucc hfinAdj hrightB hrightA hparentSuccVal i j hi hj hij
-    have hleftZeroPair (i j : Fin (n + 3))
-        (hno : ¬ (i ∈ Set.range S.il ∧ j ∈ Set.range S.il)) :=
-            IndexedFaceLedgerProof.hleftZeroPair n p S XL L i j hno
-    have hrightZeroPair (i j : Fin (n + 3))
-        (hno : ¬ (i ∈ Set.range S.ir ∧ j ∈ Set.range S.ir)) :=
-            IndexedFaceLedgerProof.hrightZeroPair n p S XR R i j hno
-    have hnotDiagBoundary (i j : Fin (n + 3))
-        (hdiag : (i = S.a ∧ j = S.b) ∨ (j = S.a ∧ i = S.b)) :=
-            IndexedFaceLedgerProof.hnotDiagBoundary n p S hleftA hleftB hleftOrd i j hdiag
+    have hleftZeroPair := IndexedFaceLedgerProof.hleftZeroPair n p S XL L
+    have hrightZeroPair := IndexedFaceLedgerProof.hrightZeroPair n p S XR R
+    have hnotDiagBoundary := IndexedFaceLedgerProof.hnotDiagBoundary n p S hleftA hleftB hleftOrd
     intro i j hij
     have htotal := (IndexedFaceLedgerProof.hblockCount n p S XL XR L R hblock) i j
     by_cases hboundary : j = i + 1 ∨ i = j + 1
@@ -2220,9 +2208,7 @@ theorem P3652T1IndexedFaceLedger {n : Nat} {p : P3381T1PolygonBoundary n}
             i ∈ Set.range (f k) ∧ j ∈ Set.range (f k)} = 2 :=
                 IndexedFaceLedgerProof.hcountAt1229 n p S
                 XL XR L R i j htotal hcountL hcountR
-        have hused : ∃ k : Fin (L.count + R.count),
-            i ∈ Set.range (f k) ∧ j ∈ Set.range (f k) := IndexedFaceLedgerProof.hused n p S XL XR
-                L R i j hcount
+        have hused := IndexedFaceLedgerProof.hused n p S XL XR L R i j hcount
         rw [hcount, ite_eq_right hnotBoundary, ite_eq_left hused]
       · have hNoSpecial :
             ¬ (j = i + 1 ∨ i = j + 1 ∨ (i = S.a ∧ j = S.b) ∨ (j = S.a ∧ i = S.b)) :=

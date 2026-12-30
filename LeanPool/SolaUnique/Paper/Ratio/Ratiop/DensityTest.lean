@@ -220,7 +220,7 @@ private theorem weighted_mass {P : Measure (↥Q' × unitInterval)} (t₀ : unit
     (hη : ∀ y, 0 ≤ η y) (hone : ∀ y, len (y - (x : Fin n → ℝ)) ≤ r → η y = 1)
     (hi : Integrable (fun z => η z.1 * ratioJ p hp t₀ z.2) P) :
     ballMass (marginal P (ratioJ p hp t₀)) x r ≤ ∫ z, η z.1 * ratioJ p hp t₀ z.2 ∂P := by
-  have hm : MeasurableSet (Radon.closedBallIn Q' x r) := measurable_subtype_coe
+  have hm : MeasurableSet (Radon.closedBallIn Q' x r) := measurable_subtypeVal
     (isClosed_le (continuous_len.comp (continuous_id.sub continuous_const))
         continuous_const).measurableSet
   have hf : Measurable (bandProjection Q') := measurable_fst
@@ -342,7 +342,7 @@ theorem density_test
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {P : Measure (↥Q' × unitInterval)} [IsLocallyFiniteMeasure P]
     (hv : ∀ φ : C_c(↥Q' × unitInterval, ℝ),

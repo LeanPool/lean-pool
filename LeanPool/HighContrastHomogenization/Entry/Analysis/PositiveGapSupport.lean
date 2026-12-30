@@ -365,7 +365,8 @@ private theorem scalar_power_memLp_conjugate {α : Type*} [MeasurableSpace α]
   have hqpos : 0 < N - 1 := by linarith only [hN]
   have hbase :
       MemLp (fun x => ‖f x‖ ^ (N - 1)) (ENNReal.ofReal (N / (N - 1))) μ := by
-    convert hf.norm_rpow_div (ENNReal.ofReal (N - 1)) using 1
+    convert hf.norm_rpow_div (q := ENNReal.ofReal (N - 1))
+      (Or.inr (ENNReal.ofReal_pos.mpr hqpos).ne') ENNReal.ofReal_ne_top using 1
     · ext x
       rw [ENNReal.toReal_ofReal hqpos.le]
     · rw [ENNReal.ofReal_div_of_pos hqpos]

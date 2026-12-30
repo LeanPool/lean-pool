@@ -178,11 +178,11 @@ theorem exists_scTailAt_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeas
     rw [mul_assoc, hzsq, ← mul_assoc] at hscale
     exact (mul_le_mul_of_nonneg_right hcoeff
       (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hlog₀) (sq_nonneg _))).trans hscale
-  have hcenter : μ.1 (point (vtx s y) - point 0) = g := by
+  have hcenter : μ.val (point (vtx s y) - point 0) = g := by
     rw [point_zero, sub_zero, norm_point_vtx_eq_mul_slopeCost μ s hs y]
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ 0 (vtx s y) hv
-  change μ.1 (point (vtx s y) - point 0) ≤ m at hlo
-  change m ≤ μ.1 (point (vtx s y) - point 0) + D * Real.sqrt r * Real.log (2 + r) at hhi
+  change μ.val (point (vtx s y) - point 0) ≤ m at hlo
+  change m ≤ μ.val (point (vtx s y) - point 0) + D * Real.sqrt r * Real.log (2 + r) at hhi
   rw [hcenter] at hlo hhi
   have hbias : |m - g| ≤ D * Real.sqrt r * Real.log (2 + r) := by
     rw [abs_of_nonneg (sub_nonneg.mpr hlo)]

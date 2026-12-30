@@ -86,7 +86,7 @@ theorem ginibrePuncturedUnitField_Brownian_exists
     B P (fun i => (hB i).toIsPreBrownianReal) hind u hu hui hc 1 (by norm_num) hbnd
     s t (β (s+t)) (β s) (hβS (s+t)) (hβS s)
   have hBrown := brownianUnitField_actual_integral_isBrownian B P
-    (fun i => (hB i).toIsPreBrownianReal) hind u hu hunit i₀ β hβ.1 hβ0 hβC hshift
+    (fun i => (hB i).toIsPreBrownianReal) hind u hu hunit i₀ β hβ.stronglyAdapted hβ0 hβC hshift
   refine ⟨β, hBrown, hβ, hβL, hβ0, hβS, hshift,?_⟩
   intro s t Y hY
   exact (brownianUnitShiftedUniformSum_limit_gaussian_independent B P

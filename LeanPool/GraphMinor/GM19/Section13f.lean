@@ -106,11 +106,11 @@ theorem IsFan.hub_inside (hf : D.IsFan W H ρ r f₁ f₂ A₁ A₂ T) (hC : D.I
     have hxL : x ∈ L := by
       obtain ⟨f, h₀, -⟩ := hLl
       rw [← h₀]
-      exact (f 0).2
+      exact (f 0).property
     have hyL : y ∈ L := by
       obtain ⟨f, -, h₁⟩ := hLl
       rw [← h₁]
-      exact (f 1).2
+      exact (f 1).property
     have hcov : L ⊆ interior (D.ins C) ∪ (D.ins C)ᶜ := by
       intro p hp
       by_cases hpi : p ∈ D.ins C

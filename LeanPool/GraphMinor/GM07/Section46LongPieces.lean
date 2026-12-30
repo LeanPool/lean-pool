@@ -34,17 +34,17 @@ open Set GraphMinor.Surface GraphMinor.GM11
 closed old edge, in VII (4.6), page 225. -/
 theorem exists_marked_long_edge_drawing {S : Type*} [TopologicalSpace S] [T2Space S]
     {G J : Drawing S} {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
-    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.1)
+    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.val)
     (e : longSeamEdges G J μ w) {s t : unitInterval}
     (hs : s ∈ Ioo 0 1) (ht : t ∈ Ioo 0 1) (hst : s < t)
-    (hWe : W e = {γ e.1 s, γ e.1 t}) :
-    ∃ P : Drawing S, P.U = closure e.1 ∧
-      P.V = (J.V ∪ ⋃ f, W f) ∩ closure e.1 ∧
-      P.E = {γ e.1 '' Ioo 0 s, γ e.1 '' Ioo s t, γ e.1 '' Ioo t 1} := by
-  obtain ⟨P, hPU, hPV, hPE⟩ := exists_three_piece_drawing hγ e.2.1 hs ht hst
+    (hWe : W e = {γ e.val s, γ e.val t}) :
+    ∃ P : Drawing S, P.U = closure e.val ∧
+      P.V = (J.V ∪ ⋃ f, W f) ∩ closure e.val ∧
+      P.E = {γ e.val '' Ioo 0 s, γ e.val '' Ioo s t, γ e.val '' Ioo t 1} := by
+  obtain ⟨P, hPU, hPV, hPE⟩ := exists_three_piece_drawing hγ e.property.1 hs ht hst
   have hmarked := marked_vertices_closed_long_edge W hW e
-  rw [edge_parameter_old_vertices hγ e.2.1, hWe] at hmarked
-  have hPV' : P.V = (J.V ∪ ⋃ f, W f) ∩ closure e.1 := by
+  rw [edge_parameter_old_vertices hγ e.property.1, hWe] at hmarked
+  have hPV' : P.V = (J.V ∪ ⋃ f, W f) ∩ closure e.val := by
     rw [hPV, hmarked]
     ext x
     simp only [mem_union, mem_insert_iff, mem_singleton_iff]
@@ -67,15 +67,15 @@ theorem exists_marked_long_edge_drawing {S : Type*} [TopologicalSpace S] [T2Spac
 of `J⁺`, in VII (4.6), page 225. -/
 theorem long_edge_pieces_mem_J_plus {S : Type*} [TopologicalSpace S] [T2Space S]
     {G J J' : Drawing S} {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
-    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.1)
+    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.val)
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ f, W f)
     (e : longSeamEdges G J μ w) {s t : unitInterval}
     (hs : s ∈ Ioo 0 1) (ht : t ∈ Ioo 0 1) (hst : s < t)
-    (hWe : W e = {γ e.1 s, γ e.1 t}) :
-    γ e.1 '' Ioo 0 s ∈ J'.E ∧ γ e.1 '' Ioo s t ∈ J'.E ∧ γ e.1 '' Ioo t 1 ∈ J'.E := by
+    (hWe : W e = {γ e.val s, γ e.val t}) :
+    γ e.val '' Ioo 0 s ∈ J'.E ∧ γ e.val '' Ioo s t ∈ J'.E ∧ γ e.val '' Ioo t 1 ∈ J'.E := by
   obtain ⟨P, hPU, hPV', hPE⟩ := exists_marked_long_edge_drawing hγ W hW e hs ht hst hWe
   have hm : ∀ f ∈ P.E, f ∈ J'.E :=
-    fun f hf => local_marked_edge_mem_refinement hU hV e.2.1 hPU hPV' hf
+    fun f hf => local_marked_edge_mem_refinement hU hV e.property.1 hPU hPV' hf
   rw [hPE] at hm
   exact ⟨hm _ (.inl rfl), hm _ (.inr (.inl rfl)), hm _ (.inr (.inr rfl))⟩
 

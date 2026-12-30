@@ -172,19 +172,19 @@ theorem heightOneValuation_algebraMap_le_one_of_under
   obtain ⟨n, d, hnd⟩ := p.exists_primeCompl_mul_eq_of_integer x hx
   have hunderIdeal : q.asIdeal.under R = p.asIdeal :=
     congrArg HeightOneSpectrum.asIdeal hunder
-  have hdq : algebraMap R S d.1 ∉ q.asIdeal := by
+  have hdq : algebraMap R S d.val ∉ q.asIdeal := by
     intro hdq
-    have hdUnder : (d.1 : R) ∈ q.asIdeal.under R := hdq
-    have hdP : (d.1 : R) ∈ p.asIdeal := by
+    have hdUnder : (d.val : R) ∈ q.asIdeal.under R := hdq
+    have hdP : (d.val : R) ∈ p.asIdeal := by
       simpa only [hunderIdeal] using hdUnder
-    exact d.2 hdP
+    exact d.property hdP
   have hndE := congrArg (algebraMap F E) hnd
-  have hndE' : algebraMap F E x * algebraMap S E (algebraMap R S d.1) =
+  have hndE' : algebraMap F E x * algebraMap S E (algebraMap R S d.val) =
       algebraMap S E (algebraMap R S n) := by
     simpa only [map_mul, ← IsScalarTower.algebraMap_apply R F E,
       ← IsScalarTower.algebraMap_apply R S E] using hndE
   have hval := congrArg (q.valuation E) hndE'
-  have hdval : q.valuation E (algebraMap S E (algebraMap R S d.1)) = 1 :=
+  have hdval : q.valuation E (algebraMap S E (algebraMap R S d.val)) = 1 :=
     q.valuation_eq_one_iff_notMem (K := E).2 hdq
   rw [map_mul, hdval, mul_one] at hval
   rw [hval]
@@ -395,7 +395,7 @@ theorem finiteExtension_placeValuation_algebraMap_le_one
       exact hx
     have hqUnder : q₀.under (RatFuncInfinityIntegers K) = p₀ := by
       apply HeightOneSpectrum.ext
-      exact (Ideal.over_def P.1 (ratFuncInfinityPlace K).asIdeal).symm
+      exact (Ideal.over_def P.val (ratFuncInfinityPlace K).asIdeal).symm
     have htop : q₀.valuation L (algebraMap (RatFunc K) L x) ≤ 1 :=
       heightOneValuation_algebraMap_le_one_of_under q₀ p₀ hqUnder hx₀
     have htopEq := congrArg
@@ -437,13 +437,13 @@ def finiteExtensionFiberConstantAdeleSubmodule :
     Submodule K (MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K L) where
   carrier := {a | ∀ q r,
     finiteExtensionUnderPlaceChart K L q =
-      finiteExtensionUnderPlaceChart K L r → a.1 q = a.1 r}
+      finiteExtensionUnderPlaceChart K L r → a.val q = a.val r}
   zero_mem' := by simp
   add_mem' {a b} ha hb q r hqr := by
-    change a.1 q + b.1 q = a.1 r + b.1 r
+    change a.val q + b.val q = a.val r + b.val r
     rw [ha q r hqr, hb q r hqr]
   smul_mem' c a ha q r hqr := by
-    change c • a.1 q = c • a.1 r
+    change c • a.val q = c • a.val r
     rw [ha q r hqr]
 
 omit [Fintype K] [DecidableEq K] in
@@ -452,9 +452,9 @@ every upstairs place. -/
 theorem fiberConstant_component_eq_section
     (a : finiteExtensionFiberConstantAdeleSubmodule K L)
     (q : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K L) :
-    a.1.1 q = a.1.1 (finiteExtensionPlaceSectionChart K L
+    a.val.val q = a.val.val (finiteExtensionPlaceSectionChart K L
       (finiteExtensionUnderPlaceChart K L q)) := by
-  apply a.2
+  apply a.property
   rw [finiteExtensionUnderPlaceChart_section]
 
 /-- Componentwise field trace of a fiber-constant adele, before proving that
@@ -463,7 +463,7 @@ def finiteExtensionFiberTraceRaw :
     finiteExtensionFiberConstantAdeleSubmodule K L →ₗ[K]
       (MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K) → RatFunc K) where
   toFun a p := Algebra.trace (RatFunc K) L
-    (a.1.1 (finiteExtensionPlaceSectionChart K L p))
+    (a.val.val (finiteExtensionPlaceSectionChart K L p))
   map_add' a b := by
     funext p
     exact map_add (Algebra.trace (RatFunc K) L) _ _
@@ -476,21 +476,21 @@ def finiteExtensionFiberTraceRaw :
     simpa [Algebra.smul_def] using
       (Algebra.trace (RatFunc K) L).map_smul
         (algebraMap K (RatFunc K) c)
-        (a.1.1 (finiteExtensionPlaceSectionChart K L p))
+        (a.val.val (finiteExtensionPlaceSectionChart K L p))
 
 /-- Top chart places at which a given adele is not integral. -/
 def finiteExtensionAdeleExceptionalSet
     (a : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K L) :
     Set (MarkoffRiemannRoch.FunctionField.Chart.PlaceA K L) :=
-  {q | a.1 q ∉ MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K L q}
+  {q | a.val q ∉ MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K L q}
 
 omit [Fintype K] [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem finiteExtensionAdeleExceptionalSet_finite
     (a : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K L) :
     (finiteExtensionAdeleExceptionalSet K L a).Finite := by
-  have ha := a.2
+  have ha := a.property
   change ∀ᶠ q : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K L in Filter.cofinite,
-    a.1 q ∈ MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K L q at ha
+    a.val q ∈ MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K L q at ha
   simpa only [Filter.eventually_cofinite,
     finiteExtensionAdeleExceptionalSet] using ha
 
@@ -605,7 +605,7 @@ is integral at the base chart place. -/
 theorem finiteExtensionFiberTraceRaw_mem_placeValuationSubring_of_not_bad
     (a : finiteExtensionFiberConstantAdeleSubmodule K L)
     (p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
-    (hp : p ∉ finiteExtensionCotraceBadBaseSet K L a.1) :
+    (hp : p ∉ finiteExtensionCotraceBadBaseSet K L a.val) :
     finiteExtensionFiberTraceRaw K L a p ∈
       MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K (RatFunc K) p := by
   classical
@@ -615,14 +615,14 @@ theorem finiteExtensionFiberTraceRaw_mem_placeValuationSubring_of_not_bad
     let p₀ : HeightOneSpectrum K[X] := e.symm p
     let q₀ := finiteExtensionPlaceSectionChart K L
       (Sum.inl p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
-    let y : L := a.1.1 q₀
+    let y : L := a.val.val q₀
     by_cases hy : y = 0
     · change Algebra.trace (RatFunc K) L y ∈ _
       rw [hy, map_zero]
       exact zero_mem _
     have hnotTop (q : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K L)
         (hq : finiteExtensionUnderPlaceChart K L q = Sum.inl p) :
-        q ∉ finiteExtensionAdeleExceptionalSet K L a.1 ∪
+        q ∉ finiteExtensionAdeleExceptionalSet K L a.val ∪
           finiteExtensionDifferentExceptionalSet K L := by
       intro hqbad
       apply hp
@@ -650,20 +650,20 @@ theorem finiteExtensionFiberTraceRaw_mem_placeValuationSubring_of_not_bad
         rw [hpImage]
       have hqGood := hnotTop qChart hqBelow
       have hqAdele : qChart ∉
-          finiteExtensionAdeleExceptionalSet K L a.1 := by
+          finiteExtensionAdeleExceptionalSet K L a.val := by
         exact fun h => hqGood (Or.inl h)
       have hqDifferent : qChart ∉
           finiteExtensionDifferentExceptionalSet K L := by
         exact fun h => hqGood (Or.inr h)
-      have hyEq : a.1.1 qChart = y := by
+      have hyEq : a.val.val qChart = y := by
         have hcomponent := fiberConstant_component_eq_section K L a qChart
         rw [hqBelow] at hcomponent
         exact hcomponent
-      have hqMem : a.1.1 qChart ∈
+      have hqMem : a.val.val qChart ∈
           MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K L qChart := by
         exact Classical.not_not.mp hqAdele
       have hqValChart : MarkoffRiemannRoch.FunctionField.Chart.placeValuation K L qChart
-          (a.1.1 qChart) ≤ 1 := by
+          (a.val.val qChart) ≤ 1 := by
         rwa [← Valuation.mem_valuationSubring_iff]
       have hqVal : q.valuation L y ≤ 1 := by
         rw [← hyEq]
@@ -727,7 +727,7 @@ def finiteExtensionFiberTrace :
         finiteExtensionFiberTraceRaw K L a p ∈
           MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K (RatFunc K) p
     rw [Filter.eventually_cofinite]
-    refine (finiteExtensionCotraceBadBaseSet_finite K L a.1).subset ?_
+    refine (finiteExtensionCotraceBadBaseSet_finite K L a.val).subset ?_
     intro p hp
     by_contra hpBad
     exact hp (finiteExtensionFiberTraceRaw_mem_placeValuationSubring_of_not_bad
@@ -748,23 +748,23 @@ def finiteExtensionFiberLift (z : L)
     finiteExtensionUnderPlaceChart_tendstoCofinite K L
   let a : MarkoffRiemannRoch.FunctionField.Chart.AdeleSpace K L :=
     ⟨fun q => z * algebraMap (RatFunc K) L
-        (b.1 (finiteExtensionUnderPlaceChart K L q)), by
+        (b.val (finiteExtensionUnderPlaceChart K L q)), by
       have hz := MarkoffRiemannRoch.FunctionField.Chart.eventually_mem_placeValuationSubring K L z
       have hb : ∀ᶠ q : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K L in Filter.cofinite,
-          b.1 (finiteExtensionUnderPlaceChart K L q) ∈
+          b.val (finiteExtensionUnderPlaceChart K L q) ∈
             MarkoffRiemannRoch.FunctionField.Chart.placeValuationSubring K (RatFunc K)
               (finiteExtensionUnderPlaceChart K L q) :=
         Filter.TendstoCofinite.tendsto_cofinite
-          (finiteExtensionUnderPlaceChart K L) b.2
+          (finiteExtensionUnderPlaceChart K L) b.property
       filter_upwards [hz, hb] with q hzq hbq
       apply mul_mem hzq
       exact finiteExtension_placeValuation_algebraMap_le_one K L q hbq⟩
   refine ⟨a, ?_⟩
   intro q r hqr
   change z * algebraMap (RatFunc K) L
-      (b.1 (finiteExtensionUnderPlaceChart K L q)) =
+      (b.val (finiteExtensionUnderPlaceChart K L q)) =
     z * algebraMap (RatFunc K) L
-      (b.1 (finiteExtensionUnderPlaceChart K L r))
+      (b.val (finiteExtensionUnderPlaceChart K L r))
   rw [hqr]
 
 omit [DecidableEq K] [Fintype K] in
@@ -776,16 +776,16 @@ theorem finiteExtensionFiberTrace_lift (z : L)
   apply Subtype.ext
   funext p
   change Algebra.trace (RatFunc K) L
-      ((finiteExtensionFiberLift K L z b).1.1
+      ((finiteExtensionFiberLift K L z b).val.val
         (finiteExtensionPlaceSectionChart K L p)) =
-    Algebra.trace (RatFunc K) L z * b.1 p
+    Algebra.trace (RatFunc K) L z * b.val p
   change Algebra.trace (RatFunc K) L
       (z * algebraMap (RatFunc K) L
-        (b.1 (finiteExtensionUnderPlaceChart K L
+        (b.val (finiteExtensionUnderPlaceChart K L
           (finiteExtensionPlaceSectionChart K L p)))) = _
   rw [finiteExtensionUnderPlaceChart_section]
   simpa [Algebra.smul_def, mul_comm] using
-    (Algebra.trace (RatFunc K) L).map_smul (b.1 p) z
+    (Algebra.trace (RatFunc K) L).map_smul (b.val p) z
 
 omit [DecidableEq K] [Fintype K] in
 /-- Componentwise cotrace is onto the base adele space. -/
@@ -808,20 +808,20 @@ theorem finiteExtensionFiberTrace_finite_valuation_le_one
       RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
         (algebraMap K (RatFunc K)))
     letI : IsScalarTower K K[X] L := IsScalarTower.of_algebraMap_eq' rfl
-    a.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
+    a.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
       (finiteExtensionDivisorEquivChart K L
         (finiteExtensionCanonicalDifferentDivisor K L
           (finiteExtensionFiniteDifferentIdeal_ne_bot K L))))
     (p : HeightOneSpectrum
       (FunctionField.ringOfIntegers K (RatFunc K))) :
     p.valuation (RatFunc K)
-      ((finiteExtensionFiberTrace K L a).1 (.inl p)) ≤ 1 := by
+      ((finiteExtensionFiberTrace K L a).val (.inl p)) ≤ 1 := by
   let e := HeightOneSpectrum.equivOfRingEquiv
     (ratFuncFiniteBaseRingEquivChart K)
   let p₀ : HeightOneSpectrum K[X] := e.symm p
   let q₀ := finiteExtensionPlaceSectionChart K L
     (Sum.inl p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
-  let y : L := a.1.1 q₀
+  let y : L := a.val.val q₀
   by_cases hy : y = 0
   · change p.valuation (RatFunc K) (Algebra.trace (RatFunc K) L y) ≤ 1
     rw [hy, map_zero, Valuation.map_zero]
@@ -846,7 +846,7 @@ theorem finiteExtensionFiberTrace_finite_valuation_le_one
       rw [hqUnder]
       change Sum.inl (e p₀) = Sum.inl p
       rw [hpImage]
-    have hyEq : a.1.1 qChart = y := by
+    have hyEq : a.val.val qChart = y := by
       have hcomponent := fiberConstant_component_eq_section K L a qChart
       rw [hqBelow] at hcomponent
       exact hcomponent
@@ -898,14 +898,14 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
       RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
         (algebraMap K (RatFunc K)))
     letI : IsScalarTower K K[X] L := IsScalarTower.of_algebraMap_eq' rfl
-    a.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
+    a.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
       (finiteExtensionDivisorEquivChart K L
         (finiteExtensionCanonicalDifferentDivisor K L
           (finiteExtensionFiniteDifferentIdeal_ne_bot K L))))
     (p : HeightOneSpectrum
       (MarkoffRiemannRoch.FunctionField.Chart.infiniteIntegers K (RatFunc K))) :
     p.valuation (RatFunc K)
-      ((finiteExtensionFiberTrace K L a).1 (.inr p)) ≤
+      ((finiteExtensionFiberTrace K L a).val (.inr p)) ≤
         WithZero.exp (-2 : ℤ) := by
   let pInf := ratFuncInfinityPlace K
   let pChart := HeightOneSpectrum.equivOfRingEquiv
@@ -918,7 +918,7 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
       _ = Sum.inr pChart := rfl
   let q₀ := finiteExtensionPlaceSectionChart K L
     (Sum.inr p : MarkoffRiemannRoch.FunctionField.Chart.PlaceA K (RatFunc K))
-  let y : L := a.1.1 q₀
+  let y : L := a.val.val q₀
   by_cases hy : y = 0
   · change p.valuation (RatFunc K) (Algebra.trace (RatFunc K) L y) ≤ _
     rw [hy, map_zero, Valuation.map_zero]
@@ -961,7 +961,7 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
         finiteExtensionUnderPlaceChart K L qChart =
             ratFuncInfinityPlaceChart K := by rfl
         _ = Sum.inr p := (ratFunc_infinite_chart_place_eq K p).symm
-    have hyEq : a.1.1 qChart = y := by
+    have hyEq : a.val.val qChart = y := by
       have hcomponent := fiberConstant_component_eq_section K L a qChart
       rw [hqBelow] at hcomponent
       exact hcomponent
@@ -970,10 +970,10 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
         (finiteExtensionDivisorEquivChart K L
           (finiteExtensionCanonicalDifferentDivisor K L
             (finiteExtensionFiniteDifferentIdeal_ne_bot K L))) qChart =
-          (multiplicity P.1
+          (multiplicity P.val
             (differentIdeal (RatFuncInfinityIntegers K)
               (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-            2 * (P.1.ramificationIdx
+            2 * (P.val.ramificationIdx
               (RatFuncInfinityIntegers K) : ℤ) := by
       simp [qChart, finiteExtensionDivisorEquivChart,
         Finsupp.domCongr_apply,
@@ -988,10 +988,10 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
     have hqFilterBGS :
         (primeOverHeightOne (ratFuncInfinityPlace K) P).valuation L y ≤
           WithZero.exp
-            ((multiplicity P.1
+            ((multiplicity P.val
               (differentIdeal (RatFuncInfinityIntegers K)
                 (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-              2 * (P.1.ramificationIdx
+              2 * (P.val.ramificationIdx
                 (RatFuncInfinityIntegers K) : ℤ)) := by
       rw [hvaluationEq]
       simpa only [hyEq] using hqFilter
@@ -1000,10 +1000,10 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
     rw [hqValuation] at hqFilterBGS
     have hqOrderBound := WithZero.exp_le_exp.mp hqFilterBGS
     change -finitePlaceOrder q y ≤
-      (multiplicity P.1
+      (multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-        2 * (P.1.ramificationIdx
+        2 * (P.val.ramificationIdx
           (RatFuncInfinityIntegers K) : ℤ) at hqOrderBound
     have htOrder : finitePlaceOrder q tL =
         (q.asIdeal.ramificationIdx
@@ -1021,11 +1021,11 @@ theorem finiteExtensionFiberTrace_infinite_valuation_le_exp_neg_two
       (pow_ne_zero 2 htL)
     have hzOrder := finitePlaceOrder_mul_eq_add q (tL ^ 2)⁻¹ y
       (inv_ne_zero (pow_ne_zero 2 htL)) hy
-    have hram : P.1.ramificationIdx (RatFuncInfinityIntegers K) =
+    have hram : P.val.ramificationIdx (RatFuncInfinityIntegers K) =
         q.asIdeal.ramificationIdx (RatFuncInfinityIntegers K) := by
       rw [← hPq]
       rfl
-    have hPideal : P.1 = q.asIdeal := by
+    have hPideal : P.val = q.asIdeal := by
       rw [← hPq]
       rfl
     change -(multiplicity q.asIdeal
@@ -1110,7 +1110,7 @@ theorem finiteExtensionFiberTrace_mem_ratFuncCanonicalInfinityAdeleFilt
       RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
         (algebraMap K (RatFunc K)))
     letI : IsScalarTower K K[X] L := IsScalarTower.of_algebraMap_eq' rfl
-    a.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
+    a.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L
       (finiteExtensionDivisorEquivChart K L
         (finiteExtensionCanonicalDifferentDivisor K L
           (finiteExtensionFiniteDifferentIdeal_ne_bot K L)))) :
@@ -1191,7 +1191,7 @@ theorem finiteExtensionFiberCotrace_vanishes_on_intersection
               (finiteExtensionFiniteDifferentIdeal_ne_bot K L))) +
         MarkoffRiemannRoch.FunctionField.Chart.diagonalSubmodule K L))) :
     (ω.toFun.comp (finiteExtensionFiberTrace K L))
-        ⟨x.1, x.2.1⟩ = 0 :=
+        ⟨x.val, x.property.1⟩ = 0 :=
   letI : Algebra K L :=
     RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
       (algebraMap K (RatFunc K)))
@@ -1202,24 +1202,24 @@ theorem finiteExtensionFiberCotrace_vanishes_on_intersection
     let D := finiteExtensionDivisorEquivChart K L
       (finiteExtensionCanonicalDifferentDivisor K L
         (finiteExtensionFiniteDifferentIdeal_ne_bot K L))
-    have hxsum : x.1 ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L D ⊔
+    have hxsum : x.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L D ⊔
         MarkoffRiemannRoch.FunctionField.Chart.diagonalSubmodule K L := by
       rw [← Submodule.add_eq_sup]
-      exact x.2.2
+      exact x.property.2
     rcases Submodule.mem_sup.mp hxsum with ⟨a, ha, d, hd, had⟩
     obtain ⟨y, rfl⟩ := hd
     let dU : U :=
       ⟨MarkoffRiemannRoch.FunctionField.Chart.diagonal K L y,
         finiteExtension_diagonal_mem_fiberConstant K L y⟩
     have haUmem : a ∈ U := by
-      have hsub := U.sub_mem x.2.1 dU.2
-      have haEq : x.1 - MarkoffRiemannRoch.FunctionField.Chart.diagonal K L y = a := by
+      have hsub := U.sub_mem x.property.1 dU.property
+      have haEq : x.val - MarkoffRiemannRoch.FunctionField.Chart.diagonal K L y = a := by
         rw [← had]
         abel
       rw [haEq] at hsub
       exact hsub
     let aU : U := ⟨a, haUmem⟩
-    have hxEq : (⟨x.1, x.2.1⟩ : U) = aU + dU := by
+    have hxEq : (⟨x.val, x.property.1⟩ : U) = aU + dU := by
       apply Subtype.ext
       exact had.symm
     have htraceA : finiteExtensionFiberTrace K L aU ∈

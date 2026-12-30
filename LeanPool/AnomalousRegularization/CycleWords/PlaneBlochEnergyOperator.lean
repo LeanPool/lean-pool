@@ -160,7 +160,7 @@ theorem wordChainFrom_capped (hD : 2 ≤ D)
     (hL : ∀ j, IsCycleLetter π (letters j) dom J H)
     (hd : ∀ j, (letters j).order = d j)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (X0 : Vec 2) (δ a b : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (f : ∀ j x, PlaneHk Set.univ (κ j x) (h x))
     (F : ∀ j x, ℝ → PlaneHk Set.univ (κ j x) (PiLp 2 (fun _ : Fin 2 => h x)))
@@ -321,7 +321,7 @@ theorem centredSobolev_pullback_energy {K : ℕ} (U V : PlaneHk Set.univ K E)
   apply planeSobolev_weighted_pullback U V X hX hμ B hb hv r hr hr1
     W W hW.aemeasurable hW.aemeasurable hW0 hW0 _ (by positivity)
   intro z
-  exact centred_polynomial_pullback_bound X L L.2
+  exact centred_polynomial_pullback_bound X L L.val_nonneg
     (centred_homeomorph_inverse_norm X L hL h0) ϖ n z
 
 end AVRegularity.CycleWords

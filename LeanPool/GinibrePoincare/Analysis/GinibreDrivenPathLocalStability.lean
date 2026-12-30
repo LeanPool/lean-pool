@@ -54,7 +54,7 @@ theorem drivenVolterra_lipschitz_stability_on (b : E → E) (L : ℝ≥0) (hb : 
     (hNoise : ∀ t ∈ Icc 0 T, ‖N t - M t‖ ≤ δ) :
     ∀ t ∈ Icc 0 T, ‖X t-Y t‖ ≤ δ*Real.exp ((L : ℝ)*T) := by
   let p := fun t : ℝ => (Set.projIcc 0 T hT t : ℝ)
-  have hp : Continuous p := continuous_subtype_val.comp continuous_projIcc
+  have hp : Continuous p := continuous_subtypeVal.comp continuous_projIcc
   have hpr (t : ℝ) : p t ∈ Icc 0 T := (Set.projIcc 0 T hT t).property
   have hpe (t : ℝ) (ht : t ∈ Icc 0 T) : p t = t :=
     congrArg Subtype.val (Set.projIcc_of_mem hT ht)

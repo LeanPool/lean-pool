@@ -40,7 +40,7 @@ theorem rescaledMelon_stopping_gibbs_exterior_joint_test {N k : ℕ} (hk : k ≤
       (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
     let observation := obs
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     ∃ (κ : @Kernel Ω S m inferInstance) (ht : Measurable[m] observation)
         (hm : m ≤ MeasurableSpace.pi),
@@ -72,7 +72,7 @@ theorem rescaledMelon_stopping_gibbs_exterior_joint_test {N k : ℕ} (hk : k ≤
   obtain ⟨κ, _, _, hκ, hκeq, hprob, _⟩ :=
     rescaledMelon_stopping_gibbs_joint_law hk hkpos hA left right hguard hstop
   let K : @Kernel Ω S MeasurableSpace.pi inferInstance := κ.comap id (fun s hs => hm s hs)
-  let : IsFiniteKernel K := ⟨hκ.1⟩
+  let : IsFiniteKernel K := ⟨hκ.exists_univ_le⟩
   have hKeq (X : Ω) : K X = _ := hκeq X
   have ht' : Measurable[MeasurableSpace.pi] observation := ht.mono hm le_rfl
   let J := Kernel.deterministic observation ht' ×ₖ K
@@ -186,13 +186,13 @@ theorem rescaledMelon_stopping_gibbs_boundary_joint_test {N k : ℕ} (hk : k ≤
       (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
     let observation := fun X : Ω => ((left X, right X),
-      ((fun i : Fin k => X (rescaledMelonTopRow hk i).1
+      ((fun i : Fin k => X (rescaledMelonTopRow hk i).val
         ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩),
-       (fun i : Fin k => X (rescaledMelonTopRow hk i).1
+       (fun i : Fin k => X (rescaledMelonTopRow hk i).val
         ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩)),
-      rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).1)
+      rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).val)
         ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩)
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     ∃ (κ : @Kernel Ω S m inferInstance) (ht : Measurable[m] observation)
         (hm : m ≤ MeasurableSpace.pi),

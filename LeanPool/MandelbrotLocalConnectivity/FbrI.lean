@@ -110,7 +110,7 @@ theorem sqrt_on {F C : Set ℂ} (hF : IsClosed F) (hb : Bornology.IsBounded F)
       (hl.div_const 2).cexp.mul
         (continuousOn_const.mul (ContinuousOn.cpow_const (by fun_prop) hs))
   · have hwb : w - b ≠ 0 := sub_ne_zero.2 fun h => disjoint_left.1 hd hbC (h ▸ hw)
-    rw [mul_pow, mul_pow, h2, h2, ← exp_nat_mul,
+    rw [mul_pow, mul_pow, h2, h2, ← exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (l w / 2) = l w by push_cast; ring, hl' w hw]
     field_simp
     ring

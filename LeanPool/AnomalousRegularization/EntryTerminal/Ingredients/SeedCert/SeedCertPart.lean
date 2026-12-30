@@ -70,8 +70,8 @@ theorem termReserve_nonneg {kW : InvConsts} (hGH : kW.G0 ≤ kW.Hprod) {c : Comp
 /-- The components of the terminal successor of a weak stage (all grades `0`) have grade at most
 `1`. -/
 theorem termGrade_le_one {D : OCData} {j₀ : ℕ} {Dm : ℕ} {b : ℝ} {P : ProvParams} {Mn : SuccMenu}
-    {G G' : GenStage D ScalarH Dm b j₀} (hG : ∀ v : CompIn G.comps, compGrade v.1 = 0)
-    (hS : IsActualSuccessor D P Mn G G') : ∀ v : CompIn G'.comps, compGrade v.1 ≤ 1 := by
+    {G G' : GenStage D ScalarH Dm b j₀} (hG : ∀ v : CompIn G.comps, compGrade v.val = 0)
+    (hS : IsActualSuccessor D P Mn G G') : ∀ v : CompIn G'.comps, compGrade v.val ≤ 1 := by
   obtain ⟨-, -, hc, -⟩ := hS
   rintro ⟨c, hv⟩
   rw [hc] at hv
@@ -157,7 +157,7 @@ theorem termCertBlock_exists (X : TermConstruction) :
   have hw := hctx.2.1
   have hSucc := hctx.2.2.2.2.2.2
   have hlev : Gw.level = M := hw.2.2.1
-  have hbirth : ∀ v : CompIn Gw.comps, v.1.births = [] := hw.2.2.2.2.1
+  have hbirth : ∀ v : CompIn Gw.comps, v.val.births = [] := hw.2.2.2.2.1
   have hF := termMenuFacts_of_parts hstep hCuC hdata hM2 hlev hfields
   have hB := h1 (A.Pt D Cw cr M) (A.Mt M sXT sZT tp cr) rfl hCw1
   obtain ⟨eα, eq', eΛ, eζ, hΦ, hκb, eterm⟩ := hdata
@@ -176,7 +176,7 @@ theorem termCertBlock_exists (X : TermConstruction) :
   have hGt : Gt'.level = M - 1 := by rw [hSucc.2.1, hlev]
   have hj : j₀ ≤ Gt'.level := by omega
   have hconcl := terminal_ledger_concl hF hB hBd hE hj hSucc
-  have hres : ∀ v : CompIn Gt'.comps, 0 ≤ compReserve kW v.1 := fun v =>
+  have hres : ∀ v : CompIn Gt'.comps, 0 ≤ compReserve kW v.val := fun v =>
     termReserve_nonneg hP.hGH (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) hSucc v)
   have hcalc := hcalcAll j₀ hcs D eα eq' eΛ eζ hΦ M hκb eterm Gt'.level
   exact AVRegularity.GenStage.isContextCertified_of_gates Gt' kW κ
@@ -255,12 +255,12 @@ theorem seedContextCertBlock_exists (X : TermConstruction) :
   have hb0 : 0 ≤ A.bw := hP.valid.2.2.1.1.le
   refine AVRegularity.GenStage.isContextCertified_seed_of_encoding henc hexp hret (fun v => ?_) hLst
     (fun k => (Construction.Stream.ocEpsilon_pos hΛ1).le) hb0
-  have hv : compGrade v.1 ≤ 1 := (Finset.mem_filter.mp v.2).2.1
-  have h0 : compGrade (ι v).1 = 0 := by simp [compGrade, henc.2.1 v]
+  have hv : compGrade v.val ≤ 1 := (Finset.mem_filter.mp v.property).2.1
+  have h0 : compGrade (ι v).val = 0 := by simp [compGrade, henc.2.1 v]
   unfold compReserve
   rw [h0, ← hH]
   have hH0 : (0 : ℝ) < (kW.Hprod : ℝ) + 1 := by positivity
-  have hle : ((kW.G0 + compGrade v.1 : ℕ) : ℝ) ≤ ((kS.G0 + 0 : ℕ) : ℝ) := by
+  have hle : ((kW.G0 + compGrade v.val : ℕ) : ℝ) ≤ ((kS.G0 + 0 : ℕ) : ℝ) := by
     exact_mod_cast (by omega)
   have := div_le_div_of_nonneg_right hle hH0.le
   linarith

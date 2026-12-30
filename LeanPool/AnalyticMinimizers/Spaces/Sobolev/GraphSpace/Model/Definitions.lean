@@ -77,7 +77,7 @@ namespace GraphSpace
 The symmetric power `Sym (Fin n) m` is an unordered `m`-tuple, so mixed derivatives differing
 only by a permutation have one coordinate in the Sobolev product. -/
 abbrev DerivIndex (n k : ℕ) : Type :=
-  Σ m : Fin (k + 1), Sym (Fin n) m.1
+  Σ m : Fin (k + 1), Sym (Fin n) m.val
 
 /-- The finite collection of symmetric derivative indices of order at most `k`. -/
 instance {n k : ℕ} : Fintype (DerivIndex n k) := inferInstance
@@ -87,18 +87,18 @@ instance {n k : ℕ} : DecidableEq (DerivIndex n k) := inferInstance
 
 /-- Choose a list representative of a symmetric derivative index. -/
 noncomputable def DerivIndex.toList {n k : ℕ} (a : DerivIndex n k) : List (Fin n) :=
-  a.2.1.toList
+  a.snd.val.toList
 
 /-- The list representative of an index of order `m` has length `m`. -/
 @[simp] theorem DerivIndex.toList_length {n k : ℕ} (a : DerivIndex n k) :
-    a.toList.length = a.1.1 := by
+    a.toList.length = a.fst.val := by
   simp [DerivIndex.toList]
 
 /-- The derivative word represented by an order-`k` index has length at most `k`. -/
 theorem DerivIndex.toList_length_le {n k : ℕ} (a : DerivIndex n k) :
     a.toList.length ≤ k := by
   rw [DerivIndex.toList_length]
-  exact Nat.le_of_lt_succ a.1.2
+  exact Nat.le_of_lt_succ a.fst.isLt
 
 /-- The index corresponding to the empty multi-index `α = []`. -/
 def baseIndex (n k : ℕ) : DerivIndex n k :=
@@ -113,7 +113,7 @@ def baseIndex (n k : ℕ) : DerivIndex n k :=
 theorem DerivIndex.eq_baseIndex {n k : ℕ} (a : DerivIndex n k)
     (ha : a.toList = []) : a = baseIndex n k := by
   rcases a with ⟨m, v⟩
-  have hm0 : m.1 = 0 := by
+  have hm0 : m.val = 0 := by
     rw [← DerivIndex.toList_length (a := (⟨m, v⟩ : DerivIndex n k)), ha]
     rfl
   have hm : m = (0 : Fin (k + 1)) := by
@@ -123,7 +123,7 @@ theorem DerivIndex.eq_baseIndex {n k : ℕ} (a : DerivIndex n k)
   cases hm
   apply heq_of_eq
   apply Sym.ext
-  exact Multiset.card_eq_zero.mp v.2
+  exact Multiset.card_eq_zero.mp v.property
 
 /-- An order-zero derivative index is necessarily the base-function index. -/
 theorem DerivIndex.eq_baseIndex_of_order_zero {n : ℕ}
@@ -171,12 +171,12 @@ index. -/
   apply Sigma.ext (Fin.ext (DerivIndex.toList_length a))
   have hpq : ∀ s : Multiset (Fin n),
       Multiset.card s = a.toList.length ↔
-        Multiset.card s = a.1.1 := by
+        Multiset.card s = a.fst.val := by
     intro s
     rw [DerivIndex.toList_length]
   exact (Subtype.heq_iff_coe_eq hpq).2 (by
-    change (a.2.1.toList : Multiset (Fin n)) = a.2.1
-    exact Multiset.coe_toList a.2.1)
+    change (a.snd.val.toList : Multiset (Fin n)) = a.snd.val
+    exact Multiset.coe_toList a.snd.val)
 
 /-- Derivative indices are determined by their chosen list representatives. -/
 @[ext] theorem DerivIndex.ext {n k : ℕ} {a b : DerivIndex n k}
@@ -200,7 +200,7 @@ index. -/
 multi-index.  Reflection parity is determined by this number for the normal
 coordinate. -/
 def DerivIndex.multiplicity {n k : ℕ} (a : DerivIndex n k) (i : Fin n) : ℕ :=
-  Multiset.count i a.2.1
+  Multiset.count i a.snd.val
 
 /-- The chosen list representative has the same coordinate multiplicities as
 the underlying symmetric multi-index. -/
@@ -208,7 +208,7 @@ the underlying symmetric multi-index. -/
     (i : Fin n) :
     a.toList.count i = a.multiplicity i := by
   simpa [DerivIndex.toList, DerivIndex.multiplicity] using
-    (Multiset.coe_count i a.2.1.toList).symm
+    (Multiset.coe_count i a.snd.val.toList).symm
 
 /-- The base coordinate contains no derivative direction. -/
 @[simp] theorem baseIndex_multiplicity (n k : ℕ) (i : Fin n) :
@@ -872,26 +872,26 @@ namespace TestFunctionOn
 the same domain. -/
 noncomputable def iteratedPartialDeriv
     (φ : TestFunctionOn n Ω) (α : List (Fin n)) : TestFunctionOn n Ω :=
-  ⟨⟨PDE.iteratedPartialDeriv (n := n) α φ.1.toFun,
-      PDE.contDiff_top_iteratedPartialDeriv (n := n) φ.1.contDiff α,
-      SobolevSpace.iteratedPartialDeriv_hasCompactSupport (n := n) φ.1 α,
+  ⟨⟨PDE.iteratedPartialDeriv (n := n) α φ.val.toFun,
+      PDE.contDiff_top_iteratedPartialDeriv (n := n) φ.val.contDiff α,
+      SobolevSpace.iteratedPartialDeriv_hasCompactSupport (n := n) φ.val α,
       subset_univ _⟩,
     (SobolevSpace.tsupport_iteratedPartialDeriv_subset_tsupport
-      (n := n) α φ.1.toFun).trans φ.property⟩
+      (n := n) α φ.val.toFun).trans φ.property⟩
 
 /-- The underlying function of the iterated derivative of a test function is the iterated
 partial derivative of its underlying function. -/
 @[simp] theorem iteratedPartialDeriv_toFun
     (φ : TestFunctionOn n Ω) (α : List (Fin n)) :
-    (φ.iteratedPartialDeriv α).1.toFun =
-      fun x ↦ PDE.iteratedPartialDeriv (n := n) α φ.1.toFun x :=
+    (φ.iteratedPartialDeriv α).val.toFun =
+      fun x ↦ PDE.iteratedPartialDeriv (n := n) α φ.val.toFun x :=
   rfl
 
 /-- Coercion form of `iteratedPartialDeriv_toFun`. -/
 @[simp] theorem coe_iteratedPartialDeriv
     (φ : TestFunctionOn n Ω) (α : List (Fin n)) :
-    ((φ.iteratedPartialDeriv α).1 : ℝ^n → ℝ) =
-      fun x ↦ PDE.iteratedPartialDeriv (n := n) α φ.1.toFun x :=
+    ((φ.iteratedPartialDeriv α).val : ℝ^n → ℝ) =
+      fun x ↦ PDE.iteratedPartialDeriv (n := n) α φ.val.toFun x :=
   rfl
 
 end TestFunctionOn

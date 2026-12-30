@@ -42,21 +42,21 @@ open CurvatureVariance FPPLattice SimpleGraph
 private theorem orient_exists_growing_macro_support (μ : PtNorm 1)
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (t : ℝ) (v : Pt 1) (N : ℝ), 0 < N → N / 4 ≤ ‖v‖ →
-      μ.1 v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t) v ≤ δ * N →
-      ‖fderiv ℝ (fun w => μ.1 w) v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t)‖ ≤ θ / 2 := by
+      μ.val v - fderiv ℝ (fun w => μ.val w) (pt2 1 t) v ≤ δ * N →
+      ‖fderiv ℝ (fun w => μ.val w) v - fderiv ℝ (fun w => μ.val w) (pt2 1 t)‖ ≤ θ / 2 := by
   obtain ⟨C, hC, hgap⟩ := exists_pow_direct_support_le_of_gap μ hC1
   let δ := (θ / (2 * C)) ^ (5 : ℕ) / 4
   have hδ : 0 < δ := by dsimp [δ]; positivity
   refine ⟨δ, hδ, ?_⟩
   intro t v N hN hv hdef
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have ht₀ : pt2 1 t ≠ 0 := by
     intro ht'
     have hh := congrArg (fun w : Pt 1 => w.fst) ht'
     change (1 : ℝ) = 0 at hh
     exact one_ne_zero hh
   have hv₀ : 0 < ‖v‖ := by linarith only [hN, hv]
-  have hupper : (μ.1 v - L (pt2 1 t) v) / ‖v‖ ≤ 4 * δ := by
+  have hupper : (μ.val v - L (pt2 1 t) v) / ‖v‖ ≤ 4 * δ := by
     apply (div_le_iff₀ hv₀).mpr
     exact hdef.trans (by nlinarith only [mul_le_mul_of_nonneg_left hv hδ.le])
   have hlo := sub_nonneg.mpr (fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀) v)
@@ -124,7 +124,7 @@ theorem exists_forwardAt_goodEvent_of_useful_of_inputs
     ∃ β η : ℝ, 0 < β ∧ 0 < η ∧ ∀ a : ℝ, 0 < a →
       ∀ q : ℝ, 0 < q → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∃ G : Set (Config 1), MeasurableSet G ∧ P Gᶜ ≤ ENNReal.ofReal ((n : ℝ) ^ (-q)) ∧
-      ∀ p : ℝ, |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      ∀ p : ℝ, |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       ∀ ψ : ℤ → ℝ, (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       ∀ ω ∈ G, ∀ (k y : ℤ), |(k : ℝ)| ≤ C₀ * n →
       ∀ (γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)),
@@ -189,7 +189,7 @@ theorem exists_forwardAt_goodEvent_of_useful_of_inputs
         conv_lhs => arg 1; rw [← Real.rpow_one (n : ℝ)]
         rw [← Real.rpow_add hn₀, show 1 + -(q + 1) = -q by ring]
   intro p hp ψ hψ ω hω k y hk γ hnear j hj hreg
-  have hp' : |p| ≤ μ.1 (pt2 0 1) - κ := by linarith only [hp, hκ]
+  have hp' : |p| ≤ μ.val (pt2 0 1) - κ := by linarith only [hp, hκ]
   obtain ⟨⟨t, htp⟩, ht⟩ := hslope p hp'
   have hηκ : η ≤ κ := (min_le_left _ _).trans (by linarith only [hκ])
   have hrad := hconf ω hω.2 k hk _ (orient_terminal_lipschitz μ hηκ hp ψ hψ) y γ hnear
@@ -208,7 +208,7 @@ theorem exists_forwardAt_goodEvent_of_useful_of_inputs
         (by linarith only [min_le_right (κ / 2) η₀, hη₀]) (abs_nonneg _))) hnear hbox
   let R := (firstMove n : ℝ) / 4
   let v (i : ℕ) := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have hx : γ.getVert j ∈ stripCompareBox 0 ⌈(B + 1) * (n : ℝ)⌉₊ := by
     apply stripCompare_mem_box
     have hh := norm_sub_le_norm_sub_add_norm_sub (point (γ.getVert j)) (point (vtx 0 k))

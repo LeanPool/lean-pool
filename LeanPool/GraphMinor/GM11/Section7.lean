@@ -77,7 +77,7 @@ private theorem nested_aux [ConnectedSpace S] {X Y : Set S}
     rw [frontier, union_sdiff_self, union_eq_self_of_subset_left interior_subset_closure]
   -- `frontier Y` is not empty, else `Y` would be everything.
   have hYne : (frontier Y).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rcases eq_empty_or_univ_of_frontier h with h | h
     · exact (h ▸ hyY : y ∈ (∅ : Set S))
@@ -172,7 +172,7 @@ theorem theorem_7_7_proof [ConnectedSpace S] {X Y : Set S}
   simp only [subBd_eq_frontier] at hX hY hdisj
   -- There exists `z ∈ bd(X ∪ Y)`, since `∅ ≠ X ∪ Y ≠ Σ`.
   have hfr : (frontier (X ∪ Y)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rcases eq_empty_or_univ_of_frontier h with h | h
     · obtain ⟨x, hx, -⟩ := hne

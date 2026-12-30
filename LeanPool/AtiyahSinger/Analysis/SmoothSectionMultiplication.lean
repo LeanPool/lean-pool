@@ -54,7 +54,7 @@ theorem isSmoothSection_mul (u : smoothSections (n := n) (r := r) E) :
   apply (hsmul.contMDiff.comp_contMDiffOn
     (hf.contMDiffOn.prodMk_space (u.property e he))).congr
   intro x hx
-  exact (e.linear ℂ hx).2 (f x) (u.val x)
+  exact (e.linear ℂ hx).map_smul (f x) (u.val x)
 
 /-- The genuine complex-linear multiplication operator on smooth sections. -/
 def smoothSectionMul : smoothSections (n := n) (r := r) E →ₗ[ℂ]

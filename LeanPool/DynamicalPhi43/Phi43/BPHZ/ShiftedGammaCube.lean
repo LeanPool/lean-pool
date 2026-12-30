@@ -35,7 +35,7 @@ open RegularityStructures
 
 /-- **Near/far moments of the shifted `cPsiCube`.** -/
 theorem gammaFull_cPsiCubeShift_near_far (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {Q : ℕ} (hQ : 1 ≤ Q) {B : ℝ} (hB : 0 ≤ B) :
     ∃ A A' : ℝ, 0 ≤ A ∧ 0 ≤ A' ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -46,10 +46,10 @@ theorem gammaFull_cPsiCubeShift_near_far (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) 
         (parabolicSemigroup.scaleDist y x ≤ 1 →
           ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiCube‖ₑ ^ Q ∂P ≤
             ENNReal.ofReal (A * parabolicSemigroup.scaleDist y x ^
-              (1 / 2 - 3 * κ.1 + κbar)) ^ Q) ∧
+              (1 / 2 - 3 * κ.val + κbar)) ^ Q) ∧
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiCube‖ₑ ^ Q ∂P ≤ ENNReal.ofReal A' ^ Q := by
-  have hk0 : 0 < κ.1 := κ.2.1
-  have hk1 : κ.1 < 1 / 16 := κ.2.2
+  have hk0 : 0 < κ.val := κ.property.1
+  have hk1 : κ.val < 1 / 16 := κ.property.2
   obtain ⟨Cn, hCn, hn⟩ := gammaWickCube_lintegral_enorm_pow_le_kappa N hρ hk0 (by linarith) hκb0
     hκb hQ
   obtain ⟨Cf, hCf, hf⟩ := gammaWickCube_lintegral_enorm_pow_le_uniform.{u} N hρ hQ
@@ -78,7 +78,8 @@ theorem gammaFull_cPsiCubeShift_near_far (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) 
   obtain ⟨hDnear, hDfar⟩ := hD hW hε hξ x y
   refine ⟨fun h1 => ?_, ?_⟩
   · have hv : ∫⁻ ω, ‖gammaWickCube N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ Q ∂P ≤
-        ENNReal.ofReal (Cn * parabolicSemigroup.scaleDist y x ^ (1 / 2 - 3 * κ.1 + κbar)) ^ Q := by
+        ENNReal.ofReal
+          (Cn * parabolicSemigroup.scaleDist y x ^ (1 / 2 - 3 * κ.val + κbar)) ^ Q := by
       have hn' := hn hW hε hξ _ _ (ht.trans h1)
       rw [← mul_one Cn] at hn'
       have h := gammaFull_rpow_mono (Cn := Cn) (M := 1) (t := torusParabolicSize
@@ -91,7 +92,7 @@ theorem gammaFull_cPsiCubeShift_near_far (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) 
       (mul_nonneg hCn (Real.rpow_nonneg hd0 _))
       (mul_nonneg (abs_nonneg _) (mul_nonneg hDn (Real.rpow_nonneg hd0 _)))
     refine lintegral_enorm_pow_mono hsum ?_
-    have hp := Real.rpow_nonneg hd0 (1 / 2 - 3 * κ.1 + κbar)
+    have hp := Real.rpow_nonneg hd0 (1 / 2 - 3 * κ.val + κbar)
     nlinarith [mul_le_mul_of_nonneg_right h3s (mul_nonneg hDn hp)]
   · have hDm := lintegral_enorm_pow_const_mul_le (3 * s) hDfar
     have hsum := lintegral_enorm_pow_add_le hQ hm3.aestronglyMeasurable

@@ -1127,7 +1127,7 @@ theorem cellCoeff_eq_clm (u : Lp ℂ 2 (volume.restrict AVenhance.unitCube))
   congr 1
   simp only [AVenhance.Infra.Torus.torusCharacter, UnitAddTorus.mFourier,
     ContinuousMap.coe_mk, AVenhance.Infra.Torus.toUnitTorus, Fin.prod_univ_two, Pi.neg_apply,
-    fourier_coe_apply]
+    AddCircle.fourier_coe_apply]
   rw [← Complex.exp_add]
   congr 1
   push_cast

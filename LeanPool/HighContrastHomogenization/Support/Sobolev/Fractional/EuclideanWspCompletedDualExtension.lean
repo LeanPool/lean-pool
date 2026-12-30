@@ -189,7 +189,7 @@ private theorem pairing_le_dual_mul_full {d : ℕ}
       rw [show D = cubeEuclideanNegativeWspSmoothDualENorm Q s p F by rfl,
         cubeEuclideanNegativeWspSmoothDualENorm]
       exact le_iSup (fun u : CubeEuclideanWspSmoothUnitTest Q s p.conjugate =>
-        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.1|) u
+        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.val|) u
     have hpair : cubeEuclideanNormalizedSmoothPairing F hs =
         r * cubeEuclideanNormalizedSmoothPairing F h := by
       change pairingLinearMap F (r • h) = r * pairingLinearMap F h

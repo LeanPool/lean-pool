@@ -145,26 +145,27 @@ theorem exists_proofGood (hF : ShoupField PD) (hlam : 1 ≤ lam) (hmu : 1 ≤ mu
     (x : Fin (V.sampler.dim n) → 𝔽₂) (a b : Verifier.Answers (inAns lam mu n))
     (h : (V.seeded n (inAns lam mu n)).D ((V.sampler.cl n .alice).eval x)
       ((V.sampler.cl n .bob).eval x) a b = true) :
-    ∃ pf, ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.1 b.1 pf := by
+    ∃ pf, ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.val b.val pf := by
   have hacc : V.decider.Accepts n (toBits ((V.sampler.cl n .alice).eval x))
-      (toBits ((V.sampler.cl n .bob).eval x)) a.1 b.1 := by
+      (toBits ((V.sampler.cl n .bob).eval x)) a.val b.val := by
     simpa [SeededGame.ofCL, Verifier.game] using h
   have hdim : V.sampler.dim n ≤ arQ lam mu n := hV.sampler_dim
   have hAT : inAns lam mu n ≤ tPcp lam mu n := show 2 ^ arQ lam mu n ≤ _ from
     Nat.pow_le_pow_right (by norm_num)
     (by have := Nat.le_mul_of_pos_right (arQ lam mu n + 5) (show 0 < mu + 1 by omega); omega)
   have hAW := acceptsWithin_of_accepts V lam mu n hV (by simp [length_toBits, hdim])
-    (by simp [length_toBits, hdim]) a.2 b.2 hacc
+    (by simp [length_toBits, hdim]) a.property b.property hacc
   obtain ⟨pf, h0, h1, hv⟩ := PD.completeness V.decider n (tPcp lam mu n) (arQ lam mu n) sigma _ _
-    (valid_of V lam mu sigma n hlam hmu hV hsz x) a.1 b.1 (a.2.trans hAT) (b.2.trans hAT) hAW
+    (valid_of V lam mu sigma n hlam hmu hV hsz x) a.val b.val
+    (a.property.trans hAT) (b.property.trans hAT) hAW
   have key : ∀ E : BinField ((F).par n).k, E = fld ((F).par n) ((F).hk n) →
       ∀ pf : PcpProof ((F).par n) E.carrier,
-        pf.g 0 = ldEnc (answerVec E.carrier ((F).par n).m a.1) →
-        pf.g 1 = ldEnc (answerVec E.carrier ((F).par n).m b.1) →
+        pf.g 0 = ldEnc (answerVec E.carrier ((F).par n).m a.val) →
+        pf.g 1 = ldEnc (answerVec E.carrier ((F).par n).m b.val) →
         (∀ z, PD.verify (pcpInput V.decider.prog n (tPcp lam mu n) (arQ lam mu n) sigma
           (toBits ((V.sampler.cl n .alice).eval x)) (toBits ((V.sampler.cl n .bob).eval x))
           (pf.rawView E z).1 (pf.rawView E z).2) = true) →
-        ∃ pf, ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.1 b.1 pf := by
+        ∃ pf, ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.val b.val pf := by
     rintro E rfl pf h0 h1 hv
     refine ⟨pf, h0, h1, fun z => ?_⟩
     simp only [chk, gameCheck]
@@ -194,7 +195,7 @@ theorem typedPredicate_eq (p q : CL.Detyping.Question ArTy (Fin (dim V n ((F).pa
   rw [Bool.eq_iff_iff]
   simp only [decide_eq_true_eq]
   refine ⟨fun h => (accepts_iff PD V lam mu sigma n p.1 q.1 p.2 q.2 a b).mp h.2.2,
-    fun h => ⟨a.2, b.2, (accepts_iff PD V lam mu sigma n p.1 q.1 p.2 q.2 a b).mpr h⟩⟩
+    fun h => ⟨a.property, b.property, (accepts_iff PD V lam mu sigma n p.1 q.1 p.2 q.2 a b).mpr h⟩⟩
 /-- **Completeness of answer reduction, at the answer cut.** -/
 theorem arVerifier_hasPerfectPCC (hF : ShoupField PD) (hlam : 1 ≤ lam) (hmu : 1 ≤ mu)
     (hV : V.Within n (inBudget lam mu n)) (hsz : V.decider.size ≤ sigma)
@@ -203,8 +204,8 @@ theorem arVerifier_hasPerfectPCC (hF : ShoupField PD) (hlam : 1 ≤ lam) (hmu : 
   have hpf : ∀ x (a b : Verifier.Answers (inAns lam mu n)),
       (V.seeded n (inAns lam mu n)).D ((V.sampler.cl n .alice).eval x)
         ((V.sampler.cl n .bob).eval x) a b = true →
-      ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.1 b.1
-        (arPf PD lam mu sigma V n x a.1 b.1) := by
+      ProofGood ((F).hk n) (chk PD V lam mu sigma n) x a.val b.val
+        (arPf PD lam mu sigma V n x a.val b.val) := by
     intro x a b hD
     have hex := exists_proofGood PD lam mu sigma V n hF hlam hmu hV hsz x a b hD
     rw [arPf, dite_eq_left hex]

@@ -6,6 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Syntactic.Substitution
+import Mathlib.CategoryTheory.Category.GaloisConnection
 
 /-!
 # Geometric sequent calculus and its soundness

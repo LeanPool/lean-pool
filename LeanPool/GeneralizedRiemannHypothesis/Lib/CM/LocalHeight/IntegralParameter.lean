@@ -66,7 +66,7 @@ lemma norm_natCast_eq_inv_pow_padicValNat : n ≠ 0 → ‖(n : ℂ_[p])‖ = (�
 /-- For p prime and n < p^K, one has 0 ≤ n/(p−1) − v_p(n!) ≤ K, a consequence of Legendre's
 formula. -/
 lemma padicValNat_factorial_mem_Icc (hn : n < p ^ K) : ↑(padicValNat p n !) ∈
-    Set.Icc ((n : ℝ) / (p - 1) - K) (n / (p - 1)) := have := hp.1.one_lt; by
+    Set.Icc ((n : ℝ) / (p - 1) - K) (n / (p - 1)) := have := hp.out.one_lt; by
   rw [Nat.padicValNat_def]
   simp_all only [← digits_length_le_iff, ← cast_pred this.le, Set.mem_Icc, tsub_le_iff_right,
     cast_pos, tsub_pos_iff_lt, div_le_iff₀', le_div_iff₀']
@@ -100,7 +100,7 @@ lemma taylorAtZero_congr {f g} (h : ∀ z, z + C.t ∉ C.Λ → f z = g z) : tay
     taylorAtZero g := by
   have eq : Set.EqOn f g {z : ℂ | z + C.t ∉ C.Λ} := h
   exact congr(.mk ($(eq.iteratedDeriv_of_isOpen
-    C.isClosed_lattice.1.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))
+    C.isClosed_lattice.isOpen_compl.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))
 
 lemma taylorVia_curve_eq : taylorVia ι C.translatedWpDeriv ^ 2 + .C (ι C.a₁) * taylorVia ι
   C.translatedWp * taylorVia ι C.translatedWpDeriv = taylorVia ι C.translatedWp ^ 3 + taylorVia ι
@@ -147,17 +147,19 @@ lemma CMLattice.norm_disc_eq_one [PrimeSevenModEight d] (ι : ℂ →+* ℂ_[p])
   rcases C.quadGen_mul_t_notMem, @conj_quadGen, C.two_t_mem, C.t_notMem,
     D.mul_mem_or_mul_sub_t_mem (.inr rfl) (u * C.t)
   set T := quadGen _ * _
-  replace hf x : u.1 * x ∈ D.Λ ↔ x + T ∈ C.Λ ∨ x ∈ C.Λ := .trans (b := ∃ l ∈ C.Λ, ∃ m ∈ C.Λ,
+  replace hf x : u.val * x ∈ D.Λ ↔ x + T ∈ C.Λ ∨ x ∈ C.Λ := .trans (b := ∃ l ∈ C.Λ, ∃ m ∈ C.Λ,
     l + quadGen d / -2 * m = x) (by simpa [scaledIdeal, map_span, one_eq_span, Submodule.sup_mul,
     mul_assoc, mem_span_singleton_mul, -map_div₀] using! congr(u * x ∈ $hf)) ⟨fun ⟨l, hl, m, _⟩ ↦ by
     grind [→ sub_mem hl, C.mul_mem_or_mul_sub_t_mem (.inl rfl) (m / 2)], by grind [C.Λ.zero_mem]⟩
-  have S y z (h : u.1 * y - z ∈ D.Λ) := have k L (y : ℂ) := (Equiv.addLeft y).hasSum_iff.2 ((
+  have S y z (h : u.val * y - z ∈ D.Λ) := have k L (y : ℂ) := (Equiv.addLeft y).hasSum_iff.2 ((
     hasSum_subtype_iff_indicator (f := ((· - y) ^ 4 :)⁻¹)).1 (hasSum_sumInvPow L y (by lia)))
-    (u.mulLeft.hasSum_iff.2 (k D.1 z)).unique ((((k C.1 (T + y)).add (k C.1 y)).div_const (u ^ 4)
+    (u.mulLeft.hasSum_iff.2 (k D.periodPair z)).unique
+        ((((k C.periodPair (T + y)).add (k C.periodPair y)).div_const (u ^ 4)
     ).congr_fun (by simp [Set.indicator]; grind [add_mem_cancel_left, =_ add_mem_cancel_left h]))
   simp (disch := grind) [S (C.t - T), by simpa using S 0 0, field]
   grind (ringSteps := 999999) [by simpa [θ_sq, field, *] using C.phiThetaCube_spec (-T) (by grind),
-    translatedWp, g₂_eq, derivWeierstrassP_eq_zero_iff, → C.5 quadGen_mem_quadInt, a₁_sq,
+    translatedWp, g₂_eq, derivWeierstrassP_eq_zero_iff, → C.mul_mem_of_quadInt quadGen_mem_quadInt,
+    a₁_sq,
     deriv_derivWeierstrassP, weierstrass_disc_ne_zero, g₂,
     → derivWeierstrassP_sq, → derivWeierstrassPExcept_of_notMem, deriv_derivWeierstrassPExcept_self]
 
@@ -285,9 +287,13 @@ variable {a c : ℂ_[p]} {B} {T : ℂ_[p]⟦X⟧} (h : IsSeriesGenerator B T) (k
 @[simp] lemma constantCoeff_subst_eq (k : T.constantCoeff = 0) :
     constantCoeff (f.subst T) = f.constantCoeff := constantCoeff_subst_mv _ k f
 
-attribute [local simp ↓] IsSeriesGenerator HasSubst.of_constantCoeff_zero' coe_substAlgHom
+private lemma mul_le_one_of_le_one {x y : ℝ} (hx : x ≤ 1) (hy₀ : 0 ≤ y) (hy : y ≤ 1) : x * y ≤ 1 :=
+  (mul_le_of_le_one_left hy₀ hx).trans hy
+
+attribute [local simp↓] IsSeriesGenerator HasSubst.of_constantCoeff_zero' coe_substAlgHom
   constantCoeff_substInvOfIsUnit isUnit_iff_constantCoeff map_subst subst_X subst_comp_subst_apply
-  subst_smul subst_substInvOfIsUnit_left subst_substInvOfIsUnit_right mul_le_one₀
+  subst_smul subst_substInvOfIsUnit_left subst_substInvOfIsUnit_right
+  mul_le_one_of_le_one
 
 include k in
 @[simp↓]
@@ -321,7 +327,7 @@ lemma IsSeriesGenerator.smul_mem : ‖c‖ ≤ 1 → f ∈ B → c • f ∈ B :
 lemma IsSeriesGenerator.norm_coeff_le_one : f ∈ B → ‖f.constantCoeff‖ ≤ 1 ∧ ‖f.coeff 1‖ ≤ 1 := by
   simp_all only [↓IsSeriesGenerator, forall_exists_index, constantCoeff_subst_eq,
     ↓coeff_one_subst, mul_one]
-  exact fun g _ ↦ ⟨(g 0).2, (g _).2⟩
+  exact fun g _ ↦ ⟨(g 0).property, (g _).property⟩
 
 lemma IsSeriesGenerator.of_mem : f ∈ B → f.constantCoeff = 0 → f.coeff 1 = 1 →
   IsSeriesGenerator B f := by
@@ -347,7 +353,8 @@ variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) [PadicPlace p]
 /-- The subring 𝔬[[φ]] of ℂ_p[[z]]: integral power series in the Taylor series of φ read through
 ι. -/
 noncomputable def CMLattice.phiSeriesRing : Subring ℂ_[p]⟦X⟧ :=
-  ((substAlgHom (a := taylorVia ιₚ C.translatedWpDeriv) (by simp)).1.comp (@seriesToCp p ..)).range
+  ((substAlgHom (a := taylorVia ιₚ C.translatedWpDeriv) (by
+      simp)).toRingHom.comp (@seriesToCp p ..)).range
 
 omit h
 

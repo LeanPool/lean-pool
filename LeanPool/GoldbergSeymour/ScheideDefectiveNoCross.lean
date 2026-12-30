@@ -81,9 +81,9 @@ private theorem helper_htreeS_255.{u_1, u_2} :
     have hcUsed : c ∈ TreeUsedColors phi T := by
       simp only [TreeUsedColors, Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨oldq, haPos, hc⟩
-    have hcDelta : c ≠ d.1 := by
+    have hcDelta : c ≠ d.val := by
       intro heq
-      exact (Finset.disjoint_left.mp hunused.1) d.2 (heq ▸ hcUsed)
+      exact (Finset.disjoint_left.mp hunused.1) d.property (heq ▸ hcUsed)
     refine ⟨bn, c, ?_, ?_⟩
     · rw [hqe]
       rw [← holdedge]
@@ -115,7 +115,7 @@ private theorem helper_htreeS_255.{u_1, u_2} :
     have hrgamma : C.gamma r ≠ gamma := by
       intro h
       exact hri (C.gamma_injective (by simpa [gamma, i] using h))
-    have hrdelta : C.gamma r ≠ d.1 := by
+    have hrdelta : C.gamma r ≠ d.val := by
       intro h
       apply hdeltaNotMissing (C.y b)
       · rw [← C.base_vertex_position b]
@@ -154,7 +154,7 @@ private theorem helper_component_vertex_of_edge_285.{u_1, u_2} :
         Fin k) → Sum.inl v ∈ K := by
   classical
   intro V E _ _ _ G k e0 phi T C D d i gamma phi1 K v e heK hve hecolor
-  let H := TwoColorIncidenceGraph G phi1 gamma d.1
+  let H := TwoColorIncidenceGraph G phi1 gamma d.val
   have hadj : H.Adj (Sum.inl v) (Sum.inr e) := by
     simpa [H, TwoColorIncidenceGraph] using ⟨hve, hecolor⟩
   change H.connectedComponentMk (Sum.inr e) =
@@ -187,11 +187,11 @@ private theorem helper_hz3v0_301.{u_1, u_2} :
       hfixed1 h
   have hboth := Finset.mem_sdiff.mp hz3Z
   have hv := Finset.mem_sdiff.mp hv0Z
-  have hdeltaAtV0 : phi g3 = some d.1 := (Finset.mem_filter.mp hg3B).2
-  have hphi1g3 : phi1 g3 = some d.1 := by
+  have hdeltaAtV0 : phi g3 = some d.val := (Finset.mem_filter.mp hg3B).2
+  have hphi1g3 : phi1 g3 = some d.val := by
     apply (hfixed1 g3 ?_).trans hdeltaAtV0
     exact ⟨z3, hboth.1, by simp [Incident, hg3ends]⟩
-  have hphi1f0 : phi1 (D.f0 d) = some d.1 := by
+  have hphi1f0 : phi1 (D.f0 d) = some d.val := by
     apply (hfixed1 (D.f0 d) ?_).trans (D.f0_color d)
     exact ⟨D.v0 d, hv.1, by simp [Incident, D.f0_ends d]⟩
   have hproperBad : g3 = D.f0 d := by
@@ -278,8 +278,8 @@ private theorem helper_hone2_351.{u_1, u_2} :
     obtain ⟨c, hc⟩ := hone1.2 f hfe
     by_cases hfK' : Sum.inr f ∈ K
     · by_cases hcg : phi1 f = some gamma
-      · exact ⟨d.1, by simp [phi2, TwoColorComponentSwap, K, hfK', hcg]⟩
-      · by_cases hcd : phi1 f = some d.1
+      · exact ⟨d.val, by simp [phi2, TwoColorComponentSwap, K, hfK', hcg]⟩
+      · by_cases hcd : phi1 f = some d.val
         · exact ⟨gamma, by simp [phi2, TwoColorComponentSwap, K, hfK', hcd]⟩
         · exact ⟨c, by simpa [phi2, TwoColorComponentSwap, K, hfK', hcg,
             hcd] using hc⟩
@@ -295,10 +295,10 @@ private theorem helper_hdeltaNotMissing_397.{u_1, u_2} :
     ∀ v ∈ X, (↑d : Fin k) ∉ MissingColors G phi v := by
   classical
   intro V E _ _ G k e0 phi T d X S hclosed v hv hm
-  have hcard : 0 < (BoundaryColorEdges G phi X d.1).card := by
-    have htwo : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-      have hdmem := d.2
-      change d.1 ∈ (Finset.univ.filter fun alpha =>
+  have hcard : 0 < (BoundaryColorEdges G phi X d.val).card := by
+    have htwo : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+      have hdmem := d.property
+      change d.val ∈ (Finset.univ.filter fun alpha =>
         DefectiveColor G phi X alpha) at hdmem
       exact (Finset.mem_filter.mp hdmem).2
     omega
@@ -422,7 +422,7 @@ private theorem helper_continuation_639.{u_1, u_2} :
   have hz3S : z3 ∈ TreeSequenceVertexSet S := by
     rw [hSverticesZ]
     exact hz3Z
-  have hdeltaMissingS : d.1 ∈ TreeMissingColors phi2 S := by
+  have hdeltaMissingS : d.val ∈ TreeMissingColors phi2 S := by
     simp only [TreeMissingColors, Finset.mem_biUnion]
     exact ⟨D.v0 d, hv0S, hdelta2⟩
   have halphaMissingS : D.alpha0 ∈ TreeMissingColors phi2 S := by
@@ -442,7 +442,7 @@ private theorem helper_continuation_639.{u_1, u_2} :
     adjoin_vertex_set S S1 g1 z1 u1 hg1ends' hz1S hu1notS hSS1
   have haug1 : TashkinovAugmentation phi2 S S1 := by
     rcases hSS1 with ⟨hlen, hinit, hlast⟩
-    exact ⟨hlen, hinit, d.1, (congrArg phi2 hlast).trans hphi2g1,
+    exact ⟨hlen, hinit, d.val, (congrArg phi2 hlast).trans hphi2g1,
       hdeltaMissingS⟩
   have htreeS1 : TashkinovTree G e0 phi2 S1 :=
     TashkinovAugmentationSequencePreservesTashkinovTree G e0 phi2 S S1
@@ -482,7 +482,7 @@ private theorem helper_continuation_639.{u_1, u_2} :
   have hv0S2 : D.v0 d ∈ TreeSequenceVertexSet S2 := by
     rw [hS2vertices, hS1vertices]
     exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hv0S)
-  have hdeltaMissingS2 : d.1 ∈ TreeMissingColors phi2 S2 := by
+  have hdeltaMissingS2 : d.val ∈ TreeMissingColors phi2 S2 := by
     simp only [TreeMissingColors, Finset.mem_biUnion]
     exact ⟨D.v0 d, hv0S2, hdelta2⟩
   have hg3Boundary : g3 ∈ BoundaryEdges G (TreeSequenceVertexSet S2) := by
@@ -494,7 +494,7 @@ private theorem helper_continuation_639.{u_1, u_2} :
     adjoin_vertex_set S2 S3 g3 z3 w3 hg3ends hz3S2 hw3notS2 hS2S3
   have haug3 : TashkinovAugmentation phi2 S2 S3 := by
     rcases hS2S3 with ⟨hlen, hinit, hlast⟩
-    exact ⟨hlen, hinit, d.1, (congrArg phi2 hlast).trans hphi2g3,
+    exact ⟨hlen, hinit, d.val, (congrArg phi2 hlast).trans hphi2g3,
       hdeltaMissingS2⟩
   have htreeS3 : TashkinovTree G e0 phi2 S3 :=
     TashkinovAugmentationSequencePreservesTashkinovTree G e0 phi2 S2 S3
@@ -525,7 +525,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
     (C : ScheideReducedConfiguration G k e0 phi T)
     (D : ScheideDefectiveSetup G k e0 phi T C) :
     ∀ d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)},
-    ∀ f : E, phi f = some d.1 → ¬ (
+    ∀ f : E, phi f = some d.val → ¬ (
     ∃ x ∈ ({C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} : Finset V),
         Incident G x f ∧
     ∃ z ∈ TreeSequenceVertexSet T \
@@ -548,7 +548,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
       hg1g2, hg1g3, hg2g3⟩
   have hz1Z' : z1 ∈ Z := by simpa [i, X, U, Z] using hz1Z
   let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-  let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
   have hterminal := ScheideDefectiveTerminalComponent G k e0 phi T C D d
   dsimp only at hterminal
   rcases hterminal with
@@ -559,7 +559,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
         inferInstance (@G) (@e0) (@T)
   have component_vertex_of_edge {v : V} {e : E}
       (heK : Sum.inr e ∈ K) (hve : Incident G v e)
-      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.1) :
+      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.val) :
       Sum.inl v ∈ K := by
     exact @helper_component_vertex_of_edge_285 (@V) (@E) inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@v) (@e) (@heK) (@hve) (@hecolor)
@@ -571,11 +571,11 @@ theorem ScheideDefectiveNoCross {V E : Type*}
     exact @helper_hz3v0_301 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@g3) (@z3) (@w3) (@hv0Z) (@hg3B) (@hg3f0)
         (@hz3Z) (@hg3ends) (@hproper1) (@hfixed1)
-  have hphi1g1 : phi1 g1 = some d.1 := by
+  have hphi1g1 : phi1 g1 = some d.val := by
     exact (hfixed1 g1 ⟨u1, hu1X, by simp [Incident, hg1ends]⟩).trans hg1
   have hphi1g2 : phi1 g2 = some D.alpha0 := by
     exact (hfixed1 g2 ⟨u1, hu1X, by simp [Incident, hg2ends]⟩).trans hg2color
-  have hphi1g3 : phi1 g3 = some d.1 := by
+  have hphi1g3 : phi1 g3 = some d.val := by
     exact (hfixed1 g3 ⟨z3, (Finset.mem_sdiff.mp hz3Z).1,
       by simp [Incident, hg3ends]⟩).trans (Finset.mem_filter.mp hg3B).2
   have hg1notK : Sum.inr g1 ∉ K := by
@@ -591,14 +591,14 @@ theorem ScheideDefectiveNoCross {V E : Type*}
     exact @helper_hg3notK_339 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@g3) (@z3) (@w3) (@hz3Z) (@hg3ends) (@hKtree)
         (@component_vertex_of_edge) (@hz3v0) (@hphi1g3)
-  let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
   have hproper2 : IsProperEdgeColoring G phi2 := by
-    simpa [phi2] using TwoColorComponentSwapProper G phi1 gamma d.1
+    simpa [phi2] using TwoColorComponentSwapProper G phi1 gamma d.val
       hgammadelta hproper1 (Sum.inl (D.v0 d))
   have hone2 : IsOneEdgeUncolored phi2 e0 := by
     exact @helper_hone2_351 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k) (@e0)
         (@phi) (@T) (@C) (@D) (@d) (@hone1)
-  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.1
+  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.val
     hgammadelta hproper1 (Sum.inl (D.v0 d))
   have hv0X : D.v0 d ∈ X := (Finset.mem_sdiff.mp hv0Z).1
   have hy0X : C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩ ∈ X :=
@@ -606,7 +606,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
   have hgamma1 : gamma ∈ MissingColors G phi1 (D.v0 d) := by
     rw [hstable1.2 (D.v0 d) (by simpa [X] using hv0X)]
     exact D.gamma_missing_at_v0 d
-  have hdelta2 : d.1 ∈ MissingColors G phi2 (D.v0 d) := by
+  have hdelta2 : d.val ∈ MissingColors G phi2 (D.v0 d) := by
     simpa [phi2, K] using hbehavior.2.1 (D.v0 d) (by rfl) hgamma1
   have halpha01 : D.alpha0 ∈ MissingColors G phi1
       (C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩) := by
@@ -615,11 +615,11 @@ theorem ScheideDefectiveNoCross {V E : Type*}
   have halpha02 : D.alpha0 ∈ MissingColors G phi2
       (C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩) := by
     exact (hbehavior.2.2.2 _ D.alpha0 hagamma hadelta).mpr halpha01
-  have hphi2g1 : phi2 g1 = some d.1 := by
+  have hphi2g1 : phi2 g1 = some d.val := by
     simp [phi2, TwoColorComponentSwap, K, hg1notK, hphi1g1]
   have hphi2g2 : phi2 g2 = some D.alpha0 := by
     simp [phi2, TwoColorComponentSwap, K, hg2notK, hphi1g2]
-  have hphi2g3 : phi2 g3 = some d.1 := by
+  have hphi2g3 : phi2 g3 = some d.val := by
     simp [phi2, TwoColorComponentSwap, K, hg3notK, hphi1g3]
   obtain ⟨S, hSvertices, hSlength, hvertexReindex, hedgeReindex,
     hbaseVertices, hbaseEdges, hblockEntries, hedgeCases, hedgeOld,
@@ -630,7 +630,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
   have horder := ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
   have hclosed : ColoredVertexSetClosed G phi X := by
     exact horder.2.2.2.2
-  have hdeltaNotMissing : ∀ v, v ∈ X → d.1 ∉ MissingColors G phi v := by
+  have hdeltaNotMissing : ∀ v, v ∈ X → d.val ∉ MissingColors G phi v := by
     exact @helper_hdeltaNotMissing_397 (@V) (@E) inferInstance inferInstance (@G)
         (@k) (@e0) (@phi) (@T) (@d) (@S) (@hclosed)
   have edge_color_phi2 (q : Fin T.length) (c : Fin k)
@@ -639,7 +639,7 @@ theorem ScheideDefectiveNoCross {V E : Type*}
         (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@hfixed1) (@htreeEdgesOutside)
         (@tree_edge_incident) (@q) (@c) (@hc)
   have missing_unaffected (v : V) (hvX : v ∈ X) (c : Fin k)
-      (hcg : c ≠ gamma) (hcd : c ≠ d.1) :
+      (hcg : c ≠ gamma) (hcd : c ≠ d.val) :
       (c ∈ MissingColors G phi2 v ↔ c ∈ MissingColors G phi v) := by
     have h1 : MissingColors G phi1 v = MissingColors G phi v :=
       hstable1.2 v (by simpa [X] using hvX)

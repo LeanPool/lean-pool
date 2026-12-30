@@ -68,8 +68,8 @@ private theorem exists_measurable_sided_samples
     have hSideMeas : MeasurableSet
         {t : T | (e k).val ∈ (if right then Ioi t else Iio t)} := by
       cases right
-      · exact measurableSet_lt measurable_const measurable_subtype_coe
-      · exact measurableSet_lt measurable_subtype_coe measurable_const
+      · exact measurableSet_lt measurable_const measurable_subtypeVal
+      · exact measurableSet_lt measurable_subtypeVal measurable_const
     exact ((hD.measurableSet).inter
       (measurableSet_eq_fun measurable_const measurable_id)).union
       ((hD.measurableSet.compl).inter (hSideMeas.inter

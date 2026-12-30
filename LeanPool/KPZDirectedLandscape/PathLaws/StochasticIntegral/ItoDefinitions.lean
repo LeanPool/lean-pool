@@ -41,32 +41,32 @@ open scoped NNReal ENNReal Topology
 
 example {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : C12Function ι T) (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
-    F.gradient u x = fderiv ℝ (F.toFun (u.1 : ℝ)) x := rfl
+    F.gradient u x = fderiv ℝ (F.toFun (u.val : ℝ)) x := rfl
 
 example {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F : C12Function ι T) (a : Matrix ι ι ℝ)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
-    F.generator a u x = F.timeDeriv (u.1 : ℝ) x + (1 / 2 : ℝ) *
-      ∑ i, ∑ j, a i j * (fderiv ℝ (fderiv ℝ (F.toFun (u.1 : ℝ))) x
+    F.generator a u x = F.timeDeriv (u.val : ℝ) x + (1 / 2 : ℝ) *
+      ∑ i, ∑ j, a i j * (fderiv ℝ (fderiv ℝ (F.toFun (u.val : ℝ))) x
         (EuclideanSpace.single i 1)) (EuclideanSpace.single j 1) := rfl
 
 example {ι : Type*} [Fintype ι] {T : ℝ≥0} (F G : C12Function ι T)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
     F.productGradient G u x =
-      F.toFun (u.1 : ℝ) x • G.gradient u x + G.toFun (u.1 : ℝ) x • F.gradient u x := rfl
+      F.toFun (u.val : ℝ) x • G.gradient u x + G.toFun (u.val : ℝ) x • F.gradient u x := rfl
 
 example {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F G : C12Function ι T) (a : Matrix ι ι ℝ)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
-    F.productGenerator G a u x = F.toFun (u.1 : ℝ) x * G.generator a u x +
-      G.toFun (u.1 : ℝ) x * F.generator a u x +
+    F.productGenerator G a u x = F.toFun (u.val : ℝ) x * G.generator a u x +
+      G.toFun (u.val : ℝ) x * F.generator a u x +
       ∑ i, ∑ j, a i j * F.gradient u x (EuclideanSpace.single i 1) *
         G.gradient u x (EuclideanSpace.single j 1) := rfl
 
 example {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : ComplexC12Function ι T)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
-    F.eval u x = (F.re.toFun (u.1 : ℝ) x : ℂ) +
-      Complex.I * (F.im.toFun (u.1 : ℝ) x : ℂ) := rfl
+    F.eval u x = (F.re.toFun (u.val : ℝ) x : ℂ) +
+      Complex.I * (F.im.toFun (u.val : ℝ) x : ℂ) := rfl
 
 example {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : ComplexC12Function ι T)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
@@ -99,15 +99,15 @@ example
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (H I : Set.Iic T → Ω → ℝ) :
     IsLocalBrownianIntegral hB i H I ↔
-      (∀ u : Set.Iic T, Measurable[ℱ u.1] (I u)) ∧
+      (∀ u : Set.Iic T, Measurable[ℱ u.val] (I u)) ∧
       (∀ᵐ ω ∂P, Continuous (fun u : Set.Iic T => I u ω)) ∧
       ∃ ρ : ℕ → Ω → Set.Iic T,
-        (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+        (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
         (∀ ω, Monotone (fun n => ρ n ω)) ∧
         (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
         ∀ n, ∃ (f : elementaryIntegralDomain ℱ T P) (J : Set.Iic T → Ω → ℝ),
           (∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-            f.1 z = if z.1 ≤ (ρ n z.2).1 then H ⟨z.1, hz⟩ z.2 else 0) ∧
+            f.val z = if z.1 ≤ (ρ n z.2).val then H ⟨z.1, hz⟩ z.2 else 0) ∧
           IsContinuousBrownianIntegral hB i f J ∧
           ∀ᵐ ω ∂P, ∀ u : Set.Iic T, J u ω = I (min u (ρ n ω)) ω := Iff.rfl
 

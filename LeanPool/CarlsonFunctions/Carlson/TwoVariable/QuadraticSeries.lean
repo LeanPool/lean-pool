@@ -187,18 +187,18 @@ theorem tsum_quadraticSeries_eq (a c w : ℂ) (hc : 1 / 2 ≤ c.re)
         ((ascPochhammer ℂ n).eval c * n.factorial)) * w ^ (2 * n) := by
   let f : ℕ × ℕ → ℂ := fun mk => quadraticSeriesCoeff a c mk.1 mk.2 * w ^ (2 * (mk.1 + mk.2))
   have hf : Summable f := (summable_norm_quadraticSeries a c w hc hw).of_norm
-  have hs : Summable (fun p : Σ n : ℕ, Finset.antidiagonal n => f p.2.1) :=
+  have hs : Summable (fun p : Σ n : ℕ, Finset.antidiagonal n => f p.2.val) :=
     Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.mpr hf
   calc
     _ = ∑' p, f p := (hf.tsum_prod' (fun m => hf.prod_factor m)).symm
-    _ = ∑' p : Σ n : ℕ, Finset.antidiagonal n, f p.2.1 :=
+    _ = ∑' p : Σ n : ℕ, Finset.antidiagonal n, f p.2.val :=
       (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq f).symm
     _ = ∑' n, ∑ mk ∈ Finset.antidiagonal n, f mk := by
       rw [hs.tsum_sigma']
       · congr 1
         ext n
         rw [tsum_fintype]
-        change (∑ b : Finset.antidiagonal n, f b.1) = _
+        change (∑ b : Finset.antidiagonal n, f b.val) = _
         exact Finset.sum_finset_coe _ _
       · intro n
         exact (hasSum_fintype _).summable

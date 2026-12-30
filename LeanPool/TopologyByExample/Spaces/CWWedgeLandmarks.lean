@@ -601,8 +601,8 @@ lemma isOpen_openPetal (i : ι) : IsOpen (openPetal i) := by
       · rintro ⟨h0, h1⟩
         exact ⟨⟨t.val, h0, h1⟩, petal_of_mem_Ioo j h0 h1⟩
     rw [heq]
-    exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)
+    exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)
   · have heq : petal j ⁻¹' openPetal i = ∅ := by
       ext t
       simp only [mem_preimage, openPetal, mem_ofPred_eq, mem_empty_iff_false, iff_false,
@@ -638,8 +638,8 @@ lemma isOpen_starNbhd {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i) : IsOpen (starNb
         have h1 : t.val = 1 := le_antisymm t.property.2 (not_lt.mp fun hlt ↦ ht ⟨h0, hlt⟩)
         linarith [hδ i]
   rw [heq]
-  exact (isOpen_Iio.preimage continuous_subtype_val).union
-    (isOpen_Ioi.preimage continuous_subtype_val)
+  exact (isOpen_Iio.preimage continuous_subtypeVal).union
+    (isOpen_Ioi.preimage continuous_subtypeVal)
 
 /-- Every open neighbourhood of `center` in `Bouquet ι` contains a `starNbhd δ`. -/
 lemma exists_starNbhd_subset {U : Set (Bouquet ι)} (hUo : IsOpen U) (hc : center ∈ U) :
@@ -909,7 +909,7 @@ instance instPathConnectedSpace : PathConnectedSpace (Bouquet ι) := by
           mul_nonneg s.property.1 r.property.1.le,
           (mul_le_of_le_one_left r.property.1.le s.property.2).trans r.property.2.le⟩
         continuous_toFun := (continuous_petal i).comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := by
           have h0 : (⟨((0 : I) : ℝ) * r.val,
               mul_nonneg (0 : I).property.1 r.property.1.le,
@@ -1083,10 +1083,10 @@ theorem cwComplexSpace : CWComplexSpace (Bouquet ι) := by
                 rw [petal_of_mem_Ioo j h0 h1]
                 exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa [inv1, map1, bouquetCWMap1] using hW⟩
             rw [heq]
-            exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-              (isOpen_Iio.preimage continuous_subtype_val)).inter
+            exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+              (isOpen_Iio.preimage continuous_subtypeVal)).inter
               (hWo.preimage (continuous_pi fun _ ↦
-                (continuous_const.mul continuous_subtype_val).sub continuous_const))
+                (continuous_const.mul continuous_subtypeVal).sub continuous_const))
           · have heq : petal j ⁻¹' (openPetal c ∩ inv1 c ⁻¹' W) = ∅ := by
               ext t
               simp only [mem_preimage, mem_inter_iff, openPetal, mem_ofPred_eq,
@@ -1228,14 +1228,14 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
   let emb : I → Ioo (0 : ℝ) 1 := fun t ↦
     ⟨a + (1 - 2 * a) * t.val, by nlinarith [t.property.1], by nlinarith [t.property.2]⟩
   have hemb : Continuous emb :=
-    (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _
   let f : I → Bouquet ι := fun t ↦ pt i (emb t)
   have hf : Continuous f := by
     have hfun : f = fun t ↦ petal i ⟨(emb t).val, (emb t).property.1.le, (emb t).property.2.le⟩ :=
       funext fun t ↦ (petal_of_mem_Ioo i (t := ⟨(emb t).val, (emb t).property.1.le,
         (emb t).property.2.le⟩) (emb t).property.1 (emb t).property.2).symm
     rw [hfun]
-    exact (continuous_petal i).comp ((continuous_subtype_val.comp hemb).subtype_mk _)
+    exact (continuous_petal i).comp ((continuous_subtypeVal.comp hemb).subtype_mk _)
   let U' (j : Fin m) : Set I :=
     if j = j₀ then f ⁻¹' U j
     else (f ⁻¹' U j) ∩ {t : I | b < (emb t).val ∧ (emb t).val < 1 - b}
@@ -1244,8 +1244,8 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
     split_ifs
     · exact (hUo j).preimage hf
     · exact ((hUo j).preimage hf).inter
-        ((isOpen_Ioi.preimage (continuous_subtype_val.comp hemb)).inter
-          (isOpen_Iio.preimage (continuous_subtype_val.comp hemb)))
+        ((isOpen_Ioi.preimage (continuous_subtypeVal.comp hemb)).inter
+          (isOpen_Iio.preimage (continuous_subtypeVal.comp hemb)))
   have hU'cov : (⋃ j, U' j) = Set.univ := by
     ext t
     simp only [mem_univ, iff_true]
@@ -1270,7 +1270,7 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
   let invI : Ioo (0 : ℝ) 1 → I :=
     fun r ↦ Set.projIcc 0 1 zero_le_one ((r.val - a) / (1 - 2 * a))
   have hinvI : Continuous invI :=
-    continuous_projIcc.comp ((continuous_subtype_val.sub continuous_const).div_const _)
+    continuous_projIcc.comp ((continuous_subtypeVal.sub continuous_const).div_const _)
   have hemb_inv : ∀ r : Ioo (0 : ℝ) 1, a ≤ r.val → r.val ≤ 1 - a → emb (invI r) = r :=
     fun r hlo hhi ↦ by
       apply Subtype.ext
@@ -1281,8 +1281,8 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
       ring
   let V (j : Fin m) : Set (Ioo (0 : ℝ) 1) :=
     {r | a < r.val ∧ r.val < 1 - a} ∩ (invI ⁻¹' W j)
-  refine ⟨V, fun j ↦ ((isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)).inter ((hWo j).preimage hinvI),
+  refine ⟨V, fun j ↦ ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)).inter ((hWo j).preimage hinvI),
     ?_, ?_, ?_, ?_, fun _ _ hr ↦ hr.1⟩
   · rintro j _ ⟨r, ⟨⟨hlo, hhi⟩, hrW⟩, rfl⟩
     have hf_eq : f (invI r) = pt i r := by simp [f, hemb_inv r hlo.le hhi.le]
@@ -1336,7 +1336,7 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
           lt_min (lt_of_lt_of_le ha0 (le_max_right _ _)) (by dsimp [a]; linarith [hδ'le i]),
           lt_of_le_of_lt (min_le_right _ _) (by linarith)⟩
       have hg : Continuous g :=
-        ((continuous_subtype_val.max continuous_const).min continuous_const).subtype_mk _
+        ((continuous_subtypeVal.max continuous_const).min continuous_const).subtype_mk _
       have heq : petal i ⁻¹'
           (⋃ k : ι, (fun r : Ioo (0 : ℝ) 1 ↦ pt k r) '' Vf k j) =
           {t : I | a < t.val ∧ t.val < 1 - a} ∩ (g ⁻¹' Vf i j) := by
@@ -1366,8 +1366,8 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
           rw [hg_eq] at hmem
           exact ⟨i, ⟨t.val, h0, h1⟩, hmem, (petal_of_mem_Ioo i h0 h1).symm⟩
       rw [heq]
-      exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-        (isOpen_Iio.preimage continuous_subtype_val)).inter ((hVfo i j).preimage hg)
+      exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+        (isOpen_Iio.preimage continuous_subtypeVal)).inter ((hVfo i j).preimage hg)
   refine ⟨W, hWo, ?_, ?_, ?_⟩
   · intro j x hx
     rcases hx with hx1 | hx2
@@ -1727,7 +1727,7 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
           have ht1 : t.val < 1 := by linarith
           exact ⟨i, ⟨t.val, ht0, ht1⟩, hlt, edge_of_mem_Ioo g' i ht0 ht1⟩
     rw [heq]
-    exact isOpen_Iio.preimage continuous_subtype_val
+    exact isOpen_Iio.preimage continuous_subtypeVal
   · by_cases h2 : g' = g * (FreeGroup.of i)⁻¹
     · subst h2
       have heq : edge (g * (FreeGroup.of i)⁻¹) i ⁻¹' vertexStar g = {t : I | 2 / 3 < t.val} := by
@@ -1755,7 +1755,7 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
             exact ⟨i, ⟨t.val, ht0, ht1'⟩, hgt,
               edge_of_mem_Ioo (g * (FreeGroup.of i)⁻¹) i ht0 ht1'⟩
       rw [heq]
-      exact isOpen_Ioi.preimage continuous_subtype_val
+      exact isOpen_Ioi.preimage continuous_subtypeVal
     · have hne1 : g' * FreeGroup.of i ≠ g := fun h ↦ h2 (eq_mul_inv_of_mul_eq h)
       have heq : edge g' i ⁻¹' vertexStar g = ∅ := by
         ext t
@@ -1844,8 +1844,8 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
                 · rintro ⟨h0, h1⟩
                   exact ⟨⟨t.val, h0, h1⟩, edge_of_mem_Ioo g' i' h0 h1⟩
               rw [heq]
-              exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-                (isOpen_Iio.preimage continuous_subtype_val)
+              exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+                (isOpen_Iio.preimage continuous_subtypeVal)
             · have heq : edge g' i' ⁻¹' U = ∅ := by
                 ext t
                 simp only [mem_preimage, U, mem_ofPred_eq, mem_empty_iff_false, iff_false,
@@ -2144,12 +2144,12 @@ theorem contractibleSpace : ContractibleSpace (CayleyTree ι) := by
       rw [hfun]
       split_ifs
       · exact (continuous_wordPath 1 _).comp
-          ((continuous_subtype_val.comp continuous_fst).mul
-            (continuous_const.add (continuous_subtype_val.comp continuous_snd)))
+          ((continuous_subtypeVal.comp continuous_fst).mul
+            (continuous_const.add (continuous_subtypeVal.comp continuous_snd)))
       · exact (continuous_wordPath 1 _).comp
-          ((continuous_subtype_val.comp continuous_fst).mul
+          ((continuous_subtypeVal.comp continuous_fst).mul
             (continuous_const.add (continuous_const.sub
-              (continuous_subtype_val.comp continuous_snd))))
+              (continuous_subtypeVal.comp continuous_snd))))
     refine ⟨⟨{
       toFun := ContinuousMap.const _ ()
       invFun := ContinuousMap.const _ (vertex 1)
@@ -2397,7 +2397,7 @@ private lemma isOpen_openMinusMidpoints : IsOpen (openMinusMidpoints (ι := ι))
       · rw [petal_of_not_mem_Ioo i hI] at heq'
         exact nomatch heq'
   rw [heq]
-  exact isOpen_ne.preimage continuous_subtype_val
+  exact isOpen_ne.preimage continuous_subtypeVal
 
 /-- The open subset of `Bouquet ι` obtained by deleting `center`. -/
 private def openMinusCenter : Set (Bouquet ι) := {x | x ≠ center}
@@ -2440,9 +2440,9 @@ private lemma continuousOn_bouquetCoord [DecidableEq ι] (i : ι) :
         rw [petal_of_mem_Ioo j h0 h1]
         exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa [bouquetCoord] using hW⟩
     rw [heq]
-    exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)).inter
-      (hWo.preimage continuous_subtype_val)
+    exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)).inter
+      (hWo.preimage continuous_subtypeVal)
   · have heq : petal j ⁻¹' (openPetal i ∩ bouquetCoord i ⁻¹' W) = ∅ := by
       ext t
       simp only [mem_preimage, mem_inter_iff, openPetal, mem_ofPred_eq,
@@ -2512,7 +2512,7 @@ private theorem contractibleSpace_openMinusMidpoints :
       let δ' (i : ι) : ℝ := min (δ i) (1 / 2)
       have hδ'pos : ∀ i, 0 < δ' i := fun i ↦ lt_min (hδpos i) (by norm_num)
       let N : Set (openMinusMidpoints (ι := ι)) := Subtype.val ⁻¹' starNbhd δ'
-      have hNo : IsOpen N := (isOpen_starNbhd hδ'pos).preimage continuous_subtype_val
+      have hNo : IsOpen N := (isOpen_starNbhd hδ'pos).preimage continuous_subtypeVal
       refine Filter.mem_of_superset (prod_mem_nhds Filter.univ_mem (hNo.mem_nhds trivial)) ?_
       rintro ⟨s, ⟨x, _⟩⟩ ⟨_, hxN⟩
       apply hOW; apply hδsub
@@ -2553,13 +2553,13 @@ private theorem contractibleSpace_openMinusMidpoints :
         have hxO : pt i r ∈ O := ⟨⟨r, rfl⟩, by simpa [coord, bouquetCoord] using hlt⟩
         let N : Set (I × openMinusMidpoints (ι := ι)) :=
           Set.univ ×ˢ (Subtype.val ⁻¹' O)
-        have hNo : IsOpen N := isOpen_univ.prod (hOo.preimage continuous_subtype_val)
+        have hNo : IsOpen N := isOpen_univ.prod (hOo.preimage continuous_subtypeVal)
         have hf_on : ContinuousOn (fun p : I × openMinusMidpoints (ι := ι) ↦
             petal i (Set.projIcc 0 1 zero_le_one (p.1.val * coord p.2.val))) N := by
           refine (continuous_petal i).comp_continuousOn
             (continuous_projIcc.comp_continuousOn ?_)
-          refine (continuous_subtype_val.comp continuous_fst).continuousOn.mul ?_
-          exact hcoord_on.comp (continuous_subtype_val.comp continuous_snd).continuousOn
+          refine (continuous_subtypeVal.comp continuous_fst).continuousOn.mul ?_
+          exact hcoord_on.comp (continuous_subtypeVal.comp continuous_snd).continuousOn
             fun p hp ↦ hp.2.1
         have hmemN : (s₀, (⟨pt i r, hx₀⟩ : openMinusMidpoints (ι := ι))) ∈ N := ⟨trivial, hxO⟩
         refine (hf_on.continuousAt (hNo.mem_nhds hmemN)).congr ?_
@@ -2580,15 +2580,15 @@ private theorem contractibleSpace_openMinusMidpoints :
         have hxO : pt i r ∈ O := ⟨⟨r, rfl⟩, by simpa [coord, bouquetCoord] using hgt⟩
         let N : Set (I × openMinusMidpoints (ι := ι)) :=
           Set.univ ×ˢ (Subtype.val ⁻¹' O)
-        have hNo : IsOpen N := isOpen_univ.prod (hOo.preimage continuous_subtype_val)
+        have hNo : IsOpen N := isOpen_univ.prod (hOo.preimage continuous_subtypeVal)
         have hf_on : ContinuousOn (fun p : I × openMinusMidpoints (ι := ι) ↦
             petal i (Set.projIcc 0 1 zero_le_one (1 - p.1.val * (1 - coord p.2.val)))) N := by
           refine (continuous_petal i).comp_continuousOn
             (continuous_projIcc.comp_continuousOn ?_)
           refine continuousOn_const.sub
-            ((continuous_subtype_val.comp continuous_fst).continuousOn.mul
+            ((continuous_subtypeVal.comp continuous_fst).continuousOn.mul
               (continuousOn_const.sub ?_))
-          exact hcoord_on.comp (continuous_subtype_val.comp continuous_snd).continuousOn
+          exact hcoord_on.comp (continuous_subtypeVal.comp continuous_snd).continuousOn
             fun p hp ↦ hp.2.1
         have hmemN : (s₀, (⟨pt i r, hx₀⟩ : openMinusMidpoints (ι := ι))) ∈ N := ⟨trivial, hxO⟩
         refine (hf_on.continuousAt (hNo.mem_nhds hmemN)).congr ?_
@@ -2693,9 +2693,9 @@ private def openMinusCenterHomeomorph :
           refine ⟨i, ⟨t.val, h0, h1⟩, ?_, (petal_of_mem_Ioo i h0 h1).symm⟩
           exact (Set.ext_iff.mp hUeq ⟨t.val, h0, h1⟩).mp htU
       rw [heq]
-      exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-        (isOpen_Iio.preimage continuous_subtype_val)).inter
-        (hUo.preimage continuous_subtype_val)
+      exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+        (isOpen_Iio.preimage continuous_subtypeVal)).inter
+        (hUo.preimage continuous_subtypeVal)
     · ext ⟨x, hx⟩
       cases x with
       | center => exact absurd rfl hx
@@ -2715,7 +2715,7 @@ private def openMinusCenterHomeomorph :
       funext fun r ↦ (petal_of_mem_Ioo i (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
         r.property.1 r.property.2).symm
     rw [hfun]
-    exact (continuous_petal i).comp (continuous_subtype_val.subtype_mk _)
+    exact (continuous_petal i).comp (continuous_subtypeVal.subtype_mk _)
 
 /-- Homeomorphism between `openMinusMidpoints ∩ openMinusCenter` and the disjoint union
 `Σ _ : ι × Bool, Ioo (0 : ℝ) (1 / 2)`. -/
@@ -2818,12 +2818,12 @@ private def openInterHomeomorph :
             rw [petal_of_mem_Ioo i h0 h1]
             apply congrArg (pt i); apply Subtype.ext; dsimp; ring
       rw [heq]
-      exact (((isOpen_Ioi.preimage continuous_subtype_val).inter
-          (isOpen_Iio.preimage continuous_subtype_val)).inter
-          (hUfo.preimage continuous_subtype_val)).union
-        (((isOpen_Ioi.preimage continuous_subtype_val).inter
-          (isOpen_Iio.preimage continuous_subtype_val)).inter
-          (hUto.preimage (continuous_subtype_val.sub continuous_const)))
+      exact (((isOpen_Ioi.preimage continuous_subtypeVal).inter
+          (isOpen_Iio.preimage continuous_subtypeVal)).inter
+          (hUfo.preimage continuous_subtypeVal)).union
+        (((isOpen_Ioi.preimage continuous_subtypeVal).inter
+          (isOpen_Iio.preimage continuous_subtypeVal)).inter
+          (hUto.preimage (continuous_subtypeVal.sub continuous_const)))
     · ext p
       rcases p with ⟨x, hx⟩
       have hxU : x ∈ openMinusMidpoints := hx.1
@@ -2875,7 +2875,7 @@ private def openInterHomeomorph :
           (t := ⟨r.val, r.property.1.le, by linarith [r.property.2]⟩)
           r.property.1 (by linarith [r.property.2])).symm
       rw [hfun]
-      exact (continuous_petal i).comp (continuous_subtype_val.subtype_mk _)
+      exact (continuous_petal i).comp (continuous_subtypeVal.subtype_mk _)
     · have hfun : (fun r : Ioo (0 : ℝ) (1 / 2) ↦
           pt i ⟨r.val + 1 / 2, by linarith [r.property.1], by linarith [r.property.2]⟩) =
           fun r ↦ petal i ⟨r.val + 1 / 2, by linarith [r.property.1], by linarith [r.property.2]⟩ :=
@@ -2884,7 +2884,7 @@ private def openInterHomeomorph :
           (by linarith [r.property.1]) (by linarith [r.property.2])).symm
       rw [hfun]
       exact (continuous_petal i).comp
-        ((continuous_subtype_val.add continuous_const).subtype_mk _)
+        ((continuous_subtypeVal.add continuous_const).subtype_mk _)
 
 /-- For any commutative ring `R`, any index type `ι`, and every `n ≥ 2`, the `n`-th singular
 homology of `Bouquet ι` vanishes. -/
@@ -2967,7 +2967,7 @@ theorem torsionFreeHomologySpace : TorsionFreeHomologySpace (Bouquet ι) := by
     have h0 : k • φ x = 0 := by rw [← map_nsmul, hkx, map_zero]
     ext i
     have hi := Finsupp.ext_iff.mp h0 i
-    simp only [Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply, nsmul_eq_mul] at hi
+    simp only [FunLike.coe_smul, Pi.smul_apply, FunLike.coe_zero, Pi.zero_apply, nsmul_eq_mul] at hi
     exact (mul_eq_zero.mp hi).resolve_left (Nat.cast_ne_zero.mpr hk)
   | m + 2 =>
     have := singularHomology_ge_two_subsingleton (ι := ι) ℤ (n := m + 2) (by omega)
@@ -3361,10 +3361,10 @@ theorem not_fixedPointProperty [Nonempty ι] : ¬FixedPointProperty (Bouquet ι)
       rw [hfun]
       refine Continuous.if_le
         ((continuous_petal i).comp
-          (continuous_projIcc.comp (continuous_subtype_val.add continuous_const)))
+          (continuous_projIcc.comp (continuous_subtypeVal.add continuous_const)))
         ((continuous_petal i).comp
-          (continuous_projIcc.comp (continuous_subtype_val.sub continuous_const)))
-        continuous_subtype_val continuous_const fun t ht ↦ ?_
+          (continuous_projIcc.comp (continuous_subtypeVal.sub continuous_const)))
+        continuous_subtypeVal continuous_const fun t ht ↦ ?_
       have h1 : t.val + 1 / 2 = 1 := by linarith
       have h0 : t.val - 1 / 2 = 0 := by linarith
       rw [h1, h0, Set.projIcc_right zero_le_one, Set.projIcc_left zero_le_one]
@@ -3443,7 +3443,7 @@ private lemma isPreconnected_compl_pt (i₀ : ι) (r₀ : Ioo (0 : ℝ) 1) :
               mul_nonneg t.property.1 s.property.1.le,
               (mul_le_of_le_one_left s.property.1.le t.property.2).trans s.property.2.le⟩
             continuous_toFun := (continuous_petal j).comp
-              ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+              ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
             source' := by
               have h0 : (⟨((0 : I) : ℝ) * s.val,
                   mul_nonneg (0 : I).property.1 s.property.1.le,
@@ -3470,7 +3470,7 @@ private lemma isPreconnected_compl_pt (i₀ : ι) (r₀ : Ioo (0 : ℝ) 1) :
               by nlinarith [t.property.1, t.property.2, s.property.1, s.property.2],
               by nlinarith [t.property.1, s.property.2]⟩
             continuous_toFun := (continuous_petal j).comp
-              ((continuous_const.sub (continuous_subtype_val.mul continuous_const)).subtype_mk _)
+              ((continuous_const.sub (continuous_subtypeVal.mul continuous_const)).subtype_mk _)
             source' := by
               have h1 : (⟨1 - ((0 : I) : ℝ) * (1 - s.val),
                   by nlinarith [(0 : I).property.1, (0 : I).property.2, s.property.1, s.property.2],
@@ -3498,7 +3498,7 @@ private lemma isPreconnected_compl_pt (i₀ : ι) (r₀ : Ioo (0 : ℝ) 1) :
             mul_nonneg t.property.1 s.property.1.le,
             (mul_le_of_le_one_left s.property.1.le t.property.2).trans s.property.2.le⟩
           continuous_toFun := (continuous_petal j).comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by
             have h0 : (⟨((0 : I) : ℝ) * s.val,
                 mul_nonneg (0 : I).property.1 s.property.1.le,
@@ -3767,7 +3767,7 @@ private def intervalMidHomeo (r : Ioo (0 : ℝ) 1) : I ≃ₜ I :=
         funext t; dsimp [φfun]; split_ifs <;> rfl
       change Continuous (fun t : I ↦ (φfun t : ℝ))
       rw [hfun]
-      refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val
+      refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal
         continuous_const fun t ht ↦ by rw [ht]; ring
     continuous_invFun := by
       refine Continuous.subtype_mk ?_ _
@@ -3777,7 +3777,7 @@ private def intervalMidHomeo (r : Ioo (0 : ℝ) 1) : I ≃ₜ I :=
         funext s; dsimp [ψfun]; split_ifs <;> rfl
       change Continuous (fun s : I ↦ (ψfun s : ℝ))
       rw [hfun]
-      refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val
+      refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal
         continuous_const fun s hs ↦ by
           have hrne : r.val ≠ 0 := r.property.1.ne'
           rw [hs]; field_simp; ring }
@@ -3893,7 +3893,7 @@ private lemma homeo_maps_petal [Nontrivial ι] (h : Bouquet ι ≃ₜ Bouquet ι
                 (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
                 r.property.1 r.property.2).symm
             rw [hfun]
-            exact (continuous_petal a).comp (continuous_subtype_val.subtype_mk _)
+            exact (continuous_petal a).comp (continuous_subtypeVal.subtype_mk _)
           rw [heq]
           have : ContractibleSpace (Ioo (0 : ℝ) 1) := contractibleSpace_Ioo zero_lt_one
           exact (isConnected_univ (α := Ioo (0 : ℝ) 1)).image _ hcont.continuousOn
@@ -3950,7 +3950,7 @@ private lemma homeo_maps_petal [Nontrivial ι] (h : Bouquet ι ≃ₜ Bouquet ι
               (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
               r.property.1 r.property.2).symm
           rw [hfun]
-          exact (continuous_petal j).comp (continuous_subtype_val.subtype_mk _)
+          exact (continuous_petal j).comp (continuous_subtypeVal.subtype_mk _)
         rw [heq]
         have : ContractibleSpace (Ioo (0 : ℝ) 1) := contractibleSpace_Ioo zero_lt_one
         exact (isConnected_univ (α := Ioo (0 : ℝ) 1)).image _ hcont.continuousOn
@@ -4264,7 +4264,7 @@ def countableBouquetHomeomorph : CountableBouquet ≃ₜ Bouquet ℤ := by
         have hfun : invFun ∘ Bouquet.petal n = fun t : I ↦
             Collapse.mk integerPoints ((n : ℝ) + t.val) := funext (hinv_petal n)
         rw [hfun]
-        exact Collapse.continuous_mk.comp (continuous_const.add continuous_subtype_val) }
+        exact Collapse.continuous_mk.comp (continuous_const.add continuous_subtypeVal) }
 
 /-! #### Full study profiles for `FigureEight`, `CountableBouquet`, and `UncountableBouquet` -/
 
@@ -4667,8 +4667,8 @@ lemma isOpen_openLoop : IsOpen openLoop := by
         rw [loop_of_not_mem_Ioo hnot] at hr; exact nomatch hr
       · rintro ⟨h0, h1⟩; exact ⟨⟨t.val, h0, h1⟩, loop_of_mem_Ioo h0 h1⟩
     rw [heq]
-    exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)
+    exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)
   · have heq : stem ⁻¹' openLoop = ∅ := by
       ext t
       simp only [mem_preimage, openLoop, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
@@ -4700,7 +4700,7 @@ lemma isOpen_openStem : IsOpen openStem := by
         have h0 : t = 0 := Subtype.ext (le_antisymm (not_lt.mp hnot) t.property.1)
         subst h0; rw [stem_zero] at hr; exact nomatch hr
       · intro h0; exact ⟨⟨t.val, h0, t.property.2⟩, stem_of_pos h0⟩
-    rw [heq]; exact isOpen_Ioi.preimage continuous_subtype_val
+    rw [heq]; exact isOpen_Ioi.preimage continuous_subtypeVal
 
 /-- `openStemInt` is open in `Tadpole`. -/
 lemma isOpen_openStemInt : IsOpen openStemInt := by
@@ -4728,8 +4728,8 @@ lemma isOpen_openStemInt : IsOpen openStemInt := by
           subst ht0; rw [stem_zero] at hr; exact nomatch hr
       · rintro ⟨h0, h1⟩; exact ⟨⟨t.val, h0, h1⟩, stem_of_pos h0⟩
     rw [heq]
-    exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)
+    exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)
 
 /-- Star neighbourhood around `branch` of radius `δ > 0`. -/
 def starNbhd (δ : ℝ) : Set Tadpole :=
@@ -4753,8 +4753,8 @@ lemma isOpen_starNbhd {δ : ℝ} (hδ : 0 < δ) : IsOpen (starNbhd δ) := by
         · have h1 : t.val = 1 := le_antisymm t.property.2 (not_lt.mp fun h ↦ ht ⟨h0, h⟩)
           right; linarith
     rw [heq]
-    exact (isOpen_Iio.preimage continuous_subtype_val).union
-      (isOpen_Ioi.preimage continuous_subtype_val)
+    exact (isOpen_Iio.preimage continuous_subtypeVal).union
+      (isOpen_Ioi.preimage continuous_subtypeVal)
   · have heq : stem ⁻¹' starNbhd δ = {t : I | t.val < δ} := by
       ext t
       simp only [mem_preimage, starNbhd, mem_ofPred_eq]
@@ -4762,7 +4762,7 @@ lemma isOpen_starNbhd {δ : ℝ} (hδ : 0 < δ) : IsOpen (starNbhd δ) := by
       · simp [stem, ht]
       · have h0 : t = 0 := Subtype.ext (le_antisymm (not_lt.mp ht) t.property.1)
         subst h0; simp [stem_zero, hδ]
-    rw [heq]; exact isOpen_Iio.preimage continuous_subtype_val
+    rw [heq]; exact isOpen_Iio.preimage continuous_subtypeVal
 
 /-- Every open neighbourhood of `branch` in `Tadpole` contains a `starNbhd δ` (`0 < δ < 1/2`). -/
 lemma exists_starNbhd_subset {U : Set Tadpole} (hUo : IsOpen U) (hb : branch ∈ U) :
@@ -4956,7 +4956,7 @@ instance instPathConnectedSpace : PathConnectedSpace Tadpole := by
           mul_nonneg s.property.1 r.property.1.le,
           (mul_le_of_le_one_left r.property.1.le s.property.2).trans r.property.2.le⟩
         continuous_toFun := continuous_loop.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := (congrArg loop (Subtype.ext (zero_mul r.val))).trans loop_zero
         target' := (congrArg loop (Subtype.ext (one_mul r.val))).trans
           (loop_of_mem_Ioo (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
@@ -4968,7 +4968,7 @@ instance instPathConnectedSpace : PathConnectedSpace Tadpole := by
           mul_nonneg s.property.1 r.property.1.le,
           (mul_le_of_le_one_left r.property.1.le s.property.2).trans r.property.2⟩
         continuous_toFun := continuous_stem.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := (congrArg stem (Subtype.ext (zero_mul r.val))).trans stem_zero
         target' := (congrArg stem (Subtype.ext (one_mul r.val))).trans
           (stem_of_pos (t := ⟨r.val, r.property.1.le, r.property.2⟩) r.property.1)
@@ -5138,10 +5138,10 @@ private lemma cwMap1_continuousOn_symm (c : Bool) :
           rw [loop_of_mem_Ioo h0 h1]
           exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa [cwMap1] using hW⟩
       rw [heq]
-      exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-        (isOpen_Iio.preimage continuous_subtype_val)).inter
+      exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+        (isOpen_Iio.preimage continuous_subtypeVal)).inter
         (hWo.preimage (continuous_pi fun _ ↦
-          (continuous_const.mul continuous_subtype_val).sub continuous_const))
+          (continuous_const.mul continuous_subtypeVal).sub continuous_const))
     · have heq : stem ⁻¹' (openLoop ∩ (cwMap1 false).symm ⁻¹' W) = ∅ := by
         ext t; simp only [mem_preimage, mem_inter_iff, openLoop, mem_ofPred_eq,
           mem_empty_iff_false, iff_false]
@@ -5179,10 +5179,10 @@ private lemma cwMap1_continuousOn_symm (c : Bool) :
           rw [stem_of_pos h0]
           exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa [cwMap1] using hW⟩
       rw [heq]
-      exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-        (isOpen_Iio.preimage continuous_subtype_val)).inter
+      exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+        (isOpen_Iio.preimage continuous_subtypeVal)).inter
         (hWo.preimage (continuous_pi fun _ ↦
-          (continuous_const.mul continuous_subtype_val).sub continuous_const))
+          (continuous_const.mul continuous_subtypeVal).sub continuous_const))
 
 /-- `Tadpole` is a CW-complex with two 0-cells (`branch`, `tip`) and two 1-cells (`openLoop`,
 `openStemInt`). -/
@@ -5394,7 +5394,7 @@ private lemma continuous_embedFigureEight : Continuous embedFigureEight := by
         rw [stem_zero, hzero, Bouquet.petal_zero]; rfl
     rw [hfun]
     exact (Bouquet.continuous_petal true).comp
-      ((continuous_subtype_val.div_const 2).subtype_mk _)
+      ((continuous_subtypeVal.div_const 2).subtype_mk _)
 
 private lemma injective_embedFigureEight : Function.Injective embedFigureEight := by
   intro x y hxy
@@ -5557,8 +5557,8 @@ def retractHomotopy : (fromCircle.comp toCircle).Homotopy (ContinuousMap.id Tadp
             rw [stem_zero, hzero, stem_zero]
         rw [hfun]
         exact continuous_stem.comp
-          (((continuous_subtype_val.comp continuous_fst).mul
-            (continuous_subtype_val.comp continuous_snd)).subtype_mk _) )⟩
+          (((continuous_subtypeVal.comp continuous_fst).mul
+            (continuous_subtypeVal.comp continuous_snd)).subtype_mk _) )⟩
   map_zero_left x := by
     cases x with
     | branch =>
@@ -6095,7 +6095,7 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap proj (Multiplicative 
             · have hpre_eq : Tadpole.loop ⁻¹' U = (fun t : I ↦ linePt t.val) ⁻¹' (proj ⁻¹' U) := by
                 ext t; simp [proj_linePt_I]
               rw [hpre_eq]
-              exact hpre.preimage (continuous_linePt.comp continuous_subtype_val)
+              exact hpre.preimage (continuous_linePt.comp continuous_subtypeVal)
             · have hpre_eq : Tadpole.stem ⁻¹' U = stemCover 0 ⁻¹' (proj ⁻¹' U) := by
                 ext t; simp [proj_stemCover]
               rw [hpre_eq]
@@ -6227,8 +6227,8 @@ theorem contractibleSpace : ContractibleSpace TadpoleCover := by
       rw [hfun]
       refine Continuous.if_le (continuous_linePt.comp continuous_snd)
         (continuous_linePt.comp (((continuous_const.sub
-          (continuous_const.mul (continuous_subtype_val.comp continuous_fst))).mul continuous_snd)))
-        (continuous_subtype_val.comp continuous_fst) continuous_const fun ⟨s, x⟩ hs ↦ ?_
+          (continuous_const.mul (continuous_subtypeVal.comp continuous_fst))).mul continuous_snd)))
+        (continuous_subtypeVal.comp continuous_fst) continuous_const fun ⟨s, x⟩ hs ↦ ?_
       change linePt x = linePt ((2 - 2 * s.val) * x)
       rw [hs]; ring_nf
     · have hfun : (fun p : I × I ↦ Hfun (p.1, stemCover n p.2)) = fun p : I × I ↦
@@ -6260,12 +6260,12 @@ theorem contractibleSpace : ContractibleSpace TadpoleCover := by
       refine Continuous.if_le
         ((continuous_stemCover n).comp (continuous_projIcc.comp
           ((continuous_const.sub
-            (continuous_const.mul (continuous_subtype_val.comp continuous_fst))).mul
-            (continuous_subtype_val.comp continuous_snd))))
+            (continuous_const.mul (continuous_subtypeVal.comp continuous_fst))).mul
+            (continuous_subtypeVal.comp continuous_snd))))
         (continuous_linePt.comp ((continuous_const.sub
-          (continuous_const.mul (continuous_subtype_val.comp continuous_fst))).mul
+          (continuous_const.mul (continuous_subtypeVal.comp continuous_fst))).mul
             continuous_const))
-        (continuous_subtype_val.comp continuous_fst) continuous_const fun ⟨s, t⟩ hs ↦ ?_
+        (continuous_subtypeVal.comp continuous_fst) continuous_const fun ⟨s, t⟩ hs ↦ ?_
       have h0 : (1 - 2 * s.val) * t.val = 0 := by rw [hs]; ring
       have h1 : (2 - 2 * s.val) * (n : ℝ) = (n : ℝ) := by rw [hs]; ring
       have h0I : Set.projIcc (0 : ℝ) 1 zero_le_one 0 = 0 := Subtype.ext (by simp)
@@ -6435,10 +6435,10 @@ theorem not_fixedPointProperty : ¬FixedPointProperty Tadpole := by
       rw [hfun]
       refine Continuous.if_le
         (continuous_loop.comp
-          (continuous_projIcc.comp (continuous_subtype_val.add continuous_const)))
+          (continuous_projIcc.comp (continuous_subtypeVal.add continuous_const)))
         (continuous_loop.comp
-          (continuous_projIcc.comp (continuous_subtype_val.sub continuous_const)))
-        continuous_subtype_val continuous_const fun t ht ↦ ?_
+          (continuous_projIcc.comp (continuous_subtypeVal.sub continuous_const)))
+        continuous_subtypeVal continuous_const fun t ht ↦ ?_
       have h1 : t.val + 1 / 2 = 1 := by linarith
       have h0 : t.val - 1 / 2 = 0 := by linarith
       rw [h1, h0, Set.projIcc_right zero_le_one, Set.projIcc_left zero_le_one]
@@ -6511,9 +6511,9 @@ private def complBranchHomeomorph :
             exact ⟨⟨t.val, h0, h1⟩, (Set.ext_iff.mp hU1eq ⟨t.val, h0, h1⟩).mp htU,
               (loop_of_mem_Ioo h0 h1).symm⟩
         rw [heq]
-        exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-          (isOpen_Iio.preimage continuous_subtype_val)).inter
-          (hU1o.preimage continuous_subtype_val)
+        exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+          (isOpen_Iio.preimage continuous_subtypeVal)).inter
+          (hU1o.preimage continuous_subtypeVal)
       · have heq : stem ⁻¹' O =
             {t : I | 0 < t.val} ∩ ((fun t : I ↦ t.val) ⁻¹' U2) := by
           ext t
@@ -6535,8 +6535,8 @@ private def complBranchHomeomorph :
             exact ⟨⟨t.val, h0, t.property.2⟩,
               (Set.ext_iff.mp hU2eq ⟨t.val, h0, t.property.2⟩).mp htU, (stem_of_pos h0).symm⟩
         rw [heq]
-        exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-          (hU2o.preimage continuous_subtype_val)
+        exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+          (hU2o.preimage continuous_subtypeVal)
     · ext p
       rcases p with ⟨x, hx⟩
       cases x with
@@ -6563,14 +6563,14 @@ private def complBranchHomeomorph :
           r.property.1 r.property.2).symm
       change Continuous (fun r : Ioo (0 : ℝ) 1 ↦ loopPt r)
       rw [hfun]
-      exact continuous_loop.comp (continuous_subtype_val.subtype_mk _)
+      exact continuous_loop.comp (continuous_subtypeVal.subtype_mk _)
     · have hfun : (fun r : Ioc (0 : ℝ) 1 ↦ stemPt r) =
           fun r ↦ stem ⟨r.val, r.property.1.le, r.property.2⟩ :=
         funext fun r ↦ (stem_of_pos (t := ⟨r.val, r.property.1.le, r.property.2⟩)
           r.property.1).symm
       change Continuous (fun r : Ioc (0 : ℝ) 1 ↦ stemPt r)
       rw [hfun]
-      exact continuous_stem.comp (continuous_subtype_val.subtype_mk _)
+      exact continuous_stem.comp (continuous_subtypeVal.subtype_mk _)
 
 /-- Removing `branch` disconnects `Tadpole`. -/
 private lemma not_isPreconnected_compl_branch :
@@ -6603,7 +6603,7 @@ private lemma isPreconnected_compl_loopPt (r₀ : Ioo (0 : ℝ) 1) :
           mul_nonneg t.property.1 s.property.1.le,
           (mul_le_of_le_one_left s.property.1.le t.property.2).trans s.property.2⟩
         continuous_toFun := continuous_stem.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := (congrArg stem (Subtype.ext (zero_mul s.val))).trans stem_zero
         target' := (congrArg stem (Subtype.ext (one_mul s.val))).trans
           (stem_of_pos (t := ⟨s.val, s.property.1.le, s.property.2⟩) s.property.1)
@@ -6623,7 +6623,7 @@ private lemma isPreconnected_compl_loopPt (r₀ : Ioo (0 : ℝ) 1) :
             mul_nonneg t.property.1 s.property.1.le,
             (mul_le_of_le_one_left s.property.1.le t.property.2).trans s.property.2.le⟩
           continuous_toFun := continuous_loop.comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := (congrArg loop (Subtype.ext (zero_mul s.val))).trans loop_zero
           target' := (congrArg loop (Subtype.ext (one_mul s.val))).trans
             (loop_of_mem_Ioo (t := ⟨s.val, s.property.1.le, s.property.2.le⟩)
@@ -6641,7 +6641,7 @@ private lemma isPreconnected_compl_loopPt (r₀ : Ioo (0 : ℝ) 1) :
             by nlinarith [t.property.1, t.property.2, s.property.1, s.property.2],
             by nlinarith [t.property.1, s.property.2]⟩
           continuous_toFun := continuous_loop.comp
-            ((continuous_const.sub (continuous_subtype_val.mul continuous_const)).subtype_mk _)
+            ((continuous_const.sub (continuous_subtypeVal.mul continuous_const)).subtype_mk _)
           source' := (congrArg loop (Subtype.ext
             (by change 1 - (0 : ℝ) * (1 - s.val) = 1; ring))).trans loop_one
           target' := (congrArg loop (Subtype.ext
@@ -6756,8 +6756,8 @@ theorem homeo_fixes_branch (h : Tadpole ≃ₜ Tadpole) : h branch = branch := b
         invFun := fun y ↦ ⟨h.symm y.val, hmaps_symm y⟩
         left_inv := fun ⟨x, _⟩ ↦ Subtype.ext (h.symm_apply_apply x)
         right_inv := fun ⟨y, _⟩ ↦ Subtype.ext (h.apply_symm_apply y)
-        continuous_toFun := (h.continuous.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (h.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (h.continuous.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (h.symm.continuous.comp continuous_subtypeVal).subtype_mk _ }
     have hsub : Subsingleton (SingularHomology ℤ ({stemPt r₀}ᶜ : Set Tadpole) 1) := by
       have := singularHomology_compl_branch_one_subsingleton
       exact (homotopyEquivSingularHomologyEquiv ℤ
@@ -6772,7 +6772,7 @@ theorem homeo_fixes_branch (h : Tadpole ≃ₜ Tadpole) : h branch = branch := b
     let incl : C(Circle, ({stemPt r₀}ᶜ : Set Tadpole)) :=
       ⟨fun z ↦ ⟨fromCircle z, hfrom_mem z⟩, fromCircle.continuous.subtype_mk _⟩
     let retr : C(({stemPt r₀}ᶜ : Set Tadpole), Circle) :=
-      ⟨fun y ↦ toCircle y.val, toCircle.continuous.comp continuous_subtype_val⟩
+      ⟨fun y ↦ toCircle y.val, toCircle.continuous.comp continuous_subtypeVal⟩
     have hcomp : retr.comp incl = ContinuousMap.id Circle :=
       ContinuousMap.ext toCircle_fromCircle
     have hmap : singularHomologyMap ℤ incl 1 ≫ singularHomologyMap ℤ retr 1 =

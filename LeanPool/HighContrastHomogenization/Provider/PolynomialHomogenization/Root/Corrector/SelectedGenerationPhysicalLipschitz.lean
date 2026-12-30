@@ -51,10 +51,10 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_printSta
       abar surface.X a
     ∀ R : ℝ, xPrint ≤ R →
       ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-        MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-        IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+        MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+        IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
           ∀ r : ℝ, r ∈ Icc xPrint R →
-            weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r) Du ≤
+            weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r) Du ≤
               ENNReal.ofReal
                   ((
                     (ENNReal.ofReal ((12 * Real.sqrt d) ^ d)) ^
@@ -65,7 +65,7 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_printSta
                     (ENNReal.ofReal
                       ((4800 * (d : ℝ) * Real.sqrt d) ^ d)) ^
                         (1 / 2 : ℝ)).toReal + 1) *
-                weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar R) Du := by
+                weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar R) Du := by
   dsimp only
   intro R hstartR u Du hu hweak r hrange
   let geom := RoundedGenerationAnalyticGeometry.ofApplication
@@ -117,7 +117,7 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_printSta
     roundedCenteredCoefficientAtGeneration
       surface.join.application.generation
       surface.join.application.generation_admissible abar
-      surface.join.application.hS (fun y ↦ a.1 y)
+      surface.join.application.hS (fun y ↦ a.val y)
   obtain ⟨w, hw⟩ := exists_roundedEllipsoidTerminalCubeSolutionAtGeneration
     geom a abar surface.join.application.hS
     surface.join.application.aRounded surface.join.application.aRounded_ae
@@ -125,12 +125,12 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_printSta
   have hw' : w.toH1.grad = Fpull := by simpa only [Fpull] using hw
   have hpullr := weightedGradNorm_selectedRoundedCenteredPullback geom abar
     surface.join.application.hS (measurableSet_ellipsoid abar r)
-    (fun y ↦ a.1 y) Du
+    (fun y ↦ a.val y) Du
   have hpullR := weightedGradNorm_selectedRoundedCenteredPullback geom abar
     surface.join.application.hS (measurableSet_ellipsoid abar R)
-    (fun y ↦ a.1 y) Du
+    (fun y ↦ a.val y) Du
   apply weightedGradNorm_le_of_normalizedSkewGauge_le abar
-    surface.join.application.hS (fun y ↦ a.1 y)
+    surface.join.application.hS (fun y ↦ a.val y)
       (ellipsoid abar r) (ellipsoid abar R) Du (ENNReal.ofReal C)
   rw [hpullr, hpullR]
   by_cases hsmall : r ≤ R / (400 * (d : ℝ))

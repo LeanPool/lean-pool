@@ -46,8 +46,8 @@ def ordinaryRep {A : Type} [Fintype A] [DecidableEq A]
   matrix g := (U g : Matrix A A ℂ)
   one := by simp only [map_one, Matrix.UnitaryGroup.one_val]
   mul g k := by simp only [map_mul, Matrix.UnitaryGroup.mul_val]
-  unitary g := (U g).2
-  continuous := continuous_subtype_val.comp hU
+  unitary g := (U g).property
+  continuous := continuous_subtypeVal.comp hU
 
 /-- The full stabilizer intersection Hρ∩G₀ ⊆ Hσ. No connectedness of Hρ
 and no one-parameter/charge/offblock condition is supplied. -/

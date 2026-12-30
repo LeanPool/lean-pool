@@ -46,7 +46,7 @@ lemma inverse_rescaled_norm_eq_one (s : Directions Plane) : 0 < p.radialFactor s
    inv_mul_cancel₀ h.ne']⟩
 
 lemma radialFactor_bounds : PositiveRadii p.radialFactor (fun _ => chartRadius) :=
-  ⟨Continuous.inv₀ ((p.L.symm.continuous.comp continuous_subtype_val).norm)
+  ⟨Continuous.inv₀ ((p.L.symm.continuous.comp continuous_subtypeVal).norm)
      (fun _ => (p.norm_inverse_pos _).ne'), fun s => (p.inverse_rescaled_norm_eq_one s).1,
        fun s => by
     have t := p.image_unitBall_subset (p.inverse_rescaled_norm_eq_one s).2.le

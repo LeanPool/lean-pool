@@ -47,7 +47,7 @@ structure VortexCut (s : Society α β) (E : Set S) (ν : α → S) (ρ : ℕ) w
   four : 4 ≤ k
   /-- The next index. -/
   nx : Fin k → Fin k
-  hnx : ∀ i, (nx i).1 = (i.1 + 1) % k
+  hnx : ∀ i, (nx i).val = (i.val + 1) % k
   /-- A clockwise enumeration of the society. -/
   t : Fin k → α
   /-- The linear decomposition. -/
@@ -74,12 +74,12 @@ structure VortexCut (s : Society α β) (E : Set S) (ν : α → S) (ρ : ℕ) w
 theorem IsLineWithEnds.left_mem {T : Type*} [TopologicalSpace T] {L : Set T} {u v : T}
   (h : IsLineWithEnds L u v) : u ∈ L := by
   obtain ⟨f, h0, -⟩ := h
-  exact h0 ▸ (f 0).2
+  exact h0 ▸ (f 0).property
 
 theorem IsLineWithEnds.right_mem {T : Type*} [TopologicalSpace T] {L : Set T} {u v : T}
   (h : IsLineWithEnds L u v) : v ∈ L := by
   obtain ⟨f, -, h1⟩ := h
-  exact h1 ▸ (f 1).2
+  exact h1 ▸ (f 1).property
 
 section
 
@@ -103,7 +103,8 @@ theorem exists_vortexCut (hS : IsClosedSurface S) (harr : IsProperArrangement Se
   have hinj : InjOn ν s.Ω.bar := harr.1.injOn_pts.mono (subset_biUnion_of_mem (u
     := fun s : Society α β => s.Ω.bar) hs)
   obtain ⟨θ, hθ, hl, hval⟩ := exists_angles hk0 hcw hinj hφ
-  let nx : Fin s.Ω.bar.ncard → Fin s.Ω.bar.ncard := fun i => ⟨(i.1 + 1) % s.Ω.bar.ncard, Nat.mod_lt
+  let nx : Fin s.Ω.bar.ncard → Fin s.Ω.bar.ncard := fun i => ⟨(i.val + 1) % s.Ω.bar.ncard,
+      Nat.mod_lt
     _ hk0⟩
   let φ : Circle ≃ₜ discBd (D s) := φ₀.trans (Homeomorph.setCongr heq)
   obtain ⟨P, L, F, h1, h2, h3', h4, h5, h6, h7⟩ := exists_polygon_in_disc hdisc φ
@@ -136,19 +137,19 @@ abbrev Maj (Seg : Set (Society α β)) := ↥{s ∈ Seg | 3 < s.Ω.bar.ncard}
 /-- The small societies of `Seg`. -/
 abbrev Mnr (Seg : Set (Society α β)) := ↥{s ∈ Seg | ¬ 3 < s.Ω.bar.ncard}
 
-variable (V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ)
+variable (V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ)
 
 /-- The index set of the discs of the painting: the small societies, and the lunes. -/
 abbrev Idx := Mnr Seg ⊕ Σ m : Maj Seg, Fin (V m).k
 
 /-- The society that a disc belongs to. -/
 def soc : Idx V → Society α β
-  | .inl s => s.1
-  | .inr x => x.1.1
+  | .inl s => s.val
+  | .inr x => x.1.val
 
 /-- The discs of the painting. -/
 def Ds : Idx V → Set S
-  | .inl s => D s.1
+  | .inl s => D s.val
   | .inr x => (V x.1).L x.2
 
 /-- The vertices of the arrangement, as points of the surface. -/
@@ -157,8 +158,8 @@ def Nd (Seg : Set (Society α β)) (ν : α → S) : Set S := ν '' segregationV
 omit [T2Space S] in
 theorem soc_mem (i : Idx V) : soc V i ∈ Seg := by
   rcases i with s | x
-  · exact s.2.1
-  · exact x.1.2.1
+  · exact s.property.1
+  · exact x.1.property.1
 
 omit [T2Space S] in
 theorem Ds_sub (i : Idx V) : Ds V i ⊆ D (soc V i) := by
@@ -193,17 +194,18 @@ theorem pt_mem_disc {s : Society α β} (hs : s ∈ Seg) {v : α} (hv : v ∈ s.
   rwa [(harr.1.isClosedDisc s hs).1.isClosed.closure_eq] at this
 
 omit [TopologicalSpace S] [T2Space S] harr in
-theorem soc_ne_of_mnr_maj (a : Mnr Seg) (m : Maj Seg) : a.1 ≠ m.1 := fun h => a.2.2 (h ▸ m.2.2)
+theorem soc_ne_of_mnr_maj (a : Mnr Seg) (m : Maj Seg) : a.val ≠ m.val :=
+    fun h => a.property.2 (h ▸ m.property.2)
 
 omit harr in
 omit [T2Space S] in
-theorem t_mem_bar (m : Maj Seg) (j : Fin (V m).k) : (V m).t j ∈ m.1.Ω.bar := by
+theorem t_mem_bar (m : Maj Seg) (j : Fin (V m).k) : (V m).t j ∈ m.val.Ω.bar := by
   rw [← (V m).dec.range_t]
   exact mem_range_self j
 
 omit harr in
 omit [T2Space S] in
-theorem exists_t_eq {m : Maj Seg} {v : α} (hv : v ∈ m.1.Ω.bar) : ∃ j, (V m).t j = v := by
+theorem exists_t_eq {m : Maj Seg} {v : α} (hv : v ∈ m.val.Ω.bar) : ∃ j, (V m).t j = v := by
   rw [← (V m).dec.range_t] at hv
   exact hv
 
@@ -222,47 +224,48 @@ theorem inter_sub_Nd {i j : Idx V} (hij : i ≠ j) : Ds V i ∩ Ds V j ⊆ Nd Se
       have hab : a ≠ b := fun h => hij (h ▸ rfl)
       rintro x hx
       obtain ⟨e, rfl⟩ := (V m).lune_inter a b hab hx
-      exact pt_mem_Nd m.2.1 (t_mem_bar m e)
+      exact pt_mem_Nd m.property.1 (t_mem_bar m e)
   · rintro x ⟨hx, hx'⟩
     obtain ⟨w, hw, rfl⟩ := harr.1.inter_discs _ (soc_mem V i) _ (soc_mem V j) hs ⟨Ds_sub V i hx,
       Ds_sub V j hx'⟩
     exact pt_mem_Nd (soc_mem V i) hw.1
 
-theorem Nd_inter_inl (a : Mnr Seg) : Nd Seg ν ∩ D a.1 = ν '' a.1.Ω.bar := by
+theorem Nd_inter_inl (a : Mnr Seg) : Nd Seg ν ∩ D a.val = ν '' a.val.Ω.bar := by
   ext x
   constructor
   · rintro ⟨⟨v, hv, rfl⟩, h⟩
-    exact ⟨v, mem_bar_of_mem_disc harr a.2.1 hv h, rfl⟩
+    exact ⟨v, mem_bar_of_mem_disc harr a.property.1 hv h, rfl⟩
   · rintro ⟨v, hv, rfl⟩
-    exact ⟨pt_mem_Nd a.2.1 hv, pt_mem_disc harr a.2.1 hv⟩
+    exact ⟨pt_mem_Nd a.property.1 hv, pt_mem_disc harr a.property.1 hv⟩
 
 theorem Nd_inter_inr (m : Maj Seg) (i : Fin (V m).k) :
     Nd Seg ν ∩ (V m).L i = {ν ((V m).t i), ν ((V m).t ((V m).nx i))} := by
   ext x
   constructor
   · rintro ⟨⟨v, hv, rfl⟩, h⟩
-    obtain ⟨j, rfl⟩ := exists_t_eq (V := V) (mem_bar_of_mem_disc harr m.2.1 hv ((V m).L_sub i h))
+    obtain ⟨j, rfl⟩ := exists_t_eq (V := V) (mem_bar_of_mem_disc harr m.property.1 hv
+        ((V m).L_sub i h))
     rcases ((V m).node_mem i j).mp h with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr rfl
   · rintro (rfl | rfl)
-    · exact ⟨pt_mem_Nd m.2.1 (t_mem_bar m _), ((V m).node_mem i i).mpr (Or.inl rfl)⟩
-    · exact ⟨pt_mem_Nd m.2.1 (t_mem_bar m _), ((V m).node_mem i _).mpr (Or.inr rfl)⟩
+    · exact ⟨pt_mem_Nd m.property.1 (t_mem_bar m _), ((V m).node_mem i i).mpr (Or.inl rfl)⟩
+    · exact ⟨pt_mem_Nd m.property.1 (t_mem_bar m _), ((V m).node_mem i _).mpr (Or.inr rfl)⟩
 
 omit [T2Space S] in
 theorem Ds_disc (i : Idx V) : IsClosedDisc (Ds V i) := by
   rcases i with a | ⟨m, a⟩
-  · exact (harr.1.isClosedDisc _ a.2.1).1
+  · exact (harr.1.isClosedDisc _ a.property.1).1
   · exact (V m).disc_L a
 
 theorem Nd_sub_discBd (hS : IsClosedSurface S) (i : Idx V) : Nd Seg ν ∩ Ds V i ⊆ discBd (Ds V i)
   := by
   rcases i with a | ⟨m, a⟩
-  · change Nd Seg ν ∩ D a.1 ⊆ discBd (D a.1)
+  · change Nd Seg ν ∩ D a.val ⊆ discBd (D a.val)
     rw [Nd_inter_inl harr]
     rintro _ ⟨v, hv, rfl⟩
-    rw [← IsClosedDisc.subBd_eq_discBd hS (harr.1.isClosedDisc _ a.2.1).1]
-    exact (harr.1.isClosedDisc _ a.2.1).2 v hv
+    rw [← IsClosedDisc.subBd_eq_discBd hS (harr.1.isClosedDisc _ a.property.1).1]
+    exact (harr.1.isClosedDisc _ a.property.1).2 v hv
   · change Nd Seg ν ∩ (V m).L a ⊆ discBd ((V m).L a)
     rw [Nd_inter_inr harr]
     rintro x (rfl | rfl)
@@ -284,8 +287,8 @@ theorem pt_mem_discBd_P (m : Maj Seg) (j : Fin (V m).k) : ν ((V m).t j) ∈ dis
   exact mem_iUnion.2 ⟨j, ((V m).F_line j).left_mem⟩
 
 omit [T2Space S] in
-theorem disjoint_disc {m m' : Maj Seg} (h : m ≠ m') : Disjoint (D m.1) (D m'.1) :=
-  harr.2 m.2.1 m'.2.1 (fun he => h (Subtype.ext he)) m.2.2 m'.2.2
+theorem disjoint_disc {m m' : Maj Seg} (h : m ≠ m') : Disjoint (D m.val) (D m'.val) :=
+  harr.2 m.property.1 m'.property.1 (fun he => h (Subtype.ext he)) m.property.2 m'.property.2
 
 omit [T2Space S] in
 theorem disjoint_P {m m' : Maj Seg} (h : m ≠ m') : Disjoint (V m).P (V m').P :=
@@ -293,13 +296,13 @@ theorem disjoint_P {m m' : Maj Seg} (h : m ≠ m') : Disjoint (V m).P (V m').P :
 
 omit [T2Space S] in
 /-- A small disc meets the disc of a vortex only in points of that vortex. -/
-theorem mnr_inter_maj (a : Mnr Seg) (m : Maj Seg) : D a.1 ∩ D m.1 ⊆ ν '' m.1.Ω.bar := by
+theorem mnr_inter_maj (a : Mnr Seg) (m : Maj Seg) : D a.val ∩ D m.val ⊆ ν '' m.val.Ω.bar := by
   rintro x hx
-  obtain ⟨w, hw, rfl⟩ := harr.1.inter_discs _ a.2.1 _ m.2.1 (soc_ne_of_mnr_maj a m) hx
+  obtain ⟨w, hw, rfl⟩ := harr.1.inter_discs _ a.property.1 _ m.property.1 (soc_ne_of_mnr_maj a m) hx
   exact ⟨w, hw.2, rfl⟩
 
 /-- The surface with the polygons removed. -/
-def Cut (V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ) : Set S := (⋃ m, discInt (V m).P)ᶜ
+def Cut (V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ) : Set S := (⋃ m, discInt (V m).P)ᶜ
 
 omit [T2Space S] in
 theorem Ds_sub_Cut (i : Idx V) : Ds V i ⊆ Cut V := by
@@ -319,11 +322,11 @@ theorem Ds_sub_Cut (i : Idx V) : Ds V i ⊆ Cut V := by
 
 omit [T2Space S] in
 /-- A small disc meets the boundary of the cut surface only in points of the arrangement. -/
-theorem mnr_inter_bd (a : Mnr Seg) : D a.1 ∩ ⋃ m, discBd (V m).P ⊆ Nd Seg ν := by
+theorem mnr_inter_bd (a : Mnr Seg) : D a.val ∩ ⋃ m, discBd (V m).P ⊆ Nd Seg ν := by
   rintro x ⟨hx, hx'⟩
   obtain ⟨m, hm⟩ := mem_iUnion.1 hx'
   obtain ⟨v, hv, rfl⟩ := mnr_inter_maj harr a m ⟨hx, (V m).P_sub (discBd_subset _ hm)⟩
-  exact pt_mem_Nd m.2.1 hv
+  exact pt_mem_Nd m.property.1 hv
 
 omit [T2Space S] in
 /-- A lune meets the boundary of the cut surface in its side. -/

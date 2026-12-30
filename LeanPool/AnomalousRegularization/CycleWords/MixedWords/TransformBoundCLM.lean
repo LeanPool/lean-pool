@@ -1009,14 +1009,14 @@ def tbMulCLM (K : ℕ) {c : Vec 2 → ℝ} (hc : ContDiff ℝ (K : ℕ) c)
     TorusHk K ℂ →L[ℝ] TorusHk K ℂ :=
   KernelEnergy.torusMultiplierCLM (tbCoeff c) (tbCoeff_contDiff hc) (tbCoeff_periodic hp)
     (fun l => cdrEntryJet l.val * P)
-    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.2) x) 1 (by norm_num)
+    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.isLt) x) 1 (by norm_num)
 
 theorem tbMulCLM_norm_le (K : ℕ) {c : Vec 2 → ℝ} (hc : ContDiff ℝ (K : ℕ) c)
     (hp : AVenhance.IsZ2Periodic c) {P : ℝ} (hP : ∀ l ≤ K, ∀ x, ‖iteratedFDeriv ℝ l c x‖ ≤ P)
     (U : TorusHk K ℂ) : ‖tbMulCLM K hc hp hP U‖ ≤ cellDriftNativePrice K * P * ‖U‖ := by
   have h := KernelEnergy.torusMultiplier_norm_bound (tbCoeff c) (tbCoeff_contDiff hc)
     (tbCoeff_periodic hp) (fun l => cdrEntryJet l.val * P)
-    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.2) x) 1 (by norm_num) U
+    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.isLt) x) 1 (by norm_num) U
   refine h.trans (le_of_eq ?_)
   unfold cellDriftNativePrice cdrEntryJet
   simp only [← mul_assoc, ← Finset.sum_mul]
@@ -1029,9 +1029,9 @@ theorem tbMulCLM_value_ae (K : ℕ) {c : Vec 2 → ℝ} (hc : ContDiff ℝ (K : 
       =ᵐ[volume.restrict AVenhance.unitCube] fun x => (c x : ℂ) * torusHkValueCLM U x := by
   have hl := torusMulCoefficient_value_ae U (tbCoeff c) (tbCoeff_contDiff hc)
     (tbCoeff_periodic hp) (A := fun l => cdrEntryJet l.val * P)
-    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.2) x)
+    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.isLt) x)
   change (U.mulCoefficient (tbCoeff c) (tbCoeff_contDiff hc) (tbCoeff_periodic hp)
-    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.2) x)).val
+    (fun l x => tbCoeff_array_bound hc hP l.val (Nat.lt_succ_iff.mp l.isLt) x)).val
     (valueIndex2 K) =ᵐ[_] _
   filter_upwards [hl] with x hx
   rw [hx]

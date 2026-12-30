@@ -30,7 +30,7 @@ variable {O Y σ G L R N Λ : Type*} [CommRing O] [Fintype σ] [Group G] [CommRi
 (N × σ) × (N × σ) matrices over L, flattening blocks. -/
 @[simps!] def blockFlattenAlgEquiv N [Fintype N] :
     Matrix N N (Matrix σ σ L) ≃ₐ[R] Matrix (N × σ) (N × σ) L :=
-  { compRingEquiv .. with commutes' _ := (comp_diagonal_diagonal _).trans (diagonal_classical _) }
+  { compRingEquiv .. with map_smul' _ _ := rfl }
 
 attribute [local simp] sub_mul det_apply' mul_assoc dotProduct add_mem Matrix.mul_apply
 
@@ -41,8 +41,10 @@ Known result: Amitsur's formula for the characteristic polynomial of a sum (inte
 consequence). -/
 lemma amitsur_charpoly_mem_matrix (ρ : Λ →ₐ[R] Matrix σ σ L) (c : ∀ w k, (ρ w).charpoly.coeff k ∈
     (algebraMap R L).range) (P : Matrix N N Λ) k :
-    (comp N N σ σ L (P.map ρ)).charpoly.coeff k ∈ (algebraMap R L).range :=
-  let φ := (blockFlattenAlgEquiv N).toAlgHom.comp ρ.mapMatrix; amitsur_charpoly_mem_of_span φ
+    (comp N N σ σ L (P.map ρ)).charpoly.coeff k ∈ (algebraMap R L).range := by
+  let φ := (blockFlattenAlgEquiv N).toAlgHom.comp ρ.mapMatrix
+  rw [show comp N N σ σ L (P.map ρ) = φ P from rfl]
+  convert amitsur_charpoly_mem_of_span φ
     (top_unique fun P _ ↦ P.matrix_eq_sum_single ▸ sum_mem fun q _ ↦ subset_span fun k ↦ by
     erw [show φ _ = (φ 1).submatrix id (q, ·) * (φ P).submatrix (q, ·) id by
       ext ⟨i, r⟩ ⟨j, s⟩
@@ -62,8 +64,8 @@ lemma exists_ribet_element_cramer [Nonempty σ] (u : Y → O[G] →ₐ[O] Matrix
     (algebraMap O L)).charpoly.coeff k) ∈ S) (𝒥 : Submodule S (Y → L)) w (V : _ →ₗ[O[G]] O[G]) β
     (hβ : ∀ x, β x = algebraMap O L (u x (V w)).det) : β ∈ S ∧ ∀ h (M : Matrix N N O[G]) {𝔞}, (∀ p,
     V (M p) ∈ span _ {r | ∀ g, (fun x ↦ algebraMap O _ (u x r * u x (.single g 1)).trace) ∈ 𝒥} ⊔
-    .map (.mulRight O[G] (V w)) 𝔞) → ∃ f : S, (∀ x, (∀ m ∈ 𝔞, u x (m * h) = 0) → f.1 x =
-    algebraMap O L (((comp ..) (M.map (u x))).det * (u x h).trace)) ∧ f.1 * β ∈ 𝒥 := by
+    .map (.mulRight O[G] (V w)) 𝔞) → ∃ f : S, (∀ x, (∀ m ∈ 𝔞, u x (m * h) = 0) → f.val x =
+    algebraMap O L (((comp ..) (M.map (u x))).det * (u x h).trace)) ∧ f.val * β ∈ 𝒥 := by
   let ρ := lift S _ G (piRingEquiv.symm.toMonoidHom.comp (.pi ((lift ..).symm ∘
     (ofId O L).mapMatrix.comp ∘ u)))
   have c := amitsur_charpoly_mem_of_span ρ (eq_top_mono (span_mono (Set.range_subset_iff.2 fun g k ↦
@@ -84,7 +86,8 @@ lemma exists_ribet_element_cramer [Nonempty σ] (u : Y → O[G] →ₐ[O] Matrix
   use by convert H; simp [*, funext_iff], fun h M _ hM ↦ ?_
   choose m hm _ using by simpa [Submodule.mem_sup, ← eq_sub_iff_add_eq] using hM
   obtain ⟨W, ⟨_, F⟩, rfl, ⟨e⟩⟩ := exists_adjugate_of_charpoly_mem ((blockFlattenAlgEquiv
-    N).toAlgHom.comp ρ.mapMatrix) (amitsur_charpoly_mem_matrix ρ c) (M.map ι)
+    N).toAlgHom.comp ρ.mapMatrix) (fun P k ↦ by
+      convert amitsur_charpoly_mem_matrix ρ c P k; rfl) (M.map ι)
   have e i j : ρ _ = ρ _ := ext (congrFun₂ e ⟨i, ·⟩ ⟨j, ·⟩)
   let a := (⟨_, F⟩ : S) • 1 - ι ∘ w ᵥ* W ⬝ᵥ ι ∘ m
   obtain ⟨⟨⟩, rfl⟩ := trace_eq_neg_charpoly_coeff (ρ _) ▸ neg_mem (c (a * ι h) _)

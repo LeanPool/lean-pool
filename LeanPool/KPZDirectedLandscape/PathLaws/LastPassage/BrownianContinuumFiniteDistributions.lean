@@ -38,7 +38,7 @@ noncomputable def finiteEvaluationRectangle (z : X) : I :=
 /-- The chosen rectangle contains the original physical point, by
 `liftedRectangle_interior_cover` (DOV §11). -/
 theorem mem_finiteEvaluationRectangle (z : X) :
-    z.1 ∈ K (finiteEvaluationRectangle z) := by
+    z.val ∈ K (finiteEvaluationRectangle z) := by
   -- An interior point belongs to the lifted rectangle itself.
   have h : z ∈ strictTimeLiftedRectangle (finiteEvaluationRectangle z) :=
     interior_subset (Classical.choose_spec (liftedRectangle_interior_cover z))
@@ -49,7 +49,7 @@ theorem mem_finiteEvaluationRectangle (z : X) :
 noncomputable def finiteRestrictionEvaluation {m : ℕ} (z : Fin m → X)
     (f : ∀ i : I, C(K i, ℝ)) : Fin m → ℝ :=
   fun j => f (finiteEvaluationRectangle (z j))
-    ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩
+    ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩
 
 /-- Finite joint restriction evaluation is continuous, by
 `continuous_eval_const` (DOV §11). -/
@@ -82,7 +82,7 @@ noncomputable def brownianFiniteContinuumEvaluation {Ω : Type*}
       (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) W
       (n - brownianSequenceStart (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
         (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i))
-      ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩ ω
+      ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩ ω
   else 0
 
 /-- The padded finite continuum vector is measurable on the completed sample,
@@ -119,7 +119,7 @@ theorem brownianFiniteContinuum_coordinate_tendsto {Ω : Type*} [MeasurableSpace
   let i := finiteEvaluationRectangle (z j)
   let start := brownianSequenceStart (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
     (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i)
-  let p : K i := ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩
+  let p : K i := ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩
   -- The offset local index tends to infinity with the common original index.
   have ht := (brownianSequence_continuum_tendsto (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
     (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) μ W hW hind p ε hε).comp
@@ -289,8 +289,9 @@ theorem brownian_continuum_finite_distributions_of_interpolant_limit
         exact AEMeasurable.map_map_of_aemeasurable
           (continuous_finiteRestrictionEvaluation z).measurable.aemeasurable
           (aemeasurable_brownianJointField R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ μ W hW (φ n))
-      rw [hseq]
-      exact hlim m z
+      have h := hlim m z
+      rw [← hseq] at h
+      exact h
   -- The finite union bound persists along the same subsequence; apply Slutsky.
   have hdiff := (brownianFiniteContinuum_tendstoInMeasure μ W hW hind z).comp hφ.tendsto_atTop
   apply tendstoInDistribution_of_tendstoInMeasure_sub

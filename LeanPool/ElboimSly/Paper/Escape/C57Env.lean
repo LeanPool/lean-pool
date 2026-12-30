@@ -64,48 +64,49 @@ noncomputable def exitPath (δ : CycData ℕ (k + 2)) (ν : Measure (CycS ℕ (k
   envPath (cycNgood (fun ν : Measure (CycS ℕ (k + 2) β) => ν) ν) δ
 
 theorem measurable_exitPath (δ : CycData ℕ (k + 2)) :
-    Measurable (fun ν : Measure (CycS ℕ (k + 2) β) => (exitPath δ ν).1) := by
+    Measurable (fun ν : Measure (CycS ℕ (k + 2) β) => (exitPath δ ν).val) := by
   have hg : Measurable fun ν : Measure (CycS ℕ (k + 2) β) =>
       (⟨cycNgood (fun ν : Measure (CycS ℕ (k + 2) β) => ν) ν, cycGood_cycNgood _ _⟩ :
         CycGoodSet ℕ (k + 2) β) :=
     Measurable.subtype_mk (measurable_cycNgood measurable_id)
   have h1 := (measurable_envPath (I := ℕ) (d := k + 2) (β := β)).comp
     (hg.prodMk (measurable_const (a := δ)))
-  have h2 := measurable_subtype_coe.comp h1
+  have h2 := measurable_subtypeVal.comp h1
   exact h2
 
 /-- The set of environments for which the backward walk exits `𝒬` at the `a`-th jump, at a time
 `≤ S`, at a point of `F_B`. -/
 def exitSet (j : ℕ) (u : EscV k) (S : ℝ≥0) (δ : CycData ℕ (k + 2)) :
     Set (Measure (CycS ℕ (k + 2) β)) :=
-  {ν | ExitJ (escQ j u) (escFace j u) (S : ℝ≥0∞) (exitPath δ ν).1}
+  {ν | ExitJ (escQ j u) (escFace j u) (S : ℝ≥0∞) (exitPath δ ν).val}
 
 theorem measurableSet_exitSet (j : ℕ) (u : EscV k) (S : ℝ≥0) (δ : CycData ℕ (k + 2)) :
     MeasurableSet (exitSet (β := β) j u S δ) := by
   have hpath := measurable_exitPath (β := β) δ
-  have e : exitSet (β := β) j u S δ = ⋃ a : ℕ, {ν | 1 ≤ a ∧ (exitPath δ ν).1.jt a ≤ (S : ℝ≥0∞) ∧
-      (exitPath δ ν).1.jv a ∈ escFace j u ∧ ∀ b < a, (exitPath δ ν).1.jv b ∈ escQ j u} := by
+  have e : exitSet (β := β) j u S δ = ⋃ a : ℕ, {ν | 1 ≤ a ∧ (exitPath δ ν).val.jt a ≤ (S : ℝ≥0∞) ∧
+      (exitPath δ ν).val.jv a ∈ escFace j u ∧ ∀ b < a, (exitPath δ ν).val.jv b ∈ escQ j u} := by
     ext ν; simp [exitSet, ExitJ]
   rw [e]
   refine MeasurableSet.iUnion fun a => ?_
   by_cases ha : 1 ≤ a
   · have h1 : MeasurableSet {ν : Measure (CycS ℕ (k + 2) β) |
-        (exitPath δ ν).1.jt a ≤ (S : ℝ≥0∞)} :=
+        (exitPath δ ν).val.jt a ≤ (S : ℝ≥0∞)} :=
       measurableSet_le ((CPath.measurable_jt a).comp hpath) measurable_const
     have h2 : MeasurableSet {ν : Measure (CycS ℕ (k + 2) β) |
-        (exitPath δ ν).1.jv a ∈ escFace j u} :=
+        (exitPath δ ν).val.jv a ∈ escFace j u} :=
       (MeasurableSet.of_discrete (s := escFace j u)).preimage ((CPath.measurable_jv a).comp hpath)
     have h3 : MeasurableSet {ν : Measure (CycS ℕ (k + 2) β) |
-        ∀ b < a, (exitPath δ ν).1.jv b ∈ escQ j u} := by
-      have : {ν : Measure (CycS ℕ (k + 2) β) | ∀ b < a, (exitPath δ ν).1.jv b ∈ escQ j u} =
-          ⋂ b ∈ Finset.range a, {ν | (exitPath δ ν).1.jv b ∈ escQ j u} := by
+        ∀ b < a, (exitPath δ ν).val.jv b ∈ escQ j u} := by
+      have : {ν : Measure (CycS ℕ (k + 2) β) | ∀ b < a, (exitPath δ ν).val.jv b ∈ escQ j u} =
+          ⋂ b ∈ Finset.range a, {ν | (exitPath δ ν).val.jv b ∈ escQ j u} := by
         ext ν; simp
       rw [this]
       exact MeasurableSet.biInter (Finset.range a).countable_toSet fun b _ =>
         (MeasurableSet.of_discrete (s := escQ j u)).preimage ((CPath.measurable_jv b).comp hpath)
     exact (h1.inter (h2.inter h3)).congr (by ext ν; simp [ha])
-  · have : {ν : Measure (CycS ℕ (k + 2) β) | 1 ≤ a ∧ (exitPath δ ν).1.jt a ≤ (S : ℝ≥0∞) ∧
-        (exitPath δ ν).1.jv a ∈ escFace j u ∧ ∀ b < a, (exitPath δ ν).1.jv b ∈ escQ j u} = ∅ := by
+  · have : {ν : Measure (CycS ℕ (k + 2) β) | 1 ≤ a ∧ (exitPath δ ν).val.jt a ≤ (S : ℝ≥0∞) ∧
+        (exitPath δ ν).val.jv a ∈ escFace j u ∧
+          ∀ b < a, (exitPath δ ν).val.jv b ∈ escQ j u} = ∅ := by
       ext ν; simp [ha]
     rw [this]; exact MeasurableSet.empty
 

@@ -229,7 +229,7 @@ theorem Mass.block {c : X → X → ℝ} (h : Mass c) (hr : ∀ x, c x x = 0) : 
   have he : (2 : ℝ) ^ 100 ≤ exp 100 := by
     have hh := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2)
       (show (2 : ℝ) ≤ exp 1 by linarith [add_one_le_exp 1]) 100
-    simpa only [← exp_nat_mul, Nat.cast_ofNat, mul_one] using hh
+    simpa only [← exp_natCast_mul, Nat.cast_ofNat, mul_one] using hh
   calc
     _ ≤ ∑ y : Block X, ((if x = y then 1 else 0) + exp (-100) * exp (-100*∑ i, c (x i) (y i))) := by
       apply sum_le_sum

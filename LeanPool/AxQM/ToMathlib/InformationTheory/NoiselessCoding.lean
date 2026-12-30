@@ -144,7 +144,7 @@ theorem exists_compressionScheme_sum_typicalSeq_le [Nonempty α] (p : α → ℝ
   let enc : (Fin n → α) → (Fin numBits → Bool) :=
     fun x => if h : x ∈ typicalSeq p n ε then e ⟨x, h⟩ else default
   let dec : (Fin numBits → Bool) → (Fin n → α) :=
-    fun b => if h : ∃ a : {x // x ∈ typicalSeq p n ε}, e a = b then (h.choose).1 else g0
+    fun b => if h : ∃ a : {x // x ∈ typicalSeq p n ε}, e a = b then (h.choose).val else g0
   refine ⟨⟨enc, dec⟩, ?_⟩
   -- Every typical sequence is recovered exactly, so `T(n, ε)` sits inside the success set.
   have hsub : typicalSeq p n ε ⊆ univ.filter (fun x => dec (enc x) = x) := by
@@ -153,7 +153,7 @@ theorem exists_compressionScheme_sum_typicalSeq_le [Nonempty α] (p : α → ℝ
     refine ⟨mem_univ _, ?_⟩
     have henc : enc x = e ⟨x, hx⟩ := dite_eq_left hx
     have hex : ∃ a : {x // x ∈ typicalSeq p n ε}, e a = e ⟨x, hx⟩ := ⟨⟨x, hx⟩, rfl⟩
-    rw [henc, show dec (e ⟨x, hx⟩) = (hex.choose).1 from dite_eq_left hex]
+    rw [henc, show dec (e ⟨x, hx⟩) = (hex.choose).val from dite_eq_left hex]
     have hchoose : hex.choose = (⟨x, hx⟩ : {x // x ∈ typicalSeq p n ε}) :=
       e.injective hex.choose_spec
     rw [hchoose]
@@ -186,7 +186,7 @@ theorem exists_card_typicalSeq_le_two_pow (p : α → ℝ) (hp0 : ∀ x, 0 ≤ p
   have hexp : Real.exp ((n : ℝ) * (H + ε)) < (2 : ℝ) ^ ⌊(n : ℝ) * R⌋₊ := by
     have h2 : (2 : ℝ) ^ ⌊(n : ℝ) * R⌋₊
         = Real.exp ((⌊(n : ℝ) * R⌋₊ : ℝ) * Real.log 2) := by
-      rw [mul_comm, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+      rw [mul_comm, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
     rw [h2]; exact Real.exp_lt_exp.mpr hkey
   have hlt := lt_of_le_of_lt hcard hexp
   exact_mod_cast le_of_lt hlt
@@ -304,7 +304,7 @@ theorem CompressionScheme.successProb_tendsto_zero_of_lt (p : α → ℝ)
     calc ((univ.filter (fun x => (sch n).decode ((sch n).encode x) = x)).card : ℝ)
         ≤ ((2 : ℝ) ^ ⌊(n : ℝ) * R⌋₊) := by exact_mod_cast hcardnat
       _ = Real.exp ((⌊(n : ℝ) * R⌋₊ : ℝ) * Real.log 2) := by
-          rw [mul_comm, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+          rw [mul_comm, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
       _ ≤ Real.exp ((n : ℝ) * (R * Real.log 2)) :=
           Real.exp_le_exp.mpr (by nlinarith [hfloor, hlog2])
   -- The small-set bound then caps the success probability by `δ / 2 < δ`.

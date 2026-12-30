@@ -245,9 +245,7 @@ theorem expectedResponseJCubeSet_special_le_two_smallContrastReducedRHSAtScale
           (specialQAtScale hP hStruct (m : ℤ) e) ≤
         coarseFluctuationYoungManuscriptRHSAtScale
           hP hStruct hP4 C0 1 η k m e)
-    (hlow_coeff :
-      32 * C0 * (section53CoarseFluctuationBeta hP4 ^ 2)⁻¹ *
-          Real.rpow (3 : ℝ)
+    (hlow_coeff : 32 * C0 * (section53CoarseFluctuationBeta hP4 ^ 2)⁻¹ * Real.rpow (3 : ℝ)
             (-2 * section53CoarseFluctuationBeta hP4 * (((m - k : ℕ) : ℝ))) ≤
         1 / 4) :
     let p_e := specialPAtScale hP hStruct (m : ℤ) e
@@ -279,9 +277,7 @@ theorem expectedResponseJCubeSet_special_le_two_smallContrastReducedRHSAtScale
     simpa [J, p_e, q_e] using
       expectedResponseJCubeSet_special_le_two_expectedCenteredResponseJAtScale
         hP hStruct hP4 m e he
-  have hraw_young :
-      J ≤
-        2 * coarseFluctuationYoungManuscriptRHSAtScale
+  have hraw_young : J ≤ 2 * coarseFluctuationYoungManuscriptRHSAtScale
           hP hStruct hP4 C0 1 η k m e := by
     calc
       J ≤ 2 * expectedCenteredResponseJAtScale hP hStruct (m : ℤ) p_e q_e :=
@@ -425,10 +421,7 @@ theorem expectedResponseJCubeSet_special_le_two_smallContrastReducedRHSAtScale
   have hJ_le_reduced : J ≤ 2 * reducedBound := by
     exact smallContrastYoungResponseAbsorptionBound hP hStruct hP4 C0 η hC0_nonneg k m e
       hraw_young hCenter_le_ThetaSq hfirst hfluct htau_sum_term hresponse_term hlow
-  change J ≤
-    2 *
-      (4 * C0 * β⁻¹ * F +
-        (2 * C0 * (η + η⁻¹) * tau + 40 * C0 * (β ^ 3)⁻¹ * tau) +
+  change J ≤ 2 * (4 * C0 * β⁻¹ * F + (2 * C0 * (η + η⁻¹) * tau + 40 * C0 * (β ^ 3)⁻¹ * tau) +
           32 * C0 * (hP4.xi : ℝ) * (β ^ 3)⁻¹ * D1 +
             2 * C0 * ThetaSq)
   exact hJ_le_reduced

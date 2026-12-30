@@ -49,7 +49,7 @@ public theorem triEdges_subset_edgeFinset (G : SimpleGraph V) [DecidableRel G.Ad
     rw [Finset.mk_mem_sym2_iff] at hmem
     rw [Sym2.mk_isDiag_iff] at hdiag
     rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
-    exact ht.1 hmem.1 hmem.2 hdiag
+    exact ht.isClique hmem.1 hmem.2 hdiag
 
 /-- Nonnegative weights on triangles which give every graph edge total weight one. -/
 @[expose] public def FractionalTriangleDecomp (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=

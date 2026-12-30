@@ -76,14 +76,15 @@ omit [WeilData E] in
 theta lift is left invariant under the rational points and has open stabiliser
 under right translation. -/
 @[simp] lemma Kernel.integrand_mem_smoothInvariants Φ (φ : AlgForm n κ e) h : (fun g ↦
-  k.jetMatrix (k.ω (g, h) Φ) (φ.1 g)) ∈ smoothInvariants stdRatPoints := by
-  refine ⟨fun _ ⟨γ, e⟩ g ↦ by simpa [← e, φ.2.2 _] using k.3 γ 1 (k.ω (g, h) Φ) _, ?_⟩
-  have rightOpen : IsOpen (↑(rightStab φ.1) : Set (Gf E n)) := by
-    have smooth := φ.2.1
-    change IsOpen (↑(rightStab φ.1) : Set (Gf E n)) at smooth
+  k.jetMatrix (k.ω (g, h) Φ) (φ.val g)) ∈ smoothInvariants stdRatPoints := by
+  refine ⟨fun _ ⟨γ, e⟩ g ↦ by simpa [← e, φ.property.2 _] using k.equivariant γ 1 (k.ω (g, h) Φ) _,
+      ?_⟩
+  have rightOpen : IsOpen (↑(rightStab φ.val) : Set (Gf E n)) := by
+    have smooth := φ.property.1
+    change IsOpen (↑(rightStab φ.val) : Set (Gf E n)) at smooth
     exact smooth
-  exact (rightStab φ.1 ⊓ comap (.inl ..) (rightStab (k.ω · Φ))).isOpen_mono
-    (fun _ ↦ by simp_all [-map_mul]) (rightOpen.and ((k.4 Φ).preimage (.prodMk_left 1)))
+  exact (rightStab φ.val ⊓ comap (.inl ..) (rightStab (k.ω · Φ))).isOpen_mono
+    (fun _ ↦ by simp_all [-map_mul]) (rightOpen.and ((k.isOpen_stab Φ).preimage (.prodMk_left 1)))
 
 variable [IsLevel K]
 
@@ -91,9 +92,11 @@ variable [IsLevel K]
 Γ\G, Γ the rational points, with vol K = 1. -/
 def Kernel.lift : S →ₗ[ℂ] AlgForm n κ e →ₗ[ℂ] AlgForm n' κ ea := by
   apply LinearMap.mk₂ ℂ fun Φ φ ↦ ⟨fun h ↦ classIntegral stdRatPoints K fun g ↦
-    k.jetMatrix (k.ω (g, h) Φ) (φ.1 g), (comap (.inr ..) (rightStab (k.ω · Φ))).isOpen_mono (fun _ ↦
-    (by simp [← · ⟨_, ·⟩])) ((k.4 Φ).preimage (.prodMk_right 1)), fun γ h ↦ map_classIntegral
-    (weightRep _ _ _ γ).toAddMonoidHom 1 (o := by simp [← k.3 1])⟩ <;> intros <;> ext :
+    k.jetMatrix (k.ω (g, h) Φ) (φ.val g),
+        (comap (.inr ..) (rightStab (k.ω · Φ))).isOpen_mono (fun _ ↦
+    (by simp [← · ⟨_, ·⟩])) ((k.isOpen_stab Φ).preimage (.prodMk_right 1)),
+        fun γ h ↦ map_classIntegral
+    (weightRep _ _ _ γ).toAddMonoidHom 1 (o := by simp [← k.equivariant 1])⟩ <;> intros <;> ext :
     2
   · simp only [map_add, LinearMap.add_apply, ← Pi.add_def, integrand_mem_smoothInvariants,
       classIntegral_add, Submodule.coe_add, Pi.add_apply]
@@ -110,7 +113,7 @@ is the right translate by b of the lift of φ with datum Φ. -/
 lemma Kernel.lift_equivariant a b Φ φ : k.lift (k.ω (a, b) Φ) (algFormRep κ e a φ) =
     algFormRep _ _ b (k.lift Φ φ) := by ext : 2; exact map_classIntegral (.id _) a
 
-lemma coe_map_conj_inv_eq_transpose (u : @USign n _ 1) : (u.1⁻¹.map (starRingEnd ℂ)).1 = uᵀ :=
+lemma coe_map_conj_inv_eq_transpose (u : @USign n _ 1) : (u.val⁻¹.map (starRingEnd ℂ)).val = uᵀ :=
   by erw [val_map_apply, U.coe_inv] <;> aesop
 
 omit [WeilData E] in
@@ -139,9 +142,9 @@ lemma realPairWeil_schurCoeffPoly {ea} x y (A : WeylIndex n' κ → ℂ) (ξ : W
   obtain ⟨x, rfl⟩ := inv_surjective x
   obtain ⟨h, l, rfl⟩ := id hκ
   have entry (w : InfinitePlace E × n' × n → ℂ) (τ : InfinitePlace E) :
-      (of fun (b : n') (c : n) ↦ ∑ i : n', ∑ j : n, (y τ).1.1 i b *
-          ((x τ).1.1 c j * w (τ, i, j))) =
-        (y τ).1.1ᵀ * ((of fun (b : n') (c : n) ↦ w (τ, b, c)) * (x τ).1.1ᵀ) := by
+      (of fun (b : n') (c : n) ↦ ∑ i : n', ∑ j : n, (y τ).val.val i b *
+          ((x τ).val.val c j * w (τ, i, j))) =
+        (y τ).val.valᵀ * ((of fun (b : n') (c : n) ↦ w (τ, b, c)) * (x τ).val.valᵀ) := by
     apply Matrix.ext
     intro b c
     simp only [Matrix.of_apply, Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum]
@@ -158,8 +161,8 @@ lemma schurJet_jetSeries_eq_smul : schurJet κ (jetSeries _ c f) =
   ext
   simp only [schurJet, LinearMap.flip_apply, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.mapMatrixLinear_apply, LinearMap.mapMatrix_apply, map_apply, jet_jetSeries_eq_theta,
-    ← C_mul', aeval_eq_bind₁, map_schur hκ.1, of_apply, bind₁_X_right, θ_apply,
-    Matrix.smul_apply, one_smul, bind₁_X_left, AlgHom.coe_id, id_eq, smul_eq_mul]
+    ← C_mul', map_schur hκ.1, of_apply, aeval_X, θ_apply,
+    Matrix.smul_apply, one_smul, aeval_X_left, AlgHom.coe_id, id_eq, smul_eq_mul]
   erw [schur_smul hκ.1, prod_pow_eq_pow_sum]
   simp [C_eq_smul_one, smul_pow]; tauto
 
@@ -168,13 +171,15 @@ seal Finset.univ Finset.sum Finset.prod in
 each f giving the matrix of jets of T_c f along S_κ. -/
 def thetaKernel {ψ ψ'} (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') K :=
   (⟨pairWeilFinite (stdSpace ..) (stdSpace ..) a b,
-  toLin'.1 ∘ₗ schurJet κ ∘ₗ jetSeries _ c ∘ₗ (finitePart _).subtype, fun γ γ' f ↦ by simp [
+  toLin'.toLinearMap ∘ₗ schurJet κ ∘ₗ jetSeries _ c ∘ₗ (finitePart _).subtype, fun γ γ' f ↦ by
+  simp [
   weightRep, conjWeylRep, ← dotProduct_eq_iff, @pairWeil_integrated_all E, embFin,
   schurJet_jetSeries_eq_smul hκ c, dotProduct_comm, dotProduct_mulVec, ↓dotProduct_schurJet_mulVec,
-  realPairWeil_schurCoeffPoly hκ, -mulVec_mulVec, ← map_mul,
+  realPairWeil_schurCoeffPoly hκ, aeval_X_left_apply, -mulVec_mulVec, ← map_mul,
   ← by simpa using fun w ↦ pairWeil_of_mem_Gamma _ _ a b ⟨γ, rfl⟩ ⟨γ', rfl⟩ (integrated _ w f) 0],
-  (exists_level_pairWeil a b ·.2 |>.elim fun K ⟨K', _⟩ ↦ isOpen_mono (by simp_all [LE.le, mem_prod,
-  Subtype.ext_iff]) (K.prod K').2)⟩ : Kernel n n' κ e ea K _)
+  (exists_level_pairWeil a b ·.property |>.elim fun K ⟨K', _⟩ ↦ isOpen_mono (by simp_all [LE.le,
+                                                                                  mem_prod,
+  Subtype.ext_iff]) (K.prod K').isOpen')⟩ : Kernel n n' κ e ea K _)
 
 omit hκ
 
@@ -250,7 +255,7 @@ lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i
     ∀ (ψ : AlgForm X κ e) Φ u (L : _ → _ →ₗ[ℂ] ℂ) K [IsLevel K], V.IsAutomorphic Φ → (∀ x g, Φ (x,
     g) = L g (conjWeylRep κ₀ e₀ x c)) → ∫ h, Φ h * algFormCoeff 1 t ψ (j (h, 1, u)) ∂V.quotMeasure =
     C / K.relIndex (Kf ..) * classIntegral (stdSpace ..).embFin.range K fun h ↦
-    L h (A *ᵥ ψ.1 (j ((1, h), 1, u)).2) := by
+    L h (A *ᵥ ψ.val (j ((1, h), 1, u)).2) := by
   induction i; intro j
   obtain ⟨C, hI⟩ := exists_branching_mean hσ hA t c
   use C
@@ -259,7 +264,7 @@ lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i
     (hΦ.map₂ (isAutomorphic_algFormCoeff_blockEmb hσ ψ t u) (· * ·)) h0,
     eq_comm, div_eq_inv_mul, mul_assoc, ← classIntegral_const_mul]
   congr!
-  simpa [*, mul_comm] using! (hI (L _ ∘ₗ Matrix.toLin'.1.flip _)).symm
+  simpa [*, mul_comm] using! (hI (L _ ∘ₗ Matrix.toLin'.toLinearMap.flip _)).symm
 
 end
 

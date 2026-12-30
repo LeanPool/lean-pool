@@ -92,9 +92,9 @@ theorem isLineWithEnds_homeo_image {L : Set S} {a b : S} (hL : IsLineWithEnds L 
   (e : S ≃ₜ S) : IsLineWithEnds (e '' L) (e a) (e b) := by
   obtain ⟨f, hfa, hfb⟩ := hL
   refine ⟨f.trans (e.image L), ?_, ?_⟩
-  · change e (f 0).1 = e a
+  · change e (f 0).val = e a
     rw [hfa]
-  · change e (f 1).1 = e b
+  · change e (f 1).val = e b
     rw [hfb]
 
 /-- The two ends of a line are distinct. -/

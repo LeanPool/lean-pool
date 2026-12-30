@@ -66,10 +66,10 @@ theorem arzelaAscoliDiagonal
       let chooseIndex : Set.range F → ℕ := fun f => Classical.choose f.property
       have hcomp := (hequicontinuous K hK).comp chooseIndex
       have hEq : (fun f : Set.range F => fun x => F (chooseIndex f) x) =
-          fun f => eval f.1 := by
+          fun f => eval f.val := by
         funext f x
         exact congrArg (fun g : C(X, ℝ) => g x) (Classical.choose_spec f.property)
-      change EquicontinuousOn (fun f : Set.range F => fun x => eval f.1 x) K
+      change EquicontinuousOn (fun f : Set.range F => fun x => eval f.val x) K
       rw [← hEq]
       exact hcomp
     · intro K hK x hx
@@ -273,7 +273,7 @@ theorem exists_lp_boundedFourierMultiplier
     exact mul_le_mul_of_nonneg_right (hm i) (norm_nonneg _)
   let b : lp (fun _ : ι => ℂ) 2 := ⟨fun i => m i * a i, houtmem⟩
   have hc : c = (M : ℂ) • a := by
-    apply Subtype.ext
+    apply lp.ext
     funext i
     rfl
   have hpoint : ∀ i, ‖b i‖ ≤ ‖c i‖ := by

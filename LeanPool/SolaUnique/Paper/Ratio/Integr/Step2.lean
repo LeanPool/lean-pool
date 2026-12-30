@@ -88,15 +88,16 @@ private theorem cutoff_limit_integral {n : ℕ} {Q' : TopologicalSpace.Opens (Fi
           ≤ C) :
     IntegrableOn e K ∧ (∫ x in K, e x) ≤ C := by
   let μ := volume.restrict (Q' : Set (Fin n → ℝ))
-  let a (N : Ici (1 : ℝ)) x := η x * evenCutoffN N (zero_lt_one.trans_le N.2) (S x) * e x
-  have ha (N : Ici (1 : ℝ)) : Integrable (a N) μ := (hC N N.2).1
+  let a (N : Ici (1 : ℝ)) x := η x * evenCutoffN N (zero_lt_one.trans_le N.property) (S x) * e x
+  have ha (N : Ici (1 : ℝ)) : Integrable (a N) μ := (hC N N.property).1
   have hpos (N : Ici (1 : ℝ)) : 0 ≤ᵐ[μ] a N := by
     filter_upwards [hS, he] with x hs hx
     exact mul_nonneg (mul_nonneg (hη x) (cutoff_between _ hs).1) hx
   have hlim (x : Fin n → ℝ) : (fun N => a N x) =ᶠ[atTop] fun _ => η x * e x := by
     filter_upwards [eventually_ge_atTop (⟨max 1 |S x|, le_max_left _ _⟩ : Ici (1 : ℝ))]
       with N hN
-    have hc := (evenCutoff_spec (N : ℝ) N (zero_lt_one.trans_le N.2) (zero_lt_one.trans_le N.2)).2.1
+    have hc := (evenCutoff_spec (N : ℝ) N (zero_lt_one.trans_le N.property)
+        (zero_lt_one.trans_le N.property)).2.1
       (S x) ((le_max_right 1 _).trans hN)
     simp only [a, evenCutoffN, hc, mul_one]
   have hC₀ : 0 ≤ C :=
@@ -118,7 +119,8 @@ private theorem cutoff_limit_integral {n : ℕ} {Q' : TopologicalSpace.Opens (Fi
     · obtain ⟨i, hi⟩ := exists_nat_ge |S x|
       have hN : |S x| ≤ (level i : ℝ) := hi.trans (by dsimp [level]; linarith)
       have hc := (evenCutoff_spec (level i : ℝ) (level i : ℝ)
-        (zero_lt_one.trans_le (level i).2) (zero_lt_one.trans_le (level i).2)).2.1 (S x) hN
+        (zero_lt_one.trans_le (level i).property) (zero_lt_one.trans_le (level i).property)).2.1
+            (S x) hN
       exact le_iSup_of_le i (by rw [show F i x = ENNReal.ofReal (η x * e x) by simp [F, a,
           evenCutoffN, hc]])
   have hbound : ∫⁻ x, ENNReal.ofReal (η x * e x) ∂μ ≤ ENNReal.ofReal C := by
@@ -127,7 +129,7 @@ private theorem cutoff_limit_integral {n : ℕ} {Q' : TopologicalSpace.Opens (Fi
     refine iSup_le fun i => ?_
     change (∫⁻ x, ENNReal.ofReal (a (level i) x) ∂μ) ≤ _
     rw [← ofReal_integral_eq_lintegral_ofReal (ha (level i)) (hpos (level i))]
-    exact ENNReal.ofReal_le_ofReal (hC (level i) (level i).2).2
+    exact ENNReal.ofReal_le_ofReal (hC (level i) (level i).property).2
   have hμ : volume.restrict K ≤ μ := Measure.restrict_mono hKQ le_rfl
   have hme : AEStronglyMeasurable e (volume.restrict K) := by
     refine aestronglyMeasurable_of_tendsto_ae atTop (fun N => (ha N).1.mono_measure hμ) ?_

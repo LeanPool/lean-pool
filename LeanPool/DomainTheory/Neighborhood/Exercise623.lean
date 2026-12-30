@@ -314,16 +314,16 @@ the carrier-transport
 instance : Category ScottSys where
   Hom A B := StrictMap A.sys B.sys
   id A := ⟨idMap A.sys, isStrict_idMap⟩
-  comp g f := ⟨g.1.comp f.1, isStrict_comp g.2 f.2⟩
-  id_comp f := Subtype.ext (idMap_comp f.1)
-  comp_id f := Subtype.ext (comp_idMap f.1)
-  assoc h g f := Subtype.ext (comp_assoc h.1 g.1 f.1)
+  comp g f := ⟨g.val.comp f.val, isStrict_comp g.property f.property⟩
+  id_comp f := Subtype.ext (idMap_comp f.val)
+  comp_id f := Subtype.ext (comp_idMap f.val)
+  assoc h g f := Subtype.ext (comp_assoc h.val g.val f.val)
 
 @[simp] theorem ScottSys.id_val (A : ScottSys) :
-    (Category.id A : StrictMap A.sys A.sys).1 = idMap A.sys := rfl
+    (Category.id A : StrictMap A.sys A.sys).val = idMap A.sys := rfl
 
 @[simp] theorem ScottSys.comp_val {A B C : ScottSys} (g : Category.Hom B C) (f : Category.Hom A B) :
-    ((g ⊚ f : StrictMap A.sys C.sys)).1 = g.1.comp f.1 := rfl
+    ((g ⊚ f : StrictMap A.sys C.sys)).val = g.val.comp f.val := rfl
 
 /-- The morphism action of `gFunctor T`: a strict `f` is sent to the strict map
 `T(f)`. (Typed via
@@ -332,7 +332,7 @@ class-projection that blocks the
 anonymous `.1` on `Category.Hom`.) -/
 def gFunctorMap (T : GExpr) {X Y : ScottSys} (f : StrictMap X.sys Y.sys) :
     StrictMap (T.obj X).sys (T.obj Y).sys :=
-  ⟨T.map f.1, T.map_isStrict f.1 f.2⟩
+  ⟨T.map f.val, T.map_isStrict f.val f.property⟩
 
 /-- **Every `GExpr` is an `Endofunctor` of the strict-map category.** On objects
 it is `GExpr.obj`;
@@ -346,12 +346,12 @@ def gFunctor (T : GExpr) : Endofunctor ScottSys where
   map := gFunctorMap T
   map_id X := Subtype.ext (T.map_id X)
   map_comp {_ _ _} g f :=
-    Subtype.ext (T.map_comp (f : StrictMap _ _).1 (g : StrictMap _ _).2)
+    Subtype.ext (T.map_comp (f : StrictMap _ _).val (g : StrictMap _ _).property)
 
 @[simp] theorem gFunctor_obj (T : GExpr) (X : ScottSys) : (gFunctor T).obj X = T.obj X := rfl
 
 @[simp] theorem gFunctorMap_val (T : GExpr) {X Y : ScottSys} (f : StrictMap X.sys Y.sys) :
-    (gFunctorMap T f).1 = T.map f.1 := rfl
+    (gFunctorMap T f).val = T.map f.val := rfl
 
 /-- **The endofunctor `T(X) = N ⊕ ((X×X) + (X×X))`** of Exercise 6.23. -/
 def TexpF (N : ScottSys) : Endofunctor ScottSys := gFunctor (Texp N)
@@ -407,25 +407,25 @@ The ascription to `StrictMap` forces the categorical `Hom` to its underlying
 subtype. -/
 def algStr (B : TAlgebra (TexpF N)) :
     ApproximableMap ((Texp N).obj B.carrier).sys B.carrier.sys :=
-  (B.str : StrictMap ((Texp N).obj B.carrier).sys B.carrier.sys).1
+  (B.str : StrictMap ((Texp N).obj B.carrier).sys B.carrier.sys).val
 
 theorem algStr_strict (B : TAlgebra (TexpF N)) : IsStrict (algStr B) :=
-  (B.str : StrictMap ((Texp N).obj B.carrier).sys B.carrier.sys).2
+  (B.str : StrictMap ((Texp N).obj B.carrier).sys B.carrier.sys).property
 
 /-- The inverse `j = i⁻¹ : Exp → T(Exp)` of the structure isomorphism, as a raw
 map. -/
 def expInv (N : ScottSys) (hN : ([] : Str) ∈ N.sys.master) :
     ApproximableMap (Exp N hN).sys ((Texp N).obj (Exp N hN)).sys :=
-  ((ExpIso N hN).inv : StrictMap (Exp N hN).sys ((Texp N).obj (Exp N hN)).sys).1
+  ((ExpIso N hN).inv : StrictMap (Exp N hN).sys ((Texp N).obj (Exp N hN)).sys).val
 
 theorem expInv_strict (N : ScottSys) (hN : ([] : Str) ∈ N.sys.master) : IsStrict (expInv N hN) :=
-  ((ExpIso N hN).inv : StrictMap (Exp N hN).sys ((Texp N).obj (Exp N hN)).sys).2
+  ((ExpIso N hN).inv : StrictMap (Exp N hN).sys ((Texp N).obj (Exp N hN)).sys).property
 
 /-- The structure map `i : T(Exp) → Exp` as a raw map (the identity, since `T(Exp)
 = Exp`). -/
 def expHom (N : ScottSys) (hN : ([] : Str) ∈ N.sys.master) :
     ApproximableMap ((Texp N).obj (Exp N hN)).sys (Exp N hN).sys :=
-  ((ExpIso N hN).hom : StrictMap ((Texp N).obj (Exp N hN)).sys (Exp N hN).sys).1
+  ((ExpIso N hN).hom : StrictMap ((Texp N).obj (Exp N hN)).sys (Exp N hN).sys).val
 
 /-- `j ∘ i = I_{T(Exp)}` at the raw level (from the iso's `hom_inv_id`). -/
 theorem expInv_comp_expHom (N : ScottSys) (hN : ([] : Str) ∈ N.sys.master) :
@@ -580,16 +580,16 @@ T(h) ∘ j`.
 This is
 the homomorphism square `g ∘ i = k ∘ T(g)` (`g.comm`) rearranged by `i ∘ j = I`. -/
 theorem algHom_fix (g : AlgHom (ExpAlg N hN) B) :
-    g.hom.1 = (algStr B).comp (((Texp N).map g.hom.1).comp (expInv N hN)) := by
-  have hcomm : (g.hom.1).comp (expHom N hN) = (algStr B).comp ((Texp N).map g.hom.1) :=
+    g.hom.val = (algStr B).comp (((Texp N).map g.hom.val).comp (expInv N hN)) := by
+  have hcomm : (g.hom.val).comp (expHom N hN) = (algStr B).comp ((Texp N).map g.hom.val) :=
     congrArg Subtype.val g.comm
-  calc g.hom.1
-      = (g.hom.1).comp (idMap (Exp N hN).sys) := (comp_idMap _).symm
-    _ = (g.hom.1).comp ((expHom N hN).comp (expInv N hN)) := by rw [expHom_comp_expInv]
-    _ = ((g.hom.1).comp (expHom N hN)).comp (expInv N hN) := (comp_assoc _ _ _).symm
-    _ = ((algStr B).comp ((Texp N).map g.hom.1)).comp (expInv N hN) :=
+  calc g.hom.val
+      = (g.hom.val).comp (idMap (Exp N hN).sys) := (comp_idMap _).symm
+    _ = (g.hom.val).comp ((expHom N hN).comp (expInv N hN)) := by rw [expHom_comp_expInv]
+    _ = ((g.hom.val).comp (expHom N hN)).comp (expInv N hN) := (comp_assoc _ _ _).symm
+    _ = ((algStr B).comp ((Texp N).map g.hom.val)).comp (expInv N hN) :=
           congrArg (fun m => m.comp (expInv N hN)) hcomm
-    _ = (algStr B).comp (((Texp N).map g.hom.1).comp (expInv N hN)) := comp_assoc _ _ _
+    _ = (algStr B).comp (((Texp N).map g.hom.val).comp (expInv N hN)) := comp_assoc _ _ _
 
 /-- **`descAlgHom` is the least homomorphism**: `val ≤ g` for every homomorphism
 `g : Exp → D`. The
@@ -599,14 +599,14 @@ monotone with `g` its own fixed point), so their union `val` does too. This is t
 easy half of
 initiality; the matching `g ≤ val` (so `g = val`) is the projection-chain argument
 of Phase 4. -/
-theorem descRel_le_algHom (g : AlgHom (ExpAlg N hN) B) : ∀ n, descRel hN B n ≤ g.hom.1
+theorem descRel_le_algHom (g : AlgHom (ExpAlg N hN) B) : ∀ n, descRel hN B n ≤ g.hom.val
   | 0 => constBot_le _
   | n + 1 => by
       rw [descRel_succ, algHom_fix hN B g]
       exact comp_mono_gen le_rfl
         (comp_mono_gen ((Texp N).map_mono (descRel_le_algHom g n)) le_rfl)
 
-theorem descMap_le_algHom (g : AlgHom (ExpAlg N hN) B) : descMap hN B ≤ g.hom.1 := by
+theorem descMap_le_algHom (g : AlgHom (ExpAlg N hN) B) : descMap hN B ≤ g.hom.val := by
   intro X Y hr
   obtain ⟨n, hn⟩ := hr
   exact descRel_le_algHom hN B g n X Y hn
@@ -853,12 +853,12 @@ theorem GExpr.map_proj : (T : GExpr) → {X Y : ScottSys} → (h : X.sys ◁ Y.s
 across the
 object equality `e`). -/
 theorem isoOfObjEq_hom_rel {X Y : ScottSys} (e : X = Y) {A E : Set Str} :
-    ((isoOfObjEq e).hom).1.rel A E ↔ X.sys.mem A ∧ Y.sys.mem E ∧ A ⊆ E := by
+    ((isoOfObjEq e).hom).val.rel A E ↔ X.sys.mem A ∧ Y.sys.mem E ∧ A ⊆ E := by
   cases e; exact idMap_rel
 
 /-- The inverse map of the identity iso `isoOfObjEq e`. -/
 theorem isoOfObjEq_inv_rel {X Y : ScottSys} (e : X = Y) {A E : Set Str} :
-    ((isoOfObjEq e).inv).1.rel A E ↔ Y.sys.mem A ∧ X.sys.mem E ∧ A ⊆ E := by
+    ((isoOfObjEq e).inv).val.rel A E ↔ Y.sys.mem A ∧ X.sys.mem E ∧ A ⊆ E := by
   cases e; exact idMap_rel
 
 /-- **Relational description of the structure map `i = expHom`** (the identity
@@ -984,7 +984,7 @@ variable (B : TAlgebra (TexpF N))
 
 /-- The base of the recursion: `g ∘ ρ₀ = ⊥ = val₀`, independent of `g`. -/
 theorem gcomp_rho_zero (g : AlgHom (ExpAlg N hN) B) :
-    g.hom.1.comp (rho hN 0) = descRel hN B 0 := by
+    g.hom.val.comp (rho hN 0) = descRel hN B 0 := by
   apply ApproximableMap.ext
   intro A Z
   rw [comp_rel]
@@ -992,52 +992,52 @@ theorem gcomp_rho_zero (g : AlgHom (ExpAlg N hN) B) :
   · rintro ⟨E, hrho, hg⟩
     rw [rho_zero_rel] at hrho
     obtain ⟨hcA, rfl⟩ := hrho
-    have hZ : Z = B.carrier.sys.master := g.hom.2 hg
+    have hZ : Z = B.carrier.sys.master := g.hom.property hg
     exact ⟨hcA, by rw [NeighborhoodSystem.mem_bot]; exact hZ⟩
   · rintro ⟨hcA, hZ⟩
     rw [NeighborhoodSystem.mem_bot] at hZ
     subst hZ
-    exact ⟨(Exp N hN).sys.master, (rho_zero_rel hN).mpr ⟨hcA, rfl⟩, g.hom.1.master_rel⟩
+    exact ⟨(Exp N hN).sys.master, (rho_zero_rel hN).mpr ⟨hcA, rfl⟩, g.hom.val.master_rel⟩
 
 /-- **The fixed-point recursion `gₙ₊₁ = k ∘ T(gₙ) ∘ j`** (`key_rho` + the
 homomorphism square). -/
 theorem gcomp_rho_succ (g : AlgHom (ExpAlg N hN) B) (n : ℕ) :
-    g.hom.1.comp (rho hN (n + 1))
-      = (algStr B).comp (((Texp N).map (g.hom.1.comp (rho hN n))).comp (expInv N hN)) := by
-  have hcomm : (g.hom.1).comp (expHom N hN) = (algStr B).comp ((Texp N).map g.hom.1) :=
+    g.hom.val.comp (rho hN (n + 1))
+      = (algStr B).comp (((Texp N).map (g.hom.val.comp (rho hN n))).comp (expInv N hN)) := by
+  have hcomm : (g.hom.val).comp (expHom N hN) = (algStr B).comp ((Texp N).map g.hom.val) :=
     congrArg Subtype.val g.comm
-  calc g.hom.1.comp (rho hN (n + 1))
-      = g.hom.1.comp ((expHom N hN).comp
+  calc g.hom.val.comp (rho hN (n + 1))
+      = g.hom.val.comp ((expHom N hN).comp
           (((Texp N).map (rho hN n)).comp (expInv N hN))) := by rw [key_rho]
-    _ = (g.hom.1.comp (expHom N hN)).comp
+    _ = (g.hom.val.comp (expHom N hN)).comp
           (((Texp N).map (rho hN n)).comp (expInv N hN)) :=
         (comp_assoc _ _ _).symm
-    _ = ((algStr B).comp ((Texp N).map g.hom.1)).comp
+    _ = ((algStr B).comp ((Texp N).map g.hom.val)).comp
           (((Texp N).map (rho hN n)).comp (expInv N hN)) :=
         congrArg (fun m => m.comp (((Texp N).map (rho hN n)).comp (expInv N hN))) hcomm
-    _ = (algStr B).comp (((Texp N).map g.hom.1).comp
+    _ = (algStr B).comp (((Texp N).map g.hom.val).comp
           (((Texp N).map (rho hN n)).comp (expInv N hN))) := comp_assoc _ _ _
-    _ = (algStr B).comp ((((Texp N).map g.hom.1).comp ((Texp N).map (rho hN n))).comp
+    _ = (algStr B).comp ((((Texp N).map g.hom.val).comp ((Texp N).map (rho hN n))).comp
           (expInv N hN)) :=
         congrArg ((algStr B).comp ·)
-          (comp_assoc ((Texp N).map g.hom.1) ((Texp N).map (rho hN n)) (expInv N hN)).symm
-    _ = (algStr B).comp (((Texp N).map (g.hom.1.comp (rho hN n))).comp (expInv N hN)) :=
+          (comp_assoc ((Texp N).map g.hom.val) ((Texp N).map (rho hN n)) (expInv N hN)).symm
+    _ = (algStr B).comp (((Texp N).map (g.hom.val.comp (rho hN n))).comp (expInv N hN)) :=
         congrArg (fun m => (algStr B).comp (m.comp (expInv N hN)))
-          ((Texp N).map_comp (rho hN n) g.hom.2).symm
+          ((Texp N).map_comp (rho hN n) g.hom.property).symm
 
 /-- **`g ∘ ρₙ = val₀ₙ`**: every homomorphism `g` agrees with the canonical Kleene
 iterate after the
 `n`-th projection — the sequence is forced by the recursion, independent of `g`. -/
 theorem gcomp_rho_eq (g : AlgHom (ExpAlg N hN) B) :
-    ∀ n, g.hom.1.comp (rho hN n) = descRel hN B n
+    ∀ n, g.hom.val.comp (rho hN n) = descRel hN B n
   | 0 => gcomp_rho_zero hN B g
   | n + 1 => by rw [gcomp_rho_succ hN B g n, gcomp_rho_eq g n, ← descRel_succ]
 
 /-- **The underlying map of any homomorphism `g : Exp → D` is `val = descMap`.**
 Hence `descAlgHom`
 is the *unique* homomorphism. -/
-theorem descMap_eq_algHom (g : AlgHom (ExpAlg N hN) B) : g.hom.1 = descMap hN B := by
-  have hcomp : g.hom.1.comp (iSupRho hN) = descMap hN B := by
+theorem descMap_eq_algHom (g : AlgHom (ExpAlg N hN) B) : g.hom.val = descMap hN B := by
+  have hcomp : g.hom.val.comp (iSupRho hN) = descMap hN B := by
     apply ApproximableMap.ext
     intro A E
     rw [comp_rel, descMap_rel]
@@ -1050,8 +1050,8 @@ theorem descMap_eq_algHom (g : AlgHom (ExpAlg N hN) B) : g.hom.1 = descMap hN B 
       rw [← gcomp_rho_eq hN B g n, comp_rel] at hn
       obtain ⟨Y, hrho, hg⟩ := hn
       exact ⟨Y, ⟨n, hrho⟩, hg⟩
-  calc g.hom.1 = g.hom.1.comp (iSupRho hN) := by
-        rw [iSupRho_eq_id hN]; exact (comp_idMap g.hom.1).symm
+  calc g.hom.val = g.hom.val.comp (iSupRho hN) := by
+        rw [iSupRho_eq_id hN]; exact (comp_idMap g.hom.val).symm
     _ = descMap hN B := hcomp
 
 /-- Two algebra homomorphisms with equal underlying maps are equal. -/

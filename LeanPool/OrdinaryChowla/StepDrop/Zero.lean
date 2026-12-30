@@ -49,14 +49,14 @@ theorem zero : Criterion.{u} 0 2 := by
     exact mul_right_cancel₀ hx (h.symm.trans (one_mul _).symm)
   · refine ⟨1, traj D T, 1, 1, by simp, ?_, by decide, ?_, ?_, ?_⟩
     · intro α i
-      rw [h0 (coefficients _ α), map_zero, Finsupp.zero_apply, abs_zero]
+      rw [h0 (coefficients _ α), map_zero, zero_apply, abs_zero]
       exact div_nonneg (Real.exp_pos _).le (monomialScale_pos _ (fun _ => hH') _).le
     · rw [Nat.cast_one]
       exact Real.one_le_exp (sq_nonneg _)
     · refine ⟨fun _ => 0, ?_⟩
       funext z
       simp only [Pi.smul_apply, smul_eq_mul, Int.cast_zero]
-      rw [h0 (coefficients _ z.1), map_zero, Finsupp.zero_apply, mul_zero]
+      rw [h0 (coefficients _ z.1), map_zero, zero_apply, mul_zero]
     · intro α
       rw [h0 (coefficients _ α)]
       exact LieSubalgebra.zero_mem _

@@ -515,6 +515,26 @@ theorem sum_ite_inj
     simp only [hu.eq_iff, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   · exact Finset.sum_eq_zero fun i _ => ite_eq_right_iff.2 fun e => absurd ⟨i, e⟩ h
 
+/-- A name that occurs once in `Γ + W` does not occur in `W` when `W` consists of wires that are all
+loops, since a loop holds its name twice. -/
+private theorem not_mem_vars_of_count_add_eq_one {S : Signature} {Γ W : Net S Nat}
+    (hWW : Wires W) (hloop : ∀ a b : Nat, s(var a, var b) ∈ W → a = b) {p : Nat}
+    (hK1 : (Γ + W).vars.count p = 1) :
+    p ∉ W.vars := by
+  intro hm
+  obtain ⟨e, he, hpe⟩ := Multiset.mem_bind.1 hm
+  obtain ⟨a, b, rfl⟩ := hWW e he
+  obtain rfl := hloop a b he
+  have h2 := Multiset.count_le_of_le p
+    (show eqVars s(var a, var a) ≤ Net.vars W from Multiset.le_bind W he)
+  simp only [eqVars_mk, Term.vars_var, Multiset.mem_add, Multiset.mem_singleton,
+    or_self] at hpe
+  subst hpe
+  simp only [eqVars_mk, Term.vars_var, Multiset.count_add, Multiset.count_singleton_self]
+    at h2
+  rw [Net.vars_add, Multiset.count_add] at hK1
+  omega
+
 /-- **After one interaction up to wires, a pair of two cells leaves no cut** (Lafont 1997,
 page 81: "if `Φ` is invertible, the reduction must be of length 1", since "`ρ_{i,j}` is supposed
 to be reduced"; page 79: the right member of a rule is a reduced net). Let the rules of `I` be
@@ -565,12 +585,10 @@ theorem stepE_pair_not_hasCut_of
   have hcard := congrArg Multiset.card hc
   simp only [Multiset.card_cons, Multiset.card_zero, Multiset.card_add, Multiset.card_sum]
     at hcard
-  have has0 : ∀ i, (as i).cells = 0 := fun i => Multiset.card_eq_zero.1
-    ((Finset.sum_eq_zero_iff.1 (show ∑ i, Multiset.card (as i).cells = 0 by omega)) i
-      (Finset.mem_univ _))
-  have hbs0 : ∀ j, (bs j).cells = 0 := fun j => Multiset.card_eq_zero.1
-    ((Finset.sum_eq_zero_iff.1 (show ∑ j, Multiset.card (bs j).cells = 0 by omega)) j
-      (Finset.mem_univ _))
+  have has0 : ∀ i, (as i).cells = 0 := fun i => Multiset.card_eq_zero.1 ((Finset.sum_eq_zero_iff.1
+    (show ∑ i, Multiset.card (as i).cells = 0 by omega)) i (Finset.mem_univ _))
+  have hbs0 : ∀ j, (bs j).cells = 0 := fun j => Multiset.card_eq_zero.1 ((Finset.sum_eq_zero_iff.1
+    (show ∑ j, Multiset.card (bs j).cells = 0 by omega)) j (Finset.mem_univ _))
   have hΔ0 : Δ.cells = 0 := Multiset.card_eq_zero.1 (by omega)
   choose xs hxs using fun i => eq_var_of_cells (has0 i)
   choose ys hys using fun j => eq_var_of_cells (hbs0 j)
@@ -595,8 +613,7 @@ theorem stepE_pair_not_hasCut_of
   have hnf : ∀ y ∈ Δ.vars, ∀ w, y ≠ f w := fun y hy w e => hfresh w (by
     rw [Net.vars_cons, Multiset.mem_add]; exact Or.inr (e ▸ hy))
   obtain ⟨ρ, W, hWW, hE₁, hE₂, hfix, hnfW, hfree⟩ :=
-    contract _ Δ _ (r.inst (fun i => var (xs i)) (fun j => var (ys j)) f) rfl hWΔ hK₀lin hKlin
-      (by
+    contract _ Δ _ (r.inst (fun i => var (xs i)) (fun j => var (ys j)) f) rfl hWΔ hK₀lin hKlin (by
         intro y hy
         rw [Rule.count_vars_inst r hrl]
         simp [Multiset.count_sum', Multiset.count_singleton, hnf y hy])
@@ -604,9 +621,8 @@ theorem stepE_pair_not_hasCut_of
       (s(Term.app α (fun i => var (xs i)), Term.app β fun j => var (ys j)) ::ₘ 0)) =
       s(Term.app α (fun i => var (ρ (xs i))), Term.app β fun j => var (ρ (ys j))) ::ₘ 0 := by
     simp [Net.bind]
-  have hΓ₂ : (Net.bind (fun w => var (ρ w))
-      (r.inst (fun i => var (xs i)) (fun j => var (ys j)) f)) =
-      r.inst (fun i => var (ρ (xs i))) (fun j => var (ρ (ys j))) f := by
+  have hΓ₂ : (Net.bind (fun w => var (ρ w)) (r.inst (fun i => var (xs i)) (fun j => var (ys j))
+      f)) = r.inst (fun i => var (ρ (xs i))) (fun j => var (ρ (ys j))) f := by
     rw [Rule.inst_bind_var]
     simp only [Term.bind_var]
     congr 1
@@ -640,20 +656,7 @@ theorem stepE_pair_not_hasCut_of
       · have h2 : ¬ ∃ i, v j = u i := fun ⟨i, e⟩ => huv i j e.symm
         simp [h2]
     have hK1 := (hEP.free_iff p).1 hp1
-    have hpW : p ∉ W.vars := by
-      intro hm
-      obtain ⟨e, he, hpe⟩ := Multiset.mem_bind.1 hm
-      obtain ⟨a, b, rfl⟩ := hWW e he
-      obtain rfl := hloop a b he
-      have h2 := Multiset.count_le_of_le p
-        (show eqVars s(var a, var a) ≤ Net.vars W from Multiset.le_bind W he)
-      simp only [eqVars_mk, Term.vars_var, Multiset.mem_add, Multiset.mem_singleton,
-        or_self] at hpe
-      subst hpe
-      simp only [eqVars_mk, Term.vars_var, Multiset.count_add, Multiset.count_singleton_self]
-        at h2
-      rw [Net.vars_add, Multiset.count_add] at hK1
-      omega
+    have hpW : p ∉ W.vars := not_mem_vars_of_count_add_eq_one hWW hloop hK1
     rw [Net.vars_add, Multiset.count_add, Multiset.count_eq_zero.2 hpW, add_zero] at hK1
     have hpΓ := Multiset.one_le_count_iff_mem.1 hK1.ge
     simp only [Net.vars_cons, Net.vars_zero, add_zero, eqVars_mk, Term.vars_app, Term.vars_var,
@@ -662,8 +665,7 @@ theorem stepE_pair_not_hasCut_of
     rcases hpΓ with ⟨i, rfl⟩ | ⟨j, rfl⟩
     · exact Or.inl ⟨i, rfl⟩
     · exact Or.inr ⟨j, rfl⟩
-  have hFcard : (Finset.univ.image u ∪ Finset.univ.image v).card =
-      S.arity γ + S.arity δ := by
+  have hFcard : (Finset.univ.image u ∪ Finset.univ.image v).card = S.arity γ + S.arity δ := by
     rw [Finset.card_union_of_disjoint, Finset.card_image_of_injective _ hu,
       Finset.card_image_of_injective _ hv, Finset.card_univ, Finset.card_univ, Fintype.card_fin,
       Fintype.card_fin]
@@ -715,8 +717,7 @@ theorem stepE_pair_not_hasCut_of
     rcases Sym2.eq_iff.1 e with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> exact Cut.not_isCell_var _ hcc
   cases zs with
   | nil =>
-    have hm : s(A, B) ∈ r.inst (fun i => var (X i)) (fun j => var (Y j)) f + W := by
-      rw [hN]; simp
+    have hm : s(A, B) ∈ r.inst (fun i => var (X i)) (fun j => var (Y j)) f + W := by rw [hN]; simp
     rcases Multiset.mem_add.1 hm with hm | hm
     · obtain ⟨p, t, he, -⟩ := (hred α β r hr).mem_inst hm
       rcases Sym2.eq_iff.1 he with ⟨rfl, -⟩ | ⟨-, rfl⟩

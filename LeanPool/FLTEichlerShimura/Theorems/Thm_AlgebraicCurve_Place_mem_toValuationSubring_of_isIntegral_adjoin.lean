@@ -91,7 +91,7 @@ private theorem mem_of_isIntegral_adjoin {K F : Type*} [Field K] [Field F] [Alge
   have hle : Algebra.adjoin K {j} ≤ placeSubalgebra v :=
     Algebra.adjoin_le (Set.singleton_subset_iff.mpr ((mem_placeSubalgebra v).mpr hj))
   let φ' : ↥(Algebra.adjoin K {j}) →+* ↥(v.toValuationSubring) :=
-    { toFun := fun a => ⟨(a : F), (mem_placeSubalgebra v).mp (hle a.2)⟩
+    { toFun := fun a => ⟨(a : F), (mem_placeSubalgebra v).mp (hle a.property)⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl

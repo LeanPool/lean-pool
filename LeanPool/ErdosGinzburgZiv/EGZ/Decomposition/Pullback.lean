@@ -229,29 +229,29 @@ theorem decomposition_retainedWeight (hp : Odd p) (v : FpCoord p d) :
 
 theorem decomposition_cumulativeWeight (hp : Odd p)
     (x : (D.decomposition hp).flag.Node) :
-    (D.decomposition hp).cumulativeWeight x = D.cumulative x.1 :=
+    (D.decomposition hp).cumulativeWeight x = D.cumulative x.val :=
   (D.rebuildData hp).decomposition_cumulativeWeight x
 
 theorem decomposition_hat (hp : Odd p) (x : (D.decomposition hp).flag.Node) :
-    (D.decomposition hp).hat x = D.hat x.1 :=
+    (D.decomposition hp).hat x = D.hat x.val :=
   (D.rebuildData hp).decomposition_hat x
 
 theorem decomposition_polytope_subset (hp : Odd p)
     (x : (D.decomposition hp).flag.Node) :
     ((D.decomposition hp).flag.polytope x).carrier ⊆
-      (Φ.flag.polytope (node x.1)).carrier := by
+      (Φ.flag.polytope (node x.val)).carrier := by
   change ((D.rebuildData hp).polytope x).carrier ⊆ _
   rw [(D.rebuildData hp).polytope_carrier]
-  apply convexHull_min _ (Φ.flag.polytope (node x.1)).convex
+  apply convexHull_min _ (Φ.flag.polytope (node x.val)).convex
   rintro _ ⟨q, hq, rfl⟩
-  exact Φ.originalWeights.mem_old_polytope (D.hat_old_nonzero x.1 q
+  exact Φ.originalWeights.mem_old_polytope (D.hat_old_nonzero x.val q
     ((FlagDecompositionRaw.mem_hatSupport _ _ _ _).mp hq))
 
 theorem decomposition_isKBounded (hp : Odd p) {K : Φ.flag.Node → ℕ}
     (hK : Φ.IsKBounded K) :
-    (D.decomposition hp).IsKBounded (fun x ↦ K (node x.1)) := by
+    (D.decomposition hp).IsKBounded (fun x ↦ K (node x.val)) := by
   intro x q hq
-  exact hK (node x.1) q (D.decomposition_polytope_subset hp x hq)
+  exact hK (node x.val) q (D.decomposition_polytope_subset hp x hq)
 
 theorem decomposition_card_le (hp : Odd p) :
     @Fintype.card (D.decomposition hp).flag.Node (D.decomposition hp).flag.nodeFintype ≤
@@ -265,13 +265,13 @@ noncomputable def subdivisionMap (hp : Odd p)
   letI : SemilatticeSup (D.decomposition hp).flag.Node :=
     (D.decomposition hp).flag.nodeSemilatticeSup
   exact SubdivisionMap.ofLocalGenerators
-    { toFun := fun x ↦ node x.1, map_sup' := fun x y ↦ hsup x.1 y.1 }
+    { toFun := fun x ↦ node x.val, map_sup' := fun x y ↦ hsup x.val y.val }
     (fun _ ↦ AffineMap.id ℝ _)
     (fun x ↦ D.decomposition_polytope_subset hp x)
     (fun _ _ ↦ rfl)
     (by
       rintro q ⟨z, hz, hmass⟩
-      exact ⟨z, hz, D.localLift_old_nonzero q.base.1 z hmass⟩)
+      exact ⟨z, hz, D.localLift_old_nonzero q.base.val z hmass⟩)
 
 end SplitWeights
 

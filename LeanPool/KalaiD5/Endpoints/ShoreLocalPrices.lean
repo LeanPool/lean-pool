@@ -79,10 +79,10 @@ theorem four_mul_finsum_toricG2_le_three_mul {X : Set E} (hX : PolytopeSet X)
       | h G =>
         obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
         have h2 := two_mul_ncard_facet_le hX hfull hc h5 G
-        have hv : vertexSurplus (G.1 : Set E) ≤ 4 := by unfold vertexSurplus; omega
+        have hv : vertexSurplus (G.val : Set E) ≤ 4 := by unfold vertexSurplus; omega
         have := hG.four_mul_toricG2_le_of_nine h4 hv
-        have hnD : ¬ (vertexSurplus (G.1 : Set E) = 4 ∧ charge (G.1 : Set E) = 0) := fun h ↦
-          hD G.1 G.2 ((hG.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 h)
+        have hnD : ¬ (vertexSurplus (G.val : Set E) = 4 ∧ charge (G.val : Set E) = 0) := fun h ↦
+          hD G.val G.property ((hG.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 h)
         simp only [hnD, ↓reduceIte] at this
         change 4 * toricG2 _ + 0 * charge _ ≤ 3 * charge _ + 0 * charge _
         omega
@@ -110,13 +110,13 @@ theorem chargeSum_add_finsum_vertexSurplus_le_three_mul {X : Set E} (hX : Polyto
       | h G =>
         obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
         have h2 := two_mul_ncard_facet_le hX hfull hc h5 G
-        have hv : vertexSurplus (G.1 : Set E) ≤ 4 := by unfold vertexSurplus; omega
+        have hv : vertexSurplus (G.val : Set E) ≤ 4 := by unfold vertexSurplus; omega
         have hid := hG.toricG2_eq_of_finrank_eq_four h4
-        have h8 := hu8 G.1 G.2
+        have h8 := hu8 G.val G.property
         change 1 * charge _ + 1 * vertexSurplus _ ≤ 3 * facetSurplus _ + 0 * charge _
         rcases hG.resource_price_of_nine h4 hv with h | h | h
         · omega
-        · exact absurd h.2.2.2.2.2 (hD G.1 G.2)
+        · exact absurd h.2.2.2.2.2 (hD G.val G.property)
         · omega
   rw [finsum_add_mul hX, finsum_add_mul hX] at h
   simp only [one_mul, zero_mul, add_zero] at h
@@ -137,7 +137,7 @@ theorem four_mul_finsum_toricG2_le_three_mul_add {X : Set E} (hX : PolytopeSet X
       | h G =>
         obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
         have h2 := two_mul_ncard_facet_le hX hfull hc h5 G
-        have hv : vertexSurplus (G.1 : Set E) ≤ 5 := by unfold vertexSurplus; omega
+        have hv : vertexSurplus (G.val : Set E) ≤ 5 := by unfold vertexSurplus; omega
         have := hG.four_mul_toricG2_le_of_ten h4 hv
         change 4 * toricG2 _ + 0 * charge _ ≤ 3 * charge _ + 1 * vertexSurplus _
         omega

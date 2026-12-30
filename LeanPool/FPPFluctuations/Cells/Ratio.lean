@@ -488,9 +488,9 @@ theorem lintegral_exp_cellDev_of_trialScale_ratio (m M : ℝ) : cellEstimateRati
         · exact abs_nonneg _
       exact add_nonneg hsum (mul_nonneg (by dsimp only [K, D]; positivity) hq.le)
     refine ratio_sup_le _ hnon fun u => ratio_sup_le _ hnon fun v => ?_
-    have hu : dist (u : Pt 1) p ≤ δ := (ratio_vseg_dist u.2).trans
+    have hu : dist (u : Pt 1) p ≤ δ := (ratio_vseg_dist u.property).trans
       (div_le_div_of_nonneg_right hℓ₀ (by norm_num))
-    have hv : dist (v : Pt 1) p' ≤ δ := (ratio_vseg_dist v.2).trans
+    have hv : dist (v : Pt 1) p' ≤ δ := (ratio_vseg_dist v.property).trans
       (div_le_div_of_nonneg_right hℓ₁ (by norm_num))
     have hδs : 4 * δ ≤ s := by linarith only [hδt, hshort, hs₀]
     obtain ⟨_, hex⟩ := profile_excess he hs₀ heq hdist.1 hδs hu hv

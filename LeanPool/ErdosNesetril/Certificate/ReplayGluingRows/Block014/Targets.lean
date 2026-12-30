@@ -632,8 +632,8 @@ def targetParts :
       certifiedPart66, certifiedPart67, certifiedPart68, certifiedPart69, certifiedPart70,
       certifiedPart71, certifiedPart72, certifiedPart73, certifiedPart74]
 
-/-- The canonical keys against which the rows are compared. -/
-def targets : Array PatternKey := #[
+/-- Consecutive entries of targets, part 0. -/
+def targetsChunk0 : Array PatternKey := #[
   ⟨2, 1, 0, 0, #[0, 1]⟩,
   ⟨2, 1, 0, 0, #[0, 2]⟩,
   ⟨2, 1, 0, 0, #[0, 3]⟩,
@@ -824,7 +824,11 @@ def targets : Array PatternKey := #[
   ⟨5, 58, 1, 1, #[0, 0, 1, 0, 0]⟩,
   ⟨5, 58, 1, 3, #[0, 0, 1, 0, 0]⟩,
   ⟨5, 58, 1, 4, #[0, 0, 1, 0, 0]⟩,
-  ⟨5, 58, 1, 5, #[0, 0, 1, 0, 0]⟩,
+  ⟨5, 58, 1, 5, #[0, 0, 1, 0, 0]⟩
+]
+
+/-- Consecutive entries of targets, part 1. -/
+def targetsChunk1 : Array PatternKey := #[
   ⟨5, 58, 3, 5, #[0, 0, 1, 0, 0]⟩,
   ⟨5, 59, 0, 0, #[0, 1, 0, 0, 0]⟩,
   ⟨5, 59, 0, 0, #[0, 1, 0, 1, 0]⟩,
@@ -1015,7 +1019,11 @@ def targets : Array PatternKey := #[
   ⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩,
   ⟨5, 221, 0, 3, #[1, 0, 0, 0, 1]⟩,
   ⟨5, 221, 0, 3, #[1, 0, 0, 1, 0]⟩,
-  ⟨5, 221, 0, 7, #[0, 1, 0, 0, 0]⟩,
+  ⟨5, 221, 0, 7, #[0, 1, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of targets, part 2. -/
+def targetsChunk2 : Array PatternKey := #[
   ⟨5, 221, 0, 7, #[0, 1, 0, 0, 1]⟩,
   ⟨5, 221, 2, 3, #[1, 0, 0, 0, 0]⟩,
   ⟨5, 221, 2, 3, #[1, 0, 0, 0, 1]⟩,
@@ -1206,7 +1214,11 @@ def targets : Array PatternKey := #[
   ⟨6, 693, 2, 7, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 693, 4, 4, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 693, 4, 7, #[0, 1, 0, 0, 0, 0]⟩,
-  ⟨6, 693, 4, 9, #[0, 1, 0, 0, 0, 0]⟩,
+  ⟨6, 693, 4, 9, #[0, 1, 0, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of targets, part 3. -/
+def targetsChunk3 : Array PatternKey := #[
   ⟨6, 693, 4, 9, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 694, 1, 1, #[0, 0, 1, 0, 0, 0]⟩,
   ⟨6, 694, 1, 2, #[0, 0, 1, 0, 0, 0]⟩,
@@ -1397,7 +1409,11 @@ def targets : Array PatternKey := #[
   ⟨6, 1749, 0, 4, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1749, 0, 6, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 1749, 0, 7, #[0, 1, 0, 0, 0, 0]⟩,
-  ⟨6, 1749, 0, 9, #[0, 0, 0, 1, 0, 0]⟩,
+  ⟨6, 1749, 0, 9, #[0, 0, 0, 1, 0, 0]⟩
+]
+
+/-- Consecutive entries of targets, part 4. -/
+def targetsChunk4 : Array PatternKey := #[
   ⟨6, 1749, 0, 9, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1749, 0, 10, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 1749, 0, 10, #[0, 1, 0, 0, 0, 0]⟩,
@@ -1588,7 +1604,11 @@ def targets : Array PatternKey := #[
   ⟨6, 5949, 4, 12, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 5949, 5, 9, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 5949, 9, 9, #[0, 0, 0, 1, 0, 0]⟩,
-  ⟨6, 5949, 9, 10, #[0, 0, 0, 0, 1, 0]⟩,
+  ⟨6, 5949, 9, 10, #[0, 0, 0, 0, 1, 0]⟩
+]
+
+/-- Consecutive entries of targets, part 5. -/
+def targetsChunk5 : Array PatternKey := #[
   ⟨6, 5949, 9, 12, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 5951, 0, 1, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 5951, 0, 2, #[0, 0, 0, 1, 0, 0]⟩,
@@ -1663,8 +1683,11 @@ def targets : Array PatternKey := #[
   ⟨6, 7103, 8, 11, #[0, 0, 0, 0, 0, 1]⟩
 ]
 
-theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := by
-  checked_rfl
+/-- The canonical keys against which the rows are compared. -/
+def targets : Array PatternKey :=
+  (targetParts.flatMap Subtype.val).toArray
+
+theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := rfl
 
 theorem targetsValid : ∀ k ∈ targets.toList, ∃ K, serialize K = k := by
   intro k hk

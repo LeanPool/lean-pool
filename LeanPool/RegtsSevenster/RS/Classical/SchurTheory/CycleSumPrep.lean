@@ -57,8 +57,8 @@ theorem cycleProd_congr {t t' : ℕ → ℂ} (π : Equiv.Perm (Fin n))
     have hle : c ≤ π.cycleType.sum :=
       Multiset.single_le_sum (fun x _ => Nat.zero_le x) c hc
     have hsupp := Equiv.Perm.sum_cycleType π
-    have hcard : π.support.card ≤ n := by
-      have := Finset.card_le_univ π.support
+    have hcard : π.supportFinset.card ≤ n := by
+      have := Finset.card_le_univ π.supportFinset
       simpa using this
     exact h c (by omega) (by omega)
 
@@ -67,14 +67,14 @@ over all permutations and their fixed colourings counts each
 colouring once per stabilizing permutation. -/
 theorem sum_perm_fixed_weight (w : (Fin n → Fin N) → ℂ) :
     (∑ π : Equiv.Perm (Fin n),
-        ∑ f : {f : Fin n → Fin N // f ∘ π = f}, w f.1) =
+        ∑ f : {f : Fin n → Fin N // f ∘ π = f}, w f.val) =
       ∑ f : Fin n → Fin N,
         ((Finset.univ.filter
             (fun π : Equiv.Perm (Fin n) => f ∘ π = f)).card : ℂ) *
           w f := by
   classical
   calc (∑ π : Equiv.Perm (Fin n),
-        ∑ f : {f : Fin n → Fin N // f ∘ π = f}, w f.1)
+        ∑ f : {f : Fin n → Fin N // f ∘ π = f}, w f.val)
       = ∑ π : Equiv.Perm (Fin n),
           ∑ f ∈ Finset.univ.filter
             (fun f : Fin n → Fin N => f ∘ π = f), w f :=

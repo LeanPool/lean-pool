@@ -49,12 +49,12 @@ theorem bijOn_nonneg (Φ : YoungFunction) : BijOn Φ (Ici 0) (Ici 0) := by
 the nonnegative real numbers. -/
 noncomputable def nonnegOrderIso (Φ : YoungFunction) : ℝ≥0 ≃o ℝ≥0 := by
   apply StrictMono.orderIsoOfSurjective
-    (fun t : ℝ≥0 ↦ (⟨Φ t, Φ.nonneg t.property⟩ : ℝ≥0))
+    (fun t : ℝ≥0 ↦ (⟨Φ t, Φ.nonneg t.val_nonneg⟩ : ℝ≥0))
   · intro x y hxy
-    exact Φ.strictMonoOn_nonneg x.property y.property hxy
+    exact Φ.strictMonoOn_nonneg x.val_nonneg y.val_nonneg hxy
   · intro y
-    obtain ⟨x, hx, hxy⟩ := Φ.bijOn_nonneg.2.2 y.property
-    exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
+    obtain ⟨x, hx, hxy⟩ := Φ.bijOn_nonneg.2.2 y.val_nonneg
+    exact ⟨⟨x, hx⟩, NNReal.eq hxy⟩
 
 @[simp] theorem nonnegOrderIso_apply (Φ : YoungFunction) (t : ℝ≥0) :
     (Φ.nonnegOrderIso t : ℝ) = Φ t := rfl
@@ -66,7 +66,7 @@ noncomputable def nonnegOrderIso (Φ : YoungFunction) : ℝ≥0 ≃o ℝ≥0 := 
 
 /-- The same inverse is a left inverse on the entire nonnegative half-line. -/
 @[simp] theorem nonnegOrderIso_symm_apply (Φ : YoungFunction) (t : ℝ≥0) :
-    Φ.nonnegOrderIso.symm ⟨Φ t, Φ.nonneg t.property⟩ = t :=
+    Φ.nonnegOrderIso.symm ⟨Φ t, Φ.nonneg t.val_nonneg⟩ = t :=
   Φ.nonnegOrderIso.symm_apply_apply t
 
 

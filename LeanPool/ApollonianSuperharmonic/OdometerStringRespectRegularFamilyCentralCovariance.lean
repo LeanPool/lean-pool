@@ -43,15 +43,15 @@ theorem OdometerStringRespectRegularFamilyCentralCovariance
   rcases hreverse with ⟨hbase, hhead, hlast, hpair, hmem, hchain, hheight⟩
   have positive_cells := BandPrototileNonempty.positive
   have band_of_member : ∀ {W : ProtoTile},
-      W ∈ RegularTileFamily base (TilingLattice C) → BandPrototile C.1.1 W := by
+      W ∈ RegularTileFamily base (TilingLattice C) → BandPrototile C.val.val W := by
     intro W hW
     rcases hW with ⟨v, hv, rfl⟩
-    exact BandPrototileTranslation C.1.1 base v hbase
+    exact BandPrototileTranslation C.val.val base v hbase
   have centroid_cells : ∀ {V W : ProtoTile},
-      V.cells.Nonempty → BandPrototile C.1.1 W →
+      V.cells.Nonempty → BandPrototile C.val.val W →
       V.cells = W.cells → TileCentroid V = TileCentroid W := by
     intro V W hpV hW heq
-    have hpW := positive_cells C.1.1 W (by exact C.property) hW
+    have hpW := positive_cells C.val.val W (by exact C.property) hW
     simp only [TileCentroid, ite_eq_left hpV, ite_eq_left hpW]
     rw [heq]
   have raw := OdometerStringRespectCentralCovariance C orientation base R S
@@ -72,14 +72,14 @@ theorem OdometerStringRespectRegularFamilyCentralCovariance
     rcases hadj with ⟨hodo, hodo', ⟨p, p', hp, hp', hshape⟩⟩
     have hU := band_of_member (hmem U hUmem)
     have hU' := band_of_member (hmem U' hU'mem)
-    have hnew := PositiveCurvatureTileOdometerSupportTransport C.1.1 _ U _
+    have hnew := PositiveCurvatureTileOdometerSupportTransport C.val.val _ U _
       C.property hodo hU heq
-    have hnew' := PositiveCurvatureTileOdometerSupportTransport C.1.1 _ U' _
+    have hnew' := PositiveCurvatureTileOdometerSupportTransport C.val.val _ U' _
       C.property hodo' hU' heq'
     have hc := centroid_cells (V := TileTranslation (TileHalfTurn T) u)
-      (by rw [heq]; exact positive_cells C.1.1 U C.property hU) hU heq
+      (by rw [heq]; exact positive_cells C.val.val U C.property hU) hU heq
     have hc' := centroid_cells (V := TileTranslation (TileHalfTurn T') u)
-      (by rw [heq']; exact positive_cells C.1.1 U' C.property hU') hU' heq'
+      (by rw [heq']; exact positive_cells C.val.val U' C.property hU') hU' heq'
     refine ⟨hnew, hnew', ⟨p, p', hp, hp', ?_⟩⟩
     rcases hshape with hunit | hnon
     · left
@@ -93,10 +93,10 @@ theorem OdometerStringRespectRegularFamilyCentralCovariance
   have tileTransport : ∀ {ts us : List ProtoTile} {fs : List PartialOdometer},
       List.Forall₂ (fun T U =>
         (TileTranslation (TileHalfTurn T) u).cells = U.cells) ts us →
-      List.Forall₂ (fun T h => TileOdometer C.1.1 T h)
+      List.Forall₂ (fun T h => TileOdometer C.val.val T h)
         (ts.map (fun T => TileTranslation (TileHalfTurn T) u)) fs →
       (∀ U, U ∈ us → U ∈ RegularTileFamily base (TilingLattice C)) →
-      List.Forall₂ (fun T h => TileOdometer C.1.1 T h) us fs := by
+      List.Forall₂ (fun T h => TileOdometer C.val.val T h) us fs := by
     intro ts us fs hc ho hm
     induction hc generalizing fs with
     | nil => cases ho; exact .nil
@@ -104,7 +104,7 @@ theorem OdometerStringRespectRegularFamilyCentralCovariance
         cases ho with
         | cons hodo hrest =>
             exact .cons
-              (PositiveCurvatureTileOdometerSupportTransport C.1.1 _ U _
+              (PositiveCurvatureTileOdometerSupportTransport C.val.val _ U _
                 C.property hodo (band_of_member (hm U (by simp))) heq)
               (ih hrest (fun V hV => hm V (by simp [hV])))
   have targetTiles := tileTransport hcells rawTiles (by
@@ -115,9 +115,9 @@ theorem OdometerStringRespectRegularFamilyCentralCovariance
         (TileTranslation (TileHalfTurn T) u).cells = U.cells) ts us →
       (∀ T ∈ ts, T ∈ tiles) →
       (∀ U ∈ us, U ∈ reverseTiles) →
-      List.Forall₂ (fun T h => TileOdometer C.1.1 T h)
+      List.Forall₂ (fun T h => TileOdometer C.val.val T h)
         (ts.map (fun T => TileTranslation (TileHalfTurn T) u)) fs →
-      List.Forall₂ (fun T h => TileOdometer C.1.1 T h) us fs →
+      List.Forall₂ (fun T h => TileOdometer C.val.val T h) us fs →
       List.IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2)
         ((ts.map (fun T => TileTranslation (TileHalfTurn T) u)).zip fs) →
       List.IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2)

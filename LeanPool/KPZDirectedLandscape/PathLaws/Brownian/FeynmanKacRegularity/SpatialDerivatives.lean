@@ -44,7 +44,7 @@ theorem feynmanKac_integral_derivatives {ι : Type*} [Fintype ι] [DecidableEq �
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) :
     (∀ x, Integrable (fun w => fderiv ℝ (fun y => feynmanKacWeight D q y w) x) μ ∧
       Integrable (fun w => fderiv ℝ (fderiv ℝ (fun y => feynmanKacWeight D q y w)) x) μ) ∧
@@ -60,15 +60,16 @@ theorem feynmanKac_integral_derivatives {ι : Type*} [Fintype ι] [DecidableEq �
         ‖fderiv ℝ (fderiv ℝ (fun y => ∫ w, feynmanKacWeight D q y w ∂μ)) x‖ ≤
           (∫ w, feynmanKacWeight D q x w ∂μ) * (c + c * c) := by
   let W := fun x w => feynmanKacWeight D q x w
-  let L := fun x w => (∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w)
+  let L := fun x w => (∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w)
     ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w)
   let M := fun x w => (∫ u : Iic q, fderiv ℝ (fderiv ℝ D.potential)
-    (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure q) +
+    (x + brownianVectorEval u.val w) ∂occupationTimeMeasure q) +
       fderiv ℝ (fderiv ℝ D.terminalLog) (x + brownianVectorEval q w)
-  let A := fun x w => (∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+  let A := fun x w => (∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
     ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w)
   let c : ℝ := (∫ _u : Iic q, (D.derivativeBound : ℝ) ∂occupationTimeMeasure q) + D.derivativeBound
-  have hc : 0 ≤ c := add_nonneg (integral_nonneg fun _ => D.derivativeBound.2) D.derivativeBound.2
+  have hc : 0 ≤ c := add_nonneg (integral_nonneg fun _ => D.derivativeBound.val_nonneg)
+      D.derivativeBound.val_nonneg
   let hpath := FeynmanKacRegularityAux.vectorPathOn (ι := ι) q
   have hV' : ContDiff ℝ 1 (fderiv ℝ D.potential) := D.potential_smooth.fderiv_right (by norm_num)
   have hG' : ContDiff ℝ 1 (fderiv ℝ D.terminalLog) := D.terminalLog_smooth.fderiv_right (by
@@ -125,14 +126,14 @@ theorem feynmanKac_integral_derivatives {ι : Type*} [Fintype ι] [DecidableEq �
         exact mul_le_mul (hLbound x w) (hLbound x w) (norm_nonneg _) hc))
   -- Joint continuity follows by dominated time integration of bounded derivatives.
   have he (u : Iic q) : Continuous (fun p : EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ)) =>
-      p.1 + brownianVectorEval u.1 p.2) :=
+      p.1 + brownianVectorEval u.val p.2) :=
     continuous_fst.add (continuous_vector_eval.comp (continuous_const.prodMk continuous_snd))
   have heT : Continuous (fun p : EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ)) =>
       p.1 + brownianVectorEval q p.2) :=
     continuous_fst.add (continuous_vector_eval.comp (continuous_const.prodMk continuous_snd))
   have hrun (φ : EuclideanSpace ℝ ι → ℝ) (hφ : Continuous φ) (hb : ∀ y, ‖φ y‖ ≤ D.derivativeBound) :
       Continuous (fun p : EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ)) =>
-        ∫ u : Iic q, φ (p.1 + brownianVectorEval u.1 p.2) ∂occupationTimeMeasure q) :=
+        ∫ u : Iic q, φ (p.1 + brownianVectorEval u.val p.2) ∂occupationTimeMeasure q) :=
     continuous_of_dominated
       (fun p => (hφ.comp (continuous_const.add (hpath p.2).continuous)).aestronglyMeasurable)
       (fun p => Filter.Eventually.of_forall fun u => hb _) (integrable_const _)
@@ -164,7 +165,7 @@ theorem feynmanKac_integral_derivatives {ι : Type*} [Fintype ι] [DecidableEq �
       fderiv ℝ (fderiv ℝ (fun y => W y p.2)) p.1) := by
     simp only [heq2]
     exact hcW.smul (hcM.add
-      (((ContinuousLinearMap.smulRightL ℝ (EuclideanSpace ℝ ι)
+      (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ ι)
         (EuclideanSpace ℝ ι →L[ℝ] ℝ)).continuous.comp hcL).clm_apply hcL))
   have hdom : ∀ x, ∃ g : (ι → C(ℝ≥0, ℝ)) → ℝ, Integrable g μ ∧
       ∀ y ∈ Metric.ball x 1, ∀ w, ‖fderiv ℝ (fun z => W z w) y‖ ≤ g w ∧
@@ -226,43 +227,43 @@ theorem feynmanKac_spatial_derivatives_provider {ι : Type*} [Fintype ι] [Decid
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) (x v z : EuclideanSpace ℝ ι) :
     (∀ y, feynmanKac μ D q y ≠ ∞) ∧
     ContDiff ℝ 2 (fun y => (feynmanKac μ D q y).toReal) ∧
     (∀ w, Integrable
-      (fun u : Iic q => fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v)
+      (fun u : Iic q => fderiv ℝ D.potential (x + brownianVectorEval u.val w) v)
       (occupationTimeMeasure q)) ∧
     (∀ w, Integrable
-      (fun u : Iic q => fderiv ℝ D.potential (x + brownianVectorEval u.1 w) z)
+      (fun u : Iic q => fderiv ℝ D.potential (x + brownianVectorEval u.val w) z)
       (occupationTimeMeasure q)) ∧
     (∀ w, Integrable (fun u : Iic q =>
-      fderiv ℝ (fderiv ℝ D.potential) (x + brownianVectorEval u.1 w) v z)
+      fderiv ℝ (fderiv ℝ D.potential) (x + brownianVectorEval u.val w) v z)
       (occupationTimeMeasure q)) ∧
     Integrable (fun w => feynmanKacWeight D q x w *
-      ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+      ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
         ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v)) μ ∧
     fderiv ℝ (fun y => (feynmanKac μ D q y).toReal) x v =
       ∫ w, feynmanKacWeight D q x w *
-        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
           ∂occupationTimeMeasure q) +
           fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v) ∂μ ∧
     Integrable (fun w => feynmanKacWeight D q x w *
-      (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+      (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
           ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v) *
-        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) z
+        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) z
           ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) z) +
         (∫ u : Iic q, fderiv ℝ (fderiv ℝ D.potential)
-          (x + brownianVectorEval u.1 w) v z ∂occupationTimeMeasure q) +
+          (x + brownianVectorEval u.val w) v z ∂occupationTimeMeasure q) +
         fderiv ℝ (fderiv ℝ D.terminalLog) (x + brownianVectorEval q w) v z)) μ ∧
     fderiv ℝ (fderiv ℝ (fun y => (feynmanKac μ D q y).toReal)) x v z =
       ∫ w, feynmanKacWeight D q x w *
-        (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+        (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
             ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v) *
-          ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) z
+          ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) z
             ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) z) +
           (∫ u : Iic q, fderiv ℝ (fderiv ℝ D.potential)
-            (x + brownianVectorEval u.1 w) v z ∂occupationTimeMeasure q) +
+            (x + brownianVectorEval u.val w) v z ∂occupationTimeMeasure q) +
           fderiv ℝ (fderiv ℝ D.terminalLog) (x + brownianVectorEval q w) v z) ∂μ := by
   let P := FeynmanKacRegularityAux.vectorPathOn (ι := ι) q
   have hp (w) := FeynmanKacRegularityAux.continuousPathWeight_spatial
@@ -285,17 +286,17 @@ theorem feynmanKac_spatial_derivatives_provider {ι : Type*} [Fintype ι] [Decid
   have hvz := (ContinuousLinearMap.apply ℝ ℝ z).integrable_comp hv'
   have hfirst' (w) : fderiv ℝ (fun y => feynmanKacWeight D q y w) x v =
       feynmanKacWeight D q x w *
-        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+        ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
           ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v) := by
     convert! hfirst w using 1
   have hsecond' (w) : fderiv ℝ (fderiv ℝ (fun y => feynmanKacWeight D q y w)) x v z =
       feynmanKacWeight D q x w *
-        (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) v
+        (((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) v
             ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) v) *
-          ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w) z
+          ((∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w) z
             ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w) z) +
           (∫ u : Iic q, fderiv ℝ (fderiv ℝ D.potential)
-            (x + brownianVectorEval u.1 w) v z ∂occupationTimeMeasure q) +
+            (x + brownianVectorEval u.val w) v z ∂occupationTimeMeasure q) +
           fderiv ℝ (fderiv ℝ D.terminalLog) (x + brownianVectorEval q w) v z) := by
     convert! hsecond w using 1
   -- Dominated differentiation and continuous linear evaluation give the two formulas.

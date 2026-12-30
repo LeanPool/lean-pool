@@ -52,7 +52,7 @@ private theorem little {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5 / 4) : w ∈ 
   lt_of_le_of_lt hw (by norm_num)
 
 private theorem cap_small (x : DiskBundle) : ‖(DiskBundle.val x).1‖ ≤ 5/4 :=
-  (show ‖(DiskBundle.val x).1‖ ≤ 1 from x.1.2).trans (by norm_num)
+  (show ‖(DiskBundle.val x).1‖ ≤ 1 from x.1.property).trans (by norm_num)
 
 private abbrev shell (x : ℝ × Tor3) : AmbientCapPoint :=
   DiskBundle.markedPolar .old (1 - x.1, x.2)

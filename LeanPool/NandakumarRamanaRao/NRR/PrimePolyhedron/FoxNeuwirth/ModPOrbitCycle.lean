@@ -41,8 +41,8 @@ def ProperSplit (p : Nat) := {k : Nat // 0 < k ∧ k < p}
 
 namespace ProperSplit
 
-@[simp] theorem positive (s : ProperSplit p) : 0 < s.1 := s.2.1
-@[simp] theorem lt_total (s : ProperSplit p) : s.1 < p := s.2.2
+@[simp] theorem positive (s : ProperSplit p) : 0 < s.val := s.property.1
+@[simp] theorem lt_total (s : ProperSplit p) : s.val < p := s.property.2
 
 end ProperSplit
 
@@ -80,14 +80,14 @@ theorem signedIncidence_mul_orientedTopCoefficient
 /-- Unsigned orbit-summed boundary coefficient for a proper split. -/
 def orbitBoundaryCoefficient
     (p : Nat) (s : ProperSplit p) : ZMod p :=
-  ((unsignedFacetCoefficient p s.1 : Int) : ZMod p)
+  ((unsignedFacetCoefficient p s.val : Int) : ZMod p)
 
 /-- Every proper-split orbit coefficient vanishes modulo a prime. -/
 theorem orbitBoundaryCoefficient_eq_zero
     (hp : Nat.Prime p) (s : ProperSplit p) :
     orbitBoundaryCoefficient p s = 0 := by
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd
-    (unsignedFacetCoefficient p s.1) p).2
+    (unsignedFacetCoefficient p s.val) p).2
   exact prime_dvd_unsignedFacetCoefficient hp s.positive s.lt_total
 
 /-- Oriented orbit-summed boundary coefficient at a codimension-one cell. -/

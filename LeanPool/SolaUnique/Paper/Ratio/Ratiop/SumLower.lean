@@ -174,7 +174,7 @@ theorem sum_lower (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ) :
     unfold M ballMass localMass μ
     rw [measureReal_def, PC1_comap_val_apply, Set.image_preimage_eq_of_subset
       (fun z hz => ⟨⟨z, hsub hz⟩, rfl⟩),
-      Measure.map_apply (show Measurable (Subtype.val : Q → Fin n → ℝ) from measurable_subtype_coe)
+      Measure.map_apply (show Measurable (Subtype.val : Q → Fin n → ℝ) from measurable_subtypeVal)
         (euclidBall y s).isOpen.measurableSet,
       (TopologicalSpace.Opens.isOpenEmbedding_of_le hq).measurableEmbedding.comap_apply]
     apply ENNReal.ofReal_toReal_le.trans

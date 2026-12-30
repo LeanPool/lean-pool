@@ -72,7 +72,6 @@ theorem inverse_mul_normalizedVandermondeMultiplier {n : ℕ}
     exact ENNReal.toReal_pos h.1.ne' h.2.ne
   unfold inverseVandermondeMultiplier normalizedVandermondeMultiplier
   field_simp
-  exact div_self (Complex.ofReal_ne_zero.mpr hN)
 
 theorem normalized_mul_inverseVandermondeMultiplier {n : ℕ}
     (h : GinibreMassIsValid n) {z : Configuration n}
@@ -238,7 +237,7 @@ theorem inverseVandermonde_memLp {n : ℕ}
     (h : GinibreMassIsValid n) (v : Lp ℂ 2 (complexGaussianMeasure n)) :
     MemLp (inverseVandermondeFunction n v) 2 (ginibreMeasure n) := by
   have hf := inverseVandermondeFunction_aestronglyMeasurable n v
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (p := 2) (by norm_num)]
   rw [eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) hf,
     eLpNorm'_eq_lintegral_eNorm]
   norm_num only [ENNReal.toReal_ofNat]
@@ -341,14 +340,14 @@ theorem inverseVandermondeL2_normalizedVandermondeL2 {n : ℕ} (hn : 0 < n)
 Ginibre functions. -/
 theorem inverseVandermondeL2_mem_ginibreSymmetric {n : ℕ} (hn : 0 < n)
     (v : gaussianAlternatingL2 n) :
-    inverseVandermondeL2 n hn v.1 ∈ ginibreSymmetricL2 n := by
+    inverseVandermondeL2 n hn v.val ∈ ginibreSymmetricL2 n := by
   intro σ
   apply (normalizedVandermondeL2 n hn).injective
   rw [normalizedVandermondeL2_inverseVandermondeL2]
   have ht := normalizedVandermondeL2_intertwines hn σ
-    (inverseVandermondeL2 n hn v.1)
+    (inverseVandermondeL2 n hn v.val)
   rw [normalizedVandermondeL2_inverseVandermondeL2] at ht
-  have hv := v.2 σ
+  have hv := v.property σ
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;>
     simp [permutationSign, hs] at ht hv ⊢ <;> grind
 
@@ -357,14 +356,14 @@ Gaussian `L²`. -/
 def vandermondeSymmetricAlternatingEquiv (n : ℕ) (hn : 0 < n) :
     ginibreSymmetricL2 n ≃ₗᵢ[ℂ] gaussianAlternatingL2 n where
   toFun := normalizedVandermondeSymmetricL2 n hn
-  invFun v := ⟨inverseVandermondeL2 n hn v.1,
+  invFun v := ⟨inverseVandermondeL2 n hn v.val,
     inverseVandermondeL2_mem_ginibreSymmetric hn v⟩
   left_inv u := by
     apply Subtype.ext
-    exact inverseVandermondeL2_normalizedVandermondeL2 hn u.1
+    exact inverseVandermondeL2_normalizedVandermondeL2 hn u.val
   right_inv v := by
     apply Subtype.ext
-    exact normalizedVandermondeL2_inverseVandermondeL2 hn v.1
+    exact normalizedVandermondeL2_inverseVandermondeL2 hn v.val
   map_add' := map_add (normalizedVandermondeSymmetricL2 n hn)
   map_smul' := map_smul (normalizedVandermondeSymmetricL2 n hn)
   norm_map' := (normalizedVandermondeSymmetricL2 n hn).norm_map

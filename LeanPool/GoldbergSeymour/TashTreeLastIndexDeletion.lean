@@ -262,6 +262,24 @@ private noncomputable abbrev helperS253.{u_1, u_2} :
           simp [svertex, hiiv]; congr 1]
         exact hi }
 
+private theorem not_elementary_of_retained_missing_color {V E : Type*} [Fintype E]
+    {G : LooplessMultigraph V E} {e0 : E} {k : ℕ} {phi : PartialEdgeColoring E k}
+    (T S : TreeSequence G e0) {a b : Fin (T.length + 1)}
+    {a' b' : Fin (S.length + 1)}
+    (ha : S.vertex a' = T.vertex a) (hb : S.vertex b' = T.vertex b) (hab : a ≠ b)
+    {c : Fin k} (hca : c ∈ MissingColors G phi (T.vertex a))
+    (hcb : c ∈ MissingColors G phi (T.vertex b)) :
+    ¬ ColoredVertexSetElementary G phi (TreeSequenceVertexSet S) := by
+  classical
+  intro he
+  have hmemA : T.vertex a ∈ TreeSequenceVertexSet S := by
+    rw [TreeSequenceVertexSet]
+    exact Finset.mem_image.mpr ⟨a', Finset.mem_univ _, ha⟩
+  have hmemB : T.vertex b ∈ TreeSequenceVertexSet S := by
+    rw [TreeSequenceVertexSet]
+    exact Finset.mem_image.mpr ⟨b', Finset.mem_univ _, hb⟩
+  exact (Finset.disjoint_left.mp (he hmemA hmemB (fun h ↦ hab (T.vertex_injective h)))) hca hcb
+
 theorem TashTreeLastIndexDeletion {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
@@ -424,33 +442,17 @@ theorem TashTreeLastIndexDeletion {V E : Type*}
           (S.vertex (Fin.castLT u (by omega)))
         rw [hvi]
         exact hm
-  have hnotElem : ¬ ColoredVertexSetElementary G phi (TreeSequenceVertexSet S) := by
-    intro he
-    have hjmem : T.vertex ⟨j.val, by omega⟩ ∈ TreeSequenceVertexSet S := by
-      rw [TreeSequenceVertexSet]
-      have hjS : j.val < S.length + 1 := by
-        dsimp [S]
-        omega
-      refine Finset.mem_image.mpr ⟨⟨j.val, hjS⟩, Finset.mem_univ _, ?_⟩
-      have hvj : svertex ⟨j.val, by omega⟩ = T.vertex ⟨j.val, by omega⟩ := by
-        simp [svertex, show j.val < T.length - 1 by omega]
-      exact hvj
-    have hlmem : T.vertex (Fin.last T.length) ∈ TreeSequenceVertexSet S := by
-      rw [TreeSequenceVertexSet]
-      have hlastS : T.length - 1 < S.length + 1 := by
-        dsimp [S]
-        omega
-      refine Finset.mem_image.mpr ⟨⟨T.length - 1, hlastS⟩, Finset.mem_univ _, ?_⟩
-      simp [S]
-    have hvne : T.vertex ⟨j.val, by omega⟩ ≠ T.vertex (Fin.last T.length) := by
-      intro hh
-      have hv := T.vertex_injective hh
-      have hval : j.val = T.length := by
-        simpa using congrArg Fin.val hv
-      omega
-    have hd := he hjmem hlmem hvne
-    rw [Finset.disjoint_left] at hd
-    exact hd (by simpa using hbj) (by simpa using hblast)
+  have hjS : j.val < S.length + 1 := by dsimp [S]; omega
+  have hlastS : T.length - 1 < S.length + 1 := by dsimp [S]; omega
+  have hnotElem := not_elementary_of_retained_missing_color (phi := phi) T S
+    (a := j) (b := Fin.last T.length) (a' := ⟨j.val, hjS⟩) (b' := ⟨T.length - 1, hlastS⟩)
+    (by
+      change svertex ⟨j.val, by omega⟩ = T.vertex j
+      simp [svertex, show j.val < T.length - 1 by omega])
+    (by simp [S])
+    (ne_of_lt (show j < Fin.last T.length by
+      change j.val < T.length
+      omega)) hbj hblast
   have hbadS : TashTreeBadPair G k e0 phi S :=
     ⟨hmin.1.1, hTashS, hnotElem⟩
   have hindexS : TashTreePathIndex G S ≤ S.length := by

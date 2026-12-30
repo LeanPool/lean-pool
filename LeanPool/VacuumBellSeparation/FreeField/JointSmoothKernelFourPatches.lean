@@ -29,18 +29,18 @@ theorem jointKernel_four_integrals (c : Fin 2 → EuclideanSpace ℝ (Fin 3))
     (hF : ∀ x, x.fst ∈ closedBall (c 0) 1 ∪ closedBall (c 1) 1 →
       x.snd ∈ closedBall (c 0) 1 ∪ closedBall (c 1) 1 → (∑ i : Fin 2, ∑ j : Fin 2, K i j x) = F x)
     (f g : SpatialTestFunction)
-    (hf : Function.support f.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1)
-    (hg : Function.support g.1 ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1) :
-    Integrable (fun x : JointKernelSpace => (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * F x) ∧
-      (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * F x) =
+    (hf : Function.support f.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1)
+    (hg : Function.support g.val ⊆ closedBall (c 0) 1 ∪ closedBall (c 1) 1) :
+    Integrable (fun x : JointKernelSpace => (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * F x) ∧
+      (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * F x) =
         ∑ i : Fin 2, ∑ j : Fin 2,
-          ∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * K i j x := by
+          ∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * K i j x := by
   have he (x : JointKernelSpace) :
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * F x =
-        ∑ i : Fin 2, ∑ j : Fin 2, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * K i j x := by
-    by_cases hx : f.1 x.fst = 0
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * F x =
+        ∑ i : Fin 2, ∑ j : Fin 2, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * K i j x := by
+    by_cases hx : f.val x.fst = 0
     · simp only [hx, Complex.ofReal_zero, zero_mul, Finset.sum_const_zero]
-    by_cases hy : g.1 x.snd = 0
+    by_cases hy : g.val x.snd = 0
     · simp only [hy, Complex.ofReal_zero, mul_zero, zero_mul, Finset.sum_const_zero]
     rw [← hF x (hf hx) (hg hy)]
     simp only [Finset.mul_sum]

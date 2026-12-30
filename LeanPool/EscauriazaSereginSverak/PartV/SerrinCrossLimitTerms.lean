@@ -114,7 +114,8 @@ theorem serrinSM_memLp_eventually {t T : ℝ} (ht : t ≤ T) {f : ParabolicPoint
       fun _ h => h.trans ENNReal.one_lt_top
   filter_upwards [hsmall] with n hn
   have hd : MemLp (fun z => serrinSM f n z - f z) p
-      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 t))) := hn
+      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 t))) :=
+    (memLp_iff_eLpNorm_of_ne_zero (one_pos.trans_le hp).ne').mpr hn
   have h := hd.add (hf.mono_measure hle)
   refine h.congr_norm ((serrinSM_aestronglyMeasurable hf.aestronglyMeasurable n).mono_measure
     hle) (Eventually.of_forall fun z => ?_)

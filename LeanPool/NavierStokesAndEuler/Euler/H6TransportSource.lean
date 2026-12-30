@@ -41,7 +41,7 @@ theorem word_zero {n : ℕ} (w : Fin n → Fin 4) :
     rw [iteratedFieldDerivative_succ, ih]
     ext x
     change fderiv ℝ (fun _ : LiftTangent => (0 : F)) 0 _ = 0
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
 
 @[simp] theorem wordSobolevNorm_zero_field (q n : ℕ) :
     wordSobolevNorm period q n (0 : LiftDomain period → F) = 0 := by

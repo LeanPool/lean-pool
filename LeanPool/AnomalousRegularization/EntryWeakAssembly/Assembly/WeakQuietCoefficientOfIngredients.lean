@@ -205,7 +205,7 @@ def WeakEntryRawSolutionStatement (plan : WeakEntryGluePlan) : Prop :=
     (g : WeakEntryStages x) (s : WeakEntrySchedule g) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
     IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
   ∀ r : WeakEntryReduced s θ,
-    ∃ Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root),
+    ∃ Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root),
       g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel 0 R.nW) (fun _ => isoPairedKernel 0 R.nW)
         A.φ₀ A.hφ₀ (x.D.κ x.M) (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀)
         (fun v => rerootFamily g.relabel (r.Ur x.M) v (s.tq (x.M + 1))) (fun _ _ => 0)
@@ -220,7 +220,7 @@ def WeakEntryRawEnergyStatement (plan : WeakEntryGluePlan) : Prop :=
     IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
   ∀ r : WeakEntryReduced s θ,
     strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
         (r.Ur x.M) (r.Urw x.M) ≤
       ENNReal.ofReal (plan.CK R C / 3 * Real.sqrt (l2NormSq f))
 
@@ -231,10 +231,10 @@ def WeakEntryPairedSolveStatement (plan : WeakEntryGluePlan) : Prop :=
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw), law.rootMass = g.rootM → law.rootReadout = g.rootR →
-  ∀ U₀ : ∀ v : CompIn g.Gw.comps, TorusHk R.Kw (ScalarH v.1.root),
-    ∃ (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root))
-      (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
-      (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)),
+  ∀ U₀ : ∀ v : CompIn g.Gw.comps, TorusHk R.Kw (ScalarH v.val.root),
+    ∃ (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root))
+      (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
+      (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)),
       g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
         (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ (x.D.κ x.M)
         (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀) U₀ (fun _ _ => 0)
@@ -254,9 +254,9 @@ def WeakEntryPairedDifferenceStatement (plan : WeakEntryGluePlan) : Prop :=
   ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
     IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
   ∀ (r : WeakEntryReduced s θ)
-    (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root))
-    (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
-    (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)),
+    (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root))
+    (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
+    (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)),
     g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
       (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ (x.D.κ x.M)
       (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀)
@@ -276,8 +276,8 @@ masses. -/
 theorem strongEnergy_rerootFamily {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {k : ℕ}
     {G Gw : GenStage D ScalarH Dm b j₀} (ι : CompIn G.comps ≃ CompIn Gw.comps)
     (π : CompIn Gw.comps → ℝ) (π₀ : CompIn G.comps → ℝ) (hπ : ∀ v, π (ι v) = π₀ v)
-    (ρ B t₀ t₁ : ℝ) (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root)) :
+    (ρ B t₀ t₁ : ℝ) (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root)) :
     strongEnergy ρ B π t₀ t₁ (rerootFamily ι U) (rerootFamily ι W) =
       strongEnergy ρ B π₀ t₀ t₁ U W := by
   unfold strongEnergy rerootFamily
@@ -334,7 +334,7 @@ theorem weak_entry_pair_of_ingredients (plan : WeakEntryGluePlan)
     (hdiff : WeakEntryPairedDifferenceStatement plan) : WeakEntryPairStatement plan := by
   intro _hquiet B A R C x g s law hm hr f θ hθ r
   set aM := s.tq (x.M + 1) with haM
-  set U₀ : ∀ v : CompIn g.Gw.comps, TorusHk R.Kw (ScalarH v.1.root) :=
+  set U₀ : ∀ v : CompIn g.Gw.comps, TorusHk R.Kw (ScalarH v.val.root) :=
     fun v => rerootFamily g.relabel (r.Ur x.M) v aM with hU₀
   obtain ⟨Uk, hU⟩ := hsol g s f θ hθ r
   obtain ⟨V, Vw, Vk, hV, hVe⟩ := hpaired g s law hm hr U₀
@@ -343,14 +343,14 @@ theorem weak_entry_pair_of_ingredients (plan : WeakEntryGluePlan)
   -- the energies
   have hΛ : 1 ≤ x.D.Λ := by
     rw [x.base_eq]; exact le_trans (by norm_num) x.base128
-  have hmass : ∀ v, g.Gw.mass law (g.relabel v) = weakMass x.D A.Nw A.Jw A.η₀ v.1 :=
+  have hmass : ∀ v, g.Gw.mass law (g.relabel v) = weakMass x.D A.Nw A.Jw A.η₀ v.val :=
     weakEncoding_mass A.Nw A.Jw A.η₀ g.rootM g.rootR _ _ g.relabel g.encoding law hm
   have hπ : ∀ v', 0 ≤ g.Gw.mass law v' := by
     intro v'
     obtain ⟨v, rfl⟩ := g.relabel.surjective v'
     rw [hmass v]
     exact (weakMass_pos x.D A.Nw A.Jw A.η₀ A.Nw_pos A.Jw_pos
-      (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1).le
+      (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val).le
   have haT : aM ≤ x.a + A.T₀ := s.finish.trans (by linarith [A.τ_small])
   have hEU : strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) (g.Gw.mass law) aM
       (x.a + A.T₀) (rerootFamily g.relabel (r.Ur x.M)) (rerootFamily g.relabel (r.Urw x.M)) ≤
@@ -438,7 +438,7 @@ def WeakReadoutBoundStatement (plan : WeakEntryGluePlan) : Prop :=
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw), law.rootMass = g.rootM → law.rootReadout = g.rootR →
-  ∀ (t : ℝ) (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.1.root))
+  ∀ (t : ℝ) (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.val.root))
     (az : CompIn g.Gw.comps → Vec 2 → ℝ),
     (∀ v, IsClassicalRep (z v) (az v) (A.Lw + 3)) →
     CsNormLe B.s (weakEntryReadoutMap s t az)
@@ -478,7 +478,7 @@ theorem weak_entry_readout_parts (plan : WeakEntryGluePlan)
         (∀ v, ContDiff ℝ ((A.Lw + 3 : ℕ) : ℕ∞) (z₂ v)) →
         weakEntryReadoutMap s t (fun v => z₁ v + c • z₂ v) =
           weakEntryReadoutMap s t z₁ + c • weakEntryReadoutMap s t z₂) ∧
-      (∀ t (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.1.root))
+      (∀ t (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.val.root))
         (az : CompIn g.Gw.comps → Vec 2 → ℝ), (∀ v, IsClassicalRep (z v) (az v) (A.Lw + 3)) →
         CsNormLe B.s (weakEntryReadoutMap s t az)
           (plan.Cread R C * x.D.eps (x.M + A.Jw) ^ (-(1 + B.s)) *
@@ -545,7 +545,7 @@ def WeakFullReadoutLiftsStatement (plan : WeakEntryGluePlan) : Prop :=
     {C : WeakEntryAllocation R (plan.radius R)}, 400 ≤ C.Υ →
     ∀ {x : WeakEntryData plan C} (g : WeakEntryStages x),
     ∃ CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (g.stage i).comps)
-        (fun v => ScalarH v.1.root),
+        (fun v => ScalarH v.val.root),
       ∀ i, x.M < i → i ≤ x.M + A.Jw →
         IsWeakReadoutLifts i A.Nw (A.Jw * A.Rw) R.sX R.sZ (g.stage i) (CcR i)
 
@@ -555,7 +555,7 @@ def WeakReadoutChainStatement (plan : WeakEntryGluePlan) : Prop :=
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     (g : WeakEntryStages x)
     (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (g.stage i).comps)
-      (fun v => ScalarH v.1.root)),
+      (fun v => ScalarH v.val.root)),
     ∃ W, IsWeakReadoutChain x.M A.Jw A.Nw 0 A.η₀ (fun _ => A.Jw * A.Rw) g.stage CcR W
 
 /-- The exact schedule leaf, without a datum or a new independence hypothesis. -/
@@ -680,8 +680,8 @@ def WeakMiddleHalfJets {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical
       ∀ t ∈ Set.Icc (r.tq i - ocTauP c.D.α c.D.q c.D.Λ i / 2) (r.tq i),
         ContDiff ℝ (plan.jetOrder R) ((c.stage i).physCoeff v u γ d t)) ∧
     ∀ v u,
-      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-        weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+        weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ γ : (c.stage i).fam.Γ v u, ∑ d ∈ Finset.Icc 2 c.Dm,
         coefficientSeminorm (c.D.eps (i - 1)) (plan.jetOrder R)
           (r.tq i - ocTauP c.D.α c.D.q c.D.Λ i / 2) (r.tq i)

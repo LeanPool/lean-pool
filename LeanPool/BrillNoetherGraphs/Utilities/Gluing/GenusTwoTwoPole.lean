@@ -77,7 +77,7 @@ theorem wedgeGluePile_eq_right
   funext z
   cases z with
   | inl a => simp [wedgeGluePile, wedgeAddDivisor, oneChip]
-  | inr b => simp [wedgeGluePile, wedgeAddDivisor, oneChip, b.2]
+  | inr b => simp [wedgeGluePile, wedgeAddDivisor, oneChip, b.property]
 /-- Removing a doubled left vertex from the glue pile stays on the left
 factor. -/
 theorem wedgeGluePile_sub_two_inl
@@ -110,8 +110,8 @@ theorem wedgeGluePile_sub_two_inr
     wedgeAddDivisor G H x y 0 ((4 : ℤ) • oneChip y) -
         (2 : ℤ) • oneChip (Sum.inr b : (vertexWedge G H x y).V) =
       wedgeAddDivisor G H x y 0
-        ((4 : ℤ) • oneChip y - (2 : ℤ) • oneChip b.1) := by
-  have hyb : y ≠ b.1 := fun h => b.2 h.symm
+        ((4 : ℤ) • oneChip y - (2 : ℤ) • oneChip b.val) := by
+  have hyb : y ≠ b.val := fun h => b.property h.symm
   funext z
   cases z with
   | inl c =>
@@ -124,7 +124,7 @@ theorem wedgeGluePile_sub_two_inr
       by_cases hd : d = b
       · subst d
         simp [oneChip]
-      · have hval : d.1 ≠ b.1 := fun h => hd (Subtype.ext h)
+      · have hval : d.val ≠ b.val := fun h => hd (Subtype.ext h)
         have hSum :
             (Sum.inr d : Sum G.V {b : H.V // b ≠ y}) ≠ Sum.inr b :=
           fun h => hd (Sum.inr.inj h)
@@ -149,7 +149,7 @@ theorem winnable_wedgeGluePile_sub_two
       rw [wedgeGluePile_eq_right, wedgeGluePile_sub_two_inr]
       refine winnable_wedgeAddDivisor G H x y 0 _ ?_ ?_
       · exact winnable_of_effective G 0 (fun _ => le_rfl)
-      · exact winnable_four_pile_sub_two H y b.1 hH hGenusH
+      · exact winnable_four_pile_sub_two H y b.val hH hGenusH
 
 /-- Four chips at the glue vertex of a genus-two/genus-two wedge form a
 rank-one divisor. -/

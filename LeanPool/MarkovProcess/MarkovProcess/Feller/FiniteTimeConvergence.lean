@@ -221,7 +221,7 @@ theorem tendstoUniformly_integral_coordinatePolynomial_finiteTimeKernel
         ∂finiteTimeKernel Q times x) l := by
   induction terms with
   | nil =>
-      simp only [PiContinuousMap.coordinatePolynomial_nil, ContinuousMap.zero_apply,
+      simp only [PiContinuousMap.coordinatePolynomial_nil, zero_apply,
         integral_zero]
       exact tendstoUniformly_const 0
   | cons term terms ih =>

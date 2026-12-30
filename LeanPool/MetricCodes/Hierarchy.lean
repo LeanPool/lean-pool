@@ -541,7 +541,7 @@ def spherePointEmbedding (n : ℕ) : MetricCodes.Sphere n ↪
 def attachedSphereEmbedding {n : ℕ} {s : ℝ}
     (C : SphericalCode n s) :
     {x : Euclidean n // x ∈ C.points} ↪ MetricCodes.Sphere n where
-  toFun x := ⟨x.1, C.unit_norm x.1 x.2⟩
+  toFun x := ⟨x.val, C.unit_norm x.val x.property⟩
   inj' := by
     intro x y h
     exact Subtype.ext
@@ -569,7 +569,7 @@ def SphericalCode.toCodes {n : ℕ} {s : ℝ}
     obtain ⟨y', _, hy'⟩ := Finset.mem_map.mp hy
     subst x
     subst y
-    apply C.inner_le x'.1 x'.2 y'.1 y'.2
+    apply C.inner_le x'.val x'.property y'.val y'.property
     intro h
     apply hxy
     exact Subtype.ext h
@@ -635,7 +635,7 @@ private def sphericalCodeEquiv (n : ℕ) (s : ℝ) :
     · intro hx
       obtain ⟨z, _, hz⟩ := Finset.mem_map.mp hx
       obtain ⟨w, hw, hwz⟩ :=
-        Finset.mem_map.mp (show z.1 ∈ (SphericalCode.ofCodes C).points from z.2)
+        Finset.mem_map.mp (show z.val ∈ (SphericalCode.ofCodes C).points from z.property)
       have hval : (w : Euclidean n) = (z : Euclidean n) := hwz
       have hxw : x = w := by
         apply Subtype.ext

@@ -49,7 +49,7 @@ theorem DT8_deriv_le {n : ℕ} {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff �
   set c := ‖fderiv ℝ φ (γ s)‖ with hc
   refine le_of_forall_pos_le_add fun ε hε => ?_
   set ε' := ε / ((L : ℝ) + 1) with hε'
-  have hL0 : (0 : ℝ) ≤ L := L.2
+  have hL0 : (0 : ℝ) ≤ L := L.val_nonneg
   have hε'0 : 0 < ε' := div_pos hε (by positivity)
   have hcont := (hφ.continuous_fderiv (by norm_num)).continuousAt (x := γ s)
   obtain ⟨δ, hδ, hball⟩ := Metric.continuousAt_iff.1 hcont ε' hε'0
@@ -116,7 +116,7 @@ theorem DT8_segment {n : ℕ} {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ
       ≤ ENNReal.ofReal ((A : ℝ) * len e * ‖fderiv ℝ φ (Ψ (a + s • e))‖) :=
         ENNReal.ofReal_le_ofReal (hd.trans (le_of_eq (by
           rw [NNReal.coe_mul, Real.coe_toNNReal _ (PLaplace.len_nonneg e)])))
-    _ = _ := ENNReal.ofReal_mul (mul_nonneg A.2 (PLaplace.len_nonneg e))
+    _ = _ := ENNReal.ofReal_mul (mul_nonneg A.val_nonneg (PLaplace.len_nonneg e))
 
 /-- Linearity of the insertion of the normal coordinate. -/
 theorem DT8_ins_lin {k : ℕ} (t t' s : ℝ) (y y' : Fin k → ℝ) :

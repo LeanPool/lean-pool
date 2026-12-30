@@ -79,15 +79,15 @@ theorem exists_compressedTensor_of_supported_projection_with_letter_and_isometry
       (∀ (N : ℕ) (σ : Fin N → α),
         mpv C σ = Matrix.trace (P * Kraus.evalWord A (List.ofFn σ))) ∧
       (∀ X : Matrix (Fin n) (Fin n) ℂ,
-        (φ (Kraus.transferMap (ι := α) (n := Fin n) (fun i => (C i)ᴴ) X)).1 =
-          Kraus.transferMap (ι := α) (n := Fin D) (fun i => (A i)ᴴ) ((φ X).1)) ∧
+        (φ (Kraus.transferMap (ι := α) (n := Fin n) (fun i => (C i)ᴴ) X)).val =
+          Kraus.transferMap (ι := α) (n := Fin D) (fun i => (A i)ᴴ) ((φ X).val)) ∧
       (∀ X Y : Matrix (Fin n) (Fin n) ℂ,
-        (φ (X * Y)).1 = (φ X).1 * (φ Y).1) ∧
-      (∀ X : Matrix (Fin n) (Fin n) ℂ, (φ Xᴴ).1 = ((φ X).1)ᴴ) ∧
-      (∀ i : α, (φ (C i)).1 = A i) ∧
+        (φ (X * Y)).val = (φ X).val * (φ Y).val) ∧
+      (∀ X : Matrix (Fin n) (Fin n) ℂ, (φ Xᴴ).val = ((φ X).val)ᴴ) ∧
+      (∀ i : α, (φ (C i)).val = A i) ∧
       Vᴴ * V = 1 ∧
       V * Vᴴ = P ∧
-      (∀ X : Matrix (Fin n) (Fin n) ℂ, (φ X).1 = V * X * Vᴴ) := by
+      (∀ X : Matrix (Fin n) (Fin n) ℂ, (φ X).val = V * X * Vᴴ) := by
   obtain ⟨n, C, φ, V, hdim, hCtp, hIntertw, hMul, hStar, hLetter, hCompression,
     hVtV, hVVt, hφV⟩ :=
     Kraus.exists_corner_compression_of_supported_projection A P hP hSupp hTP

@@ -50,7 +50,7 @@ theorem exists_adaptedReferenceCoeffFamily (hq : q.PosDef) (t : ℤ)
             (a.coeffOn (Response.adaptedDomain hq t)).toCoeffField := by
   obtain ⟨aRef, hRef⟩ := exists_affineCoeffFamily q
     ((Matrix.isUnit_iff_isUnit_det q).mp hq.isUnit)
-    a.1.aestronglyMeasurable a.2
+    a.val.aestronglyMeasurable a.property
   refine ⟨aRef, fun Q => ?_⟩
   simpa only [CoeffSpace.coeffOn_toCoeffField] using hRef Q
 

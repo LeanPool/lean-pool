@@ -120,7 +120,7 @@ theorem doubledResponseJ_annealedProbe_mem_normalizedBlockResponseValueSet
         (annealedProbePotential sigma Ev) (annealedProbeFlux sigma Ev) ∈
       Ch02.normalizedBlockResponseValueSet Q F
         (Observable.isotropicComparatorMatrix sigma) := by
-  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.property
   refine ⟨Sum.elim Ev.1 Ev.2, ?_, ?_⟩
   · rw [fullBlockVecNormSq_eq_add]
     change vecNormSq Ev.1 + vecNormSq Ev.2 = 1
@@ -145,7 +145,7 @@ theorem doubledResponseJ_annealedProbe_le_sq_homogenizationErrorOnCube
         (annealedProbePotential sigma Ev) (annealedProbeFlux sigma Ev) ≤
       Ch02.HomogenizationErrorOnCube Q s .infinity (.finite 2) F
         (Observable.isotropicComparatorMatrix sigma) ^ 2 := by
-  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.property
   have ha0 : Observable.isotropicComparatorMatrix (d := d) sigma
       = scalarMatrix (d := d) (sigma : ℝ) := rfl
   have hmem :=

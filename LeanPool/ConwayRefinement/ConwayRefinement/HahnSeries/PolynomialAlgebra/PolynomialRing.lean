@@ -290,7 +290,7 @@ theorem eq_C_of_degree_evalAtLifts_le_zero {G : MvPolynomial ι (FiniteSupportRi
     (hG : degreeValuation K (evalAtLifts σ G) ≤ 0) : G = C (G.coeff 0) := by
   classical
   by_cases hzero : G = 0
-  · rw [hzero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, C_0]
+  · rw [hzero, AddMonoidAlgebra.coeff_zero, zero_apply, C_0]
   rw [degree_evalAtLifts_eq hx σ hzero, ← WithBot.coe_zero, WithBot.coe_le_coe] at hG
   refine MvPolynomial.ext _ _ fun d ↦ ?_
   rw [coeff_C]
@@ -299,7 +299,7 @@ theorem eq_C_of_degree_evalAtLifts_le_zero {G : MvPolynomial ι (FiniteSupportRi
   · by_contra h
     have hw : Finsupp.weight wt d = 0 :=
       le_antisymm ((le_weightedTotalDegree wt (mem_support_iff.mpr h)).trans hG) bot_le
-    exact hd (eq_zero_of_weight_eq_zero hx.ne_zero hw).symm
+    exact hd (eq_zero_of_weight_eq_zero hx.ne_zero hw)
 
 /-! ### Surjectivity: `K((ℝ^{≤0})) = K_fin[b_i]` -/
 
@@ -313,7 +313,7 @@ theorem exists_eq_sum_initialForm_evalAtLifts (g : (degreeValuation K).Associate
   obtain ⟨F, hF⟩ := coordinateTensorEval_surjective hx ((principalSubringTensorEquiv K).symm g)
   set W : Finset NatOrdinal := F.support.image fun s ↦ Finsupp.weight wt s with hW
   refine ⟨{m // m ∈ W}, inferInstance,
-    fun k ↦ ⟨evalAtLifts σ (weightedHomogeneousComponent wt k.1 F),
+    fun k ↦ ⟨evalAtLifts σ (weightedHomogeneousComponent wt k.val F),
       (evalAtLifts σ).mem_range_self _⟩, ?_⟩
   have hg : g = principalSubringTensorEquiv K (coordinateTensorEval x F) := by
     rw [hF, AlgEquiv.apply_symm_apply]
@@ -322,7 +322,7 @@ theorem exists_eq_sum_initialForm_evalAtLifts (g : (degreeValuation K).Associate
   rw [map_sum, map_sum, ← Finset.sum_coe_sort W]
   exact Finset.sum_congr rfl fun (k : {m // m ∈ W}) _ ↦
     (initialForm_evalAtLifts_of_isWeightedHomogeneous hx σ
-      (weightedHomogeneousComponent_isWeightedHomogeneous k.1 F)).symm
+      (weightedHomogeneousComponent_isWeightedHomogeneous k.val F)).symm
 
 /-- Evaluation `F ↦ F(b)` is surjective: every series is a polynomial in the lifts `b_i` with
 coefficients in `K_fin`, by well-founded induction on the degree. -/

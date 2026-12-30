@@ -63,7 +63,7 @@ theorem number_add (f g : C(S, Circle)) : number (f + g) = number f + number g :
       (congrArg₂ (·+·) h0 h1)
   have a : (number f : ℝ) = u 1 - v 1 := (exists_period f).choose_spec u v hu hv h0
   have b : (number g : ℝ) = r 1 - s 1 := (exists_period g).choose_spec r s hr hs h1
-  rw [h,a,b,ContinuousMap.add_apply,ContinuousMap.add_apply]
+  rw [h,a,b,add_apply,add_apply]
   ring
 
 /-- The additive winding-number homomorphism on circle-valued maps from the boundary square. -/
@@ -85,7 +85,7 @@ theorem extend (f : C(S, Circle)) (hf : period f = 0) :
     ∃ g : C(Disk 2,Circle), ∀ z : S, g (TwoSphere.rimMap z) = f z := by
   obtain ⟨k,hk⟩ := boundary_lift f hf
   let wall : C(I × S,ℝ) := ⟨fun z => (z.1 : ℝ) * k z.2,
-    (continuous_subtype_val.comp continuous_fst).mul (k.continuous.comp continuous_snd)⟩
+    (continuous_subtypeVal.comp continuous_fst).mul (k.continuous.comp continuous_snd)⟩
   let b := ContinuousMap.const (Disk 2) (0 : ℝ)
   have hz : ∀ z, wall (0,z) = b (CyclicTowers.DiskHEP.boundaryInclusion 2 z) :=
     fun z => by simp [wall,b]

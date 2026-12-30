@@ -165,7 +165,7 @@ theorem W4b_decomp {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {φ : (Fin n �
         ∃ a b : Fin n → ℝ, (∀ i, a i < b i) ∧ closure (openBox a b : Set (Fin n → ℝ)) ⊆ Ω ∧
           tsupport (ψ j) ⊆ openBox a b := by
   classical
-  choose A B hAB hcl hmem using fun x : Ω => exists_openBox_closure_subset x.2
+  choose A B hAB hcl hmem using fun x : Ω => exists_openBox_closure_subset x.property
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, Fin n → ℝ)
     (isClosed_tsupport φ) (fun x : Ω => (openBox (A x) (B x) : Set (Fin n → ℝ)))
     (fun x => (openBox (A x) (B x)).isOpen)

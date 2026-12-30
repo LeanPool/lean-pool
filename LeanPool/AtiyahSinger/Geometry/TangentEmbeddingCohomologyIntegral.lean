@@ -203,7 +203,7 @@ private theorem chart_open_embedding_positive {n : ℕ} {X Y : Type} [Topologica
     let U := f ⁻¹' d.source
     have hU : IsOpen U := d.open_source.preimage f.continuous
     let a : U := ⟨x, hd⟩
-    let i : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hi : Set.MapsTo i ({a}ᶜ : Set U) ({x}ᶜ : Set X) :=
       fun z hz heq ↦ hz (Subtype.ext heq)
     have hj : Set.MapsTo (f.comp i) ({a}ᶜ : Set U) ({f x}ᶜ : Set Y) :=
@@ -675,21 +675,13 @@ theorem compactSupportCohomologyIntegral_tangentEmbedding {n m : ℕ} (hnm : n �
   let B : ((E × E) × (V × V)) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 * m)) :=
     ((tangentModelCoordinateEquiv n).prodCongr
       (tangentModelCoordinateEquiv r)).trans (a.symm.trans d)
-  have hcv (z w : TotalSpace W C) : c z w = B (cD (H z) (H w)) := by
-    rw [show c z w = d (@chartAt (EuclideanSpace ℝ (Fin (2 * n + 2 * r))) _
-      (TotalSpace W C) _ CB z w) from
-        chart_transport_apply (2 * n + 2 * r) (2 * m) hdim CB z w]
-    change d (a.symm (chartAt (ModelProd (EuclideanSpace ℝ (Fin (2 * n))) W) z w)) = _
-    exact congrArg (fun p ↦ d (a.symm p)) ((hcharts z).1 w)
+  have hcv (z w : TotalSpace W C) : c z w = B (cD (H z) (H w)) :=
+    (chart_transport_apply (2 * n + 2 * r) (2 * m) hdim CB z w).trans
+      (congrArg (fun p ↦ d (a.symm p)) ((hcharts z).1 w))
   have hci (z : TotalSpace W C) (p : EuclideanSpace ℝ (Fin (2 * m))) :
-      H ((c z).symm p) = (cD (H z)).symm (B.symm p) := by
-    rw [show (c z).symm p =
-      (@chartAt (EuclideanSpace ℝ (Fin (2 * n + 2 * r))) _ (TotalSpace W C) _ CB z).symm
-        (d.symm p) from
-          chart_transport_symm (2 * n + 2 * r) (2 * m) hdim CB z p]
-    change H ((chartAt (ModelProd (EuclideanSpace ℝ (Fin (2 * n))) W) z).symm
-      (a (d.symm p))) = _
-    exact (hcharts z).2 (a (d.symm p))
+      H ((c z).symm p) = (cD (H z)).symm (B.symm p) :=
+    (congrArg H (chart_transport_symm (2 * n + 2 * r) (2 * m) hdim CB z p)).trans
+      ((hcharts z).2 (a (d.symm p)))
   let G : C(TotalSpace W C, TN) := (tangentEmbeddingTubularMap f hf S T).comp
     ⟨ComplexBundle.nativeModelTotalHomeomorph C W,
       (ComplexBundle.nativeModelTotalHomeomorph C W).continuous⟩
@@ -733,16 +725,9 @@ theorem compactSupportCohomologyIntegral_tangentEmbedding {n m : ℕ} (hnm : n �
   let τ := tangentEmbeddingTubularMap f hf S T
   let hτ := isOpenEmbedding_tangentEmbeddingTubularMap f hf S T
   let : T2Space (TotalSpace Unit C) := hτ.isEmbedding.t2Space
-  have hUnitIntegral (a : compactSupportCohomology ℚ (TotalSpace Unit C) (2 * n + 2 * r)) :
-      compactSupportCohomologyIntegral OB
-        (h.supportedComplexCohomologyThomIntegral r hr (2 * n) a) =
-      compactSupportCohomologyIntegral ON
-        (compactSupportCohomologyOpenExtension ℚ τ hτ (2 * m)
-          ((eqToIso (congrArg (compactSupportCohomology ℚ (TotalSpace Unit C)) hdim)).hom a)) := by
-    let pull := compactSupportCohomologyHomeomorphPullback ℚ J (2 * n + 2 * r)
-    have hc := openExtension_transport_homeomorphPullback J τ hτ hdim a
-    change compactSupportCohomologyIntegral OB (int₀ (pull a)) = _
-    exact (hIntegral (pull a)).trans (congrArg (compactSupportCohomologyIntegral ON) hc)
-  exact hUnitIntegral a₀
+  let pull := compactSupportCohomologyHomeomorphPullback ℚ J (2 * n + 2 * r)
+  have hc := openExtension_transport_homeomorphPullback J τ hτ hdim a₀
+  change compactSupportCohomologyIntegral OB (int₀ (pull a₀)) = _
+  exact (hIntegral (pull a₀)).trans (congrArg (compactSupportCohomologyIntegral ON) hc)
 
 end AtiyahSinger

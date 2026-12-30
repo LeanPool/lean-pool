@@ -55,7 +55,7 @@ theorem frequencyCost_eq (J : ℕ) (A C c : ℝ) (hA : 0 < A) (hC : 0 < C)
     (frequencyCostSpec A C c hA hC p q N θ hθ).cost J (scaleSequence J X) n =
       A*(parameterEnvelope J C c p q X n)^N/(frequency J X n)^θ := by
   simp only [frequencyCostSpec,CostSpec.cost,monomialCost,parameterEnvelope,
-    frequency,mul_pow,← pow_mul,← exp_mul,div_eq_mul_inv,← exp_neg,← exp_nat_mul]
+    frequency,mul_pow,← pow_mul,← exp_mul,div_eq_mul_inv,← exp_neg,← exp_natCast_mul]
   rw [mul_assoc (A*C^N),mul_assoc (A*C^N)]
   simp only [mul_assoc,← exp_add]
   congr 2

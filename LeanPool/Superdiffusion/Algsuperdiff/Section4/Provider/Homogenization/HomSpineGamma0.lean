@@ -110,7 +110,7 @@ private theorem ratio_pow_eq {a theta : ℝ} (N : ℕ) :
       Real.exp (Real.log 3 * a * (N : ℝ)) * Real.exp (-(theta * (N : ℝ))) := by
   rw [mul_pow, ← Real.rpow_natCast ((3 : ℝ) ^ a) N,
     ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3),
-    Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 3), ← Real.exp_nat_mul]
+    Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 3), ← Real.exp_natCast_mul]
   congr 2
   · ring
   · ring

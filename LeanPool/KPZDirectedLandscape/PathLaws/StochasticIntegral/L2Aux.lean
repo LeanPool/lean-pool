@@ -80,13 +80,13 @@ variable {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
 /-- A chosen elementary representation of an actual elementary class;
 representation independence is proved before extension in [BI-3.4a]. -/
 noncomputable def elementaryRepresentation (f : elementaryClasses ℱ T P) :
-    PredictableElementary ℱ T P := Classical.choose f.2
+    PredictableElementary ℱ T P := Classical.choose f.property
 
 /-- The chosen representation agrees with the input class; [BI-3.4a]. -/
 theorem elementaryRepresentation_ae (f : elementaryClasses ℱ T P) :
     ∀ᵐ z ∂timeProbabilityMeasure T P,
-      f.1 z = (elementaryRepresentation f).process z.1 z.2 :=
-  Classical.choose_spec f.2
+      f.val z = (elementaryRepresentation f).process z.1 z.2 :=
+  Classical.choose_spec f.property
 
 /-- The elementary integral as an L² class, before completion; [BI-3.4a]. -/
 noncomputable def elementaryIntegralClass
@@ -100,7 +100,7 @@ this is the representation-independence step of [BI-3.4a]. -/
 theorem elementaryIntegralClass_ae
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (u : Set.Iic T)
     (f : elementaryClasses ℱ T P) (H : PredictableElementary ℱ T P)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) :
     (elementaryIntegralClass hB i u f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u := by
   have hrel : ∀ᵐ z ∂timeProbabilityMeasure T P,
       (elementaryRepresentation f).process z.1 z.2 =
@@ -122,8 +122,8 @@ noncomputable def elementaryIntegralLinear
           1 * (elementaryRepresentation f).process z.1 z.2 +
           1 * (elementaryRepresentation g).process z.1 z.2 := by
       filter_upwards [elementaryRepresentation_ae (f + g), elementaryRepresentation_ae f,
-        elementaryRepresentation_ae g, Lp.coeFn_add f.1 g.1] with z hfg hf hg hadd
-      change (f.1 + g.1) z = _ at hfg
+        elementaryRepresentation_ae g, Lp.coeFn_add f.val g.val] with z hfg hf hg hadd
+      change (f.val + g.val) z = _ at hfg
       simpa only [one_mul, ← hf, ← hg, ← hfg, Pi.add_apply] using hadd
     have hs := (elementaryRepresentation f).brownianSum_linear_provider
       (elementaryRepresentation g) (elementaryRepresentation (f + g)) hB 1 1 hrel i u
@@ -146,8 +146,8 @@ noncomputable def elementaryIntegralLinear
           c * (elementaryRepresentation f).process z.1 z.2 +
           0 * (elementaryRepresentation f).process z.1 z.2 := by
       filter_upwards [elementaryRepresentation_ae (c • f), elementaryRepresentation_ae f,
-        Lp.coeFn_smul c f.1] with z hcf hf hsmul
-      change (c • f.1) z = _ at hcf
+        Lp.coeFn_smul c f.val] with z hcf hf hsmul
+      change (c • f.val) z = _ at hcf
       simpa only [zero_mul, add_zero, ← hf, ← hcf, Pi.smul_apply, smul_eq_mul] using hsmul
     have hs := (elementaryRepresentation f).brownianSum_linear_provider
       (elementaryRepresentation f) (elementaryRepresentation (c • f)) hB c 0 hrel i u
@@ -171,13 +171,13 @@ theorem norm_elementaryIntegralLinear_le
     ‖elementaryIntegralLinear hB i u f‖ ≤ Real.sqrt (a i i) * ‖f‖ := by
   have : IsProbabilityMeasure P := hB.probability
   let H := elementaryRepresentation f
-  have hμ := timeProbabilityMeasure_mono (P := P) u.2
+  have hμ := timeProbabilityMeasure_mono (P := P) u.property
   have hf := elementaryRepresentation_ae f
   have hfu := (ae_mono hμ) hf
   have hI := elementaryIntegralClass_ae hB i u f H hf
   obtain ⟨_, _, hcov⟩ := H.integral_brownianSum_mul_provider H hB i i u
   have heq : ‖elementaryIntegralLinear hB i u f‖ ^ 2 =
-      a i i * ∫ z, (f.1 z) ^ 2 ∂timeProbabilityMeasure u.1 P := by
+      a i i * ∫ z, (f.val z) ^ 2 ∂timeProbabilityMeasure u.val P := by
     rw [← (integral_sq_eq_norm_sq _).2]
     calc
       _ = ∫ ω, H.brownianSum B i u ω * H.brownianSum B i u ω ∂P := by
@@ -185,19 +185,19 @@ theorem norm_elementaryIntegralLinear_le
         filter_upwards [hI] with ω hω
         simp only [elementaryIntegralLinear, LinearMap.coe_mk, AddHom.coe_mk, hω, sq]
       _ = a i i * ∫ z, H.process z.1 z.2 * H.process z.1 z.2
-          ∂timeProbabilityMeasure u.1 P := hcov
+          ∂timeProbabilityMeasure u.val P := hcov
       _ = _ := by
         congr 1
         apply integral_congr_ae
         filter_upwards [hfu] with z hz
         rw [hz, sq]
-  have hshort := (Lp.memLp f.1).mono_measure hμ
-  let g := hshort.toLp f.1
+  have hshort := (Lp.memLp f.val).mono_measure hμ
+  let g := hshort.toLp f.val
   have hgnorm : ‖g‖ ≤ ‖f‖ := by
-    change ‖hshort.toLp f.1‖ ≤ ‖f.1‖
+    change ‖hshort.toLp f.val‖ ≤ ‖f.val‖
     rw [Lp.norm_toLp, Lp.norm_def]
-    exact ENNReal.toReal_mono (Lp.memLp f.1).eLpNorm_ne_top (eLpNorm_mono_measure _ hμ)
-  have hgint : (∫ z, (f.1 z) ^ 2 ∂timeProbabilityMeasure u.1 P) = ‖g‖ ^ 2 := by
+    exact ENNReal.toReal_mono (Lp.memLp f.val).eLpNorm_ne_top (eLpNorm_mono_measure _ hμ)
+  have hgint : (∫ z, (f.val z) ^ 2 ∂timeProbabilityMeasure u.val P) = ‖g‖ ^ 2 := by
     rw [← (integral_sq_eq_norm_sq _).2]
     apply integral_congr_ae
     filter_upwards [hshort.coeFn_toLp] with z hz
@@ -220,7 +220,7 @@ approximation theorem; this is the density step in [BI-3.4a]. -/
 theorem denseRange_elementaryDomainInclusion :
     DenseRange (elementaryDomainInclusion (ℱ := ℱ) (T := T) (P := P)) := by
   intro f
-  obtain ⟨H, g, hg, hlim⟩ := (mem_elementaryIntegralDomain_iff_provider f.1).mp f.2
+  obtain ⟨H, g, hg, hlim⟩ := (mem_elementaryIntegralDomain_iff_provider f.val).mp f.property
   let v : ℕ → elementaryClasses ℱ T P := fun n => ⟨g n, H n, hg n⟩
   have hv : Tendsto (fun n => elementaryDomainInclusion (v n)) atTop (𝓝 f) :=
     tendsto_subtype_rng.mpr hlim
@@ -238,10 +238,10 @@ this is the completion construction in [BI-3.4a] and [BI-4.5]. -/
 theorem brownianIntegralExtension_elementary
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (u : Set.Iic T)
     (H : PredictableElementary ℱ T P) (f : elementaryIntegralDomain ℱ T P)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) :
     (brownianIntegralExtension hB i u f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u := by
   have : IsProbabilityMeasure P := hB.probability
-  let v : elementaryClasses ℱ T P := ⟨f.1, H, hf⟩
+  let v : elementaryClasses ℱ T P := ⟨f.val, H, hf⟩
   have heq := LinearMap.extendOfNorm_eq
     (f := elementaryIntegralLinear hB i u) (e := elementaryDomainInclusion)
     denseRange_elementaryDomainInclusion
@@ -256,7 +256,7 @@ theorem brownianIntegralExtension_unique
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (u : Set.Iic T)
     (I : elementaryIntegralDomain ℱ T P →L[ℝ] Lp ℝ 2 P)
     (hI : ∀ (H : PredictableElementary ℱ T P) (f : elementaryIntegralDomain ℱ T P),
-      (∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) →
+      (∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) →
       (I f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u) :
     I = brownianIntegralExtension hB i u := by
   have : IsProbabilityMeasure P := hB.probability
@@ -276,10 +276,10 @@ private theorem integral_brownianSum_mul_ordered
     (H K : PredictableElementary ℱ T P) (s t : Set.Iic T) (hst : s ≤ t) :
     Integrable (fun ω => H.brownianSum B i s ω * K.brownianSum B j t ω) P ∧
       Integrable (fun z => H.process z.1 z.2 * K.process z.1 z.2)
-        (timeProbabilityMeasure s.1 P) ∧
+        (timeProbabilityMeasure s.val P) ∧
     (∫ ω, H.brownianSum B i s ω * K.brownianSum B j t ω ∂P) =
       a i j * ∫ z, H.process z.1 z.2 * K.process z.1 z.2
-        ∂timeProbabilityMeasure s.1 P := by
+        ∂timeProbabilityMeasure s.val P := by
   have : IsProbabilityMeasure P := hB.probability
   have hH := H.memLp_brownianSum_provider hB i s
   have hKt := K.memLp_brownianSum_provider hB j t
@@ -291,8 +291,8 @@ private theorem integral_brownianSum_mul_ordered
   refine ⟨hH.integrable_mul hKt,
     (H.integral_brownianSum_mul_provider K hB i j s).2.1, ?_⟩
   calc
-    _ = ∫ ω, P[(fun ω => H.brownianSum B i s ω * K.brownianSum B j t ω) | ℱ s.1] ω ∂P :=
-      (integral_condExp (ℱ.le s.1)).symm
+    _ = ∫ ω, P[(fun ω => H.brownianSum B i s ω * K.brownianSum B j t ω) | ℱ s.val] ω ∂P :=
+      (integral_condExp (ℱ.le s.val)).symm
     _ = ∫ ω, H.brownianSum B i s ω * K.brownianSum B j s ω ∂P := by
       apply integral_congr_ae
       filter_upwards [hpull, hcond] with ω hp hc
@@ -306,10 +306,10 @@ theorem integral_brownianSum_mul_endpoints
     (H K : PredictableElementary ℱ T P) (s t : Set.Iic T) :
     Integrable (fun ω => H.brownianSum B i s ω * K.brownianSum B j t ω) P ∧
       Integrable (fun z => H.process z.1 z.2 * K.process z.1 z.2)
-        (timeProbabilityMeasure (min s t).1 P) ∧
+        (timeProbabilityMeasure (min s t).val P) ∧
     (∫ ω, H.brownianSum B i s ω * K.brownianSum B j t ω ∂P) =
       a i j * ∫ z, H.process z.1 z.2 * K.process z.1 z.2
-        ∂timeProbabilityMeasure (min s t).1 P := by
+        ∂timeProbabilityMeasure (min s t).val P := by
   have : IsProbabilityMeasure P := hB.probability
   refine ⟨(H.memLp_brownianSum_provider hB i s).integrable_mul
     (K.memLp_brownianSum_provider hB j t),
@@ -321,22 +321,23 @@ theorem integral_brownianSum_mul_endpoints
       _ = ∫ ω, K.brownianSum B j t ω * H.brownianSum B i s ω ∂P := by
         congr 1; ext ω; exact mul_comm _ _
       _ = a j i * ∫ z, K.process z.1 z.2 * H.process z.1 z.2
-          ∂timeProbabilityMeasure t.1 P := (integral_brownianSum_mul_ordered hB j i K H t s hts).2.2
+          ∂timeProbabilityMeasure t.val P :=
+              (integral_brownianSum_mul_ordered hB j i K H t s hts).2.2
       _ = _ := by simp only [hsym, min_eq_right hts, mul_comm (K.process _ _) (H.process _ _)]
 
 /-- Restrict a closed-domain L² class to a smaller endpoint measure;
 this continuous map passes elementary covariance to limits in [BI-4.5]. -/
 noncomputable def restrictElementaryDomain [SFinite P] (u : Set.Iic T) :
-    elementaryIntegralDomain ℱ T P →L[ℝ] Lp ℝ 2 (timeProbabilityMeasure u.1 P) :=
+    elementaryIntegralDomain ℱ T P →L[ℝ] Lp ℝ 2 (timeProbabilityMeasure u.val P) :=
   (Lp.LpToLpOfMeasureLeSMul (c := 1) (by simp)
-    (by simpa only [one_smul] using timeProbabilityMeasure_mono (P := P) u.2)).comp
+    (by simpa only [one_smul] using timeProbabilityMeasure_mono (P := P) u.property)).comp
       (elementaryIntegralDomain ℱ T P).subtypeL
 
 /-- Restriction preserves the original representative almost everywhere
 under the smaller measure, as required in [BI-4.5]. -/
 theorem restrictElementaryDomain_ae [SFinite P] (u : Set.Iic T)
     (f : elementaryIntegralDomain ℱ T P) :
-    (restrictElementaryDomain u f : ℝ≥0 × Ω → ℝ) =ᵐ[timeProbabilityMeasure u.1 P] f.1 :=
+    (restrictElementaryDomain u f : ℝ≥0 × Ω → ℝ) =ᵐ[timeProbabilityMeasure u.val P] f.val :=
   Lp.coeFn_LpToLpOfMeasureLeSMul _ _ _
 
 /-- Real L² inner products are integrals of products; [BI-4.5]. -/

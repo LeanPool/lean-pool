@@ -87,123 +87,98 @@ private theorem mass_initial_radius_eventually {a c C : ℝ} (ha : a < 1 / 200)
 
 /-- At the initial cut the midpoint of the start groups separates all short options,
 so the two displaced values coincide on a measurable overwhelming-probability event. -/
-theorem mass_initial_dStar_zero_of_inputs
-    (h_lagValues_near_lagMin : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
-    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
-      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      ∃ G : Set RSample, MeasurableSet G ∧
-        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
-        ∀ i : ℕ, i < pr.m → ∀ b : ℝ, ∃ vp vm v : ℝ,
-          vPlus μ t (k ^ 19) (respShift μ k t) pr ω i b = (vp : EReal) ∧
-          vMinus μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr ω i b = (vm : EReal) ∧
-          lagMin μ t (k ^ 19) pr (primaryField ω) b = (v : EReal) ∧
+theorem mass_initial_dStar_zero_of_inputs (h_lagValues_near_lagMin : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀)
+    (_hh₀' : h₀ < 1 / 10000), ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k :
+    ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t x
+    → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+    (∀ J, (pr.grp J).Nonempty) →
+    (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+    (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20)
+    t ≤ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → ∃ G : Set RSample, MeasurableSet G ∧ sampleLaw F Gᶜ
+    ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G, ∀ i : ℕ, i < pr.m → ∀ b : ℝ, ∃ vp vm v
+    : ℝ, vPlus μ t (k ^ 19) (respShift μ k t) pr ω i b = (vp : EReal) ∧ vMinus μ t (k ^ 19)
+    (respShift μ k t) (k ^ 20) pr ω i b = (vm : EReal) ∧ lagMin μ t (k ^ 19) pr (primaryField ω) b
+    = (v : EReal) ∧
           |vp - v| ≤ Real.log ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t ∧ |vm - v| ≤ Real.log
           ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t)
     (h_optionWalk_repair : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000) (B₁ : ℝ) (_hB₁ : 0 < B₁),
-    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
-      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      ∃ G : Set RSample, MeasurableSet G ∧
-        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
-        ∀ i : ℕ, i < pr.m → ∀ (J : Cls) (κ : OptionKind), κ.IsExtAdmissible (k ^ 20) →
-        ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pr.m i κ, ∀ v M : ℝ,
-          optionValue μ t (k ^ 19) (respShift μ k t) pr J (primaryField ω) (auxField ω) W = (v :
-          EReal) →
-          levelMin μ t (k ^ 19) pr J (primaryField ω) = (M : EReal) →
-          v ≤ M + Real.log ((k : ℝ) ^ 20) ^ B₁ * scaleR μ ((k : ℝ) ^ 19) t →
-          (∀ z ∈ W.pre.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
-          (∀ z ∈ W.mid.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
-          (∀ z ∈ W.post.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
-          (∀ z ∈ W.mid.support,
+    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t|
+      ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t x → respLayers
+      (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) → (∀
+      J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ
+      ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+      (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → ∃ G : Set RSample, MeasurableSet G ∧ sampleLaw F
+      Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G, ∀ i : ℕ, i < pr.m → ∀ (J : Cls)
+      (κ : OptionKind), κ.IsExtAdmissible (k ^ 20) → ∀ W : OptionWalk (k ^ 19) (respShift μ k t)
+      pr.m i κ, ∀ v M : ℝ, optionValue μ t (k ^ 19) (respShift μ k t) pr J (primaryField ω)
+      (auxField ω) W = (v : EReal) → levelMin μ t (k ^ 19) pr J (primaryField ω) = (M : EReal) → v
+      ≤ M + Real.log ((k : ℝ) ^ 20) ^ B₁ * scaleR μ ((k : ℝ) ^ 19) t →
+      (∀ z ∈ W.pre.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
+      (∀ z ∈ W.mid.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
+      (∀ z ∈ W.post.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧ (∀ z ∈ W.mid.support,
             |lineOffset t 0 (z - cutSite (k ^ 19) i (W.y₁ - boolShift (respShift μ k t) κ.dispCut))|
             ≤ Real.log ((k : ℝ) ^ 20) ^ B' * scaleW μ ((k : ℝ) ^ 19) t) ∧
           ∃ ρ : (latticeGraph 1).Walk (cutSite (k ^ 19) i W.y₁)
-              (cutSite (k ^ 19) (i + 1) (W.y₂ - boolShift (respShift μ k t) κ.dispNext)),
-            IsLayeredWalk (k ^ 19) i (i + 1) ρ ∧
-            arrival μ t (k ^ 19) pr J (primaryField ω) 0 W.y₀ +
-                ((kernelCost μ t (primaryField ω) W.pre + kernelCost μ t (primaryField ω) ρ +
-                  kernelCost μ t (primaryField ω) W.post -
-                  (pr.q - deriv (slopeCost μ) t) * W.y₃ : ℝ) : EReal) ≤
-              ((M + Real.log ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t : ℝ) : EReal))
+            (cutSite (k ^ 19) (i + 1) (W.y₂ - boolShift (respShift μ k t) κ.dispNext)),
+            IsLayeredWalk (k ^ 19) i (i + 1) ρ ∧ arrival μ t (k ^ 19) pr J (primaryField ω) 0 W.y₀
+            + ((kernelCost μ t (primaryField ω) W.pre + kernelCost μ t (primaryField ω) ρ +
+            kernelCost μ t (primaryField ω) W.post - (pr.q - deriv (slopeCost μ) t) * W.y₃ : ℝ) :
+            EReal) ≤ ((M + Real.log ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t : ℝ) : EReal))
     (h_continuation_shift_near : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
-    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
-      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      ∃ G : Set RSample, MeasurableSet G ∧
-        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
-        ∀ i : ℕ, i < pr.m → ∀ w : ℤ, |(w : ℝ)| ≤ 2 * ((k : ℝ) ^ 20) ^ 2 → ∃ a c : ℝ,
-          continuation μ t (k ^ 19) pr (primaryField ω) (i + 1) w = (a : EReal) ∧
-          continuation μ t (k ^ 19) pr (primaryField ω) (i + 1) (w + ((respShift μ k t) : ℤ)) = (c :
-          EReal) ∧
+    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t|
+      ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t x → respLayers
+      (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) → (∀
+      J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ
+      ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+      (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → ∃ G : Set RSample, MeasurableSet G ∧ sampleLaw F
+      Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G, ∀ i : ℕ, i < pr.m → ∀ w : ℤ,
+      |(w : ℝ)| ≤ 2 * ((k : ℝ) ^ 20) ^ 2 → ∃ a c : ℝ, continuation μ t (k ^ 19) pr
+      (primaryField ω) (i + 1) w = (a : EReal) ∧ continuation μ t (k ^ 19) pr (primaryField ω)
+      (i + 1) (w + ((respShift μ k t) : ℤ)) = (c : EReal) ∧
           |a - c| ≤ Real.log ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t)
     (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) →
-      ∀ᵐ ω ∂P, (∀ (J : Cls) (i : ℕ), 1 ≤ i → i ≤ pr.m → ∀ y : ℤ,
-          arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊥ ∧ arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊤) ∧
-        (∀ i : ℕ, i ≤ pr.m → ∀ y : ℤ,
-          continuation μ t ((k ^ 19)) pr ω i y ≠ ⊥ ∧ continuation μ t ((k ^ 19)) pr ω i y ≠ ⊤) ∧
-        (∀ (J : Cls) (i : ℕ), i ≤ pr.m → levelMin μ t ((k ^ 19)) pr J ω =
-          ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19)) pr ω i y) ∧
-        (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω =
-          ((groupValue (k ^ 19) pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
-            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)))
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q =
+      respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) → ∀ᵐ ω ∂P, (∀ (J : Cls) (i : ℕ), 1
+      ≤ i → i ≤ pr.m → ∀ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊥ ∧ arrival μ t ((k ^ 19)) pr
+      J ω i y ≠ ⊤) ∧ (∀ i : ℕ, i ≤ pr.m → ∀ y : ℤ, continuation μ t ((k ^ 19)) pr ω i y ≠ ⊥ ∧
+      continuation μ t ((k ^ 19)) pr ω i y ≠ ⊤) ∧ (∀ (J : Cls) (i : ℕ), i ≤ pr.m → levelMin μ t
+      ((k ^ 19)) pr J ω = ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19))
+      pr ω i y) ∧ (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω = ((groupValue (k ^ 19) pr.m pr.q
+      (pr.grp J) (pr.price J) 0 ω - pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t)
+      : ℝ) : EReal)))
     (h_resp_units_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
-      1 ≤ respShift μ k t ∧
-      (respShift μ k t : ℝ) ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 100 : ℝ)) * scaleW μ ((k : ℝ) ^ 20) t ∧
-      c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
-      scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20) t
-      ∧
-      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t
+      ∧ (respShift μ k t : ℝ) ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 100 : ℝ)) * scaleW μ ((k : ℝ) ^ 20) t
+      ∧ c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧ scaleR μ ((k : ℝ) ^ 19) t ≤
+      C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20) t ∧
+      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
-    ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
-      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      ∃ G : Set RSample, MeasurableSet G ∧
-        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
-        ∀ b : ℝ, dStar μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr ω 0 b = 0 := by
+    ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x|
+      ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t x → respLayers (h₀ / 100) k ≤ pr.m → pr.m <
+      2 * respLayers (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) → (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤
+      ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) → (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp
+      .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → ∃ G :
+      Set RSample, MeasurableSet G ∧ sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧
+      ∀ ω ∈ G, ∀ b : ℝ, dStar μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr ω 0 b = 0 := by
   obtain ⟨Bv, hBv, hvals⟩ := h_lagValues_near_lagMin F hU P hP μ hμ h₀ hh₀ hh₀'
   obtain ⟨Bs, _, hshift⟩ := h_continuation_shift_near F hU P hP μ hμ h₀ hh₀ hh₀'
   let A := max Bv Bs
@@ -260,8 +235,7 @@ theorem mass_initial_dStar_zero_of_inputs
   obtain ⟨hsr, htsr⟩ := mass_initial_tail_inter hr hCs.le hCr.le hGs hGr htGs htGr
   obtain ⟨hvsr, htvsr⟩ :=
     mass_initial_tail_inter hr hCv.le (add_nonneg hCs.le hCr.le) hGv hsr htGv htsr
-  have htail : sampleLaw F ((Gv ∩ (Gs ∩ Gr)) ∩ Ga)ᶜ ≤
-      ENNReal.ofReal ((Cv + (Cs + Cr)) * r) := by
+  have htail : sampleLaw F ((Gv ∩ (Gs ∩ Gr)) ∩ Ga)ᶜ ≤ ENNReal.ofReal ((Cv + (Cs + Cr)) * r) := by
     rw [compl_inter]
     exact (measure_union_le _ _).trans (by rw [htGa, add_zero]; exact htvsr)
   refine ⟨_, hvsr.inter hGa, htail, ?_⟩
@@ -280,8 +254,7 @@ theorem mass_initial_dStar_zero_of_inputs
     rw [add_mul, add_mul, one_mul] at h
     dsimp only [u, E]
     linarith only [h]
-  apply mass_dStar_initial_eq_zero hm hn hR hE hleft hright hvp hvm hpu hmu
-    (hH 1 hm)
+  apply mass_dStar_initial_eq_zero hm hn hR hE hleft hright hvp hvm hpu hmu (hH 1 hm)
   · intro w hw
     have hw' : |(w : ℝ)| ≤ 2 * ((k : ℝ) ^ 20) ^ 2 := by
       push_cast [n] at hw

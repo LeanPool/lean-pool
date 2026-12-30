@@ -105,7 +105,7 @@ def IsPieceExtension {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finse
 def complementTotal {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
     {Y : GeometricSystem K n L}
     (extra : ∀ s, s ∈ L → Set (Y.vertex s).carrier) : Cardinal.{u} :=
-  Cardinal.lift #(Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(extra s.1 s.2))
+  Cardinal.lift #(Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(extra s.val s.property))
 
 /-- Two finite labeled tuples have the same type over `X` when a pair of arrows into a
 common system identifies them and commutes with the inclusions of `X`. -/

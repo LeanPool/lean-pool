@@ -14,6 +14,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! # Support-preserving approximation by Lipschitz functions -/
@@ -36,7 +37,7 @@ theorem minorant (c : Continuous f) (k : HasCompactSupport f)
       ∀ x, 0 ≤ g x ∧ g x ≤ f x ∧ f x - ε ≤ g x := by
   obtain ⟨δ,d,h⟩ := Metric.uniformContinuous_iff.mp
     (c.uniformContinuous_of_tendsto_cocompact k.is_zero_at_infty) ε p
-  obtain ⟨C,j⟩ := k.exists_bound_of_continuous c
+  obtain ⟨C, j⟩ := c.bddAbove_range_of_hasCompactSupport k
   let L := |C| / δ
   have b : 0 ≤ L := by unfold L; positivity
   let g (x : X) := ⨅ y, f y + L * dist x y
@@ -61,8 +62,7 @@ theorem minorant (c : Continuous f) (k : HasCompactSupport f)
     linarith [mul_nonneg b (dist_nonneg (x := x) (y := y))]
   have m := mul_le_mul_of_nonneg_left i b
   rw [show L * δ = |C| from div_mul_cancel₀ _ d.ne'] at m
-  have q := j x
-  rw [Real.norm_eq_abs,abs_of_nonneg (n x)] at q
+  have q : f x ≤ C := j (mem_range_self x)
   linarith [n y,le_abs_self C]
 
 

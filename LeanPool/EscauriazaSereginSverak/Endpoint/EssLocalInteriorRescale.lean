@@ -97,6 +97,38 @@ private theorem exists_regular_slab_rescale_radius
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   exact ⟨r, hr, hr1, hrδ, hrt, hrt', hta, htb⟩
 
+/-- The closure of a Euclidean ball is compact. -/
+private theorem isCompact_closure_vec3Ball_zero (ρ : ℝ) :
+    IsCompact (closure (vec3Ball (0 : Vec3) ρ)) := by
+  have hbd : Bornology.IsBounded (vec3Ball (0 : Vec3) ρ) := by
+    refine (Metric.isBounded_closedBall (x := (0 : Vec3)) (r := ρ)).subset ?_
+    intro y hy
+    rw [Metric.mem_closedBall, dist_eq_norm]
+    exact (norm_le_vec3EuclideanNorm _).trans (le_of_lt hy)
+  exact hbd.isCompact_closure
+
+/-- A nonnegative multiple of the third basis vector has that multiple as its norm. -/
+private theorem vec3EuclideanNorm_third_axis {c : ℝ} (hc : 0 ≤ c) :
+    vec3EuclideanNorm (fun i : Fin 3 => if i = 2 then c else 0) = c := by
+  unfold vec3EuclideanNorm
+  rw [Fin.sum_univ_three]
+  simp only [show ((0 : Fin 3) = 2) = False by decide,
+    show ((1 : Fin 3) = 2) = False by decide, ite_false, ite_true]
+  rw [show (0 : ℝ) ^ 2 + 0 ^ 2 + c ^ 2 = c ^ 2 by ring, Real.sqrt_sq hc]
+
+/-- A parabolic scaling is quasi-measure-preserving. -/
+private theorem quasiMeasurePreserving_scalingParabolic {r : ℝ} (hr : 0 < r)
+    (z₀ : ParabolicPoint) :
+    QuasiMeasurePreserving (CKN.scalingParabolic r z₀)
+      (volume : Measure ParabolicPoint) (volume : Measure ParabolicPoint) := by
+  have hmeas : Measurable (CKN.scalingParabolic r z₀) := by
+    change Measurable (fun z : Vec3 × ℝ => (z₀.1 + r • z.1, z₀.2 + r ^ 2 * z.2))
+    exact (measurable_const.add (measurable_fst.const_smul r)).prodMk
+      (measurable_const.add (measurable_snd.const_mul _))
+  refine ⟨hmeas.aemeasurable, ?_⟩
+  rw [CKN.map_scalingParabolic r hr]
+  exact Measure.smul_absolutelyContinuous
+
 /-- Near a time at which closed balls times short intervals consist of regular
 points, the weak vorticity of a global suitable solution vanishes on any ball
 of radius larger than `R₂`, provided it vanishes on the half-space
@@ -122,14 +154,8 @@ theorem essLocal_regularSlab_vorticityZero
   let K : Set ParabolicPoint :=
     closure (vec3Ball (0 : Vec3) (ρ + 1)) ×ˢ Icc (t₀ - δ / 2) (t₀ + δ / 2)
   have hKcpt : IsCompact K := by
-    have hball : IsCompact (closure (vec3Ball (0 : Vec3) (ρ + 1))) := by
-      have hbd : Bornology.IsBounded (vec3Ball (0 : Vec3) (ρ + 1)) := by
-        refine (Metric.isBounded_closedBall (x := (0 : Vec3)) (r := ρ + 1)).subset ?_
-        intro y hy
-        rw [Metric.mem_closedBall, dist_eq_norm]
-        exact (norm_le_vec3EuclideanNorm _).trans (le_of_lt hy)
-      exact hbd.isCompact_closure
-    have hprod := hball.prod (isCompact_Icc (a := t₀ - δ / 2) (b := t₀ + δ / 2))
+    have hprod := (isCompact_closure_vec3Ball_zero (ρ + 1)).prod
+      (isCompact_Icc (a := t₀ - δ / 2) (b := t₀ + δ / 2))
     exact (parabolicHomeomorph.isCompact_preimage).2 hprod
   have hKreg : K ⊆ regularPointLocus (Ioo (-12 : ℝ) 0) U := by
     rintro z ⟨hz1, hz2, hz3⟩
@@ -148,33 +174,18 @@ theorem essLocal_regularSlab_vorticityZero
   have hTapply (z : ParabolicPoint) : T z = (r • z.1, t₀ + r ^ 2 * z.2) := by
     change ((0 : Vec3) + r • z.1, t₀ + r ^ 2 * z.2) = _
     rw [zero_add]
-  have hTmeas : Measurable T := by
-    change Measurable (fun z : Vec3 × ℝ => ((0 : Vec3) + r • z.1, t₀ + r ^ 2 * z.2))
-    exact (measurable_const.add (measurable_fst.const_smul r)).prodMk
-      (measurable_const.add (measurable_snd.const_mul _))
   have hTqmp : QuasiMeasurePreserving T (volume : Measure ParabolicPoint)
       (volume : Measure ParabolicPoint) :=
-    ⟨hTmeas.aemeasurable, by
-      change Measure.map (CKN.scalingParabolic r z₀) volume ≪ volume
-      rw [CKN.map_scalingParabolic r hr]
-      exact Measure.smul_absolutelyContinuous⟩
+    quasiMeasurePreserving_scalingParabolic hr z₀
   let z₁ : ParabolicPoint := ((0 : Vec3), -(r⁻¹ ^ 2 * t₀))
   let Tinv : ParabolicPoint → ParabolicPoint := CKN.scalingParabolic r⁻¹ z₁
   have hTinvapply (w : ParabolicPoint) :
       Tinv w = (r⁻¹ • w.1, -(r⁻¹ ^ 2 * t₀) + r⁻¹ ^ 2 * w.2) := by
     change ((0 : Vec3) + r⁻¹ • w.1, -(r⁻¹ ^ 2 * t₀) + r⁻¹ ^ 2 * w.2) = _
     rw [zero_add]
-  have hTinvmeas : Measurable Tinv := by
-    change Measurable (fun z : Vec3 × ℝ =>
-      ((0 : Vec3) + r⁻¹ • z.1, -(r⁻¹ ^ 2 * t₀) + r⁻¹ ^ 2 * z.2))
-    exact (measurable_const.add (measurable_fst.const_smul r⁻¹)).prodMk
-      (measurable_const.add (measurable_snd.const_mul _))
   have hTinvqmp : QuasiMeasurePreserving Tinv (volume : Measure ParabolicPoint)
       (volume : Measure ParabolicPoint) :=
-    ⟨hTinvmeas.aemeasurable, by
-      change Measure.map (CKN.scalingParabolic r⁻¹ z₁) volume ≪ volume
-      rw [CKN.map_scalingParabolic r⁻¹ (inv_pos.mpr hr)]
-      exact Measure.smul_absolutelyContinuous⟩
+    quasiMeasurePreserving_scalingParabolic (inv_pos.mpr hr) z₁
   have hTTinv (w : ParabolicPoint) : T (Tinv w) = w := by
     rw [hTapply, hTinvapply]
     refine Prod.ext ?_ ?_
@@ -237,13 +248,8 @@ theorem essLocal_regularSlab_vorticityZero
   -- the seed of the rescaled solution
   let c : ℝ := (R₂ + ρ) / 2
   let y₀ : Vec3 := fun i => if i = 2 then c else 0
-  have hy₀norm : vec3EuclideanNorm y₀ = c := by
-    have hc : 0 ≤ c := by positivity
-    unfold vec3EuclideanNorm
-    rw [Fin.sum_univ_three]
-    simp only [y₀, show ((0 : Fin 3) = 2) = False by decide,
-      show ((1 : Fin 3) = 2) = False by decide, ite_false, ite_true]
-    rw [show (0 : ℝ) ^ 2 + 0 ^ 2 + c ^ 2 = c ^ 2 by ring, Real.sqrt_sq hc]
+  have hy₀norm : vec3EuclideanNorm y₀ = c :=
+    vec3EuclideanNorm_third_axis (by positivity)
   let εU : ℝ := (ρ - R₂) / 2
   have hεU : 0 < εU := by
     have : 0 < ρ - R₂ := by linarith only [hρ]

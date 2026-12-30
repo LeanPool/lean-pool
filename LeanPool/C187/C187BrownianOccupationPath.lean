@@ -52,7 +52,7 @@ private theorem measurable_roundedCoordinate (n : ℕ) : Measurable (roundedCoor
   exact h.comp (((measurable_gridIndex n).comp measurable_fst).prodMk measurable_snd)
 
 private theorem roundedTime_dist_le (n : ℕ) (t : ℝ≥0) :
-    (nndist (gridTime n (gridIndex n t) : ℝ) (t : ℝ) : ℝ) ≤ (1 / 32 : ℝ) ^ n := by
+    (nnDist (gridTime n (gridIndex n t) : ℝ) (t : ℝ) : ℝ) ≤ (1 / 32 : ℝ) ^ n := by
   let s : ℝ := (32 : ℝ) ^ n
   have hs : 0 < s := by dsimp [s]; positivity
   have hfloor : (gridIndex n t : ℝ) ≤ (t : ℝ) * s :=
@@ -61,7 +61,7 @@ private theorem roundedTime_dist_le (n : ℕ) (t : ℝ≥0) :
     Nat.lt_floor_add_one _
   have hle : (gridIndex n t : ℝ) / s ≤ (t : ℝ) :=
     (div_le_iff₀ hs).2 hfloor
-  rw [coe_nndist, Real.dist_eq]
+  rw [coe_nnDist, Real.dist_eq]
   change |(gridIndex n t : ℝ) / s - (t : ℝ)| ≤ (1 / 32 : ℝ) ^ n
   rw [abs_of_nonpos (sub_nonpos.mpr hle), neg_sub, div_pow, one_pow]
   apply (le_div_iff₀ hs).2
@@ -92,7 +92,7 @@ private theorem unitGaussianTailBase :
 private theorem measure_badApproximation_le (t : ℝ≥0) (n : ℕ) :
     brownianCylinderMeasure (badApproximation t n) ≤ (2⁻¹ : ℝ≥0∞) ^ n := by
   let s := gridTime n (gridIndex n t)
-  let v := nndist (s : ℝ) (t : ℝ)
+  let v := nnDist (s : ℝ) (t : ℝ)
   have hLaw := brownianCoordinate_isPreBrownianReal.hasLaw_sub s t
   have hm : MeasurableSet {x : ℝ | errorCutoff n ≤ |x|} :=
     measurableSet_le measurable_const continuous_abs.measurable
@@ -107,7 +107,7 @@ private theorem measure_badApproximation_le (t : ℝ≥0) (n : ℕ) :
       ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (roundedTime_dist_le n t) (sq_nonneg _))
     _ = ENNReal.ofReal (1 / 8 : ℝ) ^ n := by
       rw [cutoffRatio, ENNReal.ofReal_pow (by norm_num)]
-    _ ≤ _ := pow_le_pow_left' unitGaussianTailBase _
+    _ ≤ _ := pow_le_pow_left unitGaussianTailBase _
 
 private theorem ae_tendsto_roundedCoordinate (t : ℝ≥0) :
     ∀ᵐ ω ∂brownianCylinderMeasure,

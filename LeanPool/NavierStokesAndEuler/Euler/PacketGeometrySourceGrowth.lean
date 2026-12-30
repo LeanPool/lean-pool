@@ -34,7 +34,7 @@ def growthProfile : C(Icc (0 : ℝ) D.T,ℝ) where
   toFun t := Z ((G.a/G.ε)*t)
   continuous_toFun := (continuous_iff_continuousAt.mpr
     (fun t => (H.Z_derivative t).continuousAt)).comp
-      (continuous_const.mul continuous_subtype_val)
+      (continuous_const.mul continuous_subtypeVal)
 
 theorem growthProfile_eq_physical (t : Icc (0 : ℝ) D.T) :
     growthProfile D G H t = physicalProfile Z G.t₀ G.a G.ε (G.t₀+t) := by
@@ -62,9 +62,9 @@ theorem physicalGrowth_of_geometry
     (hinterval : G.S = Icc G.t₀ (G.t₀ + D.T))
     (hhorizon : G.time G.H = G.t₀ + D.T)
     (hstrain : ∀ (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.M x (G.t₀ + t) = D.M.field t x.1)
+      G.M x (G.t₀ + t) = D.M.field t x.val)
     (hnormal : ∀ (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.r x (G.t₀ + t) = D.normal.field t x.1) :
+      G.r x (G.t₀ + t) = D.normal.field t x.val) :
     PhysicalGrowth D Ω (growthProfile D G H) (growthConstant G) := by
   intro x hx w hw hw0 t s hst
   let ξ : {x : Space // x ∈ Ω} := ⟨x,hx⟩
@@ -106,9 +106,9 @@ theorem exists_growth_of_geometry
     (hinterval : G.S = Icc G.t₀ (G.t₀ + D.T))
     (hhorizon : G.time G.H = G.t₀ + D.T)
     (hstrain : ∀ (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.M x (G.t₀ + t) = D.M.field t x.1)
+      G.M x (G.t₀ + t) = D.M.field t x.val)
     (hnormal : ∀ (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.r x (G.t₀ + t) = D.normal.field t x.1) :
+      G.r x (G.t₀ + t) = D.normal.field t x.val) :
     ∃ (g : C(Icc (0 : ℝ) D.T,ℝ)) (C : ℝ),
       (∀ t, 0 < g t) ∧ g ⟨0,le_rfl,D.T_pos.le⟩=1 ∧ 0 < C ∧ PhysicalGrowth D Ω g C := by
   obtain ⟨F,F₁,Z,Z₁,H⟩ := G.exists_geometry

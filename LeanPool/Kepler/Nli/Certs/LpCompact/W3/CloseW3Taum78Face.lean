@@ -146,7 +146,8 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
             have hp := fermat9_y56_taum_disj_of_analytic ⟨(-381 : Int), 999⟩ ⟨(6154 : Int), 3124⟩
               (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int),
               0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩) (by decide) b [(1, 2)] t (fun z hz =>
-              ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3 hea hchk x hmem (fun p hp => by
+              ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+                  hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea hchk x hmem (fun p hp => by
               simp only [List.mem_singleton] at hp; subst hp; exact h23)
             rcases hp with h | h | h
             · left; simpa [cleanDerivLinTarget, muTarget, uy2Target, Fin.val_zero, Fin.val_one,
@@ -228,8 +229,9 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok
     have hp := fermat5_slot2_taum_disj_of_analytic ⟨(-381 : Int), 999⟩ ⟨(6154 : Int), 3124⟩ (vec6
       ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 :
-      Int), 999⟩ ⟨(-381 : Int), 999⟩) (by decide) b [] t (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1,
-      hc.1 z hz 2⟩) hu1 hu2 hu3 hea hchk x hmem (fun _ h => by cases h)
+      Int), 999⟩ ⟨(-381 : Int), 999⟩) (by decide) b [] t (fun z hz =>
+          ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+      hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea hchk x hmem (fun _ h => by cases h)
     rcases hp with h | h | h | h | h
     · left; simpa [cleanDerivLinTarget, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using
       h
@@ -321,7 +323,8 @@ private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok
     have hp := eulerTaum0_pos_of_analytic ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533
       : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)
-      none b (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3 hea [(1, 2)] t hchk x
+      none b (fun z hz => ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+          hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea [(1, 2)] t hchk x
       hmem (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8
@@ -352,7 +355,8 @@ private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok
     have hp := eulerTaum0_pos_of_analytic ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533
       : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)
-      none b (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3 hea [] t hchk x hmem
+      none b (fun z hz => ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+          hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea [] t hchk x hmem
       (fun _ h => by cases h) trivial
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8
@@ -383,7 +387,8 @@ private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok
     have hp := eulerTaum0_pos_of_analytic ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533
       : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)
-      none b (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3 hea [(1, 2)] t hchk x
+      none b (fun z hz => ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+          hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea [(1, 2)] t hchk x
       hmem (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8

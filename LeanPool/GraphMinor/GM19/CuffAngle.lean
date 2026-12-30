@@ -31,9 +31,9 @@ open Set Topology GraphMinor.Surface Real
 variable {T : Type*} [TopologicalSpace T]
 
 theorem continuous_cuffAngle {c : Set T} (f : Circle ≃ₜ c) : Continuous (cuffPoint f) :=
-  continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+  continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
 
-theorem cuffAngle_mem {c : Set T} (f : Circle ≃ₜ c) (t : ℝ) : cuffPoint f t ∈ c := (f _).2
+theorem cuffAngle_mem {c : Set T} (f : Circle ≃ₜ c) (t : ℝ) : cuffPoint f t ∈ c := (f _).property
 
 theorem cuffAngle_add_two_pi {c : Set T} (f : Circle ≃ₜ c) (t : ℝ) : cuffPoint f (t + 2 * π)
   = cuffPoint f t := by
@@ -261,8 +261,8 @@ theorem exists_angle_of_line [T2Space T] {c L : Set T} {a b : T} (hc : IsOArc c)
       · exact absurd h.symm (key₃ ⟨ht.1, h₂⟩ ⟨not_le.1 h₁, hs.2⟩)
       · exact key₂ ⟨not_le.1 h₁, hs.2.le⟩ ⟨not_le.1 h₂, ht.2.le⟩ h
   -- The circle as a quotient of `[0, 2π]`.
-  let q : Icc 0 (2 * π) → Circle := fun t ↦ Circle.exp t.1
-  have hqc : Continuous q := Circle.exp.continuous.comp continuous_subtype_val
+  let q : Icc 0 (2 * π) → Circle := fun t ↦ Circle.exp t.val
+  have hqc : Continuous q := Circle.exp.continuous.comp continuous_subtypeVal
   have hqs : Function.Surjective q := fun z ↦ by
     obtain ⟨t, rfl⟩ := Circle.exp_surjective z
     obtain ⟨n, hn⟩ := (existsUnique_add_zsmul_mem_Ico (mul_pos two_pos hpi) t 0).exists
@@ -272,10 +272,10 @@ theorem exists_angle_of_line [T2Space T] {c L : Set T} {a b : T} (hc : IsOArc c)
   have : CompactSpace (Icc (0 : ℝ) (2 * π)) := isCompact_iff_compactSpace.1 isCompact_Icc
   let qc : C(Icc (0 : ℝ) (2 * π), Circle) := ⟨q, hqc⟩
   have hq : Topology.IsQuotientMap qc := hqc.isClosedMap.isQuotientMap hqc hqs
-  have hpq : ∀ s t : Icc 0 (2 * π), q s = q t → p s.1 = p t.1 := fun s t h ↦ by
+  have hpq : ∀ s t : Icc 0 (2 * π), q s = q t → p s.val = p t.val := fun s t h ↦ by
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.1 h
-    have hs := s.2
-    have ht := t.2
+    have hs := s.property
+    have ht := t.property
     have h₁ : (m : ℝ) * (2 * π) ≤ 2 * π := by linarith [hs.1, hs.2, ht.1, ht.2]
     have h₂ : -(2 * π) ≤ (m : ℝ) * (2 * π) := by linarith [hs.1, hs.2, ht.1, ht.2]
     have h₃ : (m : ℝ) ≤ 1 := by nlinarith
@@ -283,19 +283,19 @@ theorem exists_angle_of_line [T2Space T] {c L : Set T} {a b : T} (hc : IsOArc c)
     have h₃' : m ≤ 1 := by exact_mod_cast h₃
     have h₄' : -1 ≤ m := by exact_mod_cast h₄
     obtain rfl | rfl | rfl : m = -1 ∨ m = 0 ∨ m = 1 := by omega
-    · have hs0 : s.1 = 0 := by push_cast at hm; linarith [hs.1, ht.2]
-      have ht1 : t.1 = 2 * π := by push_cast at hm; linarith [hs.1, ht.2]
+    · have hs0 : s.val = 0 := by push_cast at hm; linarith [hs.1, ht.2]
+      have ht1 : t.val = 2 * π := by push_cast at hm; linarith [hs.1, ht.2]
       rw [hs0, ht1, hp0, hp2]
     · congr 1
       simpa using hm
-    · have hs1 : s.1 = 2 * π := by push_cast at hm; linarith [hs.2, ht.1]
-      have ht0 : t.1 = 0 := by push_cast at hm; linarith [hs.2, ht.1]
+    · have hs1 : s.val = 2 * π := by push_cast at hm; linarith [hs.2, ht.1]
+      have ht0 : t.val = 0 := by push_cast at hm; linarith [hs.2, ht.1]
       rw [hs1, ht0, hp0, hp2]
-  let Gc : C(Icc (0 : ℝ) (2 * π), c) := ⟨fun t ↦ ⟨p t.1, hmem t.1 t.2⟩, by
-    exact (hpc.comp continuous_subtype_val).subtype_mk _⟩
+  let Gc : C(Icc (0 : ℝ) (2 * π), c) := ⟨fun t ↦ ⟨p t.val, hmem t.val t.property⟩, by
+    exact (hpc.comp continuous_subtypeVal).subtype_mk _⟩
   have hfac : Function.FactorsThrough Gc qc := fun s t h ↦ Subtype.ext (hpq s t h)
   let G : C(Circle, c) := hq.lift Gc hfac
-  have hG : ∀ t : Icc (0 : ℝ) (2 * π), G (q t) = ⟨p t.1, hmem t.1 t.2⟩ := fun t ↦ by
+  have hG : ∀ t : Icc (0 : ℝ) (2 * π), G (q t) = ⟨p t.val, hmem t.val t.property⟩ := fun t ↦ by
     have := DFunLike.congr_fun (hq.lift_comp Gc hfac) t
     exact this
   have hGb : Function.Bijective G := by
@@ -319,20 +319,21 @@ theorem exists_angle_of_line [T2Space T] {c L : Set T} {a b : T} (hc : IsOArc c)
       exact congrArg Circle.exp this
     · rintro ⟨z, hz⟩
       rw [← hun] at hz
-      have hsur₁ : ∀ r : unitInterval, ∃ t : Icc (0 : ℝ) (2 * π), p t.1 = u r := fun r ↦ by
-        have hm : r.1 * π ∈ Icc 0 π := ⟨mul_nonneg r.2.1 hpi.le, by nlinarith [r.2.2]⟩
-        refine ⟨⟨r.1 * π, hm.1, by linarith [hm.2]⟩, ?_⟩
+      have hsur₁ : ∀ r : unitInterval, ∃ t : Icc (0 : ℝ) (2 * π), p t.val = u r := fun r ↦ by
+        have hm : r.val * π ∈ Icc 0 π := ⟨mul_nonneg r.property.1 hpi.le,
+            by nlinarith [r.property.2]⟩
+        refine ⟨⟨r.val * π, hm.1, by linarith [hm.2]⟩, ?_⟩
         rw [hp₁ _ hm]
         congr 1
         ext
         simp [hpi']
-      have hsur₂ : ∀ r : unitInterval, ∃ t : Icc (0 : ℝ) (2 * π), p t.1 = v r := fun r ↦ by
-        rcases eq_or_lt_of_le r.2.2 with h | h
+      have hsur₂ : ∀ r : unitInterval, ∃ t : Icc (0 : ℝ) (2 * π), p t.val = v r := fun r ↦ by
+        rcases eq_or_lt_of_le r.property.2 with h | h
         · have hr : r = 1 := Subtype.ext h
           obtain ⟨t, ht⟩ := hsur₁ 1
           exact ⟨t, by rw [hr, ht, h2.one]⟩
-        · have hm : (2 - r.1) * π ∈ Ioc π (2 * π) := ⟨by nlinarith, by nlinarith [r.2.1]⟩
-          refine ⟨⟨(2 - r.1) * π, by linarith [hm.1], hm.2⟩, ?_⟩
+        · have hm : (2 - r.val) * π ∈ Ioc π (2 * π) := ⟨by nlinarith, by nlinarith [r.property.1]⟩
+          refine ⟨⟨(2 - r.val) * π, by linarith [hm.1], hm.2⟩, ?_⟩
           rw [hp₂ _ hm]
           congr 1
           ext
@@ -360,7 +361,7 @@ theorem exists_angle_of_line [T2Space T] {c L : Set T} {a b : T} (hc : IsOArc c)
       rw [hf t ⟨ht.1, by linarith [ht.2]⟩, hp₁ t ht]
       exact mem_range_self _
     · rintro ⟨r, rfl⟩
-      have hm : r.1 * π ∈ Icc 0 π := ⟨mul_nonneg r.2.1 hpi.le, by nlinarith [r.2.2]⟩
+      have hm : r.val * π ∈ Icc 0 π := ⟨mul_nonneg r.property.1 hpi.le, by nlinarith [r.property.2]⟩
       refine ⟨_, hm, ?_⟩
       rw [hf _ ⟨hm.1, by linarith [hm.2]⟩, hp₁ _ hm]
       congr 1

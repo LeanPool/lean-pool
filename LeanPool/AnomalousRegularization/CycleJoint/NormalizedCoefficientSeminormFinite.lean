@@ -79,7 +79,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_drift_window_congr {ν a b : ℝ}
     {v v' : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A : ∀ i j, (o : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (o.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+      PiLp 2 (fun _ : DerivativeWord2 (o.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
     {g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i)}

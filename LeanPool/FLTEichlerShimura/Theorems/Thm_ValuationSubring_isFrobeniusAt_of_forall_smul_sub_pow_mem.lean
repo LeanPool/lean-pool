@@ -105,16 +105,16 @@ private theorem ψ_mem_maximalIdeal {z : 𝓞 (AlgebraicClosure ℚ)} (hz : z �
     ψ hA z ∈ IsLocalRing.maximalIdeal A := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   rintro ⟨u, hu⟩
-  have hinvA : ((u⁻¹ : Aˣ) : A).1 ∈ A := ((u⁻¹ : Aˣ) : A).2
+  have hinvA : ((u⁻¹ : Aˣ) : A).val ∈ A := ((u⁻¹ : Aˣ) : A).property
   obtain ⟨s, hs, a, hsa⟩ := (hA _).1 hinvA
   apply hs
-  have hzu : (z : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).1 = 1 := by
+  have hzu : (z : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).val = 1 := by
     have := congrArg (fun v : A => (v : AlgebraicClosure ℚ)) u.mul_inv
     simpa [hu] using this
   have hs_eq : (s : AlgebraicClosure ℚ) = z * a := by
-    calc (s : AlgebraicClosure ℚ) = s * ((z : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).1) := by
+    calc (s : AlgebraicClosure ℚ) = s * ((z : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).val) := by
           rw [hzu, mul_one]
-      _ = z * ((s : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).1) := by ring
+      _ = z * ((s : AlgebraicClosure ℚ) * ((u⁻¹ : Aˣ) : A).val) := by ring
       _ = z * a := by rw [hsa]
   have : s = z * a := NumberField.RingOfIntegers.coe_injective (by simpa using hs_eq)
   exact this ▸ Qt.mul_mem_right a hz
@@ -169,7 +169,7 @@ private theorem smul_residue {τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClo
     exact ψ_mem_maximalIdeal hA (hfrob x)
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective y
   change g • IsLocalRing.residue A r = IsLocalRing.residue A r ^ ℓ
-  obtain ⟨s, hs, a, hsa⟩ := (hA _).1 r.2
+  obtain ⟨s, hs, a, hsa⟩ := (hA _).1 r.property
   have hsr : ψ hA s * r = ψ hA a := Subtype.ext hsa
   have hu : IsLocalRing.residue A (ψ hA s) ≠ 0 := by
     rw [Ne, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,

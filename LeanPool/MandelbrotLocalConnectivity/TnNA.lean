@@ -153,7 +153,7 @@ theorem exists_circ {u : ℂ → ℝ} (hu : ContinuousOn u {ζ | 0 < ζ.re}) {a 
         Ioo_mem_nhds (by have := (hρ x hx).1; linarith) (by have := (hρ x hx).1; linarith)
     classical
     refine ⟨_, t.image Subtype.val, rfl, fun x hx => ?_, fun x hx => ?_⟩
-    · obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 hx; exact y.2
+    · obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 hx; exact y.property
     · obtain ⟨y, hy, hy'⟩ := mem_iUnion₂.1 (h2 hx)
       exact mem_iUnion₂.2 ⟨y, Finset.mem_image_of_mem _ hy, hy'⟩
   classical

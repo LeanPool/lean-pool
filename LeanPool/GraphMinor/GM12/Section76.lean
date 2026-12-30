@@ -142,7 +142,7 @@ theorem atom_eq_or_eq_region_of_U_subset {Γ Γ' : Drawing S}
         rw [disjoint_iff_inter_eq_empty]
         by_contra hne
         exact heq_r' (atom_eq_of_inter_nonempty (Or.inr ha'R) (Or.inr hr')
-          (nonempty_iff_ne_empty.mpr hne))
+          (ne_empty_iff_nonempty.mp hne))
       have ha'_off : a' ⊆ univ \ Γ.U := by
         intro y hya'
         refine ⟨mem_univ y, fun hyU => ?_⟩

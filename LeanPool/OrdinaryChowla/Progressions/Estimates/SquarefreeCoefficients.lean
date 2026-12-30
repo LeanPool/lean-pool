@@ -29,9 +29,9 @@ variable {ι L : Type*} [AddCommGroup L] [Module ℚ L]
 noncomputable def squarefreeCoefficients : VectorPolynomial ι ℚ L →ₗ[ℚ] (SquarefreeIndex ι →
     L) where
   toFun p a := coefficients p a.val
-  map_add' p q := by ext a; simp only [map_add, Finsupp.add_apply, Pi.add_apply]
+  map_add' p q := by ext a; simp only [map_add, add_apply, Pi.add_apply]
   map_smul' r p := by
-    ext a; simp only [map_smul, Finsupp.smul_apply, Pi.smul_apply, RingHom.id_apply]
+    ext a; simp only [map_smul, smul_apply, Pi.smul_apply, RingHom.id_apply]
 
 @[simp] theorem squarefreeCoefficients_apply (p : VectorPolynomial ι ℚ L) (a : SquarefreeIndex ι) :
     squarefreeCoefficients p a = coefficients p a.val := rfl

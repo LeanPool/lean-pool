@@ -82,7 +82,7 @@ private theorem rowMain :
   constructor
   · intro hx
     obtain ⟨a, rfl⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hx
-    exact a.2
+    exact a.property
   · intro hx
     exact v.heightOneSpectrum.valuation_le_one (⟨x, hx⟩ : v.toValuationSubring)
 

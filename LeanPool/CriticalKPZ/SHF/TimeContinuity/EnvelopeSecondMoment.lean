@@ -291,8 +291,7 @@ private theorem firstExponentialPairing_profile_ae (ϑ : ℝ) {N : ℕ} (hN : 1 
   simpa only [f, a, b] using hprofile.symm
 
 private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
-    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ T →
-      Integrable (fun ω =>
+    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ T → Integrable (fun ω =>
         (∫ x, Real.exp (-‖x‖) ∂((polymerMeasure ϑ N s t ω).map Prod.fst)) ^ 2)
         disorderLaw ∧
       ∫ ω, (∫ x, Real.exp (-‖x‖)
@@ -301,8 +300,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
   have hH : 0 < H := by dsimp [H]; linarith [le_max_right T 0]
   obtain ⟨C₀, hC₀⟩ := OnePoint.sigmaSq_secondMoment_le_uniform |ϑ| H
   have hN : ∀ᶠ N : ℕ in atTop, 2 ≤ N := Filter.eventually_atTop.2 ⟨2, fun _ h => h⟩
-  let C : ℝ := 64 + 32 * H *
-    (max C₀ 0 / Real.log (1 + 1 / H))
+  let C : ℝ := 64 + 32 * H * (max C₀ 0 / Real.log (1 + 1 / H))
   have hden : 0 < Real.log (1 + 1 / H) := by
     apply Real.log_pos
     have : 0 < 1 / H := one_div_pos.mpr hH
@@ -327,8 +325,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
   have hround := evenCeil_duration_error hsN htN
   have hLround : |(L : ℝ) - (N : ℝ) * (t - s)| < 2 := by
     have heq : (L : ℝ) - (N : ℝ) * (t - s) =
-        (evenCeil ((N : ℝ) * t) : ℝ) - evenCeil ((N : ℝ) * s) -
-          ((N : ℝ) * t - (N : ℝ) * s) := by
+        (evenCeil ((N : ℝ) * t) : ℝ) - evenCeil ((N : ℝ) * s) - ((N : ℝ) * t - (N : ℝ) * s) := by
       rw [hLcast]
       dsimp [a, b]
       ring
@@ -369,8 +366,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
     rw [Polymer.integral_profileP2Fun_summable (criticalBeta ϑ N) a b ν (fun _ => 1)
       hνabs 1 zero_le_one (fun _ => by simp)]
     simp only [mul_one, Polymer.tsum_srwKernel]
-  have hGsecond : (∫ ω, G ω ^ 2 ∂disorderLaw) = Var[G; disorderLaw] +
-      (∑' w, ν w) ^ 2 := by
+  have hGsecond : (∫ ω, G ω ^ 2 ∂disorderLaw) = Var[G; disorderLaw] + (∑' w, ν w) ^ 2 := by
     have hpow : (fun ω => G ω ^ 2) = G ^ 2 := rfl
     rw [hpow, variance_eq_sub hGmem, hGmean]
     ring
@@ -385,8 +381,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
     rw [hshift]
     exact ((Smoothing.measurePreserving_shiftEnvironment a).variance_fun_comp
       hFmeas.aemeasurable).symm
-  have hvariance := MomentBounds.variance_profileP2Fun_bounds
-    (criticalBeta ϑ N) L ν hν0 hνsum
+  have hvariance := MomentBounds.variance_profileP2Fun_bounds (criticalBeta ϑ N) L ν hν0 hνsum
   have hqnonneg : 0 ≤ Polymer.sigmaSq (criticalBeta ϑ N) *
       Renewal.freeSecondMoment (criticalBeta ϑ N) L := by
     apply mul_nonneg
@@ -394,13 +389,10 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
       exact sub_nonneg.mpr (Real.one_le_exp (sq_nonneg _))
     · rw [Renewal.freeSecondMoment]
       exact integral_nonneg fun ω => sq_nonneg _
-  have hgreen0 : 0 ≤ MomentBounds.greenEnergy L ν :=
-    MomentBounds.greenEnergy_nonneg L ν hν0
+  have hgreen0 : 0 ≤ MomentBounds.greenEnergy L ν := MomentBounds.greenEnergy_nonneg L ν hν0
   have hK : 0 ≤ 4 / (N : ℝ) := by positivity
-  have hgreen : MomentBounds.greenEnergy L ν ≤
-      (L : ℝ) * (4 / (N : ℝ)) * 8 :=
-    greenEnergy_le_of_profile_cell_bound ν hν0 hνsum 8 (4 / (N : ℝ))
-      hνmass hK hνbound
+  have hgreen : MomentBounds.greenEnergy L ν ≤ (L : ℝ) * (4 / (N : ℝ)) * 8 :=
+    greenEnergy_le_of_profile_cell_bound ν hν0 hνsum 8 (4 / (N : ℝ)) hνmass hK hνbound
   have hratio : (L : ℝ) / N ≤ H := (div_le_iff₀ hNpos).2 (by nlinarith [hLupper])
   have hgreenScale : (L : ℝ) * (4 / (N : ℝ)) * 8 ≤ 32 * H := by
     calc
@@ -408,8 +400,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
         field_simp [ne_of_gt hNpos]
         ring
       _ ≤ 32 * H := mul_le_mul_of_nonneg_left hratio (by norm_num)
-  have hvarBound : Var[F; disorderLaw] ≤
-      32 * H * (max C₀ 0 / Real.log (1 + 1 / H)) := by
+  have hvarBound : Var[F; disorderLaw] ≤ 32 * H * (max C₀ 0 / Real.log (1 + 1 / H)) := by
     by_cases hLpos : 1 ≤ L
     · have hLrealpos : 0 < (L : ℝ) := by exact_mod_cast (show 0 < L by omega)
       have hlogCompare : Real.log (1 + 1 / H) ≤ Real.log (1 + (N : ℝ) / L) := by
@@ -419,8 +410,7 @@ private theorem firstExponentialPairing_sq_integral_bounded (ϑ T : ℝ) :
             apply (div_le_div_iff₀ hH hLrealpos).2
             nlinarith [hLupper]
           linarith
-      have hdenL : 0 < Real.log (1 + (N : ℝ) / L) :=
-        lt_of_lt_of_le hden hlogCompare
+      have hdenL : 0 < Real.log (1 + (N : ℝ) / L) := lt_of_lt_of_le hden hlogCompare
       have hscaleMoment : Polymer.sigmaSq (criticalBeta ϑ N) *
           Renewal.freeSecondMoment (criticalBeta ϑ N) L ≤
           C₀ / Real.log (1 + (N : ℝ) / L) := by

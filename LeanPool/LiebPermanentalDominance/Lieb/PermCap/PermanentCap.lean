@@ -400,27 +400,21 @@ Let `A` be an `n × n` correlation matrix with eigenvalues `α`, and `p ⊢ n` a
 `c_φ = (-log (1 - ρ) - ρ) / ρ²` and `tilde(α)_j = min(α_j, M₁)`. Then
 `log I_p(A) ≤ (1/2) √n log n + log (2π) √n + n c_φ β₂ + c_φ β₂ ∑_j (tilde(α)_j - 1)²
   + ∑_{α_j > M₁} (W log (α_j / M₁) - (α_j - M₁))`. -/
-theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ}
-    (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) (p : Nat.Partition n)
-    (hh : (YoungDiagram.ofPartition p).colLen 0 * (YoungDiagram.ofPartition p).colLen 0 ≤ n)
-    (hrow : ∀ i < (YoungDiagram.ofPartition p).colLen 0,
-      (YoungDiagram.ofPartition p).colLen 0 ≤ (YoungDiagram.ofPartition p).rowLen i)
-    {M₁ ρ : ℝ} (hM₁ : 1 < M₁) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
-    (hWρ : ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) * M₁ / n ≤ ρ)
-    (hI : 0 < (normImmanant p A).re) :
-    Real.log (normImmanant p A).re ≤
-      (1 / 2 : ℝ) * √(n : ℝ) * Real.log n + Real.log (2 * Real.pi) * √(n : ℝ) +
-      n * ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) *
-        ((∑ i ∈ Finset.range ((YoungDiagram.ofPartition p).colLen 0),
-          ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2) / (n : ℝ) ^ 2) +
-      ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) *
-        ((∑ i ∈ Finset.range ((YoungDiagram.ofPartition p).colLen 0),
-          ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2) / (n : ℝ) ^ 2) *
-        ∑ j : Fin n, (min (hA.isHermitian.eigenvalues j) M₁ - 1) ^ 2 +
-      ∑ j : Fin n, (if M₁ < hA.isHermitian.eigenvalues j then
-        ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) *
-          Real.log (hA.isHermitian.eigenvalues j / M₁) -
-          (hA.isHermitian.eigenvalues j - M₁) else 0) := by
+theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ} (hA :
+    A.PosSemidef) (hdiag : ∀ i, A i i = 1) (p : Nat.Partition n) (hh : (YoungDiagram.ofPartition
+    p).colLen 0 * (YoungDiagram.ofPartition p).colLen 0 ≤ n) (hrow : ∀ i <
+    (YoungDiagram.ofPartition p).colLen 0, (YoungDiagram.ofPartition p).colLen 0 ≤
+    (YoungDiagram.ofPartition p).rowLen i) {M₁ ρ : ℝ} (hM₁ : 1 < M₁) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (hWρ : ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) * M₁ / n ≤ ρ) (hI : 0 < (normImmanant p
+    A).re) : Real.log (normImmanant p A).re ≤ (1 / 2 : ℝ) * √(n : ℝ) * Real.log n + Real.log (2 *
+    Real.pi) * √(n : ℝ) + n * ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) * ((∑ i ∈ Finset.range
+    ((YoungDiagram.ofPartition p).colLen 0), ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2) / (n
+    : ℝ) ^ 2) + ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) * ((∑ i ∈ Finset.range
+    ((YoungDiagram.ofPartition p).colLen 0), ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2) / (n
+    : ℝ) ^ 2) * ∑ j : Fin n, (min (hA.isHermitian.eigenvalues j) M₁ - 1) ^ 2 + ∑ j : Fin n, (if M₁
+    < hA.isHermitian.eigenvalues j then
+        ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) * Real.log (hA.isHermitian.eigenvalues j / M₁)
+          - (hA.isHermitian.eigenvalues j - M₁) else 0) := by
   set μ := YoungDiagram.ofPartition p with hμ
   set h := μ.colLen 0 with hhdef
   set W := μ.rowLen 0 with hWdef
@@ -459,10 +453,8 @@ theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (F
     exact div_pos (by linarith) hn0
   have htx : ∀ i j, t i * αt j ≤ ρ := by
     intro i j
-    have h1 : t i ≤ (W : ℝ) / n :=
-      div_le_div_of_nonneg_right (by exact_mod_cast hlamW i) hn0.le
-    calc t i * αt j ≤ (W : ℝ) / n * M₁ :=
-          mul_le_mul h1 (hαtM j) (hαt0 j) (by positivity)
+    have h1 : t i ≤ (W : ℝ) / n := div_le_div_of_nonneg_right (by exact_mod_cast hlamW i) hn0.le
+    calc t i * αt j ≤ (W : ℝ) / n * M₁ := mul_le_mul h1 (hαtM j) (hαt0 j) (by positivity)
       _ = (W : ℝ) * M₁ / n := by ring
       _ ≤ ρ := hWρ
   have htx1 : ∀ i j, t i * αt j < 1 := fun i j => lt_of_le_of_lt (htx i j) hρ1
@@ -539,12 +531,10 @@ theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (F
     refine sum_le_sum fun j _ => ?_
     rw [Real.log_inv]
     exact neg_log_one_sub_le hρ0 hρ1 (mul_nonneg (ht0 i hi).le (hαt0 j)) (htx i j)
-  have hlogterm : ∀ i ∈ range h,
-      Real.log (((μ.rowLen i).factorial : ℝ) * ((t i)⁻¹ ^ (μ.rowLen i) * E i)) =
-        (2 * Real.log ((μ.rowLen i).factorial : ℝ) - 2 * (μ.rowLen i : ℝ) *
-          Real.log (μ.rowLen i) + (μ.rowLen i : ℝ) * Real.log n) -
-        (Real.log ((μ.rowLen i).factorial : ℝ) - (μ.rowLen i : ℝ) * Real.log (μ.rowLen i)) +
-        Real.log (E i) := by
+  have hlogterm : ∀ i ∈ range h, Real.log (((μ.rowLen i).factorial : ℝ) * ((t i)⁻¹ ^ (μ.rowLen i)
+      * E i)) = (2 * Real.log ((μ.rowLen i).factorial : ℝ) - 2 * (μ.rowLen i : ℝ) * Real.log
+      (μ.rowLen i) + (μ.rowLen i : ℝ) * Real.log n) - (Real.log ((μ.rowLen i).factorial : ℝ) -
+      (μ.rowLen i : ℝ) * Real.log (μ.rowLen i)) + Real.log (E i) := by
     intro i hi
     have hl := hlpos i hi
     have ht' : (t i)⁻¹ = n / μ.rowLen i := by simp only [htdef, inv_div]
@@ -557,11 +547,10 @@ theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (F
     have := ht0 i hi
     have := hE0 i
     positivity
-  have hlogR : Real.log (sq * Ptr * (((n.factorial : ℝ))⁻¹ *
-      ∏ i ∈ range h, ((μ.rowLen i).factorial : ℝ) * ((t i)⁻¹ ^ (μ.rowLen i) * E i))) =
-      Real.log sq + Real.log Ptr + (-Real.log (n.factorial : ℝ) +
-        ∑ i ∈ range h, Real.log (((μ.rowLen i).factorial : ℝ) *
-          ((t i)⁻¹ ^ (μ.rowLen i) * E i))) := by
+  have hlogR : Real.log (sq * Ptr * (((n.factorial : ℝ))⁻¹ * ∏ i ∈ range h, ((μ.rowLen
+      i).factorial : ℝ) * ((t i)⁻¹ ^ (μ.rowLen i) * E i))) = Real.log sq + Real.log Ptr +
+      (-Real.log (n.factorial : ℝ) + ∑ i ∈ range h, Real.log (((μ.rowLen i).factorial : ℝ) * ((t
+      i)⁻¹ ^ (μ.rowLen i) * E i))) := by
     have hP : ∏ i ∈ range h, ((μ.rowLen i).factorial : ℝ) * ((t i)⁻¹ ^ (μ.rowLen i) * E i) ≠ 0 :=
       prod_ne_zero_iff.2 hprodpos
     rw [Real.log_mul (by positivity) (by positivity), Real.log_mul hsq0.ne' hPtr0.ne',
@@ -586,8 +575,7 @@ theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (F
   have hEsum : ∑ i ∈ range h, Real.log (E i) ≤ ∑ j, αt j + cφ * β₂ * ∑ j, αt j ^ 2 := by
     calc ∑ i ∈ range h, Real.log (E i)
         ≤ ∑ i ∈ range h, ∑ j, (t i * αt j + cφ * (t i * αt j) ^ 2) := sum_le_sum hlogE
-      _ = (∑ i ∈ range h, t i) * ∑ j, αt j + (∑ i ∈ range h, t i ^ 2) *
-          (cφ * ∑ j, αt j ^ 2) := by
+      _ = (∑ i ∈ range h, t i) * ∑ j, αt j + (∑ i ∈ range h, t i ^ 2) * (cφ * ∑ j, αt j ^ 2) := by
           rw [sum_congr rfl fun i _ => hrowsum i, sum_add_distrib, ← sum_mul, ← sum_mul]
       _ = ∑ j, αt j + cφ * β₂ * ∑ j, αt j ^ 2 := by rw [hti, hti2]; ring
   -- the eigenvalue identities

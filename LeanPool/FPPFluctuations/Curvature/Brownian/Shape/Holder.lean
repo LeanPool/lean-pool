@@ -40,9 +40,9 @@ theorem shape_holder_of_power_approx {s : Set ℝ} {a : ℝ → ℝ} {A : ℝ �
     ring
   let K : ℝ≥0 := ⟨2 * C + 2 * C * δ ^ b + L / δ ^ 2, by positivity⟩
   refine ⟨γ, K, hγ, fun x hx y hy => ?_⟩
-  rw [edist_nndist, edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ γ.coe_nonneg,
+  rw [eDist_nnDist, eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ γ.coe_nonneg,
     ← ENNReal.coe_mul, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_rpow,
-    ← dist_nndist, ← dist_nndist, Real.dist_eq, Real.dist_eq]
+    ← dist_nnDist, ← dist_nnDist, Real.dist_eq, Real.dist_eq]
   let d := |x - y|
   change |a x - a y| ≤ (2 * C + 2 * C * δ ^ b + L / δ ^ 2) * d ^ (γ : ℝ)
   have hn : 0 ≤ 2 * C * δ ^ b + L / δ ^ 2 := by positivity

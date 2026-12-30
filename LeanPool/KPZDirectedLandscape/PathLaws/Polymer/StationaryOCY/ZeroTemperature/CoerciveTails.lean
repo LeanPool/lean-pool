@@ -68,7 +68,7 @@ theorem terminal_bound {n : ℕ} (α : ℝ) (B : Environment n) (A : ℝ) (hA : 
   have hp : 0 ≤ A * (1 + |t| ^ (3 / 4 : ℝ)) := by positivity
   unfold R.terminalEnvironment
   split
-  · simp only [ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
+  · simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
     exact (mul_le_mul_of_nonneg_left (hb i t) (abs_nonneg α)).trans
       (by nlinarith only [hp])
   · exact (hb i t).trans (by nlinarith only [mul_nonneg (abs_nonneg α) hp])

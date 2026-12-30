@@ -174,10 +174,8 @@ namespace GenLoop
 /-- The map of `GenLoop`s induced by a morphism `f : X ⟶ Y` of pointed topological spaces -/
 def inducedMap' (n : ℕ) {X Y : PointedTopCat} (f : X ⟶ Y) :
     Ω^ (Fin n) X.as X.point → Ω^ (Fin n) Y.as Y.point :=
-  fun α ↦ ⟨f.right.hom.comp α.val, fun i hi ↦ by
-    rw [ContinuousMap.comp_apply, ← PointedTopCat.w f]
-    congr 1
-    exact α.property i hi ⟩
+  fun α ↦ ⟨f.right.hom.comp α.val,
+    fun i hi ↦ (congrArg (TopCat.Hom.hom f.right) (α.property i hi)).trans (PointedTopCat.w f)⟩
 
 /-- The map of `GenLoop`s induced by a continuous map `f : C(X, Y)` -/
 abbrev inducedMap (n : ℕ) (x : X) (f : C(X, Y)) :
@@ -243,24 +241,54 @@ lemma rwTargetPt_eq (n : ℕ) {f g : C(X, Y)} (x : X) (gf : g = f) :
 
 end inducedMap
 
+/-- `map_id` helper for `functorToType`. -/
+lemma functorToType_map_id (n : ℕ) (X : PointedTopCat.{u}) :
+    TypeCat.ofHom (inducedMap' n (𝟙 X)) = 𝟙 (π_ n X.as X.point) := by
+  ext α
+  change inducedMap' n (𝟙 X) α = α
+  simp only [inducedMap']
+  rw [← Quotient.out_eq α, Quotient.map_mk]
+  congr 1
+
+/-- `map_comp` helper for `functorToType`. -/
+lemma functorToType_map_comp (n : ℕ) {X Y Z : PointedTopCat.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ Z) :
+    TypeCat.ofHom (inducedMap' n (f ≫ g)) =
+      TypeCat.ofHom (inducedMap' n f) ≫ TypeCat.ofHom (inducedMap' n g) := by
+  ext α
+  change inducedMap' n (f ≫ g) α = inducedMap' n g (inducedMap' n f α)
+  simp only [inducedMap']
+  rw [← Quotient.out_eq α]
+  iterate 3 (rw [Quotient.map_mk])
+  congr 1
+
 /-- `π_n` is a functor sending a based topological space `(X, x₀)`
 to its `n`-th homotopy group (as a type, ignoring its group structure) based at `x₀`. -/
 noncomputable def functorToType (n : ℕ) : PointedTopCat.{u} ⥤ Type u where
   obj X := π_ n X.as X.point
-  map {X Y} f := TypeCat.ofHom (inducedMap' n f)
-  map_id X := by
-    ext α
-    change inducedMap' n (𝟙 X) α = α
-    simp only [inducedMap']
-    rw [← Quotient.out_eq α, Quotient.map_mk]
-    congr 1
-  map_comp {X Y Z} f g := by
-    ext α
-    change inducedMap' n (f ≫ g) α = inducedMap' n g (inducedMap' n f α)
-    simp only [inducedMap']
-    rw [← Quotient.out_eq α]
-    iterate 3 (rw [Quotient.map_mk])
-    congr 1
+  map f := TypeCat.ofHom (inducedMap' n f)
+  map_id := functorToType_map_id n
+  map_comp := functorToType_map_comp n
+
+/-- Morphism helper for `functorToPointed`. -/
+noncomputable abbrev functorToPointedMap (n : ℕ) {X Y : PointedTopCat.{u}} (f : X ⟶ Y) :
+    Pointed.of (default : π_ n X.as X.point) ⟶ Pointed.of (default : π_ n Y.as Y.point) :=
+  { toFun := (functorToType n).map f
+    map_point := inducedMap'_default n f }
+
+/-- `map_id` helper for `functorToPointed`. -/
+lemma functorToPointedMap_id (n : ℕ) (X : PointedTopCat.{u}) :
+    functorToPointedMap n (𝟙 X) = 𝟙 (Pointed.of (default : π_ n X.as X.point)) := by
+  simp only [functorToPointedMap, CategoryTheory.Functor.map_id]
+  congr
+
+/-- `map_comp` helper for `functorToPointed`. -/
+lemma functorToPointedMap_comp (n : ℕ) {X Y Z : PointedTopCat.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ Z) :
+    functorToPointedMap n (f ≫ g) =
+      functorToPointedMap n f ≫ functorToPointedMap n g := by
+  simp only [functorToPointedMap, Functor.map_comp]
+  congr
 
 /-- `π_n` is a functor sending a based topological space `(X, x₀)`
 to its `n`-th homotopy group
@@ -268,17 +296,9 @@ to its `n`-th homotopy group
 based at `x₀`. -/
 noncomputable def functorToPointed (n : ℕ) : PointedTopCat.{u} ⥤ Pointed.{u} where
   obj X := Pointed.of (default : π_ n X.as X.point)
-  map {X Y} f :=
-    { toFun := (functorToType n).map f
-      map_point := inducedMap'_default n f }
-  map_id X := by
-    simp only [
-      CategoryTheory.Functor.map_id]
-    congr
-  map_comp {X Y Z} f g := by
-    simp only [
-      Functor.map_comp]
-    congr
+  map f := functorToPointedMap n f
+  map_id := functorToPointedMap_id n
+  map_comp := functorToPointedMap_comp n
 
 -- TODO (phase 3): The `functorToGrp` definition was here.
 -- Its `map_mul` proof relied on subtle definitional equalities between the

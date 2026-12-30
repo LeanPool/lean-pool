@@ -188,7 +188,7 @@ smooth graph function that agrees with `Ω` on `B(z, r)`
 theorem exists_chart (h : IsBoundedSmoothDomain Ω) (z : frontier Ω) :
     ∃ q : ℝ × LipschitzGraph V, 0 < q.1 ∧ ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) q.2.phi ∧
       ball (z : V) q.1 ∩ Ω = ball (z : V) q.1 ∩ q.2.domain := by
-  obtain ⟨r, hr, G, hG, h'⟩ := (h.2.2 z z.2).exists_ball_inter_eq
+  obtain ⟨r, hr, G, hG, h'⟩ := (h.2.2 z z.property).exists_ball_inter_eq
   exact ⟨(r, G), hr, hG, h'⟩
 
 /-- A chosen smooth chart at the frontier point `z`: its radius and its graph domain. -/

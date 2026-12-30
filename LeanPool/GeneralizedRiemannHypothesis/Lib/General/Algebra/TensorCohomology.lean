@@ -49,7 +49,7 @@ lemma baseChangeMap_pull x : baseChangeMap T M _ _ n ((pullₗ β α n).lTensor 
 
 lemma push_homReprEquiv_symm β A x : push _ β 0 (mk₀ ((homReprEquiv A K).symm x)) =
   mk₀ ((homReprEquiv A N).symm (β A x)) := (mk₀_comp_mk₀ ..).trans
-  (congrArg _ ((Equiv.eq_symm_apply _).2 (congrArg _ ((homReprEquiv ..).1.4 x))))
+  (congrArg _ ((Equiv.eq_symm_apply _).2 (congrArg _ ((homReprEquiv ..).toEquiv.right_inv x))))
 
 lemma Ten.freeAb_reprBy A : AllBijective (baseChangeMap T M (freeAb (reprBy A)) Φ ·) := Nat.rec
   ((bijective_iff_of_comm_sq (by

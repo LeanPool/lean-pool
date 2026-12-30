@@ -41,38 +41,38 @@ theorem P3832T1CollapsedConeDescent {Y : Type*} [TopologicalSpace Y] :
     apply Continuous.prodMk
     · exact continuous_fst
     · apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp continuous_fst).mul
-        (continuous_subtype_val.comp continuous_snd)
+      exact (continuous_subtypeVal.comp continuous_fst).mul
+        (continuous_subtypeVal.comp continuous_snd)
   have sectorCollapse_surjective : Function.Surjective sectorCollapse := by
     intro z
-    by_cases hr : (z.1.1 : ℝ) = 0
-    · have hb : (z.1.2 : ℝ) = 0 :=
-        le_antisymm (by simpa [hr] using z.2) z.1.2.2.1
-      refine ⟨(z.1.1, ⟨0, by norm_num [SectorInterval]⟩), ?_⟩
+    by_cases hr : (z.val.1 : ℝ) = 0
+    · have hb : (z.val.2 : ℝ) = 0 :=
+        le_antisymm (by simpa [hr] using z.property) z.val.2.property.1
+      refine ⟨(z.val.1, ⟨0, by norm_num [SectorInterval]⟩), ?_⟩
       apply Subtype.ext
       apply Prod.ext
       · rfl
       · apply Subtype.ext
         simp [sectorCollapse, P3832T1ConeCollapse, hb]
-    · have hrpos : 0 < (z.1.1 : ℝ) := lt_of_le_of_ne z.1.1.2.1 (Ne.symm hr)
-      let t : SectorInterval := ⟨(z.1.2 : ℝ) / z.1.1,
-        div_nonneg z.1.2.2.1 z.1.1.2.1,
-        (div_le_one hrpos).2 z.2⟩
-      refine ⟨(z.1.1, t), ?_⟩
+    · have hrpos : 0 < (z.val.1 : ℝ) := lt_of_le_of_ne z.val.1.property.1 (Ne.symm hr)
+      let t : SectorInterval := ⟨(z.val.2 : ℝ) / z.val.1,
+        div_nonneg z.val.2.property.1 z.val.1.property.1,
+        (div_le_one hrpos).2 z.property⟩
+      refine ⟨(z.val.1, t), ?_⟩
       apply Subtype.ext
       apply Prod.ext
       · rfl
       · apply Subtype.ext
-        change (z.1.1 : ℝ) * ((z.1.2 : ℝ) / z.1.1) = z.1.2
+        change (z.val.1 : ℝ) * ((z.val.2 : ℝ) / z.val.1) = z.val.2
         field_simp
   have sectorConeDescent (g : C(SectorInterval × SectorInterval, Y)) (c : Y)
       (hzero : ∀ t : SectorInterval, g (⟨0, by norm_num [SectorInterval]⟩, t) = c) :
       ∃ G : C(SectorCone, Y), ∀ z, G (sectorCollapse z) = g z := by
     have hf : Function.FactorsThrough g sectorCollapse := by
       intro x y hxy
-      have hfirst : x.1 = y.1 := congrArg (fun z : SectorCone => z.1.1) hxy
+      have hfirst : x.1 = y.1 := congrArg (fun z : SectorCone => z.val.1) hxy
       have hmul : (x.1 : ℝ) * x.2 = (y.1 : ℝ) * y.2 :=
-        congrArg (fun z : SectorCone => (z.1.2 : ℝ)) hxy
+        congrArg (fun z : SectorCone => (z.val.2 : ℝ)) hxy
       by_cases hr : (x.1 : ℝ) = 0
       · have hx : x.1 = ⟨0, by norm_num [SectorInterval]⟩ := Subtype.ext hr
         have hy : y.1 = ⟨0, by norm_num [SectorInterval]⟩ := hfirst.symm.trans hx

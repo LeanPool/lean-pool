@@ -59,7 +59,7 @@ instance : LocallyArcConnectedSpace IrrationalCoordinatePlane := by
   obtain ⟨l, r, hxlr, hlr⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hs.mem_nhds hxs)
   obtain ⟨d, u, hxdu, hdu⟩ := mem_nhds_iff_exists_Ioo_subset.mp (ht.mem_nhds hxt)
   let V : Set IrrationalCoordinatePlane := {p | p.val.1 ∈ Ioo l r ∧ p.val.2 ∈ Ioo d u}
-  have hVo : IsOpen V := (isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtype_val
+  have hVo : IsOpen V := (isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtypeVal
   refine ⟨V, hVo, ⟨hxlr, hxdu⟩, ?_, ?_⟩
   · intro p hp
     rw [← hWU]

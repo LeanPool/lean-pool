@@ -53,7 +53,8 @@ def act {S : Set X} (p : SupportedHomeomorphisms S) : X ≃ₜ X := {
   right_inv := fun x => (p.prop.1 x).1 }
 /-- Package a homeomorphism and its inverse with the given support condition. -/
 def ofAct {S : Set X} (p : X ≃ₜ X) (h : ∀ x, x ∉ S → p x = x) : ↥(SupportedHomeomorphisms S) :=
-  ⟨(p, p.symm), fun x => ⟨p.apply_symm_apply x, p.symm_apply_apply x⟩,
+  ⟨(p.toContinuousMap, p.symm.toContinuousMap),
+    fun x => ⟨p.apply_symm_apply x, p.symm_apply_apply x⟩,
     fun x k => ⟨h x k, p.symm_apply_eq.mpr (h x k).symm⟩⟩
 /-- Swap the forward and inverse maps of a supported homeomorphism. -/
 def rev {S : Set X} (p : SupportedHomeomorphisms S) : ↥(SupportedHomeomorphisms S) :=
@@ -96,9 +97,9 @@ theorem exists_local_perturbation {U A B : Set X} (w : CanDisplace U) (a : A.Cou
   let L := ⋂ x ∈ A ∩ U, S x (closure B)ᶜ
   let R := ⋂ x ∈ B ∩ U, K x (closure A)ᶜ
   have L' {x V} (t : IsOpen V) : IsOpen (S x V) :=
-    t.preimage ((continuous_fst.comp continuous_subtype_val).eval continuous_const)
+    t.preimage ((continuous_fst.comp continuous_subtypeVal).eval continuous_const)
   have R' {x V} (t : IsOpen V) : IsOpen (K x V) :=
-    t.preimage ((continuous_snd.comp continuous_subtype_val).eval continuous_const)
+    t.preimage ((continuous_snd.comp continuous_subtypeVal).eval continuous_const)
   have lS : A ∩ U |>.Countable := a.mono inter_subset_left
   have rS : B ∩ U |>.Countable := b.mono inter_subset_left
   have l : L ∈ residual ↥(SupportedHomeomorphisms U) := (countable_bInter_mem lS).2 (fun x k =>

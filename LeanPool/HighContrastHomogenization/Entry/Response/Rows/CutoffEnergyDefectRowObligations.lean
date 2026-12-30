@@ -89,39 +89,32 @@ half-energy of `uP` minus the terminal response is at most
 `τ^+ + (τ^+ E[J_t^+])^{1/2} + 3^{-H} E[J_t^+]`.  All pathwise side conditions are supplied by the
 a.e.-elliptic representative transport, so no pointwise ellipticity is assumed.  This is the first
 error row of `p.response.transfer` on the carriers of the cutoff estimate. -/
-theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ} [NeZero d]
-    (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P] (hstat : IsStationaryLaw P)
-    (jStar : ℕ) (hjStar : 2 * d ≤ 3 ^ jStar) (F : BlockMat d)
-    (hm : (explicitCanonicalMetric F).PosDef) (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ))
-    (hjs : (jStar : ℤ) ≤ s) (e : Vec d) (φ : Vec d → ℝ)
-    (hφ : IsResponseCutoff (respGrid jStar F) t φ)
-    (uP : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a) (respCell jStar F t))
-    (hmax : ∀ a, IsResponseMaximizer (respCell jStar F t) (respP (respMean P jStar F t) e)
-      (respqPlus P jStar F t e) (respCoeffPlus F a) (uP a))
-    (hblk : ∀ (j : ℤ) (w : Fin d → ℤ),
-      HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) j w))
-    (hJt : Integrable (fun a => respJ (respGrid jStar F) t (respP (respMean P jStar F t) e)
-      (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
-    (hJs : Integrable (fun a => respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
-      (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
-    (hDint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
+theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ} [NeZero d] (P :
+    Measure (CoeffSpace d)) [IsProbabilityMeasure P] (hstat : IsStationaryLaw P) (jStar : ℕ)
+    (hjStar : 2 * d ≤ 3 ^ jStar) (F : BlockMat d) (hm : (explicitCanonicalMetric F).PosDef) (H :
+    ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (hjs : (jStar : ℤ) ≤ s) (e : Vec d) (φ : Vec d → ℝ) (hφ :
+    IsResponseCutoff (respGrid jStar F) t φ) (uP : (a : CoeffSpace d) → AHarmonicFunction
+    (respCoeffPlus F a) (respCell jStar F t)) (hmax : ∀ a, IsResponseMaximizer (respCell jStar F
+    t) (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) (uP a))
+    (hblk : ∀ (j : ℤ) (w : Fin d → ℤ), HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid
+    jStar F) j w)) (hJt : Integrable (fun a => respJ (respGrid jStar F) t (respP (respMean P jStar
+    F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a)) P) (hJs : Integrable (fun a => respJ
+    (respGrid jStar F) s (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus
+    F a)) P) (hDint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-          (respqPlus P jStar F t e) (respCoeffPlus F a)
-        - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-              (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a))) P)
+        (respqPlus P jStar F t e) (respCoeffPlus F a) - volumeAverage (adaptedCellAtCenter
+        (respGrid jStar F) s w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
+        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a))) P)
     (hEint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
         (scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a))) P)
     (hWint : Integrable (fun a => volumeAverage (respCell jStar F t) (fun x => (φ x - 1) *
       scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a) x)) P) :
-    |∫ a, (cutoffHalfEnergyAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)
-        - respJ (respGrid jStar F) t (respP (respMean P jStar F t) e)
-            (respqPlus P jStar F t e) (respCoeffPlus F a)) ∂P|
-      ≤ max 3 (32 * (d : ℝ) ^ 2 * responseCutoffProfileConst) *
-          (respTauPlus P jStar F s t e +
-            Real.sqrt (respTauPlus P jStar F s t e * respEJPlus P jStar F t e) +
-            (3 : ℝ) ^ (-(H : ℝ)) * respEJPlus P jStar F t e) := by
+    |∫ a, (cutoffHalfEnergyAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a) - respJ (respGrid
+      jStar F) t (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a))
+      ∂P| ≤ max 3 (32 * (d : ℝ) ^ 2 * responseCutoffProfileConst) * (respTauPlus P jStar F s t e +
+      Real.sqrt (respTauPlus P jStar F s t e * respEJPlus P jStar F t e) + (3 : ℝ) ^ (-(H : ℝ)) *
+      respEJPlus P jStar F t e) := by
   have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   have hts : t - (H : ℤ) = s := by omega
   have hvol : (volume (HighContrast.adaptedCell (respGrid jStar F) t)).toReal ≠ 0 := by
@@ -132,57 +125,48 @@ theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ}
         exact IsUnit.ne_zero hunit)
       positivity
     exact ne_of_gt hpos
-  have hid : ∀ a, cutoffHalfEnergyAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)
-        - respJ (respGrid jStar F) t (respP (respMean P jStar F t) e)
-            (respqPlus P jStar F t e) (respCoeffPlus F a)
-      = (1 / 2 : ℝ) * volumeAverage (respCell jStar F t) (fun x => (φ x - 1) *
-          scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a) x) :=
-    fun a => cutoffHalfEnergyAux_sub_respJ_eq_respCoeffPlus hjStar hm t φ hφ
-      (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) a (uP a) (hmax a)
+  have hid : ∀ a, cutoffHalfEnergyAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a) - respJ
+    (respGrid jStar F) t (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus
+    F a) = (1 / 2 : ℝ) * volumeAverage (respCell jStar F t) (fun x => (φ x - 1) *
+    scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a) x) := fun a =>
+    cutoffHalfEnergyAux_sub_respJ_eq_respCoeffPlus hjStar hm t φ hφ (respP (respMean P jStar F t)
+    e) (respqPlus P jStar F t e) a (uP a) (hmax a)
   have hosc : ∀ a, |volumeAverage (respCell jStar F t) (fun x => (φ x - 1) *
-            scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a) x)
-          - (((triadicIndexBox d H).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1) *
-                volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a))|
-        ≤ 32 * (d : ℝ) ^ 2 * responseCutoffProfileConst * (3 : ℝ) ^ (-(H : ℝ)) *
-            (2 * respJ (respGrid jStar F) t (respP (respMean P jStar F t) e)
-              (respqPlus P jStar F t e) (respCoeffPlus F a)) := by
+      scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a) x) - (((triadicIndexBox d H).card
+      : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s
+      w) (fun x => φ x - 1) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+      (scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a))| ≤ 32 * (d : ℝ) ^ 2 *
+      responseCutoffProfileConst * (3 : ℝ) ^ (-(H : ℝ)) * (2 * respJ (respGrid jStar F) t (respP
+      (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a)) := by
     intro a
     have h := abs_volumeAverage_sub_one_energy_sub_avsum_le_respCoeffPlus hjStar hm t H hφ
       (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) a (uP a) (hmax a)
     simpa only [hts] using h
   have hcmp : ∀ w ∈ triadicIndexBox d H, ∀ a,
       |(1 / 2 : ℝ) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a))
-          - ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-              (respqPlus P jStar F t e) (respCoeffPlus F a)|
-        ≤ (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-              (respqPlus P jStar F t e) (respCoeffPlus F a)
-            - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                  (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))
-          + 2 * Real.sqrt (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w)
-              (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) *
-            (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-                (respqPlus P jStar F t e) (respCoeffPlus F a)
-              - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                    (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))) := by
+        (scalarVariationEnergyIntegrand (respCoeffPlus F a) (uP a)) - ResponseJ
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e) (respqPlus P
+        jStar F t e) (respCoeffPlus F a)| ≤ (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s
+        w) (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) -
+        volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (scalarResponseIntegrand
+        (respCell jStar F t) (respCoeffPlus F a) (respP (respMean P jStar F t) e) (respqPlus P
+        jStar F t e) (uP a))) + 2 * Real.sqrt (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s
+        w) (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) *
+        (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
+        (respqPlus P jStar F t e) (respCoeffPlus F a) - volumeAverage (adaptedCellAtCenter
+        (respGrid jStar F) s w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
+        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))) := by
     intro w hw a
     have h := abs_half_energy_adaptedCellAtCenter_sub_responseJ_le_respCoeffPlus hjStar hm t H
       (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) a (uP a) hw
     simpa only [hts] using h
   have hc0 : (((triadicIndexBox d H).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d H,
       volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1) = 0 := by
-    have h := avsum_volumeAverage_sub_one_eq_zero (qq := respGrid jStar F) hq t H hφ
-      (by
+    have h := avsum_volumeAverage_sub_one_eq_zero (qq := respGrid jStar F) hq t H hφ (by
         simpa only [adaptedCellAtCenter_zero] using
           integrableOn_sub_one_isResponseCutoff hq hφ t 0)
       hvol
-      (by
-        simpa only [adaptedCellAtCenter_zero] using
-          integrableOn_isResponseCutoff hq hφ t 0)
+      (by simpa only [adaptedCellAtCenter_zero] using integrableOn_isResponseCutoff hq hφ t 0)
     simpa only [hts] using h
   have hc1 : ∀ w ∈ triadicIndexBox d H,
       |volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)| ≤ 1 :=
@@ -220,18 +204,14 @@ theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ}
       hconv.isFiniteMeasure_restrict_volume
     have hdata : ResponseLinearIntegrabilityData (respCell jStar F t) f :=
       ResponseLinearIntegrabilityData.of_isEllipticFieldOn hEll
-    have hJf : 0 ≤ ResponseJ (respCell jStar F t) (respP (respMean P jStar F t) e)
-        (respqPlus P jStar F t e) f :=
-      responseJ_nonneg_of_isResponseMaximizer hEll
-        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) v hmaxf
-        (hdata.weakFlux v)
-        (hdata.response (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) v)
-        (hdata.firstVariation (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) v v)
-        (hdata.energy v)
+    have hJf : 0 ≤ ResponseJ (respCell jStar F t) (respP (respMean P jStar F t) e) (respqPlus P
+      jStar F t e) f := responseJ_nonneg_of_isResponseMaximizer hEll (respP (respMean P jStar F t)
+      e) (respqPlus P jStar F t e) v hmaxf (hdata.weakFlux v) (hdata.response (respP (respMean P
+      jStar F t) e) (respqPlus P jStar F t e) v) (hdata.firstVariation (respP (respMean P jStar F
+      t) e) (respqPlus P jStar F t e) v v) (hdata.energy v)
     have hJplus : 0 ≤ ResponseJ (respCell jStar F t) (respP (respMean P jStar F t) e)
         (respqPlus P jStar F t e) (respCoeffPlus F a) := by
-      rw [responseJ_congr_of_ae_eq hae (respP (respMean P jStar F t) e)
-        (respqPlus P jStar F t e)]
+      rw [responseJ_congr_of_ae_eq hae (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)]
       exact hJf
     simpa only [respJ] using! hJplus
   have hJint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
@@ -270,8 +250,7 @@ theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ}
         t).isFiniteMeasure_restrict_volume
     have hdata : ResponseLinearIntegrabilityData (respCell jStar F t) f :=
       ResponseLinearIntegrabilityData.of_isEllipticFieldOn hEll
-    have hv : MeasureTheory.IntegrableOn
-        (scalarResponseIntegrand (respCell jStar F t) f
+    have hv : MeasureTheory.IntegrableOn (scalarResponseIntegrand (respCell jStar F t) f
           (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)
           (Response.aHarmonicOfAEEq hae (uP a))) (respCell jStar F t) :=
       hdata.response (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)
@@ -286,11 +265,9 @@ theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ}
             (respqPlus P jStar F t e) (respCoeffPlus F a) ∂P := by
     intro w _
     have hw' := integral_responseJ_respCoeffPlus_adaptedCellAtCenter_eq_direct P hstat jStar
-      hjStar F hm s hjs w
-      (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (hblk s w)
+      hjStar F hm s hjs w (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (hblk s w)
     have h0 := integral_responseJ_respCoeffPlus_adaptedCellAtCenter_eq_direct P hstat jStar
-      hjStar F hm s hjs 0
-      (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (hblk s 0)
+      hjStar F hm s hjs 0 (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (hblk s 0)
     rw [adaptedCellAtCenter_zero (respGrid jStar F) s] at h0
     have hcJs : (∫ a, respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
         (respqPlus P jStar F t e) (respCoeffPlus F a) ∂P)
@@ -299,15 +276,13 @@ theorem abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus_of_carriers {d : ℕ}
       simpa only [respJ] using h0
     rw [hcJs]
     exact hw'
-  have hDval : (∫ a, (((triadicIndexBox d H).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d H,
-        (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-            (respqPlus P jStar F t e) (respCoeffPlus F a)
-          - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-              (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a))) ∂P)
-      = respTauPlus P jStar F s t e :=
+  have hDval : (∫ a, (((triadicIndexBox d H).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d H, (ResponseJ
+    (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e) (respqPlus P
+    jStar F t e) (respCoeffPlus F a) - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+    (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a) (respP (respMean P jStar F
+    t) e) (respqPlus P jStar F t e) (uP a))) ∂P) = respTauPlus P jStar F s t e :=
     integral_avsum_subcellDeficit_eq_respTauPlus P hstat jStar hjStar F hm H s t ht hjs e uP hmax
-      (fun w => hblk s w) hrespint hJint hRint hJt hJs
+    (fun w => hblk s w) hrespint hJint hRint hJt hJs
   exact abs_integral_cutoffHalfEnergy_sub_respJ_le_rowPlus (d := d) P jStar F H s t e φ uP
     hid hosc hcmp hc0 hc1 hJ0 hD0 hJt0 hJint hDint hEint hWint hJt hJval hDval
 

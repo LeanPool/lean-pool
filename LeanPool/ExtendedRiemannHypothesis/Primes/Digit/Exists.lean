@@ -65,7 +65,7 @@ private lemma approx_int (x : K) :
   apply widthLE_of_coordK
   intro i
   have he : (RingOfIntegers.basis K).repr y i = round (f i) := congrFun hy i
-  rw [map_sub, Finsupp.sub_apply, RingOfIntegers.coe_eq_algebraMap, integralBasis_repr_apply,
+  rw [map_sub, sub_apply, RingOfIntegers.coe_eq_algebraMap, integralBasis_repr_apply,
     he, algebraMap_int_eq, eq_intCast, Rat.cast_sub, Rat.cast_intCast, Real.exp_zero]
   exact (abs_sub_round (f i)).trans (by norm_num)
 
@@ -106,7 +106,7 @@ public theorem exists_digit_prime_uniform (K : Type) [Field K] [NumberField K] :
       exact ⟨x ^ j, by rw [hx, Ideal.span_singleton_pow]⟩
     · rw [map_pow, Nat.cast_pow, mul_left_comm, digitCost,
         mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr Module.finrank_pos.ne'),
-        Real.exp_nat_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
+        Real.exp_natCast_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
   choose β h0 hspan hbal using generators
   have hb (j) : β j ≠ 0 := by
     rw [Ne, ← Ideal.span_singleton_eq_bot, hspan]

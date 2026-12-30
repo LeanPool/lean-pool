@@ -53,6 +53,18 @@ def prepend (f : AugmentingFamily M) (p : AltPath M) (hp : p.Augmenting)
       intro he
       exact hij (Fin.ext (by have hh := congrArg Fin.val he; dsimp only at hh; omega))
 
+/-- The first path of a prepended family is the new path. -/
+theorem prepend_path_zero (f : AugmentingFamily M) (p : AltPath M) (hp : p.Augmenting)
+    (hd : ∀ i, p.Disjoint (f.path i)) (j : Fin (f.prepend p hp hd).count) (hj : j.val = 0) :
+    (f.prepend p hp hd).path j = p := dite_eq_left hj
+
+/-- The later paths of a prepended family are the original paths in order. -/
+theorem prepend_path_succ (f : AugmentingFamily M) (p : AltPath M) (hp : p.Augmenting)
+    (hd : ∀ i, p.Disjoint (f.path i)) (j : Fin (f.prepend p hp hd).count) (k : Fin f.count)
+    (hj : j.val = k.val + 1) : (f.prepend p hp hd).path j = f.path k :=
+  (dite_eq_right (show ¬j.val = 0 by omega)).trans
+    (congrArg f.path (Fin.ext (show j.val - 1 = k.val by omega)))
+
 section Finite
 variable {n : Nat} {G : Graph (Fin n)} {M : Matching G}
 
@@ -96,12 +108,14 @@ theorem freeEdge_disjoint_of_not_mem (f : AugmentingFamily M)
     apply (f.mem_vertices u).2
     refine ⟨i, k, ?_⟩
     have hjeq : j = ⟨0, by change 0 < 1 + 1; omega⟩ := Fin.ext hj
-    simpa [hjeq, AltPath.freeEdge, AltPath.append, AltPath.trivial] using he.symm
+    rw [hjeq] at he
+    exact he.symm
   · apply hvf
     apply (f.mem_vertices v).2
     refine ⟨i, k, ?_⟩
     have hjeq : j = ⟨1, by change 1 < 1 + 1; omega⟩ := Fin.ext (show j.val = 1 by omega)
-    simpa [hjeq, AltPath.freeEdge, AltPath.append, AltPath.trivial] using he.symm
+    rw [hjeq] at he
+    exact he.symm
 
 /-- Greedy free-edge selection in reverse candidate order. Every decision
 uses the current matching and the explicitly selected family vertices. -/
@@ -144,6 +158,7 @@ theorem freeEdgeScan_covers (es : List (Fin n × Fin n))
   | cons e es ih =>
     rcases e with ⟨a, b⟩
     rw [freeEdgeScan]
+    dsimp only
     split
     next h =>
       rcases List.mem_cons.mp he with he | he
@@ -174,9 +189,11 @@ theorem freeEdgePhase_maximalShortest (M : Matching G) :
   refine ⟨fun p hp => p.augmenting_pos hp, freeEdgeScan_length _, ?_⟩
   intro p hp hlen hd
   have hadj : G.Adj p.first p.last := by
-    have hh := p.adjacent ⟨0, by omega⟩
+    have hh : G.Adj (p.vertex ⟨0, by omega⟩) (p.vertex ⟨0 + 1, by omega⟩) :=
+      p.adjacent ⟨0, by omega⟩
     have hi : (⟨0 + 1, by omega⟩ : Fin (p.length + 1)) = ⟨p.length, by omega⟩ := Fin.ext (show 1 = p.length by omega)
-    simpa only [AltPath.first, AltPath.last, hi] using hh
+    rw [hi] at hh
+    exact hh
   have he : (p.first, p.last) ∈ allCandidates n := by
     simp [allCandidates]
   have hcover := freeEdgeScan_covers (M := M) (allCandidates n) p.first p.last he
@@ -537,8 +554,14 @@ theorem augmenting_bridge_arms (h : BudGraphInvariant M cap s F)
       (fun w => ∃ j, p.vertex j = w) := by
   obtain ⟨hpt, hmax⟩ := p.shortest_augmenting_last_levels hp (hlen ▸ ht)
   rw [hlen] at hpt
-  obtain ⟨A, hAI, hA, hAh⟩ := h.current_bridge_left_root hrep p ht hpt hmax I hIb hIt hu
-  obtain ⟨J, hIJ, hJ, hJt⟩ := h.current_bridge_right_root hrep p ht hpt hmax I hIb hIt hv
+  obtain ⟨A, hAI, hA, hAh⟩ : ∃ A : Fin (p.length + 1), A.val ≤ I.val ∧
+      p.vertex A = F.root (p.vertex ⟨I.val, by omega⟩) ∧
+      levelLT (some cut) (tenacity M (p.vertex A)) :=
+    h.current_bridge_left_root hrep p ht hpt hmax I hIb hIt hu
+  obtain ⟨J, hIJ, hJ, hJt⟩ : ∃ J : Fin (p.length + 1), I.val < J.val ∧
+      p.vertex J = F.root (p.vertex ⟨I.val + 1, by omega⟩) ∧
+      tenacity M (p.vertex J) = some (cut + 2) :=
+    h.current_bridge_right_root hrep p ht hpt hmax I hIb hIt hv
   have hJh : levelLT (some cut) (tenacity M (p.vertex J)) := by
     rw [hJt]; change cut < cut + 2; omega
   obtain ⟨a, haf, hal, _, hav⟩ := h.compress_early_core hc ht hrep hcap p hpt hmax I hIb hIt A hAI hAh
@@ -579,8 +602,15 @@ theorem CurrentBucketState.augmenting_bridge_arms {i cut : Nat}
         (fun w => ∃ j, p.vertex j = w) := by
   have hl : p.length = cut + 2 := hlen.trans hstageTen.symm
   obtain ⟨hpt, hmax⟩ := p.shortest_augmenting_last_levels hp (hl ▸ ht)
-  obtain ⟨I, hIb, hIt, _⟩ := p.general_maxlevel_path_unique_bridge (cut + 2) ht
-    (by rwa [hl] at hpt) hmax
+  obtain ⟨I, hIb, hIt, _⟩ : ∃ I : Fin p.length,
+      Bridge M (p.vertex ⟨I.val, by omega⟩) (p.vertex ⟨I.val + 1, by omega⟩) ∧
+      MaximumMatching.edgeTenacity M (p.vertex ⟨I.val, by omega⟩)
+        (p.vertex ⟨I.val + 1, by omega⟩) = some (cut + 2) ∧
+      ∀ J : Fin p.length, Bridge M (p.vertex ⟨J.val, by omega⟩)
+        (p.vertex ⟨J.val + 1, by omega⟩) →
+        MaximumMatching.edgeTenacity M (p.vertex ⟨J.val, by omega⟩)
+          (p.vertex ⟨J.val + 1, by omega⟩) = some (cut + 2) → J = I :=
+    p.general_maxlevel_path_unique_bridge (cut + 2) ht (by rwa [hl] at hpt) hmax
   have hk := B.stage.current_bridge_known _ _ hIb (by rwa [← hstageTen])
   obtain ⟨hu, hv⟩ := edgeTenacity_has_minLabels B.state _ _ (2 * i + 1) hk
   exact ⟨_, _, hIb, by rwa [← hstageTen],
@@ -627,6 +657,47 @@ variable [DecidableRel G.Adj] {i cut : Nat}
     (hc : cut % 2 = 1) (htop : AtMostShortestAugmenting M (cut + 2))
     (hstageTen : cut + 2 = 2 * i + 1)
 
+/-- Scanning no bridges returns the input state. -/
+private theorem runCurrentBucket_nil (B : CurrentBucketState M i cut)
+    (hqueued : ∀ e, e ∈ ([] : List (Fin n × Fin n)) → e ∈ B.state.bucket (2 * i + 1)) :
+    runCurrentBucket hc htop hstageTen B [] hqueued = (.exhausted B, []) :=
+  runCurrentBucket.eq_def hc htop hstageTen B [] hqueued
+
+/-- One step of the bucket scan: skip an equal-root bridge, stop at a disjoint
+certificate, or contract the computed petal and continue. -/
+private theorem runCurrentBucket_cons (B : CurrentBucketState M i cut) (a b : Fin n)
+    (es : List (Fin n × Fin n))
+    (hqueued : ∀ e, e ∈ (a, b) :: es → e ∈ B.state.bucket (2 * i + 1)) :
+    runCurrentBucket hc htop hstageTen B ((a, b) :: es) hqueued =
+      if hsame : B.forest.root a = B.forest.root b then
+        runCurrentBucket hc htop hstageTen B es
+          (fun e he => hqueued e (List.mem_cons_of_mem (a, b) he))
+      else
+        match hout : DDFS.Machine.executeFull B.bud.reachBottom
+            (B.forest.root a) (B.forest.root b) with
+        | .disjoint p q hp hq hd =>
+          (.found B {
+            left := a, right := b, queued := hqueued (a, b) List.mem_cons_self,
+            red := p, green := q, red_bottom := hp, green_bottom := hq,
+            disjoint := hd, computed := hout }, [])
+        | .bottleneck bneck S trees highest region =>
+          let R : PetalRecord M := {
+            cap := i + 1, prior := B.state, forest := B.forest, invariant := B.bud,
+            queueSound := B.stage.classification.2.2, tenacity := 2 * i + 1,
+            left := a, right := b, queued := hqueued (a, b) List.mem_cons_self,
+            known := B.stage.current_bridge_known a b
+              (B.stage.classification.2.2 _ a b (hqueued (a, b) List.mem_cons_self)).1
+              (B.stage.classification.2.2 _ a b (hqueued (a, b) List.mem_cons_self)).2,
+            different := hsame, bottleneck := bneck, selected := S, trees := trees,
+            highest := highest, region := region, computed := hout }
+          let next := CurrentBucketState.afterPetal R B.represented hc htop
+            hstageTen.symm hstageTen rfl B.stage
+          let result := runCurrentBucket hc htop hstageTen next es
+            (fun e he => R.maxEvent_bucket_mono i e.1 e.2 (2 * i + 1)
+              (hqueued e (List.mem_cons_of_mem (a, b) he)))
+          (result.1, R :: result.2) :=
+  runCurrentBucket.eq_def hc htop hstageTen B ((a, b) :: es) hqueued
+
 theorem runCurrentBucket_bottom_arms (B : CurrentBucketState M i cut)
     (es : List (Fin n × Fin n)) (hqueued : ∀ e, e ∈ es → e ∈ B.state.bucket (2 * i + 1))
     (u v : Fin n) (Q : Fin n → Prop)
@@ -634,10 +705,12 @@ theorem runCurrentBucket_bottom_arms (B : CurrentBucketState M i cut)
     let T := (runCurrentBucket hc htop hstageTen B es hqueued).1.state
     BottomBridgeArms (predecessorGraph T.state T.forest T.bud) T.forest u v Q := by
   induction es generalizing B with
-  | nil => simpa only [runCurrentBucket, CurrentBucketOutcome.state] using ha
+  | nil =>
+    rw [runCurrentBucket_nil]
+    exact ha
   | cons e es ih =>
     rcases e with ⟨a, b⟩
-    rw [runCurrentBucket]
+    rw [runCurrentBucket_cons]
     split
     · exact ih B _ ha
     · split
@@ -666,10 +739,12 @@ theorem runCurrentBucket_bucket_mono (B : CurrentBucketState M i cut)
     (u v : Fin n) (t : Nat) (he : (u, v) ∈ B.state.bucket t) :
     (u, v) ∈ (runCurrentBucket hc htop hstageTen B es hqueued).1.state.state.bucket t := by
   induction es generalizing B with
-  | nil => simpa only [runCurrentBucket, CurrentBucketOutcome.state] using he
+  | nil =>
+    rw [runCurrentBucket_nil]
+    exact he
   | cons e es ih =>
     rcases e with ⟨a, b⟩
-    rw [runCurrentBucket]
+    rw [runCurrentBucket_cons]
     split
     · exact ih B _ he
     · split

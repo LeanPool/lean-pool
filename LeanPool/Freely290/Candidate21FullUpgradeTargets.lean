@@ -19,11 +19,9 @@ Finite checks and representation data for escalation candidate 21.
 @[expose] public section
 namespace Freely290
 
-/-- The candidate 21 full upgrade quad target cross data used in the quadratic-form certificates.
--/
-def candidate21FullUpgradeQuadTargetCross (i : Fin 540) : Fin 3 → ℤ :=
-  (if i.val < 270 then
-    (if i.val < 135 then
+/-- Chunk 0 of the table `candidate21FullUpgradeQuadTargetCross`. -/
+def candidate21FullUpgradeQuadTargetCrossChunk0 (i : Fin 540) : Fin 3 → ℤ :=
+  if i.val < 135 then
       (if i.val < 67 then
         (if i.val < 33 then
           (if i.val < 16 then
@@ -148,9 +146,11 @@ def candidate21FullUpgradeQuadTargetCross (i : Fin 540) : Fin 3 → ℤ :=
                     ![-5, -3, 0], ![-5, -6, 6], ![-6, -4, 6], ![-5, -5, 14], ![-6, -3, 4],
                     ![-5, -2, -1], ![-5, -1, -2], ![-4, -4, -1]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 253) 0))))
-  else
-    (if i.val < 405 then
+              (i.val - 253) 0)))
+
+/-- Chunk 1 of the table `candidate21FullUpgradeQuadTargetCross`. -/
+def candidate21FullUpgradeQuadTargetCrossChunk1 (i : Fin 540) : Fin 3 → ℤ :=
+  if i.val < 405 then
       (if i.val < 337 then
         (if i.val < 303 then
           (if i.val < 286 then
@@ -275,7 +275,13 @@ def candidate21FullUpgradeQuadTargetCross (i : Fin 540) : Fin 3 → ℤ :=
                     ![-1, 0, 0], ![0, -1, 2], ![-1, 0, 1], ![0, -1, 0], ![0, -1, 1],
                     ![0, 0, -1], ![0, 0, 0]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 523) 0)))))
+              (i.val - 523) 0)))
+
+/-- The candidate 21 full upgrade quad target cross data used in the quadratic-form certificates.
+-/
+def candidate21FullUpgradeQuadTargetCross (i : Fin 540) : Fin 3 → ℤ :=
+  (if i.val < 270 then candidate21FullUpgradeQuadTargetCrossChunk0 i else
+    candidate21FullUpgradeQuadTargetCrossChunk1 i)
 
 /-- The candidate 21 full upgrade quad target data used in the quadratic-form certificates. -/
 def candidate21FullUpgradeQuadTarget (i : Fin 540) : Matrix (Fin 4) (Fin 4) ℤ :=

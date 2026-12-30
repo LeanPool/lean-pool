@@ -285,11 +285,11 @@ theorem stdExp_periodic : Function.Periodic stdExp 1 := stdExp_add_one
 
 /-- Natural-number multiple law $e(n\alpha) = e(\alpha)^n$. -/
 theorem stdExp_nat_mul (n : ℕ) (α : ℝ) : stdExp (n * α) = stdExp α ^ n := by
-  rw [stdExp_def, stdExp_def, ← Complex.exp_nat_mul]; push_cast; ring_nf
+  rw [stdExp_def, stdExp_def, ← Complex.exp_natCast_mul]; push_cast; ring_nf
 
 /-- Integer multiple law $e(m\alpha) = e(\alpha)^m$. -/
 theorem stdExp_int_mul (m : ℤ) (α : ℝ) : stdExp (m * α) = stdExp α ^ m := by
-  rw [stdExp_def, stdExp_def, ← Complex.exp_int_mul]; push_cast; ring_nf
+  rw [stdExp_def, stdExp_def, ← Complex.exp_intCast_mul]; push_cast; ring_nf
 
 /-- Continuity of `CircleMethod.stdExp`. -/
 @[fun_prop]

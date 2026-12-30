@@ -223,7 +223,8 @@ theorem weak_solution_locSob_step (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (
     (weighted_pointwise_ellipticity b hAell hρpos) hOc hOΩ
   obtain ⟨f, hf⟩ := hg W hOc hOΩ
   obtain ⟨weighted, hweighted⟩ :=
-    Wkp.exists_value_ae_eq_mul_of_contDiffOn hΩ'.uniqueDiffOn hOc hOΩ m hρ' f
+    Wkp.exists_value_ae_eq_mul_of_contDiffOn hΩ'.uniqueDiffOn hOc hOΩ m
+      (hρ'.of_le (by exact_mod_cast le_top)) f
   have hforcing := hweighted.trans (hf.mono fun y hy => congrArg (ρ (b.repr.symm y) * ·) hy)
   have henergy := energyForm_eq_of_coordinateWeakEquation hOc
     (show (W : Set V) ⊆ closure O from subset_closure)
@@ -231,7 +232,8 @@ theorem weak_solution_locSob_step (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (
     ((Lp.memLp (Wkp.value m weighted)).ae_eq hforcing) v hv hdv (coordinate_equation b hW'Ω heq)
   obtain ⟨z, hz⟩ := (hell.mono_set (show (W : Set V) ⊆ closure O from subset_closure))
     |>.exists_value_eq_value_restrictL_of_contDiffOn
-      (fun i j => (ha i j).mono hWΩ) contDiffOn_const (hc.mono hWΩ) m
+      m (fun i j => (ha i j).mono hWΩ |>.of_le (by exact_mod_cast le_top))
+      contDiffOn_const (hc.mono hWΩ |>.of_le (by exact_mod_cast le_top))
       (fun test => (henergy test).trans (integral_congr_ae
         (hforcing.mono fun _ hy => congrArg (· * _) hy.symm))) hU hUO
   refine ⟨z, ?_⟩

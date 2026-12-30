@@ -56,7 +56,7 @@ private theorem exists_group_param (κ : Kappa) (M : Model (phi43RegularityStruc
     (x y : ParabolicSpace) :
     ∃ g : G, M.gammaMap x y =
       (phi43StructureGroupElement g : (Symbol → ℝ) →ₗ[ℝ] (Symbol → ℝ)) := by
-  obtain ⟨g, hg⟩ := (M.gamma x y).2
+  obtain ⟨g, hg⟩ := (M.gamma x y).property
   exact ⟨g, by rw [Model.gammaMap, ← hg]⟩
 
 private theorem basisAction_eq_of_apply_eq {g g' : G} {τ : Symbol}

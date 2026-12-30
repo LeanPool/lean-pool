@@ -98,7 +98,7 @@ theorem rescaledHelicalCoefficients_value_ae (n : ℕ) :
     parameterizedSmoothedVelocity h angularSpeed axialSpeed with hvel
   have hpull := wholePlaneCoeffPullback_coe_ae C3 center ell hell
     (wholePlaneSchwartzVelocityCoefficients vel).value
-  have hseedScaled := Measure.ae_smul_measure (vel.coeFn_toLp ∞ volume)
+  have hseedScaled := Measure.ae_smul_measure (vel.coeFn_toLp (p := ∞) (by norm_num) volume)
     (ENNReal.ofReal (ell ^ 2))
   have hseed :=
     (measurePreserving_wholePlaneAffine center ell hell).quasiMeasurePreserving.ae_eq_comp
@@ -140,7 +140,8 @@ theorem rescaledHelicalCoefficients_deriv_ae (n : ℕ) (j : Fin 2) :
   have hpull := wholePlaneCoeffPullback_coe_ae C3 center ell hell
     ((wholePlaneSchwartzVelocityCoefficients vel).deriv j)
   have hseedScaled := Measure.ae_smul_measure
-    ((∂_{wholePlaneBasis j} vel).coeFn_toLp ∞ volume) (ENNReal.ofReal (ell ^ 2))
+    ((∂_{wholePlaneBasis j} vel).coeFn_toLp (p := ∞) (by norm_num) volume)
+    (ENNReal.ofReal (ell ^ 2))
   have hseed :=
     (measurePreserving_wholePlaneAffine center ell hell).quasiMeasurePreserving.ae_eq_comp
       hseedScaled

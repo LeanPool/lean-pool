@@ -121,7 +121,8 @@ theorem heatConv_eLpNorm_le {p : ℝ} (hp : 1 ≤ p) {t : ℝ} (ht : 0 < t) {f :
 theorem heatConv_memLp {p : ℝ} (hp : 1 ≤ p) {t : ℝ} (ht : 0 < t) {f : Vec3 → ℝ}
     (hf : MemLp f (ENNReal.ofReal p) volume) :
     MemLp (heatConv t f) (ENNReal.ofReal p) volume :=
-  (heatConv_eLpNorm_le hp ht hf.aestronglyMeasurable).trans_lt hf
+  (memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (one_pos.trans_le hp)).ne').mpr
+    ((heatConv_eLpNorm_le hp ht hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top)
 
 /-- Smooth compactly supported data: the heat orbit converges in `Lᵖ` to the datum. -/
 theorem heatConv_smooth_tendsto_self {f : Vec3 → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)

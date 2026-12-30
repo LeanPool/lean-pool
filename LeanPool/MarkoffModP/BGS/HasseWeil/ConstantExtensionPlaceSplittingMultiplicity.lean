@@ -229,13 +229,13 @@ theorem exactConstantExtensionFinitePlace_ramificationIdx_eq_one
     apply Subtype.ext
     have inertiaElement_eq_one
         (u : finitePlaceInertiaGroup C N
-          (ExactConstantExtension C N S) Q) : u.1 = 1 := by
+          (ExactConstantExtension C N S) Q) : u.val = 1 := by
       have hquot : exactConstantExtensionConstantQuotient
-          C N N S hExact u.1 = 1 := by
+          C N N S hExact u.val = 1 := by
         apply AlgEquiv.ext
         intro s
         have hinertia :=
-          AddSubgroup.mem_inertia.mp u.2
+          AddSubgroup.mem_inertia.mp u.property
             (algebraMap S (RatFuncFiniteIntegralClosure C
               (ExactConstantExtension C N S)) s)
         rw [exactConstantExtensionConstantQuotient_action_on_finiteNormalization
@@ -244,7 +244,7 @@ theorem exactConstantExtensionFinitePlace_ramificationIdx_eq_one
           (RatFuncFiniteIntegralClosure C
             (ExactConstantExtension C N S)) Q.asIdeal _ _ hinertia
       exact exactConstantExtensionConstantQuotient_eq_one_imp_eq_one
-        C N S hExact u.1 hquot
+        C N S hExact u.val hquot
     have hgOne := inertiaElement_eq_one g
     have hhOne := inertiaElement_eq_one h
     exact hgOne.trans hhOne.symm
@@ -520,30 +520,30 @@ noncomputable def exactConstantExtensionPresentedFinitePlaceFiberEquiv
     C S N hExact
   exact
     { toFun := fun q =>
-        ⟨e q.1, by
+        ⟨e q.val, by
           rw [exactConstantExtensionPresentedFinitePlaceEquiv_apply]
           exact (exactConstantExtensionCompatibleBaseFinitePlace_under_original
-            C S N hExact q.1).trans q.2⟩
+            C S N hExact q.val).trans q.property⟩
       invFun := fun Q =>
-        ⟨e.symm Q.1, by
+        ⟨e.symm Q.val, by
           have hUnder :=
             exactConstantExtensionCompatibleBaseFinitePlace_under_original
-              C S N hExact (e.symm Q.1)
+              C S N hExact (e.symm Q.val)
           have he : exactConstantExtensionCompatibleBaseFinitePlace
-              C S N hExact (e.symm Q.1) = Q.1 := by
+              C S N hExact (e.symm Q.val) = Q.val := by
             calc
-              _ = e (e.symm Q.1) :=
+              _ = e (e.symm Q.val) :=
                 (exactConstantExtensionPresentedFinitePlaceEquiv_apply
-                  C S N hExact (e.symm Q.1)).symm
-              _ = Q.1 := e.apply_symm_apply Q.1
+                  C S N hExact (e.symm Q.val)).symm
+              _ = Q.val := e.apply_symm_apply Q.val
           rw [he] at hUnder
-          exact hUnder.symm.trans Q.2⟩
+          exact hUnder.symm.trans Q.property⟩
       left_inv := fun q => by
         apply Subtype.ext
-        exact e.symm_apply_apply q.1
+        exact e.symm_apply_apply q.val
       right_inv := fun Q => by
         apply Subtype.ext
-        exact e.apply_symm_apply Q.1 }
+        exact e.apply_symm_apply Q.val }
 
 omit [DecidableEq S] [DecidableEq (RatFunc S)] in
 /-- The presented finite contraction fiber itself has the standard gcd

@@ -30,28 +30,28 @@ theorem brownianChamber_prefix_suffix_test_integral {n : ℕ} (s q : ℝ≥0)
     (f : (Fin n → C(Set.Icc (0 : ℝ) q, ℝ)) → ℝ≥0∞) (hf : Measurable f) :
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let A := {w : Fin n → C(ℝ≥0, ℝ) |
-      (fun i => brownianChamberPath s (x.1 i) (w i)) ∈ E ∧
-      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)}
-    let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i s
+      (fun i => brownianChamberPath s (x.val i) (w i)) ∈ E ∧
+      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)}
+    let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i s
     let J := fun w => (U w, brownianVectorIncrementPathOn q s w)
     let G := brownianChamberPathFromIncrement (n := n) q
     let S := G ⁻¹' brownianChamberSurvival q
     (∫⁻ p, S.indicator (fun p => ENNReal.ofReal
       ((Matrix.vandermonde (brownianChamberEndpoint q (G p))).det /
-        (Matrix.vandermonde x.1).det) * f (G p)) p ∂((P.restrict A).map J)) =
+        (Matrix.vandermonde x.val).det) * f (G p)) p ∂((P.restrict A).map J)) =
       ∫⁻ y, if hy : StrictMono y then
-        ENNReal.ofReal ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det) *
+        ENNReal.ofReal ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det) *
           ∫⁻ X, f X ∂(brownianChamberDoobPathKernel n q ⟨y, hy⟩)
         else 0 ∂((P.restrict A).map U) := by
   intro P A U J G S
   -- The prefix event and survival are measurable at the cut.
   have hA : MeasurableSet[brownianVectorNaturalFiltration (ι := Fin n) s] A := by
     simpa only [Set.mem_univ, and_true] using
-      brownianChamber_prefix_event_measurable s x.1 E hE Set.univ MeasurableSet.univ
+      brownianChamber_prefix_event_measurable s x.val E hE Set.univ MeasurableSet.univ
   -- Restart the Wiener increments and integrate the suffix at each cut position.
-  rw [brownianChamber_position_increment_restrict s q x.1 A hA]
+  rw [brownianChamber_position_increment_restrict s q x.val A hA]
   exact brownianChamber_suffix_test_product_integral q x ((P.restrict A).map U)
-    (brownianChamber_prefix_position_ae s x.1 E hE) f hf
+    (brownianChamber_prefix_position_ae s x.val E hE) f hf
 
 /-- The cut position weighted on a measurable prefix event is the endpoint
 image of the restricted compact Doob law, by `brownianChamberDoobPathLaw_apply`.
@@ -60,16 +60,16 @@ theorem brownianChamber_weighted_prefix_position_law {n : ℕ} (s : ℝ≥0)
     (x : BrownianChamber n) (E : Set (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)))
     (hE : MeasurableSet E) :
     ((((DL.brownianRowLaw n : Measure (Fin n → C(ℝ≥0, ℝ))).restrict
-      {w | (fun i => brownianChamberPath s (x.1 i) (w i)) ∈ E ∧
-        ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)}).map
-        (fun w i => x.1 i + w i s)).withDensity (fun y => ENNReal.ofReal
-          ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det))) =
+      {w | (fun i => brownianChamberPath s (x.val i) (w i)) ∈ E ∧
+        ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)}).map
+        (fun w i => x.val i + w i s)).withDensity (fun y => ENNReal.ofReal
+          ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det))) =
       ((brownianChamberDoobPathLaw s x).restrict E).map (brownianChamberEndpoint s) := by
-  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i s
+  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i s
   let R := fun y : Fin n → ℝ => ENNReal.ofReal
-    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)
+    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)
   have hU : Measurable U := Measurable.of_eval fun i =>
-    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.1 i)
+    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.val i)
   have he : Measurable (brownianChamberEndpoint (n := n) s) := Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hR : Measurable R := by
@@ -108,19 +108,19 @@ theorem brownianChamberDoobPathLaw_prefix_suffix {n : ℕ} (s q : ℝ≥0)
   classical
   let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
   let A := {w : Fin n → C(ℝ≥0, ℝ) |
-    (fun i => brownianChamberPath s (x.1 i) (w i)) ∈ E ∧
-    ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)}
-  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i s
+    (fun i => brownianChamberPath s (x.val i) (w i)) ∈ E ∧
+    ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)}
+  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i s
   let J := fun w => (U w, brownianVectorIncrementPathOn q s w)
   let G := brownianChamberPathFromIncrement (n := n) q
   let S := G ⁻¹' brownianChamberSurvival q
   let R := fun y : Fin n → ℝ => ENNReal.ofReal
-    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)
+    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)
   let K := fun y : Fin n → ℝ => if hy : StrictMono y then
     brownianChamberDoobPathKernel n q ⟨y, hy⟩ F else 0
   let H := S.indicator (fun p => R (brownianChamberEndpoint q (G p)) * F.indicator 1 (G p))
   have hU : Measurable U := Measurable.of_eval fun i =>
-    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.1 i)
+    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.val i)
   have hJ : Measurable J := by
     exact hU.prodMk (measurable_brownianVectorIncrementPathOn_stopping_provider q
       (fun _ => s) (isStoppingTime_const _ _))
@@ -157,16 +157,16 @@ theorem brownianChamberDoobPathLaw_prefix_suffix {n : ℕ} (s q : ℝ≥0)
   -- Reconstruct the suffix and combine its survival with prefix survival.
   have hsurv (w : Fin n → C(ℝ≥0, ℝ)) : J w ∈ S ↔
       ∀ t : ℝ≥0, t ≤ q → StrictMono
-        (fun i => (x.1 i + w i s) + (w i (s + t) - w i s)) := by
+        (fun i => (x.val i + w i s) + (w i (s + t) - w i s)) := by
     constructor
-    · intro h t ht; exact h ⟨t, t.2, ht⟩
-    · intro h t; exact h ⟨t.1, t.2.1⟩ t.2.2
+    · intro h t ht; exact h ⟨t, t.val_nonneg, ht⟩
+    · intro h t; exact h ⟨t.val, t.property.1⟩ t.property.2
   have hind : (fun w => H (J w)) = (J ⁻¹' S ∩ (G ∘ J) ⁻¹' F).indicator
-      (fun w => R (fun i => x.1 i + w i (s + q))) := by
+      (fun w => R (fun i => x.val i + w i (s + q))) := by
     funext w
     have hend : brownianChamberEndpoint q (G (J w)) =
-        fun i => x.1 i + w i (s + q) := by
-      funext i; change (x.1 i + w i s) + (w i (s + q) - w i s) = _; ring
+        fun i => x.val i + w i (s + q) := by
+      funext i; change (x.val i + w i s) + (w i (s + q) - w i s) = _; ring
     by_cases hs : J w ∈ S <;> by_cases ht : G (J w) ∈ F <;> simp [H, hend, hs, ht]
   rw [hind, lintegral_indicator (hS.preimage hJ |>.inter (hF.preimage (hG.comp hJ))),
     Measure.restrict_restrict (hS.preimage hJ |>.inter (hF.preimage (hG.comp hJ)))] at hcut
@@ -177,11 +177,11 @@ theorem brownianChamberDoobPathLaw_prefix_suffix {n : ℕ} (s q : ℝ≥0)
   congr 2
   ext w
   have hp : brownianChamberPathRestrict s q
-      (fun i => brownianChamberPath (s + q) (x.1 i) (w i)) =
-      (fun i => brownianChamberPath s (x.1 i) (w i)) := rfl
+      (fun i => brownianChamberPath (s + q) (x.val i) (w i)) =
+      (fun i => brownianChamberPath s (x.val i) (w i)) := rfl
   have hgJ : (G ∘ J) w = brownianChamberPathSuffix s q
-      (fun i => brownianChamberPath (s + q) (x.1 i) (w i)) :=
-    (brownianChamberPathSuffix_wiener s q x.1 w).symm
+      (fun i => brownianChamberPath (s + q) (x.val i) (w i)) :=
+    (brownianChamberPathSuffix_wiener s q x.val w).symm
   simp only [A, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_inter_iff, hp, hgJ,
     hsurv, brownianChamber_survival_split]
   tauto
@@ -220,7 +220,7 @@ theorem brownianChamberDoobPathLaw_prefix_endpoint {n : ℕ} (s q : ℝ≥0)
   next hX =>
     have hm := congrArg (fun μ : Measure (Fin n → ℝ) => μ B)
       (brownianChamberDoobPathKernel_endpoint q ⟨brownianChamberEndpoint s X, hX⟩)
-    rw [Measure.map_apply (he q) hB, Measure.map_apply measurable_subtype_coe hB] at hm
+    rw [Measure.map_apply (he q) hB, Measure.map_apply measurable_subtypeVal hB] at hm
     exact hm
   next => rfl
 
@@ -250,9 +250,7 @@ theorem brownianChamberEntranceContinuousLaw_eval {n : ℕ}
   funext X i
   change X i ⟨t, ht⟩ = X i ⟨⟨(t : ℝ) + 0, _⟩, _⟩
   congr 2
-  apply Subtype.ext
-  simp only [add_zero]
-  rfl
+  exact NNReal.eq (add_zero (t : ℝ)).symm
 
 /-- A single literal positive-time evaluation has the ambient image of the
 one-coordinate entrance history, by `brownianChamberEntranceContinuousLaw_eval`
@@ -267,22 +265,22 @@ theorem brownianChamberEntranceContinuousLaw_one_history {n : ℕ}
     (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
       (fun X (_ : Fin 1) i => X i ⟨t 0, ht⟩) =
       (brownianChamberEntranceHistoryLaw n t 1).map
-        (fun Y j => (Y j).1) := by
+        (fun Y j => (Y j).val) := by
   let e := fun X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) => fun i => X i ⟨t 0, ht⟩
   let c := fun y : Fin n → ℝ => fun _ : Fin 1 => y
-  let v := fun Y : Fin 1 → BrownianChamber n => fun j => (Y j).1
+  let v := fun Y : Fin 1 → BrownianChamber n => fun j => (Y j).val
   let d := fun y : BrownianChamber n => fun _ : Fin 1 => y
   have he : Measurable e := Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hc : Measurable c := Measurable.of_eval fun _ => measurable_id
   have hv : Measurable v := Measurable.of_eval fun j =>
-    measurable_subtype_coe.comp (measurable_pi_apply j)
+    measurable_subtypeVal.comp (measurable_pi_apply j)
   have hd : Measurable d := Measurable.of_eval fun _ => measurable_id
   -- Apply the singleton-history embedding to the literal one-time marginal.
   change Measure.map (c ∘ e) (P : Measure _) = Measure.map v _
   rw [← Measure.map_map hc he, brownianChamberEntranceContinuousLaw_eval P hP (t 0) ht,
     brownianChamberEntranceHistoryLaw_one n t ht, Measure.map_map hv hd,
-    Measure.map_map hc measurable_subtype_coe]
+    Measure.map_map hc measurable_subtypeVal]
   rfl
 
 /-- The empty positive-time observation is the ambient image of the empty
@@ -292,13 +290,13 @@ theorem brownianChamberEntranceContinuousLaw_empty_history {n : ℕ}
     (t : ℕ → ℝ≥0) :
     (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
       (fun _ => (Fin.elim0 : Fin 0 → Fin n → ℝ)) =
-      (brownianChamberEntranceHistoryLaw n t 0).map (fun Y j => (Y j).1) := by
-  have hv : Measurable (fun Y : Fin 0 → BrownianChamber n => fun j => (Y j).1) :=
+      (brownianChamberEntranceHistoryLaw n t 0).map (fun Y j => (Y j).val) := by
+  have hv : Measurable (fun Y : Fin 0 → BrownianChamber n => fun j => (Y j).val) :=
     Measurable.of_eval fun j => Fin.elim0 j
   -- Both empty histories are the unit mass at the unique empty vector.
   change _ = (Measure.dirac (Fin.elim0 : Fin 0 → BrownianChamber n)).map _
   rw [Measure.map_dirac' hv]
-  have hempty : (fun j : Fin 0 => ((Fin.elim0 : Fin 0 → BrownianChamber n) j).1) =
+  have hempty : (fun j : Fin 0 => ((Fin.elim0 : Fin 0 → BrownianChamber n) j).val) =
       (Fin.elim0 : Fin 0 → Fin n → ℝ) := Subsingleton.elim _ _
   rw [hempty]
   rw [Measure.map_const, measure_univ, one_smul]
@@ -317,7 +315,7 @@ private theorem entranceWindow_prefix_endpoint {n : ℕ} (a s q : ℝ≥0)
   let K := fun y : Fin n → ℝ => if hy : StrictMono y then
     brownianChamberDoobKernel q ⟨y, hy⟩ (Subtype.val ⁻¹' B) else 0
   have hK : Measurable K :=
-    (Kernel.measurable_coe _ (measurable_subtype_coe hB)).dite measurable_const
+    (Kernel.measurable_coe _ (measurable_subtypeVal hB)).dite measurable_const
       (measurableSet_brownian_chamber n)
   have he (u : ℝ≥0) : Measurable (brownianChamberEndpoint (n := n) u) :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
@@ -349,7 +347,7 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
     (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
       (fun X (j : Fin (k + 1)) i => X i ⟨t j, ht j⟩) =
       (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-        (fun Y j => (Y j).1) := by
+        (fun Y j => (Y j).val) := by
   classical
   induction k with
   | zero =>
@@ -375,8 +373,8 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
       fun (j : Fin (k + 1)) i => X i ⟨t j, ht₀ j⟩
     let z := fun X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) => fun i =>
       X i ⟨t (k + 1), ht (Fin.last (k + 1))⟩
-    let v := fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).1
-    let w := fun y : BrownianChamber n => y.1
+    let v := fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).val
+    let w := fun y : BrownianChamber n => y.val
     let μ := brownianChamberEntranceHistoryLaw n t (k + 1)
     let κ := brownianChamberEntranceHistoryKernel n t (k + 1)
     let : IsProbabilityMeasure μ := brownianChamberEntranceHistoryLaw_isProbabilityMeasure n t ha _
@@ -386,12 +384,12 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
     have hz : Measurable z := Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
     have hv : Measurable v := Measurable.of_eval fun j =>
-      measurable_subtype_coe.comp (measurable_pi_apply j)
-    have hw : Measurable w := measurable_subtype_coe
+      measurable_subtypeVal.comp (measurable_pi_apply j)
+    have hw : Measurable w := measurable_subtypeVal
     have hrel (j : Fin (k + 1)) : t j - a ≤ s :=
       tsub_le_tsub_right (hmono₀.monotone (Fin.le_last j)) _
     let c := fun (j : Fin (k + 1)) =>
-      (⟨(↑(t j - a) : ℝ), (t j - a).2, by exact_mod_cast hrel j⟩ : Set.Icc (0 : ℝ) s)
+      (⟨(↑(t j - a) : ℝ), (t j - a).val_nonneg, by exact_mod_cast hrel j⟩ : Set.Icc (0 : ℝ) s)
     let d := fun X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ) =>
       fun (j : Fin (k + 1)) i => X i (c j)
     have hd : Measurable d := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
@@ -401,7 +399,7 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
       funext X j i
       apply congrArg (X i)
       apply Subtype.ext
-      apply Subtype.ext
+      apply NNReal.eq
       change (a : ℝ) + (↑(t j - a) : ℝ) = (t j : ℝ)
       exact_mod_cast (add_tsub_cancel_of_le (hat j.castSucc))
     have hcut : brownianChamberPathRestrict (n := n) s q ∘
@@ -412,7 +410,7 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
       funext X i
       apply congrArg (X i)
       apply Subtype.ext
-      apply Subtype.ext
+      apply NNReal.eq
       change (a : ℝ) + (↑(s + q) : ℝ) = (t (k + 1) : ℝ)
       exact_mod_cast (show a + (s + q) = t (k + 1) by rw [← add_assoc, has, hsq])
     have hdmap : (brownianChamberEntranceWindow n a s).map d = μ.map v := by
@@ -459,7 +457,7 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
       apply lintegral_congr
       intro Y
       dsimp only [test, Function.comp_apply, K, v]
-      have hy : StrictMono ((Y (Fin.last k)).val) := (Y (Fin.last k)).2
+      have hy : StrictMono ((Y (Fin.last k)).val) := (Y (Fin.last k)).property
       rw [dite_eq_left hy]
       rfl
     let append := fun p : (Fin (k + 1) → Fin n → ℝ) × (Fin n → ℝ) =>
@@ -468,8 +466,8 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
     -- Appending the new coordinate recovers the accepted history recurrence.
     have h := congrArg (fun ν : Measure _ => ν.map append) hpair
     rw [Measure.map_map happ (he.prodMk hz), Measure.map_map happ (hv.prodMap hw)] at h
-    have hval : Measurable (fun Y : Fin (k + 2) → BrownianChamber n => fun j => (Y j).1) :=
-      Measurable.of_eval fun j => measurable_subtype_coe.comp (measurable_pi_apply j)
+    have hval : Measurable (fun Y : Fin (k + 2) → BrownianChamber n => fun j => (Y j).val) :=
+      Measurable.of_eval fun j => measurable_subtypeVal.comp (measurable_pi_apply j)
     rw [brownianChamberEntranceHistoryLaw, Measure.map_map hval (measurable_snoc_history n _)]
     convert h using 2
     · funext X j

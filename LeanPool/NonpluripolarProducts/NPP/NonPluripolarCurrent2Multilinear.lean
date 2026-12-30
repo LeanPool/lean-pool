@@ -403,12 +403,12 @@ theorem locallyPluripolarOn_poles {u : (ComplexModel n) → EReal} (hu : Plurisu
   intro x hx
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp U.isOpen x hx
   have hW : IsOpen (Subtype.val ⁻¹' Metric.ball x r : Set U) :=
-    Metric.isOpen_ball.preimage continuous_subtype_val
+    Metric.isOpen_ball.preimage continuous_subtypeVal
   have hxW : (⟨x, hx⟩ : U) ∈ (Subtype.val ⁻¹' Metric.ball x r : Set U) :=
     Set.mem_preimage.mpr (Metric.mem_ball_self hr)
   obtain ⟨y, hy, hne⟩ := hnd ⟨x, hx⟩ _ hW hxW
   refine ⟨Metric.ball x r, u, Metric.isOpen_ball, Metric.mem_ball_self hr,
-    (convex_ball x r).isPreconnected, ?_, ⟨y.1, hy, hne⟩, fun _ _ hz => hz⟩
+    (convex_ball x r).isPreconnected, ?_, ⟨y.val, hy, hne⟩, fun _ _ hz => hz⟩
   exact fun z hz => hu z (hball hz)
 
 end Common
@@ -833,7 +833,7 @@ theorem locallyNondegenerate_chart {u : M → EReal} (hu : LocallyNondegenerate 
   obtain ⟨W', hW', rfl⟩ := isOpen_induced_iff.mp hW
   have hopen : IsOpen (e.val.source ∩ e.val ⁻¹' W') :=
     e.val.continuousOn.isOpen_inter_preimage e.val.open_source hW'
-  have hz : (z : ComplexModel n) ∈ e.val.target := z.2
+  have hz : (z : ComplexModel n) ∈ e.val.target := z.property
   obtain ⟨y, ⟨hye, hyW⟩, hy⟩ := hu (e.val.symm z) _ hopen
     ⟨e.val.map_target hz, by simpa [e.val.right_inv hz] using hzW⟩
   exact ⟨⟨e.val y, e.val.map_source hye⟩, hyW, by simpa [e.val.left_inv hye] using hy⟩

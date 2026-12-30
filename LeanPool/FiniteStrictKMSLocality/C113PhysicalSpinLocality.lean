@@ -261,7 +261,7 @@ theorem spinForbiddenProjection_eq_zero_iff {n : ℕ} (k : ℕ)
   · intro h p hp
     rw [h, map_zero] at hrepr
     have hcoord := congrArg (fun r : PauliLabel n →₀ ℂ ↦ r p) hrepr.symm
-    simpa only [Finsupp.filter_apply, ite_eq_left hp, Finsupp.zero_apply] using hcoord
+    simpa only [Finsupp.filter_apply, ite_eq_left hp, zero_apply] using hcoord
   · intro h
     apply (pauliBasis n).repr.injective
     rw [hrepr, map_zero]

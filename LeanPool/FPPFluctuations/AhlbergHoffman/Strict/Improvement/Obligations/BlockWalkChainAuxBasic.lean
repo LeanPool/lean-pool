@@ -163,11 +163,11 @@ theorem chainWalk_spec (fw : ℤ → Option AnyWalk) (t : ℤ) (V : ℤ → ℤ 
 /-! ### Segments of a parametrized walk -/
 
 /-- The edge of the `i`-th occurrence of a parametrized walk. -/
-def occEdge (p : ParametrizedWalk) (i : ℤ) : Edge := ⟨s(p.1.1 i, p.1.1 (i + 1)), p.2.1 i⟩
+def occEdge (p : ParametrizedWalk) (i : ℤ) : Edge := ⟨s(p.val.1 i, p.val.1 (i + 1)), p.property.1 i⟩
 
 theorem occWalk_darts (p : ParametrizedWalk) (a : ℤ) :
     ∀ (k : ℕ), ∀ d ∈ (occWalk p a k).darts, ∃ i : ℤ, a ≤ i ∧ i < a + k ∧
-      d.edge = s(p.1.1 i, p.1.1 (i + 1)) := by
+      d.edge = s(p.val.1 i, p.val.1 (i + 1)) := by
   intro k
   induction k with
   | zero => intro d hd; simp [occWalk] at hd
@@ -186,7 +186,7 @@ theorem occWalk_darts (p : ParametrizedWalk) (a : ℤ) :
 theorem occSegment_darts (p : ParametrizedWalk) {a b : ℤ} {w : AnyWalk} (h : occSegment p a b = some
 w)
     {d : grid.Dart} (hd : d ∈ w.2.2.darts) :
-    ∃ i : ℤ, a ≤ i ∧ i < b ∧ d.edge = s(p.1.1 i, p.1.1 (i + 1)) := by
+    ∃ i : ℤ, a ≤ i ∧ i < b ∧ d.edge = s(p.val.1 i, p.val.1 (i + 1)) := by
   unfold occSegment at h
   split_ifs at h with hab
   cases h
@@ -196,7 +196,7 @@ w)
 
 theorem occSegment_start_finish (p : ParametrizedWalk) {a b : ℤ} {w : AnyWalk} (h : occSegment p a b
 = some w) :
-    w.start = p.1.1 a ∧ w.finish = p.1.1 b := by
+    w.start = p.val.1 a ∧ w.finish = p.val.1 b := by
   unfold occSegment at h
   split_ifs at h with hab
   cases h
@@ -225,7 +225,7 @@ occurrence
 parameters within `6r` of the crossing parameters. -/
 theorem crossingVertex_props {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o : Plane)
     (x : World π.U Λ) {kA kB : ℤ} (h : crossingVertex π cA cB o x = some (kA, kB)) :
-    (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA := by
+    (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA := by
   classical
   unfold crossingVertex at h
   dsimp only at h
@@ -237,8 +237,8 @@ theorem crossingVertex_props {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCopy
   set tA := copyParameterAt g n cA o
   set tB := copyParameterAt g n cB o
   set R : ℝ := (g.s : ℝ) / 1000 with hR
-  let okB : ℤ → ℤ → Prop := fun kA kB => pB.1.1 kB = pA.1.1 kA ∧ |pB.1.2 kB - tB| ≤ 6 * R
-  let okA : ℤ → Prop := fun kA => |pA.1.2 kA - tA| ≤ 6 * R ∧ ∃ kB, okB kA kB
+  let okB : ℤ → ℤ → Prop := fun kA kB => pB.val.1 kB = pA.val.1 kA ∧ |pB.val.2 kB - tB| ≤ 6 * R
+  let okA : ℤ → Prop := fun kA => |pA.val.2 kA - tA| ≤ 6 * R ∧ ∃ kB, okB kA kB
   have hA : ∃ a, okA a := hex
   have hbA : BddBelow {a | okA a} :=
     ((CrossingVertexSpecAux.finite_window pA tA (6 * R)).subset
@@ -269,26 +269,26 @@ theorem not_int_between {θ : ℝ} {m : ℤ} (h : θ = m) (h0 : θ ≠ 0) (h1 : 
 
 /-- A point of a parametrized walk that is a lattice point is an integer occurrence. -/
 theorem exists_int_of_walkPoint_eq (p : ParametrizedWalk) (u : ℝ) (z : ℤ × ℤ)
-    (h : walkPoint p u = toPlane z) : ∃ k : ℤ, u = k ∧ p.1.1 k = z := by
+    (h : walkPoint p u = toPlane z) : ∃ k : ℤ, u = k ∧ p.val.1 k = z := by
   set i := ⌊u⌋ with hi
   set θ := u - i with hθ
   have hθ0 : 0 ≤ θ := by rw [hθ, hi]; exact Int.fract_nonneg u
   have hθ1 : θ < 1 := by rw [hθ, hi]; exact Int.fract_lt_one u
   by_cases hz : θ = 0
   · refine ⟨i, by linarith, ?_⟩
-    have : walkPoint p u = toPlane (p.1.1 i) := by
+    have : walkPoint p u = toPlane (p.val.1 i) := by
       simp only [walkPoint, ← hi, ← hθ, hz]
       simp
     exact toPlane_injective' (this.symm.trans h)
   · exfalso
-    have hadj := p.2.1 i
+    have hadj := p.property.1 i
     have h0 := congrArg (fun q : Plane => q 0) h
     have h1 := congrArg (fun q : Plane => q 1) h
     simp only [walkPoint, ← hi, ← hθ, toPlane, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
       at h0 h1
     simp at h0 h1
-    set a := p.1.1 i with ha
-    set b := p.1.1 (i + 1) with hb
+    set a := p.val.1 i with ha
+    set b := p.val.1 (i + 1) with hb
     unfold grid at hadj
     rw [SimpleGraph.fromRel_adj] at hadj
     obtain ⟨hne, hr⟩ := hadj
@@ -322,10 +322,10 @@ theorem exists_int_of_walkPoint_eq (p : ParametrizedWalk) (u : ℝ) (z : ℤ × 
 the clock at the
 shifted index are those of the primary occurrence. -/
 theorem shift_agree (pO pP : ParametrizedWalk) (gt : ℤ) (δ : ℝ)
-    (hclock : pO.1.2 ((gt : ℝ) + δ) = pP.1.2 (gt : ℝ))
+    (hclock : pO.val.2 ((gt : ℝ) + δ) = pP.val.2 (gt : ℝ))
     (hpos : walkPoint pO ((gt : ℝ) + δ) = walkPoint pP (gt : ℝ)) :
-    pO.1.1 (gt + ⌊δ⌋) = pP.1.1 gt ∧ pO.1.2 ((gt + ⌊δ⌋ : ℤ) : ℝ) = pP.1.2 (gt : ℝ) := by
-  have hz : walkPoint pP (gt : ℝ) = toPlane (pP.1.1 gt) := by simp [walkPoint]
+    pO.val.1 (gt + ⌊δ⌋) = pP.val.1 gt ∧ pO.val.2 ((gt + ⌊δ⌋ : ℤ) : ℝ) = pP.val.2 (gt : ℝ) := by
+  have hz : walkPoint pP (gt : ℝ) = toPlane (pP.val.1 gt) := by simp [walkPoint]
   obtain ⟨k, hk, hv⟩ := exists_int_of_walkPoint_eq pO _ _ (hpos.trans hz)
   have hδ : δ = ((k - gt : ℤ) : ℝ) := by push_cast; linarith
   have hfl : ⌊δ⌋ = k - gt := by rw [hδ]; exact Int.floor_intCast _

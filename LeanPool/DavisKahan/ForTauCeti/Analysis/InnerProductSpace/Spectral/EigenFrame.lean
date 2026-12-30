@@ -283,7 +283,7 @@ theorem pointInternalGap_span (hw : IsOrderedEigenframe hT hn e w) {Δ : ℝ} (h
     (isEigenFamily_eigenvectorBasis_coe hT hn Sᶜ).restrictedPointSpectrum_span_subset hT hμ
   refine hgap i ↑k ?_
   rw [hrange]
-  exact fun hk => (Finset.mem_compl.mp k.2) hk
+  exact fun hk => (Finset.mem_compl.mp k.property) hk
 
 end IsOrderedEigenframe
 

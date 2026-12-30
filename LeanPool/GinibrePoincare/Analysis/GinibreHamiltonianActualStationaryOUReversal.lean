@@ -77,7 +77,7 @@ theorem ginibreHamiltonian_actual_stationary_OU_horizon_reverse {Ω : Type*} [Me
     (P.map (fun ω => ginibreHamiltonianOUJointHorizonPath n α T
       (ginibreHamiltonianOUCoordinateAssembly n (fun i => Z i ω), ginibreBrownianFullContinuousNoise
           n B α ω))).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
     P.map (fun ω => ginibreHamiltonianOUJointHorizonPath n α T
       (ginibreHamiltonianOUCoordinateAssembly n (fun i => Z i ω), ginibreBrownianFullContinuousNoise
           n B α ω)) := by
@@ -116,14 +116,14 @@ theorem ginibreHamiltonian_actual_stationary_OU_horizon_reverse {Ω : Type*} [Me
     rw [← Measure.map_map ha hX, hi.map_fun_eq_pi_map (fun i => (hm i).aemeasurable)]
   rw [hLaw]
   have hr : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) =>
-      x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) :=
+      x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) :=
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime (T : ℝ)
-        T.property)).measurable
+        T.val_nonneg)).measurable
   rw [Measure.map_map hr ha]
   change (Measure.pi μ).map (fun x => (ginibreConfigurationOUAssemble n T x).comp
-    (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) = _
+    (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) = _
   have he : (fun x => (ginibreConfigurationOUAssemble n T x).comp
-      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       (ginibreConfigurationOUAssemble n T) ∘ (fun x i => R (x i)) := by
     funext x
     exact (ginibreConfigurationOUAssemble_reverse n T x).symm
@@ -144,19 +144,19 @@ theorem ginibreHamiltonian_actual_stationary_killed_action_reverse {Ω : Type*} 
       (ginibreHamiltonianOUCoordinateAssembly n (fun i => Z i ω), ginibreBrownianFullContinuousNoise
           n B α ω))
     (μ.withDensity (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R
-        T.property x))).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+        T.val_nonneg x))).map
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
     μ.withDensity (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R
-        T.property x)) := by
+        T.val_nonneg x)) := by
   dsimp only
   exact invariant_measure_withDensity_of_invariant_weight _ _
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime (T : ℝ)
-        T.property)).measurable
+        T.val_nonneg)).measurable
     (ginibreHamiltonian_actual_stationary_OU_horizon_reverse hn α hα P B hB Z hZ hiZ hiB hind T) _
     (ENNReal.measurable_ofReal.comp (ginibreHamiltonianKilledOUActionWeight_measurable n α (T : ℝ) R
-        T.property))
+        T.val_nonneg))
     (fun x => congrArg ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight_reverse n α (T : ℝ) R
-        T.property x))
+        T.val_nonneg x))
 
 end
 end GinibrePoincare

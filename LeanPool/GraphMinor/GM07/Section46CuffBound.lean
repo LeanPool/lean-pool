@@ -38,15 +38,15 @@ private theorem ncard_components_le_meeting_set {S : Type*} [TopologicalSpace S]
     (componentsIn B).ncard ≤ V.ncard := by
   classical
   have : Finite V := hV.to_subtype
-  choose p hp using fun C : componentsIn B => hmeet C.1 C.2
+  choose p hp using fun C : componentsIn B => hmeet C.val C.property
   let f : componentsIn B → V := fun C => ⟨p C, (hp C).2⟩
   have hi : Function.Injective f := by
     intro C D heq
     apply Subtype.ext
     by_contra hne
-    have hdis := disjoint_of_mem_componentsIn_ne C.2 D.2 hne
+    have hdis := disjoint_of_mem_componentsIn_ne C.property D.property hne
     have hpEq : p C = p D := congrArg Subtype.val heq
-    have hpD : p C ∈ D.1 := by rw [hpEq]; exact (hp D).1
+    have hpD : p C ∈ D.val := by rw [hpEq]; exact (hp D).1
     exact disjoint_left.mp hdis (hp C).1 hpD
   exact Nat.card_le_card_of_injective f hi
 
@@ -58,7 +58,7 @@ theorem cut_cuffs_le_old_vertices {S S' : Type} [TopologicalSpace S] [Topologica
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t))
     (hLn : HasNoIsolatedVertices L) {θ : S' → S}
@@ -78,7 +78,7 @@ theorem cut_model_cuff_bound_4_6 {S S' : Type} [TopologicalSpace S] [Topological
     {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
     (s t : longSeamEdges G J μ w → unitInterval) (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t))
     (hLn : HasNoIsolatedVertices L) {θ : S' → S}

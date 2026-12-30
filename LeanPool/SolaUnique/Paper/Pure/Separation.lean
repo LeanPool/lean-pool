@@ -24,10 +24,10 @@ namespace PLaplace.Paper
 
 open Classical in
 /-- `lem:separation`: separation. For a finite signed
-measure `λ` on `𝓜` (with `λ(Ω̄) = 0` in the Neumann problem) and `ε > 0` there are pairwise
+measure `λ` on `𝓜` (with `λ(Ω‾) = 0` in the Neumann problem) and `ε > 0` there are pairwise
 disjoint compact `K¹, …, K⁴ ⊂ 𝓜` and a Borel `d : 𝓜 → [0, 1]`, depending only on `λ` and `ε`,
 such that the sets `𝒩ⁱ` of (eq:Ni) are relatively open in `𝓜` and pairwise disjoint, and:
-(sp1) `λ̂ := d λ` satisfies `‖λ - λ̂‖ ≤ 2ε`, `λ̂(Ω̄) = 0` (Neumann), and
+(sp1) `λ̂ := d λ` satisfies `‖λ - λ̂‖ ≤ 2ε`, `λ̂(Ω‾) = 0` (Neumann), and
 `λ̂ = λ̂¹ - λ̂² + λ̂³ - λ̂⁴` with `λ̂ⁱ ≥ 0` carried by `Kⁱ`, `λ̂¹, λ̂²` not charging polar sets and
 `λ̂³, λ̂⁴` carried by polar sets; thus `λ̂_d = λ̂¹ - λ̂²`, `λ̂_c⁺ = λ̂³`, `λ̂_c⁻ = λ̂⁴`;
 (sp2) for `f_j ∈ L^∞(Ω)` with compact support in `Ω`, `∫_Ω f_j dx = 0` (Neumann) and
@@ -35,7 +35,7 @@ such that the sets `𝒩ⁱ` of (eq:Ni) are relatively open in `𝓜` and pairwi
 (a) `0 ≤ f̂_j^± ≤ f_j^±`, `limsup_j ‖f_j - f̂_j‖_{L¹(Ω)} ≤ 2ε`, `∫_Ω f̂_j dx = 0` (Neumann);
 (b) `σᵢ f̂_j ≥ 0` on `𝒩ⁱ` for all `i, j`, and for every `δ > 0` there is `j_δ` such that `f̂_j`
 vanishes outside `⋃ᵢ {dist(·, Kⁱ) < δ}` for `j ≥ j_δ`;
-(c) `∫_{𝒩ⁱ} φ σᵢ f̂_j dx → ∫_𝓜 φ dλ̂ⁱ` for every `φ ∈ C(Ω̄)` and every `i`; in particular
+(c) `∫_{𝒩ⁱ} φ σᵢ f̂_j dx → ∫_𝓜 φ dλ̂ⁱ` for every `φ ∈ C(Ω‾)` and every `i`; in particular
 `f̂_j dx → λ̂` strictly on `𝓜`.
 Indices `0, 1, 2, 3 : Fin 4` stand for `1, 2, 3, 4`. The pieces with their properties are the
 separated measure `IsSeparatedMeasure` of `S1`, and `𝒩ⁱ` is `separationNbhd`. `d λ` is
@@ -102,7 +102,7 @@ theorem lemSeparation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
                   (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
                     (separationSign i * fHat j x))
                 atTop
-                (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩
+                (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩
                   ∂(lamHat i : Measure ↥(P.carrier Ω))))) ∧
             IsStrictlyConvergent P Ω hΩb (fun j => dens (fHat j)) lamD) := by
   classical

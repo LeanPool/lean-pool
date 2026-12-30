@@ -165,11 +165,11 @@ private theorem helper_hdeltaPresent_99.{u_1, u_2} :
     ∀ v ∈ X, (↑d : Fin k) ∈ PresentColors G phi v := by
   classical
   intro V E _ _ G k e0 phi T d X hclosed hdefective v hv
-  have hcard : 0 < (BoundaryColorEdges G phi X d.1).card := by
-    change 2 ≤ (BoundaryColorEdges G phi X d.1).card at hdefective
+  have hcard : 0 < (BoundaryColorEdges G phi X d.val).card := by
+    change 2 ≤ (BoundaryColorEdges G phi X d.val).card at hdefective
     omega
   obtain ⟨b, hb⟩ := Finset.card_pos.mp hcard
-  have hnot : d.1 ∉ MissingColors G phi v := by
+  have hnot : d.val ∉ MissingColors G phi v := by
     intro hm
     exact hclosed (Finset.mem_filter.mp hb).1 hv
       (Finset.mem_filter.mp hb).2 hm
@@ -187,9 +187,9 @@ private theorem helper_hgammaDelta_118.{u_1, u_2} :
   classical
   intro V E _ _ _ G k e0 phi T C D d X gamma hv0X hdeltaPresent h
   have hpresent := hdeltaPresent (D.v0 d) hv0X
-  have hm : d.1 ∈ MissingColors G phi (D.v0 d) := by
+  have hm : d.val ∈ MissingColors G phi (D.v0 d) := by
     exact h ▸ (by simpa [gamma] using D.gamma_missing_at_v0 d)
-  have hnot : d.1 ∉ PresentColors G phi (D.v0 d) := by
+  have hnot : d.val ∉ PresentColors G phi (D.v0 d) := by
     simpa [MissingColors] using hm
   exact hnot hpresent
 
@@ -246,11 +246,11 @@ private theorem helper_continuation_357.{u_1, u_2} :
     intro q r hq hadj
     have holdAdj := new_adj_old hq hadj
     obtain ⟨n, hn, hget⟩ := hq
-    have hqOld : q ∈ TwoColorComponent G phi D.alpha0 d.1 (Sum.inl y0) := by
+    have hqOld : q ∈ TwoColorComponent G phi D.alpha0 d.val (Sum.inl y0) := by
       rw [← hsupport]
       rw [← hget]
       exact p.getVert_mem_support n.val
-    have hrOld : r ∈ TwoColorComponent G phi D.alpha0 d.1 (Sum.inl y0) := by
+    have hrOld : r ∈ TwoColorComponent G phi D.alpha0 d.val (Sum.inl y0) := by
       change H0.connectedComponentMk r = H0.connectedComponentMk (Sum.inl y0)
       change H0.connectedComponentMk q = H0.connectedComponentMk (Sum.inl y0) at hqOld
       exact (SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
@@ -283,11 +283,11 @@ private theorem helper_continuation_357.{u_1, u_2} :
           have hbad : H1.Adj (Sum.inl (D.v0 d)) (Sum.inr e) := by
             simpa [hqv, hr] using hadj
           have hnew : Incident G (D.v0 d) e ∧
-              (phi1 e = some gamma ∨ phi1 e = some d.1) := by
+              (phi1 e = some gamma ∨ phi1 e = some d.val) := by
             simpa [H1, TwoColorIncidenceGraph] using hbad
           have heTree : TreeIncidentEdge T e :=
             ⟨D.v0 d, by simpa [X] using hv0X, hnew.1⟩
-          have heOld : phi e = some d.1 := by
+          have heOld : phi e = some d.val := by
             rcases hnew.2 with hg | hd
             · have hgold : phi e = some gamma := (hfixed e heTree).symm.trans hg
               exact False.elim ((missing_no_incident
@@ -392,7 +392,7 @@ private theorem helper_continuation_357.{u_1, u_2} :
         simpa using hwinc
       rcases hwend with rfl | rfl <;> exact hwout (by simp [X, TreeSequenceVertexSet])
   have hKcolors : ∀ f : E, Sum.inr f ∈ K →
-      phi1 f = some gamma ∨ phi1 f = some d.1 := by
+      phi1 f = some gamma ∨ phi1 f = some d.val := by
     intro f hfK
     have hfR : Sum.inr f ∈ R := by rw [hRK]; exact hfK
     obtain ⟨r, hir, hget⟩ := hfR
@@ -445,15 +445,15 @@ private theorem helper_continuation_351.{u_1, u_2} :
     · exact Or.inl (adjacent_indices_forward n m hn hm hnm hadj).symm
     · exact Or.inr (adjacent_indices_forward m n hm hn hmn hadj.symm).symm
   have outside_edge_effect : ∀ {w : V} {e : E}, w ∉ X → Incident G w e →
-      (phi e = some D.alpha0 ∨ phi e = some d.1) →
-      phi1 e = some gamma ∨ phi1 e = some d.1 := by
+      (phi e = some D.alpha0 ∨ phi e = some d.val) →
+      phi1 e = some gamma ∨ phi1 e = some d.val := by
     intro w e hwout hinc hold
     by_cases hti : TreeIncidentEdge T e
     · have hb := boundary_of_tree_incident_outside hti hwout hinc
       have hnotAlpha : phi e ≠ some D.alpha0 := by
         intro ha
         exact (hclosed hb hy0X ha) (by simpa [y0] using D.alpha0_missing_at_y0)
-      have hd : phi e = some d.1 := hold.resolve_left hnotAlpha
+      have hd : phi e = some d.val := hold.resolve_left hnotAlpha
       exact Or.inr ((hfixed e hti).trans hd)
     · rcases hold with ha | hd
       · left
@@ -473,12 +473,12 @@ private theorem helper_continuation_351.{u_1, u_2} :
       | inr e =>
         rw [hleft, hright] at hold
         have hdata : Incident G w e ∧
-            (phi e = some D.alpha0 ∨ phi e = some d.1) := by
+            (phi e = some D.alpha0 ∨ phi e = some d.val) := by
           simpa [H0, TwoColorIncidenceGraph] using hold
         let rn : Fin (p.length + 1) := ⟨n, by omega⟩
         have htv := tail_vertex (r := rn) (w := w) (by simpa [rn] using hin)
           (by simpa [rn] using hleft)
-        have hnew : phi1 e = some gamma ∨ phi1 e = some d.1 := by
+        have hnew : phi1 e = some gamma ∨ phi1 e = some d.val := by
           rcases htv with hbase | hout
           · have hnbase : n = i.val := hbase.1
             have heq : e = D.f0 d := by
@@ -498,7 +498,7 @@ private theorem helper_continuation_351.{u_1, u_2} :
       | inl w =>
         rw [hleft, hright] at hold
         have hdata : Incident G w e ∧
-            (phi e = some D.alpha0 ∨ phi e = some d.1) := by
+            (phi e = some D.alpha0 ∨ phi e = some d.val) := by
           simpa [H0, TwoColorIncidenceGraph] using hold
         let rn : Fin (p.length + 1) := ⟨n + 1, by omega⟩
         have htv := tail_vertex (r := rn) (w := w) (by simp [rn]; omega)
@@ -512,8 +512,8 @@ private theorem helper_continuation_351.{u_1, u_2} :
         simpa [H1, TwoColorIncidenceGraph] using And.intro hdata.1 hnew
   have new_edge_old : ∀ {r : Fin (p.length + 1)} {w : V} {e : E},
       i.val ≤ r.val → p.getVert r.val = Sum.inl w → Incident G w e →
-      (phi1 e = some gamma ∨ phi1 e = some d.1) →
-      phi e = some D.alpha0 ∨ phi e = some d.1 := by
+      (phi1 e = some gamma ∨ phi1 e = some d.val) →
+      phi e = some D.alpha0 ∨ phi e = some d.val := by
     intro r w e hir hget hinc hnew
     have htv := tail_vertex hir hget
     by_cases hti : TreeIncidentEdge T e
@@ -539,11 +539,11 @@ private theorem helper_continuation_351.{u_1, u_2} :
               simp [phi1, OutsideTreeColorSwap, hti, ha, hgc] at hg
             exact False.elim (hgc this)
       · by_cases ha : phi e = some D.alpha0
-        · have heq : some gamma = some d.1 := by
+        · have heq : some gamma = some d.val := by
             simpa [phi1, OutsideTreeColorSwap, hti, ha] using hd
           exact False.elim (hgammaDelta (Option.some.inj heq))
         · by_cases hgc : phi e = some gamma
-          · have heq : some D.alpha0 = some d.1 := by
+          · have heq : some D.alpha0 = some d.val := by
               simpa [phi1, OutsideTreeColorSwap, hti, ha, hgc, halphaGamma,
                 halphaGamma.symm] using hd
             exact False.elim (halphaDelta (Option.some.inj heq))
@@ -558,7 +558,7 @@ private theorem helper_continuation_351.{u_1, u_2} :
       | inl x => simp [H1, TwoColorIncidenceGraph] at hadj
       | inr e =>
         have hnew : Incident G w e ∧
-            (phi1 e = some gamma ∨ phi1 e = some d.1) := by
+            (phi1 e = some gamma ∨ phi1 e = some d.val) := by
           simpa [H1, TwoColorIncidenceGraph] using hadj
         have hold := new_edge_old hn hget hnew.1 hnew.2
         simpa [H0, TwoColorIncidenceGraph] using And.intro hnew.1 hold
@@ -581,7 +581,7 @@ private theorem helper_continuation_351.{u_1, u_2} :
           simp [TwoColorIncidenceGraph] at hprev
         | inl x =>
           rw [hprevNode] at hprev
-          have hold : phi e = some D.alpha0 ∨ phi e = some d.1 := by
+          have hold : phi e = some D.alpha0 ∨ phi e = some d.val := by
             simpa [H0, TwoColorIncidenceGraph] using hprev.2
           have hinc : Incident G w e := by
             simpa [H1, TwoColorIncidenceGraph] using hadj.1
@@ -658,10 +658,10 @@ private theorem helper_continuation_826.{u_1, u_2} :
       hv0At hf0At boundary_of_tree_incident_outside missing_no_incident tail_vertex
   have hy0Degree : @SimpleGraph.degree _ H0 (Sum.inl y0)
       (Fintype.ofFinite _) ≤ 1 := by
-    exact TwoColorMissingVertexDegreeAtMostOne G phi hproper D.alpha0 d.1 y0
+    exact TwoColorMissingVertexDegreeAtMostOne G phi hproper D.alpha0 d.val y0
       (neighborEnumeration := Fintype.ofFinite _) (Or.inl D.alpha0_missing_at_y0)
   have adjacent_indices_forward := degreeTwoPathAdjacentIndices p hpathIs
-    (TwoColorIncidenceDegreeAtMostTwo G phi D.alpha0 d.1 hproper) hy0Degree
+    (TwoColorIncidenceDegreeAtMostTwo G phi D.alpha0 d.val hproper) hy0Degree
   exact @helper_continuation_351 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
       (@e0) (@phi) (@T) (@C) (@D) (@d) (@hproper) (@hclosed) (@hy0X) (@hv0X) (@hpathIs)
       (@hsupport) (@halphaDelta) (@hgammaDelta) (@halphaGamma) (@hproper1) (@hone1) (@hstable1)
@@ -677,7 +677,7 @@ theorem ScheideDefectiveTerminalComponent {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)}) :
     let gamma := C.gamma (D.gammaIndex d)
     let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-    let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
+    let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
     IsProperEdgeColoring G phi1 ∧ IsOneEdgeUncolored phi1 e0 ∧
       StableColoring T ∅ phi phi1 ∧
       (∀ f : E, TreeIncidentEdge T f → phi1 f = phi f) ∧
@@ -688,7 +688,7 @@ theorem ScheideDefectiveTerminalComponent {V E : Type*}
         (Sum.inl v ∈ K ↔ v = D.v0 d)) ∧
       (∀ q : Fin T.length, Sum.inr (T.edge q) ∉ K) ∧
       ∀ f : E, Sum.inr f ∈ K →
-        phi1 f = some gamma ∨ phi1 f = some d.1 := by
+        phi1 f = some gamma ∨ phi1 f = some d.val := by
   classical
   dsimp only
   let X := TreeSequenceVertexSet T
@@ -697,11 +697,11 @@ theorem ScheideDefectiveTerminalComponent {V E : Type*}
   let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
   let p := D.initialPath d
   let i := D.v0Index d
-  let H0 := TwoColorIncidenceGraph G phi D.alpha0 d.1
-  let H1 := TwoColorIncidenceGraph G phi1 gamma d.1
+  let H0 := TwoColorIncidenceGraph G phi D.alpha0 d.val
+  let H1 := TwoColorIncidenceGraph G phi1 gamma d.val
   let R : Set (Sum V E) := {q | ∃ r : Fin (p.length + 1),
     i.val ≤ r.val ∧ p.getVert r.val = q}
-  let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
   have hproper : IsProperEdgeColoring G phi := C.globally_maximum.1.2.2.2.1
   have hone : IsOneEdgeUncolored phi e0 := C.globally_maximum.1.2.2.2.2
   have horder := ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
@@ -716,25 +716,25 @@ theorem ScheideDefectiveTerminalComponent {V E : Type*}
     simp [TreeSequenceVertexSet]
   have hv0X := @helper_hv0X_82 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k) (@e0)
       (@phi) (@T) (@C) (@D) (@d)
-  have hpath : ScheideDefectiveChainPath T phi D.alpha0 d.1
+  have hpath : ScheideDefectiveChainPath T phi D.alpha0 d.val
       y0 (D.initialZ d) p := by
     simpa [y0, p] using D.initial_path_full d
   have hpathIs : p.IsPath := hpath.2.1
   have hsupport : {q | q ∈ p.support} =
-      TwoColorComponent G phi D.alpha0 d.1 (Sum.inl y0) := hpath.2.2.2
-  have hdefective : DefectiveColor G phi X d.1 := by
-    have hd := d.2
-    change d.1 ∈ (Finset.univ.filter fun delta =>
+      TwoColorComponent G phi D.alpha0 d.val (Sum.inl y0) := hpath.2.2.2
+  have hdefective : DefectiveColor G phi X d.val := by
+    have hd := d.property
+    change d.val ∈ (Finset.univ.filter fun delta =>
       DefectiveColor G phi X delta) at hd
     exact (Finset.mem_filter.mp hd).2
   have hdeltaPresent := @helper_hdeltaPresent_99 (@V) (@E) inferInstance inferInstance (@G) (@k)
       (@e0) (@phi) (@T) (@d) (@hclosed) (@hdefective)
-  have halphaDelta : D.alpha0 ≠ d.1 := by
+  have halphaDelta : D.alpha0 ≠ d.val := by
     intro h
     have hpresent := hdeltaPresent y0 hy0X
-    have hm : d.1 ∈ MissingColors G phi y0 := by
+    have hm : d.val ∈ MissingColors G phi y0 := by
       simpa [y0] using (h ▸ D.alpha0_missing_at_y0)
-    have hnot : d.1 ∉ PresentColors G phi y0 := by
+    have hnot : d.val ∉ PresentColors G phi y0 := by
       simpa [MissingColors] using hm
     exact hnot hpresent
   have hgammaDelta := @helper_hgammaDelta_118 (@V) (@E) inferInstance inferInstance inferInstance

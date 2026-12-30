@@ -51,21 +51,21 @@ theorem isInteriorWeakDivergenceSolution_of_scaledBall_representatives
   let ψ := scaledBallTestFunction z ha r φ
   have horig : (∑ i, ∑ j, ∫ x, A i j x *
       wkpCoordinateCLM (singleDerivIndex n j) u x *
-        (∂[i] ψ.1.toFun) x ∂domainMeasure n (ball z (a * r))) = 0 := by
+        (∂[i] ψ.val.toFun) x ∂domainMeasure n (ball z (a * r))) = 0 := by
     have h := hu.equation (testFunctionToH10 ψ)
     simpa only [interiorVariableCoeffForm_testFunction_eq_integral,
       loadFunctional_apply, inner_zero_left] using h
   have hterm (i j : Fin n) :
       (∫ y, B i j y * wkpCoordinateCLM (singleDerivIndex n j) v y *
-        (∂[i] φ.1.toFun) y ∂domainMeasure n (ball 0 r)) =
+        (∂[i] φ.val.toFun) y ∂domainMeasure n (ball 0 r)) =
       (a ^ 2 * (a ^ n)⁻¹) *
         ∫ x, A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-          (∂[i] ψ.1.toFun) x ∂domainMeasure n (ball z (a * r)) := by
+          (∂[i] ψ.val.toFun) x ∂domainMeasure n (ball z (a * r)) := by
     calc
       _ = a ^ 2 * ∫ y in ball (0 : ℝ^n) r,
           A i j (ballHomeomorph z ha y) *
             wkpCoordinateCLM (singleDerivIndex n j) u (ballHomeomorph z ha y) *
-            (∂[i] ψ.1.toFun) (ballHomeomorph z ha y) := by
+            (∂[i] ψ.val.toFun) (ballHomeomorph z ha y) := by
         rw [← integral_const_mul]
         apply integral_congr_ae
         filter_upwards [hB i j, hv j] with y hb hd
@@ -74,7 +74,7 @@ theorem isInteriorWeakDivergenceSolution_of_scaledBall_representatives
       _ = _ := by
         rw [integral_comp_ballHomeomorph_mul z ha r (fun x ↦
           A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-            (∂[i] ψ.1.toFun) x)]
+            (∂[i] ψ.val.toFun) x)]
         exact (mul_assoc _ _ _).symm
   rw [← inner_base_testFunction_eq_integral, inner_zero_left]
   simp only [hterm, ← Finset.mul_sum, horig, mul_zero]

@@ -187,7 +187,7 @@ theorem stepDrop_basis_height_budget (n r H : ℕ) {p : ℝ} (hp : 0 ≤ p)
   have hkernel := rationalKernelHeight_le_budget r H hp hr hH
   have hfront : (n + 1 : ℝ) ≤ Real.exp n := Real.add_one_le_exp n
   have hpower := pow_le_pow_left₀ (Nat.cast_nonneg (rationalKernelHeight r H)) hkernel n
-  rw [← Real.exp_nat_mul] at hpower
+  rw [← Real.exp_natCast_mul] at hpower
   have h : (((n + 1) * rationalKernelHeight r H ^ n : ℕ) : ℝ) ≤
       Real.exp ((n : ℝ) + n * (p + 2) ^ 7) := by
     push_cast
@@ -451,7 +451,7 @@ theorem chosenBasis_smul_coordinate_height (e : Basis ν ℚ L) (H : ℕ)
     RationalHeightLE ((chosenBoundedSubmoduleBasis e H V).repr v k) K := by
   subst V
   have he : v = q • chosenBoundedSubmoduleBasis e H U j := Subtype.ext hv
-  rw [he, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [he, map_smul, smul_apply, smul_eq_mul]
   have hb : RationalHeightLE ((chosenBoundedSubmoduleBasis e H U).repr
       (chosenBoundedSubmoduleBasis e H U j) k) 1 := by
     classical
@@ -495,7 +495,7 @@ theorem homogeneousIntersectionSystem_ker (b : Basis μ ℚ L) (w : μ → ℕ) 
     ext i
     have hi := congrFun hx (.inr (.inr i))
     change b.repr (basisGradeProjection b w j x - x) i = 0 at hi
-    simpa only [map_zero, Finsupp.zero_apply] using hi
+    simpa only [map_zero, zero_apply] using hi
   · rintro ⟨hU, hV, hj⟩
     funext i
     rcases i with i | i | i
@@ -521,8 +521,8 @@ theorem homogeneousIntersectionSystem_basis_height (b : Basis μ ℚ L) (w : μ 
       basisCoordinateProjection_basis b {i | w i = j} k
     rw [hp]
     split_ifs
-    · simpa only [sub_self, map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
-    · simpa only [zero_sub, map_neg, Finsupp.neg_apply] using
+    · simpa only [sub_self, map_zero, zero_apply] using rationalHeightLE_zero hH
+    · simpa only [zero_sub, map_neg, neg_apply] using
         (basis_repr_height_one b k i).neg.mono hH
 
 /-- Coordinate height bound for a basis of a homogeneous intersection. -/

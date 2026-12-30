@@ -350,6 +350,18 @@ private theorem exists_time_scale {T ε ρ : ℝ}
   have hδρ : 2 * (δ * T) < ρ := by linarith [min_le_right ε ρ]
   exact ⟨δ, hδ0, hδ14, hδε, hδρ⟩
 
+private theorem scaled_time_deviation {δ T T' t σ ρ : ℝ} (hδ : 0 < δ) (hT : 0 ≤ T)
+    (hσ : σ ∈ Icc (0 : ℝ) 1) (ht : t ≤ T) (hρ : 2 * (δ * T) < ρ)
+    (hT' : (1 - δ) * T ≤ T' ∧ T' ≤ (1 + δ) * T)
+    (ht' : (1 - δ) * t ≤ σ * T' ∧ σ * T' ≤ (1 + δ) * t) : |t - σ * T| < ρ := by
+  have e1 : δ * t ≤ δ * T := mul_le_mul_of_nonneg_left ht hδ.le
+  have e2 : σ * (δ * T) ≤ δ * T := mul_le_of_le_one_left (by positivity) hσ.2
+  have e3 : 0 ≤ σ * (δ * T) := mul_nonneg hσ.1 (by positivity)
+  have k3 : σ * T' ≤ σ * ((1 + δ) * T) := mul_le_mul_of_nonneg_left hT'.2 hσ.1
+  have k4 : σ * ((1 - δ) * T) ≤ σ * T' := mul_le_mul_of_nonneg_left hT'.1 hσ.1
+  rw [abs_lt]
+  constructor <;> linarith [ht'.1, ht'.2]
+
 /-- **The Pontryagin maximum principle** (Agrachev–Sachkov, Theorem 12.5 with its Remark (1),
 free terminal time). Let `(uTilde, q)` be a strong local minimizer of `∫₀^T φ(q, u) dt` among
 admissible pairs in the open set `Ω` with free terminal time and `(q(0), q(T)) ∈ N`, where near
@@ -485,15 +497,8 @@ theorem maximum_principle {Ω : Set E} (hΩ : IsOpen Ω) {U : Set V}
       have h2 : ‖q t' - q (σ * T)‖ < ε₀ / 2 := by
         rw [← dist_eq_norm]
         refine hρq t' ht'I (σ * T) hσT ?_
-        rw [Real.dist_eq, abs_lt]
-        have e1 : δ * t' ≤ δ * T := mul_le_mul_of_nonneg_left ht'I.2 hδ0.le
-        have e2 : σ * (δ * T) ≤ δ * T := mul_le_of_le_one_left (by positivity) hσ.2
-        have e3 : 0 ≤ σ * (δ * T) := mul_nonneg hσ.1 (by positivity)
-        have k1 : (1 - δ) * t' ≤ σ * T' := hθt' ▸ hbt'.1
-        have k2 : σ * T' ≤ (1 + δ) * t' := hθt' ▸ hbt'.2
-        have k3 : σ * T' ≤ σ * ((1 + δ) * T) := mul_le_mul_of_nonneg_left hT'b.2 hσ.1
-        have k4 : σ * ((1 - δ) * T) ≤ σ * T' := mul_le_mul_of_nonneg_left hT'b.1 hσ.1
-        constructor <;> linarith
+        rw [Real.dist_eq]
+        exact scaled_time_deviation hδ0 hT' hσ ht'I.2 hδρ hT'b (hθt' ▸ hbt')
       calc ‖(fun s ↦ (z (θinv s)).2.2) (σ * T') - q (σ * T)‖
           = ‖((z t').2.2 - q t') + (q t' - q (σ * T))‖ := by simp [ht']
         _ ≤ ‖(z t').2.2 - q t'‖ + ‖q t' - q (σ * T)‖ := norm_add_le _ _

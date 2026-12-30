@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 # Pure strict selection (`pureprop`)
 
 Proposition `pureprop`. Let `b = A + E` be a centered
-field with recession rate in `Ω`, `λ` a finite signed measure on `𝓜` with `λ(Ω̄) = 0` in the Neumann
+field with recession rate in `Ω`, `λ` a finite signed measure on `𝓜` with `λ(Ω‾) = 0` in the Neumann
 problem, and `g ∈ T_g` in the Dirichlet problem.
 
 * (pu1) There is `u`, depending only on `b`, `λ` and `g`, selected (`Selects`, display (select),
@@ -87,7 +87,7 @@ theorem pureprop {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       -- (pu2)
       (∀ (h : ℕ → ℝ) (hh : ∀ i, 0 < h i), Tendsto h atTop (𝓝 0) →
         let μs : ℕ → SignedMeasure ↥(P.carrier Ω) := fun i =>
-          datum ((smoothMeasureDiscretization Ω hΩb (h i) (hh i)).1 P lam)
+          datum ((smoothMeasureDiscretization Ω hΩb (h i) (hh i)).val P lam)
         (∃ U : ℕ → SobolevSpace Ω p, ∀ i,
           SatisfiesEnergyEquation P Ω hΩb hΩL p b (μs i) 0 (U i) ∧ Prescribed (U i)) ∧
         ∀ U : ℕ → SobolevSpace Ω p,

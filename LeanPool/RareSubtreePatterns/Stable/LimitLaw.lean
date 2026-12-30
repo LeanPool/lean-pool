@@ -7,6 +7,7 @@ Authors: Igor Kortchemski
 module
 
 public import LeanPool.RareSubtreePatterns.Stable.Analytic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # The limit law `Y_α`: characteristic function and uniqueness (Stage 1)

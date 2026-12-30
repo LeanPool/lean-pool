@@ -212,9 +212,9 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
       (∀ i j : Fin n, Integrable (fun y =>
         (f (Fin.last k) i y * q (Fin.last k) y) * hermitePolynomialMode j y) (gaussianReal 0 1)) ∧
       Integrable (fun Y => ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
+        q l ((Y l).val i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
       (∫ Y, ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
+        q l ((Y l).val i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
         (∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
           Real.sqrt (t l.castSucc : ℝ)) ^ i.val) *
           (Matrix.of fun i j : Fin n => ∫ y,
@@ -253,7 +253,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
     · simp [r, hj]
   let v (p : ℕ) : ℝ≥0 := ⟨1 - (r p) ^ 2, (sub_pos.mpr (hr p)).le⟩
   have hv (l : Fin k) : v l.val = (t l.succ - t l.castSucc) / t l.succ := by
-    apply Subtype.ext
+    apply NNReal.eq
     change 1 - (r l.val) ^ 2 = _
     rw [hr']
     exact (brownian_normalized_variance (ha l) (hab l)).symm
@@ -293,7 +293,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
       exact Set.mem_univ_pi
     rw [← hBpi, Measure.restrict_pi_pi]
   let ν := (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-    (fun Y (l : Fin (k + 1)) i => (Y l).1 i / Real.sqrt (t l : ℝ))
+    (fun Y (l : Fin (k + 1)) i => (Y l).val i / Real.sqrt (t l : ℝ))
   -- Identify the normalized history density using the transposed bridge convention.
   have hν : ν = (multiplierReference n k).withDensity (fun z => ENNReal.ofReal (D z)) := by
     rw [hμ]
@@ -381,13 +381,14 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
     0) (multiplierReference n k) :=
     (integrable_mul_const_iff (isUnit_iff_ne_zero.mpr hC.ne') _).1 htest'
   -- Transfer the bounded test through the normalized law and iterate the slices.
-  have hmap : Measurable (fun (Y : Fin (k + 1) → BrownianChamber n) (l : Fin (k + 1)) i => (Y l).1 i
+  have hmap : Measurable (fun (Y : Fin (k + 1) → BrownianChamber n) (l : Fin (k + 1)) i =>
+      (Y l).val i
     / Real.sqrt (t l : ℝ)) := by
     apply Measurable.of_eval
     intro l
     apply Measurable.of_eval
     intro i
-    exact (((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply
+    exact (((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply
       l))).div_const _)
   have hmapint := htest.comp_aemeasurable hmap.aemeasurable
   refine ⟨hmapint, ?_⟩
@@ -422,9 +423,9 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_multiplier (n k : �
       (∀ i j : Fin n, Integrable (fun y =>
         (f (Fin.last k) i y * q (Fin.last k) y) * hermitePolynomialMode j y) (gaussianReal 0 1)) ∧
       Integrable (fun Y => ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
+        q l ((Y l).val i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
       (∫ Y, ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
+        q l ((Y l).val i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
         (∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
           Real.sqrt (t l.castSucc : ℝ)) ^ i.val) *
           (Matrix.of fun i j : Fin n => ∫ y,

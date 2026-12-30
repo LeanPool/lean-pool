@@ -162,7 +162,8 @@ private abbrev hitSplitSchedule (μ : PtNorm 1) (c₁ uStar ε Cε lam width cos
     hitSplitEstimate μ t k r width (cost * (1 + Z) ^ cost) (cutSite (k ^ 19) i₀ y₀)
       leftField rightField
 
-private theorem hit_confine_prescribed_segments :
+/-- The conclusion of `hit_confine_prescribed_segments`. -/
+private abbrev HitConfinePrescribedSegmentsConclusion : Prop :=
     ∀ (μ : PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ),
     (0 < h₀) →
     (h₀ < 1 / 10000) →
@@ -216,23 +217,19 @@ private theorem hit_confine_prescribed_segments :
     ∀ (r : ℕ),
     (r ∈ markRadii h₀ k) →
     ∀ (pr : LayerProblem) (o : Site) (ō : Site) (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1)),
-    ∀ (πw : (g : Bool) →
-        Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m),
+    ∀ (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k)
+        g).m),
     ∀ (z : PairSample) (z' : PairSample) (ζ : PairSample) (e : Bool) (f : Bool),
     (∀ (i : Fin 4), 10 * Hs ≤ S i ∧ S i ≤ Smax) →
-    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō
-        πw z z' ζ e f) →
+    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ e f) →
     let pe : LayerProblem := pairProblem pr (refProblem μ t (h₀ / 100) k) e;
     let oe : Site := pairSite o ō e;
     let ω : RSample :=
-      assignment
-        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D
-          (siteVertex (k ^ 19) (respShift μ k t) o))
-        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
-        (completion
-          (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
-            (siteVertex (k ^ 19) (respShift μ k t) o))
-          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ);
+      assignment (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D (siteVertex (k ^ 19) (respShift μ
+        k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19)
+        (respShift μ k t) o ō) z' ζ);
     ∀ (J : Cls) (κ : OptionKind),
     (OptionKind.IsAdmissible (siteCell (respShift μ k t) oe.2) κ) →
     ∀ (W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ),
@@ -261,12 +258,9 @@ private theorem hit_confine_prescribed_segments :
     let old : RSample := assignment C a e f z;
     let φ : Config 1 := OptionKind.field L t d (↑oe.1 : ℤ) κ (primaryField ω) (auxField ω);
     let sf : Config 1 :=
-      fun (x : Edge 1) ↦
-        if layerOf L x = (↑oe.1 : ℤ) then φ x
-        else
-          if (↑oe.1 : ℤ) - 2 ^ jh ≤ layerOf L x ∧ layerOf L x < (↑oe.1 : ℤ) + 2 ^ jh then
-            primaryField ω x
-          else primaryField old x;
+      fun (x : Edge 1) ↦ if layerOf L x = (↑oe.1 : ℤ) then φ x else if (↑oe.1 : ℤ) - 2 ^ jh ≤
+        layerOf L x ∧ layerOf L x < (↑oe.1 : ℤ) + 2 ^ jh then primaryField ω x else primaryField
+        old x;
     let ρ : ℝ := Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑L : ℝ) t;
     (0 < L) →
     (0 < (↑L : ℝ)) →
@@ -281,15 +275,14 @@ private theorem hit_confine_prescribed_segments :
     (oe.1 + 1 < pe.m) →
     let base : ℝ := (levelMin μ t L pe J (primaryField ωe)).toReal;
     let _c₀ : ℝ := witC0 μ t L pe oe ωe (πw e);
-    (optionValue μ t L d pe J (primaryField ω) (auxField ω) W ≤
-        (↑(base + (-∑ j : Fin 4, S j + 1) * Q) : EReal)) →
+    (optionValue μ t L d pe J (primaryField ω) (auxField ω) W ≤ (↑(base + (-∑ j : Fin 4, S j + 1)
+        * Q) : EReal)) →
     (W.y₀ ∈ pe.grp J) →
     (0 ≤ ρ) →
     (ρ ≤ Q) →
-    ((∃ (i : Fin 4), VisitsBox L (box i) W.pre ∨ VisitsBox L (box i) W.post) ∨
-        ∃ (v : Vertex 1),
-          (v ∈ W.pre.support ∨ v ∈ W.mid.support ∨ v ∈ W.post.support) ∧
-            |scaledU O (↑r : ℝ) v| ≤ 1 ∧ |scaledY μ t O (↑r : ℝ) v| ≤ D + 2) →
+    ((∃ (i : Fin 4), VisitsBox L (box i) W.pre ∨ VisitsBox L (box i) W.post) ∨ ∃ (v : Vertex 1),
+        (v ∈ W.pre.support ∨ v ∈ W.mid.support ∨ v ∈ W.post.support) ∧ |scaledU O (↑r : ℝ) v| ≤ 1
+        ∧ |scaledY μ t O (↑r : ℝ) v| ≤ D + 2) →
     (h * (↑r : ℝ) = (↑((2 : ℤ) ^ jh) : ℝ) * (↑L : ℝ)) →
     (hitCompactEstimate μ t k r Bw (Cst Cw) O (primaryField ωe)) →
     (hitCompactEstimate μ t k r Bs (Cst Cs) O (primaryField ωe)) →
@@ -299,31 +292,26 @@ private theorem hit_confine_prescribed_segments :
     (hitSplitEstimate μ t k r Bw (Cst Tw) O sf sf) →
     (hitSplitEstimate μ t k r Bs (Cst Ts) O sf sf) →
     (hitSplitEstimate μ t k r Bc (Cst Tc) O sf sf) →
-    (∀ (g : Bool) (J : Cls) (c : ℤ),
-        |(↑(c - (↑(os g).1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3 * (↑r : ℝ) →
-          |witY μ t L d (pp g) (os g) (↑r : ℝ) (πw g) J c| ≤ C₁ ∧
-            |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q ∧
-              |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q) →
-    (∀ (u : ℝ),
-        u = -3 ∨ u = 3 →
-          |(↑(scaledCut L (↑r : ℝ) oe u - (↑oe.1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3 * (↑r : ℝ)) →
+    (∀ (g : Bool) (J : Cls) (c : ℤ), |(↑(c - (↑(os g).1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3 * (↑r : ℝ) →
+        |witY μ t L d (pp g) (os g) (↑r : ℝ) (πw g) J c| ≤ C₁ ∧ |witX μ t L (pp g) (os g)
+        (sampleOf g z) (πw g) J c| ≤ C₁ * Q ∧ |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c|
+        ≤ C₁ * Q) →
+    (∀ (u : ℝ), u = -3 ∨ u = 3 → |(↑(scaledCut L (↑r : ℝ) oe u - (↑oe.1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3
+        * (↑r : ℝ)) →
     let y₁ : Cls → ℝ := fun (J : Cls) ↦ witY μ t L d pe oe (↑r : ℝ) (πw e) J (scaledCut L (↑r : ℝ)
       oe (-2));
     let x₁ : Cls → ℝ := fun (J : Cls) ↦ witX μ t L pe oe ωe (πw e) J (scaledCut L (↑r : ℝ) oe
       (-2));
     let y₂ : Cls → ℝ :=
-      fun (J : Cls) ↦
-        witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) J (scaledCut L (↑r : ℝ) (os f) (-1 / 2));
+      fun (J : Cls) ↦ witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) J (scaledCut L (↑r : ℝ) (os f)
+        (-1 / 2));
     let x₂ : Cls → ℝ :=
-      fun (J : Cls) ↦
-        witX μ t L (pp f) (os f) (sampleOf f z) (πw f) J
-          (scaledCut L (↑r : ℝ) (os f) (-1 / 2));
+      fun (J : Cls) ↦ witX μ t L (pp f) (os f) (sampleOf f z) (πw f) J (scaledCut L (↑r : ℝ) (os
+        f) (-1 / 2));
     let y₃ : ℝ :=
-      witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) Cls.A
-        (scaledCut L (↑r : ℝ) (os f) (1 / 2));
+      witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) Cls.A (scaledCut L (↑r : ℝ) (os f) (1 / 2));
     let z₃ : ℝ :=
-      witZ μ t L (pp f) (os f) (sampleOf f z) (πw f) Cls.A
-        (scaledCut L (↑r : ℝ) (os f) (1 / 2));
+      witZ μ t L (pp f) (os f) (sampleOf f z) (πw f) Cls.A (scaledCut L (↑r : ℝ) (os f) (1 / 2));
     let y₄ : ℝ := witY μ t L d pe oe (↑r : ℝ) (πw e) Cls.A (scaledCut L (↑r : ℝ) oe 2);
     let z₄ : ℝ := witZ μ t L pe oe ωe (πw e) Cls.A (scaledCut L (↑r : ℝ) oe 2);
     (∀ (J : Cls), |y₁ J| ≤ A) →
@@ -334,26 +322,20 @@ private theorem hit_confine_prescribed_segments :
     (∀ (j : Fin 2), -A ≤ x₂ (clsOf j) / Q - εv) →
     (-A ≤ z₃ / Q - εv) →
     (-A ≤ -z₄ / Q - εv) →
-    (∃ (l : Fin 2) (a₀ : ℕ) (b₀ : ℕ) (a₁ : ℕ) (b₁ : ℕ) (a₂ : ℕ) (b₂ : ℕ) (a₃ : ℕ) (b₃ :
-        ℕ),
-        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l
-          a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃) ∧
-      ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ),
-        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l
-            a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
-          (∀ (m : ℕ),
-              b₁ ≤ m →
-                m ≤ W.pre.length →
-                  |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ)
-                        (W.pre.getVert m)| ≤
-                    Cst Tc) ∧
-            (∀ v ∈ W.mid.support,
-                |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ) v| ≤
-                  Cst Tc) ∧
-              ∀ m ≤ a₂,
-                |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ)
-                      (W.post.getVert m)| ≤
-                  Cst Tc := by
+    (∃ (l : Fin 2) (a₀ : ℕ) (b₀ : ℕ) (a₁ : ℕ) (b₁ : ℕ) (a₂ : ℕ) (b₂ : ℕ) (a₃ : ℕ) (b₃ : ℕ),
+        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l a₀ b₀ a₁
+        b₁ a₂ b₂ a₃ b₃) ∧ ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k
+        h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ → (∀ (m :
+        ℕ), b₁ ≤ m → m ≤ W.pre.length → |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe)
+        (↑r : ℝ) (W.pre.getVert m)| ≤ Cst Tc) ∧ (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k
+        ^ 19) (respShift μ k t) oe) (↑r : ℝ) v| ≤ Cst Tc) ∧ ∀ m ≤ a₂, |scaledY μ t (siteVertex (k
+        ^ 19) (respShift μ k t) oe) (↑r : ℝ) (W.post.getVert m)| ≤ Cst Tc
+
+/-- The proof of `hit_confine_prescribed_segments`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem hit_confine_prescribed_segments_core :
+    HitConfinePrescribedSegmentsConclusion := by
+  unfold HitConfinePrescribedSegmentsConclusion
   intro μ c₁ uStar ε Cε lam h₀ hh₀ hh₀' Cpl Bpl Z hZ D₁ C₁ hC₁ DW hDW hwidth A Bs hA hBs Cs hCs Ts
     hTs Cst hpos Es Bc hBc hBcCost Cc hCc Tc D₀ D hD Bw hBw Cw hCw Tw hTw Ew Hs hHs ξ b ξ' v hv η
     hη₁ hη₂ hηsmall h εv hh₁₆ hεv hεvη Smax k t ht r hr pr o ō S box πw z z' ζ e f hS hF pe oe ω J
@@ -528,6 +510,175 @@ private theorem hit_confine_prescribed_segments :
     hMotion hCore
   exact ⟨⟨j, l 0, u 0, l 1, u 1, l 2, u 2, l 3, u 3, hj⟩, hall⟩
 
+private theorem hit_confine_prescribed_segments :
+    ∀ (μ : PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ),
+    (0 < h₀) →
+    (h₀ < 1 / 10000) →
+    ∀ (Cpl : ℝ) (Bpl : ℝ) (Z : ℝ),
+    (1 ≤ Z) →
+    ∀ (D₁ : ℝ) (C₁ : ℝ),
+    (0 < C₁) →
+    ∀ (DW : ℝ),
+    (0 < DW) →
+    (∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), 1 ≤ s → scaleW μ s t ≤ DW * s) →
+    let A : ℝ := C₁ + 1;
+    let Bs : ℝ := C₁ + 7;
+    (0 ≤ A) →
+    (3 ≤ Bs) →
+    ∀ (Cs : ℝ),
+    (0 < Cs) →
+    ∀ (Ts : ℝ),
+    (0 < Ts) →
+    let Cst : ℝ → ℝ := fun (x : ℝ) ↦ x * (1 + Z) ^ x;
+    (∀ (x : ℝ), 0 < x → 0 < Cst x) →
+    let Es : ℝ := Cst Cs + Cst Ts + C₁ + 4;
+    let Bc : ℝ := max Bs (1 + 4 * A + 4 * Es) + 2;
+    (Bs ≤ Bc) →
+    (1 + 4 * A + 4 * Es ≤ Bc) →
+    ∀ (Cc : ℝ),
+    (0 < Cc) →
+    ∀ (Tc : ℝ) (D₀ : ℝ) (D : ℝ),
+    (C₁ + 4 ≤ D) →
+    let Bw : ℝ := D + 4;
+    (3 ≤ Bw) →
+    ∀ (Cw : ℝ),
+    (0 < Cw) →
+    ∀ (Tw : ℝ),
+    (0 < Tw) →
+    let Ew : ℝ := Cst Cw + Cst Tw + C₁ + 4;
+    ∀ (Hs : ℝ),
+    (max 1 (2 * Ew + 5 * Ew + 4 * A + 1) ≤ Hs) →
+    ∀ (ξ : ℝ) (b : ℝ) (ξ' : ℝ),
+    let v : ℝ := (Cst Cc + 1)⁻¹;
+    (0 < v) →
+    let η : ℝ := min (1 / (16 * (A + 2))) (v ^ 20 / 3);
+    (η ≤ 1 / (16 * (A + 2))) →
+    (η ≤ v ^ 20 / 3) →
+    (η ≤ 1 / 16) →
+    ∀ (h : ℝ) (εv : ℝ),
+    (h < 1 / 16) →
+    (0 < εv) →
+    (εv ≤ η) →
+    ∀ (Smax : ℝ) (k : ℕ) (t : ℝ),
+    (|t| ≤ 1) →
+    ∀ (r : ℕ),
+    (r ∈ markRadii h₀ k) →
+    ∀ (pr : LayerProblem) (o : Site) (ō : Site) (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1)),
+    ∀ (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k)
+        g).m),
+    ∀ (z : PairSample) (z' : PairSample) (ζ : PairSample) (e : Bool) (f : Bool),
+    (∀ (i : Fin 4), 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ e f) →
+    let pe : LayerProblem := pairProblem pr (refProblem μ t (h₀ / 100) k) e;
+    let oe : Site := pairSite o ō e;
+    let ω : RSample :=
+      assignment (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D (siteVertex (k ^ 19) (respShift μ
+        k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō) e f (completion (scaledBox t (↑r : ℝ)
+        (scaleW μ (↑r : ℝ) t) h D (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19)
+        (respShift μ k t) o ō) z' ζ);
+    ∀ (J : Cls) (κ : OptionKind),
+    (OptionKind.IsAdmissible (siteCell (respShift μ k t) oe.2) κ) →
+    ∀ (W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ),
+    (2 ≤ k) →
+    (4 + (D + 2) * DW ≤ (↑k : ℝ) ^ 20) →
+    ((↑k : ℝ) ^ 19 ≤ (↑r : ℝ)) →
+    ((↑k : ℝ) ^ 19 / (↑r : ℝ) ≤ η) →
+    (0 < scaleR μ (↑r : ℝ) t) →
+    (0 < scaleW μ (↑r : ℝ) t) →
+    (1 ≤ scaleW μ (↑r : ℝ) t) →
+    ((↑(respShift μ k t) : ℝ) ≤ scaleW μ (↑r : ℝ) t) →
+    ∀ (s : ℕ) (jh : ℕ),
+    (0 < s) →
+    ((↑r : ℝ) = 2 * (↑s : ℝ) * (↑(k ^ 19) : ℝ)) →
+    let L : ℕ := k ^ 19;
+    let d : ℕ := respShift μ k t;
+    let pp : Bool → LayerProblem := fun (g : Bool) ↦ pairProblem pr (refProblem μ t (h₀ / 100) k)
+      g;
+    let os : Bool → Site := fun (g : Bool) ↦ pairSite o ō g;
+    let O : Vertex 1 := siteVertex L d oe;
+    let Q : ℝ := scaleR μ (↑r : ℝ) t;
+    let a : Vertex 1 := siteShift L d o ō;
+    let X : Vertex 1 := siteVertex L d o;
+    let C : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D X;
+    let ωe : RSample := sampleOf e z;
+    let old : RSample := assignment C a e f z;
+    let φ : Config 1 := OptionKind.field L t d (↑oe.1 : ℤ) κ (primaryField ω) (auxField ω);
+    let sf : Config 1 :=
+      fun (x : Edge 1) ↦ if layerOf L x = (↑oe.1 : ℤ) then φ x else if (↑oe.1 : ℤ) - 2 ^ jh ≤
+        layerOf L x ∧ layerOf L x < (↑oe.1 : ℤ) + 2 ^ jh then primaryField ω x else primaryField
+        old x;
+    let ρ : ℝ := Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑L : ℝ) t;
+    (0 < L) →
+    (0 < (↑L : ℝ)) →
+    ((↑L : ℝ) / (↑r : ℝ) ≤ η) →
+    (0 < (↑r : ℝ)) →
+    (∀ (z : Vertex 1), kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z) →
+    (∀ (g : Bool), os g ∈ siteSet h₀ (k ^ 20) L d (pp g).m) →
+    (∀ (g : Bool), (pp g).m < 2 * respLayers (h₀ / 100) k) →
+    (8 * (↑r : ℝ) ≤ (↑oe.1 : ℝ) * (↑L : ℝ)) →
+    ((↑oe.1 : ℝ) * (↑L : ℝ) + 8 * (↑r : ℝ) ≤ (↑pe.m : ℝ) * (↑L : ℝ)) →
+    (0 < oe.1) →
+    (oe.1 + 1 < pe.m) →
+    let base : ℝ := (levelMin μ t L pe J (primaryField ωe)).toReal;
+    let _c₀ : ℝ := witC0 μ t L pe oe ωe (πw e);
+    (optionValue μ t L d pe J (primaryField ω) (auxField ω) W ≤ (↑(base + (-∑ j : Fin 4, S j + 1)
+        * Q) : EReal)) →
+    (W.y₀ ∈ pe.grp J) →
+    (0 ≤ ρ) →
+    (ρ ≤ Q) →
+    ((∃ (i : Fin 4), VisitsBox L (box i) W.pre ∨ VisitsBox L (box i) W.post) ∨ ∃ (v : Vertex 1),
+        (v ∈ W.pre.support ∨ v ∈ W.mid.support ∨ v ∈ W.post.support) ∧ |scaledU O (↑r : ℝ) v| ≤ 1
+        ∧ |scaledY μ t O (↑r : ℝ) v| ≤ D + 2) →
+    (h * (↑r : ℝ) = (↑((2 : ℤ) ^ jh) : ℝ) * (↑L : ℝ)) →
+    (hitCompactEstimate μ t k r Bw (Cst Cw) O (primaryField ωe)) →
+    (hitCompactEstimate μ t k r Bs (Cst Cs) O (primaryField ωe)) →
+    (hitCompactEstimate μ t k r Bw (Cst Cw) O sf) →
+    (hitCompactEstimate μ t k r Bs (Cst Cs) O sf) →
+    (hitCompactEstimate μ t k r Bc (Cst Cc) O sf) →
+    (hitSplitEstimate μ t k r Bw (Cst Tw) O sf sf) →
+    (hitSplitEstimate μ t k r Bs (Cst Ts) O sf sf) →
+    (hitSplitEstimate μ t k r Bc (Cst Tc) O sf sf) →
+    (∀ (g : Bool) (J : Cls) (c : ℤ), |(↑(c - (↑(os g).1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3 * (↑r : ℝ) →
+        |witY μ t L d (pp g) (os g) (↑r : ℝ) (πw g) J c| ≤ C₁ ∧ |witX μ t L (pp g) (os g)
+        (sampleOf g z) (πw g) J c| ≤ C₁ * Q ∧ |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c|
+        ≤ C₁ * Q) →
+    (∀ (u : ℝ), u = -3 ∨ u = 3 → |(↑(scaledCut L (↑r : ℝ) oe u - (↑oe.1 : ℤ)) : ℝ) * (↑L : ℝ)| ≤ 3
+        * (↑r : ℝ)) →
+    let y₁ : Cls → ℝ := fun (J : Cls) ↦ witY μ t L d pe oe (↑r : ℝ) (πw e) J (scaledCut L (↑r : ℝ)
+      oe (-2));
+    let x₁ : Cls → ℝ := fun (J : Cls) ↦ witX μ t L pe oe ωe (πw e) J (scaledCut L (↑r : ℝ) oe
+      (-2));
+    let y₂ : Cls → ℝ :=
+      fun (J : Cls) ↦ witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) J (scaledCut L (↑r : ℝ) (os f)
+        (-1 / 2));
+    let x₂ : Cls → ℝ :=
+      fun (J : Cls) ↦ witX μ t L (pp f) (os f) (sampleOf f z) (πw f) J (scaledCut L (↑r : ℝ) (os
+        f) (-1 / 2));
+    let y₃ : ℝ :=
+      witY μ t L d (pp f) (os f) (↑r : ℝ) (πw f) Cls.A (scaledCut L (↑r : ℝ) (os f) (1 / 2));
+    let z₃ : ℝ :=
+      witZ μ t L (pp f) (os f) (sampleOf f z) (πw f) Cls.A (scaledCut L (↑r : ℝ) (os f) (1 / 2));
+    let y₄ : ℝ := witY μ t L d pe oe (↑r : ℝ) (πw e) Cls.A (scaledCut L (↑r : ℝ) oe 2);
+    let z₄ : ℝ := witZ μ t L pe oe ωe (πw e) Cls.A (scaledCut L (↑r : ℝ) oe 2);
+    (∀ (J : Cls), |y₁ J| ≤ A) →
+    (∀ (J : Cls), |y₂ J| ≤ A) →
+    (|y₃| ≤ A) →
+    (|y₄| ≤ A) →
+    (∀ (j : Fin 2), -A ≤ -x₁ (clsOf j) / Q - εv) →
+    (∀ (j : Fin 2), -A ≤ x₂ (clsOf j) / Q - εv) →
+    (-A ≤ z₃ / Q - εv) →
+    (-A ≤ -z₄ / Q - εv) →
+    (∃ (l : Fin 2) (a₀ : ℕ) (b₀ : ℕ) (a₁ : ℕ) (b₁ : ℕ) (a₂ : ℕ) (b₂ : ℕ) (a₃ : ℕ) (b₃ : ℕ),
+        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l a₀ b₀ a₁
+        b₁ a₂ b₂ a₃ b₃) ∧ ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k
+        h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ → (∀ (m :
+        ℕ), b₁ ≤ m → m ≤ W.pre.length → |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe)
+        (↑r : ℝ) (W.pre.getVert m)| ≤ Cst Tc) ∧ (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k
+        ^ 19) (respShift μ k t) oe) (↑r : ℝ) v| ≤ Cst Tc) ∧ ∀ m ≤ a₂, |scaledY μ t (siteVertex (k
+        ^ 19) (respShift μ k t) oe) (↑r : ℝ) (W.post.getVert m)| ≤ Cst Tc :=
+  hit_confine_prescribed_segments_core
+
 private abbrev hitWitnessCutEstimate
     (μ : PtNorm 1)
     (c₁ : ℝ)
@@ -570,6 +721,303 @@ private abbrev hitWitnessCutEstimate
                                   |witZ μ t (k ^ 19) pr o ω π J c| /
                                     scaleR μ (↑r : ℝ) t ≤
                                 C₁
+
+/-- The conclusion of `hit_compare_frame_cuts`. -/
+private abbrev HitCompareFrameCutsConclusion : Prop :=
+    ∀ (μ : PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ),
+    (0 < h₀) →
+    (h₀ < 1 / 10000) →
+    ∀ (Cpl : ℝ) (Bpl : ℝ) (Z : ℝ),
+    (1 ≤ Z) →
+    ∀ (D₁ : ℝ),
+    (0 ≤ Z) →
+    ∀ (C₁ : ℝ),
+    (0 < C₁) →
+    ∀ (kw : ℕ),
+    (@hitWitnessCutEstimate μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ C₁ kw) →
+    ∀ (DW : ℝ),
+    (0 < DW) →
+    (∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), 1 ≤ s → scaleW μ s t ≤ DW * s) →
+    let A : ℝ := C₁ + 1;
+    let Bs : ℝ := C₁ + 7;
+    (0 ≤ A) →
+    (3 ≤ Bs) →
+    ∀ (Cs : ℝ),
+    (0 < Cs) →
+    ∀ (ks : ℕ),
+    (hitCompactSchedule μ c₁ uStar ε Cε lam Bs Cs ks) →
+    ∀ (Ts : ℝ),
+    (0 < Ts) →
+    ∀ (js : ℕ),
+    (hitSplitSchedule μ c₁ uStar ε Cε lam Bs Ts js) →
+    let Cst : ℝ → ℝ := fun (x : ℝ) ↦ x * (1 + Z) ^ x;
+    (∀ (x : ℝ), 0 < x → 0 < Cst x) →
+    let Es : ℝ := Cst Cs + Cst Ts + C₁ + 4;
+    let Bc : ℝ := max Bs (1 + 4 * A + 4 * Es) + 2;
+    (Bs ≤ Bc) →
+    (1 + 4 * A + 4 * Es ≤ Bc) →
+    ∀ (Cc : ℝ),
+    (0 < Cc) →
+    ∀ (kc : ℕ),
+    (hitCompactSchedule μ c₁ uStar ε Cε lam Bc Cc kc) →
+    ∀ (Tc : ℝ) (jc : ℕ),
+    (hitSplitSchedule μ c₁ uStar ε Cε lam Bc Tc jc) →
+    ∀ (D₀ : ℝ) (D : ℝ),
+    (C₁ + 4 ≤ D) →
+    let Bw : ℝ := D + 4;
+    (3 ≤ Bw) →
+    ∀ (Cw : ℝ),
+    (0 < Cw) →
+    ∀ (kWide : ℕ),
+    (hitCompactSchedule μ c₁ uStar ε Cε lam Bw Cw kWide) →
+    ∀ (Tw : ℝ),
+    (0 < Tw) →
+    ∀ (jWide : ℕ),
+    (hitSplitSchedule μ c₁ uStar ε Cε lam Bw Tw jWide) →
+    let Ew : ℝ := Cst Cw + Cst Tw + C₁ + 4;
+    ∀ (Hs : ℝ),
+    (max 1 (2 * Ew + 5 * Ew + 4 * A + 1) ≤ Hs) →
+    ∀ (ξ : ℝ) (b : ℝ) (ξ' : ℝ),
+    let v : ℝ := (Cst Cc + 1)⁻¹;
+    (0 < v) →
+    let η : ℝ := min (1 / (16 * (A + 2))) (v ^ 20 / 3);
+    (η ≤ 1 / (16 * (A + 2))) →
+    (η ≤ v ^ 20 / 3) →
+    (η ≤ 1 / 16) →
+    ∀ (h : ℝ) (εv : ℝ),
+    (h < 1 / 16) →
+    (0 < εv) →
+    (εv ≤ η) →
+    ∀ (Smax : ℝ),
+    let BW : ℝ := max Bw Bc;
+    ∀ (k : ℕ) (t : ℝ),
+    (|t| ≤ 1) →
+    ∀ (r : ℕ),
+    (r ∈ markRadii h₀ k) →
+    ∀ (pr : LayerProblem) (o : Site) (ō : Site) (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1)),
+    ∀ (πw : (g : Bool) →
+        Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m),
+    ∀ (z : PairSample) (z' : PairSample) (ζ : PairSample) (e : Bool) (f : Bool),
+    (∀ (i : Fin 4), 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+    (MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō
+        πw z z' ζ e f) →
+    let pe : LayerProblem := pairProblem pr (refProblem μ t (h₀ / 100) k) e;
+    let oe : Site := pairSite o ō e;
+    let ω : RSample :=
+      assignment
+        (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D
+          (siteVertex (k ^ 19) (respShift μ k t) o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion
+          (scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D
+            (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ);
+    ∀ (J : Cls) (κ : OptionKind),
+    (OptionKind.IsAdmissible (siteCell (respShift μ k t) oe.2) κ) →
+    ∀ (W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ),
+    (kw ≤ k) →
+    (ks ≤ k) →
+    (js ≤ k) →
+    (kc ≤ k) →
+    (jc ≤ k) →
+    (kWide ≤ k) →
+    (jWide ≤ k) →
+    (2 ≤ k) →
+    (4 + (D + 2) * DW ≤ (↑k : ℝ) ^ 20) →
+    ((↑k : ℝ) ^ 19 ≤ (↑r : ℝ)) →
+    ((↑k : ℝ) ^ 19 / (↑r : ℝ) ≤ η) →
+    (0 < scaleR μ (↑r : ℝ) t) →
+    (0 < scaleW μ (↑r : ℝ) t) →
+    (1 ≤ scaleW μ (↑r : ℝ) t) →
+    ((↑(respShift μ k t) : ℝ) ≤ scaleW μ (↑r : ℝ) t) →
+    ∀ (s : ℕ) (jh : ℕ),
+    (0 < s) →
+    ((↑r : ℝ) = 2 * (↑s : ℝ) * (↑(k ^ 19) : ℝ)) →
+    (h * (↑r : ℝ) = (2 : ℝ) ^ jh * (↑(k ^ 19) : ℝ)) →
+    let L : ℕ := k ^ 19;
+    let d : ℕ := respShift μ k t;
+    let pp : Bool → LayerProblem := fun (g : Bool) ↦ pairProblem pr (refProblem μ t (h₀ / 100) k)
+      g;
+    let os : Bool → Site := fun (g : Bool) ↦ pairSite o ō g;
+    let O : Vertex 1 := siteVertex L d oe;
+    let Q : ℝ := scaleR μ (↑r : ℝ) t;
+    let a : Vertex 1 := siteShift L d o ō;
+    let X : Vertex 1 := siteVertex L d o;
+    let C : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D X;
+    let ωe : RSample := sampleOf e z;
+    let old : RSample := assignment C a e f z;
+    let φ : Config 1 := OptionKind.field L t d (↑oe.1 : ℤ) κ (primaryField ω) (auxField ω);
+    let _sf : Config 1 :=
+      fun (x : Edge 1) ↦
+        if layerOf L x = (↑oe.1 : ℤ) then φ x
+        else
+          if (↑oe.1 : ℤ) - 2 ^ jh ≤ layerOf L x ∧ layerOf L x < (↑oe.1 : ℤ) + 2 ^ jh then
+            primaryField ω x
+          else primaryField old x;
+    let ρ : ℝ := Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑L : ℝ) t;
+    (0 < L) →
+    (0 < (↑L : ℝ)) →
+    ((↑L : ℝ) / (↑r : ℝ) ≤ η) →
+    (0 < (↑r : ℝ)) →
+    (|t| ≤ 5 / 4) →
+    (∀ (z : Vertex 1), kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z) →
+    (∀ (g : Bool), os g ∈ siteSet h₀ (k ^ 20) L d (pp g).m) →
+    (∀ (g : Bool), respLayers (h₀ / 100) k ≤ (pp g).m) →
+    (∀ (g : Bool), (pp g).m < 2 * respLayers (h₀ / 100) k) →
+    (∀ (B : ℝ), 0 < B → B ≤ BW → (↑r : ℝ) ≤ 4 * ((↑k : ℝ) ^ 20) ^ (101 / 100 : ℝ) / (2 * B)) →
+    (8 * (↑r : ℝ) ≤ (↑oe.1 : ℝ) * (↑L : ℝ)) →
+    ((↑oe.1 : ℝ) * (↑L : ℝ) + 8 * (↑r : ℝ) ≤ (↑pe.m : ℝ) * (↑L : ℝ)) →
+    (0 < oe.1) →
+    (oe.1 + 1 < pe.m) →
+    (SampleInput μ t k (pairProblem pr (refProblem μ t (h₀ / 100) k) e) c₁ uStar ε Cε lam
+        Z Cpl Bpl D₁ D₀ ξ ξ' b r (pairSite o ō e) (sampleOf e z)) →
+    let base : ℝ := (levelMin μ t L pe J (primaryField ωe)).toReal;
+    let _c₀ : ℝ := witC0 μ t L pe oe ωe (πw e);
+    (optionValue μ t L d pe J (primaryField ω) (auxField ω) W ≤
+        (↑(base + (-∑ j : Fin 4, S j + 1) * Q) : EReal)) →
+    (W.y₀ ∈ pe.grp J) →
+    (0 ≤ ρ) →
+    (ρ ≤ Q) →
+    ((∃ (i : Fin 4), VisitsBox L (box i) W.pre ∨ VisitsBox L (box i) W.post) ∨
+        ∃ (v : Vertex 1),
+          (v ∈ W.pre.support ∨ v ∈ W.mid.support ∨ v ∈ W.post.support) ∧
+            |scaledU O (↑r : ℝ) v| ≤ 1 ∧ |scaledY μ t O (↑r : ℝ) v| ≤ D + 2) →
+    (∃ (l : Fin 2) (a₀ : ℕ) (b₀ : ℕ) (a₁ : ℕ) (b₁ : ℕ) (a₂ : ℕ) (b₂ : ℕ) (a₃ : ℕ) (b₃ :
+        ℕ),
+        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l
+          a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃) ∧
+      ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ),
+        IsFrameDecomposition μ t k h₀ pr r o ō πw z S Hs εv box e f (primaryField ω) W l
+            a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
+          (∀ (m : ℕ),
+              b₁ ≤ m →
+                m ≤ W.pre.length →
+                  |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ)
+                        (W.pre.getVert m)| ≤
+                    Cst Tc) ∧
+            (∀ v ∈ W.mid.support,
+                |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ) v| ≤
+                  Cst Tc) ∧
+              ∀ m ≤ a₂,
+                |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ)
+                      (W.post.getVert m)| ≤
+                  Cst Tc
+
+/-- The proof of `hit_compare_frame_cuts`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem hit_compare_frame_cuts_core :
+    HitCompareFrameCutsConclusion := by
+  unfold HitCompareFrameCutsConclusion
+  intro μ c₁ uStar ε Cε lam h₀ hh₀ hh₀' Cpl Bpl Z hZ D₁ hZ₀ C₁ hC₁ kw hkw DW hDW hwidth A Bs hA
+    hBs Cs hCs ks hCsAt Ts hTs js hTsAt Cst hpos Es Bc hBc hBcCost Cc hCc kc hCcAt Tc jc hTcAt D₀
+    D hD Bw hBw Cw hCw kWide hCwAt Tw hTw jWide hTwAt Ew Hs hHs ξ b ξ' v hv η hη₁ hη₂ hηsmall h εv
+    hh₁₆ hεv hεvη Smax BW k t ht r hr pr o ō S box πw z z' ζ e f hS hF pe oe ω J κ hκ W hk_kw
+    hk_ks hk_js hk_kc hk_jc hk_kWide hk_jWide hk₂ hn hLr hratio hQ hWpos hW hd s jh hs hRad hHole
+    L d pp os O Q a X C ωe old φ sf ρ hLp hLp' hratio' hrp ht' htangent hsites hml hmh hrN' hleft
+    hright hoPos hoNext hOrig base c₀ hcap hy hρ hρ' hmark
+  have hOrigShell := sep_shellZ_le hLp hrp μ t _ c₁ uStar ε Cε lam Z oe ωe hOrig.1
+  have hHole' : h * r = (((2 : ℤ) ^ jh : ℤ) : ℝ) * L := by push_cast; exact hHole
+  have hPastedShell := hit_option_shellZ_hole_paste μ t L d (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))
+    c₁ uStar ε Cε lam Z r h oe jh old ω hLp' hrp hHole (hF.1.2.1 e f) (hF.2.2.2.2.1 e f).1 κ hκ
+  have hShellCast (ψ : Config 1)
+      (h : shellZ μ t (((oe.2 * d : ℤ) : ℝ) - t * ((oe.1 : ℝ) * L)) L
+        (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam oe.1 r ψ ≤ ENNReal.ofReal Z) :
+      shellZ μ t (↑(oe.2 * d) - t * (↑(oe.1 : ℤ) * (k ^ 19 : ℝ))) L
+        (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam oe.1 r ψ ≤ ENNReal.ofReal Z := by
+    simpa only [L, Int.cast_natCast, Nat.cast_pow] using h
+  have oldS := hShellCast (primaryField ωe) hOrigShell
+  have fieldS := hShellCast sf hPastedShell
+  have Bwide_le : Bw ≤ BW := le_max_left ..
+  have Bcore_le : Bc ≤ BW := le_max_right ..
+  have Bsmall_le : Bs ≤ BW := hBc.trans Bcore_le
+  have hCompactOrigW := hCwAt k hk_kWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
+    oe.1 (oe.2 * d) (primaryField ωe) Z hZ₀ oldS
+  have hCompactOrigS := hCsAt k hk_ks t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
+    oe.1 (oe.2 * d) (primaryField ωe) Z hZ₀ oldS
+  have hCompactW := hCwAt k hk_kWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
+    oe.1 (oe.2 * d) sf Z hZ₀ fieldS
+  have hCompactS := hCsAt k hk_ks t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
+    oe.1 (oe.2 * d) sf Z hZ₀ fieldS
+  have hCompactC := hCcAt k hk_kc t ht' r hLr
+    (hrN' Bc (by linarith only [hBc, hBs]) Bcore_le) oe.1 (oe.2 * d) sf Z hZ₀ fieldS
+  have hSplitW := hTwAt k hk_jWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
+    oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
+  have hSplitS := hTsAt k hk_js t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
+    oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
+  have hSplitC := hTcAt k hk_jc t ht' r hLr
+    (hrN' Bc (by linarith only [hBc, hBs]) Bcore_le) oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
+  have hWit (g : Bool) (J : Cls) (c : ℤ) (hc : |((c - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r) :
+      |witY μ t L d (pp g) (os g) r (πw g) J c| +
+        |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q +
+        |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q ≤ C₁ :=
+    hkw k hk_kw t ht r hr (pp g) (hml g) (hmh g) (os g) (hsites g)
+      D₀ ξ ξ' b (sampleOf g z) (πw g) (hF.1.1 g) (hF.2.1 g) J c hc
+  have hdata (g : Bool) (J : Cls) (c : ℤ) (hc : |((c - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r) :
+      |witY μ t L d (pp g) (os g) r (πw g) J c| ≤ C₁ ∧
+      |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q ∧
+      |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q := by
+    have hh := hWit g J c hc
+    have hx : 0 ≤ |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q := by positivity
+    have hz : 0 ≤ |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q := by positivity
+    exact ⟨by linarith only [hh, hx, hz],
+      (div_le_iff₀ hQ).mp (by linarith only [hh, hz, abs_nonneg (witY μ t L d (pp g) (os g) r (πw g)
+      J c)]),
+      (div_le_iff₀ hQ).mp (by linarith only [hh, hx, abs_nonneg (witY μ t L d (pp g) (os g) r (πw g)
+      J c)])⟩
+  have hAt (g : Bool) (u : ℝ) (hu : |u| ≤ 2) :
+      |((scaledCut L r (os g) u - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r := by
+    have ha := sep_scaledCut_bounds hLp (os g) hrp u
+    obtain ⟨hl, hh⟩ := abs_le.mp hu
+    have hh' : |(((scaledCut L r (os g) u - (os g).1 : ℤ) : ℝ) * L) / r| ≤ 3 :=
+      abs_le.mpr ⟨by linarith only [hl, ha.1, hratio'.trans hηsmall], by linarith only [hh, ha.2]⟩
+    rwa [abs_div, abs_of_pos hrp, div_le_iff₀ hrp] at hh'
+  have hFar (u : ℝ) (hu : u = -3 ∨ u = 3) :
+      |((scaledCut L r oe u - oe.1 : ℤ) : ℝ) * L| ≤ 3 * r := by
+    obtain ⟨ha, hb⟩ := hit_far_cut_times (d := d) oe s hrp hLp'.ne' hRad 0
+    rw [sep_scaledU_cutSite] at ha hb
+    have hh' : |(((scaledCut L r oe u - oe.1 : ℤ) : ℝ) * L) / r| ≤ 3 := by
+      rcases hu with rfl | rfl
+      · rw [ha]; norm_num
+      · rw [hb]; norm_num
+    rwa [abs_div, abs_of_pos hrp, div_le_iff₀ hrp] at hh'
+  let y₁ (J : Cls) := witY μ t L d pe oe r (πw e) J (scaledCut L r oe (-2))
+  let x₁ (J : Cls) := witX μ t L pe oe ωe (πw e) J (scaledCut L r oe (-2))
+  let y₂ (J : Cls) := witY μ t L d (pp f) (os f) r (πw f) J (scaledCut L r (os f) (-1 / 2))
+  let x₂ (J : Cls) := witX μ t L (pp f) (os f) (sampleOf f z) (πw f) J (scaledCut L r (os f) (-1 /
+  2))
+  let y₃ := witY μ t L d (pp f) (os f) r (πw f) .A (scaledCut L r (os f) (1 / 2))
+  let z₃ := witZ μ t L (pp f) (os f) (sampleOf f z) (πw f) .A (scaledCut L r (os f) (1 / 2))
+  let y₄ := witY μ t L d pe oe r (πw e) .A (scaledCut L r oe 2)
+  let z₄ := witZ μ t L pe oe ωe (πw e) .A (scaledCut L r oe 2)
+  have hy₁ (J : Cls) : |y₁ J| ≤ A :=
+    ((hdata e J _ (hAt e (-2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
+  have hy₂ (J : Cls) : |y₂ J| ≤ A :=
+    ((hdata f J _ (hAt f (-1 / 2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
+  have hy₃ : |y₃| ≤ A :=
+    ((hdata f .A _ (hAt f (1 / 2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
+  have hy₄ : |y₄| ≤ A := ((hdata e .A _ (hAt e 2 (by norm_num))).1).trans (by dsimp [A]; linarith
+  only [])
+  have hOffsets (x : ℝ) (hx : |x| ≤ C₁ * Q) : -A ≤ x / Q - εv := by
+    have hneg : -C₁ ≤ x / Q := (le_div_iff₀ hQ).mpr (by rw [neg_mul]; exact (abs_le.mp hx).1)
+    dsimp [A]
+    linarith only [hneg, hεvη.trans hηsmall]
+  have hX₁ (j : Fin 2) : -A ≤ -x₁ (clsOf j) / Q - εv := by
+    apply hOffsets
+    rw [abs_neg]
+    exact (hdata e _ _ (hAt e (-2) (by norm_num))).2.1
+  have hX₂ (j : Fin 2) : -A ≤ x₂ (clsOf j) / Q - εv :=
+    hOffsets _ (hdata f _ _ (hAt f (-1 / 2) (by norm_num))).2.1
+  have hZ₃ : -A ≤ z₃ / Q - εv := hOffsets _ (hdata f .A _ (hAt f (1 / 2) (by norm_num))).2.2
+  have hZ₄ : -A ≤ -z₄ / Q - εv := by
+    apply hOffsets
+    rw [abs_neg]
+    exact (hdata e .A _ (hAt e 2 (by norm_num))).2.2
+  exact @hit_confine_prescribed_segments μ c₁ uStar ε Cε lam h₀ hh₀ hh₀' Cpl Bpl Z hZ D₁ C₁ hC₁ DW
+    hDW hwidth hA hBs Cs hCs Ts hTs hpos hBc hBcCost Cc hCc Tc D₀ D hD hBw Cw hCw Tw hTw Hs hHs ξ
+    b ξ' hv hη₁ hη₂ hηsmall h εv hh₁₆ hεv hεvη Smax k t ht r hr pr o ō S box πw z z' ζ e f hS hF J
+    κ hκ W hk₂ hn hLr hratio hQ hWpos hW hd s jh hs hRad hLp hLp' hratio' hrp htangent hsites hmh
+    hleft hright hoPos hoNext hcap hy hρ hρ' hmark hHole' hCompactOrigW hCompactOrigS hCompactW
+    hCompactS hCompactC hSplitW hSplitS hSplitC hdata hFar hy₁ hy₂ hy₃ hy₄ hX₁ hX₂ hZ₃ hZ₄
 
 private theorem hit_compare_frame_cuts :
     ∀ (μ : PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ),
@@ -749,131 +1197,11 @@ private theorem hit_compare_frame_cuts :
               ∀ m ≤ a₂,
                 |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) (↑r : ℝ)
                       (W.post.getVert m)| ≤
-                  Cst Tc := by
-  intro μ c₁ uStar ε Cε lam h₀ hh₀ hh₀' Cpl Bpl Z hZ D₁ hZ₀ C₁ hC₁ kw hkw DW hDW hwidth A Bs hA
-    hBs Cs hCs ks hCsAt Ts hTs js hTsAt Cst hpos Es Bc hBc hBcCost Cc hCc kc hCcAt Tc jc hTcAt D₀
-    D hD Bw hBw Cw hCw kWide hCwAt Tw hTw jWide hTwAt Ew Hs hHs ξ b ξ' v hv η hη₁ hη₂ hηsmall h εv
-    hh₁₆ hεv hεvη Smax BW k t ht r hr pr o ō S box πw z z' ζ e f hS hF pe oe ω J κ hκ W hk_kw
-    hk_ks hk_js hk_kc hk_jc hk_kWide hk_jWide hk₂ hn hLr hratio hQ hWpos hW hd s jh hs hRad hHole
-    L d pp os O Q a X C ωe old φ sf ρ hLp hLp' hratio' hrp ht' htangent hsites hml hmh hrN' hleft
-    hright hoPos hoNext hOrig base c₀ hcap hy hρ hρ' hmark
-  have hOrigShell := sep_shellZ_le hLp hrp μ t _ c₁ uStar ε Cε lam Z oe ωe hOrig.1
-  have hHole' : h * r = (((2 : ℤ) ^ jh : ℤ) : ℝ) * L := by push_cast; exact hHole
-  have hPastedShell := hit_option_shellZ_hole_paste μ t L d (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))
-    c₁ uStar ε Cε lam Z r h oe jh old ω hLp' hrp hHole (hF.1.2.1 e f) (hF.2.2.2.2.1 e f).1 κ hκ
-  have hShellCast (ψ : Config 1)
-      (h : shellZ μ t (((oe.2 * d : ℤ) : ℝ) - t * ((oe.1 : ℝ) * L)) L
-        (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam oe.1 r ψ ≤ ENNReal.ofReal Z) :
-      shellZ μ t (↑(oe.2 * d) - t * (↑(oe.1 : ℤ) * (k ^ 19 : ℝ))) L
-        (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam oe.1 r ψ ≤ ENNReal.ofReal Z := by
-    simpa only [L, Int.cast_natCast, Nat.cast_pow] using h
-  have oldS := hShellCast (primaryField ωe) hOrigShell
-  have fieldS := hShellCast sf hPastedShell
-  have Bwide_le : Bw ≤ BW := le_max_left ..
-  have Bcore_le : Bc ≤ BW := le_max_right ..
-  have Bsmall_le : Bs ≤ BW := hBc.trans Bcore_le
-  have hCompactOrigW := hCwAt k hk_kWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
-    oe.1 (oe.2 * d) (primaryField ωe) Z hZ₀ oldS
-  have hCompactOrigS := hCsAt k hk_ks t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
-    oe.1 (oe.2 * d) (primaryField ωe) Z hZ₀ oldS
-  have hCompactW := hCwAt k hk_kWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
-    oe.1 (oe.2 * d) sf Z hZ₀ fieldS
-  have hCompactS := hCsAt k hk_ks t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
-    oe.1 (oe.2 * d) sf Z hZ₀ fieldS
-  have hCompactC := hCcAt k hk_kc t ht' r hLr
-    (hrN' Bc (by linarith only [hBc, hBs]) Bcore_le) oe.1 (oe.2 * d) sf Z hZ₀ fieldS
-  have hSplitW := hTwAt k hk_jWide t ht' r hLr (hrN' Bw (zero_lt_three.trans_le hBw) Bwide_le)
-    oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
-  have hSplitS := hTsAt k hk_js t ht' r hLr (hrN' Bs (zero_lt_three.trans_le hBs) Bsmall_le)
-    oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
-  have hSplitC := hTcAt k hk_jc t ht' r hLr
-    (hrN' Bc (by linarith only [hBc, hBs]) Bcore_le) oe.1 (oe.2 * d) sf sf Z hZ₀ fieldS fieldS
-  have hWit (g : Bool) (J : Cls) (c : ℤ) (hc : |((c - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r) :
-      |witY μ t L d (pp g) (os g) r (πw g) J c| +
-        |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q +
-        |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q ≤ C₁ :=
-    hkw k hk_kw t ht r hr (pp g) (hml g) (hmh g) (os g) (hsites g)
-      D₀ ξ ξ' b (sampleOf g z) (πw g) (hF.1.1 g) (hF.2.1 g) J c hc
-  have hdata (g : Bool) (J : Cls) (c : ℤ) (hc : |((c - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r) :
-      |witY μ t L d (pp g) (os g) r (πw g) J c| ≤ C₁ ∧
-      |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q ∧
-      |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| ≤ C₁ * Q := by
-    have hh := hWit g J c hc
-    have hx : 0 ≤ |witX μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q := by positivity
-    have hz : 0 ≤ |witZ μ t L (pp g) (os g) (sampleOf g z) (πw g) J c| / Q := by positivity
-    exact ⟨by linarith only [hh, hx, hz],
-      (div_le_iff₀ hQ).mp (by linarith only [hh, hz, abs_nonneg (witY μ t L d (pp g) (os g) r (πw g)
-      J c)]),
-      (div_le_iff₀ hQ).mp (by linarith only [hh, hx, abs_nonneg (witY μ t L d (pp g) (os g) r (πw g)
-      J c)])⟩
-  have hAt (g : Bool) (u : ℝ) (hu : |u| ≤ 2) :
-      |((scaledCut L r (os g) u - (os g).1 : ℤ) : ℝ) * L| ≤ 3 * r := by
-    have ha := sep_scaledCut_bounds hLp (os g) hrp u
-    obtain ⟨hl, hh⟩ := abs_le.mp hu
-    have hh' : |(((scaledCut L r (os g) u - (os g).1 : ℤ) : ℝ) * L) / r| ≤ 3 :=
-      abs_le.mpr ⟨by linarith only [hl, ha.1, hratio'.trans hηsmall], by linarith only [hh, ha.2]⟩
-    rwa [abs_div, abs_of_pos hrp, div_le_iff₀ hrp] at hh'
-  have hFar (u : ℝ) (hu : u = -3 ∨ u = 3) :
-      |((scaledCut L r oe u - oe.1 : ℤ) : ℝ) * L| ≤ 3 * r := by
-    obtain ⟨ha, hb⟩ := hit_far_cut_times (d := d) oe s hrp hLp'.ne' hRad 0
-    rw [sep_scaledU_cutSite] at ha hb
-    have hh' : |(((scaledCut L r oe u - oe.1 : ℤ) : ℝ) * L) / r| ≤ 3 := by
-      rcases hu with rfl | rfl
-      · rw [ha]; norm_num
-      · rw [hb]; norm_num
-    rwa [abs_div, abs_of_pos hrp, div_le_iff₀ hrp] at hh'
-  let y₁ (J : Cls) := witY μ t L d pe oe r (πw e) J (scaledCut L r oe (-2))
-  let x₁ (J : Cls) := witX μ t L pe oe ωe (πw e) J (scaledCut L r oe (-2))
-  let y₂ (J : Cls) := witY μ t L d (pp f) (os f) r (πw f) J (scaledCut L r (os f) (-1 / 2))
-  let x₂ (J : Cls) := witX μ t L (pp f) (os f) (sampleOf f z) (πw f) J (scaledCut L r (os f) (-1 /
-  2))
-  let y₃ := witY μ t L d (pp f) (os f) r (πw f) .A (scaledCut L r (os f) (1 / 2))
-  let z₃ := witZ μ t L (pp f) (os f) (sampleOf f z) (πw f) .A (scaledCut L r (os f) (1 / 2))
-  let y₄ := witY μ t L d pe oe r (πw e) .A (scaledCut L r oe 2)
-  let z₄ := witZ μ t L pe oe ωe (πw e) .A (scaledCut L r oe 2)
-  have hy₁ (J : Cls) : |y₁ J| ≤ A :=
-    ((hdata e J _ (hAt e (-2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
-  have hy₂ (J : Cls) : |y₂ J| ≤ A :=
-    ((hdata f J _ (hAt f (-1 / 2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
-  have hy₃ : |y₃| ≤ A :=
-    ((hdata f .A _ (hAt f (1 / 2) (by norm_num))).1).trans (by dsimp [A]; linarith only [])
-  have hy₄ : |y₄| ≤ A := ((hdata e .A _ (hAt e 2 (by norm_num))).1).trans (by dsimp [A]; linarith
-  only [])
-  have hOffsets (x : ℝ) (hx : |x| ≤ C₁ * Q) : -A ≤ x / Q - εv := by
-    have hneg : -C₁ ≤ x / Q := (le_div_iff₀ hQ).mpr (by rw [neg_mul]; exact (abs_le.mp hx).1)
-    dsimp [A]
-    linarith only [hneg, hεvη.trans hηsmall]
-  have hX₁ (j : Fin 2) : -A ≤ -x₁ (clsOf j) / Q - εv := by
-    apply hOffsets
-    rw [abs_neg]
-    exact (hdata e _ _ (hAt e (-2) (by norm_num))).2.1
-  have hX₂ (j : Fin 2) : -A ≤ x₂ (clsOf j) / Q - εv :=
-    hOffsets _ (hdata f _ _ (hAt f (-1 / 2) (by norm_num))).2.1
-  have hZ₃ : -A ≤ z₃ / Q - εv := hOffsets _ (hdata f .A _ (hAt f (1 / 2) (by norm_num))).2.2
-  have hZ₄ : -A ≤ -z₄ / Q - εv := by
-    apply hOffsets
-    rw [abs_neg]
-    exact (hdata e .A _ (hAt e 2 (by norm_num))).2.2
-  exact @hit_confine_prescribed_segments μ c₁ uStar ε Cε lam h₀ hh₀ hh₀' Cpl Bpl Z hZ D₁ C₁ hC₁ DW
-    hDW hwidth hA hBs Cs hCs Ts hTs hpos hBc hBcCost Cc hCc Tc D₀ D hD hBw Cw hCw Tw hTw Hs hHs ξ
-    b ξ' hv hη₁ hη₂ hηsmall h εv hh₁₆ hεv hεvη Smax k t ht r hr pr o ō S box πw z z' ζ e f hS hF J
-    κ hκ W hk₂ hn hLr hratio hQ hWpos hW hd s jh hs hRad hLp hLp' hratio' hrp htangent hsites hmh
-    hleft hright hoPos hoNext hcap hy hρ hρ' hmark hHole' hCompactOrigW hCompactOrigS hCompactW
-    hCompactS hCompactC hSplitW hSplitS hSplitC hdata hFar hy₁ hy₂ hy₃ hy₄ hX₁ hX₂ hZ₃ hZ₄
+                  Cst Tc :=
+  hit_compare_frame_cuts_core
 
-/-- **y:hit** (pl:4806–4824): in the frame at `(e, f)`, every option at the site of sample `e` (any
-admissible kind) whose priced value in the assignment is at most `M_J^e − S_* Q_r + Q_r` (y:comp)
-visits a box in every row; its first-to-last box segments cost at most `(−S_i + H_*) Q_r`,
-  follow one
-prescribed curve as in v:force, and the two incoming rows use the same curve index `l`. For EVERY
-  such
-decomposition the option between the end of row 1 and the start of row 2 (end of the prefix, the
-middle piece, start of the suffix) has scaled height at most `C₂` about the site, `C₂` chosen before
-`D₀, D, H_*, S` (AUD-P4c P6, pl:4856). Changes are confined to the boxes by `MatchFrame`
-(CX-YDEFS2, AUD-P4c P3). -/
-theorem row_hit_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+/-- The conclusion of `row_hit_of_useful`. -/
+private abbrev RowHitOfUsefulConclusion (μ : PtNorm 1) : Prop :=
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
     ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
@@ -926,8 +1254,15 @@ theorem row_hit_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.pre.getVert m)| ≤ C₂) ∧
           (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r v| ≤ C₂) ∧
           (∀ m : ℕ, m ≤ a₂ →
-            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂) :=
-            by
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂)
+
+/-- The proof of `row_hit_of_useful`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem row_hit_of_useful_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    RowHitOfUsefulConclusion μ := by
+  unfold RowHitOfUsefulConclusion
   intro c₁ uStar hc₁ huStar hu
   obtain ⟨εc, hεc, compact⟩ := compact_and_short_of_shellZ_le F hU P hP μ hμ c₁ uStar hc₁ huStar hu
   obtain ⟨εs, hεs, split⟩ := compact_split_of_shellZ_le F hU P hP μ hμ c₁ uStar hc₁ huStar hu
@@ -1122,5 +1457,73 @@ theorem row_hit_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     hk_kc hk_jc hk_kWide hk_jWide hk₂ hn hLr hratio hQ hWpos hW hd s jh hs hRad hHole hLp hLp'
     hratio' hrp ht' htangent hsites hml hmh hrN' hleft hright hoPos hoNext hOrig hcap hy hρ hρ'
     hmark
+
+/-- **y:hit** (pl:4806–4824): in the frame at `(e, f)`, every option at the site of sample `e` (any
+admissible kind) whose priced value in the assignment is at most `M_J^e − S_* Q_r + Q_r` (y:comp)
+visits a box in every row; its first-to-last box segments cost at most `(−S_i + H_*) Q_r`,
+  follow one
+prescribed curve as in v:force, and the two incoming rows use the same curve index `l`. For EVERY
+  such
+decomposition the option between the end of row 1 and the start of row 2 (end of the prefix, the
+middle piece, start of the suffix) has scaled height at most `C₂` about the site, `C₂` chosen before
+`D₀, D, H_*, S` (AUD-P4c P6, pl:4856). Changes are confined to the boxes by `MatchFrame`
+(CX-YDEFS2, AUD-P4c P3). -/
+theorem row_hit_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
+    ∃ C β C₂ : ℝ, 0 < C ∧ 0 < β ∧ 0 < C₂ ∧ ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
+    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
+    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
+    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
+    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
+    k₀ ≤ k →
+    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+      (z z' ζ : PairSample) (e f : Bool),
+      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+      ζ
+        e f →
+      let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
+      let _pf := pairProblem pr (refProblem μ t (h₀ / 100) k) f
+      let oe := pairSite o ō e
+      let _of := pairSite o ō f
+      let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t)
+      o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)
+      let _err := C * (h + εv + ((k ^ 19 : ℕ) : ℝ) / r) ^ β * scaleR μ r t
+      let Sstar := ∑ i, S i
+      ∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) oe.2) →
+      ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ,
+        optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W ≤
+          levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z)) +
+            (((-Sstar + 1) * scaleR μ r t : ℝ) : EReal) →
+        (∃ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+        Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃) ∧
+        ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+        Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
+          (∀ m : ℕ, b₁ ≤ m → m ≤ W.pre.length →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.pre.getVert m)| ≤ C₂) ∧
+          (∀ v ∈ W.mid.support, |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r v| ≤ C₂) ∧
+          (∀ m : ℕ, m ≤ a₂ →
+            |scaledY μ t (siteVertex (k ^ 19) (respShift μ k t) oe) r (W.post.getVert m)| ≤ C₂) :=
+  row_hit_of_useful_core F hU P hP μ hμ
 
 end FPPCurvature

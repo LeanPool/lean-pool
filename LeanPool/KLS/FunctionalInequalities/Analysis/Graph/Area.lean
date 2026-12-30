@@ -238,7 +238,7 @@ private theorem det_dilate {u : H} (hu : ‖u‖ = 1) (c : ℝ) :
           hinner]
         simp
     rw [LinearMap.toMatrix_apply, hbj, map_smul, Matrix.diagonal_apply]
-    simp only [Finsupp.smul_apply, Module.Basis.repr_self_apply, smul_eq_mul]
+    simp only [smul_apply, Module.Basis.repr_self_apply, smul_eq_mul]
     by_cases hij : i = j
     · subst hij; simp
     · have hji : ¬(j = i) := fun h => hij h.symm

@@ -550,9 +550,9 @@ theorem exists_pow_iff_forall_hasseDeriv_eq_zero {F : Type*} [Field F] [Finite F
       have hhj : h.coeff j = φ.symm (g.coeff (j * p ^ e)) := by
         simp only [h, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply]
         by_cases hj : j ∈ Finset.range (g.natDegree / p ^ e + 1)
-        · rw [Finset.sum_eq_single j (fun b _ hbj ↦ ite_eq_right hbj) (fun h' ↦ absurd hj h'),
+        · rw [Finset.sum_eq_single j (fun b _ hbj ↦ ite_eq_right hbj.symm) (fun h' ↦ absurd hj h'),
             ite_eq_left rfl]
-        · rw [Finset.sum_eq_zero (fun b hb ↦ ite_eq_right fun hbj : b = j ↦ hj (hbj ▸ hb))]
+        · rw [Finset.sum_eq_zero (fun b hb ↦ ite_eq_right fun hbj : j = b ↦ hj (hbj ▸ hb))]
           rw [Finset.mem_range, not_lt] at hj
           have hgt : g.natDegree < j * p ^ e :=
             (Nat.div_lt_iff_lt_mul (pow_pos hp.pos e)).mp (by omega)
@@ -584,9 +584,9 @@ theorem forall_hasseDeriv_eq_zero_iff_exists_expand {R : Type*} [CommRing R] {p 
         rw [Nat.mul_div_cancel_left j (pow_pos hp.pos e)]
         simp only [h, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply]
         by_cases hj : j ∈ Finset.range (g.natDegree / p ^ e + 1)
-        · rw [Finset.sum_eq_single j (fun b _ hbj ↦ ite_eq_right hbj) (fun h' ↦ absurd hj h'),
+        · rw [Finset.sum_eq_single j (fun b _ hbj ↦ ite_eq_right hbj.symm) (fun h' ↦ absurd hj h'),
             ite_eq_left rfl, mul_comm]
-        · rw [Finset.sum_eq_zero (fun b hb ↦ ite_eq_right fun hbj : b = j ↦ hj (hbj ▸ hb))]
+        · rw [Finset.sum_eq_zero (fun b hb ↦ ite_eq_right fun hbj : j = b ↦ hj (hbj ▸ hb))]
           rw [Finset.mem_range, not_lt] at hj
           exact Polynomial.coeff_eq_zero_of_natDegree_lt
             (by simpa [mul_comm] using (Nat.div_lt_iff_lt_mul (pow_pos hp.pos e)).mp (by omega))
@@ -914,12 +914,12 @@ theorem exists_redeiPoly_decomposition (f : F → F) :
     · subst heq
       have hlead : (redeiPoly f).coeff q = 1 := by
         rw [← hdegH]; exact (monic_redeiPoly f).leadingCoeff
-      simp [D, hlead, Polynomial.coeff_X, show (1 : ℕ) ≠ q by omega]
+      simp [D, hlead, Polynomial.coeff_X, show q ≠ 1 by omega]
     · have hgt : q < i := lt_of_le_of_ne hi (Ne.symm heq)
       have hH0 : (redeiPoly f).coeff i = 0 :=
         Polynomial.coeff_eq_zero_of_natDegree_lt (hdegH.symm ▸ hgt)
       simp [D, hH0, Polynomial.coeff_X_pow, Polynomial.coeff_X, Nat.ne_of_gt hgt,
-        show (1 : ℕ) ≠ i by omega]
+        show i ≠ 1 by omega]
   choose r hr using hD_dvd
   let R : (Polynomial F)[X] := ∑ i ∈ Finset.range q, Polynomial.monomial i (r i)
   have hR_coeff : ∀ i : ℕ, R.coeff i = if i < q then r i else 0 := fun i ↦ by
@@ -927,10 +927,10 @@ theorem exists_redeiPoly_decomposition (f : F → F) :
     by_cases hi : i < q
     · rw [ite_eq_left hi, Finset.sum_eq_single i]
       · simp
-      · intro j _ hji; exact ite_eq_right hji
+      · intro j _ hji; exact ite_eq_right hji.symm
       · intro hi'; exact absurd (Finset.mem_range.mpr hi) hi'
     · rw [ite_eq_right hi, Finset.sum_eq_zero]
-      exact fun j hj ↦ ite_eq_right fun hji : j = i ↦ hi (hji ▸ Finset.mem_range.mp hj)
+      exact fun j hj ↦ ite_eq_right fun hji : i = j ↦ hi (hji ▸ Finset.mem_range.mp hj)
   have hCR : Polynomial.C M * R = D := by
     ext i
     rw [Polynomial.coeff_C_mul, hR_coeff]
@@ -961,7 +961,7 @@ theorem exists_redeiPoly_decomposition (f : F → F) :
         rw [← hprod, show D.coeff i = (redeiPoly f).coeff i -
             (Polynomial.X ^ q - Polynomial.X : (Polynomial F)[X]).coeff i by simp [D],
           Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_X,
-          ite_eq_right (Nat.ne_of_lt hiq), ite_eq_right (show (1 : ℕ) ≠ i by omega)]
+          ite_eq_right (Nat.ne_of_lt hiq), ite_eq_right (show i ≠ 1 by omega)]
         simp
       have hlt := natDegree_coeff_redeiPoly_lt f hi2 hiq
       rw [hH_eq, Polynomial.natDegree_mul hMne hRi, hMdeg] at hlt
@@ -992,7 +992,7 @@ theorem hasseDeriv_one_X_pow_natCard_sub_X {R : Type*} [CommRing R] [Algebra F R
     Polynomial.hasseDeriv 1 (Polynomial.X ^ Nat.card F - Polynomial.X : Polynomial R) = -1 := by
   let _ := Fintype.ofFinite F
   have hchar : (Fintype.card F : R) = 0 := by
-    rw [← map_natCast (algebraMap F R), FiniteField.cast_card_eq_zero F, map_zero]
+    rw [← map_natCast (algebraMap F R), Nat.cast_card_eq_zero F, map_zero]
   rw [Polynomial.hasseDeriv_one', map_sub, Polynomial.derivative_X_pow, Polynomial.derivative_X,
     Nat.card_eq_fintype_card, hchar, map_zero, zero_mul, zero_sub]
 

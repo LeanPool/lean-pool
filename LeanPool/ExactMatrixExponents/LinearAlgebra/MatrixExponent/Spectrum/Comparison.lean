@@ -84,7 +84,7 @@ theorem separated (hbound : ∀ a : T, ∃ n : ℕ, a ≤ (n : T)) (i : S → T)
   refine ⟨U, d v, ?_, fun g hg => hmin ⟨g, hg, rfl⟩⟩
   obtain ⟨a, ha, hne⟩ := mem_iUnion₂.mp (hU hv)
   exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨a, ha,
-    sq_pos_of_ne_zero (sub_ne_zero.mpr (fun heq => hne (Subtype.ext heq)))⟩
+    sq_pos_of_ne_zero (sub_ne_zero.mpr (fun heq => hne (NNReal.eq heq)))⟩
 
 end MatrixMultiplicationAllFields.MatrixExponent.Spectrum
 end

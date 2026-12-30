@@ -43,9 +43,10 @@ def RuleData (g : RoadGeometry f) (n D : ℕ+) (E : ℤ → ℤ) (w : ℤ → An
 Prop :=
   ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧ (∀ m, 1 ≤ (w m).length) ∧
     (∀ m, idx (m + 1) = idx m + ((w m).length : ℤ)) ∧
-    (∀ (m : ℤ) (j : ℕ), j ≤ (w m).length → p.1.1 (idx m + (j : ℤ) + k) = (w m).2.2.getVert j) ∧
+    (∀ (m : ℤ) (j : ℕ), j ≤ (w m).length → p.val.1 (idx m + (j : ℤ) + k) = (w m).2.2.getVert j) ∧
     (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((w m).length : ℝ) →
-      p.1.2 (((idx m + k : ℤ) : ℝ) + y) = walkClock g n (E m : ℝ) (E (m + 1) : ℝ) (w m) y / (D : ℝ))
+      p.val.2 (((idx m + k : ℤ) : ℝ) + y) = walkClock g n (E m : ℝ) (E (m + 1) : ℝ) (w m) y /
+          (D : ℝ))
 
 /-- The labels of the translated pieces: `idx (m + K) = idx K + idx' m`. -/
 theorem idx_add {idx idx' : ℤ → ℤ} {w w' : ℤ → AnyWalk} {z : ℤ × ℤ} {K : ℤ}
@@ -71,7 +72,8 @@ theorem covariance_of_data {D : ℕ+} {z : ℤ × ℤ} {K i : ℤ}
     {E E' : ℤ → ℤ} {w w' : ℤ → AnyWalk} {p p' : ParametrizedWalk}
     (h : RuleData g n D E w p) (h' : RuleData g n D E' w' p')
     (hw : ∀ m, w (m + K) = (w' m).translate z) (hE : ∀ m, E (m + K) = E' m + i * (D : ℤ)) :
-    ∃ k₀ : ℤ, (∀ j : ℤ, p.1.1 (j + k₀) = p'.1.1 j + z) ∧ ∀ t : ℝ, p.1.2 (t + k₀) = p'.1.2 t + i :=
+    ∃ k₀ : ℤ, (∀ j : ℤ, p.val.1 (j + k₀) = p'.val.1 j + z) ∧ ∀ t : ℝ, p.val.2 (t + k₀) =
+        p'.val.2 t + i :=
     by
   obtain ⟨k, idx, h0, hlen, hidx, hvert, hclock⟩ := h
   obtain ⟨k', idx', h0', hlen', hidx', hvert', hclock'⟩ := h'

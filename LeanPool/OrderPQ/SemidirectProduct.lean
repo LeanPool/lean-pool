@@ -35,7 +35,7 @@ noncomputable def mulEquivSemidirectProduct
     {N H : Subgroup G} (h : Subgroup.Normal N) (inf_eq_bot : N ⊓ H = ⊥) (sup_eq_top : N ⊔ H = ⊤)
     {φ : H →* MulAut N} (conj : φ = MulAut.conjNormal.domRestrict H) :
     G ≃* N ⋊[φ] H := by
-  let f : N ⋊[φ] H → G := fun x => x.1 * x.2
+  let f : N ⋊[φ] H → G := fun x => x.left * x.right
   have inj : f.Injective := by
     intro ⟨x1, x2⟩ ⟨y1, y2⟩ h
     have h12 : (y1 : G)⁻¹ * x1 = y2 * (x2 : G)⁻¹ := by
@@ -64,8 +64,8 @@ noncomputable def mulEquivSemidirectProduct
 @[simps]
 def Subgroup.subgroupOfMulEquiv {G : Type*} [Group G] (H K : Subgroup G) (h : H ≤ K) :
     H.subgroupOf K ≃* H where
-  toFun x := ⟨x.1.1, mem_subgroupOf.mp x.2⟩
-  invFun x := ⟨⟨x.1, h x.2⟩, mem_subgroupOf.mpr <| SetLike.coe_mem ..⟩
+  toFun x := ⟨x.val.val, mem_subgroupOf.mp x.property⟩
+  invFun x := ⟨⟨x.val, h x.property⟩, mem_subgroupOf.mpr <| SetLike.coe_mem ..⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

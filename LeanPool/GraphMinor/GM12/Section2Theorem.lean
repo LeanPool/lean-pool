@@ -62,7 +62,7 @@ theorem theorem_2_1_proof
     have hθ : 2 ≤ θ := by omega
     have hE : Γ.E.Nonempty := edges_nonempty_of_tangle_order_two hT hθ
     obtain ⟨H⟩ := hF
-    let ψ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtype_val.comp H.continuous⟩
+    let ψ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtypeVal.comp H.continuous⟩
     have hψrange : range ψ = F := by
       ext x
       constructor

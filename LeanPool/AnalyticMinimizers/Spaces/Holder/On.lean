@@ -45,7 +45,7 @@ Hölder constant on any set, bounded or not, for maps into any seminormed additi
 We prove completeness with `Metric.complete_of_cauchySeq_tendsto`. A Cauchy sequence `u n` is Cauchy
 in `Ω →ᵇ ℝ`, since `toBoundedContinuousFunctionCLM` is uniformly continuous, so it has a uniform
 limit `F` there. For large `n` and `m`, `u n - u m` is Hölder with constant
-`nndist (u n) (u m) < ε / 2` (`holderWith_sub_nndist`), and letting `m → ∞` pointwise shows that
+`nnDist (u n) (u m) < ε / 2` (`holderWith_sub_nndist`), and letting `m → ∞` pointwise shows that
 `u n - F` is Hölder with constant `ε / 2`. Taking `ε = 2` puts `F` in the space, and together with
 the uniform convergence this gives `‖u n - F‖ < ε` for large `n`. The interpolation lemma combines
 the `0`-Hölder bound `2 * C`, which follows from the value bound, with the Lipschitz bound through
@@ -88,7 +88,7 @@ theorem LipschitzOnWith.holderOnWith_of_norm_le
     HolderOnWith ((2 * C) ^ ((1 - r : ℝ≥0) : ℝ) * L ^ (r : ℝ)) r f s := by
   have hzero : HolderOnWith (2 * C) 0 f s := by
     intro x hx y hy
-    simp only [NNReal.coe_zero, ENNReal.rpow_zero, mul_one, edist_nndist]
+    simp only [NNReal.coe_zero, ENNReal.rpow_zero, mul_one, eDist_nnDist]
     apply ENNReal.coe_le_coe.mpr
     have hdist : dist (f x) (f y) ≤ (2 : ℝ) * C := by
       calc
@@ -407,7 +407,7 @@ noncomputable def restrict (s : Set Z) (f : C0GammaOn Z γ) :
     C0GammaOn s γ where
   toBoundedContinuousFunction :=
     f.toBoundedContinuousFunction.compContinuous
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
   memHolder := (f.holderWith.holderOnWith s).holderWith.memHolder
 
 /-- The restriction to `s` evaluates the original function at the underlying point of `Z`. -/
@@ -466,15 +466,15 @@ end Restriction
 
 /-- The difference seminorm is controlled by the distance in `C^{0,γ}`. -/
 theorem holderSeminorm_sub_le_nndist (f g : C0GammaOn Ω γ) :
-    holderSeminorm (f - g) ≤ nndist f g := by
+    holderSeminorm (f - g) ≤ nnDist f g := by
   calc
     holderSeminorm (f - g) ≤ ‖f - g‖₊ :=
       holderSeminorm_le_nnnorm (f - g)
-    _ = nndist f g := (nnDist_eq_nnNorm_sub f g).symm
+    _ = nnDist f g := (nnDist_eq_nnNorm_sub f g).symm
 
 /-- A difference is Hölder with constant bounded by its full-space distance. -/
 theorem holderWith_sub_nndist (f g : C0GammaOn Ω γ) :
-    _root_.HolderWith (nndist f g) (γ : ℝ≥0)
+    _root_.HolderWith (nnDist f g) (γ : ℝ≥0)
       (f.toBoundedContinuousFunction - g.toBoundedContinuousFunction) := by
   exact (f - g).memHolder.holderWith.mono
     (holderSeminorm_sub_le_nndist f g)
@@ -485,7 +485,7 @@ private theorem holderWith_sub_limit
       Tendsto (fun n ↦ (u n).toBoundedContinuousFunction)
         atTop (𝓝 F))
     (n : ℕ) (C : ℝ≥0)
-    (hC : ∀ᶠ m in atTop, nndist (u n) (u m) ≤ C) :
+    (hC : ∀ᶠ m in atTop, nnDist (u n) (u m) ≤ C) :
     _root_.HolderWith C (γ : ℝ≥0) fun x ↦ u n x - F x := by
   intro x y
   have hFx :
@@ -521,7 +521,7 @@ noncomputable instance : CompleteSpace (C0GammaOn Ω γ) :=
     obtain ⟨N, hN⟩ :=
       (Metric.cauchySeq_iff.1 hu) 1 zero_lt_one
     have htail :
-        ∀ᶠ m in atTop, nndist (u N) (u m) ≤ 1 := by
+        ∀ᶠ m in atTop, nnDist (u N) (u m) ≤ 1 := by
       filter_upwards [eventually_ge_atTop N] with m hm
       exact le_of_lt (by
         exact_mod_cast hN N le_rfl m hm)
@@ -552,7 +552,7 @@ noncomputable instance : CompleteSpace (C0GammaOn Ω γ) :=
     have hnu : Nu ≤ n := le_trans (le_max_right _ _) hn
     let C : ℝ≥0 := ⟨ε / 2, hhalf.le⟩
     have htail' :
-        ∀ᶠ m in atTop, nndist (u n) (u m) ≤ C := by
+        ∀ᶠ m in atTop, nnDist (u n) (u m) ≤ C := by
       filter_upwards [eventually_ge_atTop Nc] with m hm
       exact le_of_lt (by
         exact_mod_cast hNc n hnc m hm)

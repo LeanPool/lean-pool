@@ -41,7 +41,7 @@ def mapFiltrationLE (νR : MaxAddDegree R M) (νA : MaxAddDegree A M)
     νR.filtrationLE m →+ νA.filtrationLE m where
   toFun x := ⟨f x, by
     rw [νA.mem_filtrationLE_iff]
-    exact (hdegree x).trans ((νR.mem_filtrationLE_iff m x).mp x.2)⟩
+    exact (hdegree x).trans ((νR.mem_filtrationLE_iff m x).mp x.property)⟩
   map_zero' := by ext; exact f.map_zero
   map_add' x y := by ext; exact f.map_add x y
 

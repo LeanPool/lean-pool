@@ -65,10 +65,10 @@ private theorem SpecialPeriods.modularRegularQuotientJ_exists_subsingleton_fibre
   intro u v
   apply Subtype.ext
   apply Subtype.ext
-  have hu : modularQuotientJ (u.1 : ModularOrbitSpace) = (c : ℂ) :=
-    congrArg Subtype.val (show modularRegularQuotientJ u.1 = c from u.2)
-  have hv : modularQuotientJ (v.1 : ModularOrbitSpace) = (c : ℂ) :=
-    congrArg Subtype.val (show modularRegularQuotientJ v.1 = c from v.2)
+  have hu : modularQuotientJ (u.val : ModularOrbitSpace) = (c : ℂ) :=
+    congrArg Subtype.val (show modularRegularQuotientJ u.val = c from u.property)
+  have hv : modularQuotientJ (v.val : ModularOrbitSpace) = (c : ℂ) :=
+    congrArg Subtype.val (show modularRegularQuotientJ v.val = c from v.property)
   exact (hunique _ hu).trans (hunique _ hv).symm
 
 private theorem SpecialPeriods.modularRegularQuotientJ_injective :
@@ -1540,17 +1540,17 @@ private theorem SpecialPeriods.ModularGermLift.exists_eqOn_of_countable_analytic
   have hCU : ⋃ i, C i = Set.univ := by
     ext z
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
-    exact hcover z z.2
+    exact hcover z z.property
   obtain ⟨i, z, hz⟩ := nonempty_interior_of_iUnion_of_closed hC hCU
   let V : Set ℂ := Subtype.val '' interior (C i)
-  have hV : IsOpen V := hU.isOpenMap_subtype_val _ isOpen_interior
+  have hV : IsOpen V := hU.isOpenMap_subtypeVal _ isOpen_interior
   have hzV : (z : ℂ) ∈ V := Set.mem_image_of_mem Subtype.val hz
   have heq : f =ᶠ[𝓝 (z : ℂ)] g i := by
     filter_upwards [hV.mem_nhds hzV] with w hw
     obtain ⟨v, hv, rfl⟩ := hw
     have hvC : v ∈ C i := interior_subset hv
     exact hvC
-  exact ⟨i, hf.eqOn_of_preconnected_of_eventuallyEq (hg i) hUc z.2 heq⟩
+  exact ⟨i, hf.eqOn_of_preconnected_of_eventuallyEq (hg i) hUc z.property heq⟩
 
 private theorem SpecialPeriods.ModularGermLift.exists_modular_alignment {U : Set ℂ} {τ σ : ℂ → ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUn : U.Nonempty) (hτ : AnalyticOnNhd ℂ τ U)
@@ -1614,11 +1614,11 @@ private theorem AnalyticRootCover.ambientVal_injective (S : TopologicalSpace.Ope
 private def
     AnalyticRootCover.ambientOpen (S : TopologicalSpace.Opens ℂ) (V : TopologicalSpace.Opens S) :
     TopologicalSpace.Opens ℂ :=
-  ⟨Subtype.val '' (V : Set S), S.isOpen.isOpenMap_subtype_val _ V.isOpen⟩
+  ⟨Subtype.val '' (V : Set S), S.isOpen.isOpenMap_subtypeVal _ V.isOpen⟩
 
 private theorem AnalyticRootCover.ambientVal_mem (S : TopologicalSpace.Opens ℂ)
     (V : TopologicalSpace.Opens S) (x : V) : ambientVal S V x ∈ ambientOpen S V :=
-  ⟨(x : S), x.2, rfl⟩
+  ⟨(x : S), x.property, rfl⟩
 
 private theorem AnalyticRootCover.mem_ambientOpen (S : TopologicalSpace.Opens ℂ)
     (V : TopologicalSpace.Opens S) {z : ℂ} :
@@ -1715,23 +1715,23 @@ private abbrev AnalyticRootCover.RootSection (S : TopologicalSpace.Opens ℂ) (F
 
 private theorem AnalyticRootCover.rootSection_analytic (S : TopologicalSpace.Opens ℂ) (F : ℂ → ℂ)
     {V : TopologicalSpace.Opens S} (s : RootSection S F V) (x : V) :
-    AnalyticAt ℂ (extendSection S V s.1) (ambientVal S V x) :=
-  (s.2 x).1
+    AnalyticAt ℂ (extendSection S V s.val) (ambientVal S V x) :=
+  (s.property x).1
 
 private theorem AnalyticRootCover.rootSection_sq (S : TopologicalSpace.Opens ℂ) (F : ℂ → ℂ)
     {V : TopologicalSpace.Opens S} (s : RootSection S F V) (x : V) :
-    s.1 x ^ 2 = F (ambientVal S V x) :=
-  (s.2 x).2
+    s.val x ^ 2 = F (ambientVal S V x) :=
+  (s.property x).2
 
 @[simp]
 private theorem AnalyticRootCover.rootPresheaf_map_apply (S : TopologicalSpace.Opens ℂ) (F : ℂ → ℂ)
     {U V : TopologicalSpace.Opens S} (i : U ⟶ V) (s : RootSection S F V) (x : U) :
-    ((rootPresheaf S F).map i.op s).1 x = s.1 (Set.inclusion i.le x) :=
+    ((rootPresheaf S F).map i.op s).val x = s.val (Set.inclusion i.le x) :=
   rfl
 
 private theorem AnalyticRootCover.RootSection.analyticOnNhd_extend {S : TopologicalSpace.Opens ℂ}
     {F : ℂ → ℂ} {V : TopologicalSpace.Opens S} (s : AnalyticRootCover.RootSection S F V) :
-    AnalyticOnNhd ℂ (AnalyticRootCover.extendSection S V s.1)
+    AnalyticOnNhd ℂ (AnalyticRootCover.extendSection S V s.val)
       (AnalyticRootCover.ambientOpen S V) := by
   intro z hz
   obtain ⟨x, rfl⟩ := (AnalyticRootCover.mem_ambientOpen S V).mp hz
@@ -1740,7 +1740,7 @@ private theorem AnalyticRootCover.RootSection.analyticOnNhd_extend {S : Topologi
 private theorem AnalyticRootCover.RootSection.square_eq {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
     {V : TopologicalSpace.Opens S} (s : AnalyticRootCover.RootSection S F V) {z : ℂ}
     (hz : z ∈ AnalyticRootCover.ambientOpen S V) :
-    AnalyticRootCover.extendSection S V s.1 z ^ 2 = F z := by
+    AnalyticRootCover.extendSection S V s.val z ^ 2 = F z := by
   obtain ⟨x, rfl⟩ := (AnalyticRootCover.mem_ambientOpen S V).mp hz
   rw [AnalyticRootCover.extendSection_apply]
   exact AnalyticRootCover.rootSection_sq S F s x
@@ -1748,7 +1748,7 @@ private theorem AnalyticRootCover.RootSection.square_eq {S : TopologicalSpace.Op
 @[ext]
 private theorem AnalyticRootCover.RootSection.ext {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
     {V : TopologicalSpace.Opens S} {s t : AnalyticRootCover.RootSection S F V}
-    (he : ∀ x, s.1 x = t.1 x) : s = t :=
+    (he : ∀ x, s.val x = t.val x) : s = t :=
   Subtype.ext (funext he)
 
 private def AnalyticRootCover.rootSectionOfAnalytic (S : TopologicalSpace.Opens ℂ) (F : ℂ → ℂ)
@@ -1763,7 +1763,7 @@ private theorem AnalyticRootCover.extend_rootSectionOfAnalytic_eqOn (S : Topolog
     (F : ℂ → ℂ) {V : TopologicalSpace.Opens S} (f : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f (ambientOpen S V))
     (hsq : ∀ x : V, f (ambientVal S V x) ^ 2 = F (ambientVal S V x)) :
-    Set.EqOn (extendSection S V (rootSectionOfAnalytic S F f hf hsq).1) f (ambientOpen S V) :=
+    Set.EqOn (extendSection S V (rootSectionOfAnalytic S F f hf hsq).val) f (ambientOpen S V) :=
   extension_agreement S V f
 
 private def SpecialPeriods.ModularGermLift.extendLiftSection (S : TopologicalSpace.Opens ℂ)
@@ -1826,24 +1826,24 @@ private abbrev SpecialPeriods.ModularGermLift.LiftSection (S : TopologicalSpace.
 
 private theorem SpecialPeriods.ModularGermLift.liftSection_analytic (S : TopologicalSpace.Opens ℂ)
     (F : ℂ → ℂ) {V : TopologicalSpace.Opens S} (s : LiftSection S F V) (x : V) :
-    AnalyticAt ℂ (extendLiftSection S V s.1) (AnalyticRootCover.ambientVal S V x) :=
-  (s.2 x).1
+    AnalyticAt ℂ (extendLiftSection S V s.val) (AnalyticRootCover.ambientVal S V x) :=
+  (s.property x).1
 
 private theorem SpecialPeriods.ModularGermLift.liftSection_modular (S : TopologicalSpace.Opens ℂ)
     (F : ℂ → ℂ) {V : TopologicalSpace.Opens S} (s : LiftSection S F V) (x : V) :
-    SpecialPeriods.modularJ (s.1 x) = F (AnalyticRootCover.ambientVal S V x) :=
-  (s.2 x).2
+    SpecialPeriods.modularJ (s.val x) = F (AnalyticRootCover.ambientVal S V x) :=
+  (s.property x).2
 
 @[simp]
 private theorem SpecialPeriods.ModularGermLift.liftPresheaf_map_apply (S : TopologicalSpace.Opens ℂ)
     (F : ℂ → ℂ) {U V : TopologicalSpace.Opens S} (i : U ⟶ V) (s : LiftSection S F V) (x : U) :
-    ((liftPresheaf S F).map i.op s).1 x = s.1 (Set.inclusion i.le x) :=
+    ((liftPresheaf S F).map i.op s).val x = s.val (Set.inclusion i.le x) :=
   rfl
 
 private theorem SpecialPeriods.ModularGermLift.LiftSection.analyticOnNhd_extend
     {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ} {V : TopologicalSpace.Opens S}
     (s : SpecialPeriods.ModularGermLift.LiftSection S F V) :
-    AnalyticOnNhd ℂ (SpecialPeriods.ModularGermLift.extendLiftSection S V s.1)
+    AnalyticOnNhd ℂ (SpecialPeriods.ModularGermLift.extendLiftSection S V s.val)
       (AnalyticRootCover.ambientOpen S V) := by
   intro z hz
   obtain ⟨x, rfl⟩ := (AnalyticRootCover.mem_ambientOpen S V).mp hz
@@ -1853,19 +1853,19 @@ private theorem
     SpecialPeriods.ModularGermLift.LiftSection.mapsTo_extend {S : TopologicalSpace.Opens ℂ}
     {F : ℂ → ℂ} {V : TopologicalSpace.Opens S}
     (s : SpecialPeriods.ModularGermLift.LiftSection S F V) :
-    Set.MapsTo (SpecialPeriods.ModularGermLift.extendLiftSection S V s.1)
+    Set.MapsTo (SpecialPeriods.ModularGermLift.extendLiftSection S V s.val)
       (AnalyticRootCover.ambientOpen S V) UpperHalfPlane.upperHalfPlaneSet := by
   intro z hz
   obtain ⟨x, rfl⟩ := (AnalyticRootCover.mem_ambientOpen S V).mp hz
   rw [SpecialPeriods.ModularGermLift.extendLiftSection_apply]
-  exact (s.1 x).im_pos
+  exact (s.val x).im_pos
 
 private theorem SpecialPeriods.ModularGermLift.LiftSection.modular_eq {S : TopologicalSpace.Opens ℂ}
     {F : ℂ → ℂ} {V : TopologicalSpace.Opens S}
     (s : SpecialPeriods.ModularGermLift.LiftSection S F V) {z : ℂ}
     (hz : z ∈ AnalyticRootCover.ambientOpen S V) :
     SpecialPeriods.modularJ
-        (UpperHalfPlane.ofComplex (SpecialPeriods.ModularGermLift.extendLiftSection S V s.1 z)) =
+        (UpperHalfPlane.ofComplex (SpecialPeriods.ModularGermLift.extendLiftSection S V s.val z)) =
       F z := by
   obtain ⟨x, rfl⟩ := (AnalyticRootCover.mem_ambientOpen S V).mp hz
   rw [SpecialPeriods.ModularGermLift.extendLiftSection_apply, UpperHalfPlane.ofComplex_apply]
@@ -1875,7 +1875,7 @@ private theorem SpecialPeriods.ModularGermLift.LiftSection.modular_eq {S : Topol
 private theorem
     SpecialPeriods.ModularGermLift.LiftSection.ext {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
     {V : TopologicalSpace.Opens S} {s t : SpecialPeriods.ModularGermLift.LiftSection S F V}
-    (he : ∀ x, s.1 x = t.1 x) : s = t :=
+    (he : ∀ x, s.val x = t.val x) : s = t :=
   Subtype.ext (funext he)
 
 private def
@@ -1907,7 +1907,7 @@ private theorem SpecialPeriods.ModularGermLift.extend_liftSectionOfComplex_eqOn
     (hJ :
       Set.EqOn (fun z => SpecialPeriods.modularJ (UpperHalfPlane.ofComplex (r z))) F
         (AnalyticRootCover.ambientOpen S V)) :
-    Set.EqOn (extendLiftSection S V (liftSectionOfComplex S F r hr hpos hJ).1) r
+    Set.EqOn (extendLiftSection S V (liftSectionOfComplex S F r hr hpos hJ).val) r
       (AnalyticRootCover.ambientOpen S V) :=
   AnalyticRootCover.extension_agreement S V r
 
@@ -1916,7 +1916,7 @@ private theorem
     (F : ℂ → ℂ) {U V : TopologicalSpace.Opens (TopCat.of S)} (x : S) (hxU : x ∈ U) (hxV : x ∈ V)
     (s : LiftSection S F U) (t : LiftSection S F V) :
     (liftPresheaf S F).germ U x hxU s = (liftPresheaf S F).germ V x hxV t ↔
-      extendLiftSection S U s.1 =ᶠ[𝓝 (x : ℂ)] extendLiftSection S V t.1 := by
+      extendLiftSection S U s.val =ᶠ[𝓝 (x : ℂ)] extendLiftSection S V t.val := by
   constructor
   · intro h
     obtain ⟨W, hxW, iU, iV, hst⟩ := (liftPresheaf S F).germ_eq x hxU hxV s t h
@@ -1924,18 +1924,18 @@ private theorem
       AnalyticRootCover.ambientVal_mem S W ⟨x, hxW⟩
     filter_upwards [(AnalyticRootCover.ambientOpen S W).isOpen.mem_nhds hxA] with z hz
     obtain ⟨y, hyW, rfl⟩ := hz
-    have hval := congrArg (fun r : LiftSection S F W => r.1 ⟨y, hyW⟩) hst
+    have hval := congrArg (fun r : LiftSection S F W => r.val ⟨y, hyW⟩) hst
     rw [liftPresheaf_map_apply, liftPresheaf_map_apply] at hval
     calc
-      extendLiftSection S U s.1 (y : ℂ) = (s.1 (Set.inclusion iU.le ⟨y, hyW⟩) : ℂ) :=
-        extendLiftSection_apply S U s.1 (Set.inclusion iU.le ⟨y, hyW⟩)
-      _ = (t.1 (Set.inclusion iV.le ⟨y, hyW⟩) : ℂ) := (congrArg (fun w : ℍ => (w : ℂ)) hval)
-      _ = extendLiftSection S V t.1 (y : ℂ) :=
-        (extendLiftSection_apply S V t.1 (Set.inclusion iV.le ⟨y, hyW⟩)).symm
+      extendLiftSection S U s.val (y : ℂ) = (s.val (Set.inclusion iU.le ⟨y, hyW⟩) : ℂ) :=
+        extendLiftSection_apply S U s.val (Set.inclusion iU.le ⟨y, hyW⟩)
+      _ = (t.val (Set.inclusion iV.le ⟨y, hyW⟩) : ℂ) := (congrArg (fun w : ℍ => (w : ℂ)) hval)
+      _ = extendLiftSection S V t.val (y : ℂ) :=
+        (extendLiftSection_apply S V t.val (Set.inclusion iV.le ⟨y, hyW⟩)).symm
   · intro h
     obtain ⟨A, hA, hAo, hxA⟩ := mem_nhds_iff.mp h
     let B : TopologicalSpace.Opens (TopCat.of S) :=
-      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ ⟨A, hAo⟩
+      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ ⟨A, hAo⟩
     let W : TopologicalSpace.Opens (TopCat.of S) := (U ⊓ V) ⊓ B
     have hxW : x ∈ W := ⟨⟨hxU, hxV⟩, hxA⟩
     let iU : W ⟶ U := CategoryTheory.homOfLE (inf_le_left.trans inf_le_left)
@@ -1946,12 +1946,12 @@ private theorem
     rw [liftPresheaf_map_apply, liftPresheaf_map_apply]
     apply UpperHalfPlane.coe_injective
     calc
-      (s.1 (Set.inclusion iU.le y) : ℂ) =
-          extendLiftSection S U s.1 (AnalyticRootCover.ambientVal S W y) :=
-        (extendLiftSection_apply S U s.1 (Set.inclusion iU.le y)).symm
-      _ = extendLiftSection S V t.1 (AnalyticRootCover.ambientVal S W y) := (hA y.2.2)
-      _ = (t.1 (Set.inclusion iV.le y) : ℂ) :=
-        extendLiftSection_apply S V t.1 (Set.inclusion iV.le y)
+      (s.val (Set.inclusion iU.le y) : ℂ) =
+          extendLiftSection S U s.val (AnalyticRootCover.ambientVal S W y) :=
+        (extendLiftSection_apply S U s.val (Set.inclusion iU.le y)).symm
+      _ = extendLiftSection S V t.val (AnalyticRootCover.ambientVal S W y) := (hA y.property.2)
+      _ = (t.val (Set.inclusion iV.le y) : ℂ) :=
+        extendLiftSection_apply S V t.val (Set.inclusion iV.le y)
 
 private theorem
     SpecialPeriods.exists_analytic_lift_through_power_chart {F G : ℂ → ℂ} {a b : ℂ} {m k : ℕ}
@@ -2200,25 +2200,25 @@ private theorem
     {U V : TopologicalSpace.Opens (TopCat.of S)} (x : S) (hxU : x ∈ U) (hxV : x ∈ V)
     (s : RootSection S F U) (t : RootSection S F V) :
     (rootPresheaf S F).germ U x hxU s = (rootPresheaf S F).germ V x hxV t ↔
-      extendSection S U s.1 =ᶠ[𝓝 (x : ℂ)] extendSection S V t.1 := by
+      extendSection S U s.val =ᶠ[𝓝 (x : ℂ)] extendSection S V t.val := by
   constructor
   · intro h
     obtain ⟨W, hxW, iU, iV, hst⟩ := (rootPresheaf S F).germ_eq x hxU hxV s t h
     have hxA : (x : ℂ) ∈ ambientOpen S W := ambientVal_mem S W ⟨x, hxW⟩
     filter_upwards [(ambientOpen S W).isOpen.mem_nhds hxA] with z hz
     obtain ⟨y, hyW, rfl⟩ := hz
-    have hval := congrArg (fun r : RootSection S F W => r.1 ⟨y, hyW⟩) hst
+    have hval := congrArg (fun r : RootSection S F W => r.val ⟨y, hyW⟩) hst
     rw [rootPresheaf_map_apply, rootPresheaf_map_apply] at hval
     calc
-      extendSection S U s.1 (y : ℂ) = s.1 (Set.inclusion iU.le ⟨y, hyW⟩) :=
-        extendSection_apply S U s.1 (Set.inclusion iU.le ⟨y, hyW⟩)
-      _ = t.1 (Set.inclusion iV.le ⟨y, hyW⟩) := hval
-      _ = extendSection S V t.1 (y : ℂ) :=
-        (extendSection_apply S V t.1 (Set.inclusion iV.le ⟨y, hyW⟩)).symm
+      extendSection S U s.val (y : ℂ) = s.val (Set.inclusion iU.le ⟨y, hyW⟩) :=
+        extendSection_apply S U s.val (Set.inclusion iU.le ⟨y, hyW⟩)
+      _ = t.val (Set.inclusion iV.le ⟨y, hyW⟩) := hval
+      _ = extendSection S V t.val (y : ℂ) :=
+        (extendSection_apply S V t.val (Set.inclusion iV.le ⟨y, hyW⟩)).symm
   · intro h
     obtain ⟨A, hA, hAo, hxA⟩ := mem_nhds_iff.mp h
     let B : TopologicalSpace.Opens (TopCat.of S) :=
-      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ ⟨A, hAo⟩
+      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ ⟨A, hAo⟩
     let W : TopologicalSpace.Opens (TopCat.of S) := (U ⊓ V) ⊓ B
     have hxW : x ∈ W := ⟨⟨hxU, hxV⟩, hxA⟩
     let iU : W ⟶ U := CategoryTheory.homOfLE (inf_le_left.trans inf_le_left)
@@ -2228,16 +2228,16 @@ private theorem
     funext y
     rw [rootPresheaf_map_apply, rootPresheaf_map_apply]
     calc
-      s.1 (Set.inclusion iU.le y) = extendSection S U s.1 (ambientVal S W y) :=
-        (extendSection_apply S U s.1 (Set.inclusion iU.le y)).symm
-      _ = extendSection S V t.1 (ambientVal S W y) := (hA y.2.2)
-      _ = t.1 (Set.inclusion iV.le y) := extendSection_apply S V t.1 (Set.inclusion iV.le y)
+      s.val (Set.inclusion iU.le y) = extendSection S U s.val (ambientVal S W y) :=
+        (extendSection_apply S U s.val (Set.inclusion iU.le y)).symm
+      _ = extendSection S V t.val (ambientVal S W y) := (hA y.property.2)
+      _ = t.val (Set.inclusion iV.le y) := extendSection_apply S V t.val (Set.inclusion iV.le y)
 
 private def AnalyticRootCover.RootSection.neg {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
     {U : TopologicalSpace.Opens S} (s : AnalyticRootCover.RootSection S F U) :
     AnalyticRootCover.RootSection S F U :=
   AnalyticRootCover.rootSectionOfAnalytic S F
-    (fun z => -AnalyticRootCover.extendSection S U s.1 z) (analyticOnNhd_extend s).neg
+    (fun z => -AnalyticRootCover.extendSection S U s.val z) (analyticOnNhd_extend s).neg
     (fun x => by
       rw [neg_sq]
       exact square_eq s (AnalyticRootCover.ambientVal_mem S U x))
@@ -2245,8 +2245,8 @@ private def AnalyticRootCover.RootSection.neg {S : TopologicalSpace.Opens ℂ} {
 private theorem
     AnalyticRootCover.RootSection.extend_neg_eqOn {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
     {U : TopologicalSpace.Opens S} (s : AnalyticRootCover.RootSection S F U) :
-    Set.EqOn (AnalyticRootCover.extendSection S U s.neg.1)
-      (fun z => -AnalyticRootCover.extendSection S U s.1 z) (AnalyticRootCover.ambientOpen S U) :=
+    Set.EqOn (AnalyticRootCover.extendSection S U s.neg.val)
+      (fun z => -AnalyticRootCover.extendSection S U s.val z) (AnalyticRootCover.ambientOpen S U) :=
   by exact AnalyticRootCover.extend_rootSectionOfAnalytic_eqOn S F _ _ _
 
 private theorem AnalyticRootCover.germ_eq_or_neg {S : TopologicalSpace.Opens ℂ} {F : ℂ → ℂ}
@@ -2257,7 +2257,8 @@ private theorem AnalyticRootCover.germ_eq_or_neg {S : TopologicalSpace.Opens ℂ
   have hxUA : (x : ℂ) ∈ ambientOpen S U := (coe_mem_ambientOpen S U x).mpr hxU
   have hxVA : (x : ℂ) ∈ ambientOpen S V := (coe_mem_ambientOpen S V x).mpr hxV
   have hsquare :
-    (fun z => extendSection S V t.1 z ^ 2) =ᶠ[𝓝 (x : ℂ)] (fun z => extendSection S U s.1 z ^ 2) :=
+    (fun z => extendSection S V t.val z ^ 2) =ᶠ[𝓝 (x : ℂ)] (fun z => extendSection S U s.val z ^
+        2) :=
     by
     filter_upwards [(ambientOpen S U).isOpen.mem_nhds hxUA,
       (ambientOpen S V).isOpen.mem_nhds hxVA] with z hzU hzV
@@ -2300,7 +2301,7 @@ private theorem AnalyticRootCover.germ_bijective {S : TopologicalSpace.Opens ℂ
 
 private theorem AnalyticRootCover.ambientOpen_comap_of_subset (S : TopologicalSpace.Opens ℂ)
     (A : TopologicalSpace.Opens ℂ) (hAS : A ≤ S) :
-    ambientOpen S (TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A) = A := by
+    ambientOpen S (TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A) = A := by
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -2314,12 +2315,12 @@ private theorem
     (x : S) :
     ∃ U : TopologicalSpace.Opens S,
       x ∈ U ∧ IsPreconnected (ambientOpen S U : Set ℂ) ∧ Nonempty (RootSection S F U) := by
-  obtain ⟨n, hn⟩ := horder x x.2
+  obtain ⟨n, hn⟩ := horder x x.property
   obtain ⟨ε, hε, r, hball, hr, hsquare, _⟩ :=
-    exists_analytic_square_root_ball (hF x x.2) hn (S.isOpen.mem_nhds x.2)
+    exists_analytic_square_root_ball (hF x x.property) hn (S.isOpen.mem_nhds x.property)
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball (x : ℂ) ε, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : ambientOpen S U = A := ambientOpen_comap_of_subset S A hball
   have hxU : x ∈ U := Metric.mem_ball_self hε
   refine ⟨U, hxU, ?_, ?_⟩
@@ -2354,7 +2355,7 @@ private def
     (fun z =>
       ((γ •
             UpperHalfPlane.ofComplex
-              (SpecialPeriods.ModularGermLift.extendLiftSection S U s.1 z) :
+              (SpecialPeriods.ModularGermLift.extendLiftSection S U s.val z) :
           ℍ) :
         ℂ))
     (SpecialPeriods.ModularGermLift.analyticOnNhd_modular_smul γ s.analyticOnNhd_extend
@@ -2367,11 +2368,11 @@ private theorem
     SpecialPeriods.ModularGermLift.LiftSection.extend_smul_eqOn {S : TopologicalSpace.Opens ℂ}
     {F : ℂ → ℂ} {U : TopologicalSpace.Opens S}
     (s : SpecialPeriods.ModularGermLift.LiftSection S F U) (γ : SL(2, ℤ)) :
-    Set.EqOn (SpecialPeriods.ModularGermLift.extendLiftSection S U (s.smul γ).1)
+    Set.EqOn (SpecialPeriods.ModularGermLift.extendLiftSection S U (s.smul γ).val)
       (fun z =>
         ((γ •
               UpperHalfPlane.ofComplex
-                (SpecialPeriods.ModularGermLift.extendLiftSection S U s.1 z) :
+                (SpecialPeriods.ModularGermLift.extendLiftSection S U s.val z) :
             ℍ) :
           ℂ))
       (AnalyticRootCover.ambientOpen S U) :=
@@ -2390,9 +2391,9 @@ private theorem
   have hJ :
     (fun z =>
         SpecialPeriods.modularJ
-          (UpperHalfPlane.ofComplex (extendLiftSection S V t.1 z))) =ᶠ[𝓝 (x : ℂ)]
+          (UpperHalfPlane.ofComplex (extendLiftSection S V t.val z))) =ᶠ[𝓝 (x : ℂ)]
       (fun z =>
-        SpecialPeriods.modularJ (UpperHalfPlane.ofComplex (extendLiftSection S U s.1 z))) := by
+        SpecialPeriods.modularJ (UpperHalfPlane.ofComplex (extendLiftSection S U s.val z))) := by
     filter_upwards [(AnalyticRootCover.ambientOpen S U).isOpen.mem_nhds hxUA,
       (AnalyticRootCover.ambientOpen S V).isOpen.mem_nhds hxVA] with z hzU hzV
     exact (t.modular_eq hzV).trans (s.modular_eq hzU).symm
@@ -2446,10 +2447,11 @@ private theorem
         IsPreconnected (AnalyticRootCover.ambientOpen S U : Set ℂ) ∧
           Nonempty (LiftSection S F U) := by
   obtain ⟨r, hr, hball, τ, hτ, hpos, hJ⟩ :=
-    exists_local_lift_ball_subset S.isOpen x.2 (hF x x.2) (h₃ x x.2) (h₂ x x.2)
+    exists_local_lift_ball_subset S.isOpen x.property (hF x x.property) (h₃ x x.property)
+        (h₂ x x.property)
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball (x : ℂ) r, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : AnalyticRootCover.ambientOpen S U = A :=
     AnalyticRootCover.ambientOpen_comap_of_subset S A hball
   refine ⟨U, Metric.mem_ball_self hr, ?_, ?_⟩
@@ -2516,13 +2518,13 @@ private def AnalyticRootCoverContinuation.etaleValue {X : TopCat.{0}} {Y : Type}
 private def AnalyticRootCoverContinuation.sectionGerm {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (U : TopologicalSpace.Opens X)
     (s : (predicatePresheaf P).obj (Opposite.op U)) (x : U) : (predicatePresheaf P).EtaleSpace :=
-  ⟨x.1, (predicatePresheaf P).germ U x.1 x.2 s⟩
+  ⟨x.val, (predicatePresheaf P).germ U x.val x.property s⟩
 
 private theorem AnalyticRootCoverContinuation.etaleValue_sectionGerm {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (U : TopologicalSpace.Opens X)
     (s : (predicatePresheaf P).obj (Opposite.op U)) (x : U) :
-    etaleValue P (sectionGerm P U s x) = s.1 x :=
-  TopCat.stalkToFiber_germ P U x.1 x.2 s
+    etaleValue P (sectionGerm P U s x) = s.val x :=
+  TopCat.stalkToFiber_germ P U x.val x.property s
 
 private theorem AnalyticRootCoverContinuation.etaleSection_localGerms {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (σ : C(X, (predicatePresheaf P).EtaleSpace))
@@ -2557,7 +2559,7 @@ private theorem AnalyticRootCoverContinuation.etaleSection_locally {X : TopCat.{
     (hσ : ∀ x : X, (σ x).base = x) (x : X) :
     ∃ (U : TopologicalSpace.Opens X) (_hx : x ∈ U) (s :
       (predicatePresheaf P).obj (Opposite.op U)),
-      ∀ (y : X) (hy : y ∈ U), etaleValue P (σ y) = s.1 ⟨y, hy⟩ := by
+      ∀ (y : X) (hy : y ∈ U), etaleValue P (σ y) = s.val ⟨y, hy⟩ := by
   obtain ⟨U, hxU, s, hs⟩ := etaleSection_localGerms P σ hσ x
   refine ⟨U, hxU, s, ?_⟩
   intro y hy
@@ -2565,19 +2567,19 @@ private theorem AnalyticRootCoverContinuation.etaleSection_locally {X : TopCat.{
 
 private theorem AnalyticRootCoverContinuation.etaleSection_pred {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (σ : C(X, (predicatePresheaf P).EtaleSpace))
-    (hσ : ∀ x : X, (σ x).base = x) : P.pred (U := ⊤) (fun x => etaleValue P (σ x.1)) := by
+    (hσ : ∀ x : X, (σ x).base = x) : P.pred (U := ⊤) (fun x => etaleValue P (σ x.val)) := by
   apply P.locality
   intro x
-  obtain ⟨U, hxU, s, hs⟩ := etaleSection_locally P σ hσ x.1
+  obtain ⟨U, hxU, s, hs⟩ := etaleSection_locally P σ hσ x.val
   refine ⟨U, hxU, CategoryTheory.homOfLE le_top, ?_⟩
-  convert s.2 using 1
+  convert s.property using 1
   funext y
-  exact hs y.1 y.2
+  exact hs y.val y.property
 
 private def AnalyticRootCoverContinuation.sectionOfEtaleSection {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (σ : C(X, (predicatePresheaf P).EtaleSpace))
     (hσ : ∀ x : X, (σ x).base = x) : (predicatePresheaf P).obj (Opposite.op ⊤) :=
-  ⟨fun x => etaleValue P (σ x.1), etaleSection_pred P σ hσ⟩
+  ⟨fun x => etaleValue P (σ x.val), etaleSection_pred P σ hσ⟩
 
 private theorem AnalyticRootCoverContinuation.sectionOfEtaleSection_germ {X : TopCat.{0}} {Y : Type}
     (P : TopCat.LocalPredicate (fun _ : X => Y)) (σ : C(X, (predicatePresheaf P).EtaleSpace))
@@ -2588,8 +2590,8 @@ private theorem AnalyticRootCoverContinuation.sectionOfEtaleSection_germ {X : To
   have heq : (predicatePresheaf P).map i.op (sectionOfEtaleSection P σ hσ) = s := by
     apply Subtype.ext
     funext y
-    change etaleValue P (σ y.1) = s.1 y
-    rw [hs y.1 y.2, etaleValue_sectionGerm]
+    change etaleValue P (σ y.val) = s.val y
+    rw [hs y.val y.property, etaleValue_sectionGerm]
   have hg :
     (predicatePresheaf P).germ ⊤ x trivial (sectionOfEtaleSection P σ hσ) =
       (predicatePresheaf P).germ U x hxU s := by
@@ -2623,7 +2625,7 @@ private theorem
   ext z
   constructor
   · rintro ⟨x, _, rfl⟩
-    exact x.2
+    exact x.property
   · intro hz
     exact ⟨⟨z, hz⟩, trivial, rfl⟩
 
@@ -2655,14 +2657,14 @@ private theorem AnalyticRootCover.exists_analytic_square_root_on (S : Topologica
         Set.EqOn (fun z => r z ^ 2) F S ∧
           ∀ a ∈ S, ∀ n : ℕ, analyticOrderAt F a = (2 * n : ℕ) → analyticOrderAt r a = n := by
   obtain ⟨s⟩ := exists_global_rootSection S F hF horder
-  have hr : AnalyticOnNhd ℂ (extendSection S ⊤ s.1) S := by
+  have hr : AnalyticOnNhd ℂ (extendSection S ⊤ s.val) S := by
     simpa only [ambientOpen_top] using RootSection.analyticOnNhd_extend s
-  have hsquare : Set.EqOn (fun z => extendSection S ⊤ s.1 z ^ 2) F S := by
+  have hsquare : Set.EqOn (fun z => extendSection S ⊤ s.val z ^ 2) F S := by
     intro z hz
     apply RootSection.square_eq (S := S) (F := F) (V := ⊤) s
     rw [ambientOpen_top]
     exact hz
-  refine ⟨extendSection S ⊤ s.1, hr, hsquare, ?_⟩
+  refine ⟨extendSection S ⊤ s.val, hr, hsquare, ?_⟩
   intro a ha n hn
   exact
     square_root_order (hr a ha)
@@ -2697,10 +2699,10 @@ private theorem SpecialPeriods.ModularGermLift.exists_analytic_modularJ_lift_on_
       AnalyticOnNhd ℂ τ S ∧
         Set.MapsTo τ S UpperHalfPlane.upperHalfPlaneSet ∧
           Set.EqOn (fun z => SpecialPeriods.modularJ (UpperHalfPlane.ofComplex (τ z))) F S ∧
-            τ =ᶠ[𝓝 (x : ℂ)] extendLiftSection S U s.1 := by
+            τ =ᶠ[𝓝 (x : ℂ)] extendLiftSection S U s.val := by
   obtain ⟨t, ht⟩ :=
     exists_global_liftSection_with_germ S F hF h₃ h₂ x ((liftPresheaf S F).germ U x hx s)
-  refine ⟨extendLiftSection S ⊤ t.1, ?_, ?_, ?_, ?_⟩
+  refine ⟨extendLiftSection S ⊤ t.val, ?_, ?_, ?_, ?_⟩
   · simpa only [AnalyticRootCover.ambientOpen_top] using t.analyticOnNhd_extend
   · simpa only [AnalyticRootCover.ambientOpen_top] using t.mapsTo_extend
   · intro z hz
@@ -2713,7 +2715,7 @@ private theorem
     (F : ℂ → ℂ) {a : ℂ} (ha : a ∈ S) (τ₀ : ℂ → ℂ) (hτ₀ : AnalyticAt ℂ τ₀ a) (hpos : 0 < (τ₀ a).im)
     (hJ₀ : (fun z => SpecialPeriods.modularJ (UpperHalfPlane.ofComplex (τ₀ z))) =ᶠ[𝓝 a] F) :
     ∃ (U : TopologicalSpace.Opens S) (_hx : (⟨a, ha⟩ : S) ∈ U) (s : LiftSection S F U),
-      extendLiftSection S U s.1 =ᶠ[𝓝 a] τ₀ := by
+      extendLiftSection S U s.val =ᶠ[𝓝 a] τ₀ := by
   have hposnear : ∀ᶠ z in 𝓝 a, τ₀ z ∈ UpperHalfPlane.upperHalfPlaneSet :=
     hτ₀.continuousAt.preimage_mem_nhds (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hpos)
   have hSnear : ∀ᶠ z in 𝓝 a, z ∈ S := S.isOpen.mem_nhds ha
@@ -2721,7 +2723,7 @@ private theorem
     Metric.mem_nhds_iff.mp (hSnear.and (hτ₀.eventually_analyticAt.and (hposnear.and hJ₀)))
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball a r, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : AnalyticRootCover.ambientOpen S U = A :=
     AnalyticRootCover.ambientOpen_comap_of_subset S A (fun _ hz => (hball hz).1)
   have hτU : AnalyticOnNhd ℂ τ₀ (AnalyticRootCover.ambientOpen S U) := by

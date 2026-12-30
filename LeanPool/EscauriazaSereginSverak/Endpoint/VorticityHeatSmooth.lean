@@ -778,14 +778,12 @@ the spatial `L²` norm on the inner ball at every time from `a + κ` to the top,
 gradient in `L²` on the inner cylinder, are bounded by the `L²` norms of `w` and `F` on the whole
 cylinder. The constant depends only on the radii and on `κ` (`thm:vorticity-regularity`). -/
 theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R) (hκ : 0 < κ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (x₀ : Vec3) (a b : ℝ) (w : Vec3 × ℝ → ℝ)
-      (F : Fin 3 → Vec3 × ℝ → ℝ),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (x₀ : Vec3) (a b : ℝ) (w : Vec3 × ℝ → ℝ) (F : Fin 3 → Vec3 × ℝ → ℝ),
       a + κ ≤ b → b ≤ a + 1 → ContDiff ℝ (⊤ : ℕ∞) w → (∀ j, ContDiff ℝ (⊤ : ℕ∞) (F j)) →
       (∀ z ∈ vec3Ball x₀ R ×ˢ Ioo a b,
         timePartial w z - ∑ j : Fin 3, spatialSecondPartial w j j z =
           ∑ j : Fin 3, spatialPartial (F j) j z) →
-      (∀ t ∈ Icc (a + κ) b,
-        ∫ x in vec3Ball x₀ r, w (x, t) ^ 2 ≤
+      (∀ t ∈ Icc (a + κ) b, ∫ x in vec3Ball x₀ r, w (x, t) ^ 2 ≤
           C * ∫ z in vec3Ball x₀ R ×ˢ Ioo a b, (w z ^ 2 + ∑ j : Fin 3, F j z ^ 2)) ∧
       ∫ z in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, ∑ j : Fin 3, spatialPartial w j z ^ 2 ≤
         C * ∫ z in vec3Ball x₀ R ×ˢ Ioo a b, (w z ^ 2 + ∑ j : Fin 3, F j z ^ 2) := by
@@ -850,8 +848,7 @@ theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R
   have ⟨hSb, hTb⟩ := vorticityHeatSmooth_cutoffDerivativeBounds hLφ hLθ
     (fun x => hφ0 (x - x₀)) (fun x => hφ1 (x - x₀))
     (fun s => hθ0 (s - a)) (fun s => hθ1 (s - a)) hDψ hD2ψ hdc hspη hsspη htpη
-  have hout : ∀ x, x ∉ tsupport ψ → ∀ s, η (x, s) = 0 ∧
-      (∀ j, spatialPartial η j (x, s) = 0) ∧
+  have hout : ∀ x, x ∉ tsupport ψ → ∀ s, η (x, s) = 0 ∧ (∀ j, spatialPartial η j (x, s) = 0) ∧
       (∀ j, spatialSecondPartial η j j (x, s) = 0) ∧ timePartial η (x, s) = 0 := by
     intro x hx s
     have h := fun j => vorticityHeatSmooth_notMem_tsupport hx j j
@@ -904,8 +901,7 @@ theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R
     exact hθzero 0 (half_pos hκ).le
   obtain ⟨hgr1, hgr2⟩ := vorticityHeatSmooth_zeroInitialGronwall
     (ψ := ψ) (c := c) (w := w) (Z := Z) (Fp := Fp) (G := G)
-    (hψc := hψc) (hZ := hZ) (hab := hab') (hFp := hFp) (hG := hG)
-    (hZout := fun x hx t => by
+    (hψc := hψc) (hZ := hZ) (hab := hab') (hFp := hFp) (hG := hG) (hZout := fun x hx t => by
       change η (x, t) * w (x, t) = 0
       rw [(hout x hx t).1, zero_mul])
     (hFpout := hFpout) (hGout := hGout) (hGdef := fun q => rfl)
@@ -932,8 +928,7 @@ theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R
     (hL := hL) (hηb := hηb) (hSb := hSb) (hTb := hTb) (henergy := hhcont)
   have hfcont' : Continuous f := by simpa [f] using hfcont
   have hf0' : ∀ s, 0 ≤ f s := by simpa [f] using hf0
-  have hfbound' : ∀ s ∈ Ioo a b, f s ≤
-      (12 + 336 * (Lφ + Lθ) ^ 2) * ∫ x in vec3Ball x₀ R,
+  have hfbound' : ∀ s ∈ Ioo a b, f s ≤ (12 + 336 * (Lφ + Lθ) ^ 2) * ∫ x in vec3Ball x₀ R,
         (w (x, s) ^ 2 + ∑ j : Fin 3, F j (x, s) ^ 2) := by
     simpa [f] using hfbound
   have hfint : ∫ s in a..b, f s ≤ (12 + 336 * (Lφ + Lθ) ^ 2) *
@@ -942,8 +937,7 @@ theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R
       ← integral_const_mul]
     exact setIntegral_mono_on (hfcont'.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
       (hbox.2.const_mul _) measurableSet_Ioo hfbound'
-  have hfint0 : 0 ≤ ∫ s in a..b, f s :=
-    intervalIntegral.integral_nonneg hab' fun s _ => hf0' s
+  have hfint0 : 0 ≤ ∫ s in a..b, f s := intervalIntegral.integral_nonneg hab' fun s _ => hf0' s
   have hba : (72 * (0 : ℝ) ^ 2 + 1) * (b - a) = b - a := by ring
   have hexp : Real.exp ((72 * 0 ^ 2 + 1) * (b - a)) ≤ Real.exp 1 := by
     rw [hba]
@@ -955,8 +949,7 @@ theorem vorticityHeatSmooth_localEnergy {r R κ : ℝ} (hr : 0 < r) (hrR : r < R
     mul_le_mul hexp hfint hfint0 hexp1.le
   refine ⟨fun t ht => ?_, ?_⟩
   · -- the spatial `L²` bound at time `t`
-    simpa [mul_assoc] using
-      vorticityHeatSmooth_innerL2FromLocalized (ψ := ψ) (c := c)
+    simpa [mul_assoc] using vorticityHeatSmooth_innerL2FromLocalized (ψ := ψ) (c := c)
       (w := w) (Z := Z) (hZ := hZ.continuous) (hψc := hψc)
       (hZout := fun x hx s => by
         change η (x, s) * w (x, s) = 0

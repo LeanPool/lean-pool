@@ -1928,7 +1928,7 @@ private theorem helper_continuation_2499.{u_1, u_2} :
   · let S : Finset (Fin T.length) :=
       Finset.univ.filter fun t => A.length ≤ t.val ∧ sigma (T.edge t) = some gamma
     have hS : S.Nonempty := by
-      apply Finset.nonempty_iff_ne_empty.mpr
+      apply Finset.ne_empty_iff_nonempty.mp
       intro hempty
       apply hunused
       intro t ht

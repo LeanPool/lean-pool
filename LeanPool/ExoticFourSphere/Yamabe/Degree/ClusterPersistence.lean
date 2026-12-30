@@ -127,7 +127,7 @@ theorem carrier_all (hs : IsCompact s)
   let I := {c // Carrier z p s k c}
   have : Nonempty I := ⟨⟨fun _ => ∅, fun _ _ => ⟨Eventually.of_forall (fun _ => empty_subset _),
     Eventually.of_forall (fun _ => ⟨empty_subset _,UpperCompact.const _ isCompact_empty⟩)⟩⟩⟩
-  let U (c : I) := {w : T × X | Capture z c.1 (p,w.1) w.2}
+  let U (c : I) := {w : T × X | Capture z c.val (p,w.1) w.2}
   have ho (c : I) : IsOpen (U c) := by
     rw [isOpen_iff_mem_nhds]
     intro w hw
@@ -136,11 +136,12 @@ theorem carrier_all (hs : IsCompact s)
     exact hlift.eventually (eventually_eventually_nhds.mpr hw)
   have hd : Directed (· ⊆ ·) U := by
     intro c d
-    have hcar : Carrier z p s k (fun q => c.1 q ∪ d.1 q) := by
+    have hcar : Carrier z p s k (fun q => c.val q ∪ d.val q) := by
       intro t hts
       constructor
-      · filter_upwards [(c.2 t hts).1,(d.2 t hts).1] with _ h₁ h₂ using union_subset h₁ h₂
-      · filter_upwards [(c.2 t hts).2,(d.2 t hts).2] with _ h₁ h₂
+      · filter_upwards [(c.property t hts).1,(d.property t hts).1] with _ h₁ h₂ using union_subset
+            h₁ h₂
+      · filter_upwards [(c.property t hts).2,(d.property t hts).2] with _ h₁ h₂
         exact ⟨union_subset h₁.1 h₂.1,h₁.2.union h₂.2⟩
     exact ⟨⟨_,hcar⟩,fun _ hx => Capture.mono hx (Eventually.of_forall fun _ => subset_union_left),
       fun _ hx => Capture.mono hx (Eventually.of_forall fun _ => subset_union_right)⟩
@@ -149,7 +150,7 @@ theorem carrier_all (hs : IsCompact s)
     obtain ⟨c,hc',hc''⟩ := exists_carrier hs (ht t hts x hx) ((hk t hts).2.2 x hx)
     exact mem_iUnion.mpr ⟨⟨c,hc'⟩,hc''⟩
   obtain ⟨c,hc⟩ := hc.elim_directed_cover U ho hcov hd
-  exact ⟨c.1,c.2,fun t hts x hx => @hc (t,x) ⟨hts,hx⟩⟩
+  exact ⟨c.val,c.property,fun t hts x hx => @hc (t,x) ⟨hts,hx⟩⟩
 
 /-- Persistence of compact isolated clusters for small changes in parameter. -/
 theorem extend (hs : IsCompact s)

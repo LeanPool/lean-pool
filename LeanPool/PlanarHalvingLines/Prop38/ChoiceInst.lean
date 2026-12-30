@@ -20,10 +20,7 @@ namespace Prop38
 open Finset Process SlopeTree TreeInput Packing
 
 open Classical in
-theorem horizontal_bounds_step
-    (hd : dExp < 1)
-    (hnextS : NextSegStmt)
-    (hrposS : RposStmt)
+theorem horizontal_bounds_step (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : RposStmt)
     (hnearS : NearStmt)
     (hdepth : DepthStmt)
     (hd0 : 0 < dExp)
@@ -32,31 +29,19 @@ theorem horizontal_bounds_step
     {lam0 α γ g0 g1 Λ₀ : ℝ}
     {r0 : ℕ}
     (hlam0 : 0 < lam0)
-    (hlam01 : lam0 < 1)
-    (hα : 0 < α)
-    (hα12 : α ≤ 1 / 2)
-    (hg0 : 0 < g0)
-    (hg1 : 0 < g1)
+    (hlam01 : lam0 < 1) (hα : 0 < α) (hα12 : α ≤ 1 / 2) (hg0 : 0 < g0) (hg1 : 0 < g1)
     (hΛ₀1 : 1 ≤ Λ₀)
     {ct Cs : ℝ}
     (hct : ct = -Real.logb 2 (1 - lam0))
     (hct0 : 0 < ct)
-    (hCs : Cs = 1 / ct + 3)
-    (hCs0 : 0 < Cs)
-    {c2 c3 αE γE C12 : ℝ}
-    (hc2 : 0 < c2)
-    (hc3 : 0 < c3)
+    (hCs : Cs = 1 / ct + 3) (hCs0 : 0 < Cs) {c2 c3 αE γE C12 : ℝ} (hc2 : 0 < c2) (hc3 : 0 < c3)
     (hαE : 0 < αE)
     (hC12 : 1 ≤ C12)
     (hGP : ∀ (M : TreeModel) (σ : SegPar), σ.lam0 = lam0 → σ.α = α → σ.γ = γ → σ.r0 = r0 →
       Lemma63.HypGoodPos (treeInput M σ) αE γE)
     (hpaths : ∀ (M : TreeModel) (σ : SegPar) (π : Proc M.N M.Φ (ℕ × ℤ)), π.toInput = treeInput M σ →
       Lemma61.pathsEq53 π.x π.y π.r C12)
-    {Cc : ℝ}
-    (hC7 : 7 ≤ Cc)
-    (hCc0 : 0 < Cc)
-    (hCbig : 1 ≤ c3 / 2 * Cc - dExp)
-    {ζ η1 τ : ℝ}
+    {Cc : ℝ} (hC7 : 7 ≤ Cc) (hCc0 : 0 < Cc) (hCbig : 1 ≤ c3 / 2 * Cc - dExp) {ζ η1 τ : ℝ}
     (hη1a : η1 ≤ (1 - dExp) * g0 / 12)
     (hη1b : η1 ≤ 1 / 4)
     (hτ : τ = η1 / 9)
@@ -64,11 +49,7 @@ theorem horizontal_bounds_step
     (hτ0 : 0 < τ)
     {Cv' : ℝ}
     (hCv' : Cv' = (1 + 2 / (1 - dExp)) * (1 + 2 * Cs) * (Cc + 1))
-    (hCv'0 : 0 < Cv')
-    {ν Λ : ℝ}
-    (hν_def : ν = Prop71.nu α g1)
-    (hν : 0 < ν)
-    {B K : ℕ}
+    (hCv'0 : 0 < Cv') {ν Λ : ℝ} (hν_def : ν = Prop71.nu α g1) (hν : 0 < ν) {B K : ℕ}
     (hΛ : Λ = Λ₀ + ν + Cc + 1)
     {θA θκ θx : ℝ}
     (hθA : θA = τ / (6 * (1 + Cc) * (1 + Cs)))
@@ -84,11 +65,7 @@ theorem horizontal_bounds_step
     (hJxx : 32 / (2 : ℝ) ^ Jx ≤ θx)
     (hA4 : 4 ≤ A)
     {b0 : ℕ}
-    (hb0 : 4 * A ≤ (2 : ℝ) ^ b0)
-    (hb1 : 1 ≤ b0)
-    (hκ0 : 0 < κ)
-    (hκ1 : κ ≤ 1 / 2)
-    (hκx0 : 0 < κx)
+    (hb0 : 4 * A ≤ (2 : ℝ) ^ b0) (hb1 : 1 ≤ b0) (hκ0 : 0 < κ) (hκ1 : κ ≤ 1 / 2) (hκx0 : 0 < κx)
     (hκx1 : κx ≤ 1 / 2)
     {ε71 CB : ℝ}
     (hε71 : ε71 = ζ / (6 * Cc * (1 + Cs)))
@@ -97,11 +74,7 @@ theorem horizontal_bounds_step
     (hD0 : ∀ {N : ℕ} {Φ : Type} [Fintype Φ] {C : Type} [DecidableEq C] (π : Proc N Φ C) (hH : π.Hyp)
       (α : ℝ), π.A = A → π.κ = κ → π.Cc = Cc → Lemma63.HypGoodPos π.toInput α γE →
       (∀ (l : ℕ) (g : Φ), D0 ≤ π.Dsc l g) → Lemma63.HypDisp π hH α)
-    {δ : ℝ}
-    (hδ0 : 0 < δ)
-    (hδ1 : δ ≤ 1)
-    (hδν : δ ≤ ν)
-    (hδb : δ ≤ ct / (4 * c2 * Cc))
+    {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (hδν : δ ≤ ν) (hδb : δ ≤ ct / (4 * c2 * Cc))
     (hδc : δ ≤ τ * αE * ct / (12 * c3 * Cc * Cv'))
     (hδd : δ ≤ ζ * ν / (18 * Cc * Cv'))
     (hCsCcδ : Cs * Cc * δ ≤ (1 - dExp) ^ 2 / 48)

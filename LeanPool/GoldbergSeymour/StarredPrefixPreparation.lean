@@ -1394,8 +1394,7 @@ private theorem helper_continuation_1569.{u_1, u_2} :
       simpa [Rplus] using hRplus
     _ < (TreeMissingColors phi U).card := by omega
 
-theorem P2940_T1_StarredPrefixPreparation
-    {V E : Type*} [Fintype V] [Fintype E]
+theorem P2940_T1_StarredPrefixPreparation {V E : Type*} [Fintype V] [Fintype E]
     [DecidableEq V] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : Nat) (e0 : E)
     (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
@@ -1421,11 +1420,9 @@ theorem P2940_T1_StarredPrefixPreparation
     (hcore : baseU.core = base.core)
     (H : TashkinovHierarchy corrU.replacementETT baseU)
     (good : GoodHierarchy H)
-    (hstrict :
-      (ett.series.data.kind (Fin.last ett.rounds) =
+    (hstrict : (ett.series.data.kind (Fin.last ett.rounds) =
           some TashkinovExtensionKind.PE -> base.core.length < U.length) /\
-      (Not (ett.series.data.kind (Fin.last ett.rounds) =
-          some TashkinovExtensionKind.PE) ->
+      (Not (ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE) ->
         (ett.series.data.tree (Fin.last ett.rounds).castSucc).length < U.length)) :
     let lastH : Fin (H.dividerCount + 1) := Fin.last H.dividerCount
     let A := HierarchyStarredStage H lastH
@@ -1440,8 +1437,7 @@ theorem P2940_T1_StarredPrefixPreparation
   let lastH : Fin (H.dividerCount + 1) := Fin.last H.dividerCount
   let A : TreeSequence G e0 := HierarchyStarredStage H lastH
   let Dplus := HierarchyTerminalStoredColors H
-  have treeOfSeriesEq {m n : ℕ} {psi : PartialEdgeColoring E k}
-      (s : TashkinovSeries G k m e0 psi)
+  have treeOfSeriesEq {m n : ℕ} {psi : PartialEdgeColoring E k} (s : TashkinovSeries G k m e0 psi)
       (t : TashkinovSeries G k n e0 psi)
       (h : m = n) (hs : HEq s t) (j : Fin (m + 2)) :
       s.data.tree j = t.data.tree (Fin.cast (congrArg (fun a => a + 2) h) j) := by
@@ -1456,8 +1452,7 @@ theorem P2940_T1_StarredPrefixPreparation
     cases h
     cases hs
     rfl
-  have kindOfSeriesEq {m n : ℕ} {psi : PartialEdgeColoring E k}
-      (s : TashkinovSeries G k m e0 psi)
+  have kindOfSeriesEq {m n : ℕ} {psi : PartialEdgeColoring E k} (s : TashkinovSeries G k m e0 psi)
       (t : TashkinovSeries G k n e0 psi)
       (h : m = n) (hs : HEq s t) (j : Fin (m + 1)) :
       s.data.kind j = t.data.kind (Fin.cast (congrArg Nat.succ h) j) := by

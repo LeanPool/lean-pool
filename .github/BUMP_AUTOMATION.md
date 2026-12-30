@@ -20,3 +20,7 @@ Lean Pool.
 
 - `TauCeti.Geometry.Manifold.ContMDiff.LocalRepresentative`
 - `TauCeti.Probability.BrownianMotion.Vector.Basic`
+
+Pin a tag, never an untagged commit: only tags have a published build. CI, and
+`lake cache get --package=TauCeti --mappings-only` on your machine, then download
+Tau Ceti instead of compiling it.

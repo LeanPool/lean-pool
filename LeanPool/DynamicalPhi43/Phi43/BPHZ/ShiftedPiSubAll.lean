@@ -58,12 +58,12 @@ private theorem shifted_sub_false_of_deg_ge
 /-- Every symbol off `Dπ` and below `γ` has a shifted difference bound. -/
 theorem exists_piShiftSubBound_of_lt
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) (hB : 0 ≤ B)
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) (hB : 0 ≤ B)
     (hsq : ∃ C : ℝ, 0 ≤ C ∧ PiShiftSubBound.{u} N ρ ρ' κ κbar θ q Symbol.iPsiCubeSq B C)
     (hi : i ∉ piDeterministic) (hlt : (phi43RegularityStructure κ).deg i < gamma κ) :
     ∃ C : ℝ, 0 ≤ C ∧ PiShiftSubBound.{u} N ρ ρ' κ κbar θ q i B C := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨hS1, hS2, hSi, hSg⟩ := SA.nonneg
   obtain ⟨hC1, hC2, hCi, hCg⟩ := SA.left.nonneg
   have hM0 := parabolicSemigroup.momentConst_nonneg 0
@@ -95,7 +95,7 @@ theorem exists_piShiftSubBound_of_lt
 /-- One constant for all symbols. -/
 theorem exists_piShiftSubBound_all
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) (hB : 0 ≤ B)
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) (hB : 0 ≤ B)
     (hsq : ∃ C : ℝ, 0 ≤ C ∧ PiShiftSubBound.{u} N ρ ρ' κ κbar θ q Symbol.iPsiCubeSq B C) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic →
       (phi43RegularityStructure κ).deg i < gamma κ →
@@ -118,17 +118,17 @@ theorem exists_piShiftSubBound_all
 and on the difference bound for the row of `I(Ψ³)²`. -/
 theorem shiftedBphzInputs_pi_sub_of (hmiss : BphzCauchyMoments.{u} N κ)
     (hsqs : ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-      0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+      0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
       ∃ C : ℝ, 0 ≤ C ∧ PiShiftSubBound.{u} N ρ ρ' κ κbar θ q Symbol.iPsiCubeSq B C) :
     ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-      0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+      0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
       ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic →
         (phi43RegularityStructure κ).deg i < gamma κ →
           PiShiftSubBound.{u} N ρ ρ' κ κbar θ q i B C₀ := by
   intro ρ ρ' hρ hρ' κbar θ hκ0 hθ hκθ q hq B hB
   obtain ⟨C1, C2, Ci, Cg, S1, S2, Si, Sg, SA⟩ :=
     shiftedPiSubAtoms_exists hmiss hρ hρ' hκ0 hθ hκθ hq
-  have hk0 := κ.2.1
+  have hk0 := κ.property.1
   exact exists_piShiftSubBound_all SA hq (by linarith) hB (hsqs hρ hρ' hκ0 hθ hκθ hq hB)
 
 end RegularityStructures.Phi43

@@ -385,7 +385,7 @@ theorem descendantsAverage_integral_principalEnergy_le_annealedLimit [NeZero d]
       vecNormSq_nonneg (W R omega).1
     have h2 : (0 : ℝ) ≤ vecDot (W R omega).2 (W R omega).2 :=
       vecNormSq_nonneg (W R omega).2
-    have h3 : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+    have h3 : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
     have h4 : (0 : ℝ) ≤ ((Annealed.sigmaBar M L : ℝ))⁻¹ := (inv_pos.2 h3).le
     positivity
   have hlim0 : 0 ≤ descendantsAverage Q j (fun R => ∫ omega, blockVecDot (W R omega)

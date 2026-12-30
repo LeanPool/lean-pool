@@ -128,7 +128,7 @@ theorem exists_eq_span_of_eq_pullback (μ : K →+* K)
     rw [map_inv₀, map_inv₀, Nat.cast_one] at this
     have hlt' : (v.valuation K (μ h))⁻¹ < 1 := lt_of_le_of_lt this (by
       rw [← exp_zero, exp_lt_exp]; norm_num)
-    have hpos : 0 < v.valuation K (μ h) := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hμh0)
+    have hpos : 0 < v.valuation K (μ h) := pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr hμh0)
     exact absurd ((inv_lt_one₀ hpos).mp hlt') (not_lt.mpr (hg_le v w hv))
   obtain ⟨r, hr⟩ := mem_integers_of_valuation_le_one K h h1
   subst hr

@@ -105,7 +105,7 @@ theorem exists_forall_exists_mem_norm_sub_lt :
   obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1 (ZSpan.fundamentalDomain_isBounded B)
   refine ⟨C + 1, fun y => ⟨ZSpan.floor B y, ?_, ?_⟩⟩
   · have hspan : Submodule.span ℤ (range B) = Γ := Module.Basis.ofZLatticeBasis_span ℝ Γ b
-    exact (SetLike.ext_iff.1 hspan _).1 (ZSpan.floor B y).2
+    exact (SetLike.ext_iff.1 hspan _).1 (ZSpan.floor B y).property
   · have := hC _ (ZSpan.fract_mem_fundamentalDomain B y)
     simp only [ZSpan.fract] at this
     linarith
@@ -222,7 +222,7 @@ theorem mem_vadd_voronoiRepresentatives_iff (g : Γ) (x : ℂ) :
     simp [sub_eq_neg_add]
   rw [this, voronoiRepresentatives, mem_iUnion]
   refine exists_congr fun i => ?_
-  rw [mem_voronoiCell_periodicSites_add_iff Γ a g.2]
+  rw [mem_voronoiCell_periodicSites_add_iff Γ a g.property]
 
 omit [IsZLattice ℝ Γ] in
 /-- **The representative cells form an a.e. fundamental domain of `Γ`.** -/
@@ -251,11 +251,11 @@ theorem isAddFundamentalDomain_voronoiRepresentatives [NeZero n]
       exact mem_iUnion₂.2 ⟨i, j, hi, hj⟩
     refine measure_mono_null hsub (measure_iUnion_null fun i => measure_iUnion_null fun j => ?_)
     have hmem : ∀ (k : Fin n) (h : Γ), (a k + h) ∈ periodicSites Γ a := fun k h =>
-      (add_mem_periodicSites_iff Γ a h.2).2 (mem_periodicSites Γ a k)
+      (add_mem_periodicSites_iff Γ a h.property).2 (mem_periodicSites Γ a k)
     refine volume_voronoiCell_inter_eq_zero (hmem i g) (hmem j g') fun heq => hgg' ?_
     have hij : i = j := ha i j (by
       have : a i - a j = (g' : ℂ) - g := by linear_combination heq
-      rw [this]; exact Γ.sub_mem g'.2 g.2)
+      rw [this]; exact Γ.sub_mem g'.property g.property)
     subst hij
     exact Subtype.ext (add_left_cancel heq)
 

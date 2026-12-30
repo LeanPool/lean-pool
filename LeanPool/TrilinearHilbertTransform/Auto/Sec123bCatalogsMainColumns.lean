@@ -577,12 +577,12 @@ noncomputable def admT : AdmTree bf.Vtx :=
 
 theorem exists_vchart (x : bf.Vtx) : ∃ p : Σ d, QuadraticChartData d, 1 ≤ p.1 ∧
     QuadraticChartComplexity (max c₀ (2 * tagKρ)) (max A.H ActiveSetup.padW) p.2 ∧
-    (bf.occAvail x.2.1 x.1 →
+    (bf.occAvail x.2.val x.1 →
       QuadraticChartComplexity (max c₀ (2 * tagKρ)) (max A.H ActiveSetup.padW) p.2 ∧
-      IsBoundedQuadraticChart p.2 ∧ ∀ y ∈ dyadicGridCell A.G x.2.1.1 x.2.1.2,
+      IsBoundedQuadraticChart p.2 ∧ ∀ y ∈ dyadicGridCell A.G x.2.val.1 x.2.val.2,
         (bf.P x.1.1 x.1.2.1).Ψ.D.scalar x.1.2.2 y = quadraticChartAtom p.2 y) := by
-  by_cases h : bf.occAvail x.2.1 x.1
-  · obtain ⟨-, -, hch⟩ := bf.charts x.1.1 x.1.2.1 x.2.1 h.1
+  by_cases h : bf.occAvail x.2.val x.1
+  · obtain ⟨-, -, hch⟩ := bf.charts x.1.1 x.1.2.1 x.2.val h.1
     obtain ⟨d, B, h1, h2, h3⟩ := hch x.1.2.2 h.2
     rcases Nat.eq_zero_or_pos d with hd | hd
     · subst hd
@@ -619,9 +619,9 @@ theorem exists_vchart (x : bf.Vtx) : ∃ p : Σ d, QuadraticChartData d, 1 ≤ p
 noncomputable def vchart (x : bf.Vtx) : Σ d, QuadraticChartData d :=
   Classical.choose (bf.exists_vchart x)
 
-theorem vchart_spec (x : bf.Vtx) (h : bf.occAvail x.2.1 x.1) :
+theorem vchart_spec (x : bf.Vtx) (h : bf.occAvail x.2.val x.1) :
     QuadraticChartComplexity (max c₀ (2 * tagKρ)) (max A.H ActiveSetup.padW) (bf.vchart x).2 ∧
-      IsBoundedQuadraticChart (bf.vchart x).2 ∧ ∀ y ∈ dyadicGridCell A.G x.2.1.1 x.2.1.2,
+      IsBoundedQuadraticChart (bf.vchart x).2 ∧ ∀ y ∈ dyadicGridCell A.G x.2.val.1 x.2.val.2,
         (bf.P x.1.1 x.1.2.1).Ψ.D.scalar x.1.2.2 y = quadraticChartAtom (bf.vchart x).2 y :=
   (Classical.choose_spec (bf.exists_vchart x)).2.2 h
 
@@ -659,21 +659,21 @@ noncomputable def tagDist (Hed : ℝ) : DepthDistance bf.Vtx :=
 the cell. -/
 theorem mem_labels_of_admAnc {I : AdmCell A.G A.R A.treeDepth} {x : bf.Lab}
     (h : (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail I x).Nonempty) :
-    I.1 ∈ (bf.P x.1 x.2.1).Ψ.D.cells ∧ x.2.2 ∈ (bf.P x.1 x.2.1).Ψ.A.labels I.1 := by
+    I.val ∈ (bf.P x.1 x.2.1).Ψ.D.cells ∧ x.2.2 ∈ (bf.P x.1 x.2.1).Ψ.A.labels I.val := by
   obtain ⟨J, hJ⟩ := h
   obtain ⟨hIJ, hJc, hJl⟩ := (mem_admAnc bf.occAvail).mp hJ
   set P := bf.P x.1 x.2.1
-  obtain ⟨hJD, -, -⟩ := bf.charts x.1 x.2.1 J.1 hJc
-  obtain ⟨c, hc, hIc⟩ := A.exists_cell_depth_ge I.2 ⟨J.1, hJc⟩
+  obtain ⟨hJD, -, -⟩ := bf.charts x.1 x.2.1 J.val hJc
+  obtain ⟨c, hc, hIc⟩ := A.exists_cell_depth_ge I.property ⟨J.val, hJc⟩
   obtain ⟨-, hcN, -⟩ := bf.charts x.1 x.2.1 c hc
   have hgrid : P.Ψ.D.grid = A.G := P.grid
-  have hIR : dyadicGridCell A.G I.1.1 I.1.2 ⊆ dyadicGridCell A.G A.R.1 A.R.2 :=
-    ((dyadicFiniteTree_mem_iff A.G A.R I.1 _).mp I.2).1
-  have hID : I.1 ∈ P.Ψ.D.cells := by
-    refine P.Ψ.complete I.1 ?_ (hIc.trans hcN)
+  have hIR : dyadicGridCell A.G I.val.1 I.val.2 ⊆ dyadicGridCell A.G A.R.1 A.R.2 :=
+    ((dyadicFiniteTree_mem_iff A.G A.R I.val _).mp I.property).1
+  have hID : I.val ∈ P.Ψ.D.cells := by
+    refine P.Ψ.complete I.val ?_ (hIc.trans hcN)
     rw [hgrid]
     exact hIR.trans P.root_sub
-  refine ⟨hID, P.Ψ.A.inherited I.1 hID J.1 hJD ?_ hJl⟩
+  refine ⟨hID, P.Ψ.A.inherited I.val hID J.val hJD ?_ hJl⟩
   rw [hgrid]
   exact hIJ
 
@@ -698,28 +698,29 @@ theorem admT_X_card_le (c : bf.admT.Cell) : (bf.admT.X c).card ≤ A.famVtxBound
         (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail I x).Nonempty) = ∅ := by
       refine Finset.filter_eq_empty_iff.mpr fun x _ hx => hne ?_
       obtain ⟨J, hJ⟩ := hx
-      exact ⟨J.1, ((mem_admAnc bf.occAvail).mp hJ).2.1⟩
+      exact ⟨J.val, ((mem_admAnc bf.occAvail).mp hJ).2.1⟩
     rw [he, Finset.card_empty] at h1
     omega
-  have hID : ∀ lj : Fin 4 × Fin 2, I.1 ∈ (bf.P lj.1 lj.2).Ψ.D.cells := fun lj => by
-    obtain ⟨c, hc, hIc⟩ := A.exists_cell_depth_ge I.2 hne
+  have hID : ∀ lj : Fin 4 × Fin 2, I.val ∈ (bf.P lj.1 lj.2).Ψ.D.cells := fun lj => by
+    obtain ⟨c, hc, hIc⟩ := A.exists_cell_depth_ge I.property hne
     obtain ⟨-, hcN, -⟩ := bf.charts lj.1 lj.2 c hc
-    refine (bf.P lj.1 lj.2).Ψ.complete I.1 ?_ (hIc.trans hcN)
+    refine (bf.P lj.1 lj.2).Ψ.complete I.val ?_ (hIc.trans hcN)
     rw [(bf.P lj.1 lj.2).grid]
-    exact (((dyadicFiniteTree_mem_iff A.G A.R I.1 _).mp I.2).1).trans (bf.P lj.1 lj.2).root_sub
+    exact (((dyadicFiniteTree_mem_iff A.G A.R I.val _).mp I.property).1).trans
+        (bf.P lj.1 lj.2).root_sub
   have hsub : (Finset.univ.filter fun x : bf.Lab =>
       (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail I x).Nonempty) ⊆
       (Finset.univ : Finset (Fin 4 × Fin 2)).biUnion fun lj =>
-        ((bf.P lj.1 lj.2).Ψ.A.labels I.1).image fun v => (⟨lj.1, ⟨lj.2, v⟩⟩ : bf.Lab) := by
+        ((bf.P lj.1 lj.2).Ψ.A.labels I.val).image fun v => (⟨lj.1, ⟨lj.2, v⟩⟩ : bf.Lab) := by
     intro x hx
     have hl := (bf.mem_labels_of_admAnc (Finset.mem_filter.mp hx).2).2
     refine Finset.mem_biUnion.mpr ⟨(x.1, x.2.1), Finset.mem_univ _, ?_⟩
     exact Finset.mem_image.mpr ⟨x.2.2, hl, rfl⟩
   have h2 := (Finset.card_le_card hsub).trans (Finset.card_biUnion_le
     (s := (Finset.univ : Finset (Fin 4 × Fin 2)))
-    (t := fun lj => ((bf.P lj.1 lj.2).Ψ.A.labels I.1).image
+    (t := fun lj => ((bf.P lj.1 lj.2).Ψ.A.labels I.val).image
       fun v => (⟨lj.1, ⟨lj.2, v⟩⟩ : bf.Lab)))
-  have h4 : ∀ lj : Fin 4 × Fin 2, ((((bf.P lj.1 lj.2).Ψ.A.labels I.1).image
+  have h4 : ∀ lj : Fin 4 × Fin 2, ((((bf.P lj.1 lj.2).Ψ.A.labels I.val).image
       fun v => (⟨lj.1, ⟨lj.2, v⟩⟩ : bf.Lab)).card : ℝ) ≤ A.colBudget := fun lj =>
     (Nat.cast_le.mpr Finset.card_image_le).trans ((InheritedColumnMask_card_le _ _
       (hID lj)).trans (bf.budget lj.1 lj.2))
@@ -959,9 +960,9 @@ theorem opAvg_norm_le_one {P : ℕ} (hP : 0 < P) (Q : Fin P → E →L[ℂ] E) (
 theorem opAvg_starProjection_contraction {P : ℕ} (hP : 0 < P) (Q : Fin P → E →L[ℂ] E)
     (hQ : ∀ p, IsStarProjection (Q p)) :
     ‖opAvg Q‖ ≤ 1 ∧ ‖ContinuousLinearMap.id ℂ E - opAvg Q‖ ≤ 1 := by
-  refine ⟨opAvg_norm_le_one hP Q fun p => IsStarProjection.norm_le _ (hQ p), ?_⟩
+  refine ⟨opAvg_norm_le_one hP Q fun p => IsStarProjection.norm_le (hQ p), ?_⟩
   rw [id_sub_opAvg hP]
-  exact opAvg_norm_le_one hP _ fun p => IsStarProjection.norm_le _ (hQ p).one_sub
+  exact opAvg_norm_le_one hP _ fun p => IsStarProjection.norm_le (hQ p).one_sub
 
 omit [CompleteSpace E] in
 /-- The target residual of an averaged history, against an averaged target, is the average over all
@@ -1125,7 +1126,7 @@ theorem admAt_anc {I J : ℤ × ℤ} (hI : I ∈ A.cells) (hJ : J ∈ A.cells)
 
 /-- The admission cell of a label available above a cell is the same at the cell. -/
 theorem admCellOf_desc {I J : AdmCell A.G A.R A.treeDepth} {x : bf.Lab}
-    (hIJ : dyadicGridCell A.G I.1.1 I.1.2 ⊆ dyadicGridCell A.G J.1.1 J.1.2)
+    (hIJ : dyadicGridCell A.G I.val.1 I.val.2 ⊆ dyadicGridCell A.G J.val.1 J.val.2)
     (h : (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail J x).Nonempty) :
     admCellOf bf.occAvail I x = admCellOf bf.occAvail J x := by
   obtain ⟨hK, hKmin⟩ := admCellOf_spec bf.occAvail h
@@ -1134,12 +1135,12 @@ theorem admCellOf_desc {I J : AdmCell A.G A.R A.treeDepth} {x : bf.Lab}
   refine admCellOf_eq bf.occAvail ((mem_admAnc bf.occAvail).mpr ⟨hIJ.trans hJK, hKav⟩) ?_
   intro J' hJ'
   obtain ⟨hIJ', hJ'av⟩ := (mem_admAnc bf.occAvail).mp hJ'
-  by_cases hd : J'.1.1 ≤ J.1.1
-  · have hx := dyadicGridCell_left_mem A.G I.1.1 I.1.2
-    have hJJ' : dyadicGridCell A.G J.1.1 J.1.2 ⊆ dyadicGridCell A.G J'.1.1 J'.1.2 :=
+  by_cases hd : J'.val.1 ≤ J.val.1
+  · have hx := dyadicGridCell_left_mem A.G I.val.1 I.val.2
+    have hJJ' : dyadicGridCell A.G J.val.1 J.val.2 ⊆ dyadicGridCell A.G J'.val.1 J'.val.2 :=
       dyadicGridCell_subset_of_common_point A.G (hIJ hx) (hIJ' hx) hd
     exact hKmin J' ((mem_admAnc bf.occAvail).mpr ⟨hJJ', hJ'av⟩)
-  · have := dyadicGridCell_depth_le_of_subset A.G J.1 K.1 hJK
+  · have := dyadicGridCell_depth_le_of_subset A.G J.val K.val hJK
     omega
 
 /-- The vertex of an original column available at a cell is its vertex at every subcell of the
@@ -1466,7 +1467,7 @@ theorem main_cell_closure {κ : LocalKernelClass} {c₀ D : ℕ} (hst : SameTagB
     ∃ R ∈ residueBox (tagOf d.tag).dim 9, ∃ γ : ℝ,
       d = templateCol (tagOf d.tag) (tests w).t R γ I (tests w).r d.tag}
   let cat : List Dt → List (CatCol Tg) := fun s => s₀ ++ s.map Subtype.val
-  have hcat : ∀ (s : List Dt) (d : Dt), cat (s ++ [d]) = cat s ++ [d.1] := by
+  have hcat : ∀ (s : List Dt) (d : Dt), cat (s ++ [d]) = cat s ++ [d.val] := by
     intro s d; simp only [cat, List.map_append, List.map_cons, List.map_nil, List.append_assoc]
   set Rset := Finset.univ.image (fun w => (tests w).r)
   set! δ : ℕ → ℝ := fun r => τ r / (2 * H₀)
@@ -1481,16 +1482,16 @@ theorem main_cell_closure {κ : LocalKernelClass} {c₀ D : ℕ} (hst : SameTagB
     MainTest.Q_isStarProjection _ _ _ _ _ _ _
   have hQ1 : ∀ w l s d, (Q w l s).comp (Q w l (s ++ [d])) = Q w l s := fun w l s d => by
     simp only [Q, hcat]; exact MainTest.Q_nest _ _ _ _ _ _ _ _
-  have hrk : ∀ d : Dt, d.1.rank ∈ Rset := fun d => by
-    obtain ⟨w, hw, -⟩ := d.2.2
+  have hrk : ∀ d : Dt, d.val.rank ∈ Rset := fun d => by
+    obtain ⟨w, hw, -⟩ := d.property.2
     exact Finset.mem_image.mpr ⟨w, Finset.mem_univ _, hw.symm⟩
   have hδ : ∀ r ∈ Rset, 0 < δ r := fun r hr => by
     obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hr
     exact div_pos (hτ w) (by positivity)
-  have hbd : ∀ s : List Dt, LocalValid (fun d : Dt => d.1.rank) (fun w => (tests w).r) δ P Q
+  have hbd : ∀ s : List Dt, LocalValid (fun d : Dt => d.val.rank) (fun w => (tests w).r) δ P Q
       (fun w => (tests w).θ) mH (fun w => (tests w).base) s → s.length < Tmax := fun s h =>
     h.length_lt hP hP1 hQ hQ1 Rset hrk hδ hcap
-  obtain ⟨s, hs, hpass, hlen⟩ := local_closure (rk := fun d : Dt => d.1.rank)
+  obtain ⟨s, hs, hpass, hlen⟩ := local_closure (rk := fun d : Dt => d.val.rank)
     (rkW := fun w => (tests w).r) (δ := δ) (P := P) (Q := Q) (θ := fun w => (tests w).θ)
     (m := mH) (g := fun w => (tests w).base) hP hP1 hQ hQ1 Rset hrk hδ hcap
     (fun w s => (tests w).Pass G O I c₀ H tagOf wI (τ (tests w).r) mH (cat s)) (by
@@ -1508,7 +1509,7 @@ theorem main_cell_closure {κ : LocalKernelClass} {c₀ D : ℕ} (hst : SameTagB
         (Finset.mem_univ w))).le)
   refine ⟨s.map Subtype.val, fun d hd => ?_, by simpa using hlen, hpass, fun r => ?_⟩
   · obtain ⟨d', -, rfl⟩ := List.mem_map.mp hd
-    exact d'.2
+    exact d'.property
   · by_cases hr : δ r ≤ 0
     · exact Or.inr hr
     · left
@@ -2175,7 +2176,7 @@ the vertex at the pad `h`. -/
 def maskOf (I : ℤ × ℤ) : fp.MaskName I → bf.Vtx → Prop
   | Sum.inl (m, h) => fun x => x ∈ fp.K.cumMask bf.admT A.famVtxBound m h (bf.admAt I)
   | Sum.inr (v, h) => fun x => x ∈ fp.K.mask bf.admT A.famVtxBound
-      (fp.K.grp bf.admT A.famVtxBound (bf.admAt I) v.1) h (bf.admAt I)
+      (fp.K.grp bf.admT A.famVtxBound (bf.admAt I) v.val) h (bf.admAt I)
 
 /-- The cumulative masks of the filters are named. -/
 theorem cmask_named (I : ℤ × ℤ) {m p : ℕ} (hm : m ≤ fp.Lc) (hp : p ≤ fp.P) :
@@ -2218,7 +2219,7 @@ theorem testOf_r (l : Fin 4) (I : ℤ × ℤ) {Bn : Type}
     (base : Bn → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (w : fp.TestName I Bn) :
     1 ≤ (fp.testOf l I base w).r ∧ (fp.testOf l I base w).r ≤ fp.Lc + 5 := by
   change 1 ≤ (w.1 : ℕ) + 1 ∧ (w.1 : ℕ) + 1 ≤ fp.Lc + 5
-  have := w.1.2
+  have := w.1.isLt
   omega
 
 theorem card_maskName_le (I : ℤ × ℤ) :
@@ -2315,7 +2316,7 @@ theorem names_count_poly (c : ℕ) {k : ℝ} (hk : 6 * c + 6 ≤ k) (Lc D Hmax m
       _ ≤ E * E ^ 3 * E ^ (6 * mH) * E := by gcongr
       _ = E ^ (5 + 6 * mH) := by ring
   refine htot.trans ?_
-  rw [hE, ← Real.exp_nat_mul]
+  rw [hE, ← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hlog : Real.log k ≤ k := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hm' : (mH : ℝ) ≤ c * (k + 1) := hm.trans (by nlinarith only [hlog])
@@ -2495,7 +2496,7 @@ theorem closureData_le (c Dst : ℕ) {k : ℝ} (hk : 9 + 2 * Dst * 2 ^ Dst ≤ k
     have e1 : 2 * Real.exp h * Dv / τ₃ = 2 * Real.exp h * (Dv * τ₃⁻¹) := by
       rw [div_eq_mul_inv]; ring
     have h1 : (Dv : ℝ) * τ₃⁻¹ ≤ E * E := mul_le_mul hDv hτ' hτ0.le (by positivity)
-    rw [e1, mul_pow, mul_pow, ← Real.exp_nat_mul]
+    rw [e1, mul_pow, mul_pow, ← Real.exp_natCast_mul]
     have h2 : ((Dv : ℝ) * τ₃⁻¹) ^ 2 ≤ (E * E) ^ 2 := pow_le_pow_left₀ (by positivity) h1 2
     calc 2 ^ 2 * Real.exp ((2 : ℕ) * h) * ((Dv : ℝ) * τ₃⁻¹) ^ 2
         ≤ 2 ^ 2 * Real.exp ((2 : ℕ) * h) * (E * E) ^ 2 := by gcongr
@@ -2516,7 +2517,7 @@ theorem closureData_le (c Dst : ℕ) {k : ℝ} (hk : 9 + 2 * Dst * 2 ^ Dst ≤ k
       have h4 := Real.exp_one_gt_d9
       nlinarith only [h3, h4]
     have e : Real.exp (2 * h + 7 * k ^ c + 2) = Real.exp (2 * h) * E ^ 7 * Real.exp 2 := by
-      rw [hE, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; push_cast; ring_nf
+      rw [hE, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; push_cast; ring_nf
     rw [e]
     nlinarith only [h1, h2]
   have hW : 1 + (Lc + 6 : ℝ) * Mp * (Kt * (2 * Real.exp h * Dv / τ₃) ^ 2) ≤

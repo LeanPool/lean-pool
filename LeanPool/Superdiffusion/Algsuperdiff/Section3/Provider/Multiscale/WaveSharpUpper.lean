@@ -52,7 +52,7 @@ maximum. -/
 def waveSharpUpperTerm (M : ABKModel d) (lout ell L : ℤ)
     (omega : CutoffSample d) : ℝ :=
   Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
-    streamIncrementLpNorm 4 lout ell L omega.1
+    streamIncrementLpNorm 4 lout ell L omega.val
 
 
 end

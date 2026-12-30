@@ -91,30 +91,30 @@ namespace SemiringMarkoffSurface
 /-- Map a Markoff solution along a homomorphism of commutative semirings. -/
 def map {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (x : SemiringMarkoffSurface R) : SemiringMarkoffSurface S :=
-  ⟨semiringPointMap f x.1, isSemiringMarkoff_semiringPointMap f x.2⟩
+  ⟨semiringPointMap f x.val, isSemiringMarkoff_semiringPointMap f x.property⟩
 
 @[simp]
 theorem map_coe {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (x : SemiringMarkoffSurface R) :
-    (map f x : Point S) = semiringPointMap f x.1 :=
+    (map f x : Point S) = semiringPointMap f x.val :=
   rfl
 
 @[simp]
 theorem map_x1 {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (x : SemiringMarkoffSurface R) :
-    (map f x).1.x1 = f x.1.x1 :=
+    (map f x).val.x1 = f x.val.x1 :=
   rfl
 
 @[simp]
 theorem map_x2 {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (x : SemiringMarkoffSurface R) :
-    (map f x).1.x2 = f x.1.x2 :=
+    (map f x).val.x2 = f x.val.x2 :=
   rfl
 
 @[simp]
 theorem map_x3 {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (x : SemiringMarkoffSurface R) :
-    (map f x).1.x3 = f x.1.x3 :=
+    (map f x).val.x3 = f x.val.x3 :=
   rfl
 
 @[simp]
@@ -150,12 +150,12 @@ def markoffFunctor : CommSemiRingCat.{u} ⥤ Type u where
 internally by the dynamical development. -/
 def markoffEquivSemiringMarkoffSurface (R : Type) [CommSemiring R] :
     BGS.Markoff.obj (CommSemiRingCat.of R) ≃ SemiringMarkoffSurface R where
-  toFun x := ⟨⟨x.1.1, x.1.2.1, x.1.2.2⟩, x.2⟩
-  invFun x := ⟨⟨x.1.x1, x.1.x2, x.1.x3⟩, x.2⟩
+  toFun x := ⟨⟨x.val.1, x.val.2.1, x.val.2.2⟩, x.property⟩
+  invFun x := ⟨⟨x.val.x1, x.val.x2, x.val.x3⟩, x.property⟩
   left_inv x := Subtype.ext rfl
   right_inv x := by
     apply Subtype.ext
-    cases x.1
+    cases x.val
     rfl
 
 @[simp]
@@ -228,15 +228,15 @@ theorem markoffReduction_eq_markoffFunctor_map (p : ℕ) (x : SemiringMarkoffSur
   rfl
 
 theorem markoffReduction_x1 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
-    (markoffReduction p x).1.x1 = (x.1.x1 : ZMod p) :=
+    (markoffReduction p x).val.x1 = (x.val.x1 : ZMod p) :=
   rfl
 
 theorem markoffReduction_x2 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
-    (markoffReduction p x).1.x2 = (x.1.x2 : ZMod p) :=
+    (markoffReduction p x).val.x2 = (x.val.x2 : ZMod p) :=
   rfl
 
 theorem markoffReduction_x3 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
-    (markoffReduction p x).1.x3 = (x.1.x3 : ZMod p) :=
+    (markoffReduction p x).val.x3 = (x.val.x3 : ZMod p) :=
   rfl
 
 theorem markoffReduction_origin (p : ℕ) :
@@ -252,27 +252,27 @@ zero-locus definition using `markoffPolynomial`. -/
 def semiringMarkoffSurfaceEquiv (R : Type u) [CommRing R] :
     SemiringMarkoffSurface R ≃ MarkoffSurface R where
   toFun x :=
-    ⟨x.1, by
-      change x.1.x1 ^ 2 + x.1.x2 ^ 2 + x.1.x3 ^ 2 -
-          3 * x.1.x1 * x.1.x2 * x.1.x3 = 0
-      exact sub_eq_zero.mpr x.2⟩
+    ⟨x.val, by
+      change x.val.x1 ^ 2 + x.val.x2 ^ 2 + x.val.x3 ^ 2 -
+          3 * x.val.x1 * x.val.x2 * x.val.x3 = 0
+      exact sub_eq_zero.mpr x.property⟩
   invFun x :=
-    ⟨x.1, by
+    ⟨x.val, by
       apply sub_eq_zero.mp
-      exact x.2⟩
+      exact x.property⟩
   left_inv x := Subtype.ext rfl
   right_inv x := Subtype.ext rfl
 
 @[simp]
 theorem semiringMarkoffSurfaceEquiv_apply_coe
     {R : Type u} [CommRing R] (x : SemiringMarkoffSurface R) :
-    ((semiringMarkoffSurfaceEquiv R x : MarkoffSurface R) : Point R) = x.1 :=
+    ((semiringMarkoffSurfaceEquiv R x : MarkoffSurface R) : Point R) = x.val :=
   rfl
 
 @[simp]
 theorem semiringMarkoffSurfaceEquiv_symm_apply_coe
     {R : Type u} [CommRing R] (x : MarkoffSurface R) :
-    ((semiringMarkoffSurfaceEquiv R).symm x : Point R) = x.1 :=
+    ((semiringMarkoffSurfaceEquiv R).symm x : Point R) = x.val :=
   rfl
 
 /-- The distinguished solution `(1, 1, 1)` on the existing ring-level Markoff surface. -/

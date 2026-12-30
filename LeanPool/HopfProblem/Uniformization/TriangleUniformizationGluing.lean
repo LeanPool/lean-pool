@@ -650,9 +650,9 @@ private theorem SpecialPeriods.Triangle.triangleEdgeComplex_locallyFinite :
     LocallyFinite
       (fun j : TriangleEdgeIndex =>
         ((↑) : UpperHalfPlane.upperHalfPlaneSet → ℂ) ⁻¹' triangleEdgeComplex j) := by
-  let g : UpperHalfPlane.upperHalfPlaneSet → ℍ := fun z => ⟨z.1, z.2⟩
+  let g : UpperHalfPlane.upperHalfPlaneSet → ℍ := fun z => ⟨z.val, z.property⟩
   have hg : Continuous g :=
-    UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr continuous_subtype_val
+    UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr continuous_subtypeVal
   have hpre :
     ∀ j : TriangleEdgeIndex,
       ((↑) : UpperHalfPlane.upperHalfPlaneSet → ℂ) ⁻¹' triangleEdgeComplex j =
@@ -776,7 +776,7 @@ private theorem TriangleUniformizationGluing.continuousRemovable_iUnion_of_local
     exact w.property
   have hrem : ContinuousRemovable Ω (⋃ i ∈ t, S i) :=
     continuousRemovable_biUnion_finset t (fun i _ => hS i) (fun i _ => hclosed i)
-  refine ⟨Subtype.val '' W, hΩ.isOpenMap_subtype_val _ hW, Set.mem_image_of_mem _ hzW, ?_⟩
+  refine ⟨Subtype.val '' W, hΩ.isOpenMap_subtypeVal _ hW, Set.mem_image_of_mem _ hzW, ?_⟩
   apply (hrem.mono_domain hWΩ).mono_set_on
   rintro x ⟨w, hw, rfl⟩ hx
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx

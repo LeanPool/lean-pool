@@ -30,8 +30,9 @@ private def candidate22Natural57PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate22Natural57PackedStep : List Bool :=
   [false, false, true, true, false, false, true, false, false, true]
 
-private def candidate22Natural57PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate22Natural57PackedB000`. -/
+private def candidate22Natural57PackedB000Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x19fffff9998000018003c33ffffffffffffff99e000000c00441fffffc,
       0xcc300000000003000000000000000cc33ff91f800000c0024000000000000000,
       0x000000ff7ffc37fffe3803860000000001c00183006fff8e3f000000e000e3f6
@@ -187,8 +188,11 @@ private def candidate22Natural57PackedB000 : BitPlane.InitialBatch :=
             0x7ffffe0001ffffe1ff0300ffffffffffffff8067ffffc3fe0187ffffc,
             0x000fffff800000ffffffffffffffc0300ff8867ffffc3fe007ffffffffffffff,
             0xffffff3ffffe000000000001fffffffff03ff0001c1ffc0007fffff803ff0409
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate22Natural57PackedB000`. -/
+private def candidate22Natural57PackedB000Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x1e000019999fffff9ff3f33000000000000001987ffffcffe679800000,
         0xcc3fffff800003ffffffffffffffccf3300199fffffcffe667ffffffffffffff,
         0xffffffc000003ffffe38038ffffffffff1fff1c71c70038e38fffff8e3ffe3ff
@@ -267,7 +271,10 @@ private def candidate22Natural57PackedB000 : BitPlane.InitialBatch :=
           0xc0000000000000000000000000000000000,
           0x00000000000000c00000000000000000000000000000000007ffffff00000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate22Natural57PackedB000 : BitPlane.InitialBatch :=
+  ⟨candidate22Natural57PackedB000Chunk0, candidate22Natural57PackedB000Chunk1,
     freelyPackedNat%[
         0x2affffeaaaaffffeaff55557fffffffffffffaaabffffd5feaaabffffd,
         0x5557ffffbffffd7fffffffffffffd55557faaabffffd5feaabffffffffffffff,

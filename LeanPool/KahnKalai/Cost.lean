@@ -112,7 +112,7 @@ lemma coverCost_eq_zero_of_empty {p : ℝ} (hp : 0 ≤ p) {H : Finset (Finset α
 
 lemma coverCost_pos_imp_nonempty {p : ℝ} (hp : 0 ≤ p) {H : Finset (Finset α)}
     (h : 0 < coverCost p H) : H.Nonempty := by
-  rw [nonempty_iff_ne_empty]
+  rw [← ne_empty_iff_nonempty]
   intro hH
   exact h.ne' (coverCost_eq_zero_of_empty hp hH)
 
@@ -365,7 +365,7 @@ lemma expectation_zero (G : Finset (Finset α)) :
     intro S _
     by_cases hS : S = ∅
     · simp [hS]
-    · have hc : 0 < S.card := card_pos.mpr (nonempty_iff_ne_empty.mpr hS)
+    · have hc : 0 < S.card := card_pos.mpr (ne_empty_iff_nonempty.mp hS)
       rw [zero_pow hc.ne']
       simp [hS]
   simp only [expectation]

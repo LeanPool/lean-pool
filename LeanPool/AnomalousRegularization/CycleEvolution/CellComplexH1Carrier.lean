@@ -132,7 +132,8 @@ theorem cellMean_tsum_of_cellL2Norm {J : Type*} [Countable J]
     cellMean (fun x => ∑' j, f j x) = ∑' j, cellMean (f j) := by
   change (∑' j, eLpNorm (f j) 2 (volume.restrict AVenhance.unitCube)) < ⊤ at hs
   have hm j : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ j).trans_lt hs
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   let u := fun j => (hm j).toLp (f j)
   have hu : (∑' j, ‖u j‖ₑ) < ⊤ := by
     simpa only [u, Lp.eNorm_toLp] using hs

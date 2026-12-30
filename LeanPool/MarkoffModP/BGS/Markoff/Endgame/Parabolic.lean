@@ -46,17 +46,17 @@ theorem exists_iterate_parabolicTwoPoint_with_primitive_secondTrace
           splitTorusTrace u ∧
         orderOf u = Nat.card (ZMod p)ˣ := by
   have htwo := two_ne_zero_zmod_of_prime_ne_two p hpTwo
-  let i : ZMod p := (x.1.u3 - x.1.u2) / 2
+  let i : ZMod p := (x.val.u3 - x.val.u2) / 2
   have hi : i ^ 2 = -1 := by
     have hsurface :
         IsNormalizedMarkoff
-          (⟨(2 : ZMod p), x.1.u2, x.1.u3⟩ : NormalizedPoint (ZMod p)) := by
+          (⟨(2 : ZMod p), x.val.u2, x.val.u3⟩ : NormalizedPoint (ZMod p)) := by
       simpa [← x.property.2] using x.property.1
-    have hsquare := (isNormalizedMarkoff_at_two_iff x.1.u2 x.1.u3).mp hsurface
+    have hsquare := (isNormalizedMarkoff_at_two_iff x.val.u2 x.val.u3).mp hsurface
     dsimp [i]
     field_simp [htwo]
     linear_combination hsquare
-  have hx : (x : NormalizedPoint (ZMod p)) = parabolicLineAtTwo i x.1.u2 := by
+  have hx : (x : NormalizedPoint (ZMod p)) = parabolicLineAtTwo i x.val.u2 := by
     ext
     · exact x.property.2
     · rfl
@@ -69,13 +69,13 @@ theorem exists_iterate_parabolicTwoPoint_with_primitive_secondTrace
     norm_num at hi
   have hstep : (2 : ZMod p) * i ≠ 0 := mul_ne_zero htwo hi0
   obtain ⟨u, huOrder⟩ := exists_fullOrderBaseUnit p
-  let a : ZMod p := (splitTorusTrace u - x.1.u2) / (2 * i)
+  let a : ZMod p := (splitTorusTrace u - x.val.u2) / (2 * i)
   let n : ℕ := a.val
   have hn : (n : ZMod p) = a := by
     exact ZMod.natCast_zmod_val a
   refine ⟨n, u, ?_, huOrder⟩
   rw [hx, iterate_normalizedRotate1_parabolicLineAtTwo]
-  change x.1.u2 + (n : ZMod p) * (2 * i) = splitTorusTrace u
+  change x.val.u2 + (n : ZMod p) * (2 * i) = splitTorusTrace u
   rw [hn]
   dsimp [a]
   field_simp [hstep]
@@ -91,17 +91,17 @@ theorem exists_iterate_parabolicNegTwoPoint_with_primitive_secondTrace
           splitTorusTrace u ∧
         orderOf u = Nat.card (ZMod p)ˣ := by
   have htwo := two_ne_zero_zmod_of_prime_ne_two p hpTwo
-  let i : ZMod p := (x.1.u3 + x.1.u2) / 2
+  let i : ZMod p := (x.val.u3 + x.val.u2) / 2
   have hi : i ^ 2 = -1 := by
     have hsurface :
         IsNormalizedMarkoff
-          (⟨(-2 : ZMod p), x.1.u2, x.1.u3⟩ : NormalizedPoint (ZMod p)) := by
+          (⟨(-2 : ZMod p), x.val.u2, x.val.u3⟩ : NormalizedPoint (ZMod p)) := by
       simpa [← x.property.2] using x.property.1
-    have hsquare := (isNormalizedMarkoff_at_neg_two_iff x.1.u2 x.1.u3).mp hsurface
+    have hsquare := (isNormalizedMarkoff_at_neg_two_iff x.val.u2 x.val.u3).mp hsurface
     dsimp [i]
     field_simp [htwo]
     linear_combination hsquare
-  have hx : (x : NormalizedPoint (ZMod p)) = parabolicLineAtNegTwo i x.1.u2 := by
+  have hx : (x : NormalizedPoint (ZMod p)) = parabolicLineAtNegTwo i x.val.u2 := by
     ext
     · exact x.property.2
     · rfl
@@ -117,12 +117,12 @@ theorem exists_iterate_parabolicNegTwoPoint_with_primitive_secondTrace
     exact mul_ne_zero htwo htwo
   have hstep : (4 : ZMod p) * i ≠ 0 := mul_ne_zero hfour hi0
   obtain ⟨u, huOrder⟩ := exists_fullOrderBaseUnit p
-  let a : ZMod p := (x.1.u2 - splitTorusTrace u) / (4 * i)
+  let a : ZMod p := (x.val.u2 - splitTorusTrace u) / (4 * i)
   let k : ℕ := a.val
   have hk : (k : ZMod p) = a := ZMod.natCast_zmod_val a
   refine ⟨2 * k, u, ?_, huOrder⟩
   rw [hx, iterate_two_mul_normalizedRotate1_parabolicLineAtNegTwo]
-  change x.1.u2 - (k : ZMod p) * (4 * i) = splitTorusTrace u
+  change x.val.u2 - (k : ZMod p) * (4 * i) = splitTorusTrace u
   rw [hk]
   dsimp [a]
   field_simp [hstep]

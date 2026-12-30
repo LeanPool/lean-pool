@@ -152,6 +152,6 @@ theorem isClopen_separator_trace (k : ℕ) :
     IsClopen {z : {z | D.height hx hj z < k} | z.val ∈ D.separator hj k} := by
   rw [D.separator_trace hx hj]
   exact ((D.isClopen_biUnion_tails (fun _ ↦ k) {j | hj j < k}).preimage
-    continuous_subtype_val).compl
+    continuous_subtypeVal).compl
 
 end TopologyByExample.DiscreteCompactExtension.Data

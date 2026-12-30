@@ -64,7 +64,7 @@ theorem build_R_prime_in_S
     (_hinv : ∀ (s : S_sub), (s : T) ∉ IsLocalRing.maximalIdeal T → IsUnit s)
     (p : R.carrier) (hp : Prime p)
     (hp_M : (↑p : T) ∈ IsLocalRing.maximalIdeal T) :
-    Prime (⟨(↑p : T), hR_le p.2⟩ : S_sub) := by
+    Prime (⟨(↑p : T), hR_le p.property⟩ : S_sub) := by
   have : IsDomain R.carrier := NSubring.isDomain R
   have : UniqueFactorizationMonoid R.carrier := R.isUFD
   set Rbar := intersectionSet R x₁ x₂ y₁ y₂
@@ -82,10 +82,10 @@ theorem build_R_prime_in_S
        (fun x' y' t₁ t₂ ⟨f₁, n₁, hf₁⟩ ⟨f₂, n₂, hf₂⟩ =>
         ⟨f₁ * f₂, n₁ + n₂, by rw [map_mul, ← hf₁, ← hf₂, pow_add]
                               exact mul_mul_mul_comm _ _ _ _⟩) x₂ y₁ t₁ t₂ h₁₂ h₂₂⟩
-  have hp_ne : (⟨(↑p : T), hR_le p.2⟩ : S_sub) ≠ 0 := by
+  have hp_ne : (⟨(↑p : T), hR_le p.property⟩ : S_sub) ≠ 0 := by
     intro h
     exact hp.ne_zero (R.carrier.subtype_injective (congrArg Subtype.val h))
-  have hp_nu : ¬ IsUnit (⟨(↑p : T), hR_le p.2⟩ : S_sub) := by
+  have hp_nu : ¬ IsUnit (⟨(↑p : T), hR_le p.property⟩ : S_sub) := by
     intro hu
     exact (IsLocalRing.mem_maximalIdeal _).mp hp_M (hu.map S_sub.subtype)
   refine ⟨hp_ne, hp_nu, ?_⟩
@@ -265,8 +265,8 @@ theorem build_loc_away_ufd
         b ∉ IsLocalRing.maximalIdeal T ∧
         (s' : T) * b = a := by
     intro s'
-    have := s'.2
-    change s'.1 ∈ (S_sub : Set T) at this
+    have := s'.property
+    change s'.val ∈ (S_sub : Set T) at this
     rw [hS_sub_eq] at this
     exact this
   have : IsDomain (Localization.Away s) :=
@@ -546,7 +546,7 @@ theorem build_ufd_proof
     (hinv : ∀ (s : S_sub), (s : T) ∉ IsLocalRing.maximalIdeal T → IsUnit s)
     (hR_prime_in_S : ∀ (p : R.carrier), Prime p →
       (↑p : T) ∈ IsLocalRing.maximalIdeal T →
-      Prime (⟨(↑p : T), hR_le p.2⟩ : S_sub))
+      Prime (⟨(↑p : T), hR_le p.property⟩ : S_sub))
     (hS_sub_eq : (S_sub : Set T) =
       {t : T | ∃ (a : T) (b : T),
         a ∈ intersectionSet R x₁ x₂ y₁ y₂ ∧
@@ -561,7 +561,7 @@ theorem build_ufd_proof
   rw [UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime]
   intro P hP_ne_bot hP_prime
   let ι : R.carrier →+* S_sub := Subring.inclusion hR_le
-  have hPR_prime : (P.comap ι).IsPrime := Ideal.comap_isPrime ι P
+  have hPR_prime : (P.comap ι).IsPrime := hP_prime.comap ι
   by_cases hPR_ne : P.comap ι = ⊥
   · -- Case P ∩ R = ⊥: Nagata pull-back via Localization.Away (ι y₁ * ι y₂)
     have hR_avoids_P : ∀ (r : R.carrier), r ≠ 0 → ι r ∉ P := by
@@ -748,7 +748,7 @@ theorem build_primes_preserved
     (_hR_prime_div_Rbar : ∀ (p : R.carrier), Prime p → ∀ t ∈ intersectionSet R x₁ x₂ y₁ y₂,
       ∀ (d : T), t = (↑p : T) * d → d ∈ intersectionSet R x₁ x₂ y₁ y₂)
     (r : R.carrier) (hr : Prime r) :
-    Prime (⟨(↑r : T), hR_le r.2⟩ : S_sub) := by
+    Prime (⟨(↑r : T), hR_le r.property⟩ : S_sub) := by
   have : IsDomain R.carrier := NSubring.isDomain R
   have : UniqueFactorizationMonoid R.carrier := R.isUFD
   set Rbar := intersectionSet R x₁ x₂ y₁ y₂
@@ -764,7 +764,7 @@ theorem build_primes_preserved
        (fun x' y' t₁ t₂ ⟨f₁, n₁, hf₁⟩ ⟨f₂, n₂, hf₂⟩ =>
         ⟨f₁ * f₂, n₁ + n₂, by rw [map_mul, ← hf₁, ← hf₂, pow_add]
                               exact mul_mul_mul_comm _ _ _ _⟩) x₂ y₁ t₁ t₂ h₁₂ h₂₂⟩
-  set r' : S_sub := ⟨(r : T), hR_le r.2⟩ with hr'_def
+  set r' : S_sub := ⟨(r : T), hR_le r.property⟩ with hr'_def
   have hr'_nu : ¬IsUnit r' := by
     intro hu
     have hr_M : (r : T) ∈ IsLocalRing.maximalIdeal T := by
@@ -790,8 +790,8 @@ theorem build_primes_preserved
         have := (IsLocalRing.mem_maximalIdeal (b : S_sub)).mpr hb_nu
         rw [hmax_eq, Ideal.mem_comap] at this
         exact this
-      have ha_sc : (a : T) ∈ S_carrier := hS_sub_eq' ▸ a.2
-      have hb_sc : (b : T) ∈ S_carrier := hS_sub_eq' ▸ b.2
+      have ha_sc : (a : T) ∈ S_carrier := hS_sub_eq' ▸ a.property
+      have hb_sc : (b : T) ∈ S_carrier := hS_sub_eq' ▸ b.property
       obtain ⟨a₁, a₂, ha₁_Rbar, ha₂_Rbar, ha₂_nM, ha_eq⟩ := ha_sc
       obtain ⟨b₁, b₂, hb₁_Rbar, hb₂_Rbar, hb₂_nM, hb_eq⟩ := hb_sc
       have ha₂_unit : IsUnit a₂ := IsLocalRing.notMem_maximalIdeal.mp ha₂_nM

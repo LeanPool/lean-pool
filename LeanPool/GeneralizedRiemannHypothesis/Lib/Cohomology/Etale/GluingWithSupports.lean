@@ -47,7 +47,7 @@ lemma relFreeAb.exists_glued_class {r F d} S (hS : InfClosed S) (h : ∀ A ∈ S
     | zero =>
       simp only [IsEmpty.forall_iff, forall_const, exists_const, and_true]
       intros
-      apply (H.subsingleton_of_id_eq_zero (hom_ext nofun) ..).1
+      apply (H.subsingleton_of_id_eq_zero (hom_ext nofun) ..).allEq
     | succ r ih =>
       obtain ⟨J, I, y, hy⟩ := (ih (W ·.succ ⊓ W 0) (by tauto) 0 (by simp)).1,
         ih _ (by tauto) _ (hx ·.succ ·.succ)
@@ -55,9 +55,10 @@ lemma relFreeAb.exists_glued_class {r F d} S (hS : InfClosed S) (h : ∀ A ∈ S
         (iSup_comp_le W succ))).2 (t (iSup_min ..)).2 (.id F) ⟨restrict U (iSup_mono (by simp)),
         restrict U (le_iSup W 0), map (homOfLe (le_iSup ..)) le_rfl, hom_ext, hom_ext⟩)
       exact have := excision _ (.of_top_le fun _ x _ ↦
-          (by simpa using x.2 :).imp (⟨⟨_, ·⟩, rfl⟩) (by aesop)) rfl
+          (by simpa using x.property :).imp (⟨⟨_, ·⟩, rfl⟩) (by aesop)) rfl
         ⟨fun n hn z hz ↦ m.rotate.eq_zero_of_delta_eq_zero (fun _ ↦ ⟨0, sub_eq_zero.1 (by
-        cases n; exacts [rfl, J _ (by lia) fun _ ↦ (h _ (by tauto) _ hn).1 ..])⟩) (this n).1 z (hz
+        cases n; exacts [rfl, J _ (by lia) fun _ ↦ (h _ (by tauto) _ hn).allEq ..])⟩) (this n).1 z
+            (hz
         0) (I n hn (by simpa +instances using! hz ·.succ)),
           (m.exists_preimage (this d).2 (this _).1 _ y
             (sub_eq_zero.1 (J d .refl (by simpa +instances [← hy] using! hx ·.succ 0)))).imp
@@ -69,6 +70,7 @@ sending [(x,y)] to [x] ⊗ [y]. -/
 def relFreeAb.prod W : relFreeAb (U.preimage (fst _ X) ⊔ preimage W (snd ..)) ⟶ abTensor
   (relFreeAb U) (relFreeAb W) := abCoker.desc
   (freeAb.prod .. ≫ abTensor.map (π U) _ ≫ (abTensor _).map (π W)) (freeAb.hom_ext fun _ x ↦
-  show mk .. ⊗ₜ mk .. = 0 by cases x.2 <;> [rw [mk_eq_zero]; nth_rw 2 [mk_eq_zero]] <;> aesop)
+  show mk .. ⊗ₜ mk .. = 0 by cases x.property <;> [rw [mk_eq_zero]; nth_rw 2 [mk_eq_zero]] <;>
+      aesop)
 
 end GRH

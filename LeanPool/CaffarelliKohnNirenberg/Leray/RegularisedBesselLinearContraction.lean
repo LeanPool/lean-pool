@@ -112,20 +112,20 @@ theorem regularisedBesselLinearLocalMap_contraction
     rw [regularisedBesselLinearLocalMap_apply,
       regularisedBesselLinearLocalMap_apply]
     have hcancel :
-        (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
-          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.1 τ) -
-        (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
-          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k G t.1 τ) =
-        -((∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.1 τ) -
-          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k G t.1 τ) := by
+        (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
+          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.val τ) -
+        (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
+          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k G t.val τ) =
+        -((∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k F t.val τ) -
+          ∫ τ in (0 : ℝ)..T, regularisedBesselShiftedStokesIntegrand k G t.val τ) := by
       abel
     rw [hcancel, norm_neg, ← hFGintegral]
     have hInt := regularisedBesselShiftedStokesIntegral_norm_le
-      k (fun s => F s - G s) D hFGC hD T t.1 hT
+      k (fun s => F s - G s) D hFGC hD T t.val hT
     calc
       ‖∫ τ in (0 : ℝ)..T,
           regularisedBesselShiftedStokesIntegrand k
-            (fun s => F s - G s) t.1 τ‖ ≤
+            (fun s => F s - G s) t.val τ‖ ≤
         2 * (D / Real.sqrt (2 * Real.exp 1)) * Real.sqrt T := hInt
       _ = (2 * (K * B / Real.sqrt (2 * Real.exp 1)) *
           Real.sqrt T) * ‖v - w‖ := by dsimp [D]; ring

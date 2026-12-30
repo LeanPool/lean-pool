@@ -35,10 +35,10 @@ theorem timeZeroTranslate_neg_cancel (a : EuclideanSpace ℝ (Fin 3)) (v : TimeZ
 theorem spatialTestTranslate_back_coordinate_bound {a : EuclideanSpace ℝ (Fin 3)}
     {W : Set (EuclideanSpace ℝ (Fin 3))} {R : ℝ}
     (hW : ∀ x ∈ W, ∀ j, ‖(x - a) j‖ ≤ R)
-    (f : SpatialTestFunction) (hf : tsupport f.1 ⊆ W) :
-    ∀ x, (spatialTestTranslate (-a) f).1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R := by
+    (f : SpatialTestFunction) (hf : tsupport f.val ⊆ W) :
+    ∀ x, (spatialTestTranslate (-a) f).val x ≠ 0 → ∀ j, ‖x j‖ ≤ R := by
   intro x hx j
-  have hx' : f.1 (x + a) ≠ 0 := by simpa only [spatialTestTranslate, sub_neg_eq_add] using hx
+  have hx' : f.val (x + a) ≠ 0 := by simpa only [spatialTestTranslate, sub_neg_eq_add] using hx
   simpa only [add_sub_cancel_right] using hW (x + a) (hf (subset_tsupport _ hx')) j
 
 theorem hasSum_localized_source_realMoments {μ s R : ℝ}
@@ -48,21 +48,21 @@ theorem hasSum_localized_source_realMoments {μ s R : ℝ}
     (hW : ∀ x ∈ W, ∀ j, ‖(x - spatialAxisDisplacement s 0) j‖ ≤ R / 2)
     (u : SourceTestSpace hμ U) (v : SourceTestSpace hμ W) :
     HasSum (fun k : (Fin 3 → ℕ) × (Fin 3 → ℕ) =>
-      (spatialFieldMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.1.1 k.1 *
-          centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.1.1 k.2 +
-        (spatialMomentumMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.1.2 k.1 *
-          centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.1.2 k.2)
+      (spatialFieldMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.val.1 k.1 *
+          centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.val.1 k.2 +
+        (spatialMomentumMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.val.2 k.1 *
+          centeredSpatialTestMoment (spatialAxisDisplacement s 0) v.val.2 k.2)
       (inner ℝ (sourceEmbedding hμ U (u : SourceHilbert hμ U))
         (sourceEmbedding hμ W (v : SourceHilbert hμ W))) := by
-  have h := hasSum_timeZeroCovariance_realMoments hμ hs hR hsep u.1
-    (timeZeroTranslate (-(spatialAxisDisplacement s 0)) v.1)
-    (fun x hx j => hU x (u.2.1 (subset_tsupport _ hx)) j)
-    (fun x hx j => hU x (u.2.2 (subset_tsupport _ hx)) j)
-    (spatialTestTranslate_back_coordinate_bound hW v.1.1 v.2.1)
-    (spatialTestTranslate_back_coordinate_bound hW v.1.2 v.2.2)
+  have h := hasSum_timeZeroCovariance_realMoments hμ hs hR hsep u.val
+    (timeZeroTranslate (-(spatialAxisDisplacement s 0)) v.val)
+    (fun x hx j => hU x (u.property.1 (subset_tsupport _ hx)) j)
+    (fun x hx j => hU x (u.property.2 (subset_tsupport _ hx)) j)
+    (spatialTestTranslate_back_coordinate_bound hW v.val.1 v.property.1)
+    (spatialTestTranslate_back_coordinate_bound hW v.val.2 v.property.2)
   have hv : timeZeroTranslate (spatialAxisDisplacement s 0)
-      (timeZeroTranslate (-(spatialAxisDisplacement s 0)) v.1) = v.1 := by
-    simpa only [neg_neg] using timeZeroTranslate_neg_cancel (-(spatialAxisDisplacement s 0)) v.1
+      (timeZeroTranslate (-(spatialAxisDisplacement s 0)) v.val) = v.val := by
+    simpa only [neg_neg] using timeZeroTranslate_neg_cancel (-(spatialAxisDisplacement s 0)) v.val
   rw [hv] at h
   have hreal (x y : TimeZeroSource) :
       inner ℝ (timeZeroL2 hμ x) (timeZeroL2 hμ y) = timeZeroFourierCovariance μ x y := by
@@ -82,9 +82,9 @@ theorem hasSum_localized_source_realMoments {μ s R : ℝ}
     simp [Complex.mul_re]
   have hcov : inner ℝ (sourceEmbedding hμ U (u : SourceHilbert hμ U))
       (sourceEmbedding hμ W (v : SourceHilbert hμ W)) =
-        timeZeroFourierCovariance μ u.1 v.1 :=
+        timeZeroFourierCovariance μ u.val v.val :=
     (congrArg₂ (inner ℝ) (sourceEmbedding_coe hμ U u)
-      (sourceEmbedding_coe hμ W v)).trans (hreal u.1 v.1)
+      (sourceEmbedding_coe hμ W v)).trans (hreal u.val v.val)
   rw [hcov]
   simpa only [centeredSpatialTestMoment, timeZeroTranslate] using h
 

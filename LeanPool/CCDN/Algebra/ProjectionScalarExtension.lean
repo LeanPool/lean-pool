@@ -56,7 +56,7 @@ lemma mem_projectionCoordinateMap_ker
     {K : Type*} [Field K] {m n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) K))
     (a : Fin m → MvPolynomial (Fin n) K) (f : MvPolynomial (Fin m) K) :
-    f ∈ RingHom.ker (projectionCoordinateMap I a) ↔ aeval a f ∈ I := by
+    f ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom ↔ aeval a f ∈ I := by
   exact Ideal.Quotient.eq_zero_iff_mem
 
 /-- The scalar-extended image ideal is the image ideal of the scalar-extended
@@ -65,9 +65,9 @@ theorem projection_kernel_scalar_extension
     {K L : Type*} [Field K] [Field L] [Algebra K L] {m n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) K))
     (a : Fin m → MvPolynomial (Fin n) K) :
-    (RingHom.ker (projectionCoordinateMap I a)).map (map (algebraMap K L)) =
+    (RingHom.ker (projectionCoordinateMap I a).toRingHom).map (map (algebraMap K L)) =
       RingHom.ker (projectionCoordinateMap (I.map (map (algebraMap K L)))
-        (fun i => map (algebraMap K L) (a i))) := by
+        (fun i => map (algebraMap K L) (a i))).toRingHom := by
   apply le_antisymm
   · rw [Ideal.map_le_iff_le_comap]
     intro f hf
@@ -77,7 +77,7 @@ theorem projection_kernel_scalar_extension
   · intro g hg
     by_contra hnot
     obtain ⟨φ, hφ⟩ := exists_polynomialCoefficientLinear_not_mem
-      (RingHom.ker (projectionCoordinateMap I a)) g hnot
+      (RingHom.ker (projectionCoordinateMap I a).toRingHom) g hnot
     apply hφ
     rw [mem_projectionCoordinateMap_ker, ← polynomialCoefficientLinear_aeval]
     exact polynomialCoefficientLinear_mem_scalar_extension I _
@@ -91,10 +91,12 @@ theorem projection_kernel_geometrically_prime
     (I : Ideal (MvPolynomial (Fin n) K))
     [(I.map (map (algebraMap K L))).IsPrime]
     (a : Fin m → MvPolynomial (Fin n) K) :
-    ((RingHom.ker (projectionCoordinateMap I a)).map
+    ((RingHom.ker (projectionCoordinateMap I a).toRingHom).map
       (map (algebraMap K L))).IsPrime := by
   rw [projection_kernel_scalar_extension]
-  exact RingHom.ker_isPrime _
+  exact RingHom.ker_isPrime
+    (projectionCoordinateMap (I.map (map (algebraMap K L)))
+      (fun i => map (algebraMap K L) (a i))).toRingHom
 
 /-- A nonzero equation generating the image ideal remains
 irreducible over every field extension where the source ideal stays prime. -/
@@ -104,7 +106,7 @@ theorem projection_equation_irreducible_map
     [(I.map (map (algebraMap K L))).IsPrime]
     (a : Fin m → MvPolynomial (Fin n) K)
     (f : MvPolynomial (Fin m) K) (hf : f ≠ 0)
-    (hker : RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f}) :
+    (hker : RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f}) :
     Irreducible (map (algebraMap K L) f) := by
   have hp := projection_kernel_geometrically_prime (L := L) I a
   rw [hker, Ideal.map_span, Set.image_singleton] at hp

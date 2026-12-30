@@ -486,16 +486,16 @@ private theorem full_records {E : Type} {L : Deck b E} {t m k : ℕ}
     (hs : ∀ r, L.heat r ≤ t → Nat.card (L.rule r).state ≤ k) :
     Nat.card {r // L.full.heat r ≤ t} ≤ m*k := by
   let e : {r // L.full.heat r ≤ t} ≃
-      ((r : {r // L.heat r ≤ t}) × (L.rule r.1).state) := {
-    toFun r := ⟨⟨r.1.1,r.2⟩,r.1.2⟩
-    invFun s := ⟨⟨s.1.1,s.2⟩,s.1.2⟩
+      ((r : {r // L.heat r ≤ t}) × (L.rule r.val).state) := {
+    toFun r := ⟨⟨r.val.1,r.property⟩,r.val.2⟩
+    invFun s := ⟨⟨s.1.val,s.2⟩,s.1.property⟩
     left_inv _ := rfl
     right_inv _ := rfl
   }
   rw [Nat.card_congr e]
   exact card_semidirect
     ((Nat.card_le_card_of_injective _ Subtype.val_injective).trans hc)
-    (fun r => hs _ r.2)
+    (fun r => hs _ r.property)
 
 theorem records (hw : 12 * p.K ≤ w) (t : ℕ) :
     Nat.card {r // A.output.full.heat r ≤ t} ≤ 2^((t+1)*(4096*w)) := by

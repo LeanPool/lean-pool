@@ -31,7 +31,7 @@ attribute [local instance] Classical.propDecidable
 corresponding pair partitions. -/
 theorem pairWordInteriorKernels_eq_ccr25Labels {h n : ℕ}
     (L : ℕ) (lam β : ℝ) (w : CollisionWord h (n + 1)) :
-    pairWordInteriorKernels L lam β (List.ofFn w.1) =
+    pairWordInteriorKernels L lam β (List.ofFn w.val) =
       (ccr25PartitionWordLabels n (collisionWordPairPartition w)).map
         (ccr25LabelKernel L lam β) := by
   induction n with
@@ -40,25 +40,25 @@ theorem pairWordInteriorKernels_eq_ccr25Labels {h n : ℕ}
         ccr25LabelKernel, collisionWordPairPartition]
   | succ n ih =>
       let wt : CollisionWord h (n + 1) :=
-        ⟨fun i => w.1 i.succ, by
+        ⟨fun i => w.val i.succ, by
           intro i j hij
-          apply w.2 i.succ j.succ
+          apply w.property i.succ j.succ
           simp only [Fin.val_succ]
           omega⟩
-      have hword : List.ofFn w.1 = w.1 0 :: List.ofFn wt.1 := by
+      have hword : List.ofFn w.val = w.val 0 :: List.ofFn wt.val := by
         simp [wt]
       have hwtword :
-          List.ofFn wt.1 =
-            wt.1 0 :: List.ofFn (fun i : Fin n => wt.1 i.succ) := by
+          List.ofFn wt.val =
+            wt.val 0 :: List.ofFn (fun i : Fin n => wt.val i.succ) := by
         simp only [List.ofFn_succ]
       rw [hword]
       rw [hwtword]
       change
-        hattedInteractingReplicaKernelAbs L lam β (pairPartition (w.1 0)) ::
-          hattedFreeReplicaKernel L (pairPartition (w.1 0))
-            (pairPartition (wt.1 0)) ::
+        hattedInteractingReplicaKernelAbs L lam β (pairPartition (w.val 0)) ::
+          hattedFreeReplicaKernel L (pairPartition (w.val 0))
+            (pairPartition (wt.val 0)) ::
             pairWordInteriorKernels L lam β
-              (wt.1 0 :: List.ofFn (fun i : Fin n => wt.1 i.succ)) =
+              (wt.val 0 :: List.ofFn (fun i : Fin n => wt.val i.succ)) =
         hattedInteractingReplicaKernelAbs L lam β (collisionWordPairPartition w 0) ::
           hattedFreeReplicaKernel L (collisionWordPairPartition w 0)
             (collisionWordPairPartition w 1) ::
@@ -67,7 +67,7 @@ theorem pairWordInteriorKernels_eq_ccr25Labels {h n : ℕ}
                 (ccr25LabelKernel L lam β)
       rw [← hwtword, ih wt]
       have hseq : collisionWordPairPartition wt =
-          (fun j : Fin (n + 1) => pairPartition (w.1 j.succ)) := by
+          (fun j : Fin (n + 1) => pairPartition (w.val j.succ)) := by
         funext j
         rfl
       rw [hseq]
@@ -81,42 +81,42 @@ theorem finite_sum_hattedPairWordPath_eq_ccr25FiniteWordPairing
     (w : CollisionWord h (n + 1)) :
     (∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
       ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-        hattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) =
+        hattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) =
       ccr25FiniteWordPairing
         (configBox h A
-          (L + (pairWordInteriorKernels L lam β (List.ofFn w.1)).length * L))
+          (L + (pairWordInteriorKernels L lam β (List.ofFn w.val)).length * L))
         L lam β (collisionWordPairPartition w)
-        (fun _ x => hattedReplicaBoundaryVector L (pairPartition (w.1 0))
+        (fun _ x => hattedReplicaBoundaryVector L (pairPartition (w.val 0))
           A (collisionWordSiteIndicator A) x)
         (fun _ x => hattedReplicaBoundaryVector L
-          (pairWordLastPartition (List.ofFn w.1))
+          (pairWordLastPartition (List.ofFn w.val))
           A (collisionWordSiteIndicator A) x) := by
   classical
-  let α : CollisionPair h := w.1 0
-  let rest : List (CollisionPair h) := List.ofFn (fun i : Fin n => w.1 i.succ)
+  let α : CollisionPair h := w.val 0
+  let rest : List (CollisionPair h) := List.ofFn (fun i : Fin n => w.val i.succ)
   let mid : List (LatticeConfiguration h → LatticeConfiguration h → ℝ) :=
-    pairWordInteriorKernels L lam β (List.ofFn w.1)
+    pairWordInteriorKernels L lam β (List.ofFn w.val)
   let base : Finset (LatticeConfiguration h) := configBox h A L
   let s : Finset (LatticeConfiguration h) := configBox h A (L + mid.length * L)
   let leftBoundary : LatticeConfiguration h → ℝ :=
     hattedReplicaBoundaryVector L (pairPartition α) A (collisionWordSiteIndicator A)
   let rightBoundary : LatticeConfiguration h → ℝ :=
-    hattedReplicaBoundaryVector L (pairWordLastPartition (List.ofFn w.1))
+    hattedReplicaBoundaryVector L (pairWordLastPartition (List.ofFn w.val))
       A (collisionWordSiteIndicator A)
-  have hword : List.ofFn w.1 = α :: rest := by
+  have hword : List.ofFn w.val = α :: rest := by
     dsimp [α, rest]
     simp only [List.ofFn_succ]
   have hsplit :
-      hattedPairWordKernelList L lam β ⊥ (List.ofFn w.1) =
+      hattedPairWordKernelList L lam β ⊥ (List.ofFn w.val) =
         hattedFreeReplicaKernel L ⊥ (pairPartition α) ::
           (mid ++ [hattedFreeReplicaKernel L
-            (pairWordLastPartition (List.ofFn w.1)) ⊥]) := by
+            (pairWordLastPartition (List.ofFn w.val)) ⊥]) := by
     rw [hword]
     simpa [mid] using
       hattedPairWordKernelList_split L lam β ⊥ α rest
   have hcoreMem (K : LatticeConfiguration h → LatticeConfiguration h → ℝ)
       (hK : K ∈ mid) :
-      K ∈ hattedPairWordKernelList L lam β ⊥ (List.ofFn w.1) := by
+      K ∈ hattedPairWordKernelList L lam β ⊥ (List.ofFn w.val) := by
     rw [hsplit]
     simp only [List.mem_cons, List.mem_append]
     exact Or.inr (Or.inl hK)
@@ -125,7 +125,7 @@ theorem finite_sum_hattedPairWordPath_eq_ccr25FiniteWordPairing
     intro K hK r x hx y hKxy
     exact hattedPairWordKernelList_boxStep
       (A := A) (lam := lam) (β := β) (previous := ⊥)
-      (List.ofFn w.1) K (hcoreMem K hK) r x hx y hKxy
+      (List.ofFn w.val) K (hcoreMem K hK) r x hx y hKxy
   have hleftZero (x : LatticeConfiguration h) (hx : x ∉ base) :
       leftBoundary x = 0 := by
     exact hattedReplicaBoundaryVector_zero_of_not_configBox
@@ -142,7 +142,7 @@ theorem finite_sum_hattedPairWordPath_eq_ccr25FiniteWordPairing
   have hpath' :
       (∑ x ∈ Fintype.piFinset (fun _ : Fin h => A),
         ∑ z ∈ Fintype.piFinset (fun _ : Fin h => A),
-          hattedPairWordPath L lam β ⊥ (List.ofFn w.1) x z) =
+          hattedPairWordPath L lam β ⊥ (List.ofFn w.val) x z) =
         ∑ x ∈ base, leftBoundary x * finiteKernelWordApply s mid rightBoundary x := by
     rw [hpath]
     rw [tsum_eq_sum (s := base)]

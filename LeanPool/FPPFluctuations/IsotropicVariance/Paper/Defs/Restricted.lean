@@ -117,7 +117,7 @@ private lemma segment_cost_le {σ : Pt m → ℝ} {B : ℝ} (hB : ∀ x, σ x �
 
 private lemma segment_mem {S : Set (Pt m)} (hS : Convex ℝ S) {u v : Pt m} (hu : u ∈ S)
     (hv : v ∈ S) (t : ℝ) : (Infra.Curves.segment u v).toRectifiable.clamped t ∈ S :=
-  Infra.Curves.segment_mem_of_convex hS hu hv _ (projIcc 0 1 zero_le_one t).2
+  Infra.Curves.segment_mem_of_convex hS hu hv _ (projIcc 0 1 zero_le_one t).property
 
 /-- The restricted passage time is at most `B |u − v|`. -/
 lemma restrictedInf_le {σ : Pt m → ℝ} {B : ℝ} (hB : ∀ x, σ x ≤ B) {S : Set (Pt m)}
@@ -151,7 +151,7 @@ lemma restrictedInf_prepend {σ : Pt m → ℝ} (hσ : Measurable σ) {B : ℝ} 
     · rw [RectifiableCurve.concatFun_left _ _ h]
       exact segment_mem hS hu' hu _
     · rw [RectifiableCurve.concatFun_right _ _ hend h]
-      exact hγ _ (projIcc 0 1 zero_le_one _).2
+      exact hγ _ (projIcc 0 1 zero_le_one _).property
   · rw [RectifiableCurve.cost_concat _ _ hend hρ]
     exact add_le_add (segment_cost_le hB u' u) le_rfl
 
@@ -172,7 +172,7 @@ lemma restrictedInf_append {σ : Pt m → ℝ} (hσ : Measurable σ) {B : ℝ} (
     change RectifiableCurve.concatFun γ δ t ∈ S
     rcases le_total t (1 / 2) with h | h
     · rw [RectifiableCurve.concatFun_left _ _ h]
-      exact hγ _ (projIcc 0 1 zero_le_one _).2
+      exact hγ _ (projIcc 0 1 zero_le_one _).property
     · rw [RectifiableCurve.concatFun_right _ _ hend h]
       exact segment_mem hS hv hv' _
   · rw [RectifiableCurve.cost_concat _ _ hend hρ]

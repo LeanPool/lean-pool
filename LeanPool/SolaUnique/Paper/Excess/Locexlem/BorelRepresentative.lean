@@ -110,7 +110,7 @@ private theorem common_set (hp : 2 < p) (hpn : p < n) (h : Truncations p Q w wt 
   obtain ⟨A, hA, ha, hap⟩ := Capacity.exists_polar_borel_superset hp1
     (isPolar_iUnion hp1 fun i => isPolar_iUnion hp1 (hpE i))
   let N : Set Q := Subtype.val ⁻¹' A
-  have hN : MeasurableSet N := ha.preimage measurable_subtype_coe
+  have hN : MeasurableSet N := ha.preimage measurable_subtypeVal
   have hgood (x : Q) (hx : x ∉ N) (i k : ℕ) : x.val ∉ E i k :=
     fun he => hx (hA (Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨k, he⟩⟩))
   let g : Q → ℝ := Nᶜ.indicator (fun x : Q => wt x)
@@ -118,7 +118,7 @@ private theorem common_set (hp : 2 < p) (hpn : p < n) (h : Truncations p Q w wt 
     fun x hx => Set.indicator_of_mem (show x ∈ Nᶜ from hx) _, ?_⟩
   · apply measurable_of_tendsto_metrizable
       (f := fun i : ℕ => Nᶜ.indicator (fun x : Q => f i i x))
-      (fun i => ((hf i i).comp measurable_subtype_coe).indicator hN.compl)
+      (fun i => ((hf i i).comp measurable_subtypeVal).indicator hN.compl)
     apply tendsto_pi_nhds.2
     intro x
     apply tendsto_const_nhds.congr'

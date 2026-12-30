@@ -39,7 +39,7 @@ theorem marked_event_probability_zero
     (Q : GeodesicBusemannProcess μ g hμ hmoment)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
     (horder : TiltStrictlyBefore (directionTilt g ζ₁) (directionTilt g ζ₂))
@@ -63,7 +63,7 @@ theorem marked_event_probability_zero
   let h₂ := directionTilt g ζ₂
   let p₀ := weightLaw μ (markedEvent P D ζ₁ ζ₂ δ (0, 0))
   have htilt := Proof.directionTilt_continuous_and_ordered μ hμ hneg hpos g hShape
-  have hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+  have hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (directionTilt g ξ).1 ≤ (directionTilt g ζ).1 ∧
         (directionTilt g ζ).2 ≤ (directionTilt g ξ).2 := htilt.2.1
   have hδReal : 0 < (δ : ℝ) := by exact_mod_cast hδ

@@ -41,7 +41,7 @@ noncomputable def relativeSquarePolynomial (p : F.normalizedRelativeSubmodule w)
     VectorPolynomial σ ℚ F.squareLieSubalgebra :=
   restrictCoefficients F.squareLieSubalgebra.toSubmodule (pair p.val.val 0) (by
     intro α
-    rw [coefficients_pair, map_zero, Finsupp.zero_apply]
+    rw [coefficients_pair, map_zero, zero_apply]
     apply (F.mem_squareLieSubalgebra _).mpr
     simpa only [sub_zero] using F.normalizedRelative_coefficient_mem_two w hw p α)
 
@@ -49,7 +49,7 @@ theorem relativeSquarePolynomial_coefficient (p : F.normalizedRelativeSubmodule 
     (coefficients (F.relativeSquarePolynomial w hw p) α : L × L) = (coefficients p.val.val α,
       0) := by
   rw [relativeSquarePolynomial, coefficients_restrictCoefficients, coefficients_pair, map_zero,
-    Finsupp.zero_apply]
+    zero_apply]
 
 theorem relativeSquarePolynomial_adapted (p : F.normalizedRelativeSubmodule w) :
     F.relativeSquarePolynomial w hw p ∈ F.squareFiltration.adaptedLieSubalgebra w := by
@@ -73,7 +73,7 @@ noncomputable def relativeSquareLift :
     intro α
     change coefficients (F.relativeSquarePolynomial w hw (p + q)) α =
       coefficients (F.relativeSquarePolynomial w hw p + F.relativeSquarePolynomial w hw q) α
-    rw [map_add, Finsupp.add_apply]
+    rw [map_add, add_apply]
     apply Subtype.ext
     change (coefficients (F.relativeSquarePolynomial w hw (p + q)) α : L × L) =
       (coefficients (F.relativeSquarePolynomial w hw p) α : L × L) +
@@ -81,7 +81,7 @@ noncomputable def relativeSquareLift :
     rw [F.relativeSquarePolynomial_coefficient, F.relativeSquarePolynomial_coefficient,
       F.relativeSquarePolynomial_coefficient]
     change (coefficients (p.val.val + q.val.val) α, 0) = _
-    simp only [map_add, Finsupp.add_apply, Prod.mk_add_mk, add_zero]
+    simp only [map_add, add_apply, Prod.mk_add_mk, add_zero]
   map_smul' c p := by
     apply Subtype.ext
     apply coefficients.injective
@@ -89,13 +89,13 @@ noncomputable def relativeSquareLift :
     intro α
     change coefficients (F.relativeSquarePolynomial w hw (c • p)) α =
       coefficients (c • F.relativeSquarePolynomial w hw p) α
-    rw [map_smul, Finsupp.smul_apply]
+    rw [map_smul, smul_apply]
     apply Subtype.ext
     change (coefficients (F.relativeSquarePolynomial w hw (c • p)) α : L × L) =
       c • (coefficients (F.relativeSquarePolynomial w hw p) α : L × L)
     rw [F.relativeSquarePolynomial_coefficient, F.relativeSquarePolynomial_coefficient]
     change (coefficients (c • p.val.val) α, 0) = _
-    simp only [map_smul, Finsupp.smul_apply, Prod.smul_mk, smul_zero]
+    simp only [map_smul, smul_apply, Prod.smul_mk, smul_zero]
 
 /-- Take the symbol of a normalized relative polynomial after lifting it to the square. -/
 noncomputable def relativeSquareSymbolMap :

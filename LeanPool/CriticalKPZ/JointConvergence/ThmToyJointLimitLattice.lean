@@ -161,6 +161,48 @@ private theorem tendsto_log_inv40_scaled {B : ℝ} (hB : 0 < B) {δ : ℕ → �
     tendsto_nhdsWithin_iff.mpr ⟨hzero, Filter.Eventually.of_forall fun j => div_pos (hpos j) hB⟩
   simpa only [Function.comp_def] using tendsto_abs_log_inv40_lattice.comp hratio
 
+private theorem measurable_tested_kpzLatticeReversed (ϑ : ℝ) (N : ℕ) (t T : ℝ)
+    (h₀ : Plane →ᵇ ℝ) (φ : TestFn) :
+    Measurable (fun ω : Disorder => ∫ x, φ x * kpzLatticeReversed ϑ N t T h₀ x ω) := by
+  obtain ⟨S, hS⟩ := exists_finite_heatStartCells (fun _ : Fin 1 => φ) N
+  have hSites : ∀ x, φ x ≠ 0 → latticePoint N x ∈ S := by
+    intro x hx
+    exact hS 0 x hx
+  let G : Disorder → Site → ℝ := fun ω z =>
+    Real.log (profileP2Fun (criticalBeta ϑ N) (evenCeil (N * t))
+      (evenCeil (N * T)) (fun w => if w = z then 1 else 0)
+      (cellAverage N fun y => Real.exp (h₀ y)) ω) -
+    ∫ ω', Real.log (profileP2Fun (criticalBeta ϑ N) (evenCeil (N * t))
+      (evenCeil (N * T)) (fun w => if w = z then 1 else 0) (fun _ => 1) ω') ∂disorderLaw
+  have hG (z : Site) : Measurable (fun ω => G ω z) := by
+    dsimp [G]
+    exact (Real.measurable_log.comp (Polymer.measurable_profileP2Fun
+      (criticalBeta ϑ N) (evenCeil (N * t)) (evenCeil (N * T))
+      (fun w => if w = z then 1 else 0)
+      (cellAverage N fun y => Real.exp (h₀ y)))).sub measurable_const
+  have hformula : (fun ω => ∫ x, φ x * kpzLatticeReversed ϑ N t T h₀ x ω) = fun ω =>
+      ∑ z ∈ S, (∫ x in cell N z, φ x) * G ω z := by
+    funext ω
+    have hp := integral_mul_latticePoint_piecewise φ.continuous
+      φ.hasCompactSupport N (G ω) S hSites
+    simpa [G, kpzLatticeReversed] using hp
+  rw [hformula]
+  apply Finset.measurable_sum
+  intro z hz
+  exact measurable_const.mul (hG z)
+
+private theorem shfSigma_le_of_isCriticalSHF {ϑ : ℝ} {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] {Z : ℝ → ℝ → Ω → Measure (Plane × Plane)}
+    (hZ : IsCriticalSHF ϑ P Z) : shfSigma Z ≤ mΩ := by
+  dsimp [shfSigma]
+  apply iSup_le
+  intro s
+  apply iSup_le
+  intro u
+  apply iSup_le
+  intro hsu
+  exact (hZ.1 s u hsu.1 hsu.2).comap_le
+
 /-- Given a family `X` with the `L²` log-width rate to the reversed regularized fields, the reversed
 lattice fields tested against `φ i` converge jointly in law to `X (t i) (h₀ i) (φ i)`. -/
 theorem thm_toy_joint_lattice_limit_of
@@ -299,10 +341,7 @@ theorem thm_toy_joint_lattice_limit_of
           max (Cc i) 0 * |Real.log (δseq j i)| ^ (-(1 : ℝ) / 40))
           atTop (𝓝 0) := by
         simpa only [mul_zero] using hpow
-      have hη' : ∀ᶠ j : ℕ in atTop,
-          max (Cc i) 0 * |Real.log (δseq j i)| ^ (-(1 : ℝ) / 40) ≤ η :=
-        hpow'.eventually (Iic_mem_nhds hη)
-      exact hη'
+      exact hpow'.eventually (Iic_mem_nhds hη)
     have hrateAll : ∀ᶠ j : ℕ in atTop, ∀ i ∈ Finset.univ,
         max (Cc i) 0 * |Real.log (δseq j i)| ^ (-(1 : ℝ) / 40) ≤ η := by
       rw [eventually_all_finset]
@@ -355,51 +394,14 @@ theorem thm_toy_joint_lattice_limit_of
               ε * ((Fintype.card (Fin k) : ℝ) / ((Fintype.card (Fin k) : ℝ) + 1)) := by ring
         _ ≤ ε := mul_le_of_le_one_right hε.le hfrac
     exact hvec.trans (ENNReal.ofReal_le_ofReal hscale)
-  have hXNmeas : ∀ N : ℕ, AEMeasurable (XN N) disorderLaw := by
-    intro N
-    have hm : Measurable (XN N) := by
-      apply measurable_pi_iff.mpr
-      intro i
-      obtain ⟨S, hS⟩ := exists_finite_heatStartCells (fun _ : Fin 1 => φ i) N
-      have hSites : ∀ x, φ i x ≠ 0 → latticePoint N x ∈ S := by
-        intro x hx
-        exact hS 0 x hx
-      let G : Disorder → Site → ℝ := fun ω z =>
-        Real.log (profileP2Fun (criticalBeta ϑ N) (evenCeil (N * t i))
-          (evenCeil (N * T)) (fun w => if w = z then 1 else 0)
-          (cellAverage N fun y => Real.exp (h₀ i y)) ω) -
-        ∫ ω', Real.log (profileP2Fun (criticalBeta ϑ N) (evenCeil (N * t i))
-          (evenCeil (N * T)) (fun w => if w = z then 1 else 0) (fun _ => 1) ω') ∂disorderLaw
-      have hG (z : Site) : Measurable (fun ω => G ω z) := by
-        dsimp [G]
-        exact (Real.measurable_log.comp (Polymer.measurable_profileP2Fun
-          (criticalBeta ϑ N) (evenCeil (N * t i)) (evenCeil (N * T))
-          (fun w => if w = z then 1 else 0)
-          (cellAverage N fun y => Real.exp (h₀ i y)))).sub measurable_const
-      have hformula : (fun ω => XN N ω i) = fun ω =>
-          ∑ z ∈ S, (∫ x in cell N z, φ i x) * G ω z := by
-        funext ω
-        have hp := integral_mul_latticePoint_piecewise (φ i).continuous
-          (φ i).hasCompactSupport N (G ω) S hSites
-        simpa [XN, G, kpzLatticeReversed] using hp
-      rw [hformula]
-      apply Finset.measurable_sum
-      intro z hz
-      exact measurable_const.mul (hG z)
-    exact hm.aemeasurable
+  have hXNmeas : ∀ N : ℕ, AEMeasurable (XN N) disorderLaw := fun N =>
+    (measurable_pi_iff.mpr fun i =>
+      measurable_tested_kpzLatticeReversed ϑ N (t i) T (h₀ i) (φ i)).aemeasurable
   have hLm : AEMeasurable L P := by
     apply aemeasurable_pi_iff.mpr
     intro i
-    have hm : shfSigma Z ≤ (inferInstance : MeasurableSpace Ω) := by
-      dsimp [shfSigma]
-      apply iSup_le
-      intro s
-      apply iSup_le
-      intro u
-      apply iSup_le
-      intro hsu
-      exact (hZ.1 s u hsu.1 hsu.2).comap_le
-    exact ((hXm (t i) (h₀ i) (φ i) (ht i).1 (ht i).2).mono hm le_rfl).aemeasurable
+    exact ((hXm (t i) (h₀ i) (φ i) (ht i).1 (ht i).2).mono (shfSigma_le_of_isCriticalSHF hZ)
+      le_rfl).aemeasurable
   exact tendstoInDistribution_of_approx XN Y Yl L hY hYlConverges hXY
     hXNmeas hLm
 

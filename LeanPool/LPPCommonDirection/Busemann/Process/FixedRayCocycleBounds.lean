@@ -46,19 +46,19 @@ theorem ae_fixed_right_ray_bounds_of_remote_extreme_support
     (hInt : ∀ h : SupportTilt g, ∀ x y, Integrable (B h x y) P)
     (hMean : ∀ h : SupportTilt g, ∀ i : Fin 2,
       (∫ s, B h 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (q t : InteriorDirection)
-    (hrt : (rightEndpoint q).1.1 < t.1.1) :
+    (hrt : (rightEndpoint q).val.1 < t.val.1) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ v : ℕ → ℕ × ℕ,
       approachesFaceInterval v q q → ∀ i : Fin 2,
       ∃ (N : ℕ)
@@ -78,7 +78,7 @@ theorem ae_fixed_right_ray_bounds_of_remote_extreme_support
   obtain ⟨hgcont, hhom, hconc⟩ :=
     expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hface : ∀ ζ ∈ supportFace g (hR q),
-      (ζ.1.1 : ℝ) ≤ ((rightEndpoint q).1.1 : ℝ) := by
+      (ζ.val.1 : ℝ) ≤ ((rightEndpoint q).val.1 : ℝ) := by
     intro ζ hζ
     exact_mod_cast ((hInterval q ζ).mp (Or.inr hζ)).2
   have hgap := support_tilt_strict_axis_gaps_of_absolute_moment
@@ -113,19 +113,19 @@ theorem ae_fixed_left_ray_bounds_of_remote_extreme_support
     (hInt : ∀ h : SupportTilt g, ∀ x y, Integrable (B h x y) P)
     (hMean : ∀ h : SupportTilt g, ∀ i : Fin 2,
       (∫ s, B h 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (q t : InteriorDirection)
-    (htl : t.1.1 < (leftEndpoint q).1.1) :
+    (htl : t.val.1 < (leftEndpoint q).val.1) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ v : ℕ → ℕ × ℕ,
       approachesFaceInterval v q q → ∀ i : Fin 2,
       ∃ (N : ℕ)
@@ -145,7 +145,7 @@ theorem ae_fixed_left_ray_bounds_of_remote_extreme_support
   obtain ⟨hgcont, hhom, hconc⟩ :=
     expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hface : ∀ ζ ∈ supportFace g (hL q),
-      ((leftEndpoint q).1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+      ((leftEndpoint q).val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
     intro ζ hζ
     exact_mod_cast ((hInterval q ζ).mp (Or.inl hζ)).1
   have hgap := support_tilt_strict_axis_gaps_of_absolute_moment
@@ -157,7 +157,7 @@ theorem ae_fixed_left_ray_bounds_of_remote_extreme_support
       hface (hExtreme t).1 (by exact_mod_cast htl) hgap.1 hgap.2
   have hθpositive : 0 < θ := by
     have htθ := hθface t (hExtreme t).1
-    exact lt_trans (NNReal.coe_pos.mpr t.2.1) htθ
+    exact lt_trans (NNReal.coe_pos.mpr t.property.1) htθ
   exact ae_tail_limit_bounds_right_of_support_face
     μ hmoment hnonconstant P hMarginal hShift (B (hL t))
     (hB (hL t)).1 (hInt (hL t)) (hB (hL t)).2

@@ -73,7 +73,7 @@ private lemma integral_finset_sup'_le_sqrt_log {ι : Type*} (S : Finset ι) (hS 
   have hMi : Integrable M μ := integrable_finset_sup' hS fun i hi ↦ (h i hi).integrable
   set m := ∫ ω, M ω ∂μ
   obtain ⟨i₀, hi₀⟩ := hS
-  have hv0 : 0 ≤ v := (c i₀).property.trans (hv i₀ hi₀)
+  have hv0 : 0 ≤ v := (c i₀).val_nonneg.trans (hv i₀ hi₀)
   have hcard : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.2 ⟨i₀, hi₀⟩
   refine le_sqrt_of_forall_mul_le hv0 fun l hl ↦ ?_
   have hpt : ∀ ω, Real.exp (l * m) * (1 - l * m) + Real.exp (l * m) * l * M ω ≤

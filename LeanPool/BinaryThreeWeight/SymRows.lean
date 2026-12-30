@@ -129,7 +129,8 @@ theorem row_move (D : Generator) (z : K) (b : Tag) :
   · rename_i hit
     have val : g.lift a D (low z) i = D (low (g.E z)) i + g.delta a b z := by
       simp only [lift,LinearMap.coe_mk,AddHom.coe_mk,fst_low,snd_low,map_zero,
-        map_add,Pi.add_apply,delta,LinearMap.add_apply,LinearMap.comp_apply,LinearEquiv.coe_coe]
+        map_add,Pi.add_apply,delta,LinearMap.add_apply,LinearMap.comp_apply,
+        LinearEquiv.coe_toLinearMap]
       rw [hit]
       rw [add_assoc, add_assoc, add_comm (g.back b (g.S z))]
       simp
@@ -222,7 +223,7 @@ theorem preserve {D : Generator} {s : ℤ} {P : Prefix} (cand : Candidate s P)
     rw [← hk,← eq]
     apply LinearMap.ext
     intro z
-    simp only [LinearMap.add_apply,LinearMap.comp_apply,move,LinearEquiv.coe_coe,
+    simp only [LinearMap.add_apply,LinearMap.comp_apply,move,LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
     rw [add_add_add_comm,show g.delta a b (g.E.symm z) + g.delta a b (g.E.symm z) = 0
       from (by decide : ∀ x : F, x + x = 0) _,add_zero]

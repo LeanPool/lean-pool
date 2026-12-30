@@ -115,13 +115,13 @@ theorem pairLift_toricG2_le_one_of_toricTau_le_four {X : Set E}
     induction μ using Quotient.inductionOn with
     | h F =>
       rw [pairLift_mk]
-      have h1 : toricG2 (F.1 : Set E) ≤
-          (finrank ℝ (stressSpace (twoSkeleton (F.1 : Set E) (a.restrict F.1))) : ℤ) :=
-        (F.1.isFaceOf.polytopeSet hX).toricG2_le_finrank_stressSpace _
-      have h2 : (finrank ℝ (stressSpace (twoSkeleton (F.1 : Set E) (a.restrict F.1))) : ℤ) ≤
+      have h1 : toricG2 (F.val : Set E) ≤
+          (finrank ℝ (stressSpace (twoSkeleton (F.val : Set E) (a.restrict F.val))) : ℤ) :=
+        (F.val.isFaceOf.polytopeSet hX).toricG2_le_finrank_stressSpace _
+      have h2 : (finrank ℝ (stressSpace (twoSkeleton (F.val : Set E) (a.restrict F.val))) : ℤ) ≤
           finrank ℝ (negStressSpace (twoSkeleton X a)) := by
-        exact_mod_cast hX.finrank_stressSpace_le_finrank_negStressSpace hc (by omega) ha F.1
-          (F.1.coe_ne_of_rank_eq_finrank (by rw [F.2, hd]) (by omega))
+        exact_mod_cast hX.finrank_stressSpace_le_finrank_negStressSpace hc (by omega) ha F.val
+          (F.val.coe_ne_of_rank_eq_finrank (by rw [F.property, hd]) (by omega))
       omega
   -- two nodes: `2 (g(F) + g(G)) ≤ τ(X) ≤ 4` for `G ∉ {F, -F}`
   have htwo : ∀ μ μ' : AntipodalPairs X 5, μ ≠ μ' →
@@ -132,8 +132,9 @@ theorem pairLift_toricG2_le_one_of_toricTau_le_four {X : Set E}
       | h G =>
         intro hne
         rw [pairLift_mk, pairLift_mk]
-        have := hX.two_mul_toricG2_add_toricG2_le_toricTau hc hd ha (F := F.1) (G := G.1)
-          (by rw [F.2, hd]) (by rw [G.2, hd]) (fun h ↦ hne (Quotient.sound (Or.inl h)))
+        have := hX.two_mul_toricG2_add_toricG2_le_toricTau hc hd ha (F := F.val) (G := G.val)
+          (by rw [F.property, hd]) (by rw [G.property,
+                                         hd]) (fun h ↦ hne (Quotient.sound (Or.inl h)))
           (fun h ↦ hne (Quotient.sound (Or.inr h)))
         omega
   classical
@@ -157,16 +158,16 @@ theorem ncard_extremePoints_ridge_le_six_of_forall_ne {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (ν₀ : AntipodalPairs X 5)
     (hcap : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk (antipodalSetoid X 5) H ≠ ν₀ →
-      ∀ R : Face X, R.rank = 4 → R ≤ H.1 → (extremePoints ℝ (R : Set E)).ncard ≤ 6)
+      ∀ R : Face X, R.rank = 4 → R ≤ H.val → (extremePoints ℝ (R : Set E)).ncard ≤ 6)
     {R : Face X} (hR : R.rank = 4) : (extremePoints ℝ (R : Set E)).ncard ≤ 6 := by
   have hd : finrank ℝ (vectorSpan ℝ X) = 3 + 2 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
   obtain ⟨x, y, hxy, -⟩ := Nat.card_eq_two_iff.1 (hX.natCard_facets_ge_ridge hd R hR)
-  have hne := mk_ne_mk_of_ridge hfull hc h5 x.2.2 y.2.2 hR x.2.1 y.2.1
+  have hne := mk_ne_mk_of_ridge hfull hc h5 x.property.2 y.property.2 hR x.property.1 y.property.1
     fun h ↦ hxy (Subtype.ext h.symm)
-  by_cases hx : Quotient.mk (antipodalSetoid X 5) ⟨x.1, x.2.2⟩ = ν₀
-  · exact hcap ⟨y.1, y.2.2⟩ (fun hy ↦ hne (hx.trans hy.symm)) R hR y.2.1
-  · exact hcap ⟨x.1, x.2.2⟩ hx R hR x.2.1
+  by_cases hx : Quotient.mk (antipodalSetoid X 5) ⟨x.val, x.property.2⟩ = ν₀
+  · exact hcap ⟨y.val, y.property.2⟩ (fun hy ↦ hne (hx.trans hy.symm)) R hR y.property.1
+  · exact hcap ⟨x.val, x.property.2⟩ hx R hR x.property.1
 
 /-! ### Prism ridge on nine nodes -/
 

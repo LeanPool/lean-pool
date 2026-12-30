@@ -390,8 +390,7 @@ theorem question_dline_shiftAlong (hm : m ∣ Fintype.card F) (W : Bas) (t : F) 
   classical
   rw [Content.question, Content.question, Content.shiftAlong, Content.shiftPt_s,
     Content.shiftPt_v, Content.shiftPt_pt, ddirOf]
-  congr 1
-  exact rep_add_smul _ _ _
+  simp only [rep_add_smul]
 
 omit [Algebra (ZMod 2) F] [DecidableEq F] in
 theorem question_aline_shiftPt_other (hm : m ∣ Fintype.card F) (W : Bas) (w : Point F m)

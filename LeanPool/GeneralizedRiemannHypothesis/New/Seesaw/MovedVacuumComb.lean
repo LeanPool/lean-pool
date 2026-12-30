@@ -32,7 +32,8 @@ lemma isAdmissibleComb_weil_vacElem {E n : Type} [Field E] [CMType E] [WeilData 
   simp only [Space.omega_finHeisOp, V.omega_vacElem_sum, e ▸ mul_div_right_comm ..,
     ↓finsum_eq_sum_of_fintype, smul_sum, mul_smul, map_sum, map_smul, V.finHeisOp_finHeisOp,
     stdLattice.star_mulVec_dot_mulVec, ← mulVec_add]
-  refine .of_eq_isOfFinOrder_smul (.of_sum ?_ ?_) fun y _ ↦ ⟨_, isOfFinOrder_ψf _, _, I _ y.out.2,
+  refine .of_eq_isOfFinOrder_smul (.of_sum ?_ ?_) fun y _ ↦ ⟨_, isOfFinOrder_ψf _, _,
+      I _ y.out.property,
     smul_comm ..⟩ <;> simp_all [relIndex, index, ← ofReal_pow, norm_finMultiplier_sq, field]
 
 end GRH

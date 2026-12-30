@@ -57,9 +57,9 @@ private theorem ends_cut_zero_offset (t : ℝ) (L : ℕ) (y : ℤ) :
     lineOffset t 0 (cutSite L 0 y) = (y : ℝ) := by
   simp only [lineOffset, cutSite, vtx, zero_mul, Int.cast_zero, mul_zero, sub_zero]
 
-/-- Sufficiently early sites have zero mark mass with overwhelming probability. -/
-theorem siteLambda_early_eq_zero_of_inputs
-    (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_ae_levelMin_eq` in `siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev AeLevelMinEqInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
@@ -72,8 +72,12 @@ theorem siteLambda_early_eq_zero_of_inputs
           ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19)) pr ω i y) ∧
         (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω =
           ((groupValue (k ^ 19) pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
-            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)))
-    (h_ae_existsUnique_isLexOptimal : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal))
+
+/-- The statement assumed as `h_ae_existsUnique_isLexOptimal` in
+`siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev AeExistsUniqueIsLexOptimalInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
       F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -82,8 +86,12 @@ theorem siteLambda_early_eq_zero_of_inputs
       ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
         (∃! W : FullWalk ((k ^ 19)) pr.m, IsLexOptimal μ t ((k ^ 19)) pr J ω W) ∧
         levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊥ ∧
-        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤)
-    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤
+
+/-- The statement assumed as `h_respTilt_slope_scales_of_useful` in
+`siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev RespTiltSlopeScalesOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
@@ -94,51 +102,61 @@ theorem siteLambda_early_eq_zero_of_inputs
         (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
           c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
         (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
-          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t)
+
+/-- The statement assumed as `h_scaleR_growth` in `siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_whole_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_whole_holdsWOP` in `siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev WholeHoldsWOPInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
                 π))| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)})
-    (h_strict_labels : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)}
+
+/-- The statement assumed as `h_strict_labels` in `siteLambda_early_eq_zero_of_inputs`. -/
+private abbrev StrictLabelsInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
@@ -180,11 +198,18 @@ theorem siteLambda_early_eq_zero_of_inputs
               arrival μ t (k ^ 19) pr .B (primaryField ω) 0 a' +
                   ((kernelCost μ t (primaryField ω) πB : ℝ) : EReal) =
                 arrival μ t (k ^ 19) pr .B (primaryField ω) i (z + 1) →
-              ∀ e ∈ πA.edges, e ∉ πB.edges)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+              ∀ e ∈ πA.edges, e ∉ πB.edges
+
+/-- The proof of `siteLambda_early_eq_zero_of_inputs`, stated with names for its long hypotheses.
+-/
+private theorem siteLambda_early_eq_zero_of_inputs_core (h_ae_levelMin_eq : AeLevelMinEqInput)
+    (h_ae_existsUnique_isLexOptimal : AeExistsUniqueIsLexOptimalInput)
+    (h_respTilt_slope_scales_of_useful : RespTiltSlopeScalesOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (h_whole_holdsWOP : WholeHoldsWOPInput)
+    (h_strict_labels : StrictLabelsInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000)
+    (B₀ : ℝ) (hB₀ : 0 < B₀) :
     ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
       pr.q = respTilt μ k t x →
@@ -304,40 +329,8 @@ theorem siteLambda_early_eq_zero_of_inputs
   exact (not_le_of_gt (show (n ^ (-a) * Wn) / 2 < n ^ (-a) * Wn by linarith only [hpos]))
     (hsep'.trans (hupper.trans ht))
 
-private theorem ends_scaleW_le_of_growth {μ : PtNorm 1} {t g L s : ℝ} (hg : 0 < g)
-    (hL : 0 < L) (hLs : L ≤ s) (hR : 0 ≤ scaleR μ L t)
-    (h : g * (s / L) ^ (1 / 10 : ℝ) * scaleR μ L t ≤ scaleR μ s t) :
-    scaleW μ L t ≤ g⁻¹ ^ 2 * scaleW μ s t := by
-  have hr : 1 ≤ (s / L) ^ (1 / 10 : ℝ) :=
-    Real.one_le_rpow ((one_le_div hL).2 hLs) (by norm_num)
-  have hlo : g * scaleR μ L t ≤ scaleR μ s t :=
-    (mul_le_mul_of_nonneg_right (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hr hg.le)
-      hR).trans h
-  have hr' : scaleR μ L t ≤ g⁻¹ * scaleR μ s t := by
-    rw [← div_eq_inv_mul]
-    exact (le_div_iff₀' hg).2 hlo
-  simpa only [scaleW, mul_pow] using pow_le_pow_left₀ hR hr' 2
-
-private theorem ends_shift_pos_of_siteLambda_pos (μ : PtNorm 1) (t : ℝ) (L d n : ℕ)
-    (pr : LayerProblem) (b : ℝ) (ω : RSample) (o : Site) (h : 0 < siteLambda μ t L d n pr b ω o) :
-    1 ≤ d := by
-  classical
-  by_contra! hd
-  have he : d = 0 := by omega
-  subst d
-  simp only [siteLambda, siteXabs, Nat.cast_zero, inv_zero, zero_mul, zero_add, siteY] at h
-  split_ifs at h with hy
-  · obtain ⟨_, _, _, _, _, _, hz⟩ := hy
-    simp only [siteCell, Nat.cast_zero, mul_zero, Finset.Ico_self, Finset.notMem_empty] at hz
-  · exact lt_irrefl _ h
-
-private theorem ends_same_cut_offset' (t : ℝ) (L : ℕ) (i y z : ℤ) :
-    lineOffset t 0 (cutSite L i y - cutSite L i z) = (y : ℝ) - z := by
-  simp only [lineOffset, cutSite, vtx, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply, Int.cast_sub,
-    sub_self, Int.cast_zero, mul_zero, sub_zero]
-
-/-- An interior site of positive mass meets the encounter tests with overwhelming probability. -/
-theorem siteLambda_pos_mem_encounterSet_of_inputs
+/-- Sufficiently early sites have zero mark mass with overwhelming probability. -/
+theorem siteLambda_early_eq_zero_of_inputs
     (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -386,37 +379,38 @@ theorem siteLambda_pos_mem_encounterSet_of_inputs
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
                 π))| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)})
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)})
     (h_strict_labels : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
@@ -460,15 +454,82 @@ theorem siteLambda_pos_mem_encounterSet_of_inputs
                   ((kernelCost μ t (primaryField ω) πB : ℝ) : EReal) =
                 arrival μ t (k ^ 19) pr .B (primaryField ω) i (z + 1) →
               ∀ e ∈ πA.edges, e ∉ πB.edges)
-    (h_kernelPrice_eq_tangentLine : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-      (t : ℝ) (_ht : |t| ≤ 5 / 4) (z : Vertex 1),
-      kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+    ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
+        ∀ o : Site, o.1 < pr.m → |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2 →
+          ((o.1 * k ^ 19 : ℕ) : ℝ) < ((k : ℝ) ^ 20) ^ (1 - h₀ / 16) →
+          siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^
+            19)) ω o = 0 :=
+  siteLambda_early_eq_zero_of_inputs_core h_ae_levelMin_eq h_ae_existsUnique_isLexOptimal
+    h_respTilt_slope_scales_of_useful h_scaleR_growth h_whole_holdsWOP h_strict_labels F hU P hP μ
+    hμ h₀ hh₀ hh₀' B₀ hB₀
+
+private theorem ends_scaleW_le_of_growth {μ : PtNorm 1} {t g L s : ℝ} (hg : 0 < g)
+    (hL : 0 < L) (hLs : L ≤ s) (hR : 0 ≤ scaleR μ L t)
+    (h : g * (s / L) ^ (1 / 10 : ℝ) * scaleR μ L t ≤ scaleR μ s t) :
+    scaleW μ L t ≤ g⁻¹ ^ 2 * scaleW μ s t := by
+  have hr : 1 ≤ (s / L) ^ (1 / 10 : ℝ) :=
+    Real.one_le_rpow ((one_le_div hL).2 hLs) (by norm_num)
+  have hlo : g * scaleR μ L t ≤ scaleR μ s t :=
+    (mul_le_mul_of_nonneg_right (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hr hg.le)
+      hR).trans h
+  have hr' : scaleR μ L t ≤ g⁻¹ * scaleR μ s t := by
+    rw [← div_eq_inv_mul]
+    exact (le_div_iff₀' hg).2 hlo
+  simpa only [scaleW, mul_pow] using pow_le_pow_left₀ hR hr' 2
+
+private theorem ends_shift_pos_of_siteLambda_pos (μ : PtNorm 1) (t : ℝ) (L d n : ℕ)
+    (pr : LayerProblem) (b : ℝ) (ω : RSample) (o : Site) (h : 0 < siteLambda μ t L d n pr b ω o) :
+    1 ≤ d := by
+  classical
+  by_contra! hd
+  have he : d = 0 := by omega
+  subst d
+  simp only [siteLambda, siteXabs, Nat.cast_zero, inv_zero, zero_mul, zero_add, siteY] at h
+  split_ifs at h with hy
+  · obtain ⟨_, _, _, _, _, _, hz⟩ := hy
+    simp only [siteCell, Nat.cast_zero, mul_zero, Finset.Ico_self, Finset.notMem_empty] at hz
+  · exact lt_irrefl _ h
+
+private theorem ends_same_cut_offset' (t : ℝ) (L : ℕ) (i y z : ℤ) :
+    lineOffset t 0 (cutSite L i y - cutSite L i z) = (y : ℝ) - z := by
+  simp only [lineOffset, cutSite, vtx, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply, Int.cast_sub,
+    sub_self, Int.cast_zero, mul_zero, sub_zero]
+
+/-- The statement assumed as `h_kernelPrice_eq_tangentLine` in
+`siteLambda_pos_mem_encounterSet_of_inputs`. -/
+private abbrev KernelPriceEqTangentLineInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (t : ℝ) (_ht : |t| ≤ 5 / 4) (z : Vertex 1),
+      kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z
+
+/-- The proof of `siteLambda_pos_mem_encounterSet_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem siteLambda_pos_mem_encounterSet_of_inputs_core
+    (h_ae_levelMin_eq : AeLevelMinEqInput)
+    (h_ae_existsUnique_isLexOptimal : AeExistsUniqueIsLexOptimalInput)
+    (h_respTilt_slope_scales_of_useful : RespTiltSlopeScalesOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (h_whole_holdsWOP : WholeHoldsWOPInput)
+    (h_strict_labels : StrictLabelsInput)
+    (h_kernelPrice_eq_tangentLine : KernelPriceEqTangentLineInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀)
+    (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
     ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ lam₁ υ : ℝ, 0 < lam₁ → lam₁ < 1 / 20 → 0 < υ → υ < lam₁ / 2 →
     ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
@@ -655,5 +716,163 @@ theorem siteLambda_pos_mem_encounterSet_of_inputs
             V * scaleW μ s t + V * (g⁻¹ ^ 2 * scaleW μ s t) by ring]
         _ ≤ _ := mul_le_mul_of_nonneg_right
           ((mul_le_mul (le_max_right _ _) hVB hV hU₀).trans hpoly) (sq_nonneg _)
+
+/-- An interior site of positive mass meets the encounter tests with overwhelming probability. -/
+theorem siteLambda_pos_mem_encounterSet_of_inputs
+    (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) →
+      ∀ᵐ ω ∂P, (∀ (J : Cls) (i : ℕ), 1 ≤ i → i ≤ pr.m → ∀ y : ℤ,
+          arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊥ ∧ arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊤) ∧
+        (∀ i : ℕ, i ≤ pr.m → ∀ y : ℤ,
+          continuation μ t ((k ^ 19)) pr ω i y ≠ ⊥ ∧ continuation μ t ((k ^ 19)) pr ω i y ≠ ⊤) ∧
+        (∀ (J : Cls) (i : ℕ), i ≤ pr.m → levelMin μ t ((k ^ 19)) pr J ω =
+          ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19)) pr ω i y) ∧
+        (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω =
+          ((groupValue (k ^ 19) pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
+            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)))
+    (h_ae_existsUnique_isLexOptimal : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+      F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) →
+      ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
+        (∃! W : FullWalk ((k ^ 19)) pr.m, IsLexOptimal μ t ((k ^ 19)) pr J ω W) ∧
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊥ ∧
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤)
+    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ x : ℝ, |x| ≤ 1 → ∃ tq : ℝ,
+        deriv (slopeCost μ) tq = respTilt μ k t x ∧
+        (∀ t' : ℝ, deriv (slopeCost μ) t' = respTilt μ k t x → t' = tq) ∧
+        |tq - t| ≤ C * scaleU μ ((k : ℝ) ^ 20) t ∧ |tq| ≤ 5 / 4 ∧
+        (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
+          c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
+        (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_whole_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
+    (_hζ' : ζ < 1 / 100),
+    ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
+        {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
+            (∀ i j : ℕ, i ≤ j → j ≤ π.length →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
+                π))| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
+            (∀ x ∈ π.support,
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)})
+    (h_strict_labels : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
+    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
+        ∀ i : ℕ, i < pr.m → ∀ b : ℝ,
+          (∀ y : ℤ, arrival μ t (k ^ 19) pr .A (primaryField ω) i y ≠
+            arrival μ t (k ^ 19) pr .B (primaryField ω) i y + (b : EReal)) →
+          (∀ y : ℤ, arrival μ t (k ^ 19) pr .A (primaryField ω) (i + 1) y ≠
+            arrival μ t (k ^ 19) pr .B (primaryField ω) (i + 1) y + (b : EReal)) →
+          dStar μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr ω i b ≠ 0 →
+          1 ≤ i ∧ ∃ z : ℤ, cutoff μ t (k ^ 19) pr (primaryField ω) i b = ((z : ℝ) : EReal) ∧
+            |(z : ℝ)| ≤ 2 * ((k : ℝ) ^ 20) ^ 2 ∧
+            |b - levelGap μ t (k ^ 19) pr (primaryField ω)| ≤ Real.log ((k : ℝ) ^ 20) ^ B' * scaleR
+              μ ((k : ℝ) ^ 19) t ∧
+            arrival μ t (k ^ 19) pr .A (primaryField ω) i z + continuation μ t (k ^ 19) pr
+              (primaryField ω) i z ≤
+              levelMin μ t (k ^ 19) pr .A (primaryField ω) + ((Real.log ((k : ℝ) ^ 20) ^ B' *
+                scaleR μ ((k : ℝ) ^ 19) t : ℝ) : EReal) ∧
+            arrival μ t (k ^ 19) pr .B (primaryField ω) i (z + 1) +
+                continuation μ t (k ^ 19) pr (primaryField ω) i (z + 1) ≤
+              levelMin μ t (k ^ 19) pr .B (primaryField ω) + ((Real.log ((k : ℝ) ^ 20) ^ B' *
+                scaleR μ ((k : ℝ) ^ 19) t : ℝ) : EReal) ∧
+            ∀ (a a' : ℤ) (πA : (latticeGraph 1).Walk (cutSite (k ^ 19) 0 a) (cutSite (k ^ 19) i z))
+              (πB : (latticeGraph 1).Walk (cutSite (k ^ 19) 0 a') (cutSite (k ^ 19) i (z + 1))),
+              IsLayeredWalk (k ^ 19) 0 i πA → IsLayeredWalk (k ^ 19) 0 i πB →
+              arrival μ t (k ^ 19) pr .A (primaryField ω) 0 a +
+                  ((kernelCost μ t (primaryField ω) πA : ℝ) : EReal) =
+                arrival μ t (k ^ 19) pr .A (primaryField ω) i z →
+              arrival μ t (k ^ 19) pr .B (primaryField ω) 0 a' +
+                  ((kernelCost μ t (primaryField ω) πB : ℝ) : EReal) =
+                arrival μ t (k ^ 19) pr .B (primaryField ω) i (z + 1) →
+              ∀ e ∈ πA.edges, e ∉ πB.edges)
+    (h_kernelPrice_eq_tangentLine : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (t : ℝ) (_ht : |t| ≤ 5 / 4) (z : Vertex 1),
+      kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ lam₁ υ : ℝ, 0 < lam₁ → lam₁ < 1 / 20 → 0 < υ → υ < lam₁ / 2 →
+    ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
+        ∀ o : Site, o.1 < pr.m → |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2 →
+          2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ ((o.1 * k ^ 19 : ℕ) : ℝ) →
+          2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((pr.m - o.1) * k ^ 19 : ℕ) : ℝ) →
+          0 < siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^
+            19)) ω o →
+          ((o.1 : ℤ), o.2) ∈ encounterSet μ t (k ^ 20) (k ^ 19) 0 pr.m (problemInitPrice μ t pr)
+            (problemFinalPrice μ t pr) (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+            (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) (primaryField ω) :=
+  siteLambda_pos_mem_encounterSet_of_inputs_core h_ae_levelMin_eq h_ae_existsUnique_isLexOptimal
+    h_respTilt_slope_scales_of_useful h_scaleR_growth h_whole_holdsWOP h_strict_labels
+    h_kernelPrice_eq_tangentLine F hU P hP μ hμ h₀ hh₀ hh₀' B₀ hB₀
 
 end FPPCurvature

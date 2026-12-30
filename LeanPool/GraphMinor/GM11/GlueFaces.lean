@@ -303,17 +303,17 @@ theorem lower_data {A : Set S} (hlo : G '' lower ⊆ A)
   have hball : ∀ t, lowArc t ∈ closedBall (0 : ℂ) 1 := fun t => sphere_subset_closedBall (hmem t)
   have hneg : ∀ t ∈ Ioo (0 : I) 1, (lowArc t).im < 0 := by
     intro t ht
-    have h₁ : (0 : ℝ) < t.1 := ht.1
-    have h₂ : t.1 < 1 := ht.2
-    have : 0 < capH (2 * t.1 - 1) := capH_pos (abs_lt.mpr ⟨by linarith, by linarith⟩)
+    have h₁ : (0 : ℝ) < t.val := ht.1
+    have h₂ : t.val < 1 := ht.2
+    have : 0 < capH (2 * t.val - 1) := capH_pos (abs_lt.mpr ⟨by linarith, by linarith⟩)
     simpa [lowArc] using this
   have him : ∀ t, t ∉ Ioo (0 : I) 1 → (lowArc t).im = 0 := by
     intro t ht
-    have : 1 ≤ |2 * t.1 - 1| := by
+    have : 1 ≤ |2 * t.val - 1| := by
       by_contra hc
       push Not at hc
       obtain ⟨h₁, h₂⟩ := abs_lt.mp hc
-      exact ht ⟨show (0 : ℝ) < t.1 by linarith, show t.1 < 1 by linarith⟩
+      exact ht ⟨show (0 : ℝ) < t.val by linarith, show t.val < 1 by linarith⟩
     simp [lowArc, capH_eq_zero this]
   have hn0 : (0 : I) ∉ Ioo (0 : I) 1 := fun h => lt_irrefl _ h.1
   have hn1 : (1 : I) ∉ Ioo (0 : I) 1 := fun h => lt_irrefl _ h.2
@@ -346,8 +346,8 @@ theorem lower_data {A : Set S} (hlo : G '' lower ⊆ A)
         rw [him t hn] at hzim
         exact lt_irrefl _ hzim
       · exfalso
-        have : 0 ≤ capH (2 * t.1 - 1) := Real.sqrt_nonneg _
-        have h₂ : (highArc t).im = capH (2 * t.1 - 1) := rfl
+        have : 0 ≤ capH (2 * t.val - 1) := Real.sqrt_nonneg _
+        have h₂ : (highArc t).im = capH (2 * t.val - 1) := rfl
         linarith
     · rintro ⟨t, ht, rfl⟩
       exact ⟨⟨_, hmem t, rfl⟩, hlo ⟨_, ⟨hball t, hneg t ht⟩, rfl⟩⟩
@@ -370,14 +370,14 @@ theorem isPreconnected_of_isOpenDisc {r : Set S} (hr : IsOpenDisc r) : IsPreconn
   obtain ⟨-, ⟨φ⟩⟩ := hr
   have h : PreconnectedSpace OpenUnitDisc :=
     isPreconnected_iff_preconnectedSpace.mp (convex_ball _ _).isPreconnected
-  have hr : range (fun x => (φ x).1) = r := by
+  have hr : range (fun x => (φ x).val) = r := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
-      exact (φ y).2
+      exact (φ y).property
     · intro hx
       exact ⟨φ.symm ⟨x, hx⟩, by simp⟩
-  exact hr ▸ isPreconnected_range (continuous_subtype_val.comp φ.continuous)
+  exact hr ▸ isPreconnected_range (continuous_subtypeVal.comp φ.continuous)
 
 /-- The two regions on the two sides of the edge `e`, with a parametrization of `e`. -/
 structure GlueData (H : Drawing S) (e : Set S) (γ : I → S) (p q : Set S) : Prop where
@@ -501,15 +501,15 @@ theorem zone_ne_univ (s t : I) : zone p q γ s t ≠ univ := fun h =>
 
 theorem zone_isConnected {s t : I} (hst : s < t) : IsConnected (zone p q γ s t) := by
   obtain ⟨m, hm⟩ : (Ioo s t).Nonempty := by
-    refine ⟨⟨(s.1 + t.1) / 2, ?_, ?_⟩, ?_, ?_⟩
-    · have := s.2.1
-      have := t.2.1
+    refine ⟨⟨(s.val + t.val) / 2, ?_, ?_⟩, ?_, ?_⟩
+    · have := s.property.1
+      have := t.property.1
       linarith
-    · have := s.2.2
-      have := t.2.2
+    · have := s.property.2
+      have := t.property.2
       linarith
-    · exact show s.1 < (s.1 + t.1) / 2 by have : s.1 < t.1 := hst; linarith
-    · exact show (s.1 + t.1) / 2 < t.1 by have : s.1 < t.1 := hst; linarith
+    · exact show s.val < (s.val + t.val) / 2 by have : s.val < t.val := hst; linarith
+    · exact show (s.val + t.val) / 2 < t.val by have : s.val < t.val := hst; linarith
   have hsub : ∀ {r : Set S}, IsOpenDisc r → e ⊆ closure r → IsPreconnected (r ∪ γ '' Ioo s t) := by
     intro r hr hcl
     have hrc : IsPreconnected r := isPreconnected_of_isOpenDisc hr
@@ -755,7 +755,7 @@ private theorem zone_chart_boundary (c : IsEdgeChart H γ t₀ G a b)
   obtain ⟨P, hPc, hP0, hP1, hPi, hPim, hPr⟩ := exists_oArc_par hsO he₀s
   have hPs : ∀ θ, P θ ∈ closedBall (0 : ℂ) 1 := fun θ => sphere_subset_closedBall (hPr ⟨θ, rfl⟩)
   have hpi := Real.pi_pos
-  let ℓ : I → S := fun v => G (P (2 * Real.pi * v.1))
+  let ℓ : I → S := fun v => G (P (2 * Real.pi * v.val))
   have hℓ : Continuous ℓ := c.cont.comp_continuous (hPc.comp (by fun_prop)) fun v => hPs _
   have hPne : ∀ {θ}, θ ∈ Ioo 0 (2 * Real.pi) → P θ ≠ e₀ := by
     intro θ hθ he
@@ -772,7 +772,7 @@ private theorem zone_chart_boundary (c : IsEdgeChart H γ t₀ G a b)
     have h₃ : (0 : ℤ) < k := by exact_mod_cast h₁
     have h₄ : k < (1 : ℤ) := by exact_mod_cast h₂
     omega
-  have hE : ∀ z ∈ sphere (0 : ℂ) 1, z ≠ e₀ → ∃ v ∈ Ioo (0 : I) 1, P (2 * Real.pi * v.1) = z := by
+  have hE : ∀ z ∈ sphere (0 : ℂ) 1, z ≠ e₀ → ∃ v ∈ Ioo (0 : I) 1, P (2 * Real.pi * v.val) = z := by
     intro z hz hne
     obtain ⟨θ, hθ, rfl⟩ : z ∈ P '' Ico 0 (2 * Real.pi) := hPim ▸ hz
     have hθ₀ : 0 < θ := lt_of_le_of_ne hθ.1 (by rintro rfl; exact hne hP0)
@@ -782,10 +782,10 @@ private theorem zone_chart_boundary (c : IsEdgeChart H γ t₀ G a b)
     simp only
     congr 1
     field_simp
-  have hthet : ∀ v ∈ Ioo (0 : I) 1, 2 * Real.pi * v.1 ∈ Ioo 0 (2 * Real.pi) := by
+  have hthet : ∀ v ∈ Ioo (0 : I) 1, 2 * Real.pi * v.val ∈ Ioo 0 (2 * Real.pi) := by
     intro v hv
-    have h₁ : (0 : ℝ) < v.1 := hv.1
-    have h₂ : v.1 < 1 := hv.2
+    have h₁ : (0 : ℝ) < v.val := hv.1
+    have h₂ : v.val < 1 := hv.2
     constructor <;> nlinarith
   have hℓ0 : ℓ 0 ∉ zone p q γ s t₀ := by
     simp only [ℓ, Icc.coe_zero, mul_zero, hP0, hGe₀]
@@ -801,12 +801,12 @@ private theorem zone_chart_boundary (c : IsEdgeChart H γ t₀ G a b)
     have hv₁ := hv.2
     have hw₀ := hw.1
     have hw₁ := hw.2
-    change (0 : ℝ) < v.1 at hv₀
-    change v.1 < 1 at hv₁
-    change (0 : ℝ) < w.1 at hw₀
-    change w.1 < 1 at hw₁
-    have h₂ : v.1 = w.1 + k := by
-      have : 2 * Real.pi * v.1 = 2 * Real.pi * (w.1 + k) := by rw [hk]; ring
+    change (0 : ℝ) < v.val at hv₀
+    change v.val < 1 at hv₁
+    change (0 : ℝ) < w.val at hw₀
+    change w.val < 1 at hw₁
+    have h₂ : v.val = w.val + k := by
+      have : 2 * Real.pi * v.val = 2 * Real.pi * (w.val + k) := by rw [hk]; ring
       exact mul_left_cancel₀ (by positivity) this
     have h₃ : (k : ℝ) < 1 := by linarith
     have h₄ : (-1 : ℝ) < k := by linarith
@@ -827,9 +827,9 @@ private theorem zone_chart_boundary (c : IsEdgeChart H γ t₀ G a b)
       obtain ⟨v, hv, rfl⟩ := hE z hz hne
       exact ⟨v, hv, rfl⟩
     · rintro ⟨v, hv, rfl⟩
-      have hzs : P (2 * Real.pi * v.1) ∈ sphere (0 : ℂ) 1 := hPr ⟨_, rfl⟩
+      have hzs : P (2 * Real.pi * v.val) ∈ sphere (0 : ℂ) 1 := hPr ⟨_, rfl⟩
       refine ⟨⟨_, hzs, rfl⟩, ?_⟩
-      set z := P (2 * Real.pi * v.1) with hz
+      set z := P (2 * Real.pi * v.val) with hz
       by_cases him : z.im = 0
       · have hne := hPne (hthet v hv)
         rw [← hz] at hne
@@ -950,15 +950,15 @@ theorem zone_step (hS : IsClosedSurface S) (c : IsEdgeChart H γ t₀ G a b)
     rw [h₄] at h₃
     simpa using h₃
   obtain ⟨m, hm⟩ : (Ioo a t₀).Nonempty := by
-    refine ⟨⟨(a.1 + t₀.1) / 2, ?_, ?_⟩, ?_, ?_⟩
-    · have := a.2.1
-      have := t₀.2.1
+    refine ⟨⟨(a.val + t₀.val) / 2, ?_, ?_⟩, ?_, ?_⟩
+    · have := a.property.1
+      have := t₀.property.1
       linarith
-    · have := a.2.2
-      have := t₀.2.2
+    · have := a.property.2
+      have := t₀.property.2
       linarith
-    · exact show a.1 < (a.1 + t₀.1) / 2 by have : a.1 < t₀.1 := c.left; linarith
-    · exact show (a.1 + t₀.1) / 2 < t₀.1 by have : a.1 < t₀.1 := c.left; linarith
+    · exact show a.val < (a.val + t₀.val) / 2 by have : a.val < t₀.val := c.left; linarith
+    · exact show (a.val + t₀.val) / 2 < t₀.val by have : a.val < t₀.val := c.left; linarith
   have hT : IsPreconnected (discInt c.disc ∩ zone p q γ s t₀) := by
     rw [hTeq]
     exact hBlγ.union (γ m) (Or.inr (mem_image_of_mem γ hm)) (Or.inr (mem_image_of_mem γ hm)) hBuγ
@@ -1005,27 +1005,28 @@ theorem zone_limit (hS : IsClosedSurface S) {s t : I} {T : Set I} (hst : s < t)
     (hsup : ∀ y < t, ∃ x ∈ T, y < x) : IsOpenDisc (zone p q γ s t) := by
   obtain ⟨y₀, -⟩ : ∃ y, y < t := ⟨s, hst⟩
   obtain ⟨x₀, hx₀, -⟩ := hsup s hst
-  have hcov : zone p q γ s t ⊆ ⋃ x : T, zone p q γ s x.1 := by
+  have hcov : zone p q γ s t ⊆ ⋃ x : T, zone p q γ s x.val := by
     rintro y (h | ⟨u, hu, rfl⟩)
     · exact mem_iUnion.mpr ⟨⟨x₀, hx₀⟩, Or.inl h⟩
     · obtain ⟨x, hx, hux⟩ := hsup u hu.2
       exact mem_iUnion.mpr ⟨⟨x, hx⟩, Or.inr ⟨u, ⟨hu.1, hux⟩, rfl⟩⟩
-  have hsubu : ⋃ x : T, zone p q γ s x.1 = zone p q γ s t :=
-    subset_antisymm (iUnion_subset fun x => zone_mono _ _ _ _ (hle _ x.2)) hcov
+  have hsubu : ⋃ x : T, zone p q γ s x.val = zone p q γ s t :=
+    subset_antisymm (iUnion_subset fun x => zone_mono _ _ _ _ (hle _ x.property)) hcov
   have hop : IsOpen (zone p q γ s t) := by
     rw [← hsubu]
-    exact isOpen_iUnion fun x => (hT _ x.2).1
+    exact isOpen_iUnion fun x => (hT _ x.property).1
   refine isOpenDisc_of_bound hS hop (d.zone_isConnected hst) (d.zone_ne_univ _ _) ?_
   intro F hFY hF
   have : Nonempty T := ⟨⟨x₀, hx₀⟩⟩
-  have hdir : Directed (· ⊆ ·) fun x : T => zone p q γ s x.1 := by
+  have hdir : Directed (· ⊆ ·) fun x : T => zone p q γ s x.val := by
     intro x y
-    rcases le_total x.1 y.1 with h | h
+    rcases le_total x.val y.val with h | h
     · exact ⟨y, zone_mono _ _ _ _ h, Subset.rfl⟩
     · exact ⟨x, Subset.rfl, zone_mono _ _ _ _ h⟩
-  obtain ⟨x, hx⟩ := hF.isCompact.elim_directed_cover _ (fun x => (hT _ x.2).1) (hFY.trans hcov) hdir
-  obtain ⟨Δ, hΔ, hd, hb⟩ := exists_disc_in_openDisc (hT _ x.2) hF hx
-  exact ⟨Δ, hΔ.trans (zone_mono _ _ _ _ (hle _ x.2)), hd, hb⟩
+  obtain ⟨x, hx⟩ := hF.isCompact.elim_directed_cover _ (fun x => (hT _ x.property).1)
+      (hFY.trans hcov) hdir
+  obtain ⟨Δ, hΔ, hd, hb⟩ := exists_disc_in_openDisc (hT _ x.property) hF hx
+  exact ⟨Δ, hΔ.trans (zone_mono _ _ _ _ (hle _ x.property)), hd, hb⟩
 
 /-- **The piece reaches the end of the edge.** -/
 theorem zone_right (hS : IsClosedSurface S) {s t : I} (hst : s < t)

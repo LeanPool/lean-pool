@@ -607,632 +607,174 @@ inductive FamX where
 
 /-- The model row of each family as the emitter writes it (`Σ cᵢ·xᵢ ≤ b`);
 `_neg` families carry the negated row (independent rounding). -/
-noncomputable def modelOfX (g : GraphData) : FamX → Nat → ModelRowX
-  | .inl f, i => liftModel (modelOf g f i)
-  | .main, _ =>
+noncomputable def modelOfX (g : GraphData) : FamX → Nat → ModelRowX := fun family i =>
+  let triangle := dk g 3 i
+  let quadrilateral := dk g 4 i
+  let dart := dr g i
+  let dartAzim := LpVarX.inl (LpVar.azim dart)
+  let azim := LpVarX.inl (LpVar.azim triangle)
+  let y1 := LpVarX.inl (LpVar.y1 triangle)
+  let y3 := LpVarX.inl (LpVar.y3 triangle)
+  let y5 := LpVarX.inl (LpVar.y5 triangle)
+  let y4 := LpVarX.inl (LpVar.y4 triangle)
+  let y6 := LpVarX.inl (LpVar.y6 triangle)
+  let azim3 := LpVarX.azim3 triangle
+  let y2 := LpVarX.inl (LpVar.y2 triangle)
+  let azim2 := LpVarX.azim2 triangle
+  let tau := LpVarX.inl (LpVar.tau (g.faceOf triangle))
+  let quadrilateralAzim := LpVarX.inl (LpVar.azim quadrilateral)
+  let quadrilateralY1 := LpVarX.inl (LpVar.y1 quadrilateral)
+  let quadrilateralY3 := LpVarX.inl (LpVar.y3 quadrilateral)
+  let quadrilateralY2 := LpVarX.inl (LpVar.y2 quadrilateral)
+  let quadrilateralY6 := LpVarX.inl (LpVar.y6 quadrilateral)
+  let quadrilateralY5 := LpVarX.inl (LpVar.y5 quadrilateral)
+  match family with
+  | .inl f => liftModel (modelOf g f i)
+  | .main =>
       { lc := (g.elements).map (fun x => (LpVarX.inl (LpVar.ln x), -1)), rhs := -12 }
-  | .RHBHI, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dr g i)), (1 * r218M)),
-          (LpVarX.inl (LpVar.rhazim (dr g i)), (-1))]
-        rhs := (0 : ℚ) }
-  | .RHBLO, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.rhazim (dr g i)), 1),
-          (LpVarX.inl (LpVar.azim (dr g i)), ((-1) * r218M))]
-        rhs := (0 : ℚ) }
-  | .crossdiag, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.azim (g.nextDart (oppDart (dk g 3 i)))), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (2/5)),
-          (LpVarX.inl (LpVar.y2 (g.nextDart (oppDart (dk g 3 i)))), (-6211/12500)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y6 (g.nextDart (oppDart (dk g 3 i)))), (-6211/12500)),
-          (LpVarX.inl (LpVar.y4 (g.prevDart (dk g 3 i))), 1)]
-        rhs := ((-126951/25000) + (1 * s8M)) }
-  | .perimZ, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.y5 (g.prevDart (dk g 4 i))), (-1)),
-          (LpVarX.inl (LpVar.y6 (g.prevDart (dk g 4 i))), (-1)),
-          (LpVarX.inl (LpVar.y5 (g.nextDart (dk g 4 i))), (-1)),
-          (LpVarX.inl (LpVar.y6 (g.nextDart (dk g 4 i))), (-1))]
-        rhs := (-1059/125) }
-  | .rho_def_neg, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.rho (el g i)), (-1)),
-          (LpVarX.inl (LpVar.ln (el g i)), ((-1) * spiM))]
-        rhs := ((-1) + ((-1) * spiM)) }
-  | .sol_hi, i => { lc := [(LpVarX.inl (LpVar.sol i), 1)], rhs := (4 * piM) }
-  | .sol_lo, i => { lc := [(LpVarX.inl (LpVar.sol i), (-1))], rhs := (0 : ℚ) }
-  | .tau5h, i => { lc := [(LpVarX.inl (LpVar.tau (g.faceOf (dk g 5 i))), (-1))], rhs := (-77/125) }
-  | .tau6, i => { lc := [(LpVarX.inl (LpVar.tau (g.faceOf (dk g 6 i))), (-1))], rhs := (-89/125) }
-  | .tauB4h, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 4 i))), (-1))]
-        rhs := (-477/1000) }
-  | .y8_hi, i => { lc := [(LpVarX.y8 (dr g i), 1)], rhs := (63/25) }
-  | .y9_hi, i => { lc := [(LpVarX.y9 (dr g i), 1)], rhs := (63/25) }
-  | .yy1, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-1))]
-        rhs := (-25/4) }
-  | .yy10, i => { lc := [(LpVarX.inl (LpVar.ye (dr g i)), 1)], rhs := (63/25) }
-  | .yy2, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), 1)]
-        rhs := (25/4) }
-  | .ineq0, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-350953/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (68257/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-209239/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-493373/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (107477/200000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (23459/1250000))]
-        rhs := (-281775613/100000000) }
-  | .ineq1, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-125253/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (72557/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-4292/78125)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-76889/2000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (211/400)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (118819/1000000))]
-        rhs := (-21293439/200000000) }
-  | .ineq3, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-221973/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-244711/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (25699/125000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-369563/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-63599/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (30791/50000))]
-        rhs := (-73255989/25000000) }
-  | .ineq6, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-636113/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (140759/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-385867/5000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-32267/25000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (18479/31250)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-20871/400000))]
-        rhs := (-5834960253/1250000000) }
-  | .ineq8, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-111089/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (33157/250000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-54821/250000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (563427/100000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (7387/12500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-385787/5000000))]
-        rhs := (-1408719161/2000000000) }
-  | .ineq10, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (436647/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (16129/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-289629/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (397053/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-210289/10000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-683341/1000000))]
-        rhs := (105300697/100000000) }
-  | .ineq11, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-128247/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (121497/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-128247/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-116869/10000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (598233/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (23459/1250000))]
-        rhs := (-158739927/250000000) }
-  | .ineq13, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-37097/125000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (41787/200000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-196313/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-14423/40000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (652861/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-218063/1000000))]
-        rhs := (-6694543/4000000) }
-  | .ineq15, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-132047/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (37327/250000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-312683/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-35349/125000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (36347/62500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (143669/1000000))]
-        rhs := (-55398779/50000000) }
-  | .ineq16, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (159149/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-6203/31250)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-99653/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (590083/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-888111/10000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-440923/5000000))]
-        rhs := (-32809221/40000000) }
-  | .ineq17, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-637397/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (120003/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-50407/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-75739/250000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (547359/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-31549/200000))]
-        rhs := (-1417691/625000) }
-  | .ineq18, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-268837/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (130607/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-168729/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-207941/2500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (72519/125000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (164153/2500000))]
-        rhs := (-140186037/250000000) }
-  | .ineq21, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (144397/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-292829/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (36457/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (87199/250000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-381301/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-112679/1000000))]
-        rhs := (3497599/12500000) }
-  | .ineq22, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-401543/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (207551/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-294227/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-247477/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (605453/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-31277/200000))]
-        rhs := (-92814769/50000000) }
-  | .ineq23, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-404131/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (212119/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-402827/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-149523/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (643273/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-133059/500000))]
-        rhs := (-78901003/50000000) }
-  | .ineq25, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-297823/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (6729/31250)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-792439/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-211337/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (80927/125000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-207561/1000000))]
-        rhs := (-77570029/50000000) }
-  | .ineq27, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-186131/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (214849/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-6551/40000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-73377/250000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (164043/250000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-267157/1000000))]
-        rhs := (-42584229/25000000) }
-  | .ineq31, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-1273/2000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (99/500)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-44/125)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-52/125)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (33/50)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-71/1000))]
-        rhs := (-31679/12500) }
-  | .ineq32, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-350953/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (68257/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-209239/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-493373/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (107477/200000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (23459/1250000))]
-        rhs := (-281775613/100000000) }
-  | .ineq33, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-125253/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (72557/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-4292/78125)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-76889/2000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (211/400)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (118819/1000000))]
-        rhs := (-21293439/200000000) }
-  | .ineq35, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-221973/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-244711/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (25699/125000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-369563/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-63599/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (30791/50000))]
-        rhs := (-73255989/25000000) }
-  | .ineq38, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-636113/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (140759/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-385867/5000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-32267/25000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (18479/31250)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-20871/400000))]
-        rhs := (-5834960253/1250000000) }
-  | .ineq40, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-111089/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (33157/250000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-54821/250000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (563427/100000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (7387/12500)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-385787/5000000))]
-        rhs := (-1408719161/2000000000) }
-  | .ineq42, i =>
-      { lc := [
-          (LpVarX.azim3 (dk g 3 i), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (436647/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (16129/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-289629/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (397053/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-210289/10000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-683341/1000000))]
-        rhs := (105300697/100000000) }
-  | .ineq43, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-128247/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (121497/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-128247/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-116869/10000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (598233/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (23459/1250000))]
-        rhs := (-158739927/250000000) }
-  | .ineq45, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-37097/125000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (41787/200000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-196313/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-14423/40000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (652861/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-218063/1000000))]
-        rhs := (-6694543/4000000) }
-  | .ineq47, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-132047/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (37327/250000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-312683/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-35349/125000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (36347/62500)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (143669/1000000))]
-        rhs := (-55398779/50000000) }
-  | .ineq48, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (159149/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-6203/31250)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-99653/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (590083/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-888111/10000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-440923/5000000))]
-        rhs := (-32809221/40000000) }
-  | .ineq49, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-637397/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (120003/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-50407/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-75739/250000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (547359/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-31549/200000))]
-        rhs := (-1417691/625000) }
-  | .ineq50, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-268837/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (130607/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-168729/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-207941/2500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (72519/125000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (164153/2500000))]
-        rhs := (-140186037/250000000) }
-  | .ineq53, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (144397/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-292829/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (36457/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (87199/250000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-381301/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-112679/1000000))]
-        rhs := (3497599/12500000) }
-  | .ineq54, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-401543/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (207551/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-294227/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-247477/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (605453/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-31277/200000))]
-        rhs := (-92814769/50000000) }
-  | .ineq55, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-404131/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (212119/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-402827/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-149523/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (643273/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-133059/500000))]
-        rhs := (-78901003/50000000) }
-  | .ineq57, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-297823/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (6729/31250)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-792439/10000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-211337/500000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (80927/125000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-207561/1000000))]
-        rhs := (-77570029/50000000) }
-  | .ineq61, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-362519/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (298691/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (57413/200000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-184157/200000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (190917/1000000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (54783/250000))]
-        rhs := (60629891/100000000) }
-  | .ineq63, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-186131/500000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (214849/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-6551/40000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-73377/250000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (164043/250000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-267157/1000000))]
-        rhs := (-42584229/25000000) }
-  | .ineq68, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (37109/200000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (193139/1000000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (193139/1000000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (42537/250000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (2639/20000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (2639/20000))]
-        rhs := (20106401/10000000) }
-  | .ineq69, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-356217/1000000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (114733/500000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (114733/500000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-949067/1000000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (86363/500000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (86363/500000))]
-        rhs := (10603547/50000000) }
-  | .ineq73, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 4 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 4 i)), (133/500)),
-          (LpVarX.inl (LpVar.y3 (dk g 4 i)), (-59/200)),
-          (LpVarX.inl (LpVar.y2 (dk g 4 i)), (-57/100)),
-          (LpVarX.inl (LpVar.y6 (dk g 4 i)), (-67/250)),
-          (LpVarX.inl (LpVar.y5 (dk g 4 i)), (-77/200))]
-        rhs := ((-5687/2500) + ((-149/200) * s8M)) }
-  | .ineq74, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 4 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 4 i)), (133/500)),
-          (LpVarX.inl (LpVar.y2 (dk g 4 i)), (-59/200)),
-          (LpVarX.inl (LpVar.y3 (dk g 4 i)), (-57/100)),
-          (LpVarX.inl (LpVar.y5 (dk g 4 i)), (-67/250)),
-          (LpVarX.inl (LpVar.y6 (dk g 4 i)), (-77/200))]
-        rhs := ((-5687/2500) + ((-149/200) * s8M)) }
-  | .ineq75, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (133/500)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-59/200)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-57/100)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (149/200)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-67/250)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-77/200))]
-        rhs := (-5687/2500) }
-  | .ineq76, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (133/500)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-59/200)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-57/100)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (149/200)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-67/250)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-77/200))]
-        rhs := (-5687/2500) }
-  | .ineq79, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (1631/10000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (1631/10000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (1631/10000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (2127/10000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (2127/10000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (2127/10000))]
-        rhs := (5639/2500) }
-  | .ineq80, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-261/1000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (203/1000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (203/1000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-193/250)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (191/1000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (191/1000))]
-        rhs := (371/500) }
-  | .ineq81, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (2357/10000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-2493/10000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-2493/10000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (341/500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-607/2000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-607/2000))]
-        rhs := (-8029/5000) }
-  | .ineq82, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (2/5)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-6211/12500)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), 1)]
-        rhs := ((-126951/25000) + (1 * s8M)) }
-  | .ineq85, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (381/1000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (381/1000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-583/8000)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (3533/25000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (3533/50000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (3533/50000))]
-        rhs := ((6154/3125) + ((-583/8000) * s8M)) }
-  | .ineq86, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (53/1000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (53/1000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-583/8000))]
-        rhs := ((21/250) + ((-583/8000) * s8M)) }
-  | .ineq95, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (1/10)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-53/125)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-53/125)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (297/500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-31/250)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-31/250))]
-        rhs := (-100173/50000) }
-  | .ineq96, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1))]
-        rhs := (-2759/10000) }
-  | .ineq98, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.rhazim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (433/500)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-761/2000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-761/2000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (841/1000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-501/1000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-501/1000))]
-        rhs := (-4074/3125) }
-  | .ineq99, i =>
-      { lc := [
-          (LpVarX.azim2 (dk g 3 i), (-1)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-1273/2000)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (99/500)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-44/125)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-52/125)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (33/50)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-71/1000))]
-        rhs := (-31679/12500) }
-  | .ineq100, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), 1),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (2213/10000)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (2213/10000)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (2213/10000)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (2213/10000)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (-913/1000)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (-91/125))]
-        rhs := (-2231/6250) }
-  | .ineq101, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 3 i)), (-1)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (-207/500)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (-207/500)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (-207/500)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (-207/500)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (763/1000)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (63/200))]
-        rhs := (-29853/12500) }
-  | .ineq102, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1)),
-          (LpVarX.inl (LpVar.y5 (dk g 3 i)), (53/200)),
-          (LpVarX.inl (LpVar.y6 (dk g 3 i)), (53/200)),
-          (LpVarX.inl (LpVar.y4 (dk g 3 i)), (3/50)),
-          (LpVarX.inl (LpVar.y1 (dk g 3 i)), (4/25)),
-          (LpVarX.inl (LpVar.y2 (dk g 3 i)), (23/200)),
-          (LpVarX.inl (LpVar.y3 (dk g 3 i)), (23/200))]
-        rhs := (1182/625) }
-  | .ineq103, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 3 i))), (-1))]
-        rhs := (-103/1000) }
-  | .ineq104, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dk g 4 i)), (-1)),
-          (LpVarX.inl (LpVar.y2 (dk g 4 i)), (-289/500)),
-          (LpVarX.inl (LpVar.y3 (dk g 4 i)), (-289/500)),
-          (LpVarX.inl (LpVar.y5 (dk g 4 i)), (-289/500)),
-          (LpVarX.inl (LpVar.y6 (dk g 4 i)), (-289/500)),
-          (LpVarX.inl (LpVar.y1 (dk g 4 i)), (27/50))]
-        rhs := (-2817/500) }
-  | .ineq105, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.azim (dr g i)), (-1)),
-          (LpVarX.inl (LpVar.y2 (dr g i)), (-229/500)),
-          (LpVarX.inl (LpVar.y3 (dr g i)), (-229/500)),
-          (LpVarX.inl (LpVar.y5 (dr g i)), (-229/500)),
-          (LpVarX.inl (LpVar.y6 (dr g i)), (-229/500)),
-          (LpVarX.inl (LpVar.y1 (dr g i)), (171/500))]
-        rhs := (-489/100) }
-  | .ineq117, i => { lc := [(LpVarX.inl (LpVar.azim (dk g 3 i)), (-1))], rhs := (-213/250) }
-  | .ineq118, i =>
-      { lc := [
-          (LpVarX.inl (LpVar.tau (g.faceOf (dk g 4 i))), (-1))]
-        rhs := (-467/1000) }
+  | .RHBHI => ⟨[(dartAzim, (1 * r218M)), (LpVarX.inl (LpVar.rhazim dart), -1)], (0 : ℚ)⟩
+  | .RHBLO => ⟨[(LpVarX.inl (LpVar.rhazim dart), 1), (dartAzim, ((-1) * r218M))], (0 : ℚ)⟩
+  | .crossdiag => ⟨[(azim, -1), (LpVarX.inl (LpVar.azim (g.nextDart (oppDart triangle))), -1),
+      (y1, 2/5), (LpVarX.inl (LpVar.y2 (g.nextDart (oppDart triangle))), -6211/12500),
+      (y3, -6211/12500), (y5, -6211/12500),
+      (LpVarX.inl (LpVar.y6 (g.nextDart (oppDart triangle))), -6211/12500),
+      (LpVarX.inl (LpVar.y4 (g.prevDart triangle)), 1)], ((-126951/25000) + (1 * s8M))⟩
+  | .perimZ => ⟨[(LpVarX.inl (LpVar.y5 (g.prevDart quadrilateral)), -1),
+      (LpVarX.inl (LpVar.y6 (g.prevDart quadrilateral)), -1),
+      (LpVarX.inl (LpVar.y5 (g.nextDart quadrilateral)), -1),
+      (LpVarX.inl (LpVar.y6 (g.nextDart quadrilateral)), -1)], (-1059/125)⟩
+  | .rho_def_neg => ⟨[(LpVarX.inl (LpVar.rho (el g i)), -1),
+      (LpVarX.inl (LpVar.ln (el g i)), ((-1) * spiM))], ((-1) + ((-1) * spiM))⟩
+  | .sol_hi => ⟨[(LpVarX.inl (LpVar.sol i), 1)], (4 * piM)⟩
+  | .sol_lo => ⟨[(LpVarX.inl (LpVar.sol i), -1)], (0 : ℚ)⟩
+  | .tau5h => ⟨[(LpVarX.inl (LpVar.tau (g.faceOf (dk g 5 i))), -1)], (-77/125)⟩
+  | .tau6 => ⟨[(LpVarX.inl (LpVar.tau (g.faceOf (dk g 6 i))), -1)], (-89/125)⟩
+  | .tauB4h => ⟨[(LpVarX.inl (LpVar.tau (g.faceOf quadrilateral)), -1)], (-477/1000)⟩
+  | .y8_hi => ⟨[(LpVarX.y8 dart, 1)], (63/25)⟩
+  | .y9_hi => ⟨[(LpVarX.y9 dart, 1)], (63/25)⟩
+  | .yy1 => ⟨[(y4, -1), (y5, -1), (y6, -1)], (-25/4)⟩
+  | .yy10 => ⟨[(LpVarX.inl (LpVar.ye dart), 1)], (63/25)⟩
+  | .yy2 => ⟨[(y4, 1), (y5, 1), (y6, 1)], (25/4)⟩
+  | .ineq0 => ⟨[(azim3, -1), (y1, -350953/500000), (y3, 68257/500000), (y2, -209239/1000000),
+      (y4, -493373/1000000), (y6, 107477/200000), (y5, 23459/1250000)], (-281775613/100000000)⟩
+  | .ineq1 => ⟨[(azim3, -1), (y1, -125253/500000), (y3, 72557/500000), (y2, -4292/78125),
+      (y4, -76889/2000000), (y6, 211/400), (y5, 118819/1000000)], (-21293439/200000000)⟩
+  | .ineq3 => ⟨[(azim2, -1), (y1, -221973/500000), (y3, -244711/1000000), (y2, 25699/125000),
+      (y4, -369563/500000), (y6, -63599/500000), (y5, 30791/50000)], (-73255989/25000000)⟩
+  | .ineq6 => ⟨[(azim3, -1), (y1, -636113/1000000), (y3, 140759/1000000), (y2, -385867/5000000),
+      (y4, -32267/25000), (y6, 18479/31250), (y5, -20871/400000)], (-5834960253/1250000000)⟩
+  | .ineq8 => ⟨[(azim3, -1), (y1, -111089/500000), (y3, 33157/250000), (y2, -54821/250000),
+      (y4, 563427/100000000), (y6, 7387/12500), (y5, -385787/5000000)], (-1408719161/2000000000)⟩
+  | .ineq10 => ⟨[(azim2, 1), (y1, 436647/1000000), (y3, 16129/500000), (y2, -289629/1000000),
+      (y4, 397053/1000000), (y6, -210289/10000000), (y5, -683341/1000000)], (105300697/100000000)⟩
+  | .ineq11 => ⟨[(azim3, -1), (y1, -128247/500000), (y3, 121497/1000000), (y2, -128247/500000),
+      (y4, -116869/10000000), (y6, 598233/1000000), (y5, 23459/1250000)], (-158739927/250000000)⟩
+  | .ineq13 => ⟨[(azim3, -1), (y1, -37097/125000), (y3, 41787/200000), (y2, -196313/1000000),
+      (y4, -14423/40000), (y6, 652861/1000000), (y5, -218063/1000000)], (-6694543/4000000)⟩
+  | .ineq15 => ⟨[(azim3, -1), (y1, -132047/500000), (y3, 37327/250000), (y2, -312683/1000000),
+      (y4, -35349/125000), (y6, 36347/62500), (y5, 143669/1000000)], (-55398779/50000000)⟩
+  | .ineq16 => ⟨[(azim, -1), (y1, 159149/1000000), (y3, -6203/31250), (y2, -99653/500000),
+      (y4, 590083/1000000), (y6, -888111/10000000), (y5, -440923/5000000)], (-32809221/40000000)⟩
+  | .ineq17 => ⟨[(azim3, -1), (y1, -637397/1000000), (y3, 120003/1000000), (y2, -50407/500000),
+      (y4, -75739/250000), (y6, 547359/1000000), (y5, -31549/200000)], (-1417691/625000)⟩
+  | .ineq18 => ⟨[(azim3, -1), (y1, -268837/1000000), (y3, 130607/1000000), (y2, -168729/1000000),
+      (y4, -207941/2500000), (y6, 72519/125000), (y5, 164153/2500000)], (-140186037/250000000)⟩
+  | .ineq21 => ⟨[(azim3, 1), (y1, 144397/500000), (y3, -292829/1000000), (y2, 36457/1000000),
+      (y4, 87199/250000), (y6, -381301/500000), (y5, -112679/1000000)], (3497599/12500000)⟩
+  | .ineq22 => ⟨[(azim3, -1), (y1, -401543/1000000), (y3, 207551/1000000), (y2, -294227/10000000),
+      (y4, -247477/500000), (y6, 605453/1000000), (y5, -31277/200000)], (-92814769/50000000)⟩
+  | .ineq23 => ⟨[(azim3, -1), (y1, -404131/1000000), (y3, 212119/1000000), (y2, -402827/10000000),
+      (y4, -149523/500000), (y6, 643273/1000000), (y5, -133059/500000)], (-78901003/50000000)⟩
+  | .ineq25 => ⟨[(azim3, -1), (y1, -297823/1000000), (y3, 6729/31250), (y2, -792439/10000000),
+      (y4, -211337/500000), (y6, 80927/125000), (y5, -207561/1000000)], (-77570029/50000000)⟩
+  | .ineq27 => ⟨[(azim3, -1), (y1, -186131/500000), (y3, 214849/1000000), (y2, -6551/40000),
+      (y4, -73377/250000), (y6, 164043/250000), (y5, -267157/1000000)], (-42584229/25000000)⟩
+  | .ineq31 => ⟨[(azim3, -1), (y1, -1273/2000), (y3, 99/500), (y2, -44/125), (y4, -52/125),
+      (y6, 33/50), (y5, -71/1000)], (-31679/12500)⟩
+  | .ineq32 => ⟨[(azim2, -1), (y1, -350953/500000), (y2, 68257/500000), (y3, -209239/1000000),
+      (y4, -493373/1000000), (y5, 107477/200000), (y6, 23459/1250000)], (-281775613/100000000)⟩
+  | .ineq33 => ⟨[(azim2, -1), (y1, -125253/500000), (y2, 72557/500000), (y3, -4292/78125),
+      (y4, -76889/2000000), (y5, 211/400), (y6, 118819/1000000)], (-21293439/200000000)⟩
+  | .ineq35 => ⟨[(azim3, -1), (y1, -221973/500000), (y2, -244711/1000000), (y3, 25699/125000),
+      (y4, -369563/500000), (y5, -63599/500000), (y6, 30791/50000)], (-73255989/25000000)⟩
+  | .ineq38 => ⟨[(azim2, -1), (y1, -636113/1000000), (y2, 140759/1000000), (y3, -385867/5000000),
+      (y4, -32267/25000), (y5, 18479/31250), (y6, -20871/400000)], (-5834960253/1250000000)⟩
+  | .ineq40 => ⟨[(azim2, -1), (y1, -111089/500000), (y2, 33157/250000), (y3, -54821/250000),
+      (y4, 563427/100000000), (y5, 7387/12500), (y6, -385787/5000000)], (-1408719161/2000000000)⟩
+  | .ineq42 => ⟨[(azim3, 1), (y1, 436647/1000000), (y2, 16129/500000), (y3, -289629/1000000),
+      (y4, 397053/1000000), (y5, -210289/10000000), (y6, -683341/1000000)], (105300697/100000000)⟩
+  | .ineq43 => ⟨[(azim2, -1), (y1, -128247/500000), (y2, 121497/1000000), (y3, -128247/500000),
+      (y4, -116869/10000000), (y5, 598233/1000000), (y6, 23459/1250000)], (-158739927/250000000)⟩
+  | .ineq45 => ⟨[(azim2, -1), (y1, -37097/125000), (y2, 41787/200000), (y3, -196313/1000000),
+      (y4, -14423/40000), (y5, 652861/1000000), (y6, -218063/1000000)], (-6694543/4000000)⟩
+  | .ineq47 => ⟨[(azim2, -1), (y1, -132047/500000), (y2, 37327/250000), (y3, -312683/1000000),
+      (y4, -35349/125000), (y5, 36347/62500), (y6, 143669/1000000)], (-55398779/50000000)⟩
+  | .ineq48 => ⟨[(azim, -1), (y1, 159149/1000000), (y2, -6203/31250), (y3, -99653/500000),
+      (y4, 590083/1000000), (y5, -888111/10000000), (y6, -440923/5000000)], (-32809221/40000000)⟩
+  | .ineq49 => ⟨[(azim2, -1), (y1, -637397/1000000), (y2, 120003/1000000), (y3, -50407/500000),
+      (y4, -75739/250000), (y5, 547359/1000000), (y6, -31549/200000)], (-1417691/625000)⟩
+  | .ineq50 => ⟨[(azim2, -1), (y1, -268837/1000000), (y2, 130607/1000000), (y3, -168729/1000000),
+      (y4, -207941/2500000), (y5, 72519/125000), (y6, 164153/2500000)], (-140186037/250000000)⟩
+  | .ineq53 => ⟨[(azim2, 1), (y1, 144397/500000), (y2, -292829/1000000), (y3, 36457/1000000),
+      (y4, 87199/250000), (y5, -381301/500000), (y6, -112679/1000000)], (3497599/12500000)⟩
+  | .ineq54 => ⟨[(azim2, -1), (y1, -401543/1000000), (y2, 207551/1000000), (y3, -294227/10000000),
+      (y4, -247477/500000), (y5, 605453/1000000), (y6, -31277/200000)], (-92814769/50000000)⟩
+  | .ineq55 => ⟨[(azim2, -1), (y1, -404131/1000000), (y2, 212119/1000000), (y3, -402827/10000000),
+      (y4, -149523/500000), (y5, 643273/1000000), (y6, -133059/500000)], (-78901003/50000000)⟩
+  | .ineq57 => ⟨[(azim2, -1), (y1, -297823/1000000), (y2, 6729/31250), (y3, -792439/10000000),
+      (y4, -211337/500000), (y5, 80927/125000), (y6, -207561/1000000)], (-77570029/50000000)⟩
+  | .ineq61 => ⟨[(azim, 1), (y1, -362519/1000000), (y2, 298691/1000000), (y3, 57413/200000),
+      (y4, -184157/200000), (y5, 190917/1000000), (y6, 54783/250000)], (60629891/100000000)⟩
+  | .ineq63 => ⟨[(azim2, -1), (y1, -186131/500000), (y2, 214849/1000000), (y3, -6551/40000),
+      (y4, -73377/250000), (y5, 164043/250000), (y6, -267157/1000000)], (-42584229/25000000)⟩
+  | .ineq68 => ⟨[(tau, -1), (y1, 37109/200000), (y2, 193139/1000000), (y3, 193139/1000000),
+      (y4, 42537/250000), (y5, 2639/20000), (y6, 2639/20000)], (20106401/10000000)⟩
+  | .ineq69 => ⟨[(azim, 1), (y1, -356217/1000000), (y2, 114733/500000), (y3, 114733/500000),
+      (y4, -949067/1000000), (y5, 86363/500000), (y6, 86363/500000)], (10603547/50000000)⟩
+  | .ineq73 => ⟨[(quadrilateralAzim, -1), (quadrilateralY1, 133/500), (quadrilateralY3, -59/200),
+      (quadrilateralY2, -57/100), (quadrilateralY6, -67/250), (quadrilateralY5, -77/200)],
+    ((-5687/2500) + ((-149/200) * s8M))⟩
+  | .ineq74 => ⟨[(quadrilateralAzim, -1), (quadrilateralY1, 133/500), (quadrilateralY2, -59/200),
+      (quadrilateralY3, -57/100), (quadrilateralY5, -67/250), (quadrilateralY6, -77/200)],
+    ((-5687/2500) + ((-149/200) * s8M))⟩
+  | .ineq75 => ⟨[(azim, -1), (y1, 133/500), (y3, -59/200), (y2, -57/100), (y4, 149/200),
+      (y6, -67/250), (y5, -77/200)], (-5687/2500)⟩
+  | .ineq76 => ⟨[(azim, -1), (y1, 133/500), (y2, -59/200), (y3, -57/100), (y4, 149/200),
+      (y5, -67/250), (y6, -77/200)], (-5687/2500)⟩
+  | .ineq79 => ⟨[(tau, -1), (y1, 1631/10000), (y2, 1631/10000), (y3, 1631/10000),
+      (y4, 2127/10000), (y5, 2127/10000), (y6, 2127/10000)], (5639/2500)⟩
+  | .ineq80 => ⟨[(azim, 1), (y1, -261/1000), (y2, 203/1000), (y3, 203/1000), (y4, -193/250),
+      (y5, 191/1000), (y6, 191/1000)], (371/500)⟩
+  | .ineq81 => ⟨[(azim, -1), (y1, 2357/10000), (y2, -2493/10000), (y3, -2493/10000),
+      (y4, 341/500), (y5, -607/2000), (y6, -607/2000)], (-8029/5000)⟩
+  | .ineq82 => ⟨[(azim, -1), (y1, 2/5), (y2, -6211/12500), (y3, -6211/12500), (y5, -6211/12500),
+      (y6, -6211/12500), (y4, 1)], ((-126951/25000) + (1 * s8M))⟩
+  | .ineq85 => ⟨[(tau, -1), (y5, 381/1000), (y6, 381/1000), (y4, -583/8000), (y1, 3533/25000),
+      (y2, 3533/50000), (y3, 3533/50000)], ((6154/3125) + ((-583/8000) * s8M))⟩
+  | .ineq86 => ⟨[(tau, -1), (y5, 53/1000), (y6, 53/1000), (y4, -583/8000)],
+    ((21/250) + ((-583/8000) * s8M))⟩
+  | .ineq95 => ⟨[(azim, -1), (y1, 1/10), (y2, -53/125), (y3, -53/125), (y4, 297/500),
+      (y5, -31/250), (y6, -31/250)], (-100173/50000)⟩
+  | .ineq96 => ⟨[(tau, -1)], (-2759/10000)⟩
+  | .ineq98 => ⟨[(LpVarX.inl (LpVar.rhazim triangle), -1), (y1, 433/500), (y2, -761/2000),
+      (y3, -761/2000), (y4, 841/1000), (y5, -501/1000), (y6, -501/1000)], (-4074/3125)⟩
+  | .ineq99 => ⟨[(azim2, -1), (y1, -1273/2000), (y2, 99/500), (y3, -44/125), (y4, -52/125),
+      (y5, 33/50), (y6, -71/1000)], (-31679/12500)⟩
+  | .ineq100 => ⟨[(azim, 1), (y2, 2213/10000), (y3, 2213/10000), (y5, 2213/10000),
+      (y6, 2213/10000), (y4, -913/1000), (y1, -91/125)], (-2231/6250)⟩
+  | .ineq101 => ⟨[(azim, -1), (y2, -207/500), (y3, -207/500), (y5, -207/500), (y6, -207/500),
+      (y4, 763/1000), (y1, 63/200)], (-29853/12500)⟩
+  | .ineq102 => ⟨[(tau, -1), (y5, 53/200), (y6, 53/200), (y4, 3/50), (y1, 4/25), (y2, 23/200),
+      (y3, 23/200)], (1182/625)⟩
+  | .ineq103 => ⟨[(tau, -1)], (-103/1000)⟩
+  | .ineq104 => ⟨[(quadrilateralAzim, -1), (quadrilateralY2, -289/500),
+      (quadrilateralY3, -289/500), (quadrilateralY5, -289/500), (quadrilateralY6, -289/500),
+      (quadrilateralY1, 27/50)], (-2817/500)⟩
+  | .ineq105 => ⟨[(dartAzim, -1), (LpVarX.inl (LpVar.y2 dart), -229/500),
+      (LpVarX.inl (LpVar.y3 dart), -229/500), (LpVarX.inl (LpVar.y5 dart), -229/500),
+      (LpVarX.inl (LpVar.y6 dart), -229/500), (LpVarX.inl (LpVar.y1 dart), 171/500)], (-489/100)⟩
+  | .ineq117 => ⟨[(azim, -1)], (-213/250)⟩
+  | .ineq118 => ⟨[(LpVarX.inl (LpVar.tau (g.faceOf quadrilateral)), -1)], (-467/1000)⟩
 
 
 /-! ## §1 Real sums and satisfactions -/

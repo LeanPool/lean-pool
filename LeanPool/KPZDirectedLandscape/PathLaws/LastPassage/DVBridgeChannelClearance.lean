@@ -47,28 +47,28 @@ theorem dv_channels_imply_order_wall_clearance
     (hl₁ : b * Real.sqrt T ≤ y 0 - l₁)
     (hv₀ : δ + b * Real.sqrt T / 2 ≤ v₀ - x (Fin.last n))
     (hv₁ : δ + b * Real.sqrt T / 2 ≤ v₁ - y (Fin.last n))
-    (hchannel : ∀ i u, |p i u - (x i + u.1 / T * (y i - x i))| <
+    (hchannel : ∀ i u, |p i u - (x i + u.val / T * (y i - x i))| <
       b * Real.sqrt T / 2) :
     (∀ i : Fin n, ∀ u, p i.castSucc u < p i.succ u) ∧
-    (∀ u, l₀ + u.1 / T * (l₁ - l₀) < p 0 u) ∧
-    (∀ u, δ ≤ (v₀ + u.1 / T * (v₁ - v₀)) - p (Fin.last n) u) := by
+    (∀ u, l₀ + u.val / T * (l₁ - l₀) < p 0 u) ∧
+    (∀ u, δ ≤ (v₀ + u.val / T * (v₁ - v₀)) - p (Fin.last n) u) := by
   have ha : 0 < b * Real.sqrt T / 2 := by positivity
   constructor
   · -- Adjacent interpolated gaps dominate the two channel deviations.
     intro i u
-    have hg := dv_affine_gap hT u.2 (hgap₀ i) (hgap₁ i)
+    have hg := dv_affine_gap hT u.property (hgap₀ i) (hgap₁ i)
     have hlow := (abs_lt.mp (hchannel i.castSucc u)).2
     have hhigh := (abs_lt.mp (hchannel i.succ u)).1
     linarith
   constructor
   · -- The lower endpoint margins keep the bottom path above the wall.
     intro u
-    have hg := dv_affine_gap hT u.2 hl₀ hl₁
+    have hg := dv_affine_gap hT u.property hl₀ hl₁
     have hc := (abs_lt.mp (hchannel 0 u)).1
     linarith
   · -- The exterior endpoint margins leave the requested clearance.
     intro u
-    have hg := dv_affine_gap hT u.2 hv₀ hv₁
+    have hg := dv_affine_gap hT u.property hv₀ hv₁
     have hc := (abs_lt.mp (hchannel (Fin.last n) u)).2
     linarith
 
@@ -77,16 +77,16 @@ Dauvergne–Virág Lemma 7.3, Step 3, equation (61). -/
 theorem dv_norm_channel_implies_pointwise {T a : ℝ} (hT : 0 < T)
     (x y : ℝ) (p : C(Icc (0 : ℝ) T, ℝ))
     (h : ‖p - brownianBridgePath hT x y 0‖ < a) :
-    ∀ u : Icc (0 : ℝ) T, |p u - (x + u.1 / T * (y - x))| < a := by
+    ∀ u : Icc (0 : ℝ) T, |p u - (x + u.val / T * (y - x))| < a := by
   intro u
   -- Evaluation is bounded by the supremum norm, and the zero-noise bridge is affine.
-  have hc : brownianBridgePath hT x y 0 u = x + u.1 / T * (y - x) := by
-    change (0 : ℝ) - ((u.1 - 0) / (T - 0)) * 0 + x +
-      ((u.1 - 0) / (T - 0)) * (y - x) = _
+  have hc : brownianBridgePath hT x y 0 u = x + u.val / T * (y - x) := by
+    change (0 : ℝ) - ((u.val - 0) / (T - 0)) * 0 + x +
+      ((u.val - 0) / (T - 0)) * (y - x) = _
     ring
   have hn := ContinuousMap.norm_coe_le_norm (p - brownianBridgePath hT x y 0) u
   apply lt_of_le_of_lt _ h
-  simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs, hc] using hn
+  simpa only [sub_apply, Real.norm_eq_abs, hc] using hn
 
 /-- The independent variance-two bridge channels obey the union bound in
 Dauvergne–Virág Lemma 7.3, equation (61), using
@@ -170,12 +170,12 @@ def dvBridgeChannels {n : ℕ} {T : ℝ} (hT : 0 < T) (b : ℝ)
 def dvBridgeAvoidance {n : ℕ} {T : ℝ} (l₀ l₁ : ℝ) :
     Set (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)) :=
   {p | (∀ i : Fin n, ∀ u, p i.castSucc u < p i.succ u) ∧
-    (∀ u, l₀ + u.1 / T * (l₁ - l₀) < p 0 u)}
+    (∀ u, l₀ + u.val / T * (l₁ - l₀) < p 0 u)}
 
 /-- Clearance from the upper affine chord in DV Lemma 7.3, equation (60). -/
 def dvBridgeClearance {n : ℕ} {T : ℝ} (δ v₀ v₁ : ℝ) :
     Set (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)) :=
-  {p | ∀ u, δ ≤ (v₀ + u.1 / T * (v₁ - v₀)) - p (Fin.last n) u}
+  {p | ∀ u, δ ≤ (v₀ + u.val / T * (v₁ - v₀)) - p (Fin.last n) u}
 
 /-- The channels imply avoidance and clearance in DV Lemma 7.3, Step 3,
 by `dv_norm_channel_implies_pointwise` and
@@ -192,7 +192,7 @@ theorem dvBridgeChannels_subset {n : ℕ} {T b δ : ℝ} (hT : 0 < T) (hb : 0 < 
       dvBridgeAvoidance l₀ l₁ ∩ dvBridgeClearance δ v₀ v₁ := by
   intro p hp
   -- Transfer each norm bound to its pointwise chord bound.
-  have hc : ∀ i u, |p i u - (x i + u.1 / T * (y i - x i))| <
+  have hc : ∀ i u, |p i u - (x i + u.val / T * (y i - x i))| <
       b * Real.sqrt T / 2 := fun i => dv_norm_channel_implies_pointwise hT (x i) (y i) (p i) (hp i)
   -- The interpolated gaps give order, lower-wall avoidance and clearance.
   obtain ⟨ho, hl, hv⟩ := dv_channels_imply_order_wall_clearance hT hb x y l₀ l₁ v₀ v₁ p
@@ -214,7 +214,7 @@ theorem measurableSet_dvBridgeClearance {n : ℕ} {T δ v₀ v₁ : ℝ} :
     MeasurableSet (dvBridgeClearance (n := n) (T := T) δ v₀ v₁) := by
   -- Intersect the closed clearance inequalities over time.
   have he : dvBridgeClearance (n := n) (T := T) δ v₀ v₁ = (⋂ u : Icc (0 : ℝ) T,
-    {p : Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ) | δ ≤ (v₀ + u.1 / T * (v₁ - v₀)) - p (Fin.last n) u})
+    {p : Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ) | δ ≤ (v₀ + u.val / T * (v₁ - v₀)) - p (Fin.last n) u})
       := by
     ext p; simp [dvBridgeClearance]
   rw [he]
@@ -224,7 +224,7 @@ theorem measurableSet_dvBridgeClearance {n : ℕ} {T δ v₀ v₁ : ℝ} :
 `PathLaws.DL.measurableSet_physical_avoiding` (DV Lemma 7.3, Step 3). -/
 theorem measurableSet_dvBridgeAvoidance {n : ℕ} {T l₀ l₁ : ℝ} :
     MeasurableSet (dvBridgeAvoidance (n := n) (T := T) l₀ l₁) := by
-  let wall : C(Icc (0 : ℝ) T, ℝ) := ⟨fun u => l₀ + u.1 / T * (l₁ - l₀), by fun_prop⟩
+  let wall : C(Icc (0 : ℝ) T, ℝ) := ⟨fun u => l₀ + u.val / T * (l₁ - l₀), by fun_prop⟩
   -- Adjacent order is strict monotonicity; the bottom-wall bound extends to all rows.
   have he : dvBridgeAvoidance (n := n) (T := T) l₀ l₁ =
       {p | (∀ i u, wall u < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} := by

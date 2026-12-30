@@ -225,9 +225,9 @@ private theorem card_mod_roots_le (R : NSubring T) (t : T)
     have h_inner :
         ∀ (x : ↑C_main),
         Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),
-        ⋃ (_ : Polynomial.map (φ x.1) f ≠ 0),
-          (fun α => liftQ x.1 α - t) ''
-            {α | (Polynomial.map (φ x.1) f).IsRoot α}) ≤
+        ⋃ (_ : Polynomial.map (φ x.val) f ≠ 0),
+          (fun α => liftQ x.val α - t) ''
+            {α | (Polynomial.map (φ x.val) f).IsRoot α}) ≤
         Cardinal.mk R.carrier := by
       intro ⟨P, hP⟩
       calc Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),
@@ -552,7 +552,7 @@ theorem close_up_aux_no_common_nonzero
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -571,13 +571,13 @@ theorem close_up_aux_no_common_nonzero
     (ha_zero : (a : T) ≠ 0)
     (hI_s'_bot : Ideal.map R.carrier.subtype (span (↑s' : Set R.carrier)) ≠ ⊥) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   by_cases hM_bot : IsLocalRing.maximalIdeal T = ⊥
   · refine ⟨R, ⟨le_refl _, fun r hr => hr, le_max_right _ _⟩, le_refl _, ?_⟩
     have h_id : Subring.inclusion (le_refl R.carrier) = RingHom.id R.carrier :=
       RingHom.ext fun x => Subtype.ext rfl
-    change (⟨(c : T), le_refl R.carrier c.2⟩ : R.carrier) ∈
+    change (⟨(c : T), le_refl R.carrier c.property⟩ : R.carrier) ∈
       Ideal.map (Subring.inclusion (le_refl R.carrier)) (span (↑s : Set R.carrier))
     rw [h_id, Ideal.map_id]
     have ha_unit : IsUnit a := by
@@ -598,7 +598,7 @@ theorem close_up_aux_no_common_nonzero
   have hle₁ := hAext₁.le
   -- Step 5: Form rem in S₁
   have hrem_in_S₁ : (c : T) - t' * (a : T) ∈ S₁.carrier :=
-    S₁.carrier.sub_mem (hle₁ c.2) (S₁.carrier.mul_mem ht'_S₁ (hle₁ a.2))
+    S₁.carrier.sub_mem (hle₁ c.property) (S₁.carrier.mul_mem ht'_S₁ (hle₁ a.property))
   let rem₁ : S₁.carrier := ⟨(c : T) - t' * (a : T), hrem_in_S₁⟩
   have : DecidableEq S₁.carrier := Classical.decEq _
   let liftR₁ := Subring.inclusion hle₁
@@ -628,7 +628,7 @@ theorem close_up_aux_no_common_nonzero
   rw [hs_insert, Finset.coe_insert, Ideal.span_insert, Ideal.map_sup]
   -- c = t'*a + rem in S₂; show each piece is in the right summand
   refine Submodule.mem_sup.mpr
-    ⟨⟨t', hle₂ ht'_S₁⟩ * ⟨(a : T), (le_trans hle₁ hle₂) a.2⟩, ?_,
+    ⟨⟨t', hle₂ ht'_S₁⟩ * ⟨(a : T), (le_trans hle₁ hle₂) a.property⟩, ?_,
      ⟨(c : T) - t' * (a : T), hle₂ hrem_in_S₁⟩, ?_, ?_⟩
   · rw [Ideal.map_span, Set.image_singleton]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
@@ -636,7 +636,7 @@ theorem close_up_aux_no_common_nonzero
     have hcomp₂ : (Subring.inclusion hle₂).comp liftR₁ =
         Subring.inclusion (le_trans hle₁ hle₂) :=
       RingHom.ext fun _ => rfl
-    change ⟨(rem₁ : T), hle₂ rem₁.2⟩ ∈
+    change ⟨(rem₁ : T), hle₂ rem₁.property⟩ ∈
       Ideal.map (Subring.inclusion hle₂)
         (span (↑(s'.image liftR₁) : Set S₁.carrier)) at hrem₂
     rw [Finset.coe_image, ← Ideal.map_span, Ideal.map_map, hcomp₂] at hrem₂
@@ -659,7 +659,7 @@ theorem close_up_aux_no_common
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -672,7 +672,7 @@ theorem close_up_aux_no_common
     (hs'_card : s'.card ≤ n'' + 1 + 1)
     (hgcd : ¬∃ p : R.carrier, Prime p ∧ ∀ x ∈ s', p ∣ x) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   -- No common factor in s': hno_common_prime holds by classical logic
   have hno_common_prime : ∀ (p : R.carrier), Prime p → ¬(∀ x ∈ s', p ∣ x) :=
@@ -709,7 +709,7 @@ theorem close_up_aux_no_common
       have h_id : Subring.inclusion (le_refl R.carrier) = RingHom.id R.carrier :=
         RingHom.ext fun x => Subtype.ext rfl
       have hcR := close_up_dvd R a c hc_aT
-      change (⟨(c : T), le_refl R.carrier c.2⟩ : R.carrier) ∈
+      change (⟨(c : T), le_refl R.carrier c.property⟩ : R.carrier) ∈
         Ideal.map (Subring.inclusion (le_refl R.carrier)) (span (↑s : Set R.carrier))
       rw [h_id, Ideal.map_id, hs_insert, Finset.coe_insert]
       exact Ideal.span_mono

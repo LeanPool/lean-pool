@@ -624,9 +624,12 @@ theorem codeCell_code_codeMenusE
     rw [length_codeMenusE]; exact (e β).isLt
   have hb : (menu (codeMenusE e side k₀)).Below K := fun x hx =>
     (menu_codeMenusE_below e side k₀ x hx).trans_le hK
-  have := codeCell_code (codeMenusE e side k₀) (codeMenusE_isPackage e side k₀)
+  have hget : (codeMenusE e side k₀)[(e β : ℕ)]'hk =
+      menu (codeCellMenuE e side β (k₀ + off (codeMenuSizesE e side) (e β))) :=
+    getElem_codeMenusE e side k₀ β hk
+  rw [← hget]
+  exact codeCell_code (codeMenusE e side k₀) (codeMenusE_isPackage e side k₀)
     (menu_codeMenusE_isPackage e side k₀) K hb (e β) hk f hf P ts ℓ u w y k₁ Δ hlin
-  rwa [getElem_codeMenusE e side k₀ β hk] at this
 
 end Enum
 

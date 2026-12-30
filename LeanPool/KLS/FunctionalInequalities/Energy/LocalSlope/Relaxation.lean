@@ -132,7 +132,7 @@ theorem energy_le_asymptoticLipschitz (ν : ProbabilityMeasure V) (f : V → ℝ
     energy ν f ≤ AsymptoticLipschitz.energy ν f := by
   unfold energy AsymptoticLipschitz.energy
   refine lintegral_mono fun x ↦ ?_
-  exact ENNReal.pow_le_pow_left (apply_le_asymptoticLipschitz f x)
+  exact pow_le_pow_left (apply_le_asymptoticLipschitz f x) 2
 
 omit [InnerProductSpace ℝ V] [CompleteSpace V] [BorelSpace V] [SecondCountableTopology V]
   [FiniteDimensional ℝ V] in
@@ -150,23 +150,23 @@ theorem Admissible.of_asymptoticLipschitz {ν : ProbabilityMeasure V} {f : V →
 loses nothing. -/
 def preEnergy (ν : ProbabilityMeasure V) : PreEnergy (Lp ℝ 2 (ν : Measure V)) where
   Test := {f : V → ℝ // Admissible ν f}
-  toAmbient f := f.2.memLp_two.toLp f.1
-  energy f := (energy ν f.1).toNNReal
+  toAmbient f := f.property.memLp_two.toLp f.val
+  energy f := (energy ν f.val).toNNReal
 
 omit [InnerProductSpace ℝ V] [CompleteSpace V] [BorelSpace V] [SecondCountableTopology V]
   [FiniteDimensional ℝ V] in
 /-- The ambient realization of a local-slope test is its `L²(ν)` class. -/
 @[simp]
 theorem preEnergy_toAmbient (ν : ProbabilityMeasure V) (f : {f : V → ℝ // Admissible ν f}) :
-    (preEnergy ν).toAmbient f = f.2.memLp_two.toLp f.1 :=
+    (preEnergy ν).toAmbient f = f.property.memLp_two.toLp f.val :=
   rfl
 
 omit [InnerProductSpace ℝ V] [CompleteSpace V] [BorelSpace V] [SecondCountableTopology V]
   [FiniteDimensional ℝ V] in
 /-- The pre-energy of a local-slope test is its squared local-slope integral. -/
 theorem coe_preEnergy_energy (ν : ProbabilityMeasure V) (f : {f : V → ℝ // Admissible ν f}) :
-    ((preEnergy ν).energy f : ℝ≥0∞) = energy ν f.1 :=
-  ENNReal.coe_toNNReal f.2.finite_energy
+    ((preEnergy ν).energy f : ℝ≥0∞) = energy ν f.val :=
+  ENNReal.coe_toNNReal f.property.finite_energy
 
 /-- The sequential `L²(ν)` relaxation of the squared local-slope energy over locally Lipschitz
 tests.  Twice the metric Cheeger energy in the Blueprint normalization; see `Cheeger.energy`. -/
@@ -242,8 +242,8 @@ variable {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Complete
 /-- The finite squared asymptotic-Lipschitz pre-energy, realized in real `L²(ν)`. -/
 def preEnergy (ν : ProbabilityMeasure V) : PreEnergy (Lp ℝ 2 (ν : Measure V)) where
   Test := {f : V → ℝ // Admissible ν f}
-  toAmbient f := f.2.memLp_two.toLp f.1
-  energy f := (energy ν f.1).toNNReal
+  toAmbient f := f.property.memLp_two.toLp f.val
+  energy f := (energy ν f.val).toNNReal
 
 /-- The sequential `L²(ν)` relaxation of the squared asymptotic-Lipschitz energy.  This is the
 alternative Cheeger convention; it is not the selected one. -/
@@ -266,8 +266,9 @@ theorem relaxation_le_asymptoticLipschitz (ν : ProbabilityMeasure V)
     relaxation ν f ≤ AsymptoticLipschitz.relaxation ν f := by
   have h := (AsymptoticLipschitz.preEnergy ν).sequentialRelaxation_comp_le
     (preEnergy ν) id continuous_id
-    (fun f' ↦ ⟨⟨f'.1, Admissible.of_asymptoticLipschitz f'.2⟩, rfl,
-      ENNReal.toNNReal_mono f'.2.finite_energy (energy_le_asymptoticLipschitz ν f'.1)⟩) f
+    (fun f' ↦ ⟨⟨f'.val, Admissible.of_asymptoticLipschitz f'.property⟩, rfl,
+      ENNReal.toNNReal_mono f'.property.finite_energy
+        (energy_le_asymptoticLipschitz ν f'.val)⟩) f
   exact h
 
 

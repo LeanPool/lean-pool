@@ -49,7 +49,7 @@ lemma HasBoundedCoveringNumber.ediam_le
   rcases eq_or_ne (Metric.ediam A) 0 with h0 | h0
   · simp [h0]
   have hA : A.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     rintro rfl
     simp at h0
   have hε : ((Metric.ediam A).toNNReal : ℝ≥0∞) = Metric.ediam A :=
@@ -121,7 +121,7 @@ lemma isCoverWithBoundedCoveringNumber_Ico_nnreal :
       simp only [Set.mem_image, Set.mem_Ico, zero_le, true_and]
       refine ⟨fun ⟨y, hy, hy_eq⟩ ↦ ?_, fun h ↦ ?_⟩
       · rw [← hy_eq]
-        exact ⟨y.2, hy⟩
+        exact ⟨y.val_nonneg, hy⟩
       · exact ⟨⟨x, h.1⟩, h.2, rfl⟩
     -- todo : extract that have as a lemma
     have h_diam : Metric.ediam (Set.Ico (0 : ℝ≥0) (n + 1)) = n + 1 := by

@@ -26,14 +26,14 @@ open scoped NNReal
 namespace AhlbergHoffman.Strict.AllPairs
 
 theorem muMax_nonneg (μ : PlaneNorm) : 0 ≤ muMax μ :=
-  (apply_nonneg μ.1 _).trans (le_max_left _ _)
+  (apply_nonneg μ.val _).trans (le_max_left _ _)
 
-theorem seminorm_le_muMax (μ : PlaneNorm) (x : Plane) : μ.1 x ≤ muMax μ * planeL1 x := by
+theorem seminorm_le_muMax (μ : PlaneNorm) (x : Plane) : μ.val x ≤ muMax μ * planeL1 x := by
   have he0 : Convex.e0 = toPlane (1, 0) := by apply (Convex.eq_iff _ _).2; simp [Convex.e0, toPlane]
   have he1 : Convex.e1 = toPlane (0, 1) := by apply (Convex.eq_iff _ _).2; simp [Convex.e1, toPlane]
-  calc μ.1 x = μ.1 (x 0 • Convex.e0 + x 1 • Convex.e1) := by rw [← Convex.decomp x]
-    _ ≤ μ.1 (x 0 • Convex.e0) + μ.1 (x 1 • Convex.e1) := map_add_le_add _ _ _
-    _ = |x 0| * μ.1 (toPlane (1, 0)) + |x 1| * μ.1 (toPlane (0, 1)) := by
+  calc μ.val x = μ.val (x 0 • Convex.e0 + x 1 • Convex.e1) := by rw [← Convex.decomp x]
+    _ ≤ μ.val (x 0 • Convex.e0) + μ.val (x 1 • Convex.e1) := map_add_le_add _ _ _
+    _ = |x 0| * μ.val (toPlane (1, 0)) + |x 1| * μ.val (toPlane (0, 1)) := by
       rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs, he0, he1]
     _ ≤ |x 0| * muMax μ + |x 1| * muMax μ := add_le_add
       (mul_le_mul_of_nonneg_left (le_max_left _ _) (abs_nonneg _))
@@ -49,11 +49,11 @@ theorem planeL1_adj {u v : ℤ × ℤ} (h : grid.Adj u v) : planeL1 (toPlane v -
   exact_mod_cast hh'
 
 theorem seminorm_adj_le (μ : PlaneNorm) {u v : ℤ × ℤ} (h : grid.Adj u v) :
-    μ.1 (toPlane v - toPlane u) ≤ muMax μ := by
+    μ.val (toPlane v - toPlane u) ≤ muMax μ := by
   simpa only [planeL1_adj h, mul_one] using seminorm_le_muMax μ (toPlane v - toPlane u)
 
 theorem representation_start_distance_le (μ : PlaneNorm) {x : MetricGraphPoint}
-    (r : MetricGraph.Representation x) : μ.1 (x.val - toPlane r.startVertex) ≤ muMax μ := by
+    (r : MetricGraph.Representation x) : μ.val (x.val - toPlane r.startVertex) ≤ muMax μ := by
   have heq : x.val - toPlane r.startVertex =
       (r.fraction : ℝ) • (toPlane r.endVertex - toPlane r.startVertex) := by
     rw [r.point_eq, AffineMap.lineMap_apply_module']
@@ -63,7 +63,7 @@ theorem representation_start_distance_le (μ : PlaneNorm) {x : MetricGraphPoint}
     (mul_le_of_le_one_left (muMax_nonneg μ) r.fraction.property.2)
 
 theorem representation_end_distance_le (μ : PlaneNorm) {x : MetricGraphPoint}
-    (r : MetricGraph.Representation x) : μ.1 (x.val - toPlane r.endVertex) ≤ muMax μ := by
+    (r : MetricGraph.Representation x) : μ.val (x.val - toPlane r.endVertex) ≤ muMax μ := by
   have heq : x.val - toPlane r.endVertex =
       (1 - (r.fraction : ℝ)) • (toPlane r.startVertex - toPlane r.endVertex) := by
     rw [r.point_eq, AffineMap.lineMap_apply_module]
@@ -75,7 +75,7 @@ theorem representation_end_distance_le (μ : PlaneNorm) {x : MetricGraphPoint}
 
 theorem representation_endpoint_distance_le (μ : PlaneNorm) {x : MetricGraphPoint}
     (r : MetricGraph.Representation x) {u : ℤ × ℤ}
-    (hu : u = r.startVertex ∨ u = r.endVertex) : μ.1 (x.val - toPlane u) ≤ muMax μ := by
+    (hu : u = r.startVertex ∨ u = r.endVertex) : μ.val (x.val - toPlane u) ≤ muMax μ := by
   rcases hu with rfl | rfl
   · exact representation_start_distance_le μ r
   · exact representation_end_distance_le μ r
@@ -84,16 +84,16 @@ theorem norm_comparison_endpoints (μ : PlaneNorm) {x y : MetricGraphPoint}
     (rx : MetricGraph.Representation x) (ry : MetricGraph.Representation y)
     {u v : ℤ × ℤ} (hu : u = rx.startVertex ∨ u = rx.endVertex)
     (hv : v = ry.startVertex ∨ v = ry.endVertex) :
-    μ.1 (y.val - x.val) ≤ μ.1 (toPlane v - toPlane u) + 2 * muMax μ := by
+    μ.val (y.val - x.val) ≤ μ.val (toPlane v - toPlane u) + 2 * muMax μ := by
   have hx := representation_endpoint_distance_le μ rx hu
   have hy := representation_endpoint_distance_le μ ry hv
   have heq : y.val - x.val = (y.val - toPlane v) +
       (toPlane v - toPlane u) + (toPlane u - x.val) := by abel
-  have h : μ.1 ((y.val - toPlane v) + (toPlane v - toPlane u) + (toPlane u - x.val)) ≤
-      μ.1 (y.val - toPlane v) + μ.1 (toPlane v - toPlane u) + μ.1 (toPlane u - x.val) :=
-    (map_add_le_add μ.1 _ _).trans (add_le_add (map_add_le_add μ.1 _ _) le_rfl)
+  have h : μ.val ((y.val - toPlane v) + (toPlane v - toPlane u) + (toPlane u - x.val)) ≤
+      μ.val (y.val - toPlane v) + μ.val (toPlane v - toPlane u) + μ.val (toPlane u - x.val) :=
+    (map_add_le_add μ.val _ _).trans (add_le_add (map_add_le_add μ.val _ _) le_rfl)
   rw [heq]
-  have hneg : μ.1 (toPlane u - x.val) = μ.1 (x.val - toPlane u) := by
+  have hneg : μ.val (toPlane u - x.val) = μ.val (x.val - toPlane u) := by
     rw [← neg_sub x.val (toPlane u), map_neg_eq_map]
   rw [hneg] at h
   linarith only [h, hx, hy]
@@ -104,8 +104,8 @@ theorem metricGraph_lower_of_vertex_lower (μ : PlaneNorm) (ω : Config)
     {t : ℝ} (ht : 0 ≤ t)
     (hvertex : ∀ u v : ℤ × ℤ, (u = rx.startVertex ∨ u = rx.endVertex) →
       (v = ry.startVertex ∨ v = ry.endVertex) →
-      μ.1 (toPlane v - toPlane u) - t ≤ (passageTime ω u v : ℝ)) :
-    μ.1 (y.val - x.val) - t - 2 * muMax μ ≤ (metricGraphPassageTime ω x y : ℝ) := by
+      μ.val (toPlane v - toPlane u) - t ≤ (passageTime ω u v : ℝ)) :
+    μ.val (y.val - x.val) - t - 2 * muMax μ ≤ (metricGraphPassageTime ω x y : ℝ) := by
   by_cases he : s(rx.startVertex, rx.endVertex) = s(ry.startVertex, ry.endVertex)
   · have hseg := MetricGraph.segment_eq_of_edge_eq he
     have hy : y.val ∈ segment ℝ (toPlane rx.startVertex) (toPlane rx.endVertex) := by
@@ -120,7 +120,7 @@ theorem metricGraph_lower_of_vertex_lower (μ : PlaneNorm) (ω : Config)
     have habs : |s - (rx.fraction : ℝ)| ≤ 1 := abs_le.2 ⟨by linarith only [hs.1,
       rx.fraction.property.2],
       by linarith only [hs.2, rx.fraction.property.1]⟩
-    have hmu : μ.1 (y.val - x.val) ≤ muMax μ := by
+    have hmu : μ.val (y.val - x.val) ≤ muMax μ := by
       rw [hd, map_smul_eq_mul, Real.norm_eq_abs]
       exact (mul_le_mul_of_nonneg_left (seminorm_adj_le μ rx.adjacent) (abs_nonneg _)).trans
         (mul_le_of_le_one_left (muMax_nonneg μ) habs)
@@ -136,7 +136,7 @@ theorem metricGraph_lower_of_vertex_lower (μ : PlaneNorm) (ω : Config)
         (ry.point_eq ▸ lineMap_mem_segment ℝ _ _ ry.fraction.property) he
     have hb : ∀ u v, (u = rx.startVertex ∨ u = rx.endVertex) →
         (v = ry.startVertex ∨ v = ry.endVertex) →
-        μ.1 (y.val - x.val) - t - 2 * muMax μ ≤ (passageTime ω u v : ℝ) := by
+        μ.val (y.val - x.val) - t - 2 * muMax μ ≤ (passageTime ω u v : ℝ) := by
       intro u v hu hv
       have h := norm_comparison_endpoints μ rx ry hu hv
       have hv' := hvertex u v hu hv

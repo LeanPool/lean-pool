@@ -179,12 +179,12 @@ theorem scLargeUpper_center_sum (μ : PtNorm 1) (n k : ℕ) (y : ℤ)
     let t := (y : ℝ) / n
     ∑ i : Fin k, (scLargeUpperLength n k i : ℝ) *
       slopeCost μ ((scLargeUpperHeight k y i : ℝ) / scLargeUpperLength n k i) ≤
-        (n : ℝ) * slopeCost μ t + (k : ℝ) * (3 * μ.1 (pt2 0 1)) := by
+        (n : ℝ) * slopeCost μ t + (k : ℝ) * (3 * μ.val (pt2 0 1)) := by
   intro t
   let s (i : Fin k) := scLargeUpperLength n k i
   let j (i : Fin k) := scLargeUpperHeight k y i
   have hc : ∀ i : Fin k, (s i : ℝ) * slopeCost μ ((j i : ℝ) / s i) ≤
-      (s i : ℝ) * slopeCost μ t + 3 * μ.1 (pt2 0 1) := by
+      (s i : ℝ) * slopeCost μ t + 3 * μ.val (pt2 0 1) := by
     intro i
     obtain ⟨hsi, _, _, _, hres⟩ := scLargeUpper_step_bounds n k y i hn ht
     have hs : 0 < (s i : ℝ) := by exact_mod_cast (zero_lt_one.trans_le hsi)
@@ -194,8 +194,8 @@ theorem scLargeUpper_center_sum (μ : PtNorm 1) (n k : ℕ) (y : ℤ)
       rw [← abs_of_pos hs, ← abs_mul, abs_of_pos hs]
       congr 1
       rw [mul_sub, mul_div_cancel₀ _ hs.ne', mul_comm (s i : ℝ) t]
-    rw [mul_left_comm (s i : ℝ) (μ.1 (pt2 0 1)), hscale, mul_sub] at hh
-    have hm := mul_le_mul_of_nonneg_left hres (apply_nonneg μ.1 (pt2 0 1))
+    rw [mul_left_comm (s i : ℝ) (μ.val (pt2 0 1)), hscale, mul_sub] at hh
+    have hm := mul_le_mul_of_nonneg_left hres (apply_nonneg μ.val (pt2 0 1))
     linarith only [hh, hm]
   have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hc i)
   rw [Finset.sum_add_distrib, ← Finset.sum_mul, scLargeUpper_length_sum n k hn,

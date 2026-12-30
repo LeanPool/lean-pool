@@ -233,14 +233,14 @@ def TopologicalSpinStructure.pullback (S : TopologicalSpinStructure m E o hm hP)
       continuous_induced_dom.comp (continuous_induced_dom.comp S.frameMap.continuous)
     apply continuous_induced_rng.mpr
     apply continuous_induced_rng.mpr
-    refine continuous_subtype_val.fst.prodMk (continuous_pi fun i ↦ ?_)
+    refine continuous_subtypeVal.fst.prodMk (continuous_pi fun i ↦ ?_)
     rw [(inducing_pullbackTotalSpaceEmbedding RealModel E f).continuous_iff]
     change Continuous (fun q : Q ↦
       (q.val.1, (⟨f q.val.1,
         S.frame q.val.2 (f q.val.1) q.property.symm
           (EuclideanSpace.basisFun (Fin (2 * m)) ℝ i)⟩ : TotalSpace RealModel E)))
-    refine continuous_subtype_val.fst.prodMk ?_
-    exact (((continuous_apply i).comp hc.snd).comp continuous_subtype_val.snd).congr
+    refine continuous_subtypeVal.fst.prodMk ?_
+    exact (((continuous_apply i).comp hc.snd).comp continuous_subtypeVal.snd).congr
       (fun q ↦ (hframe q.val.2 (f q.val.1) q.property.symm
         (EuclideanSpace.basisFun (Fin (2 * m)) ℝ i)).symm)
   -- Retaining the new base makes the lifted-frame comparison injective even when f is not.
@@ -271,10 +271,10 @@ def TopologicalSpinStructure.pullback (S : TopologicalSpinStructure m E o hm hP)
           · rfl
           · exact (hL _).trans z.property.symm
         · rfl
-      continuous_toFun := (hF.prodMk continuous_subtype_val.snd).subtype_mk _
+      continuous_toFun := (hF.prodMk continuous_subtypeVal.snd).subtype_mk _
       continuous_invFun :=
-        ((hcolumns.fst.comp continuous_subtype_val.fst).prodMk
-          continuous_subtype_val.snd).subtype_mk _ }
+        ((hcolumns.fst.comp continuous_subtypeVal.fst).prodMk
+          continuous_subtypeVal.snd).subtype_mk _ }
   refine @TopologicalSpinStructure.mk m X Q ((f : X → B) *ᵖ E)
     inferInstance inferInstance inferInstance inferInstance inferInstance (fun x ↦ o (f x))
     inferInstance inferInstance _ inferInstance pullbackVector pullbackRiemannian hm _

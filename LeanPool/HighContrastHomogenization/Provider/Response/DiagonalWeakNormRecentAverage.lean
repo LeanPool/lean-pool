@@ -62,7 +62,7 @@ theorem diagonalWeak_child_difference_energy_eq_responseAverage
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x)
           (blockMatVecMul
-            (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+            (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x))) =
       4 * (responseJ (adaptedDomainAt hq k w)
@@ -93,7 +93,7 @@ theorem diagonalWeak_recent_energy_eq_response_deficit
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x)))) =
       4 * (avsum (alignedIndex q k t) (fun w =>
@@ -111,7 +111,7 @@ theorem diagonalWeak_recent_energy_eq_response_deficit
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x))) =
         4 * (responseJ (adaptedDomainAt hq k w)
@@ -135,7 +135,7 @@ theorem diagonalWeak_recent_energy_eq_response_deficit
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x)
           (blockMatVecMul
-            (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+            (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)))) =
         avsum Z (fun w => 4 *
@@ -253,7 +253,7 @@ theorem diagonalWeak_recent_difference_energy_eq
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x)))) =
       2 * blockVecDot ((-p, r) : BlockVec d)

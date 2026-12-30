@@ -328,7 +328,7 @@ theorem rationalMatrix_inverse_bounds {n d : ℕ} (hnd : n ≤ d)
           (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left (Nat.add_le_add_right hnd 1) 4))
       _ = _ := by
         have he : 2 * (d + 1 : ℝ) ^ 4 = ((2 * (d + 1) ^ 4 : ℕ) : ℝ) := by push_cast; rfl
-        rw [he, Real.exp_nat_mul, Real.exp_log (by linarith : 0 < 2 * B)]
+        rw [he, Real.exp_natCast_mul, Real.exp_log (by linarith : 0 < 2 * B)]
   constructor
   · intro i j
     apply le_trans _ htotal
@@ -387,7 +387,7 @@ theorem rational_pivot_minor {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
       simpa only [Fintype.card_fin] using
         (show LinearIndependent ℚ (C.submatrix rows id).row from hrows).rank_matrix
     have hsame : (C.submatrix rows id).rank = C.rank := by
-      rw [Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_row]
+      rw [← Matrix.finrank_span_range_row, ← Matrix.finrank_span_range_row]
       exact congrArg (fun S : Submodule ℚ (Fin r → ℚ) => Module.finrank ℚ S) hrowspan
     omega
   subst s
@@ -520,7 +520,7 @@ theorem dimension_sq_le_rational_budget (d : ℕ) {B : ℝ} (hB : 2 ≤ B) :
         (by nlinarith [Nat.zero_le (d ^ 4), Nat.zero_le (d ^ 3), Nat.zero_le (d ^ 2)])
     _ = _ := by
       have he : 2 * (d + 1 : ℝ) ^ 4 = ((2 * (d + 1) ^ 4 : ℕ) : ℝ) := by push_cast; rfl
-      rw [he, Real.exp_nat_mul, Real.exp_log (by linarith : 0 < 2 * B)]
+      rw [he, Real.exp_natCast_mul, Real.exp_log (by linarith : 0 < 2 * B)]
 
 /-- Blueprint `lem:rational-linear`: every rational matrix has a rational
 right inverse on its range, with uniformly bounded height and Euclidean
@@ -576,7 +576,7 @@ theorem rationalMatrix_rightInverse_bounds {m n d : ℕ} (hm : m ≤ d) (hn : n 
 theorem height_le_rational_budget (d : ℕ) {B : ℝ} (hB : 2 ≤ B) :
     B ≤ Real.exp (2 * (d + 1 : ℝ) ^ 4 * Real.log (2 * B)) := by
   have he : 2 * (d + 1 : ℝ) ^ 4 = ((2 * (d + 1) ^ 4 : ℕ) : ℝ) := by push_cast; rfl
-  rw [he, Real.exp_nat_mul, Real.exp_log (by linarith : 0 < 2 * B)]
+  rw [he, Real.exp_natCast_mul, Real.exp_log (by linarith : 0 < 2 * B)]
   exact (show B ≤ 2 * B by linarith).trans
     (le_self_pow₀ (by linarith : 1 ≤ 2 * B) (by positivity))
 
@@ -880,7 +880,7 @@ theorem rationalRowProjection_bounds {r n d : ℕ} (hr : r ≤ d) (hn : n ≤ d)
         linarith
       _ = _ := by
         have he : 4 * (d + 1 : ℝ) ^ 4 = ((4 * (d + 1) ^ 4 : ℕ) : ℝ) := by push_cast; rfl
-        rw [he, Real.exp_nat_mul, Real.exp_log (by linarith : 0 < 2 * B)]
+        rw [he, Real.exp_natCast_mul, Real.exp_log (by linarith : 0 < 2 * B)]
   · rw [rationalRowProjection_eq_starProjection S hlin]
     exact Submodule.starProjection_norm_le _
 
@@ -2224,7 +2224,7 @@ theorem realMatrixOperator_range {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
     funext i
     ext j
     simp [realMatrixOperator, Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply,
-      Matrix.mulVec, dotProduct, Pi.single_apply]
+      Matrix.mulVec, dotProduct]
   simp only [Function.comp_def] at h
   rw [he] at h
   exact h.symm
@@ -2433,7 +2433,7 @@ theorem real_matrix_mul_entry_eq_row_inner {r n k : ℕ}
       (realMatrixOperator V (EuclideanSpace.basisFun (Fin k) ℝ j)) := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, realMatrixOperator,
     Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply, Matrix.mulVec,
-    dotProduct, Matrix.mul_apply, Pi.single_apply, mul_comm]
+    dotProduct, Matrix.mul_apply, mul_comm]
 
 /-- Symmetric part of a real matrix. -/
 noncomputable def realSymmetricPart {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) :
@@ -2474,7 +2474,7 @@ theorem realMatrixOperator_basis_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
       WithLp.toLp 2 (A.col j) := by
   ext i
   simp [realMatrixOperator, Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply,
-    Matrix.mulVec, dotProduct, Pi.single_apply]
+    Matrix.mulVec, dotProduct]
 
 theorem realMatrix_abs_entry_le_norm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i j) :
     |A i j| ≤ ‖realMatrixOperator A‖ := by

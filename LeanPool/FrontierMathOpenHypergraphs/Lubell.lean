@@ -45,15 +45,15 @@ noncomputable def lubellCap (t : ℕ) : Fin t → ℕ := Function.const (Fin t) 
 def supportPatternEmbedding {t j : ℕ} (hj : 2 ≤ j) :
     {S // S ∈ (((Finset.univ : Finset (Fin t)).powersetCard j).val)} ↪ SupportPattern t where
   toFun := fun S =>
-    ⟨S.1, by
-      have hmem : S.1 ∈ (Finset.univ : Finset (Fin t)).powersetCard j := by
+    ⟨S.val, by
+      have hmem : S.val ∈ (Finset.univ : Finset (Fin t)).powersetCard j := by
         simp
-      have hcard : S.1.card = j := (Finset.mem_powersetCard.mp hmem).2
+      have hcard : S.val.card = j := (Finset.mem_powersetCard.mp hmem).2
       omega
     ⟩
   inj' := by
     intro a b h
-    exact Subtype.ext <| congrArg (fun x : SupportPattern t => x.1) h
+    exact Subtype.ext <| congrArg (fun x : SupportPattern t => x.val) h
 
 /-- All support patterns of size `j` on `[t]`, each occurring once. -/
 noncomputable def supportPatternsOfCard (t j : ℕ) : Multiset (SupportPattern t) :=
@@ -102,7 +102,7 @@ private lemma omegaCount_le_card_filter {t : ℕ}
     (F : Multiset (SupportPattern t)) (T I : Finset (Fin t)) :
     omegaCount F T I ≤ F.card := by
   change ((Finset.univ : Finset (Fin F.card)).filter fun s =>
-      (supportPatternAt F s).1 ⊆ T ∧ ((supportPatternAt F s).1 ∩ I).card = 1).card ≤ F.card
+      (supportPatternAt F s).val ⊆ T ∧ ((supportPatternAt F s).val ∩ I).card = 1).card ≤ F.card
   calc ((Finset.univ.filter _).card : ℕ) ≤ Finset.univ.card := Finset.card_filter_le _ _
     _ = F.card := by simp [Fintype.card_fin]
 
@@ -135,7 +135,7 @@ private lemma omegaCount_eq_zero_of_sdiff_empty {t : ℕ}
   have hSI : supportSetAt F s ∩ I = supportSetAt F s :=
     Finset.inter_eq_left.mpr <| hTeqI ▸ hST
   rw [hSI]
-  have h2 : 2 ≤ (supportSetAt F s).card := (supportPatternAt F s).2
+  have h2 : 2 ≤ (supportSetAt F s).card := (supportPatternAt F s).property
   omega
 
 /-! ### Infrastructure for the frame bound -/
@@ -165,9 +165,9 @@ private lemma multiset_index_filter_eq {α : Type*} (F : Multiset α)
 private lemma oc_eq_filter_card {t : ℕ} (F : Multiset (SupportPattern t))
     (T I : Finset (Fin t)) :
     omegaCount F T I =
-      (F.filter (fun S : SupportPattern t => S.1 ⊆ T ∧ (S.1 ∩ I).card = 1)).card := by
+      (F.filter (fun S : SupportPattern t => S.val ⊆ T ∧ (S.val ∩ I).card = 1)).card := by
   unfold omegaCount supportSetAt
-  exact multiset_index_filter_eq F (fun S : SupportPattern t => S.1 ⊆ T ∧ (S.1 ∩ I).card = 1)
+  exact multiset_index_filter_eq F (fun S : SupportPattern t => S.val ⊆ T ∧ (S.val ∩ I).card = 1)
 
 /-- Filter of replicate gives conditional replicate. -/
 private lemma filter_replicate_eq {α : Type*} (P : α → Prop) [DecidablePred P]
@@ -362,13 +362,13 @@ private lemma sum_ite_eq_mul_filter_card {α : Type*} (m : Multiset α)
 /-- Filter cardinality of supportPatternsOfCard equals filter cardinality of powersetCard. -/
 private lemma spoc_filter_card {t j : ℕ} (hj : 2 ≤ j)
     (Q : Finset (Fin t) → Prop) [DecidablePred Q] :
-    ((supportPatternsOfCard t j).filter (fun S : SupportPattern t => Q S.1)).card =
+    ((supportPatternsOfCard t j).filter (fun S : SupportPattern t => Q S.val)).card =
       ((Finset.univ.powersetCard j).filter Q).card := by
   simp only [supportPatternsOfCard, hj, dite_true]
   rw [Multiset.filter_map, Multiset.card_map]
   set s := (Finset.univ : Finset (Fin t)).powersetCard j
   -- Both sides equal (s.val.filter Q).card
-  have lhs : (Multiset.filter (((fun S : SupportPattern t => Q S.1) ∘
+  have lhs : (Multiset.filter (((fun S : SupportPattern t => Q S.val) ∘
       ⇑(supportPatternEmbedding hj))) s.val.attach).card = (s.val.filter Q).card := by
     rw [← Multiset.countP_eq_card_filter, ← Multiset.countP_eq_card_filter]
     exact (Multiset.countP_congr rfl (fun x _ => rfl)).trans (Multiset.countP_attach Q s.val)
@@ -385,22 +385,22 @@ private lemma sum_range_shift (f : ℕ → ℕ) (n : ℕ) :
 private lemma layer_filter_card_bound {t : ℕ} (j : ℕ) (hj : 2 ≤ j)
     (T I : Finset (Fin t)) (hIT : I ⊆ T) :
     ((lubellLayer t j).filter
-      (fun S : SupportPattern t => S.1 ⊆ T ∧ (S.1 ∩ I).card = 1)).card ≤
+      (fun S : SupportPattern t => S.val ⊆ T ∧ (S.val ∩ I).card = 1)).card ≤
       I.card * Nat.choose ((T \ I).card) (j - 1) * (M t / Nat.choose (t - 1) (j - 1)) := by
   set c := M t / Nat.choose (t - 1) (j - 1) with hc_def
   set Q : Finset (Fin t) → Prop := fun S => S ⊆ T ∧ (S ∩ I).card = 1 with hQ_def
-  change ((lubellLayer t j).filter (fun S : SupportPattern t => Q S.1)).card ≤ _
+  change ((lubellLayer t j).filter (fun S : SupportPattern t => Q S.val)).card ≤ _
   simp only [lubellLayer]
   rw [Multiset.filter_bind]
   -- Fold c back into the goal
   change ((supportPatternsOfCard t j).bind fun a =>
-    Multiset.filter (fun S : SupportPattern t => Q S.1) (Multiset.replicate c a)).card ≤ _
-  simp_rw [filter_replicate_eq (fun S : SupportPattern t => Q S.1) c]
+    Multiset.filter (fun S : SupportPattern t => Q S.val) (Multiset.replicate c a)).card ≤ _
+  simp_rw [filter_replicate_eq (fun S : SupportPattern t => Q S.val) c]
   rw [Multiset.card_bind]
   simp only [Function.comp, apply_ite Multiset.card, Multiset.card_replicate,
     Multiset.card_zero]
   rw [sum_ite_eq_mul_filter_card (supportPatternsOfCard t j)
-    (fun S : SupportPattern t => Q S.1) c]
+    (fun S : SupportPattern t => Q S.val) c]
   rw [spoc_filter_card hj Q]
   have h_sub : ((Finset.univ.powersetCard j).filter Q) ⊆
       (T.powersetCard j).filter (fun S => (S ∩ I).card = 1) := by
@@ -471,7 +471,7 @@ private lemma lubell_omega_bound (t : ℕ) (ht : 2 ≤ t)
     have hoc_le : omegaCount (lubellFrame t) T I ≤ I.card * tail_sum := by
       rw [oc_eq_filter_card]
       show ((lubellFrame t).filter
-        (fun S : SupportPattern t => S.1 ⊆ T ∧ (S.1 ∩ I).card = 1)).card ≤ _
+        (fun S : SupportPattern t => S.val ⊆ T ∧ (S.val ∩ I).card = 1)).card ≤ _
       simp only [lubellFrame]
       rw [Multiset.filter_bind, Multiset.card_bind]
       -- Per-layer bound function
@@ -852,7 +852,7 @@ private noncomputable def lubellR (t n : ℕ) : ℕ := n % (t * M t)
 
 @[implicit_reducible]
 private noncomputable def lubellRem (t n : ℕ) (i : Fin t) : ℕ :=
-  lubellR t n / t + if i.1 < lubellR t n % t then 1 else 0
+  lubellR t n / t + if i.val < lubellR t n % t then 1 else 0
 
 @[implicit_reducible]
 private noncomputable def lubellPart (t n : ℕ) (i : Fin t) : ℕ :=
@@ -872,19 +872,19 @@ private lemma lubellRem_sum (t n : ℕ) (ht : 2 ≤ t) :
     ((Finset.univ : Finset (Fin t)).sum (lubellRem t n)) = lubellR t n := by
   have ht_pos : 0 < t := by omega
   have hcount :
-      ((Finset.univ : Finset (Fin t)).filter fun i => i.1 < lubellR t n % t).card =
+      ((Finset.univ : Finset (Fin t)).filter fun i => i.val < lubellR t n % t).card =
         lubellR t n % t := by
     simpa [min_eq_right (Nat.mod_lt _ ht_pos).le] using
       (Fin.card_filter_val_lt (n := t) (m := lubellR t n % t))
   have hsum_ite :
-      ((Finset.univ : Finset (Fin t)).sum fun i => if i.1 < lubellR t n % t then 1 else 0) =
+      ((Finset.univ : Finset (Fin t)).sum fun i => if i.val < lubellR t n % t then 1 else 0) =
         lubellR t n % t := by
     simp [hcount]
   calc
     ((Finset.univ : Finset (Fin t)).sum (lubellRem t n))
         = ((Finset.univ : Finset (Fin t)).sum fun _ => lubellR t n / t) +
             ((Finset.univ : Finset (Fin t)).sum
-              fun i => if i.1 < lubellR t n % t then 1 else 0) := by
+              fun i => if i.val < lubellR t n % t then 1 else 0) := by
               simp [lubellRem, Finset.sum_add_distrib]
     _ = t * (lubellR t n / t) + lubellR t n % t := by
           simp_all
@@ -922,7 +922,7 @@ private lemma lubellRem_le_M (t n : ℕ) (ht : 2 ≤ t) (i : Fin t) :
     exact
       (Nat.div_lt_iff_lt_mul ht_pos).2
         (by simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hr_lt)
-  by_cases hi : i.1 < lubellR t n % t
+  by_cases hi : i.val < lubellR t n % t
   · simp only [lubellRem, hi, ↓reduceIte, ge_iff_le]
     exact Nat.succ_le_of_lt hdiv_lt
   · simp [lubellRem, hi, le_of_lt hdiv_lt]
@@ -1840,7 +1840,7 @@ private theorem vertexSet_card_le_harmonic_of_noLargePartition
     have hnonneg : (0 : ℚ) ≤ (n : ℚ) * harmonic n := mul_nonneg (by positivity) hharm_nonneg
     simpa [hVempty] using hnonneg
   · have hCpos : 1 ≤ C.card := by
-      rcases Finset.nonempty_iff_ne_empty.mpr hCempty with ⟨e, he⟩
+      rcases Finset.ne_empty_iff_nonempty.mp hCempty with ⟨e, he⟩
       exact Finset.card_pos.mpr ⟨e, he⟩
     have hpartC : NoLargePartition C n := by
       intro P hP

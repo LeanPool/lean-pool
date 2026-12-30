@@ -156,7 +156,7 @@ theorem twenty_twenty_shore_ledger [FiniteDimensional ℝ E] {X : Set E} (hX : P
   have hLam := hc.finsum_pairLift_facetLoss_twenty hX hfull h5 hn hm
   have hloss : ∀ π : AntipodalPairs X 5, 0 ≤ pairLift facetLoss facetLoss_neg π := fun π ↦ by
     induction π using Quotient.inductionOn with
-    | h G => exact hc.facetLoss_nonneg_of_twenty hX hfull h5 hn hm G.1 G.2
+    | h G => exact hc.facetLoss_nonneg_of_twenty hX hfull h5 hn hm G.val G.property
   have hu : ∀ π : AntipodalPairs X 5, pairCharge π ≤ 2 := fun π ↦ by
     have h3 := pairCharge_le_three hX hfull hc h5 hrs π
     by_contra h

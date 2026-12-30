@@ -262,7 +262,7 @@ theorem isCoatom_subSubmodule {N : Submodule R M} (hN : IsCoatom N)
   refine ⟨fun htop => hx₀ ?_, fun K hK => ?_⟩
   · exact (mem_subSubmodule he).1 (htop ▸ (Submodule.mem_top :
       x₀ ∈ (⊤ : Submodule he.Corner ↥(sub e M))))
-  · obtain ⟨y, hyK, hyN⟩ := IsConcreteLE.exists_of_lt hK
+  · obtain ⟨y, hyK, hyN⟩ := exists_mem_notMem_of_lt hK
     have hy : (y : M) ∉ N := fun h => hyN ((mem_subSubmodule he).2 h)
     have hlt : N < N ⊔ Submodule.span R {(y : M)} :=
       lt_of_le_of_ne le_sup_left fun hcon => hy (by

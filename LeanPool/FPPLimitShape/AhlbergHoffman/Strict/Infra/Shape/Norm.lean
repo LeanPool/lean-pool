@@ -34,7 +34,7 @@ theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasu
     (h0 : F {0} < ENNReal.ofReal (CurvatureVariance.bondCriticalProb 1))
     (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
     ∃ μ : PlaneNorm, ∀ z : ℤ × ℤ, ∀ᵐ ω ∂P,
-      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.1 (toPlane z))) :=
+      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.val (toPlane z))) :=
   AhlbergHoffman.Shape.exists_planeNorm_ae_tendsto_of_subcritical hP h0 hA
 
 end AhlbergHoffman.Strict.Shape

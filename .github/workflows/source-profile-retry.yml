@@ -1,0 +1,38 @@
+name: Source profile retry
+
+# A recording takes 120 jobs, and one lost runner leaves it incomplete. Running
+# the failed job again completes it, since the finished shares are kept.
+'on':
+  workflow_run:
+    workflows: [Source profile]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  retry:
+    name: Re-run failed recording jobs once
+    # Only the first attempt: a failure that repeats needs a diagnosis.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure'
+      && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-run the failed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          # Someone may have re-run it since, and this job can itself be re-run.
+          state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" \
+            --jq '"\(.run_attempt) \(.status) \(.conclusion)"')
+          if [ "$state" != "1 completed failure" ]; then
+            echo "::notice::Run ${RUN_ID} is now at '${state}'; not re-running it."
+            exit 0
+          fi
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/rerun-failed-jobs"

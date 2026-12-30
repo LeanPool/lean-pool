@@ -41,8 +41,8 @@ theorem invs_gggg_complete :
     ∀ τ : Equiv.Perm (Fin 0 ⊕ Wick.PhotonSlot kindsGggg), IsInvol0 τ → τ ∈ involutionsGggg := by
   decide +kernel
 
-/-- The 1PI contractions of `gggg`. -/
-def onePIGggg : List (Contraction 1 0 kindsGggg) :=
+/-- The first 36 1PI contractions of `gggg`. -/
+def onePIGgggFirst : List (Contraction 1 0 kindsGggg) :=
   [⟨(fermionPermL kindsGggg [fvK kindsGggg 1, fvK kindsGggg 0] [[fvK kindsGggg 2, fvK kindsGggg 3]],
       photonPerm0 kindsGggg
         [(psK kindsGggg 0 0, psK kindsGggg 2 0),
@@ -221,8 +221,11 @@ def onePIGggg : List (Contraction 1 0 kindsGggg) :=
       fvK kindsGggg 1] [],
       photonPerm0 kindsGggg
         [(psK kindsGggg 0 0, psK kindsGggg 2 0),
-         (psK kindsGggg 1 0, psK kindsGggg 3 0)]), by decide +kernel⟩,
-    ⟨(fermionPermL kindsGggg [fvK kindsGggg 0, fvK kindsGggg 1, fvK kindsGggg 3,
+         (psK kindsGggg 1 0, psK kindsGggg 3 0)]), by decide +kernel⟩]
+
+/-- The last 36 1PI contractions of `gggg`. -/
+def onePIGgggSecond : List (Contraction 1 0 kindsGggg) :=
+  [⟨(fermionPermL kindsGggg [fvK kindsGggg 0, fvK kindsGggg 1, fvK kindsGggg 3,
       fvK kindsGggg 2] [],
       photonPerm0 kindsGggg
         [(psK kindsGggg 0 0, psK kindsGggg 2 0),
@@ -402,6 +405,10 @@ def onePIGggg : List (Contraction 1 0 kindsGggg) :=
       photonPerm0 kindsGggg
         [(psK kindsGggg 0 0, psK kindsGggg 3 0),
          (psK kindsGggg 1 0, psK kindsGggg 2 0)]), by decide +kernel⟩]
+
+/-- The 1PI contractions of `gggg`. -/
+def onePIGggg : List (Contraction 1 0 kindsGggg) :=
+  onePIGgggFirst ++ onePIGgggSecond
 
 theorem onePI_gggg_nodup : (onePIGggg).Nodup := by decide +kernel
 

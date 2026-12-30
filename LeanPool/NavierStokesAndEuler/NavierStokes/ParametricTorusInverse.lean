@@ -369,15 +369,15 @@ noncomputable def jointDX : Point →L[ℝ] ℝ :=
 noncomputable def jointDY : Point →L[ℝ] ℝ :=
   TorusInverse.dy.comp (ContinuousLinearMap.snd ℝ ℝ Plane)
 
-/-- Joint lift P, given by `ContinuousLinearMap.smulRightL ℝ Point ℂ jointDP`. -/
+/-- Joint lift P, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDP`. -/
 noncomputable def jointLiftP : ℂ →L[ℝ] (Point →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ Point ℂ jointDP
-/-- Joint lift X, given by `ContinuousLinearMap.smulRightL ℝ Point ℂ jointDX`. -/
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDP
+/-- Joint lift X, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDX`. -/
 noncomputable def jointLiftX : ℂ →L[ℝ] (Point →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ Point ℂ jointDX
-/-- Joint lift Y, given by `ContinuousLinearMap.smulRightL ℝ Point ℂ jointDY`. -/
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDX
+/-- Joint lift Y, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDY`. -/
 noncomputable def jointLiftY : ℂ →L[ℝ] (Point →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ Point ℂ jointDY
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ Point ℂ jointDY
 
 @[simp] theorem jointLiftP_apply (c : ℂ) (v : Point) : jointLiftP c v = v.1 • c := rfl
 @[simp] theorem jointLiftX_apply (c : ℂ) (v : Point) : jointLiftX c v = v.2.1 • c := rfl

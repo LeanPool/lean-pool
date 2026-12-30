@@ -609,18 +609,18 @@ theorem exists_boundary_charts {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 
     Metric.isCompact_of_isClosed_isBounded isClosed_frontier
       (hb.closure.subset frontier_subset_closure)
   choose Ψ A B hΨ using fun p : frontier (Ω : Set (Fin (k + 1) → ℝ)) =>
-    X5_local_chart (Ω : Set (Fin (k + 1) → ℝ)) Ω.isOpen hΩ p.1 p.2
+    X5_local_chart (Ω : Set (Fin (k + 1) → ℝ)) Ω.isOpen hΩ p.val p.property
   obtain ⟨t, ht⟩ := hcpt.elim_finite_subcover (fun p => (Ψ p).target)
     (fun p => (Ψ p).open_target) (fun w hw => Set.mem_iUnion.2 ⟨⟨w, hw⟩, (hΨ ⟨w, hw⟩).1⟩)
-  refine ⟨t.card, fun j => Ψ (t.equivFin.symm j).1, t.sup fun p => A p ⊔ B p, ?_, fun j => ?_⟩
+  refine ⟨t.card, fun j => Ψ (t.equivFin.symm j).val, t.sup fun p => A p ⊔ B p, ?_, fun j => ?_⟩
   · intro w hw
     obtain ⟨p, hp, hwp⟩ := Set.mem_iUnion₂.1 (ht hw)
     refine Set.mem_iUnion.2 ⟨t.equivFin ⟨p, hp⟩, ?_⟩
     simpa using hwp
-  · obtain ⟨-, hsrc, hlip, h1, h2, h3⟩ := hΨ (t.equivFin.symm j).1
+  · obtain ⟨-, hsrc, hlip, h1, h2, h3⟩ := hΨ (t.equivFin.symm j).val
     refine ⟨hsrc, ?_, h1, h2, h3⟩
-    have hle : A (t.equivFin.symm j).1 ⊔ B (t.equivFin.symm j).1 ≤ t.sup fun p => A p ⊔ B p :=
-      Finset.le_sup (f := fun p => A p ⊔ B p) (t.equivFin.symm j).2
+    have hle : A (t.equivFin.symm j).val ⊔ B (t.equivFin.symm j).val ≤ t.sup fun p => A p ⊔ B p :=
+      Finset.le_sup (f := fun p => A p ⊔ B p) (t.equivFin.symm j).property
     exact X5_LipPair_mono hlip (le_sup_left.trans hle) (le_sup_right.trans hle)
 
 end PLaplace

@@ -372,7 +372,7 @@ theorem mem_closure_left_dense {D : Set cantorSet} (hD : Dense D)
   intro ε hε
   obtain ⟨z, hz⟩ := exists_cantor_between_left hx (by linarith : (x : ℝ) - ε < x)
   let U : Set cantorSet := (Subtype.val : cantorSet → ℝ) ⁻¹' Ioo ((x : ℝ) - ε) x
-  have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtype_val
+  have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtypeVal
   obtain ⟨y, hyU, hyD⟩ := hD.inter_open_nonempty U hU ⟨z, hz⟩
   refine ⟨y, ⟨hyD, hyU.2⟩, ?_⟩
   change dist (x : ℝ) y < ε
@@ -1015,7 +1015,7 @@ theorem exists_dense_compact_graph (T : Set (X × ℝ)) (hT : Dense T)
   have hUB (n : ℕ) : U n ∈ B := hU ▸ mem_range_self n
   obtain ⟨g, hg, hfinite, hhit⟩ := exists_compact_graph_of_sequences T hT E hE hthin U
     (fun n ↦ hBbasis.isOpen (hUB n))
-    (fun n ↦ Set.nonempty_iff_ne_empty.mpr (fun he ↦ hBempty (he ▸ hUB n))) f hε
+    (fun n ↦ Set.ne_empty_iff_nonempty.mp (fun he ↦ hBempty (he ▸ hUB n))) f hε
   refine ⟨g, hg, hfinite, hBbasis.dense_iff.mpr ?_⟩
   intro V hVB _
   obtain ⟨n, rfl⟩ := hU ▸ hVB
@@ -1213,7 +1213,7 @@ theorem exists_localCurve_compact {δ : Set carrier} (hδc : δ.Countable)
     exact local_trace_in_window ha hb (fun z hz ↦
       ⟨hla.trans_le hz.2.1, hz.2.2.trans_lt hbr⟩) hc hd hδ hp
   have hE (j : ℕ) : IsClosed (E j) :=
-    (hKc j).preimage ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    (hKc j).preimage ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have hEt (j : ℕ) (z : C) : IsNowhereDense {y : ℝ | (z, y) ∈ E j} :=
     hthin j ⟨z, z.property.1⟩
   obtain ⟨F, G, hFG, havoid, hFT, hGT, hFE, hGE⟩ :=

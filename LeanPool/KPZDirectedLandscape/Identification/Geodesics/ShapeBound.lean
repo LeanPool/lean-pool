@@ -105,7 +105,7 @@ theorem ae_isComposedParabolic {P : ProbabilityMeasure C(DirectedLandscapeDomain
   · refine ⟨R g * (32 * (2 + 2 * max T 0)),
       mul_nonneg (hR0 g) (by have := le_max_right T 0; positivity), fun s t h hs ht x y => ?_⟩
     have hb := hg (continuumMetricPoint x y s t h)
-    have hsum : ∑ j, ((continuumMetricPoint x y s t h).1 j) ^ 2 =
+    have hsum : ∑ j, ((continuumMetricPoint x y s t h).val j) ^ 2 =
         x ^ 2 + y ^ 2 + s ^ 2 + t ^ 2 := Fin.sum_univ_four _
     rw [hsum] at hb
     change |g (continuumMetricPoint x y s t h) + (x - y) ^ 2 / (t - s)| ≤

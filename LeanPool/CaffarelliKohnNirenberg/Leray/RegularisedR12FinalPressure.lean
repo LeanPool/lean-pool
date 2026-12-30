@@ -242,9 +242,9 @@ def regR12PressureRealCurvePath
     (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
     (a : Vec3 → Vec3) (ha : CKN.IsInJ a) (T : ℝ) :
     C(RegularizedMildTimeInterval T, RealVectorL2) :=
-  ⟨fun t => regR12Curve ρ ε hε a ha t.1,
+  ⟨fun t => regR12Curve ρ ε hε a ha t.val,
     (regularizedGlobalMildCurve_continuous ρ ε hε _
-      (regUniformMollifiedInitial_mildJData ρ ε hε ha)).comp continuous_subtype_val⟩
+      (regUniformMollifiedInitial_mildJData ρ ε hε ha)).comp continuous_subtypeVal⟩
 
 /-- The tensor Bessel-potential symbol used to construct the regularized pressure path. -/
 @[expose]
@@ -335,7 +335,7 @@ private theorem regR12PressureModel_slice_ae_eq_quad
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     {t : ℝ} (ht : t ∈ Icc 0 T) :
     (fun x : Vec3 => regR12PressureModel ρ ε hε T hT v (x, t)) =ᵐ[volume]
       quadPressureTilde (regularizedMildClampedTensorTrajectory ρ ε hε T hT
@@ -389,7 +389,7 @@ private theorem regR12PressureModel_eq_forcedQuad
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     {t : ℝ} (ht : t ∈ Icc 0 T) (x : Vec3) :
     forcedQuadPressure ρ ε hε (regR12Curve ρ ε hε a ha) (x, t) =
       regR12PressureModel ρ ε hε T hT v (x, t) := by
@@ -473,7 +473,7 @@ private theorem regR12Pressure_spatialPartial_eq_model
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (z : ParabolicPoint) (hz : z.2 ∈ Icc 0 T) (j : Fin 3) :
     spatialPartial (fun y => forcedQuadPressure ρ ε hε
       (regR12Curve ρ ε hε a ha) y) j z =
@@ -509,7 +509,7 @@ theorem regR12Pressure_regularity
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
       ∀ t : RegularizedMildTimeInterval T,
         regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1)) :
+          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val)) :
     let p : ParabolicPoint → ℝ := forcedQuadPressure ρ ε hε
       (regR12Curve ρ ε hε a ha)
     ContinuousOn p (spaceTimeSet (Set.univ : Set Vec3) (Ioi 0)) ∧
@@ -682,30 +682,14 @@ theorem regR12Pressure_regularity
       filter_upwards [ae_restrict_mem hSlab] with z hz
       exact regR12PressureModel_eq_forcedQuad ρ ε hε a ha T hT v hv
         ⟨le_trans hδ.le hz.2.1.le, hz.2.2.le⟩ z.1
-    have hpLp : MemLp p 2 (volume.restrict
-        (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T))) := by
-      have hpmeas := hmodelP.aestronglyMeasurable.congr hpEq.symm
-      have hpNorm : (fun z => ‖regR12PressureModel ρ ε hε T hT v z‖) =ᵐ[
-          volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T))]
-          (fun z => ‖p z‖) := by
-        filter_upwards [hpEq.symm] with z hz
-        rw [hz]
-      exact hmodelP.congr_norm hpmeas hpNorm
-    refine ⟨hpLp, fun i => ?_⟩
+    refine ⟨(memLp_congr_ae hpEq).2 hmodelP, fun i => ?_⟩
     have hDEq : (fun z => spatialPartial p i z) =ᵐ[volume.restrict
         (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T))]
         (fun z => spatialPartial (regR12PressureModel ρ ε hε T hT v) i z) := by
       filter_upwards [ae_restrict_mem hSlab] with z hz
       exact regR12Pressure_spatialPartial_eq_model ρ ε hε a ha T hT v hv z
         ⟨le_trans hδ.le hz.2.1.le, hz.2.2.le⟩ i
-    have hDmeas := (hmodelD i).aestronglyMeasurable.congr hDEq.symm
-    have hDnorm : (fun z => ‖spatialPartial
-        (regR12PressureModel ρ ε hε T hT v) i z‖) =ᵐ[
-          volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T))]
-          (fun z => ‖spatialPartial p i z‖) := by
-      filter_upwards [hDEq.symm] with z hz
-      rw [hz]
-    exact (hmodelD i).congr_norm hDmeas hDnorm
+    exact (memLp_congr_ae hDEq).2 (hmodelD i)
 
 end CKN.Leray
 

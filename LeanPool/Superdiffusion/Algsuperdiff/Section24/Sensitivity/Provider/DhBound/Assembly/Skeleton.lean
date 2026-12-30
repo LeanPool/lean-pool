@@ -110,16 +110,16 @@ theorem abs_quadForm_coarseMatrixDerivative_le_of_positiveBesov_budgets
         (2 : ℝ)⁻¹ • (vAdj.toH1.grad x + v.toH1.grad x) + p)
     {BA BBC : ℝ}
     (hHA : Ch03.ForceBesovRegularity (originCube d 0) (3 / 8)
-      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p))
+      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p))
     (hHAle : Ch03.scaleNormalizedPositiveBesovVectorNormTwo (originCube d 0) (3 / 8)
-      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p) ≤ BA)
+      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p) ≤ BA)
     (hHBC : Ch03.ForceBesovRegularity (originCube d 0) (3 / 8)
       (fun x => u.toH1Function.toFun x • matWeakDiv (unitCubeDerivData h) x))
     (hHBCle : Ch03.scaleNormalizedPositiveBesovVectorNormTwo (originCube d 0) (3 / 8)
       (fun x => u.toH1Function.toFun x • matWeakDiv (unitCubeDerivData h) x) ≤ BBC) :
     |blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0)) a
-          h.toLInfSkewMatrixFieldOn.1) (p, -q))| ≤
+          h.toLInfSkewMatrixFieldOn.val) (p, -q))| ≤
       2 * ((1 + (d : ℝ) * Real.rpow (3 : ℝ) ((d : ℝ) + 1)) *
             (2 * Ch03.poincareDiscountFactor (3 / 8) (.finite 2))) *
           (BA + BBC) *
@@ -140,12 +140,12 @@ theorem abs_quadForm_coarseMatrixDerivative_le_of_positiveBesov_budgets
     quadForm_coarseMatrixDerivative_unitCube_eq_split a h p q vAdj v hvAdj hv u hu
   -- Term A as a cube-average pairing against the gradient
   have hTA : vecDot p (Book.Ch02.averageVec (cubeDomain (originCube d 0))
-        (fun x => matVecMul (h.toLInfSkewMatrixFieldOn.1.1 x) (v.toH1.grad x))) =
+        (fun x => matVecMul (h.toLInfSkewMatrixFieldOn.val.val x) (v.toH1.grad x))) =
       cubeAverage (originCube d 0) (fun x => vecDot (v.toH1.grad x)
-        (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p)) := by
+        (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p)) := by
     rw [← average_vecDot_const_eq_vecDot_averageVec
       (U := cubeDomain (originCube d 0))
-      (G := fun x => matVecMul (h.toLInfSkewMatrixFieldOn.1.1 x) (v.toH1.grad x))
+      (G := fun x => matVecMul (h.toLInfSkewMatrixFieldOn.val.val x) (v.toH1.grad x))
       (fun i => (memScalarL2_matVecMul_grad h.toLInfSkewMatrixFieldOn v.toH1 i).integrable
         one_le_two) p]
     rw [← average_cubeDomain_eq_cubeAverage]
@@ -170,7 +170,7 @@ theorem abs_quadForm_coarseMatrixDerivative_le_of_positiveBesov_budgets
   set K : ℝ := (1 + (d : ℝ) * Real.rpow (3 : ℝ) ((d : ℝ) + 1)) *
     (2 * Ch03.poincareDiscountFactor (3 / 8) (.finite 2)) with hK
   set SA : ℝ := cubeAverage (originCube d 0) (fun x => vecDot (v.toH1.grad x)
-    (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p)) with hSA
+    (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p)) with hSA
   set SBC : ℝ := cubeAverage (originCube d 0) (fun x => vecDot (v.toH1.grad x)
     (u.toH1Function.toFun x • matWeakDiv (unitCubeDerivData h) x)) with hSBC
   set L : ℝ := Real.sqrt ((unitCubeLambda (3 / 8) (.finite 2) a)⁻¹) *

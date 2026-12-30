@@ -31,7 +31,7 @@ namespace QED.WickModel
 /-- (X₈) The internal fermion lines of a contraction, indexed by the vertex `t` whose `Ψ` is
 contracted with the `Ψ_bar` of a vertex (the propagator `⟨Ψ_t Ψ_bar_s⟩`). -/
 abbrev FermionLine {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) : Type :=
-  {t : Wick.FermionVertex κ // (C.1.1 (.inr t)).isRight}
+  {t : Wick.FermionVertex κ // (C.val.1 (.inr t)).isRight}
 
 end QED.WickModel
 

@@ -86,7 +86,7 @@ open scoped Classical in
 def torsHom (N : ℕ) : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ) →+
       Submodule.torsionBy ℤ (specialFibre W).toAffine.Point (N : ℤ) where
   toFun P := ⟨specialise W hW hΔ' P, by
-    have hP := P.2
+    have hP := P.property
     rw [Submodule.mem_torsionBy_iff] at hP ⊢
     rw [← map_zsmul, hP, map_zero]⟩
   map_zero' := Subtype.ext (map_zero _)
@@ -95,9 +95,9 @@ def torsHom (N : ℕ) : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ) →+
 theorem torsHom_bijective (N : ℕ) [NeZero N] : Function.Bijective (torsHom W hW hΔ' N) := by
   classical
   have hb := ModularCurve.HahnSpecialise.specialise_bijOn_torsion W hW hΔ' N
-  refine ⟨fun P Q h => Subtype.ext (hb.2.1 (nsmul_of_mem P.2) (nsmul_of_mem Q.2)
+  refine ⟨fun P Q h => Subtype.ext (hb.2.1 (nsmul_of_mem P.property) (nsmul_of_mem Q.property)
     (congrArg Subtype.val h)), fun Q => ?_⟩
-  obtain ⟨P, hP, hPQ⟩ := hb.2.2 (nsmul_of_mem Q.2)
+  obtain ⟨P, hP, hPQ⟩ := hb.2.2 (nsmul_of_mem Q.property)
   exact ⟨⟨P, mem_of_nsmul hP⟩, Subtype.ext hPQ⟩
 
 end Sol3a
@@ -119,7 +119,7 @@ theorem solution (W : WeierstrassCurve H)
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   refine ⟨AddEquiv.ofBijective (Sol3a.torsHom W hW hΔ' p) (Sol3a.torsHom_bijective W hW hΔ' p), ?_⟩
   intro P x y h hP
-  have hPt : p • (P : W.toAffine.Point) = 0 := Sol3a.nsmul_of_mem P.2
+  have hPt : p • (P : W.toAffine.Point) = 0 := Sol3a.nsmul_of_mem P.property
   have h' : ((liftModel W hW).map valuationSubringH.subtype).toAffine.Nonsingular x y := by
     rw [liftModel_map_subtype]; exact h
   have hx : x ∈ valuationSubringH := by

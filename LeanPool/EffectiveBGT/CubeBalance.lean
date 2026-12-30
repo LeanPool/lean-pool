@@ -54,7 +54,7 @@ omit [Nonempty ι] in
 theorem weight_cont (i : ι) : Continuous (fun x : Box ι => weight x i) := by
   unfold weight
   apply Continuous.div
-  · exact continuous_const.add ((continuous_apply i).comp continuous_subtype_val)
+  · exact continuous_const.add ((continuous_apply i).comp continuous_subtypeVal)
   · unfold totalWeight
     fun_prop
   exact fun x => (total_pos x).ne'

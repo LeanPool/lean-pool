@@ -140,7 +140,7 @@ theorem exists_responseJ_ugly_estimate (d : ℕ) (dimension : 2 ≤ d) :
     (Hsq := h.valueL2 ^ 2)
     hs0 (by linarith only [hs14]) hsgam hnm rfl hCs.le hAsh (sq_nonneg _) hGn
     (sq_nonneg _) hlamInv (Disorder.cstar_characterization M).1 hkap0 hkap
-    (Annealed.sigmaBar M m).2 (Annealed.sigmaBar M (n - 2)).2 hsigmlow hsignlow
+    (Annealed.sigmaBar M m).property (Annealed.sigmaBar M (n - 2)).property hsigmlow hsignlow
     hlam hshell hratio hH key hC
 
 end

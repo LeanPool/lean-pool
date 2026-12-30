@@ -100,7 +100,8 @@ theorem martingale_exp_sub_of_indep_increments {ψ : ι → ℝ} (hX : StronglyA
     (hmean : ∀ s t, s ≤ t → ∫ ω, Real.exp (X t ω - X s ω) ∂P = Real.exp (ψ t - ψ s)) :
     Martingale (fun t ω ↦ Real.exp (X t ω - ψ t)) 𝓕 P := by
   refine ⟨fun t ↦ Real.continuous_exp.comp_stronglyMeasurable
-    ((hX t).sub stronglyMeasurable_const), fun s t hst ↦ ?_⟩
+    ((hX t).sub stronglyMeasurable_const), ?_⟩
+  intro s t hst
   have hfun : (fun ω ↦ Real.exp (X t ω - ψ t)) = Real.exp (-ψ t) • fun ω ↦ Real.exp (X t ω) := by
     funext ω
     rw [Pi.smul_apply, smul_eq_mul, ← Real.exp_add, neg_add_eq_sub]

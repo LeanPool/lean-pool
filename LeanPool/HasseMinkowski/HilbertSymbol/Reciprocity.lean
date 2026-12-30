@@ -39,7 +39,7 @@ open Filter
 attribute [local instance] Classical.propDecidable
 
 /-- A prime bundled as a natural number carries its own `Fact` instance. -/
-instance instFactPrimeCoeNat (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.2⟩
+instance instFactPrimeCoeNat (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.property⟩
 
 /-! ### Almost all local symbols are trivial
 
@@ -54,7 +54,7 @@ private noncomputable def badPrimes (a b : ℚ) : Finset Nat.Primes :=
   let m : ℕ := a.num.natAbs * a.den * b.num.natAbs * b.den
   insert ⟨2, Nat.prime_two⟩
     (((m.divisors.filter Nat.Prime).attach).image
-      (fun x => ⟨x.1, (Finset.mem_filter.mp x.2).2⟩))
+      (fun x => ⟨x.val, (Finset.mem_filter.mp x.property).2⟩))
 
 -- Theorem: for fixed nonzero `a b : ℚ`, the Hilbert symbol `(a,b)_p` is `1` for all but
 -- finitely many primes `p`.
@@ -79,7 +79,7 @@ theorem almost_all_one {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) :
     refine Finset.mem_insert.mpr (Or.inr ?_)
     refine Finset.mem_image.mpr
       ⟨⟨(p : ℕ), Finset.mem_filter.mpr
-          ⟨Nat.mem_divisors.mpr ⟨hdvd, hm⟩, p.2⟩⟩,
+          ⟨Nat.mem_divisors.mpr ⟨hdvd, hm⟩, p.property⟩⟩,
         Finset.mem_attach _ _, Subtype.ext rfl⟩
   have h2 : (p : ℕ) ≠ 2 := by
     intro h
@@ -373,7 +373,7 @@ product of its (prime) factors. -/
 theorem IsGen.ne_zero {g : ℚ} (hg : IsGen g) : g ≠ 0 := by
   rcases hg with rfl | ⟨p, rfl⟩
   · norm_num
-  · exact_mod_cast (Nat.Prime.ne_zero p.2)
+  · exact_mod_cast (Nat.Prime.ne_zero p.property)
 
 -- Theorem: every nonzero rational is a generator product times a nonzero square: `q = S.prod id
 -- * s²` with every element of `S` a generator and `s ≠ 0`.
@@ -727,7 +727,7 @@ private lemma hilbertSym_padic_two_two_two :
 private lemma padic_valuation_prime_ne {ℓ p : Nat.Primes} (hp : p ≠ ℓ) :
     Padic.valuation (((p : ℚ) : ℚ_[ℓ])) = 0 :=
   padic_valuation_natCast_cast (ℓ := (ℓ : ℕ)) (n := (p : ℕ))
-    (fun h => hp (Subtype.ext ((Nat.prime_dvd_prime_iff_eq ℓ.2 p.2).mp h).symm))
+    (fun h => hp (Subtype.ext ((Nat.prime_dvd_prime_iff_eq ℓ.property p.property).mp h).symm))
 
 -- Theorem: the valuation of a rational prime `p` at its own place is `1`.
 private lemma padic_valuation_prime_self (p : Nat.Primes) :
@@ -742,7 +742,7 @@ private lemma hilbertSym_padic_odd_neg_one_prime (ℓ : Nat.Primes) (h2 : (ℓ :
   have ha : (((-1 : ℚ) : ℚ_[ℓ])) ≠ 0 := by norm_num
   have hb : (((ℓ : ℚ) : ℚ_[ℓ])) ≠ 0 := by
     rw [show (((ℓ : ℚ) : ℚ_[ℓ])) = ((ℓ : ℕ) : ℚ_[ℓ]) by norm_cast]
-    exact_mod_cast (Nat.Prime.ne_zero ℓ.2)
+    exact_mod_cast (Nat.Prime.ne_zero ℓ.property)
   rw [hilbertSym_padic_odd_eq h2 ha hb, padic_valuation_neg_one,
     padic_valuation_prime_self ℓ]
   rw [show ((0 : ℤ) * 1) = 0 by ring,
@@ -779,27 +779,27 @@ private lemma hilbertSym_real_pos_pos (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
 -- Theorem: a rational prime is positive as a real number.
 private lemma prime_cast_pos (p : Nat.Primes) : (0 : ℝ) < ((p : ℚ) : ℝ) := by
   rw [show (((p : ℚ)) : ℝ) = ((p : ℕ) : ℝ) by norm_cast]
-  exact_mod_cast p.2.pos
+  exact_mod_cast p.property.pos
 
 -- Theorem: the cast of a rational prime into `ℚ_[ℓ]` is nonzero.
 private lemma prime_ratCast_ne_zero (p : Nat.Primes) (ℓ : ℕ) [Fact (Nat.Prime ℓ)] :
     (((p : ℚ)) : ℚ_[ℓ]) ≠ 0 :=
-  Rat.cast_ne_zero.mpr (by exact_mod_cast (Nat.Prime.ne_zero p.2))
+  Rat.cast_ne_zero.mpr (by exact_mod_cast (Nat.Prime.ne_zero p.property))
 
 -- Theorem: the valuation of `2` at a prime place `ℓ ≠ 2` is `0`.
 private lemma padic_valuation_two_cast {ℓ : Nat.Primes} (h2 : (ℓ : ℕ) ≠ 2) :
     Padic.valuation (((twoPrime : ℚ) : ℚ_[ℓ])) = 0 :=
   padic_valuation_natCast_cast (ℓ := (ℓ : ℕ)) (n := 2)
-    (fun h => h2 ((Nat.prime_dvd_prime_iff_eq ℓ.2 Nat.prime_two).mp h))
+    (fun h => h2 ((Nat.prime_dvd_prime_iff_eq ℓ.property Nat.prime_two).mp h))
 
 -- Theorem: no prime `p ≠ 2` is divisible by `2`.
 private lemma not_two_dvd_of_ne_two {p : Nat.Primes} (hp2 : (p : ℕ) ≠ 2) : ¬ 2 ∣ (p : ℕ) :=
-  fun h => hp2 (((Nat.prime_dvd_prime_iff_eq Nat.prime_two p.2).mp h).symm)
+  fun h => hp2 (((Nat.prime_dvd_prime_iff_eq Nat.prime_two p.property).mp h).symm)
 
 -- Theorem: `(p/-1)^2 = 1` for a prime `p ≠ 2`.
 private lemma legendreSym_neg_one_sq (p : Nat.Primes) (hp2 : (p : ℕ) ≠ 2) :
     legendreSym (p : ℕ) (-1) * legendreSym (p : ℕ) (-1) = 1 := by
-  have hpmod : (p : ℕ) % 2 = 1 := (Nat.Prime.eq_two_or_odd p.2).resolve_left hp2
+  have hpmod : (p : ℕ) % 2 = 1 := (Nat.Prime.eq_two_or_odd p.property).resolve_left hp2
   rw [legendreSym.at_neg_one hp2, ZMod.χ₄_nat_eq_if_mod_four,
     ite_eq_right (by omega : ¬ (p : ℕ) % 2 = 0)]
   split_ifs <;> norm_num
@@ -875,7 +875,7 @@ theorem hilbertProd_neg_one_prime (p : Nat.Primes) : hilbertProd (-1) (p : ℚ) 
         exact Finset.mem_insert_self _ _)
       have h2 : (ℓ : ℕ) ≠ 2 := fun h => hℓ2 (Subtype.ext h)
       exact hilbertSym_padic_odd_units h2 (by norm_num)
-        (by exact_mod_cast (Nat.Prime.ne_zero p.2))
+        (by exact_mod_cast (Nat.Prime.ne_zero p.property))
         padic_valuation_neg_one (padic_valuation_prime_ne hℓp.symm)
 
 -- Theorem: Hilbert reciprocity for the pair `(p,p)`.
@@ -971,14 +971,14 @@ private lemma hilbertSym_padic_odd_two_prime (q : Nat.Primes) (hq2 : (q : ℕ) �
   have hb : (((q : ℚ) : ℚ_[q])) ≠ 0 := prime_ratCast_ne_zero q (q : ℕ)
   have h2v : Padic.valuation (((2 : ℚ) : ℚ_[q])) = 0 :=
     padic_valuation_natCast_cast (ℓ := (q : ℕ)) (n := 2)
-      (fun h => hq2 ((Nat.prime_dvd_prime_iff_eq q.2 Nat.prime_two).mp h))
+      (fun h => hq2 ((Nat.prime_dvd_prime_iff_eq q.property Nat.prime_two).mp h))
   rw [hilbertSym_padic_odd_eq hq2 ha hb, h2v, padic_valuation_prime_self q]
   rw [zero_mul, parityPow_even' (show Even (0 : ℤ) by decide),
     parityPow_odd' (show ¬ Even (1 : ℤ) by decide),
     parityPow_even' (show Even (0 : ℤ) by decide)]
   simp only [one_mul, mul_one]
   exact quadraticChar_padicUnit_nat (ℓ := (q : ℕ)) (n := 2) (by norm_num)
-    (fun h => hq2 ((Nat.prime_dvd_prime_iff_eq q.2 Nat.prime_two).mp h))
+    (fun h => hq2 ((Nat.prime_dvd_prime_iff_eq q.property Nat.prime_two).mp h))
 
 -- Theorem: `(p,q)_p = (q/p)` for distinct primes `p, q` with `p` odd.
 private lemma hilbertSym_padic_odd_prime_prime (p q : Nat.Primes) (hpq : p ≠ q)
@@ -987,14 +987,14 @@ private lemma hilbertSym_padic_odd_prime_prime (p q : Nat.Primes) (hpq : p ≠ q
   have ha : (((p : ℚ) : ℚ_[p])) ≠ 0 := prime_ratCast_ne_zero p (p : ℕ)
   have hb : (((q : ℚ) : ℚ_[p])) ≠ 0 := prime_ratCast_ne_zero q (p : ℕ)
   have hpq_dvd : ¬ (p : ℕ) ∣ (q : ℕ) :=
-    fun h => hpq (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.2 q.2).mp h))
+    fun h => hpq (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.property q.property).mp h))
   rw [hilbertSym_padic_odd_eq hp2 ha hb, padic_valuation_prime_self p,
     padic_valuation_prime_ne hpq.symm]
   rw [mul_zero, parityPow_even' (show Even (0 : ℤ) by decide),
     parityPow_even' (show Even (0 : ℤ) by decide),
     parityPow_odd' (show ¬ Even (1 : ℤ) by decide)]
   simp only [one_mul, mul_one]
-  exact quadraticChar_padicUnit_nat (ℓ := (p : ℕ)) (n := (q : ℕ)) (Nat.Prime.ne_zero q.2)
+  exact quadraticChar_padicUnit_nat (ℓ := (p : ℕ)) (n := (q : ℕ)) (Nat.Prime.ne_zero q.property)
     hpq_dvd
 
 -- Theorem: `(p,q)_2 = (-1)^{(p-1)/2 · (q-1)/2}` for distinct odd primes.

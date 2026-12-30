@@ -82,16 +82,16 @@ theorem iterative {a b : ℕ} {D : Set (Fin (a + b) → ℝ)} {sbar : ℝ} {p : 
   have key : ∀ j, ∀ S : {S : Stage a b // StageInv D sbar p h f j S},
       ∃ (S' : {S : Stage a b // StageInv D sbar p h f (j + 1) S})
         (Ψ : CPhase (a + b) → CPhase (a + b)) (is : (Fin (a + b) → ℂ) → (Fin (a + b) → ℂ)),
-        StepRel sbar p j S.1 S'.1 Ψ is := fun j S => by
-    obtain ⟨S', Ψ, is, hI, hR⟩ := stage_step j S.1 S.2
+        StepRel sbar p j S.val S'.val Ψ is := fun j S => by
+    obtain ⟨S', Ψ, is, hI, hR⟩ := stage_step j S.val S.property
     exact ⟨⟨S', hI⟩, Ψ, is, hR⟩
   choose F Ψf isf hrel using key
   let T : ∀ j, {S : Stage a b // StageInv D sbar p h f j S} := fun j =>
     Nat.rec ⟨_, stage_zero H⟩ (fun j Tj => F j Tj) j
-  have hR : ∀ j, StepRel sbar p j (T j).1 (T (j + 1)).1 (Ψf j (T j)) (isf j (T j)) :=
+  have hR : ∀ j, StepRel sbar p j (T j).val (T (j + 1)).val (Ψf j (T j)) (isf j (T j)) :=
     fun j => hrel j (T j)
-  refine ⟨fun j => (T j).1.D, fun j => (T j).1.h, fun j => (T j).1.f,
-    fun n => Nat.casesOn n id (fun j => Ψf j (T j)), fun j => (T j).1.Φ,
+  refine ⟨fun j => (T j).val.D, fun j => (T j).val.h, fun j => (T j).val.f,
+    fun n => Nat.casesOn n id (fun j => Ψf j (T j)), fun j => (T j).val.Φ,
     fun n => Nat.casesOn n id (fun j => isf j (T j)), ?_⟩
   have hc : ∀ j, cutoff (seq p j) ≤ (24 : ℝ) ^ j * cutoff p := by
     intro j
@@ -101,13 +101,13 @@ theorem iterative {a b : ℕ} {D : Set (Fin (a + b) → ℝ)} {sbar : ℝ} {p : 
       calc cutoff (seq p (j + 1)) ≤ 24 * cutoff (seq p j) := (hR j).cutoff_le
         _ ≤ 24 * ((24 : ℝ) ^ j * cutoff p) := by gcongr
         _ = (24 : ℝ) ^ (j + 1) * cutoff p := by ring
-  refine ⟨rfl, rfl, rfl, rfl, rfl, fun j => (T j).2.hyp, fun j => (hR j).comp,
+  refine ⟨rfl, rfl, rfl, rfl, rfl, fun j => (T j).property.hyp, fun j => (hR j).comp,
     fun j => ⟨(hR j).is_diff, (hR j).is_freq, (hR j).is_lip, (hR j).D_eq⟩,
-    fun j => ?_, fun j => ⟨(hR j).tube, (T j).2.freq_eq, (hR j).maps_is⟩,
+    fun j => ?_, fun j => ⟨(hR j).tube, (T j).property.freq_eq, (hR j).maps_is⟩,
     fun j => ⟨(hR j).psi.diff, (hR j).psi.real, (hR j).psi.per, (hR j).psi.symp,
       (hR j).psi_maps, (hR j).psi_bd⟩,
     fun j => ⟨(hR j).eHat_sq, (hR j).rho_lo, (hR j).rho_hi, hc j⟩⟩
-  have hI := (T j).2
+  have hI := (T j).property
   exact ⟨hI.phase.diff, hI.phase.inj, hI.phase.real, hI.phase.per, hI.maps, hI.conj,
     hI.phase.symp⟩
 

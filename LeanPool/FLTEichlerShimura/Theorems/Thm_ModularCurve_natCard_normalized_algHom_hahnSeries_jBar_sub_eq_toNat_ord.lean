@@ -356,13 +356,13 @@ private theorem finite_allNorm_and_card_le (t : F) (c : K)
   have hinjF : Function.Injective
       (fun ψp : {ψ : F →ₐ[K] HahnSeries ℚ K //
           ψ t = HahnSeries.C c + HahnSeries.single (1 : ℚ) 1} =>
-        (⟨ψp.1 θ, hroot ψp.1 ψp.2⟩ :
+        (⟨ψp.val θ, hroot ψp.val ψp.property⟩ :
           {y : HahnSeries ℚ K // y ∈ (mp.map βr).roots.toFinset})) := by
     intro a b hab
-    have h : a.1 θ = b.1 θ := by
+    have h : a.val θ = b.val θ := by
       have := congrArg Subtype.val hab
       simpa using this
-    exact Subtype.ext (hinj a.1 b.1 a.2 b.2 h)
+    exact Subtype.ext (hinj a.val b.val a.property b.property h)
   refine ⟨Finite.of_injective _ hinjF, ?_⟩
   have hcard := Nat.card_le_card_of_injective _ hinjF
   refine hcard.trans ?_
@@ -409,7 +409,7 @@ theorem natCard_normalized_algHom_eq_toNat_ord
       ∃ g : ℚ, 0 < g ∧ ∀ x, (v.ord x : ℚ) * g = (ψ x).order} := by
     intro v
     exact Finite.of_injective
-      (fun ψp => (⟨ψp.1, ψp.2.1⟩ : {ψ : F →ₐ[K] HahnSeries ℚ K //
+      (fun ψp => (⟨ψp.val, ψp.property.1⟩ : {ψ : F →ₐ[K] HahnSeries ℚ K //
         ψ t = HahnSeries.C c + HahnSeries.single (1 : ℚ) 1}))
       (fun a b hab => Subtype.ext (by
         have := congrArg Subtype.val hab
@@ -461,7 +461,7 @@ theorem natCard_normalized_algHom_eq_toNat_ord
         mul_right_cancel₀ hcoe hc
       have hζpow : ζ ^ (i : ℕ) = ζ ^ (j : ℕ) := by
         rwa [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, huζval] at hpow
-      exact Fin.ext (hζ.pow_inj i.2 j.2 hζpow)
+      exact Fin.ext (hζ.pow_inj i.isLt j.isLt hζpow)
     have := hfinEmb v
     have hle := Nat.card_le_card_of_injective _ hinj
     have hfe : Nat.card (Fin e) = e := by simp
@@ -487,7 +487,7 @@ theorem natCard_normalized_algHom_eq_toNat_ord
         (fun p : ((v : ↥S) × {ψ : F →ₐ[K] HahnSeries ℚ K //
             ψ t = HahnSeries.C c + HahnSeries.single (1 : ℚ) 1 ∧
             ∃ g : ℚ, 0 < g ∧ ∀ x, ((v : Place K F).ord x : ℚ) * g = (ψ x).order}) =>
-          (⟨p.2.1, p.2.2.1⟩ : {ψ : F →ₐ[K] HahnSeries ℚ K //
+          (⟨p.2.val, p.2.property.1⟩ : {ψ : F →ₐ[K] HahnSeries ℚ K //
             ψ t = HahnSeries.C c + HahnSeries.single (1 : ℚ) 1})) := by
       rintro ⟨⟨v₁, hv₁⟩, ψ₁, hψ₁⟩ ⟨⟨v₂, hv₂⟩, ψ₂, hψ₂⟩ hab
       have hψeq : ψ₁ = ψ₂ := by

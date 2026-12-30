@@ -57,7 +57,7 @@ theorem line_subset_closure_compl (hT : IsClosedSurface T) {L : Set T} {a b : T}
   have hGL : G ⊆ L := (connectedComponentIn_subset _ _).trans interior_subset
   have hpG : p ∈ G := mem_connectedComponentIn hi
   obtain ⟨f, -, -⟩ := hl
-  let g : unitInterval → T := fun t ↦ (f t).1
+  let g : unitInterval → T := fun t ↦ (f t).val
   have hgi : IsEmbedding g := IsEmbedding.subtypeVal.comp f.isEmbedding
   have hrg : ∀ x ∈ L, ∃ t, g t = x := fun x hx ↦ ⟨f.symm ⟨x, hx⟩, by simp [g]⟩
   have hdn := dense_compl_finite hT.2.2 (finite_singleton p)
@@ -182,15 +182,15 @@ theorem frontier_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T}
     (hL₂ : L ∩ D₂ = {b}) : (D₁ ∪ L ∪ D₂) \ (discInt D₁ ∪ discInt D₂) ⊆ closure (D₁ ∪ L ∪ D₂)ᶜ := by
   have hLc : IsClosed L := by
     obtain ⟨f, -, -⟩ := hl
-    have : L = range fun t ↦ (f t).1 := by
+    have : L = range fun t ↦ (f t).val := by
       ext x
       constructor
       · intro hx
         exact ⟨f.symm ⟨x, hx⟩, by simp⟩
       · rintro ⟨t, rfl⟩
-        exact (f t).2
+        exact (f t).property
     rw [this]
-    exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+    exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
   have hmem₁ : ∀ {x}, x ∈ L → x ∈ D₁ → x = a := fun hx hy ↦ by
     have : _ ∈ L ∩ D₁ := ⟨hx, hy⟩
     rwa [hL₁] at this

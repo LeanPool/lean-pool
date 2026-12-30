@@ -48,9 +48,9 @@ theorem upperSemicontinuous_passageTime_real (x y : MetricGraphPoint) :
 
 theorem lowerSemicontinuous_ofRealDeficit (μ : PlaneNorm) (x y : MetricGraphPoint) :
     LowerSemicontinuous (fun ω : Config =>
-      ENNReal.ofReal (μ.1 (y.val - x.val) - (metricGraphPassageTime ω x y : ℝ))) := by
+      ENNReal.ofReal (μ.val (y.val - x.val) - (metricGraphPassageTime ω x y : ℝ))) := by
   have h : LowerSemicontinuous (fun ω : Config =>
-      μ.1 (y.val - x.val) - (metricGraphPassageTime ω x y : ℝ)) :=
+      μ.val (y.val - x.val) - (metricGraphPassageTime ω x y : ℝ)) :=
     (continuous_const.sub continuous_id).comp_upperSemicontinuous_antitone
       (upperSemicontinuous_passageTime_real x y) (fun _ _ hab => sub_le_sub_left hab _)
   exact ENNReal.continuous_ofReal.comp_lowerSemicontinuous h
@@ -61,7 +61,7 @@ measurable in the weights. -/
 theorem measurable_iSup_ofRealDeficit (μ : PlaneNorm) {ι : Type*}
     (p : ι → MetricGraphPoint × MetricGraphPoint) :
     Measurable (fun ω : Config => ⨆ i : ι,
-      ENNReal.ofReal (μ.1 ((p i).2.val - (p i).1.val) -
+      ENNReal.ofReal (μ.val ((p i).2.val - (p i).1.val) -
         (metricGraphPassageTime ω (p i).1 (p i).2 : ℝ))) :=
   (lowerSemicontinuous_iSup
     (fun i => lowerSemicontinuous_ofRealDeficit μ (p i).1 (p i).2)).measurable

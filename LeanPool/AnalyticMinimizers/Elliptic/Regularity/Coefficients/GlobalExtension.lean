@@ -127,7 +127,7 @@ theorem exists_open_uniformlyElliptic_neighborhood
       isOpen_lt ((ha i j).sub continuous_const).abs continuous_const
   · obtain ⟨x0, hx⟩ := mem_iUnion.1 hx
     exact matrixEllipticLowerBound_of_entrywise_close (a x0) (a x) hdelta.le hsmall
-      (hEllipticClosure x0 x0.2) fun i j ↦ (hx i j).le
+      (hEllipticClosure x0 x0.property) fun i j ↦ (hx i j).le
 
 /-- A `C¹` coefficient field which is uniformly elliptic on a bounded domain
 admits a globally Lipschitz, globally bounded, uniformly elliptic extension

@@ -151,30 +151,31 @@ lemma piece {u : ℂ} (hu : u ∈ Dᶜ) (huN : u ∉ N) : ∃ H : Set ℂ, u ∈
     rw [disjoint_left]
     intro z hz hzN
     refine huN (h.maxN (T := Subtype.val '' connectedComponent (⟨u, huC⟩ : C))
-        (isPreconnected_connectedComponent.image _ continuous_subtype_val.continuousOn) ?_ ⟨z, ⟨z,
+        (isPreconnected_connectedComponent.image _ continuous_subtypeVal.continuousOn) ?_ ⟨z, ⟨z,
         hz, rfl⟩, hzN⟩ ⟨_, mem_connectedComponent, rfl⟩)
-    rintro _ ⟨w, -, rfl⟩; exact w.2.1
+    rintro _ ⟨w, -, rfl⟩; exact w.property.1
   rw [connectedComponent_eq_iInter_isClopen] at h1
   have h2 : IsCompact (Subtype.val ⁻¹' N : Set C) := (h.closedN.preimage
-      continuous_subtype_val).isCompact
+      continuous_subtypeVal).isCompact
   obtain ⟨F, hFc, hFu, hF⟩ : ∃ F : Set C, IsClopen F ∧ (⟨u, huC⟩ : C) ∈ F ∧ ∀ z ∈ F, (z : ℂ)
       ∉ N := by
     obtain ⟨T, hT⟩ := h2.elim_finite_subfamily_closed (fun s : { s : Set C // IsClopen s ∧ (⟨u,
-        huC⟩ : C) ∈ s } => (s : Set C)) (fun s => s.2.1.isClosed) h1.symm
-    exact ⟨⋂ s ∈ T, (s : Set C), isClopen_biInter_finset fun s _ => s.2.1, mem_iInter₂.2 fun s _
-        => s.2.2, fun z hz hzN => disjoint_left.1 hT hzN hz⟩
+        huC⟩ : C) ∈ s } => (s : Set C)) (fun s => s.property.1.isClosed) h1.symm
+    exact ⟨⋂ s ∈ T, (s : Set C), isClopen_biInter_finset fun s _ => s.property.1,
+        mem_iInter₂.2 fun s _
+        => s.property.2, fun z hz hzN => disjoint_left.1 hT hzN hz⟩
   obtain ⟨O, hO, hOF⟩ := isOpen_induced_iff.1 hFc.2
   have hdis : Disjoint (Subtype.val '' F) N := by
     rw [disjoint_left]
     rintro _ ⟨z, hz, rfl⟩ hzN
     exact hF z hz hzN
   refine ⟨Subtype.val '' F, ⟨_, hFu, rfl⟩, (hFc.1.isCompact.image
-      continuous_subtype_val).isClosed, ?_, hdis, O ∩ ball 0 ρ, hO.inter isOpen_ball, ?_⟩
-  · rintro _ ⟨z, -, rfl⟩; exact z.2.1
+      continuous_subtypeVal).isClosed, ?_, hdis, O ∩ ball 0 ρ, hO.inter isOpen_ball, ?_⟩
+  · rintro _ ⟨z, -, rfl⟩; exact z.property.1
   · ext z; constructor
     · rintro ⟨w, hw, rfl⟩
       have h3 : w ∈ Subtype.val ⁻¹' O := hOF ▸ hw
-      refine ⟨w.2.1, h3, mem_ball_zero_iff.2 ?_⟩
+      refine ⟨w.property.1, h3, mem_ball_zero_iff.2 ?_⟩
       by_contra! h4
       exact disjoint_left.1 hdis ⟨w, hw, rfl⟩ (h.inf _ h4)
     · rintro ⟨h3, h4, h5⟩

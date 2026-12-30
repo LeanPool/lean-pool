@@ -39,9 +39,9 @@ theorem rectangle_brownian_row_increment_law (n : ℕ+)
     rw [AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable
       (hEm.prodMk hm), Measure.map_snd_prod, measure_univ, one_smul] at hs
     exact hs
-  have hv : nndist (T : ℝ) ((0 : ℝ≥0) : ℝ) = T := by
+  have hv : nnDist (T : ℝ) ((0 : ℝ≥0) : ℝ) = T := by
     apply NNReal.eq
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_zero, sub_zero]
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_zero, sub_zero]
     exact abs_of_nonneg (NNReal.coe_nonneg T)
   have hi : HasLaw (fun M => rectangleBrownianInput M i T - rectangleBrownianInput M i 0)
       (gaussianReal 0 T) P := by
@@ -86,7 +86,7 @@ theorem brownian_bulk_lower_tail (n : ℕ+)
     let T := (n.val : ℝ≥0)
     let ν := rectangleBrownianInputLaw n P
     let L := fun g => lastPassage
-      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.2)
+      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.val_nonneg)
     ν.real {g | L g ≤ 2 * N - m * N ^ ((1 : ℝ) / 3)} ≤
       8 * Real.exp (-(m ^ ((3 : ℝ) / 2) / (512 * (128 * 32^3)))) := by
   classical
@@ -163,7 +163,7 @@ theorem brownian_bulk_lower_tail (n : ℕ+)
   let i : Fin (n.val + 1) := ⟨1, by omega⟩
   have hrow (g) : g i T - g i 0 ≤ L g := by
     have h := first_row_le_lastPassage
-      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.2)
+      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.val_nonneg)
     convert h using 1
     simp only [rateOneVerticalProfiles, ContinuousMap.comp_apply,
       ContinuousMap.coe_mk, horizontalInterval, Real.toNNReal_coe,

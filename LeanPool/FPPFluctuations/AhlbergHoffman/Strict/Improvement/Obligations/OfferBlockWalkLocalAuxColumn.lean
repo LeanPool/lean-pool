@@ -57,10 +57,10 @@ center is in `[lo + 1, hi - 1]`. -/
 theorem band_window' (hr : roundErr g n ≤ 1 / 2) (j k : ℤ) (z : World π.U (Bool × ℤ))
     (hz : Tracks π (wall g n φ j) z) {lo hi : ℝ} (hl : lo + 1 ≤ wallLevel g φ j k ∧ wallLevel g φ j
     k ≤ hi - 1) :
-    ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ j) z).1.1 a)) 1 -
+    ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (wall g n φ j) z).val.1 a)) 1 -
     rowHeight g k| ≤
         bandWidth g →
-      lo ≤ (copyWalk π (wall g n φ j) z).1.2 a ∧ (copyWalk π (wall g n φ j) z).1.2 a ≤ hi := by
+      lo ≤ (copyWalk π (wall g n φ j) z).val.2 a ∧ (copyWalk π (wall g n φ j) z).val.2 a ≤ hi := by
   intro a ha
   have := band_level g n φ j k hr _ hz a ha
   constructor <;> linarith [this.1, this.2, hl.1, hl.2]
@@ -148,8 +148,9 @@ theorem minimizer_clocks (hr : roundErr g n ≤ 1 / 2) (j k : ℤ) (z : World π
     (hl0 : lo + 1 ≤ wallLevel g φ j k ∧ wallLevel g φ j k ≤ hi - 1)
     (hl1 : lo + 1 ≤ wallLevel g φ (j + 1) k ∧ wallLevel g φ (j + 1) k ≤ hi - 1)
     {t : CrossingTriple π φ j z} (ht : crossingMinimizer π φ j k z = some t) :
-    (lo ≤ (copyWalk π (wall g n φ j) z).1.2 t.1 ∧ (copyWalk π (wall g n φ j) z).1.2 t.1 ≤ hi) ∧
-      (lo ≤ (copyWalk π (wall g n φ (j + 1)) z).1.2 t.2.1 ∧ (copyWalk π (wall g n φ (j + 1)) z).1.2
+    (lo ≤ (copyWalk π (wall g n φ j) z).val.2 t.1 ∧ (copyWalk π (wall g n φ j) z).val.2 t.1 ≤ hi) ∧
+      (lo ≤ (copyWalk π (wall g n φ (j + 1)) z).val.2 t.2.1 ∧ (copyWalk π (wall g n φ (j +
+          1)) z).val.2
       t.2.1 ≤ hi) := by
   have hmem : t ∈ CrossingMinimizerSpecAux.crossingSet π φ j k z := by
     have := crossingMinimizer_eq_firstMin π φ j k z

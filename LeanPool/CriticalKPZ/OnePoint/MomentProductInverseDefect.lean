@@ -77,7 +77,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
   have hXmem4' : MemLp X (ENNReal.ofReal (4 : ℝ)) disorderLaw := by
     simpa using hXmem4
   have hGmem : MemLp G (ENNReal.ofReal ((4 : ℝ) / 3)) disorderLaw := by
-    have h := hXmem4'.norm_rpow_div (3 : ENNReal)
+    have h := hXmem4'.norm_rpow_div (q := 3) (Or.inr (by norm_num)) (by norm_num)
     convert h using 1
     · funext ω
       simp [G, X, Real.norm_eq_abs]
@@ -87,12 +87,10 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
   have hHInt : Integrable H disorderLaw := by
     simpa [H, Z, β, t] using hInvSqInt.1
   have hInvfour : Integrable (fun ω => H ω ^ 4) disorderLaw := by
-    simpa [H, Z, β, t] using
-      (integrable_blockMass_inv_pow_four β t i)
+    simpa [H, Z, β, t] using (integrable_blockMass_inv_pow_four β t i)
   have hHnonneg (ω : Disorder) : 0 ≤ H ω := inv_nonneg.mpr (le_of_lt (hZpos ω))
   have hHmem : MemLp H (ENNReal.ofReal (4 : ℝ)) disorderLaw := by
-    apply (integrable_norm_rpow_iff hHInt.aestronglyMeasurable
-      (by norm_num) (by simp)).mp
+    apply (integrable_norm_rpow_iff hHInt.aestronglyMeasurable (by norm_num) (by simp)).mp
     have hpoint (ω : Disorder) : ‖H ω‖ ^ (4 : ℝ) = H ω ^ 4 := by
       calc
         ‖H ω‖ ^ (4 : ℝ) = ‖H ω‖ ^ 4 := Real.rpow_natCast _ _
@@ -106,8 +104,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
     simpa only [Real.norm_eq_abs] using h
   have hGpow (ω : Disorder) : G ω ^ ((4 : ℝ) / 3) = |X ω| ^ 4 := by
     dsimp [G]
-    rw [← Real.rpow_natCast (abs (X ω)) 3,
-      ← Real.rpow_mul (abs_nonneg (X ω))]
+    rw [← Real.rpow_natCast (abs (X ω)) 3, ← Real.rpow_mul (abs_nonneg (X ω))]
     norm_num
   have hMoment4 := hC₆at ϑ hϑ i hi hiK'
   have hdenC6 : (blockCount N ρ : ℝ) + 1 - i = d + 1 := by
@@ -123,8 +120,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
       ∫ ω, |X ω| ^ 4 ∂disorderLaw ≤ C₆ / (d + 1) ^ 2 := hMoment4.2
       _ ≤ D / (d + 1) ^ 2 := div_le_div_of_nonneg_right hC₆le (sq_nonneg _)
       _ ≤ D / d ^ 2 := div_le_div_of_nonneg_left hDnonneg hdSqPos hdsq
-  have hGmoment : ∫ ω, G ω ^ ((4 : ℝ) / 3) ∂disorderLaw =
-      ∫ ω, |X ω| ^ 4 ∂disorderLaw := by
+  have hGmoment : ∫ ω, G ω ^ ((4 : ℝ) / 3) ∂disorderLaw = ∫ ω, |X ω| ^ 4 ∂disorderLaw := by
     apply integral_congr_ae
     exact Filter.Eventually.of_forall hGpow
   have hHmoment : ∫ ω, H ω ^ 4 ∂disorderLaw ≤ D := by
@@ -138,8 +134,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
   have hGHmem : MemLp (fun ω => G ω * H ω) 1 disorderLaw := by
     exact @MemLp.mul Disorder inferInstance ℝ inferInstance disorderLaw
       (ENNReal.ofReal ((4 : ℝ) / 3)) (ENNReal.ofReal 4) 1 H G hGmem hHmem hpqENN
-  have hGHint : Integrable (fun ω => G ω * H ω) disorderLaw :=
-    hGHmem.integrable (by norm_num)
+  have hGHint : Integrable (fun ω => G ω * H ω) disorderLaw := hGHmem.integrable (by norm_num)
   have hHolder := integral_mul_le_Lp_mul_Lq_of_nonneg hpq
     (Filter.Eventually.of_forall hGnonneg) (Filter.Eventually.of_forall hHnonneg)
     hGmem hHmem
@@ -160,12 +155,10 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
     rw [hGmoment]
     exact Real.rpow_le_rpow (integral_nonneg (fun ω => pow_nonneg (abs_nonneg (X ω)) 4))
       hfourthD (by norm_num)
-  have hrootH : (∫ ω, H ω ^ 4 ∂disorderLaw) ^ ((1 : ℝ) / 4) ≤
-      D ^ ((1 : ℝ) / 4) :=
+  have hrootH : (∫ ω, H ω ^ 4 ∂disorderLaw) ^ ((1 : ℝ) / 4) ≤ D ^ ((1 : ℝ) / 4) :=
     Real.rpow_le_rpow hHmomentNonneg hHmoment (by norm_num)
   have hHolderBound : ∫ ω, G ω * H ω ∂disorderLaw ≤ D / d ^ ((3 : ℝ) / 2) := by
-    have hscale : (D / d ^ 2) ^ ((3 : ℝ) / 4) * D ^ ((1 : ℝ) / 4) =
-        D / d ^ ((3 : ℝ) / 2) := by
+    have hscale : (D / d ^ 2) ^ ((3 : ℝ) / 4) * D ^ ((1 : ℝ) / 4) = D / d ^ ((3 : ℝ) / 2) := by
       have hDpos : 0 < D := by dsimp [D]; positivity
       have hdeq : (d ^ 2) ^ ((3 : ℝ) / 4) = d ^ ((3 : ℝ) / 2) := by
         rw [← Real.rpow_natCast d 2, ← Real.rpow_mul hdpos.le]
@@ -179,8 +172,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
         _ = D / d ^ ((3 : ℝ) / 2) := by
           rw [show (3 : ℝ) / 4 + 1 / 4 = 1 by norm_num, Real.rpow_one]
     calc
-      ∫ ω, G ω * H ω ∂disorderLaw ≤
-          (∫ ω, G ω ^ ((4 : ℝ) / 3) ∂disorderLaw) ^ ((3 : ℝ) / 4) *
+      ∫ ω, G ω * H ω ∂disorderLaw ≤ (∫ ω, G ω ^ ((4 : ℝ) / 3) ∂disorderLaw) ^ ((3 : ℝ) / 4) *
             (∫ ω, H ω ^ 4 ∂disorderLaw) ^ ((1 : ℝ) / 4) := hHolder'
       _ ≤ (D / d ^ 2) ^ ((3 : ℝ) / 4) * D ^ ((1 : ℝ) / 4) := by
         exact mul_le_mul hrootG hrootH (by positivity) (by positivity)
@@ -212,8 +204,7 @@ theorem blockMass_inv_moment_sub_sq_moment_of (hC6 : BlockMomentsBound)
       field_simp [ne_of_gt h]
       ring
     linarith
-  have hdelta : (∫ ω, H ω ∂disorderLaw) - ∫ ω, Z ω ^ 2 ∂disorderLaw =
-      ∫ ω, F ω ∂disorderLaw := by
+  have hdelta : (∫ ω, H ω ∂disorderLaw) - ∫ ω, Z ω ^ 2 ∂disorderLaw = ∫ ω, F ω ∂disorderLaw := by
     have hXintegrable : Integrable X disorderLaw := hXmem4.integrable (by norm_num)
     have h3Xintegrable : Integrable (fun ω => (3 : ℝ) * X ω) disorderLaw :=
       hXintegrable.const_mul 3

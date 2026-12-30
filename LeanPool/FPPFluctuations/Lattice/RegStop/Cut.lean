@@ -87,19 +87,19 @@ private theorem regStop_adj_bounds {t : ℝ} (ht : |t| ≤ 1) {x y : Vertex 1}
 
 /-- The fixed constant used to bound the decrease of reduced cost on one edge. -/
 @[expose] noncomputable def regStopEdgeBound (μ : PtNorm 1) : ℝ :=
-  slopeCost μ 0 + 3 * μ.1 (pt2 0 1)
+  slopeCost μ 0 + 3 * μ.val (pt2 0 1)
 
 theorem regStop_edgeBound_nonneg (μ : PtNorm 1) : 0 ≤ regStopEdgeBound μ := by
   have hg : 0 ≤ slopeCost μ 0 := apply_nonneg _ _
-  have hv : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  have hv : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   unfold regStopEdgeBound
   linarith only [hg, hv]
 
 private theorem regStop_linear_edge_le (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤ 1)
-    (hb : |b| ≤ μ.1 (pt2 0 1)) {x y : Vertex 1} (h : (latticeGraph 1).Adj x y) :
+    (hb : |b| ≤ μ.val (pt2 0 1)) {x y : Vertex 1} (h : (latticeGraph 1).Adj x y) :
     regLinear μ t b x y ≤ regStopEdgeBound μ := by
   obtain ⟨h₁, h₂⟩ := regStop_adj_bounds ht h
-  have hL : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  have hL : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   have hg : 0 ≤ slopeCost μ t := apply_nonneg _ _
   have hg₁ := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans
     (abs_slopeCost_sub_le μ t 0)
@@ -110,7 +110,7 @@ private theorem regStop_linear_edge_le (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤
   change slopeCost μ t * regStopDx x y + b * regTransverse t x y ≤ _
   have htime := mul_le_mul_of_nonneg_left ((le_abs_self _).trans h₁) hg
   rw [mul_one] at htime
-  have htrans : b * regTransverse t x y ≤ μ.1 (pt2 0 1) * 2 := (le_abs_self (b * regTransverse t x
+  have htrans : b * regTransverse t x y ≤ μ.val (pt2 0 1) * 2 := (le_abs_self (b * regTransverse t x
     y)).trans (by
     rw [abs_mul]
     exact mul_le_mul hb h₂ (abs_nonneg _) hL)
@@ -118,7 +118,7 @@ private theorem regStop_linear_edge_le (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤
   linarith only [hg₁, hg₂, htime, htrans]
 
 private theorem regStop_take_cost_step (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤ 1)
-    (hb : |b| ≤ μ.1 (pt2 0 1)) (ω : Config 1) {x y : Vertex 1}
+    (hb : |b| ≤ μ.val (pt2 0 1)) (ω : Config 1) {x y : Vertex 1}
     (p : (latticeGraph 1).Walk x y) {i : ℕ} (hi : i < p.length) :
     regStopCost μ t b ω (p.take i) - regStopEdgeBound μ ≤
       regStopCost μ t b ω (p.take (i + 1)) := by
@@ -150,7 +150,7 @@ private theorem regStop_dx_step_bound {x y z : Vertex 1} {m : ℕ}
 /-- A nonempty cut has controlled displacement and loss, and satisfies a stopping test
 if there is a remaining part of the walk. -/
 theorem regStop_first_cut (μ : PtNorm 1) {t b : ℝ} (ht : |t| ≤ 1)
-    (hb : |b| ≤ μ.1 (pt2 0 1)) (ω : Config 1) {m : ℕ} (hm : 0 < m)
+    (hb : |b| ≤ μ.val (pt2 0 1)) (ω : Config 1) {m : ℕ} (hm : 0 < m)
     {D W A : ℝ} (hD : 0 < D) (hW : 2 ≤ W) (hA : 0 < A)
     (hEdge : regStopEdgeBound μ ≤ A) {x y : Vertex 1}
     (p : (latticeGraph 1).Walk x y) (hp : 0 < p.length) :

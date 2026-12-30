@@ -248,9 +248,9 @@ theorem tree : Tree := fun c n t t' y y' K E M i₀ L hcr hM hMn hE hEc hEf hEK 
       / 2 ^ p.1) x ∧ ∃ k i, i < n ∧ i % M = i₀ % M ∧ Sec (Rb c) x ((u + p.2) / 2 ^ p.1)
       ((u' + p.2) / 2 ^ p.1) ⊆ (f c)^[k * M] ⁻¹' ((f c)^[i] '' Dl c n t t' y y')
   let ι := {p : ℕ × ℤ // ∃ x, P p x}
-  choose x hx using fun p : ι => p.2
-  let V : ι → Set ℂ := fun p => Sec (Rb c) (x p) ((u + p.1.2) / 2 ^ p.1.1) ((u' + p.1.2)
-      / 2 ^ p.1.1)
+  choose x hx using fun p : ι => p.property
+  let V : ι → Set ℂ := fun p => Sec (Rb c) (x p) ((u + p.val.2) / 2 ^ p.val.1) ((u' + p.val.2)
+      / 2 ^ p.val.1)
   have hlt : ∀ p : ℕ × ℤ, (u + p.2) / 2 ^ p.1 < (u' + p.2) / 2 ^ p.1 ∧ (u' + p.2)
       / 2 ^ p.1 < (u + p.2) / 2 ^ p.1 + 1 := fun p => by
     have q : (0 : ℝ) < 2 ^ p.1 := by positivity
@@ -289,8 +289,10 @@ theorem tree : Tree := fun c n t t' y y' K E M i₀ L hcr hM hMn hE hEc hEf hEK 
   have heT := hpet i₀ ⟨he', he⟩
   obtain ⟨r1, r2, r3⟩ := remove ι E V e hE hEc hEf he hVo (fun p =>
       isPreconnected_connectedComponentIn) (fun p => by
-      refine ⟨Rb c (((u + p.1.2) / 2 ^ p.1.1 + (u' + p.1.2) / 2 ^ p.1.1) / 2) 1, X.mem_sec (hxf p)
-          (hlt p.1).1 (hlt p.1).2 ⟨by linarith [(hlt p.1).1], by linarith [(hlt p.1).1]⟩ one_pos,
+      refine ⟨Rb c (((u + p.val.2) / 2 ^ p.val.1 + (u' + p.val.2) / 2 ^ p.val.1) / 2) 1,
+          X.mem_sec (hxf p)
+          (hlt p.val).1 (hlt p.val).2 ⟨by linarith [(hlt p.val).1],
+              by linarith [(hlt p.val).1]⟩ one_pos,
           fun h => X.esc _ _ one_pos (hEK h)⟩)
     (fun p => by
       have h1 : frontier (V p) ∩ E ⊆ {x p} := fun z hz => by

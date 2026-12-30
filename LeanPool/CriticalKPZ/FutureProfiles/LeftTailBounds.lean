@@ -413,8 +413,7 @@ theorem measure_profileP2Fun_smoothedEndpointDist_lt_le (A : ℝ) :
   have hδ₁pos : 0 < Real.exp (-2) := Real.exp_pos _
   refine ⟨Real.exp (-2), Real.sqrt Cmom, hδ₁pos, ?_⟩
   intro δ hδ hδsmall
-  have hlogδlt : Real.log δ < -2 :=
-    (Real.log_lt_iff_lt_exp hδ).2 (by simpa using hδsmall)
+  have hlogδlt : Real.log δ < -2 := (Real.log_lt_iff_lt_exp hδ).2 (by simpa using hδsmall)
   have hδlt1 : δ < 1 := lt_trans hδsmall (Real.exp_lt_one_iff.mpr (by norm_num))
   have hδsqrtlt1 : Real.sqrt δ < 1 := by
     simpa using (Real.sqrt_lt_sqrt_iff hδ.le).2 hδlt1
@@ -425,8 +424,7 @@ theorem measure_profileP2Fun_smoothedEndpointDist_lt_le (A : ℝ) :
     (tendsto_natCast_atTop_atTop.const_mul_atTop hδ).eventually_ge_atTop 1
   have hmeshδ : ∀ᶠ N : ℕ in atTop, 2 ≤ (1 - δ) * (N : ℝ) :=
     (tendsto_natCast_atTop_atTop.const_mul_atTop (sub_pos.mpr hδlt1)).eventually_ge_atTop 2
-  have hmeshRoot : ∀ᶠ N : ℕ in atTop,
-      2 ≤ (1 - Real.sqrt δ) * (N : ℝ) :=
+  have hmeshRoot : ∀ᶠ N : ℕ in atTop, 2 ≤ (1 - Real.sqrt δ) * (N : ℝ) :=
     (tendsto_natCast_atTop_atTop.const_mul_atTop (sub_pos.mpr hδsqrtlt1)).eventually_ge_atTop 2
   have hlogN : ∀ᶠ N : ℕ in atTop, 1 ≤ Real.log (N : ℝ) :=
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 1
@@ -451,19 +449,16 @@ theorem measure_profileP2Fun_smoothedEndpointDist_lt_le (A : ℝ) :
     have hNcast : (1 : ℝ) ≤ (N : ℝ) := by nlinarith [hδN, hδlt1]
     exact_mod_cast hNcast
   have hmleN : m ≤ N := by
-    have hround := Critical2DKPZ.evenCeil_lt_add_two
-      (mul_nonneg hδ.le (Nat.cast_nonneg N))
+    have hround := Critical2DKPZ.evenCeil_lt_add_two (mul_nonneg hδ.le (Nat.cast_nonneg N))
     have hupper : δ * (N : ℝ) + 2 ≤ (N : ℝ) := by
       nlinarith [hmeshδ]
-    have hcast : (m : ℝ) ≤ (N : ℝ) :=
-      le_trans hround.le hupper
+    have hcast : (m : ℝ) ≤ (N : ℝ) := le_trans hround.le hupper
     exact_mod_cast hcast
   have hrootcast : Real.sqrt δ * (N : ℝ) ≤ (n : ℝ) := by
     dsimp [n]
     exact Critical2DKPZ.le_evenCeil _
   have hnleN : n ≤ N := by
-    have hround := Critical2DKPZ.evenCeil_lt_add_two
-      (show 0 ≤ Real.sqrt δ * (N : ℝ) from
+    have hround := Critical2DKPZ.evenCeil_lt_add_two (show 0 ≤ Real.sqrt δ * (N : ℝ) from
         mul_nonneg (Real.sqrt_nonneg δ) (Nat.cast_nonneg N))
     have hupper : Real.sqrt δ * (N : ℝ) + 2 ≤ (N : ℝ) := by
       nlinarith [hmeshRoot]
@@ -526,9 +521,7 @@ theorem measure_profileP2Fun_smoothedEndpointDist_lt_le (A : ℝ) :
     field_simp
     norm_num
   rw [hden] at hsecond
-  have hsecond' :
-      ∫ ω, U ω ^ 2 ∂disorderLaw ≤
-        1 + |C₂| * ((Critical2DKPZ.replicaOverlap N -
+  have hsecond' : ∫ ω, U ω ^ 2 ∂disorderLaw ≤ 1 + |C₂| * ((Critical2DKPZ.replicaOverlap N -
           Critical2DKPZ.replicaOverlap m) / Real.log 2) := by
     have hcoeff : C₂ * ((
         Critical2DKPZ.replicaOverlap N - Critical2DKPZ.replicaOverlap m) /

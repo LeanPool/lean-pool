@@ -494,9 +494,11 @@ theorem cellQ0_tsum_of_cellL2Norm {J : Type*} [Countable J]
     (f : J → Vec 2 → ℂ) (hs : (∑' j, cellL2Norm (f j)) < ⊤)
     (x : Vec 2) (hx : Summable (fun j => f j x)) :
     cellQ0 (fun y => ∑' j, f j y) x = ∑' j, cellQ0 (f j) x := by
+  have hf j : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   have hm : (∑' j, ‖cellMean (f j)‖ₑ) < ⊤ :=
-    (tsum_le_tsum (fun j => cellMean_enorm_le_cellL2Norm (f j)
-      ((le_tsum _ j).trans_lt hs))).trans_lt hs
+    (tsum_le_tsum (fun j => cellMean_enorm_le_cellL2Norm (f j) (hf j))).trans_lt hs
   have hms : Summable (fun j => cellMean (f j)) := Summable.of_eNorm hm.ne
   simp only [cellQ0]
   rw [cellMean_tsum_of_cellL2Norm f hs]

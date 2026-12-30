@@ -261,7 +261,7 @@ theorem bslot_carrier_time_mass_le
       bslotCollarConstant bslotRemainderConstant (1 / 8) * (ENNReal.ofReal ε + 1) := by
     intro k
     set zc : ParabolicPoint := originLatticeCentre (1 / 16) (k : (Fin 3 → ℤ) × ℤ) with hzc
-    have hparent := originBSlotLatticeIndices_parent_subset k.2
+    have hparent := originBSlotLatticeIndices_parent_subset k.property
     have hx : vec3EuclideanNorm zc.1 ≤ 13 / 16 := by
       refine bslot_centre_norm_le (fun y hy => ?_)
       have hmem : ((y, zc.2) : ParabolicPoint) ∈

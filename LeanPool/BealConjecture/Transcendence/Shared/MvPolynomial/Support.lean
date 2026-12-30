@@ -126,7 +126,7 @@ lemma mem_support_bind₁_rel
     (hadd : ∀ {a b c d}, r a c → r b d → r (a + b) (c + d))
     {x : σ → MvPolynomial τ R}
     (hx : ∀ i, ∀ e ∈ (x i).support, r (Finsupp.single i 1) e)
-    {p : MvPolynomial σ R} {e} (h : e ∈ (bind₁ x p).support) :
+    {p : MvPolynomial σ R} {e} (h : e ∈ (aeval x p).support) :
     ∃ d ∈ p.support, r d e :=
   mem_support_eval₂Hom_rel (φ := C) r hadd
     (fun _ _ he => by rw [eq_zero_of_mem_support_C he]; exact h0) hx h
@@ -140,14 +140,14 @@ variable {M : Type*} [AddCommMonoid M]
 
 lemma mem_support_bind₁_eq
     (hx : ∀ i, ∀ e ∈ (x i).support, b e = a (Finsupp.single i 1))
-    (h : e ∈ (bind₁ x p).support) :
+    (h : e ∈ (aeval x p).support) :
     ∃ d ∈ p.support, b e = a d :=
   mem_support_bind₁_rel (fun d e => b e = a d) (by simp)
     (fun h h' => by rw [map_add, h, h', map_add]) hx h
 
 lemma mem_support_bind₁_le [Preorder M] [IsOrderedAddMonoid M]
     (hx : ∀ i, ∀ e ∈ (x i).support, b e ≤ a (Finsupp.single i 1))
-    (h : e ∈ (bind₁ x p).support) :
+    (h : e ∈ (aeval x p).support) :
     ∃ d ∈ p.support, b e ≤ a d :=
   mem_support_bind₁_rel (fun d e => b e ≤ a d) (by simp)
     (fun h h' => by rw [map_add, map_add]; exact add_le_add h h') hx h
@@ -164,7 +164,7 @@ lemma degree_le_totalDegree {p : MvPolynomial σ R} {d : σ →₀ ℕ}
 
 lemma totalDegree_bind₁_le {x : σ → MvPolynomial τ R} {n : ℕ}
     (hx : ∀ i, (x i).totalDegree ≤ n) (p : MvPolynomial σ R) :
-    (bind₁ x p).totalDegree ≤ p.totalDegree * n := by
+    (aeval x p).totalDegree ≤ p.totalDegree * n := by
   refine totalDegree_le_iff.mpr fun e he => ?_
   obtain ⟨d, hd, hb⟩ := mem_support_bind₁_rel (fun d e => e.degree ≤ d.degree * n)
     (by simp) (fun h h' => by rw [map_add, map_add, add_mul]; exact add_le_add h h')

@@ -177,7 +177,7 @@ private theorem sum_tail_finset_le {n : ℕ} (hn : 1 ≤ n) {T d : ℝ} (hT : 0 
             q ^ m * q ^ m := by
         intro k hk
         have hgk := (Finset.mem_filter.mp hk).2
-        rw [hms k, hgk, ite_eq_left hm, hq, ← Real.exp_nat_mul, ← Real.exp_add]
+        rw [hms k, hgk, ite_eq_left hm, hq, ← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1; ring
       rw [Finset.sum_congr rfl hterm, Finset.sum_const, nsmul_eq_mul, ite_eq_left hj]
       have hcard : (F.filter (fun k => g k = m)).card ≤ 2 * 3 ^ (n - 1) * m ^ (n - 1) := by
@@ -193,7 +193,7 @@ private theorem sum_tail_finset_le {n : ℕ} (hn : 1 ≤ n) {T d : ℝ} (hT : 0 
           (Nat.cast_nonneg _) (by positivity) (Nat.cast_nonneg _)
         rw [Real.rpow_natCast, Real.rpow_natCast] at h
         have hqm : q ^ m = Real.exp (-(Real.pi * d) * m) := by
-          rw [hq, ← Real.exp_nat_mul]; congr 1; ring
+          rw [hq, ← Real.exp_natCast_mul]; congr 1; ring
         rw [hqm]; exact h
       have hc : ((F.filter (fun k => g k = m)).card : ℝ) ≤ 2 * 3 ^ (n - 1) * (m : ℝ) ^ (n - 1) := by
         exact_mod_cast hcard
@@ -216,7 +216,7 @@ private theorem sum_tail_finset_le {n : ℕ} (hn : 1 ≤ n) {T d : ℝ} (hT : 0 
     rw [← ht]
     exact hs.sum_le_tsum _ (fun m _ => by split_ifs <;> positivity)
   have hqj : q ^ j0 ≤ Real.exp (-(Real.pi * T * d)) := by
-    rw [hq, ← Real.exp_nat_mul]
+    rw [hq, ← Real.exp_natCast_mul]
     refine Real.exp_le_exp.mpr ?_
     have : T < j0 := by
       have := Nat.lt_floor_add_one T

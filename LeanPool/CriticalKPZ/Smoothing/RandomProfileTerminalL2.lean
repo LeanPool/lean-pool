@@ -215,10 +215,8 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
     Integrable (fun ω => profileP2Fun β a b (μ ω) (fun _ => 1) ω ^ 2) disorderLaw ∧
     (∫ ω, profileP2Fun β a b (μ ω) (fun _ => 1) ω ^ 2 ∂disorderLaw) ≤
       (∫ ω, (∑ w ∈ A, |η ω w - ν ω w|) ^ 2 ∂disorderLaw) +
-        (∫ ω, ∑ w ∈ A, (η ω w - ν ω w) ^ 2 ∂disorderLaw) *
-          ∑ r ∈ Finset.Icc 1 (b - a),
-            Polymer.sigmaSq β *
-              (∫ ω, pointToPlane β 0 (b - a - r) 0 ω ^ 2 ∂disorderLaw) := by
+        (∫ ω, ∑ w ∈ A, (η ω w - ν ω w) ^ 2 ∂disorderLaw) * ∑ r ∈ Finset.Icc 1 (b - a),
+            Polymer.sigmaSq β * (∫ ω, pointToPlane β 0 (b - a - r) 0 ω ^ 2 ∂disorderLaw) := by
   classical
   let μ : Disorder → Site → ℝ := fun ω w => |η ω w - ν ω w|
   let T : Disorder → ℝ := fun ω => ∑ w ∈ A, μ ω w
@@ -257,15 +255,12 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
   have hpast : disorderPast a ≤ (inferInstance : MeasurableSpace Disorder) := by
     rw [← Gaussian.disorderBlock_zero a]
     exact Gaussian.disorderBlock_le 0 a
-  have hμmeasFull (w : Site) : Measurable (μ · w) :=
-    (hμmeas w).mono hpast le_rfl
+  have hμmeasFull (w : Site) : Measurable (μ · w) := (hμmeas w).mono hpast le_rfl
   have hTmeas : Measurable T := by
     dsimp [T]
     exact Finset.measurable_sum _ fun w hw => hμmeasFull w
-  have hηmeasFull (w : Site) : Measurable (η · w) :=
-    (hηmeas w).mono hpast le_rfl
-  have hνmeasFull (w : Site) : Measurable (ν · w) :=
-    (hνmeas w).mono hpast le_rfl
+  have hηmeasFull (w : Site) : Measurable (η · w) := (hηmeas w).mono hpast le_rfl
+  have hνmeasFull (w : Site) : Measurable (ν · w) := (hνmeas w).mono hpast le_rfl
   have hSmeas : Measurable S := by
     dsimp [S]
     exact Finset.measurable_sum _ fun w hw =>
@@ -316,8 +311,7 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
   have henergyEq' : (∫ ω, W ω ^ 2 ∂disorderLaw) =
       ∫ ω, FutureProfiles.futureEnergy β a b (μ ω) ∂disorderLaw := by
     simpa only [W, MeasureTheory.setIntegral_univ] using henergyEq
-  let K : ℝ := ∑ r ∈ Finset.Icc 1 (b - a),
-    Polymer.sigmaSq β *
+  let K : ℝ := ∑ r ∈ Finset.Icc 1 (b - a), Polymer.sigmaSq β *
       (∫ ω, pointToPlane β 0 (b - a - r) 0 ω ^ 2 ∂disorderLaw)
   have hKnonneg : 0 ≤ K := by
     dsimp [K]
@@ -329,8 +323,7 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
     exact mul_nonneg hσ (integral_nonneg fun ω => sq_nonneg _)
   have hpointwise (ω : Disorder) :
       FutureProfiles.futureEnergy β a b (μ ω) ≤ T ω ^ 2 + K * S ω := by
-    have hfc := Polymer.profile_firstCollision_finset β a (b - a) (μ ω) (μ ω)
-      A A (hμA ω) (hμA ω)
+    have hfc := Polymer.profile_firstCollision_finset β a (b - a) (μ ω) (μ ω) A A (hμA ω) (hμA ω)
     have hfc' : FutureProfiles.futureEnergy β a b (μ ω) - T ω ^ 2 =
         ∑ r ∈ Finset.Icc 1 (b - a), ∑ w ∈ A, ∑ v ∈ A,
           μ ω w * μ ω v * srwKernel (2 * r) (v - w) * Polymer.sigmaSq β *
@@ -338,14 +331,12 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
       have hmass : (∑ w ∈ A, μ ω w) = T ω := by rfl
       dsimp [FutureProfiles.futureEnergy]
       simpa only [pow_two, Nat.add_sub_of_le hab, hmass] using hfc
-    have hcollision (r : ℕ) :
-        (∑ w ∈ A, ∑ v ∈ A,
+    have hcollision (r : ℕ) : (∑ w ∈ A, ∑ v ∈ A,
           μ ω w * μ ω v * srwKernel (2 * r) (v - w) * Polymer.sigmaSq β *
             (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)) ≤
           S ω * (Polymer.sigmaSq β *
             (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)) := by
-      let c : ℝ := Polymer.sigmaSq β *
-        (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)
+      let c : ℝ := Polymer.sigmaSq β * (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)
       have hc : 0 ≤ c := by
         dsimp [c]
         exact mul_nonneg (by
@@ -354,8 +345,7 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
           (integral_nonneg fun τ => sq_nonneg _)
       have hquad := finite_kernel_quadratic_le_sq r (μ ω) A
       calc
-        _ = (∑ w ∈ A, ∑ v ∈ A,
-            μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
+        _ = (∑ w ∈ A, ∑ v ∈ A, μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
               dsimp [c]
               have hterm (w v : Site) :
                   μ ω w * μ ω v * srwKernel (2 * r) (v - w) * Polymer.sigmaSq β *
@@ -364,15 +354,13 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
                 dsimp [c]
                 ring
               calc
-                _ = ∑ w ∈ A, ∑ v ∈ A,
-                    (μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
+                _ = ∑ w ∈ A, ∑ v ∈ A, (μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
                       apply Finset.sum_congr rfl
                       intro w hw
                       apply Finset.sum_congr rfl
                       intro v hv
                       exact hterm w v
-                _ = (∑ w ∈ A, ∑ v ∈ A,
-                    μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
+                _ = (∑ w ∈ A, ∑ v ∈ A, μ ω w * μ ω v * srwKernel (2 * r) (v - w)) * c := by
                       symm
                       rw [Finset.sum_mul]
                       apply Finset.sum_congr rfl
@@ -383,13 +371,11 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
             (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)) := by
               dsimp [c]
               simp only [S, μ, sq_abs]
-    have htotal :
-        (∑ r ∈ Finset.Icc 1 (b - a), ∑ w ∈ A, ∑ v ∈ A,
+    have htotal : (∑ r ∈ Finset.Icc 1 (b - a), ∑ w ∈ A, ∑ v ∈ A,
           μ ω w * μ ω v * srwKernel (2 * r) (v - w) * Polymer.sigmaSq β *
             (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)) ≤ K * S ω := by
       calc
-        _ ≤ ∑ r ∈ Finset.Icc 1 (b - a), S ω *
-            (Polymer.sigmaSq β *
+        _ ≤ ∑ r ∈ Finset.Icc 1 (b - a), S ω * (Polymer.sigmaSq β *
               (∫ τ, pointToPlane β 0 (b - a - r) 0 τ ^ 2 ∂disorderLaw)) :=
                 Finset.sum_le_sum fun r hr => hcollision r
         _ = K * S ω := by
@@ -403,10 +389,8 @@ theorem integral_random_abs_profile_sq_le_coordinate (β : ℝ) {a b : ℕ}
   have henergyBound := integral_mono henergyInt hmajorInt hpointwise
   refine ⟨hWint, ?_⟩
   rw [henergyEq']
-  have hfinal :
-      (∫ ω, FutureProfiles.futureEnergy β a b (μ ω) ∂disorderLaw) ≤
-        (∫ ω, T ω ^ 2 ∂disorderLaw) +
-          (∫ ω, S ω ∂disorderLaw) * K := by
+  have hfinal : (∫ ω, FutureProfiles.futureEnergy β a b (μ ω) ∂disorderLaw) ≤
+        (∫ ω, T ω ^ 2 ∂disorderLaw) + (∫ ω, S ω ∂disorderLaw) * K := by
     calc
     _ ≤ ∫ ω, (T ω ^ 2 + K * S ω) ∂disorderLaw := henergyBound
     _ = (∫ ω, T ω ^ 2 ∂disorderLaw) +

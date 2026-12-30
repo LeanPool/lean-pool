@@ -261,7 +261,7 @@ def botInfo (n W : ℝ) (L : ℕ) : X.BlockInfo n W L :=
 /-- The joint law of the noise and of its resamplings with `σ_G` constant. -/
 noncomputable abbrev botResampling (n W : ℝ) (L : ℕ) :
     letI := X.measurableSpace; Measure (X.Ω × (BlockIdx m → X.Ω)) :=
-  X.blockResampling n W L (X.botInfo n W L).1
+  X.blockResampling n W L (X.botInfo n W L).val
 
 open Proofs.Gain.Bridge Proofs.Resampling in
 /-- With `σ_G` constant, the old noise in `G` is independent of the new noise of `G`: `ω^G|_G` is an
@@ -280,14 +280,14 @@ theorem indep_new_old_bot (n W : ℝ) (L : ℕ) (c : BlockIdx m) :
     X.measurePreserving_old _ _
   have hnew : MeasurePreserving (fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 c)
       (X.botResampling n W L) X.P :=
-    X.measurePreserving_new (σ := (X.botInfo n W L).1) bot_le
+    X.measurePreserving_new (σ := (X.botInfo n W L).val) bot_le
   rw [Indep_iff]
   rintro _ _ ⟨D, hD, rfl⟩ ⟨C, hC, rfl⟩
   have hC' := X.info_le _ C hC
   have h₁ : X.botResampling n W L ((fun p => p.2 c) ⁻¹' D ∩ Prod.fst ⁻¹' C) =
       ∫⁻ ω in C, X.resampleKernel G ⊥ ω D ∂X.P := by
     have h := X.resamplingLaw_old_new_pi (fun p : BlockIdx m => block n W L p.1 p.2)
-      (X.botInfo n W L).1 {c} hC' (A := fun _ => D) fun _ _ => hD
+      (X.botInfo n W L).val {c} hC' (A := fun _ => D) fun _ _ => hD
     simp only [Finset.mem_singleton, forall_eq, Finset.prod_singleton] at h
     refine (congrArg _ ?_).trans h
     ext p
@@ -343,12 +343,12 @@ theorem ae_mem_iff_new_of_otherSigma {n W : ℝ} (hn : 0 ≤ n) (hW : 0 < W)
     ∀ᵐ p ∂X.botResampling n W L, (p.1 ∈ B ↔ p.2 ((i : ℕ), z) ∈ B) := by
   obtain ⟨B', hB', hBB'⟩ := Λ.otherSigma_le_aeClosure hn hW hdet o hz B hB
   have h₁ := X.ae_mem_iff_new_of_compl (G := fun p : BlockIdx m => block n W L p.1 p.2)
-    (σ := (X.botInfo n W L).1) (i := ((i : ℕ), z)) bot_le hB'
+    (σ := (X.botInfo n W L).val) (i := ((i : ℕ), z)) bot_le hB'
   have hold : MeasurePreserving Prod.fst (X.botResampling n W L) X.P :=
     X.measurePreserving_old _ _
   have hnew : MeasurePreserving (fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 ((i : ℕ), z))
       (X.botResampling n W L) X.P :=
-    X.measurePreserving_new (σ := (X.botInfo n W L).1) bot_le
+    X.measurePreserving_new (σ := (X.botInfo n W L).val) bot_le
   have hae : ∀ᵐ ω ∂X.P, (ω ∈ B ↔ ω ∈ B') := eventuallyEqSet_iff.1 hBB'
   filter_upwards [h₁, hold.quasiMeasurePreserving.ae hae,
     hnew.quasiMeasurePreserving.ae hae] with p hp hp₁ hp₂
@@ -380,7 +380,7 @@ theorem condExp_sub_resampled_ae_eq (Λ : X.LabelFamily) {n W : ℝ} (hn : 0 < n
     X.measurePreserving_old _ _
   have hnew : MeasurePreserving (fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 ((i : ℕ), z))
       (X.botResampling n W L) X.P :=
-    X.measurePreserving_new (σ := (X.botInfo n W L).1) bot_le
+    X.measurePreserving_new (σ := (X.botInfo n W L).val) bot_le
   have hind : Indep (X.measurableSpace.comap fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 ((i : ℕ), z))
       ((Λ.sigma i z).comap Prod.fst) (X.botResampling n W L) :=
     indep_of_indep_of_le_right (X.indep_new_old_bot n W L ((i : ℕ), z))

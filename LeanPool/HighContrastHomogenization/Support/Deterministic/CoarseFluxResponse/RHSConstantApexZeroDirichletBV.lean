@@ -50,17 +50,11 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
     (ω : MeanZeroNeumannCorrectorData R a
       (fun x => g x - cubeAverageVec R g))
     (w0 : AHarmonicFunction a (cubeSet R))
-    (hdecomp :
-      ∀ x ∈ cubeSet R,
-        ρ.toH10.toH1Function.grad x =
+    (hdecomp : ∀ x ∈ cubeSet R, ρ.toH10.toH1Function.grad x =
           w0.toH1.grad x + ω.toH1MeanZero.toH1Function.grad x) :
-    (cubeBesovNegativeVectorSeminormTwo R s
-      (fun x => w0.toH1.grad x)) ^ 2 ≤
-      500 * (s⁻¹) ^ 2 *
+    (cubeBesovNegativeVectorSeminormTwo R s (fun x => w0.toH1.grad x)) ^ 2 ≤ 500 * (s⁻¹) ^ 2 *
           (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-          cubeAverage R
-            (coefficientEnergyDensity a
-              (fun x => ρ.toH10.toH1Function.grad x)) +
+          cubeAverage R (coefficientEnergyDensity a (fun x => ρ.toH10.toH1Function.grad x)) +
         (250 * (s⁻¹) ^ 2 *
             (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
             (cubeBesovNegativeVectorSeminormTwo R s
@@ -73,9 +67,7 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
   let W : ℝ :=
     cubeBesovNegativeVectorSeminormTwo R s
       (fun x => ω.toH1MeanZero.toH1Function.grad x)
-  let G : ℝ :=
-    cubeBesovPositiveVectorSeminormTwo R s
-      (fun x => g x - cubeAverageVec R g)
+  let G : ℝ := cubeBesovPositiveVectorSeminormTwo R s (fun x => g x - cubeAverageVec R g)
   let M : ℝ := (d : ℝ) * (3 : ℝ) ^ ((d : ℝ) + s)
   let K : ℝ :=
     250 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹
@@ -83,17 +75,11 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
       MeasureTheory.MemLp (0 : Vec d → Vec d) (2 : ENNReal)
         (normalizedCubeMeasure R) := by
     simp
-  have hsol :
-      IsSolenoidalOn (cubeSet R)
-        (fun x => matVecMul (a x) (w0.toH1.grad x) -
+  have hsol : IsSolenoidalOn (cubeSet R) (fun x => matVecMul (a x) (w0.toH1.grad x) -
           (0 : Vec d → Vec d) x) := by
     simpa using w0.isHarmonic.2
-  have hsq :
-      (cubeBesovNegativeVectorSeminormTwo R s
-        (fun x => w0.toH1.grad x)) ^ 2 ≤
-        250 * (s⁻¹) ^ 2 *
-            (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-            cubeAverage R
+  have hsq : (cubeBesovNegativeVectorSeminormTwo R s (fun x => w0.toH1.grad x)) ^ 2 ≤
+        250 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
               (coefficientEnergyDensity a
                 (fun x => w0.toH1.grad x)) := by
     simpa using
@@ -108,15 +94,10 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
         (2 : ENNReal) (normalizedCubeMeasure Q) :=
     memLp_normalizedCubeMeasure_of_memVectorL2_cubeSet Q
       ρ.toH10.toH1Function.grad_memVectorL2
-  have hρMemR :
-      MemVectorL2 (cubeSet R)
-        (fun x => ρ.toH10.toH1Function.grad x) :=
+  have hρMemR : MemVectorL2 (cubeSet R) (fun x => ρ.toH10.toH1Function.grad x) :=
     memVectorL2_cubeSet_of_memLp_normalizedCubeMeasure R
       (memLp_on_descendant_of_memLp_generic (E := Vec d) hR hρMemQ)
-  have hsplit :
-      cubeAverage R
-          (coefficientEnergyDensity a
-            (fun x => w0.toH1.grad x)) ≤
+  have hsplit : cubeAverage R (coefficientEnergyDensity a (fun x => w0.toH1.grad x)) ≤
         2 * cubeAverage R
           (coefficientEnergyDensity a
             (fun x => ρ.toH10.toH1Function.grad x)) +
@@ -137,10 +118,7 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
       mul_nonneg
         (mul_nonneg (by norm_num : 0 ≤ (250 : ℝ)) (sq_nonneg (s⁻¹)))
         (inv_nonneg.mpr hlambda_nonneg)
-  have hsplit_weighted :
-      250 * (s⁻¹) ^ 2 *
-          (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-          cubeAverage R
+  have hsplit_weighted : 250 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
             (coefficientEnergyDensity a
               (fun x => w0.toH1.grad x)) ≤
         500 * (s⁻¹) ^ 2 *
@@ -189,10 +167,7 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
       mul_nonneg
         (mul_nonneg (by norm_num : 0 ≤ (500 : ℝ)) (sq_nonneg (s⁻¹)))
         (inv_nonneg.mpr hlambda_nonneg)
-  have hωWeighted :
-      500 * (s⁻¹) ^ 2 *
-          (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-          cubeAverage R
+  have hωWeighted : 500 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
             (coefficientEnergyDensity a
               (fun x => ω.toH1MeanZero.toH1Function.grad x)) ≤
         500 * (s⁻¹) ^ 2 *
@@ -228,10 +203,7 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
             cubeAverage R
               (coefficientEnergyDensity a
                 (fun x => w0.toH1.grad x)) := hsq
-    _ ≤
-        500 * (s⁻¹) ^ 2 *
-            (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-            cubeAverage R
+    _ ≤ 500 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
               (coefficientEnergyDensity a
                 (fun x => ρ.toH10.toH1Function.grad x)) +
           500 * (s⁻¹) ^ 2 *
@@ -240,18 +212,12 @@ theorem zeroTraceDirichletHarmonicRemainderSq_le_corrector_energy_and_neumann_yo
               (coefficientEnergyDensity a
                 (fun x => ω.toH1MeanZero.toH1Function.grad x)) :=
         hsplit_weighted
-    _ ≤
-        500 * (s⁻¹) ^ 2 *
-            (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-            cubeAverage R
+    _ ≤ 500 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
               (coefficientEnergyDensity a
                 (fun x => ρ.toH10.toH1Function.grad x)) +
           (K * W ^ 2 + K * (M * G) ^ 2) := by
         exact add_le_add_right (hωWeighted.trans hYoung) _
-    _ =
-        500 * (s⁻¹) ^ 2 *
-            (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
-            cubeAverage R
+    _ = 500 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ * cubeAverage R
               (coefficientEnergyDensity a
                 (fun x => ρ.toH10.toH1Function.grad x)) +
           (250 * (s⁻¹) ^ 2 *

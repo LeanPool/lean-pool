@@ -82,11 +82,11 @@ theorem ScheideDefectiveSwitchEffect {V E : Type*}
     (D : ScheideDefectiveSetup G k e0 phi T C) :
     ∀ d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)},
       let phiD := TwoColorComponentSwap G phi
-        (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+        (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
       IsProperEdgeColoring G phiD ∧ IsOneEdgeUncolored phiD e0 ∧
         phiD (D.f0 d) = some (C.gamma (D.gammaIndex d)) ∧
         MissingColors G phiD (D.v0 d) =
-          insert d.1 ((MissingColors G phi (D.v0 d)).erase
+          insert d.val ((MissingColors G phi (D.v0 d)).erase
             (C.gamma (D.gammaIndex d))) ∧
         (∀ f : E, (∃ v ∈ TreeSequenceVertexSet T, Incident G v f) →
           f ≠ D.f0 d → phiD f = phi f) ∧
@@ -94,13 +94,13 @@ theorem ScheideDefectiveSwitchEffect {V E : Type*}
           MissingColors G phiD v = MissingColors G phi v) ∧
         ∀ v : V,
           Sum.inl v ∉ TwoColorComponent G phi
-            (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d)) →
+            (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d)) →
           MissingColors G phiD v = MissingColors G phi v := by
   classical
   intro d
   dsimp
   let alpha := C.gamma (D.gammaIndex d)
-  let beta := d.1
+  let beta := d.val
   let z : Sum V E := Sum.inl (D.v0 d)
   let component := TwoColorComponent G phi alpha beta z
   let phiD := TwoColorComponentSwap G phi alpha beta z

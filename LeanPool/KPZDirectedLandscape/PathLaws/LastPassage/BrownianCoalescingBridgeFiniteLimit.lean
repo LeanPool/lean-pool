@@ -312,7 +312,7 @@ private theorem spaced_det_le_centered_gaussian_product {n : ℕ} {s : ℝ≥0} 
           (by positivity)
       · intro i _
         have hp : (1 + |x i|) ^ (4 * n) ≤ Real.exp (((4 * n : ℕ) : ℝ) * |x i|) := by
-          rw [Real.exp_nat_mul]
+          rw [Real.exp_natCast_mul]
           exact pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp |x i|]) _
         calc
           _ ≤ gaussianPDFReal 0 s (x i) *

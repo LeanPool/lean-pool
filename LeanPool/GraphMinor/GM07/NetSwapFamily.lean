@@ -31,43 +31,28 @@ open Set Surface
 
 /-- Construct the full family of paired boundary arcs for the net
 exchange in VII (2.6), page 218. The index set is unchanged. -/
-theorem Net.exists_replacement_side_family
-    {S T : Type*} [TopologicalSpace S] [TopologicalSpace T]
-    (N : Net S) (i : Fin N.r) (u v : unitInterval)
-    (hu : 0 < u) (huv : u < v) (hv : v < 1)
-    {F C A B : Set N.D} (hF : IsLineWithEnds F (N.f i u) (N.f i v))
-    (hFbd : F ∩ bd N.D = {N.f i u, N.f i v}) (hI : A ∩ B = F)
-    (hAd : discBd A = range (pieceA (N.f i) u.val v.val) ∪ F)
-    (hcover : range (pieceA (N.f i) u.val v.val) ∪ C = bd N.D)
-    (hBd : discBd B = C ∪ F)
-    (α : A → T) (β : B → T) (hcα : Continuous α) (hcβ : Continuous β)
-    (hiα : Function.Injective α) (hiβ : Function.Injective β)
-    (hcross : ∀ (x : A) (y : B), α x = β y ↔
-      ∃ t, x.val = pieceA (N.f i) u.val v.val t ∧ y.val = pieceA (N.g i) u.val v.val t)
-    (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈ discBd A ∧
-      x.val ∉ pieceA (N.f i) u.val v.val '' Ioo (0 : unitInterval) 1)
-    (hβbd : ∀ y : B, β y ∈ bd T ↔ y.val ∈ discBd B ∧
-      y.val ∉ pieceA (N.g i) u.val v.val '' Ioo (0 : unitInterval) 1)
-    (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val)
-    (hφB : ∀ y : B, φ (β y) = N.φ y.val) :
-    ∃ f g : Fin N.r → Curve T,
-      (∀ j, Function.Injective (f j)) ∧ (∀ j, Function.Injective (g j)) ∧
-      (∀ j, range (f j) ⊆ bd T) ∧ (∀ j, range (g j) ⊆ bd T) ∧
-      (∀ j k, j ≠ k → ∀ t ∈ Ioo (0 : unitInterval) 1, f j t ∉ range (f k)) ∧
-      (∀ j k, j ≠ k → ∀ t ∈ Ioo (0 : unitInterval) 1, g j t ∉ range (g k)) ∧
-      (∀ j k, ∀ t ∈ Ioo (0 : unitInterval) 1, f j t ∉ range (g k)) ∧
-      (∀ j k, ∀ t ∈ Ioo (0 : unitInterval) 1, g j t ∉ range (f k)) ∧
-      (∀ j t, φ (f j t) = φ (g j t)) ∧
-      (∀ j, f j 0 ∈ β '' {x : B | x.val = N.f j 0} ∧
-        f j 1 ∈ β '' {x : B | x.val = N.f j 1} ∧
-        g j 0 ∈ β '' {x : B | x.val = N.g j 0} ∧
-        g j 1 ∈ β '' {x : B | x.val = N.g j 1}) ∧
-      (∀ j, j ≠ i → ∀ t, ∃ x : B, x.val = N.f j t ∧ f j t = β x) ∧
-      (∀ j, j ≠ i → ∀ t, ∃ x : B, x.val = N.g j t ∧ g j t = β x) ∧
-      range (f i) = (β '' {x : B | x.val ∈ N.f i '' Icc 0 u} ∪
-        β '' {x : B | x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.f i '' Icc v 1} ∧
-      range (g i) = (β '' {x : B | x.val ∈ N.g i '' Icc 0 u} ∪
-        α '' {x : A | x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.g i '' Icc v 1} := by
+theorem Net.exists_replacement_side_family {S T : Type*} [TopologicalSpace S] [TopologicalSpace T]
+    (N : Net S) (i : Fin N.r) (u v : unitInterval) (hu : 0 < u) (huv : u < v) (hv : v < 1)
+    {F C A B : Set N.D} (hF : IsLineWithEnds F (N.f i u) (N.f i v)) (hFbd : F ∩ bd N.D =
+    {N.f i u, N.f i v}) (hI : A ∩ B = F) (hAd : discBd A = range (pieceA (N.f i) u.val v.val) ∪ F)
+    (hcover : range (pieceA (N.f i) u.val v.val) ∪ C = bd N.D) (hBd : discBd B = C ∪ F) (α : A →
+    T) (β : B → T) (hcα : Continuous α) (hcβ : Continuous β) (hiα : Function.Injective α) (hiβ :
+    Function.Injective β) (hcross : ∀ (x : A) (y : B), α x = β y ↔ ∃ t, x.val = pieceA (N.f i)
+    u.val v.val t ∧ y.val = pieceA (N.g i) u.val v.val t) (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈
+    discBd A ∧ x.val ∉ pieceA (N.f i) u.val v.val '' Ioo (0 : unitInterval) 1) (hβbd : ∀ y : B, β
+    y ∈ bd T ↔ y.val ∈ discBd B ∧ y.val ∉ pieceA (N.g i) u.val v.val '' Ioo (0 : unitInterval) 1)
+    (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val) (hφB : ∀ y : B, φ (β y) = N.φ y.val) : ∃ f g
+    : Fin N.r → Curve T, (∀ j, Function.Injective (f j)) ∧ (∀ j, Function.Injective (g j)) ∧ (∀ j,
+    range (f j) ⊆ bd T) ∧ (∀ j, range (g j) ⊆ bd T) ∧ (∀ j k, j ≠ k → ∀ t ∈ Ioo (0 : unitInterval)
+    1, f j t ∉ range (f k)) ∧ (∀ j k, j ≠ k → ∀ t ∈ Ioo (0 : unitInterval) 1, g j t ∉ range (g k))
+    ∧ (∀ j k, ∀ t ∈ Ioo (0 : unitInterval) 1, f j t ∉ range (g k)) ∧ (∀ j k, ∀ t ∈ Ioo (0 :
+    unitInterval) 1, g j t ∉ range (f k)) ∧ (∀ j t, φ (f j t) = φ (g j t)) ∧ (∀ j, f j 0 ∈ β '' {x
+    : B | x.val = N.f j 0} ∧ f j 1 ∈ β '' {x : B | x.val = N.f j 1} ∧ g j 0 ∈ β '' {x : B | x.val
+    = N.g j 0} ∧ g j 1 ∈ β '' {x : B | x.val = N.g j 1}) ∧ (∀ j, j ≠ i → ∀ t, ∃ x : B, x.val = N.f
+    j t ∧ f j t = β x) ∧ (∀ j, j ≠ i → ∀ t, ∃ x : B, x.val = N.g j t ∧ g j t = β x) ∧ range (f i)
+    = (β '' {x : B | x.val ∈ N.f i '' Icc 0 u} ∪ β '' {x : B | x.val ∈ F}) ∪ β '' {x : B | x.val ∈
+    N.f i '' Icc v 1} ∧ range (g i) = (β '' {x : B | x.val ∈ N.g i '' Icc 0 u} ∪ α '' {x : A |
+    x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.g i '' Icc v 1} := by
   classical
   obtain ⟨p, q, hpi, hqi, hpq, _, _, _, _, hpr, hqr, hpbd, hqbd,
     hp0, hp1, hq0, hq1, hpqd, hqpd⟩ :=
@@ -76,8 +61,7 @@ theorem Net.exists_replacement_side_family
   obtain ⟨hother, hmates, _, _⟩ := N.sides_on_retained_piece i u v hu huv hv hF hcover hBd
   have hfB : ∀ j, j ≠ i → ∀ t, N.f j t ∈ B :=
     fun j hj t => discBd_subset B (hother j hj (mem_range_self t))
-  have hgB : ∀ j t, N.g j t ∈ B :=
-    fun j t => discBd_subset B (hmates j (mem_range_self t))
+  have hgB : ∀ j t, N.g j t ∈ B := fun j t => discBd_subset B (hmates j (mem_range_self t))
   let lift (a : Curve N.D) (ha : ∀ t, a t ∈ B) : Curve T :=
     ⟨fun t => β ⟨a t, ha t⟩, hcβ.comp (a.continuous.subtype_mk ha)⟩
   let f : Fin N.r → Curve T := fun j => if hj : j = i then p else lift (N.f j) (hfB j hj)
@@ -96,15 +80,13 @@ theorem Net.exists_replacement_side_family
     intro a b ha hb hab t ht
     rintro ⟨s, hs⟩
     exact hab t ht ⟨s, congrArg Subtype.val (hiβ hs)⟩
-  have hpCoarse : range p ⊆ β '' {x : B | x.val ∈ range (N.f i)} ∪
-      β '' {x : B | x.val ∈ F} := by
+  have hpCoarse : range p ⊆ β '' {x : B | x.val ∈ range (N.f i)} ∪ β '' {x : B | x.val ∈ F} := by
     rw [hpr]
     rintro z ((⟨x, hx, rfl⟩ | hz) | ⟨x, hx, rfl⟩)
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
     · exact Or.inr hz
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
-  have hqCoarse : range q ⊆ β '' {x : B | x.val ∈ range (N.g i)} ∪
-      α '' {x : A | x.val ∈ F} := by
+  have hqCoarse : range q ⊆ β '' {x : B | x.val ∈ range (N.g i)} ∪ α '' {x : A | x.val ∈ F} := by
     rw [hqr]
     rintro z ((⟨x, hx, rfl⟩ | hz) | ⟨x, hx, rfl⟩)
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
@@ -129,16 +111,13 @@ theorem Net.exists_replacement_side_family
       (N.injective_f j) (N.internally_disjoint_ff i j hj.symm)
       (N.internally_disjoint_ff j i hj) p (lift (N.f j) (hfB j hj)) hpi hpCoarse
       (hβdisj _ (hFf j hj)) hp0 hp1 (hfB j hj) (fun _ => rfl)
-  have hpg : ∀ j,
-      (∀ t ∈ Ioo (0 : unitInterval) 1, p t ∉ range (lift (N.g j) (hgB j))) ∧
+  have hpg : ∀ j, (∀ t ∈ Ioo (0 : unitInterval) 1, p t ∉ range (lift (N.g j) (hgB j))) ∧
       (∀ t ∈ Ioo (0 : unitInterval) 1, lift (N.g j) (hgB j) t ∉ range p) := by
     intro j
     exact internally_disjoint_replacement_retained_side (N.f i) (N.g j) β hiβ
       (N.injective_g j) (N.internally_disjoint_fg i j) (N.internally_disjoint_gf j i)
-      p (lift (N.g j) (hgB j)) hpi hpCoarse
-      (hβdisj _ (hFg j)) hp0 hp1 (hgB j) (fun _ => rfl)
-  have hqf : ∀ j,
-      ∀ hj : j ≠ i,
+      p (lift (N.g j) (hgB j)) hpi hpCoarse (hβdisj _ (hFg j)) hp0 hp1 (hgB j) (fun _ => rfl)
+  have hqf : ∀ j, ∀ hj : j ≠ i,
       (∀ t ∈ Ioo (0 : unitInterval) 1, q t ∉ range (lift (N.f j) (hfB j hj))) ∧
       (∀ t ∈ Ioo (0 : unitInterval) 1, lift (N.f j) (hfB j hj) t ∉ range q) := by
     intro j hj

@@ -1027,7 +1027,7 @@ theorem exists_mixed_permuted_diagonal_expansion (s : ℕ) :
     Real.exp ((mixedCornerCount s) * p) := by
     simp only [Fintype.card_fun, mixedNonconstantCorner_card_eq, Fintype.card_fin, Nat.cast_pow]
     exact (pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound (mixedCornerCount s)).trans_eq
-      (Real.exp_nat_mul p (mixedCornerCount s)).symm
+      (Real.exp_natCast_mul (mixedCornerCount s) p).symm
   have hcoeff : (∑ _ : MixedNonconstantCorner s → Fin W.outputDim, ‖(1 : ℂ)‖) ≤
     Real.exp ((mixedCornerCount s) * p) := by
     simpa using hdim

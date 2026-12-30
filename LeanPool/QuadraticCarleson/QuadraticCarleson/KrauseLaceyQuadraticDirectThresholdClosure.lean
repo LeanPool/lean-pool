@@ -76,9 +76,9 @@ theorem offsetTailMaximalOn_union_le
           offsetTailMaximalOn S E scale f ell₀ s x := by
       exact add_le_add
         (le_iSup (fun q : {q : ℤ // ell₀ ≤ q} ↦
-          ‖offsetLocalizedActionOn S L scale f q.1 s x‖ₑ) ⟨ell, hell⟩)
+          ‖offsetLocalizedActionOn S L scale f q.val s x‖ₑ) ⟨ell, hell⟩)
         (le_iSup (fun q : {q : ℤ // ell₀ ≤ q} ↦
-          ‖offsetLocalizedActionOn S E scale f q.1 s x‖ₑ) ⟨ell, hell⟩)
+          ‖offsetLocalizedActionOn S E scale f q.val s x‖ₑ) ⟨ell, hell⟩)
 
 /-- The positive pairing inherits the union subadditivity. Only
 measurability of the exceptional summand is needed to split its lintegral. -/

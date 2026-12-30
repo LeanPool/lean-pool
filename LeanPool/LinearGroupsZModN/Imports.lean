@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.LinearGroupsZModN
+public import LeanPool.LinearGroupsZModN.FiniteRing
 public import LeanPool.LinearGroupsZModN.Index
 public import LeanPool.LinearGroupsZModN.LocalLift
 public import LeanPool.LinearGroupsZModN.Order

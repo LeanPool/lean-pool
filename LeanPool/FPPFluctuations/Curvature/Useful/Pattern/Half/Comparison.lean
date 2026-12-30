@@ -58,8 +58,8 @@ theorem exists_strictComparison_of_atom_lt_half_planar (F : Measure ℝ≥0) [Is
     ∃ v : ℝ≥0, minWeight F < v ∧ 0 < F (Ici v) ∧ ∃ c : ℝ, 0 < c ∧
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
         ∀ μ μp : PtNorm 1, IsTimeConstant P μ → IsTimeConstant (P.map (bumpConfig v)) μp →
-          ∀ a b : ℝ, μ.1 (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.1 (pt2 a b) ∧
-            (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.1 (pt2 a b) := by
+          ∀ a b : ℝ, μ.val (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.val (pt2 a b) ∧
+            (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.val (pt2 a b) := by
   obtain ⟨v, hv, hmass, θ, c, C, hθ, _, _, hcmp⟩ :=
     exists_strictComparison_of_atom_lt_half F hexp hatom
   obtain ⟨k, hk, hgap⟩ := exists_gap_of_atom_lt_half F hatom
@@ -176,7 +176,7 @@ theorem patternLe_of_lattice (f g : ℝ → ℝ → ℝ)
   exact h _ _
 
 private theorem half_continuous_norm_pt2 (μ : PtNorm 1) :
-    Continuous (fun q : ℝ × ℝ => μ.1 (pt2 q.1 q.2)) := by
+    Continuous (fun q : ℝ × ℝ => μ.val (pt2 q.1 q.2)) := by
   have h : Continuous (fun q : ℝ × ℝ => fun _ : Fin 1 => q.2) :=
     continuous_pi fun _ => continuous_snd
   have h' : Continuous (fun q : ℝ × ℝ => WithLp.toLp 2 (fun _ : Fin 1 => q.2)) :=
@@ -184,10 +184,10 @@ private theorem half_continuous_norm_pt2 (μ : PtNorm 1) :
   have hpt : Continuous (fun q : ℝ × ℝ => pt2 q.1 q.2) :=
     (WithLp.prod_continuous_toLp 2 ℝ (EuclideanSpace ℝ (Fin 1))).comp
       (continuous_fst.prodMk h')
-  exact (continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)).comp hpt
+  exact (continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)).comp hpt
 
 private theorem half_norm_pt2_mul (μ : PtNorm 1) (t a b : ℝ) (ht : 0 < t) :
-    μ.1 (pt2 (t * a) (t * b)) = t * μ.1 (pt2 a b) := by
+    μ.val (pt2 (t * a) (t * b)) = t * μ.val (pt2 a b) := by
   rw [← apGeom_pt2_smul, map_smul_eq_mul, Real.norm_of_nonneg ht.le]
 
 private theorem half_abs_add_mul (t a b : ℝ) (ht : 0 < t) :
@@ -270,18 +270,18 @@ private theorem half_tendsto_mean_error_div (C r : ℝ) (hC : 0 ≤ C) (hr : 0 <
 
 private theorem half_tendsto_normalized_mean (A : Vertex 1 → ℝ) (μ : PtNorm 1) (C : ℝ)
     (hC : 0 ≤ C) (h0 : A 0 = 0)
-    (hA : ∀ z ≠ 0, μ.1 (point z) ≤ A z ∧
-      A z ≤ μ.1 (point z) + C * Real.sqrt ‖point z‖ * Real.log (2 + ‖point z‖))
+    (hA : ∀ z ≠ 0, μ.val (point z) ≤ A z ∧
+      A z ≤ μ.val (point z) + C * Real.sqrt ‖point z‖ * Real.log (2 + ‖point z‖))
     (z : Vertex 1) :
-    Tendsto (fun n : ℕ => A (n • z) / n) atTop (𝓝 (μ.1 (point z))) := by
+    Tendsto (fun n : ℕ => A (n • z) / n) atTop (𝓝 (μ.val (point z))) := by
   by_cases hz : z = 0
   · simp [hz, h0, point_zero]
   let r := ‖point z‖
   have hr : 0 < r := norm_point_pos hz
-  have herr := (half_tendsto_mean_error_div C r hC hr).const_add (μ.1 (point z))
+  have herr := (half_tendsto_mean_error_div C r hC hr).const_add (μ.val (point z))
   rw [add_zero] at herr
-  have hbounds : ∀ᶠ n : ℕ in atTop, μ.1 (point z) ≤ A (n • z) / n ∧
-      A (n • z) / n ≤ μ.1 (point z) + C * Real.sqrt (n * r) * Real.log (2 + n * r) / n := by
+  have hbounds : ∀ᶠ n : ℕ in atTop, μ.val (point z) ≤ A (n • z) / n ∧
+      A (n • z) / n ≤ μ.val (point z) + C * Real.sqrt (n * r) * Real.log (2 + n * r) / n := by
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
     have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
     have hnz : n • z ≠ 0 := by
@@ -292,8 +292,8 @@ private theorem half_tendsto_normalized_mean (A : Vertex 1 → ℝ) (μ : PtNorm
       exact (mul_pos hn' hr).ne' hnorm.symm
     have h := hA (n • z) hnz
     rw [point_nsmul, map_smul_eq_mul, norm_smul, Real.norm_of_nonneg hn'.le] at h
-    change (n : ℝ) * μ.1 (point z) ≤ A (n • z) ∧
-      A (n • z) ≤ (n : ℝ) * μ.1 (point z) + C * Real.sqrt (n * r) * Real.log (2 + n * r) at h
+    change (n : ℝ) * μ.val (point z) ≤ A (n • z) ∧
+      A (n • z) ≤ (n : ℝ) * μ.val (point z) + C * Real.sqrt (n * r) * Real.log (2 + n * r) at h
     refine ⟨(le_div_iff₀ hn').2 (by simpa only [mul_comm] using h.1), ?_⟩
     have hdiv := div_le_div_of_nonneg_right h.2 hn'.le
     rwa [add_div, mul_comm (n : ℝ), mul_div_cancel_right₀ _ hn'.ne'] at hdiv
@@ -305,9 +305,9 @@ private theorem half_tendsto_passage_means (F : Measure ℝ≥0) [IsProbabilityM
     (μ μp : PtNorm 1) (hμ : IsTimeConstant P μ) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp)
     (z : Vertex 1) :
     Tendsto (fun n : ℕ => (∫ ω, (passageTime ω 0 (n • z) : ℝ) ∂P) / n) atTop
-      (𝓝 (μ.1 (point z))) ∧
+      (𝓝 (μ.val (point z))) ∧
     Tendsto (fun n : ℕ => (∫ ω, (passageTime (bumpConfig v ω) 0 (n • z) : ℝ) ∂P) / n) atTop
-      (𝓝 (μp.1 (point z))) := by
+      (𝓝 (μp.val (point z))) := by
   obtain ⟨C, hC, hbase⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   obtain ⟨Cp, hCp, hbump⟩ := integral_passageTime_bumpConfig_sub_timeConstant_bounds F hW v
   constructor
@@ -356,12 +356,12 @@ theorem bump_sub_mul_le_timeConstant_sub_minWeight (F : Measure ℝ≥0) [IsProb
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ μp : PtNorm 1) (hμ : IsTimeConstant P μ) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp)
     (a b : ℝ) :
-    ((v : ℝ) - minWeight F) * (μp.1 (pt2 a b) - μ.1 (pt2 a b)) ≤
-      μ.1 (pt2 a b) - (minWeight F : ℝ) * (|a| + |b|) := by
+    ((v : ℝ) - minWeight F) * (μp.val (pt2 a b) - μ.val (pt2 a b)) ≤
+      μ.val (pt2 a b) - (minWeight F : ℝ) * (|a| + |b|) := by
   let d : ℝ := (v : ℝ) - minWeight F
   let τ : ℝ := minWeight F
-  refine patternLe_of_lattice (fun a b => d * (μp.1 (pt2 a b) - μ.1 (pt2 a b)))
-    (fun a b => μ.1 (pt2 a b) - τ * (|a| + |b|))
+  refine patternLe_of_lattice (fun a b => d * (μp.val (pt2 a b) - μ.val (pt2 a b)))
+    (fun a b => μ.val (pt2 a b) - τ * (|a| + |b|))
     (continuous_const.mul ((half_continuous_norm_pt2 μp).sub (half_continuous_norm_pt2 μ)))
     ((half_continuous_norm_pt2 μ).sub (continuous_const.mul (continuous_fst.abs.add
       continuous_snd.abs)))
@@ -374,7 +374,7 @@ theorem bump_sub_mul_le_timeConstant_sub_minWeight (F : Measure ℝ≥0) [IsProb
     ring
   · intro x y
     let z := vtx x y
-    change d * (μp.1 (pt2 x y) - μ.1 (pt2 x y)) ≤ μ.1 (pt2 x y) - τ * (|↑x| + |↑y|)
+    change d * (μp.val (pt2 x y) - μ.val (pt2 x y)) ≤ μ.val (pt2 x y) - τ * (|↑x| + |↑y|)
     rw [← half_point_vtx x y, ← show (l1Dist 0 z : ℝ) = |(x : ℝ)| + |(y : ℝ)| from
       strictCmp_l1Dist_eq z]
     obtain ⟨hm, hmp⟩ := half_tendsto_passage_means F hW v P hP μ μp hμ hμp z
@@ -396,9 +396,9 @@ theorem timeConstant_add_le_bump_of_integral (F : Measure ℝ≥0) [IsProbabilit
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ μp : PtNorm 1) (hμ : IsTimeConstant P μ) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp)
     (a b : ℝ) :
-    μ.1 (pt2 a b) + c * (|a| + |b|) ≤ μp.1 (pt2 a b) := by
-  refine patternLe_of_lattice (fun a b => μ.1 (pt2 a b) + c * (|a| + |b|))
-    (fun a b => μp.1 (pt2 a b))
+    μ.val (pt2 a b) + c * (|a| + |b|) ≤ μp.val (pt2 a b) := by
+  refine patternLe_of_lattice (fun a b => μ.val (pt2 a b) + c * (|a| + |b|))
+    (fun a b => μp.val (pt2 a b))
     ((half_continuous_norm_pt2 μ).add (continuous_const.mul (continuous_fst.abs.add
       continuous_snd.abs)))
     (half_continuous_norm_pt2 μp) ?_ (half_norm_pt2_mul μp) ?_ a b
@@ -407,7 +407,7 @@ theorem timeConstant_add_le_bump_of_integral (F : Measure ℝ≥0) [IsProbabilit
     ring
   · intro x y
     let z := vtx x y
-    change μ.1 (pt2 x y) + c * (|(x : ℝ)| + |(y : ℝ)|) ≤ μp.1 (pt2 x y)
+    change μ.val (pt2 x y) + c * (|(x : ℝ)| + |(y : ℝ)|) ≤ μp.val (pt2 x y)
     rw [← half_point_vtx x y, ← show (l1Dist 0 z : ℝ) = |(x : ℝ)| + |(y : ℝ)| from
       strictCmp_l1Dist_eq z]
     apply le_sub_iff_add_le'.mp

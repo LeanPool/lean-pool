@@ -136,9 +136,10 @@ def trans (F : Dihomotopy p₀ p₁) (G : Dihomotopy p₁ p₂) : Dihomotopy p�
 lemma trans_apply (F : Dihomotopy p₀ p₁) (G : Dihomotopy p₁ p₂) (x : I × I) :
   (F.trans G) x =
     if h : (x.1 : ℝ) ≤ 1/2 then
-      F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.2.1, h⟩⟩, x.2)
+      F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.property.1, h⟩⟩, x.2)
     else
-      G (⟨2 * x.1 - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.2.2⟩⟩, x.2) :=
+      G (⟨2 * x.1 - 1,
+        unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.property.2⟩⟩, x.2) :=
 DirectedMap.DihomotopyRel.trans_apply _ _ _
 
 /-- Casting a `Dihomotopy p₀ p₁` to a `Dihomotopy q₀ q₁` where `p₀ = q₀` and `p₁ = q₁`.
@@ -371,9 +372,10 @@ lemma _root_.Dipath.Dihomotopy.hcomp_apply (F : Dihomotopy p₀ q₀) (G : Dihom
     (x : I × I) :
     F.hcomp G x =
       if h : (x.2 : ℝ) ≤ 1/2 then
-        F.eval x.1 ⟨2 * x.2, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.2.2.1, h⟩⟩
+        F.eval x.1 ⟨2 * x.2, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.2.property.1, h⟩⟩
       else
-        G.eval x.1 ⟨2 * x.2 - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.2.2.2⟩⟩
+        G.eval x.1 ⟨2 * x.2 - 1,
+          unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.2.property.2⟩⟩
             :=
   show ite _ _ _ = _ by split_ifs <;> exact Path.extend_apply _ _
 
@@ -441,8 +443,8 @@ def _root_.Dipath.Dihomotopy.transRefl (p : Dipath x y) :
     change (t : ℝ) ≤ Path.Homotopy.transReflReparamAux t
     unfold Path.Homotopy.transReflReparamAux
     split_ifs
-    · linarith [t.2.1]
-    · exact t.2.2
+    · linarith [t.property.1]
+    · exact t.property.2
   convert reparam p f g hf_le_g rfl rfl
     (Subtype.ext Path.Homotopy.transReflReparamAux_zero)
     (Subtype.ext Path.Homotopy.transReflReparamAux_one)
@@ -460,8 +462,8 @@ def _root_.Dipath.Dihomotopy.reflTrans (p : Dipath x y) :
     change ReflTransReparamAux t ≤ (t : ℝ)
     unfold ReflTransReparamAux
     split_ifs
-    · exact t.2.1
-    · linarith [t.2.2]
+    · exact t.property.1
+    · linarith [t.property.2]
   convert reparam p f g hf_le_g (Subtype.ext reflTransReparamAux_zero)
     (Subtype.ext reflTransReparamAux_one) rfl rfl
   · exact refl_trans_reparam_dipath p
@@ -484,14 +486,14 @@ def _root_.Dipath.Dihomotopy.reflTransToReparamTransRefl (p : Dipath x y) (f : D
     by_cases h : (t : ℝ) ≤ 2⁻¹
     · have hh : (t : ℝ) ≤ 1/2 := by linarith
       split_ifs with h₁ h₂
-      · exact (f _).2.1
+      · exact (f _).property.1
       · exact absurd hh h₂
       · exact absurd hh h₁
       · exact absurd hh h₁
     · have hh : ¬(t : ℝ) ≤ 1/2 := by linarith
       have h1 : (f ⟨(1 : ℝ), unitInterval.one_mem⟩ : ℝ) = 1 := by
         rw [show (⟨(1 : ℝ), unitInterval.one_mem⟩ : I) = (1 : I) from rfl, hf₁]; rfl
-      have ht1 : (t : ℝ) ≤ 1 := t.2.2
+      have ht1 : (t : ℝ) ≤ 1 := t.property.2
       split_ifs with h₁ h₂
       · exact absurd h₁ hh
       · exact absurd h₁ hh
@@ -557,7 +559,7 @@ end
 namespace Dihomotopic
 
 lemma _root_.Dipath.Dihomotopic.equivalence : Equivalence (@Dihomotopic X _ x y) := by
-  apply Relation.EqvGen.is_equivalence
+  apply Relation.EqvGen.equivalence
 
 /-- If `p` is dihomotopic with `q`, then `f ∘ p` is dihomotopic with `f ∘ q` for any directed map
 `f` -/

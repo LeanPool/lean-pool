@@ -121,13 +121,13 @@ theorem velocityPath_pathLp_zero (t : Icc (0 : ℝ) T) :
     D.velocityPath P (pathLp T D.time_pos.le 0) t = 0 := by
   have hz : pathLp T D.time_pos.le (0 : C(Icc (0 : ℝ) T,CylinderL2 P E)) = 0 :=
     map_zero (pathLpOperator (E := CylinderL2 P E) T D.time_pos.le)
-  simp only [hz, map_zero, ContinuousMap.zero_apply]
+  simp only [hz, map_zero, zero_apply]
 
 theorem accelerationPath_zero (t : Icc (0 : ℝ) T) : D.accelerationPath P 0 t = 0 := by
   have h := EulerContinuousGramAcceleration.accelerationPath_apply T (D.frame P)
     (D.frameDerivative P) D.lower D.lower_pos (D.frame_lower P)
     (D.velocityPath P (pathLp T D.time_pos.le 0)) 0 t
-  simp only [D.velocityPath_pathLp_zero P t, ContinuousMap.zero_apply, map_zero, smul_zero,
+  simp only [D.velocityPath_pathLp_zero P t, zero_apply, map_zero, smul_zero,
     sub_zero] at h
   exact h
 
@@ -159,7 +159,7 @@ theorem velocityPath_mean_zero (t : Icc (0 : ℝ) T) :
       (congrArg (pathLp T D.time_pos.le) (averagedPath_zero P f hf)).trans
         (map_zero (pathLpOperator (E := CylinderL2 P E) T D.time_pos.le))
   exact (D.velocityPath_average P (pathLp T D.time_pos.le f) t).symm.trans
-    (by simp only [hz, map_zero, ContinuousMap.zero_apply])
+    (by simp only [hz, map_zero, zero_apply])
 
 include hf in
 theorem accelerationPath_mean_zero (t : Icc (0 : ℝ) T) :

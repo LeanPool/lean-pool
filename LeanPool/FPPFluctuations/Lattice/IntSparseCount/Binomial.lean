@@ -39,12 +39,12 @@ private theorem intSparse_choose_le (u l : ℕ) (hl : 0 < l) (hlu : l ≤ u) :
       (x + 1) ^ u ≤ (Real.exp x) ^ u :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp x) u
       _ = Real.exp (l : ℝ) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         dsimp only [x]
         field_simp
   have hthree : Real.exp (l : ℝ) ≤ (3 : ℝ) ^ l := by
-    rw [← mul_one (l : ℝ), Real.exp_nat_mul]
+    rw [← mul_one (l : ℝ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_three.le l
   have h := (intSparse_choose_mul_pow_le u l hlu hx.le).trans (hexp.trans hthree)
   calc

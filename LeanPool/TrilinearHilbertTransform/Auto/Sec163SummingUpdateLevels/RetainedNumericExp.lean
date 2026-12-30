@@ -103,7 +103,7 @@ private theorem retained_numeric_exp_error_bound : RetainedNumericExpErrorBoundS
   have! hPLCl : (PL + 1) ^ Cl ≤ 2 ^ Cl * Real.exp ((Cl : ℝ) * u) := by
     calc (PL + 1) ^ Cl ≤ (2 * Real.exp u) ^ Cl :=
           pow_le_pow_left₀ (by positivity) (by linarith only [hPLu, hPL1]) Cl
-      _ = 2 ^ Cl * Real.exp ((Cl : ℝ) * u) := by rw [mul_pow, ← Real.exp_nat_mul]
+      _ = 2 ^ Cl * Real.exp ((Cl : ℝ) * u) := by rw [mul_pow, ← Real.exp_natCast_mul]
   have! hQ : 4 * (6000 ^ 30 * Y ^ 30 + 1) * (Cl * kD ^ Cl * (PL + 1) ^ Cl * G ^ Cl) ≤
       A' * u ^ a₁ * Real.exp (((Cl : ℝ) + 1) * u) := by
     rw [hkDCl]
@@ -120,7 +120,7 @@ private theorem retained_numeric_exp_error_bound : RetainedNumericExpErrorBoundS
       have! this : PL + 2 ≤ 3 * Real.exp u := by
         have! this := Real.one_le_exp hu0; linarith only [hPLu, this]
       calc (PL + 2) ^ 2 ≤ (3 * Real.exp u) ^ 2 := pow_le_pow_left₀ (by positivity) this 2
-        _ = 9 * Real.exp (2 * u) := by rw [mul_pow, ← Real.exp_nat_mul]; norm_num
+        _ = 9 * Real.exp (2 * u) := by rw [mul_pow, ← Real.exp_natCast_mul]; norm_num
     have! h2 : 4 * (6000 ^ 30 * Y ^ 30 + 1) * (Cl * kD ^ Cl * (PL + 1) ^ Cl * G ^ Cl) *
         (PL + 2) ^ 2 ≤ (A' * 9) * u ^ a₁ * Real.exp (((Cl : ℝ) + 3) * u) := by
       have! this := mul_le_mul hQ h1 (by positivity) (by positivity)
@@ -326,7 +326,7 @@ theorem retained_numeric_exp {L₄ lW α θ₀ Ca : ℝ} {b m c₃ c cc Cl : ℕ
   have! hPLu : PL ≤ Real.exp u := Real.exp_le_exp.mpr h2α
   set! G := Real.exp ((1 + Real.log (2 * u)) ^ 2) with hG
   rewrite [← hG] at ⊢
-  have! hGCl : G ^ Cl ≤ Real.exp u := by rw [hG, ← Real.exp_nat_mul]; exact dG
+  have! hGCl : G ^ Cl ≤ Real.exp u := by rw [hG, ← Real.exp_natCast_mul]; exact dG
   have! hG0 : 0 ≤ G ^ Cl := by positivity
   set! kD := (2 * (Cl : ℝ) + 2) * u ^ (cc + 1) with hkD
   rewrite [← hkD] at ⊢
@@ -358,7 +358,7 @@ theorem retained_numeric_exp {L₄ lW α θ₀ Ca : ℝ} {b m c₃ c cc Cl : ℕ
     rw [hkDCl]
     have e : 4 * AL * u ^ (30 * b) * Cl * (D * u ^ ((cc + 1) * Cl)) * G ^ Cl =
         4 * AL * Cl * D * u ^ a₁ * Real.exp (Cl * (1 + Real.log (2 * u)) ^ 2) := by
-      rw [hua₁, hG, ← Real.exp_nat_mul]; ring
+      rw [hua₁, hG, ← Real.exp_natCast_mul]; ring
     calc 4 * (6000 ^ 30 * Y ^ 30 + 1) * Cl * (D * u ^ ((cc + 1) * Cl)) * G ^ Cl
         ≤ 4 * AL * u ^ (30 * b) * Cl * (D * u ^ ((cc + 1) * Cl)) * G ^ Cl := by gcongr
       _ = _ := e
@@ -377,7 +377,7 @@ theorem retained_numeric_exp {L₄ lW α θ₀ Ca : ℝ} {b m c₃ c cc Cl : ℕ
     have e : 4 * AL * u ^ (30 * b) * Cl * ((4 * ((Cl : ℝ) + 1)) ^ 6 * u ^ 6) * G ^ Cl =
         4 * AL * Cl * (4 * ((Cl : ℝ) + 1)) ^ 6 * u ^ (30 * b + 6) *
           Real.exp (Cl * (1 + Real.log (2 * u)) ^ 2) := by
-      rw [pow_add, hG, ← Real.exp_nat_mul]; ring
+      rw [pow_add, hG, ← Real.exp_natCast_mul]; ring
     have e2 : α * u ^ θ₀ / 4 = α / 4 * u ^ θ₀ := by ring
     rw [e2]
     calc 4 * (6000 ^ 30 * Y ^ 30 + 1) * Cl * (2 + ((Cl : ℝ) + 1) * (2 * α * u ^ θ₀ + 1)) ^ 6 *
@@ -671,7 +671,7 @@ theorem BasicProjection.val_ae_zero_of_isEmpty {G : RealDyadicGrid} {R : ℤ × 
   unfold BasicProjection.val ColumnDepthFamily.currentZ
   split_ifs with h
   · have hr : cellColumnRange P.Ψ.D P.Ψ.A h = ⊥ := by
-      have : IsEmpty {v // v ∈ P.Ψ.A.labels (P.Ψ.anc I)} := ⟨fun v => hV.elim v.1⟩
+      have : IsEmpty {v // v ∈ P.Ψ.A.labels (P.Ψ.anc I)} := ⟨fun v => hV.elim v.val⟩
       rw [cellColumnRange, Set.range_eq_empty, Submodule.span_empty]
     have hmem := cellColumnProjection_mem P.Ψ.D P.Ψ.A h P.Z
     rw [hr, Submodule.mem_bot] at hmem

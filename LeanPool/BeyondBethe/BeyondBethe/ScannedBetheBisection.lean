@@ -66,7 +66,7 @@ def initialScannedBetheBisectionState {m : ℕ}
     (p : ℕ) (delta : RawRat) (mix r : ℚ) :
     (initialScannedBetheBisectionState tau A p delta mix r).low =
       betheNegativeObjectiveLower m := by
-  rw [initialScannedBetheBisectionState]
+  dsimp only [initialScannedBetheBisectionState]
   split <;> rfl
 
 @[simp] theorem initialScannedBetheBisectionState_high {m : ℕ}
@@ -74,7 +74,7 @@ def initialScannedBetheBisectionState {m : ℕ}
     (p : ℕ) (delta : RawRat) (mix r : ℚ) :
     (initialScannedBetheBisectionState tau A p delta mix r).high =
       betheBisectionInitialHigh A mix r := by
-  rw [initialScannedBetheBisectionState]
+  dsimp only [initialScannedBetheBisectionState]
   split <;> rfl
 
 /-- Requires any stored witness to be the scanned feasibility result at the current high
@@ -94,7 +94,7 @@ theorem initialScannedBetheBisectionState_witnessValid {m : ℕ}
     ScannedBetheBisectionWitnessValid tau A p delta r
       (initialScannedBetheBisectionState tau A p delta mix r) := by
   intro q hq
-  rw [initialScannedBetheBisectionState] at hq ⊢
+  dsimp only [initialScannedBetheBisectionState] at hq ⊢
   split at hq <;> rename_i hrun
   · cases hq
     refine ⟨hrun, ?_⟩
@@ -111,7 +111,7 @@ theorem scannedBetheBisectionStep_witnessValid {m : ℕ}
     ScannedBetheBisectionWitnessValid tau A p delta r
       (scannedBetheBisectionStep tau A p delta r s) := by
   intro q hq
-  rw [scannedBetheBisectionStep] at hq ⊢
+  dsimp only [scannedBetheBisectionStep] at hq ⊢
   split at hq <;> rename_i hrun
   · cases hq
     refine ⟨hrun, ?_⟩
@@ -140,7 +140,7 @@ theorem scannedBetheBisectionStep_width {m : ℕ}
     (scannedBetheBisectionStep tau A p delta r s).high -
         (scannedBetheBisectionStep tau A p delta r s).low =
       (s.high - s.low) / 2 := by
-  rw [scannedBetheBisectionStep]
+  dsimp only [scannedBetheBisectionStep]
   split <;> ring
 
 theorem runScannedBetheBisection_width {m : ℕ}
@@ -168,7 +168,7 @@ theorem scannedBetheBisectionStep_low_le_cutoff {m : ℕ}
     (hlow : (s.low : ℝ) ≤ cutoff) :
     ((scannedBetheBisectionStep tau A p delta r s).low : ℚ) ≤
       cutoff := by
-  rw [scannedBetheBisectionStep]
+  dsimp only [scannedBetheBisectionStep]
   split <;> rename_i hrun
   · exact hlow
   · exact (hbelow _ _ hrun).le
@@ -202,7 +202,7 @@ theorem runScannedBetheBisection_preserves_some {m : ℕ}
   | succ N ih =>
       rw [runScannedBetheBisection]
       apply ih
-      rw [scannedBetheBisectionStep]
+      dsimp only [scannedBetheBisectionStep]
       split
       · rename_i q hrun
         exact ⟨q, rfl⟩
@@ -252,7 +252,8 @@ theorem initialScannedBetheBisectionState_has_witness_of_optimizer
       hm htau0 htau1 hApos hAupper hX hmax hmix0 hmix1 hdelta hr
         hspike hfloor hthreshold' p
   refine ⟨q, ?_⟩
-  rw [initialScannedBetheBisectionState, hrun]
+  dsimp only [initialScannedBetheBisectionState]
+  rw [hrun]
 
 theorem runScannedBetheBisection_objective_gap
     {m : ℕ} (hm : 0 < m) {tau : ℚ} (htau0 : 0 < tau)

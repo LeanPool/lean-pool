@@ -54,7 +54,7 @@ theorem inner_potMass_eq {f : SpaceTime → ℝ} (hf : Continuous f) {ζ : Parab
       rw [hζf, potSlice_apply]
       rw [PDE.torusProj_sub]
     simp only [e2]
-    simp only [potF, ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [potF, smul_apply, smul_eq_mul]
     rw [PDE.heatOp_eq_heatSemigroup hτ, heatSemigroup]
     rw [← integral_const_mul, ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)

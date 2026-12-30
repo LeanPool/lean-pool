@@ -41,35 +41,35 @@ theorem exists_reparam {a b : unitInterval} (hab : a < b) :
     ∃ ρ : unitInterval → unitInterval, Continuous ρ ∧ Function.Injective ρ ∧
       range ρ = Icc a b ∧ ρ 0 = a ∧ ρ 1 = b := by
   have habR : (a : ℝ) < b := hab
-  have hρmem : ∀ u : unitInterval, (a : ℝ) + u.1 * (b - a) ∈ Set.Icc (0 : ℝ) 1 := by
+  have hρmem : ∀ u : unitInterval, (a : ℝ) + u.val * (b - a) ∈ Set.Icc (0 : ℝ) 1 := by
     intro u
-    have hu₀ := u.2.1
-    have hu₁ := u.2.2
-    have ha' := a.2.1
-    have hb' := b.2.2
+    have hu₀ := u.property.1
+    have hu₁ := u.property.2
+    have ha' := a.property.1
+    have hb' := b.property.2
     constructor
-    · have : 0 ≤ u.1 * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
+    · have : 0 ≤ u.val * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
       linarith
-    · have : u.1 * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
+    · have : u.val * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
         mul_le_mul_of_nonneg_right hu₁ (by linarith)
       linarith
-  let ρ : unitInterval → unitInterval := fun u => ⟨(a : ℝ) + u.1 * (b - a), hρmem u⟩
+  let ρ : unitInterval → unitInterval := fun u => ⟨(a : ℝ) + u.val * (b - a), hρmem u⟩
   refine ⟨ρ, ?_, ?_, ?_, Subtype.ext (by simp [ρ]), Subtype.ext (by simp [ρ])⟩
   · refine Continuous.subtype_mk ?_ _
     fun_prop
   · intro u v h
-    have h₁ : (a : ℝ) + u.1 * (b - a) = a + v.1 * (b - a) := congrArg Subtype.val h
+    have h₁ : (a : ℝ) + u.val * (b - a) = a + v.val * (b - a) := congrArg Subtype.val h
     have hd : ((b : ℝ) - a) ≠ 0 := by linarith
     exact Subtype.ext (mul_right_cancel₀ hd (add_left_cancel h₁))
   · ext t
     constructor
     · rintro ⟨u, rfl⟩
-      have hu₀ := u.2.1
-      have hu₁ := u.2.2
+      have hu₀ := u.property.1
+      have hu₁ := u.property.2
       constructor
-      · have : 0 ≤ u.1 * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
+      · have : 0 ≤ u.val * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
         exact Subtype.mk_le_mk.mpr (by linarith)
-      · have : u.1 * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
+      · have : u.val * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
           mul_le_mul_of_nonneg_right hu₁ (by linarith)
         exact Subtype.mk_le_mk.mpr (by linarith)
     · intro ht
@@ -172,6 +172,18 @@ private theorem mem_connectedComponentIn_compl_union_of_ball
       (fun h => hxnot (Or.inr h)) subset_rfl (fun h => hynot (Or.inr h))
   exact janiszewski_plane hK hJ hKJ hxnot hynot hsameK hsameJ
 
+omit [TopologicalSpace S] in
+private theorem exists_leaf_nbhd_hkBC (φ : ↑unitInterval → S) (T : ↑OpenUnitDisc → S)
+    (BO BC : Set ↑OpenUnitDisc) (hBOC : BO ⊆ BC) (a : (↑unitInterval : Type))
+    (hlate : ∀ (t : ↑unitInterval), a < t → φ t ∈ T '' BO) (hφaBC : φ a ∈ T '' BC)
+    (σ : ↑unitInterval → ↑unitInterval) (hσa : ∀ (s : ↑unitInterval), a ≤ σ s) :
+    ∀ s, φ (σ s) ∈ T '' BC := by
+  intro s
+  rcases eq_or_lt_of_le (hσa s) with h' | h'
+  · rw [← h']
+    exact hφaBC
+  · exact image_mono hBOC (hlate _ h')
+
 /-- Near a leaf only one region is present. See the module docstring for the proof. -/
 theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E)
     {u v : S} (huv : u ≠ v) (hcap : closure e ∩ Γ.V = {u, v}) (hL : IsLineWithEnds (closure e) u v)
@@ -179,8 +191,8 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
     ∃ Z : Set S, IsOpen Z ∧ v ∈ Z ∧ ∀ x ∈ Z, x ∉ Γ.U → ∀ y ∈ Z, y ∉ Γ.U →
       ∃ A : Set S, IsPreconnected A ∧ Disjoint A Γ.U ∧ x ∈ A ∧ y ∈ A ∧ A ⊆ N := by
   obtain ⟨f, hf0, hf1⟩ := hL
-  let φ : unitInterval → S := fun t => (f t).1
-  have hφ : Continuous φ := continuous_subtype_val.comp f.continuous
+  let φ : unitInterval → S := fun t => (f t).val
+  have hφ : Continuous φ := continuous_subtypeVal.comp f.continuous
   have hφinj : Function.Injective φ := fun s t h => f.injective (Subtype.ext h)
   have hφr : ∀ x ∈ closure e, ∃ t, φ t = x := fun x hx => ⟨f.symm ⟨x, hx⟩, by simp [φ]⟩
   have huV : u ∈ Γ.V := by
@@ -188,19 +200,19 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
     exact this.2
   -- The closed set `Bad`: what `U(Γ)` has besides the closure of `e`.
   let Bad : Set S := (Γ.V \ {v}) ∪ ⋃ g ∈ Γ.E \ {e}, closure g
-  have hvClosure : v ∈ closure e := hf1 ▸ (f 1).2
+  have hvClosure : v ∈ closure e := hf1 ▸ (f 1).property
   obtain ⟨hBad, hvBad, hUsub⟩ := drawing_off_leaf_closed Γ (e := e) hvClosure hleaf
   change IsClosed Bad at hBad
   change v ∉ Bad at hvBad
   have huBad : u ∈ Bad := Or.inl ⟨huV, huv⟩
   -- A chart around `v`.
   obtain ⟨V₀, hV₀, hvV₀, ⟨h⟩⟩ := hS.2.2 v
-  let T : OpenUnitDisc → S := fun y => (h.symm y).1
-  have hT : Continuous T := continuous_subtype_val.comp h.symm.continuous
+  let T : OpenUnitDisc → S := fun y => (h.symm y).val
+  have hT : Continuous T := continuous_subtypeVal.comp h.symm.continuous
   have hTinj : Function.Injective T := fun x y hxy => h.symm.injective (Subtype.ext hxy)
   have hTopen : IsOpenMap T :=
     hV₀.isOpenEmbedding_subtypeVal.isOpenMap.comp h.symm.isOpenMap
-  have hTV : ∀ y, T y ∈ V₀ := fun y => (h.symm y).2
+  have hTV : ∀ y, T y ∈ V₀ := fun y => (h.symm y).property
   have hTh : ∀ (x : S) (hx : x ∈ V₀), T (h ⟨x, hx⟩) = x := by intro x hx; simp [T]
   have hhT : ∀ y, h ⟨T y, hTV y⟩ = y := by intro y; simp [T]
   let c : OpenUnitDisc := h ⟨v, hvV₀⟩
@@ -219,7 +231,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   have hCBo : ∀ z ∈ Metric.closedBall (c : EuclideanPlane) ρ₀, z ∈ OpenUnitDisc := by
     intro z hz
     obtain ⟨y, -, rfl⟩ := hCB hz
-    exact y.2
+    exact y.property
   have hCBgood : ∀ z (hz : z ∈ Metric.closedBall (c : EuclideanPlane) ρ₀),
       T ⟨z, hCBo z hz⟩ ∉ Bad := by
     intro z hz
@@ -227,7 +239,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
     exact hy.1
   -- The images of the open and the closed round disc.
   let BO : Set OpenUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) ρ₀
-  have hBO : IsOpen BO := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hBO : IsOpen BO := Metric.isOpen_ball.preimage continuous_subtypeVal
   have hYO : IsOpen (T '' BO) := hTopen _ hBO
   let BC : Set OpenUnitDisc := Subtype.val ⁻¹' Metric.closedBall (c : EuclideanPlane) ρ₀
   have hBCcpt : IsCompact BC := isCompact_preimage_closedBall hCBo
@@ -238,7 +250,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   have hφ1 : φ 1 = v := hf1
   have huBC : u ∉ T '' BC := by
     rintro ⟨y, hy, hyu⟩
-    exact hCBgood y.1 hy (by simpa [hyu] using huBad)
+    exact hCBgood y.val hy (by simpa [hyu] using huBad)
   have hcBO : c ∈ BO := by simp [BO, hρ₀]
   have hvYO : v ∈ T '' BO := ⟨c, hcBO, hTc⟩
   obtain ⟨a, ha, ha1, hlate, hφaBC⟩ :=
@@ -247,24 +259,19 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   -- The end piece `J`, as a curve `ψ` in the plane.
   obtain ⟨σ, hσ, hσinj, hσr, hσ0, hσ1⟩ := exists_reparam ha1
   have hσa : ∀ s, a ≤ σ s := fun s => (show σ s ∈ Icc a 1 from hσr ▸ mem_range_self s).1
-  have hkBC : ∀ s, φ (σ s) ∈ T '' BC := by
-    intro s
-    rcases eq_or_lt_of_le (hσa s) with h' | h'
-    · rw [← h']
-      exact hφaBC
-    · exact image_mono hBOC (hlate _ h')
+  have hkBC : ∀ s, φ (σ s) ∈ T '' BC := exists_leaf_nbhd_hkBC φ T BO BC hBOC a hlate hφaBC σ hσa
   have hkV : ∀ s, φ (σ s) ∈ V₀ := by
     intro s
     obtain ⟨y, -, hy⟩ := hkBC s
     exact hy ▸ hTV y
-  let ψ : unitInterval → EuclideanPlane := fun s => (h ⟨φ (σ s), hkV s⟩).1
+  let ψ : unitInterval → EuclideanPlane := fun s => (h ⟨φ (σ s), hkV s⟩).val
   have hψ : Continuous ψ := by
-    refine continuous_subtype_val.comp (h.continuous.comp ?_)
+    refine continuous_subtypeVal.comp (h.continuous.comp ?_)
     exact Continuous.subtype_mk (hφ.comp hσ) _
   have hψinj : Function.Injective ψ := by
     intro s s' hss
     have h₁ := h.injective (Subtype.ext hss)
-    have h₂ : φ (σ s) = φ (σ s') := congrArg (fun z : V₀ => z.1) h₁
+    have h₂ : φ (σ s) = φ (σ s') := congrArg (fun z : V₀ => z.val) h₁
     exact hσinj (hφinj h₂)
   have hTψ : ∀ s, T (h ⟨φ (σ s), hkV s⟩) = φ (σ s) := fun s => hTh _ _
   have hψBC : ∀ s, ψ s ∈ Metric.closedBall (c : EuclideanPlane) ρ₀ := by
@@ -289,7 +296,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   have hMcpt : IsCompact M := by
     have hcl : IsClosed (φ '' Iic a) := (isClosed_Iic.isCompact.image hφ).isClosed
     have : IsCompact (BC ∩ T ⁻¹' (φ '' Iic a)) := hBCcpt.inter_right (hcl.preimage hT)
-    exact this.image continuous_subtype_val
+    exact this.image continuous_subtypeVal
   let K : Set EuclideanPlane := Metric.sphere (c : EuclideanPlane) ρ₀ ∪ M
   have hKcpt : IsCompact K := (isCompact_sphere _ _).union hMcpt
   have hKJ : K ∩ range ψ = {ψ 0} := by
@@ -331,7 +338,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   have hsmall₀ : Metric.ball (c : EuclideanPlane) ρ₃ ⊆ Metric.ball (c : EuclideanPlane) ρ₀ :=
     Metric.ball_subset_ball (min_le_right _ _)
   let B₃ : Set OpenUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) ρ₃
-  refine ⟨T '' B₃, hTopen _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+  refine ⟨T '' B₃, hTopen _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
     ⟨c, by simp [B₃, hρ₃], hTc⟩, ?_⟩
   rintro _ ⟨x, hx, rfl⟩ hxU _ ⟨y, hy, rfl⟩ hyU
   -- Points of the small ball are outside `J`, since they are off `U(Γ)`.
@@ -339,7 +346,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
     rintro z hz ⟨s, hs⟩
     have hzeq : h ⟨φ (σ s), hkV s⟩ = z := Subtype.ext hs
     have h₁ : T z = φ (σ s) := by rw [← hzeq, hTψ]
-    exact hz (h₁ ▸ Γ.closure_subset_U he (f (σ s)).2)
+    exact hz (h₁ ▸ Γ.closure_subset_U he (f (σ s)).property)
   have hxnot : (x : EuclideanPlane) ∉ K ∪ range ψ :=
     fun h => h.elim (hsmall hx) (hoff x hxU)
   have hynot : (y : EuclideanPlane) ∉ K ∪ range ψ :=
@@ -371,7 +378,7 @@ theorem exists_leaf_nbhd (hS : IsClosedSurface S) (Γ : Drawing S) {e : Set S} (
   have hzB : (z : EuclideanPlane) ∈ Metric.closedBall (c : EuclideanPlane) ρ₀ :=
     Metric.ball_subset_closedBall (hCcball hz)
   rcases hUsub _ hzU with h' | h'
-  · exact hCBgood z.1 hzB h'
+  · exact hCBgood z.val hzB h'
   obtain ⟨t, ht⟩ := hφr _ h'
   rcases le_or_gt t a with hta | hta
   · exact hCcsub hz (Or.inl (Or.inr ⟨z, ⟨hzB, t, hta, ht⟩, rfl⟩))

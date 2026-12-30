@@ -9,6 +9,7 @@ module
 
 public import Lean
 public meta import Lean
+public meta import LeanPool.TernaryGoldbachCompletion.FastHex
 public import LeanPool.TernaryGoldbachCompletion.ScaledData
 
 /-! # ScaledLiteral
@@ -59,6 +60,9 @@ private meta def records (type : Name) (parse : String → Option Expr) (s : TSy
 elab "scaledNodes% " s:str : term => records ``Node nodeLiteral s
 /-- Read a table of argument and enclosure pairs from fixed-point records. -/
 elab "scaledEntries% " s:str : term => records ``Entry entryLiteral s
+/-- Read the entries in a list of string pages as one table. -/
+macro "scaledEntriesPages% " "[" pages:term,+ "]" : term => do
+  `(scaledEntries% $(← SmallGoldbach.joinStringPages pages.getElems))
 /-- Read a table of natural indices from semicolon-delimited records. -/
 elab "scaledIds% " s:str : term => records ``Nat numeralN s
 

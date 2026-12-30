@@ -81,7 +81,7 @@ theorem clockWeight_ideal (d : TailData) {y : ℝ} (hy : y ≤ 0) :
     simpa [shape] using (angular_ideal (P := d.core.P) (eta := 0)
       (lam := d.core.lam) d.core.dropLength_pos.le hy)
   have he : Real.exp (y / 10) ^ 2 = Real.exp ((1 / 5 : ℝ) * y) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
     ring
@@ -125,7 +125,7 @@ theorem angular_square_factorization (d : TailData) (y η : ℝ) :
   rw [angular_factorization d y η, mul_pow]
   change clockWeight d y * _ = clockWeight d y * _
   congr 1
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   unfold PressureDatum.kernel
   congr 1
   norm_num

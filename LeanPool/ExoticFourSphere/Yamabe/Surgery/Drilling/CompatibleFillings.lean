@@ -88,7 +88,7 @@ private theorem old_orientation (hc : CornerChart 10 c) (ho : o.Regular)
     change (Fredholm.LinearOrientation.cmap (diff (cap c) u)).symm (o (cap c u))
       = DiskBundle.orientation
     rw [hdiff]
-    exact hor (DiskBundle.val u) u.1.2
+    exact hor (DiskBundle.val u) u.1.property
   have hcut := hg.orien_cut ho
   rw [hpull] at hcut
   obtain ⟨hE, hD, hp⟩ := hcut

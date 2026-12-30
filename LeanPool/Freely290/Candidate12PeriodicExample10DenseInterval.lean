@@ -12,6 +12,7 @@ meta import LeanPool.Freely290.PackedNumeral
 
 public import LeanPool.Freely290.Candidate12AdditionalPeriodicExamplesCore
 public import LeanPool.Freely290.Candidate32DenseInitialCore
+public import LeanPool.Freely290.PackedWordLiteral
 
 /-! # Candidate 12 periodic example 10 dense interval
 
@@ -25,8 +26,10 @@ open BitPlane
 
 private def candidate12PeriodicExample10DenseIntervalC : CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -4, -1, -5, 5⟩
-private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk0 : ℕ :=
+  freelyPackedNat%[
       0xaf6ab8f6b68a2eefa2aaee6b68fa0a3aa8ccb6a8eaa2af8b84,
       0xaea88a2fb8ecaeaa68beea2aba6e2faaaa2e2a8eaf58aa22beeaaaa2a32ac238,
       0xac922268a1aaae322a6d820a4baa9afa62acaaba2a6bb32aaee8edae4f28faae,
@@ -131,7 +134,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
       0x2ea65fc6ab6267a229aaabbceae2abe8ea7ac02aaa28d8e2aa3aea8a22a5eeac,
       0x9aaba8aa2a2ee8aaaaa2eaaaaa8ea26e662abaeab6bcbae68a3aa21afa62cc6e,
       0x26be63bf72eaafaaa8b210eaa4aa222aea286aa2a7eaaaafaaaa46aa3e8b0aa2,
-      0xfeed28ab2ec982e6e84abe2aa8aeaa2aa0aaaae2a3f8aceb2eaa44a638eaaf8e,
+      0xfeed28ab2ec982e6e84abe2aa8aeaa2aa0aaaae2a3f8aceb2eaa44a638eaaf8e
+    ]
+
+/-- Chunk 1 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk1 : ℕ :=
+  freelyPackedNat%[
       0x3aa8a8bb2eb2aa2e3a88e22cc2aaaeaeba0a886abe2868a6b2ccaaec2ab22228,
       0xe2ee2fae2eca2afaeaba6abc3aca2e6286ce782afaafaa07aa8aa9eaaaaa6baa,
       0xeaaa6aea6aba3e3e87eee9ac24aa7e8ea3aa63aaaeeef22aa3a22a68a8fa80ef,
@@ -237,8 +245,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
       0x1ea6b6ea22ee32a9bcaeae8eaecaa3bae4aa8a2a4eaa3ae4aba4aafaaa22d9ea,
       0x182a8aab632ee2deaaa8e26aeaeeb72faa28aea2a9aeaaecb2a16e22caae30aa,
       0x70eaaab2aeda8be6aa6aa2ae4cb04282bafb2e4eae6ae7a8e82eda26bac6aba6
-    ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 2 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk2 : ℕ :=
+  freelyPackedNat%[
             0xd38a7d505e9bca79fcf53444108a3298e8f8c4864a9a7aa4dc,
             0xedfd5f3e89b06cbbf95968b897c745c85c6e3bd4961eeab0c3d25cad7f232f0e,
             0x96a4fc37e170c04519b811467079b5e04c27c9b766582682c8fd7ce98a7db4ae,
@@ -343,7 +354,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xb6fb449c5fba48a013e17023faf74cce612e86718319bc818cb3d031c8f91dfb,
             0x4cb1144695a4b1827abe2930801c176d10cbdca07e61a65b1c680368731661a9,
             0xeae1594a796ae813eb44accfb865a71a66bd2c85857fced8689de1f81899333e,
-            0x08de32f96ff7d0b60e1e8c309c98c6ded943e8b4b998c0f89ee879fd39629558,
+            0x08de32f96ff7d0b60e1e8c309c98c6ded943e8b4b998c0f89ee879fd39629558
+    ]
+
+/-- Chunk 3 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk3 : ℕ :=
+  freelyPackedNat%[
             0x7966ff984d1a13c5fe99fc0e23b854f1448ea47f6d34963927c5efa55b6bd9b6,
             0x60c27799148842ace1f6009047b01f9eff5caa8082eae0202609bbdf85fd4939,
             0xf07d440c4fc59e2697daea1a18169df15d6de33c30994a68205e60fce595926d,
@@ -449,8 +465,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xcc82429067fe950f2ebc29d6e6887f7eef0591cc9b95182a0a0808822672d2ce,
             0x72ee8dfcd7a5f6a5903211311824ec939218ffb887bbf95eb85fd395d8b84600,
             0x1dda66eacebccd79352918922804c196aefd3d345518c260987a7d95a80cab10
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 4 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk4 : ℕ :=
+  freelyPackedNat%[
             0x7c89082b4e7f75cc4a1a56fcbcca6a0f7e777da3055471bb06,
             0xc964f8243f712c6985d68b9d51fb4df0de6faa7951ea9d3d514356613a4be960,
             0xfc83c2b6847b21f9cf9c391d23f97b56e98e713cd82167785d9e904cfecfc838,
@@ -555,7 +574,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x3c66c614222dbaaea1e8536e7a09799a400eaa4cca26b92804fe5178426b5e6c,
             0xcd196632d0023d98fff9cb5006058f26955358235b492090c179636e6199febb,
             0x6abd71d66209647bef551cf82ec420696bb85c61ebfedbcb3d0d07fd2718c1df,
-            0xf93e1e69425fa7536ad0af21fdea0d88ef2b48f9314ebc649c3ef22e05dfab5b,
+            0xf93e1e69425fa7536ad0af21fdea0d88ef2b48f9314ebc649c3ef22e05dfab5b
+    ]
+
+/-- Chunk 5 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk5 : ℕ :=
+  freelyPackedNat%[
             0xdac4cb7f7d7a0b5cd69c7c738b195918b86a7c3ddbbd928f53f7c32176e57d96,
             0x9aebda3c86399c7089525a44597f47a414abaef77b7c2b0a7f5800abf29b39c9,
             0x0bf82bb9a813cf98ea79a3c5c282e0ab2a1910a35b4fb2807d1838f2d74c5829,
@@ -661,8 +685,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x3f6f946f0cbbe0e00c41640a504540282600ae088a881a6a502848a32e721bfc,
             0x7a6e0b7ee7afdd1d76fdffcf4a9f192c4d47985150cc7009020a6a9c49184606,
             0x1cfaaaf2ed77db7f17dbfb69c7b13c45480280044a1880687afffffb56f14000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 6 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk6 : ℕ :=
+  freelyPackedNat%[
             0xa8aca6460612a90094144935e6457042860542d54748390c8d,
             0x68a2ea12289c2d2818ad0620e5942014e90d0b98525041201bc56a23e794210c,
             0x8e0885f1e2a2074061650481142107489172608522eab78a68a520b0c19b85aa,
@@ -767,7 +794,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xbf9c88912b6eba2ee3b161b58a715b96786ac2a4ee1e8e8d2c5fd57b92f01f2a,
             0x43b96f3ac4077a19fe4960e04adc9727b61b76824f710fd1f168848f631aa914,
             0x7fbb7bf77cdb5f71aa9de8dbb3246322669d98f61ddf67ef7f9665bdae1b1d43,
-            0xfde6daaafe9c67eadc1d2633551e7effef0a8e1a1ffe48790fefaead124e0b9c,
+            0xfde6daaafe9c67eadc1d2633551e7effef0a8e1a1ffe48790fefaead124e0b9c
+    ]
+
+/-- Chunk 7 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk7 : ℕ :=
+  freelyPackedNat%[
             0xef26e9def6fa8a20f89d7673a6f35fb3eb0c1e40ff90ddbdf5a5cdf8a77f5ef7,
             0xef0dddd79ff090cf2fe4afdec5d611fb43d4595b5c93c767c7a034fefb046cba,
             0x7fae7223e4ff7a755aa6c9dad7e450a85bb6df9fbffcfe7b488bfeb9eee12adf,
@@ -873,8 +905,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xf2fbc6dffbe95f63f3fdcb9d2fbe7597f97f51f3dc3fa191ad87375d158d2411,
             0x451200061100528600600201180c4a40090480903c4c7080420b6a8cc8b88626,
             0x9dfafefa6ff9dffefff577fffeb7efd9f7b57ffa31632d970500000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 8 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk8 : ℕ :=
+  freelyPackedNat%[
             0x1e6179adffdf4f3f8f1172cc7df3bd5f789aff67d8dec6b13a,
             0x954d0b0dd1657fdcc31aee8b927b1fdab601d86fbfb3c799c730bd3c1ae1ad34,
             0xd51b770a6d7f603f829185562ad6ce386ac9db3db8b3005955e0fd49b5807eef,
@@ -979,7 +1014,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x4209817874f4df6414c72c4c1508e0a8a290953659c1cdd699a0ea36cc6469d8,
             0x311268d51a980262240414a623f3641debd0891824c9d2741a272bb4a865006c,
             0x965fe289a6f4240c46008730c4d8c88d9542093490443912c98300084807e260,
-            0xa090f1a41d10e10810042838026a048c020707080044010c8200408c340814d0,
+            0xa090f1a41d10e10810042838026a048c020707080044010c8200408c340814d0
+    ]
+
+/-- Chunk 9 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk9 : ℕ :=
+  freelyPackedNat%[
             0x20921c881190e10207048063426400c4884a2068c21418230084067c1320c408,
             0x4186841a84a62c3c0e60302262c986c080556e80808121405290180e8a628ab0,
             0x0d421c9c04231aa02400c9285a6b0001880c380493100393806a20957182107b,
@@ -1085,8 +1125,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xbefdf6fffe57ffcfd77fefd7fde9bfb7dfebffff57b3fffff73efffebbebffef,
             0x3faddff9e2efad71fe9ff9f6e6f3b5bfe6fb676bc3338f76b8f4956332073999,
             0x6205010500000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 10 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk10 : ℕ :=
+  freelyPackedNat%[
             0xb7cb5cedfb6ff5ffdffbf5ffbb1f172dfe1bbfb6a7b737ad7f,
             0xadd7f4bf39793b76e7b7edcd3d63fffe1f7e51dd6fef0fbffef1d7f22d7ffee2,
             0x5eb7da6f3b0ee77fa7fcafdffd7f79f1e0a9db8adb391772ff63dd753c9bf147,
@@ -1190,7 +1233,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x7ef767e9f89f505e6faee1ef7fcd7ef6b35de95e57f696e8da7983ee7474fe3f,
             0xfdf75169ddd03127ff3fc973e7619ffffaf22f9fa7bf7a5b275b3fdd1636bc27,
             0xfe8b87bbee7f39f90b7fffd7e96cf3537cf9b779d2b67ccfef1f049bd9f27f93,
-            0xaaac9bfed00ffb7f69f47bc6f37d3f7772f377e37fbac1bd0e36efb516741d8f,
+            0xaaac9bfed00ffb7f69f47bc6f37d3f7772f377e37fbac1bd0e36efb516741d8f
+    ]
+
+/-- Chunk 11 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk11 : ℕ :=
+  freelyPackedNat%[
             0x5e6f6fdfea2f0bd7e9d3fe0158b4e25bfdce3c721fbed87379ff77730bfd6987,
             0xdff8f3f1aeef5a75dd9bf99c8d9bff31ffe4ccb71739c39ef3bd5cd3ec5b3f96,
             0xbc7b79efbb5dee49e5d68b591c3669297fb811f35dbe8abb6deb87e251b56d23,
@@ -1295,8 +1343,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x5ff9f1a02f356f887b57c3231b74fbb5cadfe8b0e0163db2a45b331d945790d1,
             0x29d1235622244108968500031804010500000000000000000000000000000000,
             3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 12 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk12 : ℕ :=
+  freelyPackedNat%[
             0xf7eabffbfdfdb6f97a4bbdffdffff5fbfffefdf7efff7ff7f7,
             0xed7f7ebf3f75f7fef7f7fb8d7bfffffedf7af1f74ff7969fddfffbdf7ffbdffe,
             0x7bbdfeb7db35cbb7fffdabdf2ffffbe7b9bfbb3bf9db77fbafd775edfd3f7bd7,
@@ -1395,7 +1446,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x090104182600008a00a8000004840a10001a804002801000808005102582000a,
             0x008209000800000202000222009003000100226010004b000800000380801020,
             0x0200040820100649000041010104448802408000401b808001880004930a4800,
-            0x104002040206081000008011020021094a080040010000080010d04040207008,
+            0x104002040206081000008011020021094a080040010000080010d04040207008
+    ]
+
+/-- Chunk 13 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk13 : ℕ :=
+  freelyPackedNat%[
             0x040000c01490000288c0008c0430004000200244a40000020018420041814048,
             0x2022806015000c0004000004508000001000100028088b008204001000004190,
             0x02000881224010b1004304402280040028000424000000b00000841121400840,
@@ -1494,8 +1550,29 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x8036dc6121f14027d05a0041a505a330911c60d4df148188131190251a081420,
             0x160f2312d480500188080b04502020530897040500000104205c000100040104,
             14 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 14 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk14 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk0
+     candidate12PeriodicExample10DenseIntervalVChunk1,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk2
+     candidate12PeriodicExample10DenseIntervalVChunk3,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk4
+     candidate12PeriodicExample10DenseIntervalVChunk5,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk6
+     candidate12PeriodicExample10DenseIntervalVChunk7,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk8
+     candidate12PeriodicExample10DenseIntervalVChunk9,
+   packedWordAppend 27136 candidate12PeriodicExample10DenseIntervalVChunk10
+     candidate12PeriodicExample10DenseIntervalVChunk11,
+   packedWordAppend 28416 candidate12PeriodicExample10DenseIntervalVChunk12
+     candidate12PeriodicExample10DenseIntervalVChunk13]
+
+/-- Chunk 15 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk15 : Words :=
+  [freelyPackedNat%[
             0xbfefbefffdffffffffbf7ff9fffeefffffffbffbefbff5ffff,
             0xb77fffbf7ffdd6dff7ffffffffffbfeeff7ed3f7fdfb9fbbf7ffff7effffecb2,
             0xff3ffffbbfe7efffdff5bbdfffff7b7bffbffbbfffeb77fb7f7ffd3fffbfff7d,
@@ -1651,8 +1728,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x02211000500d051c000c01008200810214802281020286110000800b01000020,
             0x304408860900000040000004040100010100200c000001000004000100040000,
             56 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 16 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk16 : ℕ :=
+  freelyPackedNat%[
           0x20000000000000000000000800000000000000000000000000000,
           0x0000000000000000000200200000000000000000000008000000020000000000,
           0x0000002000000000000000000000000000000000000000000000000000000000,
@@ -1756,7 +1836,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x0000200000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000008000000000000000000080000000000000,
           0x0000000000000000000000000000000000000008000000000000000000000000,
-          0x0000000000000000000000800000000000000000000002000000000080000020,
+          0x0000000000000000000000800000000000000000000002000000000080000020
+    ]
+
+/-- Chunk 17 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk17 : ℕ :=
+  freelyPackedNat%[
           0x0000000000000000002000000000000000000000000200000800000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000020000000000000000000000000008002000000000,
@@ -1861,8 +1946,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x0000080000000000000000200000000000000000200000000000000000000000,
           0x8000200008000000000000000000000000000000000000000000000000000000,
           0x0000000000002000000000000008002000000000000000000000000000000000
-        ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 18 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk18 : ℕ :=
+  freelyPackedNat%[
             0x4000020000000000000000000000000000000000000000000000000001,
             0x0040000000001000000240000000000000000040000008040000000000000000,
             0x0000002000000000000000000000000000000000000000000000000000000001,
@@ -1967,7 +2055,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000004000000000000000000000004000000000080000000000000,
             0x0000000000000000100000000000000000000000000000000000000000000000,
             0x00000000000000000000000000000000000000000001020000000000c0000020,
-            0x0000000000000400000000000000000000000000004000000800000000000000,
+            0x0000000000000400000000000000000000000000004000000800000000000000
+    ]
+
+/-- Chunk 19 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk19 : ℕ :=
+  freelyPackedNat%[
             0x0000000040000000100000000000000000000000000000000004400000000000,
             0x0000000000000000000004000000000000000040000000000000000000000000,
             0x0000000000000000000000000001000000000000000000000000002000000000,
@@ -2072,8 +2165,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000080000000010000000000000000000000000200000000040000000000000,
             0x8000200000000000010000000100000000000000000000000100000000400000,
             0x0000000010002000000000000000002000000001000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 20 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk20 : ℕ :=
+  freelyPackedNat%[
             0x20000000000000000000000800000000000400000000000000000,
             0x0040000000000000000240200000000000000440000400000000020000000000,
             0x1000002000000000000000000000000000000000000000000000000000000001,
@@ -2177,7 +2273,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000004000000000080100004000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000c40000000000000000000100000000000080000000,
-            0x0001000000000400006000000000000000000000000200400800000000000000,
+            0x0001000000000400006000000000000000000000000200400800000000000000
+    ]
+
+/-- Chunk 21 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk21 : ℕ :=
+  freelyPackedNat%[
             0x0000000000000000000100000000000000000000000010000000000000000000,
             0x0000000000000000000004000000000000000040000000000000010000000100,
             0x0000000000000000000000020000000000000000000000000008000000000000,
@@ -2282,8 +2383,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000080000000000000010000000000000000000200000000000000040000000,
             0x0000200000000000000000000100000000000000000000000500000000000040,
             0x0000000010000000000000000040000000000000000010000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 22 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk22 : ℕ :=
+  freelyPackedNat%[
             0x100000000000000000000000000000000000000000000000,
             0x0000004000000000000000000000000100800400000000400000000000000000,
             0x0000000000001000000040000000000000000040000000040000020000000000,
@@ -2388,7 +2492,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000200000000000000000000000000004000000000000000000000000000000,
             0x0000000000000004000000001000008000000000000000000080100004000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
-            0x0000000000000000000000c00001000000000000000102000000000040000000,
+            0x0000000000000000000000c00001000000000000000102000000000040000000
+    ]
+
+/-- Chunk 23 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk23 : ℕ :=
+  freelyPackedNat%[
             0x0001000000000000000000000000000000000000004200400800000000000000,
             0x0000000000000000100100000000000000000000000000000004000000000000,
             0x0000000000000000000004000000000000000000000000000000010000000000,
@@ -2494,8 +2603,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000010000000000000000000000000000000000000000000,
             0x0000000008000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 24 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk24 : ℕ :=
+  freelyPackedNat%[
             0x400000000000000001,
             0x0000000000000000000200000000000000000440000008000000000000000000,
             0x1000000000000000000000000000000000000000000000000000000000000001,
@@ -2598,7 +2710,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000100000000000000000000000000000000000000100000000000000000000,
             0x0000000000000000000000000000000000000000000000004000000000000000,
             0x0004000000000000000000000000000000000004000000000000000004000000,
-            0x0000000000000000000000000000000000000000000000000000000000000000,
+            0x0000000000000000000000000000000000000000000000000000000000000000
+    ]
+
+/-- Chunk 25 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk25 : ℕ :=
+  freelyPackedNat%[
             0x0000000000000000000000800000000000000000000000000000000040000020,
             0x0000000000000000004000001000000000010000004000400800000000000000,
             0x0000000000000000100100000000000000000000000010000000000000000000,
@@ -2701,8 +2818,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000008000000000000000000000000000000000000000000000,
             0x0000001000000000000000000000000000000000000000000000000000000000,
             4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 26 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk26 : ℕ :=
+  freelyPackedNat%[
             0x4000000000000000000000000100800000000000000000000000000000,
             0x0000000000001000000000200000000000000000000400000000020000000000,
             0x0000002000000000000000000000000000000000000000000000000000000000,
@@ -2794,7 +2914,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000001000000000000000000000000000000000000000000000000,
             0x0000000000200000000000000000000000000000000000000000001000004000,
             0x0000200000000000000000000000000040000000000000400000002000000000,
-            0x0000000000000000000000000000000000000000000040000000000000000000,
+            0x0000000000000000000000000000000000000000000040000000000000000000
+    ]
+
+/-- Chunk 27 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk27 : ℕ :=
+  freelyPackedNat%[
             0x0000000000000000000000000000000000000020000000000000100000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000001000000000000000000040000000004000000000000000004000,
@@ -2886,8 +3011,27 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             5 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000800000000000000000000000000000000000,
             20 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 28 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk28 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk16
+     candidate12PeriodicExample10DenseIntervalVChunk17,
+   packedWordAppend 26624 candidate12PeriodicExample10DenseIntervalVChunk18
+     candidate12PeriodicExample10DenseIntervalVChunk19,
+   packedWordAppend 26624 candidate12PeriodicExample10DenseIntervalVChunk20
+     candidate12PeriodicExample10DenseIntervalVChunk21,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk22
+     candidate12PeriodicExample10DenseIntervalVChunk23,
+   packedWordAppend 27136 candidate12PeriodicExample10DenseIntervalVChunk24
+     candidate12PeriodicExample10DenseIntervalVChunk25,
+   packedWordAppend 29952 candidate12PeriodicExample10DenseIntervalVChunk26
+     candidate12PeriodicExample10DenseIntervalVChunk27]
+
+/-- Chunk 29 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk29 : Words :=
+  [freelyPackedNat%[
             0x20000000000000000000000000000000000000000000000000000,
             0x0040000000000000000200000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -2980,8 +3124,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             13 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000010,
             93 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 30 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk30 : ℕ :=
+  freelyPackedNat%[
         0x41116114000051000414000400414024000500453000400240,
         0x4020054040044400344012440404003100510400001451400104042550040351,
         0x2144250c64701000440054001100040551466474250440051204004001400600,
@@ -3086,7 +3233,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
         0x0040100700241055084104440004004104050404504005104204041241400241,
         0x0044300405600406550402015451042103544044004000211461104414041064,
         0x5010040007102400506500140440444000043004504131521001104001414144,
-        0x0101501005005104140441642441150400545505404111022104005440201650,
+        0x0101501005005104140441642441150400545505404111022104005440201650
+    ]
+
+/-- Chunk 31 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk31 : ℕ :=
+  freelyPackedNat%[
         0x2041100441100401214405211004014644511141405404400400253001204461,
         0x0100400060344135142110044101125000502400204154505405400506d60054,
         0x0500241000211600040054241041060404442044510004110444011064000531,
@@ -3192,8 +3344,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
         0x0404110051022010050012405114402000400404004440604041002144440102,
         0x4040160514102000416004110524000031045004140042014500004045504040,
         0x0120104011000201200044100044000411000201001450600040020441000040
-      ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 32 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk32 : ℕ :=
+  freelyPackedNat%[
             0x4103421402a001000098000200e10222010400051008c00080,
             0x48800d40c206088a10480140068000210091282a821860020300042550000341,
             0x2104280820509000000a34201080040501424091200200880038220280008c00,
@@ -3298,7 +3453,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x02000000000e102508032244080420090001200000200d900080001088c98801,
             0x01002000050082060102008894930008001000c0a8440009082110403000024c,
             0x0002260828922400102380100c01000801002828900120100203100221210160,
-            0x831030000110b10018202142270130040210178142410200a300001880021000,
+            0x831030000110b10018202142270130040210178142410200a300001880021000
+    ]
+
+/-- Chunk 33 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk33 : ℕ :=
+  freelyPackedNat%[
             0x204118804310000323628421100081840081120128520041048225380300c000,
             0x0000020a6010092a10011086010100d00011880020c851100082209100340810,
             0x8c002818002012202018100412c100068000a00050000111060c209122800503,
@@ -3404,8 +3564,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x800401001102a21001823020523742202000240c200800404008802100000022,
             0x0000300410102080010000118908028031001002144040010108000008d00040,
             0x0920100033002081200008900002800201000001081800000000000001000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 34 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk34 : ℕ :=
+  freelyPackedNat%[
             0x112230002a010028416880600418a02010402041808000000,
             0x48a00d00c08a8c0a204810040288801000000428820c0004010404a540040101,
             0xa0662c0004a188004002480002808004410464140022000c801c000081000408,
@@ -3510,7 +3673,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x020000130027401408830604000e00408c010c04180008900084042209800089,
             0x010438040d2086048406008812020481011640448004822904009004040c0068,
             0x001226000d122080826400108000449801041004900181029203100200e92104,
-            0x0211c08005a020000c0400862e0018040054148482011102c2040080000200e0,
+            0x0211c08005a020000c0400862e0018040054148482011102c2040080000200e0
+    ]
+
+/-- Chunk 35 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk35 : ℕ :=
+  freelyPackedNat%[
             0x0040008451102c0102020580300421c208102241080604010000013813200401,
             0x0090420a0010081a04281006818982c000018e00204914801405200500a60814,
             0x0c0820100021060024109004000000228404200400980410060488814600801a,
@@ -3616,8 +3784,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x040418008108a000008010081013020802002804000402001001800004048000,
             0x0040b40504100028012004092d0c000011848004144810000402080000800000,
             0x0000100000800001480004000000000608000001020010000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 36 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk36 : ℕ :=
+  freelyPackedNat%[
             0x40200206028009008400880620414a22000102443820c808c0,
             0x00100940c00a0c8010400000060c801120912828820c4146030404841004234a,
             0x204a218424601000000a042012800401504400f0050408888230028a80000800,
@@ -3722,7 +3893,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0200309480254015008282c4000c20010404040018000990420000a049498088,
             0x010420041140840204060009c6030488007400040048823000a1102424040008,
             0x0012040823100480520a0010088040c00000080c80401102820818420181a160,
-            0x80001000051030000a2440e00649050402344405c0400300020000c8c0021410,
+            0x80001000051030000a2440e00649050402344405c0400300020000c8c0021410
+    ]
+
+/-- Chunk 37 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk37 : ℕ :=
+  freelyPackedNat%[
             0x208118885100200800648429000401cc08512140485014420882211801808400,
             0x0080c00200320008182900064181824000020400800101000400608e064408c4,
             0x85082c100020102000004c2012010424004410441318011100402901a6800012,
@@ -3828,8 +4004,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000001080008008210488216c00820000000000c40000001000100040000,
             0x4040200014100088014006080100020000001004000000814500000005404040,
             0x0000000010022000000000000048000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 38 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk38 : ℕ :=
+  freelyPackedNat%[
             0x206014008009008490800220002800012002411808c80200,
             0x08800100c60480800008124002080000a001082080145104020004a410002340,
             0x800a250424490880000800000200060240404025202248008020204801200c08,
@@ -3934,7 +4113,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000a0800000523400432440000a20000401040450400d10c0800012c90008c0,
             0x0044080010000206c00600a010930089825648842008802010c1106004040064,
             0x1208020806802000d40280008480008801000028100130009a8300000008e120,
-            0x0010c0800000d100180021d426410908002407004001030080000000c00214e0,
+            0x0010c0800000d100180021d426410908002407004001030080000000c00214e0
+    ]
+
+/-- Chunk 39 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk39 : ℕ :=
+  freelyPackedNat%[
             0x008310844000240a006080001004010408411100085604420880051010808440,
             0x0100400a401209b614013024000880008013220080c07040d484608204660020,
             0x0008240800000000240004200043002080482844108801008440290086001130,
@@ -4040,8 +4224,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0100090000000010080000200000004000000000204000000040000040000000,
             0x8000000008000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 40 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk40 : ℕ :=
+  freelyPackedNat%[
             0x10021600000100841488062021c00001a402040000080280,
             0x082000400682c00018401000008400110080060202043144020404a040002351,
             0x2142008420801880400a502000000002510664400424c085803c024200600200,
@@ -4143,7 +4330,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x01218008a200050001080100020090a2c08406400c12800a810a000881c51804,
             0x10804100804e20000004090802410b1052090080400414002612002100000200,
             0xa000181010000101144414000082000954b20000400100146c00480003004010,
-            0x00002004000b1060000382c0080600088405140408400010c004001000898a00,
+            0x00002004000b1060000382c0080600088405140408400010c004001000898a00
+    ]
+
+/-- Chunk 41 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk41 : ℕ :=
+  freelyPackedNat%[
             0x004410040d00840450040088d44000a1004000840800000108c1804004080008,
             0x4208060809022088500d000088400040000c1028100000500a0a104221800100,
             0x01006080018001000e2029c601011408001440858201020000040040c00002a0,
@@ -4246,8 +4438,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000200000080000000000001000000020000000000000400120000000,
             0x4000000000000000004000000000000000200000000000000000000000000000,
             7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 42 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk42 : ℕ :=
+  freelyPackedNat%[
             0x10000000048020084800600010a04000100040000880800,
             0x0800010040880000000800400400001020000200820c00240000008000040340,
             0x8000010c04c00000000810001000000000000084040000009008804200008408,
@@ -4339,7 +4534,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x6112010100000004144001000d80002000001020000a05000000000040082000,
             0x4c0100140088000c04018e80080800000450100204a00002c000100600408340,
             0x11000000404000108001800010000010008010100a0008080008088000000080,
-            0x01000005480021640142a4800000008000020050004004000210400001021400,
+            0x01000005480021640142a4800000008000020050004004000210400001021400
+    ]
+
+/-- Chunk 43 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk43 : ℕ :=
+  freelyPackedNat%[
             0x00100009410088001001100000005000080003810c0a00080502000c084000c0,
             0x004081001080011404000000040040080002001108010000207088000001c092,
             0x900000080000000000c4808040004200490260808410800080019000c4140280,
@@ -4431,8 +4631,29 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000008000000000000000000840000000000104000000000000000000040,
             0x0000000008000000000000000000000000008000000008000000000000000000,
             28 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 44 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk44 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk30
+     candidate12PeriodicExample10DenseIntervalVChunk31,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk32
+     candidate12PeriodicExample10DenseIntervalVChunk33,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk34
+     candidate12PeriodicExample10DenseIntervalVChunk35,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk36
+     candidate12PeriodicExample10DenseIntervalVChunk37,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk38
+     candidate12PeriodicExample10DenseIntervalVChunk39,
+   packedWordAppend 27648 candidate12PeriodicExample10DenseIntervalVChunk40
+     candidate12PeriodicExample10DenseIntervalVChunk41,
+   packedWordAppend 30208 candidate12PeriodicExample10DenseIntervalVChunk42
+     candidate12PeriodicExample10DenseIntervalVChunk43]
+
+/-- Chunk 45 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk45 : Words :=
+  [freelyPackedNat%[
             0x40104100020000000000000000000000000000001000000000,
             0x4080004080020800080000000000000100812c08000060400000000100000009,
             0x0040000040181000000244200000840400400440000488040000028000400000,
@@ -4532,8 +4753,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000080000000000000080000000000000000000,
             0x0000000000000800000000000000800000000000000000000000000000000000,
             112 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 46 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk46 : ℕ :=
+  freelyPackedNat%[
           0x14041469555424755140414154141540544054204445355514,
           0x3545700511411155401464137151554454244044556004015441d25005515424,
           0x5410505111044555115501544455514004301100405117706441553554047154,
@@ -4638,7 +4862,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x5435454045502500553451315550551051704051040552453513514514047534,
           0x5611445042156140006055460104514654011431571155444014451042414411,
           0x05654174504441750110544150343107544145502d1444054554453556040410,
-          0x4444064750450451415214015014404275810062053644651450450214544104,
+          0x4444064750450451415214015014404275810062053644651450450214544104
+    ]
+
+/-- Chunk 47 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk47 : ℕ :=
+  freelyPackedNat%[
           0x5530445124455154541150544548440010044414152141847154404544551214,
           0x5c642455144014404056c5511444450454045156553400050150116051015501,
           0x7245514435544056414501406400714141334731046550045110544411544044,
@@ -4744,8 +4973,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x5251444424455545d05445042440151444355150471235142514545410315454,
           0x1435416041455454341541425050f54744402550412505641055543520061514,
           0x54554424445455441544314454105560647555445461051476055501145e7124
-        ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 48 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk48 : ℕ :=
+  freelyPackedNat%[
             0x2acc8c408c1d8270494111490a100591de4ad580c74233c12e,
             0x840f620538100061c321ccb8c8604e8c150440c465218c80d8cbcb48a86a9c04,
             0x0c91c001120442722a918254444f09e80c2108000849154249c255203a0f01d4,
@@ -4850,7 +5082,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xed984d28468029806428193960c18fb042388142a71b02250408510c24220410,
             0xfe02c3b8c29c215008b92842092c40460080850a449370c2e1144119cb10c180,
             0x888148d04040c11408105fc1532ca104ecc2048304a40c094404c2884214048b,
-            0x08ec0506584c0010a1091409508280e0890908320ca2c0cd0c514a0307c04809,
+            0x08ec0506584c0010a1091409508280e0890908320ca2c0cd0c514a0307c04809
+    ]
+
+/-- Chunk 49 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk49 : ℕ :=
+  freelyPackedNat%[
             0x4928850104e880c4cc994a0484714c21132c04289409a9085075ca07485c3b84,
             0xc44a25900d89140061c40e081a04442c5d2c11b71232880120688840e1087208,
             0x42c541861494c15c82c0218849188848482244082820d8045191544a080f20c4,
@@ -4956,8 +5193,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x3a00c28d004441c4500548050c880c04cd9cc1c388a321888da2411e0b006c48,
             0x01ad08cac0c4d5150814a00210807d480e4b0de8a8b00c648a44c385200b118e,
             0x0252e50c0c0cc848840b906903906501c0e44c0ec500818e83184c8014ae8880
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 50 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk50 : ℕ :=
+  freelyPackedNat%[
             0x3c4014611d10a49459602438591011c9e810ec8ac45113c132,
             0x834070a42061313441258001e02075805a0c5101392284886809b3402ae858a4,
             0x5c9050338204636a30600081887740f82809830858d131604cc25c24440e71e2,
@@ -5062,7 +5302,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x98004c4072d008887108593b91f043b670d242e0a08282280162a94830227416,
             0x72bb4549428970c920c920442904e8506481832945307900600c669249610000,
             0x892481429060807028806860712ca221a860c180013240816150c691da141e18,
-            0x24ee0a41e00b00a04112140980b440429888a0383130ec9014e913213104c908,
+            0x24ee0a41e00b00a04112140980b440429888a0383130ec9014e913213104c908
+    ]
+
+/-- Chunk 51 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk51 : ℕ :=
+  freelyPackedNat%[
             0x421ce141846840e44091384049c31020220c089000096b28603cc000e0522b1a,
             0x20241db50d002000634209192c006401742051784904800a29200060a800a500,
             0x5266816148c4694fd8252141412430c8680044b92c2460607910046200794840,
@@ -5168,8 +5413,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x422b64a808a11060b275408028802091c40850e010b1a108202071d828816281,
             0x0d8100aa216cd904980859201240c97e08620cb16884a048b240b0189020b028,
             0xe0d120810401c1281040004806204800805070acc4c1a208d0250068a0000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 52 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk52 : ℕ :=
+  freelyPackedNat%[
             0xb24418282c12221c0b4162b810021018ce1ac03ac74513141d,
             0x370d209b20403331c196043a486157c8580491c06d6104810c810208870094a4,
             0x0a91101098066179a02082570850489026a910021858330225814901769e10c3,
@@ -5274,7 +5522,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0xa8810c6867900d8a06241900a3f0d59640bac171239b82693103ca4534300022,
             0xa0b1c441408640602a813006082c98041808372205230d02430c6a19ca72a900,
             0x01a14960506853012880208b302019025ed383820036462d6154018c84101810,
-            0x20e6092ed2450e60c0198001909600a12c09801a342a6cad080ba9011304a807,
+            0x20e6092ed2450e60c0198001909600a12c09801a342a6cad080ba9011304a807
+    ]
+
+/-- Chunk 53 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk53 : ℕ :=
+  freelyPackedNat%[
             0x14040722082592a01099621286785a002304001e90a96aa012740203a4470a96,
             0xd44d0d050988104062d24d4018764507448c511d5e2208242b28104058095708,
             0x205352413cc6c0404bc602584124b00169a101222847b0686002564818042244,
@@ -5380,8 +5633,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x1008c0e60000100090380004080805020c01002040809008842442003a085a44,
             0x0a8d0082a24058548c86802450424c4108280898288724020081669c82288826,
             0x90008618804c1402808e800611001208000a8000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 54 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk54 : ℕ :=
+  freelyPackedNat%[
             0x2c89000651a041c21017040811001883842b000801120603f,
             0x844310ad191012144010048909401fc80c0c50542c820098144ad142223b4c80,
             0x0410d2001806604b1b148206087508508019010a000006104842192508810051,
@@ -5486,7 +5742,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x60140a602a402980853c49226381c482619203238284c0280142d30d26221424,
             0xfc11c671001a10582a0854040104e04638819101558340c6810e228a41122810,
             0xa92540d0c069c87729001240201a122364904240011440296564a58d1e100083,
-            0x20a60a207a0c0a600110940150228292bd8ba04a1986281c00e26600104cc802,
+            0x20a60a207a0c0a600110940150228292bd8ba04a1986281c00e26600104cc802
+    ]
+
+/-- Chunk 55 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk55 : ℕ :=
+  freelyPackedNat%[
             0x4b3c057080efc0100c10100282e10020a00c04aa96008830f12802402c0e0000,
             0xe00701d594c03440a2848e5114462c04490440dd0002802003001040d900520a,
             0x7065d0a597c64011928621d80424504143220591a420022e4883000819292204,
@@ -5592,8 +5853,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x4812200004a408a4200004020040080000940200890004040a90000080100010,
             0x0012000000000202000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 56 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk56 : ℕ :=
+  freelyPackedNat%[
             0x1c0400a9d45c00290a6012c808001409ea1259a800d7062100,
             0x9342d0a401412161039260ba88604dc2140000c115430e11a8301052825bd8a4,
             0x4081406011000435a2300254c05209a826089b0a12101042048214142a0030a6,
@@ -5695,7 +5959,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x280810b04584104b44030a580c00254d1009718320280bc00420800346002540,
             0x000500d84d010748d89082c44130c0422020cd602068400e8909e408e39c7009,
             0x104a0124c006284288130054024cefb08800aa0532d0a840828201c080c00820,
-            0x44190f2876d0858810001008379084a06308c0720181406e1820aa0124246110,
+            0x44190f2876d0858810001008379084a06308c0720181406e1820aa0124246110
+    ]
+
+/-- Chunk 57 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk57 : ℕ :=
+  freelyPackedNat%[
             0x902300d0021a6020008014022124ea107880801a0381514682026b908a638000,
             0xadc491c3802c000420000fe9401ea805fe428110011a0e8920400030c8060212,
             0x1820030c1a4404624008840980220020c1038810210c24ec0c68e8202448890a,
@@ -5798,8 +6067,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0430000020100404000008040080000002000210040400000000808200000000,
             0x008a08820002010000000000000081000a000100040200000002000000000200,
             7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 58 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk58 : ℕ :=
+  freelyPackedNat%[
             0x20008808c1104800000200010020400920824824001048012,
             0x040650a810200000828088011803100a0200008400e00008400080520a3a4480,
             0x101002221000000200a003022800410000800002c8011012014240051c084040,
@@ -5891,7 +6163,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x8400088802280cb24100480462002040502e02091e0008440040a2460000c44a,
             0x00440388340082c0004870204000000000a082c80a00000c08284410101008a9,
             0x82040800820280044dc008002084880680062049b0048482420001080194a011,
-            0x00408070108000088ca40840804c09000400800898220080748c050602a00860,
+            0x00408070108000088ca40840804c09000400800898220080748c050602a00860
+    ]
+
+/-- Chunk 59 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk59 : ℕ :=
+  freelyPackedNat%[
             0xd00a2c0084820608c8000c14280200c00080f04a613430800800802001024210,
             0x8190440b88430848406782c0006a82102210880c61400204100000440aa80424,
             0x2d404004ca85008000010000000004100040984200c300a4100000b01080704c,
@@ -5984,8 +6261,29 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000200100800000000000000000000000000000000000002000002000200,
             0x0000000000000800002000000000000000000000000000000000000000000000,
             27 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 60 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk60 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk46
+     candidate12PeriodicExample10DenseIntervalVChunk47,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk48
+     candidate12PeriodicExample10DenseIntervalVChunk49,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk50
+     candidate12PeriodicExample10DenseIntervalVChunk51,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk52
+     candidate12PeriodicExample10DenseIntervalVChunk53,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk54
+     candidate12PeriodicExample10DenseIntervalVChunk55,
+   packedWordAppend 27648 candidate12PeriodicExample10DenseIntervalVChunk56
+     candidate12PeriodicExample10DenseIntervalVChunk57,
+   packedWordAppend 30208 candidate12PeriodicExample10DenseIntervalVChunk58
+     candidate12PeriodicExample10DenseIntervalVChunk59]
+
+/-- Chunk 61 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk61 : Words :=
+  [freelyPackedNat%[
             0x80480000002020421604200440010d0004040080040025008,
             0x120882000000212100000432c01040004004800030008800280a280880801004,
             0x048000508002244838010000c00000980e10000002d0200040800810428400b2,
@@ -6086,8 +6384,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000042000000000200000000000002000000,
             0x0000000000000800000080000000000000000000000000000000000000000000,
             111 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 62 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk62 : ℕ :=
+  freelyPackedNat%[
         0x10000000000000000000,
         0x0000000000000000000000020000000000000000000000000000000000000000,
         0x0000000000000000000000000000001000000000000000000000000000000000,
@@ -6189,7 +6490,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
         0x0000000400000000000000000000000000000000000000000000000000000000,
         0x0000080000000000000000000000000002000000000000000000000000000000,
         0x0000000000004000000000000000000000000000000000000000000000010000,
-        0x0000000000000010000000000000000000000000000400000000000000000000,
+        0x0000000000000010000000000000000000000000000400000000000000000000
+    ]
+
+/-- Chunk 63 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk63 : ℕ :=
+  freelyPackedNat%[
         0x0000000000002000000000000000000000000000000000000000000000000000,
         2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
         0x0000010000000000000000000000000000000000000000000000000000800000,
@@ -6291,7 +6597,13 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
         0x0000000000000000004000000001000000000400000000000000000000000800,
         0x0000000000000000000000000000000000000001000000000000000000000002,
         2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-      ],
+    ]
+
+/-- Chunk 64 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk64 : Words :=
+  [
+   packedWordAppend 27392 candidate12PeriodicExample10DenseIntervalVChunk62
+     candidate12PeriodicExample10DenseIntervalVChunk63,
         freelyPackedNat%[
             0x20000,
             0x0000000000000000000000000000000000000000000000000000000000000080,
@@ -6403,8 +6715,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000020000000000000000000,
             0x0000000000000000000000000000000000000000004000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+          ]]
+
+/-- Chunk 65 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk65 : Words :=
+  [freelyPackedNat%[
             0x40000000000000000,
             14 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000800000000000000000000000000000000000000000000000000000000000,
@@ -6437,8 +6752,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             22 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000020000000000000000000000000000000000000,
             89 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 66 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk66 : ℕ :=
+  freelyPackedNat%[
           0x90ff63222934e138cfce048e9609fcea5ea3486330cd207efa,
           0x38a65dc0a381d919b60836d56391da354469cf2a908e41cac385967d18d43de7,
           0x336aed967eb4d3e9d0887d8cb2586b038c38b6e4e19646bdea0f00f3b0c62f58,
@@ -6543,7 +6861,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0xf0f980aaccb8ba5d863114621d18560b87a72acd48e6289df7c72433dcca3b7b,
           0x26d67670e3b1af661d6c17e291714f239ab62cb5cb4be529306959a2068d2aba,
           0x8b61ac638f9000655bacee155a34fccb16cbbd12701f2572d5f7aa20e228e15c,
-          0x1b0a9882b1a6ff082fb661672e4159ce3f9d572fccad5026b95cabda46307290,
+          0x1b0a9882b1a6ff082fb661672e4159ce3f9d572fccad5026b95cabda46307290
+    ]
+
+/-- Chunk 67 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk67 : ℕ :=
+  freelyPackedNat%[
           0xe1331e8cab4d759ba7469ca33ccca0ca4af5bf9548e5834a21a261b3c56dcef6,
           0x0228a899e21ed5a79c673583c12cc0bca832aee6a4b814ea7537d2a91257b845,
           0xb749b31cfd65cac268891e02fa43a361487eae6553ab0cc50e58898637a42b3a,
@@ -6649,8 +6972,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0xe2984104ed0bab56cb9233c0f0b08ea40a7530ca834ec73a645ac82550fd223c,
           0x62b5d72c94da3ca875662e93bf38eac2a4c2711e9629c72b4d6e90fc0dd2ee54,
           0x8e391c783ba6560936a46cf0b242bdac29a0d3a16abd183638c9278ac532a068
-        ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 68 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk68 : ℕ :=
+  freelyPackedNat%[
             0x639245b542101ab10108999804200b411307001c2a164b0c0c,
             0x405086d9005e842328e05070062c0850c810a2482b9171010213c48464a25058,
             0xa005094092c80886220726784902cd60918c600855018a2b3030ae0853004d10,
@@ -6755,7 +7081,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x2614d121820a2034a0e2f2d4a4046070d802340a3a14c561280289a0a1684092,
             0x40091b541c10098ed052a4a101228a9501ca4062a6492c72158081c070901c64,
             0x525b0606218a59c880c3004992c020122304d0240162d1819a4830430db1886a,
-            0x043128487011048d530288d1a50e6d36454984004a641b0022900000080a84d0,
+            0x043128487011048d530288d1a50e6d36454984004a641b0022900000080a84d0
+    ]
+
+/-- Chunk 69 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk69 : ℕ :=
+  freelyPackedNat%[
             0x11c04200f03448484260079a0830d12c8c102964204335448c38164116a06029,
             0x519e6e1241409011280a0204968908c040a1a1587f524131b80120142c245380,
             0x05054502904917a64b14a314205204a685800280e530015894157944c252a011,
@@ -6861,8 +7192,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x45050a1014d20508020ca4284303c28830100814e2280d425021910286009184,
             0x8ac160470808504884a94808900c200303108520241050a002890a80c1418342,
             0x04526888c200240408760101280e0132140c00c20c0010406290800408001000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 70 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk70 : ℕ :=
+  freelyPackedNat%[
             0x4108000c220108000a0410006000212108c20820004,
             0x020000004004100004088130080010002a000084000004201020000042001004,
             0x00600004000d000a4400444000030004504002118004082000004a00002c1002,
@@ -6967,7 +7301,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x441060140a05100040000000204200020004c000100000000088410010008200,
             0x0100100000402000800000084680880813800200000002100910820500000000,
             0x38c8110800000488000208040005428081004008840001000000021408400200,
-            0x84004430040180404002800000008420026000800000021000018500810c2008,
+            0x84004430040180404002800000008420026000800000021000018500810c2008
+    ]
+
+/-- Chunk 71 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk71 : ℕ :=
+  freelyPackedNat%[
             0x22100021800110000204001400220840000c10a0001002010880104a00020000,
             0x1000804100860804c28040221000120064400000000168000080308000200020,
             0x08020000000c000105044c020088200010000488000048000028401088003000,
@@ -7073,8 +7412,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x000210000010000044000001020400090000c400000010000000000004100800,
             0x0000600200000140000200000000001000040800000000000301000004000000,
             0x0100400080010080000008000000002000400000808442000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 72 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk72 : ℕ :=
+  freelyPackedNat%[
             0x804000000000800000000800004000800000,
             0x0000000000000088000000000000400000800000040100200000000000000000,
             0x00020000000100000000140000000004000004104020000000000020000c8000,
@@ -7179,7 +7521,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0010000200000000000081000000000000008000000000080000000000000000,
             0x0000100420000000000200000000080000000000000000008000100000000040,
             0x0040200000000000000000000400000000004000000001200200000008000000,
-            0x0000000000400000002000000000000000000002000000000000010400000021,
+            0x0000000000400000002000000000000000000002000000000000010400000021
+    ]
+
+/-- Chunk 73 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk73 : ℕ :=
+  freelyPackedNat%[
             0x0000000000000000020000000000000000002000000804000010000200000000,
             0x0000000000000008000040001000000000400008040000000000000200000011,
             0x0002080000000a00000000000000000000080000000002000000000000000400,
@@ -7285,8 +7632,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000002000000000000010000000000000000000000000000000000000000000,
             0x0000000001000000000000000000000010000000000000080000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+    ]
+
+/-- Chunk 74 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk74 : ℕ :=
+  freelyPackedNat%[
             0x802000000000800000000000000000000001,
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000080000000000000400000000000000000000000,
@@ -7390,7 +7740,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000040000000000000000000000000,
             0x0000000000000000000002000000000000008000000000000000000000000000,
             0x0000000000000000000200000000000001000000000000000000100000000000,
-            0x0000000000000000000000000000000000000000000001000020000008000000,
+            0x0000000000000000000000000000000000000000000001000020000008000000
+    ]
+
+/-- Chunk 75 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk75 : ℕ :=
+  freelyPackedNat%[
             0x0000000000000008000000000000000000000000000000000000000000000020,
             0x0000000000001000000000400000000000000000000000000000000000000000,
             0x0000040000000000000000000000000000000000000000000000000000000000,
@@ -7494,7 +7849,21 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000000000800000000000000,
             0x0000000000000000000000000000000000000000000000000000000040000000,
             3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
+    ]
+
+/-- Chunk 76 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk76 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk66
+     candidate12PeriodicExample10DenseIntervalVChunk67,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk68
+     candidate12PeriodicExample10DenseIntervalVChunk69,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk70
+     candidate12PeriodicExample10DenseIntervalVChunk71,
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk72
+     candidate12PeriodicExample10DenseIntervalVChunk73,
+   packedWordAppend 27136 candidate12PeriodicExample10DenseIntervalVChunk74
+     candidate12PeriodicExample10DenseIntervalVChunk75,
         freelyPackedNat%[
             0x4000080000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -7630,8 +7999,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000100000000000000000000000000000000000000000000000000000000000,
             16 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ],
-        freelyPackedNat%[
+          ]]
+
+/-- Chunk 77 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk77 : Words :=
+  [freelyPackedNat%[
             0x8000000000000000000000000000000000000,
             5 × 0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000080000000000000000000000000000000000000000,
@@ -7659,9 +8031,11 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
         freelyPackedNat%[
             0x200000000000000000000000000000000000,
             187 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 78 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk78 : ℕ :=
+  freelyPackedNat%[
           0x400008000100000000040000000010000000000000000000,
           0x0000200004000000000000020000000000000100002000040000800000000200,
           0x0000000800000000000000000000001000020000000000000100000000000000,
@@ -7766,7 +8140,12 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x0000000000004000080000000000000400000000000002000040000800010000,
           0x0000040000000010000000000000000000000020000400000000000002000000,
           0x0000000100002000040000800000000200000000080000000000000000000000,
-          0x1000020000000000000100000000000000800010000200004000000001000000,
+          0x1000020000000000000100000000000000800010000200004000000001000000
+    ]
+
+/-- Chunk 79 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk79 : ℕ :=
+  freelyPackedNat%[
           0x0004000000000000000000000008000100000000000000800000000000004000,
           0x0800010000200000000080000000020000000000000000000000040000800000,
           0x0000000040000000000000200004000080001000000000400000000100000000,
@@ -7872,41 +8251,35 @@ private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
           0x0100000000000000800000000000004000080001000020000000008000000002,
           0x0000000000000000000000040000800000000000004000000000000020000400,
           0x0080001000000000400000000100000000000000000000000200004000080400
-        ]]⟩⟩
-private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
-  [freelyPackedNat%[
-      0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
-      209 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-    ],
-    freelyPackedNat%[
-        0xcccccccccccccccccccccccccccccccccccccccccccccccccc,
-        209 × 0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-      ],
-    freelyPackedNat%[
-        0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0,
-        209 × 0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0
-      ],
-    freelyPackedNat%[
-        0xff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00,
-        209 × 0xff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00
-      ],
-    freelyPackedNat%[
-        0xffff0000ffff0000ffff0000ffff0000ffff0000ffff0000,
-        209 × 0xffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000
-      ],
-    freelyPackedNat%[
-        0xffffffff00000000ffffffff00000000ffffffff00000000,
-        209 × 0xffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000
-      ],
-    freelyPackedNat%[
-        0xff0000000000000000ffffffffffffffff0000000000000000,
-        209 × 0xffffffffffffffff0000000000000000ffffffffffffffff0000000000000000
-      ],
-    freelyPackedNat%[
-        0xffffffffffffffffff00000000000000000000000000000000,
-        209 × 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000
-      ],
-    freelyPackedNat%[
+    ]
+
+/-- Chunk 80 of the table `candidate12PeriodicExample10DenseIntervalV`. -/
+private def candidate12PeriodicExample10DenseIntervalVChunk80 : Words :=
+  [
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalVChunk78
+     candidate12PeriodicExample10DenseIntervalVChunk79]
+
+private def candidate12PeriodicExample10DenseIntervalV : BitPlane.Vector :=
+  ⟨
+   ⟨
+    candidate12PeriodicExample10DenseIntervalVChunk14 ++
+      candidate12PeriodicExample10DenseIntervalVChunk15,
+    candidate12PeriodicExample10DenseIntervalVChunk28 ++
+      candidate12PeriodicExample10DenseIntervalVChunk29⟩,
+   ⟨
+    candidate12PeriodicExample10DenseIntervalVChunk44 ++
+      candidate12PeriodicExample10DenseIntervalVChunk45,
+    candidate12PeriodicExample10DenseIntervalVChunk60 ++
+      candidate12PeriodicExample10DenseIntervalVChunk61⟩,
+   ⟨
+    candidate12PeriodicExample10DenseIntervalVChunk64 ++
+      candidate12PeriodicExample10DenseIntervalVChunk65,
+    candidate12PeriodicExample10DenseIntervalVChunk76 ++
+      candidate12PeriodicExample10DenseIntervalVChunk77⟩,
+   ⟨[], candidate12PeriodicExample10DenseIntervalVChunk80⟩⟩
+/-- Chunk 0 of the table `candidate12PeriodicExample10DenseIntervalTargets`. -/
+private def candidate12PeriodicExample10DenseIntervalTargetsChunk0 : ℕ :=
+  freelyPackedNat%[
         0xffffffffffffffffffffffffffffffffffffffffffffffffff,
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -8011,7 +8384,12 @@ private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         0x0000000000000000000000000000000000000000000000000000000000000000,
-        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
+        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ]
+
+/-- Chunk 1 of the table `candidate12PeriodicExample10DenseIntervalTargets`. -/
+private def candidate12PeriodicExample10DenseIntervalTargetsChunk1 : ℕ :=
+  freelyPackedNat%[
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -8117,7 +8495,44 @@ private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         0x0000000000000000000000000000000000000000000000000000000000000000
+    ]
+
+/-- Chunk 2 of the table `candidate12PeriodicExample10DenseIntervalTargets`. -/
+private def candidate12PeriodicExample10DenseIntervalTargetsChunk2 : Words :=
+  [freelyPackedNat%[
+      0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
+      209 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    ],
+    freelyPackedNat%[
+        0xcccccccccccccccccccccccccccccccccccccccccccccccccc,
+        209 × 0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       ],
+    freelyPackedNat%[
+        0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0,
+        209 × 0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0
+      ],
+    freelyPackedNat%[
+        0xff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00,
+        209 × 0xff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00
+      ],
+    freelyPackedNat%[
+        0xffff0000ffff0000ffff0000ffff0000ffff0000ffff0000,
+        209 × 0xffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000
+      ],
+    freelyPackedNat%[
+        0xffffffff00000000ffffffff00000000ffffffff00000000,
+        209 × 0xffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000
+      ],
+    freelyPackedNat%[
+        0xff0000000000000000ffffffffffffffff0000000000000000,
+        209 × 0xffffffffffffffff0000000000000000ffffffffffffffff0000000000000000
+      ],
+    freelyPackedNat%[
+        0xffffffffffffffffff00000000000000000000000000000000,
+        209 × 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000
+      ],
+   packedWordAppend 26880 candidate12PeriodicExample10DenseIntervalTargetsChunk0
+     candidate12PeriodicExample10DenseIntervalTargetsChunk1,
     freelyPackedNat%[
         2 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -8223,8 +8638,11 @@ private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
         2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
         2 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 3 of the table `candidate12PeriodicExample10DenseIntervalTargets`. -/
+private def candidate12PeriodicExample10DenseIntervalTargetsChunk3 : Words :=
+  [freelyPackedNat%[
         4 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
         4 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -8343,6 +8761,10 @@ private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
         81 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
         128 × 0x0000000000000000000000000000000000000000000000000000000000000000
       ]]
+
+private def candidate12PeriodicExample10DenseIntervalTargets : Words :=
+  candidate12PeriodicExample10DenseIntervalTargetsChunk2 ++
+    candidate12PeriodicExample10DenseIntervalTargetsChunk3
 private def candidate12PeriodicExample10DenseIntervalEdges : ℕ :=
   freelyPackedNat%[
       0x7fffffffffffffffffffffffffffffffffffffffffffffffff,

@@ -54,7 +54,7 @@ theorem ExtSettingWNear.abs_gammaMap_integral_nonpoly_le (S : ExtSettingWNear M 
     (hjlt : 𝒯.deg j < 𝒯.deg i + 2) :
     |M.gammaMap y x (I (Pi.single i 1)) j| ≤ Fintype.card ι * (CI * max CGam 1 *
       parabolicNorm (y - x) ^ (𝒯.deg i + 2 - 𝒯.deg j)) := by
-  have hcomm := S.integration.comm _ (M.gamma y x).2 _ hVi
+  have hcomm := S.integration.comm _ (M.gamma y x).property _ hVi
   have hE : M.gammaMap y x (I (Pi.single i 1)) j = I (M.gammaMap y x (Pi.single i 1)) j := by
     have := hcomm j hj
     simp only [Pi.sub_apply] at this
@@ -114,10 +114,10 @@ theorem exists_abs_gammaMap_integral_le_win_near (hh : ShellProfile h N) {γ : �
     (P : PolynomialSector 𝒯 N') {i : ι} (hi : 𝒯.deg i < γ)
     (hVi : (Pi.single i 1 : ι → ℝ) ∈ V)
     (hnat1 : ∀ k : PolyIndex N', polyDeg N' k < 𝒯.deg i + 2 →
-      ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) ≠ 𝒯.deg i + 2 - multiDeg k.1)
+      ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) ≠ 𝒯.deg i + 2 - multiDeg k.val)
     (hnat2 : ∀ k : PolyIndex N', polyDeg N' k < 𝒯.deg i + 2 →
       ∀ j, j ∉ Set.range P.emb → (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j ≤ 𝒯.deg i →
-        (multiDeg k.1 : ℝ) ≠ 𝒯.deg j + 2) :
+        (multiDeg k.val : ℝ) ≠ 𝒯.deg j + 2) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (M : Model 𝒯 parabolicSemigroup) {CPi CGam CI : ℝ}
       (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)), M.ExtSettingWNear h N γ P I V CPi CGam →
       (∀ a b, |I (Pi.single a 1) b| ≤ CI) → ∀ {x y : ParabolicSpace},
@@ -132,12 +132,12 @@ theorem exists_abs_gammaMap_integral_le_win_near (hh : ShellProfile h N) {γ : �
       M.ExtSettingWNear h N γ P I V CPi CGam → ∀ {x y : ParabolicSpace},
       x ∈ timeSlab 1 → y ∈ timeSlab 1 → 0 < parabolicNorm (y - x) →
       parabolicNorm (y - x) ≤ gammaNearRadius →
-      Summable (extU M h x y i k.1) → |∑' n, extU M h x y i k.1 n| ≤
-        c * CPi * max CGam 1 * max CGam 1 * parabolicNorm (y - x) ^ (𝒯.deg i + 2 - multiDeg k.1))
+      Summable (extU M h x y i k.val) → |∑' n, extU M h x y i k.val n| ≤
+        c * CPi * max CGam 1 * max CGam 1 * parabolicNorm (y - x) ^ (𝒯.deg i + 2 - multiDeg k.val))
           := by
     intro k
     by_cases hlt : polyDeg N' k < 𝒯.deg i + 2
-    · obtain ⟨c, hc0, hc⟩ := exists_abs_tsum_extU_le_win_near hh V hdeg4 P hi hVi k.1 hlt (hnat1 k
+    · obtain ⟨c, hc0, hc⟩ := exists_abs_tsum_extU_le_win_near hh V hdeg4 P hi hVi k.val hlt (hnat1 k
       hlt)
         (hnat2 k hlt)
       exact ⟨c, hc0, fun _ M CPi CGam I S x y hx hy hd hxy' _ => (hc M I S hx hy hd hxy').2⟩
@@ -161,11 +161,11 @@ theorem exists_abs_gammaMap_integral_le_win_near (hh : ShellProfile h N) {γ : �
   · obtain ⟨k, rfl⟩ := hj
     have hdk : 𝒯.deg (P.emb k) = polyDeg N' k := P.deg_emb k
     have hlt : polyDeg N' k < 𝒯.deg i + 2 := by rw [← hdk]; exact hjlt
-    have hkf : (1 : ℝ) ≤ multiFactorial k.1 := by exact_mod_cast multiFactorial_pos k.1
-    have hσ : 0 < 𝒯.deg i + 2 - (multiDeg k.1 : ℝ) := by
-      have : (multiDeg k.1 : ℝ) < 𝒯.deg i + 2 := hlt
+    have hkf : (1 : ℝ) ≤ multiFactorial k.val := by exact_mod_cast multiFactorial_pos k.val
+    have hσ : 0 < 𝒯.deg i + 2 - (multiDeg k.val : ℝ) := by
+      have : (multiDeg k.val : ℝ) < 𝒯.deg i + 2 := hlt
       linarith
-    have hexp : 𝒯.deg i + 2 - 𝒯.deg (P.emb k) = 𝒯.deg i + 2 - (multiDeg k.1 : ℝ) := by
+    have hexp : 𝒯.deg i + 2 - 𝒯.deg (P.emb k) = 𝒯.deg i + 2 - (multiDeg k.val : ℝ) := by
       rw [hdk]; rfl
     rw [hexp]
     have hcc : 0 ≤ ∑ k, ck k + (Fintype.card ι : ℝ) :=
@@ -182,7 +182,7 @@ theorem exists_abs_gammaMap_integral_le_win_near (hh : ShellProfile h N) {γ : �
       have h1 := hck k hlt M I S hx hy hdpos hxy hsum
       rw [← hbr, abs_mul, abs_of_pos (lt_of_lt_of_le one_pos hkf)] at h1
       have h2 : |M.gammaMap y x (I (Pi.single i 1)) (P.emb k)| ≤
-          |M.gammaMap y x (I (Pi.single i 1)) (P.emb k)| * multiFactorial k.1 :=
+          |M.gammaMap y x (I (Pi.single i 1)) (P.emb k)| * multiFactorial k.val :=
         le_mul_of_one_le_right (abs_nonneg _) hkf
       refine h2.trans (h1.trans ?_)
       have hck1 : ck k ≤ ∑ k, ck k + (Fintype.card ι : ℝ) :=

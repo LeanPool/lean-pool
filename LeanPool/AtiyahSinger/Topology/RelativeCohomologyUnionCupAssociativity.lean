@@ -44,7 +44,7 @@ private theorem smallSubspace_comp_zero (Z : Set X) (𝒰 : Set (Set X)) (n : �
   -- Every small simplex lifts to its actual member of the specified cover.
   let V := (fun U : Set X ↦ (Subtype.val : Z → X) ⁻¹' U) '' 𝒰
   let inc (U : Set X) := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)))
   apply SSet.chainComplex_hom_ext
   intro σ
   obtain ⟨W, ⟨U, hU, rfl⟩, hσ⟩ := σ.property
@@ -415,7 +415,7 @@ private theorem cochainCup_restriction (A : Set X) (p q : ℕ)
       singularCochainCup R A p q (P.f p a) (P.f q b) := by
   let P := (singularCochainDualFunctor R).map (singularSubspaceChains R A).op
   let g := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
   have heval (k : ℕ) (χ : (singularCochains R X).X k)
       (σ : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌)) :
       singularCochainEquiv R A k (P.f k χ) σ =
@@ -443,7 +443,7 @@ private theorem cochainCup_restriction (A : Set X) (p q : ℕ)
 private theorem subspace_comp_zero_of_subset (A B : Set X) (hAB : A ⊆ B)
     {D : ChainComplex (ModuleCat.{u} R) ℕ} (f : singularChains R X ⟶ D)
     (hB : singularSubspaceChains R B ≫ f = 0) : singularSubspaceChains R A ≫ f = 0 := by
-  let i : C(A, B) := ⟨fun x ↦ ⟨x.val, hAB x.property⟩, continuous_subtype_val.subtype_mk _⟩
+  let i : C(A, B) := ⟨fun x ↦ ⟨x.val, hAB x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have h : (singularChainsFunctor R).map (TopCat.ofHom i) ≫ singularSubspaceChains R B =
       singularSubspaceChains R A := by
     simp only [singularSubspaceChains, ← Functor.map_comp]
@@ -470,6 +470,27 @@ private theorem jointProjection_kills (A B C : Set X) (h : C ⊆ A ∨ C ⊆ B) 
     simp only [biprod.inr_desc_assoc] at hz
     exact hz
 
+
+private def mapComparisonCycle {D E : CochainComplex (ModuleCat.{u} R) ℕ} (H : D ⟶ E) (k : ℕ)
+    (α : (D.sc k).moduleCatLeftHomologyData.K) : (E.sc k).moduleCatLeftHomologyData.K :=
+  ⟨H.f k α.val, by
+    change E.dFrom k (H.f k α.val) = 0
+    have h := congrArg (fun g ↦ g α.val) (H.comm_from k)
+    change E.dFrom k (H.f k α.val) = H.next k (D.dFrom k α.val) at h
+    rw [h, show D.dFrom k α.val = 0 from α.property, map_zero]⟩
+
+private theorem homologyMap_transport_eqToIso
+    {D E T : CochainComplex (ModuleCat.{u} R) ℕ} (h : D = E)
+    (HD : D ⟶ T) (HE : E ⟶ T) (hH : eqToHom h ≫ HE = HD)
+    (k l : ℕ) (hkl : k = l) (x : D.homology k) :
+    homologyMap HE l
+        ((eqToIso (by subst E; subst l; rfl) : D.homology k ≅ E.homology l).hom x) =
+      (eqToIso (congrArg (fun n ↦ T.homology n) hkl)).hom (homologyMap HD k x) := by
+  subst E
+  subst l
+  simp only [eqToHom_refl, Category.id_comp] at hH
+  subst HD
+  rfl
 
 private theorem relativeSingularCohomologyUnionCup_assoc_of_smallComparison (A B C : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hC : IsOpen C) (p q r : ℕ)
@@ -523,13 +544,6 @@ private theorem relativeSingularCohomologyUnionCup_assoc_of_smallComparison (A B
   let cL := cochainCupCycles R μL (quotientCochainCup_leibniz R f (Q A B) (P C) hL)
   let cR := cochainCupCycles R μR (quotientCochainCup_leibniz R f (P A) (Q B C) hR)
   -- The remaining comparison uses the original two binary cocycle-class formulas.
-  let mapCycle {D E : CochainComplex (ModuleCat.{u} R) ℕ} (H : D ⟶ E) (k : ℕ)
-      (α : (D.sc k).moduleCatLeftHomologyData.K) : (E.sc k).moduleCatLeftHomologyData.K :=
-    ⟨H.f k α.val, by
-      change E.dFrom k (H.f k α.val) = 0
-      have h := congrArg (fun g ↦ g α.val) (H.comm_from k)
-      change E.dFrom k (H.f k α.val) = H.next k (D.dFrom k α.val) at h
-      rw [h, show D.dFrom k α.val = 0 from α.property, map_zero]⟩
   let binary (U V : Set X) := (singularCochainDualFunctor R).map
     (relativeUnionSingularChainsToRelative R U V).op
   have hbinary (U V : Set X) : binary U V ≫ Q U V = P (U ∪ V) := by
@@ -562,8 +576,8 @@ private theorem relativeSingularCohomologyUnionCup_assoc_of_smallComparison (A B
   obtain ⟨ε, hε⟩ := cochainClass_surjective R (relativeSingularCochains R (B ∪ C)) (q + r)
     (relativeSingularCohomologyUnionCup R B C hB hC q r
       (relativeSingularCocycleClass R B q β) (relativeSingularCocycleClass R C r γ))
-  let δJ := mapCycle (binary A B) (p + q) δ
-  let εJ := mapCycle (binary B C) (q + r) ε
+  let δJ := mapComparisonCycle R (binary A B) (p + q) δ
+  let εJ := mapComparisonCycle R (binary B C) (q + r) ε
   let αβ := relativeUnionSingularCocycleCup R A B p q α β
   let βγ := relativeUnionSingularCocycleCup R B C q r β γ
   have hδJ : cochainClass R (relativeUnionSingularCochains R A B) (p + q) δJ =
@@ -634,17 +648,6 @@ private theorem relativeSingularCohomologyUnionCup_assoc_of_smallComparison (A B
       rw [Category.assoc, hFright, hbinary]
     rw [Category.assoc, hright, hleft]
     exact hPcast _ _ (Set.union_assoc A B C)
-  have htransport {D E : CochainComplex (ModuleCat.{u} R) ℕ} (h : D = E)
-      (HD : D ⟶ T) (HE : E ⟶ T) (hH : eqToHom h ≫ HE = HD)
-      (k l : ℕ) (hkl : k = l) (x : D.homology k) :
-      homologyMap HE l
-          ((eqToIso (by subst E; subst l; rfl) : D.homology k ≅ E.homology l).hom x) =
-        (eqToIso (congrArg (fun n ↦ T.homology n) hkl)).hom (homologyMap HD k x) := by
-    subst E
-    subst l
-    simp only [eqToHom_refl, Category.id_comp] at hH
-    subst HD
-    rfl
   have hcast (x : relativeSingularCohomology R ((A ∪ B) ∪ C) ((p + q) + r)) :
       homologyMap (Gright) (p + (q + r))
           ((eqToIso (by rw [Set.union_assoc, Nat.add_assoc]) :
@@ -652,7 +655,7 @@ private theorem relativeSingularCohomologyUnionCup_assoc_of_smallComparison (A B
               relativeSingularCohomology R (A ∪ (B ∪ C)) (p + (q + r))).hom x) =
         (eqToIso (congrArg (fun n ↦ T.homology n) (Nat.add_assoc p q r))).hom
           (homologyMap (Gleft) ((p + q) + r) x) :=
-    htransport (congrArg (relativeSingularCochains R) (Set.union_assoc A B C))
+    homologyMap_transport_eqToIso R (congrArg (relativeSingularCochains R) (Set.union_assoc A B C))
       (Gleft) (Gright) hsupport
       ((p + q) + r) (p + (q + r)) (Nat.add_assoc p q r) x
   apply hInjective (p + (q + r))
@@ -760,9 +763,9 @@ theorem relativeSingularCohomologyUnionCup_assoc (A B C : Set X)
     rintro U ⟨W, hW, rfl⟩
     have h : W = A ∨ W = B ∨ W = C := by simpa [𝒰] using hW
     rcases h with rfl | rfl | rfl
-    · exact hA.preimage continuous_subtype_val
-    · exact hB.preimage continuous_subtype_val
-    · exact hC.preimage continuous_subtype_val
+    · exact hA.preimage continuous_subtypeVal
+    · exact hB.preimage continuous_subtypeVal
+    · exact hC.preimage continuous_subtypeVal
   have hCover : ⋃₀ 𝒱 = Set.univ := by
     apply Set.eq_univ_of_forall
     intro x
@@ -773,7 +776,7 @@ theorem relativeSingularCohomologyUnionCup_assoc (A B C : Set X)
   obtain ⟨hcontract⟩ := contractible_cokernel_smallSingularChains R 𝒱 hOpen hCover
   have hj (n : ℕ) : IsSplitMono (j.f n) :=
     isSplitMono_singularChainsMap_of_injective R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(Z, X)) Subtype.val_injective n
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(Z, X)) Subtype.val_injective n
   let g := cokernel.desc f (relativeSingularChainsProjection R Z) (by
     change (i ≫ j) ≫ cokernel.π j = 0
     simp)

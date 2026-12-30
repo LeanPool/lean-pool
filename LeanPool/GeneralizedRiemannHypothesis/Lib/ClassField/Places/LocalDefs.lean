@@ -57,7 +57,7 @@ def cycCharMod N [NeZero N] [HasEnoughRootsOfUnity Ω N] := (modularCyclotomicCh
   Ω (HasEnoughRootsOfUnity.natCard_rootsOfUnity Ω N)).comp (MulSemiringAction.toRingAut Γ Ω)
 
 /-- A continuous character χ : Γ → ℚ/ℤ as a group homomorphism to ℚ/ℤ written multiplicatively. -/
-def QZChar.toHom := MonoidHom.mk' (Multiplicative.ofAdd <| χ.1 ·) χ.2.2
+def QZChar.toHom := MonoidHom.mk' (Multiplicative.ofAdd <| χ.val ·) χ.property.2
 
 /-- The kernel of a continuous character χ : Γ → ℚ/ℤ, as a subgroup of Γ. -/
 abbrev QZChar.ker := (toHom χ).ker
@@ -65,7 +65,8 @@ abbrev QZChar.ker := (toHom χ).ker
 /-- The homomorphism induced by the continuous character χ on the topological abelianisation of
 Γ, with values in ℚ/ℤ written multiplicatively. -/
 def QZChar.abelianLift : TopologicalAbelianization Γ →* Multiplicative QZ := QuotientGroup.lift _
-  (toHom χ) (closure_minimal (Group.Abelianization.commutator_le_ker _) ⟨χ.2.1.1 {0}ᶜ ⟨⟩⟩)
+  (toHom χ) (closure_minimal (Group.Abelianization.commutator_le_ker _)
+    ⟨χ.property.1.isOpen_preimage {0}ᶜ ⟨⟩⟩)
 
 variable (Γ)
 
@@ -82,14 +83,14 @@ abbrev residueCard := Nat.card (IsLocalRing.ResidueField (valRingBelow K A))
 
 /-- The order normalised on K: a chosen additive f : Ω^× → ℚ with n f(x) = a exactly when x^n
 and π^a have equal valuation, for uniformisers π of K. -/
-def ordRat := Classical.epsilon fun f : DiscreteUnits Ω →+ ℚ ↦ ∀ π : Kˣ, IsUniformiser A π.1 →
+def ordRat := Classical.epsilon fun f : DiscreteUnits Ω →+ ℚ ↦ ∀ π : Kˣ, IsUniformiser A π.val →
   ∀ x (n : ℕ) (a : ℤ), A.valuation x.toMul ^ n = valuationVia K A π ^ a ↔ n * f x = a
 
 /-- Property of an additive b: ℚ/ℤ → H²(Γ, Ω^×): it is injective, and (χ, w) = n·b(χ(φ)) for
 unramified χ, Frobenius φ and invariant w of integer order n. -/
 def IsClassOfInv (b : QZ →+ H2 (@unitsRep Γ Ω _ _ _)) := (⇑b).Injective ∧ ∀ χ,
-  (∀ g ∈ inertiaGroup Γ A, χ.1 g = 0) → ∀ φ, IsFrob A (residueCard K A) φ → ∀ w (n : ℤ),
-  ordRat K A w.1 = n → cyclicClass _ χ w = n • b (χ.1 φ)
+  (∀ g ∈ inertiaGroup Γ A, χ.val g = 0) → ∀ φ, IsFrob A (residueCard K A) φ → ∀ w (n : ℤ),
+  ordRat K A w.val = n → cyclicClass _ χ w = n • b (χ.val φ)
 
 /-- A chosen additive map ℚ/ℤ → H²(Γ, Ω^×) with the property `IsClassOfInv`; for a local field it
 sends r to the class of invariant r. -/
@@ -109,7 +110,7 @@ variable (Γ) [IsProGalois Γ K Ω] [NumberField K] (v : IsDedekindDomain.Height
 group of A with χ(Art x) = −inv(χ, x) for all χ and x ∈ K^×. -/
 def localArtin := Classical.epsilon fun f : (v.adicCompletion K)ˣ →* _ ↦
   IsLocalArtin (decompGroup Γ A) (fixedFieldOf (decompGroup Γ A)) A
-    (f.comp (map (algebraMap K _).1))
+    (f.comp (map (algebraMap K _).toMonoidHom))
 
 /-- For a finite prime v of the number field K, a chosen valuation subring of Ω lying over v. -/
 def placeOver [Algebra K GRH.Ω] : ClosurePlace := Classical.epsilon (IsPlaceOver · v)

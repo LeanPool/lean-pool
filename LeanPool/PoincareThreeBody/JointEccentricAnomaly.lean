@@ -38,11 +38,12 @@ noncomputable def eccentricKeplerMapFDeriv (parameters : ℝ × ℝ) :
 
 theorem hasFDerivAt_eccentricKeplerMap (parameters : ℝ × ℝ) :
     HasFDerivAt eccentricKeplerMap (eccentricKeplerMapFDeriv parameters) parameters := by
-  have hraw :=
-    HasFDerivAt.prodMk (𝕜 := ℝ) hasFDerivAt_fst
-      (hasFDerivAt_snd.sub
-        (hasFDerivAt_fst.mul
-          ((Real.hasDerivAt_sin parameters.2).comp_hasFDerivAt parameters hasFDerivAt_snd)))
+  have hfst : HasFDerivAt (fun point : ℝ × ℝ ↦ point.1)
+      (ContinuousLinearMap.fst ℝ ℝ ℝ) parameters := hasFDerivAt_fst
+  have hsnd : HasFDerivAt (fun point : ℝ × ℝ ↦ point.2)
+      (ContinuousLinearMap.snd ℝ ℝ ℝ) parameters := hasFDerivAt_snd
+  have hraw := hfst.prodMk (hsnd.fun_sub
+    (hfst.fun_mul ((Real.hasDerivAt_sin parameters.2).comp_hasFDerivAt parameters hsnd)))
   unfold eccentricKeplerMap eccentricMeanAnomaly
   apply hraw.congr_fderiv
   apply ContinuousLinearMap.ext

@@ -90,7 +90,7 @@ theorem source_size_le (J D : ℕ) (hJ : 2 ≤ J) (X : ℝ) (hX : 1 ≤ X)
     apply hξ.trans
     apply mul_le_mul_of_nonneg_left _ hξC
     apply (pow_le_pow_left₀ hK0 hKd R).trans
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     apply exp_le_exp.mpr
     nlinarith only [mul_le_mul_of_nonneg_right hRc hz]
   have hξF : ξ ≤ Cξ*(F*E) := hξE.trans (mul_le_mul_of_nonneg_left hEE hξC)

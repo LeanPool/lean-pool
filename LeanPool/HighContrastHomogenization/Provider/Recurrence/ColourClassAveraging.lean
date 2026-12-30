@@ -70,7 +70,7 @@ block is. -/
 theorem isSymmetricBlockMat_coarseBlock_sub {U : Set (Vec d)} (a : CoeffSpace d)
     {E : BlockMat d} (hE : IsSymmetricBlockMat E) :
     IsSymmetricBlockMat (blockSub (coarseBlock U a) E) :=
-  isSymmetricBlockMat_blockSub (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.1)) hE
+  isSymmetricBlockMat_blockSub (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.val)) hE
 
 /-- **An entry of a normalized block has `L^Q` norm at most the mixed norm of the
 block.**  This is the entrywise spectral comparison of
@@ -87,14 +87,15 @@ theorem lqNorm_normalizedBlock_le_lqSchattenSize (P : Measure (CoeffSpace d)) {Q
 /-! ## The integrability binder -/
 
 /-- **An entry of the normalized centred response lies in `L^Q`** as soon as its
-`L^Q` norm is finite. -/
+`L^Q` norm is finite.  The conclusion is stated through `eLpNorm`, which also covers the
+exponent `0` reached for `Q ≤ 0`; `memLp_iff_eLpNorm_of_ne_zero` turns it into `MemLp`. -/
 theorem memLp_toFullBlockMat_normalizedBlock_blockSub {P : Measure (CoeffSpace d)} {Q : ℝ}
     {U : Set (Vec d)} (E F : BlockMat d)
     (α β : BlockCoord d)
     (hfin : lqNorm P Q
       (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β) ≠ ⊤) :
-    MemLp (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β)
-      (ENNReal.ofReal Q) P :=
+    eLpNorm (fun a => toFullBlockMat (normalizedBlock (blockSub (coarseBlock U a) E) F) α β)
+      (ENNReal.ofReal Q) P < ⊤ :=
   hfin.lt_top
 
 /-- **The `Q`-th power of the absolute value of an `L^Q` variable is
@@ -186,7 +187,7 @@ square root is the fluctuation gain of the printed proof. -/
 theorem lqNorm_finsetSum_le_of_iIndepFun {ι : Type*} {P : Measure (CoeffSpace d)}
     [IsProbabilityMeasure P] {Q : ℝ} (hQ : 2 ≤ Q) {v : ℝ≥0∞} (hv : v ≠ ⊤) (s : Finset ι)
     {Y : ι → CoeffSpace d → ℝ}
-    (hindep : ProbabilityTheory.iIndepFun (fun u : {i : ι // i ∈ s} => Y u.1) P)
+    (hindep : ProbabilityTheory.iIndepFun (fun u : {i : ι // i ∈ s} => Y u.val) P)
     (hmeas : ∀ i, Measurable (Y i)) (hmemLp : ∀ i ∈ s, MemLp (Y i) (ENNReal.ofReal Q) P)
     (hmean : ∀ i ∈ s, ∫ a, Y i a ∂P = 0) (hbd : ∀ i ∈ s, lqNorm P Q (Y i) ≤ v) :
     lqNorm P Q (fun a => ∑ i ∈ s, Y i a)
@@ -204,15 +205,16 @@ theorem lqNorm_finsetSum_le_of_iIndepFun {ι : Type*} {P : Measure (CoeffSpace d
   have : Nonempty {i : ι // i ∈ s} := ⟨⟨hs.choose, hs.choose_spec⟩⟩
   have hcard : (Finset.univ : Finset {i : ι // i ∈ s}).card = s.card := by
     rw [Finset.card_univ, Fintype.card_coe]
-  have hsum : ∀ a : CoeffSpace d, ∑ u : {i : ι // i ∈ s}, Y u.1 a = ∑ i ∈ s, Y i a :=
+  have hsum : ∀ a : CoeffSpace d, ∑ u : {i : ι // i ∈ s}, Y u.val a = ∑ i ∈ s, Y i a :=
     fun a => Finset.sum_coe_sort s fun i => Y i a
   have hros :=
     IndependentSums.integral_abs_finiteSum_rpow_rpow_inv_le_rosenthal_uniform_polynomial
-      (μ := P) (X := fun u : {i : ι // i ∈ s} => Y u.1) Finset.univ_nonempty hQ hK0 hindep
-      (fun u => hmeas u.1)
-      (fun u _ => integrable_abs_rpow_of_memLp hQ0 (hmemLp u.1 u.2))
-      (fun u _ => hmean u.1 u.2)
-      (fun u _ => rpow_inv_integral_abs_rpow_le_toReal hQ0 (hmemLp u.1 u.2) hv (hbd u.1 u.2))
+      (μ := P) (X := fun u : {i : ι // i ∈ s} => Y u.val) Finset.univ_nonempty hQ hK0 hindep
+      (fun u => hmeas u.val)
+      (fun u _ => integrable_abs_rpow_of_memLp hQ0 (hmemLp u.val u.property))
+      (fun u _ => hmean u.val u.property)
+      (fun u _ => rpow_inv_integral_abs_rpow_le_toReal hQ0 (hmemLp u.val u.property) hv
+          (hbd u.val u.property))
   rw [hcard] at hros
   simp only [hsum] at hros
   have hmemsum : MemLp (fun a => ∑ i ∈ s, Y i a) (ENNReal.ofReal Q) P :=
@@ -277,9 +279,10 @@ theorem lqNorm_sum_colourClass_le {P : Measure (CoeffSpace d)} [IsProbabilityMea
       (adaptedMean P q j) F α β)
     (fun w => measurable_toFullBlockMat_normalizedBlock_adaptedCellAt
       (posDef_of_isRoundedGrid hq) j w (adaptedMean P q j) F α β)
-    (fun w hw => memLp_toFullBlockMat_normalizedBlock_blockSub
-      (U := adaptedCellAt q j w) _ F α β
-      (lt_of_le_of_lt (hbd w (hmem w hw)) hv.lt_top).ne)
+    (fun w hw => memLp_iff_eLpNorm_of_isFiniteMeasure.mpr
+      (memLp_toFullBlockMat_normalizedBlock_blockSub
+        (U := adaptedCellAt q j w) _ F α β
+        (lt_of_le_of_lt (hbd w (hmem w hw)) hv.lt_top).ne))
     (fun w hw => integral_toFullBlockMat_normalizedBlock_adaptedCellAt_eq_zero hPs hq hj hint
       F w α β)
     (fun w hw => hbd w (hmem w hw))

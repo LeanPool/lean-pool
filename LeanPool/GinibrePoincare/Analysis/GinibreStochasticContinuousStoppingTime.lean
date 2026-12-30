@@ -57,14 +57,14 @@ theorem ginibreContinuous_norm_exit_isStoppingTime {Ω E : Type*} [mAmbient : Me
     [MeasurableSpace E] [BorelSpace E]
     (F : Filtration ℝ≥0 mAmbient) (u : ℝ≥0 → Ω → E)
     (huAdapt : StronglyAdapted F u) (huCont : ∀ ω, Continuous (fun t => u t ω))
-    (r : ℝ) (T : ℝ≥0) : IsStoppingTime F (fun ω => ((hittingBtwn u {x | r ≤ ‖x‖} 0 T ω : ℝ≥0) :
-        WithTop ℝ≥0)) := by
+    (r : ℝ) (T : ℝ≥0) : IsStoppingTime F (fun ω =>
+      ((Function.hittingBtwn (u · ω) {x | r ≤ ‖x‖} 0 T : ℝ≥0) : WithTop ℝ≥0)) := by
   intro t
   let : Nonempty (Icc (0 : ℝ≥0) t) := ⟨⟨0, by simp⟩⟩
   let : MeasurableSpace C(Icc (0 : ℝ≥0) t, E) := borel _
   let : BorelSpace C(Icc (0 : ℝ≥0) t, E) := ⟨rfl⟩
   let R : Ω → C(Icc (0 : ℝ≥0) t, E) := fun ω =>
-    ⟨fun s => u s ω, (huCont ω).comp continuous_subtype_val⟩
+    ⟨fun s => u s ω, (huCont ω).comp continuous_subtypeVal⟩
   have hR : @Measurable Ω _ (F t) _ R := by
     apply ginibre_measurable_continuousMap_of_evaluations (mΩ := F t)
     intro s
@@ -79,7 +79,7 @@ theorem ginibreContinuous_norm_exit_isStoppingTime {Ω E : Type*} [mAmbient : Me
       obtain ⟨j, hj⟩ := ginibreContinuousMap_exists_norm_max (R ω)
       exact ⟨j, j.property, by simpa only [hj, R, ContinuousMap.coe_mk] using h⟩
   have hClosed : IsClosed {x : E | r ≤ ‖x‖} := isClosed_le continuous_const continuous_norm
-  have hEq : {ω | ((hittingBtwn u {x | r ≤ ‖x‖} 0 T ω : ℝ≥0) : WithTop ℝ≥0) ≤ t} =
+  have hEq : {ω | ((Function.hittingBtwn (u · ω) {x | r ≤ ‖x‖} 0 T : ℝ≥0) : WithTop ℝ≥0) ≤ t} =
       if T ≤ t then Set.univ else {ω | r ≤ ‖R ω‖} := by
     classical
     ext ω

@@ -81,8 +81,8 @@ def coveredTimes (K q : ℕ) (x : ℕ) : Finset (FoldedTime q) :=
 @[simp]
 theorem mem_coveredTimes_iff {K q x : ℕ} {t : FoldedTime q} :
     t ∈ coveredTimes K q x ↔
-      (K + 1) * min ((t.1 * x) % q) (q - (t.1 * x) % q) < q := by
-  simp [coveredTimes, coveredTimesNat, t.2]
+      (K + 1) * min ((t.val * x) % q) (q - (t.val * x) % q) < q := by
+  simp [coveredTimes, coveredTimesNat, t.property]
 
 theorem one_mem_foldedUniv {q : ℕ} (hq3 : 3 ≤ q) : 1 ∈ foldedUniv q := by
   rw [foldedUniv, Finset.mem_Icc]
@@ -286,7 +286,7 @@ theorem witnessFree_iff_isCover_folded {K q : ℕ} (hq3 : 3 ≤ q) (hq_odd : q %
   have hq0 : 0 < q := by omega
   constructor
   · intro hWF t
-    obtain ⟨i, hi⟩ := hWF (t.1 : ℤ)
+    obtain ⟨i, hi⟩ := hWF (t.val : ℤ)
     rw [badAt_iff_classOf_lt hq0] at hi
     refine ⟨fold q (c i), Finset.mem_image_of_mem _ (Finset.mem_univ i), ?_⟩
     rw [mem_coveredTimes_iff, min_mod_eq_classOf_mul]
@@ -619,18 +619,19 @@ theorem isCover_image_fold_mul {K q : ℕ} (hq : q.Prime) (hq2 : 2 < q)
   obtain ⟨hq3, hq_odd⟩ := prime_gt_two_ge_three_and_odd hq hq2
   have hq0 : 0 < q := by omega
   intro t
-  have ht_bounds : 1 ≤ t.1 ∧ t.1 ≤ (q - 1) / 2 := Finset.mem_Icc.mp t.2
-  have ht_nd : ¬ (q : ℤ) ∣ (t.1 : ℤ) := by
+  have ht_bounds : 1 ≤ t.val ∧ t.val ≤ (q - 1) / 2 := Finset.mem_Icc.mp t.property
+  have ht_nd : ¬ (q : ℤ) ∣ (t.val : ℤ) := by
     intro hd
     have hle := Nat.le_of_dvd (by omega) (Int.natCast_dvd_natCast.mp hd)
     omega
-  have hat_mem : fold q (a * (t.1 : ℤ)) ∈ foldedUniv q :=
+  have hat_mem : fold q (a * (t.val : ℤ)) ∈ foldedUniv q :=
     classOf_mem_foldedUniv hq3 hq_odd (not_dvd_mul_of_prime hq ha ht_nd)
-  obtain ⟨x, hxC, htx⟩ := hC ⟨fold q (a * (t.1 : ℤ)), hat_mem⟩
+  obtain ⟨x, hxC, htx⟩ := hC ⟨fold q (a * (t.val : ℤ)), hat_mem⟩
   refine ⟨fold q (a * (x : ℤ)), Finset.mem_image_of_mem _ hxC, ?_⟩
   rw [mem_coveredTimes_iff, min_mod_eq_classOf_mul] at htx ⊢
   unfold fold at htx ⊢
-  rw [classOf_mul_classOf_right hq0, show (t.1 : ℤ) * (a * (x : ℤ)) = (a * (t.1 : ℤ)) * (x : ℤ) by
+  rw [classOf_mul_classOf_right hq0, show (t.val : ℤ) * (a * (x : ℤ)) = (a * (t.val : ℤ)) *
+      (x : ℤ) by
     ring,
     ← classOf_mul_classOf_left hq0]
   exact htx
@@ -979,7 +980,7 @@ the folded classes of some gate entry in `gates`. -/
 def inGateOrbits {K : ℕ} (q : ℕ) (M : Multiset ℕ)
     (gates : List ((Fin K → ℕ) × DyadicGateTree K)) : Bool :=
   anyFin (q - 1) fun j =>
-    inGatesList q (mulFoldMultiset q ((j.1 + 1 : ℕ) : ℤ) M) gates
+    inGatesList q (mulFoldMultiset q ((j.val + 1 : ℕ) : ℤ) M) gates
 
 /-- **Combined Prime-Gate Certificate Checker (`checkPrimeGateCert`).**
 Verifies in one `Bool` computation:
@@ -1029,7 +1030,7 @@ private theorem hR_of_checkPrimeGateCert {K q Q0 : ℕ} {requireCoprime : Bool}
   obtain ⟨p, hp, hEq⟩ := exists_mem_of_inGatesList gates hj
   have hq0 : 0 < q := by omega
   rw [mulFoldMultiset_foldClasses hq0] at hEq
-  refine ⟨((j.1 + 1 : ℕ) : ℤ) * a₀, p, hp, ?_⟩
+  refine ⟨((j.val + 1 : ℕ) : ℤ) * a₀, p, hp, ?_⟩
   simpa [mul_assoc] using hEq
 
 /-- **General End-to-End Prime-Gate Theorem (`prime_dvd_prod_of_certs`, `requireCoprime = true`).**

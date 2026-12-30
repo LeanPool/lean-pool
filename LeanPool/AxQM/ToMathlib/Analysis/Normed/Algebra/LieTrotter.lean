@@ -579,7 +579,7 @@ theorem tendsto_pow_exp_smul_mul_exp_smul (x y : 𝔸) :
       calc (n : ℝ) * ((‖x‖ + ‖y‖) * t) = ((n : ℝ) * t) * (‖x‖ + ‖y‖) := by ring
         _ = 1 * (‖x‖ + ‖y‖) := by rw [hnt1]
         _ = ‖x‖ + ‖y‖ := one_mul _
-    have hcpow : Real.exp ((‖x‖ + ‖y‖) * t) ^ n = E := by rw [← Real.exp_nat_mul, hexpo]
+    have hcpow : Real.exp ((‖x‖ + ‖y‖) * t) ^ n = E := by rw [← Real.exp_natCast_mul, hexpo]
     have hpow := norm_pow_sub_pow_le haₙ hbₙ hc1 n
     rw [hcpow] at hpow
     have key_smul : ∀ w : 𝔸, n • (t • w) = w := by
@@ -731,7 +731,7 @@ theorem exists_norm_prod_exp_inv_smul_pow_sub_exp_sum_le (l : List 𝔸) :
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht0]
     exact mul_le_mul_of_nonneg_left hSnorm ht0
   have hMk : M ^ k = Real.exp N := by
-    rw [hM, ← Real.exp_nat_mul]; congr 1; rw [← mul_assoc, hkt, one_mul]
+    rw [hM, ← Real.exp_natCast_mul]; congr 1; rw [← mul_assoc, hkt, one_mul]
   have hexpk : exp (t • l.sum) ^ k = exp l.sum := by
     rw [← exp_nsmul]; congr 1
     rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, hkt, one_smul]

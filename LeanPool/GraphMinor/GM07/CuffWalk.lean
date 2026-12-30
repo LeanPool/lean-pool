@@ -201,6 +201,20 @@ private theorem capped_cuff_sides_disjoint
       exact hD'.2 hD.2
     · exact disjoint_left.mp (h𝓓d D hD.1 D' hD'.1 heq) hz hz'
 
+omit [T1Space S] in
+private theorem exists_walk_between_cuffs_e (C : Set S) (hC : C ∈ cuffs S)
+    (hsubc : ∀ D ∈ cuffs S, D ⊆ bd S) : bd S \ C = ⋃ D ∈ cuffs S \ {C}, D := by
+  classical
+  ext z
+  constructor
+  · intro hz
+    refine mem_iUnion₂.mpr ⟨connectedComponentIn (bd S) z, ⟨⟨z, hz.1, rfl⟩, fun h => ?_⟩,
+      mem_connectedComponentIn hz.1⟩
+    exact hz.2 (mem_singleton_iff.mp h ▸ mem_connectedComponentIn hz.1)
+  · intro hz
+    obtain ⟨D, hD, hzD⟩ := mem_iUnion₂.mp hz
+    exact ⟨hsubc D hD.1 hzD, fun h => hD.2 (GM17.cuffs_disjoint_eq hD.1 hC hzD h)⟩
+
 /-- **The end of the proof of (4.3)** (Graph Minors VII, page 223). -/
 theorem exists_walk_between_cuffs (hS : IsSurface S) [ConnectedSpace S] {C C' : Set S}
   (hC : C ∈ cuffs S) (hC' : C' ∈ cuffs S) (hne : C ≠ C') {K : Drawing S} (hK : K.IsProper)
@@ -217,16 +231,7 @@ theorem exists_walk_between_cuffs (hS : IsSurface S) [ConnectedSpace S] {C C' : 
     obtain ⟨x, -, rfl⟩ := hD
     exact connectedComponentIn_subset _ _
   have hbdC : IsClosed (bd S \ C) := by
-    have e : bd S \ C = ⋃ D ∈ cuffs S \ {C}, D := by
-      ext z
-      constructor
-      · intro hz
-        refine mem_iUnion₂.mpr ⟨connectedComponentIn (bd S) z, ⟨⟨z, hz.1, rfl⟩, fun h => ?_⟩,
-          mem_connectedComponentIn hz.1⟩
-        exact hz.2 (mem_singleton_iff.mp h ▸ mem_connectedComponentIn hz.1)
-      · intro hz
-        obtain ⟨D, hD, hzD⟩ := mem_iUnion₂.mp hz
-        exact ⟨hsubc D hD.1 hzD, fun h => hD.2 (GM17.cuffs_disjoint_eq hD.1 hC hzD h)⟩
+    have e : bd S \ C = ⋃ D ∈ cuffs S \ {C}, D := exists_walk_between_cuffs_e C hC hsubc
     rw [e]
     exact (hfinc.subset sdiff_subset).isClosed_biUnion fun D hD => hclc D hD.1
   by_contra hno

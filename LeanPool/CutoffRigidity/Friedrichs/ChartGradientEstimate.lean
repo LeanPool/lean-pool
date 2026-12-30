@@ -136,17 +136,18 @@ theorem chartGrad_lintegral_le (a : testSub F M) :
   have hTm : MeasurableSet φ.target := φ.open_target.measurableSet
   have hgm : AEMeasurable (fun z => ‖chartGrad F x₀ (a : M → ℝ) z‖ₑ ^ 2)
       (volume.restrict φ.target) :=
-    (((continuousOn_chartGrad F x₀ a.2.1).aestronglyMeasurable hTm).eNorm).pow_const 2
+    (((continuousOn_chartGrad F x₀ a.property.1).aestronglyMeasurable hTm).eNorm).pow_const 2
   unfold chartNu
   rw [lintegral_withDensity_eq_lintegral_mul₀ (aemeasurable_chartKappa F hV.continuous x₀) hgm]
-  have hΓm : Measurable (fun x => ENNReal.ofReal (carre F (a : M → ℝ) (a : M → ℝ) x)) :=
-    ENNReal.measurable_ofReal.comp ((WReg.msmooth_carre a.2.1 a.2.1).continuous).measurable
+  have hΓm : Measurable (fun x => ENNReal.ofReal (carre F (a : M → ℝ) (a : M → ℝ) x)) := by
+    exact ENNReal.measurable_ofReal.comp
+      ((WReg.msmooth_carre a.property.1 a.property.1).continuous).measurable
   calc ∫⁻ z in φ.target, (fun z => ENNReal.ofReal (chartKappa F V x₀ z)) z *
         ‖chartGrad F x₀ (a : M → ℝ) z‖ₑ ^ 2
       ≤ ∫⁻ z in φ.target, ENNReal.ofReal (weightedChartDensity F V x₀ z) *
           ENNReal.ofReal (carre F (a : M → ℝ) (a : M → ℝ) (φ.symm z)) := by
         refine setLIntegral_mono' hTm fun z hz => ?_
-        have h := chartKappa_mul_norm_sq_le F V x₀ a.2.1 hz
+        have h := chartKappa_mul_norm_sq_le F V x₀ a.property.1 hz
         have hκ := (chartKappa_pos F V x₀ hz).le
         have e1 : ‖chartGrad F x₀ (a : M → ℝ) z‖ₑ ^ 2 =
             ENNReal.ofReal (‖chartGrad F x₀ (a : M → ℝ) z‖ ^ 2) := by

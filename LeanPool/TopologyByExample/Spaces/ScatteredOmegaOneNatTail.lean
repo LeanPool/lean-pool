@@ -340,7 +340,7 @@ theorem not_completelyNormalSpace : ¬ CompletelyNormalSpace ScatteredOmegaOneNa
 theorem not_stronglyConnectedSpace : ¬ StronglyConnectedSpace ScatteredOmegaOneNatTail := by
   intro h
   let f : C(ScatteredOmegaOneNatTail, ℝ) :=
-    ⟨fun x ↦ (proj x : ℝ), continuous_subtype_val.comp continuous_proj⟩
+    ⟨fun x ↦ (proj x : ℝ), continuous_subtypeVal.comp continuous_proj⟩
   have heq := h.apply_eq_apply f (tail 0) (base ⟨1, ⊥⟩)
   change ((0 : unitInterval) : ℝ) = ((1 : unitInterval) : ℝ) at heq
   norm_num at heq

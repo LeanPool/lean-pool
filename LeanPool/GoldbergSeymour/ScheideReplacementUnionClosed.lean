@@ -103,13 +103,13 @@ private theorem ScheideReplacementUnionClosed_branch_148.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 phi T C D d R f c v hfc hmiss phiD hrepClosed blockInternal
       pairOrBlock u w hw hends proper switchOnTree hu hv1
-  have notDelta : c ≠ d.1 := by
+  have notDelta : c ≠ d.val := by
     intro hc
     subst c
-    have hm : d.1 ∈ MissingColors G phi R.u1 := hv1 ▸ hmiss
-    have hn : d.1 ∉ PresentColors G phi R.u1 := by
+    have hm : d.val ∈ MissingColors G phi R.u1 := hv1 ▸ hmiss
+    have hn : d.val ∉ PresentColors G phi R.u1 := by
       simpa [MissingColors] using hm
-    have hp : d.1 ∈ PresentColors G phi R.u1 := by
+    have hp : d.val ∈ PresentColors G phi R.u1 := by
       classical
       rw [PresentColors]
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
@@ -217,7 +217,7 @@ private theorem ScheideReplacementUnionClosed_branch_148.{u_1, u_2} :
     exact notDelta (by simpa using this.symm)
   have hfd : phiD f = some c := by
     by_cases huPair : u = R.u1 ∨ u = R.u2
-    · change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    · change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
         (Sum.inl (D.v0 d)) f = some c
       rw [ScheideReplacementPairFixed G k e0 phi T C D d R f]
       · exact hfc
@@ -252,12 +252,12 @@ private theorem ScheideReplacementUnionClosed_branch_276.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 phi T C D d R f c v hfc hmiss phiD hrepClosed blockInternal
       pairOrBlock u w hw hends proper switchOnTree hu hv2
-  have notDelta : c ≠ d.1 := by
+  have notDelta : c ≠ d.val := by
     intro hc
     subst c
-    have hm : d.1 ∈ MissingColors G phi R.u2 := hv2 ▸ hmiss
-    have hn : d.1 ∉ PresentColors G phi R.u2 := by simpa [MissingColors] using hm
-    have hp : d.1 ∈ PresentColors G phi R.u2 := by
+    have hm : d.val ∈ MissingColors G phi R.u2 := hv2 ▸ hmiss
+    have hn : d.val ∉ PresentColors G phi R.u2 := by simpa [MissingColors] using hm
+    have hp : d.val ∈ PresentColors G phi R.u2 := by
       classical
       rw [PresentColors]
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
@@ -352,7 +352,7 @@ private theorem ScheideReplacementUnionClosed_branch_276.{u_1, u_2} :
     exact notDelta (by simpa using hh.symm)
   have hfd : phiD f = some c := by
     by_cases huPair : u = R.u1 ∨ u = R.u2
-    · change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    · change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
         (Sum.inl (D.v0 d)) f = some c
       rw [ScheideReplacementPairFixed G k e0 phi T C D d R f]
       · exact hfc
@@ -384,7 +384,7 @@ theorem ScheideReplacementUnionClosed {V E : Type*}
   have htreeClosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) :=
     htree.2.2.2.2
   let phiD := TwoColorComponentSwap G phi
-      (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+      (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   have hmaximum := ScheideReplacementMaximum G k e0 phi T C D d R
   dsimp [phiD] at hmaximum
   have hrep := ScheideGlobalMaximumOrder G k e0 phiD R.replacementTree

@@ -135,7 +135,7 @@ theorem algebraicallyClosedCanonicalSupportVanishing_of_generalCoisotropic
       k n N (hunit k n N d hN hd)
   by_contra hsupp
   have hnonempty : (orderCharacteristicSupport k I).Nonempty :=
-    Set.nonempty_iff_ne_empty.mpr hsupp
+    Set.ne_empty_iff_nonempty.mp hsupp
   have hproper : J ≠ ⊤ := by
     intro htop
     obtain ⟨p, hp⟩ := hnonempty

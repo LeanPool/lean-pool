@@ -34,10 +34,10 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice
 
-private theorem upper_frame_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem upper_frame_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun z : Pt 1 => z.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun z : Pt 1 => z.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
@@ -58,7 +58,7 @@ private theorem upper_frame_form_zero (μ : PtNorm 1) (t p : ℝ) :
   rw [mul_zero, zero_add, mul_one]
 
 private theorem upper_frame_vertical_zero (μ : PtNorm 1) :
-    corVertical μ 0 = μ.1 (pt2 0 1) := by
+    corVertical μ 0 = μ.val (pt2 0 1) := by
   rw [corVertical, upper_frame_point_zero]
 
 private theorem upper_frame_amplitude (A x : ℕ → ℝ) (hA : Tendsto A atTop atTop)
@@ -79,7 +79,7 @@ private theorem upper_frame_width_bounds (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < �
     ∀ (n : ℕ) (Z t : ℝ), 1 ≤ n → 1 ≤ Z → |t| ≤ 1 →
       let Q := envelopeB μ ρ Z n t
       let w := upperWidth μ ρ Z n t
-      0 < Q ∧ 0 < w ∧ |upperSecant μ ρ Z n t| + Q / w ≤ μ.1 (pt2 0 1) := by
+      0 < Q ∧ 0 < w ∧ |upperSecant μ ρ Z n t| + Q / w ≤ μ.val (pt2 0 1) := by
   obtain ⟨c, hc, hbounds⟩ := scWidth_bounds μ hρ hρ'
   intro n Z t hn hZ ht
   have hn₀ : 0 < (n : ℝ) := by exact_mod_cast zero_lt_one.trans_le hn
@@ -101,8 +101,8 @@ theorem upper_strict_eventually (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j))) :
     ∃ κ₀ cq Cw : ℝ, 0 < κ₀ ∧ 0 < cq ∧ 0 < Cw ∧ (σ = 0 ∨ σ = 1 ∨ σ = -1) ∧ ∀ᶠ j in atTop,
@@ -112,7 +112,7 @@ theorem upper_strict_eventually (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         x j) (n j) ((y j : ℝ) / n j)) ^ 2 ∧ cq * envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)
         ≤ upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) ∧ upperWidth μ ρ (A j * x j) (n j) ((y
         j : ℝ) / n j) ≤ Cw * n j := by
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   let t (j : ℕ) : ℝ := (y j : ℝ) / n j
   let Z (j : ℕ) := A j * x j
   let Q (j : ℕ) := envelopeB μ ρ (Z j) (n j) (t j)
@@ -260,8 +260,8 @@ theorem upper_penalty_estimates (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (mode : ScPenaltyChoice) (lam : ℝ) (hlam : 0 < lam) (_hlam₁ : lam ≤ 1)
@@ -286,7 +286,7 @@ theorem upper_penalty_estimates (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) (upperWidth μ ρ (A j * x j) (n j)
         ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))) 1) s| ≤
         corVertical μ σ - κ := by
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   let t (j : ℕ) : ℝ := (y j : ℝ) / n j
   let Z (j : ℕ) := A j * x j
   let Q (j : ℕ) := envelopeB μ ρ (Z j) (n j) (t j)
@@ -385,8 +385,8 @@ theorem upper_penalty_zero_tendsto (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (_hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (mode : ScPenaltyChoice) (lam : ℝ) (hlam : 0 < lam) (_hlam₁ : lam ≤ 1)
@@ -397,7 +397,7 @@ theorem upper_penalty_zero_tendsto (F : Measure ℝ≥0) [IsProbabilityMeasure F
       (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j) ((y j
       : ℝ) / n j))) 0 0) atTop (𝓝 (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d)) ∧
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d)) ∧
       ∀ j, upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
         (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j) ((y
         j : ℝ) / n j))) 0 0 = upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ)
@@ -417,7 +417,7 @@ theorem upper_penalty_zero_tendsto (F : Measure ℝ≥0) [IsProbabilityMeasure F
       let Q (j : ℕ) := envelopeB μ ρ (A j * x j) (n j) (t j)
       let w (j : ℕ) := upperWidth μ ρ (A j * x j) (n j) (t j)
       let p (j : ℕ) := upperSecant μ ρ (A j * x j) (n j) (t j)
-      let V := (μ.1 (pt2 0 1) - δ) * lam
+      let V := (μ.val (pt2 0 1) - δ) * lam
       have hval (i : Fin 2) (j : ℕ) :
           upperPenalty μ (.asymm δ) lam (p j) (w j / Q j) i 0 = V / (Q j / w j) := by
         simp only [upperPenalty, scPenAsym, hroot, mul_zero, sub_zero]

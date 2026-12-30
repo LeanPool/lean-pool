@@ -64,12 +64,12 @@ theorem lintegral_polar {d : ℕ} (hd : 1 ≤ d) (G : EuclideanSpace ℝ (Fin d)
         simp [F]
     _ = _ := by
         rw [lintegral_prod_mul (f := fun ω : sphere (0 : EuclideanSpace ℝ (Fin d)) 1 ↦ G ω)
-          (g := fun r : Ioi (0 : ℝ) ↦ φ r) (hG.comp measurable_subtype_coe).aemeasurable
-          (hφ.comp measurable_subtype_coe).aemeasurable, finrank_euclideanSpace_fin,
+          (g := fun r : Ioi (0 : ℝ) ↦ φ r) (hG.comp measurable_subtypeVal).aemeasurable
+          (hφ.comp measurable_subtypeVal).aemeasurable, finrank_euclideanSpace_fin,
           Measure.volumeIoiPow,
           lintegral_withDensity_eq_lintegral_mul (Measure.comap Subtype.val volume)
-            (f := fun r : Ioi (0 : ℝ) ↦ ENNReal.ofReal (r.1 ^ (d - 1))) (by fun_prop)
-            (g := fun r : Ioi (0 : ℝ) ↦ φ r) (hφ.comp measurable_subtype_coe)]
+            (f := fun r : Ioi (0 : ℝ) ↦ ENNReal.ofReal (r.val ^ (d - 1))) (by fun_prop)
+            (g := fun r : Ioi (0 : ℝ) ↦ φ r) (hφ.comp measurable_subtypeVal)]
         congr 1
         simp only [Pi.mul_apply]
         exact lintegral_subtype_comap measurableSet_Ioi (fun r ↦ ENNReal.ofReal (r ^ (d - 1)) * φ r)

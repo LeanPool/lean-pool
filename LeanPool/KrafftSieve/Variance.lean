@@ -121,13 +121,13 @@ lemma sum_exp_orthogonality (n : ℕ) (k : ZMod (q n)) :
         have h_geo_series : ∑ x ∈ Finset.range (q n), z ^ x = 0 := by
           rw [ geom_sum_eq ] <;> norm_num [ hz ]
           exact Or.inl ( by
-            rw [ ← Complex.exp_nat_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨ k.val, by
+            rw [ ← Complex.exp_natCast_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨ k.val, by
               push_cast; ring_nf
               norm_num [ show q n ≠ 0 from Finset.prod_ne_zero_iff.mpr
                 fun p hp => Nat.Prime.ne_zero <| Finset.mem_filter.mp hp |>.2.2 ] ⟩ ]
             ring )
         convert h_geo_series using 2; ring_nf
-        rw [ ← Complex.exp_nat_mul ]
+        rw [ ← Complex.exp_natCast_mul ]
         rw [ Nat.mod_eq_of_lt ( Finset.mem_range.mp ‹_› ) ]; ring_nf
         simp +decide [ mul_assoc, mul_comm, mul_left_comm ]
     · exact fun x hx y hy hxy =>

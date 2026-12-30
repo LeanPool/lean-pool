@@ -194,14 +194,14 @@ theorem orientable_of_off_discs (hT : IsClosedSurface T) (hP : ∀ i, IsClosedDi
   have : Nonempty ↥(⋃ i, discInt (P i))ᶜ := hconn.toNonempty
   obtain ⟨e, X, hX, hs, ht, -⟩ := exists_cap_chart hW cap
   refine isOrientable_of_inside hT hX e hs ht (pos := pullPos Subtype.val pos) (hpos.pull fun Δ hΔ
-    => ⟨continuous_subtype_val.continuousOn, Subtype.val_injective.injOn, ?_⟩)
+    => ⟨continuous_subtypeVal.continuousOn, Subtype.val_injective.injOn, ?_⟩)
   rintro _ ⟨x, hx, rfl⟩ hu
   obtain ⟨i, hi⟩ := mem_iUnion.mp hu
-  by_cases hb : x.1 ∈ discBd (P i)
+  by_cases hb : x.val ∈ discBd (P i)
   · apply hΔ hx
     rw [hbd]
     exact mem_iUnion.mpr ⟨i, hb⟩
-  · exact x.2 (mem_iUnion.mpr ⟨i, hi, hb⟩)
+  · exact x.property (mem_iUnion.mpr ⟨i, hi, hb⟩)
 
 end Capping
 

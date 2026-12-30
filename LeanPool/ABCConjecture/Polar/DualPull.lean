@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.Witt.Translate
 public import LeanPool.ABCConjecture.Witt.Bounds
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Linear maps on Witt variables

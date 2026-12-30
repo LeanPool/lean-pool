@@ -73,9 +73,9 @@ theorem exists_disc_of_line {S : Type u} [TopologicalSpace S] {M : Type} [Topolo
   have hL' : IsLineWithEnds (h '' L) (h u) (h v) := by
     obtain ⟨f, h0, h1⟩ := hL
     refine ⟨f.trans (h.image L), ?_, ?_⟩
-    · change h (f 0).1 = h u
+    · change h (f 0).val = h u
       rw [h0]
-    · change h (f 1).1 = h v
+    · change h (f 1).val = h v
       rw [h1]
   obtain ⟨B, hB, hLB, hoff⟩ := exists_disc_of_line_aux hM hL' (by
     rw [← hbd, ← image_inter h.injective, hd, image_empty])

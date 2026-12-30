@@ -136,6 +136,29 @@ private theorem firstOrderPrincipalSymbol_of_equal_operator
   subst a₀
   exact (P₁.principalSymbol_eq_of_toLinearMap_eq μ P₀ hP.symm).trans hprincipal
 
+omit [T2Space M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] [CompactSpace M] in
+private theorem pairing_exterior_eq_pairing_interior
+    {U W : Type*} [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+    {p : ℕ} (x : M) (v : EuclideanSpace ℝ (Fin n))
+    (α : DifferentialFormFiber (n := n) p x) (β : DifferentialFormFiber (n := n) (p + 1) x)
+    (e : DifferentialFormFiber (n := n) p x ≃ₗ[ℂ] U)
+    (f : DifferentialFormFiber (n := n) (p + 1) x ≃ₗ[ℂ] W)
+    (metricE : InnerProductSpace.Core ℂ U) (metricF : InnerProductSpace.Core ℂ W)
+    (he : ∀ u w, metricE.inner u w = differentialFormInner g p x (e.symm u) (e.symm w))
+    (hf : ∀ u w, metricF.inner u w = differentialFormInner g (p + 1) x (f.symm u) (f.symm w)) :
+    let exterior : DifferentialFormFiber (n := n) (p + 1) x :=
+      ContinuousAlternatingMap.alternatizeUncurryFin
+        (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin n)) (F := ℂ) (n := p) ((g.inner x v).smulRight α)
+    let interior : DifferentialFormFiber (n := n) p x := β.curryLeft v
+    metricF.inner (Complex.I • f exterior) (f β) =
+      metricE.inner (e α) (e (-Complex.I • interior)) := by
+  intro exterior interior
+  let : InnerProductSpace.Core ℂ U := metricE
+  rw [metricF.smul_left, Complex.conj_I, e.map_smul, InnerProductSpace.Core.inner_smul_right]
+  congr 1
+  rw [hf, he, f.symm_apply_apply, f.symm_apply_apply, e.symm_apply_apply, e.symm_apply_apply]
+  exact differentialFormInner_alternatizeUncurryFin g p x v α β
+
 private theorem exists_HodgeDirac_degree_entries :
     letI : IsSmoothPositiveMeasure (n := n) g.riemannianVolume :=
       g.isSmoothPositiveMeasure_riemannianVolume
@@ -162,7 +185,6 @@ private theorem exists_HodgeDirac_degree_entries :
   classical
   let : IsSmoothPositiveMeasure (n := n) g.riemannianVolume :=
     g.isSmoothPositiveMeasure_riemannianVolume
-  have hcontraction := differentialFormInner_alternatizeUncurryFin g
   -- Choose one actual degreewise family containing both d and its selected adjoint.
   obtain ⟨rank, core, coordinates, hdata⟩ := exists_smoothFormDifferential_bundleRealization g
   let normedGroup (p : ℕ) : ∀ x, NormedAddCommGroup ((core p).Fiber x) := fun _ ↦
@@ -227,30 +249,9 @@ private theorem exists_HodgeDirac_degree_entries :
             (hSymbolAdjoint p x (g.inner x v) (coordinates p α) (coordinates (p + 1) β)).symm]
       refine (congrArg (fun a ↦ pair (p + 1) x a (coordinates (p + 1) β))
         (hDsymbol p x (g.inner x v) α)).trans ?_
-      have hleft (a b : (core (p + 1)).Fiber x) :
-          pair (p + 1) x (Complex.I • a) b = -Complex.I * pair (p + 1) x a b := by
-        change (pointMetric (p + 1) x).inner (Complex.I • a) b = _
-        rw [(pointMetric (p + 1) x).smul_left]
-        rw [Complex.conj_I]
-        rfl
-      have hright (a b : (core p).Fiber x) :
-          pair p x a (-Complex.I • b) = -Complex.I * pair p x a b := by
-        let : InnerProductSpace.Core ℂ ((core p).Fiber x) := pointMetric p x
-        exact InnerProductSpace.Core.inner_smul_right a b
-      let exterior := ContinuousAlternatingMap.alternatizeUncurryFin
-        (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin n)) (F := ℂ) (n := p) ((g.inner x v).smulRight α)
-      let a := coordinates (p + 1) exterior
-      let b := coordinates p (β.curryLeft v)
-      have hExterior := transported_pairing_apply (coordinates (p + 1)).toEquiv
-        (pair (p + 1) x) (differentialFormInner g (p + 1) x) (hmetric (p + 1) x) exterior β
-      have hInterior := transported_pairing_apply (coordinates p).toEquiv
-        (pair p x) (differentialFormInner g p x) (hmetric p x) α (β.curryLeft v)
-      have hnormalized := congrArg (-Complex.I * ·) (hExterior.trans
-        ((hcontraction p x v α β).trans hInterior.symm))
-      have htarget := congrArg (pair p x (coordinates p α))
-        ((coordinates p).map_smul (-Complex.I) (β.curryLeft v))
-      exact (hleft a (coordinates (p + 1) β)).trans
-        (hnormalized.trans (htarget.trans (hright (coordinates p α) b)).symm)
+      exact pairing_exterior_eq_pairing_interior g x v α β (coordinates p).toLinearEquiv
+        (coordinates (p + 1)).toLinearEquiv (pointMetric p x) (pointMetric (p + 1) x)
+        (hmetric p x) (hmetric (p + 1) x)
     exact eq_of_same_hermitian_pairing (pointMetric p x) adj target hpair
   let dsymbol (p : ℕ) : homogeneousGlobalSymbolSpace (n := n) (r := rank p)
       (q := rank (p + 1)) (core p).Fiber (core (p + 1)).Fiber 1 :=
@@ -355,6 +356,64 @@ private theorem exists_HodgeDirac_degree_entries :
               DirectSum.lof_eq_of, DirectSum.of_eq_of_ne, hqp, hsectionZero]
   exact ⟨A, fun p _ ↦ coordinates p, sectionEquiv, hsection,
     edge, asymbol, hasymbol, hasymbolValue, hedge⟩
+
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [SecondCountableTopology M]
+  [MeasurableSpace M] [BorelSpace M] [CompactSpace M] in
+private theorem evenSmoothDifferentialForm_eq_sum
+    (u : evenSmoothDifferentialForms (n := n) (M := M)) :
+    let EvenDegree := {p : Fin (n + 1) // Even p.val}
+    let lof (p : ℕ) := DirectSum.lof ℂ ℕ (SmoothDifferentialForm (n := n) M) p
+    u.val = ∑ p : EvenDegree, lof p.val.val (u.val p.val.val) := by
+  classical
+  intro EvenDegree lof
+  have hhigh (p : ℕ) (hp : n < p) (u : SmoothDifferentialForm (n := n) M p) : u = 0 := by
+    apply Subtype.ext
+    funext x
+    apply ContinuousAlternatingMap.toAlternatingMap_injective
+    apply (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.ext_alternating
+    intro v hv
+    have hcard := Fintype.card_le_of_injective v hv
+    simp only [Fintype.card_fin] at hcard
+    omega
+  apply DFinsupp.ext
+  intro q
+  change (DirectSum.component ℂ ℕ (SmoothDifferentialForm (n := n) M) q) u.val =
+    (DirectSum.component ℂ ℕ (SmoothDifferentialForm (n := n) M) q)
+      (∑ p : EvenDegree, lof p.val.val (u.val p.val.val))
+  rw [map_sum]
+  change u.val q = ∑ p : EvenDegree, (lof p.val.val (u.val p.val.val)) q
+  by_cases hq : q < n + 1
+  · by_cases he : Even q
+    · let p₀ : EvenDegree := ⟨⟨q, hq⟩, he⟩
+      rw [Finset.sum_eq_single p₀]
+      · simp [lof, p₀]
+      · intro p _ hp
+        change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
+          (u.val p.val.val)) q = 0
+        apply DirectSum.of_eq_of_ne
+        intro heq
+        apply hp
+        apply Subtype.ext
+        exact Fin.ext heq.symm
+      · simp
+    · rw [u.property q (Nat.not_even_iff_odd.mp he)]
+      symm
+      apply Finset.sum_eq_zero
+      intro p _
+      change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
+        (u.val p.val.val)) q = 0
+      apply DirectSum.of_eq_of_ne
+      intro hp
+      exact he (hp ▸ p.property)
+  · rw [hhigh q (by omega) (u.val q)]
+    symm
+    apply Finset.sum_eq_zero
+    intro p _
+    change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
+      (u.val p.val.val)) q = 0
+    apply DirectSum.of_eq_of_ne
+    have hp := p.val.isLt
+    omega
 
 -- Retain dependent degree coordinates, the two native sums and the original total operator.
 /-- The original positive Hodge operator is an actual first-order PDO on its finite form bundles. -/
@@ -470,57 +529,7 @@ theorem exists_positiveHodgeDirac_nativeRealization :
     E F (fun p : EvenDegree ↦ A p.val.val) (fun q : OddDegree ↦ A q.val.val)
     esum fsum Φsum Ψsum hΦsum hΨsum (fun q p ↦ edge p.val.val q.val.val)
     (fun q p ↦ asymbol p.val.val q.val.val) (fun q p ↦ hasymbol p.val.val q.val.val)
-  -- Every original even form is exactly its finite even homogeneous sum.
-  have hhigh (p : ℕ) (hp : n < p) (u : SmoothDifferentialForm (n := n) M p) : u = 0 := by
-    apply Subtype.ext
-    funext x
-    apply ContinuousAlternatingMap.toAlternatingMap_injective
-    apply (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.ext_alternating
-    intro v hv
-    have hcard := Fintype.card_le_of_injective v hv
-    simp only [Fintype.card_fin] at hcard
-    omega
-  have hsum (u : evenSmoothDifferentialForms (n := n) (M := M)) :
-      u.val = ∑ p : EvenDegree, lof p.val.val (u.val p.val.val) := by
-    apply DFinsupp.ext
-    intro q
-    change (DirectSum.component ℂ ℕ (SmoothDifferentialForm (n := n) M) q) u.val =
-      (DirectSum.component ℂ ℕ (SmoothDifferentialForm (n := n) M) q)
-        (∑ p : EvenDegree, lof p.val.val (u.val p.val.val))
-    rw [map_sum]
-    change u.val q = ∑ p : EvenDegree, (lof p.val.val (u.val p.val.val)) q
-    by_cases hq : q < n + 1
-    · by_cases he : Even q
-      · let p₀ : EvenDegree := ⟨⟨q, hq⟩, he⟩
-        rw [Finset.sum_eq_single p₀]
-        · simp [lof, p₀]
-        · intro p _ hp
-          change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
-            (u.val p.val.val)) q = 0
-          apply DirectSum.of_eq_of_ne
-          intro heq
-          apply hp
-          apply Subtype.ext
-          exact Fin.ext heq.symm
-        · simp
-      · rw [u.property q (Nat.not_even_iff_odd.mp he)]
-        symm
-        apply Finset.sum_eq_zero
-        intro p _
-        change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
-          (u.val p.val.val)) q = 0
-        apply DirectSum.of_eq_of_ne
-        intro hp
-        exact he (hp ▸ p.property)
-    · rw [hhigh q (by omega) (u.val q)]
-      symm
-      apply Finset.sum_eq_zero
-      intro p _
-      change (DirectSum.of (SmoothDifferentialForm (n := n) M) p.val.val
-        (u.val p.val.val)) q = 0
-      apply DirectSum.of_eq_of_ne
-      have hp := p.val.isLt
-      omega
+  have hsum := evenSmoothDifferentialForm_eq_sum (n := n) (M := M)
   refine ⟨E, F, e, f, Φ, ?_, Ψ, ?_, h, k, ?_, ?_, P, ?_, b, ?_, hPprincipal⟩
   · intro u x
     change (Φ₀ (evenEquiv u)).val x = _

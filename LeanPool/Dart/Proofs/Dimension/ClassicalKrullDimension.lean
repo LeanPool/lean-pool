@@ -231,7 +231,7 @@ theorem le_of_pow_le_of_isPrimeIdeal {P : TwoSidedIdeal R} (hP : IsPrimeIdeal P)
     intro h
     by_cases hn : I ^ n ≤ P.asIdeal
     · exact ih hn
-    obtain ⟨a, haI, haP⟩ := IsConcreteLE.not_le_iff_exists.mp hn
+    obtain ⟨a, haI, haP⟩ := not_le_iff_exists_mem_notMem.mp hn
     intro b hb
     have key : ∀ r : R, a * r * b ∈ P := fun r => by
       have hm : a * r * b ∈ I ^ n * I := Ideal.mul_mem_mul (Ideal.mul_mem_right r _ haI) hb

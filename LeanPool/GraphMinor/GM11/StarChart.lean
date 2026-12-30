@@ -115,9 +115,9 @@ theorem sector_join (hmax : RadMax (PaintingOrDrawing.drawing Γ) Γ') (hE : Γ.
     (hstar : ∀ y ∈ D, ∃ x, Φ x = y ∧ ∀ c : I, Φ (discScale c x) ∈ D) {r : Set S}
       (hr : r ∈ Γ.R) {y : S}
     (hy : y ∈ r) (hyD : y ∈ D) (hyU : y ∉ (radialUnion hrad).U) :
-    ∃ k : halfEdges (radialUnion hrad) γ s, k.1.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t
-      → spoke γ k.1 u ∈ D) ∧
-      spoke γ k.1 t ∈ r ∧ JoinedIn (r ∩ D) y (spoke γ k.1 t) := by
+    ∃ k : halfEdges (radialUnion hrad) γ s, k.val.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t
+      → spoke γ k.val u ∈ D) ∧
+      spoke γ k.val t ∈ r ∧ JoinedIn (r ∩ D) y (spoke γ k.val t) := by
   classical
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   have hcor := IsSectors.corners hsec
@@ -206,26 +206,26 @@ theorem sector_join (hmax : RadMax (PaintingOrDrawing.drawing Γ) Γ') (hE : Γ.
     refine hin ⟨⟨hule u le_rfl, interior_subset (hRayk hzRay).2⟩, ?_⟩
     exact fun h => (hRayU _ hzRay).1 (IsSectors.bdU hsec k ⟨(hRayk hzRay).1, h⟩)
   -- The corner has an edge of `Γ'`.
-  have hedge : ∃ j : halfEdges (radialUnion hrad) γ s, j.1.1 ∈ Γ'.E ∧ ∀ t, t ≤ τ j
-    → spoke γ j.1 t ∈ discBd (Q k) := by
+  have hedge : ∃ j : halfEdges (radialUnion hrad) γ s, j.val.1 ∈ Γ'.E ∧ ∀ t, t ≤ τ j
+    → spoke γ j.val t ∈ discBd (Q k) := by
     rcases corner_has_spoke hrad hS hmax hE hγ hs hsec k with h | h
     · exact ⟨k, h, IsSectors.left hsec k⟩
     · exact ⟨next k, h, IsSectors.right hsec k⟩
   obtain ⟨j, hjE, hjb⟩ := hedge
-  have hjs : spoke γ j.1 0 = s := by rw [spoke_zero]; exact j.2.2
-  obtain ⟨t, ht, htτ, htle⟩ := exists_pos_le (continuous_spoke hγ j.2.1) (hW'.inter hDo)
+  have hjs : spoke γ j.val 0 = s := by rw [spoke_zero]; exact j.property.2
+  obtain ⟨t, ht, htτ, htle⟩ := exists_pos_le (continuous_spoke hγ j.property.1) (hW'.inter hDo)
     (by rw [hjs]; exact ⟨hsW', hsD⟩) (IsSectors.pos hsec j)
-  have hptcl : spoke γ j.1 t ∈ closure A := hcl ⟨(htle t le_rfl).1, hjb t htτ⟩
-  have hpte := spoke_mem_edge hγ j.2.1 ht
+  have hptcl : spoke γ j.val t ∈ closure A := hcl ⟨(htle t le_rfl).1, hjb t htτ⟩
+  have hpte := spoke_mem_edge hγ j.property.1 ht
   obtain ⟨-, -, r₁, hr₁, -, -, -, -, hsub⟩ := spoke_ends hrad hS hjE
   obtain ⟨a, ha₁, ha⟩ := mem_closure_iff.mp hptcl r₁ (region_isOpen hr₁) (hsub hpte)
   obtain rfl : r₁ = r' := region_eq_of_mem hr₁ hr' ha₁ (hAρ ha)
-  have hptr : spoke γ j.1 t ∈ r₁ := hsub hpte
+  have hptr : spoke γ j.val t ∈ r₁ := hsub hpte
   refine ⟨j, hjE, t, ht, fun v hv => (htle v hv).2, hptr, ?_⟩
   -- Joining.
-  have hB₁ : IsPreconnected (insert (spoke γ j.1 t) A) :=
+  have hB₁ : IsPreconnected (insert (spoke γ j.val t) A) :=
     hAc.subset_closure (subset_insert _ _) (insert_subset hptcl subset_closure)
-  have hB : IsPreconnected (Ray ∪ insert (spoke γ j.1 t) A) :=
+  have hB : IsPreconnected (Ray ∪ insert (spoke γ j.val t) A) :=
     hRayc.union (g u) hzRay (Or.inr hzA) hB₁
   refine joinedIn_of_isPreconnected hS ((region_isOpen hr₁).inter hDo) hB ?_ (Or.inl ⟨1,
     zero_lt_one, hg1⟩)

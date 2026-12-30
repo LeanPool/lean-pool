@@ -276,7 +276,7 @@ theorem natCard_aut_le [Finite D] [Nonempty D] (hG : G.IsConnected) :
     Nat.card G.aut ≤ Nat.card D := by
   obtain ⟨d₀⟩ := ‹Nonempty D›
   refine Nat.card_le_card_of_injective (fun σ : G.aut => (σ : Perm D) d₀) fun σ τ h => ?_
-  exact Subtype.ext (G.eq_of_mem_aut_of_apply_eq hG σ.2 τ.2 d₀ h)
+  exact Subtype.ext (G.eq_of_mem_aut_of_apply_eq hG σ.property τ.property d₀ h)
 
 end GMap
 

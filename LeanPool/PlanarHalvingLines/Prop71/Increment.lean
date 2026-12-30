@@ -89,21 +89,17 @@ private theorem covariance_candidate_mass_bound
   exact hw
 
 open Classical in
-theorem eq7_14_of_good {σ : Ω → ℝ} {P : Ω → ρ} {x y S : Ω → ℝ} {n : Ω → ℕ}
-    {balanced : ℕ → ℤ → Prop} {K : ℕ} (hH : Hyp σ P x y S n balanced K)
-    {α γ χ ω ε₀ κx C12 A : ℝ} {B c r r0 Nj : ℕ}
-    (hα0 : 0 < α) (hα1 : α < 1) (hcB : c ≤ B) (hB : 1 ≤ B) (hA : 0 ≤ A)
-    (h8 : Eq713Concl Ω c ε₀ γ (κx / 2) ω χ C12 B r)
-    (hpair : A + 4 < ε₀ * 2 ^ B) (hr : 4 / 2 ^ r ≤ κx / 2)
-    {f f' : Ω} (hf : σ f ≠ 0) (hf' : σ f' ≠ 0) {j : ℕ} (hj : j ≤ Nj)
-    (hR : f' ∈ Rset x y S n A j f) (hsep : κx / 2 ^ j ≤ |x f - x f'|) (θW θZ : ℕ → ℝ)
-    {i : ℕ} (hgood : i ∈ Gset σ P S n balanced α γ r0 f) (hBi : B ≤ i)
-    (hD : Dij σ x y S θW θZ B r i j f ≤ χ) (hD' : Dij σ x y S θW θZ B r i j f' ≤ χ)
-    (hsepF : ¬ SepFail σ P x y S θZ B r0 Nj i α ω f)
-    (hrat : hasBalanced S balanced B i f → ¬ RatFail σ P x y S θZ B c Nj (kOf S balanced B i f) i f)
-    (hint : ¬ IntE x y S θW θZ ε₀ B c i j (kOf S balanced B i f) f) :
-    SatEq714 (fun i => fij x y S σ (θW j) c j i f)
-      (fun i => i ∈ Gset σ P S n balanced α γ r0 f) B (Real.logb 2 C12) (cstar α) i := by
+theorem eq7_14_of_good {σ : Ω → ℝ} {P : Ω → ρ} {x y S : Ω → ℝ} {n : Ω → ℕ} {balanced : ℕ → ℤ →
+    Prop} {K : ℕ} (hH : Hyp σ P x y S n balanced K) {α γ χ ω ε₀ κx C12 A : ℝ} {B c r r0 Nj : ℕ}
+    (hα0 : 0 < α) (hα1 : α < 1) (hcB : c ≤ B) (hB : 1 ≤ B) (hA : 0 ≤ A) (h8 : Eq713Concl Ω c ε₀ γ
+    (κx / 2) ω χ C12 B r) (hpair : A + 4 < ε₀ * 2 ^ B) (hr : 4 / 2 ^ r ≤ κx / 2) {f f' : Ω} (hf :
+    σ f ≠ 0) (hf' : σ f' ≠ 0) {j : ℕ} (hj : j ≤ Nj) (hR : f' ∈ Rset x y S n A j f) (hsep : κx / 2
+    ^ j ≤ |x f - x f'|) (θW θZ : ℕ → ℝ) {i : ℕ} (hgood : i ∈ Gset σ P S n balanced α γ r0 f) (hBi
+    : B ≤ i) (hD : Dij σ x y S θW θZ B r i j f ≤ χ) (hD' : Dij σ x y S θW θZ B r i j f' ≤ χ)
+    (hsepF : ¬ SepFail σ P x y S θZ B r0 Nj i α ω f) (hrat : hasBalanced S balanced B i f → ¬
+    RatFail σ P x y S θZ B c Nj (kOf S balanced B i f) i f) (hint : ¬ IntE x y S θW θZ ε₀ B c i j
+    (kOf S balanced B i f) f) : SatEq714 (fun i => fij x y S σ (θW j) c j i f) (fun i => i ∈ Gset
+    σ P S n balanced α γ r0 f) B (Real.logb 2 C12) (cstar α) i := by
   have hσ : ∀ ω', 0 ≤ σ ω' := hH.nonneg
   have hσf0 : 0 < σ f := lt_of_le_of_ne (hσ f) (Ne.symm hf)
   have hgood' := hgood
@@ -136,8 +132,7 @@ theorem eq7_14_of_good {σ : Ω → ℝ} {P : Ω → ρ} {x y S : Ω → ℝ} {n
     exact covariance_candidate_mass_bound σ P x y S n balanced K hH α ω B Nj f hf j hj θZ i hσ
       hsep'
   have hL7 : Covariance.Lemma7_2Local ε₀ γ (κx / 2) ω χ B r σ S x y f i j (θW j) (θZ i)
-      (Sn S (i + r)) (Xn x (j + r))
-      (fun ω' => gc (θW j) (-((i + j + r : ℕ) : ℤ)) (Wv x y S j ω'))
+      (Sn S (i + r)) (Xn x (j + r)) (fun ω' => gc (θW j) (-((i + j + r : ℕ) : ℤ)) (Wv x y S j ω'))
       (fun ω' => gc (θZ i) (-((i + j + r : ℕ) : ℤ)) (Zv x y S i ω'))
       (Xn x (j + r) f) (Xn x (j + r) f')
       (Set.Ico ((m₁ : ℕ) / (2 : ℝ) ^ (r0 + 1)) (((m₁ : ℕ) + 1) / (2 : ℝ) ^ (r0 + 1)))
@@ -251,8 +246,7 @@ theorem eq7_14_of_good {σ : Ω → ℝ} {P : Ω → ρ} {x y S : Ω → ℝ} {n
       exact Likelihood.pv_le_of_sep hσ (gPS P S t) (Sn S (t + 1))
         (V₁ := fun x' => cand S r0 t n₁ x' ∧ Sn S t x' = Sn S t f)
         (V₂ := fun x' => cand S r0 t n₂ x' ∧ Sn S t x' = Sn S t f)
-        (h₁ := 2 * Sn S t f + 0) (h₂ := 2 * Sn S t f + 1) (by omega)
-        (hV n₁ 0 hq1) (hV n₂ 1 hq2) f
+        (h₁ := 2 * Sn S t f + 0) (h₂ := 2 * Sn S t f + 1) (by omega) (hV n₁ 0 hq1) (hV n₂ 1 hq2) f
         (hd₁ _ (fun y' hP hs => ⟨fun h => h.1, fun h => ⟨h, hcell y' hP hs⟩⟩))
         (hd₂ _ (fun y' hP hs => ⟨fun h => h.1, fun h => ⟨h, hcell y' hP hs⟩⟩))
     have hfirst : ∀ t ∈ goods, i - B ≤ t → t < i → Nat.find hex ≤ t := by
@@ -273,12 +267,10 @@ theorem eq7_14_of_good {σ : Ω → ℝ} {P : Ω → ρ} {x y S : Ω → ℝ} {n
         (θZ i) B c i j i f) :=
       Covariance.mass_pos_of_mem hσ ⟨rfl, ⟨⟨rfl, rfl⟩, rfl⟩⟩ hf
     have hr1 : Covariance.mass σ (Covariance.cellEv S i f ∩ Covariance.Gev S x y
-        (θZ i) B c i j i f) ≤
-        Covariance.mass σ (Covariance.Gev S x y (θZ i) B c i j i f) :=
+        (θZ i) B c i j i f) ≤ Covariance.mass σ (Covariance.Gev S x y (θZ i) B c i j i f) :=
       Covariance.mass_mono hσ Set.inter_subset_right
     have hlog : Real.logb 2 (Covariance.mass σ (Covariance.cellEv S i f ∩ Covariance.Gev S x y
-        (θZ i) B c i j i f) /
-        Covariance.mass σ (Covariance.Gev S x y (θZ i) B c i j i f)) ≤ 0 :=
+        (θZ i) B c i j i f) / Covariance.mass σ (Covariance.Gev S x y (θZ i) B c i j i f)) ≤ 0 :=
       Real.logb_nonpos (by norm_num) (div_nonneg hr0.le (hr0.trans_le hr1).le)
         ((div_le_one (hr0.trans_le hr1)).2 hr1)
     have hnone : Ico (i - B) i ∩ goods = ∅ := by

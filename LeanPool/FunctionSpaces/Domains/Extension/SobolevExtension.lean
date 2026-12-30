@@ -470,14 +470,41 @@ weak derivatives `g_i = ∂_{e_i} f ∈ L_p(O)` along the orthonormal basis `e_i
 there are `F ∈ W^1_p(V)` with `F = f` almost everywhere on `U` and weak derivatives
 `G_i = ∂_{e_i} F ∈ L_p(V)` with `‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`. -/
 def ExtendsSobolev (O : Opens V) (U : Set V) (C : ℝ≥0∞) : Prop :=
+  ∀ (f : V → ℂ) (g : Fin (finrank ℝ V) → V → ℂ), eLpNorm f p (volume.restrict O) < ∞ →
+    (∀ i, eLpNorm (g i) p (volume.restrict O) < ∞) →
+    (∀ i, HasWeakLineDeriv O (fun _ : Fin 1 => gridBasis V i) f (g i)) →
+    ∃ F : SeminormLp ℂ p (volume : Measure V), MemWeakSobolev ⊤ 1 p F ∧
+      (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
+      ∃ G : Fin (finrank ℝ V) → SeminormLp ℂ p (volume : Measure V),
+        (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) F (G i)) ∧
+        eLpNorm F p volume + ∑ i, eLpNorm (G i) p volume ≤
+          C * (eLpNorm f p (volume.restrict O) + ∑ i, eLpNorm (g i) p (volume.restrict O))
+
+variable (p) in
+/-- The formulation of bounded Sobolev extension in Mathlib Lp, equivalent for nonzero p. -/
+def ExtendsSobolevLp (O : Opens V) (U : Set V) (C : ℝ≥0∞) : Prop :=
   ∀ (f : V → ℂ) (g : Fin (finrank ℝ V) → V → ℂ), MemLp f p (volume.restrict O) →
     (∀ i, MemLp (g i) p (volume.restrict O)) →
     (∀ i, HasWeakLineDeriv O (fun _ : Fin 1 => gridBasis V i) f (g i)) →
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 F ∧ (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) ∧
+      (∀ᵐ x ∂volume, x ∈ U → F x = f x) ∧
       ∃ G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V),
         (∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) F (G i)) ∧
         ‖F‖ₑ + ∑ i, ‖G i‖ₑ ≤
           C * (eLpNorm f p (volume.restrict O) + ∑ i, eLpNorm (g i) p (volume.restrict O))
+
+/-- For nonzero exponents the seminorm and Mathlib Lp formulations of bounded extension coincide. -/
+theorem extendsSobolev_iff_lp (hp : p ≠ 0) {O : Opens V} {U : Set V} {C : ℝ≥0∞} :
+    ExtendsSobolev p O U C ↔ ExtendsSobolevLp p O U C := by
+  unfold ExtendsSobolev ExtendsSobolevLp
+  simp only [memLp_iff_eLpNorm_of_ne_zero hp, Lp.eNorm_def]
+  constructor
+  · intro h f g hf hg hfg
+    obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g hf hg hfg
+    exact ⟨F.toLp hp, hF, hFf, fun i => (G i).toLp hp, hG, hb⟩
+  · intro h f g hf hg hfg
+    obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g hf hg hfg
+    exact ⟨SeminormLp.ofLp F, hF, hFf, fun i => SeminormLp.ofLp (G i), hG, hb⟩
 
 /-- **Larger domains**: an extension from `U` for Sobolev functions on `T` serves for Sobolev
 functions on every open `O ⊇ T`, with the same constant, since `‖h‖_{L_p(T)} ≤ ‖h‖_{L_p(O)}` and
@@ -487,27 +514,36 @@ theorem ExtendsSobolev.of_le {T O : Opens V} {U : Set V} {C : ℝ≥0∞}
   intro f g hf hg hfg
   have hμ : volume.restrict (T : Set V) ≤ volume.restrict O :=
     Measure.restrict_mono (show (T : Set V) ⊆ O from hTO) le_rfl
-  obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g (hf.mono_measure hμ) (fun i => (hg i).mono_measure hμ)
-    fun i => (hfg i).mono hTO
+  obtain ⟨F, hF, hFf, G, hG, hb⟩ := h f g
+    ((eLpNorm_mono_measure _ hμ).trans_lt hf)
+    (fun i => (eLpNorm_mono_measure _ hμ).trans_lt (hg i)) fun i => (hfg i).mono hTO
   refine ⟨F, hF, hFf, G, hG, hb.trans ?_⟩
   gcongr
 
-/-- **Finiteness from a bound**: if `‖F‖_p + ∑_i ‖G_i‖_p ≤ C X` with finite `C` and `X`, then `F`
-and every `G_i` lie in `L_p(V)`. -/
+/-- **Finiteness from a bound**: if `‖F‖_p + ∑_i ‖G_i‖_p ≤ C X` with finite `C` and `X`, then
+the `eLpNorm` of `F` and of every `G_i` is finite, including at exponent zero. -/
 theorem memLp_of_eLpNorm_add_sum_le {ι : Type*} [Fintype ι] {F : V → ℂ} {G : ι → V → ℂ}
     {C X : ℝ≥0∞} (hC : C ≠ ∞) (hX : X ≠ ∞)
     (hb : eLpNorm F p volume + ∑ i, eLpNorm (G i) p volume ≤ C * X) :
-    MemLp F p volume ∧ ∀ i, MemLp (G i) p volume := by
+    eLpNorm F p volume < ∞ ∧ ∀ i, eLpNorm (G i) p volume < ∞ := by
   have hfin : C * X < ∞ := ENNReal.mul_lt_top hC.lt_top hX.lt_top
-  refine ⟨memLp_iff.2 ((le_self_add.trans hb).trans_lt hfin), fun i => memLp_iff.2 ?_⟩
+  refine ⟨(le_self_add.trans hb).trans_lt hfin, fun i => ?_⟩
   exact (((Finset.single_le_sum (f := fun j => eLpNorm (G j) p volume) (fun j _ => zero_le)
     (Finset.mem_univ i)).trans le_add_self).trans hb).trans_lt hfin
+
+/-- At positive exponents, the finite seminorm bound implies `MemLp` for all the functions. -/
+theorem memLp_of_eLpNorm_add_sum_le_of_pos {ι : Type*} [Fintype ι] {F : V → ℂ}
+    {G : ι → V → ℂ} {C X : ℝ≥0∞} (hp : 0 < p) (hC : C ≠ ∞) (hX : X ≠ ∞)
+    (hb : eLpNorm F p volume + ∑ i, eLpNorm (G i) p volume ≤ C * X) :
+    MemLp F p volume ∧ ∀ i, MemLp (G i) p volume := by
+  obtain ⟨hF, hG⟩ := memLp_of_eLpNorm_add_sum_le hC hX hb
+  exact ⟨(memLp_iff_eLpNorm_of_pos hp).2 hF, fun i => (memLp_iff_eLpNorm_of_pos hp).2 (hG i)⟩
 
 /-- **Extensions from `L_p` bounds**: Sobolev functions on `O` extend from `U` with constant `C`
 (`Rd.ExtendsSobolev`) as soon as every `f ∈ L_p(O)` with weak derivatives `g_i = ∂_{e_i} f` in
 `L_p(O)` agrees almost everywhere on `U` with a function `F` on `V` with weak derivatives
 `G_i = ∂_{e_i} F` on `V` and `‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`;
-the bound puts `F` and the `G_i` into `L_p(V)` (`Rd.memLp_of_eLpNorm_add_sum_le`, Mathlib's
+the bound puts `F` and the `G_i` into `L_p(V)` (`Rd.memLp_of_eLpNorm_add_sum_le_of_pos`, Mathlib's
 `MemLp.toLp`). -/
 theorem extendsSobolev_of_eLpNorm_le [Fact (1 ≤ p)] {O : Opens V} {U : Set V} {C : ℝ≥0∞}
     (hC : C ≠ ∞)
@@ -520,9 +556,11 @@ theorem extendsSobolev_of_eLpNorm_le [Fact (1 ≤ p)] {O : Opens V} {U : Set V} 
         eLpNorm F p volume + ∑ i, eLpNorm (G i) p volume ≤
           C * (eLpNorm f p (volume.restrict O) + ∑ i, eLpNorm (g i) p (volume.restrict O))) :
     ExtendsSobolev p O U C := by
+  rw [extendsSobolev_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne']
   intro f g hf hg hfg
   obtain ⟨F, G, hG, hFf, hb⟩ := h f g hf hg hfg
-  obtain ⟨hFm, hGm⟩ := memLp_of_eLpNorm_add_sum_le hC
+  obtain ⟨hFm, hGm⟩ := memLp_of_eLpNorm_add_sum_le_of_pos
+    (zero_lt_one.trans_le (Fact.out : 1 ≤ p)) hC
     (ENNReal.add_ne_top.2 ⟨hf.eLpNorm_ne_top, ENNReal.sum_ne_top.2 fun i _ =>
       (hg i).eLpNorm_ne_top⟩) hb
   have hW : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (hFm.toLp F)
@@ -685,6 +723,7 @@ theorem extendsSobolev_of_cover [Fact (1 ≤ p)] {ι : Type*} [Finite ι] {O : O
     (hcov : closure (O : Set V) ⊆ ⋃ k, U k) {C : ι → ℝ≥0∞} (hC : ∀ k, C k ≠ ∞)
     (hext : ∀ k, ExtendsSobolev p O ((O : Set V) ∩ U k) (C k)) :
     ∃ C' : ℝ≥0∞, C' ≠ ∞ ∧ ExtendsSobolev p O O C' := by
+  simp_rw [extendsSobolev_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'] at hext ⊢
   let := Fintype.ofFinite ι
   classical
   obtain ⟨ψ, hψ, hψU, hψ1, -⟩ := exists_smooth_partition isClosed_closure U hUo hcov
@@ -704,7 +743,7 @@ theorem extendsSobolev_of_cover [Fact (1 ≤ p)] {ι : Type*} [Finite ι] {O : O
       ⟨ENNReal.ofReal_ne_top, ENNReal.sum_ne_top.2 fun _ _ => ENNReal.ofReal_ne_top⟩) (hC k), ?_⟩
   intro f g hf hg hfg
   choose F hF hFf G hG hb using fun k => hext k f g hf hg hfg
-  refine ⟨∑ k, mulLp (hc k) (ha k) (F k), MemSobolev.sum _ fun k _ =>
+  refine ⟨∑ k, mulLp (hc k) (ha k) (F k), MemSobolev.sum_ofLp _ fun k _ =>
     (hF k).mulLp (hψ k) (hcs k) (hc k) (ha k), ?_,
     fun i => ∑ k, (mulLp (hc k) (ha k) (G k i) + mulLp (hc' k i) (hd k i) (F k)), fun i => ?_, ?_⟩
   · filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ fun k => mulLp (hc k) (ha k) (F k),
@@ -805,14 +844,16 @@ empty, and `F = 0` serves, or `O = V`, and `F = f` serves (Mathlib's
 `Subsingleton.eq_univ_of_nonempty`). -/
 theorem exists_memSobolev_of_memWeakSobolev_of_subsingleton [Subsingleton V] {O : Opens V}
     {m : ℕ} {f : V → ℂ} (hf : MemWeakSobolev O m p f) :
-    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m F ∧ (F : V → ℂ) =ᵐ[volume.restrict O] f := by
+    ∃ F : Lp ℂ p (volume : Measure V), MemSobolev m (SeminormLp.ofLp F) ∧
+      (F : V → ℂ) =ᵐ[volume.restrict O] f := by
   rcases (O : Set V).eq_empty_or_nonempty with h | h
   · refine ⟨0, zero_memSobolev, ?_⟩
     rw [h, Measure.restrict_empty, ae_zero]
     exact Filter.eventually_bot
   · obtain rfl : O = ⊤ :=
       Opens.ext ((Subsingleton.eq_univ_of_nonempty h).trans Opens.coe_top.symm)
-    have hf1 : MemLp f p volume := volume_restrict_top (V := V) ▸ hf.1
+    have hf1 : MemLp f p volume := memLp_iff_eLpNorm_of_isFiniteMeasure.2
+      (volume_restrict_top (V := V) ▸ hf.1)
     refine ⟨hf1.toLp f, hf.congr_ae ?_, ?_⟩ <;> rw [volume_restrict_top]
     · exact hf1.coeFn_toLp.symm
     · exact hf1.coeFn_toLp

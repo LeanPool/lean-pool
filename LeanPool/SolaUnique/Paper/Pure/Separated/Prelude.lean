@@ -55,10 +55,11 @@ theorem restrict_patch_sign {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
         IsPolar p (Subtype.val '' E) ∧ (if i = 0 ∨ i = 2 then m.pos else m.neg) Eᶜ = 0)) ∨
       (m.pos = 0 ∧ m.neg = 0 ∧ ∀ᶠ j in atTop, ∀ ι, (ms ι j).pos = 0 ∧ (ms ι j).neg = 0)) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
-      (∀ D : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure D.1) → closure D.1 ⊆ Q →
+      (∀ D : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure D.carrier) →
+          closure D.carrier ⊆ Q →
         ∃ jD : ℕ, ∀ i : Fin 2, i.val < 2 → ∀ j : ℕ, jD ≤ j →
-          (σ = 1 → (ms i j).neg (Subtype.val ⁻¹' D.1) = 0) ∧
-          (σ = -1 → (ms i j).pos (Subtype.val ⁻¹' D.1) = 0)) ∧
+          (σ = 1 → (ms i j).neg (Subtype.val ⁻¹' D.carrier) = 0) ∧
+          (σ = -1 → (ms i j).pos (Subtype.val ⁻¹' D.carrier) = 0)) ∧
       ((∃ N : Set Q, MeasurableSet N ∧ IsPolar p (Subtype.val '' N) ∧
           m.pos Nᶜ = 0 ∧ m.neg Nᶜ = 0) ∨
         (∀ E : Set Q, MeasurableSet E → IsPolar p (Subtype.val '' E) →
@@ -182,7 +183,7 @@ abbrev AELimits {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ
 
 /-- The two energy equations with the adapted densities as data. -/
 abbrev EnergyEquations {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩL : IsLipschitzDomain Ω.1)
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩL : IsLipschitzDomain Ω.carrier)
     (p : ℝ) [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (f : Fin 2 → ℕ → (Fin n → ℝ) → ℝ) (U : Fin 2 → ℕ → SobolevSpace Ω p) : Prop :=
   ∀ ι j, SatisfiesEnergyEquation P Ω hΩb hΩL p b
@@ -191,7 +192,7 @@ abbrev EnergyEquations {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin
 
 /-- Common limiting trace in the Dirichlet problem and the zero means in the Neumann problem. -/
 abbrev BoundaryBehavior {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩL : IsLipschitzDomain Ω.1)
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩL : IsLipschitzDomain Ω.carrier)
     (p : ℝ) [Fact (1 ≤ p)] (g : PrescribedTrace P Ω hΩb hΩL p)
     (U : Fin 2 → ℕ → SobolevSpace Ω p) : Prop :=
   match P, g with
@@ -221,7 +222,7 @@ noncomputable def localDatum {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → �
     (ζ : SignedMeasure (Fin n → ℝ)) : Radon.LocalSigned Q := by
   let J := ζ.toJordanDecomposition
   have hval : MeasurableEmbedding (Subtype.val : Q → (Fin n → ℝ)) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   haveI := J.posPart_finite
   haveI := J.negPart_finite
   exact ⟨J.posPart.comap Subtype.val, J.negPart.comap Subtype.val, inferInstance,
@@ -278,8 +279,8 @@ along which both solution values and both gradients converge a.e. to their presc
 limits. The choice serves every pair of representatives of these limits, including their weak
 gradients. Along this subsequence all the original strong convergences still hold. -/
 theorem prelude {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
-    (hΩb : Bornology.IsBounded Ω.1) (hΩc : IsConnected Ω.1)
-    (hΩL : IsLipschitzDomain Ω.1)
+    (hΩb : Bornology.IsBounded Ω.carrier) (hΩc : IsConnected Ω.carrier)
+    (hΩL : IsLipschitzDomain Ω.carrier)
     {m : ℕ} (Ψ : Fin m → OpenPartialHomeomorph (Fin (d + 1) → ℝ) (Fin (d + 1) → ℝ))
     (hΨ : ∀ a, IsBoundaryChart Ω (Ψ a))
     (hΨcover : frontier (Ω : Set _) ⊆ ⋃ a, (Ψ a).target)

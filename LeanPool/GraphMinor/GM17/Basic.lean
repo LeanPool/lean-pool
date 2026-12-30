@@ -325,16 +325,16 @@ theorem isPathConnected_of_isClosedDisc_finite_diff {Δ A : Set S}
     exact (hsub.preimage φ.injective.injOn).image Subtype.val
   have hpc := isPathConnected_closedUnitDisc_diff_of_countable hKfin.countable
   let f : EuclideanPlane → S := fun x =>
-    if hx : x ∈ ClosedUnitDisc then (φ ⟨x, hx⟩).1 else (φ ⟨0, zero_mem_closedUnitDisc⟩).1
+    if hx : x ∈ ClosedUnitDisc then (φ ⟨x, hx⟩).val else (φ ⟨0, zero_mem_closedUnitDisc⟩).val
   have hf_cont : ContinuousOn f (ClosedUnitDisc \ K) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have heq : (ClosedUnitDisc \ K).domRestrict f =
-        fun z : ↑(ClosedUnitDisc \ K) => (φ ⟨z.1, z.2.1⟩).1 := by
+        fun z : ↑(ClosedUnitDisc \ K) => (φ ⟨z.val, z.property.1⟩).val := by
       ext z
-      simp [f, z.2.1]
+      simp [f, z.property.1]
     rw [heq]
-    exact continuous_subtype_val.comp (φ.continuous.comp (Continuous.subtype_mk
-      continuous_subtype_val _))
+    exact continuous_subtypeVal.comp (φ.continuous.comp (Continuous.subtype_mk
+      continuous_subtypeVal _))
   have himg : f '' (ClosedUnitDisc \ K) = A := by
     ext y
     constructor
@@ -342,16 +342,16 @@ theorem isPathConnected_of_isClosedDisc_finite_diff {Δ A : Set S}
       simp only [f, hxD, dite_true]
       by_contra hyA
       apply hxK
-      exact ⟨⟨x, hxD⟩, ⟨(φ ⟨x, hxD⟩).2, hyA⟩, rfl⟩
+      exact ⟨⟨x, hxD⟩, ⟨(φ ⟨x, hxD⟩).property, hyA⟩, rfl⟩
     · intro hyA
       obtain ⟨z, hz⟩ := φ.surjective ⟨y, hA hyA⟩
-      have hyz : (φ z).1 = y := congrArg Subtype.val hz
-      refine ⟨z.1, ⟨z.2, ?_⟩, ?_⟩
+      have hyz : (φ z).val = y := congrArg Subtype.val hz
+      refine ⟨z.val, ⟨z.property, ?_⟩, ?_⟩
       · rintro ⟨w, ⟨_, hwA⟩, hwz⟩
         have hw_eq : w = z := Subtype.ext hwz
         rw [hw_eq, hyz] at hwA
         exact hwA hyA
-      · simp only [f, z.2, dite_true, hyz]
+      · simp only [f, z.property, dite_true, hyz]
   rw [← himg]
   exact hpc.image' hf_cont
 
@@ -370,32 +370,32 @@ theorem closure_eq_of_isClosedDisc_finite_diff [T2Space S] {Δ A : Set S}
   have hcl := closure_closedUnitDisc_diff_of_countable hKfin.countable
   intro y hyΔ
   obtain ⟨z, hz⟩ := φ.surjective ⟨y, hyΔ⟩
-  have hyz : (φ z).1 = y := congrArg Subtype.val hz
+  have hyz : (φ z).val = y := congrArg Subtype.val hz
   rw [_root_.mem_closure_iff]
   intro V hV hyV
-  have hz_mem : z.1 ∈ closure (ClosedUnitDisc \ K) := by rw [hcl]; exact z.2
+  have hz_mem : z.val ∈ closure (ClosedUnitDisc \ K) := by rw [hcl]; exact z.property
   let U : Set EuclideanPlane :=
-    {x : EuclideanPlane | ∃ hx : x ∈ ClosedUnitDisc, (φ ⟨x, hx⟩).1 ∈ V}
+    {x : EuclideanPlane | ∃ hx : x ∈ ClosedUnitDisc, (φ ⟨x, hx⟩).val ∈ V}
   have hU_open_sub : IsOpen (Subtype.val ⁻¹' U : Set ClosedUnitDisc) := by
     have heq : (Subtype.val ⁻¹' U : Set ClosedUnitDisc) =
-        (fun w : ClosedUnitDisc => (φ w).1) ⁻¹' V := by
+        (fun w : ClosedUnitDisc => (φ w).val) ⁻¹' V := by
       ext w
       simp [U]
     rw [heq]
-    exact hV.preimage (continuous_subtype_val.comp φ.continuous)
+    exact hV.preimage (continuous_subtypeVal.comp φ.continuous)
   obtain ⟨W, hW_open, hW_eq⟩ := isOpen_induced_iff.mp hU_open_sub
-  have hzW : z.1 ∈ W := by
-    have hzU : z ∈ Subtype.val ⁻¹' U := ⟨z.2, by rw [hyz]; exact hyV⟩
+  have hzW : z.val ∈ W := by
+    have hzU : z ∈ Subtype.val ⁻¹' U := ⟨z.property, by rw [hyz]; exact hyV⟩
     rw [← hW_eq] at hzU
     exact hzU
   obtain ⟨x, hxW, hxD, hxK⟩ := _root_.mem_closure_iff.mp hz_mem W hW_open hzW
   have hxU : (⟨x, hxD⟩ : ClosedUnitDisc) ∈ Subtype.val ⁻¹' U := by
     rw [← hW_eq]; exact hxW
   rcases hxU with ⟨_, hxV⟩
-  refine ⟨(φ ⟨x, hxD⟩).1, hxV, ?_⟩
+  refine ⟨(φ ⟨x, hxD⟩).val, hxV, ?_⟩
   by_contra hxA
   apply hxK
-  exact ⟨⟨x, hxD⟩, ⟨(φ ⟨x, hxD⟩).2, hxA⟩, rfl⟩
+  exact ⟨⟨x, hxD⟩, ⟨(φ ⟨x, hxD⟩).property, hxA⟩, rfl⟩
 
 /-- If $\Delta$ is a closed disc in a T2 space and $K$ is a finite set, then
 $\widetilde{\Delta \setminus K} = \Delta \cap K$. -/
@@ -423,10 +423,10 @@ theorem isLineWithEnds_symm {L : Set S} {u v : S} (h : IsLineWithEnds L u v) :
       continuous_toFun := unitInterval.continuous_symm
       continuous_invFun := unitInterval.continuous_symm }
   refine ⟨rev.trans f, ?_, ?_⟩
-  · change (f (unitInterval.symm 0)).1 = v
+  · change (f (unitInterval.symm 0)).val = v
     rw [unitInterval.symm_zero]
     exact hf1
-  · change (f (unitInterval.symm 1)).1 = u
+  · change (f (unitInterval.symm 1)).val = u
     rw [unitInterval.symm_one]
     exact hf0
 
@@ -444,8 +444,8 @@ theorem ends_subset_of_isLineWithEnds {L : Set S} {u v : S} (h : IsLineWithEnds 
   rcases h with ⟨f, hf0, hf1⟩
   refine ⟨?_, ?_⟩
   · rintro x (rfl | rfl)
-    · rw [← hf0]; exact (f 0).2
-    · rw [← hf1]; exact (f 1).2
+    · rw [← hf0]; exact (f 0).property
+    · rw [← hf1]; exact (f 1).property
   · rintro x (rfl | rfl)
     · exact ⟨v, f, hf0, hf1⟩
     · exact ⟨u, isLineWithEnds_symm ⟨f, hf0, hf1⟩⟩
@@ -596,8 +596,8 @@ theorem border_cell_exists_ends {c : Set S} (hc : c ∈ Γ.C) (hbd : (c ∩ bd S
       u ∈ Γ.N ∩ bd S ∧ v ∈ Γ.N ∩ bd S := by
   obtain ⟨hncard, hfin, ⟨f⟩, hends⟩ := Γ.border_cell c hc hbd
   set L := closure c ∩ bd S
-  let u : S := (f 0).1
-  let v : S := (f 1).1
+  let u : S := (f 0).val
+  let v : S := (f 1).val
   have hL : IsLineWithEnds L u v := ⟨f, rfl, rfl⟩
   have huv : u ≠ v := ne_of_isLineWithEnds hL
   have hsub_L : {u, v} ⊆ L := (ends_subset_of_isLineWithEnds hL).1
@@ -632,13 +632,13 @@ theorem border_cell_subset_cuff {c Θ : Set S} (hc : c ∈ Γ.C) (hΘ : Θ ∈ c
   have hbd : (c ∩ bd S).Nonempty := hinter.mono (inter_subset_inter_right c hΘ_sub)
   obtain ⟨u, v, _, htilde, ⟨f, _, _⟩, _, hu, hv⟩ := Γ.border_cell_exists_ends hc hbd
   have hconn_L : IsPreconnected (closure c ∩ bd S) := by
-    have hrange : Set.range (fun t : unitInterval => (f t).1) = closure c ∩ bd S := by
+    have hrange : Set.range (fun t : unitInterval => (f t).val) = closure c ∩ bd S := by
       ext z
       constructor
-      · rintro ⟨t, rfl⟩; exact (f t).2
+      · rintro ⟨t, rfl⟩; exact (f t).property
       · intro hz; exact ⟨f.symm ⟨z, hz⟩, congrArg Subtype.val (f.apply_symm_apply ⟨z, hz⟩)⟩
     rw [← hrange]
-    exact isPreconnected_range (continuous_subtype_val.comp f.continuous)
+    exact isPreconnected_range (continuous_subtypeVal.comp f.continuous)
   rcases hinter with ⟨y, hyc, hyΘ⟩
   have hyL : y ∈ closure c ∩ bd S := ⟨subset_closure hyc, hΘ_sub hyΘ⟩
   have hsubΘ : closure c ∩ bd S ⊆ connectedComponentIn (bd S) x₀ := by

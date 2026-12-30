@@ -604,15 +604,15 @@ private instance instIsTopologicalGroupHomeoSub {K : Type u} [MetricSpace K] [Co
     refine Continuous.subtype_mk ?_ _
     refine Continuous.prodMk ?_ ?_
     · exact continuous_comp_continuousMap.comp
-        ((continuous_fst.comp continuous_subtype_val).comp continuous_fst |>.prodMk
-          ((continuous_fst.comp continuous_subtype_val).comp continuous_snd))
+        ((continuous_fst.comp continuous_subtypeVal).comp continuous_fst |>.prodMk
+          ((continuous_fst.comp continuous_subtypeVal).comp continuous_snd))
     · exact continuous_comp_continuousMap.comp
-        ((continuous_snd.comp continuous_subtype_val).comp continuous_snd |>.prodMk
-          ((continuous_snd.comp continuous_subtype_val).comp continuous_fst))
+        ((continuous_snd.comp continuous_subtypeVal).comp continuous_snd |>.prodMk
+          ((continuous_snd.comp continuous_subtypeVal).comp continuous_fst))
   continuous_inv := by
     refine Continuous.subtype_mk ?_ _
-    exact (continuous_snd.comp continuous_subtype_val).prodMk
-      (continuous_fst.comp continuous_subtype_val)
+    exact (continuous_snd.comp continuous_subtypeVal).prodMk
+      (continuous_fst.comp continuous_subtypeVal)
 
 /-- Extend a homeomorphism of `X` to a continuous map of `OnePoint X` fixing `∞`. -/
 private def onePointMapOfHomeo {X : Type u} [TopologicalSpace X] (h : X ≃ₜ X) :
@@ -722,7 +722,7 @@ private theorem continuous_homeoOfHomeoSub_act {X : Type u} [TopologicalSpace X]
     OnePoint.some (homeoOfHomeoSub p.1 p.2))
   rw [heq]
   exact continuous_eval.comp
-    (((continuous_fst.comp continuous_subtype_val).comp continuous_fst).prodMk
+    (((continuous_fst.comp continuous_subtypeVal).comp continuous_fst).prodMk
       (OnePoint.continuous_coe.comp continuous_snd))
 
 end PolishHomeoGroup
@@ -1162,7 +1162,7 @@ private theorem locallyCompact_boundary_bumping_nondegenerate
       intro K hKcl hKcmp
       by_cases hemp : K = ∅
       · exact hemp
-      · have hKuniv : K = univ := hKcl.eq_univ ((nonempty_iff_ne_empty.symm).1 hemp)
+      · have hKuniv : K = univ := hKcl.eq_univ ((ne_empty_iff_nonempty).1 hemp)
         exact (hC (isCompact_univ_iff.1 (hKuniv ▸ hKcmp))).elim
     have _ : NormalSpace (OnePoint X) := inferInstance
     have _ : T1Space (OnePoint X) := inferInstance
@@ -1838,7 +1838,7 @@ private theorem exists_exact_two_components_of_cutPoint
     intro hcnt
     have hno_iso : ∀ x : X, interior ({x} : Set X) = ∅ := fun x ↦ by
       by_contra hne
-      obtain ⟨z, hz⟩ := (nonempty_iff_ne_empty.symm).1 hne
+      obtain ⟨z, hz⟩ := (ne_empty_iff_nonempty).1 hne
       have hzx : z = x := mem_singleton_iff.1 (interior_subset hz)
       have hopen : IsOpen ({x} : Set X) := by
         rw [← interior_eq_iff_isOpen]
@@ -2412,11 +2412,11 @@ private def offDiagMap (h : X ≃ₜ X) : OffDiag X ≃ₜ OffDiag X where
   left_inv _ := Subtype.ext (Prod.ext (h.symm_apply_apply _) (h.symm_apply_apply _))
   right_inv _ := Subtype.ext (Prod.ext (h.apply_symm_apply _) (h.apply_symm_apply _))
   continuous_toFun :=
-    ((h.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
-      (h.continuous.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk _
+    ((h.continuous.comp (continuous_fst.comp continuous_subtypeVal)).prodMk
+      (h.continuous.comp (continuous_snd.comp continuous_subtypeVal))).subtype_mk _
   continuous_invFun :=
-    ((h.symm.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
-      (h.symm.continuous.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk _
+    ((h.symm.continuous.comp (continuous_fst.comp continuous_subtypeVal)).prodMk
+      (h.symm.continuous.comp (continuous_snd.comp continuous_subtypeVal))).subtype_mk _
 
 /-- If a connected nontrivial `T₁` space has no cut points, then its off-diagonal `X² \ Δ` is
 connected. -/
@@ -2453,7 +2453,7 @@ private theorem preconnectedSpace_offDiag_of_no_cutPoint
     intro a
     let f : (({a} : Set X)ᶜ : Set X) → OffDiag X := fun z ↦ ⟨(a, z.val), Ne.symm z.property⟩
     have hf_cont : Continuous f :=
-      (continuous_const.prodMk continuous_subtype_val).subtype_mk _
+      (continuous_const.prodMk continuous_subtypeVal).subtype_mk _
     have hrange : range f = { p : OffDiag X | p.val.1 = a } := by
       ext ⟨⟨u, v⟩, huv⟩
       simp only [mem_range, mem_ofPred_eq, f]
@@ -2472,7 +2472,7 @@ private theorem preconnectedSpace_offDiag_of_no_cutPoint
     intro b
     let f : (({b} : Set X)ᶜ : Set X) → OffDiag X := fun z ↦ ⟨(z.val, b), z.property⟩
     have hf_cont : Continuous f :=
-      (continuous_subtype_val.prodMk continuous_const).subtype_mk _
+      (continuous_subtypeVal.prodMk continuous_const).subtype_mk _
     have hrange : range f = { p : OffDiag X | p.val.2 = b } := by
       ext ⟨⟨u, v⟩, huv⟩
       simp only [mem_range, mem_ofPred_eq, f]
@@ -2583,7 +2583,7 @@ private theorem kuratowski_ulam_slice_meager
       let V' : Set X := V ∩ Bseq m
       let W : Set (OffDiag X) := Subtype.val ⁻¹' (U' ×ˢ V')
       have hWo : IsOpen W :=
-        ((hUo.inter isOpen_interior).prod (hVo.inter (hBseq_o m))).preimage continuous_subtype_val
+        ((hUo.inter isOpen_interior).prod (hVo.inter (hBseq_o m))).preimage continuous_subtypeVal
       have hWsub : W ⊆ C k := by
         rintro ⟨⟨u, v⟩, huv⟩ ⟨⟨_, huS⟩, ⟨_, hvB⟩⟩
         exact interior_subset huS v hvB huv
@@ -2653,11 +2653,11 @@ private theorem kuratowski_ulam_slice_meager
       left_inv := fun _ ↦ Subtype.ext (Prod.ext rfl rfl)
       right_inv := fun _ ↦ Subtype.ext (Prod.ext rfl rfl)
       continuous_toFun :=
-        ((continuous_snd.comp continuous_subtype_val).prodMk
-          (continuous_fst.comp continuous_subtype_val)).subtype_mk _
+        ((continuous_snd.comp continuous_subtypeVal).prodMk
+          (continuous_fst.comp continuous_subtypeVal)).subtype_mk _
       continuous_invFun :=
-        ((continuous_snd.comp continuous_subtype_val).prodMk
-          (continuous_fst.comp continuous_subtype_val)).subtype_mk _ }
+        ((continuous_snd.comp continuous_subtypeVal).prodMk
+          (continuous_fst.comp continuous_subtypeVal)).subtype_mk _ }
   have hswap_inv : ∀ (h : X ≃ₜ X) (p : OffDiag X),
       offDiagMap h p ∈ swapMap '' E ↔ p ∈ swapMap '' E := by
     intro h p
@@ -2695,14 +2695,14 @@ private theorem baireSpace_offDiag [T2Space X] [BaireSpace (X × X)] :
   let U : Set (X × X) := { p : X × X | p.1 ≠ p.2 }
   let g : ℕ → Set (X × X) := fun n ↦ (Subtype.val '' f n) ∪ (closure U)ᶜ
   have hgo : ∀ n, IsOpen (g n) := fun n ↦
-    (hopen.isOpenMap_subtype_val _ (hfo n)).union isClosed_closure.isOpen_compl
+    (hopen.isOpenMap_subtypeVal _ (hfo n)).union isClosed_closure.isOpen_compl
   have hgd : ∀ n, Dense (g n) := fun n ↦ by
     rw [dense_iff_inter_open]
     intro W hWo ⟨p, hpW⟩
     by_cases hWU : (W ∩ U).Nonempty
     · obtain ⟨q, hqW, hqU⟩ := hWU
       obtain ⟨r, hrW, hrf⟩ := (hfd n).inter_open_nonempty (Subtype.val ⁻¹' W)
-        (hWo.preimage continuous_subtype_val) ⟨⟨q, hqU⟩, hqW⟩
+        (hWo.preimage continuous_subtypeVal) ⟨⟨q, hqU⟩, hqW⟩
       exact ⟨r.val, hrW, Or.inl ⟨r, hrf, rfl⟩⟩
     · refine ⟨p, hpW, Or.inr fun hpcl ↦ ?_⟩
       obtain ⟨q, hqW, hqU⟩ := _root_.mem_closure_iff.1 hpcl W hWo hpW
@@ -2711,7 +2711,7 @@ private theorem baireSpace_offDiag [T2Space X] [BaireSpace (X × X)] :
   rw [dense_iff_inter_open]
   intro V hVo ⟨y₀, hy₀⟩
   obtain ⟨p, ⟨y, hyV, rfl⟩, hpint⟩ := hdense.inter_open_nonempty (Subtype.val '' V)
-    (hopen.isOpenMap_subtype_val _ hVo) ⟨y₀.val, y₀, hy₀, rfl⟩
+    (hopen.isOpenMap_subtypeVal _ hVo) ⟨y₀.val, y₀, hy₀, rfl⟩
   refine ⟨y, hyV, mem_iInter.2 fun n ↦ ?_⟩
   rcases mem_iInter.1 hpint n with ⟨z, hzf, hzy⟩ | hnotcl
   · exact Subtype.ext hzy ▸ hzf
@@ -2744,7 +2744,7 @@ private theorem exists_countable_dense_avoiding_offDiag
     (hBseq_range ▸ mem_range_self n : Bseq n ∈ ℬne).2
   have hno_iso : ∀ x : X, interior ({x} : Set X) = ∅ := fun x ↦ by
     by_contra hne
-    obtain ⟨z, hz⟩ := (nonempty_iff_ne_empty.symm).1 hne
+    obtain ⟨z, hz⟩ := (ne_empty_iff_nonempty).1 hne
     have hzx : z = x := mem_singleton_iff.1 (interior_subset hz)
     have hopen : IsOpen ({x} : Set X) := by
       rw [← interior_eq_iff_isOpen]
@@ -2970,9 +2970,9 @@ theorem connected_locallyCompact_polish_cdh_bihomogeneous
       continuous_homeoOfHomeoSub_act
     refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _
     · exact hactX.comp (continuous_fst.prodMk
-        (continuous_fst.comp (continuous_subtype_val.comp continuous_snd)))
+        (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)))
     · exact hactX.comp (continuous_fst.prodMk
-        (continuous_snd.comp (continuous_subtype_val.comp continuous_snd)))
+        (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)))
   have hactY_one : ∀ p : OffDiag X, actY 1 p = p := fun p ↦
     Subtype.ext (Prod.ext (homeoOfHomeoSub_one _) (homeoOfHomeoSub_one _))
   have hactY_mul : ∀ g₁ g₂ p, actY (g₁ * g₂) p = actY g₁ (actY g₂ p) := fun g₁ g₂ p ↦

@@ -153,30 +153,30 @@ private theorem edge_has_collared_disc (hS : IsClosedDiscSpace S) (H : Drawing S
   have hb1 : b₀ < 1 := unitInterval.lt_one_iff_ne_one.mpr fun h => hVout _ hγ1 (h ▸ hbmem)
   have hIcc : Icc a₀ b₀ ⊆ Ioo 0 1 := fun t ht => ⟨ha0.trans_le ht.1, ht.2.trans_lt hb1⟩
   have habR : (a₀ : ℝ) < b₀ := hab
-  have hρmem : ∀ v : I, (a₀ : ℝ) + v.1 * (b₀ - a₀) ∈ Set.Icc (0 : ℝ) 1 := by
+  have hρmem : ∀ v : I, (a₀ : ℝ) + v.val * (b₀ - a₀) ∈ Set.Icc (0 : ℝ) 1 := by
     intro v
-    have hv₀ := v.2.1
-    have hv₁ := v.2.2
-    have ha' := a₀.2.1
-    have hb' := b₀.2.2
+    have hv₀ := v.property.1
+    have hv₁ := v.property.2
+    have ha' := a₀.property.1
+    have hb' := b₀.property.2
     constructor
-    · have : 0 ≤ v.1 * ((b₀ : ℝ) - a₀) := mul_nonneg hv₀ (by linarith)
+    · have : 0 ≤ v.val * ((b₀ : ℝ) - a₀) := mul_nonneg hv₀ (by linarith)
       linarith
-    · have : v.1 * ((b₀ : ℝ) - a₀) ≤ 1 * ((b₀ : ℝ) - a₀) :=
+    · have : v.val * ((b₀ : ℝ) - a₀) ≤ 1 * ((b₀ : ℝ) - a₀) :=
         mul_le_mul_of_nonneg_right hv₁ (by linarith)
       linarith
-  let ρ : I → I := fun v => ⟨(a₀ : ℝ) + v.1 * (b₀ - a₀), hρmem v⟩
+  let ρ : I → I := fun v => ⟨(a₀ : ℝ) + v.val * (b₀ - a₀), hρmem v⟩
   have hρ : Continuous ρ := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hρIcc : ∀ v, ρ v ∈ Icc a₀ b₀ := by
     intro v
-    have hv₀ := v.2.1
-    have hv₁ := v.2.2
+    have hv₀ := v.property.1
+    have hv₁ := v.property.2
     constructor
-    · have : 0 ≤ v.1 * ((b₀ : ℝ) - a₀) := mul_nonneg hv₀ (by linarith)
+    · have : 0 ≤ v.val * ((b₀ : ℝ) - a₀) := mul_nonneg hv₀ (by linarith)
       exact Subtype.mk_le_mk.mpr (by linarith)
-    · have : v.1 * ((b₀ : ℝ) - a₀) ≤ 1 * ((b₀ : ℝ) - a₀) :=
+    · have : v.val * ((b₀ : ℝ) - a₀) ≤ 1 * ((b₀ : ℝ) - a₀) :=
         mul_le_mul_of_nonneg_right hv₁ (by linarith)
       exact Subtype.mk_le_mk.mpr (by linarith)
   have hρsurj : ∀ t ∈ Icc a₀ b₀, ∃ v, ρ v = t := by
@@ -194,7 +194,7 @@ private theorem edge_has_collared_disc (hS : IsClosedDiscSpace S) (H : Drawing S
   have hρ1 : ρ 1 = b₀ := Subtype.ext (by simp [ρ])
   have hρinj : Function.Injective ρ := by
     intro v w h
-    have h₁ : (a₀ : ℝ) + v.1 * (b₀ - a₀) = a₀ + w.1 * (b₀ - a₀) := congrArg Subtype.val h
+    have h₁ : (a₀ : ℝ) + v.val * (b₀ - a₀) = a₀ + w.val * (b₀ - a₀) := congrArg Subtype.val h
     have hd : ((b₀ : ℝ) - a₀) ≠ 0 := by linarith
     exact Subtype.ext (mul_right_cancel₀ hd (add_left_cancel h₁))
   let k : I → S := fun v => γ (ρ v)
@@ -314,8 +314,8 @@ theorem disc_sdiff_arc_connectedComponentIn (hS : IsClosedDiscSpace S) {K J : Se
   obtain ⟨h, g, hh, hinj, hg, hmem, hgl, hgr, hbd_img, _, hball_iff⟩ := exists_disc_complex_chart hS
   obtain ⟨φ⟩ := hJ
   have : CompactSpace J := φ.compactSpace
-  let fJ : J → h '' J := fun x => ⟨h x.1, x.1, x.2, rfl⟩
-  have hfJ_c : Continuous fJ := Continuous.subtype_mk (hh.comp continuous_subtype_val) _
+  let fJ : J → h '' J := fun x => ⟨h x.val, x.val, x.property, rfl⟩
+  have hfJ_c : Continuous fJ := Continuous.subtype_mk (hh.comp continuous_subtypeVal) _
   have hfJ_b : Function.Bijective fJ := by
     refine ⟨fun x y hxy => Subtype.ext (hinj (congrArg Subtype.val hxy)), ?_⟩
     rintro ⟨_, x, hx, rfl⟩

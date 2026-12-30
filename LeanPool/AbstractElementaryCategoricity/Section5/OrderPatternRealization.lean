@@ -102,7 +102,7 @@ def OrderAddedIndex.equivAdded {η : Cardinal.{u}} {Old Ext : Type u} [LinearOrd
     [LinearOrder Ext] (pat : OrderPattern η Old Ext) :
     OrderAddedIndex pat ≃ ↥pat.added where
   toFun i := ⟨i.val, i.mem_added⟩
-  invFun x := ⟨x.1, x.2⟩
+  invFun x := ⟨x.val, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

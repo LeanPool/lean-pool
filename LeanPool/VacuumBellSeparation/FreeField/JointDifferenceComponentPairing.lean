@@ -76,27 +76,28 @@ theorem jointMomentumErrorPatch_zero_sum {μ s : ℝ} (hμ : 0 < μ) (hs : 600 �
 
 theorem joint_negative_real_kernel_integral
     (K : EuclideanSpace ℝ (Fin 3) → ℝ) (f g : SpatialTestFunction) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * (-(K (x.fst - x.snd) : ℂ))).re =
+    (∫ x : JointKernelSpace,
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * (-(K (x.fst - x.snd) : ℂ))).re =
       -(∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-        K (p.1 - p.2) * f.1 p.1 * g.1 p.2) := by
+        K (p.1 - p.2) * f.val p.1 * g.val p.2) := by
   have he (x : JointKernelSpace) :
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * (-(K (x.fst - x.snd) : ℂ)) =
-        ((-(K (x.fst - x.snd) * f.1 x.fst * g.1 x.snd) : ℝ) : ℂ) := by
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * (-(K (x.fst - x.snd) : ℂ)) =
+        ((-(K (x.fst - x.snd) * f.val x.fst * g.val x.snd) : ℝ) : ℂ) := by
     push_cast
     ring
   simp_rw [he]
   rw [integral_complex_ofReal, Complex.ofReal_re, integral_neg]
   congr 1
-  exact integral_jointKernel_ofLp (fun p => K (p.1 - p.2) * f.1 p.1 * g.1 p.2)
+  exact integral_jointKernel_ofLp (fun p => K (p.1 - p.2) * f.val p.1 * g.val p.2)
 
 theorem jointFieldDifference_pairing_component {μ s : ℝ} (hμ : 0 < μ) (hs : 600 ≤ s)
     (a b : Fin 2) (u v : SourceTestSpace hμ (jointSourceRegion s))
-    (hu : Function.support u.1.1.1 ⊆ closedBall (jointCenterIndex s a) 1)
-    (hv : Function.support v.1.1.1 ⊆ closedBall (jointCenterIndex s b) 1) :
+    (hu : Function.support u.val.1.val ⊆ closedBall (jointCenterIndex s a) 1)
+    (hv : Function.support v.val.1.val ⊆ closedBall (jointCenterIndex s b) 1) :
     inner ℝ (u : SourceHilbert hμ (jointSourceRegion s))
       (jointFieldErrorOperator hμ hs 0 (v : SourceHilbert hμ (jointSourceRegion s))) =
       if a = b then 0 else -(∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-        spatialFieldBesselKernel μ (p.1 - p.2) * u.1.1.1 p.1 * v.1.1.1 p.2) := by
+        spatialFieldBesselKernel μ (p.1 - p.2) * u.val.1.val p.1 * v.val.1.val p.2) := by
   have h := jointFourFieldKernelOperator_pairing_component hμ (jointSourceRegion s)
     (jointCenterIndex s a) (jointCenterIndex s b) _ _
       (jointFieldErrorPatch_zero_sum hμ hs a b) u v hu hv
@@ -106,16 +107,16 @@ theorem jointFieldDifference_pairing_component {μ s : ℝ} (hμ : 0 < μ) (hs :
   by_cases hab : a = b
   · simp only [ite_eq_left hab, mul_zero, integral_zero, Complex.zero_re]
   · simp only [ite_eq_right hab]
-    exact joint_negative_real_kernel_integral _ u.1.1 v.1.1
+    exact joint_negative_real_kernel_integral _ u.val.1 v.val.1
 
 theorem jointMomentumDifference_pairing_component {μ s : ℝ} (hμ : 0 < μ) (hs : 600 ≤ s)
     (a b : Fin 2) (u v : SourceTestSpace hμ (jointSourceRegion s))
-    (hu : Function.support u.1.2.1 ⊆ closedBall (jointCenterIndex s a) 1)
-    (hv : Function.support v.1.2.1 ⊆ closedBall (jointCenterIndex s b) 1) :
+    (hu : Function.support u.val.2.val ⊆ closedBall (jointCenterIndex s a) 1)
+    (hv : Function.support v.val.2.val ⊆ closedBall (jointCenterIndex s b) 1) :
     inner ℝ (u : SourceHilbert hμ (jointSourceRegion s))
       (jointMomentumErrorOperator hμ hs 0 (v : SourceHilbert hμ (jointSourceRegion s))) =
       if a = b then 0 else -(∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-        spatialMomentumBesselKernel μ (p.1 - p.2) * u.1.2.1 p.1 * v.1.2.1 p.2) := by
+        spatialMomentumBesselKernel μ (p.1 - p.2) * u.val.2.val p.1 * v.val.2.val p.2) := by
   have h := jointFourMomentumKernelOperator_pairing_component hμ
     (jointCenterIndex s 0) (jointCenterIndex s 1) (jointCenterIndex s a) (jointCenterIndex s b)
     _ _ (jointMomentumErrorPatch_zero_sum hμ hs a b) u v hu hv
@@ -125,6 +126,6 @@ theorem jointMomentumDifference_pairing_component {μ s : ℝ} (hμ : 0 < μ) (h
   by_cases hab : a = b
   · simp only [ite_eq_left hab, mul_zero, integral_zero, Complex.zero_re]
   · simp only [ite_eq_right hab]
-    exact joint_negative_real_kernel_integral _ u.1.2 v.1.2
+    exact joint_negative_real_kernel_integral _ u.val.2 v.val.2
 
 end VacuumBellSeparation

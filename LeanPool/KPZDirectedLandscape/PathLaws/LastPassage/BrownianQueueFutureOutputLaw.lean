@@ -162,7 +162,7 @@ private theorem measurable_extendFuture {E : Type*} [MeasurableSpace E] (z : E)
 local notation "output" => (fun M : Model => extendFuture 0 futurePitmanPath (input M))
 
 private theorem measurable_rows (i : Fin 2) : Measurable (fun M : Model => M.val i) :=
-  (measurable_pi_apply i).comp measurable_subtype_coe
+  (measurable_pi_apply i).comp measurable_subtypeVal
 
 private theorem measurable_input : Measurable input :=
   ((measurable_rows 0).neg.sub (measurable_rows 1)).add_const _
@@ -248,14 +248,14 @@ private theorem one_jump_output_centered_finite (P : Measure Model) [IsProbabili
     have hz : linearDriftPath 0 = 0 := by ext t; simp [linearDriftPath]
     change S M i = a * ((a⁻¹ • (sumPath M - linearDriftPath 0)) (c + (s i : ℝ)) -
       (a⁻¹ • (sumPath M - linearDriftPath 0)) c)
-    simp only [hz, sub_zero, ContinuousMap.smul_apply, smul_eq_mul, mul_sub, ← mul_assoc,
+    simp only [hz, sub_zero, smul_apply, smul_eq_mul, mul_sub, ← mul_assoc,
       mul_inv_cancel₀ ha, one_mul]
     rfl
   -- Compose the difference path with the measurable transform and workload evaluation.
   let F (f : C(ℝ, ℝ)) := f + linearDriftPath 1
   let q (f : {f : C(ℝ, ℝ) // FutureAdmissible f}) := e (f.val c - futureMin f c)
   have hmq : Measurable q := hme.comp
-    (((ContinuousMap.measurable_eval c).comp measurable_subtype_coe).sub (measurable_futureMin c))
+    (((ContinuousMap.measurable_eval c).comp measurable_subtypeVal).sub (measurable_futureMin c))
   let G (f : C(ℝ, ℝ)) :=
     ((fun i => -(Δ (extendFuture 0 futurePitmanPath (F f)) i - (s i : ℝ))),
       extendFuture 0 q (F f))
@@ -334,8 +334,8 @@ private theorem one_jump_output_centered_finite (P : Measure Model) [IsProbabili
     have hh := one_jump_future_output_identity M c (c + (s i : ℝ))
     dsimp only at hh
     simp only [S, U, L, Δ, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      ContinuousMap.add_apply, ContinuousMap.neg_apply, output_eq M hM hzero]
-    simp only [ContinuousMap.sub_apply, ContinuousMap.neg_apply,
+      add_apply, neg_apply, output_eq M hM hzero]
+    simp only [sub_apply, neg_apply,
       linearDriftPath, ContinuousMap.coe_mk, one_mul]
     linarith only [hh]
   have h2R (M : Model) : S M + D M = (2 : ℝ) • R M := by
@@ -387,7 +387,7 @@ private theorem one_jump_output_finite_path (P : Measure Model) [IsProbabilityMe
     apply Prod.ext
     · funext i
       simp only [Function.comp_def, g, forwardIncrementHalfPath_apply,
-        ContinuousMap.add_apply, linearDriftPath, ContinuousMap.coe_mk, one_mul]
+        add_apply, linearDriftPath, ContinuousMap.coe_mk, one_mul]
       ring
     · rfl
 
@@ -505,8 +505,8 @@ theorem one_jump_future_output_law (P : Measure Model) [IsProbabilityMeasure P]
       simpa only [add_sub_cancel_right, hz, sub_zero] using hD.2
     have he (c : ℝ) (w : C(ℝ, ℝ)) (t : ℝ≥0) :
         H (forwardIncrementHalfPath c w) t = Z w (c + t) - Z w c := by
-      simp only [H, Z, forwardIncrementHalfPath_apply, ContinuousMap.smul_apply,
-        ContinuousMap.sub_apply, smul_eq_mul, linearDriftPath, ContinuousMap.coe_mk, one_mul]
+      simp only [H, Z, forwardIncrementHalfPath_apply, smul_apply,
+        sub_apply, smul_eq_mul, linearDriftPath, ContinuousMap.coe_mk, one_mul]
       ring
     -- Half-path equality transfers all normalized Brownian finite laws at each corner.
     have hforward (c : ℝ) : IsBrownianReal

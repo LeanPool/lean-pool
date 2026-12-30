@@ -44,11 +44,11 @@ theorem piBoundOn_modelSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyC
   have hw : 0 ≤ t ^ ((structSumU P).deg s / parabolicSemigroup.order) :=
     Real.rpow_nonneg ht.1.le _
   rcases s with j | j
-  · have hj : 𝒯.deg j.1 < γ := hs
+  · have hj : 𝒯.deg j.val < γ := hs
     rw [Model.regPi, show ((modelSum (lam := lam) h₁ h₂).pi x (Pi.single (Sum.inl j) 1) :
-        ℝ → ParabolicSpace → ℝ) t x = lam⁻¹ * (M₁.regPi x (Pi.single j.1 1) t x -
-          M₂.regPi x (Pi.single j.1 1) t x) from coe_piSum_single_inl x j t x]
-    exact abs_inv_mul_le hlam hw (hd j.1 hj t ht x hx) (le_max_right _ _)
+        ℝ → ParabolicSpace → ℝ) t x = lam⁻¹ * (M₁.regPi x (Pi.single j.val 1) t x -
+          M₂.regPi x (Pi.single j.val 1) t x) from coe_piSum_single_inl x j t x]
+    exact abs_inv_mul_le hlam hw (hd j.val hj t ht x hx) (le_max_right _ _)
   · have hj : 𝒯.deg j < γ := hs
     rw [Model.regPi, show ((modelSum (lam := lam) h₁ h₂).pi x (Pi.single (Sum.inr j) 1) :
         ℝ → ParabolicSpace → ℝ) t x = M₂.regPi x (Pi.single j 1) t x from
@@ -57,12 +57,12 @@ theorem piBoundOn_modelSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyC
 
 theorem gammaSum_single_inl_inl (x y : ParabolicSpace) (i j : NonPoly P) :
     gammaSum P lam M₁ M₂ x y (Pi.single (Sum.inl i) 1) (Sum.inl j) =
-      M₁.gammaMap x y (Pi.single i.1 1) j.1 := by
+      M₁.gammaMap x y (Pi.single i.val 1) j.val := by
   rw [gammaSum_apply_inl, single_inl, leftPart_pairVec, extendNP_single]
 
 theorem gammaSum_single_inl_inr (x y : ParabolicSpace) (i : NonPoly P) (j : ι) :
     gammaSum P lam M₁ M₂ x y (Pi.single (Sum.inl i) 1) (Sum.inr j) =
-      lam⁻¹ * (M₁.gammaMap x y (Pi.single i.1 1) j - M₂.gammaMap x y (Pi.single i.1 1) j) := by
+      lam⁻¹ * (M₁.gammaMap x y (Pi.single i.val 1) j - M₂.gammaMap x y (Pi.single i.val 1) j) := by
   rw [gammaSum_apply_inr, single_inl, leftPart_pairVec, rightPart_pairVec, extendNP_single,
     map_zero, Pi.zero_apply, add_zero]
 

@@ -35,7 +35,7 @@ def center {V : Type*} [NormedAddCommGroup V] : Ball V := ⟨0, by simp⟩
 variable {V : Type*} [NormedAddCommGroup V]
 
 theorem rim_closed : IsClosed (rim : Set (Ball V)) :=
-  isClosed_eq (continuous_norm.comp continuous_subtype_val) continuous_const
+  isClosed_eq (continuous_norm.comp continuous_subtypeVal) continuous_const
 
 theorem ball_bound (x : Ball V) : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.prop
 

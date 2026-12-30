@@ -1313,7 +1313,7 @@ private theorem compact_t2_not_containsBetaNat_dense_piBase_le_continuum
       exact this
     exact mem_closure_iff.1 hzF (Oof P) (hOof P) hzO
   · intro W hWo hpW
-    have hWF_open : IsOpen (Subtype.val ⁻¹' W : Set F) := hWo.preimage continuous_subtype_val
+    have hWF_open : IsOpen (Subtype.val ⁻¹' W : Set F) := hWo.preimage continuous_subtypeVal
     obtain ⟨P, hPℬ, hPW⟩ := hℬFbase (Subtype.val ⁻¹' W) hWF_open hpW
     refine ⟨Oof ⟨P, hPℬ⟩ ∩ V, ⟨⟨P, hPℬ⟩, rfl⟩, fun z ⟨hzO, hzV⟩ ↦ ?_⟩
     have hzF : z ∈ F := subset_closure hzV

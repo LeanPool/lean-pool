@@ -54,7 +54,7 @@ theorem heatBessel_change_integrand (n : ℕ) {μ r : ℝ} (hμ : 0 < μ) (hr : 
       (2 * μ / r) * Real.exp (-u) := by
     rw [Real.exp_neg]
     field_simp [hμ.ne', hr.ne', (Real.exp_pos u).ne']
-  rw [hinv, mul_pow, ← Real.exp_nat_mul]
+  rw [hinv, mul_pow, ← Real.exp_natCast_mul]
   rw [show (n : ℝ) * -u = -(n : ℝ) * u by ring]
   ring
 

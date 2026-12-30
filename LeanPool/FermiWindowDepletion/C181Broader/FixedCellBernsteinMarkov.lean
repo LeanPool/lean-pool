@@ -205,7 +205,7 @@ private theorem fixedCell_mFourier_add_point {d : ℕ} (k : LaurentModes d)
   simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, Pi.add_apply, ← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro i hi
-  simp only [fourier_apply, zsmul_add, AddCircle.toCircle_add, Circle.coe_mul]
+  simp only [AddCircle.fourier_apply, zsmul_add, AddCircle.toCircle_add, Circle.coe_mul]
 
 /-- The actual coordinate slice: the midpoint contributes only a coefficient
 phase, and every retained Laurent term keeps its signed coordinate frequency. -/
@@ -238,14 +238,14 @@ private theorem fixedCell_centered_laurent_slice {d : ℕ} (p : LaurentCoeffs d)
       ring
     · simp [zc, Pi.add_apply, unitQuotient, hji]
   have single (u : ℝ) : UnitAddTorus.mFourier k (unitQuotient (Pi.single i u)) =
-      fourier (k i) (u : UnitAddCircle) := by
+      AddCircle.fourier (k i) (u : UnitAddCircle) := by
     simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, unitQuotient]
     rw [Finset.prod_eq_single_of_mem i (Finset.mem_univ i)]
     · simp
     · intro j hj hji
       rw [Pi.single_eq_of_ne hji]
-      exact fourier_eval_zero _
-  rw [shift, fixedCell_mFourier_add_point, single, fourier_coe_apply]
+      exact AddCircle.fourier_eval_zero _
+  rw [shift, fixedCell_mFourier_add_point, single, AddCircle.fourier_coe_apply]
   dsimp only [g, cap]
   rw [show (2 * (Real.pi : ℂ) * Complex.I * (k i : ℂ) * ((t-s / 32 : ℝ) : ℂ) /
       (↑(1 : ℝ) : ℂ)) = Complex.ofReal (((k i : ℤ) : ℝ) * (2 * Real.pi * (t-s / 32))) * Complex.I

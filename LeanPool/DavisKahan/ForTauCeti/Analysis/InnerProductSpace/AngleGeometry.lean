@@ -455,9 +455,9 @@ private theorem exists_orthonormal_pair_spanning (U V : Submodule 𝕜 E)
   have hv : Orthonormal 𝕜 v :=
     (bV.orthonormal.comp_linearIsometry V.subtypeₗᵢ).comp _ (Fin.cast_injective hdV)
   have hspanU : Submodule.span 𝕜 (Set.range u) = U :=
-    span_range_eq_of_orthonormal_of_mem hu (fun i => (bU i).2) rfl
+    span_range_eq_of_orthonormal_of_mem hu (fun i => (bU i).property) rfl
   have hspanV : Submodule.span 𝕜 (Set.range v) = V :=
-    span_range_eq_of_orthonormal_of_mem hv (fun i => (bV (Fin.cast hdV i)).2) hdV
+    span_range_eq_of_orthonormal_of_mem hv (fun i => (bV (Fin.cast hdV i)).property) hdV
   exact ⟨u, v, hu, hv, hspanU, hspanV⟩
 
 /-- The directed principal-sine sequences are symmetric for equal-rank
@@ -698,7 +698,7 @@ theorem singularValues_comp_subtype (U : Submodule 𝕜 E)
     -- property applies; there is no `_apply` lemma to rewrite with here.
     change ⟪U.starProjection x, (y : E)⟫_𝕜 = ⟪x, (y : E)⟫_𝕜
     rw [U.inner_starProjection_left_eq_right,
-      U.starProjection_eq_self_iff.mpr y.2]
+      U.starProjection_eq_self_iff.mpr y.property]
   have hcomp : (A ∘ₗ U.subtype) ∘ₗ LinearMap.adjoint U.subtypeₗᵢ.toLinearMap =
       A ∘ₗ projection U := by
     rw [hadj]
@@ -761,7 +761,7 @@ theorem sum_sq_principalCosines_eq_sum_sq_norm_projection (U V : Submodule 𝕜 
     -- exposes the inner projection, which is the identity on a vector of `U`.
     change V.starProjection (U.starProjection ((b i : U) : E)) =
       V.starProjection ((b i : U) : E)
-    rw [U.starProjection_eq_self_iff.mpr (b i).2]
+    rw [U.starProjection_eq_self_iff.mpr (b i).property]
   rw [← singularValues_cosThetaMap_comp_subtype U V,
     sum_sq_singularValues (cosThetaMap U V ∘ₗ U.subtype) rfl b]
   simp only [happ]
@@ -781,7 +781,7 @@ theorem sum_sq_principalSines_eq_sum_sq_norm_complementaryProjection
     -- exposes the inner projection, which is the identity on a vector of `U`.
     change Vᗮ.starProjection (U.starProjection ((b i : U) : E)) =
       Vᗮ.starProjection ((b i : U) : E)
-    rw [U.starProjection_eq_self_iff.mpr (b i).2]
+    rw [U.starProjection_eq_self_iff.mpr (b i).property]
   rw [← singularValues_sinThetaMap_comp_subtype U V,
     sum_sq_singularValues (sinThetaMap U V ∘ₗ U.subtype) rfl b]
   simp only [happ]

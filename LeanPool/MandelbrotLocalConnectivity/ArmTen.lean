@@ -637,7 +637,8 @@ lemma project_hom (h : Cov X q) {a b : ℍ} (γ γ' : Path a b) {x y : ℂ} {β 
   have hU : Convex ℝ {z : ℂ | 0 < z.im} := convex_halfSpace_im_gt 0
   have hm :
     ∀ p : I × I, 0 < ((1 - (p.1 : ℝ)) • (γ p.2 : ℂ) + (p.1 : ℝ) • (γ' p.2 : ℂ)).im :=
-    fun p => hU (γ p.2).im_pos (γ' p.2).im_pos (by linarith [p.1.2.2]) p.1.2.1 (by ring)
+    fun p => hU (γ p.2).im_pos (γ' p.2).im_pos (by linarith [p.1.property.2]) p.1.property.1
+        (by ring)
   let G : I × I → ℍ := fun p =>
     ⟨(1 - (p.1 : ℝ)) • (γ p.2 : ℂ) + (p.1 : ℝ) • (γ' p.2 : ℂ), hm p⟩
   have hG : Continuous G :=
@@ -724,9 +725,9 @@ lemma var_le_len (h : Cov X q) (hX : IsOpen X) {a b : ℍ} (γ : Path a b) {x y 
           (Ioc_disjoint_Ioc_of_le le_rfl)]
       refine add_le_add ih ?_
       have := key _ _ (hu' n)
-      rwa [γ.extend_apply (u (n + 1)).2, γ.extend_apply (u n).2] at this
-  exact (h5 n).trans (lintegral_mono_set fun r hr => ⟨(u 0).2.1.trans hr.1.le, hr.2.trans (u
-      n).2.2⟩)
+      rwa [γ.extend_apply (u (n + 1)).property, γ.extend_apply (u n).property] at this
+  exact (h5 n).trans (lintegral_mono_set fun r hr => ⟨(u 0).property.1.trans hr.1.le, hr.2.trans (u
+      n).property.2⟩)
 
 /-- the lift of a homotopy with fixed ends -/
 lemma lift_hom (h : Cov X q) {a b : ℍ} (Λ : Path a b) {x y : ℂ} {β β' : Path x y} (h1 : ∀ t, β t =
@@ -952,7 +953,7 @@ theorem exists_path (hr : ∀ ϑ d, Z.ray ϑ d = Centers.ray Y Z.c ϑ d)
   set b : ℝ → ℍ := fun x => if 0 < x then u (d + (1 / x - 1)) else v
   have hL :
     Continuous fun t : I => if (t : ℝ) ≤ 1 / 2 then a (1 / 2 - t) else b (2 * t - 1) :=
-    Continuous.if_le (ha.comp (by fun_prop)) (hb.comp (by fun_prop)) continuous_subtype_val
+    Continuous.if_le (ha.comp (by fun_prop)) (hb.comp (by fun_prop)) continuous_subtypeVal
       continuous_const fun t ht => by rw [ht]; simp [a, b]
   refine ⟨⟨⟨_, hL⟩, ?_, ?_⟩, fun t => ?_⟩
   · have : s (1 / 2) = sh := by
@@ -971,7 +972,7 @@ theorem exists_path (hr : ∀ ϑ d, Z.ray ϑ d = Centers.ray Y Z.c ϑ d)
       rw [hrd]
       rcases ht.eq_or_lt with h | h
       · simp only [a]; rw [h, ite_eq_right (by norm_num), hv]; norm_num
-      · have h0 := t.2.1
+      · have h0 := t.property.1
         simp only [a]
         rw [ite_eq_left (by linarith), Z.Φ_p, ee_pt φ (hs0 _ (by linarith)), hse,
           min_eq_left (by linarith), show 1 - (1 / 2 - (t : ℝ)) = 1 / 2 + t by ring]

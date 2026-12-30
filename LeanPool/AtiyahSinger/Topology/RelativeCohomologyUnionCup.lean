@@ -264,7 +264,7 @@ theorem relativeSingularCohomologyPullback_unionCup
       singularSubspaceChains R U ≫ F =
         (singularChainsFunctor R).map (TopCat.ofHom
           (⟨fun x : U ↦ ⟨f x, hfUV x.property⟩,
-            (f.continuous.comp continuous_subtype_val).subtype_mk _⟩ : C(U, V))) ≫
+            (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩ : C(U, V))) ≫
           singularSubspaceChains R V := by
     simp only [singularSubspaceChains, F, ← Functor.map_comp]
     rfl

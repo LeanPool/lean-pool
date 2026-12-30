@@ -52,7 +52,7 @@ private theorem int_zero_opt_window_closed (W : Set (ℝ × ℝ × ℝ)) (hW : I
   let : CompactSpace W := isCompact_iff_compactSpace.mp hW
   let S : Set (intEpiSpace × W) := {a | intEpiReach a.1 a.2.val.1 a.2.val.2.1 a.2.val.2.2}
   have hS : IsClosed S := int_zero_opt_incidence_closed.preimage
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   have heq : Prod.fst '' S = {E : intEpiSpace | ∃ p ∈ W, intEpiReach E p.1 p.2.1 p.2.2} := by
     ext E
     constructor
@@ -242,14 +242,10 @@ private theorem int_zero_opt_negative_limsup (P : Measure (Config 1))
     _ ≤ 0 := (ProbabilityMeasure.limsup_measure_closed_le_of_tendsto hlim hC).trans_eq hnull
 
 
-/-- Near zero, a discrete soft minimum has a simple strip optimizer starting near its entrance set.
--/
-theorem int_zero_soft_optimizer_error_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : Adm F), AssumptionW 1 F)
-    (h_int_cell_deficit : ∀
+/-- The statement assumed as `h_int_cell_deficit` in `int_zero_soft_optimizer_error_of_inputs`. -/
+private abbrev IntCellDeficitInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
@@ -267,8 +263,13 @@ theorem int_zero_soft_optimizer_error_of_inputs
             intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
             intFreeCost μ t p q hq ω x y <
               c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
-            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
-    (h_int_zero_soft_samples_converge : ∀
+            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ)))
+
+/-- The statement assumed as `h_int_zero_soft_samples_converge` in
+`int_zero_soft_optimizer_error_of_inputs`. -/
+private abbrev IntZeroSoftSamplesConvergeInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
@@ -299,32 +300,34 @@ theorem int_zero_soft_optimizer_error_of_inputs
         (∀ j, (Vdisc j : Measure (EReal × EReal)) = P.map (fun ω =>
           (intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M true I Y hneI hneY (hq j) ω,
            intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M false J Y hneJ hneY (hq j) ω))) ∧
-        Tendsto Vdisc atTop (𝓝 V))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
-    (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-    (K : ℝ) (hK : 1 ≤ K)
+        Tendsto Vdisc atTop (𝓝 V)
+
+/-- The proof of `int_zero_soft_optimizer_error_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem int_zero_soft_optimizer_error_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F) (h_int_cell_deficit : IntCellDeficitInput Adm)
+    (h_int_zero_soft_samples_converge : IntZeroSoftSamplesConvergeInput Adm) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop)
+    (ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (hK : 1 ≤ K)
     (hcmp : ∀ᶠ j in atTop,
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
     (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
-    (hlim : Tendsto Ldisc atTop (𝓝 L))
-    (γ : ℝ) (hγ : |γ| ≤ 1)
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j))) (hlim : Tendsto Ldisc atTop (𝓝 L)) (γ : ℝ)
+    (hγ : |γ| ≤ 1)
     (hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-    (M ξ : ℝ) (hM : 10 ≤ M) (hξ : 0 < ξ) (hξ' : ξ ≤ 1 / 6)
-    (hnpos : ∀ j, 0 < n j)
+      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (M ξ : ℝ) (hM : 10 ≤ M) (hξ : 0 < ξ)
+    (hξ' : ξ ≤ 1 / 6) (hnpos : ∀ j, 0 < n j)
     (hcutoff : Tendsto (fun j =>
       (intNomeetCutoff (⟨n j, hnpos j⟩ : ℕ+) ξ : ℝ) / scaleR μ (n j) (t j) ^ 2)
-      atTop atTop)
-    (I Y : Set ℝ) (hI : IsCompact I) (hY : IsCompact Y)
-    (hneI : I.Nonempty) (hneY : Y.Nonempty) (positive : Bool)
-    (g : ℝ) (hg : 0 < g) (ε : ℝ) (hε : 0 < ε) :
+      atTop atTop) (I Y : Set ℝ) (hI : IsCompact I) (hY : IsCompact Y) (hneI : I.Nonempty)
+    (hneY : Y.Nonempty) (positive : Bool) (g : ℝ) (hg : 0 < g) (ε : ℝ) (hε : 0 < ε) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
       Filter.limsup (fun j =>
         let m : ℕ+ := ⟨n j, hnpos j⟩
@@ -489,5 +492,110 @@ theorem int_zero_soft_optimizer_error_of_inputs
           atTop ≤ 0 :=
         (ENNReal.limsup_add_of_right_tendsto_zero hconv (fun j => P (Neg j))).le.trans (hneg δ hδ)
       exact (add_le_add hsum (le_refl η)).trans_eq (zero_add η)
+
+/-- Near zero, a discrete soft minimum has a simple strip optimizer starting near its entrance set.
+-/
+theorem int_zero_soft_optimizer_error_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (h_int_cell_deficit : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
+        ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ n : ℕ, n₀ ≤ n →
+        ∀ q w : ℝ, ∀ hq : 0 < q, ∀ hw : 0 < w,
+        scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t → envelopeB μ (1 / 10) 1 n t ≤ K * q →
+        (n : ℝ) * secondDiff μ t (w / n) = q →
+        ∀ a i : ℤ, ∀ v : ℝ, 1 ≤ v →
+          let p := symmSecant μ t (w / n)
+          P {ω | ∃ x y : Vertex 1,
+            x.1 = a ∧ 0 ≤ (y.1 - a : ℤ) ∧ (y.1 - a : ℝ) ≤ H * n ∧
+            intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
+            intFreeCost μ t p q hq ω x y <
+              c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
+            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
+    (h_int_zero_soft_samples_converge : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
+      (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+      (K : ℝ) (_hK : 1 ≤ K)
+      (_hcmp : ∀ᶠ j in atTop,
+        envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+      (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
+      (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
+        P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
+      (_hlim : Tendsto Ldisc atTop (𝓝 L))
+      (γ : ℝ) (_hγ : |γ| ≤ 1)
+      (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
+        ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
+      (M ξ : ℝ) (_hM : 10 ≤ M) (_hξ : 0 < ξ) (_hξ' : ξ ≤ 1 / 6)
+      (hnpos : ∀ j, 0 < n j)
+      (_hcutoff : Tendsto (fun j =>
+        (intNomeetCutoff (⟨n j, hnpos j⟩ : ℕ+) ξ : ℝ) / scaleR μ (n j) (t j) ^ 2)
+        atTop atTop)
+      (I J Y : Set ℝ) (_hI : IsCompact I) (_hJ : IsCompact J) (_hY : IsCompact Y)
+      (hneI : I.Nonempty) (hneJ : J.Nonempty) (hneY : Y.Nonempty),
+      ∃ (V : ProbabilityMeasure (EReal × EReal)) (Vdisc : ℕ → ProbabilityMeasure (EReal × EReal)),
+        (V : Measure (EReal × EReal)) = (L : Measure intEpiSpace).map
+          (fun E => (intZeroSoftValue E I Y hneI hneY γ M, intZeroSoftValue E J Y hneJ hneY γ M)) ∧
+        (∀ j, (Vdisc j : Measure (EReal × EReal)) = P.map (fun ω =>
+          (intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M true I Y hneI hneY (hq j) ω,
+           intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M false J Y hneJ hneY (hq j) ω))) ∧
+        Tendsto Vdisc atTop (𝓝 V))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+    (K : ℝ) (hK : 1 ≤ K)
+    (hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+    (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
+    (hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
+    (hlim : Tendsto Ldisc atTop (𝓝 L))
+    (γ : ℝ) (hγ : |γ| ≤ 1)
+    (hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
+      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
+    (M ξ : ℝ) (hM : 10 ≤ M) (hξ : 0 < ξ) (hξ' : ξ ≤ 1 / 6)
+    (hnpos : ∀ j, 0 < n j)
+    (hcutoff : Tendsto (fun j =>
+      (intNomeetCutoff (⟨n j, hnpos j⟩ : ℕ+) ξ : ℝ) / scaleR μ (n j) (t j) ^ 2)
+      atTop atTop)
+    (I Y : Set ℝ) (hI : IsCompact I) (hY : IsCompact Y)
+    (hneI : I.Nonempty) (hneY : Y.Nonempty) (positive : Bool)
+    (g : ℝ) (hg : 0 < g) (ε : ℝ) (hε : 0 < ε) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
+      Filter.limsup (fun j =>
+        let m : ℕ+ := ⟨n j, hnpos j⟩
+        let q := scaleR μ (n j) (t j)
+        let w := q ^ 2
+        let hw := sq_pos_of_pos (hq j)
+        let b := intNomeetTilt μ m (t j) γ
+        let N := intNomeetLength m 1
+        let e := if positive then intNomeetPerturbation m else -intNomeetPerturbation m
+        P {ω |
+          let f := intZeroSoftSample μ m (t j) γ ξ M positive I Y hneI hneY (hq j) ω
+          f < (δ : EReal) ∧ (f < ((-δ : ℝ) : EReal) ∨
+            ¬ ∃ (i y : ℤ) (p : (latticeGraph 1).Walk (vtx 0 i) (vtx N y)),
+              |i| ≤ (intNomeetCutoff m ξ : ℤ) ∧
+              Metric.infDist (intSpace (t j) w hw 0 i) I < g / 8 ∧
+              p.IsPath ∧ IsStripWalk 0 N p ∧
+              (intSoftPathCost μ (t j) b q w M e (hq j) hw N I Y hneI hneY ω p : EReal) = f)})
+        atTop ≤ ENNReal.ofReal ε :=
+  int_zero_soft_optimizer_error_of_inputs_core h_assumptionW h_int_cell_deficit
+    h_int_zero_soft_samples_converge F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap
+    hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff I Y hI hY hneI hneY positive g hg ε hε
 
 end FPPLattice

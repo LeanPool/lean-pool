@@ -36,7 +36,7 @@ theorem wind_all (h : ℂ ≃ₜ ℂ) {z₀ : ℂ} {r₀ : ℝ} (hr₀ : 0 < r�
   let P : I → ℂ := fun s => (1 - (s : ℝ) : ℂ) * z₀ + (s : ℝ) * z
   let Q : I → ℝ := fun s => (1 - (s : ℝ)) * r₀ + (s : ℝ) * r
   have hQ : ∀ s, 0 < Q s := fun s => by
-    have h1 := s.2.1; have h2 := s.2.2
+    have h1 := s.property.1; have h2 := s.property.2
     rcases eq_or_lt_of_le h1 with h3 | h3
     · simp only [Q, ← h3]; linarith
     · have := mul_pos h3 hr

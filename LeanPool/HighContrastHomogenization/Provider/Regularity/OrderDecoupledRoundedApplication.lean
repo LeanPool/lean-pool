@@ -42,7 +42,7 @@ small order. -/
 structure PrivateRoundedPhysicalDirichletSpine (d : ℕ) [NeZero d] where
   /-- Fractional order, smaller than one twelfth, used by the private Dirichlet response. -/
   order : FractionalOrder
-  order_lt_one_twelfth : order.1 < (1 : ℝ) / 12
+  order_lt_one_twelfth : order.val < (1 : ℝ) / 12
   /-- Finite extended nonnegative constant controlling the rounded Dirichlet response. -/
   responseConstant : ℝ≥0∞
   responseConstant_lt_top : responseConstant < ∞
@@ -84,10 +84,10 @@ structure PrivateRoundedPhysicalDirichletSpine (d : ℕ) [NeZero d] where
                   (openCubeSet (originCube d m))).symm
                 (baseRoundedGrid (symmPart abar))⁻¹
                 w.toH1Function.gradToHilbertVectorL2 ∧
-            hsNormSq (roundedPhysicalCube abar m) order.1
+            hsNormSq (roundedPhysicalCube abar m) order.val
                 wPhysical.toH1Function.grad ≤
-              roundedPhysicalGradientHsLoss abar order.1 *
-                hsNormSq (openCubeSet (originCube d m)) order.1
+              roundedPhysicalGradientHsLoss abar order.val *
+                hsNormSq (openCubeSet (originCube d m)) order.val
                   w.toH1Function.grad
 
 /-- The continuity-at-zero construction inhabits the private response spine. -/

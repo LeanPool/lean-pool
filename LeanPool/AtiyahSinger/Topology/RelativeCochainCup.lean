@@ -101,7 +101,7 @@ theorem singularCochainCup_mem_relative (A : Set X) (p q : ℕ)
   No geometric property of A and no excision theorem is used. -/
   -- The same chain inclusion evaluates an ordinary cochain on the included simplex.
   let f := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
   let P := (singularCochainDualFunctor R).map (singularSubspaceChains R A).op
   have heval (k : ℕ) (χ : (singularCochains R X).X k)
       (σ : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌)) :

@@ -401,8 +401,8 @@ theorem lqNorm_eLpNorm_le_eLpNorm_lqNorm (hp0 : p ≠ 0) (hpq : p ≤ q)
 `‖ x ↦ ‖(g_i(x))_i‖_{ℓ_q} ‖_p ≤ ‖(‖g_i‖_p)_i‖_{ℓ_q}`. If some `g_i` is not measurable, then
 `‖g_i‖_p = ∞` and so is the right side. Otherwise, with `U = p/q ≥ 1`, the `q`-th power of the
 left side is `‖∑_i g_i^q‖_U`, and Minkowski's inequality for series in `L_U`
-(`MeasureTheory.eLpNorm_tsum_le`) bounds it by `∑_i ‖g_i^q‖_U = ∑_i ‖g_i‖_p^q`, the `q`-th power of
-the right side. -/
+(`MeasureTheory.eLpNorm_tsum_le_of_one_le`) bounds it by `∑_i ‖g_i^q‖_U = ∑_i ‖g_i‖_p^q`, the
+`q`-th power of the right side. -/
 theorem eLpNorm_lqNorm_le_lqNorm_eLpNorm (hq0 : q ≠ 0) (hqp : q ≤ p) (hp : p ≠ ∞)
     {g : ι → α → ℝ≥0∞} :
     eLpNorm (fun x => lqNorm q (fun i => g i x)) p μ ≤ lqNorm q (fun i => eLpNorm (g i) p μ) := by
@@ -427,7 +427,7 @@ theorem eLpNorm_lqNorm_le_lqNorm_eLpNorm (hq0 : q ≠ 0) (hqp : q ≤ p) (hp : p
         rw [eLpNorm_fun_rpow (aemeasurable_lqNorm_comp hg q) hr, hU]
     _ = eLpNorm (fun x => ∑' i, g i x ^ q.toReal) (p / q) μ := by
         simp_rw [ENNReal.lqNorm_rpow hq0 hq]
-    _ ≤ ∑' i, eLpNorm (fun x => g i x ^ q.toReal) (p / q) μ := eLpNorm_tsum_le hU1
+    _ ≤ ∑' i, eLpNorm (fun x => g i x ^ q.toReal) (p / q) μ := eLpNorm_tsum_le_of_one_le hU1
     _ = ∑' i, eLpNorm (g i) p μ ^ q.toReal := by
         refine tsum_congr fun i => ?_
         rw [eLpNorm_fun_rpow (hg i) hr, hU]

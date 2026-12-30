@@ -177,9 +177,9 @@ theorem tsum_enumPoint {ω : Ω} {t : ℝ≥0∞} (ht : t ≠ ⊤) (hpos : ∀ i
     split_ifs at hi with h1 h2
     exacts [⟨h1, h2⟩, absurd rfl hi, absurd rfl hi]
   choose! f hf hf' using key
-  refine (tsum_eq_tsum_of_ne_zero_bij (fun i => f i.1) (fun i j hij => Subtype.ext ?_) ?_ ?_).symm
-  · obtain ⟨h1, h2⟩ := hsupp i.1 i.2
-    obtain ⟨h3, h4⟩ := hsupp j.1 j.2
+  refine (tsum_eq_tsum_of_ne_zero_bij (fun i => f i.val) (fun i j hij => Subtype.ext ?_) ?_ ?_).symm
+  · obtain ⟨h1, h2⟩ := hsupp i.val i.property
+    obtain ⟨h3, h4⟩ := hsupp j.val j.property
     exact hinj _ _ h2 h4 h1
       (by rw [← hf _ h1 h2, ← hf _ h3 h4]; exact congrArg (enumTime τ ζ s · ω) hij)
   · intro n hn

@@ -38,7 +38,7 @@ theorem tendsto_corrected_real_floor_rate
         ((⌊(n : ℝ) * (x.1 : ℝ)⌋₊ + ⌊(n : ℝ) * (x.2 : ℝ)⌋₊ : ℕ) : ℝ) * m) /
         (n : ℝ)) atTop (𝓝 (g x - ((x.1 : ℝ) + x.2) * m)) := by
   convert (hlim x).sub ((tendsto_floor_pair_length
-    (x.1 : ℝ) (x.2 : ℝ) x.1.property x.2.property).mul_const m) using 1
+    (x.1 : ℝ) (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg).mul_const m) using 1
   funext n
   ring
 
@@ -145,7 +145,7 @@ theorem abs_real_expected_rate_le_of_ae_abs_le
     ∀ x : Quadrant, |g x| ≤ L * ((x.1 : ℝ) + x.2) := by
   intro x
   have hl := (tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ)
-    x.1.property x.2.property).mul_const L
+    x.1.val_nonneg x.2.val_nonneg).mul_const L
   rw [mul_comm L]
   apply le_of_tendsto_of_tendsto' (hlim x).abs hl
   intro n
@@ -174,7 +174,7 @@ theorem tendsto_real_scaled_floor_of_monotone
   have hk1 : Tendsto (fun n => k n + 1) atTop atTop :=
     tendsto_atTop_mono (fun n => Nat.le_add_right (k n) 1) hk
   have hr : Tendsto (fun n => (k n : ℝ) / (n : ℝ)) atTop (𝓝 (c : ℝ)) :=
-    tendsto_nat_floor_mul_div_nat (c : ℝ) c.property
+    tendsto_nat_floor_mul_div_nat (c : ℝ) c.val_nonneg
   have hr1 : Tendsto (fun n => ((k n + 1 : ℕ) : ℝ) / (n : ℝ))
       atTop (𝓝 (c : ℝ)) := by
     simpa only [Nat.cast_add, Nat.cast_one, add_div, add_zero] using
@@ -203,11 +203,11 @@ theorem tendsto_real_scaled_floor_of_monotone
     · apply Nat.floor_mono
       change (k n : ℝ) * (t : ℝ) ≤ (n : ℝ) * ((c : ℝ) * (t : ℝ))
       rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right hlo t.property
+      exact mul_le_mul_of_nonneg_right hlo t.val_nonneg
     · apply Nat.floor_mono
       change (n : ℝ) * ((c : ℝ) * (t : ℝ)) ≤ ((k n + 1 : ℕ) : ℝ) * (t : ℝ)
       rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right hup t.property
+      exact mul_le_mul_of_nonneg_right hup t.val_nonneg
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hleft hright
   · exact Eventually.of_forall fun n => div_le_div_of_nonneg_right
       (hB ⟨(hcoord n x.1).1, (hcoord n x.2).1⟩) (Nat.cast_nonneg n)

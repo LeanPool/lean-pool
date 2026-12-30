@@ -25,8 +25,8 @@ private theorem ofReal_eval_map (p : ℝ[X]) (x : ℝ) :
   Polynomial.eval_map_apply (p := p) Complex.ofRealHom x
 
 private def degreeLTComplex {q : ℕ} (p : degreeLT ℝ q) : degreeLT ℂ q :=
-  ⟨p.1.map Complex.ofRealHom, mem_degreeLT.mpr
-    (degree_map_le.trans_lt (mem_degreeLT.mp p.2))⟩
+  ⟨p.val.map Complex.ofRealHom, mem_degreeLT.mpr
+    (degree_map_le.trans_lt (mem_degreeLT.mp p.property))⟩
 
 /-- Complex solutions to the homogeneous thermal boundary equations with
 a prescribed nonzero value at the selected mode. -/
@@ -38,7 +38,7 @@ theorem boundaryInterpolation_noMissing_complex {ι : Type*} [Fintype ι] {q : �
         g.eval (node i : ℂ)) ∧ f.eval (node j : ℂ) = 1 := by
   obtain ⟨f, g, hf, hg, hfg, hj⟩ :=
     boundaryInterpolation_noMissing hq hcard node hnode j
-  refine ⟨_, _, (degreeLTComplex ⟨f, hf⟩).2, (degreeLTComplex ⟨g, hg⟩).2, ?_, ?_⟩
+  refine ⟨_, _, (degreeLTComplex ⟨f, hf⟩).property, (degreeLTComplex ⟨g, hg⟩).property, ?_, ?_⟩
   · intro i
     change (Real.exp (-(node i)) : ℂ) * (f.map Complex.ofRealHom).eval (node i : ℂ) =
       (g.map Complex.ofRealHom).eval (node i : ℂ)
@@ -59,17 +59,17 @@ def boundaryEvaluationComplex (p q : ℕ) (nodes : Finset ℝ) :
 theorem boundaryEvaluationComplex_apply (p q : ℕ) (nodes : Finset ℝ)
     (fg : degreeLT ℂ p × degreeLT ℂ q) (x : nodes) :
     boundaryEvaluationComplex p q nodes fg x =
-      (Real.exp (-(x : ℝ)) : ℂ) * fg.1.1.eval ((x : ℝ) : ℂ) -
-        fg.2.1.eval ((x : ℝ) : ℂ) :=
+      (Real.exp (-(x : ℝ)) : ℂ) * fg.1.val.eval ((x : ℝ) : ℂ) -
+        fg.2.val.eval ((x : ℝ) : ℂ) :=
   rfl
 
 private theorem boundaryEvaluationComplex_ofReal (p q : ℕ) (nodes : Finset ℝ)
     (fg : degreeLT ℝ p × degreeLT ℝ q) (x : nodes) :
     boundaryEvaluationComplex p q nodes (degreeLTComplex fg.1, degreeLTComplex fg.2) x =
       (boundaryEvaluation p q nodes fg x : ℂ) := by
-  change (Real.exp (-(x : ℝ)) : ℂ) * (fg.1.1.map Complex.ofRealHom).eval ((x : ℝ) : ℂ) -
-    (fg.2.1.map Complex.ofRealHom).eval ((x : ℝ) : ℂ) =
-      ((Real.exp (-(x : ℝ)) * fg.1.1.eval (x : ℝ) - fg.2.1.eval (x : ℝ) : ℝ) : ℂ)
+  change (Real.exp (-(x : ℝ)) : ℂ) * (fg.1.val.map Complex.ofRealHom).eval ((x : ℝ) : ℂ) -
+    (fg.2.val.map Complex.ofRealHom).eval ((x : ℝ) : ℂ) =
+      ((Real.exp (-(x : ℝ)) * fg.1.val.eval (x : ℝ) - fg.2.val.eval (x : ℝ) : ℝ) : ℂ)
   simp [ofReal_eval_map]
 
 /-- The complex thermal boundary evaluation has full row rank. -/

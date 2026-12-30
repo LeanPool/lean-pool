@@ -78,7 +78,7 @@ theorem primeZeroSetProperty_succ_of_preparedPrimeZeroSetStep {n : ℕ}
       dsimp [J]
       infer_instance
     have hcoord_mem : coordinatePullback L f ∈ J := by
-      exact Ideal.mem_map_of_mem e hfP
+      exact Ideal.mem_map_of_mem e.toRingHom (I := P) (x := f) hfP
     have hassoc : Associated (coordinatePullback L f)
         (preparedPolynomialGerm a hprep.1) :=
       coordinatePullback_associated_preparedPolynomialGerm

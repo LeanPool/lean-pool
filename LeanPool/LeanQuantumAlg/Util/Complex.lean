@@ -91,7 +91,7 @@ theorem exists_exp_sq_eq {p q : ℂ} (hq : q ≠ 0)
     simp_all
   have hsq : Complex.exp (((p / q).arg / 2 : ℝ) * Complex.I) ^ 2
       = Complex.exp ((p / q).arg * Complex.I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

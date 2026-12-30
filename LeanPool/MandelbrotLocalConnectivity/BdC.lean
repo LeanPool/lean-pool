@@ -217,7 +217,7 @@ lemma num {C : ℝ} (hC : 0 < C) (h1 : ‖lam‖ = 1) (h2 : ∀ k : ℕ, 0 < k �
   have hqc : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
   have hEq : E ^ q = 1 :=
     by
-    rw [hE, ← exp_nat_mul, hu,
+    rw [hE, ← exp_natCast_mul, hu,
       show (q : ℂ) * (2 * Real.pi * I * (a / q)) = a * (2 * Real.pi * I) by field_simp]
     exact exp_nat_mul_two_pi_mul_I a
   have hd : ∀ L : ℂ, ‖exp L - E‖ = ‖exp (L - u) - 1‖ := fun L => by

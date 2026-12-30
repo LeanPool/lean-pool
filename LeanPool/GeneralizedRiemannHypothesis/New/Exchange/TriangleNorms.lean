@@ -54,18 +54,20 @@ lemma IsTriangle.weightedChain_descent i n (hi : i + n < m) : ∃ β κ, (∀ t 
   induction n with
   | zero =>
     use 1, 1
-    simp [h.1, h.4 i hi]
+    simp [h.cost_one, h.length_one i hi]
   | succ n H =>
     choose _ _ e r u using H hi.le
-    choose! _ f s _ c _ p q using h.3 i n hi
-    refine ⟨_, _, fun t y ↦ ext_inner_left ℂ ?_, fun g ↦ ⟨(mul_mul_mul_comm ..).subst (h.2 (r g)
-      (h.2 (c g) (s g) .refl) .refl), ?_⟩⟩ <;> simp [← inner_conj_symm _ (a _ i n.succ _), *, field]
+    choose! _ f s _ c _ p q using h.square_law i n hi
+    refine ⟨_, _, fun t y ↦ ext_inner_left ℂ ?_,
+        fun g ↦ ⟨(mul_mul_mul_comm ..).subst (h.cost_mul (r g)
+      (h.cost_mul (c g) (s g) .refl) .refl), ?_⟩⟩ <;> simp [← inner_conj_symm _ (a _ i n.succ _), *,
+      field]
 
 /-- In a triangle of size m, for i + n ≤ m the weighted composite of the first n arrows in row i
 is injective on the image of V under j i. -/
 lemma IsTriangle.eq_zero_of_weightedChain {t} : ∀ n i, i + n ≤ m → ∀ y,
   weightedChain w a t i n (j i y) = 0 → y = 0 := Nat.rec (by simp [norm_map, ← norm_eq_zero]) fun _
-  _ i hi y ↦ by grind [h.weightedChain_descent _ _ hi, h.4 i (by lia) t y, smul_zero]
+  _ i hi y ↦ by grind [h.weightedChain_descent _ _ hi, h.length_one i (by lia) t y, smul_zero]
 
 /-- In a triangle with G, let w₀⟪a x, a s y⟫ = ⟪x, s S_i y⟫ for the first arrow a of each row i < m.
 For i + n = m the weighted n-chain of row i has Gram form κ(w₀w₁ⁿ/w_n)⟪x, s T y⟫, det T = ∏_{i≤k<m}
@@ -75,13 +77,22 @@ lemma IsTriangle.inner_weightedChain_eq (hG : G) {U} [AddCommGroup U] [Module �
   ∀ i < m, ∀ t x y, w t 0 * ⟪a t i 0 (j i x), a t i 0 (j i (s y))⟫ = ⟪x, s (S t i y)⟫) : ∀ n i,
   i + n = m → ∃ κ, M (n * n) κ ∧ ∀ t, ∃ T : End ℂ U, T.det = ∏ k ∈ Ico i m, (S t k).det ∧ ∀ x y,
   ⟪weightedChain w a t i n (j i x), weightedChain w a t i n (j i (s y))⟫ = κ t * (w t 0 * w t 1 ^
-  n / w t n) * ⟪x, s (T y)⟫ := Nat.rec (fun _ _ ↦ ⟨_, h.1, fun _ ↦ ⟨1, by aesop⟩⟩) fun n H i hi ↦ by
-  choose _ k T _ E using H i.succ (by lia); choose β _ e l _ using h.weightedChain_descent i n hi.le
-  choose g z q p using h.4 i (by omega)
-  refine ⟨_, h.2 (l hG) k (by lia), fun t ↦ ⟨S t i * T t,
+  n / w t n) * ⟪x, s (T y)⟫ := Nat.rec (fun _ _ ↦ ⟨_, h.cost_one, fun _ ↦ ⟨1, by
+  aesop⟩⟩) fun n H i hi ↦ by
+  choose k' k T _ E using H i.succ (by lia)
+  choose β κ e l _ using h.weightedChain_descent i n hi.le
+  choose g z q p using h.length_one i (by omega)
+  refine ⟨_, h.cost_mul (l hG) k (by lia), fun t ↦ ⟨S t i * T t,
     by grind [prod_eq_prod_Ico_succ_bot], fun x y ↦ ?_⟩⟩
-  specialize E t (z t x) y; simp [*, field] at E ⊢
-  grind [(j _).inner_map_map, h.eq_zero_of_weightedChain (t := t) n i.succ, zero_smul,
-    inner_zero_left]
+  by_cases hβ : β t = 0
+  · have hx : x = 0 := p t x (h.eq_zero_of_weightedChain (t := t) n i.succ (by lia) _ (by
+      rw [q, e, hβ]; simp))
+    simp [hx]
+  · have hβ' : conj (β t) ≠ 0 := by simpa using hβ
+    have K : (w t 0 : ℂ) * ⟪z t x, s (T t y)⟫ = ⟪x, s (S t i (T t y))⟫ := by
+      rw [← hS i (by lia), g, ← q, (j _).inner_map_map]
+    specialize E t (z t x) y
+    simp [*, field, inner_smul_left] at E ⊢
+    linear_combination κ t * E + κ t * β t * k' t * w t 0 * w t 1 ^ (n + 1) * K
 
 end GRH

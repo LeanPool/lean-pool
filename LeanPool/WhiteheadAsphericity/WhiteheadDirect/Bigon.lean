@@ -137,8 +137,8 @@ def clock : C(Disk 2,I) :=
     exact ⟨(abs_nonneg _).trans (le_max_left _ _),
       max_le (abs_le.mpr ⟨by linarith,by linarith⟩) (Vt z).property.2⟩⟩,by
     apply Continuous.subtype_mk
-    exact ((continuous_const.mul (continuous_subtype_val.comp continuous_U)).sub
-      continuous_const).abs.max (continuous_subtype_val.comp continuous_Vt)⟩
+    exact ((continuous_const.mul (continuous_subtypeVal.comp continuous_U)).sub
+      continuous_const).abs.max (continuous_subtypeVal.comp continuous_Vt)⟩
 
 theorem clock_bend (t s : I) : clock (bend (t,s)) = t := by
   apply Subtype.ext

@@ -120,7 +120,7 @@ def horizonFiltration : Filtration ℕ (inferInstance : MeasurableSpace (Fin T �
 def padFlips (x : Fin T → Bool) : ℕ → Bool := fun k ↦ if h : k < T then x ⟨k, h⟩ else false
 
 lemma flips_padFlips (x : Fin T → Bool) : flips T (padFlips T x) = x :=
-  funext fun i ↦ by simp [flips, padFlips, i.2]
+  funext fun i ↦ by simp [flips, padFlips, i.isLt]
 
 /-- **The pullback of the finite-horizon filtration is the path-space filtration.** On `[0, T]`
 the natural flip filtration `flipFiltration` of `ℕ → Bool` is the preimage under `flips T` of
@@ -143,10 +143,10 @@ theorem comap_flips_horizonFiltration {t : ℕ} (ht : t ≤ T) :
     change MeasurableSpace.comap (flips t) _ ≤
       MeasurableSpace.comap (flips T) (MeasurableSpace.comap (revealed T t) _)
     rw [MeasurableSpace.comap_comp]
-    have : flips t = (fun z : Fin T → Bool ↦ fun i : Fin t ↦ z ⟨i, lt_of_lt_of_le i.2 ht⟩) ∘
+    have : flips t = (fun z : Fin T → Bool ↦ fun i : Fin t ↦ z ⟨i, lt_of_lt_of_le i.isLt ht⟩) ∘
         (revealed T t ∘ flips T) := by
       funext ω i
-      simp [revealed, flips, i.2]
+      simp [revealed, flips, i.isLt]
     rw [this, ← MeasurableSpace.comap_comp]
     exact MeasurableSpace.comap_mono (Measurable.comap_le (measurable_of_countable _))
 
@@ -545,7 +545,7 @@ theorem IsEMM.eq_horizonMeasure (hS₀ : 0 < S₀) (h : BinomialNoArb u d r)
   rw [horizonMeasure_real_singleton, ← horizonAtom_horizon,
     hQ.real_horizonAtom hS₀ h x T le_rfl]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
-  simp [i.2, hqcrr]
+  simp [i.isLt, hqcrr]
 
 /-- **The multi-period binomial market has a unique equivalent martingale measure.** Under
 `BinomialNoArb u d r` and `S₀ > 0`, for every real-world law of i.i.d. `Bernoulli(p)` flips,
@@ -570,7 +570,7 @@ variable {T : ℕ} {S₀ u d r : ℝ}
 lemma horizonFiltration_horizon :
     horizonFiltration T T = (inferInstance : MeasurableSpace (Fin T → Bool)) := by
   change MeasurableSpace.comap (revealed T T) _ = _
-  rw [show revealed T T = id from funext fun x ↦ funext fun i ↦ by simp [revealed, i.2],
+  rw [show revealed T T = id from funext fun x ↦ funext fun i ↦ by simp [revealed, i.isLt],
     MeasurableSpace.comap_id]
 
 /-- **The Second Fundamental Theorem for the multi-period binomial tree.** Under

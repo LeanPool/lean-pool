@@ -33,10 +33,10 @@ variable {S : Type*} [TopologicalSpace S] {K : LocallyFiniteTriangleComplex S}
 
 /-- The canonical boundary lift belongs to the face whose boundary it parametrizes. -/
 theorem faceBoundaryLift_mem_faceInSupport (f : K.Face) (q : StandardFaceBoundary) :
-    (K.faceBoundaryLift f q).1 ∈ faceInSupport (K := K) f := by
+    (K.faceBoundaryLift f q).val ∈ faceInSupport (K := K) f := by
   exact Set.mem_range_self
     ((K.facePlaneHomeomorph f).symm
-      ⟨q.1, standardFaceBoundary_mem_region q⟩)
+      ⟨q.val, standardFaceBoundary_mem_region q⟩)
 
 /-- A replacement graph pointwise finer than the canonical vertex-separation control is
 facewise close at the canonical per-face separation radii.  This is the bridge from a
@@ -44,12 +44,12 @@ tolerance-parametrized one-skeleton replacement to the side-preservation entry
 `FaceBoundariesClose G (faceVertexSeparationRadius G)`. -/
 theorem faceBoundariesClose_of_lt_vertexSeparationControl
     (harc : ∀ p : oneSkeletonInSupport (K := K),
-      dist (G.graphReplacementMap p) (G.map p.1) < vertexSeparationControl G p.1) :
+      dist (G.graphReplacementMap p) (G.map p.val) < vertexSeparationControl G p.val) :
     FaceBoundariesClose G (faceVertexSeparationRadius G) := by
   intro f q
-  have heq : faceOriginalMap G f q.1 = G.map (K.faceBoundaryLift f q).1 := by
+  have heq : faceOriginalMap G f q.val = G.map (K.faceBoundaryLift f q).val := by
     change faceOriginalMap G f
-        (⟨q.1, standardFaceBoundary_mem_region q⟩ : standardFaceRegion).1 = _
+        (⟨q.val, standardFaceBoundary_mem_region q⟩ : standardFaceRegion).val = _
     rw [faceOriginalMap_apply]
     rfl
   rw [heq]
@@ -72,7 +72,7 @@ theorem mem_faceInSupport_of_graphReplacement_mem_facePolygonalCircle
     (f : K.Face) (p : oneSkeletonInSupport (K := K))
     (hp : G.graphReplacementMap p ∈
       (K.facePolygonalCircle (G := G) f).carrier) :
-    p.1 ∈ faceInSupport (K := K) f := by
+    p.val ∈ faceInSupport (K := K) f := by
   rw [← K.faceBoundaryMap_image_polygon (G := G) f] at hp
   obtain ⟨q, hq, hqmap⟩ := hp
   let q' : StandardFaceBoundary := ⟨q, hq⟩
@@ -98,20 +98,20 @@ theorem continuous_edgePathInOneSkeleton (e : K.Edge) :
   exact continuous_edgePathInSupport (K := K) e
 
 @[simp] theorem edgePathInOneSkeleton_val (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) :
-    (edgePathInOneSkeleton (K := K) e r).1 = edgePathInSupport (K := K) e r := rfl
+    (edgePathInOneSkeleton (K := K) e r).val = edgePathInSupport (K := K) e r := rfl
 
 /-- An edge contained in a face has all its support points in that face. -/
 theorem edgeInSupport_subset_faceInSupport (f : K.Face) (e : K.Edge)
-    (hef : e.1 ⊆ K.faceVertices f) :
+    (hef : e.val ⊆ K.faceVertices f) :
     edgeInSupport (K := K) e ⊆ faceInSupport (K := K) f := by
   rintro p ⟨q, rfl⟩
-  obtain ⟨x, hx⟩ := q.2
+  obtain ⟨x, hx⟩ := q.property
   let y := stdSimplex.map
-    (fun v : {v // v ∈ e.1} ↦
-      (⟨v.1, hef v.2⟩ : {w // w ∈ K.faceVertices f})) x
+    (fun v : {v // v ∈ e.val} ↦
+      (⟨v.val, hef v.property⟩ : {w // w ∈ K.faceVertices f})) x
   refine ⟨y, ?_⟩
   apply Subtype.ext
-  change K.faceMap f y = q.1
+  change K.faceMap f y = q.val
   exact (K.edgeMap_eq_faceMap e f hef x).symm.trans hx
 
 /-- If the second endpoint of an edge is absent from a face, an edge-path point in that face
@@ -120,12 +120,12 @@ theorem edgePathInSupport_parameter_eq_zero_of_mem_face
     (f : K.Face) (e : K.Edge) (r : Set.Icc (0 : ℝ) 1)
     (hsecond : K.edgeSecond e ∉ K.faceVertices f)
     (hr : edgePathInSupport (K := K) e r ∈ faceInSupport (K := K) f) :
-    r.1 = 0 := by
+    r.val = 0 := by
   obtain ⟨y, hy⟩ := hr
   have hcoords := K.faceMap_eq_iff.mp (congrArg Subtype.val hy).symm
   have hc := congrFun hcoords (K.edgeSecond e)
   rw [K.extendFaceCoordinates_map_edgeVertexToFace e,
-    extendFaceCoordinates_of_mem e.1 _ (K.edgeSecond_mem e),
+    extendFaceCoordinates_of_mem e.val _ (K.edgeSecond_mem e),
     extendFaceCoordinates_of_notMem (K.faceVertices f) y hsecond,
     K.edgeSimplexPath_apply_second] at hc
   exact hc
@@ -136,12 +136,12 @@ theorem edgePathInSupport_parameter_eq_one_of_mem_face
     (f : K.Face) (e : K.Edge) (r : Set.Icc (0 : ℝ) 1)
     (hfirst : K.edgeFirst e ∉ K.faceVertices f)
     (hr : edgePathInSupport (K := K) e r ∈ faceInSupport (K := K) f) :
-    r.1 = 1 := by
+    r.val = 1 := by
   obtain ⟨y, hy⟩ := hr
   have hcoords := K.faceMap_eq_iff.mp (congrArg Subtype.val hy).symm
   have hc := congrFun hcoords (K.edgeFirst e)
   rw [K.extendFaceCoordinates_map_edgeVertexToFace e,
-    extendFaceCoordinates_of_mem e.1 _ (K.edgeFirst_mem e),
+    extendFaceCoordinates_of_mem e.val _ (K.edgeFirst_mem e),
     extendFaceCoordinates_of_notMem (K.faceVertices f) y hfirst,
     K.edgeSimplexPath_apply_first] at hc
   linarith
@@ -149,29 +149,29 @@ theorem edgePathInSupport_parameter_eq_one_of_mem_face
 /-- The replacement of an abstract edge contained in a face lies on that face's polygon. -/
 theorem graphReplacement_mem_facePolygonalCircle_of_edge_subset
     (f : K.Face) (e : K.Edge) (p : oneSkeletonInSupport (K := K))
-    (hp : p.1 ∈ edgeInSupport (K := K) e)
-    (hef : e.1 ⊆ K.faceVertices f) :
+    (hp : p.val ∈ edgeInSupport (K := K) e)
+    (hef : e.val ⊆ K.faceVertices f) :
     G.graphReplacementMap p ∈
       (K.facePolygonalCircle (G := G) f).carrier := by
   obtain ⟨i, hi⟩ := K.exists_faceEdge_eq_of_subset f e hef
   rw [K.facePolygonalCircle_carrier (G := G) f]
   apply Set.mem_iUnion.mpr
   refine ⟨i, ?_⟩
-  have hp' : p.1 ∈ edgeInSupport (K := K) (K.faceEdge f i) := by
+  have hp' : p.val ∈ edgeInSupport (K := K) (K.faceEdge f i) := by
     simpa only [hi] using hp
   rw [G.graphReplacementMap_eq (K.faceEdge f i) p hp',
     ← G.range_replacementEdgeMap (K.faceEdge f i)]
   exact Set.mem_range_self
-    (⟨p.1, hp'⟩ : edgeInSupport (K := K) (K.faceEdge f i))
+    (⟨p.val, hp'⟩ : edgeInSupport (K := K) (K.faceEdge f i))
 
 /-- The simultaneous graph replacement fixes every abstract vertex. -/
 theorem graphReplacementMap_vertex (v : K.Vertex) :
-    ∃ p : oneSkeletonInSupport (K := K), p.1.1 = K.vertexPoint v ∧
+    ∃ p : oneSkeletonInSupport (K := K), p.val.val = K.vertexPoint v ∧
       G.graphReplacementMap p = G.vertexImage v := by
   obtain ⟨f, hvf⟩ := K.vertex_used v
   obtain ⟨i, hi⟩ := K.exists_faceVertex_eq_of_mem f hvf
   let e := K.faceEdge f i
-  have hve : v ∈ e.1 := by
+  have hve : v ∈ e.val := by
     rw [K.faceEdge_val, ← hi]
     simp
   let s : K.support := ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩
@@ -192,9 +192,9 @@ theorem graphReplacement_vertex_mem_facePolygonalCircle
   rw [← hpmap]
   obtain ⟨i, hi⟩ := K.exists_faceVertex_eq_of_mem f hvf
   let e := K.faceEdge f i
-  have hpe : p.1 ∈ edgeInSupport (K := K) e := by
+  have hpe : p.val ∈ edgeInSupport (K := K) e := by
     rw [edgeInSupport_eq_preimage (K := K)]
-    change p.1.1 ∈ K.edgeCarrier e
+    change p.val.val ∈ K.edgeCarrier e
     rw [hpv]
     apply (K.vertexPoint_mem_edgeCarrier_iff v e).mpr
     rw [K.faceEdge_val, ← hi]
@@ -297,7 +297,7 @@ theorem faceFillingsVerticesAvoidClosedRegions_of_comparison
     (hcompMem : ∀ (f : K.Face), ∀ p ∈ standardFaceRegion,
       comp f p ∈ Metric.cthickening (r f / 2) (G.map '' faceInSupport (K := K) f))
     (hclose : ∀ (f : K.Face) (q : StandardFaceBoundary),
-      dist (G.graphReplacementMap (K.faceBoundaryLift f q)) (comp f q.1) < r f / 2) :
+      dist (G.graphReplacementMap (K.faceBoundaryLift f q)) (comp f q.val) < r f / 2) :
     FaceFillingsVerticesAvoidClosedRegions G := by
   intro f v hvf
   let b := K.faceBoundaryMap (G := G) f
@@ -376,8 +376,8 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
     exact disjoint_interior_frontier
   rw [Set.disjoint_left]
   rintro _ ⟨p, rfl⟩ hpInterior
-  obtain ⟨e, hpe⟩ := Set.mem_iUnion.mp p.2
-  by_cases hef : e.1 ⊆ K.faceVertices f
+  obtain ⟨e, hpe⟩ := Set.mem_iUnion.mp p.property
+  by_cases hef : e.val ⊆ K.faceVertices f
   · have hpCarrier := graphReplacement_mem_facePolygonalCircle_of_edge_subset
       (G := G) f e p hpe hef
     exact Set.disjoint_left.mp hinteriorCarrier hpInterior hpCarrier
@@ -397,10 +397,10 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
     exact houtside r hr
       (mem_faceInSupport_of_graphReplacement_mem_facePolygonalCircle
         (G := G) f (edgePathInOneSkeleton (K := K) e r) hcarrier)
-  let r : I := (G.edgePathInSupportHomeomorph e).symm ⟨p.1, hpe⟩
-  have hrPath : edgePathInSupport (K := K) e r = p.1 := by
+  let r : I := (G.edgePathInSupportHomeomorph e).symm ⟨p.val, hpe⟩
+  have hrPath : edgePathInSupport (K := K) e r = p.val := by
     exact congrArg Subtype.val
-      ((G.edgePathInSupportHomeomorph e).apply_symm_apply ⟨p.1, hpe⟩)
+      ((G.edgePathInSupportHomeomorph e).apply_symm_apply ⟨p.val, hpe⟩)
   have hpPath : edgePathInOneSkeleton (K := K) e r = p := by
     apply Subtype.ext
     apply Subtype.ext
@@ -413,7 +413,7 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
       rw [K.edge_eq_pair e]
       exact Finset.insert_subset_iff.mpr
         ⟨hfirst, Finset.singleton_subset_iff.mpr hsecond⟩
-    by_cases hr0 : r.1 = 0
+    by_cases hr0 : r.val = 0
     · have hrz : r = z0 := Subtype.ext hr0
       have hpCarrier : G.graphReplacementMap p ∈ J.carrier := by
         rw [← hmapPath, hrz]
@@ -428,7 +428,7 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
         intro s hs hsFace
         have hs0 := edgePathInSupport_parameter_eq_zero_of_mem_face
           f e s hsecond hsFace
-        exact (ne_of_gt (show (0 : ℝ) < s.1 by exact_mod_cast hs.1)) hs0
+        exact (ne_of_gt (show (0 : ℝ) < s.val by exact_mod_cast hs.1)) hs0
       have hz1Exterior : gpath z1 ∈ J.exteriorRegion := by
         simpa only [gpath, z1, J,
           graphReplacementMap_edgePathInOneSkeleton_one] using
@@ -441,14 +441,14 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
             Std.le_refl, and_self, A, z0, z1], hz1Exterior⟩
       have hrA : r ∈ A := by
         constructor
-        · change (0 : ℝ) < r.1
-          exact lt_of_le_of_ne r.2.1 (Ne.symm hr0)
-        · exact r.2.2
+        · change (0 : ℝ) < r.val
+          exact lt_of_le_of_ne r.property.1 (Ne.symm hr0)
+        · exact r.property.2
       have hrExterior := hAExterior hrA
       rw [hmapPath] at hrExterior
       exact Set.disjoint_left.mp J.disjoint_interior_exterior hpInterior hrExterior
   · by_cases hsecond : K.edgeSecond e ∈ K.faceVertices f
-    · by_cases hr1 : r.1 = 1
+    · by_cases hr1 : r.val = 1
       · have hrz : r = z1 := Subtype.ext hr1
         have hpCarrier : G.graphReplacementMap p ∈ J.carrier := by
           rw [← hmapPath, hrz]
@@ -463,7 +463,7 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
           intro s hs hsFace
           have hs1 := edgePathInSupport_parameter_eq_one_of_mem_face
             f e s hfirst hsFace
-          exact (ne_of_lt (show s.1 < (1 : ℝ) by exact_mod_cast hs.2)) hs1
+          exact (ne_of_lt (show s.val < (1 : ℝ) by exact_mod_cast hs.2)) hs1
         have hz0Exterior : gpath z0 ∈ J.exteriorRegion := by
           simpa only [gpath, z0, J,
             graphReplacementMap_edgePathInOneSkeleton_zero] using
@@ -476,9 +476,9 @@ theorem faceFillingsGraphAvoidInteriors_of_verticesAvoid
               zero_lt_one, and_self, A, z0, z1], hz0Exterior⟩
         have hrA : r ∈ A := by
           constructor
-          · exact r.2.1
-          · change r.1 < (1 : ℝ)
-            exact lt_of_le_of_ne r.2.2 hr1
+          · exact r.property.1
+          · change r.val < (1 : ℝ)
+            exact lt_of_le_of_ne r.property.2 hr1
         have hrExterior := hAExterior hrA
         rw [hmapPath] at hrExterior
         exact Set.disjoint_left.mp J.disjoint_interior_exterior hpInterior hrExterior
@@ -528,11 +528,11 @@ theorem disjoint_facePolygonalCircle_interiors
       (K.facePolygonalCircle (G := G) f).carrier := by
     intro hwCarrierF
     obtain ⟨p, hpw, hpmap⟩ := graphReplacementMap_vertex (G := G) w
-    have hpFace : p.1 ∈ faceInSupport (K := K) f :=
+    have hpFace : p.val ∈ faceInSupport (K := K) f :=
       mem_faceInSupport_of_graphReplacement_mem_facePolygonalCircle
         (G := G) f p (by simpa only [hpmap] using hwCarrierF)
     rw [K.faceInSupport_eq_preimage] at hpFace
-    change p.1.1 ∈ K.faceCarrier f at hpFace
+    change p.val.val ∈ K.faceCarrier f at hpFace
     have hwFace : K.vertexPoint w ∈ K.faceCarrier f := by
       rw [hpw] at hpFace
       exact hpFace
@@ -555,7 +555,7 @@ theorem cellwiseCompatibility_of_control
     (hregion : ∀ f : K.Face,
       (K.facePolygonalCircle (G := G) f).closedRegion ⊆ G.region)
     (hloc : LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion}) :
     K.CellwiseCompatibility G := by
   have hvertices := faceFillingsVerticesAvoidClosedRegions_of_control
@@ -580,7 +580,7 @@ theorem cellwiseCompatibility_of_facewise_close
     (hregion : ∀ f : K.Face,
       (K.facePolygonalCircle (G := G) f).closedRegion ⊆ G.region)
     (hloc : LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion}) :
     K.CellwiseCompatibility G := by
   have hvertices := faceFillingsVerticesAvoidClosedRegions_of_close
@@ -609,12 +609,12 @@ theorem cellwiseCompatibility_of_comparison
       comp f p ∈ Metric.cthickening (faceVertexSeparationRadius G f / 2)
         (G.map '' faceInSupport (K := K) f))
     (hclose : ∀ (f : K.Face) (q : StandardFaceBoundary),
-      dist (G.graphReplacementMap (K.faceBoundaryLift f q)) (comp f q.1) <
+      dist (G.graphReplacementMap (K.faceBoundaryLift f q)) (comp f q.val) <
         faceVertexSeparationRadius G f / 2)
     (hregion : ∀ f : K.Face,
       (K.facePolygonalCircle (G := G) f).closedRegion ⊆ G.region)
     (hloc : LocallyFinite fun f : K.Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         (K.facePolygonalCircle (G := G) f).closedRegion}) :
     K.CellwiseCompatibility G := by
   have hvertices := faceFillingsVerticesAvoidClosedRegions_of_comparison

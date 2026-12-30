@@ -135,7 +135,7 @@ def puncturedOfSeed (s : Node) (x : ClopenTransversalSeed.Punctured) : Punctured
 theorem continuous_puncturedOfSeed (s : Node) : Continuous (puncturedOfSeed s) :=
   (((isometry_ofSeed s).continuous.comp
     ClopenTransversalSeed.normalizedHomeomorph.symm.continuous).comp
-      continuous_subtype_val).subtype_mk _
+      continuous_subtypeVal).subtype_mk _
 
 /-- Every punctured-tree point lies in a punctured seed. -/
 theorem exists_puncturedOfSeed (x : PuncturedTree) :
@@ -155,7 +155,7 @@ theorem exists_puncturedOfSeed (x : PuncturedTree) :
 theorem isEmbedding_puncturedOfSeed (s : Node) : IsEmbedding (puncturedOfSeed s) := by
   apply IsEmbedding.of_comp (f := puncturedOfSeed s) (g := Subtype.val)
   · exact continuous_puncturedOfSeed s
-  · exact continuous_subtype_val
+  · exact continuous_subtypeVal
   · exact ((isometry_ofSeed s).isEmbedding.comp
       ClopenTransversalSeed.normalizedHomeomorph.symm.isEmbedding).comp IsEmbedding.subtypeVal
 
@@ -180,7 +180,7 @@ theorem range_puncturedOfSeed (s : Node) : range (puncturedOfSeed s) =
 /-- Punctured seed copies are closed in the punctured tree. -/
 theorem isClosed_range_puncturedOfSeed (s : Node) : IsClosed (range (puncturedOfSeed s)) := by
   rw [range_puncturedOfSeed]
-  exact (isClosed_range_ofSeed s).preimage continuous_subtype_val
+  exact (isClosed_range_ofSeed s).preimage continuous_subtypeVal
 
 /-- Punctured seed copies cover the punctured tree. -/
 theorem iUnion_range_puncturedOfSeed : ⋃ s, range (puncturedOfSeed s) =
@@ -192,6 +192,6 @@ theorem iUnion_range_puncturedOfSeed : ⋃ s, range (puncturedOfSeed s) =
 /-- The punctured seed cover is locally finite. -/
 theorem locallyFinite_puncturedOfSeed : LocallyFinite (fun s ↦ range (puncturedOfSeed s)) := by
   simp only [range_puncturedOfSeed]
-  exact locallyFinite_ofSeed.preimage_continuous continuous_subtype_val
+  exact locallyFinite_ofSeed.preimage_continuous continuous_subtypeVal
 
 end TopologyByExample.ClopenDispersionTree

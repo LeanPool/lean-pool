@@ -59,7 +59,7 @@ theorem puncturedMarkoffTransitiveAt_of_maximalOrbit_frontier
       corvajaZannierCorollaryTwoSafeCoefficient *
         ((p - 1).divisors.card + (p + 1).divisors.card) * d < p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ maximalCoordinateRotationOrder z.1 →
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z) :
     PuncturedMarkoffTransitiveAt p := by
@@ -71,7 +71,7 @@ theorem puncturedMarkoffTransitiveAt_of_maximalOrbit_frontier
     intro x
     by_contra hcx
     let orderMeasure : PuncturedMarkoffSurface (ZMod p) → ℕ := fun w =>
-      maximalCoordinateRotationOrder (normalizedPuncturedPoint w).1
+      maximalCoordinateRotationOrder (normalizedPuncturedPoint w).val
     let orbitFinset := (puncturedGammaOrbit x).toFinite.toFinset
     have hxMem : x ∈ orbitFinset := by
       have hxOrbit : x ∈ puncturedGammaOrbit x := samePuncturedComponent_refl x
@@ -89,12 +89,12 @@ theorem puncturedMarkoffTransitiveAt_of_maximalOrbit_frontier
       change w ∈ puncturedGammaOrbit x at hw
       simpa [orbitFinset] using hw
     have hdPos : 0 < d := by
-      have hfirstPos : 0 < rotationOrder (normalizedPuncturedPoint z).1.u1 :=
+      have hfirstPos : 0 < rotationOrder (normalizedPuncturedPoint z).val.u1 :=
         rotationOrder_pos _
       exact hfirstPos.trans_le <| by
         simpa [d, orderMeasure] using
           rotationOrder_first_le_maximalCoordinateRotationOrder
-            (normalizedPuncturedPoint z).1
+            (normalizedPuncturedPoint z).val
     have hnotBaseZ : ¬ SameNormalizedComponent
         (normalizedPuncturedPoint c) (normalizedPuncturedPoint z) := by
       intro hcz
@@ -122,12 +122,12 @@ theorem puncturedMarkoffTransitiveAt_of_maximalOrbit_frontier
         change w ∈ puncturedGammaOrbit x
         simpa [orbitFinset] using hwFinset
       have hwMax := hmax w hw
-      have hfirst : rotationOrder (normalizedPuncturedPoint w).1.u1 ≤ d :=
+      have hfirst : rotationOrder (normalizedPuncturedPoint w).val.u1 ≤ d :=
         (rotationOrder_first_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPoint w).1).trans hwMax
-      have hsecond : rotationOrder (normalizedPuncturedPoint w).1.u2 ≤ d :=
+          (normalizedPuncturedPoint w).val).trans hwMax
+      have hsecond : rotationOrder (normalizedPuncturedPoint w).val.u2 ≤ d :=
         (rotationOrder_second_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPoint w).1).trans hwMax
+          (normalizedPuncturedPoint w).val).trans hwMax
       change w ∈ puncturedMarkoffPointsWithSmallFirstTwoRotationOrders p (d + 1)
       rw [puncturedMarkoffPointsWithSmallFirstTwoRotationOrders,
         mem_originalPuncturedFinsetOfNormalized_iff,
@@ -169,9 +169,9 @@ theorem puncturedMarkoffTransitiveAt_of_maximalOrbit_frontier
       rw [normalizedPuncturedPoint_smul]
       exact hg
     have hwMax := hmax w hwComponent
-    change maximalCoordinateRotationOrder (normalizedPuncturedPoint w).1 ≤ d at hwMax
+    change maximalCoordinateRotationOrder (normalizedPuncturedPoint w).val ≤ d at hwMax
     rw [hwNormalized] at hwMax
-    have hincrease' : d < maximalCoordinateRotationOrder y.1 := by
+    have hincrease' : d < maximalCoordinateRotationOrder y.val := by
       simpa [d, orderMeasure] using hincrease
     exact (not_lt_of_ge hwMax) hincrease'
   intro a b
@@ -227,12 +227,12 @@ theorem puncturedMarkoffTransitiveAt_of_explicitCutoff
     exact explicit_middleGame_corvajaZannier_linearBound hp hUpper
   · intro z hzLarge
     have hcoordinate :
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u1 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u2 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u3 := by
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u1 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u2 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u3 := by
       by_contra hsmall
       push Not at hsmall
-      have hmaxSmall : (maximalCoordinateRotationOrder z.1 : ℝ) <
+      have hmaxSmall : (maximalCoordinateRotationOrder z.val : ℝ) <
           (p : ℝ) ^ (5 / 6 : ℝ) := by
         rw [maximalCoordinateRotationOrder, Nat.cast_max, Nat.cast_max]
         exact max_lt hsmall.1 (max_lt hsmall.2.1 hsmall.2.2)
@@ -298,12 +298,12 @@ theorem puncturedMarkoffTransitiveAt_of_preliminaryCutoff
     exact preliminary_middleGame_corvajaZannier_linearBound hp hUpper
   · intro z hzLarge
     have hcoordinate :
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u1 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u2 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u3 := by
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u1 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u2 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u3 := by
       by_contra hsmall
       push Not at hsmall
-      have hmaxSmall : (maximalCoordinateRotationOrder z.1 : ℝ) <
+      have hmaxSmall : (maximalCoordinateRotationOrder z.val : ℝ) <
           (p : ℝ) ^ (5 / 6 : ℝ) := by
         rw [maximalCoordinateRotationOrder, Nat.cast_max, Nat.cast_max]
         exact max_lt hsmall.1 (max_lt hsmall.2.1 hsmall.2.2)

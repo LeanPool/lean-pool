@@ -82,7 +82,7 @@ theorem exists_controlled_subspace_correction_polynomials
       have hz : q (coefficients P α) - q (coefficients small α) -
           q (coefficients rational α) = 0 := by
         have hz := (realQuotientCoordinateMap_eq_zero_iff f _).mpr (hsplit α)
-        simpa only [map_sub, Finsupp.sub_apply] using hz
+        simpa only [map_sub, sub_apply] using hz
       have heq : (fun i n => (subspaceQuotientMatrix e f i n : ℝ)) *ᵥ v =
           q (coefficients small α) + q (coefficients rational α) := by
         rw [subspaceQuotientMatrix_real_apply, hv]
@@ -121,17 +121,17 @@ theorem exists_controlled_subspace_correction_polynomials
   · intro α
     rw [realification_inf]
     refine ⟨?_, ?_⟩
-    · simp only [map_sub, Finsupp.sub_apply, hAc, hBc]
+    · simp only [map_sub, sub_apply, hAc, hBc]
       exact (E.baseChange ℝ).sub_mem
         ((E.baseChange ℝ).sub_mem (hPE α) (bracketSystemLift_mem e _))
         (bracketSystemLift_mem e _)
     · apply (realQuotientCoordinateMap_eq_zero_iff f _).mp
-      simp only [map_sub, Finsupp.sub_apply, hAc, hBc]
+      simp only [map_sub, sub_apply, hAc, hBc]
       change q (coefficients P α) - q (bracketSystemLift e (C (q (coefficients small α)))) -
         q (bracketSystemLift e (C (q (coefficients rational α)))) = 0
       rw [(hcoeff α).1, (hcoeff α).2.1]
       have hz := (realQuotientCoordinateMap_eq_zero_iff f _).mpr (hsplit α)
-      simpa only [map_sub, Finsupp.sub_apply] using hz
+      simpa only [map_sub, sub_apply] using hz
 
 end Erdos3
 

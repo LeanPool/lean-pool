@@ -123,7 +123,7 @@ theorem mk_derivedSet_le (S : Set Ordinal) : #(derivedSet S) ≤ #S := by
   /- `f` sends each accumulation point of `S` to the smallest element of `S` above it,
   if it exists. This is an injection from the accumulation points to `Option S`. -/
   let f : derivedSet S → Option S := fun δ ↦ if h : (S ∩ Ioi δ).Nonempty then
-    some ⟨sInf (S ∩ Ioi δ.1), inter_subset_left (csInf_mem h)⟩
+    some ⟨sInf (S ∩ Ioi δ.val), inter_subset_left (csInf_mem h)⟩
     else none
   suffices hf : Function.Injective f by
     convert mk_le_of_injective hf using 1
@@ -134,27 +134,27 @@ theorem mk_derivedSet_le (S : Set Ordinal) : #(derivedSet S) ≤ #S := by
   apply Subtype.ext
   -- Helper: derive a contradiction when `a.1 < b.1` (in any LT instance) and `f a = f b`.
   suffices aux : ∀ (a b : derivedSet S),
-      (a.1 < b.1 : Prop) → f a = f b → a.1 = b.1 by
-    rcases lt_trichotomy a.1 b.1 with h | h | h
+      (a.val < b.val : Prop) → f a = f b → a.val = b.val by
+    rcases lt_trichotomy a.val b.val with h | h | h
     · exact aux a b h hab
     · exact h
     · exact (aux b a h hab.symm).symm
   clear hab a b
   intro a b altb hab
   exfalso
-  by_cases ha : (S ∩ Ioi a.1).Nonempty
-  · by_cases hb : (S ∩ Ioi b.1).Nonempty
+  by_cases ha : (S ∩ Ioi a.val).Nonempty
+  · by_cases hb : (S ∩ Ioi b.val).Nonempty
     · unfold f at hab
       rw [dite_eq_left ha, dite_eq_left hb, Option.some_inj] at hab
-      have heq : sInf (S ∩ Ioi a.1) = sInf (S ∩ Ioi b.1) := congrArg Subtype.val hab
-      have blt : b.1 ≤ sInf (S ∩ Ioi b.1) := le_csInf hb fun _ ⟨_, h⟩ ↦ h.le
-      obtain ⟨x, hx⟩ := IsAccPt.forall_lt b.2 a.1 altb
-      have hkey : sInf (S ∩ Ioi a.1) < b.1 :=
+      have heq : sInf (S ∩ Ioi a.val) = sInf (S ∩ Ioi b.val) := congrArg Subtype.val hab
+      have blt : b.val ≤ sInf (S ∩ Ioi b.val) := le_csInf hb fun _ ⟨_, h⟩ ↦ h.le
+      obtain ⟨x, hx⟩ := IsAccPt.forall_lt b.property a.val altb
+      have hkey : sInf (S ∩ Ioi a.val) < b.val :=
         csInf_lt_of_lt (a := x) (OrderBot.bddBelow _) ⟨hx.1, hx.2.1⟩ hx.2.2
       exact lt_irrefl _ (lt_of_lt_of_le (heq ▸ hkey) blt)
     · unfold f at hab
       simp_all
-  · obtain ⟨x, hx⟩ := IsAccPt.forall_lt b.2 a.1 altb
+  · obtain ⟨x, hx⟩ := IsAccPt.forall_lt b.property a.val altb
     exact ha ⟨x, ⟨hx.1, hx.2.1⟩⟩
 
 

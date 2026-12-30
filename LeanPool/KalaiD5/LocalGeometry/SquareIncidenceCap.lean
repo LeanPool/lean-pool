@@ -174,15 +174,15 @@ private theorem finsum_eq_natCard_bipyramids_add_weight {X : Set E}
       (Nat.card {K : Face X // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} : ℤ) +
       ∑ K : {K : Face X // K.rank = 4},
-        (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-          (extremePoints ℝ (K.1 : Set E)).ncard) -
-          if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-            Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0) := by
+        (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+          (extremePoints ℝ (K.val : Set E)).ncard) -
+          if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+            Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0) := by
   have h : (Nat.card {K : Face X // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
       Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} : ℤ) =
       ∑ K : {K : Face X // K.rank = 4},
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
     rw [Finset.sum_boole, Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter
       (fun K : Face X ↦ K.rank = 4) fun K : Face X ↦ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6).symm, Nat.card_eq_fintype_card,
@@ -203,17 +203,17 @@ private theorem squareCount_eq_card_filter {X : Set E} {K : Face X} (hK : K.rank
       (extremePoints ℝ (D : Set E)).ncard = 4} = (𝒮.filter fun C ↦ C ≤ K).card := by
     rw [← Fintype.card_coe, ← Nat.card_eq_fintype_card]
     refine Nat.card_congr
-      { toFun := fun D ↦ ⟨K.ofFace D.1, ?_⟩
-        invFun := fun C ↦ ⟨⟨C.1, C.1.isFaceOf.of_subset K.isFaceOf
-          (Finset.mem_filter.1 C.2).2⟩, ?_, ?_⟩
+      { toFun := fun D ↦ ⟨K.ofFace D.val, ?_⟩
+        invFun := fun C ↦ ⟨⟨C.val, C.val.isFaceOf.of_subset K.isFaceOf
+          (Finset.mem_filter.1 C.property).2⟩, ?_, ?_⟩
         left_inv := fun D ↦ rfl
         right_inv := fun C ↦ rfl }
-    · refine Finset.mem_filter.2 ⟨(h𝒮 _).2 ⟨D.2.1, D.2.2, fun hq ↦ ?_⟩,
-        D.1.isFaceOf.isExtreme.subset⟩
-      have := (hq.2.2 K hK D.1.isFaceOf.isExtreme.subset).1
+    · refine Finset.mem_filter.2 ⟨(h𝒮 _).2 ⟨D.property.1, D.property.2, fun hq ↦ ?_⟩,
+        D.val.isFaceOf.isExtreme.subset⟩
+      have := (hq.2.2 K hK D.val.isFaceOf.isExtreme.subset).1
       omega
-    · exact ((h𝒮 _).1 (Finset.mem_filter.1 C.2).1).1
-    · exact ((h𝒮 _).1 (Finset.mem_filter.1 C.2).1).2.1
+    · exact ((h𝒮 _).1 (Finset.mem_filter.1 C.property).1).1
+    · exact ((h𝒮 _).1 (Finset.mem_filter.1 C.property).1).2.1
   rw [squareCount, hnat]
 
 /-- **Counts for the QQ square analysis**: there are `n` facets of kind (N) and `a` squares shared
@@ -271,14 +271,14 @@ private theorem exists_counts {X : Set E} (hX : PolytopeSet X)
           (extremePoints ℝ (K : Set E)).ncard) -
         (if (extremePoints ℝ (K : Set E)).ncard = 5 ∧
           Nat.card {C : Face (K : Set E) // C.rank = 3} = 6 then 1 else 0) with hwdef
-    have hsub : ∑ K : {K : Face X // K.rank = 4}, w K.1 = ∑ K ∈ F4, w K :=
+    have hsub : ∑ K : {K : Face X // K.rank = 4}, w K.val = ∑ K ∈ F4, w K :=
       (Finset.sum_subtype F4 hF4 w).symm
     rw [show (∑ K : {K : Face X // K.rank = 4},
-        (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-          (extremePoints ℝ (K.1 : Set E)).ncard) -
-          if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-            Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0)) =
-        ∑ K : {K : Face X // K.rank = 4}, w K.1 from rfl, hsub,
+        (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+          (extremePoints ℝ (K.val : Set E)).ncard) -
+          if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+            Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0)) =
+        ∑ K : {K : Face X // K.rank = 4}, w K.val from rfl, hsub,
       ← Finset.sum_filter_add_sum_filter_not F4 P]
     have h1 : F4.filter P = 𝒩 := by
       ext K
@@ -322,9 +322,9 @@ private theorem exists_counts {X : Set E} (hX : PolytopeSet X)
         = Nat.card {K : Face X // K ∈ 𝒩.filter fun K ↦ C ≤ K} := by
           rw [Nat.card_eq_fintype_card, Fintype.card_coe]
       _ ≤ Nat.card {F : Face X // C ≤ F ∧ F.rank = 2 + 2} := by
-          refine Nat.card_le_card_of_injective (fun K ↦ ⟨K.1, ?_⟩) fun K K' h ↦ ?_
-          · obtain ⟨hK, hCK⟩ := Finset.mem_filter.1 K.2
-            exact ⟨hCK, (hN K.1 hK).1⟩
+          refine Nat.card_le_card_of_injective (fun K ↦ ⟨K.val, ?_⟩) fun K K' h ↦ ?_
+          · obtain ⟨hK, hCK⟩ := Finset.mem_filter.1 K.property
+            exact ⟨hCK, (hN K.val hK).1⟩
           · exact Subtype.ext (Subtype.mk.inj h)
       _ = 2 := h2
   -- the double count `∑_{K ∈ 𝒩} j(K) = ∑_{C ∈ 𝒮} m(C)`

@@ -48,13 +48,13 @@ lemma entrySign_eq j a : entrySign o j a = ite ((o + a + min (a - o) j) % 2 = 1)
 /-- The signs at node (i, j) of grid z with offset o: `Data.entrySign` o j on the r (in Z, r+1)
 base indices, and +1 on all added blocks. -/
 def gridSigns j (x : D.GridIndex z i j) :=
-  (D.gridBlockEquiv x).elim (Sum.elim (entrySign o j <| ·.1 + 1 - D.k) 1) 1
+  (D.gridBlockEquiv x).elim (Sum.elim (entrySign o j <| ·.val + 1 - D.k) 1) 1
 
 /-- Doubled parameter at node (i, j), offset o. V: ς, blocks at w_l (l ≤ i), −w_{o+l} (l ≤ j),
 lowered by ½ if i+j is odd. Z: ς + ½, blocks at w_l, −w_{o+l}. Here ς = `Data.rowParameter`,
 w = `Data.w`. -/
 def gridParam j (τ : D.Φ) : HCParam (D.gridSigns z o i j) := fun x ↦
-  let y := (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1) fun (l, b) ↦ 2 * D.w
+  let y := (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.val) fun (l, b) ↦ 2 * D.w
     (l + 1) τ + D.t - 1 - 2 * b) fun (l, b) ↦ D.t - 1 - 2 * (D.w (l + 1 + o) τ + z.toNat) - 2 * b
   bif z then y + 1 else ite ((j + i) % 2 = 1) (y - 1) y
 
@@ -154,7 +154,7 @@ lemma gridSigns_eq_one (h : D.m ≤ j) : D.gridSigns z 0 i j = 1 :=
 lemma hasGap_gridParam z i j (o := 0) (H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j
   τ).HasGap D.h := by constructor <;> norm_cast <;> push_cast [typevec,
   le_abs, reindex_equiv D.gridBlockEquiv.symm, Sum.forall,
-  Int.even_iff] <;> grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j, D.w_add_gap_le τ 0]
+  Int.even_iff] <;> grind -ring [D.card_gridIndex_mod_two z i j, D.w_add_gap_le τ 0]
 
 /-- At the node (m, m) the negated parameter of one grid and the parameter of the other interlace:
 for each x the numbers of entries above x differ by 0 or 1. -/
@@ -176,7 +176,7 @@ lemma gridParam_interlace x : (#{j | x < -D.gridParam true 0 D.m D.m τ j} - #{i
   rw [(by grind : D.r = D.k - 1 + D.m)]; induction D.m
   · simp +contextual [rowParameter, ↓← Nat.lt_sub_iff_add_lt, ← mem_range, mul_sub, -neg_sub,
       C]; grind
-  grind -ring -funext (splits := 40)
+  grind -ring -funext
 
 lemma abs_gridParam_le : i ≤ D.m → j ≤ D.m → ∀ x, |D.gridParam z 0 i j τ x| ≤ ⌈20 * D.b⌉₊ := by
   have : 10 * D.w (2 * D.m) τ ≤ ⌈20 * D.b⌉₊ := by rify; grind [Nat.le_ceil, w_le_two_mul_b]
@@ -209,7 +209,8 @@ lemma paramsCorrespond_first_arrow z (h : i + j < D.m) :
       (D.gridSigns z o 0 j)
       (D.gridSigns z o' 0 j'); P (i + 1) j i (j + 1) ∧ P i (j + 1) (i + 1) j := by
   have g o := D.paramsCorrespond_grid false z o 0 j rfl
-  use fun _ ↦ ⟨(g ..).1.neg, (g ..).2.neg, ?_, ?_⟩, fun _ ↦ ⟨(g ..).2, (g ..).1.neg.neg, ?_, ?_⟩
+  use fun _ ↦ ⟨(g ..).gap.neg, (g ..).gap'.neg, ?_, ?_⟩, fun _ ↦ ⟨(g ..).gap', (g ..).gap.neg.neg,
+      ?_, ?_⟩
     <;> simp_rw [reindex_equiv D.gridBlockEquiv.symm] <;> use Sum.rec (Sum.rec (.inl ⟨.inl <|
     .inl ·, ?_⟩) nofun) (fun (l, y) ↦ (em _).imp (⟨.inr ⟨.rev ⟨l.rev, ·⟩, y⟩, ?_⟩) ?_) <;> push_cast
     [typevec, apply_ite Units.val] <;> grind -linarith [D.card_gridIndex_mod_two z 0 j]

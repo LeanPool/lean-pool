@@ -165,24 +165,24 @@ theorem natCard_squares_base_of_seven (h : IsPyramid Y R a)
   have hterm : ∀ C : {C : Face R // C.rank = 3},
       (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) =
         if (extremePoints ℝ (C : Set E)).ncard = 4 then 1 else 0 := fun C ↦ by
-    have hCP : PolytopeSet (C.1 : Set E) := C.1.isFaceOf.polytopeSet hRP
-    have h2 : finrank ℝ (vectorSpan ℝ (C.1 : Set E)) = 2 :=
-      C.1.finrank_vectorSpan_of_rank_eq_add_one (k := 2) C.2
+    have hCP : PolytopeSet (C.val : Set E) := C.val.isFaceOf.polytopeSet hRP
+    have h2 : finrank ℝ (vectorSpan ℝ (C.val : Set E)) = 2 :=
+      C.val.finrank_vectorSpan_of_rank_eq_add_one (k := 2) C.property
     have hlow := hCP.finrank_vectorSpan_add_one_le_ncard
-      (C.1.nonempty_of_rank_eq_add_one (k := 2) C.2)
+      (C.val.nonempty_of_rank_eq_add_one (k := 2) C.property)
     rw [h2] at hlow
-    have hlt : C.1 < T :=
-      (show C.1 ≤ T from C.1.isFaceOf.isExtreme.subset).lt_of_ne fun he ↦ by
-        have := C.2
+    have hlt : C.val < T :=
+      (show C.val ≤ T from C.val.isFaceOf.isExtreme.subset).lt_of_ne fun he ↦ by
+        have := C.property
         rw [he, hT] at this
         omega
     have hup := ncard_lt_ncard (Face.extremePoints_ssubset_of_lt hRP hlt)
       hRP.extremePoints_finite
-    change (extremePoints ℝ (C.1 : Set E)).ncard < (extremePoints ℝ R).ncard at hup
-    have hC' : (⟨C.1, C.1.isFaceOf.trans h.isFaceOf⟩ : Face Y).rank = 3 :=
-      (Face.rank_eq_of_coe_eq (L := C.1) rfl).trans C.2
+    change (extremePoints ℝ (C.val : Set E)).ncard < (extremePoints ℝ R).ncard at hup
+    have hC' : (⟨C.val, C.val.isFaceOf.trans h.isFaceOf⟩ : Face Y).rank = 3 :=
+      (Face.rank_eq_of_coe_eq (L := C.val) rfl).trans C.property
     have h5C := h5 _ hC'
-    change (extremePoints ℝ (C.1 : Set E)).ncard ≠ 5 at h5C
+    change (extremePoints ℝ (C.val : Set E)).ncard ≠ 5 at h5C
     split_ifs with h4' <;> omega
   have hsum : ∑ᶠ C : {C : Face R // C.rank = 3}, (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) =
       Nat.card {C : Face R // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} := by

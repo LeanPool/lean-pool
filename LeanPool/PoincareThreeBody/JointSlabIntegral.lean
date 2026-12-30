@@ -173,7 +173,7 @@ theorem hasFPowerSeriesOnBall_setIntegral_of_joint_ball_of_measurableSet
       positivity
     · intro degree
       rw [← mul_assoc]
-      apply mul_le_mul_of_nonneg_right _ (pow_nonneg fiberRadius.2 degree)
+      apply mul_le_mul_of_nonneg_right _ (pow_nonneg fiberRadius.val_nonneg degree)
       have hconstant : Integrable
           (fun _ : ℝ ↦ (jointBallFiberCoefficientBound
             jointSeries timeBound degree : ℝ))

@@ -106,7 +106,7 @@ theorem torus_size_phys_Ico {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) {ι κ
         fun t => (Real.fourierChar ((∑ i, (n k i : ℝ) * ξ i) * ((a₀ - xs) + r * t)) : ℂ) := by
       funext t; exact torusCharacter_mk_line (n k) ξ _
     rw [this]
-    exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+    exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hQt : IntervalIntegrable (fun t : ℝ => ‖Q (a₀ + r * t)‖ ^ 2) volume 0 1 := by
     refine (intervalIntegrable_const (c := M ^ 2)).mono_fun ?_ (Filter.Eventually.of_forall
       fun t => ?_)
@@ -181,7 +181,7 @@ theorem continuous_torusG (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs : �
   unfold torusG
   refine (hF.continuous.comp (by fun_prop)).mul
     (continuous_finsetSum _ fun m _ => continuous_const.mul (continuous_const.mul ?_))
-  exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+  exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
 
 theorem measurable_torusGT (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs : ℝ)
     (F : Finset (Ms.alive U)) (α : Ms.alive U → ℂ) (n : Ms.alive U → Fin Ms.zc.dim → ℤ) :
@@ -189,7 +189,7 @@ theorem measurable_torusGT (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs : �
   unfold torusGT
   refine (Ms.continuous_torusG S hδ h xs F α n).measurable.comp ?_
   refine measurable_pi_iff.mpr fun i => ?_
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIco (1 : ℝ) 0).measurable.comp (measurable_pi_apply i))
 
 open Classical in
@@ -204,16 +204,16 @@ theorem torusG_trunc {U : ℤ × ℤ} (h : ℕ) (xs : ℝ) (F : Finset (Ms.alive
       cc v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ τ) (u : Fin Ms.zc.dim → ℝ) :
     ‖Ms.torusG S h xs F α n u - ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
         (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-          (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
+          (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
         torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) (torusMk u)‖ ≤
       τ * ∑ x ∈ F, ‖α x‖ := by
   set w : Fin Ms.zc.dim → ℝ := fun i => (S.Q0 * ModeSchedule.Lh h) * u i + Ms.zc.θ i * xs
     with hw
-  set Wt : ℂ := ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+  set Wt : ℂ := ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
       (Real.fourierChar (∑ i, (n m i : ℝ) * u i) : ℂ)) with hWt
   have hsum : ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
       (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
+        (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
       torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) (torusMk u) =
       (∑ v ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)),
         cc v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)) * Wt := by
@@ -281,8 +281,8 @@ open Classical in
 /-- Modes of two different selected groups lie in different minimal CURRENT components. -/
 theorem selComps_not_mem {b : ℤ} {J : ℤ × ℤ} {F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K)))}
     {D D' : Finset Ms.Md} (hD : D ∈ Ms.selComps S hA b J F) (hD' : D' ∈ Ms.selComps S hA b J F)
-    (hne : D ≠ D') {a a' : Ms.alive (ancAt Gd J (b - 4 * S.K))} (ha : a.1 ∈ D)
-    (ha' : a'.1 ∈ D') : a' ∉ (Ms.blockComps S hA b J).F 0 a := by
+    (hne : D ≠ D') {a a' : Ms.alive (ancAt Gd J (b - 4 * S.K))} (ha : a.val ∈ D)
+    (ha' : a'.val ∈ D') : a' ∉ (Ms.blockComps S hA b J).F 0 a := by
   set C := Ms.blockComps S hA b J
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hD
   obtain ⟨x', -, rfl⟩ := Finset.mem_image.mp hD'
@@ -418,34 +418,34 @@ theorem torusGT_eLpNorm_le (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs : �
       cc v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ τ)
     (V : Submodule ℚ (Fin Ms.zc.dim → ℚ)) :
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
-        Ms.torusGT S h xs F α n x.1) 2
+        Ms.torusGT S h xs F α n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal ≤
       (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
         ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
           (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-            (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-          torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.1) 2
+            (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+          torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal +
         τ * ∑ x ∈ F, ‖α x‖ := by
   have hg : Continuous fun x : torusAnnihilator (rationalIntegerIntersection V) =>
       ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
         (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-          (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-        torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.1 :=
+          (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+        torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.val :=
     continuous_finsetSum _ fun p _ => continuous_const.mul
-      ((continuous_torusCharacter _).comp continuous_subtype_val)
+      ((continuous_torusCharacter _).comp continuous_subtypeVal)
   refine eLpNorm_two_toReal_le_add
-    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtype_coe).aestronglyMeasurable
+    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtypeVal).aestronglyMeasurable
     hg.aestronglyMeasurable
     (B := ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
       ‖cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))‖)
+        (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))‖)
     (fun x => (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => ?_))
     (mul_nonneg hτ0 (Finset.sum_nonneg fun _ _ => norm_nonneg _)) (fun x => ?_)
   · rw [norm_mul, norm_torusCharacter, mul_one]
-  · choose w hw using fun i => QuotientAddGroup.mk_surjective (x.1 i)
-    have hx : x.1 = torusMk w := funext fun i => (hw i).symm
-    change ‖Ms.torusGT S h xs F α n x.1‖ ≤ _
+  · choose w hw using fun i => QuotientAddGroup.mk_surjective (x.val i)
+    have hx : x.val = torusMk w := funext fun i => (hw i).symm
+    change ‖Ms.torusGT S h xs F α n x.val‖ ≤ _
     rw [hx, torusGT_mk]
     have h1 := (abs_norm_sub_norm_le _ _).trans (Ms.torusG_trunc S h xs F α n K cc hccT w)
     linarith [(abs_le.mp h1).2]
@@ -463,7 +463,7 @@ theorem selComps_cell_energy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.
     (hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0) (hεw : ∀ m, S.Dstar⁻¹ ≤ Ms.L.εM m)
     (hcard : ((Ms.alive (ancAt Gd J (b - 4 * S.K))).card : ℝ) ≤ S.Dstar)
     (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K)))) (c : Ms.Md → ℂ) :
-    ∫ y in dyadicGridCell Gd I.1 I.2, ‖∑ x ∈ F, c x.1 * Ms.wave x.1 y‖ ^ 2 ≤
+    ∫ y in dyadicGridCell Gd I.1 I.2, ‖∑ x ∈ F, c x.val * Ms.wave x.val y‖ ^ 2 ≤
       2 * ∑ E ∈ Ms.selComps S hA b J F, ‖∑ m ∈ E, c m • Ms.cellMode I m‖ ^ 2 := by
   have hDp : 0 < S.Dstar := by linarith
   have hΞ : 0 < S.Ξ := pow_pos hDp 1000
@@ -497,7 +497,8 @@ theorem selComps_cell_energy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.
     rw [Finset.card_map] at this
     exact_mod_cast this
   have hw := Ms.wave_sum_le_cellMode I (F.map ⟨Subtype.val, Subtype.val_injective⟩) c
-  have hQ' : ∀ y, ∑ x ∈ F, c x.1 * Ms.wave x.1 y = ∑ m ∈ F.map ⟨Subtype.val, Subtype.val_injective⟩,
+  have hQ' : ∀ y, ∑ x ∈ F, c x.val * Ms.wave x.val y =
+      ∑ m ∈ F.map ⟨Subtype.val, Subtype.val_injective⟩,
       c m * Ms.wave m y := fun y => by rw [Finset.sum_map]; rfl
   simp_rw [hQ']
   refine hw.trans ?_
@@ -509,11 +510,11 @@ open Classical in
 /-- The coefficient sum of the selected modes is the sum over the selected groups. -/
 theorem sum_norm_selComps (b : ℤ) (J : ℤ × ℤ) (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K))))
     (c : Ms.Md → ℂ) :
-    ∑ x ∈ F, ‖c x.1‖ = ∑ E ∈ Ms.selComps S hA b J F, ∑ m ∈ E, ‖c m‖ := by
+    ∑ x ∈ F, ‖c x.val‖ = ∑ E ∈ Ms.selComps S hA b J F, ∑ m ∈ E, ‖c m‖ := by
   have hdisj : ((Ms.selComps S hA b J F : Finset (Finset Ms.Md)) :
       Set (Finset Ms.Md)).PairwiseDisjoint id :=
     fun E hE E' hE' hne => Ms.selComps_disjoint S hA hE hE' hne
-  have h1 : ∑ x ∈ F, ‖c x.1‖ = ∑ m ∈ F.map ⟨Subtype.val, Subtype.val_injective⟩, ‖c m‖ := by
+  have h1 : ∑ x ∈ F, ‖c x.val‖ = ∑ m ∈ F.map ⟨Subtype.val, Subtype.val_injective⟩, ‖c m‖ := by
     rw [Finset.sum_map]; rfl
   rw [h1, ← Ms.selComps_biUnion S hA b J F, Finset.sum_biUnion hdisj]
   rfl
@@ -661,10 +662,10 @@ theorem torus_size_of_dichotomy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 *
     (hn : ∀ x ∈ Fsel, ∀ i, |(n x i : ℝ)| ≤ S.Dstar * S.Eh h')
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell Gd I.1 I.2) (ph : ℝ → ℂ) (hph : ∀ y, ‖ph y‖ = 1)
     (hform : ∀ y ∈ dyadicGridCell Gd I.1 I.2,
-      ‖∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y - ph y * Ms.torusG S h' xs Fsel (fun x => c x.1) n
-        (fun i => Ms.torusξ S h' i * (y - xs))‖ ≤ (S.Dstar ^ 150)⁻¹ * ∑ x ∈ Fsel, ‖c x.1‖) :
+      ‖∑ x ∈ Fsel, c x.val * Ms.wave x.val y - ph y * Ms.torusG S h' xs Fsel (fun x => c x.val) n
+        (fun i => Ms.torusξ S h' i * (y - xs))‖ ≤ (S.Dstar ^ 150)⁻¹ * ∑ x ∈ Fsel, ‖c x.val‖) :
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
-        Ms.torusGT S h' xs Fsel (fun x => c x.1) n x.1) 2
+        Ms.torusGT S h' xs Fsel (fun x => c x.val) n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal ≤
       6 * Real.sqrt (∑ E ∈ Ms.selComps S hA b J Fsel,
         (‖∑ m ∈ E, c m • Ms.cellMode I m‖ / Real.sqrt (dyadicGridLength Gd I.1) +
@@ -678,11 +679,11 @@ theorem torus_size_of_dichotomy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 *
   have hτ0 : 0 ≤ cutTail Ms.zc.dim Ms.δc Kf := cutTail_nonneg _ hδ Kf
   have hτ : cutTail Ms.zc.dim Ms.δc Kf ≤ (S.Dstar ^ 300)⁻¹ := cutTail_le_of_Kf _ hδ hDp hKf
   have hcN : cutNorm Ms.zc.dim Ms.δc ≤ S.Dstar := (cutNorm_le_gaugeSqNorm _ hδ).trans hDg
-  have hstep1 := Ms.torusGT_eLpNorm_le S hδ h' xs Fsel (fun x => c x.1) n Kf cc hτ0 hccT V
+  have hstep1 := Ms.torusGT_eLpNorm_le S hδ h' xs Fsel (fun x => c x.val) n Kf cc hτ0 hccT V
   obtain ⟨htiny, hhuge⟩ := Ms.trunc_tiny_huge S hA hBA hQB hD1 h' Fsel n hn V hT hr hdich
   -- the selected groups
   set s := Ms.selComps S hA b J Fsel with hs_def
-  set Sα := ∑ x ∈ Fsel, ‖c x.1‖ with hSα
+  set Sα := ∑ x ∈ Fsel, ‖c x.val‖ with hSα
   have hSαs : Sα = ∑ E ∈ s, ∑ m ∈ E, ‖c m‖ := Ms.sum_norm_selComps S hA b J Fsel c
   have hFcard : (Fsel.card : ℝ) ≤ S.Dstar := by
     refine le_trans ?_ hcard
@@ -706,31 +707,31 @@ theorem torus_size_of_dichotomy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 *
   -- the pointwise comparison along the cell line
   have hpt : ∀ y ∈ Set.Ico a₀ (a₀ + r), ‖∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (Kf + 1)) ×ˢ Fsel,
       (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (c p.2.1 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
+        (c p.2.val * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
       torusCharacter (((S.Q0 * 6 ^ h' : ℕ) : ℤ) • p.1 + n p.2)
         (torusMk fun i => Ms.torusξ S h' i * (y - xs))‖ ≤
-      ‖∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y‖ +
+      ‖∑ x ∈ Fsel, c x.val * Ms.wave x.val y‖ +
         ((S.Dstar ^ 150)⁻¹ + cutTail Ms.zc.dim Ms.δc Kf) * Sα := by
     intro y hy
-    have h1 := (abs_norm_sub_norm_le _ _).trans (Ms.torusG_trunc S h' xs Fsel (fun x => c x.1) n
+    have h1 := (abs_norm_sub_norm_le _ _).trans (Ms.torusG_trunc S h' xs Fsel (fun x => c x.val) n
       Kf cc hccT (fun i => Ms.torusξ S h' i * (y - xs)))
     have h2 := hform y hy
     rw [norm_sub_rev] at h2
-    have e : ‖Ms.torusG S h' xs Fsel (fun x => c x.1) n (fun i => Ms.torusξ S h' i * (y - xs))‖ =
-        ‖ph y * Ms.torusG S h' xs Fsel (fun x => c x.1) n
+    have e : ‖Ms.torusG S h' xs Fsel (fun x => c x.val) n (fun i => Ms.torusξ S h' i * (y - xs))‖ =
+        ‖ph y * Ms.torusG S h' xs Fsel (fun x => c x.val) n
           (fun i => Ms.torusξ S h' i * (y - xs))‖ := by
       rw [norm_mul, hph, one_mul]
-    have h3 := norm_le_insert' (ph y * Ms.torusG S h' xs Fsel (fun x => c x.1) n
-      (fun i => Ms.torusξ S h' i * (y - xs))) (∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y)
+    have h3 := norm_le_insert' (ph y * Ms.torusG S h' xs Fsel (fun x => c x.val) n
+      (fun i => Ms.torusξ S h' i * (y - xs))) (∑ x ∈ Fsel, c x.val * Ms.wave x.val y)
     rw [← e] at h3
     linarith [(abs_le.mp h1).1]
   -- the cell-average budget
   set! aE : Finset Ms.Md → ℝ := fun E => ‖∑ m ∈ E, c m • Ms.cellMode I m‖ / Real.sqrt r with haE
   have haE0 : ∀ E, 0 ≤ aE E := fun E => div_nonneg (norm_nonneg _) (Real.sqrt_nonneg _)
-  have hXA : 2 * (r⁻¹ * ∫ y in a₀..a₀ + r, ‖∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y‖ ^ 2) +
+  have hXA : 2 * (r⁻¹ * ∫ y in a₀..a₀ + r, ‖∑ x ∈ Fsel, c x.val * Ms.wave x.val y‖ ^ 2) +
       2 * (((S.Dstar ^ 150)⁻¹ + cutTail Ms.zc.dim Ms.δc Kf) * Sα) ^ 2 ≤
       2 * ∑ E ∈ s, (2 * (aE E + (S.Dstar ^ 30)⁻¹ * ∑ m ∈ E, ‖c m‖)) ^ 2 := by
-    have h1 : r⁻¹ * ∫ y in a₀..a₀ + r, ‖∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y‖ ^ 2 ≤
+    have h1 : r⁻¹ * ∫ y in a₀..a₀ + r, ‖∑ x ∈ Fsel, c x.val * Ms.wave x.val y‖ ^ 2 ≤
         2 * ∑ E ∈ s, aE E ^ 2 := by
       have haE2 : ∀ E, aE E ^ 2 = ‖∑ m ∈ E, c m • Ms.cellMode I m‖ ^ 2 / r := fun E => by
         simp only [haE]; rw [div_pow, Real.sq_sqrt hr.le]
@@ -752,11 +753,11 @@ theorem torus_size_of_dichotomy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 *
     linarith only [hfl1, h1, h3, h4]
   have hcS : ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (Kf + 1)) ×ˢ Fsel,
       ‖cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (c p.2.1 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))‖ ≤
+        (c p.2.val * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))‖ ≤
       ∑ E ∈ s, S.Dstar * ∑ m ∈ E, ‖c m‖ := by
     rw [← Finset.mul_sum, ← hSαs, Finset.sum_product]
     have e : ∀ v, ∑ x ∈ Fsel, ‖cc v * (Real.fourierChar (∑ i, (v i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (c x.1 * (Real.fourierChar (Ms.phase x.1 xs) : ℂ))‖ = ‖cc v‖ * Sα := fun v => by
+        (c x.val * (Real.fourierChar (Ms.phase x.val xs) : ℂ))‖ = ‖cc v‖ * Sα := fun v => by
       rw [hSα, Finset.mul_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
       simp only [norm_mul, Circle.norm_coe, mul_one]
@@ -774,13 +775,13 @@ theorem torus_size_of_dichotomy {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 *
     linarith
   have hP := torus_size_phys_Ico V (frequencyBox Ms.zc.dim (2 ^ (Kf + 1)) ×ˢ Fsel)
     (fun p => cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-        (c p.2.1 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ)))
+        (c p.2.val * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ)))
     (fun p => ((S.Q0 * 6 ^ h' : ℕ) : ℤ) • p.1 + n p.2) (fun i => Ms.torusξ S h' i) hr
     ⟨hxs'.1, hxs'.2.le⟩ (div_pos (mul_pos (by positivity) (by linarith)) hT) htiny hhuge
-    (fun y => ∑ x ∈ Fsel, c x.1 * Ms.wave x.1 y)
-    (Finset.measurable_sum _ fun x _ => measurable_const.mul (Ms.wave_measurable x.1))
+    (fun y => ∑ x ∈ Fsel, c x.val * Ms.wave x.val y)
+    (Finset.measurable_sum _ fun x _ => measurable_const.mul (Ms.wave_measurable x.val))
     (M := Sα) (fun y => (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => by
-      rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Ms.wave_norm_le x.1 y)))
+      rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Ms.wave_norm_le x.val y)))
     hpt s (fun E => 2 * (aE E + (S.Dstar ^ 30)⁻¹ * ∑ m ∈ E, ‖c m‖))
     (fun E => S.Dstar * ∑ m ∈ E, ‖c m‖)
     (fun E _ => mul_nonneg (by norm_num) (add_nonneg (haE0 E)
@@ -805,7 +806,7 @@ component size `σ_F²` of `eq:component-size`. -/
 theorem selComps_sum_le_compSizeSq {b : ℤ} {J : ℤ × ℤ} (I : ℤ × ℤ) {h : ℕ}
     {x : Ms.alive (ancAt Gd J (b - 4 * S.K))} (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K))))
     (hFh : ∀ y ∈ F, y ∈ (Ms.blockComps S hA b J).F h x)
-    (hunit : ∀ y ∈ F, ∀ z ∈ (Ms.blockComps S hA b J).F 0 y, z ∈ F ↔ Ms.IsCoreAt S hA SP b J z.1)
+    (hunit : ∀ y ∈ F, ∀ z ∈ (Ms.blockComps S hA b J).F 0 y, z ∈ F ↔ Ms.IsCoreAt S hA SP b J z.val)
     (c : Ms.Md → ℂ) :
     ∑ E ∈ Ms.selComps S hA b J F,
         (‖∑ m ∈ E, c m • Ms.cellMode I m‖ / Real.sqrt (dyadicGridLength Gd I.1) +
@@ -917,19 +918,19 @@ theorem torus_size {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA CT CK
     (a : (D.Ms l G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel, D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms l G).wave x.1 y -
+      ‖∑ x ∈ Fsel, D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms l G).wave x.val y -
         (Real.fourierChar (((D.Ms l G).cl : ℝ) * centerPhase (D.Ms l G).zc (D.Ms l G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms l G).slope a.1 xs * (y - xs)) : ℂ) *
+          (Real.fourierChar ((D.Ms l G).slope a.val xs * (y - xs)) : ℂ) *
           (D.Ms l G).torusG D.S (h - D.SP.Δ) xs Fsel
-            (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n
+            (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n
             (fun i => (D.Ms l G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel, ‖D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) :
+          ∑ x ∈ Fsel, ‖D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) :
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection
         (tinySpan (fun i => (D.Ms l G).zc.θ i / D.S.Q0) D.SP.Hn
           (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
         (D.Ms l G).torusGT D.S (h - D.SP.Δ) xs Fsel
-          (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n x.1) 2
+          (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection
           (tinySpan (fun i => (D.Ms l G).zc.θ i / D.S.Q0) D.SP.Hn
             (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal ≤
@@ -952,7 +953,7 @@ theorem torus_size {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA CT CK
     (fun k hk => hdich k fun i => (hk i).trans h416) Fsel _ n hn hxs
     (fun y => (Real.fourierChar (((D.Ms l G).cl : ℝ) *
       centerPhase (D.Ms l G).zc (D.Ms l G).ρ y) : ℂ) *
-        (Real.fourierChar ((D.Ms l G).slope a.1 xs * (y - xs)) : ℂ))
+        (Real.fourierChar ((D.Ms l G).slope a.val xs * (y - xs)) : ℂ))
     (fun y => by rw [norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul]) hform
 
 open Classical in
@@ -980,26 +981,26 @@ theorem torus_size_compSize {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj
       y ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).F h m)
     (hunit : ∀ y ∈ Fsel, ∀ z ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1)
       (D.preAt I)).F 0 y, z ∈ Fsel ↔
-        (D.Ms l G).IsCoreAt D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) z.1)
+        (D.Ms l G).IsCoreAt D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) z.val)
     (n : (D.Ms l G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)) →
       Fin (D.Ms l G).zc.dim → ℤ)
     (hn : ∀ x ∈ Fsel, ∀ i, |(n x i : ℝ)| ≤ D.S.Dstar * D.S.Eh (h - D.SP.Δ))
     (a : (D.Ms l G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel, D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms l G).wave x.1 y -
+      ‖∑ x ∈ Fsel, D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms l G).wave x.val y -
         (Real.fourierChar (((D.Ms l G).cl : ℝ) * centerPhase (D.Ms l G).zc (D.Ms l G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms l G).slope a.1 xs * (y - xs)) : ℂ) *
+          (Real.fourierChar ((D.Ms l G).slope a.val xs * (y - xs)) : ℂ) *
           (D.Ms l G).torusG D.S (h - D.SP.Δ) xs Fsel
-            (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n
+            (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n
             (fun i => (D.Ms l G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel, ‖D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) :
+          ∑ x ∈ Fsel, ‖D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) :
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection
         (tinySpan (fun i => (D.Ms l G).zc.θ i / D.S.Q0) D.SP.Hn
           (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
         (D.Ms l G).torusGT D.S (h - D.SP.Δ) xs Fsel
-          (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n x.1) 2
+          (fun x => D.c l G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection
           (tinySpan (fun i => (D.Ms l G).zc.θ i / D.S.Q0) D.SP.Hn
             (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal ≤
@@ -1070,13 +1071,13 @@ slope of the hereditary representative `a_j` at the path point (blueprint lines 
 noncomputable def fourQ (G : bf.Grp) (I : ℤ × ℤ) (xs : ℝ)
     (a : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) :
     ℝ :=
-  ∑ j, (D.Ms j G).slope (a j).1 xs
+  ∑ j, (D.Ms j G).slope (a j).val xs
 
 /-- The four-core test frequency `T = Σ_j j γ_j^*` (blueprint lines 2506-2509). -/
 noncomputable def fourT (G : bf.Grp) (I : ℤ × ℤ) (xs : ℝ)
     (a : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) :
     ℝ :=
-  ∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).1 xs
+  ∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).val xs
 
 /-- The full box `|n|_∞ ≤ B'_{h'} = D_*^5 E_{h'}` of `eq:frequency-box`, as integer vectors. -/
 noncomputable def fullBox (d h' : ℕ) : Finset (Fin d → ℤ) :=
@@ -1344,7 +1345,7 @@ theorem torusG_line_eq {U : ℤ × ℤ} (h : ℕ) (xs : ℝ) (F : Finset (Ms.ali
       ((centerCut Ms.zc Ms.δc Ms.ρ y : ℂ) *
         (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ)) *
       ((Real.fourierChar (s * (y - xs)) : ℂ) *
-        ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)) *
+        ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)) *
           torusCharacter (n x) (torusMk fun i => Ms.zc.θ i / (S.Q0 * (6 ^ h : ℕ)) * (y - xs))) := by
   have hQ' : (0 : ℝ) < S.Q0 := by exact_mod_cast hQ
   have hL : (0 : ℝ) < ModeSchedule.Lh h := pow_pos (by norm_num) h
@@ -1360,9 +1361,9 @@ theorem torusG_line_eq {U : ℤ × ℤ} (h : ℕ) (xs : ℝ) (F : Finset (Ms.ali
     ring
   unfold torusG
   rw [hcut]
-  have hsum : ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+  have hsum : ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
       (Real.fourierChar (∑ i, (n m i : ℝ) * (Ms.torusξ S h i * (y - xs))) : ℂ)) =
-      ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)) *
+      ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)) *
         torusCharacter (n x) (torusMk fun i => Ms.zc.θ i / (S.Q0 * (6 ^ h : ℕ)) * (y - xs)) := by
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [torusCharacter_mk]
@@ -1383,33 +1384,33 @@ theorem trunc_eLpNorm_le_torusGT (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
         ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
           (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-            (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-          torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.1) 2
+            (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+          torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal ≤
       (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
-        Ms.torusGT S h xs F α n x.1) 2
+        Ms.torusGT S h xs F α n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal +
         τ * ∑ x ∈ F, ‖α x‖ := by
   have hP : Continuous fun x : torusAnnihilator (rationalIntegerIntersection V) =>
       ∑ p ∈ frequencyBox Ms.zc.dim (2 ^ (K + 1)) ×ˢ F,
         (cc p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (Ms.zc.θ i * xs)) : ℂ) *
-          (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-        torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.1 :=
+          (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+        torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n p.2) x.val :=
     continuous_finsetSum _ fun p _ => continuous_const.mul
-      ((continuous_torusCharacter _).comp continuous_subtype_val)
+      ((continuous_torusCharacter _).comp continuous_subtypeVal)
   refine eLpNorm_two_toReal_le_add hP.aestronglyMeasurable
-    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtype_coe).aestronglyMeasurable
+    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtypeVal).aestronglyMeasurable
     (B := ∑ x ∈ F, ‖α x‖) (fun x => ?_)
     (mul_nonneg hτ0 (Finset.sum_nonneg fun _ _ => norm_nonneg _)) (fun x => ?_)
-  · change ‖Ms.torusGT S h xs F α n x.1‖ ≤ _
+  · change ‖Ms.torusGT S h xs F α n x.val‖ ≤ _
     unfold torusGT torusG
     rw [norm_mul]
     refine (mul_le_of_le_one_left (norm_nonneg _) (cutoffP_norm_le _ _ _)).trans ?_
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m _ => ?_)
     rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, mul_one, mul_one]
-  · choose w hw using fun i => QuotientAddGroup.mk_surjective (x.1 i)
-    have hx : x.1 = torusMk w := funext fun i => (hw i).symm
-    change _ ≤ ‖Ms.torusGT S h xs F α n x.1‖ + _
+  · choose w hw using fun i => QuotientAddGroup.mk_surjective (x.val i)
+    have hx : x.val = torusMk w := funext fun i => (hw i).symm
+    change _ ≤ ‖Ms.torusGT S h xs F α n x.val‖ + _
     rw [hx, torusGT_mk]
     have h1 := (abs_norm_sub_norm_le _ _).trans (Ms.torusG_trunc S h xs F α n K cc hccT w)
     linarith [(abs_le.mp h1).1]
@@ -1430,7 +1431,7 @@ theorem role_transport (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ : 
         ((centerCut z Ms.δc ρ' y : ℂ) *
           (Real.fourierChar ((Ms.cl : ℝ) * centerPhase z ρ' y) : ℂ)) *
         ((Real.fourierChar (s * (y - xs)) : ℂ) *
-          ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)) *
+          ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)) *
             torusCharacter (n' x) (torusMk fun i => z.θ i / (S.Q0 * (6 ^ h : ℕ)) * (y - xs)))) ∧
       ∀ cc0 : (Fin z.dim → ℤ) → ℂ,
         (∀ w, ‖cutoffP Ms.δc ρ' w - ∑ v ∈ frequencyBox z.dim (2 ^ (K + 1)),
@@ -1439,13 +1440,13 @@ theorem role_transport (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ : 
             (tinySpan (fun i => z.θ i / S.Q0) Hn thr)) =>
           ∑ p ∈ frequencyBox z.dim (2 ^ (K + 1)) ×ˢ F,
             (cc0 p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (z.θ i * xs)) : ℂ) *
-              (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-            torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n' p.2) u.1) 2
+              (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+            torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n' p.2) u.val) 2
           (torusAnnihilatorHaar (rationalIntegerIntersection
             (tinySpan (fun i => z.θ i / S.Q0) Hn thr)))).toReal ≤
         (eLpNorm (fun u : torusAnnihilator (rationalIntegerIntersection
             (tinySpan (fun i => Ms.zc.θ i / S.Q0) Hn thr)) =>
-          Ms.torusGT S h xs F α n u.1) 2
+          Ms.torusGT S h xs F α n u.val) 2
           (torusAnnihilatorHaar (rationalIntegerIntersection
             (tinySpan (fun i => Ms.zc.θ i / S.Q0) Hn thr)))).toReal +
           cutTail z.dim Ms.δc K * ∑ x ∈ F, ‖α x‖ := by
@@ -1669,7 +1670,7 @@ theorem role_four_input (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ :
     (n : Ms.alive U → Fin Ms.zc.dim → ℤ) (K Hn : ℕ) (thr : ℝ) {a₀ r η : ℝ} (hη : 0 ≤ η)
     (s : ℝ)
     (hform : ∀ y ∈ Set.Ico a₀ (a₀ + r),
-      ‖∑ x ∈ F, α x * Ms.wave x.1 y -
+      ‖∑ x ∈ F, α x * Ms.wave x.val y -
         (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ) *
           (Real.fourierChar (s * (y - xs)) : ℂ) *
           Ms.torusG S h xs F α n (fun i => Ms.torusξ S h i * (y - xs))‖ ≤
@@ -1679,13 +1680,13 @@ theorem role_four_input (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ :
       (∀ y ∈ Set.Icc a₀ (a₀ + r), ‖f y - ((centerCut z Ms.δc ρ' y : ℂ) *
         (Real.fourierChar ((Ms.cl : ℝ) * centerPhase z ρ' y) : ℂ)) *
           ((Real.fourierChar (s * (y - xs)) : ℂ) *
-            ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)) *
+            ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)) *
               torusCharacter (n' x) (torusMk fun i => z.θ i / (S.Q0 * (6 ^ h : ℕ)) * (y - xs)))‖ ≤
-        η * ∑ x ∈ F, ‖α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)‖) ∧
+        η * ∑ x ∈ F, ‖α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)‖) ∧
       (∀ y ∈ Set.Icc a₀ (a₀ + r),
-        ‖f y‖ ≤ ∑ x ∈ F, ‖α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)‖) ∧
+        ‖f y‖ ≤ ∑ x ∈ F, ‖α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)‖) ∧
       (Set.Ico a₀ (a₀ + r)).indicator f =
-        (Set.Ico a₀ (a₀ + r)).indicator (fun y => ∑ x ∈ F, α x * Ms.wave x.1 y) ∧
+        (Set.Ico a₀ (a₀ + r)).indicator (fun y => ∑ x ∈ F, α x * Ms.wave x.val y) ∧
       ∀ cc0 : (Fin z.dim → ℤ) → ℂ,
         (∀ w, ‖cutoffP Ms.δc ρ' w - ∑ v ∈ frequencyBox z.dim (2 ^ (K + 1)),
           cc0 v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ cutTail z.dim Ms.δc K) →
@@ -1693,24 +1694,24 @@ theorem role_four_input (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ :
             (tinySpan (fun i => z.θ i / S.Q0) Hn thr)) =>
           ∑ p ∈ frequencyBox z.dim (2 ^ (K + 1)) ×ˢ F,
             (cc0 p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * (z.θ i * xs)) : ℂ) *
-              (α p.2 * (Real.fourierChar (Ms.phase p.2.1 xs) : ℂ))) *
-            torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n' p.2) u.1) 2
+              (α p.2 * (Real.fourierChar (Ms.phase p.2.val xs) : ℂ))) *
+            torusCharacter (((S.Q0 * 6 ^ h : ℕ) : ℤ) • p.1 + n' p.2) u.val) 2
           (torusAnnihilatorHaar (rationalIntegerIntersection
             (tinySpan (fun i => z.θ i / S.Q0) Hn thr)))).toReal ≤
         (eLpNorm (fun u : torusAnnihilator (rationalIntegerIntersection
             (tinySpan (fun i => Ms.zc.θ i / S.Q0) Hn thr)) =>
-          Ms.torusGT S h xs F α n u.1) 2
+          Ms.torusGT S h xs F α n u.val) 2
           (torusAnnihilatorHaar (rationalIntegerIntersection
             (tinySpan (fun i => Ms.zc.θ i / S.Q0) Hn thr)))).toReal +
           cutTail z.dim Ms.δc K * ∑ x ∈ F, ‖α x‖ := by
   obtain ⟨ρ', n', hρ', hn', hline, hnorm⟩ := Ms.role_transport S z hz hδ hQ h xs F α n K Hn thr
-  have hnα : ∀ x : Ms.alive U, ‖α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)‖ = ‖α x‖ :=
+  have hnα : ∀ x : Ms.alive U, ‖α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)‖ = ‖α x‖ :=
     fun x => by rw [norm_mul, Circle.norm_coe, mul_one]
   have hS0 : 0 ≤ ∑ x ∈ F, ‖α x‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hPb : ∀ y, ‖((centerCut z Ms.δc ρ' y : ℂ) *
       (Real.fourierChar ((Ms.cl : ℝ) * centerPhase z ρ' y) : ℂ)) *
         ((Real.fourierChar (s * (y - xs)) : ℂ) *
-          ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.1 xs) : ℂ)) *
+          ∑ x ∈ F, (α x * (Real.fourierChar (Ms.phase x.val xs) : ℂ)) *
             torusCharacter (n' x) (torusMk fun i => z.θ i / (S.Q0 * (6 ^ h : ℕ)) * (y - xs)))‖ ≤
       ∑ x ∈ F, ‖α x‖ := fun y => by
     have hc := centerCut_mem z Ms.δc ρ' y
@@ -1720,14 +1721,14 @@ theorem role_four_input (z : ChartTag) (hz : Ms.zc = z) (hδ : 0 < Ms.δc) (hQ :
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => ?_)
     rw [norm_mul, norm_torusCharacter, mul_one, hnα]
   obtain ⟨f, hfm, hfa, hfb, hind⟩ := cell_input_patch (a₀ := a₀) (r := r)
-    (fun y => ∑ x ∈ F, α x * Ms.wave x.1 y) _
-    (Finset.measurable_sum _ fun x _ => measurable_const.mul (Ms.wave_measurable x.1))
+    (fun y => ∑ x ∈ F, α x * Ms.wave x.val y) _
+    (Finset.measurable_sum _ fun x _ => measurable_const.mul (Ms.wave_measurable x.val))
     (mul_nonneg hη hS0) (fun y hy => by
       have h1 := hform y hy
       rw [hline s y] at h1
       exact h1)
     (fun y => (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => by
-      rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Ms.wave_norm_le x.1 y)))
+      rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Ms.wave_norm_le x.val y)))
     (hPb (a₀ + r))
   refine ⟨ρ', n', f, hρ', hn', hfm, fun y hy => ?_, fun y hy => ?_, hind, hnorm⟩
   · simp_rw [hnα]; exact hfa y hy
@@ -1804,8 +1805,8 @@ theorem Λc_selected_eq {I : ℤ × ℤ} (hI : I ∈ A.cells) (G : bf.Grp)
         (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1)).indicator (f j) =
       (Set.Ico (dyadicGridLeft A.G I.1 I.2)
         (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1)).indicator
-        (fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 *
-          (D.Ms j G).wave x.1 y)) :
+        (fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val *
+          (D.Ms j G).wave x.val y)) :
     fp.Λc I (fun j => D.compSub j G I ((Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩)) =
       localProgressionForm (dyadicGridLength A.G I.1) (A.w I) f := by
   have hr := dyadicGridLength_pos A.G I.1
@@ -1817,8 +1818,8 @@ theorem Λc_selected_eq {I : ℤ × ℤ} (hI : I ∈ A.cells) (G : bf.Grp)
   rw [hind j]
   have e : (fun y => ∑ m ∈ (Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩,
       D.c j G (A.blkStart D.S.K I.1) (D.preAt I) m * (D.Ms j G).wave m y) =
-      fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 *
-        (D.Ms j G).wave x.1 y := funext fun y => Finset.sum_map _ _ _
+      fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val *
+        (D.Ms j G).wave x.val y := funext fun y => Finset.sum_map _ _ _
   rw [e]
   rfl
 
@@ -1846,61 +1847,50 @@ most
 The tiny/huge structure of all expansion frequencies relative to the reference comes from the gap of
 a nonexceptional key of the anchor's successful component (`box_dichotomy`, `expansion_near_far`);
 the kernel sample itself satisfies `|WFourier_s(r q', r t')| ν^J ≤ C_J μ` (`fourK_mu_nu`). -/
-theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA CT CK δs W)
-    (hCA : 1 ≤ CA) (hCT : 4 ≤ CT) (hd2 : 2 ≤ D.S.dmax) (hD : 2 ≤ D.S.Dstar)
-    (hB : 2 ≤ D.S.Bstar) (hQ : 1 ≤ D.S.Q0) (hSP : D.SP = D.S.sideParams δs) {I : ℤ × ℤ}
-    (hI : I ∈ A.cells) (G : bf.Grp) (hz : ∀ j, (D.Ms j G).zc = (D.Ms 0 G).zc)
-    (hdim : (D.Ms 0 G).zc.dim ≤ D.S.dmax) {δ : ℝ} (hδ : 0 < δ) (hδc : ∀ j, (D.Ms j G).δc = δ)
-    (hcl : ∀ j, (D.Ms j G).cl = slotCoeff j) (hρ : ∀ j k, (D.Ms j G).ρ k ∈ Set.Icc (0 : ℝ) 1)
-    (hQC : ∀ a b, ∃ k : ℤ, (D.S.Q0 : ℝ) * ((D.Ms 0 G).zc.C a b : ℝ) = k) {Cm : ℝ}
-    (hCm0 : 0 ≤ Cm) (hCm : ∀ a b, |((D.Ms 0 G).zc.C a b : ℝ)| ≤ Cm) {δ'' : ℝ} (hδ'' : 0 < δ'')
-    {Kt : ℕ} (hQB : (D.S.Q0 : ℝ) * 2 ^ (Kt + 1) ≤ D.S.Bstar) (J : ℕ) {h : ℕ}
-    (hh : h ≤ D.SP.Jst)
-    {m₀ : (D.Ms 0 G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))}
+theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA CT CK δs W) (hCA : 1 ≤
+    CA) (hCT : 4 ≤ CT) (hd2 : 2 ≤ D.S.dmax) (hD : 2 ≤ D.S.Dstar) (hB : 2 ≤ D.S.Bstar) (hQ : 1 ≤
+    D.S.Q0) (hSP : D.SP = D.S.sideParams δs) {I : ℤ × ℤ} (hI : I ∈ A.cells) (G : bf.Grp) (hz : ∀
+    j, (D.Ms j G).zc = (D.Ms 0 G).zc) (hdim : (D.Ms 0 G).zc.dim ≤ D.S.dmax) {δ : ℝ} (hδ : 0 < δ)
+    (hδc : ∀ j, (D.Ms j G).δc = δ) (hcl : ∀ j, (D.Ms j G).cl = slotCoeff j) (hρ : ∀ j k, (D.Ms j
+    G).ρ k ∈ Set.Icc (0 : ℝ) 1) (hQC : ∀ a b, ∃ k : ℤ, (D.S.Q0 : ℝ) * ((D.Ms 0 G).zc.C a b : ℝ) =
+    k) {Cm : ℝ} (hCm0 : 0 ≤ Cm) (hCm : ∀ a b, |((D.Ms 0 G).zc.C a b : ℝ)| ≤ Cm) {δ'' : ℝ} (hδ'' :
+    0 < δ'') {Kt : ℕ} (hQB : (D.S.Q0 : ℝ) * 2 ^ (Kt + 1) ≤ D.S.Bstar) (J : ℕ) {h : ℕ} (hh : h ≤
+    D.SP.Jst) {m₀ : (D.Ms 0 G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))}
     (hgood : ((D.Ms 0 G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).Good D.SP.Δ
-      ((D.Ms 0 G).goodP D.S D.SP (A.blkStart D.S.K I.1)) h m₀)
-    (Fsel : ∀ j, Finset ((D.Ms j G).alive (ancAt A.G (D.preAt I)
-      (A.blkStart D.S.K I.1 - 4 * D.S.K))))
-    (n : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)) →
-      Fin (D.Ms j G).zc.dim → ℤ)
-    (hn : ∀ j, ∀ x ∈ Fsel j, ∀ i, |(n j x i : ℝ)| ≤ D.S.Dstar * D.S.Eh (h - D.SP.Δ))
-    (a : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
-    {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
-    (hform : ∀ j, ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
-        (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms j G).slope (a j).1 xs * (y - xs)) : ℂ) *
-          (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
-            (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
-        (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)
-    (hne : (D.fourRefSet G I xs (h - D.SP.Δ) a).Nonempty) :
-    ‖fp.Λc I (fun j => D.compSub j G I ((Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩))‖ ≤
-      2 * localKernelSupBound κ' * ((4 * (D.S.Dstar ^ 150)⁻¹ +
-          (gaugeErr (D.Ms 0 G).zc.dim δ δ'' +
-            4 * (1 + cutTail (D.Ms 0 G).zc.dim δ Kt) ^ 3 * cutTail (D.Ms 0 G).zc.dim δ Kt +
-            (1 + cutTail (D.Ms 0 G).zc.dim δ Kt) ^ 4 *
-              multTail (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm Kt)) *
-        ∏ j, ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) +
-      (‖fourK (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength A.G I.1) (A.w I) xs
-          (D.fourQ' G I xs (h - D.SP.Δ) a) (D.fourT' G I xs (h - D.SP.Δ) a)‖ *
-        ((1 + multTail (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm Kt) * ∏ j : Fin 4,
-          ((eLpNorm (fun u : torusAnnihilator (rationalIntegerIntersection
-              (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
-                (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
+    ((D.Ms 0 G).goodP D.S D.SP (A.blkStart D.S.K I.1)) h m₀) (Fsel : ∀ j, Finset ((D.Ms j G).alive
+    (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))) (n : ∀ j, (D.Ms j G).alive (ancAt
+    A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)) → Fin (D.Ms j G).zc.dim → ℤ) (hn : ∀ j, ∀
+    x ∈ Fsel j, ∀ i, |(n j x i : ℝ)| ≤ D.S.Dstar * D.S.Eh (h - D.SP.Δ)) (a : ∀ j, (D.Ms j G).alive
+    (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) {xs : ℝ} (hxs : xs ∈
+    dyadicGridCell A.G I.1 I.2) (hform : ∀ j, ∀ y ∈ dyadicGridCell A.G I.1 I.2, ‖∑ x ∈ Fsel j, D.c
+    j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
+    (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
+        (Real.fourierChar ((D.Ms j
+    G).slope (a j).val xs * (y - xs)) : ℂ) * (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j) (fun x
+    => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) (fun i => (D.Ms j G).torusξ D.S (h -
+    D.SP.Δ) i * (y - xs))‖ ≤ (D.S.Dstar ^ 150)⁻¹ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1)
+    (D.preAt I) x.val‖) (hne : (D.fourRefSet G I xs (h - D.SP.Δ) a).Nonempty) : ‖fp.Λc I (fun j =>
+    D.compSub j G I ((Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩))‖ ≤ 2 *
+    localKernelSupBound κ' * ((4 * (D.S.Dstar ^ 150)⁻¹ + (gaugeErr (D.Ms 0 G).zc.dim δ δ'' + 4 *
+    (1 + cutTail (D.Ms 0 G).zc.dim δ Kt) ^ 3 * cutTail (D.Ms 0 G).zc.dim δ Kt + (1 + cutTail (D.Ms
+    0 G).zc.dim δ Kt) ^ 4 * multTail (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm Kt)) * ∏ j, ∑ x ∈ Fsel j,
+    ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) + (‖fourK (dyadicGridLeft A.G I.1 I.2)
+    (dyadicGridLength A.G I.1) (A.w I) xs (D.fourQ' G I xs (h - D.SP.Δ) a) (D.fourT' G I xs (h -
+    D.SP.Δ) a)‖ * ((1 + multTail (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm Kt) * ∏ j : Fin 4, ((eLpNorm (fun
+    u : torusAnnihilator (rationalIntegerIntersection (tinySpan (fun i => (D.Ms j G).zc.θ i /
+    D.S.Q0) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
             (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
-              (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) u.1) 2
+              (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) u.val) 2
             (torusAnnihilatorHaar (rationalIntegerIntersection
               (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
                 (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal +
             cutTail (D.Ms 0 G).zc.dim δ Kt *
-              ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)) +
+              ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)) +
         max ((Real.pi * kerC κ' 0 + 2 * (2 * 4 * (2 * 4 * (2 * Real.pi * 4 *
             kernelDerivBound κ' 0)))) * (D.SP.Tt⁻¹ / ModeSchedule.Lh (h - D.SP.Δ)))
           (kerC κ' J * ((D.SP.Tt / ModeSchedule.Lh (h - D.SP.Δ) - D.U0) ^ J)⁻¹) *
           (multNorm (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm * ∏ j, (cutNorm (D.Ms 0 G).zc.dim δ *
-            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖))) := by
+            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖))) := by
   have hb := blkStart_bounds D.hK I.1 (A := A)
   have hr : 0 < dyadicGridLength A.G I.1 := dyadicGridLength_pos A.G I.1
   have hw := A.adm I hI
@@ -1916,10 +1906,10 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
   -- the roles in the chart of the anchor role
   have hrole := fun j => (D.Ms j G).role_four_input D.S (D.Ms 0 G).zc (hz j)
     ((hδc j).symm ▸ hδ) hQ0 (h - D.SP.Δ) xs (Fsel j)
-    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) Kt D.SP.Hn
+    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) Kt D.SP.Hn
     (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K))
     (a₀ := dyadicGridLeft A.G I.1 I.2) (r := dyadicGridLength A.G I.1) hη
-    ((D.Ms j G).slope (a j).1 xs) (hform j)
+    ((D.Ms j G).slope (a j).val xs) (hform j)
   choose ρ' n' f hρ'e hn'e hfm hfa hfb hind hnorm using hrole
   have hρ'' : ∀ j i, ρ' j i ∈ Set.Icc (0 : ℝ) 1 := fun j i => by
     obtain ⟨k, hk⟩ := hρ'e j i; rw [hk]; exact hρ j k
@@ -1930,17 +1920,15 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
       refine (hn j x hx k).trans (mul_le_mul_of_nonneg_right ?_ hE0)
       calc D.S.Dstar = D.S.Dstar ^ 1 := (pow_one _).symm
         _ ≤ D.S.Dstar ^ 5 := pow_le_pow_right₀ hD1 (by norm_num)
-  have hfa' : ∀ j, ∀ y ∈ Set.Icc (dyadicGridLeft A.G I.1 I.2)
-      (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1),
-      ‖f j y - ((centerCut (D.Ms 0 G).zc δ (ρ' j) y : ℂ) *
-        (Real.fourierChar (((slotCoeff j : ℤ) : ℝ) * centerPhase (D.Ms 0 G).zc (ρ' j) y) : ℂ)) *
-          ((Real.fourierChar ((D.Ms j G).slope (a j).1 xs * (y - xs)) : ℂ) *
-            ∑ k ∈ Fsel j, (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-              (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)) *
-              torusCharacter (n' j k) (torusMk fun i => (D.Ms 0 G).zc.θ i /
-                (D.S.Q0 * (6 ^ (h - D.SP.Δ) : ℕ)) * (y - xs)))‖ ≤
-        (D.S.Dstar ^ 150)⁻¹ * ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-          (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)‖ := fun j y hy => by
+  have hfa' : ∀ j, ∀ y ∈ Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2 +
+      dyadicGridLength A.G I.1), ‖f j y - ((centerCut (D.Ms 0 G).zc δ (ρ' j) y : ℂ) *
+      (Real.fourierChar (((slotCoeff j : ℤ) : ℝ) * centerPhase (D.Ms 0 G).zc (ρ' j) y) : ℂ)) *
+      ((Real.fourierChar ((D.Ms j G).slope (a j).val xs * (y - xs)) : ℂ) * ∑ k ∈ Fsel j, (D.c j G
+      (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+      (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)) *
+      torusCharacter (n' j k) (torusMk fun i => (D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ (h - D.SP.Δ) :
+      ℕ)) * (y - xs)))‖ ≤ (D.S.Dstar ^ 150)⁻¹ * ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1)
+      (D.preAt I) k.val * (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)‖ := fun j y hy => by
     have h1 := hfa j y hy
     rw [hδc j, hcl j] at h1
     exact h1
@@ -1973,23 +1961,20 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
       exact h1
   have hBx : 0 ≤ D.S.Dstar ^ 5 * D.S.Eh (h - D.SP.Δ) := by positivity
   obtain ⟨hnear, hfar⟩ := expansion_near_far _ _ hBx hdich (6 ^ (h - D.SP.Δ))
-    (D.S.Q0 * 6 ^ (h - D.SP.Δ)) Kt Fsel n'
-    (fun v hv i => by
-      have h1 := freqBox_mult D.S D.hA (hV.Bstar_le_A0 hCA hd2 hD hB) hQ hQB hD1 hv
-        (h - D.SP.Δ) i
+    (D.S.Q0 * 6 ^ (h - D.SP.Δ)) Kt Fsel n' (fun v hv i => by
+      have h1 := freqBox_mult D.S D.hA (hV.Bstar_le_A0 hCA hd2 hD hB) hQ hQB hD1 hv (h - D.SP.Δ) i
       unfold ModeSchedule.Lh at h1; push_cast; exact h1)
     (fun v hv i => by
-      have h1 := freqBox_cutoff D.S D.hA (hV.Bstar_le_A0 hCA hd2 hD hB) hQB hD1 hv
-        (h - D.SP.Δ) i
+      have h1 := freqBox_cutoff D.S D.hA (hV.Bstar_le_A0 hCA hd2 hD hB) hQB hD1 hv (h - D.SP.Δ) i
       unfold ModeSchedule.Lh at h1; push_cast; exact h1)
-    hn'' (D.fourRef G I xs (h - D.SP.Δ) a) hp₁ hp₂ (∑ j, (D.Ms j G).slope (a j).1 xs)
-    (∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).1 xs)
-  have hQ' : D.fourQ' G I xs (h - D.SP.Δ) a = ∑ j, (D.Ms j G).slope (a j).1 xs +
+    hn'' (D.fourRef G I xs (h - D.SP.Δ) a) hp₁ hp₂ (∑ j, (D.Ms j G).slope (a j).val xs)
+    (∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).val xs)
+  have hQ' : D.fourQ' G I xs (h - D.SP.Δ) a = ∑ j, (D.Ms j G).slope (a j).val xs +
       ∑ i, ((D.fourRef G I xs (h - D.SP.Δ) a).1 i : ℝ) *
         ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ (h - D.SP.Δ) : ℕ))) := by
     unfold fourQ' fourQ; simp_rw [hξ]
   have hT' : D.fourT' G I xs (h - D.SP.Δ) a = ∑ j : Fin 4, ((j : ℕ) : ℝ) *
-      (D.Ms j G).slope (a j).1 xs + ∑ i, ((D.fourRef G I xs (h - D.SP.Δ) a).2 i : ℝ) *
+      (D.Ms j G).slope (a j).val xs + ∑ i, ((D.fourRef G I xs (h - D.SP.Δ) a).2 i : ℝ) *
         ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ (h - D.SP.Δ) : ℕ))) := by
     unfold fourT' fourT; simp_rw [hξ]
   rw [hQ'] at hA₀
@@ -2000,22 +1985,22 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
     linarith only [h1]
   have key := four_core_principal_of hr hw (D.Ms 0 G).zc hδ hδ'' ρ' hρ'' hQ0 hQC hCm
     (L := 6 ^ (h - D.SP.Δ)) (pow_pos (by norm_num) _) Kt ⟨hxs.1, hxs.2.le⟩
-    (fun j => (D.Ms j G).slope (a j).1 xs) Fsel
-    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-      (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)) n' f hfi hη hfa' hfb cc0 hcc0 hccT
+    (fun j => (D.Ms j G).slope (a j).val xs) Fsel
+    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+      (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)) n' f hfi hη hfa' hfb cc0 hcc0 hccT
     cm0 hcm0 hcmT _ (D.fourRef G I xs (h - D.SP.Δ) a) J hnear hfar hA₀ hB₀ hHU
   rw [D.Λc_selected_eq hI G Fsel f hind, hQ', hT']
   have hnα : ∀ j (k : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))),
-      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-        (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)‖ =
-      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1‖ := fun j k => by
+      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+        (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)‖ =
+      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val‖ := fun j k => by
     rw [norm_mul, Circle.norm_coe, mul_one]
   have hsum := expansion_coeff_sum (2 ^ (Kt + 1)) Fsel
     (fun v => cm0 v * (Real.fourierChar (∑ a, (v (Fin.castAdd (D.Ms 0 G).zc.dim a) : ℝ) *
       ((D.Ms 0 G).zc.θ a * xs / D.S.Q0)) : ℂ))
     (fun j v => cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ))
-    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-      (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ))
+    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+      (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ))
   simp only [hnα] at key hsum
   refine key.trans ?_
   have hP : ∀ j ∈ (Finset.univ : Finset (Fin 4)), 0 ≤ (eLpNorm (fun u : torusAnnihilator
@@ -2023,9 +2008,9 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
         (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
       ∑ p ∈ frequencyBox (D.Ms 0 G).zc.dim (2 ^ (Kt + 1)) ×ˢ Fsel j,
         (cc0 j p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ) *
-          (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) p.2.1 *
-            (Real.fourierChar ((D.Ms j G).phase p.2.1 xs) : ℂ))) *
-        torusCharacter (((D.S.Q0 * 6 ^ (h - D.SP.Δ) : ℕ) : ℤ) • p.1 + n' j p.2) u.1) 2
+          (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) p.2.val *
+            (Real.fourierChar ((D.Ms j G).phase p.2.val xs) : ℂ))) *
+        torusCharacter (((D.S.Q0 * 6 ^ (h - D.SP.Δ) : ℕ) : ℤ) • p.1 + n' j p.2) u.val) 2
       (torusAnnihilatorHaar (rationalIntegerIntersection (tinySpan (fun i => (D.Ms 0 G).zc.θ i /
         D.S.Q0) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G
           (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal := fun j _ => ENNReal.toReal_nonneg
@@ -2039,9 +2024,9 @@ theorem four_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA C
         ((D.Ms 0 G).zc.θ a * xs / D.S.Q0)) : ℂ)‖) *
       ∏ j, ((∑ v ∈ frequencyBox (D.Ms 0 G).zc.dim (2 ^ (Kt + 1)),
         ‖cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ)‖) *
-        ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1‖) ≤
+        ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val‖) ≤
       multNorm (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm * ∏ j, (cutNorm (D.Ms 0 G).zc.dim δ *
-        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) := by
+        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) := by
     simp_rw [norm_mul, Circle.norm_coe, mul_one]
     refine mul_le_mul (hcmN _) (Finset.prod_le_prod₀ (fun j _ => mul_nonneg
       (Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.sum_nonneg fun _ _ => norm_nonneg _))
@@ -3110,98 +3095,74 @@ open Classical in
 Fourier truncations made explicit: the re-anchored multiplier is bounded by `(1 + τ_m)(1 + τ_c)`
 (`multTrunc_sup`, `trunc_cut_sup`; no `|box|` factor), and the main term has only `ℓ²` norms
 (`three_core_anchored_bound_l2`: windows `Λ = 2^i ≤ 2^I` and the shells above, for `A ≥ 1`). -/
-theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) (z : ChartTag) {δ δ'' : ℝ}
-    (hδ : 0 < δ) (hδ'' : 0 < δ'') (ρ : Fin 4 → Fin z.dim → ℝ)
-    (hρ : ∀ j a, ρ j a ∈ Set.Icc (0 : ℝ) 1) {Q0 : ℕ} (hQ0 : 0 < Q0)
-    (hQ : ∀ a b, ∃ k : ℤ, (Q0 : ℝ) * (z.C a b : ℝ) = k) {Cm : ℝ}
-    (hCm : ∀ a b, |(z.C a b : ℝ)| ≤ Cm) {L : ℕ} (hL : 0 < L) (Kt : ℕ) {xs : ℝ}
-    (hxs : xs ∈ Set.Icc a₀ (a₀ + r)) (l : Fin 4) (γ : Fin 4 → ℝ) (hγl : γ l = 0)
-    {ι : Fin 4 → Type*} (F : ∀ j, Finset (ι j)) (c : ∀ j, ι j → ℂ) (n : ∀ j, ι j → Fin z.dim → ℤ)
-    {k₀ : ι l} (hFl : F l = {k₀}) (hcl : c l k₀ = 1) (hnl : n l k₀ = 0) (f : Fin 4 → ℝ → ℂ)
-    (hfm : AEStronglyMeasurable (sideSd z (ρ l) l (f l)) volume)
-    (hfl : IntegrableOn (sideSd z (ρ l) l (f l)) (Set.Icc a₀ (a₀ + r)))
-    (hS2 : MemLp (sideSd z (ρ l) l (f l)) 2 (volume.restrict (Set.Ioc a₀ (a₀ + r))))
-    (hfi : Integrable (fun zz : ℝ × ℝ => w zz * ∏ j, Function.update f l
-      (fun y => (centerCut z δ (ρ l) y : ℂ) * f l y) j (realProgressionCoordinate j zz)))
-    {η : ℝ} (hη : 0 ≤ η)
-    (hfa : ∀ j, j ≠ l → ∀ y ∈ Set.Icc a₀ (a₀ + r), ‖f j y - ((centerCut z δ (ρ j) y : ℂ) *
-      (Real.fourierChar (((slotCoeff j : ℤ) : ℝ) * centerPhase z (ρ j) y) : ℂ)) *
-        ((Real.fourierChar (γ j * (y - xs)) : ℂ) * ∑ k ∈ F j, c j k *
-          torusCharacter (n j k) (torusMk fun i => z.θ i / (Q0 * L) * (y - xs)))‖ ≤
-            η * ∑ k ∈ F j, ‖c j k‖)
-    (hfb : ∀ j, j ≠ l → ∀ y ∈ Set.Icc a₀ (a₀ + r), ‖f j y‖ ≤ ∑ k ∈ F j, ‖c j k‖)
-    (cc0 : Fin 4 → (Fin z.dim → ℤ) → ℂ) (hcc0 : ∀ j v, ‖cc0 j v‖ ≤ 1)
-    (hccT : ∀ j w, ‖cutoffP δ (ρ j) w - ∑ v ∈ frequencyBox z.dim (2 ^ (Kt + 1)),
-      cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ cutTail z.dim δ Kt)
-    (cm0 : (Fin (z.dim + z.dim) → ℤ) → ℂ) (hcm0 : ∀ v, ‖cm0 v‖ ≤ 1)
-    (hcmT : ∀ w, ‖gaugeMult δ'' Q0 0 z.C ρ w - ∑ v ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)),
-      cm0 v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ multTail z.dim δ'' Q0 Cm Kt)
-    (cc : Fin 4 → (Fin z.dim → ℤ) → ℂ)
-    (hccE : ∀ j v, cc j v = cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * (z.θ i * xs)) : ℂ))
-    (cm : (Fin (z.dim + z.dim) → ℤ) → ℂ)
-    (hcmE : ∀ v, cm v = cm0 v *
-      (Real.fourierChar (∑ a, (v (Fin.castAdd z.dim a) : ℝ) * (z.θ a * xs / Q0)) : ℂ))
-    (V : Submodule ℚ (Fin z.dim → ℚ))
-    (m₀ : Fin z.dim → ℤ) (N : Finset (Fin z.dim → ℤ))
-    (hN : ∀ n ∈ N, ∀ n' ∈ N, n ≠ n' → n - n' ∉ rationalIntegerIntersection V)
-    (αN : (Fin z.dim → ℤ) → ℝ) (β₀ : ℝ)
-    (hsep : ∀ n ∈ N, ∀ n' ∈ N, n ≠ n' → 1 ≤ |-(r * αN n) - -(r * αN n')|)
-    (nref : ((Fin (z.dim + z.dim) → ℤ) × ∀ j, (Fin z.dim → ℤ) × ι j) → Fin z.dim → ℤ)
-    {ε₁ H : ℝ} (hε₁ : 0 ≤ ε₁) (hH : 4 ≤ H)
-    (hnear : ∀ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset
-        (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j),
-      expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L (Q0 * L) n x - m₀ ∈
-        rationalIntegerIntersection V →
-      nref x ∈ N ∧ expP1 L (Q0 * L) n x - nref x ∈ rationalIntegerIntersection V ∧
+theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ} (hw
+    : IsAdmissibleLocalKernel κ a₀ r w) (z : ChartTag) {δ δ'' : ℝ} (hδ : 0 < δ) (hδ'' : 0 < δ'')
+    (ρ : Fin 4 → Fin z.dim → ℝ) (hρ : ∀ j a, ρ j a ∈ Set.Icc (0 : ℝ) 1) {Q0 : ℕ} (hQ0 : 0 < Q0)
+    (hQ : ∀ a b, ∃ k : ℤ, (Q0 : ℝ) * (z.C a b : ℝ) = k) {Cm : ℝ} (hCm : ∀ a b, |(z.C a b : ℝ)| ≤
+    Cm) {L : ℕ} (hL : 0 < L) (Kt : ℕ) {xs : ℝ} (hxs : xs ∈ Set.Icc a₀ (a₀ + r)) (l : Fin 4) (γ :
+    Fin 4 → ℝ) (hγl : γ l = 0) {ι : Fin 4 → Type*} (F : ∀ j, Finset (ι j)) (c : ∀ j, ι j → ℂ) (n :
+    ∀ j, ι j → Fin z.dim → ℤ) {k₀ : ι l} (hFl : F l = {k₀}) (hcl : c l k₀ = 1) (hnl : n l k₀ = 0)
+    (f : Fin 4 → ℝ → ℂ) (hfm : AEStronglyMeasurable (sideSd z (ρ l) l (f l)) volume) (hfl :
+    IntegrableOn (sideSd z (ρ l) l (f l)) (Set.Icc a₀ (a₀ + r))) (hS2 : MemLp (sideSd z (ρ l) l (f
+    l)) 2 (volume.restrict (Set.Ioc a₀ (a₀ + r)))) (hfi : Integrable (fun zz : ℝ × ℝ => w zz * ∏
+    j, Function.update f l (fun y => (centerCut z δ (ρ l) y : ℂ) * f l y) j
+    (realProgressionCoordinate j zz))) {η : ℝ} (hη : 0 ≤ η) (hfa : ∀ j, j ≠ l → ∀ y ∈ Set.Icc a₀
+    (a₀ + r), ‖f j y - ((centerCut z δ (ρ j) y : ℂ) * (Real.fourierChar (((slotCoeff j : ℤ) : ℝ) *
+    centerPhase z (ρ j) y) : ℂ)) * ((Real.fourierChar (γ j * (y - xs)) : ℂ) * ∑ k ∈ F j, c j k *
+    torusCharacter (n j k) (torusMk fun i => z.θ i / (Q0 * L) * (y - xs)))‖ ≤ η * ∑ k ∈ F j, ‖c j
+    k‖) (hfb : ∀ j, j ≠ l → ∀ y ∈ Set.Icc a₀ (a₀ + r), ‖f j y‖ ≤ ∑ k ∈ F j, ‖c j k‖) (cc0 : Fin 4
+    → (Fin z.dim → ℤ) → ℂ) (hcc0 : ∀ j v, ‖cc0 j v‖ ≤ 1) (hccT : ∀ j w, ‖cutoffP δ (ρ j) w - ∑ v ∈
+    frequencyBox z.dim (2 ^ (Kt + 1)), cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤
+    cutTail z.dim δ Kt) (cm0 : (Fin (z.dim + z.dim) → ℤ) → ℂ) (hcm0 : ∀ v, ‖cm0 v‖ ≤ 1) (hcmT : ∀
+    w, ‖gaugeMult δ'' Q0 0 z.C ρ w - ∑ v ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)), cm0 v *
+    (Real.fourierChar (∑ i, (v i : ℝ) * w i) : ℂ)‖ ≤ multTail z.dim δ'' Q0 Cm Kt) (cc : Fin 4 →
+    (Fin z.dim → ℤ) → ℂ) (hccE : ∀ j v, cc j v = cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) *
+    (z.θ i * xs)) : ℂ)) (cm : (Fin (z.dim + z.dim) → ℤ) → ℂ) (hcmE : ∀ v, cm v = cm0 v *
+    (Real.fourierChar (∑ a, (v (Fin.castAdd z.dim a) : ℝ) * (z.θ a * xs / Q0)) : ℂ)) (V :
+    Submodule ℚ (Fin z.dim → ℚ)) (m₀ : Fin z.dim → ℤ) (N : Finset (Fin z.dim → ℤ)) (hN : ∀ n ∈ N,
+    ∀ n' ∈ N, n ≠ n' → n - n' ∉ rationalIntegerIntersection V) (αN : (Fin z.dim → ℤ) → ℝ) (β₀ : ℝ)
+    (hsep : ∀ n ∈ N, ∀ n' ∈ N, n ≠ n' → 1 ≤ |-(r * αN n) - -(r * αN n')|) (nref : ((Fin (z.dim +
+    z.dim) → ℤ) × ∀ j, (Fin z.dim → ℤ) × ι j) → Fin z.dim → ℤ) {ε₁ H : ℝ} (hε₁ : 0 ≤ ε₁) (hH : 4 ≤
+    H) (hnear : ∀ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset (fun j =>
+    frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j), expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L (Q0
+    * L) n x - m₀ ∈ rationalIntegerIntersection V → nref x ∈ N ∧ expP1 L (Q0 * L) n x - nref x ∈
+    rationalIntegerIntersection V ∧
         |r * (∑ j, γ j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) -
           r * αN (nref x)| ≤ ε₁ ∧
         |r * ((∑ j : Fin 4, ((j : ℕ) : ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) *
             (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ j + ∑ i,
               (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L)))) - r * β₀| ≤ ε₁)
-    (hfar : ∀ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset
-        (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j),
-      expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L (Q0 * L) n x - m₀ ∉
-        rationalIntegerIntersection V →
-      H ≤ |r * ((∑ j : Fin 4, ((j : ℕ) : ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) *
-            (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ j + ∑ i,
-              (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))))|)
+    (hfar : ∀ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset (fun j =>
+      frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j), expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L
+      (Q0 * L) n x - m₀ ∉ rationalIntegerIntersection V → H ≤ |r * ((∑ j : Fin 4, ((j : ℕ) : ℝ) *
+      γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ j +
+      ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))))|)
     {J : ℕ} (hJ : 2 ≤ J) (A I : ℕ) (hA : 1 ≤ A) :
-    ‖localProgressionForm r w
-        (Function.update f l (fun y => (centerCut z δ (ρ l) y : ℂ) * f l y))‖ ≤
-      2 * localKernelSupBound κ * ((4 * η + (gaugeErr z.dim δ δ'' +
-          4 * (1 + cutTail z.dim δ Kt) ^ 3 * cutTail z.dim δ Kt +
-          (1 + cutTail z.dim δ Kt) ^ 4 * multTail z.dim δ'' Q0 Cm Kt)) *
-        ∏ j, ∑ k ∈ F j, ‖c j k‖) *
-        (r⁻¹ * ∫ y in Set.Icc a₀ (a₀ + r), ‖sideSd z (ρ l) l (f l) y‖) +
-      (r⁻¹ * entryC κ J A (r * β₀) * 2 ^ (A + 4) * ∑ i ∈ Finset.range (I + 1),
-          ((2 : ℝ) ^ i)⁻¹ ^ (A + 1) *
-          (((1 + multTail z.dim δ'' Q0 Cm Kt) * (1 + cutTail z.dim δ Kt) *
-            ∏ i ∈ Finset.univ.erase l, (eLpNorm (fun u : torusAnnihilator
-              (rationalIntegerIntersection V) => coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) 2
-            (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal) *
-            Real.sqrt (∑ k ∈ (windowSet N (fun n => r * αN n) I).filter
-              (fun k : ℤ => ∃ n ∈ N, |(k : ℝ) + -(r * αN n)| ≤ 2 ^ i),
-                ‖∫ y in Set.Ico a₀ (a₀ + r), sideSd z (ρ l) l (f l) y *
-                  Complex.exp (2 * Real.pi * Complex.I * k * y / r)‖ ^ 2)) +
-        r⁻¹ * entryC κ J A (r * β₀) * 2 ^ (A + 4) * (2 * ((2 : ℝ) ^ (I + 1))⁻¹ ^ (A + 1)) *
-          (((1 + multTail z.dim δ'' Q0 Cm Kt) * (1 + cutTail z.dim δ Kt) *
-            ∏ i ∈ Finset.univ.erase l, (eLpNorm (fun u : torusAnnihilator
-              (rationalIntegerIntersection V) => coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) 2
-            (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal) *
-            Real.sqrt (r * ∫ y in a₀..a₀ + r, ‖sideSd z (ρ l) l (f l) y‖ ^ 2))) +
-      (∑ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset
-          (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j),
-          ‖cm x.1 * ∏ j, (cc j (x.2 j).1 * c j (x.2 j).2)‖) *
-        (r⁻¹ * (∫ y in Set.Ico a₀ (a₀ + r), ‖sideSd z (ρ l) l (f l) y‖) *
-          (nearB κ ε₁ + 12 * (kerC κ J * (4 / H) ^ (J - 2)))) := by
+    ‖localProgressionForm r w (Function.update f l (fun y => (centerCut z δ (ρ l) y : ℂ) * f l
+      y))‖ ≤ 2 * localKernelSupBound κ * ((4 * η + (gaugeErr z.dim δ δ'' + 4 * (1 + cutTail z.dim
+      δ Kt) ^ 3 * cutTail z.dim δ Kt + (1 + cutTail z.dim δ Kt) ^ 4 * multTail z.dim δ'' Q0 Cm
+      Kt)) * ∏ j, ∑ k ∈ F j, ‖c j k‖) * (r⁻¹ * ∫ y in Set.Icc a₀ (a₀ + r), ‖sideSd z (ρ l) l (f l)
+      y‖) + (r⁻¹ * entryC κ J A (r * β₀) * 2 ^ (A + 4) * ∑ i ∈ Finset.range (I + 1), ((2 : ℝ) ^
+      i)⁻¹ ^ (A + 1) * (((1 + multTail z.dim δ'' Q0 Cm Kt) * (1 + cutTail z.dim δ Kt) * ∏ i ∈
+      Finset.univ.erase l, (eLpNorm (fun u : torusAnnihilator (rationalIntegerIntersection V) =>
+      coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) 2 (torusAnnihilatorHaar
+      (rationalIntegerIntersection V))).toReal) * Real.sqrt (∑ k ∈ (windowSet N (fun n => r * αN
+      n) I).filter (fun k : ℤ => ∃ n ∈ N, |(k : ℝ) + -(r * αN n)| ≤ 2 ^ i), ‖∫ y in Set.Ico a₀ (a₀
+      + r), sideSd z (ρ l) l (f l) y * Complex.exp (2 * Real.pi * Complex.I * k * y / r)‖ ^ 2)) +
+      r⁻¹ * entryC κ J A (r * β₀) * 2 ^ (A + 4) * (2 * ((2 : ℝ) ^ (I + 1))⁻¹ ^ (A + 1)) * (((1 +
+      multTail z.dim δ'' Q0 Cm Kt) * (1 + cutTail z.dim δ Kt) * ∏ i ∈ Finset.univ.erase l,
+      (eLpNorm (fun u : torusAnnihilator (rationalIntegerIntersection V) => coreG (Q0 * L) (2 ^
+      (Kt + 1)) F c n cc i u) 2 (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal) *
+      Real.sqrt (r * ∫ y in a₀..a₀ + r, ‖sideSd z (ρ l) l (f l) y‖ ^ 2))) + (∑ x ∈ frequencyBox
+      (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset (fun j => frequencyBox z.dim (2 ^ (Kt +
+      1)) ×ˢ F j), ‖cm x.1 * ∏ j, (cc j (x.2 j).1 * c j (x.2 j).2)‖) * (r⁻¹ * (∫ y in Set.Ico a₀
+      (a₀ + r), ‖sideSd z (ρ l) l (f l) y‖) * (nearB κ ε₁ + 12 * (kerC κ J * (4 / H) ^ (J - 2))))
+      := by
   set ζ := centerCut z δ (ρ l) with hζ
   set! ph : ℝ → ℝ := fun y => ((slotCoeff l : ℤ) : ℝ) * centerPhase z (ρ l) y with hph
-  have hprod :=
-    three_core_Fc_approx_of z hδ hδ'' ρ hρ hQ0 hQ hCm
-    hL Kt xs l γ hγl F c n hFl hcl hnl
-    (Function.update f l (fun y => (ζ y : ℂ) * (Real.fourierChar (ph y) : ℂ)))
-    (fun y => by rw [Function.update_self]) a₀ (a₀ + r) hη
+  have hprod := three_core_Fc_approx_of z hδ hδ'' ρ hρ hQ0 hQ hCm hL Kt xs l γ hγl F c n hFl hcl
+    hnl (Function.update f l (fun y => (ζ y : ℂ) * (Real.fourierChar (ph y) : ℂ))) (fun y => by rw
+    [Function.update_self]) a₀ (a₀ + r) hη
     (fun j hj y hy => by rw [Function.update_of_ne hj]; exact hfa j hj y hy)
     (fun j hj y hy => by rw [Function.update_of_ne hj]; exact hfb j hj y hy)
     cc0 hcc0 hccT cm0 hcm0 hcmT cc hccE cm hcmE
@@ -3270,12 +3231,12 @@ theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
         torusAnnihilator (rationalIntegerIntersection V) =>
         ((uv.1 : StandardTorus z.dim) - ((l : ℕ) : ℤ) • (uv.2 : StandardTorus z.dim),
           (uv.2 : StandardTorus z.dim))) := by fun_prop
-    exact (hR.comp hs).mul (hG.comp (continuous_subtype_val.comp continuous_fst))
+    exact (hR.comp hs).mul (hG.comp (continuous_subtypeVal.comp continuous_fst))
   have hg : ∀ i, Continuous (fun u : torusAnnihilator (rationalIntegerIntersection V) =>
       coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) := fun i => by
     unfold coreG
     exact continuous_finsetSum _ fun p _ => continuous_const.mul
-      ((continuous_torusCharacter _).comp continuous_subtype_val)
+      ((continuous_torusCharacter _).comp continuous_subtypeVal)
   have hτm : 0 ≤ multTail z.dim δ'' Q0 Cm Kt := (norm_nonneg _).trans (hcmT 0)
   have hτc : 0 ≤ cutTail z.dim δ Kt := (norm_nonneg _).trans (hccT 0 0)
   have hR : ∀ u v : StandardTorus z.dim, ‖coreR L (2 ^ (Kt + 1)) cm u v‖ ≤
@@ -3290,19 +3251,14 @@ theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
     unfold coreRA
     rw [norm_mul]
     exact mul_le_mul (hR _ _) (hGl _) (norm_nonneg _) (by linarith)
-  have hε : ∀ zz : ℝ × ℝ, w zz ≠ 0 → ‖Fc zz -
-      ∑ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset
-          (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j),
-        (cm x.1 * ∏ j, (cc j (x.2 j).1 * c j (x.2 j).2)) *
-        (Real.fourierChar ((∑ j, γ j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) *
-          (realProgressionCoordinate l zz - xs) +
-          ((∑ j : Fin 4, ((j : ℕ) : ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) *
-            (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ j + ∑ i,
-              (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L)))) * zz.2) : ℂ)‖ ≤
-      (4 * η + (gaugeErr z.dim δ δ'' +
-          4 * (1 + cutTail z.dim δ Kt) ^ 3 * cutTail z.dim δ Kt +
-          (1 + cutTail z.dim δ Kt) ^ 4 * multTail z.dim δ'' Q0 Cm Kt)) *
-        ∏ j, ∑ k ∈ F j, ‖c j k‖ := by
+  have hε : ∀ zz : ℝ × ℝ, w zz ≠ 0 → ‖Fc zz - ∑ x ∈ frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ
+      Fintype.piFinset (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j), (cm x.1 * ∏ j, (cc j
+      (x.2 j).1 * c j (x.2 j).2)) * (Real.fourierChar ((∑ j, γ j + ∑ i, (expP1 L (Q0 * L) n x i :
+      ℝ) * (z.θ i / (Q0 * L))) * (realProgressionCoordinate l zz - xs) + ((∑ j : Fin 4, ((j : ℕ) :
+      ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ
+      j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L)))) * zz.2) : ℂ)‖ ≤ (4 * η +
+      (gaugeErr z.dim δ δ'' + 4 * (1 + cutTail z.dim δ Kt) ^ 3 * cutTail z.dim δ Kt + (1 + cutTail
+      z.dim δ Kt) ^ 4 * multTail z.dim δ'' Q0 Cm Kt)) * ∏ j, ∑ k ∈ F j, ‖c j k‖ := by
     intro zz hzz
     have hin : ∀ j : Fin 4, zz.1 + ((j : ℕ) : ℝ) * zz.2 ∈ Set.Icc a₀ (a₀ + r) := fun j => by
       have hs := hw.support zz hzz j
@@ -3310,12 +3266,10 @@ theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
       have hm := mul_nonneg κ.margin_pos.le hr.le
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have h := hprod zz.1 zz.2 hin
-    have hre := reanchor_physical l (fun i => z.θ i / (Q0 * L)) xs γ
-      (frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1))) cm
-      (fun q => ((L : ℤ) • fun a => q (Fin.castAdd z.dim a),
-        (L : ℤ) • fun a => q (Fin.natAdd z.dim a)))
-      (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j) (fun j p => cc j p.1 * c j p.2)
-      (fun j p => (((Q0 * L : ℕ) : ℤ) • p.1 + n j p.2)) zz
+    have hre := reanchor_physical l (fun i => z.θ i / (Q0 * L)) xs γ (frequencyBox (z.dim + z.dim)
+      (2 ^ (Kt + 1))) cm (fun q => ((L : ℤ) • fun a => q (Fin.castAdd z.dim a), (L : ℤ) • fun a =>
+      q (Fin.natAdd z.dim a))) (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j) (fun j p => cc
+      j p.1 * c j p.2) (fun j p => (((Q0 * L : ℕ) : ℤ) • p.1 + n j p.2)) zz
     have hF : Fc zz = ∏ j, Function.update f l
         (fun y => (ζ y : ℂ) * (Real.fourierChar (ph y) : ℂ)) j (zz.1 + ((j : ℕ) : ℝ) * zz.2) := by
       rw [← Finset.prod_erase_mul Finset.univ _ (Finset.mem_univ l), Function.update_self,
@@ -3325,25 +3279,18 @@ theorem three_core_principal_of {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
     convert h using 3
     exact hre.symm
   exact three_core_anchored_bound_l2 hr hw l Fc (sideSd z (ρ l) l (f l)) hfm hfl hS2 hfi' hxs V
-    (frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset
-        (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j))
-    (fun x => cm x.1 * ∏ j, (cc j (x.2 j).1 * c j (x.2 j).2))
-    (fun x => (expP1 L (Q0 * L) n x,
-      expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L (Q0 * L) n x))
-    (fun x => ∑ j, γ j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L)))
-    (fun x => (∑ j : Fin 4, ((j : ℕ) : ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) *
-      (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑ j, γ j + ∑ i,
-        (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))))
-    (mul_nonneg (by linarith) hS0) hε
-    (coreRA V L (Q0 * L) (2 ^ (Kt + 1)) F c n cc cm l) hRm
-    (by positivity) hRmb
-    (fun i u => coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) hg
-    (fun u v => reanchor_torus l (frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1))) cm
-      (fun q => ((L : ℤ) • fun a => q (Fin.castAdd z.dim a),
-        (L : ℤ) • fun a => q (Fin.natAdd z.dim a)))
-      (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j) (fun j p => cc j p.1 * c j p.2)
-      (fun j p => (((Q0 * L : ℕ) : ℤ) • p.1 + n j p.2)) (u : StandardTorus z.dim) v)
-    m₀ N hN αN β₀ hsep nref hε₁ hH hnear hfar hJ A I hA
+    (frequencyBox (z.dim + z.dim) (2 ^ (Kt + 1)) ×ˢ Fintype.piFinset (fun j => frequencyBox z.dim
+    (2 ^ (Kt + 1)) ×ˢ F j)) (fun x => cm x.1 * ∏ j, (cc j (x.2 j).1 * c j (x.2 j).2)) (fun x =>
+    (expP1 L (Q0 * L) n x, expP2 L (Q0 * L) n x - ((l : ℕ) : ℤ) • expP1 L (Q0 * L) n x)) (fun x =>
+    ∑ j, γ j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) (fun x => (∑ j : Fin 4, ((j
+    : ℕ) : ℝ) * γ j + ∑ i, (expP2 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L))) - ((l : ℕ) : ℝ) * (∑
+    j, γ j + ∑ i, (expP1 L (Q0 * L) n x i : ℝ) * (z.θ i / (Q0 * L)))) (mul_nonneg (by linarith)
+    hS0) hε (coreRA V L (Q0 * L) (2 ^ (Kt + 1)) F c n cc cm l) hRm (by positivity) hRmb (fun i u
+    => coreG (Q0 * L) (2 ^ (Kt + 1)) F c n cc i u) hg (fun u v => reanchor_torus l (frequencyBox
+    (z.dim + z.dim) (2 ^ (Kt + 1))) cm (fun q => ((L : ℤ) • fun a => q (Fin.castAdd z.dim a), (L :
+    ℤ) • fun a => q (Fin.natAdd z.dim a))) (fun j => frequencyBox z.dim (2 ^ (Kt + 1)) ×ˢ F j)
+    (fun j p => cc j p.1 * c j p.2) (fun j p => (((Q0 * L : ℕ) : ℤ) • p.1 + n j p.2)) (u :
+    StandardTorus z.dim) v) m₀ N hN αN β₀ hsep nref hε₁ hH hnear hfar hJ A I hA
 
 open Classical in
 /-- Blueprint lines 2536-2560 (three cores at a cell, fresh side offset averaged, `eq:side-windows`)
@@ -3638,87 +3585,59 @@ theorem mem_threeWin (hD : 0 ≤ D.S.Dstar) {G : bf.Grp} {I : ℤ × ℤ} {xs : 
 /-- Prepare the three core roles in a common chart, with bounded offset frequencies,
 integrable physical products and simultaneous cutoff truncations. Both reference and
 nonreference estimates consume the same evidence. -/
-theorem three_core_inputs
-    (κ' : LocalKernelClass)
-    (c₀ : ℕ)
-    (A : ActiveSetup κ' c₀)
-    (bf : A.BasicFamilies)
-    (fp : bf.FamParams)
-    (D : fp.SideInput)
-    (I : ℤ × ℤ)
-    (G : bf.Grp)
-    (hz : ∀ (j : Fin (4 : ℕ)), (D.Ms j G).zc = (D.Ms (0 : Fin (4 : ℕ)) G).zc)
-    (δ : ℝ)
-    (hδ : (0 : ℝ) < δ)
-    (hδc : ∀ (j : Fin (4 : ℕ)), (D.Ms j G).δc = δ)
-    (hρ : ∀ (j : Fin (4 : ℕ)) (k : Fin (D.Ms j G).zc.dim), (D.Ms j G).ρ k ∈ Set.Icc (0 : ℝ) (1 :
-      ℝ))
-    (Kt : ℕ)
-    (h : ℕ)
-    (l : Fin (4 : ℕ))
-    (Fsel : (j : Fin (4 : ℕ)) → Finset ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K
-      I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))))
-    (n : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4
-      : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms j G).zc.dim → ℤ)
-    (hn : ∀ (j : Fin (4 : ℕ)), j ≠ l → ∀ x ∈ Fsel j, ∀ (i : Fin (D.Ms j G).zc.dim), |(↑(n j x i) :
-      ℝ)| ≤ D.S.Dstar * D.S.Eh (h - D.SP.Δ))
-    (a : Fin (4 : ℕ) → ℝ)
-    (xs : ℝ)
-    (hform : ∀ (j : Fin (4 : ℕ)), j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2, ‖∑ x ∈ Fsel j, D.c j G
-      (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (D.Ms j G).wave (↑x : (D.Ms j
-      G).Md) y - (↑((𝐞 : ℝ → Circle) ((↑(D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j
-      G).ρ y)) : ℂ) * (↑((𝐞 : ℝ → Circle) (a j * (y - xs))) : ℂ) * (D.Ms j G).torusG D.S (h -
-      D.SP.Δ) xs (Fsel j) (fun (x : ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K
-      I.1 - (4 : ℤ) * (↑D.S.K : ℤ))))) => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j
-      G).Md)) (n j) fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y -
-      xs)‖ ≤ (D.S.Dstar ^ (150 : ℕ))⁻¹ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I)
-      (↑x : (D.Ms j G).Md)‖)
-    (X : ↥(ColumnL2 (bf.Lab ⊕ Fin fp.Mc)))
-    (hr : (0 : ℝ) < dyadicGridLength A.G I.1)
-    (hw : IsAdmissibleLocalKernel κ' (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength A.G I.1) (A.w
-      I))
-    (hDp : (0 : ℝ) < D.S.Dstar)
-    (hQ0 : (0 : ℕ) < D.S.Q0)
-    (hE0 : (0 : ℝ) ≤ D.S.Eh (h - D.SP.Δ))
-    (hη : (0 : ℝ) ≤ (D.S.Dstar ^ (150 : ℕ))⁻¹)
-    : ∃
-    (ρ' : (j : Fin (4 : ℕ)) → j ≠ l → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ)
-    (n' : (j : Fin (4 : ℕ)) → j ≠ l → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K
-      I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ)
-    (f : (j : Fin (4 : ℕ)) → j ≠ l → ℝ → ℂ)
-    (ρc : Fin (4 : ℕ) → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ)
-    (nn : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4
-      : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ)
-    (fv : Fin (4 : ℕ) → ℝ → ℂ)
-    (cα : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4
-      : ℤ) * (↑D.S.K : ℤ)))) → ℂ)
-    (cc0 : Fin (4 : ℕ) → (Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ) → ℂ),
-    (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), ∀ y ∈ Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft
-      A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖f j hj y - (↑(centerCut (D.Ms (0 : Fin (4 : ℕ))
-      G).zc (D.Ms j G).δc (ρ' j hj) y) : ℂ) * (↑((𝐞 : ℝ → Circle) ((↑(D.Ms j G).cl : ℝ) *
-      centerPhase (D.Ms (0 : Fin (4 : ℕ)) G).zc (ρ' j hj) y)) : ℂ) * ((↑((𝐞 : ℝ → Circle) (a j *
-      (y - xs))) : ℂ) * ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j
-      G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x : (D.Ms j G).Md) xs)) : ℂ) *
-      torusCharacter (n' j hj x) (torusMk fun (i : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim) => (D.Ms
-      (0 : Fin (4 : ℕ)) G).zc.θ i / ((↑D.S.Q0 : ℝ) * (↑((6 : ℕ) ^ (h - D.SP.Δ)) : ℝ)) * (y -
-      xs)))‖ ≤ (D.S.Dstar ^ (150 : ℕ))⁻¹ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt
-      I) (↑x : (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x : (D.Ms j G).Md) xs)) :
-      ℂ)‖) ∧
-    (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), ∀ y ∈ Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft
-      A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖f j hj y‖ ≤ ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart
-      D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x :
-      (D.Ms j G).Md) xs)) : ℂ)‖) ∧
-    (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), (Set.Ico (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G
-      I.1 I.2 + dyadicGridLength A.G I.1)).indicator (f j hj) = (Set.Ico (dyadicGridLeft A.G I.1
-      I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1)).indicator fun (y : ℝ) => ∑ x ∈
-      Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (D.Ms j G).wave
-      (↑x : (D.Ms j G).Md) y) ∧
-    (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l) (cc0 : (Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ) → ℂ), (∀
-      (w : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ), ‖cutoffP (D.Ms j G).δc (ρ' j hj) w - ∑ v ∈
-      frequencyBox (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim ((2 : ℕ) ^ (Kt + (1 : ℕ))), cc0 v * (↑((𝐞 : ℝ
-      → Circle) (∑ i : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim, (↑(v i) : ℝ) * w i)) : ℂ)‖ ≤ cutTail
-      (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim (D.Ms j G).δc Kt) → (eLpNorm (fun (u : ↥(torusAnnihilator
-      (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim) =>
+theorem three_core_inputs (κ' : LocalKernelClass) (c₀ : ℕ) (A : ActiveSetup κ' c₀) (bf :
+    A.BasicFamilies) (fp : bf.FamParams) (D : fp.SideInput) (I : ℤ × ℤ) (G : bf.Grp) (hz : ∀ (j :
+    Fin (4 : ℕ)), (D.Ms j G).zc = (D.Ms (0 : Fin (4 : ℕ)) G).zc) (δ : ℝ) (hδ : (0 : ℝ) < δ) (hδc :
+    ∀ (j : Fin (4 : ℕ)), (D.Ms j G).δc = δ) (hρ : ∀ (j : Fin (4 : ℕ)) (k : Fin (D.Ms j G).zc.dim),
+    (D.Ms j G).ρ k ∈ Set.Icc (0 : ℝ) (1 : ℝ)) (Kt : ℕ) (h : ℕ) (l : Fin (4 : ℕ)) (Fsel : (j : Fin
+    (4 : ℕ)) → Finset ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) *
+    (↑D.S.K : ℤ))))) (n : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I)
+    (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms j G).zc.dim → ℤ) (hn : ∀ (j :
+    Fin (4 : ℕ)), j ≠ l → ∀ x ∈ Fsel j, ∀ (i : Fin (D.Ms j G).zc.dim), |(↑(n j x i) : ℝ)| ≤
+    D.S.Dstar * D.S.Eh (h - D.SP.Δ)) (a : Fin (4 : ℕ) → ℝ) (xs : ℝ) (hform : ∀ (j : Fin (4 : ℕ)),
+    j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2, ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1)
+    (D.preAt I) (↑x : (D.Ms j G).Md) * (D.Ms j G).wave (↑x : (D.Ms j G).Md) y - (↑((𝐞 : ℝ →
+    Circle) ((↑(D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y)) : ℂ) * (↑((𝐞 : ℝ →
+    Circle) (a j * (y - xs))) : ℂ) * (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j) (fun (x :
+    ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))))
+    => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)) (n j) fun (i : Fin (D.Ms j
+    G).zc.dim) => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs)‖ ≤ (D.S.Dstar ^ (150 : ℕ))⁻¹ * ∑
+    x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) (X : ↥(ColumnL2
+    (bf.Lab ⊕ Fin fp.Mc))) (hr : (0 : ℝ) < dyadicGridLength A.G I.1) (hw : IsAdmissibleLocalKernel
+    κ' (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength A.G I.1) (A.w I)) (hDp : (0 : ℝ) <
+    D.S.Dstar) (hQ0 : (0 : ℕ) < D.S.Q0) (hE0 : (0 : ℝ) ≤ D.S.Eh (h - D.SP.Δ)) (hη : (0 : ℝ) ≤
+    (D.S.Dstar ^ (150 : ℕ))⁻¹) : ∃ (ρ' : (j : Fin (4 : ℕ)) → j ≠ l → Fin (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim → ℝ) (n' : (j : Fin (4 : ℕ)) → j ≠ l → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I)
+    (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ)
+    (f : (j : Fin (4 : ℕ)) → j ≠ l → ℝ → ℂ) (ρc : Fin (4 : ℕ) → Fin (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim → ℝ) (nn : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart
+    D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ) (fv : Fin
+    (4 : ℕ) → ℝ → ℂ) (cα : (j : Fin (4 : ℕ)) → ↥((D.Ms j G).alive (ancAt A.G (D.preAt I)
+    (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → ℂ) (cc0 : Fin (4 : ℕ) → (Fin (D.Ms (0 :
+    Fin (4 : ℕ)) G).zc.dim → ℤ) → ℂ), (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), ∀ y ∈ Set.Icc
+    (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖f j hj
+    y - (↑(centerCut (D.Ms (0 : Fin (4 : ℕ)) G).zc (D.Ms j G).δc (ρ' j hj) y) : ℂ) * (↑((𝐞 : ℝ →
+    Circle) ((↑(D.Ms j G).cl : ℝ) * centerPhase (D.Ms (0 : Fin (4 : ℕ)) G).zc (ρ' j hj) y)) : ℂ) *
+    ((↑((𝐞 : ℝ → Circle) (a j * (y - xs))) : ℂ) * ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1)
+    (D.preAt I) (↑x : (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x : (D.Ms j G).Md)
+    xs)) : ℂ) * torusCharacter (n' j hj x) (torusMk fun (i : Fin (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim) => (D.Ms (0 : Fin (4 : ℕ)) G).zc.θ i / ((↑D.S.Q0 : ℝ) * (↑((6 : ℕ) ^ (h - D.SP.Δ))
+    : ℝ)) * (y - xs)))‖ ≤ (D.S.Dstar ^ (150 : ℕ))⁻¹ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K
+    I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x : (D.Ms j
+    G).Md) xs)) : ℂ)‖) ∧ (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), ∀ y ∈ Set.Icc (dyadicGridLeft A.G I.1
+    I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖f j hj y‖ ≤ ∑ x ∈ Fsel j, ‖D.c
+    j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j
+    G).phase (↑x : (D.Ms j G).Md) xs)) : ℂ)‖) ∧ (∀ (j : Fin (4 : ℕ)) (hj : j ≠ l), (Set.Ico
+    (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G
+    I.1)).indicator (f j hj) = (Set.Ico (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2 +
+    dyadicGridLength A.G I.1)).indicator fun (y : ℝ) => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K
+    I.1) (D.preAt I) (↑x : (D.Ms j G).Md) * (D.Ms j G).wave (↑x : (D.Ms j G).Md) y) ∧ (∀ (j : Fin
+    (4 : ℕ)) (hj : j ≠ l) (cc0 : (Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℤ) → ℂ), (∀ (w : Fin
+    (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ), ‖cutoffP (D.Ms j G).δc (ρ' j hj) w - ∑ v ∈
+    frequencyBox (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim ((2 : ℕ) ^ (Kt + (1 : ℕ))), cc0 v * (↑((𝐞 : ℝ →
+    Circle) (∑ i : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim, (↑(v i) : ℝ) * w i)) : ℂ)‖ ≤ cutTail
+    (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim (D.Ms j G).δc Kt) → (eLpNorm (fun (u : ↥(torusAnnihilator
+    (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim) =>
       (D.Ms (0 : Fin (4 : ℕ)) G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G
       (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))) => ∑ p ∈ frequencyBox (D.Ms (0 : Fin (4
       : ℕ)) G).zc.dim ((2 : ℕ) ^ (Kt + (1 : ℕ))) ×ˢ Fsel j, cc0 p.1 * (↑((𝐞 : ℝ → Circle) (∑ i :
@@ -3773,10 +3692,9 @@ theorem three_core_inputs
   -- the core roles in the chart of role `0`
   have hrole := fun j (hj : j ≠ l) => (D.Ms j G).role_four_input D.S (D.Ms 0 G).zc (hz j)
     ((hδc j).symm ▸ hδ) hQ0 (h - D.SP.Δ) xs (Fsel j)
-    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) Kt D.SP.Hn
+    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) Kt D.SP.Hn
     (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K))
-    (a₀ := dyadicGridLeft A.G I.1 I.2) (r := dyadicGridLength A.G I.1) hη
-    (a j) (hform j hj)
+    (a₀ := dyadicGridLeft A.G I.1 I.2) (r := dyadicGridLength A.G I.1) hη (a j) (hform j hj)
   choose ρ' n' f hρ'e hn'e hfm hfa hfb hind hnorm using hrole
   obtain ⟨ρc, hρc, hρcj⟩ : ∃ ρc : Fin 4 → Fin (D.Ms 0 G).zc.dim → ℝ,
       (∀ j k, ρc j k ∈ Set.Icc (0 : ℝ) 1) ∧ ∀ j (hj : j ≠ l), ρc j = ρ' j hj := by
@@ -3798,8 +3716,8 @@ theorem three_core_inputs
       fun j hj => by simp only [hj, ↓reduceDIte]⟩
   obtain ⟨cα, hcα⟩ : ∃ cα : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I)
       (A.blkStart D.S.K I.1 - 4 * D.S.K)) → ℂ, ∀ j x,
-      cα j x = D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 *
-        (Real.fourierChar ((D.Ms j G).phase x.1 xs) : ℂ) := ⟨_, fun _ _ => rfl⟩
+      cα j x = D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val *
+        (Real.fourierChar ((D.Ms j G).phase x.val xs) : ℂ) := ⟨_, fun _ _ => rfl⟩
   have hFj : ∀ j, j ≠ l → sideOptF l Fsel j = (Fsel j).map Function.Embedding.some :=
     fun j hj => by simp [sideOptF, hj]
   -- the side and the integrability of the forms
@@ -3897,8 +3815,8 @@ theorem three_core_form
       ((Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩)) l X j) =ᵐ[volume]
       Function.update (fun j => (Set.Ico (dyadicGridLeft A.G I.1 I.2)
         (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1)).indicator
-        (fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 *
-          (D.Ms j G).wave x.1 y)) l (augPhys X) j := fun j => by
+        (fun y => ∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val *
+          (D.Ms j G).wave x.val y)) l (augPhys X) j := fun j => by
     rw [apply_update_augPhys]
     by_cases hj : j = l
     · rw [hj, Function.update_self, Function.update_self]
@@ -3937,20 +3855,20 @@ theorem three_core_coefficient_products
       (D.Ms j G).Md) * (↑((𝐞 : ℝ → Circle) ((D.Ms j G).phase (↑x : (D.Ms j G).Md) xs)) : ℂ))
     (δ : ℝ)
     : (∀ j, j ≠ l → ∑ k ∈ sideOptF l Fsel j, ‖sideOptC cα j k‖ =
-        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) ∧
+        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) ∧
       (∏ j, ∑ k ∈ sideOptF l Fsel j, ‖sideOptC cα j k‖ =
         ∏ j ∈ Finset.univ.erase l,
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) ∧
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) ∧
       (∏ j, (cutNorm (D.Ms 0 G).zc.dim δ * ∑ k ∈ sideOptF l Fsel j,
           ‖sideOptC cα j k‖) = cutNorm (D.Ms 0 G).zc.dim δ * ∏ j ∈ Finset.univ.erase l,
           (cutNorm (D.Ms 0 G).zc.dim δ *
-            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)) := by
+            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)) := by
   classical
   have hFj : ∀ j, j ≠ l → sideOptF l Fsel j = (Fsel j).map Function.Embedding.some :=
     fun j hj => by simp [sideOptF, hj]
   -- the coefficient sums with the side term `1`
   have hsum1 : ∀ j, j ≠ l → ∑ k ∈ sideOptF l Fsel j, ‖sideOptC cα j k‖ =
-      ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖ := fun j hj => by
+      ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖ := fun j hj => by
     rw [hFj j hj, Finset.sum_map]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp only [Function.Embedding.some_apply, sideOptC, Option.elim, hcα, norm_mul,
@@ -3958,13 +3876,13 @@ theorem three_core_coefficient_products
   have hsuml : ∑ k ∈ sideOptF l Fsel l, ‖sideOptC cα l k‖ = 1 := by
     simp [sideOptF, sideOptC]
   have hPS : ∏ j, ∑ k ∈ sideOptF l Fsel j, ‖sideOptC cα j k‖ = ∏ j ∈ Finset.univ.erase l,
-      ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖ := by
+      ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖ := by
     rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ l), hsuml, one_mul]
     exact Finset.prod_congr rfl fun j hj => hsum1 j (Finset.ne_of_mem_erase hj)
   have hPN : ∏ j, (cutNorm (D.Ms 0 G).zc.dim δ * ∑ k ∈ sideOptF l Fsel j,
       ‖sideOptC cα j k‖) = cutNorm (D.Ms 0 G).zc.dim δ * ∏ j ∈ Finset.univ.erase l,
         (cutNorm (D.Ms 0 G).zc.dim δ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) := by
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) := by
     rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ l), hsuml, mul_one]
     congr 1
     exact Finset.prod_congr rfl fun j hj => by rw [hsum1 j (Finset.ne_of_mem_erase hj)]

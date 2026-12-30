@@ -287,6 +287,7 @@ private theorem fixed_limit
       exact DMOP.DF1_abs_trunc_le hk _)
   have hp : 0 < p := zero_lt_one.trans_le Fact.out
   have hD : MemLp D (ENNReal.ofReal p) V := by
+    rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 hp)]
     refine lt_of_le_of_lt (Lp.eLpNorm_le_of_ae_tendsto (f := fun j : ℕ => ⇑(W (j+1)).grad)
       (C := ENNReal.ofReal (C ^ p⁻¹)) ?_ (fun _ => Lp.aestronglyMeasurable _) hDm
       (hl.mono fun _ h => h.2)) ENNReal.ofReal_lt_top

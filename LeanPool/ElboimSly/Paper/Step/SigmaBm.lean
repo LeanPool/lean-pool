@@ -79,33 +79,34 @@ theorem sigma_sq_close (hd : 1 ≤ d)
   set i0 : Fin d := ⟨0, hd⟩ with hi0
   have hTR : (0 : ℝ) < T := by exact_mod_cast hT
   have hsT : 0 < Real.sqrt (T : ℝ) := Real.sqrt_pos.2 hTR
-  have hfst : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1 :=
-    measurable_subtype_coe.comp measurable_fst
-  have hext : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => extIcc T p.1.1 :=
+  have hfst : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val :=
+    measurable_subtypeVal.comp measurable_fst
+  have hext : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => extIcc T p.1.val :=
     (measurable_extIcc T).comp hfst
-  set a : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → ℝ := fun p => blockY T K (extIcc T p.1.1) i0 with ha
+  set a : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → ℝ := fun p => blockY T K (extIcc T p.1.val) i0 with ha
   set b : WalkPath d T × C(ℝ≥0, Fin d → ℝ) → ℝ := fun p => σ' * Bz T p i0 / Real.sqrt T with hb
   have ham : Measurable a := ((measurable_pi_apply i0).comp (measurable_blockY T K)).comp hext
   have hBm : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => Bz T p i0 :=
     (measurable_pi_apply i0).comp (hB.measurable T)
   have hbm : Measurable b := (hBm.const_mul σ').div_const _
   -- the law of the stopped path
-  have hlaw2 : ppLaw Pe N T = Q.map (fun p => extIcc T p.1.1) := by
+  have hlaw2 : ppLaw Pe N T = Q.map (fun p => extIcc T p.1.val) := by
     rw [ppLaw_eq_map_ext hN T, ← hlaw, Measure.map_map (measurable_extIcc T) hfst]; rfl
   have hV : ∫ w, (blockY T K w i0) ^ 2 ∂ppLaw Pe N T = ∫ p, a p ^ 2 ∂Q := by
     have hφ : Measurable fun w : ℝ≥0 → Fin d → ℤ => blockY T K w i0 ^ 2 :=
       ((measurable_pi_apply i0).comp (measurable_blockY T K)).pow_const 2
     rw [hlaw2, integral_map hext.aemeasurable hφ.aestronglyMeasurable]
   -- the good event
-  set G : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) := {p | extIcc T p.1.1 ∉ farSet K T ∧
-    ‖(fun i => ((p.1.1 ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε} with hG
+  set G : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) := {p | extIcc T p.1.val ∉ farSet K T ∧
+    ‖(fun i => ((p.1.val ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε} with hG
   have hGm : MeasurableSet G := by
-    have h1 : MeasurableSet {p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) | extIcc T p.1.1 ∉ farSet K T} :=
+    have h1 : MeasurableSet {p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) |
+        extIcc T p.1.val ∉ farSet K T} :=
       (measurableSet_farSet K T).compl.preimage hext
     have h2 : MeasurableSet {p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) |
-        ‖(fun i => ((p.1.1 ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε} := by
+        ‖(fun i => ((p.1.val ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε} := by
       have hm : Measurable fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) =>
-          (fun i => ((p.1.1 ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p := by
+          (fun i => ((p.1.val ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p := by
         refine Measurable.sub ?_ ((hB.measurable T).const_smul σ')
         exact measurable_pi_iff.2 fun i => (measurable_of_countable (Int.cast : ℤ → ℝ)).comp
           ((measurable_pi_apply i).comp ((measurable_pi_apply (⟨T, zero_le, le_rfl⟩ :
@@ -114,22 +115,22 @@ theorem sigma_sq_close (hd : 1 ≤ d)
     exact h1.inter h2
   -- the probability of the complement
   have hGc : Q.real Gᶜ ≤ η + pF := by
-    have hsub : Gᶜ ⊆ {p | extIcc T p.1.1 ∈ farSet K T} ∪
+    have hsub : Gᶜ ⊆ {p | extIcc T p.1.val ∈ farSet K T} ∪
         {p | ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ' • Bz (t : ℝ≥0) p‖} := by
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ' • Bz (t : ℝ≥0) p‖} := by
       intro p hp
-      by_cases h1 : extIcc T p.1.1 ∈ farSet K T
+      by_cases h1 : extIcc T p.1.val ∈ farSet K T
       · exact Or.inl h1
       · refine Or.inr ?_
-        have h2 : ¬ ‖(fun i => ((p.1.1 ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε :=
+        have h2 : ¬ ‖(fun i => ((p.1.val ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p‖ < ε :=
           fun h => hp ⟨h1, h⟩
         rw [not_lt] at h2
         exact le_trans (ENNReal.ofReal_le_ofReal h2)
           (le_iSup (fun t : Set.Icc (0 : ℝ≥0) T =>
-            ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ' • Bz (t : ℝ≥0) p‖)
+            ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ' • Bz (t : ℝ≥0) p‖)
             ⟨T, zero_le, le_rfl⟩)
-    have h1 : Q {p | extIcc T p.1.1 ∈ farSet K T} ≤ ENNReal.ofReal pF := by
-      have : Q {p | extIcc T p.1.1 ∈ farSet K T} = ppLaw Pe N T (farSet K T) := by
+    have h1 : Q {p | extIcc T p.1.val ∈ farSet K T} ≤ ENNReal.ofReal pF := by
+      have : Q {p | extIcc T p.1.val ∈ farSet K T} = ppLaw Pe N T (farSet K T) := by
         rw [hlaw2, Measure.map_apply hext (measurableSet_farSet K T)]; rfl
       rw [this]; exact hF
     have h2 := hbd
@@ -142,25 +143,26 @@ theorem sigma_sq_close (hd : 1 ≤ d)
     linarith
   -- pointwise bounds
   have hab : ∀ p, |a p| ≤ K / Real.sqrt T := fun p => by
-    have h1 := norm_blockY_le (T := T) (K := K) hK (extIcc T p.1.1)
-    have h2 := norm_le_pi_norm (blockY T K (extIcc T p.1.1)) i0
+    have h1 := norm_blockY_le (T := T) (K := K) hK (extIcc T p.1.val)
+    have h2 := norm_le_pi_norm (blockY T K (extIcc T p.1.val)) i0
     rw [Real.norm_eq_abs] at h2
     exact h2.trans h1
   have hGab : ∀ p ∈ G, |a p - b p| ≤ ε / Real.sqrt T := by
     rintro p ⟨hp1, hp2⟩
-    have hTe : truncEnd T K (extIcc T p.1.1) = p.1.1 ⟨T, zero_le, le_rfl⟩ := by
-      rw [truncEnd, Set.indicator_of_mem (show extIcc T p.1.1 ∈ (farSet K T)ᶜ from hp1)]
+    have hTe : truncEnd T K (extIcc T p.1.val) = p.1.val ⟨T, zero_le, le_rfl⟩ := by
+      rw [truncEnd, Set.indicator_of_mem (show extIcc T p.1.val ∈ (farSet K T)ᶜ from hp1)]
       simp [extIcc]
-    have hne : a p - b p = (Real.sqrt T)⁻¹ * (((p.1.1 ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) -
+    have hne : a p - b p = (Real.sqrt T)⁻¹ * (((p.1.val ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) -
         σ' * Bz T p i0) := by
       simp only [ha, hb, blockY, hTe, Pi.smul_apply, smul_eq_mul]
       field_simp
     rw [hne, abs_mul, abs_of_pos (inv_pos.2 hsT)]
-    have h1 : |((p.1.1 ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) - σ' * Bz T p i0| ≤ ε := by
-      have := norm_le_pi_norm ((fun i => ((p.1.1 ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p) i0
+    have h1 : |((p.1.val ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) - σ' * Bz T p i0| ≤ ε := by
+      have := norm_le_pi_norm
+        ((fun i => ((p.1.val ⟨T, zero_le, le_rfl⟩ i : ℤ) : ℝ)) - σ' • Bz T p) i0
       simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs] at this
       exact this.trans hp2.le
-    calc (Real.sqrt T)⁻¹ * |((p.1.1 ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) - σ' * Bz T p i0|
+    calc (Real.sqrt T)⁻¹ * |((p.1.val ⟨T, zero_le, le_rfl⟩ i0 : ℤ) : ℝ) - σ' * Bz T p i0|
         ≤ (Real.sqrt T)⁻¹ * ε := mul_le_mul_of_nonneg_left h1 (inv_pos.2 hsT).le
       _ = ε / Real.sqrt T := by rw [inv_mul_eq_div]
   -- Gaussian facts

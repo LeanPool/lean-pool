@@ -519,7 +519,7 @@ private theorem misereEQ_intCast_pred_of_options {g : GameForm.{u}} (n : ℤ) (h
     · intro gl hgl; rw [hLg] at hgl; exact absurd hgl (Set.notMem_empty _)
     · intro hcontra
       rw [GameForm.isEndLike_iff_isEnd, isEnd_def, hRM] at hcontra
-      exact absurd hcontra (by simp only [Set.singleton_ne_empty, not_false_eq_true])
+      exact absurd hcontra (Set.singleton_nonempty _).ne_empty
     · exact fun _ => strong_of_isEnd hEnd_h
   exact MisereEq.of_antisymm hge hle
 
@@ -533,7 +533,7 @@ private theorem exists_intCast_of_options_misereEQ {g : GameForm.{u}}
   have h_S_nonempty : S.Nonempty := by
     have : (moves .right g).Nonempty := by
       rw [isEnd_def] at h_not_isEnd_right
-      exact Set.nonempty_iff_empty_ne.mpr fun a ↦ h_not_isEnd_right (Eq.symm a)
+      exact Set.empty_ne_iff_nonempty.mp fun a ↦ h_not_isEnd_right (Eq.symm a)
     exact this.elim fun x hx => (h_mem_right x hx).elim fun a ha => ⟨a, x, hx, ha⟩
   set M := sInf S with hM_def
   obtain ⟨gr0, h_gr0_mem, h_gr0_eq⟩ :

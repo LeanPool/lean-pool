@@ -128,8 +128,7 @@ theorem permMor_comp_inverse
 vanishing for `X` at `μ` and `Y` at `ν` forces Schur vanishing for
 `X ⊞ Y` at every diagram containing the fat-hook cell of the two
 bounding boxes. -/
-theorem SchurKilled.biprod
-    [Category.{v} A] [MonoidalCategory A] [SymmetricCategory A]
+theorem SchurKilled.biprod [Category.{v} A] [MonoidalCategory A] [SymmetricCategory A]
     [Preadditive A] [Linear ℂ A] [MonoidalPreadditive A]
     [MonoidalLinear ℂ A] [HasBinaryBiproducts A]
     (P : SchurPackage.{v}) {X Y : A}
@@ -145,8 +144,7 @@ theorem SchurKilled.biprod
   rw [End.zero_asHom]
   set n := lam.card with hn
   -- Expand the identity over mixed words.
-  have hexp : (permAlg (X ⊞ Y) n (P.e lam)).asHom =
-      ∑ w : Fin n → Bool, mixedFrom X Y n w ≫
+  have hexp : (permAlg (X ⊞ Y) n (P.e lam)).asHom = ∑ w : Fin n → Bool, mixedFrom X Y n w ≫
         (mixedInto X Y n w ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom) := by
     conv_lhs => rw [show (permAlg (X ⊞ Y) n (P.e lam)).asHom =
       𝟙 (tensorPow A (X ⊞ Y) n) ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom from
@@ -155,8 +153,7 @@ theorem SchurKilled.biprod
     exact Finset.sum_congr rfl fun w _ => Category.assoc _ _ _
   rw [hexp]
   refine Finset.sum_eq_zero fun w _ => ?_
-  suffices hzero : mixedInto X Y n w ≫
-      (permAlg (X ⊞ Y) n (P.e lam)).asHom = 0 by
+  suffices hzero : mixedInto X Y n w ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom = 0 by
     rw [hzero]
     exact Limits.comp_zero
   -- Sort the inclusion to the standard block.
@@ -169,20 +166,16 @@ theorem SchurKilled.biprod
   have hperm := permMor_comp_inverse (X ⊞ Y) n (sortPerm w)
   have hcen : ∀ y, P.e lam * y = y * P.e lam := fun y => by
     have := shape_e_central P (⟨lam, rfl⟩ : Shape lam.card) y
-    rwa [show Shape.e P (⟨lam, rfl⟩ : Shape lam.card) =
-      P.e lam from by
+    rwa [show Shape.e P (⟨lam, rfl⟩ : Shape lam.card) = P.e lam from by
         unfold Shape.e
         erw [symCast_le_refl]] at this
-  have hfactor : mixedInto X Y n w ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom =
-      (sortIso X Y n w).hom ≫
+  have hfactor : mixedInto X Y n w ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom = (sortIso X Y n w).hom ≫
         ((tensorPowMap biprod.inl a ⊗ₘ tensorPowMap biprod.inr b) ≫
           (tensorPowConcat (X ⊞ Y) a b).hom ≫
           eqToHom (congrArg (tensorPow A (X ⊞ Y)) hab) ≫
           (permAlg (X ⊞ Y) n (P.e lam)).asHom) ≫
         permMor (X ⊞ Y) n (sortPerm w)⁻¹ := by
-    have h1 : mixedInto X Y n w =
-        ((sortIso X Y n w).hom ≫
-          ((tensorPowMap biprod.inl a ⊗ₘ
+    have h1 : mixedInto X Y n w = ((sortIso X Y n w).hom ≫ ((tensorPowMap biprod.inl a ⊗ₘ
               tensorPowMap biprod.inr b) ≫
             (tensorPowConcat (X ⊞ Y) a b).hom ≫
             eqToHom (congrArg (tensorPow A (X ⊞ Y)) hab))) ≫
@@ -191,27 +184,23 @@ theorem SchurKilled.biprod
       rw [Category.assoc, hperm, Category.comp_id]
     rw [h1]
     rw [Category.assoc]
-    rw [show permMor (X ⊞ Y) n (sortPerm w)⁻¹ ≫
-        (permAlg (X ⊞ Y) n (P.e lam)).asHom =
+    rw [show permMor (X ⊞ Y) n (sortPerm w)⁻¹ ≫ (permAlg (X ⊞ Y) n (P.e lam)).asHom =
       (permAlg (X ⊞ Y) n (P.e lam)).asHom ≫ permMor (X ⊞ Y) n (sortPerm w)⁻¹ from
       permMor_comp_permAlg (X ⊞ Y) _ hcen]
     simp only [Category.assoc]
   rw [hfactor]
-  suffices hcore :
-      (tensorPowMap biprod.inl a ⊗ₘ tensorPowMap biprod.inr b) ≫
+  suffices hcore : (tensorPowMap biprod.inl a ⊗ₘ tensorPowMap biprod.inr b) ≫
         (tensorPowConcat (X ⊞ Y) a b).hom ≫
         eqToHom (congrArg (tensorPow A (X ⊞ Y)) hab) ≫
         (permAlg (X ⊞ Y) n (P.e lam)).asHom = 0 by
-    rw [show (tensorPowMap biprod.inl a ⊗ₘ
-        tensorPowMap biprod.inr b) ≫
+    rw [show (tensorPowMap biprod.inl a ⊗ₘ tensorPowMap biprod.inr b) ≫
         (tensorPowConcat (X ⊞ Y) a b).hom ≫
         eqToHom (congrArg (tensorPow A (X ⊞ Y)) hab) ≫
         (permAlg (X ⊞ Y) n (P.e lam)).asHom = 0 from hcore]
     rw [Limits.zero_comp, Limits.comp_zero]
   -- Transport the idempotent to the split arity.
   rw [permAlg_eqToHom (X ⊞ Y) hab]
-  set eS : SymGroupAlgebra (a + b) :=
-    symCast (le_of_eq hab.symm) (P.e lam) with heS
+  set eS : SymGroupAlgebra (a + b) := symCast (le_of_eq hab.symm) (P.e lam) with heS
   have heSshape : eS = Shape.e P (⟨lam, hab.symm⟩ :
       Shape (a + b)) := rfl
   -- Each embedded block term dies.
@@ -317,9 +306,7 @@ theorem SchurKilled.biprod
       ← sum_blockAlgEmbed_shape_e P a b]
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun μ' _ => Finset.mul_sum _ _ _
-  set F : Shape a → Shape b →
-      (tensorPow A (X ⊞ Y) (a + b) ⟶
-        tensorPow A (X ⊞ Y) (a + b)) :=
+  set F : Shape a → Shape b → (tensorPow A (X ⊞ Y) (a + b) ⟶ tensorPow A (X ⊞ Y) (a + b)) :=
     fun μ' ν' => (permAlg (X ⊞ Y) (a + b)
       (eS * blockAlgEmbed (Shape.e P μ') (Shape.e P ν'))).asHom with hF
   have hdist : ((permAlg (X ⊞ Y) (a + b) eS).asHom :

@@ -46,7 +46,7 @@ private lemma eq_of_le_of_rank_eq (hX : PolytopeSet X) {A B : Face X} (hAB : A �
 private lemma rank_top (hX : PolytopeSet X) (hd : finrank ℝ (vectorSpan ℝ X) = d)
     (hC : C.rank + 2 = d) : (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = d + 1 := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -196,11 +196,11 @@ private lemma card_eq_three_of_cycle {X : Set E} (hX : PolytopeSet X) {d : ℕ}
     (hd : finrank ℝ (vectorSpan ℝ X) = d) {C : Face X} (hC : C.rank + 2 = d) {q : ℕ}
     (hq3 : 3 ≤ q) (hqR : Nat.card {R : Face X // C ≤ R ∧ R.rank + 1 = d} = q)
     (e : ZMod q ≃ {H : Face X // C ≤ H ∧ H.rank = d})
-    (he : ∀ i, ∃ R : Face X, C ≤ R ∧ R.rank + 1 = d ∧ ((e i).1 : Set E) ∩ (e (i + 1)).1 = R)
+    (he : ∀ i, ∃ R : Face X, C ≤ R ∧ R.rank + 1 = d ∧ ((e i).val : Set E) ∩ (e (i + 1)).val = R)
     (f a b : ZMod q) (hfa : f ≠ a) (hfb : f ≠ b) (hab : a ≠ b)
-    (hadjfa : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e f).1 ∧ Z ≤ (e a).1)
-    (hadjfb : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e f).1 ∧ Z ≤ (e b).1)
-    (hadjab : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e a).1 ∧ Z ≤ (e b).1) : q = 3 := by
+    (hadjfa : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e f).val ∧ Z ≤ (e a).val)
+    (hadjfb : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e f).val ∧ Z ≤ (e b).val)
+    (hadjab : ∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e a).val ∧ Z ≤ (e b).val) : q = 3 := by
   have : NeZero q :=⟨by omega⟩
   have h1 : (1 : ZMod q) ≠ 0 := fun h ↦ by
     have := Nat.le_of_dvd one_pos ((ZMod.natCast_eq_zero_iff 1 q).1 (by exact_mod_cast h))
@@ -208,25 +208,27 @@ private lemma card_eq_three_of_cycle {X : Set E} (hX : PolytopeSet X) {d : ℕ}
   have h2 : (2 : ZMod q) ≠ 0 := fun h ↦ by
     have := Nat.le_of_dvd two_pos ((ZMod.natCast_eq_zero_iff 2 q).1 (by exact_mod_cast h))
     omega
-  have conv : ∀ {a b : ZMod q}, (e a).1 = (e b).1 → a = b := fun h ↦ e.injective (Subtype.ext h)
+  have conv : ∀ {a b : ZMod q}, (e a).val = (e b).val → a = b := fun h ↦ e.injective (Subtype.ext h)
   choose R hCR hRrk hRe using he
-  have hRle₁ : ∀ i, R i ≤ (e i).1 := fun i ↦ by
+  have hRle₁ : ∀ i, R i ≤ (e i).val := fun i ↦ by
     rw [← SetLike.coe_subset_coe, ← hRe i]
     exact inter_subset_left
-  have hRle₂ : ∀ i, R i ≤ (e (i + 1)).1 := fun i ↦ by
+  have hRle₂ : ∀ i, R i ≤ (e (i + 1)).val := fun i ↦ by
     rw [← SetLike.coe_subset_coe, ← hRe i]
     exact inter_subset_right
-  have hne_adj : ∀ i, (e i).1 ≠ (e (i + 1)).1 := fun i h ↦ h1 (by simpa using conv h)
+  have hne_adj : ∀ i, (e i).val ≠ (e (i + 1)).val := fun i h ↦ h1 (by simpa using conv h)
   have hρinj : Function.Injective
       (fun i ↦ (⟨R i, hCR i, hRrk i⟩ : {R : Face X // C ≤ R ∧ R.rank + 1 = d})) := by
     intro i k hik
     have hik' : R i = R k := Subtype.mk.inj hik
-    have hk₁ : R i ≤ (e k).1 := hik' ▸ hRle₁ k
-    have hk₂ : R i ≤ (e (k + 1)).1 := hik' ▸ hRle₂ k
-    have a1 := eq_or_eq_of_facets hX hd hC (hRrk i) (hRle₁ i) (e i).2.2 (hRle₂ i) (e (i + 1)).2.2
-      (hne_adj i) hk₁ (e k).2.2
-    have a2 := eq_or_eq_of_facets hX hd hC (hRrk i) (hRle₁ i) (e i).2.2 (hRle₂ i) (e (i + 1)).2.2
-      (hne_adj i) hk₂ (e (k + 1)).2.2
+    have hk₁ : R i ≤ (e k).val := hik' ▸ hRle₁ k
+    have hk₂ : R i ≤ (e (k + 1)).val := hik' ▸ hRle₂ k
+    have a1 := eq_or_eq_of_facets hX hd hC (hRrk i) (hRle₁ i) (e i).property.2 (hRle₂ i) (e (i +
+        1)).property.2
+      (hne_adj i) hk₁ (e k).property.2
+    have a2 := eq_or_eq_of_facets hX hd hC (hRrk i) (hRle₁ i) (e i).property.2 (hRle₂ i) (e (i +
+        1)).property.2
+      (hne_adj i) hk₂ (e (k + 1)).property.2
     rcases a1 with a1 | a1
     · exact (conv a1).symm
     · have hk : k = i + 1 := conv a1
@@ -240,15 +242,17 @@ private lemma card_eq_three_of_cycle {X : Set E} (hX : PolytopeSet X) {d : ℕ}
   have hρbij := hρinj.bijective_of_nat_card_le (by rw [hqR, Nat.card_zmod])
   -- two distinct facets sharing a ridge are neighbours in the cycle
   have hadj : ∀ i j : ZMod q, i ≠ j →
-      (∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e i).1 ∧ Z ≤ (e j).1) →
+      (∃ Z : Face X, C ≤ Z ∧ Z.rank + 1 = d ∧ Z ≤ (e i).val ∧ Z ≤ (e j).val) →
       j = i + 1 ∨ j = i - 1 := by
     rintro i j hij ⟨Z, hCZ, hZr, hZi, hZj⟩
     obtain ⟨k, hk⟩ := hρbij.2 ⟨Z, hCZ, hZr⟩
     have hZk : R k = Z := Subtype.mk.inj hk
-    have b1 := eq_or_eq_of_facets hX hd hC (hRrk k) (hRle₁ k) (e k).2.2 (hRle₂ k) (e (k + 1)).2.2
-      (hne_adj k) (hZk ▸ hZi) (e i).2.2
-    have b2 := eq_or_eq_of_facets hX hd hC (hRrk k) (hRle₁ k) (e k).2.2 (hRle₂ k) (e (k + 1)).2.2
-      (hne_adj k) (hZk ▸ hZj) (e j).2.2
+    have b1 := eq_or_eq_of_facets hX hd hC (hRrk k) (hRle₁ k) (e k).property.2 (hRle₂ k) (e (k +
+        1)).property.2
+      (hne_adj k) (hZk ▸ hZi) (e i).property.2
+    have b2 := eq_or_eq_of_facets hX hd hC (hRrk k) (hRle₁ k) (e k).property.2 (hRle₂ k) (e (k +
+        1)).property.2
+      (hne_adj k) (hZk ▸ hZj) (e j).property.2
     rcases b1 with b1 | b1 <;> rcases b2 with b2 | b2
     · exact absurd ((conv b1).trans (conv b2).symm) hij
     · left
@@ -298,9 +302,9 @@ private lemma natCard_facets_eq_three_of_ne {X : Set E} (hX : PolytopeSet X) {d 
     have h₁ := Face.rank_strictMono hX (lt_of_le_of_ne hCK hCKne)
     have h₂ := Face.rank_strictMono hX (lt_of_le_of_ne hKG hKGne)
     omega
-  obtain ⟨f, hf⟩ : ∃ f, (e f).1 = F := ⟨e.symm ⟨F, hCF, hF⟩, by simp⟩
-  obtain ⟨a, ha⟩ : ∃ a, (e a).1 = G := ⟨e.symm ⟨G, hCG, hG⟩, by simp⟩
-  obtain ⟨b, hb⟩ : ∃ b, (e b).1 = G' := ⟨e.symm ⟨G', hCG', hG'⟩, by simp⟩
+  obtain ⟨f, hf⟩ : ∃ f, (e f).val = F := ⟨e.symm ⟨F, hCF, hF⟩, by simp⟩
+  obtain ⟨a, ha⟩ : ∃ a, (e a).val = G := ⟨e.symm ⟨G, hCG, hG⟩, by simp⟩
+  obtain ⟨b, hb⟩ : ∃ b, (e b).val = G' := ⟨e.symm ⟨G', hCG', hG'⟩, by simp⟩
   refine card_eq_three_of_cycle hX hd hC hq3 hqR e he f a b ?_ ?_ ?_ ?_ ?_ ?_
   · exact fun h ↦ hGF (by rw [← ha, ← hf, h])
   · exact fun h ↦ hG'F (by rw [← hb, ← hf, h])

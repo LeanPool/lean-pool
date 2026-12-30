@@ -103,14 +103,14 @@ private theorem measurable_intFamily_apply {Omega : Type*} [MeasurableSpace Omeg
 
 private theorem lintegral_fullSample_comp_val (M : ABKModel d)
     {f : Cutoff.CutoffSample d → ℝ≥0∞} (hf : Measurable f) :
-    (∫⁻ omega : FullSample d M.gamma, f omega.1 ∂(fullSampleLaw M).toMeasure) =
+    (∫⁻ omega : FullSample d M.gamma, f omega.val ∂(fullSampleLaw M).toMeasure) =
       ∫⁻ omega, f omega ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
   calc
-    (∫⁻ omega : FullSample d M.gamma, f omega.1 ∂(fullSampleLaw M).toMeasure) =
+    (∫⁻ omega : FullSample d M.gamma, f omega.val ∂(fullSampleLaw M).toMeasure) =
         ∫⁻ omega, f omega
           ∂Measure.map (Subtype.val : FullSample d M.gamma → Cutoff.CutoffSample d)
             (fullSampleLaw M).toMeasure :=
-      (lintegral_map hf measurable_subtype_coe).symm
+      (lintegral_map hf measurable_subtypeVal).symm
     _ = ∫⁻ omega, f omega ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
       rw [map_fullSampleLaw_val M]
 
@@ -122,14 +122,14 @@ theorem selectedRenormalizationError_nonneg (M : ABKModel d)
     (S EB : ℤ → Cutoff.CutoffSample d → ℝ) (L : ℝ)
     (hEBnn : ∀ n omega, 0 ≤ EB n omega) :
     ∀ omega : FullSample d M.gamma,
-      0 ≤ EB (confinementScale S L omega.1) omega.1 :=
-  fun omega => hEBnn (confinementScale S L omega.1) omega.1
+      0 ≤ EB (confinementScale S L omega.val) omega.val :=
+  fun omega => hEBnn (confinementScale S L omega.val) omega.val
 
 /-- The selected triadic confinement radius is nonnegative. -/
 theorem selectedConfinementRadius_nonneg (M : ABKModel d)
     (S : ℤ → Cutoff.CutoffSample d → ℝ) (L : ℝ) :
     ∀ omega : FullSample d M.gamma,
-      0 ≤ (3 : ℝ) ^ (confinementScale S L omega.1) :=
+      0 ≤ (3 : ℝ) ^ (confinementScale S L omega.val) :=
   fun omega => (zpow_pos (by norm_num : (0 : ℝ) < 3) _).le
 
 /-- The selected renormalization error is almost everywhere measurable on the
@@ -138,10 +138,10 @@ theorem selectedRenormalizationError_aemeasurable (M : ABKModel d)
     (S EB : ℤ → Cutoff.CutoffSample d → ℝ) (L : ℝ)
     (hSmeas : ∀ n, Measurable (S n)) (hEBmeas : ∀ n, Measurable (EB n)) :
     AEMeasurable (fun omega : FullSample d M.gamma =>
-      EB (confinementScale S L omega.1) omega.1) (fullSampleLaw M).toMeasure := by
+      EB (confinementScale S L omega.val) omega.val) (fullSampleLaw M).toMeasure := by
   have hm : Measurable fun omega : Cutoff.CutoffSample d => confinementScale S L omega :=
     measurable_confinementScale hSmeas L
-  exact (measurable_intFamily_apply hEBmeas hm).comp measurable_subtype_coe |>.aemeasurable
+  exact (measurable_intFamily_apply hEBmeas hm).comp measurable_subtypeVal |>.aemeasurable
 
 /-- The selected triadic confinement radius is almost everywhere measurable
 on the full-sample carrier. -/
@@ -149,11 +149,11 @@ theorem selectedConfinementRadius_aemeasurable (M : ABKModel d)
     (S : ℤ → Cutoff.CutoffSample d → ℝ) (L : ℝ)
     (hSmeas : ∀ n, Measurable (S n)) :
     AEMeasurable (fun omega : FullSample d M.gamma =>
-      (3 : ℝ) ^ (confinementScale S L omega.1)) (fullSampleLaw M).toMeasure := by
+      (3 : ℝ) ^ (confinementScale S L omega.val)) (fullSampleLaw M).toMeasure := by
   have hm : Measurable fun omega : Cutoff.CutoffSample d => confinementScale S L omega :=
     measurable_confinementScale hSmeas L
   exact ((measurable_of_countable fun n : ℤ => (3 : ℝ) ^ n).comp hm).comp
-    measurable_subtype_coe |>.aemeasurable
+    measurable_subtypeVal |>.aemeasurable
 
 /-! ## Exponent and amplitude arithmetic -/
 
@@ -242,7 +242,7 @@ theorem selectedRenormalizationError_moment_two (M : ABKModel d)
     (∫⁻ omega : FullSample d M.gamma,
         ENNReal.ofReal (EB (confinementScale S
           (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-          omega.1) omega.1) ^ (2 * p) ∂(fullSampleLaw M).toMeasure) ≤
+          omega.val) omega.val) ^ (2 * p) ∂(fullSampleLaw M).toMeasure) ≤
       ENNReal.ofReal (C0 * (Real.sqrt p + Real.sqrt |Real.log M.gamma|) *
         Real.sqrt M.gamma * |Real.log M.gamma| ^ (3 : ℕ)) ^ (2 * p) := by
   let L := K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t
@@ -272,7 +272,7 @@ theorem selectedRenormalizationError_moment_two (M : ABKModel d)
     measurable_intFamily_apply hEBmeas (measurable_confinementScale hSmeas L)
   have htransport :
       (∫⁻ omega : FullSample d M.gamma,
-          ENNReal.ofReal (EB (confinementScale S L omega.1) omega.1) ^ (2 * p)
+          ENNReal.ofReal (EB (confinementScale S L omega.val) omega.val) ^ (2 * p)
             ∂(fullSampleLaw M).toMeasure) =
         ∫⁻ omega, ENNReal.ofReal (EB (confinementScale S L omega) omega) ^ (2 * p)
           ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
@@ -325,7 +325,7 @@ theorem selectedRenormalizationError_moment_four (M : ABKModel d)
     (∫⁻ omega : FullSample d M.gamma,
         ENNReal.ofReal (EB (confinementScale S
           (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-          omega.1) omega.1) ^ (4 * p) ∂(fullSampleLaw M).toMeasure) ≤
+          omega.val) omega.val) ^ (4 * p) ∂(fullSampleLaw M).toMeasure) ≤
       ENNReal.ofReal (C0 * (Real.sqrt p + Real.sqrt |Real.log M.gamma|) *
         Real.sqrt M.gamma * |Real.log M.gamma| ^ (3 : ℕ)) ^ (4 * p) := by
   let L := K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t
@@ -351,7 +351,7 @@ theorem selectedRenormalizationError_moment_four (M : ABKModel d)
     measurable_intFamily_apply hEBmeas (measurable_confinementScale hSmeas L)
   have htransport :
       (∫⁻ omega : FullSample d M.gamma,
-          ENNReal.ofReal (EB (confinementScale S L omega.1) omega.1) ^ (4 * p)
+          ENNReal.ofReal (EB (confinementScale S L omega.val) omega.val) ^ (4 * p)
             ∂(fullSampleLaw M).toMeasure) =
         ∫⁻ omega, ENNReal.ofReal (EB (confinementScale S L omega) omega) ^ (4 * p)
           ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
@@ -396,7 +396,7 @@ theorem selectedConfinementRadius_moment_four (M : ABKModel d)
     (∫⁻ omega : FullSample d M.gamma,
         ENNReal.ofReal ((3 : ℝ) ^ (confinementScale S
           (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-          omega.1)) ^ (4 * p) ∂(fullSampleLaw M).toMeasure) ≤
+          omega.val)) ^ (4 * p) ∂(fullSampleLaw M).toMeasure) ≤
       ENNReal.ofReal (C0 * Real.sqrt |Real.log M.gamma| *
         intrinsicScale M.nu cstar M.gamma t) ^ (4 * p) := by
   let L := K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t
@@ -412,7 +412,7 @@ theorem selectedConfinementRadius_moment_four (M : ABKModel d)
       (measurable_confinementScale hSmeas L)
   have htransport :
       (∫⁻ omega : FullSample d M.gamma,
-          ENNReal.ofReal ((3 : ℝ) ^ confinementScale S L omega.1) ^ (4 * p)
+          ENNReal.ofReal ((3 : ℝ) ^ confinementScale S L omega.val) ^ (4 * p)
             ∂(fullSampleLaw M).toMeasure) =
         ∫⁻ omega, ENNReal.ofReal ((3 : ℝ) ^ confinementScale S L omega) ^ (4 * p)
           ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
@@ -473,10 +473,10 @@ def superdiffusivityV2ComponentsOfQuenched (M : ABKModel d)
           2 * (d : ℝ) * intrinsicScale M.nu cstar M.gamma t ^ 2|) ≤
         C0 * (EB (confinementScale S
           (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-          omega.1) omega.1 + Real.sqrt M.gamma * |Real.log M.gamma|) *
+          omega.val) omega.val + Real.sqrt M.gamma * |Real.log M.gamma|) *
           ((3 : ℝ) ^ confinementScale S
             (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-            omega.1) ^ 2)
+            omega.val) ^ 2)
     (hmeanSq : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       (letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
        letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
@@ -485,17 +485,17 @@ def superdiffusivityV2ComponentsOfQuenched (M : ABKModel d)
                 ((0 : Vec d) : OnePoint (Vec d))))) ≤
         C0 * (EB (confinementScale S
           (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-          omega.1) omega.1 ^ 2 + M.gamma ^ (80 : ℕ)) *
+          omega.val) omega.val ^ 2 + M.gamma ^ (80 : ℕ)) *
           ((3 : ℝ) ^ confinementScale S
             (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-            omega.1) ^ 2) :
+            omega.val) ^ 2) :
     SuperdiffusivityV2Components M cstar t p C0 := by
   refine
     { renormalizationError := fun omega => EB (confinementScale S
         (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-        omega.1) omega.1
+        omega.val) omega.val
       confinementRadius := fun omega => (3 : ℝ) ^ confinementScale S
-        (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t) omega.1
+        (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t) omega.val
       renormalizationError_nonneg := selectedRenormalizationError_nonneg M S EB _ hEBnn
       confinementRadius_nonneg := selectedConfinementRadius_nonneg M S _
       renormalizationError_aemeasurable :=

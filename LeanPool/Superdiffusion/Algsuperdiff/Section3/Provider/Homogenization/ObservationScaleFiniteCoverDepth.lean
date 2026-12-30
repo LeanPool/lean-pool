@@ -201,7 +201,7 @@ theorem normalizedBlockResponseMax_le_descendantsAverage
   have hk : Q.scale - (j : ℤ) ≤ Q.scale :=
     sub_le_self Q.scale (by exact_mod_cast Nat.zero_le j)
   have hcell : ∀ i : Pcell.Cell,
-      Ch02.CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.1) := by
+      Ch02.CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.val) := by
     intro i
     exact a.restrictsTo_descendant hk (by
       rw [descendantsAtScale_eq_descendantsAtDepth Q hk]
@@ -210,7 +210,7 @@ theorem normalizedBlockResponseMax_le_descendantsAverage
         exact_mod_cast Int.toNat_of_nonneg
           (show (0 : ℤ) ≤ (j : ℤ) by exact_mod_cast Nat.zero_le j)
       rw [hdepth]
-      exact i.2)
+      exact i.property)
   unfold Ch02.normalizedBlockResponseMax
   refine csSup_le (Ch02.normalizedBlockResponseValueSet_nonempty Q a a0) ?_
   rintro x ⟨e, he, rfl⟩
@@ -230,13 +230,13 @@ theorem normalizedBlockResponseMax_le_descendantsAverage
     have hsub :=
       (Ch02.responseSubadditivityAndScalingTheory
         (Ch02.cubeDomain Q) (a.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => a.coeffOn i.1) hcell
+        Pcell (fun i : Pcell.Cell => a.coeffOn i.val) hcell
         (P.1 - Q'.2) (Q'.1 - P.2)
     calc
       Ch02.responseJ (Ch02.cubeDomain Q) (a.coeffOn Q)
           (P.1 - Q'.2) (Q'.1 - P.2) ≤
           Pcell.weightedAverage (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (a.coeffOn i.1)
+            Ch02.responseJ (Ch02.cubeDomain i.val) (a.coeffOn i.val)
               (P.1 - Q'.2) (Q'.1 - P.2)) := by
         simpa [Pcell, Ch02.descendantsDomainPartition] using hsub
       _ = descendantsAverage Q j F := by
@@ -247,17 +247,17 @@ theorem normalizedBlockResponseMax_le_descendantsAverage
           (Q'.2 + P.1) (Q'.1 + P.2) ≤ descendantsAverage Q j G := by
     have hcellT : ∀ i : Pcell.Cell,
         Ch02.CoeffOn.RestrictsTo (a.coeffOn Q).transpose
-          (a.coeffOn i.1).transpose := fun i => (hcell i).transpose
+          (a.coeffOn i.val).transpose := fun i => (hcell i).transpose
     have hsub :=
       (Ch02.responseSubadditivityAndScalingTheory
         (Ch02.cubeDomain Q) (a.coeffOn Q).transpose).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => (a.coeffOn i.1).transpose) hcellT
+        Pcell (fun i : Pcell.Cell => (a.coeffOn i.val).transpose) hcellT
         (Q'.2 + P.1) (Q'.1 + P.2)
     calc
       Ch02.responseJ (Ch02.cubeDomain Q) (a.coeffOn Q).transpose
           (Q'.2 + P.1) (Q'.1 + P.2) ≤
           Pcell.weightedAverage (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (a.coeffOn i.1).transpose
+            Ch02.responseJ (Ch02.cubeDomain i.val) (a.coeffOn i.val).transpose
               (Q'.2 + P.1) (Q'.1 + P.2)) := by
         simpa [Pcell, Ch02.descendantsDomainPartition] using hsub
       _ = descendantsAverage Q j G := by

@@ -91,7 +91,7 @@ local instance coupledFluxTopAdd (i : ι) (k : ℕ) : IsTopologicalAddGroup (Pla
 /-- The Sobolev time flux induced by one coupling coefficient and one derivative order. -/
 def planeCoupledFluxTimeCLM {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -100,7 +100,7 @@ def planeCoupledFluxTimeCLM {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ
       Lp (PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))) 2
         (volume.restrict (Set.Icc a b)) :=
   (intervalProductTimeCLM hab ρ hρ (K i) A hA hc hAm).comp
-    ((planePositiveDerivativeTensorOperator (E := h i') (d.1 - 1)
+    ((planePositiveDerivativeTensorOperator (E := h i') (d.val - 1)
       (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2).compLpL 2
         (volume.restrict (Set.Icc a b)))
@@ -108,7 +108,7 @@ def planeCoupledFluxTimeCLM {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTimeCLM_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -119,7 +119,7 @@ theorem planeCoupledFluxTimeCLM_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ :
         planeCoupledFluxTerm ρ hρ K D a b i i' d A hA
           (clampPoint a b hab t) (clampPoint a b hab t).property
           (hc _ (clampPoint a b hab t).property) (U t) := by
-  let L := planePositiveDerivativeTensorOperator (E := h i') (d.1 - 1)
+  let L := planePositiveDerivativeTensorOperator (E := h i') (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2
   have hp := intervalProductTimeCLM_ae hab ρ hρ (K i) A hA hc hAm
@@ -211,7 +211,7 @@ local instance residualCoupledFluxTopAdd (i : ι) (k : ℕ) : IsTopologicalAddGr
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTimeCLM_residual_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -251,7 +251,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem projectedCoupling_schurEnergy_abs_sum_le (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b)
@@ -265,7 +265,7 @@ theorem projectedCoupling_schurEnergy_abs_sum_le (ν ρ : ℝ) (hν : 0 < ν) (h
       (hilbertBandHk N (K i) (bandDivergenceOperator (E := h i) N
         (planeCoefficientOperator (A i i' d t) (hC i i' d).continuous
           (hM i i' d) (hb i i' d)
-          (bandTensorOperator (E := h i') N (d.1 - 1) (u i'))))).val
+          (bandTensorOperator (E := h i') N (d.val - 1) (u i'))))).val
       (hilbertBandHk N (K i) (u i)).val|) ≤
       (ν / 8) * massGradNormSq ρ π (fun i => (hilbertBandHk N (K i + 1) (u i)).val) := by
   have he (i i' : ι) (d : admissibleOrders K D i i') :=
@@ -477,7 +477,7 @@ theorem sourceProjectedRhs_carrierResidual (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i j : ι) (d : admissibleOrders K D i j), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d s))
@@ -571,7 +571,7 @@ theorem sourceProjectedRhs_literalCarrierResidual (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i j : ι) (d : admissibleOrders K D i j), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d s))
@@ -693,7 +693,7 @@ theorem planeBandSobolevPrimitive_sqNorm_le_tailBudget {a b : ℝ} (hab : a ≤ 
     t.property σ (fun s => m N s + m M s) hσ ((hm N).add (hm M)) hb
   rw [integral_add (hm N) (hm M)] at hint
   have he := planeBandSobolevPrimitive_energy hab N M K f S hS H hH t
-  change _ = ∫ s in a..t.1, σ s at he
+  change _ = ∫ s in a..t.val, σ s at he
   rw [← he] at hint
   have hi : ‖planeHkCutoff (E := E) N K f - planeHkCutoff (E := E) M K f‖ ^ 2 ≤
       2 * ‖planeHkCutoff (E := E) N K f - f‖ ^ 2 + 2 * ‖planeHkCutoff (E := E) M K f - f‖ ^ 2 := by
@@ -920,7 +920,7 @@ theorem sourceProjectedRhs_cutoffCarrierResidual (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i j : ι) (d : admissibleOrders K D i j), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d s))

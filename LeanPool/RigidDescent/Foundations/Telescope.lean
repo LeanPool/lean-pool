@@ -164,7 +164,7 @@ lemma exists_factor {K : T} (hK : IsCompactObj K) (k : K ⟶ t.obj) :
   obtain ⟨b, rfl⟩ := Triangle.coyoneda_exact₃ _ t.distinguished k he
   obtain ⟨F, a, rfl⟩ := hK.isFiniteSum_of_small b
   have key : ∀ n ∈ F, n ≤ F.sup id := fun n hn => Finset.le_sup (f := id) hn
-  refine ⟨F.sup id, ∑ p ∈ F.attach, a p.1 ≫ seqMap X x (key p.1 p.2), ?_⟩
+  refine ⟨F.sup id, ∑ p ∈ F.attach, a p.val ≫ seqMap X x (key p.val p.property), ?_⟩
   rw [Preadditive.sum_comp, Preadditive.sum_comp]
   conv_lhs => rw [← Finset.sum_attach]
   refine Finset.sum_congr rfl fun p _ => ?_

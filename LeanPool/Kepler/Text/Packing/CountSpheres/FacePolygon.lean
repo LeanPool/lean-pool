@@ -363,7 +363,7 @@ lemma extreme_active_ker {p : V3} (hp : p ∈ C.verts) {z : V3}
 
 lemma active_card_ge_three {p : V3} (hp : p ∈ C.verts) : 3 ≤ (C.active p).card := by
   let L : V3 →ₗ[ℝ] ({w // w ∈ C.active p} → ℝ) :=
-    { toFun := fun z w => dotV (C.a w.1) z
+    { toFun := fun z w => dotV (C.a w.val) z
       map_add' := fun x y => by ext w; exact dotV_add_right _ x y
       map_smul' := fun r x => by ext w; exact dotV_smul_right _ r x }
   have hinj : Function.Injective L := by
@@ -1268,7 +1268,8 @@ theorem exists_faceSetup (v : V3) (hv : v ∈ C.V) : Nonempty (C.FaceSetup v) :=
     have hmemR : ang (F.Φ q) ∈ Set.range emb := by
       rwa [Finset.range_orderEmbOfFin Angs hcard_eq]
     obtain ⟨i, hi⟩ := hmemR
-    exact ⟨i.1, i.2, hang_inj (hp_mem i.1) hq (by simp only [p, Nat.mod_eq_of_lt i.2, hpFin_ang,
+    exact ⟨i.val, i.isLt, hang_inj (hp_mem i.val) hq (by
+      simp only [p, Nat.mod_eq_of_lt i.isLt, hpFin_ang,
       hi])⟩
   have hmono_p : ∀ i < k, ∀ j < k, i ≤ j → ang (F.Φ (p i)) ≤ ang (F.Φ (p j)) := fun i hi j hj hij =>
     by

@@ -12,6 +12,7 @@ public import LeanPool.KPZDirectedLandscape.RandomWalk.BridgeFiniteDistributions
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryBridgeCellGluing
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.BrownianTemporalGridInterpolation
 import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.AffineSpace.Ordered
 
 /-! Parity lattice data for Corwin–Hammond §6, Lemmas 2.6–2.7. -/
 
@@ -247,9 +248,9 @@ noncomputable def barrierPhysicalCells (T : ℝ) (m : ℕ) (f : ℝ → ℝ)
     (r : Fin (m + 1)) :
     C(Set.Icc (meshTime T (m + 1) r.castSucc) (meshTime T (m + 1) r.succ), ℝ) :=
   ⟨fun t =>
-    (1 - (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
+    (1 - (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
         ((barrierSite T m r.val f : ℝ) * Real.sqrt (T / (m + 1))) +
-      ((t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
+      ((t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
         ((barrierSite T m (r.val + 1) f : ℝ) * Real.sqrt (T / (m + 1))), by
     fun_prop⟩
 
@@ -265,10 +266,10 @@ theorem barrierPhysicalCells_matching (T : ℝ) (hT : 0 < T) (m : ℕ) (f : ℝ 
       meshTime T (m + 1) r.castSucc = T / (m + 1) := by
     simp only [meshTime, Fin.val_castSucc, hrs, Nat.cast_add, Nat.cast_one]
     ring
-  change (1 - (x.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) * _ +
-      ((x.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) * _ =
-    (1 - (x.1 - meshTime T (m + 1) s.castSucc) / (T / (m + 1))) * _ +
-      ((x.1 - meshTime T (m + 1) s.castSucc) / (T / (m + 1))) * _
+  change (1 - (x.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) * _ +
+      ((x.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) * _ =
+    (1 - (x.val - meshTime T (m + 1) s.castSucc) / (T / (m + 1))) * _ +
+      ((x.val - meshTime T (m + 1) s.castSucc) / (T / (m + 1))) * _
   rw [hx, hnode]
   have he : meshTime T (m + 1) (⟨s.val, by omega⟩ : Fin (m + 2)) =
       meshTime T (m + 1) s.castSucc := rfl
@@ -288,9 +289,9 @@ samples, by `concatenate_apply` (Corwin–Hammond §6, Lemmas 2.6–2.7). -/
 theorem barrierInterpolant_cell (T : ℝ) (hT : 0 < T) (m : ℕ) (f : ℝ → ℝ)
     (r : Fin (m + 1)) (t : Set.Icc (0 : ℝ) T) (ht : t ∈ cell T (m + 1) r) :
     barrierInterpolant T hT m f t =
-      (1 - (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
+      (1 - (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
         ((barrierSite T m r.val f : ℝ) * Real.sqrt (T / (m + 1))) +
-      ((t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
+      ((t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) *
         ((barrierSite T m (r.val + 1) f : ℝ) * Real.sqrt (T / (m + 1))) := by
   -- Restrict the concatenation to this cell.
   exact concatenate_apply T hT (m + 1) (by omega) _ r ⟨t, ht⟩
@@ -309,11 +310,11 @@ theorem barrierInterpolant_mono (T : ℝ) (hT : 0 < T) (m : ℕ) (f g : ℝ → 
     simp only [meshTime, Fin.val_castSucc, Nat.cast_add, Nat.cast_one]; ring
   have hu : meshTime T (m + 1) r.succ = (r.val + 1 : ℕ) * (T / (m + 1)) := by
     simp only [meshTime, Fin.val_succ, Nat.cast_add, Nat.cast_one]; ring
-  have hw0 : 0 ≤ (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) :=
+  have hw0 : 0 ≤ (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) :=
     div_nonneg (sub_nonneg.mpr hr.1) hd.le
-  have hw1 : (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) ≤ 1 := by
+  have hw1 : (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) ≤ 1 := by
     apply (div_le_one hd).2
-    change meshTime T (m + 1) r.castSucc ≤ t.1 ∧ t.1 ≤ meshTime T (m + 1) r.succ at hr
+    change meshTime T (m + 1) r.castSucc ≤ t.val ∧ t.val ≤ meshTime T (m + 1) r.succ at hr
     rw [hl, hu] at hr
     rw [hl]
     push_cast at hr
@@ -338,7 +339,7 @@ Lemmas 2.6–2.7). -/
 theorem barrierInterpolant_uniform (T : ℝ) (hT : 0 < T) (f : ℝ → ℝ)
     (hf : ContinuousOn f (Set.Icc 0 T)) :
     ∀ ε > 0, ∀ᶠ m in atTop, ∀ t : Set.Icc (0 : ℝ) T,
-      |barrierInterpolant T hT m f t - f t.1| < ε := by
+      |barrierInterpolant T hT m f t - f t.val| < ε := by
   intro ε hε
   -- Compactness supplies one modulus for both endpoints of every cell.
   obtain ⟨δ, hδ, hmod⟩ := Metric.uniformContinuousOn_iff.mp
@@ -356,27 +357,27 @@ theorem barrierInterpolant_uniform (T : ℝ) (hT : 0 < T) (f : ℝ → ℝ)
     simp only [meshTime, Fin.val_castSucc, Nat.cast_add, Nat.cast_one]; ring
   have hu : meshTime T (m + 1) r.succ = (r.val + 1 : ℕ) * (T / (m + 1)) := by
     simp only [meshTime, Fin.val_succ, Nat.cast_add, Nat.cast_one]; ring
-  change meshTime T (m + 1) r.castSucc ≤ t.1 ∧ t.1 ≤ meshTime T (m + 1) r.succ at hr
+  change meshTime T (m + 1) r.castSucc ≤ t.val ∧ t.val ≤ meshTime T (m + 1) r.succ at hr
   have hnode : meshTime T (m + 1) r.succ = meshTime T (m + 1) r.castSucc + T / (m + 1) := by
     rw [hl, hu]; push_cast; ring
-  have hw0 : 0 ≤ (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) :=
+  have hw0 : 0 ≤ (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) :=
     div_nonneg (sub_nonneg.mpr hr.1) hd.le
-  have hw1 : (t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) ≤ 1 := by
+  have hw1 : (t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1)) ≤ 1 := by
     apply (div_le_one hd).2
     linarith [hr.2, hnode]
-  have hdistl : dist (meshTime T (m + 1) r.castSucc) t.1 < δ := by
+  have hdistl : dist (meshTime T (m + 1) r.castSucc) t.val < δ := by
     rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hr.1)]
     linarith [hr.2, hnode]
-  have hdistr : dist (meshTime T (m + 1) r.succ) t.1 < δ := by
+  have hdistr : dist (meshTime T (m + 1) r.succ) t.val < δ := by
     rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hr.2)]
     linarith [hr.1, hnode]
-  have hleft := hmod _ (meshTime_mem T hT (m + 1) (by omega) r.castSucc) _ t.2 hdistl
-  have hright := hmod _ (meshTime_mem T hT (m + 1) (by omega) r.succ) _ t.2 hdistr
+  have hleft := hmod _ (meshTime_mem T hT (m + 1) (by omega) r.castSucc) _ t.property hdistl
+  have hright := hmod _ (meshTime_mem T hT (m + 1) (by omega) r.succ) _ t.property hdistr
   rw [Real.dist_eq, hl] at hleft
   rw [Real.dist_eq, hu] at hright
   -- Combine the uniform oscillation with the common rounding error.
-  have hbound := barrier_affine_error T hT m r.val f t.1
-    ((t.1 - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) (ε / 2)
+  have hbound := barrier_affine_error T hT m r.val f t.val
+    ((t.val - meshTime T (m + 1) r.castSucc) / (T / (m + 1))) (ε / 2)
     hw0 hw1 hleft.le hright.le
   have heq := barrierInterpolant_cell T hT m f r t hr
   rw [heq]

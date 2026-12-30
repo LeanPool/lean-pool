@@ -142,8 +142,8 @@ theorem continuousOn_iteratedFDeriv_averagedFDeriv
   have havg (y : Y) : (fun z ↦ ∫ t : J, f t y z) =
       (fun z : X × X ↦ averagedFDeriv (ψ y) z.1 z.2) := by
     funext z
-    have he := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+    have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)
       (fun t ↦ fderiv ℝ (ψ y) (t • z.1 + (1 - t) • z.2))
     rw [integral_Icc_eq_integral_Ioc] at he
     rw [averagedFDeriv, intervalIntegral.integral_of_le zero_le_one]

@@ -239,7 +239,7 @@ structure RootCorrectorData (d : ℕ) [NeZero d] (a : CoeffSpace d) where
   goodTail : ScalarIdentityGoodTail aFin order tolerance start
   coeff : ∀ q : ℕ,
     Book.Ch03.publicCoeffField (originCube d (q : ℤ)) aFin
-      =ᵐ[volume.restrict (localGradientCube d q)] fun x ↦ a.1 x
+      =ᵐ[volume.restrict (localGradientCube d q)] fun x ↦ a.val x
   /-- **The all-cube representation.**  The reference family
   represents the sample on **every** triadic cube, not only on the origin
   cubes, and against `coeffOn` rather than `publicCoeffField`.  The converter
@@ -249,7 +249,7 @@ structure RootCorrectorData (d : ℕ) [NeZero d] (a : CoeffSpace d) where
   it is what makes the selected datum's family a.e. equal to the certificate's
   exact-gauge family as a `Book.Ch02.TriadicCoeffFamily.AEEq`. -/
   coeffAll : ∀ Q : TriadicCube d,
-    (aFin.coeffOn Q).toCoeffField =ᵐ[volume] fun x ↦ a.1 x
+    (aFin.coeffOn Q).toCoeffField =ᵐ[volume] fun x ↦ a.val x
   intrinsic : ∀ e : Vec d,
     HasIntrinsicNormalizedSlope e
       (finiteAffineCorrectionJointLocalLimit aFin hCauchy e)
@@ -286,9 +286,9 @@ theorem rootCorrectorEvent_of_goodTail [NeZero d] {a : CoeffSpace d} {s : ℝ}
     (hgood : ScalarIdentityGoodTail aFin s delta n)
     (hcoeff : ∀ q : ℕ,
       Book.Ch03.publicCoeffField (originCube d (q : ℤ)) aFin
-        =ᵐ[volume.restrict (localGradientCube d q)] fun x ↦ a.1 x)
+        =ᵐ[volume.restrict (localGradientCube d q)] fun x ↦ a.val x)
     (hcoeffAll : ∀ Q : TriadicCube d,
-      (aFin.coeffOn Q).toCoeffField =ᵐ[volume] fun x ↦ a.1 x)
+      (aFin.coeffOn Q).toCoeffField =ᵐ[volume] fun x ↦ a.val x)
     (hvalue : ∀ (hC : FiniteAffineCorrectionLocalCauchy aFin) (e : Vec d),
       ∃ (q0 : ℕ) (C : ℝ), 0 ≤ C ∧
         ∀ q : ℕ, q0 ≤ q →
@@ -375,7 +375,7 @@ theorem rootJointCarrier_equation [NeZero d] {a : CoeffSpace d}
     HasWeakGradientOn Set.univ
         (rootJointCarrier d e a).globalValueRepresentative
         (rootJointCarrier d e a).globalGradientRepresentative ∧
-      IsWeakSolutionOn (fun x ↦ a.1 x) Set.univ
+      IsWeakSolutionOn (fun x ↦ a.val x) Set.univ
         (fun x ↦ e + (rootJointCarrier d e a).globalGradientRepresentative x) := by
   refine ⟨?_, ?_⟩
   · exact (rootJointCarrier d e a).hasWeakGradientOn_globalRepresentatives

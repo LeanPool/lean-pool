@@ -58,7 +58,7 @@ theorem infinite_components_unbounded_boundaries (c : X)
         he.symm ▸ mem_univ _
       exact hVU hyS (mem_range_self i)
     obtain ⟨y, hy⟩ := nonempty_frontier_iff.mpr ⟨hSne, hSproper⟩
-    exact ⟨y.val, y.property, continuous_subtype_val.frontier_preimage_subset V hy⟩
+    exact ⟨y.val, y.property, continuous_subtypeVal.frontier_preimage_subset V hy⟩
   choose y hyC hyV using hpoint
   have hyc (i : Fin (n + 1)) : y i ∈ ({c}ᶜ : Set X) :=
     connectedComponentIn_subset ({c}ᶜ : Set X) (x i).val (hyC i)

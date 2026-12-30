@@ -41,7 +41,7 @@ theorem localSlope_constant_le_of_tendsto (μs : ℕ → ProbabilityMeasure E)
     Poincare.LocalSlope.Intrinsic.optimalConstant μ ≤ (C : ENNReal) := by
     rw [← smoothTest_constant_eq_localSlope hμ]
     refine Poincare.SmoothTest.constant_le
-      (Poincare.SmoothTest.Holds.of_compactSupport (C := (C : ℝ)) C.2 ?_)
+      (Poincare.SmoothTest.Holds.of_compactSupport (C := (C : ℝ)) C.val_nonneg ?_)
     intro f hf hc
     have hClim' : Tendsto (fun j => (Cseq j : ℝ)) atTop (𝓝 (C : ℝ)) :=
       (NNReal.continuous_coe.tendsto C).comp hClim

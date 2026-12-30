@@ -43,19 +43,19 @@ theorem tendsto_carrier_of_pairings_of_localizer_bounds
     {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
     (T : ℕ → LocNegSobolevCarrier b) (U : LocNegSobolevCarrier b)
     (K : ℕ → ℝ≥0∞) (hK : ∀ m, K m ≠ ⊤)
-    (hT : ∀ n m, localNegSobolevSq a (T n).1.toDistr (localizer m) ≤ K m)
-    (hU : ∀ m, localNegSobolevSq a U.1.toDistr (localizer m) ≤ K m)
-    (hpair : ∀ φ : TestFn, Tendsto (fun n => (T n).1.toDistr φ) atTop
-      (𝓝 (U.1.toDistr φ))) :
+    (hT : ∀ n m, localNegSobolevSq a (T n).val.toDistr (localizer m) ≤ K m)
+    (hU : ∀ m, localNegSobolevSq a U.val.toDistr (localizer m) ≤ K m)
+    (hpair : ∀ φ : TestFn, Tendsto (fun n => (T n).val.toDistr φ) atTop
+      (𝓝 (U.val.toDistr φ))) :
     Tendsto T atTop (𝓝 U) := by
   rw [tendsto_subtype_rng]
   apply tendsto_locNegSobolevTop_of_localNegSobolevSq
   intro χ
-  let S : ℕ → Distr := fun n => (T n).1.toDistr - U.1.toDistr
+  let S : ℕ → Distr := fun n => (T n).val.toDistr - U.val.toDistr
   have hSpair : ∀ φ : TestFn, Tendsto (fun n => S n φ) atTop (𝓝 0) := by
     intro φ
     simpa [S] using (hpair φ).sub
-      (tendsto_const_nhds (x := U.1.toDistr φ) (f := atTop))
+      (tendsto_const_nhds (x := U.val.toDistr φ) (f := atTop))
   have hSbound : ∀ m, ∃ B : ℝ≥0∞, B ≠ ⊤ ∧
       ∀ n, localNegSobolevSq a (S n) (localizer m) ≤ B := by
     intro m
@@ -70,13 +70,13 @@ carrier topology. -/
 theorem isCompact_localizer_energy_sublevels {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
     (K : ℕ → ℝ≥0∞) (hK : ∀ m, K m ≠ ⊤) :
     IsCompact {T : LocNegSobolevCarrier b |
-      ∀ m, localNegSobolevSq a T.1.toDistr (localizer m) ≤ K m} := by
+      ∀ m, localNegSobolevSq a T.val.toDistr (localizer m) ≤ K m} := by
   let : PseudoMetrizableSpace (LocNegSobolevCarrier b) :=
     (isInducing_locNegSobolevFourierReadout b (ha.trans hab.le)).pseudoMetrizableSpace
   apply IsSeqCompact.isCompact
   intro T hT
   obtain ⟨f, hf, U, hpair, hU⟩ := exists_subseq_pairings_of_localizer_energy_bound a
-    (fun n => (T n).1.toDistr) K hK hT
+    (fun n => (T n).val.toDistr) K hK hT
   have hmem : MemLocalNegSobolev b U :=
     (memLocalNegSobolev_of_localizer_energy_lt_top ha U
       (fun m => (hU m).trans_lt (lt_top_iff_ne_top.mpr (hK m)))).mono hab.le

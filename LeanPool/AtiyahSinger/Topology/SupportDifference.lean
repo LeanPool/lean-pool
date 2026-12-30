@@ -60,8 +60,8 @@ theorem SupportBundleTriple.windowClass_eq_of_subset (a : SupportBundleTriple X)
   let := isCompact_iff_compactSpace.mp hM
   -- The larger relative subspace remembers the exact original exterior action.
   let C : Set M := {x | (x : X) ∉ interior L}
-  have hC : IsClosed C := isOpen_interior.isClosed_compl.preimage continuous_subtype_val
-  let p : C(M, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  have hC : IsClosed C := isOpen_interior.isClosed_compl.preimage continuous_subtypeVal
+  let p : C(M, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hcontrol : C ⊆ p ⁻¹' a.datum.controlᶜ := by
     intro x hx hxK
     exact hx (haL hxK)
@@ -398,7 +398,7 @@ theorem SupportBundleTriple.compactSupportClass_toAbsolute [CompactSpace X]
   let i : C(X, OnePoint X) := ⟨OnePoint.some, OnePoint.continuous_coe⟩
   let j : C(X, L) := ⟨fun x ↦ ⟨x, Set.mem_univ x⟩,
     continuous_id.subtype_mk _⟩
-  let p : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let p : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let c : C(OnePoint X, OnePoint (interior L : Set X)) :=
     ⟨onePointCollapse (interior L), continuous_onePointCollapse (interior L) isOpen_interior⟩
   let r := properOnePointMap ⟨e.symm, e.symm.continuous⟩ e.symm.isProperMap
@@ -471,8 +471,8 @@ theorem SupportBundleTriple.compactSupportClass_pullback (a : SupportBundleTripl
       (isOpen_interior.preimage f.continuous)
   have haK : (a.pullback f hf).datum.control ⊆ interior K :=
     (Set.preimage_mono haL).trans hinterior
-  let pL : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let pK : C(K, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let pL : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let pK : C(K, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let g : C(K, L) := preimageSubspaceMap L f
   let A := supportWindowBoundary L
   have hA : IsClosed A := isClosed_supportWindowBoundary L

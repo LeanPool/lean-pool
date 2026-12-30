@@ -186,18 +186,18 @@ theorem power_law {n m rho mu : ℕ} {P : P11Patch n}
           ENNReal.ofReal (c * KAM.Fourier.modeSize k.val ^ (-((tau+1)*q))) := by
       intro k
       apply ENNReal.ofReal_le_ofReal
-      have hs := p11_modeSize_pos k.2
+      have hs := p11_modeSize_pos k.property
       have hnn : 0 ≤ gamma * KAM.Fourier.modeSize k.val ^ (-tau) /
           p11euclid (fun i => ((k.val i : ℤ) : ℝ)) :=
-        div_nonneg (hpsi k.1 k.2).le (p11euclid_int_pos k.2).le
+        div_nonneg (hpsi k.val k.property).le (p11euclid_int_pos k.property).le
       calc _ ≤ (Real.sqrt m * gamma * KAM.Fourier.modeSize k.val ^ (-tau - 1)) ^ q :=
-            Real.rpow_le_rpow hnn (hprof k.1 k.2).1 hq.le
+            Real.rpow_le_rpow hnn (hprof k.val k.property).1 hq.le
         _ = c * KAM.Fourier.modeSize k.val ^ (-((tau+1)*q)) := by
           rw [Real.mul_rpow hsm (Real.rpow_nonneg hs.le _), ← Real.rpow_mul hs.le]
           congr 2; ring
     have hnonneg : ∀ k : {k : Fin m → ℤ // k ≠ 0},
         0 ≤ c * KAM.Fourier.modeSize k.val ^ (-((tau+1)*q)) := fun k =>
-      mul_nonneg hc0 (Real.rpow_nonneg (p11_modeSize_pos k.2).le _)
+      mul_nonneg hc0 (Real.rpow_nonneg (p11_modeSize_pos k.property).le _)
     have htsum : ∑' k : {k : Fin m → ℤ // k ≠ 0},
         ENNReal.ofReal (c * KAM.Fourier.modeSize k.val ^ (-((tau+1)*q))) =
         ENNReal.ofReal (c * ∑' k : {k : Fin m → ℤ // k ≠ 0},

@@ -287,7 +287,7 @@ theorem combo {s : ℂ} (hs : s.re = 1) {r : ℝ} (hr : 0 < r) :
     (h _ (2*s-1) (by simp [hs]; norm_num)))
   intro p
   rw [summand_re, summand_re, summand_re, show (1-(2*s-1)) * Real.log p.val =
-    ((2 : ℕ) : ℂ) * ((1-s) * Real.log p.val) by push_cast; ring, Complex.exp_nat_mul]
+    ((2 : ℕ) : ℂ) * ((1-s) * Real.log p.val) by push_cast; ring, Complex.exp_natCast_mul]
   rw [mul_left_comm 3, mul_left_comm 4, ← mul_add, ← mul_add]
   have hp : 0 ≤ Real.log p.val := Real.log_nonneg (by exact_mod_cast p.property.one_lt.le)
   apply mul_nonneg (by positivity)

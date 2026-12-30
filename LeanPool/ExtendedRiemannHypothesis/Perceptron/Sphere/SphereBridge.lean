@@ -162,7 +162,7 @@ lemma decoratedAngularFactor_eq {X S : Type} [MeasurableSpace X] [MeasurableSpac
   have h := decoratedLeafIntegral_lintegral (unitSphereLaw (n + 1)) step hs
     (fun q : (Metric.sphere (0:Spin (n + 1)) 1) × X =>
       ENNReal.ofReal (Real.exp (inner ℝ (field q.2) (r • (q.1:Spin (n + 1))))))
-    (((hf.comp measurable_snd).inner (measurable_fst.subtype_coe.const_smul r)).exp.ennreal_ofReal)
+    (((hf.comp measurable_snd).inner (measurable_fst.subtypeVal.const_smul r)).exp.ennreal_ofReal)
     k p
   change (∫⁻ a : Metric.sphere (0:Spin (n + 1)) 1,
     decoratedLeafIntegral step (fun y => ENNReal.ofReal (Real.exp (inner ℝ (field y) (r • (a:Spin
@@ -627,7 +627,7 @@ lemma coordinateAngularLog_measurable (n k : ℕ) (σ : ℕ → ℝ) (R : ℝ) :
       measurable_fst).exp.ennreal_ofReal) k
   have hmap : Measurable (fun q : (X × DecoratedCascade S k) × Metric.sphere (0:Spin (n + 1)) 1 =>
       (R • (q.2:Spin (n + 1)),q.1)) :=
-    (measurable_snd.subtype_coe.const_smul R).prodMk measurable_fst
+    (measurable_snd.subtypeVal.const_smul R).prodMk measurable_fst
   have hh := hm.comp hmap
   have ha : Measurable (fun p : X × DecoratedCascade S k =>
       decoratedAngularFactor n (canonicalCoordinateStep (n + 1) σ)

@@ -630,7 +630,7 @@ theorem measurable_gram : Measurable Ω.gram :=
 /-- The outward unit normal is measurable. -/
 theorem measurable_normalAt : Measurable Ω.normalAt :=
   (Ω.measurable_gram.inv).smul
-    ((continuous_subtype_val.measurable.comp Ω.measurable_gradPhi).sub measurable_const)
+    ((continuous_subtypeVal.measurable.comp Ω.measurable_gradPhi).sub measurable_const)
 
 /-- **Rademacher's theorem** for `φ|_H`: it is differentiable almost everywhere on `H`. -/
 theorem ae_differentiableAt_phiH :

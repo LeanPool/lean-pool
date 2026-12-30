@@ -246,7 +246,7 @@ theorem collarCellForm_le_ktotConst_mul_layerScale_ae (hd : 2 ≤ d) (M : ABKMod
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m hn n,
           Ch02.multiscaleDescendantWeight Q (simplexScale m hn n) (1 / 4) ≤ Cw) →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m hn n,
-          cubeSupBound Q Q.scale L omega.1 ≤ Sc n) →
+          cubeSupBound Q Q.scale L omega.val ≤ Sc n) →
       ∀ Fv Gv : KuhnCell d → Vec d,
         (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m hn n,
             ∀ T ∈ whitneySimplexCells (d := d) m hn n Q,
@@ -324,7 +324,7 @@ theorem collarCellForm_le_collarEnvelopeConst_mul_layerQuantity_ae (hd : 2 ≤ d
     (ht0 : 0 ≤ t) {Cgrad : ℝ} (hCgrad : 1 ≤ Cgrad) :
     ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m (whitneyScaleSeq b hs k₀) n,
-          cubeSupBound Q Q.scale L omega.1 ≤
+          cubeSupBound Q Q.scale L omega.val ≤
             whitneyWaveLayerScale M m (whitneyScaleSeq b hs k₀) n L * t) →
       ∀ Fv Gv : KuhnCell d → Vec d,
         (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m (whitneyScaleSeq b hs k₀) n,

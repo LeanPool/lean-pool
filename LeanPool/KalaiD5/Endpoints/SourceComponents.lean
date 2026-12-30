@@ -44,7 +44,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 /-- Two members of the same antipodal pair of facets are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- The antipodal pairs of facets of a polytope are finitely many. -/
@@ -74,7 +74,7 @@ five-polytope `X`. At least five nodes `{H, -H}` have a facet through `w`
 whose facets contains `w` has `|K| + 5 ≤ t`. This clause does not use `f₀ X = 18`. -/
 theorem ncard_add_five_le_of_notMem (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) {w : E} (hw : w ∈ extremePoints ℝ X) {K : Set (AntipodalPairs X 5)}
-    (hK : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H ∈ K → w ∉ (H.1 : Set E)) :
+    (hK : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H ∈ K → w ∉ (H.val : Set E)) :
     K.ncard + 5 ≤ Nat.card (AntipodalPairs X 5) := by
   have := finite_antipodalPairs hX
   have hdim : finrank ℝ (vectorSpan ℝ X) = 5 := by
@@ -82,18 +82,18 @@ theorem ncard_add_five_le_of_notMem (hX : PolytopeSet X) (hfull : FullDim X) (hc
   have h1 := hX.finrank_le_natCard_facets_mem hw
   rw [hdim] at h1
   let f : {G : Face X // G.rank = 5 ∧ w ∈ (G : Set E)} → AntipodalPairs X 5 :=
-    fun G ↦ Quotient.mk _ ⟨G.1, G.2.1⟩
+    fun G ↦ Quotient.mk _ ⟨G.val, G.property.1⟩
   have hf : Function.Injective f := fun G G' h ↦ by
     rcases coe_eq_or_eq_neg h with h | h
     · exact Subtype.ext (SetLike.coe_injective h)
     · exfalso
-      have hwG : -w ∈ (G.1 : Set E) := by rw [h]; exact neg_mem_neg.2 G'.2.2
-      have hGX := hc.eq_of_mem_of_neg_mem G.1.isFaceOf (x := w) G.2.2 hwG
-      have hne := G.1.coe_ne_of_rank_eq_finrank (by rw [hdim]; exact G.2.1) (by omega)
+      have hwG : -w ∈ (G.val : Set E) := by rw [h]; exact neg_mem_neg.2 G'.property.2
+      have hGX := hc.eq_of_mem_of_neg_mem G.val.isFaceOf (x := w) G.property.2 hwG
+      have hne := G.val.coe_ne_of_rank_eq_finrank (by rw [hdim]; exact G.property.1) (by omega)
       exact hne hGX
   have hsub : Set.range f ⊆ Kᶜ := by
     rintro _ ⟨G, rfl⟩ hG
-    exact hK ⟨G.1, G.2.1⟩ hG G.2.2
+    exact hK ⟨G.val, G.property.1⟩ hG G.property.2
   have h2 : (Set.range f).ncard ≤ Kᶜ.ncard := ncard_le_ncard hsub
   have h3 : (Set.range f).ncard = Nat.card {G : Face X // G.rank = 5 ∧ w ∈ (G : Set E)} := by
     rw [← Nat.card_coe_set_eq, Nat.card_range_of_injective hf]
@@ -116,31 +116,32 @@ are distinct and none lies in `K`: `{H, -H}` contains `w ∈ T ⊆ H`. -/
 theorem ncard_add_six_le_of_notMem (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18) {w : E}
     (hw : w ∈ extremePoints ℝ X) {K : Set (AntipodalPairs X 5)}
-    (hK : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H ∈ K → w ∉ (H.1 : Set E))
+    (hK : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H ∈ K → w ∉ (H.val : Set E))
     {β : AntipodalPairs X 5} (hβ : IsSourcePair β) (hβK : β ∉ K)
     (hβK' : ∀ π ∈ K, ¬ IsPrismAdjacent β π) :
     K.ncard + 6 ≤ Nat.card (AntipodalPairs X 5) := by
   have := finite_antipodalPairs hX
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_pos (by omega)
-  by_cases hcase : ∃ H : {H : Face X // H.rank = 5}, Quotient.mk _ H = β ∧ w ∈ (H.1 : Set E)
+  by_cases hcase : ∃ H : {H : Face X // H.rank = 5}, Quotient.mk _ H = β ∧ w ∈ (H.val : Set E)
   · obtain ⟨F, rfl, hwF⟩ := hcase
     have hA := (isSourcePair_mk_iff F).1 hβ
-    have hFp : PolytopeSet (F.1 : Set E) := F.1.isFaceOf.polytopeSet hX
-    have hwF' : w ∈ extremePoints ℝ (F.1 : Set E) :=
-      inter_extremePoints_subset_extremePoints_of_subset F.1.isFaceOf.isExtreme.subset ⟨hwF, hw⟩
+    have hFp : PolytopeSet (F.val : Set E) := F.val.isFaceOf.polytopeSet hX
+    have hwF' : w ∈ extremePoints ℝ (F.val : Set E) :=
+      inter_extremePoints_subset_extremePoints_of_subset F.val.isFaceOf.isExtreme.subset ⟨hwF, hw⟩
     obtain ⟨T', hT'4, hT'f, hwT'⟩ := (CombEquiv.typeA_tetrahedra hFp hA).1 w hwF'
-    set T : Face X := F.1.ofFace T' with hTdef
+    set T : Face X := F.val.ofFace T' with hTdef
     have hT : T.rank = 4 := by rw [hTdef, Face.rank_ofFace]; exact hT'4
     have hT4 : (extremePoints ℝ (T : Set E)).ncard = 4 := hT'f
     have hwT : w ∈ (T : Set E) := hwT'
-    have hTF : T ≤ F.1 := fun x hx ↦ T'.isFaceOf.isExtreme.subset hx
+    have hTF : T ≤ F.val := fun x hx ↦ T'.isFaceOf.isExtreme.subset hx
     obtain ⟨H, ⟨hH, hTH, hHF⟩, -⟩ := existsUnique_ridge_neighbour hX hfull (by omega : 2 ≤
       finrank ℝ E)
-      (F := F.1) (R := T) (F.2.trans h5.symm) (by rw [h5]; omega) hTF
+      (F := F.val) (R := T) (F.property.trans h5.symm) (by rw [h5]; omega) hTF
     have hH5 : H.rank = 5 := hH.trans h5
-    obtain ⟨hne, hnadj⟩ := mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.2 hA hT hT4
+    obtain ⟨hne, hnadj⟩ :=
+        mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.property hA hT hT4
       hTF hH5 hTH hHF
-    obtain ⟨hcard, -⟩ := prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA
+    obtain ⟨hcard, -⟩ := prismNeighbours_of_source hX hfull hc h5 h18 F.property hA
     let a : AntipodalPairs X 5 := Quotient.mk _ F
     let b : AntipodalPairs X 5 := Quotient.mk _ ⟨H, hH5⟩
     let N : Set (AntipodalPairs X 5) := insert a (insert b {π | IsPrismAdjacent a π})

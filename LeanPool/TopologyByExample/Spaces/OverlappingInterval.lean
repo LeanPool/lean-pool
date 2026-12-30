@@ -161,8 +161,8 @@ identity from the Euclidean interval is continuous. -/
 theorem continuous_ofIcc : Continuous (toIcc.symm : Icc (-1 : ℝ) 1 → OverlappingInterval) := by
   refine continuous_generateFrom_iff.2 ?_
   rintro s (⟨b, -, rfl⟩ | ⟨a, -, rfl⟩)
-  · exact _root_.isOpen_lt continuous_subtype_val continuous_const
-  · exact _root_.isOpen_lt continuous_const continuous_subtype_val
+  · exact _root_.isOpen_lt continuous_subtypeVal continuous_const
+  · exact _root_.isOpen_lt continuous_const continuous_subtypeVal
 
 /-- The overlapping interval topology is T₀: of two distinct points, one lies in a subbasic set
 that misses the other. -/
@@ -264,7 +264,7 @@ theorem isPathConnected_of_isOpen {U : Set OverlappingInterval} (hU : IsOpen U)
   refine ⟨zero, zero_mem_of_isOpen hU hne, fun {y} hy ↦ ?_⟩
   have hc : Continuous fun t : I ↦ scale t y := by
     refine continuous_ofIcc.comp ?_
-    exact (continuous_subtype_val.mul continuous_const).subtype_mk _
+    exact (continuous_subtypeVal.mul continuous_const).subtype_mk _
   exact ⟨⟨⟨fun t ↦ scale t y, hc⟩, scale_zero y, scale_one y⟩, fun t ↦ scale_mem hU hy t⟩
 
 /-- The overlapping interval is locally path connected: its open sets are path connected. -/

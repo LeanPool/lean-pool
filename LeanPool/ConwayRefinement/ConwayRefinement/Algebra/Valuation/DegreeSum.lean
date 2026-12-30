@@ -42,7 +42,7 @@ theorem homogeneousMk_eq_zero_of_degree_lt {d : M} {x : R} (hle : x ∈ ν.filtr
 theorem homogeneousMk_finsetSum {ι : Type x} (s : Finset ι) (x : ι → R) {d : M}
     (hx : ∀ i ∈ s, x i ∈ ν.filtrationLE d) (hsum : ∑ i ∈ s, x i ∈ ν.filtrationLE d) :
     ν.homogeneousMk d ⟨∑ i ∈ s, x i, hsum⟩ =
-      ∑ i ∈ s.attach, ν.homogeneousMk d ⟨x i, hx i i.2⟩ := by
+      ∑ i ∈ s.attach, ν.homogeneousMk d ⟨x i, hx i i.property⟩ := by
   rw [← map_sum]
   congr 1
   apply Subtype.ext

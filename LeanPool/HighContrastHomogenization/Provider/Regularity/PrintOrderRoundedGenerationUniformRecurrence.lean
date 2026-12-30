@@ -48,7 +48,7 @@ theorem exists_printOrderRoundedGenerationUniformFiniteRecurrenceConstant
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aRounded.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (n m : ℤ)
           (u : Book.Ch03.CubeSolution (originCube d m) aRounded), n ≤ m →
           RoundedGenerationSpatialGoodMaxOnInterval

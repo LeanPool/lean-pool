@@ -48,9 +48,9 @@ theorem image_convex_isSimplyConnected
   let κ : Circle × unitInterval → ℂ := fun z =>
     (1 - z.2.val) • j (φ z.1) + z.2.val • q
   have hκc : Continuous κ := by
-    exact ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+    exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
       (hθ.comp continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_snd).smul continuous_const)
+      ((continuous_subtypeVal.comp continuous_snd).smul continuous_const)
   have hκA : ∀ z, κ z ∈ A := fun z => hconvex (hθA z.1) hq
     (sub_nonneg.mpr z.2.property.2) z.2.property.1 (by ring)
   let H : C(Circle × unitInterval, S) :=

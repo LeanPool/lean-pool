@@ -86,7 +86,7 @@ theorem regularisedR3Global_of_mildCurve
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -159,8 +159,8 @@ theorem regularisedR3Global_of_mildCurve
       MemLp (fun x : Vec3 => u (x, t)) 2 volume := fun t ht => hSlice t ht.1
   have hL2T : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSliceT t.1 t.2)) :=
-    hL2.comp (continuous_subtype_val.subtype_mk fun t => t.2.1)
+        (fun x : Vec3 => u (x, t.val)) (hSliceT t.val t.property)) :=
+    hL2.comp (continuous_subtypeVal.subtype_mk fun t => t.property.1)
   have hDivT : ∀ t : ℝ, t ∈ Set.Icc 0 T →
       CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, t)) := fun t ht => hDiv t ht.1
   have hCurveT : ∀ s : ℝ, s ∈ Set.Icc 0 T →

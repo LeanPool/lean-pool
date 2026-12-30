@@ -49,7 +49,7 @@ theorem positiveFunctional_finset_sum_isNormal (M : VonNeumannAlgebra H)
     change Complex.reCLM ((∑ i ∈ F, φ i) Y) = _
     rw [sum_apply]
     exact map_sum Complex.reCLM _ _
-  have ht : Tendsto (fun j : s => ((∑ i ∈ F, φ i) j.1).re) atTop
+  have ht : Tendsto (fun j : s => ((∑ i ∈ F, φ i) j.val).re) atTop
       (𝓝 (((∑ i ∈ F, φ i) X).re)) := by
     simpa only [hre] using tendsto_finsetSum F
       (fun i hi => positiveFunctional_real_tendsto_of_normal M (φ i) (hn i hi) hs hd hp hX)
@@ -57,7 +57,7 @@ theorem positiveFunctional_finset_sum_isNormal (M : VonNeumannAlgebra H)
   · rintro _ ⟨Y, hY, rfl⟩
     exact (Complex.le_def.mp ((∑ i ∈ F, φ i).monotone' (hX.1 hY))).1
   · intro r hr
-    exact le_of_tendsto ht (Eventually.of_forall fun j : s => hr ⟨j.1, j.2, rfl⟩)
+    exact le_of_tendsto ht (Eventually.of_forall fun j : s => hr ⟨j.val, j.property, rfl⟩)
 
 /-- Convergence here is in the full dual norm, not pointwise or weak-star. -/
 theorem positiveFunctional_tsum_positive_normal (M : VonNeumannAlgebra H)

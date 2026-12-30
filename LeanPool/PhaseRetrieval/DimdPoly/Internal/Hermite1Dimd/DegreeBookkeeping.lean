@@ -375,10 +375,10 @@ theorem zeroPaddingBand
   -/
   classical
   by_cases hL : L = 0
-  · refine ⟨fun m => False.elim (by simpa [hL] using m.2), ?_⟩
+  · refine ⟨fun m => False.elim (by simpa [hL] using m.isLt), ?_⟩
     have hEempty : E = ∅ := by
       by_contra hne
-      have hnonempty : E.Nonempty := Finset.nonempty_iff_ne_empty.mpr hne
+      have hnonempty : E.Nonempty := Finset.ne_empty_iff_nonempty.mp hne
       rcases hnonempty with ⟨n, hn⟩
       obtain ⟨_, hlt⟩ := hE n hn
       omega
@@ -386,19 +386,19 @@ theorem zeroPaddingBand
     subst hL
     ext t
     simp [positiveFrequencyPolynomial, bandLimitedPolynomial]
-  · let c : Fin L → ℂ := fun m => if N + m.1 ∈ E then b (N + m.1) else 0
+  · let c : Fin L → ℂ := fun m => if N + m.val ∈ E then b (N + m.val) else 0
     refine ⟨c, ?_⟩
     ext t
     have hfilter :
-        (∑ m : Fin L, (if N + m.1 ∈ E then b (N + m.1) else 0) *
-          fourier ((N + m.1 : ℕ) : ℤ) t) =
-        Finset.sum (Finset.univ.filter fun m : Fin L => N + m.1 ∈ E)
-          (fun m => b (N + m.1) * fourier ((N + m.1 : ℕ) : ℤ) t) := by
+        (∑ m : Fin L, (if N + m.val ∈ E then b (N + m.val) else 0) *
+          AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) =
+        Finset.sum (Finset.univ.filter fun m : Fin L => N + m.val ∈ E)
+          (fun m => b (N + m.val) * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) := by
       simp_rw [ite_mul, zero_mul]
       rw [← Finset.sum_filter]
     rw [positiveFrequencyPolynomial, bandLimitedPolynomial, hfilter]
     symm
-    refine Finset.sum_bij (fun m hm => N + m.1) ?_ ?_ ?_ ?_
+    refine Finset.sum_bij (fun m hm => N + m.val) ?_ ?_ ?_ ?_
     · simp_all
     · intro m₁ hm₁ m₂ hm₂ hEq
       exact Fin.ext (Nat.add_left_cancel hEq)

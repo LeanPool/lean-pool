@@ -1,0 +1,49 @@
+slug: sets-of-uniqueness
+title: The Interior and Union Problems for sets of uniqueness
+summary: >-
+  A set of the circle is a set of uniqueness for trigonometric series if all
+  of its closed subsets are sets of uniqueness. Countable unions of Borel sets
+  of uniqueness are sets of uniqueness, even after adjoining one arbitrary
+  set of uniqueness. The proofs develop Fourier-analytic support and
+  localization for pseudofunctions, use an analytic splitting argument,
+  and apply Borel determinacy.
+branch: harmonic analysis
+entry_module: LeanPool.SetsOfUniqueness
+authors:
+- Peter Burton
+source:
+  title: The Interior Problem and the Union Problem for sets of uniqueness
+  url: https://hexagonmath.org/pdf/2612.10825v1
+  github_repo: peterburton1728/sets-of-uniqueness
+  commit: 762cddb5aaeb65099762cb79339ad09fcd1a2565
+  announcement_url: https://github.com/peterburton1728/sets-of-uniqueness/tree/762cddb5aaeb65099762cb79339ad09fcd1a2565
+  announcement_date: '2026-12-28'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README credits Claude Opus 5.6 with the Lean files on
+  28 December 2026 and Peter Burton with problem selection, research
+  direction and approval of the final statements. The pre-existing human
+  formalization of Borel determinacy by Sven Manthe is imported separately.
+main_declarations:
+- SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset
+- SetsOfUniqueness.isSetOfUniqueness_iUnion_of_borel
+- Uniq.isSetOfUniqueness_union_iUnion_of_borel
+main_results:
+- declaration: SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset
+  informal: Every subset of the circle all of whose closed subsets are sets of uniqueness is a set of uniqueness.
+  source_ref: Theorem A of Burton's paper.
+- declaration: SetsOfUniqueness.isSetOfUniqueness_iUnion_of_borel
+  informal: A countable union of Borel sets of uniqueness on the circle is a set of uniqueness.
+  source_ref: Theorem B of Burton's paper and the upstream UnionSolution.lean.
+- declaration: Uniq.isSetOfUniqueness_union_iUnion_of_borel
+  informal: Adjoining a countable union of Borel sets of uniqueness to any set of uniqueness yields a set of uniqueness.
+  source_ref: Theorem B of Burton's paper and the upstream Uniq/Union.lean.
+tags:
+- trigonometric-series
+- harmonic-analysis
+- descriptive-set-theory
+msc:
+- 42A63
+- 03E15

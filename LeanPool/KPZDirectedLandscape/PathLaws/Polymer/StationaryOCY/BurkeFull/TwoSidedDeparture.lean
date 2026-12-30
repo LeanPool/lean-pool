@@ -400,7 +400,7 @@ theorem exists_unit_gap_brownian_departure {β : PositiveReal} {φ : ℝ → ℝ
   let X : Model β φ → C(ℝ, ℝ) := fun M =>
     ⟨fun x => D M (-x) + x, ((D M).val.continuous.comp continuous_neg).add continuous_id⟩
   have mX : Measurable X := ContinuousMap.measurable_iff_eval.mpr fun x =>
-    (((ContinuousMap.measurable_eval (-x)).comp measurable_subtype_coe).comp mD).add
+    (((ContinuousMap.measurable_eval (-x)).comp measurable_subtypeVal).comp mD).add
       measurable_const
   have hx0 : ∀ᵐ M ∂P, X M 0 = 0 := Eventually.of_forall fun M => by
     change D M (-0) + 0 = 0

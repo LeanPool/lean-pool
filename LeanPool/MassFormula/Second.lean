@@ -97,39 +97,40 @@ isomorphism class of its representative, finite of cardinality `n / w` by Remark
 `(n / w) * (1 / q ^ c)`; cancelling `n` from the resulting identity is the claim. -/
 theorem tsum_one_div_w_mul_q_pow_c (n : ℕ) (hn : 0 < n)
     (R : Set (IntermediateField K (SeparableClosure K))) (hR : IsRepresentativeSet n R) :
-    ∑' M : R, 1 / ((w M.1 : ℝ≥0∞) * (q K : ℝ≥0∞) ^ c M.1) = 1 := by
+    ∑' M : R, 1 / ((w M.val : ℝ≥0∞) * (q K : ℝ≥0∞) ^ c M.val) = 1 := by
   classical
   -- the representative map: each member of `Σ_n` goes to the member of `R` it is isomorphic to
   set rep : ↥(sigma K n) → ↥R := fun L =>
-    ⟨(hR.2 L.1 L.2).choose, ((hR.2 L.1 L.2).choose_spec.1).1⟩ with hrep
-  have hrep_iso : ∀ L : ↥(sigma K n), Nonempty (↥L.1 ≃ₐ[K] ↥(rep L).1) := fun L =>
-    ((hR.2 L.1 L.2).choose_spec.1).2
-  have hrep_eq : ∀ (L : ↥(sigma K n)) (M : ↥R), Nonempty (↥L.1 ≃ₐ[K] ↥M.1) → rep L = M :=
-    fun L M hiso => Subtype.ext ((hR.2 L.1 L.2).choose_spec.2 M.1 ⟨M.2, hiso⟩).symm
+    ⟨(hR.2 L.val L.property).choose, ((hR.2 L.val L.property).choose_spec.1).1⟩ with hrep
+  have hrep_iso : ∀ L : ↥(sigma K n), Nonempty (↥L.val ≃ₐ[K] ↥(rep L).val) := fun L =>
+    ((hR.2 L.val L.property).choose_spec.1).2
+  have hrep_eq : ∀ (L : ↥(sigma K n)) (M : ↥R), Nonempty (↥L.val ≃ₐ[K] ↥M.val) → rep L = M :=
+    fun L M hiso => Subtype.ext ((hR.2 L.val L.property).choose_spec.2 M.val ⟨M.property,
+        hiso⟩).symm
   -- the fiber of the representative map over `M` is the isomorphism class of `M` inside `Σ_n`
   have hmem_class : ∀ (M : ↥R) (L : ↥(sigma K n)), rep L = M →
-      L.1 ∈ {M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')} := by
+      L.val ∈ {M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')} := by
     intro M L hLM
-    refine Set.mem_sep_iff.mpr ⟨L.2, ?_⟩
+    refine Set.mem_sep_iff.mpr ⟨L.property, ?_⟩
     have h := hrep_iso L
     rw [hLM] at h
     exact h.map fun e => e.symm
   have hequiv : ∀ M : ↥R,
-      ↑(rep ⁻¹' {M}) ≃ ↥{M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')} := fun M =>
-    { toFun := fun L => ⟨L.1.1, hmem_class M L.1 L.2⟩
-      invFun := fun M' => ⟨⟨M'.1, (Set.mem_sep_iff.mp M'.2).1⟩,
-        hrep_eq ⟨M'.1, (Set.mem_sep_iff.mp M'.2).1⟩ M
-          ((Set.mem_sep_iff.mp M'.2).2.map fun e => e.symm)⟩
+      ↑(rep ⁻¹' {M}) ≃ ↥{M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')} := fun M =>
+    { toFun := fun L => ⟨L.val.val, hmem_class M L.val L.property⟩
+      invFun := fun M' => ⟨⟨M'.val, (Set.mem_sep_iff.mp M'.property).1⟩,
+        hrep_eq ⟨M'.val, (Set.mem_sep_iff.mp M'.property).1⟩ M
+          ((Set.mem_sep_iff.mp M'.property).2.map fun e => e.symm)⟩
       left_inv := fun L => rfl
       right_inv := fun M' => rfl }
   have hcard : ∀ M : ↥R,
-      Nat.card ↑(rep ⁻¹' {M}) = ({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard :=
+      Nat.card ↑(rep ⁻¹' {M}) = ({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard :=
     fun M => by rw [Nat.card_congr (hequiv M), Nat.card_coe_set_eq]
   -- Remark 3° makes each class, hence each fiber, finite
   have hfin : ∀ M : ↥R, Finite ↑(rep ⁻¹' {M}) := by
     intro M
-    have hcls := ncard_isomorphic_mul_w K n hn M.1 (hR.1 M.2)
-    have hne : ({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard ≠ 0 := by
+    have hcls := ncard_isomorphic_mul_w K n hn M.val (hR.1 M.property)
+    have hne : ({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard ≠ 0 := by
       intro h0
       rw [h0, zero_mul] at hcls
       omega
@@ -137,38 +138,38 @@ theorem tsum_one_div_w_mul_q_pow_c (n : ℕ) (hn : 0 < n)
     exact Finite.of_equiv _ (hequiv M).symm
   -- the inner sum over a fiber: `c` is constant on the class, which is finite
   have hinner : ∀ M : ↥R,
-      ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.1.1 =
-      (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-        (1 / (q K : ℝ≥0∞) ^ c M.1) := by
+      ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.val.val =
+      (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+        (1 / (q K : ℝ≥0∞) ^ c M.val) := by
     intro M
     have := hfin M
     have : Fintype ↑(rep ⁻¹' {M}) := Fintype.ofFinite _
-    have hc : ∀ L : ↑(rep ⁻¹' {M}), c L.1.1 = c M.1 := by
+    have hc : ∀ L : ↑(rep ⁻¹' {M}), c L.val.val = c M.val := by
       intro L
-      have hLM : rep L.1 = M := L.2
-      have h := hrep_iso L.1
+      have hLM : rep L.val = M := L.property
+      have h := hrep_iso L.val
       rw [hLM] at h
       exact c_eq_of_algEquiv K (Classical.choice h)
-    calc ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.1.1
-        = ∑' _L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.1 :=
+    calc ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.val.val
+        = ∑' _L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.val :=
           tsum_congr fun L => by rw [hc L]
-      _ = ∑ _L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.1 := tsum_fintype _
-      _ = Fintype.card ↑(rep ⁻¹' {M}) • ((1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.1) := by
+      _ = ∑ _L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.val := tsum_fintype _
+      _ = Fintype.card ↑(rep ⁻¹' {M}) • ((1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c M.val) := by
           rw [Finset.sum_const, Finset.card_univ]
-      _ = (Nat.card ↑(rep ⁻¹' {M}) : ℝ≥0∞) * (1 / (q K : ℝ≥0∞) ^ c M.1) := by
+      _ = (Nat.card ↑(rep ⁻¹' {M}) : ℝ≥0∞) * (1 / (q K : ℝ≥0∞) ^ c M.val) := by
           rw [nsmul_eq_mul, Nat.card_eq_fintype_card]
-      _ = (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-            (1 / (q K : ℝ≥0∞) ^ c M.1) := by rw [hcard M]
+      _ = (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+            (1 / (q K : ℝ≥0∞) ^ c M.val) := by rw [hcard M]
   -- Theorem 1, regrouped along the fibers of the representative map
   have hgroup : ∑' M : ↥R,
-      (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-        (1 / (q K : ℝ≥0∞) ^ c M.1) = (n : ℝ≥0∞) :=
-    calc ∑' M : ↥R, (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-          (1 / (q K : ℝ≥0∞) ^ c M.1)
-        = ∑' M : ↥R, ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.1.1 :=
+      (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+        (1 / (q K : ℝ≥0∞) ^ c M.val) = (n : ℝ≥0∞) :=
+    calc ∑' M : ↥R, (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+          (1 / (q K : ℝ≥0∞) ^ c M.val)
+        = ∑' M : ↥R, ∑' L : ↑(rep ⁻¹' {M}), (1 : ℝ≥0∞) / (q K : ℝ≥0∞) ^ c L.val.val :=
           tsum_congr fun M => (hinner M).symm
-      _ = ∑' L : ↥(sigma K n), 1 / (q K : ℝ≥0∞) ^ c L.1 :=
-          tsum_fiberwise (fun L : ↥(sigma K n) => 1 / (q K : ℝ≥0∞) ^ c L.1) rep
+      _ = ∑' L : ↥(sigma K n), 1 / (q K : ℝ≥0∞) ^ c L.val :=
+          tsum_fiberwise (fun L : ↥(sigma K n) => 1 / (q K : ℝ≥0∞) ^ c L.val) rep
       _ = (n : ℝ≥0∞) := tsum_one_div_q_pow_c K n hn
   -- cancel `n`: each summand of the regrouped identity is `n` times the corresponding mass
   have hn0 : (n : ℝ≥0∞) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
@@ -176,22 +177,22 @@ theorem tsum_one_div_w_mul_q_pow_c (n : ℕ) (hn : 0 < n)
   refine (ENNReal.mul_right_inj hn0 hntop).mp ?_
   rw [mul_one, ← ENNReal.tsum_mul_left]
   refine Eq.trans (tsum_congr fun M => ?_) hgroup
-  have hcls := ncard_isomorphic_mul_w K n hn M.1 (hR.1 M.2)
-  have hw0 : (w M.1 : ℝ≥0∞) ≠ 0 := by
+  have hcls := ncard_isomorphic_mul_w K n hn M.val (hR.1 M.property)
+  have hw0 : (w M.val : ℝ≥0∞) ≠ 0 := by
     refine Nat.cast_ne_zero.mpr fun h0 => ?_
     rw [h0, mul_zero] at hcls
     omega
-  have hwtop : (w M.1 : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
+  have hwtop : (w M.val : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
   rw [one_div, one_div, ENNReal.mul_inv (Or.inl hw0) (Or.inl hwtop)]
-  calc (n : ℝ≥0∞) * ((w M.1 : ℝ≥0∞)⁻¹ * ((q K : ℝ≥0∞) ^ c M.1)⁻¹)
-      = ((({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) * (w M.1 : ℝ≥0∞)) *
-          ((w M.1 : ℝ≥0∞)⁻¹ * ((q K : ℝ≥0∞) ^ c M.1)⁻¹) := by
+  calc (n : ℝ≥0∞) * ((w M.val : ℝ≥0∞)⁻¹ * ((q K : ℝ≥0∞) ^ c M.val)⁻¹)
+      = ((({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) * (w M.val : ℝ≥0∞)) *
+          ((w M.val : ℝ≥0∞)⁻¹ * ((q K : ℝ≥0∞) ^ c M.val)⁻¹) := by
         rw [← Nat.cast_mul, hcls]
-    _ = (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-          ((w M.1 : ℝ≥0∞) * (w M.1 : ℝ≥0∞)⁻¹) * ((q K : ℝ≥0∞) ^ c M.1)⁻¹ := by
+    _ = (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+          ((w M.val : ℝ≥0∞) * (w M.val : ℝ≥0∞)⁻¹) * ((q K : ℝ≥0∞) ^ c M.val)⁻¹ := by
         ring
-    _ = (({M' ∈ sigma K n | Nonempty (↥M.1 ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
-          ((q K : ℝ≥0∞) ^ c M.1)⁻¹ := by
+    _ = (({M' ∈ sigma K n | Nonempty (↥M.val ≃ₐ[K] ↥M')}).ncard : ℝ≥0∞) *
+          ((q K : ℝ≥0∞) ^ c M.val)⁻¹ := by
         rw [ENNReal.mul_inv_cancel hw0 hwtop, mul_one]
 
 end MassFormula

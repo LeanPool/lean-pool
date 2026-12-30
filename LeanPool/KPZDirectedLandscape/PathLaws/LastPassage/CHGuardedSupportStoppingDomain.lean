@@ -24,8 +24,8 @@ Corwin–Hammond Definition 5.4 and `rescaledMelonLowerRow`. -/
 def chSupportLowerPath {N k : ℕ} {T U V : ℝ} (hk : k < N + 1)
     (hU : U ≤ -(T + 2)) (hV : T + 2 ≤ V)
     (X : Fin (N + 1) → C(Icc U V, ℝ)) : C(Icc (-(T + 2)) (T + 2), ℝ) :=
-  (X (rescaledMelonLowerRow hk).1).comp
-    ⟨fun t => ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩, by fun_prop⟩
+  (X (rescaledMelonLowerRow hk).val).comp
+    ⟨fun t => ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩, by fun_prop⟩
 
 /-- The accepted extremal tilted-support left selection, clamped to the outer
 half-unit inset. Equality with the source's derivative-threshold endpoint in
@@ -118,13 +118,14 @@ theorem chGuardedSupport_stopping_domain {N k : ℕ} {T U V : ℝ}
   let m := MeasurableSpace.comap O inferInstance
   have ho : Measurable[m] O := measurable_iff_comap_le.mpr le_rfl
   -- Project the complete complementary lower row and restrict its path.
-  have hrow : Measurable[m] (fun X => X (rescaledMelonLowerRow hk).1) := by
+  have hrow : Measurable[m] (fun X => X (rescaledMelonLowerRow hk).val) := by
     have h := (measurable_pi_apply (rescaledMelonLowerRow hk)).comp (measurable_snd.comp ho)
     exact h
   have hpath : Measurable[m] (chSupportLowerPath hk hU hV) := by
     exact (ContinuousMap.continuous_precomp
       ⟨fun t : Icc (-(T + 2)) (T + 2) =>
-        (⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩ : Icc U V), by fun_prop⟩).measurable.comp hrow
+        (⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩ : Icc U V), by
+            fun_prop⟩).measurable.comp hrow
   -- The accepted Borel support selections and arithmetic give both tests.
   have hl : Measurable[m] (chGuardedSupportLeft hT hk hU hV M) :=
     ((measurable_leftSupport (show -(T + 2) ≤ T + 2 by linarith) (4 * M)).comp hpath).min
@@ -147,9 +148,9 @@ theorem chGuardedSupport_event29 {N k : ℕ} {T U V M : ℝ}
     (X : Fin (N + 1) → C(Icc U V, ℝ))
     (horder : ∀ t : Icc (-(T + 2)) (T + 2),
       chSupportLowerPath hk hU hV X t ≤
-        X ⟨0, by omega⟩ ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩)
+        X ⟨0, by omega⟩ ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩)
     (hupper : ∀ t : Icc (-(T + 2)) (T + 2),
-      X ⟨0, by omega⟩ ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩ ≤ M)
+      X ⟨0, by omega⟩ ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩ ≤ M)
     (ha : -M ≤ chSupportLowerPath hk hU hV X ⟨-(T + 2), le_rfl, by linarith⟩)
     (hb : -M ≤ chSupportLowerPath hk hU hV X ⟨T + 2, by linarith, le_rfl⟩) :
     chGuardedSupportLeft hT hk hU hV M X =

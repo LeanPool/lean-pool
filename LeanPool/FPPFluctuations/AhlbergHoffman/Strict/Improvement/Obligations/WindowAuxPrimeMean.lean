@@ -68,7 +68,8 @@ theorem windowAux'_mean
         ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤
               C₁ * (n : ℝ))},
-            ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2
+            ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+                (metricGraphPassageTime ω xy.val.1 xy.val.2
             : ℝ))
       let A' : World π.U Λ → ℝ≥0∞ := fun x =>
         ∑ c ∈ S, ∑ i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋,

@@ -32,31 +32,31 @@ theorem suprema_eq (π : RoadPair P g n) (c : RoadCopy Λ) {lo hi : ℝ} {R : Se
     (x y : World π.U Λ) {κ : ℤ}
     (hκ : WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1
       (mergeWorld R x y).1 (lo - 1) (hi + 1 + 1) κ) :
-    (⨆ u ∈ {u | (copyWalk π c (mergeWorld R x y)).1.2 u ∈ Icc lo hi},
+    (⨆ u ∈ {u | (copyWalk π c (mergeWorld R x y)).val.2 u ∈ Icc lo hi},
       ENNReal.ofReal |gaugeAt π c (mergeWorld R x y) u|) =
-      (⨆ u ∈ {u | (copyWalk π c x).1.2 u ∈ Icc lo hi}, ENNReal.ofReal |gaugeAt π c x u|) ∧
-    (⨆ u ∈ {u | (copyWalk π c (mergeWorld R x y)).1.2 u ∈ Icc lo hi},
-      ⨆ v ∈ {v | (copyWalk π c (mergeWorld R x y)).1.2 v ∈ Icc lo hi},
+      (⨆ u ∈ {u | (copyWalk π c x).val.2 u ∈ Icc lo hi}, ENNReal.ofReal |gaugeAt π c x u|) ∧
+    (⨆ u ∈ {u | (copyWalk π c (mergeWorld R x y)).val.2 u ∈ Icc lo hi},
+      ⨆ v ∈ {v | (copyWalk π c (mergeWorld R x y)).val.2 v ∈ Icc lo hi},
       ENNReal.ofReal |signedExcess f.h n (mergeWorld R x y).1 (copyWalk π c (mergeWorld R x y)) u
         v|) =
-      (⨆ u ∈ {u | (copyWalk π c x).1.2 u ∈ Icc lo hi},
-        ⨆ v ∈ {v | (copyWalk π c x).1.2 v ∈ Icc lo hi},
+      (⨆ u ∈ {u | (copyWalk π c x).val.2 u ∈ Icc lo hi},
+        ⨆ v ∈ {v | (copyWalk π c x).val.2 v ∈ Icc lo hi},
         ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u v|) := by
-  have hclock : ∀ u, (copyWalk π c x).1.2 u ∈ Icc lo hi →
-      (copyWalk π c (mergeWorld R x y)).1.2 (u + κ) = (copyWalk π c x).1.2 u := by
+  have hclock : ∀ u, (copyWalk π c x).val.2 u ∈ Icc lo hi →
+      (copyWalk π c (mergeWorld R x y)).val.2 (u + κ) = (copyWalk π c x).val.2 u := by
     intro u hu
     obtain ⟨h1, h2⟩ := occurrence_mem_window (copyWalk π c x) hu.1 hu.2
     exact hκ.clock u ⟨h1, h2.le⟩
-  have hback : ∀ v, (copyWalk π c (mergeWorld R x y)).1.2 v ∈ Icc lo hi →
-      (copyWalk π c x).1.2 (v - κ) = (copyWalk π c (mergeWorld R x y)).1.2 v := by
+  have hback : ∀ v, (copyWalk π c (mergeWorld R x y)).val.2 v ∈ Icc lo hi →
+      (copyWalk π c x).val.2 (v - κ) = (copyWalk π c (mergeWorld R x y)).val.2 v := by
     intro v hv
     obtain ⟨h1, h2⟩ := occurrence_mem_window (copyWalk π c (mergeWorld R x y)) hv.1 hv.2
     simpa only [Int.cast_neg, ← sub_eq_add_neg] using hκ.symm.clock v ⟨h1, h2.le⟩
-  have hg : ∀ u, (copyWalk π c x).1.2 u ∈ Icc lo hi →
+  have hg : ∀ u, (copyWalk π c x).val.2 u ∈ Icc lo hi →
       gaugeAt π c (mergeWorld R x y) (u + κ) = gaugeAt π c x u :=
     fun u hu => gaugeAt_eq π c hR x y hκ hu.1 hu.2
-  have he : ∀ u v, (copyWalk π c x).1.2 u ∈ Icc lo hi →
-      (copyWalk π c x).1.2 v ∈ Icc lo hi →
+  have he : ∀ u v, (copyWalk π c x).val.2 u ∈ Icc lo hi →
+      (copyWalk π c x).val.2 v ∈ Icc lo hi →
       signedExcess f.h n (mergeWorld R x y).1 (copyWalk π c (mergeWorld R x y)) (u + κ) (v + κ) =
         signedExcess f.h n x.1 (copyWalk π c x) u v := by
     intro u v hu hv
@@ -66,31 +66,31 @@ theorem suprema_eq (π : RoadPair P g n) (c : RoadCopy Λ) {lo hi : ℝ} {R : Se
   constructor
   · apply le_antisymm
     · refine iSup_le fun v => iSup_le fun hv => ?_
-      have hu : (copyWalk π c x).1.2 (v - κ) ∈ Icc lo hi := by rw [hback v hv]; exact hv
+      have hu : (copyWalk π c x).val.2 (v - κ) ∈ Icc lo hi := by rw [hback v hv]; exact hv
       have hval := hg (v - κ) hu
       rw [sub_add_cancel] at hval
       rw [hval]
       exact le_iSup_of_le (v - κ) (le_iSup_of_le hu le_rfl)
     · refine iSup_le fun u => iSup_le fun hu => ?_
-      have hv : (copyWalk π c (mergeWorld R x y)).1.2 (u + κ) ∈ Icc lo hi := by
+      have hv : (copyWalk π c (mergeWorld R x y)).val.2 (u + κ) ∈ Icc lo hi := by
         rw [hclock u hu]
         exact hu
       rw [← hg u hu]
       exact le_iSup_of_le (u + κ) (le_iSup_of_le hv le_rfl)
   · apply le_antisymm
     · refine iSup_le fun u => iSup_le fun hu => iSup_le fun v => iSup_le fun hv => ?_
-      have hu' : (copyWalk π c x).1.2 (u - κ) ∈ Icc lo hi := by rw [hback u hu]; exact hu
-      have hv' : (copyWalk π c x).1.2 (v - κ) ∈ Icc lo hi := by rw [hback v hv]; exact hv
+      have hu' : (copyWalk π c x).val.2 (u - κ) ∈ Icc lo hi := by rw [hback u hu]; exact hu
+      have hv' : (copyWalk π c x).val.2 (v - κ) ∈ Icc lo hi := by rw [hback v hv]; exact hv
       have hval := he (u - κ) (v - κ) hu' hv'
       rw [sub_add_cancel, sub_add_cancel] at hval
       rw [hval]
       exact le_iSup_of_le (u - κ) (le_iSup_of_le hu'
         (le_iSup_of_le (v - κ) (le_iSup_of_le hv' le_rfl)))
     · refine iSup_le fun u => iSup_le fun hu => iSup_le fun v => iSup_le fun hv => ?_
-      have hu' : (copyWalk π c (mergeWorld R x y)).1.2 (u + κ) ∈ Icc lo hi := by
+      have hu' : (copyWalk π c (mergeWorld R x y)).val.2 (u + κ) ∈ Icc lo hi := by
         rw [hclock u hu]
         exact hu
-      have hv' : (copyWalk π c (mergeWorld R x y)).1.2 (v + κ) ∈ Icc lo hi := by
+      have hv' : (copyWalk π c (mergeWorld R x y)).val.2 (v + κ) ∈ Icc lo hi := by
         rw [hclock v hv]
         exact hv
       rw [← he u v hu hv]

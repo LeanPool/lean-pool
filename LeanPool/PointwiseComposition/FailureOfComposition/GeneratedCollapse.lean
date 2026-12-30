@@ -83,12 +83,15 @@ theorem comp_right_empty (F : Graph) : Uniform 𝐏𝐀 (comp F empty) empty :=
 def identityGraph : FunctionalGraph :=
   ⟨identity, identity_functional⟩
 
+theorem empty_functional : Functional empty :=
+  by
+  apply complete.{0} 𝐏𝐀
+  intro M _ _
+  simp [models_iff]
+
 /-- The empty Graph construction in `FailureOfComposition.GeneratedCongruence`. -/
 def emptyGraph : FunctionalGraph :=
-  ⟨empty, by
-    apply complete.{0} 𝐏𝐀
-    intro M _ _
-    simp [models_iff]⟩
+  ⟨empty, empty_functional⟩
 
 /-- The delta Functional Graph construction in `FailureOfComposition.GeneratedCongruence`. -/
 def deltaFunctionalGraph (σ : Σ₁.Sentence) : FunctionalGraph :=

@@ -113,7 +113,7 @@ theorem measurable_energyBilin_fixed_generator_carrier
         fun ω => blockPairingAverage (cubeSet Q) (A ω).toFun Xstate Y := by
     funext ω
     let a := slicePt Q A hSlice ω
-    let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
+    let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
     have hX_hilbert :
         toHilbertBlockL2OfBlockField (U := U) (by simpa [U, Xstate] using hX) =
           blockVecToHilbertBlockL2Const (U := U) P +
@@ -132,7 +132,7 @@ theorem measurable_energyBilin_fixed_generator_carrier
             simp [U, system, AEEMuOperatorSystemData.toMuHilbertRealization,
               MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator,
               hX_hilbert]
-      _ = blockPairingAverage U a.1 Xstate Y := by
+      _ = blockPairingAverage U a.val Xstate Y := by
             exact
               system.toMuOperatorRealization.energyBilin_eq_blockPairingAverage_of_blockState
                 (X := Xstate) (Y := Y)
@@ -222,7 +222,7 @@ theorem stronglyMeasurable_canonicalMinimizer_carrier
           blockVecToHilbertBlockL2Const (U := U) P +
             (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω)) : HilbertBlockL2 U) := rfl
       rw [hcand, hconst, add_sub_cancel_left]
-      exact (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω))).2
+      exact (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω))).property
     have hnear :
         ∀ m : ℕ,
           quadraticEnergy H.energyBilin (candidate (index m ω)) ≤
@@ -380,7 +380,7 @@ theorem measurable_energyBilin_fixed_canonicalMinimizer_carrier
           blockVecToHilbertBlockL2Const (U := U) P +
             (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω)) : HilbertBlockL2 U) := rfl
       rw [hcand, hconst, add_sub_cancel_left]
-      exact (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω))).2
+      exact (canonicalMuCorrectionGeneratorEmbedding U (ξ (index m ω))).property
     have hnear :
         ∀ m : ℕ,
           quadraticEnergy H.energyBilin (candidate (index m ω)) ≤

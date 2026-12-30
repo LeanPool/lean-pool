@@ -86,10 +86,9 @@ theorem automorphism_matrix_inner [Field R] [DecidableEq n] [Nonempty n]
           ← matT_apply _ y z]
         rfl
       _ = (f A * LinearMap.toMatrix' T) *ᵥ x := by
-        simp_rw [← mulVec_mulVec, ← toLin'_apply (LinearMap.toMatrix' T),
-          toLin'_toMatrix']
+        simp_rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
   refine ⟨commute, ?_⟩
-  simp_rw [Matrix.toLin'_toMatrix']
+  simp_rw [Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
   suffices Function.Surjective T by
     exact ⟨LinearMap.injective_iff_surjective.mpr this, this⟩
   intro w
@@ -116,9 +115,8 @@ theorem automorphism_matrix_inner [Field R] [DecidableEq n] [Nonempty n]
       mul_comm]
   obtain ⟨B, hB⟩ := exists_preimage
   use (toLin' B) u
-  rw [← toLin'_toMatrix' T]
-  simp_rw [toLin'_apply, mulVec_mulVec, ← commute, ← mulVec_mulVec,
-    ← toLin'_apply (LinearMap.toMatrix' T), toLin'_toMatrix']
+  rw [← LinearMap.toMatrix'_mulVec T, toLin'_apply', mulVecLin_apply, mulVec_mulVec,
+    ← commute, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
   exact hB
 
 private def gMat [DecidableEq n] (a : M n) (b : (n → 𝕜) → n → 𝕜)
@@ -153,11 +151,11 @@ theorem automorphism_matrix_inner'' [DecidableEq n] [Nonempty n]
   have hg : g.toLinearMap = toLin' T := by
     ext
     simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
-      LinearMap.coe_single, Function.comp_apply, Matrix.toLin'_apply,
-      Matrix.mulVec_single, g, gMat_apply T r hr, Matrix.toLin'_apply,
+      LinearMap.coe_single, Function.comp_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+      Matrix.mulVec_single, g, gMat_apply T r hr, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
       Matrix.mulVec_single]
-  rw [hg, LinearMap.toMatrix'_toLin', ← hT.1,
-    ← LinearMap.toMatrix'_toLin' T, Matrix.mul_assoc, ← hg]
+  rw [hg, Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin, ← hT.1,
+    ← Matrix.toMatrix'_mulVecLin T, Matrix.mul_assoc, ← Matrix.toLin'_apply', ← hg]
   symm
   calc
     f a * (LinearMap.toMatrix' g * LinearMap.toMatrix' g.symm) =
@@ -180,9 +178,8 @@ def autInner {R E : Type _} [CommSemiring R] [Semiring E]
     simp_rw [← mul_assoc, mul_invOf_self, one_mul, mul_invOf_cancel_right]
   map_add' _ _ := by
     simp_rw [mul_add, add_mul]
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one, mul_smul_one,
-      smul_mul_assoc, mul_invOf_self]
+  map_smul' _ _ := by
+    simp_rw [mul_smul_comm, smul_mul_assoc]
   map_mul' _ _ := by
     simp_rw [mul_assoc, invOf_mul_cancel_left]
 
@@ -240,7 +237,7 @@ theorem aut_mat_inner' [DecidableEq n] (f : (M n) ≃ₐ[𝕜] M n) :
       LinearMap.toMatrix'_id]
 
 /-- Automorphisms of finite matrix algebras preserve trace. -/
-theorem aut_mat_inner_trace_preserving [DecidableEq n]
+theorem aut_mat_inner_trace_preserving
     (f : (M n) ≃ₐ[𝕜] M n) (x : M n) :
     (f x).trace = x.trace := by
   exact Matrix.trace_map f x
@@ -276,7 +273,7 @@ theorem aut_mat_inner' [DecidableEq n] (f : (M n) ≃ₐ[𝕜] M n) :
       f = @Matrix.Algebra.autInner 𝕜 (M n) _ _ _ (T : M n) (Units.invertible T) :=
   Matrix.aut_mat_inner' f
 
-theorem aut_mat_inner_trace_preserving [DecidableEq n]
+theorem aut_mat_inner_trace_preserving
     (f : (M n) ≃ₐ[𝕜] M n) (x : M n) :
     (f x).trace = x.trace :=
   Matrix.aut_mat_inner_trace_preserving f x
@@ -364,7 +361,7 @@ def prodMap {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
   right_inv := fun x => by aesop
   map_add' := fun x y => by aesop
   map_mul' := fun x y => by aesop
-  commutes' := fun r => by aesop
+  map_smul' := fun r x => Prod.ext (_root_.map_smul f r x.1) (_root_.map_smul g r x.2)
 
 /-- Dependent-function algebra equivalence induced by pointwise algebra equivalences. -/
 @[simps]
@@ -378,7 +375,7 @@ def Pi {K ι : Type*} [CommSemiring K] {R : ι → Type*}
   right_inv := fun x => funext fun i => (f i).right_inv (x i)
   map_add' := fun x y => funext fun i => _root_.map_add _ (x i) (y i)
   map_mul' := fun x y => funext fun i => _root_.map_mul _ (x i) (y i)
-  commutes' := fun r => funext fun i => (f i).commutes r
+  map_smul' := fun r x => funext fun i => _root_.map_smul (f i) r (x i)
 
 end AlgEquiv
 
@@ -788,7 +785,7 @@ theorem Fin.fintwo_of_neZero {i : Fin 2} (hi : i ≠ 0) : i = 1 :=
 /-- Split a nonempty finite dependent product of matrix algebras into its head and tail. -/
 def matrixPiFinAlgEquivPiFinTwo {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    [∀ i, Fintype (n i)] :
     (Π i : Fin (k + 1), Mat 𝕜 (n i)) ≃ₐ[𝕜]
       (Mat 𝕜 (n ⟨0, Nat.zero_lt_succ k⟩) ×
         (Π j : Fin k, Mat 𝕜 (n j.succ))) where
@@ -808,18 +805,18 @@ def matrixPiFinAlgEquivPiFinTwo {𝕜 : Type*} [CommSemiring 𝕜]
   right_inv _ := rfl
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 theorem matrixPiFinAlgEquivPiFinTwo_apply {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    [∀ i, Fintype (n i)]
     (x : Π i : Fin (k + 1), Mat 𝕜 (n i)) :
     matrixPiFinAlgEquivPiFinTwo x = (x 0, fun j : Fin k => x j.succ) :=
   rfl
 
 theorem matrixPiFinAlgEquivPiFinTwo_symm_apply {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    [∀ i, Fintype (n i)]
     (x : Mat 𝕜 (n 0) × (Π j : Fin k, Mat 𝕜 (n j.succ))) (i : Fin (k + 1)) :
     matrixPiFinAlgEquivPiFinTwo.symm x i =
       if h : i = 0 then fun a b => x.1 (by rw [← h]; exact a) (by rw [← h]; exact b)
@@ -833,7 +830,7 @@ theorem matrixPiFinAlgEquivPiFinTwo_symm_apply {𝕜 : Type*} [CommSemiring 𝕜
 
 /-- Identify a two-term dependent product of matrix algebras with a binary product. -/
 def matrixPiFinTwoAlgEquivProd {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] :
     (Π i : Fin 2, Mat 𝕜 (n i)) ≃ₐ[𝕜]
       (Mat 𝕜 (n 0) × Mat 𝕜 (n 1)) where
   toFun x := (x 0, x 1)
@@ -851,19 +848,18 @@ def matrixPiFinTwoAlgEquivProd {𝕜 : Type*} [CommSemiring 𝕜]
     simp_all
   map_mul' _ _ := by
     simp_all
-  commutes' _ := by
-    simp_all
+  map_smul' _ _ := rfl
 
 @[simp]
 theorem matrixPiFinTwoAlgEquivProd_apply {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)]
     (x : Π i : Fin 2, Mat 𝕜 (n i)) :
     matrixPiFinTwoAlgEquivProd x = (x 0, x 1) :=
   rfl
 
 @[simp]
 theorem matrixPiFinTwoAlgEquivProd_symm_apply {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)]
     (x : Mat 𝕜 (n 0) × Mat 𝕜 (n 1)) (i : Fin 2) :
     matrixPiFinTwoAlgEquivProd.symm x i =
       if h : i = 0 then fun a b =>
@@ -963,10 +959,9 @@ def ofProdMap₁₁ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_fst, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_fst] using
+      congrArg Prod.fst (_root_.map_smul f r (a, 0))
 
 /-- Extract the second component of a product algebra equivalence that fixes
 `(0, 1)`. -/
@@ -999,10 +994,9 @@ def ofProdMap₂₂ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_snd, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_snd] using
+      congrArg Prod.snd (_root_.map_smul f r (0, a))
 
 /-- Extract the off-diagonal component of a product algebra equivalence that
 sends `(1, 0)` to `(0, 1)`. -/
@@ -1032,10 +1026,9 @@ def ofProdMap₁₂ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_snd, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_snd] using
+      congrArg Prod.snd (_root_.map_smul f r (a, 0))
 
 /-- Extract the off-diagonal component of a product algebra equivalence that
 sends `(0, 1)` to `(1, 0)`. -/
@@ -1065,10 +1058,9 @@ def ofProdMap₂₁ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_fst, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_fst] using
+      congrArg Prod.fst (_root_.map_smul f r (0, a))
 
 end AlgEquiv
 

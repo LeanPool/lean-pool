@@ -47,13 +47,13 @@ open scoped ContDiff InnerProductSpace TensorProduct
 namespace GinibrePoincare
 noncomputable section
 
-/-- The graph space of the two-variable `∂̄` operator: a value and its left and right `∂̄`
+/-- The graph space of the two-variable `∂bar` operator: a value and its left and right `∂bar`
 components, all in `L²(ℂ × ℂ)`. -/
 abbrev PlanarProductDbarGraphSpace :=
   PlanarProductLebesgueL2 × (PlanarProductLebesgueL2 × PlanarProductLebesgueL2)
 
-/-- The weighted `∂̄`-graph map on tensors of tests: the weighted value together with the
-weighted left and right `∂̄` derivatives. -/
+/-- The weighted `∂bar`-graph map on tensors of tests: the weighted value together with the
+weighted left and right `∂bar` derivatives. -/
 def planarProductDbarGraphMap (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
     PlanarProductCompactTensor →ₗ[ℂ] PlanarProductDbarGraphSpace :=
   (planarProductWeightedValue n V hV).prod

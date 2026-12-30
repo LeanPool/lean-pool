@@ -2374,7 +2374,7 @@ private def Smale.DiskOnePointCollapse.boundary {N : Type*} [NormedAddCommGroup 
 
 private theorem Smale.DiskOnePointCollapse.boundary_closed {N : Type*} [NormedAddCommGroup N] :
     IsClosed (boundary (N := N)) :=
-  isClosed_eq continuous_subtype_val.norm continuous_const
+  isClosed_eq continuous_subtypeVal.norm continuous_const
 
 private theorem Smale.DiskOnePointCollapse.not_mem_boundary_iff {N : Type*} [NormedAddCommGroup N]
     (z : Smale.MorseHandle.UnitDisk N) : z ∉ boundary ↔ ‖(z : N)‖ < 1 := by
@@ -2656,7 +2656,7 @@ private def
 
 private def Smale.CoverNaturality.mapOn {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (A : Set X) (B : Set Y) (hf : Set.MapsTo f A B) : C(A, B) :=
-  ⟨fun x => ⟨f x.val, hf x.property⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨f x.val, hf x.property⟩, (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem Smale.CoverNaturality.chainMap_comp {X Y Z : Type} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) :
@@ -3082,7 +3082,7 @@ private def
     (d : Smale.ManifoldMorse.MorseSurgeryData E f p) (hf : Continuous f) :
     C(d.UpperLevel, OnePoint d.chart.NegativeCoordinates) :=
   (d.upperCollapseMap hf).comp
-    ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtypeVal.subtype_mk _⟩
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem Smale.ManifoldMorse.MorseSurgeryData.levelCollapse_realized {E M : Type*}
@@ -3347,7 +3347,7 @@ private def Smale.LocalDegree.NeighborhoodData.innerBoundary {E F : Type*} [Norm
     rw [mem_closedBall_zero_iff, Smale.LocalDegree.norm_radius_smul (d.radius / 2) hr u]
     exact half_le_self d.radius_pos.le
   refine ⟨d.radius / 2, hr, hballs.trans d.ball_subset, ?_, ?_⟩
-  · exact d.continuous.comp_continuous (continuous_const.smul continuous_subtype_val) hparam
+  · exact d.continuous.comp_continuous (continuous_const.smul continuous_subtypeVal) hparam
   · exact fun u => d.remainder_bound _ (hparam u)
 
 private theorem Smale.LocalDegree.NeighborhoodData.innerBoundary_radius {E F : Type*}
@@ -3707,7 +3707,7 @@ private def Smale.LocalDegree.NeighborhoodData.puncturedMap {E F : Type} [Normed
     {s : Set E} (d : Smale.LocalDegree.NeighborhoodData f L s) :
     C(Smale.PuncturedBall.Space E d.radius, Smale.PuncturedRadial.Space F) :=
   ⟨fun x => ⟨f x.val, d.image_ne_zero (mem_closedBall_zero_iff.mpr x.property.2.le) x.property.1⟩,
-    (d.continuous.comp_continuous continuous_subtype_val
+    (d.continuous.comp_continuous continuous_subtypeVal
           (fun x => mem_closedBall_zero_iff.mpr x.property.2.le)).subtype_mk
       _⟩
 
@@ -3800,9 +3800,9 @@ private def
     z := (d.chart.beltNeighborhoodHomeomorph d.radius d.radius_pos (d.beltClosedDiskPoint z)).val
   continuous_toFun := by
     have hc : Continuous d.beltClosedDiskPoint :=
-      (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst)).subtype_mk _
+      (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
     exact
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         ((d.chart.beltNeighborhoodHomeomorph d.radius d.radius_pos).continuous.comp hc)
 
 attribute [local instance 100] Classical.propDecidable in
@@ -4266,7 +4266,7 @@ private theorem Smale.ManifoldMorse.MorseSurgeryData.nonempty_collapseNeighborho
 
 private def Smale.DisjointOpenHomology.inclusion {X : Type} [TopologicalSpace X] {ι : Type}
     (W : ι → Set X) (i : ι) : C(W i, ↥(⋃ j, W j)) :=
-  ⟨Set.inclusion (Set.subset_iUnion W i), continuous_subtype_val.subtype_mk _⟩
+  ⟨Set.inclusion (Set.subset_iUnion W i), continuous_subtypeVal.subtype_mk _⟩
 
 private def Smale.DisjointOpenHomology.unionHomeomorph {X : Type} [TopologicalSpace X] {ι : Type}
     (W : ι → Set X) (hW : ∀ i, IsOpen (W i)) (hd : Pairwise (Disjoint on W)) :
@@ -4310,7 +4310,7 @@ private theorem Smale.DisjointOpenHomology.homologyEquiv_symm_apply {X : Type} [
 private def Smale.CoverOverlapHomology.componentInclusion {X : Type} [TopologicalSpace X] {ι : Type}
     (U : Set X) (V : ι → Set X) (i : ι) : C(↥(U ∩ V i), ↥(U ∩ ⋃ j, V j)) :=
   ⟨fun x => ⟨x.val, ⟨x.property.1, Set.mem_iUnion.mpr ⟨i, x.property.2⟩⟩⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def
     Smale.CoverOverlapHomology.distributeHomeomorph {X : Type} [TopologicalSpace X] {ι : Type}
@@ -4518,7 +4518,7 @@ private def
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ} {p : M}
     (d : Smale.ManifoldMorse.MorseSurgeryData E f p) :
     C(d.UpperLevel, { y : M // f y ≤ f p + d.radius ^ 2 }) :=
-  ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def Smale.ManifoldMorse.MorseSurgeryData.bandSublevelHomeomorph {E M : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ}
@@ -4687,7 +4687,7 @@ private def
     [NormedAddCommGroup F] [NormedSpace ℝ F] (A : E →L[ℝ] F) (hi : Function.Injective A) :
     C(Metric.sphere (0 : E) 1, Smale.PuncturedRadial.Space F) :=
   ⟨fun x => ⟨A x.val, fun h => ne_zero_of_mem_unit_sphere x (hi (h.trans (map_zero A).symm))⟩,
-    (A.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (A.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private def
     Smale.LinearSphereAction.sphereMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -4724,9 +4724,9 @@ private def Smale.LinearSphereAction.componentHomotopy {E : Type*} [NormedAddCom
   toFun q := sphereMap (γ q.1).val (component_injective (γ q.1)) q.2
   continuous_toFun := by
     have hA : Continuous (fun q : (unitInterval) × Metric.sphere (0 : E) 1 => (γ q.1).val) :=
-      continuous_subtype_val.comp (γ.continuous.comp continuous_fst)
+      continuous_subtypeVal.comp (γ.continuous.comp continuous_fst)
     have hx : Continuous (fun q : (unitInterval) × Metric.sphere (0 : E) 1 => q.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     exact Smale.PuncturedRadial.toSphere.continuous.comp ((hA.clm_apply hx).subtype_mk _)
   map_zero_left
     x := by
@@ -4893,7 +4893,7 @@ private theorem Smale.SpherePoint.positiveTransport_det (n : ℕ)
 
 private def Smale.CoverNaturality.intersectionSwap {X : Type} [TopologicalSpace X] (U V : Set X) :
     C(↥(U ∩ V), ↥(V ∩ U)) :=
-  ⟨fun x => ⟨x.val, x.property.symm⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.symm⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def Smale.CoverNaturality.smallSwap {X : Type} [TopologicalSpace X] (U V : Set X) :
     SingularMayerVietoris.smallComplex U V ⟶ SingularMayerVietoris.smallComplex V U :=
@@ -5179,7 +5179,7 @@ private def Smale.SphereReflection.sphereMap (n : ℕ) :
     ⟨linearReflection n x.val, by
       rw [Metric.mem_sphere, dist_zero_right, LinearIsometryEquiv.norm_map,
         SphereHomology.unitSphere_norm]⟩
-  continuous_toFun := ((linearReflection n).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((linearReflection n).continuous.comp continuous_subtypeVal).subtype_mk _
 
 private theorem Smale.SphereReflection.height_symm (t : (unitInterval)) :
     SphereHomology.Latitude.height (unitInterval.symm t) = -SphereHomology.Latitude.height t := by

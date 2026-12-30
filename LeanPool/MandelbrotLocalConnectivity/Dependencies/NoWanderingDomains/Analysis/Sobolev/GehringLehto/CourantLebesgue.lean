@@ -92,10 +92,10 @@ theorem diam_image_closedBall_le_diam_image_sphere {f : ℂ → ℂ} (hf : IsHom
     have hcoe' : f '' frontier (Metric.closedBall x ρ) = frontier (f '' Metric.closedBall x ρ) := by
       have e1 : (hf.homeomorph f) '' frontier (Metric.closedBall x ρ)
           = f '' frontier (Metric.closedBall x ρ) := by
-        apply Set.image_congr'
+        refine Set.image_congr' rfl ?_
         intro z; rfl
       have e2 : (hf.homeomorph f) '' Metric.closedBall x ρ = f '' Metric.closedBall x ρ := by
-        apply Set.image_congr'
+        refine Set.image_congr' rfl ?_
         intro z; rfl
       rw [e1, e2] at hcoe
       exact hcoe
@@ -383,13 +383,10 @@ private lemma derivative_norm_le_coordinate_norm {g : ℂ → ℂ} (p : ℂ) :
   nlinarith [sq_nonneg (|v.re| * ‖b‖ - |v.im| * ‖a‖), sq_abs v.re, sq_abs v.im,
     abs_nonneg v.re, abs_nonneg v.im, norm_nonneg a, norm_nonneg b]
 
-private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g)
-    (c : ℂ) {ρ : ℝ} (hρ : 0 < ρ) :
-    (Metric.diam (g '' Metric.sphere c ρ)) ^ 2 ≤
-      (Real.pi / 2) * ρ ^ 2 *
-        ∫ θ in (0 : ℝ)..(2 * Real.pi),
-          (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
-            + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) := by
+private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (c : ℂ) {ρ : ℝ} (hρ :
+    0 < ρ) : (Metric.diam (g '' Metric.sphere c ρ)) ^ 2 ≤ (Real.pi / 2) * ρ ^ 2 * ∫ θ in (0 :
+    ℝ)..(2 * Real.pi), (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2 + ‖(fderiv ℝ g (circleMap c ρ θ))
+    Complex.I‖ ^ 2) := by
   classical
   -- The loop `γ := g ∘ circleMap c ρ`.
   set γ : ℝ → ℂ := g ∘ circleMap c ρ with hγ_def
@@ -412,8 +409,7 @@ private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 
       simpa using this
     simpa using this
   -- Pointwise bound on the loop speed:  `‖deriv γ θ‖ ≤ ρ·√(‖Dg·1‖²+‖Dg·I‖²)`.
-  have hspeed : ∀ θ : ℝ, ‖deriv γ θ‖
-      ≤ ρ * Real.sqrt (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
+  have hspeed : ∀ θ : ℝ, ‖deriv γ θ‖ ≤ ρ * Real.sqrt (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
           + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) := by
     intro θ
     rw [(hγ_deriv θ).deriv]
@@ -571,8 +567,7 @@ private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 
     refine setIntegral_congr_fun measurableSet_Ioc (fun θ _ => ?_)
     rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   -- The squared speed bound, pointwise.
-  have hspeed_sq : ∀ θ : ℝ, ‖deriv γ θ‖ ^ 2
-      ≤ ρ ^ 2 * (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
+  have hspeed_sq : ∀ θ : ℝ, ‖deriv γ θ‖ ^ 2 ≤ ρ ^ 2 * (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
           + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) := by
     intro θ
     have h := hspeed θ
@@ -594,9 +589,7 @@ private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 
     have h2 : Continuous (fun θ : ℝ => ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) :=
       ((hcdf.clm_apply continuous_const).norm.pow 2)
     exact h1.add h2
-  have hJ_le : J ≤ ρ ^ 2 *
-      ∫ θ in (0 : ℝ)..(2 * Real.pi),
-        (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
+  have hJ_le : J ≤ ρ ^ 2 * ∫ θ in (0 : ℝ)..(2 * Real.pi), (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
           + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) := by
     rw [hJ_eq, ← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_mono_on (by positivity)
@@ -606,18 +599,15 @@ private lemma smooth_circle_diameter_sq_le {g : ℂ → ℂ} (hg : ContDiff ℝ 
   -- Assemble Part A:  diam² ≤ (L/2)² = L²/4 ≤ (2π·J)/4 = (π/2)·J ≤ (π/2)·ρ²·∫(...).
   have hdiam_sq : (Metric.diam (g '' Metric.sphere c ρ)) ^ 2 ≤ (L / 2) ^ 2 := by
     apply pow_le_pow_left₀ Metric.diam_nonneg hdiam_le
-  calc (Metric.diam (g '' Metric.sphere c ρ)) ^ 2
-      ≤ (L / 2) ^ 2 := hdiam_sq
+  calc (Metric.diam (g '' Metric.sphere c ρ)) ^ 2 ≤ (L / 2) ^ 2 := hdiam_sq
     _ = L ^ 2 / 4 := by ring
     _ ≤ ((2 * Real.pi) * J) / 4 := by linarith [hL_sq]
     _ = (Real.pi / 2) * J := by ring
-    _ ≤ (Real.pi / 2) * (ρ ^ 2 *
-          ∫ θ in (0 : ℝ)..(2 * Real.pi),
+    _ ≤ (Real.pi / 2) * (ρ ^ 2 * ∫ θ in (0 : ℝ)..(2 * Real.pi),
             (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
               + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2)) := by
         apply mul_le_mul_of_nonneg_left hJ_le (by positivity)
-    _ = (Real.pi / 2) * ρ ^ 2 *
-          ∫ θ in (0 : ℝ)..(2 * Real.pi),
+    _ = (Real.pi / 2) * ρ ^ 2 * ∫ θ in (0 : ℝ)..(2 * Real.pi),
             (‖(fderiv ℝ g (circleMap c ρ θ)) 1‖ ^ 2
               + ‖(fderiv ℝ g (circleMap c ρ θ)) Complex.I‖ ^ 2) := by ring
 

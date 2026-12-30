@@ -41,20 +41,20 @@ theorem phi43WBool_of_single_mem {j : SymbolF} (h : (Pi.single j 1 : SymbolF →
 
 private theorem exists_product_VV (κ : Kappa) {τ σ : Symbol} (hτ : phi43VBool (.old τ) = true)
     (hσ : phi43VBool (.old σ) = true)
-    (h : homogeneity κ τ + homogeneity κ σ < gamma κ + (-1 / 2 - κ.1)) :
+    (h : homogeneity κ τ + homogeneity κ σ < gamma κ + (-1 / 2 - κ.val)) :
     ∃ c, productSymbol τ σ = some c := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases τ <;> cases σ <;> simp [phi43VBool, productSymbol, homogeneity, gamma] at hτ hσ h ⊢ <;>
     linarith
 
 private theorem exists_product_VW (κ : Kappa) {τ σ : Symbol} (hτ : phi43VBool (.old τ) = true)
     (hσ : phi43WBool (.old σ) = true)
     (h : homogeneity κ τ + homogeneity κ σ <
-      gamma κ + (-1 / 2 - κ.1) + (-1 / 2 - κ.1)) :
+      gamma κ + (-1 / 2 - κ.val) + (-1 / 2 - κ.val)) :
     ∃ c, productSymbol τ σ = some c := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases τ <;> cases σ <;>
     simp [phi43VBool, phi43WBool, productSymbol, homogeneity, gamma] at hτ hσ h ⊢ <;> linarith
 
@@ -79,9 +79,9 @@ theorem phi43ExtensionGroupF_mul_old_basis (κ : Kappa)
     structureGroupMap_basis, structureGroupMap_basis]
 
 theorem phi43ProductF_isRegularPair_VV (κ : Kappa) :
-    (phi43ProductF κ).IsRegularPair phi43SectorV phi43SectorV (gamma κ + (-1 / 2 - κ.1)) := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+    (phi43ProductF κ).IsRegularPair phi43SectorV phi43SectorV (gamma κ + (-1 / 2 - κ.val)) := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   refine RegularityStructure.GradedProduct.isRegularPair_of_single _ isCoordClosed_phi43SectorV
     isCoordClosed_phi43SectorV fun g hg τ σ hτ hσ hsum => ?_
   have hτ' := phi43VBool_of_single_mem hτ
@@ -108,9 +108,9 @@ theorem phi43ProductF_isRegularPair_VV (κ : Kappa) :
 
 theorem phi43ProductF_isRegularPair_VW (κ : Kappa) :
     (phi43ProductF κ).IsRegularPair phi43SectorV phi43SectorW
-      (gamma κ + (-1 / 2 - κ.1) + (-1 / 2 - κ.1)) := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+      (gamma κ + (-1 / 2 - κ.val) + (-1 / 2 - κ.val)) := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   refine RegularityStructure.GradedProduct.isRegularPair_of_single _ isCoordClosed_phi43SectorV
     isCoordClosed_phi43SectorW fun g hg τ σ hτ hσ hsum => ?_
   have hτ' := phi43VBool_of_single_mem hτ

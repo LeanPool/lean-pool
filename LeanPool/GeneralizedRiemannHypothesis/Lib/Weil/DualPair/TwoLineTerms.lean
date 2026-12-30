@@ -40,7 +40,7 @@ def Modulus.reductionK₀ {E : Type} [Field E] [NumberField E] [IsCMField E] {n 
 
 omit [WeilData E] in
 @[simp] lemma Modulus.factor_reductionK₀ {𝔪 𝔫 h} {k : Kf E n} :
-    (reductionK₀ 𝔫 k).1.map (factor h) = (reductionK₀ 𝔪 k).1 := by ext; simp [reductionK₀]
+    (reductionK₀ 𝔫 k).val.map (factor h) = (reductionK₀ 𝔪 k).val := by ext; simp [reductionK₀]
 
 attribute [local simp↓] liftFn_apply disjoint_places_star pairTheta modKernel modDatum smul_comp
   pairSign Equiv.prodSumDistrib
@@ -76,13 +76,14 @@ def modKernelBilin (g : G E s) (h : G E s') :
 /-- Twisting the characters: for characters μ, μ′ of [U(1)], θ_{aμ,bμ′}[Ψ,P](g,h) = μ(det h)
 μ′(det g)⁻¹ θ_{a,b}[Ψ,P](g,h), for all Ψ modulo 𝔪, polynomials P, and g, h. -/
 lemma modKernel_twist μ μ' Ψ P g h : modKernel S T (a * μ) (b * μ') 𝔪 Ψ P g h =
-  μ.1 h.det / μ'.1 g.det * modKernel S T a b 𝔪 Ψ P g h := by simp [pairWeil, field]
+  μ.val h.det / μ'.val g.det * modKernel S T a b 𝔪 Ψ P g h := by simp [pairWeil, field]
 
 /-- For integral finite k in U(S) and k′ in U(T), ω_{a,b}(k, k′) sends the datum (Ψ mod 𝔪, v) to
 a(det k′) b(det k)⁻¹ times the datum (x ↦ Ψ(k′⁻¹xk), v), with k, k′ reduced modulo 𝔪. -/
-lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.1), 1, k'.1) (modDatum S T 𝔪 Ψ v) =
-  (a.1 (detFin s' k'.1) * (b.1 (detFin s k.1))⁻¹).1 • modDatum S T 𝔪 (Ψ <|
-  (𝔪.reductionK₀ k')⁻¹.1 * · * (𝔪.reductionK₀ k).1) v := by
+lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.val), 1,
+    k'.val) (modDatum S T 𝔪 Ψ v) =
+  (a.val (detFin s' k'.val) * (b.val (detFin s k.val))⁻¹).val • modDatum S T 𝔪 (Ψ <|
+  (𝔪.reductionK₀ k')⁻¹.val * · * (𝔪.reductionK₀ k).val) v := by
   erw [pairWeil_integrated_fin, pairWeil_name_of_mem, pairWeil_eq_smul_of_projOn_eq ⊤]
   all_goals try solve | simp
   simp only [↓liftFn_apply, Gf.coe_inv, coe_units_inv, Prod.forall, Function.comp_apply, detFin,
@@ -91,13 +92,39 @@ lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.1), 1, k'.1) (mod
   congr with x; simpa using! liftIntegralFn_mul (M := idem 𝔪.places • _) _ _
     (Kf.map _ (.id _) k) (Kf.map _ (.id _) k'⁻¹)
 
-lemma modKernel_mul_Kf_left k Ψ P g h : modKernel S T a b 𝔪 Ψ P (g * (1, k.1)) h =
-  modKernel S T a b 𝔪 ((b.1 (detFin s k.1) : ℂ)⁻¹ • (Ψ <| · * (𝔪.reductionK₀ k).1)) P g h := by
+lemma modKernel_mul_Kf_left k Ψ P g h : modKernel S T a b 𝔪 Ψ P (g * (1, k.val)) h =
+  modKernel S T a b 𝔪 ((b.val (detFin s k.val) : ℂ)⁻¹ • (Ψ <| · *
+      (𝔪.reductionK₀ k).val)) P g h := by
   simpa using (pairWeil_modDatum_Kf S T a b _ k 1 .. ▸ pairTheta_mul (p := (g, h)) .. :)
 
-lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h * k.1) = modKernel S T a
-  b 𝔪 ((a.1 (detFin s' k.1) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.1 * ·)) P g (x, h) := by
+lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h * k.val) =
+    modKernel S T a
+  b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.val * ·)) P g (x, h) := by
   simpa using (pairWeil_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
+
+omit [WeilData E] in
+private lemma liftFn_toRows {m m' l : Type _} (Ψ : Matrix m l 𝔪.ResRing → ℂ)
+    (Ψ' : Matrix m' l 𝔪.ResRing → ℂ) :
+    𝔪.liftFn ((fun x : Matrix (m ⊕ m') l 𝔪.ResRing ↦ Ψ x.toRows₁ * Ψ' x.toRows₂) ∘ vecToMat) =
+      fun x ↦ 𝔪.liftFn (Ψ ∘ vecToMat) (fun i ↦ x (.inl i.1, i.2)) *
+        𝔪.liftFn (Ψ' ∘ vecToMat) fun i ↦ x (.inr i.1, i.2) := by
+  funext x
+  by_cases upper : ∀ i : m × l, idem 𝔪.places * x (.inl i.1, i.2) ∈ Ô E
+  · by_cases lower : ∀ i : m' × l, idem 𝔪.places * x (.inr i.1, i.2) ∈ Ô E
+    · have both : ∀ i, idem 𝔪.places * x i ∈ Ô E
+        | (.inl a, b) => upper (a, b)
+        | (.inr a, b) => lower (a, b)
+      rw [Modulus.liftFn_apply, Modulus.liftFn_apply, Modulus.liftFn_apply, dite_eq_left both,
+        dite_eq_left upper, dite_eq_left lower]
+      rfl
+    · have zero : 𝔪.liftFn (Ψ' ∘ vecToMat) (fun i : m' × l ↦ x (.inr i.1, i.2)) = 0 :=
+        dite_eq_right lower
+      rw [zero, mul_zero]
+      exact dite_eq_right fun both ↦ lower fun i ↦ both (.inr i.1, i.2)
+  · have zero : 𝔪.liftFn (Ψ ∘ vecToMat) (fun i : m × l ↦ x (.inl i.1, i.2)) = 0 :=
+        dite_eq_right upper
+    rw [zero, zero_mul]
+    exact dite_eq_right fun both ↦ upper fun i ↦ both (.inl i.1, i.2)
 
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the
 product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
@@ -106,7 +133,8 @@ lemma modKernel_sum_right b' Ψ Ψ' P P' g h h' :
   modKernel S (T.sum V) a (b * b') 𝔪 (fun x ↦ Ψ x.toRows₁ * Ψ'
   x.toRows₂) (renameRowsCols .inl id P * renameRowsCols .inr id P') g (.sum (h, h')) = modKernel S T
   a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target signs_comp_refl,
-  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
+  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;>
+  first | exact liftFn_toRows .. | aesop
 
 /-- Seesaw identity in the first space: the kernel of (S ⊕ V, T) for characters aa′, b, the
 product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
@@ -117,7 +145,7 @@ lemma modKernel_sum_left a' Ψ Ψ' P P' g g' h : modKernel (S.sum V) T (a * a') 
   ← pairWeil_boxProd_source, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
 
 /-- The unit of O_E/𝔪 that is the reduction of the chosen element of norm −1 of Ô. -/
-def Modulus.normNegOne := Weil.normNegOne.map 𝔪.reduction.1
+def Modulus.normNegOne := Weil.normNegOne.map 𝔪.reduction.toMonoidHom
 
 /-- Negating S conjugates kernels: for some c of modulus one depending only on S and T,
 θ^{S⁻,T}_{a⁻¹υⁿ,b⁻¹υ^{n′}}[Ψ′, PBar](g,h) is c times the conjugate of θ^{S,T}_{a,b}[Ψ,P](g,h),
@@ -135,7 +163,8 @@ lemma exists_modKernel_neg_left : ∃ c, ‖c‖ = 1 ∧ ∀ a b 𝔪 Ψ P g h, 
   · simp only [realMap, negSource, ContinuousAddEquiv.mk', Heisenberg.IsVacuum.transport_apply,
       ContinuousAddEquiv.refl_apply, polyVector_apply, holCoord_eq, ↓pairSign, one_mul,
       Pi.star_apply, RCLike.star_def, map_mul, map_eval, comp_def, apply_ite,
-      RingHomCompTriple.comp_apply, RingHom.id_apply, eval_map, isVacuum_realVac (ε := 1).4,
+      RingHomCompTriple.comp_apply, RingHom.id_apply, eval_map,
+      isVacuum_realVac (ε := 1).conj_apply,
       Pi.neg_apply, mul_neg, neg_eq_iff_eq_neg, ← Int.units_ne_iff_eq_neg, ne_eq, ite_not]
   · simp only [↓liftFn_apply, ↓← mem_integralBox, integralBox, stdLattice, negSource,
       ContinuousAddEquiv.mk', ContinuousAddEquiv.coe_mk, AddEquiv.coe_mk, Homeomorph.coe_toEquiv,
@@ -227,7 +256,7 @@ x⁻¹ and powers of |u|, |x|. -/
 lemma lineTerm_pairWeil_levi {u} (hu : u = 1 ∨ card r = card n) a β ξ g c h f : let x := c * u
   lineTerm A X β ξ (pairWeil _ _ (a * upsilonU1) (a * upsilonU1) (A.levi (.scalar _ u, g),
     lineLevi X (c, h)) f) = (√(ideleAbs u) ^ (2 * card r + 2) /
-    ((a.spaceChar (card n)).1 x * √(ideleAbs x) ^ (card n + ite β 0 2)) :
+    ((a.spaceChar (card n)).val x * √(ideleAbs x) ^ (card n + ite β 0 2)) :
     ℂ) • pairWeil W V a a (g, h) (lineTerm A X β (ξ * ite β ↑x (star ↑x⁻¹)) f) := by
   rcases @homTarget_zeroTerm_pairWeil (hk := X.levi_mul_kAdelic (.scalar _ c⁻¹) h),
     @homSource_zeroTerm_pairWeil (hk := A.levi_mul_kAdelic (.scalar _ u) g)
@@ -296,7 +325,7 @@ private noncomputable def planeModel (β : Bool) :
 
 private lemma planeModel_translation (β : Bool) :
     (planeSplitting A X).iAdelic * (planeModel W V β).lAdelic =
-      (W'.hom V').x⁻¹.1 * (((planeSplitting A X).i * (planeModel W V β).l).map toAdele) := by
+      (W'.hom V').x⁻¹.val * (((planeSplitting A X).i * (planeModel W V β).l).map toAdele) := by
   simpa only [iAdelic, lAdelic, ← coe_units_inv] using
     (Space.ratMap_mul_toAdele (W'.hom V') _ (planeSplitting A X).i (planeModel W V β).l)
 
@@ -450,7 +479,7 @@ private lemma isAdapted_lineTermSplitting [hA : IsBaseAdapted A] [hX : IsBaseAda
     colMap .inl ⊕ᵥ colMap .inr ⊕ᵥ Prod.map .inr .inr
   have h_cols : Injective cols := by cases β <;> simp [cols, colMap, Injective]
   refine .of_eq_submatrix_mul (.mul (.of_stdForm fun p ↦ s' p.2)
-    (hX.1.kronecker hA.1)) cols (.of_stdForm signs) ?_ h_cols
+    (hX.isOrthoIntegral.kronecker hA.isOrthoIntegral)) cols (.of_stdForm signs) ?_ h_cols
   rw [frameAt_lineTermSplitting]
   -- The matrix identity, block by block: every entry is a signed product of entries of the frames.
   cases β
@@ -475,7 +504,7 @@ Hom(W,V) with explicit frames, adapted when A and X are. -/
 lemma tsum_lineTerm [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] : ∀ β,
   (∀ f, ∑' ξ, θ _ (lineTerm A X true (toAdele ξ) f) = ∑' ξ, θ _ (lineTerm A X β (toAdele ξ) f)) ∧
   ∃ D, ∃ u : GL ((Unit × (n ⊕ Unit) ⊕ r × Unit) ⊕ Unit × _) _, (∀ a, lineTerm A X β a = D.mixedTerm
-  (u⁻¹.1ᴴ *ᵥ (0 ⊕ᵥ matToVec (scalar _ a)))) ∧ IsAdapted D 1 u ∧ D.frameAt 1 u = ((((X.lAdelic ⊗ₖ
+  (u⁻¹.valᴴ *ᵥ (0 ⊕ᵥ matToVec (scalar _ a)))) ∧ IsAdapted D 1 u ∧ D.frameAt 1 u = ((((X.lAdelic ⊗ₖ
   fromCols A.iCoordᵀ A.kCoordᵀ).fromCols (X.iAdelic ⊗ₖ A.kCoordᵀ)).fromCols (cond β (X.kAdelic ⊗ₖ
   A.kCoordᵀ) (X.lAdelic ⊗ₖ A.lCoordᵀ))).fromCols (((X.kAdelic ⊗ₖ fromCols (A.iAdelicᴴ * stdForm E
   s')ᵀ A.lCoordᵀ).fromCols ((X.iAdelic * stdForm E t) ⊗ₖ A.lCoordᵀ)).fromCols (cond β

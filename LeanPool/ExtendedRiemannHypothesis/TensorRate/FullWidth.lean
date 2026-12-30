@@ -223,7 +223,7 @@ lemma direct [Finite I] [Nonempty I] [Fintype J] [Finite X]
     exact fun x hx => congrArg ι (hf ⟨x,supp hx⟩)
   have hr (a) : Reads (L.map f) t a := by
     have ha : Reads L t (ι a) := by
-      obtain ⟨i,hi⟩ := a.2
+      obtain ⟨i,hi⟩ := a.property
       rw [show ι a = g i from hi.symm]
       exact read i
     exact fun j k x y hx hy e => ha j k x y hx hy (e _ (hf a))

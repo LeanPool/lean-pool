@@ -173,11 +173,11 @@ theorem Hyps.one_point (H : Hyps Φ Y R) (hS : StrExists) (hp : 0 < p) (h : TopQ
   set K := Kf F U
   have himg' : ψ '' K = fill (y : ℂ) := himg
   -- the landing point of the ray `0`
-  obtain ⟨b', b1, b2, -⟩ := H.rays.land_per y y.2 0 1 one_pos ⟨0, by simp⟩
-  have hY0 : FinOrb.Gr (y : ℂ) 0 = 0 := Gr_fill (zero_fill y.2)
+  obtain ⟨b', b1, b2, -⟩ := H.rays.land_per y y.property 0 1 one_pos ⟨0, by simp⟩
+  have hY0 : FinOrb.Gr (y : ℂ) 0 = 0 := Gr_fill (zero_fill y.property)
   have hb' : Tendsto (Crossing.rayG (fun w => Y w y) 0) (𝓝[>] 0) (𝓝 b') := by
     refine Tendsto.congr' ?_ b1
-    filter_upwards [self_mem_nhdsWithin] with t ht using H.eq y y.2 0 t ht
+    filter_upwards [self_mem_nhdsWithin] with t ht using H.eq y y.property 0 t ht
   have hb'K : b' ∈ fill (y : ℂ) := by
     have h2 : ∀ n, (f (y : ℂ))^[n] b' = b' := fun n => by have := Function.iterate_fixed b2 n; rwa
         [← Function.iterate_mul, one_mul] at this
@@ -192,7 +192,7 @@ theorem Hyps.one_point (H : Hyps Φ Y R) (hS : StrExists) (hp : 0 < p) (h : TopQ
     exact hψi (hKN (Kf_maps hb)) (hKN hb) h1
   refine ⟨b, hb, hFb, ?_, fun θ ⟨m, hm⟩ w hw hl => ?_⟩
   · refine conn_pull hcomp (hψ.mono hKN) (hψi.mono hKN) ?_ hb
-    rw [himg']; exact H.mcm.beta y y.2 _ b1
+    rw [himg']; exact H.mcm.beta y y.property _ b1
   · have X := H.dyn hcM
     refine hψi (hKN hw) (hKN hb) ?_
     -- a part of the ray in `N`

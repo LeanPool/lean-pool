@@ -48,7 +48,7 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {F : Type} (Φ : Lepton.F
 
 /-- All fermion fields of `C` lie on one cycle of the fermion pairing. -/
 def OneLoop : Prop :=
-  ∀ t s : Wick.FermionVertex κ, C.1.1.SameCycle (.inr t) (.inr s)
+  ∀ t s : Wick.FermionVertex κ, C.val.1.SameCycle (.inr t) (.inr s)
 
 variable {C}
 
@@ -56,7 +56,7 @@ theorem preserves_const (f : F) : Preserves Φ C (fun _ => f) := by
   intro a
   rcases a with i | t
   · exact i.elim0
-  · rcases h : C.1.1 (.inr t) with i | s
+  · rcases h : C.val.1 (.inr t) with i | s
     · exact i.elim0
     · rfl
 
@@ -84,7 +84,7 @@ open scoped Classical in
 theorem loopWeight_const (hC : OneLoop C) (t₀ : Wick.FermionVertex κ) (f : F) :
     loopWeight Φ C (fun _ => f) = Φ.coeff f := by
   rw [loopWeight, Fintype.prod_eq_single (theLoop t₀) fun q hq => absurd (eq_theLoop hC t₀ q) hq]
-  rcases h : (theLoop (C := C) t₀).1.out with i | t
+  rcases h : (theLoop (C := C) t₀).val.out with i | t
   · exact i.elim0
   · simp only [fermionFlavor]
 

@@ -1183,19 +1183,14 @@ private theorem simFlat_concaveSplit_sound
 
 /-- **Master `SimTreeL2Plus` `Flat56` Soundness** (exact drop-in replacement for
 `checkSimTreeL2Plus_sound`, using `2^56` flat fixed-point jets!). -/
-theorem checkSimTreeFlat56_sound
-    (mkDags : List (Nat → List OxI.QR → List (OxI.NNode 6)))
-    (Fs : List ((Fin 6 → ℝ) → ℝ))
-    (tagOk : Nat → Nat → Bool)
-    (guard : Option LpGuard)
+theorem checkSimTreeFlat56_sound (mkDags : List (Nat → List OxI.QR → List (OxI.NNode 6)))
+    (Fs : List ((Fin 6 → ℝ) → ℝ)) (tagOk : Nat → Nat → Bool) (guard : Option LpGuard)
     (root : CBox6)
     (hlen : mkDags.length = Fs.length)
     (hspec : ∀ (idx : Nat) (mk : Nat → List OxI.QR → List (OxI.NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
       mkDags[idx]? = some mk → Fs[idx]? = some F →
       ∀ (b : CBox6), boxValidB b.lo b.hi = true → ∀ (tags : Nat) (sqrts : List OxI.QR) (r :
-        FlatJet6),
-        (∀ x, (tBox b).mem x → (tBox root).mem x) →
-        tagOk idx tags = true →
+        FlatJet6), (∀ x, (tBox b).mem x → (tBox root).mem x) → tagOk idx tags = true →
         pEvalRootFlat56 (mkFlatBox56 b) (mk tags sqrts) = some r →
         mk tags sqrts ≠ [] →
         ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
@@ -1290,8 +1285,7 @@ theorem checkSimTreeFlat56_sound
         · simp only [h, ↓reduceIte]; exact hx i
       exact ihr symPairs (boxSplitRight cur dim cut) hsubR htok.2 hchkR x hxR hsym hact
   | monoPin dim toHi tags sqrts child ih =>
-    exact simFlat_monoPin_sound mkDags Fs tagOk guard root hlen hspec dim toHi tags sqrts child
-      ih
+    exact simFlat_monoPin_sound mkDags Fs tagOk guard root hlen hspec dim toHi tags sqrts child ih
   | simMonoPin dim toHi tags sqrts child ih =>
     intro symPairs cur hsub htok hchk x hx hsym hact
     simp only [simTreeTagOk, Bool.and_eq_true] at htok

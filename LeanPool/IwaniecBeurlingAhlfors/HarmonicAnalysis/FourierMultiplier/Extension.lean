@@ -71,11 +71,18 @@ theorem fourierMultiplier_smul (m : V → ℂ) (a : ℂ) (f : 𝓢(V, ℂ)) :
   rw [hsmul]
   exact VectorFourier.fourierIntegral_const_smul _ _ _ _ _
 
-/-- `T_m f ∈ L^p` for every Schwartz function `f` if `multiplierNorm m p` is finite. -/
+/-- `T_m f ∈ L^p` for every Schwartz function `f` if `multiplierNorm m p` is finite. The
+conclusion is stated as a finite `eLpNorm`, which also covers the exponent `0`. -/
 theorem memLp_fourierMultiplier {m : V → ℂ} {p : ℝ} (hM : multiplierNorm m p ≠ ∞)
-    (f : 𝓢(V, ℂ)) : MemLp (fourierMultiplier m f) (ENNReal.ofReal p) volume :=
+    (f : 𝓢(V, ℂ)) : eLpNorm (fourierMultiplier m f) (ENNReal.ofReal p) volume < ∞ :=
   (eLpNorm_fourierMultiplier_le m p f).trans_lt
-    (ENNReal.mul_lt_top hM.lt_top (f.memLp _).eLpNorm_lt_top)
+    (ENNReal.mul_lt_top hM.lt_top (f.eLpNorm_lt_top _))
+
+/-- At a nonzero exponent, finite multiplier seminorm gives membership in `L^p`. -/
+theorem memLp_fourierMultiplier_of_ne_zero {m : V → ℂ} {p : ℝ} (hp : ENNReal.ofReal p ≠ 0)
+    (hM : multiplierNorm m p ≠ ∞) (f : 𝓢(V, ℂ)) :
+    MemLp (fourierMultiplier m f) (ENNReal.ofReal p) volume :=
+  (memLp_iff_eLpNorm_of_ne_zero hp).2 (memLp_fourierMultiplier hM f)
 
 /-- If `multiplierNorm m p` is finite, then there is exactly one bounded operator `T` on `L^p (V)`
 with `T f = T_m f` for every Schwartz function `f` (`m` bounded and measurable, `1 ≤ p < ∞`). -/
@@ -85,7 +92,8 @@ theorem existsUnique_extension_of_multiplierNorm_ne_top {m : V → ℂ} (hm : Me
     ∃! T : Lp ℂ (ENNReal.ofReal p) (volume : Measure V) →L[ℂ]
         Lp ℂ (ENNReal.ofReal p) (volume : Measure V),
       ∀ f : 𝓢(V, ℂ), T (f.toLp (ENNReal.ofReal p)) =ᵐ[volume] fourierMultiplier m f := by
-  have hmem := memLp_fourierMultiplier hM
+  have hp : ENNReal.ofReal p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ ENNReal.ofReal p)).ne'
+  have hmem := memLp_fourierMultiplier_of_ne_zero hp hM
   -- `T_m` as a linear map from Schwartz functions to `L^p`.
   let S : 𝓢(V, ℂ) →ₗ[ℂ] Lp ℂ (ENNReal.ofReal p) (volume : Measure V) :=
     { toFun := fun f => (hmem f).toLp _
@@ -103,7 +111,7 @@ theorem existsUnique_extension_of_multiplierNorm_ne_top {m : V → ℂ} (hm : Me
       Lp.norm_toLp _ (hmem f)
     have h2 : ‖e f‖ = (eLpNorm f (ENNReal.ofReal p) volume).toReal := SchwartzMap.norm_toLp
     rw [h1, h2, ← ENNReal.toReal_mul]
-    exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.memLp _).eLpNorm_lt_top.ne)
+    exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.eLpNorm_lt_top _).ne)
       (eLpNorm_fourierMultiplier_le m p f)
   refine ⟨S.extendOfNorm e, fun f => ?_, fun T hT => ?_⟩
   · have h : S.extendOfNorm e (f.toLp (ENNReal.ofReal p)) = S f :=
@@ -120,6 +128,7 @@ theorem enorm_eq_multiplierNorm {m : V → ℂ} {p : ℝ} [Fact (1 ≤ ENNReal.o
       Lp ℂ (ENNReal.ofReal p) (volume : Measure V)}
     (hT : ∀ f : 𝓢(V, ℂ), T (f.toLp (ENNReal.ofReal p)) =ᵐ[volume] fourierMultiplier m f) :
     ‖T‖ₑ = multiplierNorm m p := by
+  have hp : ENNReal.ofReal p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ ENNReal.ofReal p)).ne'
   have hTf : ∀ f : 𝓢(V, ℂ), ‖T (f.toLp (ENNReal.ofReal p))‖ₑ =
       eLpNorm (fourierMultiplier m f) (ENNReal.ofReal p) volume := fun f => by
     rw [Lp.eNorm_def]
@@ -127,7 +136,7 @@ theorem enorm_eq_multiplierNorm {m : V → ℂ} {p : ℝ} [Fact (1 ≤ ENNReal.o
   have hf : ∀ f : 𝓢(V, ℂ), ‖f.toLp (ENNReal.ofReal p) (volume : Measure V)‖ₑ =
       eLpNorm f (ENNReal.ofReal p) volume := fun f => by
     rw [Lp.eNorm_def]
-    exact eLpNorm_congr_ae (f.coeFn_toLp _ _)
+    exact eLpNorm_congr_ae (f.coeFn_toLp hp volume)
   refine le_antisymm ?_ (iSup_le fun f => ENNReal.div_le_of_le_mul ?_)
   · rcases eq_or_ne (multiplierNorm m p) ∞ with hM | hM
     · rw [hM]
@@ -139,7 +148,7 @@ theorem enorm_eq_multiplierNorm {m : V → ℂ} {p : ℝ} [Fact (1 ≤ ENNReal.o
       refine he.induction_on (p := fun x => ‖T x‖ ≤ (multiplierNorm m p).toReal * ‖x‖) x
         (isClosed_le T.continuous.norm (continuous_const.mul continuous_norm)) fun f => ?_
       rw [SchwartzMap.toLpCLM_apply, ← toReal_eNorm, ← toReal_eNorm, hTf, hf, ← ENNReal.toReal_mul]
-      exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.memLp _).eLpNorm_lt_top.ne)
+      exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.eLpNorm_lt_top _).ne)
         (eLpNorm_fourierMultiplier_le m p f)
     rw [← ofReal_norm]
     exact ENNReal.ofReal_le_of_le_toReal (T.opNorm_le_bound ENNReal.toReal_nonneg hbound)

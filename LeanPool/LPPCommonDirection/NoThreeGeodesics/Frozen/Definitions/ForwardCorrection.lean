@@ -40,8 +40,8 @@ noncomputable def forwardCorrection (D : Set Direction) (g : DifferentiableShape
     (x : Lattice) (θ : ClosedDirection) (plus : Bool)
     (ω : WeightEnvironment) : ℝ := by
   classical
-  exact if h : 0 < θ.1.1 ∧ 0 < θ.1.2 then
-    let ξ : Direction := ⟨θ.1, ⟨h.1, h.2, θ.2⟩⟩
+  exact if h : 0 < θ.val.1 ∧ 0 < θ.val.2 then
+    let ξ : Direction := ⟨θ.val, ⟨h.1, h.2, θ.property⟩⟩
     if plus then
       boundedInfOrZero
         {r | ∃ ζ ∈ D,

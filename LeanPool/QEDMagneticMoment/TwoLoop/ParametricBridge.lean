@@ -147,22 +147,22 @@ noncomputable def amplitudeNumerator (P : Params) {nf nA N : ℕ} {κ : Fin N �
     (μ : Fin nA → Fin 4) : ℂ :=
   ∑ α : Wick.FermionVertex κ → Fin 4, ∑ β : Wick.FermionVertex κ → Fin 4,
     ∑ lor : Wick.PhotonSlot κ → Fin 4,
-      (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-          (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-          (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+      (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+          (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+          (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
         ((∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor
             (psiMomentum₂ C pIn k) (photonMomentum₂ C kIn k) t) *
           (∏ f : FermionLine C, (1 / I) *
-            electronNumerator (P.mass (φ.1 f.1)) (k (.inl f)) (β f.1) (α f.tail)) *
+            electronNumerator (P.mass (φ.val f.val)) (k (.inl f)) (β f.val) (α f.tail)) *
           ∏ g : PhotonLine C, (1 / I) *
-            ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
+            ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
 
 open scoped Classical in
 /-- The denominators of the amplitude (T₇): `(k_f² + m_f² - iε)⁻¹` for each fermion line of flavor
 `f`, and `(k² + m_γ² - iε)⁻¹ (k² + Λ² - iε)⁻¹` for each photon line. -/
 noncomputable def amplitudeDenominator (P : Params) {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (φ : Flavoring κ) (k : Line C → Fin 4 → ℝ) : ℂ :=
-  (∏ f : FermionLine C, (propDenom (P.mass (φ.1 f.1)) P.ε (k (.inl f)))⁻¹) *
+  (∏ f : FermionLine C, (propDenom (P.mass (φ.val f.val)) P.ε (k (.inl f)))⁻¹) *
     ∏ g : PhotonLine C, ((propDenom P.mγ P.ε (k (.inr g)))⁻¹ * (propDenom P.Λ P.ε (k (.inr g)))⁻¹)
 
 /-- **The amplitude (T₇) as numerator times denominators**, for every contraction, flavoring and
@@ -179,14 +179,14 @@ theorem contractionAmplitude₂_eq (P : Params) (hε : P.ε ≠ 0) {nf nA N : �
   refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ =>
     Finset.sum_congr rfl fun lor _ => ?_
   simp only [electronPropagator_apply, photonPropagator_eq_mul _ _ hε]
-  have hf : ∀ f : FermionLine C, (1 / I) * (electronNumerator (P.mass (φ.1 f.1)) (k (.inl f))
-      (β f.1) (α f.tail) * (propDenom (P.mass (φ.1 f.1)) P.ε (k (.inl f)))⁻¹) =
-      ((1 / I) * electronNumerator (P.mass (φ.1 f.1)) (k (.inl f)) (β f.1) (α f.tail)) *
-        (propDenom (P.mass (φ.1 f.1)) P.ε (k (.inl f)))⁻¹ := fun _ => by ring
+  have hf : ∀ f : FermionLine C, (1 / I) * (electronNumerator (P.mass (φ.val f.val)) (k (.inl f))
+      (β f.val) (α f.tail) * (propDenom (P.mass (φ.val f.val)) P.ε (k (.inl f)))⁻¹) =
+      ((1 / I) * electronNumerator (P.mass (φ.val f.val)) (k (.inl f)) (β f.val) (α f.tail)) *
+        (propDenom (P.mass (φ.val f.val)) P.ε (k (.inl f)))⁻¹ := fun _ => by ring
   have hg : ∀ g : PhotonLine C, (1 / I) *
-      (((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ) *
+      (((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ) *
         ((propDenom P.mγ P.ε (k (.inr g)))⁻¹ * (propDenom P.Λ P.ε (k (.inr g)))⁻¹)) =
-      ((1 / I) * ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)) *
+      ((1 / I) * ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)) *
         ((propDenom P.mγ P.ε (k (.inr g)))⁻¹ * (propDenom P.Λ P.ε (k (.inr g)))⁻¹) :=
     fun _ => by ring
   simp only [hf, hg, Finset.prod_mul_distrib]
@@ -329,7 +329,7 @@ theorem isLoopPoly_amplitudeNumerator (P : Params) {nf nA N L : ℕ}
   simp only [hv]
   have hfer := IsLoopPoly.prod (L := L) (Finset.univ : Finset (FermionLine C)) (fun _ => 1)
     (F := fun f ℓ => (1 / I) *
-      electronNumerator (P.mass (φ.1 f.1)) (k ℓ (.inl f)) (β f.1) (α f.tail))
+      electronNumerator (P.mass (φ.val f.val)) (k ℓ (.inl f)) (β f.val) (α f.tail))
     fun f _ => ((hk f).isLoopPoly_electronNumerator _ _ _).const_mul _
   have hcard : (∑ _f ∈ (Finset.univ : Finset (FermionLine C)), 1) =
       Fintype.card (FermionLine C) := by
@@ -338,7 +338,7 @@ theorem isLoopPoly_amplitudeNumerator (P : Params) {nf nA N L : ℕ}
   have h := ((IsLoopPoly.const (L := L) (n := 0) (∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃
     P.m α β lor 0 0 t)).mul hfer).mul (IsLoopPoly.const (L := L) (n := 0)
       (∏ g : PhotonLine C, (1 / I) *
-        ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
+        ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
   simpa using h
 
 end QED.TwoLoop.Bridge

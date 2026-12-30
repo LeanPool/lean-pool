@@ -43,7 +43,7 @@ private theorem parallel_line_small
   obtain ⟨D, _, _, hD, hLD, hDZ, huD, hvD, hbdL, _⟩ := exists_edge_lens hS hL huv hZ hLZ
   obtain ⟨a, b, hab, ha0, ha1, hr⟩ := hD.isOArc_discBd.exists_arcs huD hvD huv
   have ha : IsLineWithEnds (range a) u v := by
-    simpa only [ha0, ha1] using hab.1.isLineWithEnds
+    simpa only [ha0, ha1] using hab.arc_left.isLineWithEnds
   have haBd : range a ⊆ discBd D := fun x hx => hr ▸ Or.inl hx
   have haD : range a ⊆ D := haBd.trans (discBd_subset D)
   refine ⟨range a, ha, ?_, ?_⟩

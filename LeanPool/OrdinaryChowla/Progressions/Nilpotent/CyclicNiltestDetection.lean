@@ -54,7 +54,7 @@ theorem boxNiltestDetection_succ.{u,v} {s c : ℕ}
     have hq' : 2 * r + 1 ≤ q := hcost.2.1
     have he : ρ ^ 2 = Real.exp (-2 * r) := by
       dsimp [ρ]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     rw [he]

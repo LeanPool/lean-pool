@@ -67,7 +67,7 @@ theorem schattenGaugeFun_smul (hp : 1 ≤ p) (c : ℝ≥0) (a : ℕ →₀ ℝ�
   rw [schattenGaugeFun_eq_sum_of_subset hp0 _ hsub, schattenGaugeFun]
   have hterm : ∀ i ∈ a.support, (c • a) i ^ p = c ^ p * a i ^ p := by
     intro i _
-    simp only [Finsupp.smul_apply, smul_eq_mul]
+    simp only [_root_.smul_apply, smul_eq_mul]
     exact NNReal.mul_rpow
   rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, NNReal.mul_rpow]
   congr 1

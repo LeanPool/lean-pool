@@ -228,18 +228,18 @@ theorem exists_pairedSquareFacets_labelling (hX : PolytopeSet X)
     rcases hF G hG with hG4 | ⟨s, hs, hGs⟩
     · -- Step 8, second part: the five tetrahedra found are all the facets with four vertices
       choose M hM hMV using fun s : {s // s ∈ pairedSquareFacets.filter (·.card = 4)} ↦
-        hex s (Finset.mem_filter.1 s.2).1
+        hex s (Finset.mem_filter.1 s.property).1
       have := hX.finite_face
       let φ : {s // s ∈ pairedSquareFacets.filter (·.card = 4)} →
           {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 4} :=
-        fun s ↦ ⟨M s, hM s, by rw [hMV, hcard]; exact (Finset.mem_filter.1 s.2).2⟩
+        fun s ↦ ⟨M s, hM s, by rw [hMV, hcard]; exact (Finset.mem_filter.1 s.property).2⟩
       have hφ : Function.Injective φ := fun s s' h ↦ Subtype.ext (hlab _ _ ((hMV s).symm.trans
-        ((congrArg (fun G ↦ extremePoints ℝ ((G.1 : Face X) : Set E)) h).trans (hMV s'))))
+        ((congrArg (fun G ↦ extremePoints ℝ ((G.val : Face X) : Set E)) h).trans (hMV s'))))
       obtain ⟨s, hs⟩ := (hφ.bijective_of_nat_card_le (by
         rw [hT, Nat.card_eq_fintype_card, Fintype.card_coe]; decide)).2 ⟨G, hG, hG4⟩
-      refine ⟨s, (Finset.mem_filter.1 s.2).1, ?_⟩
+      refine ⟨s, (Finset.mem_filter.1 s.property).1, ?_⟩
       rw [← hMV s]
-      exact congrArg (fun G ↦ extremePoints ℝ ((G.1 : Face X) : Set E)) hs.symm
+      exact congrArg (fun G ↦ extremePoints ℝ ((G.val : Face X) : Set E)) hs.symm
     · exact ⟨s, (by decide : ({{0, 1, 2, 3, 4}, {0, 1, 2, 3, 5}, {0, 3, 4, 5, 6}} :
         Finset (Finset (Fin 7))) ⊆ pairedSquareFacets) hs, hGs⟩
   · rintro ⟨s, hs, rfl⟩

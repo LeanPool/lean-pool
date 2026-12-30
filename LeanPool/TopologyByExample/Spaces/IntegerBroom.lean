@@ -176,7 +176,7 @@ theorem not_locallyConnectedSpace_spokes : ¬LocallyConnectedSpace Spokes := by
     tendsto_const_nhds.prodMk_nhds tendsto_angle
   obtain ⟨k, hk⟩ := (hq.eventually hV).exists
   have hcont : Continuous fun p : Spokes ↦ ((p.2 : CombSpace.teeth) : ℝ) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   have := CombSpace.countable_teeth.isTotallyDisconnected _
     (by rintro _ ⟨p, -, rfl⟩; exact p.2.property)
     (hVc.image _ hcont.continuousOn) (mem_image_of_mem _ hk)

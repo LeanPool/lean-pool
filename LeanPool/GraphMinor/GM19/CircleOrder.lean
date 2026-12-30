@@ -90,13 +90,15 @@ theorem exists_strictMono_interp (X : Finset ℝ) (hX : X.Nonempty) (f : ℝ →
   let X' := {x // x ∈ X}
   obtain ⟨ε, hε0, hε1, hε⟩ : ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ∀ x ∈ X, ∀ y ∈ X, x < y
     → f x - ε * x < f y - ε * y := by
-    have e : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ x : X', ∀ y : X', x.1 < y.1 → f x.1 - ε * x.1 < f y.1 - ε * y.1
+    have e : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ x : X', ∀ y : X', x.val < y.val → f x.val - ε * x.val <
+        f y.val - ε * y.val
       := by
       refine eventually_all.mpr fun x => eventually_all.mpr fun y => ?_
-      by_cases hxy : x.1 < y.1
-      · have hc : Continuous fun ε : ℝ => (f y.1 - ε * y.1) - (f x.1 - ε * x.1) := by fun_prop
-        have h0 : 0 < (fun ε : ℝ => (f y.1 - ε * y.1) - (f x.1 - ε * x.1)) 0 := by
-          have := hf x.2 y.2 hxy
+      by_cases hxy : x.val < y.val
+      · have hc : Continuous fun ε : ℝ => (f y.val - ε * y.val) - (f x.val - ε * x.val) := by
+            fun_prop
+        have h0 : 0 < (fun ε : ℝ => (f y.val - ε * y.val) - (f x.val - ε * x.val)) 0 := by
+          have := hf x.property y.property hxy
           simp only
           linarith
         have := (hc.tendsto 0).eventually (lt_mem_nhds h0)
@@ -109,12 +111,13 @@ theorem exists_strictMono_interp (X : Finset ℝ) (hX : X.Nonempty) (f : ℝ →
   have hf' : ∀ x ∈ X, ∀ y ∈ X, x < y → f' x < f' y := fun x hx y hy hxy => div_lt_div_of_pos_right
     (hε x hx y hy hxy) hp
   obtain ⟨L, hL⟩ : ∃ L : ℝ, 0 ≤ L ∧ ∀ x ∈ X, ∀ y ∈ X, y < x → f' x + L * (y - x) ≤ f' y := by
-    have e : ∀ᶠ L : ℝ in atTop, ∀ x : X', ∀ y : X', y.1 < x.1 → f' x.1 + L * (y.1 - x.1) ≤ f' y.1
+    have e : ∀ᶠ L : ℝ in atTop, ∀ x : X', ∀ y : X', y.val < x.val → f' x.val + L * (y.val - x.val) ≤
+        f' y.val
       := by
       refine eventually_all.mpr fun x => eventually_all.mpr fun y => ?_
-      by_cases hxy : y.1 < x.1
-      · filter_upwards [eventually_ge_atTop ((f' x.1 - f' y.1) / (x.1 - y.1))] with L hL _
-        have hd : 0 < x.1 - y.1 := sub_pos.mpr hxy
+      by_cases hxy : y.val < x.val
+      · filter_upwards [eventually_ge_atTop ((f' x.val - f' y.val) / (x.val - y.val))] with L hL _
+        have hd : 0 < x.val - y.val := sub_pos.mpr hxy
         rw [div_le_iff₀ hd] at hL
         nlinarith
       · exact Eventually.of_forall fun L h => absurd h hxy

@@ -87,8 +87,8 @@ underlying vector space. -/
 def finiteExtensionRegularSubalgebraEquiv :
     finiteExtensionRegularSubalgebra K L ≃ₗ[K]
       finiteExtensionRiemannSpace K L 0 where
-  toFun x := ⟨x.1, x.2⟩
-  invFun x := ⟨x.1, x.2⟩
+  toFun x := ⟨x.val, x.property⟩
+  invFun x := ⟨x.val, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

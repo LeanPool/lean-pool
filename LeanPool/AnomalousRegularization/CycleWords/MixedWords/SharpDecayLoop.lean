@@ -102,7 +102,9 @@ theorem eLpNorm_fourier_eq_of_integrable {c : V → ℂ} (hc : Integrable c) :
       eLpNorm_congr_ae hG.coeFn_toLp]
   · have hc2 : ¬ MemLp c 2 := fun hc2 =>
       hG ((Lp.memLp (𝓕 (hc2.toLp c))).ae_eq (fourier_ae_eq_of_memLp hc hc2).symm)
-    rw [not_lt_top_iff.1 (memLp_iff.not.1 hG), not_lt_top_iff.1 (memLp_iff.not.1 hc2)]
+    have htwo : (2 : ENNReal) ≠ 0 := by norm_num
+    rw [not_lt_top_iff.1 ((memLp_iff_eLpNorm_of_ne_zero htwo).not.1 hG),
+      not_lt_top_iff.1 ((memLp_iff_eLpNorm_of_ne_zero htwo).not.1 hc2)]
 
 end Core
 

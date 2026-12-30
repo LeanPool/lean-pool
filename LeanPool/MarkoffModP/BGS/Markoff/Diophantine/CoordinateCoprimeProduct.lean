@@ -31,7 +31,7 @@ def puncturedMarkoffFirstCoordinateNonzero (R : Type*) [CommRing R] :
 
 @[simp] theorem mem_puncturedMarkoffFirstCoordinateNonzero_iff
     {R : Type*} [CommRing R] (x : PuncturedMarkoffSurface R) :
-    x ∈ puncturedMarkoffFirstCoordinateNonzero R ↔ x.1.1.x1 ≠ 0 := by
+    x ∈ puncturedMarkoffFirstCoordinateNonzero R ↔ x.val.val.x1 ≠ 0 := by
   simp [puncturedMarkoffFirstCoordinateNonzero, puncturedMarkoffFirstCoordinateZero]
 
 /-- Exact local numerator in published equation (97). -/
@@ -54,8 +54,8 @@ def primewisePuncturedFirstCoordinateNonzero {ι : Type*} (a : ι → ℕ) :
 def primewisePuncturedFirstCoordinateNonzeroEquivPi {ι : Type*} (a : ι → ℕ) :
     ↑(primewisePuncturedFirstCoordinateNonzero a) ≃
       ∀ i, ↑(puncturedMarkoffFirstCoordinateNonzero (ZMod (a i))) where
-  toFun x i := ⟨x.1 i, x.2 i⟩
-  invFun x := ⟨fun i => (x i).1, fun i => (x i).2⟩
+  toFun x i := ⟨x.val i, x.property i⟩
+  invFun x := ⟨fun i => (x i).val, fun i => (x i).property⟩
   left_inv x := by apply Subtype.ext; funext i; rfl
   right_inv x := by funext i; apply Subtype.ext; rfl
 

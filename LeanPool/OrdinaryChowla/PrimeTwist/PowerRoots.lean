@@ -46,8 +46,9 @@ theorem powerRoots_prod (G H : Type*) [CommGroup G] [CommGroup H] (d : ℕ) :
   unfold powerRoots
   rw [← Nat.card_prod]
   refine Nat.card_congr
-    { toFun := fun x => (⟨x.1.1, congrArg Prod.fst x.2⟩, ⟨x.1.2, congrArg Prod.snd x.2⟩)
-      invFun := fun x => ⟨(x.1.1, x.2.1), Prod.ext x.1.2 x.2.2⟩
+    { toFun := fun x => (⟨x.val.1, congrArg Prod.fst x.property⟩, ⟨x.val.2,
+        congrArg Prod.snd x.property⟩)
+      invFun := fun x => ⟨(x.1.val, x.2.val), Prod.ext x.1.property x.2.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 

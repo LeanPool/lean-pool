@@ -150,14 +150,14 @@ private theorem ambient_apply_trivial
     (x : halmosTrivialPart U V) :
     D.ambient (x : H) = (D.trivialEquiv x : H') := by
   simp [ambient, LinearIsometryEquiv.trans_apply,
-    Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero x.2]
+    Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero x.property]
 
 private theorem ambient_apply_generic
     (D : TwoProjectionOperatorEquivalence U V U' V')
     (x : halmosGenericPart U V) :
     D.ambient (x : H) = (D.genericEquiv x : H') := by
   simp [ambient, LinearIsometryEquiv.trans_apply,
-    Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr x.2]
+    Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr x.property]
 
 /-- The assembled ambient unitary intertwines the left projections. -/
 theorem ambient_intertwines_left

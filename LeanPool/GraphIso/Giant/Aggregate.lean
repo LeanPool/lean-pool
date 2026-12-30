@@ -210,7 +210,7 @@ theorem ksubsD_finsetOf (m k : ℕ) :
       · intro i hi
         rw [Finset.mem_sort, Finset.mem_image] at hi
         obtain ⟨j, -, rfl⟩ := hi
-        exact j.2
+        exact j.isLt
       · ext j
         rw [mem_finsetOf, Finset.mem_sort, Finset.mem_image]
         exact ⟨fun ⟨j', hj', e⟩ => Fin.ext e ▸ hj', fun hj => ⟨j, hj, rfl⟩⟩
@@ -491,7 +491,7 @@ theorem ag_mem_agPre {C : Subgroup (strGroup hC)} {g : Perm (Fin N)} :
   simp only [agPre, Subgroup.mem_map, Subgroup.mem_comap, Subgroup.coe_subtype]
   constructor
   · rintro ⟨h, hh, rfl⟩
-    exact ⟨h.2, hh⟩
+    exact ⟨h.property, hh⟩
   · rintro ⟨hg, hgC⟩
     exact ⟨⟨g, hg⟩, hgC, rfl⟩
 
@@ -772,7 +772,7 @@ theorem ag_certProg_gens (hO : MeetsContractOn DV certOps X.O)
   rw [hxy] at hnone
   have hne : pairCoset φ A A x x n ≠ ∅ := by
     rw [pairCoset_self]
-    exact Set.nonempty_iff_ne_empty.1 ⟨1, (beardG φ A x n).one_mem⟩
+    exact Set.ne_empty_iff_nonempty.symm.1 ⟨1, (beardG φ A x n).one_mem⟩
   obtain ⟨Wl, ans⟩ := res
   rcases hans : ans with _ | c
   · exact absurd (hnone.1 hans) hne
@@ -820,11 +820,14 @@ theorem ag_certProg_gens (hO : MeetsContractOn DV certOps X.O)
     rw [hiden] at hg
     obtain ⟨t, -, ht⟩ := (hKb g).1 hg.1
     rw [← mem_stabA_strR hφ, ← ht]
-    exact t.2
+    exact t.property
   -- exact preimages
   have hKden' : Denotes hC (GensData.denote N₃ ks : Set (Perm (Fin N₃)))
       ((beardH φ A x).map (stabA φ A).subtype) :=
-    denotes_toStab hKG (fun g hg => by obtain ⟨t, -, ht⟩ := (hKb g).1 hg; rw [← ht]; exact t.2)
+    denotes_toStab hKG (fun g hg => by
+      obtain ⟨t, -, ht⟩ := (hKb g).1 hg
+      rw [← ht]
+      exact t.property)
       (by rw [hKtoStab, hbeardH])
   have hKAden : Denotes hC (GensData.denote N₃ kas : Set (Perm (Fin N₃)))
       ((certK φ A x).map (stabA φ A).subtype) :=
@@ -1209,7 +1212,7 @@ theorem ag_mem_orbit_iff (γ δ : Fin (N - n)) :
   constructor
   · rintro ⟨⟨p, ⟨g, rfl⟩⟩, hp⟩
     have hp' : baseHom F n hF g γ = δ := hp
-    refine ⟨by omega, by omega, g.1, g.2, ?_⟩
+    refine ⟨by omega, by omega, g.val, g.property, ?_⟩
     have := baseHom_apply (hG := hF) g γ
     rw [hp'] at this
     exact this.symm
@@ -1284,7 +1287,7 @@ include hos in
 theorem ag_bos_cover (γ : Fin (N - n)) : ∃ o' ∈ agShiftD n os, γ.val ∈ o' := by
   have : γ.val ∈ (agShiftD n os).flatten := by
     rw [(ag_bos_flatten hos).mem_iff, List.mem_range]
-    exact γ.2
+    exact γ.isLt
   exact List.mem_flatten.1 this
 
 include hos in
@@ -1335,7 +1338,7 @@ theorem ag_card_supp :
     Function.Embedding.coeFn_mk, List.mem_toFinset, hmem]
   constructor
   · rintro ⟨γ, hγ, rfl⟩
-    exact ⟨γ.2, hγ⟩
+    exact ⟨γ.isLt, hγ⟩
   · rintro ⟨h, hc⟩
     exact ⟨⟨i, h⟩, hc, rfl⟩
 

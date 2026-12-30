@@ -120,6 +120,7 @@ theorem IsCompactOperator.into_Lp_of_higher_exponent
     ⟨hUI, (iSup_le fun m ↦ hbound Jq _ (hUnorm _)).trans_lt ENNReal.coe_lt_top⟩
   have hvsMemQ : MemLp (vs : α → E) (q : ℝ≥0∞) μ :=
     hUniform.memLp_of_tendstoInMeasure hsMeasure
+      (zero_lt_one.trans_le (Fact.out : 1 ≤ (q : ℝ≥0∞))).ne'
   have hTight : UnifTight fseq (q : ℝ≥0∞) μ := by
     intro ε _
     exact ⟨univ, measure_ne_top _ _, fun _ ↦ by simp⟩

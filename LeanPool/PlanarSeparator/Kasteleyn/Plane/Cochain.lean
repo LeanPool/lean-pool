@@ -60,7 +60,7 @@ lemma dartEdge_eq_iff {d d' : G.Dart} : dartEdge d = dartEdge d' ↔ d = d' ∨ 
 lemma dartEdge_surjective : Function.Surjective (dartEdge : G.Dart → G.edgeSet) := by
   rintro ⟨e, he⟩
   induction e using Sym2.ind with
-  | h a b => exact ⟨⟨(a, b), he⟩, rfl⟩
+  | _ a b => exact ⟨⟨(a, b), he⟩, rfl⟩
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 

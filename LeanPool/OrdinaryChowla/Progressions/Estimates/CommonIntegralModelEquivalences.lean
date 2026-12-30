@@ -149,7 +149,7 @@ theorem exists_common_bounded_moduli {G κ : Type*} [Fintype κ]
     rw [Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ Real.exp (p + 1) ^ Fintype.card κ := pow_le_pow_left₀ (Nat.cast_nonneg _) hbase _
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   obtain ⟨q, _, T, hTS, hT, hconstant, hlarge⟩ := exists_exponential_constant_fiber
     S hS tag Set.univ Set.finite_univ (fun _ _ => Set.mem_univ _) hcount
   obtain ⟨a₀, ha₀⟩ := hT

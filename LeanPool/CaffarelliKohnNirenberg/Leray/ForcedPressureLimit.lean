@@ -300,11 +300,38 @@ private theorem forcedPressureLimit_eventually_memLp_three
     hconv.eventually (Iio_mem_nhds ENNReal.zero_lt_top)
   filter_upwards [hfinite] with n hn
   have hdiff : MemLp (V n - u) 3 μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     simpa only [h3] using hn
   have hadd := hdiff.add hu
   apply (memLp_congr_ae (Filter.Eventually.of_forall fun z => ?_)).1 hadd
   simp [Pi.sub_apply]
+
+private theorem forcedPressureLimit_transport_sequence
+    {μ : Measure (Vec3 × ℝ)} {ν : Measure ParabolicPoint}
+    {u : ParabolicPoint → Vec3} {V : ℕ → ParabolicPoint → Vec3}
+    (hmp : MeasurePreserving parabolicHomeomorph.symm μ ν)
+    (hu : MemLp u 3 ν)
+    (hconv : Tendsto (fun n => eLpNorm (V n - u)
+      (ENNReal.ofReal (3 : ℝ)) ν) atTop (nhds 0)) :
+    ∃ W : ℕ → Vec3 × ℝ → Vec3, (∀ n, MemLp (W n) 3 μ) ∧
+      Tendsto (fun n => eLpNorm (W n - u ∘ parabolicHomeomorph.symm) 3 μ) atTop (nhds 0) ∧
+      ∀ᶠ n : ℕ in atTop, MemLp (V n) 3 ν ∧ W n = V n ∘ parabolicHomeomorph.symm := by
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (forcedPressureLimit_eventually_memLp_three hu hconv)
+  let W (n : ℕ) := if n < N then u ∘ parabolicHomeomorph.symm else V n ∘ parabolicHomeomorph.symm
+  have htail : ∀ᶠ n : ℕ in atTop, MemLp (V n) 3 ν ∧ W n = V n ∘ parabolicHomeomorph.symm := by
+    filter_upwards [eventually_ge_atTop N] with n hn
+    exact ⟨hN n hn, ite_eq_right (not_lt_of_ge hn)⟩
+  refine ⟨W, ?_, ?_, htail⟩
+  · intro n
+    by_cases hn : n < N
+    · simpa only [W, ite_eq_left hn] using hu.comp_measurePreserving hmp
+    · simpa only [W, ite_eq_right hn] using (hN n (le_of_not_gt hn)).comp_measurePreserving hmp
+  · have hconv' : Tendsto (fun n => eLpNorm (V n - u) 3 ν) atTop (nhds 0) := by
+      simpa only [ENNReal.ofReal_ofNat] using hconv
+    apply hconv'.congr'
+    filter_upwards [htail] with n hn
+    rw [hn.2]
+    exact (eLpNorm_comp_measurePreserving (hn.1.sub hu).aestronglyMeasurable hmp).symm
 
 /-- The pressure limit of `thm:leray-forced`. The quadratic parts
 `p_ε − p_f` of the forced regularized pressures are almost everywhere
@@ -447,62 +474,10 @@ theorem forcedPressureLimit_of_regularised_pressure_data
       (ENNReal.ofReal (3 : ℝ)) μPar) atTop (nhds 0) := hUseqLthree T hT
   have hJconvPar : Tendsto (fun n => eLpNorm (Jpar n - u)
       (ENNReal.ofReal (3 : ℝ)) μPar) atTop (nhds 0) := hJseqLthree T hT
-  have hmemOfConv (V : ℕ → ParabolicPoint → Vec3)
-      (hV : Tendsto (fun n => eLpNorm (V n - u)
-        (ENNReal.ofReal (3 : ℝ)) μPar) atTop (nhds 0)) :
-      ∀ᶠ n : ℕ in atTop, MemLp (V n) 3 μPar :=
-    forcedPressureLimit_eventually_memLp_three huParT hV
-  have hUmemPar := hmemOfConv Upar hUconvPar
-  have hJmemPar := hmemOfConv Jpar hJconvPar
-  have hnormEqOf (V : ℕ → ParabolicPoint → Vec3) (n : ℕ)
-      (hn : MemLp (V n) 3 μPar) :
-      eLpNorm ((fun z => V n (parabolicHomeomorph.symm z)) - uST)
-          (ENNReal.ofReal (3 : ℝ)) μ =
-        eLpNorm (V n - u) (ENNReal.ofReal (3 : ℝ)) μPar := by
-    have h := eLpNorm_comp_measurePreserving
-      (p := ENNReal.ofReal (3 : ℝ)) (hn.sub huParT).aestronglyMeasurable hmp
-    exact h
-  have hUconv : Tendsto (fun n => eLpNorm (Uprod n - uST)
-      (ENNReal.ofReal (3 : ℝ)) μ) atTop (nhds 0) := by
-    apply hUconvPar.congr'
-    filter_upwards [hUmemPar] with n hn
-    exact (hnormEqOf Upar n hn).symm
-  have hJconv : Tendsto (fun n => eLpNorm (Jprod n - uST)
-      (ENNReal.ofReal (3 : ℝ)) μ) atTop (nhds 0) := by
-    apply hJconvPar.congr'
-    filter_upwards [hJmemPar] with n hn
-    exact (hnormEqOf Jpar n hn).symm
-  obtain ⟨NU, hNU⟩ := Filter.eventually_atTop.1 hUmemPar
-  obtain ⟨NJ, hNJ⟩ := Filter.eventually_atTop.1 hJmemPar
-  let N : ℕ := max NU NJ
-  let Umod : ℕ → Vec3 × ℝ → Vec3 := fun n => if n < N then uST else Uprod n
-  let Jmod : ℕ → Vec3 × ℝ → Vec3 := fun n => if n < N then uST else Jprod n
-  have hUmod : ∀ n : ℕ, MemLp (Umod n) 3 μ := by
-    intro n
-    by_cases hn : n < N
-    · simpa [Umod, hn] using huProdT
-    · have hnU : NU ≤ n := le_trans (le_max_left NU NJ) (le_of_not_gt hn)
-      have h : MemLp (Uprod n) 3 μ := (hNU n hnU).comp_measurePreserving hmp
-      simpa [Umod, hn] using h
-  have hJmod : ∀ n : ℕ, MemLp (Jmod n) 3 μ := by
-    intro n
-    by_cases hn : n < N
-    · simpa [Jmod, hn] using huProdT
-    · have hnJ : NJ ≤ n := le_trans (le_max_right NU NJ) (le_of_not_gt hn)
-      have h : MemLp (Jprod n) 3 μ := (hNJ n hnJ).comp_measurePreserving hmp
-      simpa [Jmod, hn] using h
-  have hUconv3 : Tendsto (fun n => eLpNorm (Umod n - uST) 3 μ)
-      atTop (nhds 0) := by
-    rw [h3]
-    apply hUconv.congr'
-    filter_upwards [Filter.eventually_atTop.2 ⟨N, fun n hn => hn⟩] with n hn
-    simp [Umod, not_lt_of_ge hn]
-  have hJconv3 : Tendsto (fun n => eLpNorm (Jmod n - uST) 3 μ)
-      atTop (nhds 0) := by
-    rw [h3]
-    apply hJconv.congr'
-    filter_upwards [Filter.eventually_atTop.2 ⟨N, fun n hn => hn⟩] with n hn
-    simp [Jmod, not_lt_of_ge hn]
+  obtain ⟨Umod, hUmod, hUconv3, hUgood⟩ :=
+    forcedPressureLimit_transport_sequence hmp huParT hUconvPar
+  obtain ⟨Jmod, hJmod, hJconv3, hJgood⟩ :=
+    forcedPressureLimit_transport_sequence hmp huParT hJconvPar
   have hcanonical := lerayPressureLimit_Lthree T Jmod Umod uST hJmod hUmod
     huProdT hJconv3 hUconv3
   have hqT := hqGlue T hT
@@ -510,15 +485,15 @@ theorem forcedPressureLimit_of_regularised_pressure_data
       (fun z : Vec3 × ℝ => pF f hf (parabolicHomeomorph.symm z)) = qST := by
     funext z
     simp [p]
-  have hquadEq (n : ℕ) (hn : N ≤ n) :
+  have hquadEq (n : ℕ)
+      (hUn : MemLp (Upar n) 3 μPar ∧ Umod n = Uprod n)
+      (hJn : MemLp (Jpar n) 3 μPar ∧ Jmod n = Jprod n) :
       (fun z : Vec3 × ℝ => pε a ha f hf (εseq (σ n)) (parabolicHomeomorph.symm z) -
           pF f hf (parabolicHomeomorph.symm z)) =ᵐ[μ]
         lerayProductPressureOnSlab T (Jmod n) (Umod n) (hJmod n) (hUmod n) := by
-    have hnU : NU ≤ n := le_trans (le_max_left NU NJ) hn
-    have hnJ : NJ ≤ n := le_trans (le_max_right NU NJ) hn
     obtain ⟨hR2, hR4⟩ := hregularised a ha f hf (εseq (σ n)) (hseq (σ n)).1
-    have hU : MemLp (Uprod n) 3 μ := (hNU n hnU).comp_measurePreserving hmp
-    have hJ : MemLp (Jprod n) 3 μ := (hNJ n hnJ).comp_measurePreserving hmp
+    have hU : MemLp (Uprod n) 3 μ := hUn.1.comp_measurePreserving hmp
+    have hJ : MemLp (Jprod n) 3 μ := hJn.1.comp_measurePreserving hmp
     have hmeas : AEStronglyMeasurable
         (fun z : Vec3 × ℝ => pε a ha f hf (εseq (σ n)) (parabolicHomeomorph.symm z) -
           pF f hf (parabolicHomeomorph.symm z)) μ :=
@@ -526,10 +501,6 @@ theorem forcedPressureLimit_of_regularised_pressure_data
     have hactual := forcedPressureLimit_quadratic_eq_product
       (fun z => pε a ha f hf (εseq (σ n)) z - pF f hf z) (Upar n) (Jpar n) T
       hmeas hR4 hU hJ
-    have hJval : Jmod n = Jprod n := by
-      simp [Jmod, show ¬ n < N from not_lt_of_ge hn]
-    have hUval : Umod n = Uprod n := by
-      simp [Umod, show ¬ n < N from not_lt_of_ge hn]
     have hmod : lerayProductPressureOnSlab T (Jprod n) (Uprod n) hJ hU =
         lerayProductPressureOnSlab T (Jmod n) (Umod n) (hJmod n) (hUmod n) := by
       have key : ∀ (v w : Vec3 × ℝ → Vec3) (hv : MemLp v 3 μ) (hw : MemLp w 3 μ),
@@ -539,7 +510,7 @@ theorem forcedPressureLimit_of_regularised_pressure_data
         intro v w hv hw hvE hwE
         subst hvE hwE
         rfl
-      exact key _ _ hJ hU hJval.symm hUval.symm
+      exact key _ _ hJ hU hJn.2.symm hUn.2.symm
     filter_upwards [hactual] with z hz
     exact hz.trans (congrFun hmod z)
   have hpressureConv : Tendsto
@@ -549,9 +520,9 @@ theorem forcedPressureLimit_of_regularised_pressure_data
             p (parabolicHomeomorph.symm z))
         (ENNReal.ofReal (3 / 2 : ℝ)) μ) atTop (nhds 0) := by
     apply hcanonical.congr'
-    filter_upwards [Filter.eventually_atTop.2 ⟨N, fun n hn => hn⟩] with n hn
+    filter_upwards [hUgood, hJgood] with n hUn hJn
     apply eLpNorm_congr_ae
-    filter_upwards [hquadEq n hn, hqT] with z hzP hzq
+    filter_upwards [hquadEq n hUn hJn, hqT] with z hzP hzq
     have hzp : p (parabolicHomeomorph.symm z) =
         qST z + pF f hf (parabolicHomeomorph.symm z) := by
       simp [p]

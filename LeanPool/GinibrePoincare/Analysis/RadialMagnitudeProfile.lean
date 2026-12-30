@@ -87,7 +87,7 @@ theorem compactSupport_magnitudeProfile {n : ℕ} (f : Configuration n → ℝ)
   have he : Isometry (fun r : Fin n → ℝ => fun i => (r i : ℂ)) :=
     isometry_iff_dist_eq.mpr (by
       intro r s
-      simp only [dist_pi_def, Complex.isometry_ofReal.nndist_eq])
+      simp only [dist_pi_def, Complex.isometry_ofReal.nnDist_eq])
   exact hc.comp_isClosedEmbedding he.isClosedEmbedding
 
 theorem magnitudeProfile_symmetric {n : ℕ} (f : Configuration n → ℝ)

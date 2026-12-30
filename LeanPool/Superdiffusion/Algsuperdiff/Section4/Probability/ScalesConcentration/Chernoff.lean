@@ -256,7 +256,7 @@ theorem full_mgf_bound
   have hmono : Monotone
       (fun (N : ℕ) ω => ∏ j ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), er ^ (Zcount X s lam m j ω)) := by
     intro N₁ N₂ hN ω
-    refine Finset.prod_le_prod_of_subset_of_one_le ?_ (fun j _ _ => one_le_pow_of_one_le' her1 _)
+    refine Finset.prod_le_prod_of_subset_of_one_le ?_ (fun j _ _ => one_le_pow_of_one_le her1 _)
     intro x hx; rw [Finset.mem_Icc] at hx ⊢; omega
   -- per-window bound  ∫⁻ ∏ e_r^{Z_j} ≤ ofReal(exp((1/r) ∑ c_j))
   have hFN : ∀ N : ℕ, ∫⁻ ω, ∏ j ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
@@ -422,7 +422,7 @@ theorem count_chernoff_bound
       rw [Finset.prod_pow_eq_pow_sum]
     have her_n : (ENNReal.ofReal (Real.exp (mgfRate s p / (r : ℝ)))) ^ n
         = ENNReal.ofReal (Real.exp (mgfRate s p / (r : ℝ) * (n : ℝ))) := by
-      rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+      rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
       congr 2; ring
     have hεle : ε ≤ (ENNReal.ofReal (Real.exp (mgfRate s p / (r : ℝ)))) ^ n := by
       rw [hε, her_n]

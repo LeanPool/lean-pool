@@ -31,21 +31,21 @@ attribute [local instance] Classical.propDecidable
 
 private theorem pairPartition_representatives_eq {h : ℕ} (α : CollisionPair h) :
     MomentBounds.replicaBlockRepresentatives (MomentBounds.pairPartition α) =
-      Finset.univ.erase α.1.2 := by
+      Finset.univ.erase α.val.2 := by
   classical
   ext i
   simp only [MomentBounds.replicaBlockRepresentatives, Finset.mem_filter,
     Finset.mem_univ, true_and, Finset.mem_erase]
   constructor
   · intro hi
-    have hne : i ≠ α.1.2 := by
+    have hne : i ≠ α.val.2 := by
       intro hEq
       subst i
-      have hrel : (MomentBounds.pairPartition α).r α.1.2 α.1.1 := by
+      have hrel : (MomentBounds.pairPartition α).r α.val.2 α.val.1 := by
         rw [MomentBounds.pairPartition_rel]
         exact Or.inr ⟨Or.inr rfl, Or.inl rfl⟩
-      have hle := hi α.1.1 hrel
-      exact (not_le_of_gt α.2) hle
+      have hle := hi α.val.1 hrel
+      exact (not_le_of_gt α.property) hle
     exact ⟨hne, trivial⟩
   · rintro ⟨hne, _⟩
     intro j hrel
@@ -55,7 +55,7 @@ private theorem pairPartition_representatives_eq {h : ℕ} (α : CollisionPair h
       · subst i
         rcases hjPair with hja | hjb
         · exact hja ▸ le_rfl
-        · exact hjb ▸ α.2.le
+        · exact hjb ▸ α.property.le
       · exact (hne hib).elim
 
 private theorem run_pairConfigSum_factor_zero
@@ -132,7 +132,7 @@ private theorem run_pairConfigSum_factor_term
   let rest : Finset (Fin h) := (Finset.univ.erase b).erase a
   let qm : Fin h → ℝ := fun i => srwKernel m (z i - u i)
   let qd : Fin h → ℝ := fun i => srwKernel d (v i - z i)
-  have hab : a ≠ b := ne_of_lt α.2
+  have hab : a ≠ b := ne_of_lt α.property
   have hrest : (Finset.univ.erase b).erase a = rest := rfl
   have hqm : (∏ i, if i = a ∨ i = b then (1 : ℝ) else qm i) =
       ∏ i ∈ rest, qm i := by
@@ -160,31 +160,31 @@ private theorem run_pairConfigSum_factor_term
     rw [show v b = v a from hv.symm, show z b = z a from hzb.symm]
   have hreps := pairPartition_representatives_eq α
   let e : E ≃ {i : Fin h // i ∈ Finset.univ.erase b} := {
-    toFun := fun i => ⟨i.1, by
-      have hi : i.1 ∈ MomentBounds.replicaBlockRepresentatives
+    toFun := fun i => ⟨i.val, by
+      have hi : i.val ∈ MomentBounds.replicaBlockRepresentatives
           (MomentBounds.pairPartition α) := by
-        change i.1 ∈ MomentBounds.replicaBlockRepresentatives I
-        exact i.2
-      have hi' : i.1 ∈ Finset.univ.erase b := by
-        have heq := congrArg (fun s : Finset (Fin h) => i.1 ∈ s) hreps
+        change i.val ∈ MomentBounds.replicaBlockRepresentatives I
+        exact i.property
+      have hi' : i.val ∈ Finset.univ.erase b := by
+        have heq := congrArg (fun s : Finset (Fin h) => i.val ∈ s) hreps
         exact heq.mp hi
       simpa [b] using hi'⟩
-    invFun := fun i => ⟨i.1, by
-      have hi : i.1 ∈ MomentBounds.replicaBlockRepresentatives
+    invFun := fun i => ⟨i.val, by
+      have hi : i.val ∈ MomentBounds.replicaBlockRepresentatives
           (MomentBounds.pairPartition α) := by
-        have heq := congrArg (fun s : Finset (Fin h) => i.1 ∈ s) hreps
-        exact heq.mpr i.2
+        have heq := congrArg (fun s : Finset (Fin h) => i.val ∈ s) hreps
+        exact heq.mpr i.property
       simpa [I] using hi⟩
     left_inv := by intro i; apply Subtype.ext; rfl
     right_inv := by intro i; apply Subtype.ext; rfl }
   have hconvert :
-      (∏ i : E, f i (z i.1)) =
+      (∏ i : E, f i (z i.val)) =
         ∏ i ∈ Finset.univ.erase b,
           (if i = a then U (z a - u a) * qd a * qd b else qm i * qd i) := by
-    rw [Fintype.prod_equiv e (fun i : E => f i (z i.1))
-      (fun i => if i.1 = a then U (z a - u a) * qd a * qd b else qm i.1 * qd i.1)
+    rw [Fintype.prod_equiv e (fun i : E => f i (z i.val))
+      (fun i => if i.val = a then U (z a - u a) * qd a * qd b else qm i.val * qd i.val)
       (by intro i
-          have he : (e i).1 = i.1 := rfl
+          have he : (e i).val = i.val := rfl
           rw [he]
           dsimp only [f, qm, qd]
           split_ifs with hi
@@ -216,29 +216,29 @@ private theorem run_pairConfigSum_factor_term
   ring
 
 private theorem run_pairConfigSum_factor {h : ℕ} (α : CollisionPair h)
-    (m d : ℕ) (u v : Fin h → Site) (hu : u α.1.1 = u α.1.2)
-    (hv : v α.1.1 = v α.1.2) (U : Site → ℝ)
+    (m d : ℕ) (u v : Fin h → Site) (hu : u α.val.1 = u α.val.2)
+    (hv : v α.val.1 = v α.val.2) (U : Site → ℝ)
     (hU : ∀ z, z ∉ Polymer.endpoints 0 m → U z = 0) :
     (∑' z : Fin h → Site,
-      (if z α.1.1 = z α.1.2 then (1 : ℝ) else 0) *
-        U (z α.1.1 - u α.1.1) *
-        (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+      (if z α.val.1 = z α.val.2 then (1 : ℝ) else 0) *
+        U (z α.val.1 - u α.val.1) *
+        (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
           srwKernel m (z i - u i)) *
         ∏ i, srwKernel d (v i - z i)) =
-      (∑' w : Site, U (w - u α.1.1) * srwKernel d (v α.1.1 - w) ^ 2) *
-        ∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+      (∑' w : Site, U (w - u α.val.1) * srwKernel d (v α.val.1 - w) ^ 2) *
+        ∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
           srwKernel (m + d) (v i - u i) := by
   classical
-  let a := α.1.1
-  let b := α.1.2
+  let a := α.val.1
+  let b := α.val.2
   let I := MomentBounds.pairPartition α
   let T : Fin h → Finset Site := fun i => Polymer.endpoints (u i) m
   let R : Finset (Fin h → Site) := Fintype.piFinset T
   let E := {i : Fin h // i ∈ MomentBounds.replicaBlockRepresentatives I}
   let f : E → Site → ℝ := fun i w =>
-    if i.1 = a then
+    if i.val = a then
       U (w - u a) * srwKernel d (v a - w) * srwKernel d (v b - w)
-    else srwKernel m (w - u i.1) * srwKernel d (v i.1 - w)
+    else srwKernel m (w - u i.val) * srwKernel d (v i.val - w)
   have hTa : T a = T b := by
     change Polymer.endpoints (u a) m = Polymer.endpoints (u b) m
     rw [hu]
@@ -263,7 +263,7 @@ private theorem run_pairConfigSum_factor {h : ℕ} (α : CollisionPair h)
       U (z a - u a) *
           (∏ i, if i = a ∨ i = b then (1 : ℝ) else srwKernel m (z i - u i)) *
           ∏ i, srwKernel d (v i - z i) =
-        ∏ i : E, f i (z i.1) :=
+        ∏ i : E, f i (z i.val) :=
      run_pairConfigSum_factor_term h α m d u v hv U z hzb
   calc
     _ = ∑ z ∈ R,
@@ -295,12 +295,12 @@ private theorem run_pairConfigSum_factor {h : ℕ} (α : CollisionPair h)
             congr 1
             ext z
             simp [MomentBounds.isEqualityConfiguration_pair_iff, I, a, b]
-    _ = ∏ i : E, ∑ w ∈ T i.1, f i w := by
+    _ = ∏ i : E, ∑ w ∈ T i.val, f i w := by
           rw [show R = Fintype.piFinset T by rfl]
           calc
             _ = ∑ z ∈ R.filter (fun z =>
                 MomentBounds.IsEqualityConfiguration I z),
-                ∏ i : E, f i (z i.1) := by
+                ∏ i : E, f i (z i.val) := by
                   apply Finset.sum_congr rfl
                   intro z hz
                   have hEq := (MomentBounds.isEqualityConfiguration_pair_iff α z).mp
@@ -325,28 +325,28 @@ private theorem run_pairConfigSum_factor {h : ℕ} (α : CollisionPair h)
           let rest : Finset (Fin h) := (Finset.univ.erase b).erase a
           have hreps := pairPartition_representatives_eq α
           let e : E ≃ {i : Fin h // i ∈ Finset.univ.erase b} := {
-            toFun := fun i => ⟨i.1, by
-              have hi : i.1 ∈ MomentBounds.replicaBlockRepresentatives
+            toFun := fun i => ⟨i.val, by
+              have hi : i.val ∈ MomentBounds.replicaBlockRepresentatives
                   (MomentBounds.pairPartition α) := by
-                change i.1 ∈ MomentBounds.replicaBlockRepresentatives I
-                exact i.2
-              have hi' : i.1 ∈ Finset.univ.erase b := by
-                have heq := congrArg (fun s : Finset (Fin h) => i.1 ∈ s) hreps
+                change i.val ∈ MomentBounds.replicaBlockRepresentatives I
+                exact i.property
+              have hi' : i.val ∈ Finset.univ.erase b := by
+                have heq := congrArg (fun s : Finset (Fin h) => i.val ∈ s) hreps
                 exact heq.mp hi
               simpa [b] using hi'⟩
-            invFun := fun i => ⟨i.1, by
-              have hi : i.1 ∈ MomentBounds.replicaBlockRepresentatives
+            invFun := fun i => ⟨i.val, by
+              have hi : i.val ∈ MomentBounds.replicaBlockRepresentatives
                   (MomentBounds.pairPartition α) := by
-                have heq := congrArg (fun s : Finset (Fin h) => i.1 ∈ s) hreps
-                exact heq.mpr i.2
+                have heq := congrArg (fun s : Finset (Fin h) => i.val ∈ s) hreps
+                exact heq.mpr i.property
               simpa [I] using hi⟩
             left_inv := by intro i; apply Subtype.ext; rfl
             right_inv := by intro i; apply Subtype.ext; rfl }
-          rw [Fintype.prod_equiv e (fun i : E => ∑ w ∈ T i.1, f i w)
-            (fun i => ∑ w ∈ T i.1,
-              if i.1 = a then U (w - u a) * srwKernel d (v a - w) *
+          rw [Fintype.prod_equiv e (fun i : E => ∑ w ∈ T i.val, f i w)
+            (fun i => ∑ w ∈ T i.val,
+              if i.val = a then U (w - u a) * srwKernel d (v a - w) *
                 srwKernel d (v b - w) else
-                srwKernel m (w - u i.1) * srwKernel d (v i.1 - w))
+                srwKernel m (w - u i.val) * srwKernel d (v i.val - w))
             (by intro i; simp [f, e])]
           rw [← Finset.prod_subtype (Finset.univ.erase b)
             (fun i => by simp) (fun i => ∑ w ∈ T i,
@@ -358,7 +358,7 @@ private theorem run_pairConfigSum_factor {h : ℕ} (α : CollisionPair h)
               if i = a then U (w - u a) * srwKernel d (v a - w) *
                 srwKernel d (v b - w) else
                 srwKernel m (w - u i) * srwKernel d (v i - w))
-            (Finset.mem_erase.mpr ⟨(ne_of_lt α.2), Finset.mem_univ _⟩)]
+            (Finset.mem_erase.mpr ⟨(ne_of_lt α.property), Finset.mem_univ _⟩)]
           have hrest :
               (∏ i ∈ rest,
                   ∑ w ∈ T i, if i = a then U (w - u a) * srwKernel d (v a - w) *
@@ -698,7 +698,7 @@ private theorem sum_runTimeSets_coefficient_eq_sumStep
     _ = _ := by
           by_cases hv : v a = v b
           · simp_rw [collisionSubsetCoefficient_singleton_end hdpos α]
-            have hvAlpha : v α.1.1 = v α.1.2 := by simpa only [a, b] using hv
+            have hvAlpha : v α.val.1 = v α.val.2 := by simpa only [a, b] using hv
             simp only [hvAlpha, ite_true, one_mul]
             rw [run_pairConfigSum_factor α m (d m) u v hu hv
               (fun x => Collision.spatialRenewal σ2 m x)
@@ -707,7 +707,7 @@ private theorem sum_runTimeSets_coefficient_eq_sumStep
             rw [hv, hdm]
             simp only [a, b, eq_self, ite_true, one_mul]
           · simp_rw [collisionSubsetCoefficient_singleton_end hdpos α]
-            have hvAlpha : ¬ v α.1.1 = v α.1.2 := by simpa only [a, b] using hv
+            have hvAlpha : ¬ v α.val.1 = v α.val.2 := by simpa only [a, b] using hv
             simp only [hvAlpha, hv, ite_false, zero_mul, mul_zero]
             rw [tsum_zero]
 
@@ -756,12 +756,12 @@ private theorem sum_runTimeSets_coefficient_eq_factor
 /-- Resumming all selected times of one fixed pair gives the spatial renewal,
 while every other replica makes one free transition. -/
 theorem sum_runTimeSets_coefficient_eq {h : ℕ} (σ2 : ℝ) (α : CollisionPair h)
-    (r : ℕ) (u v : Fin h → Site) (hu : u α.1.1 = u α.1.2) :
+    (r : ℕ) (u v : Fin h → Site) (hu : u α.val.1 = u α.val.2) :
     (∑ S ∈ runTimeSets r, σ2 ^ S.card *
       collisionSubsetCoefficient r h (S.image fun t => (t, α)) u v) =
-      (if v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
-        Collision.spatialRenewal σ2 r (v α.1.1 - u α.1.1) *
-        ∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+      (if v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
+        Collision.spatialRenewal σ2 r (v α.val.1 - u α.val.1) *
+        ∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
           srwKernel r (v i - u i) := by
   classical
   revert v
@@ -775,11 +775,11 @@ theorem sum_runTimeSets_coefficient_eq {h : ℕ} (σ2 : ℝ) (α : CollisionPair
             Finset.image_empty, collisionSubsetCoefficient_empty_eq_prod_srwKernel]
           simp only [Collision.spatialRenewal_zero, sub_eq_zero, hu, mul_ite, mul_one, mul_zero,
             srwKernel_zero, ite_mul, one_mul, zero_mul]
-          let a := α.1.1
-          let b := α.1.2
+          let a := α.val.1
+          let b := α.val.2
           let e : Fin h → ℝ := fun i => if v i = u i then 1 else 0
           let rest : Finset (Fin h) := (Finset.univ.erase b).erase a
-          have hab : a ≠ b := ne_of_lt α.2
+          have hab : a ≠ b := ne_of_lt α.property
           have hprod : (∏ i, e i) = e a * e b * ∏ i ∈ rest, e i := by
             change (Finset.univ.prod e) = _
             rw [← Finset.mul_prod_erase Finset.univ e (by simp : a ∈ Finset.univ)]
@@ -811,8 +811,8 @@ theorem sum_runTimeSets_coefficient_eq {h : ℕ} (σ2 : ℝ) (α : CollisionPair
                   _ = u a := hav
                   _ = u b := hu
               have hva_b : v a = u b := hav.trans hu
-              have hvaAlpha : v α.1.1 = u α.1.2 := by simpa only [a, b] using hva_b
-              have hvbAlpha : v α.1.2 = u α.1.2 := by simpa only [b] using hvb
+              have hvaAlpha : v α.val.1 = u α.val.2 := by simpa only [a, b] using hva_b
+              have hvbAlpha : v α.val.2 = u α.val.2 := by simpa only [b] using hvb
               rw [hprod]
               rw [hmask]
               simp only [e, hav, hvb, ite_true, one_mul]
@@ -828,10 +828,10 @@ theorem sum_runTimeSets_coefficient_eq {h : ℕ} (σ2 : ℝ) (α : CollisionPair
               have hzero : ∏ i, e i = 0 :=
                 Finset.prod_eq_zero (Finset.mem_univ b) (by simp [e, hvb])
               rw [hzero]
-              have hvaAlpha : v α.1.1 = u α.1.2 := by
+              have hvaAlpha : v α.val.1 = u α.val.2 := by
                 simpa only [a, b] using hav.trans hu
-              have hvbAlpha : v α.1.2 ≠ u α.1.2 := by simpa only [b] using hvb
-              have hneq : u α.1.2 ≠ v α.1.2 := fun h => hvbAlpha h.symm
+              have hvbAlpha : v α.val.2 ≠ u α.val.2 := by simpa only [b] using hvb
+              have hneq : u α.val.2 ≠ v α.val.2 := fun h => hvbAlpha h.symm
               simp only [hvaAlpha, hneq, ite_true, ite_false]
           · have hva' : v a ≠ u b := by
               intro hvau
@@ -842,13 +842,13 @@ theorem sum_runTimeSets_coefficient_eq {h : ℕ} (σ2 : ℝ) (α : CollisionPair
             have hzero : ∏ i, e i = 0 :=
               Finset.prod_eq_zero (Finset.mem_univ a) (by simp [e, hav])
             rw [hzero]
-            have hvaAlpha : ¬ v α.1.1 = u α.1.2 := by simpa only [a, b] using hva'
+            have hvaAlpha : ¬ v α.val.1 = u α.val.2 := by simpa only [a, b] using hva'
             simp only [hvaAlpha, ite_false]
       | succ r =>
           change runTimeSetCoefficient σ2 α (r + 1) u v = _
           rw [runTimeSetCoefficient_succ_markov]
-          let a := α.1.1
-          let b := α.1.2
+          let a := α.val.1
+          let b := α.val.2
           let d (m : ℕ) := r + 1 - m
           have hvac : u a = u b := by exact hu
           have hsumStep (m : ℕ) (hm : m ∈ Finset.range (r + 1)) :
@@ -937,7 +937,7 @@ theorem collisionSubsetCoefficient_runEdges_union {h : ℕ} (α : CollisionPair 
     (x y : Fin h → Site) :
     collisionSubsetCoefficient (s + r + m) h (runEdges α s S ∪ shiftEdges (s + r) A') x y =
       ∑' u : Fin h → Site, ∑' v : Fin h → Site,
-        (if u α.1.1 = u α.1.2 then (1 : ℝ) else 0) *
+        (if u α.val.1 = u α.val.2 then (1 : ℝ) else 0) *
           (∏ i, srwKernel s (u i - x i)) *
           collisionSubsetCoefficient r h (S.image fun t => (t, α)) u v *
             collisionSubsetCoefficient m h A' v y := by
@@ -995,7 +995,7 @@ theorem collisionSubsetCoefficient_runEdges_union {h : ℕ} (α : CollisionPair 
   simp_rw [hinner]
   have hsingle (u : Fin h → Site) :
       collisionSubsetCoefficient s h {(s, α)} x u =
-        (if u α.1.1 = u α.1.2 then (1 : ℝ) else 0) *
+        (if u α.val.1 = u α.val.2 then (1 : ℝ) else 0) *
           ∏ i, srwKernel s (u i - x i) :=
     collisionSubsetCoefficient_singleton_end _hs α x u
   simp_rw [B, hsingle]

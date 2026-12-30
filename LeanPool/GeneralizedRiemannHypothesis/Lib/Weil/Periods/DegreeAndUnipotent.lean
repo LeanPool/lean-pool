@@ -56,7 +56,7 @@ variable {V} (Y : Grading V N X s)
 
 /-- The grade of a basis index of V: 0 on the indices of X, and s − 1 − 2i on the i-th vector of
 the string (0 ≤ i < s). -/
-@[local simp] def gradeOf i := ((Y.indexEquiv.symm i).elim 0 (s - 1 - 2 * ·.1) : ℤ)
+@[local simp] def gradeOf i := ((Y.indexEquiv.symm i).elim 0 (s - 1 - 2 * ·.val) : ℤ)
 
 omit [Fintype X] in
 @[simp] lemma gradeOf_inl a (Y : Grading V N X s) :
@@ -110,7 +110,8 @@ lemma HasDegreeGe.mul {R ι κ} [CommRing R] {w'' w' w d d' y x} (h : @HasDegree
   HasDegreeGe w'' w e (x * y) := by grind [HasDegreeGe, Matrix.mul_apply, Finset.sum_eq_zero]
 
 @[fun_prop] lemma Space.isEmbedding_ratCoordMatrix : Topology.IsEmbedding V.ratCoordMatrix :=
-    (isHomeomorph_smul (ConjAct.toConjAct V.x)).isEmbedding.comp G.isClosedEmbedding_mat.1
+    (isHomeomorph_smul (ConjAct.toConjAct V.x)).isEmbedding.comp
+        G.isClosedEmbedding_mat.toIsEmbedding
 
 lemma Space.mem_Gamma_iff_ratCoordMatrix : g ∈ V.Γ ↔ ∀ i k,
   V.ratCoordMatrix g i k ∈ toAdele.range := mem_Γ_iff_range _

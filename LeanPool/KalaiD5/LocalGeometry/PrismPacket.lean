@@ -145,7 +145,7 @@ theorem exists_apex_of_prismPacket (hX : PolytopeSet X) (h4 : finrank ℝ (vecto
     omega
   -- Step 2: by pigeonhole, two distinct squares of `R` share their apex `a`
   have hap : ∀ C : {C : Face (R : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-      ∃ p ∈ ({x, y} : Set E), ∀ b ∈ extremePoints ℝ (C.1 : Set E), IsEdge X p b := by
+      ∃ p ∈ ({x, y} : Set E), ∀ b ∈ extremePoints ℝ (C.val : Set E), IsEdge X p b := by
     rintro ⟨C, hC, hC4⟩
     obtain ⟨p, hpX, hpR, hpe, -⟩ := hapex (R.ofFace C) (by rw [Face.rank_ofFace]; exact hC) hC4
       fun z hz ↦ C.isFaceOf.isExtreme.subset hz
@@ -160,7 +160,8 @@ theorem exists_apex_of_prismPacket (hX : PolytopeSet X) (h4 : finrank ℝ (vecto
   obtain ⟨a, haxy, haR⟩ : ∃ a ∈ ({x, y} : Set E),
       ∀ r ∈ extremePoints ℝ (R : Set E), IsEdge X a r := by
     refine ⟨f C₁, hf C₁, fun r hr ↦ ?_⟩
-    rw [hRP.prism_extremePoints_eq_union_squares hRpoly C₁.2.1 C₁.2.2 C₂.2.1 C₂.2.2
+    rw [hRP.prism_extremePoints_eq_union_squares hRpoly C₁.property.1 C₁.property.2 C₂.property.1
+        C₂.property.2
       fun h ↦ hne (Subtype.ext h)] at hr
     rcases hr with hr | hr
     · exact hfe C₁ r hr

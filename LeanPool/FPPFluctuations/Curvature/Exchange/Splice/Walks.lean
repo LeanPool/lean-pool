@@ -107,7 +107,7 @@ theorem splice_layered_walks_at_edge {L : ℕ} {a b c d : ℤ} {u v u' v' : Vert
     exact he' ▸ (hp.1 _ hd).2
   obtain ⟨x, hx⟩ : ∃ x, x ∈ (e : Sym2 (Vertex 1)) := by
     cases e.val using Sym2.ind with
-    | h x y => exact ⟨x, Sym2.mem_mk_left x y⟩
+    | mk x y => exact ⟨x, Sym2.mem_mk_left x y⟩
   obtain ⟨p₁, p₂, hp', hp₁, hp₂⟩ := splice_split_at_edge_vertex p hp hep hx
   obtain ⟨q₁, q₂, hq', hq₁, hq₂⟩ := splice_split_at_edge_vertex q hq heq hx
   obtain ⟨ha, hb⟩ := range hp hep

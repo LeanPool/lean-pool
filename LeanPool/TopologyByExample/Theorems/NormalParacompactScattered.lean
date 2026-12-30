@@ -73,8 +73,8 @@ private theorem normalSpace_of_isClosedP30 {C : Set X} [NormalSpace X] (hC : IsC
   have hdisj : Disjoint (Subtype.val '' s) (Subtype.val '' t) :=
     Set.disjoint_image_of_injective Subtype.val_injective hst
   obtain ⟨U, V, hUo, hVo, hsU, htV, hUV⟩ := normal_separation hs' ht' hdisj
-  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hUo.preimage continuous_subtype_val,
-    hVo.preimage continuous_subtype_val, fun a ha ↦ hsU ⟨a, ha, rfl⟩,
+  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hUo.preimage continuous_subtypeVal,
+    hVo.preimage continuous_subtypeVal, fun a ha ↦ hsU ⟨a, ha, rfl⟩,
     fun b hb ↦ htV ⟨b, hb, rfl⟩, hUV.preimage Subtype.val⟩
 
 /-- Transfinite derived sets of a subspace map into the corresponding derived sets of the ambient
@@ -92,7 +92,7 @@ private theorem image_iteratedDerivedSet_subtype_subset (C : Set X) (α : Ordina
     rw [mem_derivedSet, accPt_iff_nhds]
     intro U hU
     have hpre : Subtype.val ⁻¹' U ∈ 𝓝 x :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds hU
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds hU
     obtain ⟨y, ⟨hyU, hyD⟩, hyx⟩ := (accPt_iff_nhds.mp hacc) (Subtype.val ⁻¹' U) hpre
     exact ⟨y.val, ⟨hyU, ih ⟨y, hyD, rfl⟩⟩, fun h ↦ hyx (Subtype.ext h)⟩
   | limit α hα ih =>
@@ -123,7 +123,7 @@ private theorem isUltranormalP30_of_locally_ultranormal [ParacompactSpace X]
   have he_inj : Function.Injective e := fun a b hab ↦
     Subtype.ext (congrArg (fun z : closure (N x) ↦ z.val) hab)
   have he_ind : IsInducing e :=
-    Topology.IsInducing.of_comp (continuous_subtype_val.subtype_mk _) continuous_subtype_val
+    Topology.IsInducing.of_comp (continuous_subtypeVal.subtype_mk _) continuous_subtypeVal
       Topology.IsInducing.subtypeVal
   have he_range : IsClosed (range e) := by
     have hreq : range e = (Subtype.val : closure (N x) → X) ⁻¹' closure (W i) := by
@@ -135,7 +135,7 @@ private theorem isUltranormalP30_of_locally_ultranormal [ParacompactSpace X]
       · intro hzW
         exact ⟨⟨z, hzW⟩, rfl⟩
     rw [hreq]
-    exact isClosed_closure.preimage continuous_subtype_val
+    exact isClosed_closure.preimage continuous_subtypeVal
   exact isUltranormalP30_of_isClosedEmbedding ⟨⟨he_ind, he_inj⟩, he_range⟩ (hNu x)
 
 /-- If a space `Y` has `iteratedDerivedSet univ α = ∅`, then every point `y ∈ Y` has a stage
@@ -229,7 +229,7 @@ private theorem isUltranormalP30_of_finite_top_derived {Y : Type u} [Topological
     · linarith [hgz.2]
   have hZu : IsUltranormalP30 Z := ih Z hZder
   let gZ : Z → ℝ := fun z ↦ g z.val
-  have hgZ : Continuous gZ := g.continuous.comp continuous_subtype_val
+  have hgZ : Continuous gZ := g.continuous.comp continuous_subtypeVal
   have hZA_cl : IsClosed (gZ ⁻¹' Iic r₁) := isClosed_Iic.preimage hgZ
   have hZB_cl : IsClosed (gZ ⁻¹' Ici r₂) := isClosed_Ici.preimage hgZ
   have hZAB : Disjoint (gZ ⁻¹' Iic r₁) (gZ ⁻¹' Ici r₂) :=

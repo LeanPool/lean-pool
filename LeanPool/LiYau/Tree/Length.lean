@@ -32,7 +32,7 @@ theorem exists_dist (a : 0 ≤ r) (b : r ≤ dist x y) :
   exact ⟨z,by linarith [dist_triangle x z y],by linarith [dist_triangle x z y]⟩
 
 theorem cover_arc (p : FourPoint X) (x y : X) :
-    ∃ γ : ℝ → X, LipschitzWith (nndist x y) γ ∧ arc x y ⊆ γ '' Icc 0 1 := by
+    ∃ γ : ℝ → X, LipschitzWith (nnDist x y) γ ∧ arc x y ⊆ γ '' Icc 0 1 := by
   obtain ⟨γ,h,k,b⟩ := GeodesicSpace.exists_curve x y
   refine ⟨γ,LipschitzWith.of_dist_le_mul fun a c => by rw [Real.dist_eq];exact b _ _,?_⟩
   intro z hz
@@ -61,7 +61,7 @@ theorem arc_length_le (p : FourPoint X) (x y : X) :
     μH[1] (arc x y) ≤ ENNReal.ofReal (dist x y) := by
   obtain ⟨γ,h,i⟩ := cover_arc p x y
   refine (measure_mono i).trans ?_
-  rw [← edist_dist,edist_nndist]
+  rw [← edist_dist,eDist_nnDist]
   simpa [Real.volume_Icc] using h.hausdorffMeasure_image_le (by norm_num : (0:ℝ) ≤ 1) (Icc 0 1)
 
 theorem ball_length_le (h : r ≤ dist x y) :

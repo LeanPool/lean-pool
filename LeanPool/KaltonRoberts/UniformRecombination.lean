@@ -51,7 +51,7 @@ theorem exists_uniform_labeling (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (hdvd : m 
   refine ⟨fun i => ⟨i.val % m, Nat.mod_lt _ hm⟩, ?_, ?_⟩
   · intro j
     exact ⟨⟨j, by linarith [Fin.is_lt j, Nat.le_of_dvd hn hdvd]⟩,
-      Fin.ext <| Nat.mod_eq_of_lt j.2⟩
+      Fin.ext <| Nat.mod_eq_of_lt j.isLt⟩
   · intro j
     rw [Finset.card_eq_of_bijective]
     · use fun i hi => ⟨i * m + j,
@@ -63,7 +63,7 @@ theorem exists_uniform_labeling (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (hdvd : m 
           apply Fin.ext
           have hmod : a.val % m = j.val := congrArg Fin.val ha
           nlinarith [Nat.mod_add_div a.val m, hmod]⟩
-    · simp +decide [Fin.ext_iff, Nat.add_mod, Nat.mod_eq_of_lt j.2]
+    · simp +decide [Fin.ext_iff, Nat.add_mod, Nat.mod_eq_of_lt j.isLt]
     · aesop
 
 /-

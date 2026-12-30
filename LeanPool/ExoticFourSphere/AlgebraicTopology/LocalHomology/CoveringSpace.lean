@@ -49,7 +49,7 @@ lemma isOpen_iff_preimage (U : Set (PrimitiveGerms z)) : IsOpen U ↔ ∀ K
     (c : PrimitiveClass z K), IsOpen (localSection z c ⁻¹' U) := Iff.rfl
 -- syntax
 lemma continuous_projection : Continuous (basepoint (z:=z)) := continuous_def.mpr (fun _ v=>
-  (isOpen_iff_preimage z _).2 (fun K _=> v.preimage (continuous_subtype_val (p:=fun x =>
+  (isOpen_iff_preimage z _).2 (fun K _=> v.preimage (continuous_subtypeVal (p:=fun x =>
   x∈ interior K))))
 lemma continuous_section (c : PrimitiveClass z K) : Continuous (localSection z c) :=
     continuous_def.mpr fun _ h => h K c
@@ -70,9 +70,9 @@ lemma isOpenMap_section (c : PrimitiveClass z K) : IsOpenMap (localSection z c) 
    (interior_subset w)) v) (restrict_primitive (singleton_subset_iff.mpr (interior_subset l))
    k)).1 (show _ from (mk_eq_iff z).1 h); obtain ⟨P, p, T, a⟩ := boundaries_nhds a
  let L : Set X := (fun x : ↥(interior K) => (x : X)) '' U; have g : IsOpen L :=
-   isOpen_interior.isOpenMap_subtype_val U u
+   isOpen_interior.isOpenMap_subtypeVal U u
  have gf : L ∩ P ∈ 𝓝 t := (g.inter p).mem_nhds ⟨mem_image_of_mem _ b,
-   T (mem_singleton _)⟩; refine mem_of_superset ((continuous_subtype_val (p := fun x =>
+   T (mem_singleton _)⟩; refine mem_of_superset ((continuous_subtypeVal (p := fun x =>
    x ∈ interior F)).continuousAt.preimage_mem_nhds gf) ?_; rintro ⟨s, m⟩ ⟨⟨⟨s', m'⟩, b, r⟩,
    hh⟩; dsimp at r; subst s'; refine ⟨⟨s, m'⟩, b, (mk_eq_iff z).2 ?_⟩; change
    PrimitiveClass.toLocalHomology z _ _ = PrimitiveClass.toLocalHomology z _ _; rw

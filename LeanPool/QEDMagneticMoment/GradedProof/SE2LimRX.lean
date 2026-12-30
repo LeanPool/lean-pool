@@ -38,7 +38,7 @@ open Complex Filter Topology
 
 /-- **The limit of a two-loop contraction of four `gauge` vertices from parametric data.** -/
 theorem exists_tendsto_contractionValue₂_gggg (C : Contraction 1 0 kindsGggg)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hL : loopCount C = 2)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hL : loopCount C = 2)
     (hcard : Fintype.card (FermionLine C) = 3) (a : Fin 7 → Fin 2 → ℤ)
     (hcrit : IntNoSubdivergenceRefined 2 {0, 1, 2} a) (Q : Params)
     (p : Fin 4 → ℝ) (pp : Fin 7 → Fin 4 → ℝ) (e : FermionLine C → Fin 7)

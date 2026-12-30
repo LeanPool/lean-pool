@@ -33,10 +33,11 @@ noncomputable section
 open Module Finset IsAlgClosed Matrix MvPolynomial Real Submodule Algebra.IsAlgebraic
 
 instance localChart (ℓ : ℕ) [ThePrime ℓ] (E) [Field E] [UnramCMField E] (v : placesDividing E ℓ)
-             : PadicPlaceEmbedding E (placeOver v.1) ℓ := have loc := (exists_inducesPlace E _
+             : PadicPlaceEmbedding E (placeOver v.val) ℓ := have loc := (exists_inducesPlace E _
                     (exists_comap_intQpBar_eq
-    (v.1.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.2 v.2)).choose_spec).choose_spec
-  {isOpen_range := ⟨loc.2.1.2⟩, inducesPlace := loc, ..}
+    (v.val.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.2
+    v.property)).choose_spec).choose_spec
+  {isOpen_range := ⟨loc.2.1.isOpen_range⟩, inducesPlace := loc, ..}
 
 variable {ℓ : ℕ} [ThePrime ℓ] {n} [Fintype n] {E} [Field E] [UnramCMField E] (v :
   placesDividing E ℓ) {O : CoeffRing ℓ}
@@ -45,11 +46,11 @@ variable {ℓ : ℕ} [ThePrime ℓ] {n} [Fintype n] {E} [Field E] [UnramCMField 
 /-- For g in Gal(ℚBar_ℓ over ℚ_ℓ), the embedding of the coefficient ring O in ℂ_ℓ sending x to
 g(x). -/
 def coeffEmb :=
-  ((IsScalarTower.toAlgHom _ _ ℂ_[ℓ]).comp (g.toAlgHom.restrictScalars _)).comp O'.1.val
+  ((IsScalarTower.toAlgHom _ _ ℂ_[ℓ]).comp (g.toAlgHom.restrictScalars _)).comp O'.val.val
 
 /-- The O-module Z_f at v: crystalline cocycles (`crysCocycles`) of the decomposition group of the
 chosen place above v, with values in O^n acted on through u. -/
-def ZfAt := crysCocycles (actionRep O (n → ↑O) (u.comp (decompGroup _ (placeOver v.1)).subtype))
+def ZfAt := crysCocycles (actionRep O (n → ↑O) (u.comp (decompGroup _ (placeOver v.val)).subtype))
 
 /-- The linear relations holding on the crystalline cocycles Z_f of u on the chosen
 decomposition group at some v above ℓ, read as relations on functions on Gal(Ω/E). -/
@@ -66,7 +67,7 @@ lemma obeying_crysRels {a : ↑O} : obeying (crysRels u) (QuotSpan a) = ⨅ v : 
 
 /-- Function of a complex embedding σ of E returning 1 if σ is the embedding the CM type chooses
 at its place, and −1 otherwise. -/
-def cmSign {E} [Field E] [c : PlaceEmbedding E] σ := ite (σ = c.1 (.mk σ)) 1 (-1 : ℤˣ)
+def cmSign {E} [Field E] [c : PlaceEmbedding E] σ := ite (σ = c.Φ (.mk σ)) 1 (-1 : ℤˣ)
 
 /-- The complex embedding ι⁻¹ ∘ g⁻¹ ∘ e of E, for e: E → ℚBar_ℓ and g in G_ℓ. -/
 def complexEmbOf {ℓ} [Fact ℓ.Prime] [PadicIso ℓ] e (g : Gp ℓ) := ιℓ.symm.toRingHom.comp
@@ -95,10 +96,11 @@ lemma coeffEmb_surjective : (coeffEmb O).Surjective := (let := ·.toAlgebra
                 have := isAlgebraic_iff_top ℤ_[ℓ] O (A := PadicAlgCl ℓ).1 inferInstance
                 have := (faithfulSMul_tower_top ℤ_[ℓ] O ℂ_[ℓ]).to_isTorsionFree
                 (exists_gp_eq_algHom (lift.restrictScalars (S := O) _)).imp fun _ h ↦ AlgHom.ext
-                  ((h _).symm.trans <| lift.2 ·))
+                  ((h _).symm.trans <| lift.commutes' ·))
 
 lemma tateTwist_smul {A} {h : PadicPlaceEmbedding E A ℓ} c g (x : Unit → ↑O) :
-  tateTwist ℓ E O c g.1 • x = cyclotomicGp (h.toGp g) ^ (-c : ℤ) • x := by simp [_root_.funext_iff,
+  tateTwist ℓ E O c g.val • x = cyclotomicGp (h.toGp g) ^ (-c : ℤ) • x := by
+      simp [_root_.funext_iff,
   h.cyclotomicGp_eq_cycChar, tateTwist, cycInv, Units.smul_def, Algebra.smul_def]
 
 lemma IsCompletionGroup.complexEmbOf_eq_iff {E Γ} [Field E] [Group Γ] [TopologicalSpace Γ] {e :
@@ -133,7 +135,7 @@ lemma norm_gram_det_le_of_operators {V W : Type} [AddCommGroup V] [Module ℂ V]
   choose P hP using by simpa [← e, mem_span_range_iff_exists_fun] using hx
   have t : ‖_‖ ≤ 1 := IsIntMatrix.det_mem (M := of (ιℓ ∘ η · ∘ ω) * diagonal
     (fun k ↦ ∑ p, ιℓ (l p k) * (m * d p)) * (of P)ᵀ.map ιℓ) fun a b ↦ by
-    convert Subring.sum_mem _ (t := univ) fun p _ ↦ mul_mem (d p).2 (h p a b
+    convert Subring.sum_mem _ (t := univ) fun p _ ↦ mul_mem (d p).property (h p a b
       (∑ k, P b k • l p k • ω k) (sum_mem (by bound)) (by simp [← hP, hG]))
     rw [Matrix.mul_apply]
     simp only [Matrix.mul_diagonal, Matrix.of_apply, Matrix.transpose_apply,
@@ -151,7 +153,7 @@ lemma norm_gram_det_le_of_operators {V W : Type} [AddCommGroup V] [Module ℂ V]
   rw [product] at t
   have mapped : (of (fun a b ↦ ιℓ (η a (x b)))).det = ιℓ (of (fun a b ↦ η a (x b))).det :=
     (RingHom.map_det ιℓ.toRingHom (of (fun a b ↦ η a (x b)))).symm
-  simpa [mapped, Real.exp_neg, exp_nat_mul, field] using t
+  simpa [mapped, Real.exp_neg, exp_natCast_mul, field] using t
 
 end
 

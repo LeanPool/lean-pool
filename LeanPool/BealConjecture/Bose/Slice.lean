@@ -76,7 +76,7 @@ theorem lower {d s t : ℝ} (hd : 0 < d) (hs : 0 < s) (hm : 0 < m)
     ← div_le_one (exp_pos _)]
   apply slow (m := m)
   intro n
-  rw [div_pow, expansion, div_le_iff₀ (pow_pos (exp_pos _) _), ← exp_nat_mul]
+  rw [div_pow, expansion, div_le_iff₀ (pow_pos (exp_pos _) _), ← exp_natCast_mul]
   calc
     _ ≤ ∑ _ : Fin (n*m+1), exp (n * (t / d)) := by
       refine Finset.sum_le_sum fun D _ => ?_

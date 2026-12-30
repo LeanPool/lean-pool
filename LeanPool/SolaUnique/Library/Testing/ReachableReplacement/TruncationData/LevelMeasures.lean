@@ -64,7 +64,8 @@ theorem RR4_trunc_seq {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (∀ j, IsTruncationOf h hh (v j : SobolevSpace Ω p) (Z j : SobolevSpace Ω p)) ∧
       ∃ C : ℝ, 0 ≤ C ∧ ∀ j, ‖(Z j : SobolevSpace Ω p).grad‖ ≤ C := by
   choose z hz using fun j => (exists_truncation h hh (v j : SobolevSpace Ω p)).exists
-  let Z : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z j, RR4_truncW_mem_zero h hh (v j).2 (hz j)⟩
+  let Z : ℕ → zeroTraceSubspace Ω p := fun j =>
+    ⟨z j, RR4_truncW_mem_zero h hh (v j).property (hz j)⟩
   obtain ⟨T, -, C, hC⟩ := RR4_trunc_limit hΩ hp a hc₀ ha₀ hcoer u v g F hgi hM hFm hv hlim h hh
   have hCg : ∀ j, ‖(Z j : SobolevSpace Ω p).grad‖ ≤ C := fun j =>
     (WithLp.norm_snd_le _ ((Z j : SobolevSpace Ω p) : WithLp (ENNReal.ofReal p)
@@ -537,7 +538,7 @@ theorem RR4_measure_of_bound {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
           ∫ᵛ x, φ x ∂<•s) ∧
       s.totalVariation.real Set.univ ≤ C := by
   choose φf hφf hφfx using fun f : smoothTestSubmodule Problem.dirichlet Ω hΩ =>
-    exists_smoothTest_of_mem_smoothTestSubmodule hΩ f f.2
+    exists_smoothTest_of_mem_smoothTestSubmodule hΩ f f.property
   have hval : ∀ (f : smoothTestSubmodule Problem.dirichlet Ω hΩ) (x : Fin n → ℝ)
       (hx : x ∈ (Ω : Set (Fin n → ℝ))),
       φf f x = (f : C₀(↥(Problem.dirichlet.carrier Ω), ℝ)) ⟨x, hx⟩ := fun f x hx =>

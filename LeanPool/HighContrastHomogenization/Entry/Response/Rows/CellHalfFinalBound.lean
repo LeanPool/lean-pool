@@ -135,19 +135,16 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
       (respqMinus P jStar F t e) (respCoeffMinus F a)) P)
     (hJs : Integrable (fun a => respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
       (respqMinus P jStar F t e) (respCoeffMinus F a)) P)
-    (Ncell : BlockVec d)
-    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
+    (Ncell : BlockVec d) (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
         ∑ w ∈ triadicIndexBox d H,
           (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
             * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P),
-      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
+      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
           (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
             * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).2 i) ∂P))) :
-    |vecDot Ncell.1 (respYMinus P jStar F t e).2
-        + vecDot (respYMinus P jStar F t e).1 Ncell.2|
+    |vecDot Ncell.1 (respYMinus P jStar F t e).2 + vecDot (respYMinus P jStar F t e).1 Ncell.2|
       ≤ Real.sqrt (respLsMinus P jStar F s t e)
         * Real.sqrt (2 * respTauMinus P jStar F s t e) := by
   classical
@@ -157,8 +154,7 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
       AHarmonicFunction (respCoeffMinus F a) (adaptedCellAtCenter (respGrid jStar F) s w) :=
     fun w a => (Classical.choice
       (nonempty_scalarCanonicalMaximizer_respCoeffMinus_adaptedCellAtCenter (respGrid jStar F)
-        hq s w F a
-        (respP (respMean P jStar F t) e)
+        hq s w F a (respP (respMean P jStar F t) e)
         (respqMinus P jStar F t e))).toAHarmonicFunctionMeanZero.toAHarmonicFunction
   have hv : ∀ (w : Fin d → ℤ) (a : CoeffSpace d),
       IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w)
@@ -166,22 +162,19 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
         (respCoeffMinus F a) (v w a) :=
     fun w a => (Classical.choice
       (nonempty_scalarCanonicalMaximizer_respCoeffMinus_adaptedCellAtCenter (respGrid jStar F)
-        hq s w F a
-        (respP (respMean P jStar F t) e)
+        hq s w F a (respP (respMean P jStar F t) e)
         (respqMinus P jStar F t e))).isResponseMaximizer
   -- the subcell energies and deficits
   have hmeasEae : ∀ w ∈ triadicIndexBox d H, AEStronglyMeasurable (fun a =>
       volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
         (scalarVariationEnergyIntegrand (respCoeffMinus F a) (uM a))) P :=
     fun w hw => (measurable_volumeAverage_energy_adaptedCellAtCenter_respCoeffMinus P jStar
-      hjStar F hm
-      H s t ht e uM hmax w hw).aestronglyMeasurable
+      hjStar F hm H s t ht e uM hmax w hw).aestronglyMeasurable
   have hE : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
         (scalarVariationEnergyIntegrand (respCoeffMinus F a) (uM a))) P :=
     integrable_volumeAverage_energy_adaptedCellAtCenter_respCoeffMinus P jStar hjStar F hm H s t
-      ht e
-      uM hmax hJt hmeasEae
+      ht e uM hmax hJt hmeasEae
   have hDdef : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
           (respqMinus P jStar F t e) (respCoeffMinus F a)
@@ -195,8 +188,7 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
       (∀ i : Fin d, Integrable (fun a => (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
           (optimizerField (respCoeffMinus F a) (v w a))).1 i) P)
         ∧ (∀ i : Fin d, Integrable (fun a => (cellAverage (adaptedCellAtCenter (respGrid jStar
-          F) s w)
-          (optimizerField (respCoeffMinus F a) (v w a))).2 i) P) :=
+          F) s w) (optimizerField (respCoeffMinus F a) (v w a))).2 i) P) :=
     fun w _ => integrable_cellAverage_subcellOptimizer_respCoeffMinus P jStar hjStar F hm s w
       (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (v w) (hv w) (hblk w)
   have hM := integrable_cellAverage_terminalOptimizer_respCoeffMinus P jStar hjStar F hm H s t ht
@@ -222,8 +214,7 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
     refine h1.congr ?_
     filter_upwards with a
     rw [volumeAverage_scalarResponseIntegrand_adaptedCellAtCenter_respCoeffMinus_eq P jStar
-      hjStar F hm
-      H s t ht e uM a w hw]
+      hjStar F hm H s t ht e uM a w hw]
     simp only [blockVecDot, blockMatVecMul_blockSwap_fst, blockMatVecMul_blockSwap_snd, vecDot,
       Pi.neg_apply]
   have hJint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
@@ -308,8 +299,7 @@ theorem abs_vecDot_cellPart_respYMinus_le_clean {d : ℕ} [NeZero d]
         t).isFiniteMeasure_restrict_volume
     have hdata : ResponseLinearIntegrabilityData (respCell jStar F t) f :=
       ResponseLinearIntegrabilityData.of_isEllipticFieldOn hEll
-    have hvf : IntegrableOn
-        (scalarResponseIntegrand (respCell jStar F t) f
+    have hvf : IntegrableOn (scalarResponseIntegrand (respCell jStar F t) f
           (respP (respMean P jStar F t) e) (respqMinus P jStar F t e)
           (Response.aHarmonicOfAEEq hae (uM a))) (respCell jStar F t) :=
       hdata.response (respP (respMean P jStar F t) e) (respqMinus P jStar F t e)
@@ -351,21 +341,17 @@ theorem abs_vecDot_cellPart_respYPlus_le_clean {d : ℕ} [NeZero d]
       (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
     (hJs : Integrable (fun a => respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
       (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
-    (Ncell : BlockVec d)
-    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
+    (Ncell : BlockVec d) (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
         ∑ w ∈ triadicIndexBox d H,
           (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
             * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P),
-      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
+      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
           (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
             * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).2 i) ∂P))) :
-    |vecDot Ncell.1 (respYPlus P jStar F t e).2
-        + vecDot (respYPlus P jStar F t e).1 Ncell.2|
-      ≤ Real.sqrt (respLsPlus P jStar F s t e)
-        * Real.sqrt (2 * respTauPlus P jStar F s t e) := by
+    |vecDot Ncell.1 (respYPlus P jStar F t e).2 + vecDot (respYPlus P jStar F t e).1 Ncell.2|
+      ≤ Real.sqrt (respLsPlus P jStar F s t e) * Real.sqrt (2 * respTauPlus P jStar F s t e) := by
   classical
   have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   -- the canonical subcell maximizer family
@@ -373,18 +359,14 @@ theorem abs_vecDot_cellPart_respYPlus_le_clean {d : ℕ} [NeZero d]
       AHarmonicFunction (respCoeffPlus F a) (adaptedCellAtCenter (respGrid jStar F) s w) :=
     fun w a => (Classical.choice
       (nonempty_scalarCanonicalMaximizer_respCoeffPlus_adaptedCellAtCenter (respGrid jStar F) hq
-        s w F a
-        (respP (respMean P jStar F t) e)
+        s w F a (respP (respMean P jStar F t) e)
         (respqPlus P jStar F t e))).toAHarmonicFunctionMeanZero.toAHarmonicFunction
   have hv : ∀ (w : Fin d → ℤ) (a : CoeffSpace d),
       IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w)
-        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)
-        (respCoeffPlus F a) (v w a) :=
+        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) (v w a) :=
     fun w a => (Classical.choice
       (nonempty_scalarCanonicalMaximizer_respCoeffPlus_adaptedCellAtCenter (respGrid jStar F) hq
-        s w F a
-        (respP (respMean P jStar F t) e)
-        (respqPlus P jStar F t e))).isResponseMaximizer
+        s w F a (respP (respMean P jStar F t) e) (respqPlus P jStar F t e))).isResponseMaximizer
   -- the subcell energies and deficits
   have hmeasEae : ∀ w ∈ triadicIndexBox d H, AEStronglyMeasurable (fun a =>
       volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
@@ -523,8 +505,7 @@ theorem abs_vecDot_cellPart_respYPlus_le_clean {d : ℕ} [NeZero d]
         t).isFiniteMeasure_restrict_volume
     have hdata : ResponseLinearIntegrabilityData (respCell jStar F t) f :=
       ResponseLinearIntegrabilityData.of_isEllipticFieldOn hEll
-    have hvf : IntegrableOn
-        (scalarResponseIntegrand (respCell jStar F t) f
+    have hvf : IntegrableOn (scalarResponseIntegrand (respCell jStar F t) f
           (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)
           (Response.aHarmonicOfAEEq hae (uP a))) (respCell jStar F t) :=
       hdata.response (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)

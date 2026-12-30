@@ -94,7 +94,7 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2
               |Real.log M.gamma| ^ (-6 : ℤ) * (3 : ℝ) ^ N)))) ∧
         ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, ∀ n : ℤ,
           n ≤ m - (Y omega : ℤ) →
-          ∀ omegaFull : Field.FullSample d M.gamma, omegaFull.1 = omega →
+          ∀ omegaFull : Field.FullSample d M.gamma, omegaFull.val = omega →
           ∀ i : Fin d,
           ∀ (Good : Section5.Percolation.Site d → Prop) [DecidablePred Good],
             (∀ z, Good z ↔ omega ∈ qEvent M Creg Cev n
@@ -162,7 +162,7 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2
         mul_pos (mul_pos hCfloor (Real.sqrt_pos.2 M.shellPrefix.gamma_pos))
           (Real.rpow_pos_of_pos (abs_log_gamma_pos M) _)
       exact hlower.trans_le hep.1
-    have hGoodFull : ∀ z, Good z ↔ omegaFull.1 ∈ qEvent M Creg Cev n
+    have hGoodFull : ∀ z, Good z ↔ omegaFull.val ∈ qEvent M Creg Cev n
         (rescaledLatticePoint n z) ep := by
       simpa only [hfull] using hGood
     have hcrossing := homega n hn
@@ -172,7 +172,7 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2
         y N ∉ Provider.Percolation.cubeAt ((m - n).toNat + 1) 0 →
         (3 / 4 : ℝ) * (3 : ℝ) ^ (m - n).toNat ≤
           ((qSiteCount M Creg Cev n ep
-            (Section5.Percolation.pathSites N y) omegaFull.1 : ℕ) : ℝ) := by
+            (Section5.Percolation.pathSites N y) omegaFull.val : ℕ) : ℝ) := by
       simpa only [hfull] using hcrossing
     have hprovider0 := htail M hcstarM hgammaE'
     have hprovider1 := hprovider0 ep ⟨hepPos, hep.2⟩ hepsmall
@@ -231,14 +231,14 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2_of_mod
       ∀ m : ℤ, ∃ Y : Cutoff.CutoffSample d → ℕ,
         Measurable Y ∧
         (∀ N : ℕ, 1 ≤ N →
-          (fullSampleLaw M).toMeasure {omegaFull | N ≤ Y omegaFull.1} ≤
+          (fullSampleLaw M).toMeasure {omegaFull | N ≤ Y omegaFull.val} ≤
             ENNReal.ofReal (Real.exp (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ *
               |Real.log M.gamma| ^ (-6 : ℤ) * (3 : ℝ) ^ N)))) ∧
         ∀ᵐ omegaFull ∂(fullSampleLaw M).toMeasure, ∀ n : ℤ,
-          n ≤ m - (Y omegaFull.1 : ℤ) →
+          n ≤ m - (Y omegaFull.val : ℤ) →
           ∀ _i : Fin d,
           ∀ (Good : Section5.Percolation.Site d → Prop) [DecidablePred Good],
-            (∀ z, Good z ↔ omegaFull.1 ∈ qEvent M Creg Cev n
+            (∀ z, Good z ↔ omegaFull.val ∈ qEvent M Creg Cev n
               (rescaledLatticePoint n z) ep) →
           ∀ delta : ℝ, 0 < delta → delta ≤ 1 →
           ∀ t : NNReal, 0 < (t : ℝ) →
@@ -287,16 +287,16 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2_of_mod
   · intro N hN
     have hS : MeasurableSet {omega : Cutoff.CutoffSample d | N ≤ Y omega} :=
       measurableSet_le measurable_const hYmeas
-    have hEq : (fullSampleLaw M).toMeasure {omegaFull | N ≤ Y omegaFull.1} =
+    have hEq : (fullSampleLaw M).toMeasure {omegaFull | N ≤ Y omegaFull.val} =
         (Cutoff.cutoffSampleLaw M).toMeasure {omega | N ≤ Y omega} := by
-      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hS]
+      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hS]
       rfl
     rw [hEq]
     exact hYtail N hN
   · have hcut := hYcross
     rw [← map_fullSampleLaw_val M] at hcut
     have htransport := ae_of_ae_map (μ := (fullSampleLaw M).toMeasure)
-      measurable_subtype_coe.aemeasurable hcut
+      measurable_subtypeVal.aemeasurable hcut
     filter_upwards [htransport] with omegaFull homega
     intro n hn _i Good instGood hGood delta hdelta hdelta1 t ht hnLower hnUpper hscale
       hdeltaSmall hlarge x hx

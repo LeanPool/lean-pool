@@ -122,8 +122,9 @@ variable {m n N M : ℕ} {A B : FreeGroup (Fin m)}
       otherSideCores otherSideCoreRoots otherCost otherInteracts otherAllowedLeft
           otherAllowedRight otherMinimum otherCorners otherChoice)
 
-include hRun hOtherRun in
-theorem rank_two_winner_choices_agree_before_common_three_periods_without_current_marker
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -138,7 +139,210 @@ theorem rank_two_winner_choices_agree_before_common_three_periods_without_curren
     (P Qold Qnew : List (Fin m × Bool))
     (hA : A.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ Qold)
     (hB : B.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ Qnew)
-    (j : Fin N) (hj : (familyOcc ∅ j).1.length ≤ P.length) :
+    (j : Fin N) (hj : (familyOcc ∅ j).1.length ≤ P.length)
+
+namespace rank_two_winner_choices_agree_before_common_three_periods_without_current_marker
+
+include hRun hOtherRun hm hn hbound hprev a P Qold Qnew hA hB j hj in
+private theorem prefix_agreement_of_nonconstant_gap
+    (_ : 0 < a.toWord.length)
+    (hNonconstant : ∀ (c : Fin m × Bool), a.toWord ≠ List.replicate a.toWord.length c)
+    (hBlockTail : (List.replicate 3 a.toWord).flatten = (List.replicate 2 a.toWord).flatten ++
+      (List.replicate 1 a.toWord).flatten)
+    (hCommonSplit : (List.replicate 2 a.toWord).flatten = (List.replicate 1 a.toWord).flatten
+      ++ a.toWord)
+    (hRightStart : ∀ (D b : FreeGroup (Fin m)) (tail L u R : List (Fin m × Bool)) (J : ℕ),
+      D.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ tail →
+        D.toWord = L ++ u ++ R →
+          b ^ n ∈ relators n 2 →
+            u <+: (List.replicate J b.toWord).flatten →
+              16 * b.toWord.length ≤ u.length → P.length < L.length → P.length + 2 *
+      a.toWord.length < L.length)
+    (hActive : ∀ (i : Fin N), i ∈ Finset.univ \ ∅)
+    (hOtherActive : ∀ (i : Fin M), i ∈ Finset.univ \ ∅)
+    (hMax : ∀ (i : Fin N), IsMaximalRankOccurrence n 2 A (familyOcc ∅ i).1 (familyOcc ∅ i).2.1
+      (familyOcc ∅ i).2.2)
+    (hOtherMax : ∀ (i : Fin M), IsMaximalRankOccurrence n 2 B (otherFamilyOcc ∅ i).1
+      (otherFamilyOcc ∅ i).2.1 (otherFamilyOcc ∅ i).2.2)
+    (hEndOld : ∀ (i : Fin N),
+      (familyOcc ∅ i).1.length ≤ P.length →
+        (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + a.toWord.length)
+    (hEndNew : ∀ (i : Fin M),
+      (otherFamilyOcc ∅ i).1.length ≤ P.length →
+        (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length +
+      a.toWord.length) :
+    let labels : Finset (Fin N) := {i | (familyOcc ∅ i).1.length ≤ P.length}
+    ∀ (hNonempty : labels.Nonempty),
+    let boundary : Fin N := labels.max' hNonempty
+    let K : ℕ := (↑boundary : ℕ)
+    ∀ (hKN : K + 1 ≤ N),
+    ∀ (_ : (familyOcc ∅ boundary).1.length ≤ P.length),
+    ∀ (_ : ∀ (i : Fin N), (↑i : ℕ) < K + 1 → (familyOcc ∅ i).1.length ≤ P.length),
+    ∀ (_ : ∀ (i : Fin N), K + 1 ≤ (↑i : ℕ) → P.length < (familyOcc ∅ i).1.length),
+    let common : List (Fin m × Bool) := P ++ (List.replicate 2 a.toWord).flatten
+    let tailOld : List (Fin m × Bool) := (List.replicate 1 a.toWord).flatten ++ Qold
+    let tailNew : List (Fin m × Bool) := (List.replicate 1 a.toWord).flatten ++ Qnew
+    ∀ (_ : A.toWord = common ++ tailOld),
+    ∀ (otherBoundary : Fin M),
+    ∀ (remaining : List (Fin m × Bool)),
+    ∀ (_ : (↑otherBoundary : ℕ) = (↑boundary : ℕ)),
+    ∀ (_ : common = (familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1 ++ remaining),
+    ∀ (_ : (familyOcc ∅ boundary).2.2 = remaining ++ tailOld),
+    ∀ (_ : otherFamilyOcc ∅ otherBoundary = ((familyOcc ∅ boundary).1, (familyOcc ∅
+      boundary).2.1, remaining ++ tailNew)),
+    ∀ (hKM : K + 1 ≤ M),
+    ∀ (_ : Fin.castLE hKN (Fin.last K) = boundary),
+    ∀ (_ : Fin.castLE hKM (Fin.last K) = otherBoundary),
+    ∀ (_ : ∀ (q : Fin (K + 1)),
+      (signedOcc ∅ (Fin.castLE hKN q)).1 = (otherSignedOcc ∅ (Fin.castLE hKM q)).1 ∧
+        (signedOcc ∅ (Fin.castLE hKN q)).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM q)).2.1 ∧
+          signedRoots ∅ (Fin.castLE hKN q) = otherSignedRoots ∅ (Fin.castLE hKM q)),
+    ∀ (_ : ∀ (i : Fin M), (↑i : ℕ) < K + 1 → (otherFamilyOcc ∅ i).1.length ≤ P.length),
+    ∀ (_ : ∀ (i : Fin M), K + 1 ≤ (↑i : ℕ) → P.length < (otherFamilyOcc ∅ i).1.length),
+    ∃ j' : Fin M, j'.val = j.val ∧ choice j.val = otherChoice j'.val := by
+  classical
+  intro labels hNonempty boundary K hKN hBoundaryStart hLeft hRight common tailOld tailNew
+    hAcommon otherBoundary remaining hValue hCommon hOldRight hMark hKM hBoundary
+    hOtherBoundary hInitial hOtherLeft hOtherRight
+  have hGapNonconstant : ¬∃ letter : Fin m × Bool, remaining = List.replicate remaining.length
+      letter := by
+    have hWord : A.toWord = ((familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1) ++
+        remaining ++ tailOld := by simpa only [← hCommon, List.append_assoc] using hAcommon
+    have hThird : A.toWord = (P ++ (List.replicate 1 a.toWord).flatten) ++ a.toWord ++ tailOld :=
+        by
+      simpa only [common, hCommonSplit, List.append_assoc] using hAcommon
+    have hBound := hEndOld boundary hBoundaryStart
+    have hThirdIn : a.toWord <:+: remaining := isInfix_of_literal_interval_containment A.toWord
+      (P ++ (List.replicate 1 a.toWord).flatten) a.toWord tailOld
+      ((familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1) remaining tailOld
+      hThird hWord (by
+        simp only [List.length_append, PowerRemainder.length_flatten_replicate]
+        omega)
+      (by have hLen := congrArg List.length hCommon
+          simp only [common,
+            List.length_append, PowerRemainder.length_flatten_replicate] at hLen ⊢
+          omega)
+    rintro ⟨letter, hConstant⟩
+    have hFactorConstant : a.toWord <:+: List.replicate remaining.length letter := by
+      rw [← hConstant]
+      exact hThirdIn
+    exact hNonconstant letter (eq_replicate_of_infix_constant_run hFactorConstant)
+  have hRightOld : (signedOcc ∅ (Fin.castLE hKN (Fin.last K))).2.2 = remaining ++ tailOld := by
+    simpa only [hBoundary, ((hRun.signed.side ∅ boundary).unprocessed (by simp)).1] using
+        hOldRight
+  have hRightNew : (otherSignedOcc ∅ (Fin.castLE hKM (Fin.last K))).2.2 = remaining ++ tailNew :=
+      by
+    rw [((hOtherRun.signed.side ∅ _).unprocessed (by simp)).1, hOtherBoundary, hMark]
+  have hUpper (T : Finset (Fin N)) (i : Fin N) (hi : i ∉ T) :
+      (familyOcc T i).2.1.length ≤ (n - 46) * (familyRoots T i).toWord.length := by
+    have hActive : i ∈ Finset.univ \ T := by simpa only [Finset.mem_sdiff, Finset.mem_univ,
+        true_and] using hi
+    simpa only [(hRun.family.stage T).period_length i hActive] using
+      (hRun.family.stage T).upper_le_n_sub_fortysix hActive
+  have hCubes := rank_two_signed_complete_prefix_cubes hRun.signed hOtherRun.signed hUpper
+    hm hn hbound hprev hKN hKM hInitial remaining tailOld tailNew hGapNonconstant hRightOld
+        hRightNew
+  have hClose {J : ℕ} (D : FreeGroup (Fin m)) (tail : List (Fin m × Bool))
+      (marks : Fin J → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+      (edges : Fin J → Fin J → Prop)
+      (hWord : D.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ tail)
+      (hMaxima : ∀ i, IsMaximalRankOccurrence n 2 D (marks i).1 (marks i).2.1 (marks i).2.2)
+      (hConstant : ∀ i k : Fin J, i < k → edges i k → ∀ G : List (Fin m × Bool),
+        (marks k).1 = (marks i).1 ++ (marks i).2.1 ++ G →
+        ∃ letter : Fin m × Bool, G = List.replicate G.length letter)
+      (hLeftCuts : ∀ i : Fin J, i.val < K + 1 →
+        (marks i).1.length + (marks i).2.1.length < P.length + a.toWord.length)
+      (hRightCuts : ∀ i : Fin J, K + 1 ≤ i.val → P.length + 2 * a.toWord.length <
+          (marks i).1.length) :
+      ∀ i k : Fin J, i ⋖ k → i.val < K + 1 → K + 1 ≤ k.val → ¬edges i k := by
+    intro i k hik hi hk hEssential
+    have hEnd := hLeftCuts i hi
+    have hStart := hRightCuts k hk
+    have hWi := ((isMaximalRankOccurrence_iff n 2 D _ _ _).mp (hMaxima i)).2.1
+    have hWk := ((isMaximalRankOccurrence_iff n 2 D _ _ _).mp (hMaxima k)).2.1
+    obtain ⟨G, hG⟩ := List.prefix_of_prefix_length_le
+      (show (marks i).1 ++ (marks i).2.1 <+: D.toWord from ⟨(marks i).2.2, hWi.symm⟩)
+      (show (marks k).1 <+: D.toWord from ⟨(marks k).2.1 ++ (marks k).2.2, by
+        simpa only [List.append_assoc] using hWk.symm⟩)
+      (by simp only [List.length_append]; omega)
+    have hGap : (marks k).1 = (marks i).1 ++ (marks i).2.1 ++ G := hG.symm
+    have hGapWord : D.toWord = ((marks i).1 ++ (marks i).2.1) ++ G ++
+        ((marks k).2.1 ++ (marks k).2.2) := by simpa only [hGap, List.append_assoc] using hWk
+    have hThird : D.toWord = (P ++ (List.replicate 1 a.toWord).flatten) ++ a.toWord ++
+        ((List.replicate 1 a.toWord).flatten ++ tail) := by
+      simpa only [hBlockTail, hCommonSplit, List.append_assoc] using hWord
+    have hFactor : a.toWord <:+: G := isInfix_of_literal_interval_containment D.toWord
+      (P ++ (List.replicate 1 a.toWord).flatten) a.toWord ((List.replicate 1 a.toWord).flatten ++
+          tail)
+      ((marks i).1 ++ (marks i).2.1) G ((marks k).2.1 ++ (marks k).2.2)
+      hThird hGapWord (by
+        simp only [List.length_append, PowerRemainder.length_flatten_replicate]
+        omega)
+      (by have hLen := congrArg List.length hGap
+          simp only [List.length_append, PowerRemainder.length_flatten_replicate] at hLen ⊢
+          omega)
+    obtain ⟨letter, hLetter⟩ := hConstant i k hik.lt hEssential G hGap
+    have hFactorConstant : a.toWord <:+: List.replicate G.length letter := by
+      rw [← hLetter]
+      exact hFactor
+    exact hNonconstant letter (eq_replicate_of_infix_constant_run hFactorConstant)
+  have hClosedOld := hClose A Qold (familyOcc ∅) interacts hA hMax
+    (by
+      intro i k hik hEssential G hGap
+      obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
+        hm hn hbound hprev hRun.family hRun.signed hRun.policy i k hik hEssential G
+        (by simpa only [((hRun.signed.side ∅ i).unprocessed (by simp)).1,
+          ((hRun.signed.side ∅ k).unprocessed (by simp)).1] using hGap)
+      exact ⟨letter, hConstant⟩)
+    (fun i hi => hEndOld i (hLeft i hi))
+    (by
+      intro i hi
+      obtain ⟨J, hFraction⟩ := (hRun.family.stage ∅).fractional i (hActive i)
+      apply hRightStart A (familyRoots ∅ i) Qold _ _ _ J hA
+        (((isMaximalRankOccurrence_iff n 2 A _ _ _).mp (hMax i)).2.1)
+        ((hRun.family.stage ∅).relator i (hActive i)) hFraction
+      · simpa only [← (hRun.family.stage ∅).period_length i (hActive i)] using
+          (hRun.family.stage ∅).sixteen_periods (hActive i)
+      · exact hRight i hi)
+  have hClosedNew := hClose B Qnew (otherFamilyOcc ∅) otherInteracts hB hOtherMax
+    (by
+      intro i k hik hEssential G hGap
+      obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
+        hm hn hbound hprev hOtherRun.family hOtherRun.signed hOtherRun.policy i k hik hEssential G
+        (by simpa only [((hOtherRun.signed.side ∅ i).unprocessed (by simp)).1,
+          ((hOtherRun.signed.side ∅ k).unprocessed (by simp)).1] using hGap)
+      exact ⟨letter, hConstant⟩)
+    (fun i hi => hEndNew i (hOtherLeft i hi))
+    (by
+      intro i hi
+      obtain ⟨J, hFraction⟩ := (hOtherRun.family.stage ∅).fractional i (hOtherActive i)
+      apply hRightStart B (otherFamilyRoots ∅ i) Qnew _ _ _ J hB
+        (((isMaximalRankOccurrence_iff n 2 B _ _ _).mp (hOtherMax i)).2.1)
+        ((hOtherRun.family.stage ∅).relator i (hOtherActive i)) hFraction
+      · simpa only [← (hOtherRun.family.stage ∅).period_length i (hOtherActive i)] using
+          (hOtherRun.family.stage ∅).sixteen_periods (hOtherActive i)
+      · exact hOtherRight i hi)
+  have hAgreement := rank_winner_choices_eq_of_matching_closed_prefix
+    (m := m) (n := n) (hm := hm) (hn := hn) (hbound := hbound) (r := 2) (hr := le_rfl)
+    (triangles := triangles) (hprev := hprev) (hRun := hRun) (hOtherRun := hOtherRun)
+    (hKN := hKN) (hKM := hKM)
+    (hCube := fun T q => (hCubes T).choose_spec.2.2 q)
+    (hClosedOld := hClosedOld) (hClosedNew := hClosedNew)
+  have hjBoundary : j ≤ boundary := Finset.le_max' labels j
+    (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩)
+  let q : Fin (K + 1) := ⟨j.val, by
+    change j.val ≤ boundary.val at hjBoundary
+    dsimp only [K]
+    omega⟩
+  exact ⟨Fin.castLE hKM q, rfl, hAgreement q⟩
+
+end rank_two_winner_choices_agree_before_common_three_periods_without_current_marker
+
+open rank_two_winner_choices_agree_before_common_three_periods_without_current_marker
+
+include hRun hOtherRun hm hn hbound hprev a ha hcan hnot hNoMarker hPeriodAvoids P Qold Qnew hA
+    hB j hj in
+theorem rank_two_winner_choices_agree_before_common_three_periods_without_current_marker :
     ∃ j' : Fin M, j'.val = j.val ∧ choice j.val = otherChoice j'.val := by
   classical
   have hCore : ∀ k, k ≤ 1 → RankCoreHypotheses m n k triangles :=
@@ -300,203 +504,14 @@ theorem rank_two_winner_choices_agree_before_common_three_periods_without_curren
     change old.val ≤ boundary.val at hBefore
     dsimp only [K] at hi
     omega
-  exact prefix_agreement_of_nonconstant_gap haPositive hNonconstant hBlockTail hCommonSplit
+  exact prefix_agreement_of_nonconstant_gap
+    hRun hOtherRun hm hn hbound hprev a P Qold Qnew hA hB j hj haPositive
+    hNonconstant hBlockTail hCommonSplit
     hRightStart hActive hOtherActive hMax hOtherMax hEndOld hEndNew hNonempty hKN
     hBoundaryStart hLeft hRight hAcommon otherBoundary remaining hValue hCommon hOldRight
     hMark hKM hBoundary hOtherBoundary hInitial hOtherLeft hOtherRight
-where
-  prefix_agreement_of_nonconstant_gap
-      (_ : 0 < a.toWord.length)
-      (hNonconstant : ∀ (c : Fin m × Bool), a.toWord ≠ List.replicate a.toWord.length c)
-      (hBlockTail : (List.replicate 3 a.toWord).flatten = (List.replicate 2 a.toWord).flatten ++
-        (List.replicate 1 a.toWord).flatten)
-      (hCommonSplit : (List.replicate 2 a.toWord).flatten = (List.replicate 1 a.toWord).flatten
-        ++ a.toWord)
-      (hRightStart : ∀ (D b : FreeGroup (Fin m)) (tail L u R : List (Fin m × Bool)) (J : ℕ),
-        D.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ tail →
-          D.toWord = L ++ u ++ R →
-            b ^ n ∈ relators n 2 →
-              u <+: (List.replicate J b.toWord).flatten →
-                16 * b.toWord.length ≤ u.length → P.length < L.length → P.length + 2 *
-        a.toWord.length < L.length)
-      (hActive : ∀ (i : Fin N), i ∈ Finset.univ \ ∅)
-      (hOtherActive : ∀ (i : Fin M), i ∈ Finset.univ \ ∅)
-      (hMax : ∀ (i : Fin N), IsMaximalRankOccurrence n 2 A (familyOcc ∅ i).1 (familyOcc ∅ i).2.1
-        (familyOcc ∅ i).2.2)
-      (hOtherMax : ∀ (i : Fin M), IsMaximalRankOccurrence n 2 B (otherFamilyOcc ∅ i).1
-        (otherFamilyOcc ∅ i).2.1 (otherFamilyOcc ∅ i).2.2)
-      (hEndOld : ∀ (i : Fin N),
-        (familyOcc ∅ i).1.length ≤ P.length →
-          (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + a.toWord.length)
-      (hEndNew : ∀ (i : Fin M),
-        (otherFamilyOcc ∅ i).1.length ≤ P.length →
-          (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length +
-        a.toWord.length) :
-      let labels : Finset (Fin N) := {i | (familyOcc ∅ i).1.length ≤ P.length}
-      ∀ (hNonempty : labels.Nonempty),
-      let boundary : Fin N := labels.max' hNonempty
-      let K : ℕ := (↑boundary : ℕ)
-      ∀ (hKN : K + 1 ≤ N),
-      ∀ (_ : (familyOcc ∅ boundary).1.length ≤ P.length),
-      ∀ (_ : ∀ (i : Fin N), (↑i : ℕ) < K + 1 → (familyOcc ∅ i).1.length ≤ P.length),
-      ∀ (_ : ∀ (i : Fin N), K + 1 ≤ (↑i : ℕ) → P.length < (familyOcc ∅ i).1.length),
-      let common : List (Fin m × Bool) := P ++ (List.replicate 2 a.toWord).flatten
-      let tailOld : List (Fin m × Bool) := (List.replicate 1 a.toWord).flatten ++ Qold
-      let tailNew : List (Fin m × Bool) := (List.replicate 1 a.toWord).flatten ++ Qnew
-      ∀ (_ : A.toWord = common ++ tailOld),
-      ∀ (otherBoundary : Fin M),
-      ∀ (remaining : List (Fin m × Bool)),
-      ∀ (_ : (↑otherBoundary : ℕ) = (↑boundary : ℕ)),
-      ∀ (_ : common = (familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1 ++ remaining),
-      ∀ (_ : (familyOcc ∅ boundary).2.2 = remaining ++ tailOld),
-      ∀ (_ : otherFamilyOcc ∅ otherBoundary = ((familyOcc ∅ boundary).1, (familyOcc ∅
-        boundary).2.1, remaining ++ tailNew)),
-      ∀ (hKM : K + 1 ≤ M),
-      ∀ (_ : Fin.castLE hKN (Fin.last K) = boundary),
-      ∀ (_ : Fin.castLE hKM (Fin.last K) = otherBoundary),
-      ∀ (_ : ∀ (q : Fin (K + 1)),
-        (signedOcc ∅ (Fin.castLE hKN q)).1 = (otherSignedOcc ∅ (Fin.castLE hKM q)).1 ∧
-          (signedOcc ∅ (Fin.castLE hKN q)).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM q)).2.1 ∧
-            signedRoots ∅ (Fin.castLE hKN q) = otherSignedRoots ∅ (Fin.castLE hKM q)),
-      ∀ (_ : ∀ (i : Fin M), (↑i : ℕ) < K + 1 → (otherFamilyOcc ∅ i).1.length ≤ P.length),
-      ∀ (_ : ∀ (i : Fin M), K + 1 ≤ (↑i : ℕ) → P.length < (otherFamilyOcc ∅ i).1.length),
-      ∃ j' : Fin M, j'.val = j.val ∧ choice j.val = otherChoice j'.val := by
-    classical
-    intro labels hNonempty boundary K hKN hBoundaryStart hLeft hRight common tailOld tailNew
-      hAcommon otherBoundary remaining hValue hCommon hOldRight hMark hKM hBoundary
-      hOtherBoundary hInitial hOtherLeft hOtherRight
-    have hGapNonconstant : ¬∃ letter : Fin m × Bool, remaining = List.replicate remaining.length
-        letter := by
-      have hWord : A.toWord = ((familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1) ++
-          remaining ++ tailOld := by simpa only [← hCommon, List.append_assoc] using hAcommon
-      have hThird : A.toWord = (P ++ (List.replicate 1 a.toWord).flatten) ++ a.toWord ++ tailOld :=
-          by
-        simpa only [common, hCommonSplit, List.append_assoc] using hAcommon
-      have hBound := hEndOld boundary hBoundaryStart
-      have hThirdIn : a.toWord <:+: remaining := isInfix_of_literal_interval_containment A.toWord
-        (P ++ (List.replicate 1 a.toWord).flatten) a.toWord tailOld
-        ((familyOcc ∅ boundary).1 ++ (familyOcc ∅ boundary).2.1) remaining tailOld
-        hThird hWord (by
-          simp only [List.length_append, PowerRemainder.length_flatten_replicate]
-          omega)
-        (by have hLen := congrArg List.length hCommon
-            simp only [common,
-              List.length_append, PowerRemainder.length_flatten_replicate] at hLen ⊢
-            omega)
-      rintro ⟨letter, hConstant⟩
-      have hFactorConstant : a.toWord <:+: List.replicate remaining.length letter := by
-        rw [← hConstant]
-        exact hThirdIn
-      exact hNonconstant letter (eq_replicate_of_infix_constant_run hFactorConstant)
-    have hRightOld : (signedOcc ∅ (Fin.castLE hKN (Fin.last K))).2.2 = remaining ++ tailOld := by
-      simpa only [hBoundary, ((hRun.signed.side ∅ boundary).unprocessed (by simp)).1] using
-          hOldRight
-    have hRightNew : (otherSignedOcc ∅ (Fin.castLE hKM (Fin.last K))).2.2 = remaining ++ tailNew :=
-        by
-      rw [((hOtherRun.signed.side ∅ _).unprocessed (by simp)).1, hOtherBoundary, hMark]
-    have hUpper (T : Finset (Fin N)) (i : Fin N) (hi : i ∉ T) :
-        (familyOcc T i).2.1.length ≤ (n - 46) * (familyRoots T i).toWord.length := by
-      have hActive : i ∈ Finset.univ \ T := by simpa only [Finset.mem_sdiff, Finset.mem_univ,
-          true_and] using hi
-      simpa only [(hRun.family.stage T).period_length i hActive] using
-        (hRun.family.stage T).upper_le_n_sub_fortysix hActive
-    have hCubes := rank_two_signed_complete_prefix_cubes hRun.signed hOtherRun.signed hUpper
-      hm hn hbound hprev hKN hKM hInitial remaining tailOld tailNew hGapNonconstant hRightOld
-          hRightNew
-    have hClose {J : ℕ} (D : FreeGroup (Fin m)) (tail : List (Fin m × Bool))
-        (marks : Fin J → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
-        (edges : Fin J → Fin J → Prop)
-        (hWord : D.toWord = P ++ (List.replicate 3 a.toWord).flatten ++ tail)
-        (hMaxima : ∀ i, IsMaximalRankOccurrence n 2 D (marks i).1 (marks i).2.1 (marks i).2.2)
-        (hConstant : ∀ i k : Fin J, i < k → edges i k → ∀ G : List (Fin m × Bool),
-          (marks k).1 = (marks i).1 ++ (marks i).2.1 ++ G →
-          ∃ letter : Fin m × Bool, G = List.replicate G.length letter)
-        (hLeftCuts : ∀ i : Fin J, i.val < K + 1 →
-          (marks i).1.length + (marks i).2.1.length < P.length + a.toWord.length)
-        (hRightCuts : ∀ i : Fin J, K + 1 ≤ i.val → P.length + 2 * a.toWord.length <
-            (marks i).1.length) :
-        ∀ i k : Fin J, i ⋖ k → i.val < K + 1 → K + 1 ≤ k.val → ¬edges i k := by
-      intro i k hik hi hk hEssential
-      have hEnd := hLeftCuts i hi
-      have hStart := hRightCuts k hk
-      have hWi := ((isMaximalRankOccurrence_iff n 2 D _ _ _).mp (hMaxima i)).2.1
-      have hWk := ((isMaximalRankOccurrence_iff n 2 D _ _ _).mp (hMaxima k)).2.1
-      obtain ⟨G, hG⟩ := List.prefix_of_prefix_length_le
-        (show (marks i).1 ++ (marks i).2.1 <+: D.toWord from ⟨(marks i).2.2, hWi.symm⟩)
-        (show (marks k).1 <+: D.toWord from ⟨(marks k).2.1 ++ (marks k).2.2, by
-          simpa only [List.append_assoc] using hWk.symm⟩)
-        (by simp only [List.length_append]; omega)
-      have hGap : (marks k).1 = (marks i).1 ++ (marks i).2.1 ++ G := hG.symm
-      have hGapWord : D.toWord = ((marks i).1 ++ (marks i).2.1) ++ G ++
-          ((marks k).2.1 ++ (marks k).2.2) := by simpa only [hGap, List.append_assoc] using hWk
-      have hThird : D.toWord = (P ++ (List.replicate 1 a.toWord).flatten) ++ a.toWord ++
-          ((List.replicate 1 a.toWord).flatten ++ tail) := by
-        simpa only [hBlockTail, hCommonSplit, List.append_assoc] using hWord
-      have hFactor : a.toWord <:+: G := isInfix_of_literal_interval_containment D.toWord
-        (P ++ (List.replicate 1 a.toWord).flatten) a.toWord ((List.replicate 1 a.toWord).flatten ++
-            tail)
-        ((marks i).1 ++ (marks i).2.1) G ((marks k).2.1 ++ (marks k).2.2)
-        hThird hGapWord (by
-          simp only [List.length_append, PowerRemainder.length_flatten_replicate]
-          omega)
-        (by have hLen := congrArg List.length hGap
-            simp only [List.length_append, PowerRemainder.length_flatten_replicate] at hLen ⊢
-            omega)
-      obtain ⟨letter, hLetter⟩ := hConstant i k hik.lt hEssential G hGap
-      have hFactorConstant : a.toWord <:+: List.replicate G.length letter := by
-        rw [← hLetter]
-        exact hFactor
-      exact hNonconstant letter (eq_replicate_of_infix_constant_run hFactorConstant)
-    have hClosedOld := hClose A Qold (familyOcc ∅) interacts hA hMax
-      (by
-        intro i k hik hEssential G hGap
-        obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
-          hm hn hbound hprev hRun.family hRun.signed hRun.policy i k hik hEssential G
-          (by simpa only [((hRun.signed.side ∅ i).unprocessed (by simp)).1,
-            ((hRun.signed.side ∅ k).unprocessed (by simp)).1] using hGap)
-        exact ⟨letter, hConstant⟩)
-      (fun i hi => hEndOld i (hLeft i hi))
-      (by
-        intro i hi
-        obtain ⟨J, hFraction⟩ := (hRun.family.stage ∅).fractional i (hActive i)
-        apply hRightStart A (familyRoots ∅ i) Qold _ _ _ J hA
-          (((isMaximalRankOccurrence_iff n 2 A _ _ _).mp (hMax i)).2.1)
-          ((hRun.family.stage ∅).relator i (hActive i)) hFraction
-        · simpa only [← (hRun.family.stage ∅).period_length i (hActive i)] using
-            (hRun.family.stage ∅).sixteen_periods (hActive i)
-        · exact hRight i hi)
-    have hClosedNew := hClose B Qnew (otherFamilyOcc ∅) otherInteracts hB hOtherMax
-      (by
-        intro i k hik hEssential G hGap
-        obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
-          hm hn hbound hprev hOtherRun.family hOtherRun.signed hOtherRun.policy i k hik hEssential G
-          (by simpa only [((hOtherRun.signed.side ∅ i).unprocessed (by simp)).1,
-            ((hOtherRun.signed.side ∅ k).unprocessed (by simp)).1] using hGap)
-        exact ⟨letter, hConstant⟩)
-      (fun i hi => hEndNew i (hOtherLeft i hi))
-      (by
-        intro i hi
-        obtain ⟨J, hFraction⟩ := (hOtherRun.family.stage ∅).fractional i (hOtherActive i)
-        apply hRightStart B (otherFamilyRoots ∅ i) Qnew _ _ _ J hB
-          (((isMaximalRankOccurrence_iff n 2 B _ _ _).mp (hOtherMax i)).2.1)
-          ((hOtherRun.family.stage ∅).relator i (hOtherActive i)) hFraction
-        · simpa only [← (hOtherRun.family.stage ∅).period_length i (hOtherActive i)] using
-            (hOtherRun.family.stage ∅).sixteen_periods (hOtherActive i)
-        · exact hOtherRight i hi)
-    have hAgreement := rank_winner_choices_eq_of_matching_closed_prefix
-      (m := m) (n := n) (hm := hm) (hn := hn) (hbound := hbound) (r := 2) (hr := le_rfl)
-      (triangles := triangles) (hprev := hprev) (hRun := hRun) (hOtherRun := hOtherRun)
-      (hKN := hKN) (hKM := hKM)
-      (hCube := fun T q => (hCubes T).choose_spec.2.2 q)
-      (hClosedOld := hClosedOld) (hClosedNew := hClosedNew)
-    have hjBoundary : j ≤ boundary := Finset.le_max' labels j
-      (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩)
-    let q : Fin (K + 1) := ⟨j.val, by
-      change j.val ≤ boundary.val at hjBoundary
-      dsimp only [K]
-      omega⟩
-    exact ⟨Fin.castLE hKM q, rfl, hAgreement q⟩
 
+end
 include hRun in
 theorem rank_two_winner_choice_false_before_common_three_periods_without_current_marker
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)

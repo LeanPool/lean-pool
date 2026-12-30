@@ -50,7 +50,7 @@ theorem jointWeighted_field_factor {μ s b : ℝ} (hμ : 0 < μ) (hs : s ≠ 0)
     UniformSpace.Completion.denseRange_coe UniformSpace.Completion.denseRange_coe
   intro x y
   rw [weighted_jointSymmetricPolynomial_pairing hμ (jointSourceRegion s)
-    (spatialAxisDisplacement (s / 2) 0) s v.field P (fun x => x.1.1) v.field_pairing,
+    (spatialAxisDisplacement (s / 2) 0) s v.field P (fun x => x.val.1) v.field_pairing,
     complexify_ofReal, inner_complexification_ofReal, jointPhysicalPolynomial_field_pairing]
   simp only [jointPhysicalMidpoint_eq_centeredScaled hs]
 
@@ -69,7 +69,7 @@ theorem jointWeighted_momentum_factor {μ s b : ℝ} (hμ : 0 < μ) (hs : s ≠ 
     UniformSpace.Completion.denseRange_coe UniformSpace.Completion.denseRange_coe
   intro x y
   rw [weighted_jointSymmetricPolynomial_pairing hμ (jointSourceRegion s)
-    (spatialAxisDisplacement (s / 2) 0) s v.momentum P (fun x => x.1.2) v.momentum_pairing,
+    (spatialAxisDisplacement (s / 2) 0) s v.momentum P (fun x => x.val.2) v.momentum_pairing,
     complexify_ofReal, inner_complexification_ofReal, jointPhysicalPolynomial_momentum_pairing]
   simp only [jointPhysicalMidpoint_eq_centeredScaled hs]
 

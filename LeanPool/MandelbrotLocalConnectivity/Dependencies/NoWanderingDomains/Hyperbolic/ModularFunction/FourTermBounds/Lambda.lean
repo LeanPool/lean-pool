@@ -44,9 +44,9 @@ private lemma jacobiTheta₂_half_tail_pair_bound {τ : ℂ} (hτim_pos : 0 < τ
   refine (norm_add_le _ _).trans ?_
   have h_bound_eq : r^10 * (r^5)^n = Real.exp ((10 + 5 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
     have h_r10_eq : r^10 = Real.exp (10 * (-2 * Real.pi * τ.im)) := by
-      rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+      rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
     have h_r5_pow_eq : (r^5)^n = Real.exp ((5 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
-      rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       congr 1; push_cast; ring
     rw [h_r10_eq, h_r5_pow_eq, ← Real.exp_add]
     congr 1; ring
@@ -208,7 +208,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_nine_tenths
   rw [h_eq]
   refine (norm_add_le _ _).trans ?_
   have h_norm_exp_20 : ‖Complex.exp (20 * Real.pi * Complex.I * τ)‖ = r^10 := by
-    rw [Complex.norm_exp, hr_def, ← Real.exp_nat_mul]
+    rw [Complex.norm_exp, hr_def, ← Real.exp_natCast_mul]
     congr 1
     have h_eq : (20 * Real.pi * Complex.I * τ : ℂ) =
         ((20 * Real.pi : ℝ) : ℂ) * (Complex.I * τ) := by push_cast; ring
@@ -248,7 +248,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_nine_tenths
       positivity
     linarith
   have hr10_eq : r^10 = Real.exp (-20 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   calc r^10 + ‖∑' n : ℕ, (jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ)‖
       ≤ r^10 + 2 * r^10 * (1 - r^5)⁻¹ := by linarith [h_step]
@@ -404,9 +404,9 @@ theorem theta3_sub_four_term_norm_le_of_im_ge_nine_tenths
     have h_bound_eq : r^16 * (r^8)^n =
         Real.exp ((16 + 8 * (n : ℝ)) * (-Real.pi * τ.im)) := by
       have h_r16_eq : r^16 = Real.exp (16 * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r8_pow_eq : (r^8)^n = Real.exp ((8 * (n : ℝ)) * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r16_eq, h_r8_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -435,7 +435,7 @@ theorem theta3_sub_four_term_norm_le_of_im_ge_nine_tenths
       mul_le_mul_of_nonneg_left h_inv_le_2 hr16_pos.le
     linarith
   have hr16_eq : r^16 = Real.exp (-16 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; ring
   calc (2 : ℝ) * ‖∑' n : ℕ,
         Complex.exp (Real.pi * Complex.I * (((n + 3 : ℕ) : ℂ) + 1)^2 * τ)‖
       ≤ 2 * (r^16 * (1 - r^8)⁻¹) := by
@@ -536,17 +536,17 @@ theorem modularLambdaH_norm_sub_four_term_le_of_im_ge_nine_tenths
     simp [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im]
   have hQ2_eq : Q2 = q^2 := by
-    rw [hQ2_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ2_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ3_eq : Q3 = q^3 := by
-    rw [hQ3_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ3_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ4_eq : Q4 = q^4 := by
-    rw [hQ4_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ4_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ6_eq : Q6 = q^6 := by
-    rw [hQ6_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ6_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ9_eq : Q9 = q^9 := by
-    rw [hQ9_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ9_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ12_eq : Q12 = q^12 := by
-    rw [hQ12_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ12_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hrq_lt : rq < 1/16 := exp_neg_pi_im_lt_of_nine_tenths hτ
   have hrq_lt_one : rq < 1 := by linarith
   have hrq_le_one : rq ≤ 1 := hrq_lt_one.le
@@ -557,14 +557,14 @@ theorem modularLambdaH_norm_sub_four_term_le_of_im_ge_nine_tenths
   have hrq5_pos : 0 < rq^5 := by positivity
   have hrq5_nn : 0 ≤ rq^5 := hrq5_pos.le
   have hrq5_eq : rq^5 = Real.exp (-5 * Real.pi * τ.im) := by
-    rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   -- A := 2 exp(πi τ/4); A⁴ = 16q.
   set A : ℂ := 2 * Complex.exp (Real.pi * Complex.I * τ / 4) with hA_def
   have hA_pow : A^4 = 16 * q := by
     rw [hA_def, hq_def, mul_pow]
     rw [show (Complex.exp (Real.pi * Complex.I * τ / 4))^4 =
         Complex.exp (4 * (Real.pi * Complex.I * τ / 4)) from by
-      rw [← Complex.exp_nat_mul]; norm_cast]
+      rw [← Complex.exp_natCast_mul]; norm_cast]
     rw [show (4 : ℂ) * (Real.pi * Complex.I * τ / 4) = Real.pi * Complex.I * τ from by ring]
     norm_num
   have hA_norm : ‖A‖ = 2 * Real.exp (-(Real.pi * τ.im / 4)) := by
@@ -589,7 +589,7 @@ theorem modularLambdaH_norm_sub_four_term_le_of_im_ge_nine_tenths
     have h_denom_pos : 0 < 2 * Real.exp (-(Real.pi * τ.im / 4)) := by positivity
     rw [div_le_iff₀ h_denom_pos]
     have hrq20_eq : rq^20 = Real.exp (-(20 * Real.pi * τ.im)) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have h_target_eq : 4 * rq^20 * (2 * Real.exp (-(Real.pi * τ.im / 4))) =
         8 * Real.exp (-(81 * Real.pi * τ.im / 4)) := by
       rw [hrq20_eq]
@@ -611,7 +611,7 @@ theorem modularLambdaH_norm_sub_four_term_le_of_im_ge_nine_tenths
   have hr3_bound : ‖r₃'‖ ≤ 4 * rq^16 := by
     rw [hr3_def, hq_def, hQ4_def, hQ9_def]
     have hrq16_eq : rq^16 = Real.exp (-16 * Real.pi * τ.im) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [hrq16_eq]
     exact theta3_sub_four_term_norm_le_of_im_ge_nine_tenths hτ
   -- Loose bounds.

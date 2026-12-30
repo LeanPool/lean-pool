@@ -203,7 +203,7 @@ theorem map_residue_eq_prod_of_map_integralClosure {ι : Type*} {s : Finset ι} 
   rw [Polynomial.map_map, integralClosureResidueEquiv_comp_residue, ← Polynomial.map_map, h,
     Polynomial.map_prod, Polynomial.map_prod]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
-  simp only [Polynomial.map_sub, map_X, map_C, RingEquiv.coe_toRingHom,
+  simp only [Polynomial.map_sub, map_X, map_C, RingHom.coe_coe,
     integralClosureResidueEquiv_redres]
 
 /-- Reduction commutes with evaluation: the reduced polynomial at the reduced point takes the
@@ -215,9 +215,10 @@ theorem eval_map_residue_redres (q : O[X]) (t : integralClosure O L) :
   have hcoe : (q.map (algebraMap O L)).eval (t : L)
       = ((q.map (algebraMap O (integralClosure O L))).eval t : integralClosure O L) := by
     simpa only [aeval_def, ← eval_map] using Subalgebra.aeval_coe (integralClosure O L) t q
-  rw [hcoe, integralClosureResidueEquiv_redres, ← RingEquiv.coe_toRingHom, ← eval_map_apply,
+  rw [hcoe, integralClosureResidueEquiv_redres,
+    ← RingHom.coe_coe (integralClosureResidueEquiv O L), ← eval_map_apply,
     Polynomial.map_map, integralClosureResidueEquiv_comp_residue, ← Polynomial.map_map,
-    RingEquiv.coe_toRingHom, integralClosureResidueEquiv_redres, eval_map_apply]
+    RingHom.coe_coe, integralClosureResidueEquiv_redres, eval_map_apply]
 
 @[simp]
 theorem redres_algebraMap (a : O) : redres O L (algebraMap O L a) = residue O a := by
@@ -228,7 +229,7 @@ theorem redres_of_not_isIntegral {x : L} (hx : ¬IsIntegral O x) : redres O L x 
   rw [redres, redK, dite_eq_right, map_zero]
   intro hle
   obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hle
-  exact hx (ht ▸ (t.2 : IsIntegral O (t : L)))
+  exact hx (ht ▸ (t.property : IsIntegral O (t : L)))
 
 variable (L' : Type u) [Field L'] [Algebra O L']
   [IsDiscreteValuationRing (integralClosure O L')] [IsFractionRing (integralClosure O L') L']

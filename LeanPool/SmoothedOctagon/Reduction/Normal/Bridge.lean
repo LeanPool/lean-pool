@@ -184,7 +184,7 @@ theorem gn_piece {T : ℝ} {u : ℝ → Fin 3 → ℝ} {g X Λ₁ ΛR : ℝ → 
   rw [hP₀form] at hA hB
   have e1 : -2 * 1 * -(1 / p) * (s₁ - s₀) = 2 * (s₁ - s₀) / p := by ring
   have e2 : Real.exp (-2 * 2 * -(1 / p) * (s₁ - s₀)) = Real.exp (2 * (s₁ - s₀) / p) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   refine ⟨hHz s₀ hs₀, ?_, ?_, ?_⟩
   · have := gnMu_flow i h01.le hXf
     rwa [e1] at this

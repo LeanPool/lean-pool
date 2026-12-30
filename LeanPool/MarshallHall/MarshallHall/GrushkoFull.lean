@@ -287,17 +287,32 @@ theorem exists_reduced_graph_of_minimal_null_path
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :
       Fintype (x ⟶ y) :=
     foldQuiverHomFintype e₁ x y
-  have hrem := exists_removed_of_unfold_fold
-    (M := Mroot) e₀ ha₀ hb₀ e₁ hfree hEuler
-  dsimp only at hrem
-  have hrem' := hrem ha₁ q₁ hq₁ hgen₁ hconn₁
-  unfold HasRemovedMarkedGraph at hrem'
-  obtain ⟨eₐ, haₐ, hnₐ, hdata⟩ := hrem'
-  obtain ⟨hgenₐ, hconnₐ, hfreeₐ, hEulerₐ, hcardₐ⟩ := hdata
   let vFold : foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀)) :=
     foldVertexMk (unfoldOld (allArrowSource e₀))
+  let Nfold : MarkedBinaryGraph (G := G) (H := H)
+      (V := foldVertex (unfoldNew (allArrowSource e₀))
+        (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
+          (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) n :=
+    foldedMarkedGraphSymm (unfoldedMarkedGraphNew Mroot e₀ ha₀)
+      e₁ ha₁ q₁ hq₁
+  have hbaseFold : Nfold.base ≠ vFold := by
+    dsimp [Nfold, vFold]
+    intro h
+    apply unfoldNew_ne_old (allArrowSource e₀)
+    exact foldVertexMk_eq_of_not_eq h (unfoldOld_ne_new (allArrowSource e₀))
+      (unfoldOld_ne_vertexAt_of_ne_source Mroot.labeling e₀ hb₀)
+  have hmonoFold : MonochromaticVertex Nfold.labeling vFold
+      (unfoldEdgeColor Mroot.labeling e₀) := by
+    intro e he
+    exact foldedUnfoldOld_incident_color Mroot e₀ ha₀ hb₀ e₁ e he
+  have hrem : HasRemovedMarkedGraph Nfold hbaseFold
+      (unfoldEdgeColor Mroot.labeling e₀) hmonoFold :=
+    exists_removed_of_unfold_fold (M := Mroot) e₀ ha₀ hb₀ e₁ hfree hEuler
+      ha₁ q₁ hq₁ hgen₁ hconn₁
+  unfold HasRemovedMarkedGraph at hrem
+  obtain ⟨eₐ, haₐ, hnₐ, hgenₐ, hconnₐ, hfreeₐ, hEulerₐ, hcardₐ⟩ := hrem
   have hcardU : Fintype.card (RemovedVertex vFold) < Fintype.card V := by
     have hunfold : Fintype.card (UnfoldVertex (allArrowSource e₀)) =
         Fintype.card V + 1 := unfoldVertex_card (allArrowSource e₀)
@@ -311,33 +326,11 @@ theorem exists_reduced_graph_of_minimal_null_path
             (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :=
       hcardₐ
     omega
-  have holdb : unfoldOld (allArrowSource e₀) ≠
-      unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
-        (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀) := by
-    rw [unfoldVertexAt_of_ne Mroot.labeling (show V from r.target)
-      (unfoldEdgeColor Mroot.labeling e₀) hb₀]
-    intro h
-    cases h
-  let Nfold : MarkedBinaryGraph (G := G) (H := H)
-      (V := foldVertex (unfoldNew (allArrowSource e₀))
-        (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
-          (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) n :=
-    foldedMarkedGraphSymm (unfoldedMarkedGraphNew Mroot e₀ ha₀)
-      e₁ ha₁ q₁ hq₁
-  have hbaseFold : Nfold.base ≠ vFold := by
-    dsimp [Nfold, vFold]
-    intro h
-    apply unfoldNew_ne_old (allArrowSource e₀)
-    exact foldVertexMk_eq_of_not_eq h
-      (unfoldOld_ne_new (allArrowSource e₀)) holdb
   refine ⟨RemovedVertex vFold, removedVertexFintype vFold,
     removeQuiver eₐ hnₐ, removeHasReverse eₐ hnₐ,
     (fun x y => removeQuiverHomFintype eₐ hnₐ x y), ?_⟩
-  refine ⟨removedMarkedGraph Nfold hbaseFold eₐ haₐ hnₐ
-      (unfoldEdgeColor Mroot.labeling e₀)
-      (by
-        intro e he
-        exact foldedUnfoldOld_incident_color Mroot e₀ ha₀ hb₀ e₁ e he),
+  exact ⟨removedMarkedGraph Nfold hbaseFold eₐ haₐ hnₐ
+      (unfoldEdgeColor Mroot.labeling e₀) hmonoFold,
     hcardU, hfreeₐ, hgenₐ, hconnₐ, hEulerₐ⟩
 
 theorem hasReducedNullFold :

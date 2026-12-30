@@ -113,13 +113,13 @@ theorem isIntegral_of_forall_valuationSubring {F : Type*} [Field F] (A : Subring
   have hyu : (⟨y, hyB⟩ : B) ∈ nonunits B := by
     intro hu
     obtain ⟨u, hu⟩ := hu
-    have hinv : ((u⁻¹ : Bˣ) : B).1 = z := by
+    have hinv : ((u⁻¹ : Bˣ) : B).val = z := by
       have h1 : ((u : B) : F) * ((u⁻¹ : Bˣ) : B) = 1 := by
         rw [← Subalgebra.coe_mul, Units.mul_inv]; rfl
       rw [hu] at h1
-      have : y⁻¹ = ((u⁻¹ : Bˣ) : B).1 := inv_eq_of_mul_eq_one_right h1
+      have : y⁻¹ = ((u⁻¹ : Bˣ) : B).val := inv_eq_of_mul_eq_one_right h1
       rw [← this, hy, inv_inv]
-    exact hzB (hinv ▸ ((u⁻¹ : Bˣ) : B).2)
+    exact hzB (hinv ▸ ((u⁻¹ : Bˣ) : B).property)
   obtain ⟨m, hm, hym⟩ := exists_max_ideal_of_mem_nonunits hyu
   let Bs : Subring F := B.toSubring
   let m' : Ideal Bs := m
@@ -147,7 +147,7 @@ theorem isIntegral_of_forall_valuationSubring {F : Type*} [Field F] (A : Subring
     exact this (hloc.map_nonunit _ hu)
   apply hyV'
   have hyVmem : y ∈ V := by
-    have := (Subring.inclusion hLV (algebraMap Bs L.toSubring ⟨y, hyB⟩)).2
+    have := (Subring.inclusion hLV (algebraMap Bs L.toSubring ⟨y, hyB⟩)).property
     rwa [Subring.coe_inclusion, hcoe] at this
   refine isUnit_iff_exists_inv.mpr ⟨⟨z, hzV⟩, ?_⟩
   ext

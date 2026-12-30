@@ -143,8 +143,8 @@ private theorem spinCurvature_delta
   rw [Fin.prod_univ_two]
   apply le_of_eq_of_le _ (bound_delta ht' hC hδ hd (v 0) (v 1))
   congr 1
-  simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.add_apply,
-    ContinuousAlternatingMap.smul_apply, spinCurvature, Alternating.map_apply,
+  simp only [sub_apply, add_apply,
+    smul_apply, spinCurvature, Alternating.map_apply,
       Alternating.pull_apply, Bundle.curvature]
   rw [Bundle.curvatureWithin_mix_apply (Set.mem_univ x) uniqueDiffOnLeaves_univ (hP.of_le
     le_top) ha₀ ha₁ ht]

@@ -63,7 +63,7 @@ theorem splitTriple_neutral (i : σ) (hi : bound i ≤ 1)
     tripleNeutral (coefficients (splitTriple i u v p) a) =
       coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i 0) p) a := by
   have h := congrArg (fun q => coefficients q a) (F.split_substitution_add i hi u v hp)
-  simp only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] at h
+  simp only [map_sub, map_add, sub_apply, add_apply] at h
   simp only [splitTriple, coefficients_pair]
   change coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i u) p) a +
     coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i v) p) a -
@@ -78,8 +78,8 @@ theorem splitTriple_left (i : σ) (hi : bound i ≤ 1)
       coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i u) p -
         VectorPolynomial.substitute (splitCoordinatePolynomial i 0) p) a := by
   have h := congrArg (fun q => coefficients q a) (F.split_substitution_add i hi u v hp)
-  simp only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] at h
-  simp only [splitTriple, coefficients_pair, map_sub, Finsupp.sub_apply]
+  simp only [map_sub, map_add, sub_apply, add_apply] at h
+  simp only [splitTriple, coefficients_pair, map_sub, sub_apply]
   change coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i (u + v)) p) a -
     coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i v) p) a = _
   rw [h]
@@ -92,8 +92,8 @@ theorem splitTriple_right (i : σ) (hi : bound i ≤ 1)
       coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i v) p -
         VectorPolynomial.substitute (splitCoordinatePolynomial i 0) p) a := by
   have h := congrArg (fun q => coefficients q a) (F.split_substitution_add i hi u v hp)
-  simp only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] at h
-  simp only [splitTriple, coefficients_pair, map_sub, Finsupp.sub_apply]
+  simp only [map_sub, map_add, sub_apply, add_apply] at h
+  simp only [splitTriple, coefficients_pair, map_sub, sub_apply]
   change coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i (u + v)) p) a -
     coefficients (VectorPolynomial.substitute (splitCoordinatePolynomial i u) p) a = _
   rw [h]

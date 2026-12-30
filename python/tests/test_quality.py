@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 from unittest.mock import patch
@@ -10,21 +11,25 @@ from unittest.mock import patch
 import pytest
 
 from lean_pool.quality import (
+    FORBIDDEN_TEXT_RULES,
     _audit_axioms,
     _audit_build_messages,
     _card_is_current,
     _check_build_messages,
+    _forbidden_text_errors,
     _is_compiler_command,
     _parse_axiom_output,
     _parse_declarations,
     _parse_option_audit_output,
     _project_card,
     _QualityError,
+    _scan_source,
+    _scan_sources,
     _strip_lean_comments,
     _write_project_card,
     run_checks,
 )
-from lean_pool.validation_cache import ValidationCache
+from lean_pool.validation_cache import WORKERS_VARIABLE, ValidationCache
 
 HEADER = """/-
 Copyright (c) 2026 Test Author. All rights reserved.
@@ -213,6 +218,114 @@ def test_quality_check_rejects_set_option(tmp_path: Path) -> None:
     errors = run_checks(tmp_path, skip_lean_axioms=True)
 
     assert any("set_option is forbidden" in error.message for error in errors)
+
+
+def _forbidden_lines() -> list[str]:
+    """Lines that put every word of every forbidden pattern in many contexts."""
+    words = {
+        word
+        for _, pattern, _ in FORBIDDEN_TEXT_RULES
+        # Blank out escapes first: `\bnolint` holds the word `nolint`.
+        for word in re.findall(
+            r"[A-Za-z_]{4,}", re.sub(r"\\[a-z]", " ", pattern.pattern)
+        )
+    }
+    contexts = (
+        "{}",
+        "  {} x",
+        "a{}b",
+        "x.{}.y",
+        "{}'",
+        "α{}",
+        "#{}",
+        "  #{} x",
+        "x #{}",
+        "#{}!",
+        "@[{}]",
+        "@[ \t{} c]",
+        "KVMap.{}",
+        "KVMap.set{}",
+        "Options.{}",
+        "Option.{}",
+        "Option.{}IfNotSet",
+        "{}.foo",
+        "import {}",
+        "  public  import  {}  ",
+        "import {}.Data",
+        "{} set_option sorry",
+        "-- {}",
+        '"{}"',
+    )
+    return [
+        "Option.set opts name value",
+        "Lean.Option.set opts name value",
+        *(context.format(word) for word in sorted(words) for context in contexts),
+    ]
+
+
+def test_literal_search_finds_exactly_what_the_patterns_match(tmp_path: Path) -> None:
+    """Skipping lines without a rule's literals never changes what is reported."""
+    path = tmp_path / "Sample.lean"
+    separators = ("\n", "\r\n", "\x0c", "\u2028", "\n\n")
+    text = "".join(
+        line + separators[index % len(separators)]
+        for index, line in enumerate(_forbidden_lines())
+    )
+    lines = text.splitlines()
+    expected = [
+        (number, message or "sorry or admit")
+        for number, line in enumerate(lines, start=1)
+        for _, pattern, message in FORBIDDEN_TEXT_RULES
+        if pattern.search(line)
+    ]
+    found = [
+        (
+            error.line,
+            "sorry or admit"
+            if error.message in {"sorry is forbidden", "admit is forbidden"}
+            else error.message,
+        )
+        for error in _forbidden_text_errors(path, text, lines)
+    ]
+    assert sorted(found) == sorted(expected)
+    reported = {message for _, message in expected}
+    assert reported == {
+        message or "sorry or admit" for _, _, message in FORBIDDEN_TEXT_RULES
+    }
+
+
+def test_parallel_scan_matches_the_sequential_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Worker processes report the same errors and imports, in the same order."""
+    _write_minimal_repo(tmp_path)
+    for index in range(6):
+        body = "import LeanPool.Basic\nset_option x 1\n" if index % 2 else "sorry\n"
+        header = HEADER if index % 3 else ""
+        path = tmp_path / "LeanPool" / f"Part{index}.lean"
+        path.write_text(f"{header}{body}")
+    monkeypatch.setenv(WORKERS_VARIABLE, "2")
+    sequential = _scan_sources(tmp_path)
+    monkeypatch.setattr("lean_pool.quality.PARALLEL_SCAN_FILES", 1)
+    assert _scan_sources(tmp_path) == sequential
+    assert list(_scan_sources(tmp_path)) == list(sequential)
+    assert sequential[tmp_path / "LeanPool.lean"].errors == []
+    assert sequential[tmp_path / "LeanPool/Part1.lean"].imports == ["LeanPool.Basic"]
+    messages = [error.message for error in sequential[path].errors]
+    assert messages == ["set_option is forbidden"]
+
+
+def test_size_limit_counts_code_lines_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Comments and blank lines do not count toward the limit."""
+    monkeypatch.setattr("lean_pool.quality.POOL_CODE_LINE_LIMIT", 2)
+    _write_minimal_repo(tmp_path, "def a := 1\n\n-- comment\ndef b := 1\n")
+    path = tmp_path / "LeanPool" / "Basic.lean"
+    assert _scan_source(tmp_path, path).errors == []
+    path.write_text(f"{path.read_text()}def c := 1\n")
+    [error] = _scan_source(tmp_path, path).errors
+    assert error.message == "file has 3 code lines; limit is 2"
 
 
 def _write_build_log(root: Path, module: str, log: object) -> None:

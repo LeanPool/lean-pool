@@ -56,7 +56,8 @@ theorem tau_support_slab_win_near {V : Submodule ℝ (ι → ℝ)}
     (hfV : ∀ z, f z ∈ V) (x y : ParabolicSpace) {i : ι}
     (h : (f y - M.gammaMap y x (f x)) i ≠ 0) :
     (Pi.single i 1 : ι → ℝ) ∈ V ∧ 𝒯.deg i < γ := by
-  refine ⟨hVb _ (Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).2 _ (hfV x))) i h, ?_⟩
+  refine ⟨hVb _
+    (Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).property _ (hfV x))) i h, ?_⟩
   by_contra hge
   exact h (M.tau_mem_lowerSubspace_win_near S x y i (not_lt.1 hge))
 

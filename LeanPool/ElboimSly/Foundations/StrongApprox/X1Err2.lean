@@ -55,7 +55,7 @@ lemma clockK_lt_top (k : Fin d) (ω : Ω1 d ℓ) (j : Fin ℓ)
     (hfin : ∀ i : Fin ℓ, (Vfull ℓ ω k i).2 < ⊤) : clockK k ω ((j : ℕ) + 1) < ⊤ := by
   rw [clockK, embClock]
   refine ENNReal.sum_lt_top.2 fun n hn => ?_
-  exact hfin ⟨n, by have := Finset.mem_range.1 hn; have := j.2; omega⟩
+  exact hfin ⟨n, by have := Finset.mem_range.1 hn; have := j.isLt; omega⟩
 
 /-- Off the three bad events, all partial sums are small. -/
 theorem x1Spart_norm_lt {D Λ : ℝ} (hD : 0 ≤ D) (hΛ : 0 < Λ) (ω : Ω1 d ℓ)
@@ -73,7 +73,7 @@ theorem x1Spart_norm_lt {D Λ : ℝ} (hD : 0 ≤ D) (hΛ : 0 < Λ) (ω : Ω1 d �
     simp only [ClockEvent, Set.mem_ofPred_eq, not_exists, not_le] at this
     have h2 := this j
     simpa [Tp, sum_tau_eq k ω j hfin] using h2
-  have hjℓ : ((j : ℕ) : ℝ) + 1 ≤ ℓ := by exact_mod_cast j.2
+  have hjℓ : ((j : ℕ) : ℝ) + 1 ≤ ℓ := by exact_mod_cast j.isLt
   set s' : ℝ≥0 := (((j : ℕ) + 1 : ℕ) : ℝ≥0) with hs'
   have hs'R : (s' : ℝ) = (j : ℕ) + 1 := by simp [hs']
   have hDR : ((D.toNNReal : ℝ≥0) : ℝ) = D := Real.coe_toNNReal _ hD

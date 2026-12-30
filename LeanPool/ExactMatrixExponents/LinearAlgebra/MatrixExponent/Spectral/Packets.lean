@@ -29,7 +29,7 @@ private theorem expand_profile {S I J : Type} [Fintype S] [DecidableEq S]
     (h : (∏ i, wire K (A i).1 (A i).2 2) ^ w ≤
       (C : Tensor K S) * ∑ q ∈ H, ∏ j, wire K (B j).1 (B j).2 2 ^ (q j * z)) :
     Packet K (fun e : I × Fin w => A e.1)
-      (fun i : Fin C × ↥H => fun e : Σ j : J, Fin (i.2.1 j * z) => B e.1) := by
+      (fun i : Fin C × ↥H => fun e : Σ j : J, Fin (i.2.val j * z) => B e.1) := by
   classical
   apply packet_of_restriction _ (fun e => hA e.1)
   simp only [Fintype.prod_prod_type, Fintype.prod_sigma, Finset.prod_const, Finset.card_univ,
@@ -44,7 +44,7 @@ theorem six_packets :
     ∃ (b C : ℕ) (H : Finset (Fin 8 → ℕ)), 0 < b ∧
       (∀ h ∈ H, ∑ i, h i < 4 * b) ∧ ∀ z : ℕ, 0 < z →
         Packet K (fun e : Fin 2 × Fin (b * z) => sixDemandPair e.1)
-          (fun i : Fin C × ↥H => fun e : Σ j : Fin 8, Fin (i.2.1 j * z) => sixPair e.1) := by
+          (fun i : Fin C × ↥H => fun e : Σ j : Fin 8, Fin (i.2.val j * z) => sixPair e.1) := by
   obtain ⟨b, C, H, hb, hcost, h⟩ := six_site K
   refine ⟨b, C, H, hb, hcost, fun z hz => ?_⟩
   apply expand_profile K sixDemandPair (by decide) sixPair
@@ -55,7 +55,7 @@ theorem cube_packets (L k₀ : ℕ) (hL : 0 < L) :
     ∃ n ≥ k₀, ∃ (b C : ℕ) (H : Finset (Cube n × Fin n → ℕ)), 0 < b ∧
       (∀ h ∈ H, L * ∑ i, h i < n * Fintype.card (Cube n) * b) ∧ ∀ z : ℕ, 0 < z →
         Packet K (fun e : Cube n × Fin (b * z) => (e.1, Cube.flip Finset.univ e.1))
-          (fun i : Fin C × ↥H => fun e : Σ j : Cube n × Fin n, Fin (i.2.1 j * z) =>
+          (fun i : Fin C × ↥H => fun e : Σ j : Cube n × Fin n, Fin (i.2.val j * z) =>
             (e.1.1, Cube.flip {e.1.2} e.1.1)) := by
   obtain ⟨n, hn, b, C, H, hb, hcost, h⟩ := cube_site K L (k₀ + 1) hL
   refine ⟨n, by omega, b, C, H, hb, hcost, fun z hz => ?_⟩

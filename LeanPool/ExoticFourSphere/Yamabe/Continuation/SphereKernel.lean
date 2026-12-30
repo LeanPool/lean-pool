@@ -44,14 +44,14 @@ private theorem axial :
   have hf : range f = Subtype.val ⁻¹' Ioo 0 1 :=
     (Subtype.val_injective.preimage_image (range f)).symm.trans (by rw [← range_comp, ← er]; rfl)
   refine ⟨f, ⟨?_, ?_⟩, ?_⟩
-  · exact IsEmbedding.of_comp (he.continuous.subtype_mk _) continuous_subtype_val he.isEmbedding
+  · exact IsEmbedding.of_comp (he.continuous.subtype_mk _) continuous_subtypeVal he.isEmbedding
   · rw [hf]
-    exact isOpen_Ioo.preimage continuous_subtype_val
+    exact isOpen_Ioo.preimage continuous_subtypeVal
   · rw [hf]
     ext x
     change (0 : I) < x ∧ x < (1 : I) ↔ ¬(x = 0 ∨ x = 1)
-    rw [lt_iff_le_and_ne, lt_iff_le_and_ne, and_iff_right (show 0 ≤ x from x.2.1),
-      and_iff_right (show x ≤ 1 from x.2.2), ne_comm, not_or]
+    rw [lt_iff_le_and_ne, lt_iff_le_and_ne, and_iff_right (show 0 ≤ x from x.property.1),
+      and_iff_right (show x ≤ 1 from x.property.2), ne_comm, not_or]
 
 /-- Stereographic projection and a product chart on the cube interior
 give the equivalence of pinned mapping spaces by collapse to the sphere. -/
@@ -152,7 +152,7 @@ private theorem model_loop [IsTopologicalGroup H] [MetrizableSpace H]
     (IsOpen.pathComponent _).stronglyLocallyContractibleSpace, inferInstance, a⟩
   · intro g
     obtain ⟨U, u, m, s, h⟩ := BasedPath.exists_local_section g.val g.property
-    exact ⟨_, u.preimage continuous_subtype_val, m, s.comp
+    exact ⟨_, u.preimage continuous_subtypeVal, m, s.comp
       ⟨fun x => ⟨x.val.val, x.property⟩, by fun_prop⟩, fun x => Subtype.ext (h _)⟩
   · have e : p.ker = (BasedPath.endpoint (G := H)).ker := by
       ext x
@@ -176,7 +176,7 @@ private theorem model_prod (prod : ∀ (X Y : Type) [TopologicalSpace X] [Topolo
     obtain ⟨u, o, m, a, ha⟩ := s x
     obtain ⟨v, o', m', b, hb⟩ := t y
     exact ⟨_, o.prod o', ⟨m, m'⟩,
-      ⟨fun z => (a ⟨z.1.1, z.2.1⟩, b ⟨z.1.2, z.2.2⟩), by fun_prop⟩,
+      ⟨fun z => (a ⟨z.val.1, z.property.1⟩, b ⟨z.val.2, z.property.2⟩), by fun_prop⟩,
       fun _ => Prod.ext (ha _) (hb _)⟩
   · let g : H × K ≃ₜ* p.ker × q.ker :=
       { e.toMulEquiv.prodCongr f.toMulEquiv with
@@ -186,9 +186,9 @@ private theorem model_prod (prod : ∀ (X Y : Type) [TopologicalSpace X] [Topolo
         z ∈ (p.prodMap q).ker ↔ z.1 ∈ p.ker ∧ z.2 ∈ q.ker :=
       Prod.ext_iff
     refine ⟨g.trans {
-      toFun := fun x => ⟨(x.1.1, x.2.1), (test _).mpr ⟨x.1.2, x.2.2⟩⟩
+      toFun := fun x => ⟨(x.1.val, x.2.val), (test _).mpr ⟨x.1.property, x.2.property⟩⟩
       invFun := fun y =>
-        (⟨y.1.1, ((test _).mp y.2).1⟩, ⟨y.1.2, ((test _).mp y.2).2⟩)
+        (⟨y.val.1, ((test _).mp y.property).1⟩, ⟨y.val.2, ((test _).mp y.property).2⟩)
       map_mul' := fun _ _ => rfl }⟩
 
 /-- A locally split model for the group of based maps from a four-sphere. -/

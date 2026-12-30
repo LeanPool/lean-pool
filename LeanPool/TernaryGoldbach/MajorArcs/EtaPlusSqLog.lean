@@ -546,13 +546,13 @@ theorem abs_mul_Ew_le (u : ℝ) : |u| * Ew u ≤ 0.37 := by
       have hsq : (s ^ 2 / 2) ^ 2 ≤ Real.exp (s ^ 2 / 2 - 1) ^ 2 := pow_le_pow_left₀ hp (by linarith)
         2
       have e1 : Real.exp (s ^ 2 / 2 - 1) ^ 2 * Real.exp (-s ^ 2) = Real.exp (-2) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; push_cast; ring
       have := Real.exp_pos (-s ^ 2)
       nlinarith
     have h4 : 4 * Real.exp (-2) * Real.exp (-1) ≤ 0.37 := by
       rw [mul_assoc, ← Real.exp_add]
       have : Real.exp (-2 + -1) = (Real.exp 1 ^ 3)⁻¹ := by
-        rw [← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_neg]; congr 1; norm_num
       rw [this]
       have : (2.7 : ℝ) ^ 3 ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) (by linarith) 3
       rw [mul_inv_le_iff₀ (by positivity)]; nlinarith
@@ -583,7 +583,7 @@ theorem integral_Ioi_etaO_sq_mul (f : ℝ → ℝ) :
     norm_num)]
 
 theorem exp_sq_eq (s : ℝ) : Real.exp (-s ^ 2) = Real.exp (-s ^ 2 / 2) ^ 2 := by
-  rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 theorem integral_gL_mul_W0 : ∫ u, gL u * W0 u = ∫ t in (0 : ℝ)..2, P0 t ^ 2 * 1 := by
   have e : (fun u => gL u * W0 u) = fun u => Real.exp u • (etaO (Real.exp u) ^ 2 * 1) := by

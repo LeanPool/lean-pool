@@ -108,7 +108,7 @@ theorem compact_convexHull (K : Set E) (hK : IsCompact K) :
       unfold bary
       exact continuous_finsetSum _ fun i _ =>
         ((Convexity.StdSimplex.continuous_weights_apply ℝ i).comp continuous_fst).smul
-          (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))
+          (continuous_subtypeVal.comp ((continuous_apply i).comp continuous_snd))
     have hrange : Set.range bary = convexHull ℝ K := by
       apply Set.Subset.antisymm
       · rintro _ ⟨p, rfl⟩

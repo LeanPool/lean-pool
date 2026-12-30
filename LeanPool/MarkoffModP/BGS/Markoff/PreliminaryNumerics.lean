@@ -75,12 +75,12 @@ theorem preliminaryDivisorMomentConstant_pos :
 
 /-- A fully elementary replacement for the paper's `10^532` threshold. -/
 def preliminaryStrongApproximationCutoff : ℕ :=
-  preliminaryStrongApproximationCutoffData.1
+  preliminaryStrongApproximationCutoffData.val
 
 theorem preliminaryStrongApproximationCutoff_eq :
     preliminaryStrongApproximationCutoff =
       2 ^ 1833 * (48 ^ 3 + 1) ^ 10 + 1 :=
-  preliminaryStrongApproximationCutoffData.2
+  preliminaryStrongApproximationCutoffData.property
 
 theorem preliminaryCutoff_gt_one :
     1 < preliminaryStrongApproximationCutoff := by

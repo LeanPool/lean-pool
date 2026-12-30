@@ -89,6 +89,7 @@ lemma IsGram.contDiffAt_adj (hg : IsGram g) (h : Gram F) :
 
 lemma IsGram.contDiffAt_trace (hg : IsGram g) :
     ContDiffAt ℝ n (Gram.trace (F := F)) g := by
+  change ContDiffAt ℝ n (fun k : Gram E ↦ Gram.trace (F := F) k) g
   unfold Gram.trace
   simp only [dite_eq_left (inferInstance : FiniteDimensional ℝ E)]
   refine ContDiffAt.sum fun i _ ↦ ContDiffAt.clm_comp ?_ contDiffAt_const

@@ -114,8 +114,9 @@ theorem cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_parent_bddAbove
         (D.card : ℝ) * descendantsAverage Q n F ≤ (D.card : ℝ) * B ^ 2 :=
       mul_le_mul_of_nonneg_left havg_le_Bsq hcard_nonneg
     have hdesc : (D.card : ℝ) * descendantsAverage Q n F = ∑ S ∈ D, F S := by
+      have hne : ((descendantsAtDepth Q n).card : ℝ) ≠ 0 := hcard_pos.ne'
       dsimp [descendantsAverage, D]
-      field_simp [ne_of_gt hcard_pos]
+      field_simp
     rwa [hdesc] at hmul
   have hterm_le_sum : F R ≤ ∑ S ∈ D, F S := by
     exact Finset.single_le_sum

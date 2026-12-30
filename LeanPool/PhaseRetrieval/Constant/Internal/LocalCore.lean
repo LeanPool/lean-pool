@@ -66,9 +66,9 @@ private lemma integral_Ioo_eq_T_smul_haar
   rw [integral_Ioo_eq_addCircle, integral_addCircle_volume_eq_smul_haar]
 
 private lemma fourier_mk_eq_exp (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
     Complex.exp (Complex.I * ↑n * ↑θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   have harg : (2 * ↑π * Complex.I * ↑n * ↑θ / T : ℂ) = Complex.I * ↑n * ↑θ := by
     rw [show (T : ℂ) = (2 * Real.pi : ℝ) by simp [T]]
     field_simp [Real.pi_ne_zero]
@@ -86,7 +86,7 @@ private lemma cos_add_sin_mul_I_pow (θ : ℝ) (n : ℕ) :
       Complex.exp (Complex.I * ↑(n : ℤ) * ↑θ) := by
   rw [cos_add_sin_mul_I]
   rw [show Complex.I * ↑(n : ℤ) * ↑θ = ↑n * (Complex.I * ↑θ) from by push_cast; ring]
-  rw [Complex.exp_nat_mul]
+  rw [Complex.exp_natCast_mul]
 
 private lemma polarCoord_symm_pow (r θ : ℝ) (n : ℕ) :
     (Complex.polarCoord.symm (r, θ) : ℂ) ^ n =
@@ -104,13 +104,15 @@ private lemma polyEval_polar_eq_polyEvalCircle {D : ℕ} (a : Fin D → ℂ)
   ring
 
 private lemma integral_fourier_eq_zero (n : ℤ) (hn : n ≠ 0) :
-    ∫ t : AddCircle T, (fourier n) t ∂AddCircle.haarAddCircle = 0 := by
-  have h : fourierCoeff (fun t => (fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) (-n) = 0 := by
-    rw [show (fun t => (fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) =
-        (fourier 0 : C(AddCircle T, ℂ)) from rfl, fourierCoeff_fourier]
+    ∫ t : AddCircle T, (AddCircle.fourier n) t ∂AddCircle.haarAddCircle = 0 := by
+  have h : AddCircle.fourierCoeff (fun t => (AddCircle.fourier (0 : ℤ) : C(AddCircle T, ℂ)) t)
+      (-n) = 0 := by
+    rw [show (fun t => (AddCircle.fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) =
+        (AddCircle.fourier 0 : C(AddCircle T, ℂ)) from rfl, AddCircle.fourierCoeff_fourier]
     simp [Pi.single, Function.update, hn]
-  rw [fourierCoeff] at h
-  simp_all only [ne_eq, neg_neg, fourier_apply, zero_smul, AddCircle.toCircle_zero, Circle.coe_one,
+  rw [AddCircle.fourierCoeff] at h
+  simp_all only [ne_eq, neg_neg, AddCircle.fourier_apply, zero_smul, AddCircle.toCircle_zero,
+      Circle.coe_one,
     smul_eq_mul, mul_one]
 
 private lemma integral_polyEvalCircle_eq_zero {D : ℕ} (a : Fin D → ℂ) (r : ℝ) :
@@ -118,7 +120,7 @@ private lemma integral_polyEvalCircle_eq_zero {D : ℕ} (a : Fin D → ℂ) (r :
   unfold polyEvalCircle
   rw [integral_finsetSum _ (fun k _ => by
     exact
-      (((fourier ((k.val + 1 : ℕ) : ℤ)) : C(AddCircle T, ℂ)).continuous.const_mul
+      (((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ)) : C(AddCircle T, ℂ)).continuous.const_mul
       (a k * (r : ℂ) ^ (k.val + 1))).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _))]
   apply Finset.sum_eq_zero
@@ -126,15 +128,15 @@ private lemma integral_polyEvalCircle_eq_zero {D : ℕ} (a : Fin D → ℂ) (r :
   have hne : (((k.val + 1 : ℕ) : ℤ) ≠ 0) := by exact_mod_cast Nat.succ_ne_zero k.val
   calc
     ∫ t : AddCircle T,
-        a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t
+        a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t
           ∂AddCircle.haarAddCircle
         = (a k * (r : ℂ) ^ (k.val + 1)) *
-            ∫ t : AddCircle T, fourier ((k.val + 1 : ℕ) : ℤ) t
+            ∫ t : AddCircle T, AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t
               ∂AddCircle.haarAddCircle := by
             exact
                                          integral_const_mul
               (a k * (r : ℂ) ^ (k.val + 1))
-              (fun t : AddCircle T => (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
+              (fun t : AddCircle T => (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
     _ = 0 := by rw [integral_fourier_eq_zero _ hne, mul_zero]
 
 private lemma cont_integrable_circle {f : AddCircle T → ℂ} (hf : Continuous f) :
@@ -150,7 +152,7 @@ private lemma continuous_polyEvalCircle {D : ℕ} (a : Fin D → ℂ) (r : ℝ) 
   unfold polyEvalCircle
   apply continuous_finsetSum
   intro k hk
-  exact continuous_const.mul (fourier _).continuous
+  exact continuous_const.mul (AddCircle.fourier _).continuous
 
 private lemma integral_re_polyEvalCircle_eq_zero {D : ℕ} (a : Fin D → ℂ) (r : ℝ) :
     ∫ t : AddCircle T, (polyEvalCircle a r t).re ∂AddCircle.haarAddCircle = 0 := by
@@ -254,7 +256,7 @@ private lemma continuous_polyEvalCircle_comp {D : ℕ} (a : Fin D → ℂ) :
   intro k hk
   exact Continuous.mul (Continuous.mul continuous_const
     ((continuous_ofReal.comp continuous_fst).pow _))
-    ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+    ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
       (continuous_mk_addCircle.comp continuous_snd))
 
 private lemma continuous_polyEval {D : ℕ} (a : Fin D → ℂ) :
@@ -283,11 +285,12 @@ private lemma norm_polyEvalCircle_le {D : ℕ} (a : Fin D → ℂ) (r : ℝ) (t 
     ‖polyEvalCircle a r t‖ ≤ ∑ k : Fin D, ‖a k‖ * |r| ^ (k.val + 1) := by
   unfold polyEvalCircle
   calc
-    ‖∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t‖
-        ≤ ∑ k : Fin D, ‖a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t‖ :=
+    ‖∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t‖
+        ≤ ∑ k : Fin D, ‖a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t‖ :=
           norm_sum_le _ _
     _ ≤ ∑ k : Fin D, ‖a k‖ * |r| ^ (k.val + 1) := by
-          simp_all only [Nat.cast_add, Nat.cast_one, fourier_apply, fourier_add', natCast_zsmul,
+          simp_all only [Nat.cast_add, Nat.cast_one, AddCircle.fourier_apply,
+              AddCircle.fourier_add', natCast_zsmul,
             one_smul, Complex.norm_mul, norm_pow, norm_real, norm_eq_abs, Circle.norm_coe, mul_one,
             Std.le_refl]
 
@@ -325,7 +328,7 @@ private lemma integrableOn_polar_norm {D : ℕ} (a : Fin D → ℂ) :
       apply Continuous.mul
       · exact (continuous_norm.comp (continuous_finsetSum _ (fun k _ =>
           Continuous.mul (Continuous.mul continuous_const continuous_const)
-            ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+            ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
               continuous_mk_addCircle)))).pow 2
       · exact continuous_const
     exact (hcont_theta.continuousOn.integrableOn_compact isCompact_Icc).mono_set
@@ -387,7 +390,7 @@ private lemma integrableOn_polar_norm {D : ℕ} (a : Fin D → ℂ) :
                 apply Continuous.mul
                 · exact (continuous_norm.comp (continuous_finsetSum _ (fun k _ =>
                     Continuous.mul (Continuous.mul continuous_const continuous_const)
-                      ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+                      ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
                         continuous_mk_addCircle)))).pow 2
                 · exact continuous_const
               exact hcont_y.continuousOn.integrableOn_compact isCompact_Icc

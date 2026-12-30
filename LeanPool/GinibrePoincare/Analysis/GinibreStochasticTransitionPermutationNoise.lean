@@ -91,7 +91,7 @@ theorem ginibreBrownian_continuous_noise_family_law_eq {Ω : Type*} [MeasurableS
   have hYL : (fun ω => ginibreConfigurationBrownianNoise n B α ω) =ᵐ[P]
       (fun ω t => (Y ω).val t) :=
     (ginibreBrownianFullContinuousNoise_ae n _ P hB α).mono fun ω hω => (funext hω).symm
-  have hval : Continuous (fun f : GinibreContinuousNoise n => f.val) := continuous_subtype_val
+  have hval : Continuous (fun f : GinibreContinuousNoise n => f.val) := continuous_subtypeVal
   have hCM : P.map (fun ω => (X ω).val) = P.map (fun ω => (Y ω).val) := by
     apply continuousMap_law_eq_of_whole_path_law_eq P (fun ω => (X ω).val) (fun ω => (Y ω).val)
       (hval.measurable.comp hX) (hval.measurable.comp hY)
@@ -123,7 +123,7 @@ theorem ginibreContinuousNoisePermute_continuous {n : ℕ} (σ : ParticlePermuta
     Continuous (ginibreContinuousNoisePermute σ) := by
   apply Continuous.subtype_mk
   exact ((⟨ginibreParticlePermutationCLM σ, (ginibreParticlePermutationCLM σ).continuous⟩ :
-    C(Configuration n, Configuration n)).continuous_postcomp).comp continuous_subtype_val
+    C(Configuration n, Configuration n)).continuous_postcomp).comp continuous_subtypeVal
 
 theorem ginibreBrownian_relabel_independent {Ω : Type*} [MeasurableSpace Ω] {n : ℕ}
     (σ : ParticlePermutation n) (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (P : Measure Ω)

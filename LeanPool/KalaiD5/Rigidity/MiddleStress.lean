@@ -56,7 +56,7 @@ theorem finrank_le_natCard_rank_four_ge_add_two {P : Set E} (hP : PolytopeSet P)
   let top : Face P := ⟨P, IsFaceOf.self hP.convex⟩
   have hTtop : T ≤ top := T.isFaceOf.isExtreme.subset
   have hTne : (T : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hPne : P.Nonempty := hTne.mono T.isFaceOf.isExtreme.subset
   have htop : top.rank = Module.finrank ℝ (vectorSpan ℝ P) + 1 :=
@@ -70,12 +70,12 @@ theorem finrank_le_natCard_rank_four_ge_add_two {P : Set E} (hP : PolytopeSet P)
     change Ytop.rank + T.rank = top.rank at hrk
     omega
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
     let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-    have : Ψ.symm topY ≤ ⟨top, hTtop, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨top, hTtop, le_rfl⟩ := (Ψ.symm topY).property.2
     have h2 : topY ≤ Ytop := by
       simpa using Ψ.monotone this
     exact h2
@@ -84,15 +84,15 @@ theorem finrank_le_natCard_rank_four_ge_add_two {P : Set E} (hP : PolytopeSet P)
   have hcard := hY.finrank_vectorSpan_add_one_le_ncard (hYtopY ▸ hYne)
   have hq : Nat.card {R : Face P // T ≤ R ∧ R.rank = 4} = (Set.extremePoints ℝ Y).ncard := by
     rw [← hY.natCard_rank_eq_one]
-    let e₁ : {R : Face P // T ≤ R ∧ R.rank = 4} ≃ {H : Set.Icc T top // H.1.rank = 4} :=
-      { toFun := fun R ↦ ⟨⟨R.1, R.2.1, R.1.isFaceOf.isExtreme.subset⟩, R.2.2⟩
-        invFun := fun H ↦ ⟨H.1.1, H.1.2.1, H.2⟩
+    let e₁ : {R : Face P // T ≤ R ∧ R.rank = 4} ≃ {H : Set.Icc T top // H.val.rank = 4} :=
+      { toFun := fun R ↦ ⟨⟨R.val, R.property.1, R.val.isFaceOf.isExtreme.subset⟩, R.property.2⟩
+        invFun := fun H ↦ ⟨H.val.val, H.val.property.1, H.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
     refine Nat.card_congr (e₁.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ ?_))
     have := hΨ H
-    change (Ψ H).rank + T.rank = H.1.rank at this
-    change H.1.rank = 4 ↔ (Ψ H).rank = 1
+    change (Ψ H).rank + T.rank = H.val.rank at this
+    change H.val.rank = 4 ↔ (Ψ H).rank = 1
     omega
   omega
 
@@ -111,7 +111,7 @@ theorem two_mul_mul_le_toricTau {P : Set E} (hP : PolytopeSet P) (hfull : FullDi
   have hdP : finrank ℝ (vectorSpan ℝ P) = 5 := by rw [hspan, finrank_top, h5]
   obtain ⟨a, ha⟩ := ApexChoice.exists_isAntipodal hP hc (by omega)
   have hne : (T : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hTP : (T : Set E) ≠ P := by
     intro h
@@ -164,34 +164,34 @@ theorem finsum_mul_eq_zero_of_toricTau_eq_zero {P : Set E} (hP : PolytopeSet P) 
     (hc : CentralAt 0 P) (h5 : Module.finrank ℝ E = 5)
     (h : toricTau P = 0 ∨ toricTau (polar P) = 0) :
     ∑ᶠ C : {C : Face P // C.rank = 3},
-      (((Set.extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) *
-        ((Nat.card {R : Face P // C.1 ≤ R ∧ R.rank = 4} : ℤ) - 3) = 0 := by
+      (((Set.extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) *
+        ((Nat.card {R : Face P // C.val ≤ R ∧ R.rank = 4} : ℤ) - 3) = 0 := by
   have hspan : vectorSpan ℝ P = ⊤ := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top]
   have hdP : finrank ℝ (vectorSpan ℝ P) = 5 := by rw [hspan, finrank_top, h5]
   refine finsum_eq_zero_of_forall_eq_zero fun C ↦ ?_
-  have hne : (C.1 : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
-    have := C.2
+  have hne : (C.val : Set E).Nonempty := by
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
+    have := C.property
     omega
-  have hp : 3 ≤ (Set.extremePoints ℝ (C.1 : Set E)).ncard := by
-    have h1 : finrank ℝ (vectorSpan ℝ (C.1 : Set E)) + 1 ≤
-        (Set.extremePoints ℝ (C.1 : Set E)).ncard :=
-      (C.1.isFaceOf.polytopeSet hP).finrank_vectorSpan_add_one_le_ncard hne
-    have h2 := Face.rank_eq_finrank_vectorSpan_add_one C.1 hne
-    have := C.2
+  have hp : 3 ≤ (Set.extremePoints ℝ (C.val : Set E)).ncard := by
+    have h1 : finrank ℝ (vectorSpan ℝ (C.val : Set E)) + 1 ≤
+        (Set.extremePoints ℝ (C.val : Set E)).ncard :=
+      (C.val.isFaceOf.polytopeSet hP).finrank_vectorSpan_add_one_le_ncard hne
+    have h2 := Face.rank_eq_finrank_vectorSpan_add_one C.val hne
+    have := C.property
     omega
-  have hq : 3 ≤ Nat.card {R : Face P // C.1 ≤ R ∧ R.rank = 4} := by
-    have := finrank_le_natCard_rank_four_ge_add_two hP C.1 C.2
+  have hq : 3 ≤ Nat.card {R : Face P // C.val ≤ R ∧ R.rank = 4} := by
+    have := finrank_le_natCard_rank_four_ge_add_two hP C.val C.property
     omega
-  have hnn : 0 ≤ (((Set.extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) *
-      ((Nat.card {R : Face P // C.1 ≤ R ∧ R.rank = 4} : ℤ) - 3) :=
+  have hnn : 0 ≤ (((Set.extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) *
+      ((Nat.card {R : Face P // C.val ≤ R ∧ R.rank = 4} : ℤ) - 3) :=
     mul_nonneg (by omega) (by omega)
-  have hle : 2 * ((((Set.extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) *
-      ((Nat.card {R : Face P // C.1 ≤ R ∧ R.rank = 4} : ℤ) - 3)) ≤ 0 := by
+  have hle : 2 * ((((Set.extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) *
+      ((Nat.card {R : Face P // C.val ≤ R ∧ R.rank = 4} : ℤ) - 3)) ≤ 0 := by
     rcases h with h | h
-    · exact (two_mul_mul_le_toricTau hP hfull hc h5 C.1 C.2).trans h.le
-    · exact (two_mul_mul_le_toricTau_polar hP hfull hc h5 C.1 C.2).trans h.le
+    · exact (two_mul_mul_le_toricTau hP hfull hc h5 C.val C.property).trans h.le
+    · exact (two_mul_mul_le_toricTau_polar hP hfull hc h5 C.val C.property).trans h.le
   omega
 
 end PolytopeSet

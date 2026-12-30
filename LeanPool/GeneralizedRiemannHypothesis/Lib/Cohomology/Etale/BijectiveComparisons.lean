@@ -41,7 +41,7 @@ with kernel K such that the connecting map Ext^n(K,F) → Ext^{n+1}(M,F) is surj
 F and n. -/
 lemma exists_acyclic_cover M : ∃ ι, ∃ (c : ι → C) (g : freeAb (sigma (reprBy <| c ·)) ⟶ M)
     (h : (kerComplex g).ShortExact), ∀ F n, Surjective ((contravariant h F).δ n) :=
-  ⟨Σ _, _, _, (freeAb.homEquiv ..).2 (sigma.desc (pointMap ·.2)),
+  ⟨Σ _, _, _, (freeAb.homEquiv ..).invFun (sigma.desc (pointMap ·.2)),
   kerComplex_shortExact (⟨.of ⟨⟨·, _⟩, _⟩, (homReprEquiv ..).right_inv ·⟩),
   fun _ _ _ ↦ (exact_delta_f ..).1 ((H.sigma_bijective ..).1 (by simp [eq_zero_of_projective]))⟩
 
@@ -64,7 +64,7 @@ lemma H.pi_bijective n : Bijective fun x i ↦ push N (π F i) n x := by
 variable {C : _} [Category C] {Y E W V : C ⥤ Type 1} {p : E ⟶ Y} {u : W ⟶ Y} {q : V ⟶ W} {v}
 
 lemma IsCohomEquiv.of_bijective {F} (h : AllBijective (p ·)) : IsCohomEquiv F (freeAb.map p) :=
-  of_isIso (freeAb.map (isoOfAppBijective p h).1)
+  of_isIso (freeAb.map (isoOfAppBijective p h).hom)
 
 @[local simp] lemma isPullback_iff : IsPullback v q p u ↔ (∀ B z, p B (v B z) = u B
     (q B z)) ∧ ∀ B w x, p B x = u B w → ∃! z, q B z = w ∧ v B z = x := by
@@ -74,7 +74,7 @@ lemma isPullback_fibreProd : IsPullback (snd u p) (fst ..) p u := by
   simp_all [fibreProd, fst, snd, ExistsUnique]
 
 lemma isPullback_cech {m} : IsPullback (proj p _ 0) (Y := cech ..) { app _ := ↾fun e ↦
-    ⟨(e.1 ·.succ), by grind⟩ } p (proj p m 0 ≫ p) := by simpa [cech, proj, ExistsUnique]
+    ⟨(e.val ·.succ), by grind⟩ } p (proj p m 0 ≫ p) := by simpa [cech, proj, ExistsUnique]
       using ⟨by tauto, fun _ a _ x _ ↦ ⟨cons x a, by simp_all [funext_iff, forall_fin_succ]⟩⟩
 
 open Abelian Functor Subfunctor Ext H IsCohomEquiv ConcreteCategory Arrow BijectiveUpTo sigma
@@ -103,7 +103,8 @@ lemma pointMap_comp y (p : E ⟶ Y) : pointMap y ≫ p =
 lemma projective_and_eval_bijective F {B} z (hz : AllBijective (pointMap z ·)) :
   Projective (freeAb Y) ∧ Bijective
   (· B (.of z) : (freeAb Y ⟶ F) → _) := let e := freeAb.mapIso (isoOfAppBijective _ hz).symm
-  Y.map_id_apply B z ▸ ⟨e.retract.projective, (e.homFromEquiv.trans (homReprEquiv ..).1).bijective⟩
+  Y.map_id_apply B z ▸ ⟨e.retract.projective,
+      (e.homFromEquiv.trans (homReprEquiv ..).toEquiv).bijective⟩
 
 lemma pointMap_id_bijective_of_fullyFaithful (ψ : C ⥤ C') [ψ.Full] [ψ.Faithful] c :
   AllBijective (@pointMap _ _ (ψ ⋙ reprBy _) c ⟨𝟙 _⟩ ·) := fun _ ↦
@@ -167,8 +168,9 @@ lemma bijectiveUpTo_of_cech_pred (hp : IsCover F p) (hp' : IsCover F' p') (hv :
   c.IsBijective (freeAbMap v)) (H : ∀ m, BijectiveUpTo (c.pull (freeAbMap (Y := cech p m) (Y' :=
   cech p' m) ((cechFunctor m).map (homMk' v u w.symm))) ·) (r - 1)) : BijectiveUpTo (c.pull
   (freeAbMap u) ·) r := (congr hp hp' map_pull_eq_pull_map).2 (cech_descent_step leftToRight
-  (c.devissage ((whiskeringLeft ..) (toArrowFunctor (.mk p))) ((whiskeringLeft ..).2
-  (toArrowFunctor.2 (homMk' v u w.symm)))).1 (forall_bijective_iff_bijectiveUpTo.1 hv r) H)
+  (c.devissage ((whiskeringLeft ..) (toArrowFunctor (.mk p))) ((whiskeringLeft ..).map
+  (toArrowFunctor.map (homMk' v u w.symm)))).toStepwiseFourLemma
+  (forall_bijective_iff_bijectiveUpTo.1 hv r) H)
 
 /-- Let v: E' → E∘φ be the pull-back of u: Y' → Y∘φ along t: E → Y. If for all x ∈ E(A) the
 comparison is bijective along the fibre of u over t(x): h_A → Y, it is bijective along v. -/
@@ -179,18 +181,20 @@ lemma isBijective_of_fibres t (s : IsPullback v p' (whiskerLeft _ t) u) (h : ∀
   induction r generalizing Y Y' E E'
   · tauto
   rename_i r ih
-  let p := desc (ι := E.Elements) (pointMap ·.2)
+  let p := desc (ι := E.Elements) (pointMap ·.val)
   have k A x := (pointMap_comp x t ▸ h A x).precomp_of_bijective _
     ((isPullback_fibreProd (p := whiskerLeft _ (pointMap
     x)).paste_vert s).isoIsPullback_hom_fst _ _ isPullback_fibreProd) (app _ · |>.toEquiv.bijective)
-  let q := desc fun x : E.Elements ↦ fst v (whiskerLeft _ (pointMap x.2))
+  let q := desc fun x : E.Elements ↦ fst v (whiskerLeft _ (pointMap x.val))
   exact bijectiveUpTo_of_cech_pred (by ext _ ⟨_, ⟨⟩⟩; tauto) (isCover p fun _ y ↦ (⟨⟨⟨y⟩, ⟨𝟙 _⟩⟩,
     E.map_id_apply ..⟩)) (isCover q (⟨⟨⟨v · ·⟩, ⟨_, ⟨_⟩⟩, (E.map_id_apply ..).symm⟩, rfl⟩))
     (fun n ↦ (bijective_iff_of_comm_sq (fun _ ↦ funext fun _ ↦ (map_pull_eq_pull_map ..).symm)
-    (sigma_bijective ..) (sigma_bijective ..)).2 (.piMap (k _ ·.2 n))) (v := desc fun x ↦
+    (sigma_bijective ..) (sigma_bijective ..)).2 (.piMap (k _ ·.val n))) (v := desc fun x ↦
     snd .. ≫ whiskerLeft _ (ι _ x)) fun _ ↦ ih (p' := proj .. ≫ q) (proj .. ≫
-    p) (isPullback_iff.2 ⟨fun _ ↦ (·.1 0 |>.2.2.symm), fun _ _ g e ↦ ⟨⟨(⟨_, ⟨_, _⟩, e ▸ g.2 0 ·⟩),
-    by tauto⟩, by tauto, by rintro z ⟨⟨⟩, ⟨⟩⟩; congrm ⟨(⟨_, ⟨$(z.2 · 0), _⟩, _⟩), _⟩⟩⟩) (k · ∘' _))
+    p) (isPullback_iff.2 ⟨fun _ ↦ (·.val 0 |>.2.property.symm),
+        fun _ _ g e ↦ ⟨⟨(⟨_, ⟨_, _⟩, e ▸ g.property 0 ·⟩),
+    by tauto⟩, by tauto, by rintro z ⟨⟨⟩, ⟨⟩⟩; congrm ⟨(⟨_, ⟨$(z.property · 0), _⟩,
+                              _⟩), _⟩⟩⟩) (k · ∘' _))
 
 variable (c u) in
 /-- For all y ∈ Y(A), the pairs (z ∈ Y'(D), f: A → φD) with u(z) = f(y) have a universal member
@@ -204,7 +208,7 @@ lemma HasUnivPoints.isBijective_of_isPullback (h : c.HasUnivPoints u) w t (s :
   IsPullback v w (whiskerLeft _ t) u) : c.IsBijective (freeAbMap v) := isBijective_of_fibres t
   s fun _ _ ↦ let ⟨_, x, _, e, H, b⟩ := h ..
   isBijective_of_repr ⟨(x, _), e⟩ (fun D ↦ .of_existsUnique _ ((Equiv.ulift.existsUnique_congr
-  fun _ ↦ ⟨by bound, fun ⟨a, b⟩ ↦ congr(⟨($a, ⟨$b⟩), _⟩)⟩).2 <| H D _ _ ·.2)) b
+  fun _ ↦ ⟨by bound, fun ⟨a, b⟩ ↦ congr(⟨($a, ⟨$b⟩), _⟩)⟩).2 <| H D _ _ ·.property)) b
 
 /-- If for each y ∈ Y(A) the pairs (z ∈ Y'(D), f: A → φD) with u(z) = f(y) have a universal
 member (x, s: A → φB) with β∘F(s): F(A) → F'(B) bijective, then H^n(Y,F) → H^n(Y',F') is
@@ -224,14 +228,14 @@ lemma HasUnivPoints.isCohomEquiv_incl_iff (h : c.HasUnivPoints u) U {S} (e : S =
   (h.isBijective _) ∘' h.isBijective_subfunctor U)
 
 lemma isBijective_of_adj {U} (a : φ ⊣ U) : IsBijective (F := φ ⋙ F) ⟨U,
-  whiskerRight a.2 F⟩ (freeAbMap (𝟙 (U ⋙ Y'))) := HasUnivPoints.isBijective
-  fun A y ↦ ⟨_, _, a.1 A, rfl, fun _ _ f _ ↦ ((a.homEquiv ..).bijective.existsUnique f).imp (by
+  whiskerRight a.counit F⟩ (freeAbMap (𝟙 (U ⋙ Y'))) := HasUnivPoints.isBijective
+  fun A y ↦ ⟨_, _, a.unit A, rfl, fun _ _ f _ ↦ ((a.homEquiv ..).bijective.existsUnique f).imp (by
   aesop (add simp a.homEquiv_unit)), by simpa [← map_comp_apply] using! bijective_id⟩
 
 include w e e'
 
 lemma bijectiveUpTo_congr : BijectiveUpTo (c.pull (freeAbMap u) ·) r ↔ BijectiveUpTo
-  (c.pull (freeAbMap v) ·) r := congr e e' (map_pull_eq_pull_map (freeAb.map_commSq ⟨w⟩).1)
+  (c.pull (freeAbMap v) ·) r := congr e e' (map_pull_eq_pull_map (freeAb.map_commSq ⟨w⟩).w)
 
 lemma isBijective_congr : c.IsBijective (freeAbMap u) ↔ c.IsBijective (freeAbMap v) := by simp_all
   [IsBijective, forall_bijective_iff_bijectiveUpTo, bijectiveUpTo_congr w]

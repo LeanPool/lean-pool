@@ -196,7 +196,7 @@ noncomputable def limEntry (hext : ∀ j ϑ, (ρ j ϑ).Extends (ρ (j + 1) ϑ)) 
     ((stageEntry ρ junk k 0 ϑ).data,
       ⟨(stagePath_isChain hext junk ϑ h.1).limPath (LimGood.nnreal junk h.2),
         unitJumps_limPath (stagePath_isChain hext junk ϑ h.1) (LimGood.nnreal junk h.2)
-          (fun j => (stageEntry ρ junk k j ϑ).2.2)⟩)
+          (fun j => (stageEntry ρ junk k j ϑ).2.property)⟩)
   else junk
 
 /-- The limit record `Φ(ϑ)` of measurability of record functionals (e) on `Θ_0` , and the empty

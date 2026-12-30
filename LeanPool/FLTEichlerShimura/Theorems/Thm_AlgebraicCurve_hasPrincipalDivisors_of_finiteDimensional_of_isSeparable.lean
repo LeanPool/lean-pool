@@ -156,7 +156,7 @@ theorem sum_smul_apply_eq_ord_prod {f : F'} (hf : f ≠ 0)
     (∑ σ : F' ≃ₐ[F] F', (AlgEquiv.restrictScalars K σ) • D) w
       = w.ord (∏ σ : F' ≃ₐ[F] F', σ f) := by
   classical
-  rw [Place.ord_prod' w _ _ (fun σ _ => by simpa using hf), Finset.sum_apply']
+  rw [Place.ord_prod' w _ _ (fun σ _ => by simpa using hf), sum_apply]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [Divisor.smul_apply, hD]
   have h := Place.ord_smul (AlgEquiv.restrictScalars K σ)

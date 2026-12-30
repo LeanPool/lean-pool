@@ -41,6 +41,38 @@ namespace PoissonDeclumping.Bridge
 
 open Lukasiewicz PlaneTree Cyclic
 
+private theorem forest_fringe_prefix_local {ts : List PlaneTree}
+    (ih : ∀ t ∈ ts, ∀ (i : ℕ) (hi : i < t.fringeTrees.length),
+      (t.fringeTrees[i]).dfsSeq <+: t.dfsSeq.drop i)
+    (i : ℕ) (hi : i < (ts.flatMap fringeTrees).length) :
+    ((ts.flatMap fringeTrees)[i]).dfsSeq <+: (forestSeq ts).drop i := by
+  induction ts generalizing i with
+  | nil => simp at hi
+  | cons t ts ihl =>
+    have hlt : t.dfsSeq.length = t.fringeTrees.length := length_dfsSeq t
+    simp only [List.flatMap_cons, forestSeq_cons] at hi ⊢
+    rcases lt_or_ge i t.fringeTrees.length with hit | hit
+    · rw [List.getElem_append_left hit, List.drop_append_of_le_length (by omega)]
+      exact (ih t (by simp) i hit).trans (List.prefix_append _ _)
+    · rw [List.getElem_append_right hit, List.drop_append, List.drop_eq_nil_of_le (by omega),
+        List.nil_append, hlt]
+      exact ihl (fun u hu => ih u (by simp [hu])) _ _
+
+private theorem dfsSeq_fringeTrees_prefix_local (T : PlaneTree) (i : ℕ)
+    (hi : i < T.fringeTrees.length) :
+    (T.fringeTrees[i]).dfsSeq <+: T.dfsSeq.drop i := by
+  induction T using induction_children generalizing i with
+  | step T ih =>
+    cases T with
+    | node ts =>
+      cases i with
+      | zero => simp
+      | succ i =>
+        simp only [fringeTrees_node, List.getElem_cons_succ, dfsSeq_node, List.drop_succ_cons]
+        simp only [fringeTrees_node, List.length_cons] at hi
+        exact forest_fringe_prefix_local
+          (fun t ht => ih t (by simpa using ht)) i (by omega)
+
 /-- `P(T(X_1, …, X_N) ∈ A) ≤ P(𝒯 ∈ A)`: the first tree encoded by the walk is a Bienaymé tree
 (cut at size `N`). -/
 theorem walkVecLaw_ofSeq_mem_le (μ : PMF ℕ) (N : ℕ) (A : Set PlaneTree) :
@@ -106,7 +138,8 @@ theorem walkVecLaw_firstMarked_pair_le (μ : PMF ℕ) (G : PlaneTree → Prop) {
       FirstMarked G M ((List.ofFn ω).drop ℓ)} ⊆
       {ω | ∃ T ∈ Aℓ, ofSeq (List.ofFn ω) = some T} ∪ ⋃ j ∈ Finset.Icc 1 ℓ, F j := by
     rintro ω ⟨h1, h2⟩
-    obtain ⟨T, hT, -, hG⟩ := firstMarked_iff.mp h1
+    obtain ⟨_, _, _, T, hT, hG⟩ := h1
+    have hz := zeta_eq_of_ofSeq_eq_some hT
     have hz := zeta_eq_of_ofSeq_eq_some hT
     obtain ⟨hz1, -, -, -⟩ := zeta_eq_some_iff.mp hz
     rcases le_or_gt T.vertexCount ℓ with hle | hgt
@@ -119,7 +152,7 @@ theorem walkVecLaw_firstMarked_pair_le (μ : PMF ℕ) (G : PlaneTree → Prop) {
     · left
       have hi : ℓ < T.fringeTrees.length := hgt
       refine ⟨T, ⟨hgt, hG, T.fringeTrees[ℓ]'hi, List.getElem?_eq_getElem hi, ?_⟩, hT⟩
-      obtain ⟨y, hy⟩ := dfsSeq_fringeTrees_prefix T ℓ hi
+      obtain ⟨y, hy⟩ := dfsSeq_fringeTrees_prefix_local T ℓ hi
       obtain ⟨m, hzm, hTd⟩ := ofSeq_eq_some_iff.mp hT
       have hm : m = T.vertexCount := by
         rw [hz] at hzm
@@ -133,7 +166,7 @@ theorem walkVecLaw_firstMarked_pair_le (μ : PMF ℕ) (G : PlaneTree → Prop) {
           List.take_append_drop]
       have hU : ofSeq ((List.ofFn ω).drop ℓ) = some (T.fringeTrees[ℓ]'hi) := by
         rw [hdrop, ofSeq_dfsSeq_append]
-      obtain ⟨T', hT', -, hG'⟩ := firstMarked_iff.mp h2
+      obtain ⟨_, _, _, T', hT', hG'⟩ := h2
       rw [hU, Option.some.injEq] at hT'
       exact hT' ▸ hG'
   have hFj : ∀ j ∈ Finset.Icc 1 ℓ, walkVecLaw μ N (F j) =

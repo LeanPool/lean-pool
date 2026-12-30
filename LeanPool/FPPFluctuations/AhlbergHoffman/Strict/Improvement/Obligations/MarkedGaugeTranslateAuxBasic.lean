@@ -116,8 +116,8 @@ theorem forwardExcess_translateWalk (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : C
   refine Finset.sum_congr rfl fun k _ => ?_
   congr 2
   refine congrArg ω (Subtype.ext ?_)
-  change Sym2.map (· + z) s(p.1.1 k + s, p.1.1 (k + 1) + s) =
-    s(p.1.1 k + (s + z), p.1.1 (k + 1) + (s + z))
+  change Sym2.map (· + z) s(p.val.1 k + s, p.val.1 (k + 1) + s) =
+    s(p.val.1 k + (s + z), p.val.1 (k + 1) + (s + z))
   simp [add_assoc]
 
 /-- The walk of a copy in a translated world is the translate of the walk of the shifted copy in the

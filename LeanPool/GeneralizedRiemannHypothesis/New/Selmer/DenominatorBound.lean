@@ -38,12 +38,14 @@ of E such that
 cyc(γ)^a − 1 divides ℓ^h in ℤ_ℓ for all 0 < a < t. -/
 lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h ≤ padicValNat ℓ
   D.chosenGroupOrder, (ℓ ≤ D.h₂ ^ 2 ∨ h = 0) ∧ ∃ γ : AbsGal D, ∀ a ∈ Set.Ioo 0 D.t, (cycChar Ω ℓ γ ^
-  a).1 - 1 ∣ ℓ ^ h := if l : D.h₂ ^ 2 < ℓ then IsCyclic.exists_ofOrder_eq_natCard.elim fun b hb ↦
+  a).val - 1 ∣ ℓ ^ h := if l : D.h₂ ^ 2 < ℓ then IsCyclic.exists_ofOrder_eq_natCard.elim fun b hb ↦
   (exists_inertia_cycChar_eq (valuation_comap_intQpBar_lt_one
-  (IsAlgClosed.lift (R := ℚ)).1) (ZMod.val_coe_unit_coprime b).symm).elim fun γ i ↦ ⟨0, bot_le,
-  .inr rfl, {γ with commutes' x := D.algebraMap_mem_cycloField x ⟨γ, cycCharMod_of_mem_inertiaGroup
+  (IsAlgClosed.lift (R := ℚ)).toRingHom) (ZMod.val_coe_unit_coprime b).symm).elim fun γ i ↦
+  ⟨0, bot_le,
+  .inr rfl,
+  .ofCommutes γ.toRingEquiv fun x ↦ D.algebraMap_mem_cycloField x ⟨γ, cycCharMod_of_mem_inertiaGroup
   i.1 ((Nat.coprime_of_lt_prime out (D.nat_le_of_hasLogBound.trans_lt l) Fact.out).valuation_eq_one
-  (valuation_comap_intQpBar_lt_one _))⟩}, fun a h ↦ (IsUnit.of_map toZMod _ (by
+  (valuation_comap_intQpBar_lt_one _))⟩, fun a h ↦ (IsUnit.of_map toZMod _ (by
     erw [val_pow_eq_pow_val, i.2]
     simpa using pow_ne_one_of_lt_orderOf h.1.ne' (by grind [orderOf_units, Nat.card_units,
       Nat.card_zmod, Nat.le_self_pow]))).dvd⟩ else (exists_chosen_notMem_placesDividing D ℓ).elim
@@ -79,11 +81,11 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     X).symm.subst (smul_mem _ _ (subset_span m))
   have hT := hZ ▸ T le_rfl
   let N (x : Isotypic (stdSpace _ n) (O.κ, O.detExp)) := normalisedRep O x.galRep
-  let 𝓧 (x : Isotypic ..) := ∃ v ∈ A, v.toSmoothForm ∈ x.1 ∧ v.toSmoothForm ≠ 0
+  let 𝓧 (x : Isotypic ..) := ∃ v ∈ A, v.toSmoothForm ∈ x.val ∧ v.toSmoothForm ≠ 0
   choose c m₁ hc le using m₀.2.1
   -- a lift has another label, or it has the label `c` and lies in an isotypic space
   have z {v} (m : v ∈ A) : tupleProj O c v = 0 ∨ v ∈ (tupleProj O c).range ∧ ∃ x : Isotypic ..,
-    v.toSmoothForm ∈ x.1 ∧ _ := or_iff_not_imp_left.2 fun h ↦ ⟨m.2.1.elim fun b k ↦
+    v.toSmoothForm ∈ x.val ∧ _ := or_iff_not_imp_left.2 fun h ↦ ⟨m.2.1.elim fun b k ↦
     (by_contra (h <| tupleProj_eq_self_of_mem_range k.1 ▸ by simp [← mul_apply_eq_comp, ← map_mul,
     tupleIdem_orthogonal.ortho ·]) : c = b) ▸ k.1, by_contra fun H ↦ h <| mem_ker.1 <|
     le_of_isotypic_mem (T (by simpa)) (by simpa [mem_span_singleton] using fun x _ m a b ↦
@@ -96,22 +98,25 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     isEigenform) (k.2.elim attached_galRep), e.2.2⟩ : ∃ τ R, IsRow D O.rankDiff τ R ∧ _ ∧ _)
   choose γ hγ y h₀ hy using (hR h𝓧).exists_scalar_inertia
   choose _ B sp j co using exists_baseLevel hc hq.1
-  have cp (x : B.Eigensystem ![]) g i : ‖(N x g).1.charpoly.coeff
+  have cp (x : B.Eigensystem ![]) g i : ‖(N x g).val.charpoly.coeff
     i‖ ≤ 1 := by simp [(eventually_exists_isLatticeIn (r :=
-    N x) (co _ _ (by simp) _ x.2).1.continuous).exists.choose_spec.choose_spec.charpoly_eq_map]
+    N x) (co _ _ (by
+        simp) _ x.property).1.continuous).exists.choose_spec.choose_spec.charpoly_eq_map]
   choose h hh hℓ g₁ hC using exists_cycChar_pow_sub_one_dvd D ℓ
   -- a generic normaliser is regular on the finitely many `N x` that have a regular `N x g - 1`
-  let s := {x : B.Eigensystem ![] | ∀ g, (N x g).1.charpoly.IsRoot 1}
+  let s := {x : B.Eigensystem ![] | ∀ g, (N x g).val.charpoly.IsRoot 1}
   have coefficientwise {A B : (PadicAlgCl ℓ)[X]} (e : A = B) (n : ℕ) :
       A.coeff n = B.coeff n := congrArg (fun q ↦ q.coeff n) e
   have W (j : ℕ) (t : Set ↥sᶜ) : ∃ θ, ∀ x ∈ t, ((ribetNormaliser (@γ₀ x₀) g₁⁻¹ (@y₀ x₀) (ℓ ^ j)
-      θ).linearCombination (intQpBar ℓ) fun g ↦ (N x g).1 - 1).det ≠ 0 := t.toFinite.induction_on _
-    (by simp) @fun a _ _ f ⟨θ, h⟩ ↦ (not_forall.1 a.2).elim fun g k ↦ ((f.insert _).eventually_all.2
+      θ).linearCombination (intQpBar ℓ) fun g ↦ (N x g).val - 1).det ≠ 0 :=
+      t.toFinite.induction_on _
+    (by simp) @fun a _ _ f ⟨θ, h⟩ ↦ (not_forall.1 a.property).elim fun g k ↦
+        ((f.insert _).eventually_all.2
     fun z m ↦ ((mul_right_injective₀ (neg_ne_zero.2 (ne (ℓ ^ j : PadicAlgCl ℓ)))).comp
     Nat.cast_injective).tendsto_cofinite.eventually
     (eventually_cofinite_not_isRoot (mt coefficientwise fun e ↦
     m.elim (k <| ((Matrix.eval_charpoly ..).trans (coeff_det_X_add_C_card ..).symm).trans <|
-      · ▸ e _) (h z · (coeff_det_X_add_C_zero (_ - (N z g).1) _ ▸ e 0))))).exists.imp'
+      · ▸ e _) (h z · (coeff_det_X_add_C_zero (_ - (N z g).val) _ ▸ e 0))))).exists.imp'
     (θ + .single g ·) (by
       simp_rw [IsRoot.def, eval_det]
       intro
@@ -131,11 +136,13 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     hσ ↦ ⟨γ ^ i, by simp [cycChar_eq_one_of_mem_inertiaAbove (hγ.imp fun _ ↦ .imp_left (·.2))],
     inter_mem_inf ((eventually_mostFrobenii ((eventually_notMem_star_notMem ℓ (badPlaces D ℓ)).and
     (B.eventually_isOffLevel (L := ![])))).and <| .all fun x : {x : B.Eigensystem _ // (∀ g k, ‖((N
-    x g).1.charpoly.coeff - (N x₀ g).1.charpoly.coeff) k‖ < 1) ∧ x ∈ s} ↦ x.1.2.elim fun f m ↦
-    eventually_heckePoly_eq_string_mul (x := x.1.1) m.1.1 m.2 x.2.2 (cp _)) (preimage_mem_comap hσ)⟩
+    x g).val.charpoly.coeff - (N x₀ g).val.charpoly.coeff) k‖ < 1) ∧ x ∈ s} ↦
+    x.val.property.elim fun f m ↦
+    eventually_heckePoly_eq_string_mul (x := x.val.val) m.1.1 m.2 x.property.2 (cp _))
+        (preimage_mem_comap hσ)⟩
   -- `ν` beats the constant that `exists_diagOp_mem_ellIntegralForms` names below
   choose! ν hν using @ENNReal.exists_nat_gt _
-  have w (a : EllAdicIntegers) : a.1 = algebraMap _ _ a := rfl
+  have w (a : EllAdicIntegers) : a.val = algebraMap _ _ a := rfl
   choose Q tri q s₅ using hP _ ν.succ_pos
   let a := ((coeHom _).comp (chiOneInv O)).codRestrict (intQpBar ℓ) (norm_eq_one_of_continuous (by
     fun_prop) · |>.le)
@@ -143,13 +150,13 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     (q k).2 x _ (s₅ k) (congr(‖_ - AddMonoidAlgebra.coeff
       $(charpoly_eq_mul_of_trace_pow_add _ _ _ (by
         simpa [N, _root_.smul_pow, pow_right_comm] using hL h𝓧 <| _ ^ ·)) _‖).ge.trans_lt
-      <| x.2.1 _ ·)
+      <| x.property.1 _ ·)
   let ξ {J L x v} m (a : _ ∧ _) : B.Eigensystem (J := J) L := ⟨x, _,
     ⟨a.1, B.formsOfLevel_base_le _ (sp v m)⟩, a.2⟩
   refine (B.exists_diagOp_mem_ellIntegralForms Q (q · |>.1.2) (a := a) (N := N) (fun _ _ ↦
     rfl) (fun k ↦ Subtype.ext ((chiOneInv_spec (Q.frobData k).isPlaceOver (tri.isNewPlaces k).1 0
-    (inv_mem (Q.frobData k).isPlaceOver.tameGenerator.2)).trans (pow_zero _)))
-    _ z' {x : B.Eigensystem Q.w | 𝓧 x.1} ⟨ξ m₁ m₂, h𝓧⟩ _ hc.odd.2.pos.ne'
+    (inv_mem (Q.frobData k).isPlaceOver.tameGenerator.property)).trans (pow_zero _)))
+    _ z' {x : B.Eigensystem Q.w | 𝓧 x.val} ⟨ξ m₁ m₂, h𝓧⟩ _ hc.odd.2.pos.ne'
     (fun k x m h₀ h₁ ↦ (s k ⟨⟨x, m⟩, fun g k ↦ h₁ ⟨_, sub_mem
       (algebraMap_mem _ (⟨_, cp ..⟩ : EllAdicIntegers))
       (B.charpoly_mem_heckeAlgebra (a := a) (fun _ _ ↦ rfl) g k)⟩ (sub_self _),
@@ -170,8 +177,8 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
           (pow_ne_zero _ (mul_ne_zero constantCoefficient (pow_ne_zero _ order)))
       )).le.trans
       (by simp [w]))
-    fun S _ hS ↦ ribet_columns hc hq hh tri S (co _ _ (q · |>.1.1.1) _ ·.2) .refl (fun x ↦
-    ⟨hR x.2, hS₀ x.2⟩) (hL ·.2) hS (fun j ↦ (eval_prod ..).trans
+    fun S _ hS ↦ ribet_columns hc hq hh tri S (co _ _ (q · |>.1.1.1) _ ·.property) .refl (fun x ↦
+    ⟨hR x.property, hS₀ x.property⟩) (hL ·.property) hS (fun j ↦ (eval_prod ..).trans
     (Finset.prod_eq_one fun i _ ↦ he j i) : ∀ j,
     eval (1 : EllAdicIntegers) _ = 1) _ θ).elim fun s h ↦ ?_
   let' E s := B.diagOp (L := Q.w) s ∘ₗ toSmoothForm
@@ -200,7 +207,7 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
       sub_mem ((hΞ b).2 _ _ _) (orthogonal_le inf_le_right (by simp)) _ ⟨⟨le a.1.1, a.2⟩, a.1.2⟩]⟩
     let y {J L} := @ξ J L x v member.1.1 a
     choose z t e u using
-      hasHeckePolyAt_of_mem_eigenformsAt (ok.2.2.2 _ y.2 ⟨a.1, sp _ member.1.1⟩) hv
+      hasHeckePolyAt_of_mem_eigenformsAt (ok.2.2.2 _ y.property ⟨a.1, sp _ member.1.1⟩) hv
     let value : ℂ := O.a.frobValue r w * w.q ^ (O.rankDiff - 1)
     have qpos : 0 < (w.q : ℝ) := by exact_mod_cast w.one_lt_q.pos
     have qne : (w.q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 w.one_lt_q.pos.ne'

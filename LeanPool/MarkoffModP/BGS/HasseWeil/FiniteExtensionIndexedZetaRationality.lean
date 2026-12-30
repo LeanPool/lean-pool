@@ -64,7 +64,7 @@ theorem finiteExtensionEffectiveDivisorCount_zero :
     (fun P : FiniteExtensionPlace K L =>
       finiteExtensionPlaceDegree K L P)).mp
   simpa [finiteExtensionEffectiveDivisorDegree, Finsupp.weight_apply,
-    nsmul_eq_mul] using D.2
+    nsmul_eq_mul] using D.property
 
 /-- Uniform Riemann--Roch, exact constants, and the exhaustive Euler product
 give the indexed rational form of the closed-place zeta series. -/

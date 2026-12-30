@@ -9,6 +9,7 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.ShapedWaitBounds
 public import LeanPool.NavierStokesAndEuler.NavierStokes.OutgoingHistories
 public import LeanPool.NavierStokesAndEuler.NavierStokes.CorrectedPulseAmplitude
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # The actual pulse contribution to the outgoing stress cone
@@ -206,7 +207,7 @@ theorem exponential_correction_quadratic {lam : ℝ} (hlam : 0 < lam) :
   have he : 1 / (8 * lam) ≤ Real.exp (1 / (8 * lam)) := by
     linarith only [Real.add_one_le_exp (1 / (8 * lam))]
   have hs := pow_le_pow_left₀ hx.le he 2
-  rw [← Real.exp_nat_mul] at hs
+  rw [← Real.exp_natCast_mul] at hs
   have hi := one_div_le_one_div_of_le (sq_pos_of_pos hx) hs
   have harg : (2 : ℝ) * (1 / (8 * lam)) = 1 / (4 * lam) := by ring
   norm_num only [Nat.cast_ofNat] at hi

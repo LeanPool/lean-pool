@@ -38,8 +38,8 @@ theorem infra_83_bm_elem_term_transfer_general {K : AbstractElementaryClass.{u}}
     (hI : #I ∈ D.T) (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
     (s : Finset I) (hs0 : s.Nonempty) (hs : 2 * s.card ≤ N)
     (ψ : SL.L.Formula ({a // a ∈ s} × Fin SL.r)) :
-    @Language.Formula.Realize SL.L _ (D.lstr I hI) _ ψ (fun p => D.seq I hI p.1.1 p.2) ↔
-      ψ.Realize (fun p => B.base (B.φ p.1.1) p.2) := by
+    @Language.Formula.Realize SL.L _ (D.lstr I hI) _ ψ (fun p => D.seq I hI p.1.val p.2) ↔
+      ψ.Realize (fun p => B.base (B.φ p.1.val) p.2) := by
   have hc : s.card ≤ N := by omega
   exact B.transfer s hs0 hc ψ
 

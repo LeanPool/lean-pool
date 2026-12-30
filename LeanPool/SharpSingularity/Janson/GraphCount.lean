@@ -49,6 +49,6 @@ theorem tendsto_card_regularGraphs (d : ℕ) (hd : 1 ≤ d) :
       (𝓝 (Real.exp (-(((d : ℝ) ^ 2 - 1) / 4)))) := by
   rw [tendsto_evenAtTop_iff]
   refine (tendsto_evenAtTop_iff.mp (tendsto_pairProb_simple d hd)).congr fun i => ?_
-  exact pairProb_simple_eq_count i.1 d i.2
+  exact pairProb_simple_eq_count i.val d i.property
 
 end SharpSingularity

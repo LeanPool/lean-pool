@@ -521,7 +521,7 @@ theorem ideal_values_eq (f : C(Space, ℝ)) : f .neg = f .pos := by
 /-- Every continuous `[0, 1]`-valued function on the Bernstein–Niemytzki corkscrew takes the
 same value at both ideal ends. -/
 theorem ideal_values_eq_unitInterval (f : C(Space, unitInterval)) : f .neg = f .pos :=
-  Subtype.ext (ideal_values_eq ⟨fun x ↦ (f x : ℝ), continuous_subtype_val.comp f.continuous⟩)
+  Subtype.ext (ideal_values_eq ⟨fun x ↦ (f x : ℝ), continuous_subtypeVal.comp f.continuous⟩)
 
 /-- The two ideal ends of the Bernstein–Niemytzki corkscrew cannot be separated by a continuous
 real-valued function. -/
@@ -563,7 +563,7 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace Space := by
     · have hc : Continuous (fun w : Niemytzki ↦ if j = 0 then (σ (g w) : ℝ) else 0) := by
         by_cases hj : j = 0
         · simp only [hj, ↓reduceIte]
-          exact continuous_subtype_val.comp (unitInterval.continuous_symm.comp hg)
+          exact continuous_subtypeVal.comp (unitInterval.continuous_symm.comp hg)
         · simp only [hj, ↓reduceIte]; exact continuous_const
       have heq : fFun ∘ gluing.chart j = fun w ↦ if j = 0 then (σ (g w) : ℝ) else 0 :=
         funext (hf_chart j)

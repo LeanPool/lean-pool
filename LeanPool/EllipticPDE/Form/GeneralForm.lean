@@ -183,7 +183,7 @@ theorem EllipticCoeff.bilin_coercive (A : EllipticCoeff d)
   have hBUU : A.lam * S ≤ A.bilin Ω U U := A.bilin_self_ge U
   have hnorm : ‖U‖ ^ 2 = ‖(U : H1amb Ω) 0‖ ^ 2 + S := by
     rw [show ‖U‖ = ‖(U : H1amb Ω)‖ from rfl, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_succ]
-  have hpoin : ‖(U : H1amb Ω) 0‖ ^ 2 ≤ CP * S := poincare_H01 CP hbase U.2
+  have hpoin : ‖(U : H1amb Ω) 0‖ ^ 2 ≤ CP * S := poincare_H01 CP hbase U.property
   have hkey : ‖U‖ * ‖U‖ ≤ (CP + 1) * S := by
     have : ‖U‖ ^ 2 ≤ (CP + 1) * S := by rw [hnorm]; nlinarith only [hpoin]
     nlinarith only [hnorm, hpoin, this]

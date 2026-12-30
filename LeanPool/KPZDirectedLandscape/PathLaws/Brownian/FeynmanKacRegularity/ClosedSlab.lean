@@ -64,7 +64,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (hT : 0 < T) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ) :
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ) :
     (∀ q : ℝ≥0, q ≤ T → ∀ x, 0 < feynmanKac μ D q x ∧ feynmanKac μ D q x ≠ ∞) ∧
     ∃ H : ℝ → EuclideanSpace ℝ ι → ℝ,
       (∀ q : ℝ≥0, q ≤ T → ∀ x, H q x = (feynmanKac μ D q x).toReal) ∧
@@ -80,7 +80,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
     (hτ.comp continuous_fst).prodMk continuous_snd
   let CH : C(ℝ × EuclideanSpace ℝ ι, ℝ) := ⟨_, hc0.comp hmap⟩
   let H := fun (r : ℝ) (x : EuclideanSpace ℝ ι) => CH (r, x)
-  have hdef (r : ℝ) : H r = fun x => (feynmanKac μ D (τ r).1 x).toReal := rfl
+  have hdef (r : ℝ) : H r = fun x => (feynmanKac μ D (τ r).val x).toReal := rfl
   have heq (q : ℝ≥0) (hq : q ≤ T) (x) : H q x = (feynmanKac μ D q x).toReal := by
     rw [hdef]
     dsimp only [τ]
@@ -92,7 +92,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
     (hc2.comp hmap).congr (fun p => by rw [hdef]; rfl)
   have hC2 (r : ℝ) : ContDiff ℝ 2 (H r) := by
     rw [hdef]
-    exact (feynmanKac_spatial_derivatives_provider μ ℱ T D hB (τ r).1 (τ r).2 0 0 0).2.1
+    exact (feynmanKac_spatial_derivatives_provider μ ℱ T D hB (τ r).val (τ r).property 0 0 0).2.1
   have hLap : Continuous (fun p : ℝ × EuclideanSpace ℝ ι => Laplacian.laplacian (H p.1) p.2) := by
     simp_rw [laplacian_euclidean_formula]
     apply continuous_finsetSum
@@ -104,7 +104,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
     (continuous_const.mul hLap).add ((D.potential.continuous.comp continuous_snd).mul hH)
   have hinit (x) : H 0 x = Real.exp (D.terminalLog x) := by
     calc
-      _ = (feynmanKac μ D 0 x).toReal := by convert! heq 0 T.2 x using 1
+      _ = (feynmanKac μ D 0 x).toReal := by convert! heq 0 T.val_nonneg x using 1
       _ = Real.exp (D.terminalLog x) := feynmanKac_initial_value D hB x
   refine ⟨fun q hq x => ⟨(feynmanKac_integrable_pos_provider μ ℱ T D hB q hq x).2.2.1,
     (feynmanKac_integrable_pos_provider μ ℱ T D hB q hq x).2.2.2.1⟩,
@@ -114,7 +114,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
   obtain ⟨C, a, hC, ha, hg⟩ := feynmanKac_norm_growth D hB
   let N := fun r z => ‖H r z‖ + ‖fderiv ℝ (H r) z‖ + ‖fderiv ℝ (fderiv ℝ (H r)) z‖
   have hN (r : ℝ) (z) : N r z ≤ C * Real.exp (a * ‖z‖) := by
-    simpa only [N, hdef, Real.norm_eq_abs] using hg (τ r).1 (τ r).2 z
+    simpa only [N, hdef, Real.norm_eq_abs] using hg (τ r).val (τ r).property z
   let A : ℝ := (1 / 2 : ℝ) * Fintype.card ι
   have hA : 0 ≤ A := by dsimp only [A]; positivity
   have hGb (r : ℝ) (z) : ‖G r z‖ ≤ (A + D.derivativeBound) * C * Real.exp (a * ‖z‖) := by
@@ -132,25 +132,25 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
         (by simpa only [A, mul_assoc] using mul_le_mul_of_nonneg_left hnh hA)
     have hpot : ‖D.potential z * H r z‖ ≤ D.derivativeBound * N r z := by
       rw [norm_mul, Real.norm_eq_abs]
-      exact mul_le_mul (D.potential_bound z) hnf (norm_nonneg _) D.derivativeBound.2
+      exact mul_le_mul (D.potential_bound z) hnf (norm_nonneg _) D.derivativeBound.val_nonneg
     calc
       _ ≤ (A + D.derivativeBound) * N r z :=
         (norm_add_le _ _).trans ((add_le_add hlap hpot).trans_eq (by ring))
       _ ≤ (A + D.derivativeBound) * (C * Real.exp (a * ‖z‖)) :=
-        mul_le_mul_of_nonneg_left (hN r z) (add_nonneg hA D.derivativeBound.2)
+        mul_le_mul_of_nonneg_left (hN r z) (add_nonneg hA D.derivativeBound.val_nonneg)
       _ = _ := by ring
   -- A common envelope makes the weighted generator continuous in both times.
   have hweighted := FeynmanKacRegularityAux.continuous_weighted_brownian_expectation
-    hB D.potential D.derivativeBound D.derivativeBound.2 D.potential_bound
+    hB D.potential D.derivativeBound D.derivativeBound.val_nonneg D.potential_bound
     (fun p : ℝ × EuclideanSpace ℝ ι => G p.1 p.2) hG
     ((A + D.derivativeBound) * C) a (by positivity) ha hGb
   let K := fun p : ℝ × ℝ => ∫ w,
-    Real.exp (∫ u : Iic (τ p.2).1, D.potential (x + brownianVectorEval u.1 w)
-      ∂occupationTimeMeasure (τ p.2).1) * G p.1 (x + brownianVectorEval (τ p.2).1 w) ∂μ
+    Real.exp (∫ u : Iic (τ p.2).val, D.potential (x + brownianVectorEval u.val w)
+      ∂occupationTimeMeasure (τ p.2).val) * G p.1 (x + brownianVectorEval (τ p.2).val w) ∂μ
   have hK : Continuous K := hweighted.2.2.comp
     ((continuous_fst.prodMk (hτ.comp continuous_snd)).prodMk continuous_const)
   have hK0 : K (q, 0) = G q x := by
-    have ht0 : (τ 0).1 = 0 := by
+    have ht0 : (τ 0).val = 0 := by
       dsimp only [τ]
       rw [Real.toNNReal_zero, min_eq_left (show (0 : ℝ≥0) ≤ T from hT.le)]
     dsimp only [K]
@@ -176,7 +176,7 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
       rw [NNReal.coe_add, hsr, hrr, htr]
       ring
     have hsumT : s + r.toNNReal ≤ T := hsum.le.trans htT
-    have hsT : s ≤ T := (le_add_of_nonneg_right r.toNNReal.2).trans hsumT
+    have hsT : s ≤ T := (le_add_of_nonneg_right r.toNNReal.val_nonneg).trans hsumT
     have hfq (y) : (feynmanKac μ D r.toNNReal y).toReal = H r y := by
       have he := heq r.toNNReal hrT y
       rw [hrr] at he
@@ -187,27 +187,28 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
     simp only [hfq] at hmarkov
     -- Weighted Itô expresses its increment; the L² gradient bound removes the stochastic term.
     have hi := FeynmanKacRegularityAux.brownian_weighted_spatial_ito hB D.potential
-      D.derivativeBound D.derivativeBound.2 D.potential_bound (H r) (hC2 r)
+      D.derivativeBound D.derivativeBound.val_nonneg D.potential_bound (H r) (hC2 r)
       C a hC.le ha (hN r) x s hsT
-    have hKu (u : Iic s) : K (r, (u.1 : ℝ)) = ∫ w,
-        Real.exp (∫ v : Iic u.1, D.potential (x + brownianVectorEval v.1 w)
-          ∂occupationTimeMeasure u.1) *
-          ((1 / 2 : ℝ) * ∑ i, fderiv ℝ (fderiv ℝ (H r)) (x + brownianVectorEval u.1 w)
+    have hKu (u : Iic s) : K (r, (u.val : ℝ)) = ∫ w,
+        Real.exp (∫ v : Iic u.val, D.potential (x + brownianVectorEval v.val w)
+          ∂occupationTimeMeasure u.val) *
+          ((1 / 2 : ℝ) * ∑ i, fderiv ℝ (fderiv ℝ (H r)) (x + brownianVectorEval u.val w)
             (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)) +
-        Real.exp (∫ v : Iic u.1, D.potential (x + brownianVectorEval v.1 w)
-          ∂occupationTimeMeasure u.1) *
-          (D.potential (x + brownianVectorEval u.1 w) * H r (x + brownianVectorEval u.1 w)) ∂μ := by
-      have htu : (τ (u.1 : ℝ)).1 = u.1 := by
+        Real.exp (∫ v : Iic u.val, D.potential (x + brownianVectorEval v.val w)
+          ∂occupationTimeMeasure u.val) *
+          (D.potential (x + brownianVectorEval u.val w) * H r (x +
+              brownianVectorEval u.val w)) ∂μ := by
+      have htu : (τ (u.val : ℝ)).val = u.val := by
         dsimp only [τ]
         rw [Real.toNNReal_coe]
-        exact min_eq_left (u.2.trans hsT)
+        exact min_eq_left (u.property.trans hsT)
       dsimp only [K]
       rw [htu]
       apply integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
       dsimp only [G]
       rw [laplacian_euclidean_formula]
       ring
-    have he : H t x - H r x = ∫ u : Iic s, K (r, (u.1 : ℝ)) ∂occupationTimeMeasure s := by
+    have he : H t x - H r x = ∫ u : Iic s, K (r, (u.val : ℝ)) ∂occupationTimeMeasure s := by
       rw [hmarkov]
       exact hi.2.2.2.2.trans (integral_congr_ae (Filter.Eventually.of_forall fun u => (hKu u).symm))
     have hKr : Continuous (fun v : ℝ => K (r, v)) := hK.comp (continuous_const.prodMk continuous_id)
@@ -255,7 +256,7 @@ theorem feynmanKac_log_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decid
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (hT : 0 < T) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ) :
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ) :
     (∀ q : ℝ≥0, q ≤ T → ∀ x, 0 < feynmanKac μ D q x ∧ feynmanKac μ D q x ≠ ∞) ∧
     ∃ L : ℝ → EuclideanSpace ℝ ι → ℝ,
       (∀ q : ℝ≥0, q ≤ T → ∀ x, L q x = Real.log (feynmanKac μ D q x).toReal) ∧
@@ -287,7 +288,7 @@ theorem feynmanKac_log_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decid
     ((hH.pow 2).inv₀ (fun p hp => pow_ne_zero 2 (hne p hp))).neg
   have hprod : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ ι =>
       (fderiv ℝ (H p.1) p.2).smulRight (fderiv ℝ (H p.1) p.2)) S :=
-    (((ContinuousLinearMap.smulRightL ℝ (EuclideanSpace ℝ ι)
+    (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ ι)
       (EuclideanSpace ℝ ι →L[ℝ] ℝ)).continuous.comp_continuousOn hD).clm_apply hD)
   have hDL : ContinuousOn (fun p : ℝ × EuclideanSpace ℝ ι => fderiv ℝ (L p.1) p.2) S :=
     (hInv.smul hD).congr (fun p hp => (hjets p.1 hp.1).2.1 p.2)
@@ -312,7 +313,7 @@ theorem feynmanKac_log_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decid
     rw [div_eq_inv_mul]
     exact (hgen q hq x).symm
   · intro q hq x
-    have hqr : (q : ℝ) ∈ Icc 0 (T : ℝ) := ⟨q.2, hq⟩
+    have hqr : (q : ℝ) ∈ Icc 0 (T : ℝ) := ⟨q.val_nonneg, hq⟩
     change gradient (fun y => Real.log (H q y)) x = _
     rw [gradient_log_formula (H q) (hC2 q hqr) (hpositive q hqr)]
     have hf : H q = fun y => (feynmanKac μ D q y).toReal := funext (heq q hq)

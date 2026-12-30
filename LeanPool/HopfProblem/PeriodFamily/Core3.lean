@@ -358,7 +358,7 @@ private theorem
 private def PeriodFamily.Boundary.EllipticCapProduct.capSection (j : Elliptic.Kind) :
     C(ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface j,
       (ThreefoldOverlapMappingTorus.Elliptic.SpecialBoundary) j) :=
-  ((boundaryProductHomeomorph j).symm : C(_, _)).comp
+  ((boundaryProductHomeomorph j).symm.toContinuousMap : C(_, _)).comp
     ⟨fun x => (x, (0 : MappingTorus.Circle)), continuous_id.prodMk continuous_const⟩
 
 private def
@@ -371,14 +371,14 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.boundaryCircleFirstHome
     (j : Elliptic.Kind) :
     (PeriodTorusHigherHomology.CircleTopology.productProjection
             ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j)).comp
-        (boundaryCircleFirstHomeomorph j : C(_, _)) =
+        ((boundaryCircleFirstHomeomorph j).toContinuousMap : C(_, _)) =
       ThreefoldOverlapMappingTorus.Elliptic.specialBoundaryToCentral j := by
   ext q
   exact boundaryProductHomeomorph_fst j q
 
 private theorem PeriodFamily.Boundary.EllipticCapProduct.boundaryCircleFirstHomeomorph_section
     (j : Elliptic.Kind) :
-    (boundaryCircleFirstHomeomorph j : C(_, _)).comp (capSection j) =
+    ((boundaryCircleFirstHomeomorph j).toContinuousMap : C(_, _)).comp (capSection j) =
       PeriodTorusHigherHomology.CircleTopology.productSection
         ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j) := by
   apply ContinuousMap.ext
@@ -415,7 +415,8 @@ private theorem
         (PeriodTorusHigherHomology.CircleTopology.productProjection
           ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j))
         (n + 1)
-        (SingularMayerVietoris.singularHomologyMap (boundaryCircleFirstHomeomorph j : C(_, _))
+        (SingularMayerVietoris.singularHomologyMap
+            ((boundaryCircleFirstHomeomorph j).toContinuousMap : C(_, _))
           (n + 1) a) =
       _
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
@@ -433,7 +434,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.boundaryCapHomologyEqui
   change
     PeriodTorusHigherHomology.circleProductHomologyEquiv
         ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j) n
-        (SingularMayerVietoris.singularHomologyMap (boundaryCircleFirstHomeomorph j : C(_, _))
+        (SingularMayerVietoris.singularHomologyMap
+            ((boundaryCircleFirstHomeomorph j).toContinuousMap : C(_, _))
           (n + 1) (SingularMayerVietoris.singularHomologyMap (capSection j) (n + 1) a)) =
       _
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
@@ -459,7 +461,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.boundaryPositiveCircleC
       SingularMayerVietoris.SingularHomology
         ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j) n) :
     boundaryPositiveCircleCross j n a =
-      SingularMayerVietoris.singularHomologyMap ((boundaryCircleFirstHomeomorph j).symm : C(_, _))
+      SingularMayerVietoris.singularHomologyMap
+          ((boundaryCircleFirstHomeomorph j).symm.toContinuousMap : C(_, _))
         (n + 1)
         (PeriodTorusHigherHomology.positiveCircleCross
           ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j) n a) :=
@@ -509,7 +512,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.boundaryCapHomologyZero
         (PeriodTorusHigherHomology.CircleTopology.productProjection
           ((ThreefoldOverlapMappingTorus.Elliptic.BoundaryCentralSurface) j))
         0
-        (SingularMayerVietoris.singularHomologyMap (boundaryCircleFirstHomeomorph j : C(_, _)) 0
+        (SingularMayerVietoris.singularHomologyMap
+            ((boundaryCircleFirstHomeomorph j).toContinuousMap : C(_, _)) 0
           a) =
       _
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
@@ -995,7 +999,7 @@ private def
 private theorem PeriodFamily.Meridians.halfFordBoundaryValue_continuous :
     Continuous halfFordBoundaryValue :=
   Complex.continuous_re.comp
-    (continuous_subtype_val.comp RiemannMapping.halfFordNormalizationHomeomorph.continuous)
+    (continuous_subtypeVal.comp RiemannMapping.halfFordNormalizationHomeomorph.continuous)
 
 @[simp]
 private theorem PeriodFamily.Meridians.halfFordBoundaryValue_realPreimage (x : ℝ) :
@@ -1101,9 +1105,9 @@ private theorem PeriodFamily.Meridians.halfPlaneLift_mem_halfFordRegion (w : Reg
   (RiemannMapping.halfFordNormalizationHomeomorph.symm w.val).property
 
 private theorem PeriodFamily.Meridians.halfPlaneLift_continuous : Continuous halfPlaneLift :=
-  (continuous_subtype_val.comp
+  (continuous_subtypeVal.comp
         (RiemannMapping.halfFordNormalizationHomeomorph.symm.continuous.comp
-          continuous_subtype_val)).subtype_mk
+          continuous_subtypeVal)).subtype_mk
     _
 
 @[simp]
@@ -1190,7 +1194,7 @@ private def PeriodFamily.Meridians.reflectedHalfPlaneLift (w : RegularHalfPlane)
 private theorem PeriodFamily.Meridians.reflectedHalfPlaneLift_continuous :
     Continuous reflectedHalfPlaneLift :=
   (SpecialPeriods.Triangle.circleReflection.continuous.comp
-        (continuous_subtype_val.comp halfPlaneLift_continuous)).subtype_mk
+        (continuous_subtypeVal.comp halfPlaneLift_continuous)).subtype_mk
     _
 
 @[simp]
@@ -1571,7 +1575,7 @@ private theorem PeriodFamily.Meridians.halfFordBoundaryParam_im_mo1973_23917 (t 
 private theorem PeriodFamily.Meridians.continuous_halfFordBoundaryParam :
     Continuous halfFordBoundaryParam := by
   have hbase : Continuous (fun t : ℝ => (halfFordCirclePath.extend t : ℍ)) :=
-    continuous_subtype_val.comp halfFordCirclePath.continuous_extend
+    continuous_subtypeVal.comp halfFordCirclePath.continuous_extend
   have hr : Continuous (fun t : ℝ => boundaryRise_mo1973_23910 t) := by
     unfold boundaryRise_mo1973_23910
     fun_prop
@@ -2074,7 +2078,7 @@ private def PeriodFamily.Meridians.halfPlaneZeroPath :
     where
   toFun t := ⟨⟨(zeroHalfPath t : ℂ), zeroHalfPath_mem_halfPlane t⟩, (zeroHalfPath t).property⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp zeroHalfPath.continuous).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp zeroHalfPath.continuous).subtype_mk _).subtype_mk _
   source' := by
     apply Subtype.ext
     apply Subtype.ext
@@ -2095,7 +2099,7 @@ private def PeriodFamily.Meridians.halfPlaneOnePath :
     where
   toFun t := ⟨⟨(oneHalfPath t : ℂ), oneHalfPath_mem_halfPlane t⟩, (oneHalfPath t).property⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp oneHalfPath.continuous).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp oneHalfPath.continuous).subtype_mk _).subtype_mk _
   source' := by
     apply Subtype.ext
     apply Subtype.ext
@@ -2349,18 +2353,24 @@ private theorem PeriodFamily.FlatTorus.periodLoop_map_triangle (g : SpecialPerio
 private theorem PeriodFamily.FlatTorus.inducedHomology_periodLoop_triangle
     (g : SpecialPeriods.TriangleGroup) (c : Lattice) :
     FirstHurewicz.inducedHomology
-        (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄))
+        ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄))
         (FirstHurewicz.loopHomologyClass (periodLoop c)) =
       FirstHurewicz.loopHomologyClass
         (periodLoop ((SpecialPeriods.triangleDualRepresentation g : LatticeMatrix) *ᵥ c)) := by
-  rw [FirstHurewicz.inducedHomology_loopHomologyClass, periodLoop_map_triangle]
+  rw [FirstHurewicz.inducedHomology_loopHomologyClass]
+  change
+    FirstHurewicz.loopHomologyClass
+        ((periodLoop c).map (SpecialPeriods.triangleTorusHomeomorph g).continuous) =
+      _
+  rw [periodLoop_map_triangle]
   rfl
 
 private theorem PeriodFamily.FlatTorus.singularH1Equiv_inducedHomology_triangle
     (g : SpecialPeriods.TriangleGroup) (a : FirstHurewicz.SingularH1 RealTorus₄) :
     singularH1Equiv
         (FirstHurewicz.inducedHomology
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄))
+              a) =
       (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix) *ᵥ singularH1Equiv a := by
   obtain ⟨c, rfl⟩ := singularH1Equiv.symm.surjective a
   rw [singularH1Equiv_symm_apply, inducedHomology_periodLoop_triangle, singularH1Equiv_periodLoop,

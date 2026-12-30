@@ -40,7 +40,7 @@ instance testBlockDualStandardBorelSpace [FiniteDimensional ℝ E] (K : Compacts
 /-- Every test-block evaluation is measurable. -/
 theorem measurable_testBlockDual_eval {K : Compacts E} (φ : 𝓓_{K}(E, ℝ)) :
     Measurable (fun f : WeakDual ℝ 𝓓_{K}(E, ℝ) => f φ) :=
-  (WeakDual.eval_continuous φ).measurable
+  (WeakDual.continuous_eval continuous_id φ).measurable
 
 /-- Compact block restriction is measurable for the cylinder sigma-algebra. -/
 theorem measurable_distributionBlocks [FiniteDimensional ℝ E] (K : CompactExhaustion E) :
@@ -100,7 +100,7 @@ theorem measurable_glueTestBlocks (K : CompactExhaustion E) :
     (fun F : {F : TestBlockDualFamily K // CompatibleTestBlocks K F} =>
       F.val (testBlockIndex K φ) (testInChosenBlock K φ)) inferInstance ≤ _
   exact ((measurable_testBlockDual_eval (testInChosenBlock K φ)).comp
-    ((measurable_pi_apply (testBlockIndex K φ)).comp measurable_subtype_coe)).comap_le
+    ((measurable_pi_apply (testBlockIndex K φ)).comp measurable_subtypeVal)).comap_le
 
 /-- The configuration cylinder space is measurably equivalent to compatible block duals. -/
 noncomputable def distributionBlocksEquiv [FiniteDimensional ℝ E] (K : CompactExhaustion E) :

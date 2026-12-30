@@ -79,7 +79,7 @@ lemma digits_count (w : Word) (h : OK w) (n : ℕ)
       rw [show n + 1 - 2 = n - 1 by omega] at t
       have k : top (r + 1) + 1 = fib (r + 3) := topF _
       have u := height (r + 1) (y - 1) (by omega) (by change y - 1 < top (r + 2); omega)
-      rw [p, t, union_idempotent, u]
+      rw [p, t, union_self, u]
       simp only [low, List.length_cons]
       unfold r; omega
 

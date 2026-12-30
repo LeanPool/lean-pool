@@ -46,7 +46,7 @@ def coordinateConstantTerm
     (g := Polynomial.evalRingHom (0 : E)) fun y ↦ by
       rw [isUnit_iff_ne_zero]
       intro hy
-      apply y.2
+      apply y.property
       have hker :
           RingHom.ker (Polynomial.evalRingHom (0 : E)) =
             coordinateZeroPrime E := by

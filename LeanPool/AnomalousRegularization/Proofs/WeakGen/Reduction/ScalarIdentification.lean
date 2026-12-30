@@ -398,7 +398,7 @@ theorem galerkin_jet_sq_tendsto (φ : TorusHk 1 ℝ) (a : JetIndex2 1) :
       atTop (𝓝 0) := by
   have hc : Tendsto (fun N : ℕ => (CoupledEnergy.Galerkin.galerkinProj N φ).val.ofLp a) atTop
       (𝓝 (φ.val.ofLp a)) :=
-    (((continuous_apply a).comp (PiLp.continuous_ofLp 2 _)).comp continuous_subtype_val).tendsto
+    (((continuous_apply a).comp (PiLp.continuous_ofLp 2 _)).comp continuous_subtypeVal).tendsto
       φ |>.comp (CoupledEnergy.Galerkin.galerkinProj_tendsto φ)
   have hn : Tendsto (fun N : ℕ => ‖(CoupledEnergy.Galerkin.galerkinProj N φ).val.ofLp a -
       φ.val.ofLp a‖ ^ 2) atTop (𝓝 0) := by

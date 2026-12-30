@@ -110,8 +110,8 @@ theorem lps_slab_ae_eq_of_slices {a b : ℝ} {E : Type} [NormedAddCommGroup E] [
     (h : ∀ᵐ t ∂(volume.restrict (Ioo a b)),
       (fun x : Vec3 => F (x, t)) =ᵐ[volume] (fun x : Vec3 => G (x, t))) :
     F =ᵐ[volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))] G := by
-  have hFν := (lps_memLp_slab_to_prod hF).aestronglyMeasurable
-  have hGν := (lps_memLp_slab_to_prod hG).aestronglyMeasurable
+  have hFν := (lps_memLp_slab_to_prod_of_memLp hF).aestronglyMeasurable
+  have hGν := (lps_memLp_slab_to_prod_of_memLp hG).aestronglyMeasurable
   set F' := hFν.mk with hF'
   set G' := hGν.mk with hG'
   have sF := lps_ae_slices_of_prod (P := fun q => F (parabolicHomeomorph.symm q) = F' q)

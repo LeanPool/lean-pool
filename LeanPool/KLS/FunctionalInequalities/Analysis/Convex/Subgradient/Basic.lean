@@ -404,7 +404,7 @@ theorem isClosed_subgradient_graphOn {E : Type*} [NormedAddCommGroup E] [InnerPr
     isClosed_le
       ((hc.comp continuous_fst).add
         (continuous_snd.inner
-          (continuous_const.sub (continuous_subtype_val.comp continuous_fst))))
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))))
       continuous_const
 
 end FunctionalInequalities.Analysis

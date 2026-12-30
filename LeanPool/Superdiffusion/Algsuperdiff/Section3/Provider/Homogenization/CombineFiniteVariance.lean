@@ -752,18 +752,14 @@ theorem exists_relativeCutoff_finiteCorridor_fluctuationVariance_bound
             Probability.IsTwoTermBigOWith
               (Cutoff.cutoffSampleLaw M).toMeasure
               (gammaSigma 2) (gammaSigma (1 / 2))
-              (Observable.cutoffHomogenizationError M k
-                ⟨s,
-                  (mul_pos (by norm_num : (0 : ℝ) < 8)
+              (Observable.cutoffHomogenizationError M k ⟨s, (mul_pos (by norm_num : (0 : ℝ) < 8)
                     M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩)
               ((E : ℝ) * s⁻¹ * Real.sqrt M.gamma)
               ((s⁻¹) ^ 2 *
                 Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) →
         ∀ epsilon : ℝ, epsilon ∈ Set.Ioc 0 (1 / 2) →
           M.gamma ≤ Chom⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon →
-          ∀ L : ℤ,
-            (L : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon| →
-            ∀ n : ℤ, n ∈ Set.Icc L m →
+          ∀ L : ℤ, (L : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon| → ∀ n : ℤ, n ∈ Set.Icc L m →
               let hd : NeZero d :=
                 ⟨Nat.ne_of_gt
                   (lt_of_lt_of_le (by omega) M.shellPrefix.dimension)⟩
@@ -836,23 +832,17 @@ theorem exists_relativeCutoff_finiteCorridor_fluctuationVariance_bound
   let N : ℝ := ((descendantsAtScale Q (-c)).card : ℝ)
   let card : ℝ := Fintype.card (BlockCoord d)
   let geom : ℝ := Real.rpow 3 (-(d : ℝ) * (j : ℝ))
-  let budget : ℝ :=
-    2 *
-        ((gammaMomentConst 2 * (2 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (2 : ℕ) +
+  let budget : ℝ := 2 * ((gammaMomentConst 2 * (2 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (2 : ℕ) +
           (gammaMomentConst (1 / 2) *
             (2 : ℝ) ^ (((1 / 2 : ℝ))⁻¹) * D) ^ (2 : ℕ)) +
       8 *
         ((gammaMomentConst 2 * (4 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (4 : ℕ) +
           (gammaMomentConst (1 / 2) *
             (4 : ℝ) ^ (((1 / 2 : ℝ))⁻¹) * D) ^ (4 : ℕ))
-  let secondBudget : ℝ :=
-    2 *
-      ((gammaMomentConst 2 * (2 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (2 : ℕ) +
+  let secondBudget : ℝ := 2 * ((gammaMomentConst 2 * (2 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (2 : ℕ) +
         (gammaMomentConst (1 / 2) *
           (2 : ℝ) ^ (((1 / 2 : ℝ))⁻¹) * D) ^ (2 : ℕ))
-  let fourthBudget : ℝ :=
-    8 *
-      ((gammaMomentConst 2 * (4 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (4 : ℕ) +
+  let fourthBudget : ℝ := 8 * ((gammaMomentConst 2 * (4 : ℝ) ^ ((2 : ℝ)⁻¹) * A) ^ (4 : ℕ) +
         (gammaMomentConst (1 / 2) *
           (4 : ℝ) ^ (((1 / 2 : ℝ))⁻¹) * D) ^ (4 : ℕ))
   let probeRhs : FullBlockVec d → ℝ := fun q =>
@@ -860,17 +850,12 @@ theorem exists_relativeCutoff_finiteCorridor_fluctuationVariance_bound
     let meanBudget : ℝ :=
       4 * (dotProduct q q) ^ (2 : ℕ) * secondBudget ^ (2 : ℕ)
     let K : ℝ := Real.sqrt probeBudget
-    let rootBound : ℝ :=
-      N⁻¹ *
-        (Book.Ch04.rosenthalDescendantsAtScaleLpConst d (-c) 2 *
+    let rootBound : ℝ := N⁻¹ * (Book.Ch04.rosenthalDescendantsAtScaleLpConst d (-c) 2 *
               N ^ (1 / (2 : ℝ)) * K +
           Book.Ch04.rosenthalDescendantsAtScaleSqrtConst d (-c) 2 *
               Real.sqrt N * K)
     2 * rootBound ^ (2 : ℕ) + 2 * meanBudget
-  let descendantRhs : ℝ :=
-    2 * card ^ (2 : ℕ) *
-      (card *
-        ∑ alpha : BlockCoord d, card *
+  let descendantRhs : ℝ := 2 * card ^ (2 : ℕ) * (card * ∑ alpha : BlockCoord d, card *
           ∑ beta : BlockCoord d, 3 *
             (probeRhs (fullBlockCoordinateProbe alpha) +
               probeRhs (fullBlockPlusProbe alpha beta) +
@@ -896,9 +881,7 @@ theorem exists_relativeCutoff_finiteCorridor_fluctuationVariance_bound
   have hdesc :=
     two_mul_integral_relativeStarredDescendantOperatorNormSq_le
       M L n hLn (s := (1 / 16 : ℝ)) (by norm_num) hLowerL
-  have htrace :=
-    eight_mul_integral_relativeStarredBlockJTraceAverageSq_le
-      M L n hLn hLowerL
+  have htrace := eight_mul_integral_relativeStarredBlockJTraceAverageSq_le M L n hLn hLowerL
   have hCsumNonneg : 0 ≤
       18 * card ^ (6 : ℕ) * finiteCorridorProbeConst d +
         8 * card ^ (2 : ℕ) * finiteCorridorFourthConst := by

@@ -32,8 +32,9 @@ attribute [local simp] blockGL U.sum Function.comp_def
 second block of columns is that of 1; for J invertible, symmetrically for diag(1,a) and the
 first block. -/
 lemma U.mem_range_sum {R} [CommRing R] [StarRing R] {J J' J''} (h : @fromBlocks n m n m R J 0 0 J' =
-  J'') {g} : (IsUnit J' → ((∃ a, sum h (a, 1) = g) ↔ g.1.1.toCols₂ = fromRows 0 1)) ∧ (IsUnit J →
-  ((∃ a, sum h (1, a) = g) ↔ g.1.1.toCols₁ = fromRows 1 0)) := by
+  J'') {g} : (IsUnit J' → ((∃ a, sum h (a, 1) = g) ↔ g.val.val.toCols₂ = fromRows 0 1)) ∧
+  (IsUnit J →
+  ((∃ a, sum h (1, a) = g) ↔ g.val.val.toCols₁ = fromRows 1 0)) := by
   subst J''
   constructor
   · intro unit
@@ -105,7 +106,7 @@ omit [Fintype m] in
 /-- Witt's theorem for a hermitian space V: if X, Y are left invertible n × m matrices over E
 with XᴴJX = YᴴJY, J the matrix of V, then gX = Y for some g in U(J)(E). -/
 protected lemma witt {X Y : Matrix n m E} [Finite m] :
-    HasLeftInv X → HasLeftInv Y → Xᴴ * V.J * X = Yᴴ * V.J * Y → ∃ g : U V.J, g.1.1 * X = Y :=
+    HasLeftInv X → HasLeftInv Y → Xᴴ * V.J * X = Yᴴ * V.J * Y → ∃ g : U V.J, g.val.val * X = Y :=
   fun left right equal ↦ witt exists_isUnit_sub_star V.conjTranspose_J (by simp) left right equal
 
 lemma ratEmbed_mulVec_vecAtPoint γ y : (V.ratEmbed γ).mat *ᵥ V.vecAtPoint y =

@@ -262,8 +262,9 @@ theorem eLpNorm_blockFun_le_nikolskii (hp : p ≠ ∞) {r : ℝ≥0∞} (hpr : p
 /-- **The blocks lie in `L_r`** for `1 ≤ p ≤ r ≤ ∞`, `p < ∞` and `f ∈ L_p(V)`, by the Nikolskii
 inequality for blocks (`Rd.eLpNorm_blockFun_le_nikolskii`). -/
 theorem memLp_blockFun_of_le (hp : p ≠ ∞) {r : ℝ≥0∞} (hpr : p ≤ r) (j : ℕ)
-    (f : Lp ℂ p (volume : Measure V)) : MemLp (blockFun j f) r volume :=
-  memLp_iff.2 <| (eLpNorm_blockFun_le_nikolskii hp hpr j f).trans_lt
+    (f : Lp ℂ p (volume : Measure V)) : MemLp (blockFun j f) r volume := by
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le ((Fact.out : 1 ≤ p).trans hpr))).2 ?_
+  exact (eLpNorm_blockFun_le_nikolskii hp hpr j f).trans_lt
     (ENNReal.mul_lt_top (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg
       (ENNReal.one_sub_toReal_div_nonneg hpr) nikolskiiBlockConst_ne_top)
       (ENNReal.dyadicWeight_lt_top _ _)) (memLp_blockFun j f).eLpNorm_lt_top)
@@ -480,7 +481,8 @@ theorem exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv [Nontrivial V] (hp1 :
 theorem exists_memLp_ae_eq_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {r : ℝ≥0∞} (hpr : p ≤ r) {m : ℕ}
     (hs : nikolskiiExponent (finrank ℝ V) p r < m) {f : Lp ℂ p (volume : Measure V)}
-    (hf : MemSobolev m f) : ∃ g : Lp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
+    (hf : MemSobolev m (SeminormLp.ofLp f)) :
+    ∃ g : Lp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
   have hm : 1 ≤ m := one_le_of_nikolskiiExponent_lt (Nat.cast_nonneg _) Fact.out hpr hs
   obtain ⟨g, hg, -⟩ := exists_memLp_ae_eq_of_memApprox hp hpr hs
     (one_le_two.trans (le_max_right _ _)) (memApprox_of_memSobolev hp1 hp hm hf)
@@ -493,7 +495,7 @@ continuous functions (`Rd.exists_boundedContinuous_ae_eq_of_memApprox`);
 `Rd.exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv` adds the norm bound. -/
 theorem exists_boundedContinuous_ae_eq_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {m : ℕ} (hs : (finrank ℝ V : ℝ) / p.toReal < m) {f : Lp ℂ p (volume : Measure V)}
-    (hf : MemSobolev m f) : ∃ a : V →ᵇ ℂ, (a : V → ℂ) =ᵐ[volume] f := by
+    (hf : MemSobolev m (SeminormLp.ofLp f)) : ∃ a : V →ᵇ ℂ, (a : V → ℂ) =ᵐ[volume] f := by
   have hα : nikolskiiExponent (finrank ℝ V) p ∞ < m := by
     rwa [nikolskiiExponent_top, ← div_eq_mul_inv]
   have hm : 1 ≤ m := one_le_of_nikolskiiExponent_lt (Nat.cast_nonneg _) Fact.out le_top hα

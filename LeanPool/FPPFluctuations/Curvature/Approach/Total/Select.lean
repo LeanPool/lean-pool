@@ -31,7 +31,7 @@ open CurvatureVariance
 open Classical in
 private theorem encounter_card_attach_filter {ι : Type*} (R : Finset ι)
     (Q : ι → Prop) :
-    (R.attach.filter fun b => Q b.1).card = (R.filter Q).card := by
+    (R.attach.filter fun b => Q b.val).card = (R.filter Q).card := by
   have ee := Finset.filter_attach Q R
   rw [← Finset.card_attach (s := R.filter Q), ← Finset.card_map
     (((Function.Embedding.refl ι).subtypeMap Finset.mem_of_mem_filter))]
@@ -60,7 +60,8 @@ theorem encounter_moment_of_test_cover {α ζ : Type*}
     (S G : ℕ → ζ → Set (Config 1)) (hSmeas : ∀ b w, MeasurableSet (S b w))
     (hMove : ∀ ω ∈ End, ∀ o ∈ E ω, ∀ b ∈ R, Q b o ω → ω ∈ G b (z b o) → ω ∈ S b (z b o))
     (edges : ℕ → ζ → Set (Edge 1))
-    (hdis : ∀ o, Pairwise fun b b' : R => Disjoint (edges b.1 (z b.1 o)) (edges b'.1 (z b'.1 o)))
+    (hdis : ∀ o, Pairwise fun b b' : R =>
+      Disjoint (edges b.val (z b.val o)) (edges b'.val (z b'.val o)))
     (hGmeas : ∀ b w, MeasurableSet (G b w))
     (hGlocal : ∀ b w, IsDeterminedOutside (edges b w)ᶜ (G b w))
     (hGprob : ∀ b ∈ R, ∀ o, ENNReal.ofReal
@@ -74,12 +75,13 @@ theorem encounter_moment_of_test_cover {α ζ : Type*}
   dsimp only
   let D := 6 * (j : ℝ)
   let FailTest (o : α) : Set (Config 1) :=
-    {ω | (R.card + 1) / 2 ≤ (R.attach.filter fun b => ω ∈ (G b.1 (z b.1 o))ᶜ).card}
+    {ω | (R.card + 1) / 2 ≤ (R.attach.filter fun b => ω ∈ (G b.val (z b.val o))ᶜ).card}
   let Bad := Endᶜ ∪ FailFreq ∪ (⋃ o ∈ A, FailTest o)
   have htP (o : α) : P (FailTest o) ≤ ENNReal.ofReal ((n : ℝ) ^ (-(D + 6))) :=
-    measure_encounter_majority_fail F P hP R (fun b => edges b.1 (z b.1 o)) (hdis o)
-      (fun b => G b.1 (z b.1 o)) (fun b => hGmeas b.1 (z b.1 o)) (fun b => hGlocal b.1 (z b.1 o))
-      ha (by dsimp only [D]; positivity) hn hR₁ (fun b => hGprob b.1 b.2 o)
+    measure_encounter_majority_fail F P hP R (fun b => edges b.val (z b.val o)) (hdis o)
+      (fun b => G b.val (z b.val o)) (fun b => hGmeas b.val (z b.val o)) (fun b => hGlocal b.val
+          (z b.val o))
+      ha (by dsimp only [D]; positivity) hn hR₁ (fun b => hGprob b.val b.property o)
   have htBad := measure_encounter_union_fail P A FailTest n D hn hAcard (fun o _ => htP o)
   have hBad : P Bad ≤ ENNReal.ofReal ((CE + CF + 12) * (n : ℝ) ^ (-D)) := by
     refine (measure_union_le _ _).trans (add_le_add
@@ -96,8 +98,8 @@ theorem encounter_moment_of_test_cover {α ζ : Type*}
     have hEndω : ω ∈ End := by
       by_contra ht
       exact hω (Or.inl (Or.inl ht))
-    have hQcard : 4 * (R.attach.filter fun b => ¬Q b.1 o ω).card ≤ R.card := by
-      have he : (R.attach.filter fun b => ¬Q b.1 o ω).card =
+    have hQcard : 4 * (R.attach.filter fun b => ¬Q b.val o ω).card ≤ R.card := by
+      have he : (R.attach.filter fun b => ¬Q b.val o ω).card =
           (R.filter fun b => ¬Q b o ω).card := by
         convert encounter_card_attach_filter R (fun b => ¬Q b o ω) using 2 <;>
           (ext b; simp only [Finset.mem_filter])
@@ -105,13 +107,14 @@ theorem encounter_moment_of_test_cover {α ζ : Type*}
       have hh := hQ ω hfNot o hoA
       exact_mod_cast (show 4 * ((R.filter fun b => ¬Q b o ω).card : ℝ) ≤ R.card by linarith only
         [hh])
-    have hGcard : (R.attach.filter fun b => ¬ω ∈ G b.1 (z b.1 o)).card < (R.card + 1) / 2 := by
-      change ¬ (R.card + 1) / 2 ≤ (R.attach.filter fun b => ω ∈ (G b.1 (z b.1 o))ᶜ).card at htNot
+    have hGcard : (R.attach.filter fun b => ¬ω ∈ G b.val (z b.val o)).card < (R.card + 1) / 2 := by
+      change ¬ (R.card + 1) / 2 ≤
+        (R.attach.filter fun b => ω ∈ (G b.val (z b.val o))ᶜ).card at htNot
       have h := not_le.mp htNot
       convert h using 2
-    obtain ⟨b, hbq, hbg⟩ := encounter_has_common_good_radius R (fun j => Q j.1 o ω)
-      (fun j => ω ∈ G j.1 (z j.1 o)) hQcard hGcard
-    exact ⟨b.1, b.2, hMove ω hEndω o ho b.1 b.2 hbq hbg⟩
+    obtain ⟨b, hbq, hbg⟩ := encounter_has_common_good_radius R (fun j => Q j.val o ω)
+      (fun j => ω ∈ G j.val (z j.val o)) hQcard hGcard
+    exact ⟨b.val, b.property, hMove ω hEndω o ho b.val b.property hbq hbg⟩
   have hroot := encounter_cover_moment_root P R A E hEA z S hSmeas M hMult Bad hCover j hj
     (ENNReal.ofReal CM) hMom
   exact lintegral_encounter_pow_le_of_fine_bounds P (fun ω => ((E ω).card : ℝ≥0∞)) R M

@@ -144,7 +144,7 @@ theorem integrable_switchCubeEnergy_of_integrable_switchEllipLoad_sq
     Integrable (fun omega : CutoffSample d => switchCubeEnergy M m R (X omega) omega)
       (cutoffSampleLaw M).toMeasure := by
   classical
-  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsig : (0 : ℝ) < (sigma : ℝ) := sigma.property
   have hsinv : (0 : ℝ) < ((sigma : ℝ))⁻¹ := inv_pos.2 hsig
   have hnu : (0 : ℝ) < M.nu := M.nu_pos
   have hnuinv : (0 : ℝ) ≤ M.nu⁻¹ := (inv_pos.2 hnu).le

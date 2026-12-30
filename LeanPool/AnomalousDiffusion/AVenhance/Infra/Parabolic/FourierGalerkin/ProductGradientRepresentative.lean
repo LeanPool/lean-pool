@@ -70,7 +70,7 @@ theorem measurePreserving_toUnitTorus_unitCube :
     change MeasurePreserving Subtype.val
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
       ((volume : Measure (Vec 2)).restrict cell)
-    exact ⟨measurable_subtype_coe, map_comap_subtype_coe hcellMeas volume⟩
+    exact ⟨measurable_subtypeVal, map_comap_subtypeVal hcellMeas volume⟩
   have hmeasureTorus : MeasurePreserving equiv (volume : Measure Torus) cellMeasure := by
     change MeasurePreserving equiv (volume : Measure Torus)
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
@@ -78,7 +78,7 @@ theorem measurePreserving_toUnitTorus_unitCube :
       AVenhance.Infra.Torus.unitCellAt] using
       UnitAddTorus.measurePreserving_equivPiIoc (a := fun _ : Fin 2 => (0 : ℝ))
   have hequiv (x : cellSubtype) : equiv.symm x =
-      AVenhance.Infra.Torus.toUnitTorus 2 x.1 := by
+      AVenhance.Infra.Torus.toUnitTorus 2 x.val := by
     apply equiv.injective
     apply Subtype.ext
     funext i
@@ -86,7 +86,7 @@ theorem measurePreserving_toUnitTorus_unitCube :
   have hmapCell : Measure.map (AVenhance.Infra.Torus.toUnitTorus 2)
       ((volume : Measure (Vec 2)).restrict cell) = (volume : Measure Torus) := by
     rw [← hmeasureCell.map_eq, Measure.map_map
-      ProductGradientRepresentative.measurable_toUnitTorus_frozen measurable_subtype_coe]
+      ProductGradientRepresentative.measurable_toUnitTorus_frozen measurable_subtypeVal]
     have hfun : (AVenhance.Infra.Torus.toUnitTorus 2) ∘
         (Subtype.val : cellSubtype → Vec 2) = equiv.symm := by
       funext x

@@ -130,14 +130,14 @@ theorem integral_sq_log_profileP2Fun_oneStep_terminal_ratio_le (β : ℝ) (n : �
       β ^ 2 + β ^ 4 / 4 := by
   classical
   let Starts := {w // w ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin 1 → Fin 4) → ℝ := fun p =>
-    η p.1.1 * f (walkPosition p.1.1 p.2 1) * ((4 : ℝ)⁻¹)
+    η p.1.val * f (walkPosition p.1.val p.2 1) * ((4 : ℝ)⁻¹)
   let c₀ : ℝ := profileP2Fun 0 n (n + 1) η f (fun _ => 0)
   let cNorm : Starts × (Fin 1 → Fin 4) → ℝ := fun p => c p / c₀
   have hc (p : Starts × (Fin 1 → Fin 4)) : 0 ≤ c p := by
     dsimp [c]
-    exact mul_nonneg (mul_nonneg (hη0 p.1.1) (hf _).le) (by positivity)
+    exact mul_nonneg (mul_nonneg (hη0 p.1.val) (hf _).le) (by positivity)
   have hηpos : ∃ y ∈ A, 0 < η y := by
     have hsum : 0 < ∑ y ∈ A, η y := by rw [hη1]; norm_num
     exact (Finset.sum_pos_iff_of_nonneg (fun y hy => hη0 y)).mp hsum

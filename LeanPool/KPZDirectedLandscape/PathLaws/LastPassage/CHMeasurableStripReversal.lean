@@ -34,7 +34,7 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
     (hyg : g ⟨T, by linarith, le_rfl⟩ < y 0) :
     let S : Set (Icc (0 : ℝ) (T : ℝ)) := {t | (t : ℝ) ≤ 1 ∨ (T : ℝ) - 1 ≤ t}
     let fR : Icc (0 : ℝ) (T : ℝ) → ℝ :=
-      fun t => f ⟨(T : ℝ) - t, by constructor <;> linarith [t.2.1, t.2.2]⟩
+      fun t => f ⟨(T : ℝ) - t, by constructor <;> linarith [t.property.1, t.property.2]⟩
     let μ := Measure.pi fun i => (brownianBridgeLaw (show (0 : ℝ) < T by linarith)
       (x i) (y i) standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
     let ν := Measure.pi fun i => (brownianBridgeLaw (show (0 : ℝ) < T by linarith)
@@ -48,7 +48,7 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
   let h0 : (0 : ℝ) < T := by linarith
   let S : Set (Icc (0 : ℝ) (T : ℝ)) := {t | (t : ℝ) ≤ 1 ∨ (T : ℝ) - 1 ≤ t}
   let r : Icc (0 : ℝ) (T : ℝ) → Icc (0 : ℝ) (T : ℝ) :=
-    fun t => ⟨(T : ℝ) - t, by constructor <;> linarith [t.2.1, t.2.2]⟩
+    fun t => ⟨(T : ℝ) - t, by constructor <;> linarith [t.property.1, t.property.2]⟩
   let fR := f ∘ r
   let gR := reverseIntervalPath 0 (T : ℝ) g
   let R := fun p : Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
@@ -69,8 +69,8 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
       ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, fR t + δ ≤ p 0 t}
   have hS : IsCompact S := by
     apply IsClosed.isCompact
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   have hr (t : Icc (0 : ℝ) (T : ℝ)) : r (r t) = t := by
     apply Subtype.ext
     simp [r]
@@ -99,7 +99,7 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
     ext p
     simp only [mem_preimage, BR, B, mem_ofPred_eq, R, fR, Function.comp_apply,
       reverseIntervalPath, ContinuousMap.coe_mk, zero_add, ← show ∀ t, r t = ⟨(T : ℝ) - t,
-        by constructor <;> linarith [t.2.1, t.2.2]⟩ from fun _ => rfl]
+        by constructor <;> linarith [t.property.1, t.property.2]⟩ from fun _ => rfl]
     constructor
     · rintro ⟨ho, δ, hd, hw⟩
       refine ⟨?_, δ, hd, ?_⟩

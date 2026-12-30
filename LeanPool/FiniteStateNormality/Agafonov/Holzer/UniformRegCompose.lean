@@ -149,7 +149,7 @@ theorem RegComp.comp {r s : ℕ} {f : (Fin s → ℕ) → ℕ}
     have hcapf : rCap (fun i => g i a) Pf.d ≤ C :=
       le_trans (rCap_tuple_le a (fun i => g i a) E Pf.d hy) hC
     obtain ⟨s2, r2, v2, _, _⟩ := Pf.call_run F hF Y D (fun i l => hYF i l)
-      (fun l => hDF l) C (fun i => g i a) hcapf s1 h1 (fun i => h3 i i.2)
+      (fun l => hDF l) C (fun i => g i a) hcapf s1 h1 (fun i => h3 i i.isLt)
     exact ⟨s2, RRun.seq r1 r2, v2⟩
 
 end Agafonov.Holzer

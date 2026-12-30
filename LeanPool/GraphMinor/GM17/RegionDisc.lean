@@ -100,7 +100,7 @@ theorem regionOpenDiscCriterion : RegionOpenDiscCriterionStatement := by
       obtain ⟨x, h5⟩ := φ 1
       have h6 : x ∈ discBd Δ := hb ▸ h5
       obtain ⟨z, -, hz⟩ := h6
-      exact ⟨x, hz ▸ z.2, hsr h5⟩
+      exact ⟨x, hz ▸ z.property, hsr h5⟩
     obtain ⟨h1, h2⟩ := hΔ.image (f := j) (f' := s) hj.continuous.continuousOn (cs.mono
       (image_subset_range _ _)) fun x _ => hs x
     refine ⟨_, image_mono hΔr, h1, ?_⟩

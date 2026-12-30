@@ -177,13 +177,13 @@ lemma boundaryCircle_mem_surface (u : unitCircle) : C.boundaryCircle u ∈ C.sur
 lemma boundaryCircle_mem_boundary (u : unitCircle) : C.boundaryCircle u ∈ C.boundary :=
     mem_image_of_mem _ u.prop
 @[fun_prop] lemma continuous_boundaryCircle : Continuous C.boundaryCircle :=
-  C.puncturedDisk_cont.comp_continuous continuous_subtype_val
+  C.puncturedDisk_cont.comp_continuous continuous_subtypeVal
     (fun u => C.unitCircle_subset_puncturedDisk u.prop)
 
 lemma boundary_holonomy_eq_one (h : IsPathTransport C.surface H) (a : C.CommutingGenerators H) :
     H (circlePath C.boundaryCircle) = 1 :=
  C.cycle_trivialTransport h a (p := circlePath Subtype.val)
-    (ContinuousInto.continuousInto_circlePath ⟨continuous_subtype_val, fun u =>
+    (ContinuousInto.continuousInto_circlePath ⟨continuous_subtypeVal, fun u =>
       C.unitCircle_subset_puncturedDisk u.prop⟩)
     (by simp[circlePath])
 

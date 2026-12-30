@@ -145,7 +145,7 @@ lemma measurableSet_good' {m : MeasurableSpace Ω} {a : ℝ≥0}
     (t ρ R₃ M : ℝ) : MeasurableSet[m] (good B t ρ R₃ M a) :=
   ((measurableSet_goodSup' hc hm t).inter (measurableSet_goodOsc' hc hm ρ)).inter
     (measurableSet_goodOcc' (fun i hi => hm _ (by
-      have : (i : ℝ) ≤ a := (Nat.cast_le.2 hi).trans (Nat.floor_le a.2)
+      have : (i : ℝ) ≤ a := (Nat.cast_le.2 hi).trans (Nat.floor_le a.val_nonneg)
       exact_mod_cast this)) t R₃ M)
 
 /-- The good events up to time `a` are `ℱ_a`-measurable. -/

@@ -53,7 +53,7 @@ theorem detects_half_angle [CharZero B] [CharZero K]
   have fixes (x : signField B L) : σ (x : K) = (x : K) := by
     refine IntermediateField.adjoin_induction B (motive := fun y _ => σ y = y) ?_
       (fun y => σ.commutes y) (fun _ _ _ _ a b => by rw [map_add,a,b])
-      (fun _ _ a => by rw [map_inv₀,a]) (fun _ _ _ _ a b => by rw [map_mul,a,b]) x.2
+      (fun _ _ a => by rw [map_inv₀,a]) (fun _ _ _ _ a b => by rw [map_mul,a,b]) x.property
     rintro _ ⟨t,rfl⟩
     by_cases h : t = j <;> simp [map_mul,act,ix,h]
   let M := zmon S v

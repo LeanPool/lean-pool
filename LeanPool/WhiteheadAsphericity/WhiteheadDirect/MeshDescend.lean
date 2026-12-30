@@ -53,7 +53,7 @@ private theorem potentials (i : J) :
       d a r - c i (φ a) (φ r)
     linarith [law a b r x.val ha hb hr,
       h.law i (φ a) (φ b) (φ r) x.val x.property (sub a ha) (sub b hb) (sub r hr)]
-  obtain ⟨p,hp,ht⟩ := flatLocal W (fun a => (vo a).preimage continuous_subtype_val)
+  obtain ⟨p,hp,ht⟩ := flatLocal W (fun a => (vo a).preimage continuous_subtypeVal)
     (fun x => vc x.val) g trans
   refine ⟨fun a x => (p a x).toAdd,?_,fun a b x ha hb =>
     congrArg Multiplicative.toAdd (ht a b x ha hb)⟩
@@ -88,7 +88,7 @@ theorem descend :
     have cl : Continuous (L i j) := continuous_inclusion _
     have cr : Continuous (R i j) := continuous_inclusion _
     refine ⟨Subtype.val ⁻¹' V a ∩ L i j ⁻¹' D ∩ R i j ⁻¹' B,
-      (((vo a).preimage continuous_subtype_val).inter (od.preimage cl)).inter (ob.preimage cr),
+      (((vo a).preimage continuous_subtypeVal).inter (od.preimage cl)).inter (ob.preimage cr),
       ⟨⟨mem x.val,xd⟩,xb⟩,?_⟩
     rintro y ⟨⟨hy,yd⟩,yb⟩
     rw [eq i j a y hy,eq i j a x (mem x.val)]

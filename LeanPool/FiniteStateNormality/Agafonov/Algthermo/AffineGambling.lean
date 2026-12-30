@@ -434,7 +434,7 @@ theorem exponentialGain_of_log_subsequence
   refine ⟨n, hn, ?_⟩
   calc
     (Real.exp gamma) ^ n = Real.exp (gamma * (n : ℝ)) := by
-      rw [mul_comm gamma (n : ℝ), Real.exp_nat_mul]
+      rw [mul_comm gamma (n : ℝ), Real.exp_natCast_mul]
     _ ≤ Real.exp (Real.log (d n)) := Real.exp_le_exp.mpr hlog
     _ = d n := Real.exp_log hpos
 

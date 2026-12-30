@@ -139,7 +139,7 @@ theorem density_tail_le (k : ℕ) :
   have e : Real.exp (-((Real.log 2 - binEntropy theta) * k)) =
       Real.exp (k * binEntropy theta) / 2 ^ k := by
     rw [show (2 : ℝ) ^ k = Real.exp (k * Real.log 2) by
-      rw [← Real.exp_log (by norm_num : (0 : ℝ) < 2), ← Real.exp_nat_mul,
+      rw [← Real.exp_log (by norm_num : (0 : ℝ) < 2), ← Real.exp_natCast_mul,
         Real.exp_log (by norm_num)]]
     rw [← Real.exp_sub]; ring_nf
   rw [e, one_sub_div h2.ne', div_le_div_iff_of_pos_right h2]

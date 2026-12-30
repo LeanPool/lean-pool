@@ -63,7 +63,7 @@ theorem interior_empty_of_finite_length {S : Set (Space 2)} (hfin : hmeasure 1 S
     exact hzero
   by_contra h
   have hpos := isOpen_interior.measure_pos (volume : Measure (Space 2))
-    (nonempty_iff_ne_empty.mpr h)
+    (ne_empty_iff_nonempty.mp h)
   exact (hpos.trans_le (measure_mono interior_subset)).ne' hvol
 
 theorem coordinateRectangle_convex {k : ℕ} (w : Fin k → ℝ) : Convex ℝ (coordinateRectangle w) := by

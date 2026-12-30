@@ -183,7 +183,7 @@ noncomputable def latticeKernel : Submodule ℤ (LinearMap.ker π) :=
   ZLattice.comap ℝ Λ (LinearMap.ker π).subtype
 
 instance latticeKernel_discrete [DiscreteTopology Λ] : DiscreteTopology (latticeKernel Λ π) :=
-  ZLattice.comap_discreteTopology ℝ Λ continuous_subtype_val Subtype.val_injective
+  ZLattice.comap_discreteTopology ℝ Λ continuous_subtypeVal Subtype.val_injective
 
 omit [Fintype ι] in
 theorem kernel_eq_span_lattice_inter [Finite ι] [DiscreteTopology Λ] [IsZLattice ℝ Λ]
@@ -457,7 +457,7 @@ theorem exists_scaled_lattice_covolume_identity
   have hroot : Real.sqrt (Matrix.gram ℝ (fun i : ι => L (Pi.basisFun ℝ ι i))).det =
       Real.sqrt (Matrix.gram ℝ (fun i : ι => G (Pi.basisFun ℝ ι i))).det / ∏ i, T i := by
     apply (eq_div_iff hprod.ne').mpr
-    dsimp only [G, D, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    dsimp only [G, D, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hscale]
     ring
   refine ⟨G, ?_, ?_, ?_⟩

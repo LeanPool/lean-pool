@@ -198,7 +198,7 @@ private theorem hausdorffMeasure_ball_le [Nontrivial V] :
     _ ≤ ∑' x : t, P k (Metric.closedBall (x : V) (r x)) := measure_biUnion_le _ htc _
     _ ≤ ∑' x : t, ENNReal.ofReal (2 ^ n / KLS.unitBallVolume n)
           * volume (Metric.closedBall (x : V) (r x)) :=
-        tsum_le_tsum fun x => hterm (x : V) x.2
+        tsum_le_tsum fun x => hterm (x : V) x.property
     _ = ENNReal.ofReal (2 ^ n / KLS.unitBallVolume n)
           * ∑' x : t, volume (Metric.closedBall (x : V) (r x)) := ENNReal.tsum_mul_left
     _ = ENNReal.ofReal (2 ^ n / KLS.unitBallVolume n)
@@ -222,7 +222,7 @@ theorem hausdorffMeasure_finrank_eq_smul_volume :
     rw [hn0, hval, ENNReal.ofReal_one, one_smul, Nat.cast_zero]
     have hvolU : (volume : Measure V) Set.univ = 1 := by
       have hb := (stdOrthonormalBasis ℝ V).toBasis.addHaar_self
-      have hne : (parallelepiped ((stdOrthonormalBasis ℝ V).toBasis)).Nonempty :=
+      have hne : (parallelepiped ℝ ((stdOrthonormalBasis ℝ V).toBasis)).Nonempty :=
         ⟨0, 0, by simp, by simp⟩
       rw [Subsingleton.eq_univ_of_nonempty hne] at hb
       exact hb

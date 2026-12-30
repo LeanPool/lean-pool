@@ -1833,6 +1833,14 @@ theorem axis_disjoint_validBallM (F : CompleteOrderedFieldM N) {dim K L B y R : 
     have htri := sqDistElem_le_two_sum F hdim hwR hyR hqR
     linarith
 
+private lemma emptyM_mem_of_nonzero_natM {d : N} (hd : d ∈ₘ omegaM N) (hne : d ≠ emptyM N) :
+    emptyM N ∈ₘ d := by
+  rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal mem_omegaM_zero)
+      (isOrdinalM_mem omegaM_isOrdinal hd) with hlt | heq | hgt
+  · exact hlt
+  · exact (hne heq.symm).elim
+  · exact (notMem_emptyM d hgt).elim
+
 /-- **Sub-Locus Valid-Ball Inheritance (`sub_locus_validBallM`)**:
 If `L' ⊆ Lstar` (every point of `L'` lies in `Lstar`) and `B` is a valid ball for `L'`, then
 `B` is ALSO a valid ball for `Lstar`! -/
@@ -1857,12 +1865,7 @@ theorem sub_locus_validBallM (F : CompleteOrderedFieldM N) {dim E K L' Lstar B :
       subst hL'_eq
       have hd'ω : d' ∈ₘ omegaM N := omegaM_isOrdinal.1 _ (mem_omegaM_succ hdim) d' hd'1
       have hbase'R := funsM_sub_R hE.1 hbase'E
-      have h0_in_d' : emptyM N ∈ₘ d' := by
-        rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal mem_omegaM_zero) (isOrdinalM_mem
-          omegaM_isOrdinal hd'ω) with hlt | heq | hgt
-        · exact hlt
-        · exact (hd'_ne0 heq.symm).elim
-        · exact (notMem_emptyM d' hgt).elim
+      have h0_in_d' := emptyM_mem_of_nonzero_natM hd'ω hd'_ne0
       have hv0R := mem_funsM.mp (appM_mem ho'.1 h0_in_d')
       rcases hrad' with rfl | ⟨R0', rfl, hR0'E, hR0'_nn, hR0'_ne0, _⟩
       -- Flat `L'` cannot lie inside a sphere around `baseS`: apply the same 3-point `t = 0, 1,
@@ -4058,24 +4061,14 @@ theorem exists_non_isosceles_tripleM (F : CompleteOrderedFieldM N) {dim K L B D 
       hc₀R hp₀_eq hDfin
   · -- **Sphere case**: vary coordinate `0` of a rational `q` near `t₀` under `stereoCoeffsM`!
     obtain ⟨η, hη_pos, hBall_close⟩ := ball_of_closeM F hdim hB hp₀R hp₀B
-    have h0_in_d : emptyM N ∈ₘ d := by
-      rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal mem_omegaM_zero) (isOrdinalM_mem
-        omegaM_isOrdinal hdω) with hlt | heq | hgt
-      · exact hlt
-      · exact (hd_ne0 heq.symm).elim
-      · exact (notMem_emptyM d hgt).elim
+    have h0_in_d := emptyM_mem_of_nonzero_natM hdω hd_ne0
     have hvAddK : ∀ u : N, IsFuncM u d K → vAddM F dim base (linCombM F dim d u basis) ∈ₘ funsM
       dim K :=
       fun u huK => vAdd_linComb_mem_K F hdω hK hbaseK ho hbasisK huK
     obtain ⟨k, hkω, hd_eq⟩ := exists_pred_omegaM hdω hd_ne0
     have hk_ne0 : k ≠ emptyM N := by
       intro hk0; rw [hk0] at hd_eq; rw [hd_eq] at h1_in_d; exact mem_irreflM _ h1_in_d
-    have h0_in_k : emptyM N ∈ₘ k := by
-      rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal mem_omegaM_zero) (isOrdinalM_mem
-        omegaM_isOrdinal hkω) with hlt | heq | hgt
-      · exact hlt
-      · exact (hk_ne0 heq.symm).elim
-      · exact (notMem_emptyM k hgt).elim
+    have h0_in_k := emptyM_mem_of_nonzero_natM hkω hk_ne0
     let R0_el : ElemM F := ⟨R0, hK.1 R0 hR0K⟩
     have hR0_pos : 0 < R0_el := lt_of_le_of_ne hR0_nn (fun h => hR0_ne0 (congrArg ElemM.val h).symm)
     let r₀ : ElemM F := ElemM.sqrtM R0_el

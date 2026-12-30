@@ -63,7 +63,7 @@ theorem ratiop {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) 
     (∀ Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval),
       (∀ N : Set.Ici (1 : ℝ),
         IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset A E hAE
-          N N.2 (Pi N)) →
+          N N.property (Pi N)) →
       ∀ φ : C_c(↥Q' × unitInterval, ℝ),
         Tendsto (fun N : Set.Ici (1 : ℝ) => ∫ z, φ z ∂(Pi N)) atTop
           (𝓝 ((2 : ℝ) ^ (p - 1) *
@@ -75,7 +75,7 @@ theorem ratiop {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) 
     ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
       Tendsto (fun N : Set.Ici (1 : ℝ) =>
           ENNReal.ofReal (1 / (N : ℝ)) *
-            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
               ENNReal.ofReal (len (ratioXi H₁ x - ratioZeta H₂ x) ^ p))
         atTop (𝓝 0) := by
   intro hpol
@@ -86,7 +86,7 @@ theorem ratiop {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) 
   have hcv (Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval))
       (hPi : ∀ N : Set.Ici (1 : ℝ),
         IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset A E hAE
-          N N.2 (Pi N)) :=
+          N N.property (Pi N)) :=
     (ratiop.step5 hset hAE hm hpol hPi (fun _ hs _ _ hv =>
       ratiop.step4 hset hAE hm hpol hPi hs hv q hq hqn)).2
   refine ⟨hcv, ?_⟩

@@ -235,10 +235,11 @@ variable {k j R T V hs} in
 theorem hD_of_acceptsAsInput (h : AcceptsAsInput T V n) (ya yb : BitStr) (_ : ya.length = Q k j)
     (_ : yb.length = Q k j) (α β : Verifier.Answers R) :
     DecisionKernel.finiteSourcePredicate V hs (ofBits (Q k j) ya) (ofBits (Q k j) yb) α β = true ↔
-      α.1.length = sR k j T V hs (.introspect, false) ya + sL k j T V hs (.introspect, false) ya ∧
-      β.1.length = sR k j T V hs (.introspect, true) yb + sL k j T V hs (.introspect, true) yb ∧
-      ∀ c ∈ srcCons k j T V hs ya yb (α.1.take (sR k j T V hs (.introspect, false) ya))
-        (β.1.take (sR k j T V hs (.introspect, true) yb)), Satisfies c (α.1 ++ β.1 ++ [true]) := by
+      α.val.length = sR k j T V hs (.introspect, false) ya + sL k j T V hs (.introspect, false) ya ∧
+      β.val.length = sR k j T V hs (.introspect, true) yb + sL k j T V hs (.introspect, true) yb ∧
+      ∀ c ∈ srcCons k j T V hs ya yb (α.val.take (sR k j T V hs (.introspect, false) ya))
+        (β.val.take (sR k j T V hs (.introspect, true) yb)),
+      Satisfies c (α.val ++ β.val ++ [true]) := by
   simp only [DecisionKernel.finiteSourcePredicate, AuxiliaryDecision.sourcePredicate,
     decide_eq_true_eq]
   exact h _ _ _ _ (length_toBits _) (length_toBits _)

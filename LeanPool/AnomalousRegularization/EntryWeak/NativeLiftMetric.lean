@@ -345,7 +345,7 @@ theorem finiteCoordinateDerivative_continuous {S : Type*} [TopologicalSpace S]
   intro i _
   exact ((ContinuousLinearMap.compL ℝ (Vec n) ℝ E).flip
     (ContinuousLinearMap.proj i)).continuous.comp
-      (((ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous).comp
+      (((StrongDual.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous).comp
         (hg i))
 
 theorem finiteCoordinateDerivative_head (n : ℕ) (g : Fin (n + 1) → E) :
@@ -624,7 +624,7 @@ theorem finiteContinuousPartials_hasFDerivAt (n : ℕ) (f : Vec n → E)
       · intro i
         exact (hg i.succ).comp (e.symm.continuous.comp (continuous_const.prodMk continuous_id))
     have hc₀ : Continuous (fun X : ℝ × Vec n => d₀ X.1 X.2) :=
-      (ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous.comp
+      (StrongDual.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous.comp
         ((hg 0).comp e.symm.continuous)
     have hc₁ : Continuous (fun X : ℝ × Vec n => d₁ X.1 X.2) :=
       finiteCoordinateDerivative_continuous n (fun i X => g i.succ (e.symm X))

@@ -47,7 +47,7 @@ extends to a continuous path `W : ℝ → C(T³)` with `W 0 = u(s)`, and that th
 holds.  Then `w(t, ·) = u(s + t)` for `0 < t ≤ T`. -/
 theorem phi43_reconstruction_eq_classical_of_potential
     {κ : Kappa} {N : ℕ} (hN : 3 ≤ N) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - (η : ℝ))
+    (hκη : κ.val < -1 / 2 - (η : ℝ))
     {M : Model (phi43RegularityStructureF κ) parabolicSemigroup}
     {CPi CGam CΓ CGam₁ CΓ₁ T : ℝ} (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T)
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)

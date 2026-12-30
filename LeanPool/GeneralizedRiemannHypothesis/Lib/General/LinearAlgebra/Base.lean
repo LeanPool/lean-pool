@@ -23,6 +23,7 @@ public import Mathlib.Data.FunLike.Fintype
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Bialgebra.Hom
@@ -204,7 +205,7 @@ lemma inv_fromBlocks_zero₂₁_of_isUnit_iff' B (h : IsUnit A ↔ IsUnit D) : (
 lemma det_kronecker' : (A ⊗ₖ D).det = A.det ^ Fintype.card n * D.det ^ Fintype.card m := by
   convert A.det_kronecker D
 lemma twoBlockTriangular_det₀ p [DecidablePred p] (h : ∀ i, ¬p i → ∀ j, p j → A i j = 0) :
-    A.det = (A.toSquareBlockProp p).det * (A.toSquareBlockProp (¬p ·)).det := by
+    A.det = (A.toBlock p p).det * (A.toBlock (¬p ·) (¬p ·)).det := by
   convert A.twoBlockTriangular_det p h
 variable {A D}
 @[simp] lemma isUnit_fromBlocks_zero₂₁' {B} : IsUnit (fromBlocks A B 0 D) ↔ IsUnit A ∧ IsUnit D :=
@@ -212,15 +213,15 @@ variable {A D}
 @[simp] lemma isUnit_fromBlocks_zero₁₂' {C} : IsUnit (fromBlocks A 0 C D) ↔ IsUnit A ∧ IsUnit D :=
   by convert Matrix.isUnit_fromBlocks_zero₁₂
 variable {k : ℕ} (A : Matrix (Fin k.succ) (Fin k.succ) R)
-lemma det_succ_row' i : A.det = ∑ j, (-1) ^ (i.1 + j.1) * A i j *
+lemma det_succ_row' i : A.det = ∑ j, (-1) ^ (i.val + j.val) * A i j *
   (A.submatrix i.succAbove j.succAbove).det := by convert A.det_succ_row i
-lemma det_succ_column' j : A.det = ∑ i, (-1) ^ (i.1 + j.1) * A i j *
+lemma det_succ_column' j : A.det = ∑ i, (-1) ^ (i.val + j.val) * A i j *
   (A.submatrix i.succAbove j.succAbove).det := by convert A.det_succ_column j
-lemma det_succ_row_zero' : A.det = ∑ j, (-1) ^ j.1 * A 0 j *
+lemma det_succ_row_zero' : A.det = ∑ j, (-1) ^ j.val * A 0 j *
   (A.submatrix .succ j.succAbove).det := by convert A.det_succ_row_zero
-lemma det_succ_column_zero' : A.det = ∑ i, (-1) ^ i.1 * A i 0 *
+lemma det_succ_column_zero' : A.det = ∑ i, (-1) ^ i.val * A i 0 *
   (A.submatrix i.succAbove .succ).det := by convert A.det_succ_column_zero
-lemma adjugate_fin_succ_eq_det_submatrix' i j : A.adjugate i j = (-1) ^ (j.1 + i) * (A.submatrix
+lemma adjugate_fin_succ_eq_det_submatrix' i j : A.adjugate i j = (-1) ^ (j.val + i) * (A.submatrix
   j.succAbove i.succAbove).det := by convert A.adjugate_fin_succ_eq_det_submatrix ..
 lemma det_vandermonde_ne_zero_iff' [IsDomain R] {v : Fin k → R} : (vandermonde v).det ≠ 0 ↔
   v.Injective := by convert Matrix.det_vandermonde_ne_zero_iff (v := v)

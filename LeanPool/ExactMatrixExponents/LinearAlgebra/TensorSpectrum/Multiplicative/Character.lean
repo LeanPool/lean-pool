@@ -92,10 +92,10 @@ theorem exists_nnreal_character_of_nonempty_stateSet
     simpa only [map_zero] using hmono (hzero x)
   let ψ : S →+* ℝ≥0 :=
     { toFun := fun x => ⟨χ x, hnonneg x⟩
-      map_zero' := by apply Subtype.ext; exact map_zero χ
-      map_one' := by apply Subtype.ext; exact map_one χ
-      map_add' := by intro x y; apply Subtype.ext; exact map_add χ x y
-      map_mul' := by intro x y; apply Subtype.ext; exact map_mul χ x y }
+      map_zero' := by apply NNReal.eq; exact map_zero χ
+      map_one' := by apply NNReal.eq; exact map_one χ
+      map_add' := by intro x y; apply NNReal.eq; exact map_add χ x y
+      map_mul' := by intro x y; apply NNReal.eq; exact map_mul χ x y }
   refine ⟨ψ, fun _ _ h => hmono h, ?_⟩
   change ((k : ℝ≥0) : ℝ) ≤ χ T
   simpa only [NNReal.coe_natCast] using hk

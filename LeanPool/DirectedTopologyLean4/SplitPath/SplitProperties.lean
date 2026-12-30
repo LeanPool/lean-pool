@@ -68,9 +68,9 @@ lemma firstPart_image (γ : Dipath x₀ x₁) (T a b : I) (h_ab : a ≤ b) :
     use T * t
     refine ⟨⟨?_, ?_⟩, ht⟩
     · exact Subtype.coe_le_coe.mp <| mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr t_a_b.1)
-        T.2.1
+        T.property.1
     · exact Subtype.coe_le_coe.mp <| mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr t_a_b.2)
-        T.2.1
+        T.property.1
   · rintro ⟨t, t_Ta_Tb, ht⟩
     by_cases h : T = 0
     · exact ⟨a, ⟨le_rfl, h_ab⟩, by simp_all⟩
@@ -81,7 +81,7 @@ lemma firstPart_image (γ : Dipath x₀ x₁) (T a b : I) (h_ab : a ≤ b) :
     have h₂ : (t / T : ℝ) ≤ b :=
       (div_le_iff₀ (Subtype.coe_lt_coe.mpr hT)).mpr <|
         mul_comm (b : ℝ) T ▸ Subtype.coe_le_coe.mpr t_Ta_Tb.2
-    use ⟨t / T, le_trans a.2.1 h₁, le_trans h₂ b.2.2⟩
+    use ⟨t / T, le_trans a.property.1 h₁, le_trans h₂ b.property.2⟩
     constructor
     · exact ⟨h₁, h₂⟩
     · rw [first_part_apply]
@@ -173,7 +173,7 @@ lemma secondPart_image (γ : Dipath x₀ x₁) (T a b : I) (h_ab : a ≤ b) :
       have hbound : (t : ℝ) ≤ (σ T : ℝ) * b + T := t_Ta_Tb.2
       have hσT : (σ T : ℝ) = 1 - T := by simp [unitInterval.symm]
       linarith
-    use ⟨(t - T) / (1 - T), le_trans a.2.1 h₁, le_trans h₂ b.2.2⟩
+    use ⟨(t - T) / (1 - T), le_trans a.property.1 h₁, le_trans h₂ b.property.2⟩
     constructor
     · exact ⟨h₁, h₂⟩
     · rw [second_part_apply]
@@ -450,7 +450,7 @@ lemma first_part_trans (γ₁ : Dipath x₀ x₁) (γ₂ : Dipath x₁ x₂) :
       γ₁.cast rfl (Dipath.trans_eval_at_half γ₁ γ₂) := by
   ext t
   rw [first_part_apply, Dipath.trans_apply]
-  simp [t.2.2]
+  simp [t.property.2]
 
 /-- If `γ₁` and `γ₂` are two paths, then the second part of `γ₁.trans γ₂` split at `1/2` is `γ₂`
 -/
@@ -467,7 +467,7 @@ lemma second_part_trans (γ₁ : Dipath x₀ x₁) (γ₂ : Dipath x₁ x₂) :
   simp only [unitInterval.coe_symm_eq, Nat.succ_eq_add_one, zero_add, Nat.cast_one,
     Nat.cast_ofNat, one_div, add_le_iff_nonpos_left, Dipath.cast_coe, hone_sub]
   by_cases h : 2⁻¹ * (t : ℝ) ≤ 0
-  · have hz : t = 0 := Subtype.coe_inj.mp (show (t : ℝ) = 0 by linarith [t.2.1])
+  · have hz : t = 0 := Subtype.coe_inj.mp (show (t : ℝ) = 0 by linarith [t.property.1])
     simp [hz]
   · simp [h, ht]
 
@@ -488,7 +488,7 @@ lemma trans_first_part (γ₁ : Dipath x₀ x₁) (γ₂ : Dipath x₁ x₂) (n 
     (inv_le_inv₀ (by linarith) two_pos).mpr this
   have : (n + n + 1 + 1 : ℝ)⁻¹ * ↑t ≤ 2⁻¹ := by
     rw [← mul_one (2⁻¹ : ℝ)]
-    apply mul_le_mul h₁ t.2.2 t.2.1
+    apply mul_le_mul h₁ t.property.2 t.property.1
     norm_num
   rw [dite_eq_left this]
   apply congr_arg
@@ -502,7 +502,7 @@ lemma trans_first_part (γ₁ : Dipath x₀ x₁) (γ₂ : Dipath x₁ x₂) (n 
 
 namespace AuxEqualities
 
-lemma h₁ (t : I) : 0 ≤ (t : ℝ) := t.2.1
+lemma h₁ (t : I) : 0 ≤ (t : ℝ) := t.property.1
 lemma h₂ (n : ℕ) : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
 lemma h₃ (n : ℕ) : (n + 1 + 1 : ℝ) ≠ 0 := by linarith [h₂ n]
 lemma h₄ (n : ℕ) : (↑n + ↑n + 1 + 1 + 1 + 1 : ℝ) > 0 := by linarith [h₂ n]

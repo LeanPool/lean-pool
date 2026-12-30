@@ -216,7 +216,7 @@ lemma simple_zero {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) {y c₁ : ℂ} (hy :
     fun {c} hAc z hz => by
     have hz' := subset_closure hz
     have a1 :
-      (hR p U c + φ c • e).1 ⟨z, hz'⟩ = (hR p U c).1 ⟨z, hz'⟩ + φ c * e.1 ⟨z, hz'⟩ := rfl
+      (hR p U c + φ c • e).val ⟨z, hz'⟩ = (hR p U c).val ⟨z, hz'⟩ + φ c * e.val ⟨z, hz'⟩ := rfl
     have a2 := fn_hR hp hUb hAc hz'
     rw [fn_of _ hz'] at a2
     simp only

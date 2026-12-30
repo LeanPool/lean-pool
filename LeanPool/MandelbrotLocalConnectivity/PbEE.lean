@@ -258,7 +258,7 @@ theorem H0_cont : Continuous HH :=
       exact ⟨by rw [mem_preimage, H0_cl X₁ X₂ T hi hz]; exact h2, h3⟩
   let P : Option (Fin n) → Set ℂ := fun o =>
     o.elim (Uo c₁ n y₁ y₁' t t')ᶜ fun i =>
-      (f c₁)^[i.1] '' closure (Sec' (Rb c₁) n y₁ y₁' t t')
+      (f c₁)^[i.val] '' closure (Sec' (Rb c₁) n y₁ y₁' t t')
   refine
     (locallyFinite_of_finite P).continuous (eq_univ_of_forall fun x => ?_) (fun o => ?_)
       fun o => ?_
@@ -271,7 +271,7 @@ theorem H0_cont : Continuous HH :=
     · exact Ctx.piece_closed _ isClosed_closure
   · rcases o with _ | i
     · exact T.Mcont.continuousOn.congr fun x hx => H0_M hx
-    · exact hP i.1 i.2
+    · exact hP i.val i.isLt
 
 end Hh
 

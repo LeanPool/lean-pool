@@ -101,12 +101,12 @@ theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let E (n : ℕ) : Set (Config 1) :=
     {ω | ∃ x : Vertex 1, (n : ℝ) ≤ ‖point x - point p‖ ∧
       ‖point x - point p‖ ≤ n + 1 ∧
-      (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖}
+      (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖}
   let U (n : ℕ) : Set (Config 1) := {ω | 2 * H * N + n < (walkCost ω γ : ℝ)}
   have hmE (n : ℕ) : MeasurableSet (E n) := by
     change MeasurableSet {ω | ∃ x : Vertex 1, (n : ℝ) ≤ ‖point x - point p‖ ∧
       ‖point x - point p‖ ≤ n + 1 ∧
-      (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖}
+      (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖}
     rw [Set.ofPred_exists]
     refine MeasurableSet.iUnion fun x => (measurable_const.and (measurable_const.and ?_)).setOf
     exact measurableSet_setOfPred.mp (measurableSet_lt (measurable_passageTime_real p x)
@@ -144,7 +144,7 @@ theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       change 2 * H * N + n < (walkCost ω γ : ℝ)
       linarith only [hn, hh])))
   have hlower (x : Vertex 1) :
-      μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ω ≤
+      μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ω ≤
         (passageTime ω p x : ℝ) := by
     let r := ‖point x - point p‖
     by_cases hx : r ≤ Y ω
@@ -154,7 +154,7 @@ theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         NNReal.coe_nonneg (passageTime ω p x)]
     · have hn : (⌊r⌋₊ : ℝ) ≤ r := Nat.floor_le (norm_nonneg _)
       have hn' : r < (⌊r⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
-      have hgood : μ.1 (point x - point p) - ε * r ≤ (passageTime ω p x : ℝ) := by
+      have hgood : μ.val (point x - point p) - ε * r ≤ (passageTime ω p x : ℝ) := by
         by_contra! h
         exact hx (hn'.le.trans (hbad _ (Or.inl ⟨x, hn, hn'.le, h⟩)))
       exact (sub_le_self _ (mul_nonneg hB.le (zero_le_one.trans (hY₁ ω)))).trans hgood

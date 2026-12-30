@@ -169,7 +169,7 @@ theorem abs_spaced_gaussian_det_div_vandermondes_coordinate_le {n : ℕ} {t : �
         ∏ i : Fin n, u i ^ (2 * n)) := mul_le_mul_of_nonneg_left hp hg
     _ = _ := by
       rw [mul_left_comm, ← Finset.prod_mul_distrib]
-      simp only [u, ← Real.exp_nat_mul]
+      simp only [u, ← Real.exp_natCast_mul]
       congr 1
       apply Finset.prod_congr rfl
       intro i hi

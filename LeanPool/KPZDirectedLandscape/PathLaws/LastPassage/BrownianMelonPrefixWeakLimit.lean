@@ -118,7 +118,7 @@ private theorem hasLaw_restricted_melon {Ω : Type*} [MeasurableSpace Ω]
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ.toMeasure)
     (hind : iIndepFun B μ.toMeasure) :
     let M := fun ω => pitmanCanonicalAction (fun i =>
-      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtype_val⟩)
+      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
     HasLaw M (brownianMelonLaw (n + 1)).toMeasure μ.toMeasure ∧
     HasLaw (fun ω i => rescaledBrownianMelonRow ⟨n + 1, by omega⟩ (M ω i))
       (rescaledBrownianMelonLaw ⟨n + 1, by omega⟩).toMeasure μ.toMeasure := by
@@ -236,7 +236,7 @@ private theorem centered_prefix_tendsto
   have hind (m : ℕ) : iIndepFun (B m) μ.toMeasure :=
     hνind.precomp (Fin.val_injective : Function.Injective (Fin.val : Fin (n m + 1) → ℕ))
   let M := fun m (ω : ℕ → C(ℝ, ℝ)) => pitmanCanonicalAction (fun i =>
-    (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtype_val⟩)
+    (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
   let F := fun m ω i => rescaledBrownianMelonRow ⟨n m + 1, by omega⟩ (M m ω i)
   have hM (m : ℕ) : HasLaw (M m) (brownianMelonLaw (n m + 1)).toMeasure μ.toMeasure :=
     (hasLaw_restricted_melon μ (n m) (B m) (hB m) (hind m)).1

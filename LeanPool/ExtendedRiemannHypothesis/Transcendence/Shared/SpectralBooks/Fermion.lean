@@ -64,7 +64,7 @@ theorem empty_mem_states_nat (H : ℕ) : ∅ ∈ states (H : ℤ) := by
   simp [weight]
 
 theorem label_nonempty {H : ℕ} (i : Label H) : i.val.Nonempty :=
-  Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase i.property)
+  Finset.ne_empty_iff_nonempty.mp (Finset.ne_of_mem_erase i.property)
 
 theorem label_weight_le {H : ℕ} (i : Label H) : weight i.val ≤ H := by
   have h := mem_states.mp (Finset.mem_of_mem_erase i.property)

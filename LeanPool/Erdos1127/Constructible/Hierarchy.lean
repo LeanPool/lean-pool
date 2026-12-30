@@ -292,18 +292,19 @@ lemma realizeInM_isOrdinalF {X : M} (hX : IsTransitiveM X) {x : M} (hx : x ∈�
       (isOrdinalF (n := 1) 0).Realize Empty.elim (![⟨x, hx⟩] : Fin 1 → SubSetM X) := by
     have h := (realize_subStructure (fun a => a ∈ₘ X) (isOrdinalF (n := 1) 0) (![⟨x, hx⟩] : Fin 1
       → SubSetM X)).symm
-    have heq : (fun i => ((![⟨x, hx⟩] : Fin 1 → SubSetM X) i).1) = ![x] := by
+    have heq : (fun i => ((![⟨x, hx⟩] : Fin 1 → SubSetM X) i).val) = ![x] := by
       funext i; match i with | ⟨0, _⟩ => rfl
     rwa [heq] at h
   rw [hsub]
   simp only [isOrdinalF, isTransitiveF, subF, BoundedFormula.realize_inf, realize_ballF,
     BoundedFormula.realize_sup, BoundedFormula.realize_not, BoundedFormula.realize_imp,
     realize_memF, realize_eqF, z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc]
-  change ((((∀ a : SubSetM X, a.1 ∈ₘ x → ∀ b : SubSetM X, b.1 ∈ₘ a.1 → b.1 ∈ₘ x) ∧
-      ∀ a : SubSetM X, a.1 ∈ₘ x → ¬ (a.1 ∈ₘ a.1)) ∧
-      ∀ a : SubSetM X, a.1 ∈ₘ x → ∀ b : SubSetM X, b.1 ∈ₘ x → ∀ c : SubSetM X, c.1 ∈ₘ x →
-        a.1 ∈ₘ b.1 ∧ b.1 ∈ₘ c.1 → a.1 ∈ₘ c.1) ∧
-      ∀ a : SubSetM X, a.1 ∈ₘ x → ∀ b : SubSetM X, b.1 ∈ₘ x → (a.1 ∈ₘ b.1 ∨ a = b) ∨ b.1 ∈ₘ a.1) ↔
+  change ((((∀ a : SubSetM X, a.val ∈ₘ x → ∀ b : SubSetM X, b.val ∈ₘ a.val → b.val ∈ₘ x) ∧
+      ∀ a : SubSetM X, a.val ∈ₘ x → ¬ (a.val ∈ₘ a.val)) ∧
+      ∀ a : SubSetM X, a.val ∈ₘ x → ∀ b : SubSetM X, b.val ∈ₘ x → ∀ c : SubSetM X, c.val ∈ₘ x →
+        a.val ∈ₘ b.val ∧ b.val ∈ₘ c.val → a.val ∈ₘ c.val) ∧
+      ∀ a : SubSetM X, a.val ∈ₘ x → ∀ b : SubSetM X, b.val ∈ₘ x →
+        (a.val ∈ₘ b.val ∨ a = b) ∨ b.val ∈ₘ a.val) ↔
         IsOrdinalM x
   constructor
   · rintro ⟨⟨⟨htr, hirr⟩, htrans⟩, hlin⟩
@@ -317,10 +318,10 @@ lemma realizeInM_isOrdinalF {X : M} (hX : IsTransitiveM X) {x : M} (hx : x ∈�
     · exact Or.inr (Or.inl (congrArg Subtype.val heq))
     · exact Or.inr (Or.inr hgt)
   · intro hord
-    refine ⟨⟨⟨fun a ha b hb => hord.1 a.1 ha b.1 hb, fun a ha => hord.2.1 a.1 ha⟩,
-      fun a ha b hb c hc ⟨hab, hbc⟩ => hord.2.2.1 a.1 ha b.1 hb c.1 hc hab hbc⟩, fun a ha b hb =>
-        ?_⟩
-    rcases hord.2.2.2 a.1 ha b.1 hb with hlt | heq | hgt
+    refine ⟨⟨⟨fun a ha b hb => hord.1 a.val ha b.val hb, fun a ha => hord.2.1 a.val ha⟩,
+      fun a ha b hb c hc ⟨hab, hbc⟩ => hord.2.2.1 a.val ha b.val hb c.val hc hab hbc⟩,
+      fun a ha b hb => ?_⟩
+    rcases hord.2.2.2 a.val ha b.val hb with hlt | heq | hgt
     · exact Or.inl (Or.inl hlt)
     · exact Or.inl (Or.inr (Subtype.ext heq))
     · exact Or.inr hgt
@@ -427,7 +428,7 @@ abbrev LModel (M : Type*) [ZFCLanguage.Structure M] [M ⊨ ZFC] : Type _ :=
 instance instLModelStructure : ZFCLanguage.Structure (LModel M) :=
   subStructure (InL (M := M))
 
-lemma LModel_mem_iff (x y : LModel M) : x ∈ₘ y ↔ x.1 ∈ₘ y.1 := Iff.rfl
+lemma LModel_mem_iff (x y : LModel M) : x ∈ₘ y ↔ x.val ∈ₘ y.val := Iff.rfl
 
 /-! ### 3. Lévy Reflection Theorem for `levelM` -/
 
@@ -436,25 +437,25 @@ lemma def2_reflectWitRel {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty (n + 1
       ¬ realizeInP InL φ (Fin.snoc (tupleToFin t) y)) := by
   have hreal : Def2 M (fun t y => realizeInP InL φ (Fin.snoc (tupleToFin t) y)) := by
     let vec : ∀ k : ℕ, M → M → Fin (k + 2) → M := fun _ t y i =>
-      match i.1 with
+      match i.val with
       | 0 => t
       | 1 => y
       | j + 2 => t ⬝ₘ natToM M j
     suffices ∀ (k : ℕ) (Q : (Fin (k + 2) → M) → Prop),
         Definable M Q → Def2 M (fun t y => Q (vec k t y)) by
       let g : Fin (n + 1) → Fin (n + 2) :=
-        Fin.snoc (α := fun _ => Fin (n + 2)) (fun i : Fin n => (⟨i.1 + 2, by omega⟩ : Fin (n
+        Fin.snoc (α := fun _ => Fin (n + 2)) (fun i : Fin n => (⟨i.val + 2, by omega⟩ : Fin (n
           + 2))) 1
       have hQ : Definable M (fun ws : Fin (n + 2) → M =>
-          realizeInP InL φ (Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.1 + 2, by omega⟩)
+          realizeInP InL φ (Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.val + 2, by omega⟩)
             (ws 1))) :=
         (Definable.reindex (g := g) (def_realizeInP def1_InL φ)).iff_of_equiv fun ws => by
-          have heq : ws ∘ g = Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.1 + 2, by omega⟩)
+          have heq : ws ∘ g = Fin.snoc (α := fun _ => M) (fun i : Fin n => ws ⟨i.val + 2, by omega⟩)
             (ws 1) := by
             funext i; cases i using Fin.lastCases <;> simp [g]
           rw [heq]
       exact (this n _ hQ).iff_of_equiv fun t y => by
-        have heq : Fin.snoc (α := fun _ => M) (fun i : Fin n => vec n t y ⟨i.1 + 2, by omega⟩)
+        have heq : Fin.snoc (α := fun _ => M) (fun i : Fin n => vec n t y ⟨i.val + 2, by omega⟩)
           (vec n t y 1) =
             Fin.snoc (α := fun _ => M) (tupleToFin t) y := by
           funext i; cases i using Fin.lastCases <;> simp [vec, tupleToFin]
@@ -818,17 +819,17 @@ lemma InL_powerset_L {a : M} (ha : InL a) :
 `LModel
   M`. -/
 lemma formula_to_bounded_LModel {k : ℕ} (φ : ZFCLanguage.Formula (Fin k)) (xs : Fin k → LModel M) :
-    φ.Realize xs ↔ realizeInP InL (substVars id φ) (fun i => (xs i).1) := by
+    φ.Realize xs ↔ realizeInP InL (substVars id φ) (fun i => (xs i).val) := by
   have h1 : (substVars id φ).Realize Empty.elim xs ↔ φ.Realize xs := by
     simp [Function.comp_id]
   exact h1.symm.trans (realize_subStructure InL (substVars id φ) xs)
 
 lemma InL_tuple_bound : ∀ {k : ℕ} (xs : Fin k → LModel M),
-    ∃ α : M, IsOrdinalM α ∧ ∀ i : Fin k, (xs i).1 ∈ₘ levelM α
+    ∃ α : M, IsOrdinalM α ∧ ∀ i : Fin k, (xs i).val ∈ₘ levelM α
   | 0, _ => ⟨emptyM M, isOrdinalM_empty, fun i => Fin.elim0 i⟩
   | k + 1, xs => by
       obtain ⟨α₁, hα₁, h1⟩ := InL_tuple_bound (Fin.init xs)
-      obtain ⟨α₂, hα₂, h2⟩ := (xs (Fin.last k)).2
+      obtain ⟨α₂, hα₂, h2⟩ := (xs (Fin.last k)).property
       refine ⟨α₁ ∪ₘ α₂, ord_union_isOrdinal hα₁ hα₂, fun i => ?_⟩
       cases i using Fin.lastCases with
       | last => exact L_M_mono hα₂ (ord_union_isOrdinal hα₁ hα₂) (fun _ h => mem_unionM.mpr
@@ -843,47 +844,49 @@ lemma LModel_models_axExt : LModel M ⊨ axExt := by
     z0, z1, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff, Subtype.ext_iff]
   intro x y ⟨h1, h2⟩
   exact extM fun z =>
-    ⟨fun hzx => h1 ⟨z, InL_trans x.2 hzx⟩ hzx, fun hzy => h2 ⟨z, InL_trans y.2 hzy⟩ hzy⟩
+    ⟨fun hzx => h1 ⟨z, InL_trans x.property hzx⟩ hzx,
+      fun hzy => h2 ⟨z, InL_trans y.property hzy⟩ hzy⟩
 
 lemma LModel_models_axEmpty : LModel M ⊨ axEmpty := by
   simp only [axEmpty, Sentence.Realize, Formula.Realize, BoundedFormula.realize_ex,
     realize_emptyF, z0, Fin.snoc_last, LModel_mem_iff]
-  exact ⟨⟨emptyM M, InL_empty⟩, fun a => notMem_emptyM a.1⟩
+  exact ⟨⟨emptyM M, InL_empty⟩, fun a => notMem_emptyM a.val⟩
 
 lemma LModel_models_axPair : LModel M ⊨ axPair := by
   simp only [axPair, Sentence.Realize, Formula.Realize, BoundedFormula.realize_all,
     BoundedFormula.realize_ex, realize_pairF, z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc,
     LModel_mem_iff]
   intro a b
-  exact ⟨⟨pairM a.1 b.1, InL_pair a.2 b.2⟩, fun z => mem_pairM.trans (by simp [Subtype.ext_iff])⟩
+  exact ⟨⟨pairM a.val b.val, InL_pair a.property b.property⟩,
+    fun z => mem_pairM.trans (by simp [Subtype.ext_iff])⟩
 
 lemma LModel_models_axUnion : LModel M ⊨ axUnion := by
   simp only [axUnion, Sentence.Realize, Formula.Realize, BoundedFormula.realize_all,
     BoundedFormula.realize_ex, BoundedFormula.realize_iff, realize_bexF, realize_memF,
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro a
-  refine ⟨⟨sUnionM a.1, InL_sUnion a.2⟩, fun z => ?_⟩
+  refine ⟨⟨sUnionM a.val, InL_sUnion a.property⟩, fun z => ?_⟩
   rw [mem_sUnionM]
-  exact ⟨fun ⟨y, hya, hzy⟩ => ⟨⟨y, InL_trans a.2 hya⟩, hya, hzy⟩,
-         fun ⟨y, hya, hzy⟩ => ⟨y.1, hya, hzy⟩⟩
+  exact ⟨fun ⟨y, hya, hzy⟩ => ⟨⟨y, InL_trans a.property hya⟩, hya, hzy⟩,
+         fun ⟨y, hya, hzy⟩ => ⟨y.val, hya, hzy⟩⟩
 
 lemma LModel_models_axPower : LModel M ⊨ axPower := by
   simp only [axPower, Sentence.Realize, Formula.Realize, BoundedFormula.realize_all,
     BoundedFormula.realize_ex, BoundedFormula.realize_iff, realize_subF, realize_memF,
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro a
-  obtain ⟨P, hPL, hP_spec⟩ := InL_powerset_L a.2
-  refine ⟨⟨P, hPL⟩, fun y => (hP_spec y.1).trans ?_⟩
-  exact ⟨fun ⟨_, hsub⟩ z hzy => hsub z.1 hzy,
-         fun hsub => ⟨y.2, fun z hzy => hsub ⟨z, InL_trans y.2 hzy⟩ hzy⟩⟩
+  obtain ⟨P, hPL, hP_spec⟩ := InL_powerset_L a.property
+  refine ⟨⟨P, hPL⟩, fun y => (hP_spec y.val).trans ?_⟩
+  exact ⟨fun ⟨_, hsub⟩ z hzy => hsub z.val hzy,
+         fun hsub => ⟨y.property, fun z hzy => hsub ⟨z, InL_trans y.property hzy⟩ hzy⟩⟩
 
 lemma LModel_models_axInf : LModel M ⊨ axInf := by
   simp only [axInf, Sentence.Realize, Formula.Realize, BoundedFormula.realize_ex,
     BoundedFormula.realize_inf, realize_ballF, realize_emptyF, realize_isSuccOrdF,
     realize_memF, z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   refine ⟨⟨omegaM M, InL_of_ord omegaM_isOrdinal⟩,
-    ⟨⟨emptyM M, InL_empty⟩, fun a => notMem_emptyM a.1, mem_omegaM_zero⟩, fun x hx => ?_⟩
-  refine ⟨⟨succOrdM x.1, InL_of_ord (isOrdinalM_succ (isOrdinalM_mem omegaM_isOrdinal hx))⟩,
+    ⟨⟨emptyM M, InL_empty⟩, fun a => notMem_emptyM a.val, mem_omegaM_zero⟩, fun x hx => ?_⟩
+  refine ⟨⟨succOrdM x.val, InL_of_ord (isOrdinalM_succ (isOrdinalM_mem omegaM_isOrdinal hx))⟩,
     fun z => mem_succOrdM.trans (by simp [Subtype.ext_iff, or_comm]), mem_omegaM_succ hx⟩
 
 lemma LModel_models_axReg : LModel M ⊨ axReg := by
@@ -891,17 +894,17 @@ lemma LModel_models_axReg : LModel M ⊨ axReg := by
     BoundedFormula.realize_imp, BoundedFormula.realize_ex, BoundedFormula.realize_not,
     realize_bexF, realize_memF, z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro x ⟨a, hax⟩
-  obtain ⟨y, hyx, hdisj⟩ := regM ⟨a.1, hax⟩
-  exact ⟨⟨y, InL_trans x.2 hyx⟩, hyx, fun z hzy hzx => hdisj z.1 hzy hzx⟩
+  obtain ⟨y, hyx, hdisj⟩ := regM ⟨a.val, hax⟩
+  exact ⟨⟨y, InL_trans x.property hyx⟩, hyx, fun z hzy hzx => hdisj z.val hzy hzx⟩
 
 lemma snoc_val {α : Type*} {n : ℕ} (f : Fin n → α) (a : α) (i : Fin (n + 1)) :
-    Fin.snoc (α := fun _ => α) f a i = if h : i.1 < n then f ⟨i.1, h⟩ else a := by
+    Fin.snoc (α := fun _ => α) f a i = if h : i.val < n then f ⟨i.val, h⟩ else a := by
   cases i using Fin.lastCases with
   | last => simp [Fin.snoc_last]
-  | cast j => simp [Fin.snoc_castSucc, j.2]
+  | cast j => simp [Fin.snoc_castSucc, j.isLt]
 
 lemma cons_val {α : Type*} {n : ℕ} (a : α) (f : Fin n → α) (i : Fin (n + 1)) :
-    Fin.cons (α := fun _ => α) a f i = if h : i.1 = 0 then a else f ⟨i.1 - 1, by omega⟩ := by
+    Fin.cons (α := fun _ => α) a f i = if h : i.val = 0 then a else f ⟨i.val - 1, by omega⟩ := by
   cases i using Fin.cases with
   | zero => simp
   | succ j => simp
@@ -915,34 +918,34 @@ lemma LModel_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1))) :
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro ps A
   let gMap : Fin (n + 1) → Fin (n + 2) := fun i =>
-    if h : i.1 < n then ⟨i.1 + 2, by omega⟩ else 0
+    if h : i.val < n then ⟨i.val + 2, by omega⟩ else 0
   let φ' : ZFCLanguage.BoundedFormula Empty (n + 2) := memF 0 1 ⊓ substVars gMap φ
   let params : Fin (n + 1) → LModel M := Fin.cons (α := fun _ => LModel M) A ps
   obtain ⟨α₀, hα₀, hparams⟩ := InL_tuple_bound params
   obtain ⟨β, hβ_lim, hα₀β, hrefl⟩ := levy_reflection_L (allSubformulas φ') hα₀
-  have hparams_β : ∀ i : Fin (n + 1), (params i).1 ∈ₘ levelM β := fun i =>
+  have hparams_β : ∀ i : Fin (n + 1), (params i).val ∈ₘ levelM β := fun i =>
     L_M_mono hα₀ hβ_lim.1 (hβ_lim.1.1 α₀ hα₀β) _ (hparams i)
-  obtain ⟨B, hB_def, hB_spec⟩ := mem_defPowM_of_realizeInM (levelM β) φ' (fun i => (params i).1)
+  obtain ⟨B, hB_def, hB_spec⟩ := mem_defPowM_of_realizeInM (levelM β) φ' (fun i => (params i).val)
     hparams_β
   let B' : LModel M := ⟨B, succOrdM β, isOrdinalM_succ hβ_lim.1, by rw [L_M_succ hβ_lim.1]; exact
     hB_def⟩
   refine ⟨B', fun x => ?_⟩
-  rw [hB_spec x.1]
+  rw [hB_spec x.val]
   have hcomp_eq : (Fin.snoc (Fin.snoc (Fin.snoc ps A) B') x ∘
-      fun i : Fin (n + 1) => if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 3)) else ⟨n + 2,
+      fun i : Fin (n + 1) => if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 3)) else ⟨n + 2,
         by omega⟩) =
       Fin.snoc (α := fun _ => LModel M) ps x := by
     funext i; dsimp only [Function.comp]
-    by_cases h : i.1 < n <;> simp [h, snoc_val, show i.1 < n + 2 by omega, show i.1 < n
+    by_cases h : i.val < n <;> simp [h, snoc_val, show i.val < n + 2 by omega, show i.val < n
       + 1 by omega]
   rw [hcomp_eq]
-  have hφ_iff : (x.1 ∈ₘ A.1 ∧ φ.Realize (Fin.snoc (α := fun _ => LModel M) ps x)) ↔
-      realizeInP InL φ' (Fin.cons (α := fun _ => M) x.1 (fun i => (params i).1)) := by
+  have hφ_iff : (x.val ∈ₘ A.val ∧ φ.Realize (Fin.snoc (α := fun _ => LModel M) ps x)) ↔
+      realizeInP InL φ' (Fin.cons (α := fun _ => M) x.val (fun i => (params i).val)) := by
     have h1 : φ'.Realize Empty.elim (Fin.cons (α := fun _ => LModel M) x params) ↔
-        realizeInP InL φ' (Fin.cons (α := fun _ => M) x.1 (fun i => (params i).1)) := by
+        realizeInP InL φ' (Fin.cons (α := fun _ => M) x.val (fun i => (params i).val)) := by
       have h := realize_subStructure InL φ' (Fin.cons (α := fun _ => LModel M) x params)
-      have heq_fn : (fun i => (Fin.cons (α := fun _ => LModel M) x params i).1) =
-          Fin.cons (α := fun _ => M) x.1 (fun i => (params i).1) := by
+      have heq_fn : (fun i => (Fin.cons (α := fun _ => LModel M) x params i).val) =
+          Fin.cons (α := fun _ => M) x.val (fun i => (params i).val) := by
         funext i; cases i using Fin.cases <;> rfl
       rwa [heq_fn] at h
     rw [← h1]
@@ -951,18 +954,18 @@ lemma LModel_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1))) :
     have heq2 : (Fin.cons (α := fun _ => LModel M) x params ∘ gMap) =
         Fin.snoc (α := fun _ => LModel M) ps x := by
       funext i; dsimp only [Function.comp, gMap, params]
-      by_cases h : i.1 < n <;> simp [h, snoc_val, cons_val]
+      by_cases h : i.val < n <;> simp [h, snoc_val, cons_val]
     rw [heq2]
   constructor
   · rintro ⟨hxβ, hrealβ⟩
-    have hcons_β : ∀ i : Fin (n + 2), Fin.cons (α := fun _ => M) x.1 (fun i => (params i).1) i ∈ₘ
-      levelM β :=
+    have hcons_β : ∀ i : Fin (n + 2),
+        Fin.cons (α := fun _ => M) x.val (fun i => (params i).val) i ∈ₘ levelM β :=
       Fin.cases hxβ hparams_β
     exact hφ_iff.mpr ((hrefl φ' (fun _ h => h) _ hcons_β).mp hrealβ)
   · rintro ⟨hxA, hφx⟩
-    have hxβ : x.1 ∈ₘ levelM β := L_M_isTransitive hβ_lim.1 A.1 (hparams_β 0) x.1 hxA
-    have hcons_β : ∀ i : Fin (n + 2), Fin.cons (α := fun _ => M) x.1 (fun i => (params i).1) i ∈ₘ
-      levelM β :=
+    have hxβ : x.val ∈ₘ levelM β := L_M_isTransitive hβ_lim.1 A.val (hparams_β 0) x.val hxA
+    have hcons_β : ∀ i : Fin (n + 2),
+        Fin.cons (α := fun _ => M) x.val (fun i => (params i).val) i ∈ₘ levelM β :=
       Fin.cases hxβ hparams_β
     exact ⟨hxβ, (hrefl φ' (fun _ h => h) _ hcons_β).mpr (hφ_iff.mp ⟨hxA, hφx⟩)⟩
 
@@ -983,14 +986,14 @@ private theorem definable_fix_middle :
   | succ k ih =>
     intro Q cs hQ
     let perm : Fin (k + 3) → Fin (k + 3) := fun i =>
-      if h0 : i.1 = 0 then 0
-      else if hlast : i.1 = k + 2 then ⟨k + 1, by omega⟩
-      else if hpen : i.1 = k + 1 then Fin.last (k + 2)
-      else ⟨i.1, by omega⟩
+      if h0 : i.val = 0 then 0
+      else if hlast : i.val = k + 2 then ⟨k + 1, by omega⟩
+      else if hpen : i.val = k + 1 then Fin.last (k + 2)
+      else ⟨i.val, by omega⟩
     have hQ' : Definable M (fun ws : Fin (k + 2) → M =>
         Q (Fin.snoc (α := fun _ => M)
           (Fin.cons (α := fun _ => M) (ws 0)
-            (Fin.snoc (α := fun _ => M) (fun i : Fin k => ws ⟨i.1 + 1, by omega⟩) (cs
+            (Fin.snoc (α := fun _ => M) (fun i : Fin k => ws ⟨i.val + 1, by omega⟩) (cs
               (Fin.last k))))
           (ws (Fin.last (k + 1))))) :=
       (Definable.fix_last (cs (Fin.last k)) (Definable.reindex (g := perm) hQ)).iff_of_equiv
@@ -998,7 +1001,7 @@ private theorem definable_fix_middle :
         suffices (Fin.snoc (α := fun _ => M) ws (cs (Fin.last k)) ∘ perm) =
             Fin.snoc (α := fun _ => M)
               (Fin.cons (α := fun _ => M) (ws 0)
-                (Fin.snoc (α := fun _ => M) (fun i : Fin k => ws ⟨i.1 + 1, by omega⟩) (cs
+                (Fin.snoc (α := fun _ => M) (fun i : Fin k => ws ⟨i.val + 1, by omega⟩) (cs
                   (Fin.last k))))
               (ws (Fin.last (k + 1))) by rw [this]
         funext i; dsimp only [Function.comp, perm]
@@ -1006,19 +1009,19 @@ private theorem definable_fix_middle :
         · simp [snoc_val, cons_val, h0]
         · simp [snoc_val, hlast]; rfl
         · simp [snoc_val, cons_val, hpen, show k + 1 < k + 2 by omega]
-        · have hlt : i.1 < k + 1 := by omega
-          have hpos : 0 < i.1 := by omega
-          simp only [Fin.eta, snoc_val, show i.1 < k + 2 by omega, ↓reduceDIte,
-            cons_val, h0, show i.1 - 1 < k by omega]
+        · have hlt : i.val < k + 1 := by omega
+          have hpos : 0 < i.val := by omega
+          simp only [Fin.eta, snoc_val, show i.val < k + 2 by omega, ↓reduceDIte,
+            cons_val, h0, show i.val - 1 < k by omega]
           congr 1; ext; simp; omega
     exact (ih _ (Fin.init cs) hQ').iff_of_equiv fun x y => by
       have heq : Fin.snoc (α := fun _ => M)
           (fun i : Fin k => Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y
-            (Fin.init cs)) x ⟨i.1 + 1, by omega⟩)
+            (Fin.init cs)) x ⟨i.val + 1, by omega⟩)
           (cs (Fin.last k)) = cs := by
         funext i; cases i using Fin.lastCases with
         | last => simp [Fin.snoc_last]
-        | cast j => simp [snoc_val, cons_val, j.2]; rfl
+        | cast j => simp [snoc_val, cons_val, j.isLt]; rfl
       have h0 : Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y (Fin.init cs)) x 0 =
         y := by
         simp [snoc_val, cons_val]
@@ -1036,63 +1039,63 @@ lemma LModel_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
     realize_memF, realize_eqF, realize_substVars,
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro ps A hfunc
-  have hfunc' : ∀ x : LModel M, x.1 ∈ₘ A.1 → ∀ y z : LModel M,
-      φ.Realize (Fin.snoc (Fin.snoc ps x) y) → φ.Realize (Fin.snoc (Fin.snoc ps x) z) → y.1 =
-        z.1 := by
+  have hfunc' : ∀ x : LModel M, x.val ∈ₘ A.val → ∀ y z : LModel M,
+      φ.Realize (Fin.snoc (Fin.snoc ps x) y) → φ.Realize (Fin.snoc (Fin.snoc ps x) z) → y.val =
+        z.val := by
     intro x hxA y z hxy hxz
     have heq_yz : y = z := hfunc x hxA y z ⟨?_, ?_⟩
     · exact congrArg Subtype.val heq_yz
     · convert hxy using 1
       funext i; dsimp only [Function.comp]
       split_ifs with h1 h2
-      · simp [snoc_val, h1, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
+      · simp [snoc_val, h1, show i.val < n + 3 by omega, show i.val < n + 2 by omega, show i.val < n
         + 1 by omega]
       · simp [snoc_val, h2, show n + 1 < n + 3 by omega, show n + 1 < n + 2 by omega, show n < n
         + 1 by omega]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, hi]
     · convert hxz using 1
       funext i; dsimp only [Function.comp]
       split_ifs with h1 h2
-      · simp [snoc_val, h1, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
+      · simp [snoc_val, h1, show i.val < n + 3 by omega, show i.val < n + 2 by omega, show i.val < n
         + 1 by omega]
       · simp [snoc_val, h2, show n + 1 < n + 3 by omega, show n + 1 < n + 2 by omega, show n < n
         + 1 by omega]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, hi]
   let gMap : Fin (n + 2) → Fin (n + 3) := fun i =>
-    if h1 : i.1 < n then ⟨i.1 + 2, by omega⟩
-    else if h2 : i.1 = n then Fin.last (n + 2)
+    if h1 : i.val < n then ⟨i.val + 2, by omega⟩
+    else if h2 : i.val = n then Fin.last (n + 2)
     else 0
   let ψ : ZFCLanguage.BoundedFormula Empty (n + 3) := memF (Fin.last (n + 2)) 1 ⊓ substVars gMap φ
   let φ_img : ZFCLanguage.BoundedFormula Empty (n + 2) := ∃' ψ
   let R_M : M → M → Prop := fun x y =>
     InL x ∧ InL y ∧ realizeInP InL (substVars gMap φ)
-      (Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y (Fin.cons (α := fun _ => M) A.1
-        (fun i => (ps i).1))) x)
+      (Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y (Fin.cons (α := fun _ => M) A.val
+        (fun i => (ps i).val))) x)
   have hR_def : Def2 M R_M := by
     have hbase := def_realizeInP (M := M) def1_InL (substVars gMap φ)
     exact (Def2.of_def1_left def1_InL).and
       ((Def2.of_def1_right def1_InL).and
-        (definable_fix_middle _ (Fin.cons (α := fun _ => M) A.1 (fun i => (ps i).1)) hbase))
-  have hR_equiv : ∀ (x y : LModel M), R_M x.1 y.1 ↔ φ.Realize (Fin.snoc (Fin.snoc ps x) y) := by
+        (definable_fix_middle _ (Fin.cons (α := fun _ => M) A.val (fun i => (ps i).val)) hbase))
+  have hR_equiv : ∀ (x y : LModel M), R_M x.val y.val ↔ φ.Realize (Fin.snoc (Fin.snoc ps x) y) := by
     intro x y
     dsimp only [R_M]
-    simp only [x.2, y.2, true_and]
+    simp only [x.property, y.property, true_and]
     have h1 : (substVars gMap φ).Realize Empty.elim
         (Fin.snoc (α := fun _ => LModel M) (Fin.cons (α := fun _ => LModel M) y (Fin.cons (α :=
           fun _ => LModel M) A ps)) x) ↔
         realizeInP InL (substVars gMap φ)
-          (Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y.1 (Fin.cons (α :=
-            fun _ => M) A.1 (fun i => (ps i).1))) x.1) := by
+          (Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y.val (Fin.cons (α :=
+            fun _ => M) A.val (fun i => (ps i).val))) x.val) := by
       have h := realize_subStructure InL (substVars gMap φ)
         (Fin.snoc (α := fun _ => LModel M) (Fin.cons (α := fun _ => LModel M) y (Fin.cons (α :=
           fun _ => LModel M) A ps)) x)
       have heq_fn : (fun i => (Fin.snoc (α := fun _ => LModel M)
-          (Fin.cons (α := fun _ => LModel M) y (Fin.cons (α := fun _ => LModel M) A ps)) x i).1) =
-          Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y.1 (Fin.cons (α :=
-            fun _ => M) A.1 (fun i => (ps i).1))) x.1 := by
-        funext i; by_cases h1 : i.1 < n + 2 <;> simp [snoc_val, cons_val, h1]
+          (Fin.cons (α := fun _ => LModel M) y (Fin.cons (α := fun _ => LModel M) A ps)) x i).val) =
+          Fin.snoc (α := fun _ => M) (Fin.cons (α := fun _ => M) y.val (Fin.cons (α :=
+            fun _ => M) A.val (fun i => (ps i).val))) x.val := by
+        funext i; by_cases h1 : i.val < n + 2 <;> simp [snoc_val, cons_val, h1]
         split_ifs <;> rfl
       rwa [heq_fn] at h
     rw [← h1, realize_substVars]
@@ -1101,16 +1104,16 @@ lemma LModel_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
         Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α := fun _ => LModel M) ps x) y := by
       funext i; dsimp only [Function.comp, gMap]
       split_ifs with h1 h2
-      · simp [snoc_val, cons_val, h1, show i.1 < n + 1 by omega]
+      · simp [snoc_val, cons_val, h1, show i.val < n + 1 by omega]
       · simp [snoc_val, h2]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, cons_val, hi]
     rw [heq2]
-  have hR_func : ∀ x : M, x ∈ₘ A.1 → ∀ y₁ y₂ : M, R_M x y₁ → R_M x y₂ → y₁ = y₂ := by
+  have hR_func : ∀ x : M, x ∈ₘ A.val → ∀ y₁ y₂ : M, R_M x y₁ → R_M x y₂ → y₁ = y₂ := by
     intro x hxA y₁ y₂ h1 h2
     exact hfunc' ⟨x, h1.1⟩ hxA ⟨y₁, h1.2.1⟩ ⟨y₂, h2.2.1⟩
       ((hR_equiv ⟨x, h1.1⟩ ⟨y₁, h1.2.1⟩).mp h1) ((hR_equiv ⟨x, h1.1⟩ ⟨y₂, h2.2.1⟩).mp h2)
-  set Img := repM A.1 hR_def hR_func
+  set Img := repM A.val hR_def hR_func
   set BOrds := imageM Img defFn1_birthL
   have hBOrds_ord : ∀ γ : M, γ ∈ₘ BOrds → IsOrdinalM γ := by
     intro γ hγ
@@ -1123,7 +1126,7 @@ lemma LModel_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
   have hα₁ : IsOrdinalM α₁ := isOrdinalM_succ (ord_union_isOrdinal hα₀ (isOrdinalM_sUnion
     hBOrds_ord))
   obtain ⟨β, hβ_lim, hα₁β, hrefl⟩ := levy_reflection_L (allSubformulas φ_img) hα₁
-  have hparams_β : ∀ i : Fin (n + 1), (params i).1 ∈ₘ levelM β := fun i =>
+  have hparams_β : ∀ i : Fin (n + 1), (params i).val ∈ₘ levelM β := fun i =>
     L_M_mono hα₀ hβ_lim.1 (subM_trans (fun z hz => mem_succOrdM.mpr (Or.inr (mem_unionM.mpr
       (Or.inl hz))))
       (hβ_lim.1.1 α₁ hα₁β)) _ (hparams i)
@@ -1135,19 +1138,19 @@ lemma LModel_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
       hβ_lim.1.1 α₁ hα₁β z (mem_succOrdM.mpr (Or.inr (mem_unionM.mpr (Or.inr
         (mem_sUnionM.mpr ⟨birthL y, (mem_imageM defFn1_birthL).mpr ⟨y, hyImg, rfl⟩, hz⟩)))))
     exact L_M_mono hby.1 hβ_lim.1 hby_le y hby.2
-  obtain ⟨B, hB_def, hB_spec⟩ := mem_defPowM_of_realizeInM (levelM β) φ_img (fun i => (params i).1)
-    hparams_β
+  obtain ⟨B, hB_def, hB_spec⟩ :=
+    mem_defPowM_of_realizeInM (levelM β) φ_img (fun i => (params i).val) hparams_β
   let B' : LModel M := ⟨B, succOrdM β, isOrdinalM_succ hβ_lim.1, by rw [L_M_succ hβ_lim.1]; exact
     hB_def⟩
   refine ⟨B', fun y => ?_⟩
-  rw [hB_spec y.1]
-  have himg_iff : (∃ x : LModel M, x.1 ∈ₘ A.1 ∧ φ.Realize (Fin.snoc (Fin.snoc ps x) y)) ↔
-      realizeInP InL φ_img (Fin.cons (α := fun _ => M) y.1 (fun i => (params i).1)) := by
+  rw [hB_spec y.val]
+  have himg_iff : (∃ x : LModel M, x.val ∈ₘ A.val ∧ φ.Realize (Fin.snoc (Fin.snoc ps x) y)) ↔
+      realizeInP InL φ_img (Fin.cons (α := fun _ => M) y.val (fun i => (params i).val)) := by
     have h1 : φ_img.Realize Empty.elim (Fin.cons (α := fun _ => LModel M) y params) ↔
-        realizeInP InL φ_img (Fin.cons (α := fun _ => M) y.1 (fun i => (params i).1)) := by
+        realizeInP InL φ_img (Fin.cons (α := fun _ => M) y.val (fun i => (params i).val)) := by
       have h := realize_subStructure InL φ_img (Fin.cons (α := fun _ => LModel M) y params)
-      have heq_fn : (fun i => (Fin.cons (α := fun _ => LModel M) y params i).1) =
-          Fin.cons (α := fun _ => M) y.1 (fun i => (params i).1) := by
+      have heq_fn : (fun i => (Fin.cons (α := fun _ => LModel M) y params i).val) =
+          Fin.cons (α := fun _ => M) y.val (fun i => (params i).val) := by
         funext i; cases i using Fin.cases <;> rfl
       rwa [heq_fn] at h
     rw [← h1]
@@ -1160,39 +1163,39 @@ lemma LModel_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
           Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α := fun _ => LModel M) ps x) y := by
         funext i; dsimp only [Function.comp, gMap, params]
         split_ifs with h1 h2
-        · simp [snoc_val, cons_val, h1, show i.1 < n + 1 by omega]
+        · simp [snoc_val, cons_val, h1, show i.val < n + 1 by omega]
         · simp [snoc_val, h2]
-        · have hi : i.1 = n + 1 := by omega
+        · have hi : i.val = n + 1 := by omega
           simp [snoc_val, cons_val, hi]
       rw [heq2]
-  have hrhs_eq : (∃ a : LModel M, a.1 ∈ₘ A.1 ∧
+  have hrhs_eq : (∃ a : LModel M, a.val ∈ₘ A.val ∧
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) B') y) a ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 3, by omega⟩
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 3, by omega⟩
           else ⟨n + 2, by omega⟩)) ↔
-      ∃ x : LModel M, x.1 ∈ₘ A.1 ∧ φ.Realize (Fin.snoc (Fin.snoc ps x) y) := by
+      ∃ x : LModel M, x.val ∈ₘ A.val ∧ φ.Realize (Fin.snoc (Fin.snoc ps x) y) := by
     refine exists_congr fun x => and_congr Iff.rfl ?_
     apply Iff.of_eq; congr 1
     funext i; dsimp only [Function.comp]
     split_ifs with h1 h2
-    · simp [snoc_val, h1, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
+    · simp [snoc_val, h1, show i.val < n + 3 by omega, show i.val < n + 2 by omega, show i.val < n
       + 1 by omega]
     · simp [snoc_val, h2]
-    · have hi : i.1 = n + 1 := by omega
+    · have hi : i.val = n + 1 := by omega
       simp [snoc_val, hi]
   rw [hrhs_eq]
   constructor
   · rintro ⟨hyβ, hrealβ⟩
-    have hcons_β : ∀ i : Fin (n + 2), Fin.cons (α := fun _ => M) y.1 (fun i => (params i).1) i ∈ₘ
-      levelM β :=
+    have hcons_β : ∀ i : Fin (n + 2),
+        Fin.cons (α := fun _ => M) y.val (fun i => (params i).val) i ∈ₘ levelM β :=
       Fin.cases hyβ hparams_β
     exact himg_iff.mpr ((hrefl φ_img (fun _ h => h) _ hcons_β).mp hrealβ)
   · rintro ⟨x, hxA, hφxy⟩
-    have hyImg : y.1 ∈ₘ Img := (mem_repM hR_def hR_func).mpr ⟨x.1, hxA, (hR_equiv x y).mpr hφxy⟩
-    have hyβ : y.1 ∈ₘ levelM β := hImg_sub y.1 hyImg
-    have hcons_β : ∀ i : Fin (n + 2), Fin.cons (α := fun _ => M) y.1 (fun i => (params i).1) i ∈ₘ
-      levelM β :=
+    have hyImg : y.val ∈ₘ Img := (mem_repM hR_def hR_func).mpr ⟨x.val, hxA, (hR_equiv x y).mpr hφxy⟩
+    have hyβ : y.val ∈ₘ levelM β := hImg_sub y.val hyImg
+    have hcons_β : ∀ i : Fin (n + 2),
+        Fin.cons (α := fun _ => M) y.val (fun i => (params i).val) i ∈ₘ levelM β :=
       Fin.cases hyβ hparams_β
     exact ⟨hyβ, (hrefl φ_img (fun _ h => h) _ hcons_β).mpr (himg_iff.mp ⟨x, hxA, hφxy⟩)⟩
 

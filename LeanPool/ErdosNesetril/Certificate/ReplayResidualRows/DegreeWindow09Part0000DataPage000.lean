@@ -3151,8 +3151,10 @@ section
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage021
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := packedPatterns% "-1498085\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : EN.Certificate.DataOnlyMerge.ReplayTerms :=
+  packedPatterns%
+    "-1498085\
     3 -26 62649486;-3662595 -23 62649485;-1408039 -25 62649483;-4404595 -24 62649482;-2676954\
     5 -26 62649481;-19410571 -26 62649479;-1732447 -24 62649478;-4653797 -25 62649477;-546087\
     5 -24 62649476;-3223437 -24 62649455;-26746791 -26 62649453;-831785 -23 62649451;-1053407\
@@ -3342,7 +3344,12 @@ noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := packedPatte
     5359 -25 60816813;-9650885 -26 60816527;-516787 -23 60816526;-7174341 -26 60816525;-209345\
     9 -25 60816522;-4164375 -26 60816521;-6547455 -25 60816517;-8836513 -25 60816516;-6388997 \
     -26 60816463;-13056941 -26 60816461;-5655281 -25 60816457;-437879 -22 60816456;-3101629 -2\
-    6 60816455;-14380753 -26 60816452;-4280679 -25 60816451;-2333315 -23 60816450;-1110059 -2\
+    6 60816455;-14380753 -26 60816452;-4280679 -25 60816451;-2333315 -23 60816450"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : EN.Certificate.DataOnlyMerge.ReplayTerms :=
+  packedPatterns%
+    "-1110059 -2\
     5 60816431;-5593071 -26 60816429;-624053 -24 60816425;-2061977 -26 60816423;-442919 -25 60\
     816422;-4591467 -25 60816420;-2990551 -25 60816418;-9497255 -26 60816417;-239463 -25 60816\
     399;-1641679 -26 60816397;-696235 -24 60816388;-505329 -23 60816386;-4885945 -26 60816385;\
@@ -3359,6 +3366,10 @@ noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := packedPatte
     1109227 -26 60751079;-9533599 -26 60750991;-716441 -25 60750990;-95039 -20 60750989;-93197\
     61 -26 60750986;-3254401 -24 60750985;-8789851 -25 60750983;-9110589 -26 60750981;-433285\
     7 -24 60750980;-8005187 -26 60750927"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 theorem rows_length : rows.length = 512 := by decide +kernel
 

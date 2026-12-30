@@ -308,7 +308,7 @@ theorem exists_controlled_finite_circle_decomposition
   · apply (Nat.cast_le.mpr (card_fejerChoices N is.length)).trans
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg N) hNe _).trans
-    rw [← Real.exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat]
+    rw [← Real.exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat]
     exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hd (by norm_num)) (by positivity))
   · intro k
@@ -451,7 +451,7 @@ theorem exists_uniform_controlled_commuting_circle_operators
     apply (Nat.cast_le.mpr (card_fejerChoices N is.length)).trans
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg N) hNe _).trans
-    rw [← Real.exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat]
+    rw [← Real.exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat]
     exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hd' (by norm_num)) (by positivity))
   have hcover : ∀ i : ι, ∃ r : Fin is.length, is.get r = i := by
@@ -563,7 +563,7 @@ theorem exists_uniform_controlled_commuting_circle_decomposition
     apply (Nat.cast_le.mpr (card_fejerChoices N is.length)).trans
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg N) hNe _).trans
-    rw [← Real.exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat]
+    rw [← Real.exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat]
     exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hd' (by norm_num)) (by positivity))
   have hcover : ∀ i : ι, ∃ r : Fin is.length, is.get r = i := by

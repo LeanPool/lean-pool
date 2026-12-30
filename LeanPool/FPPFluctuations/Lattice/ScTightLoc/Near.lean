@@ -230,16 +230,12 @@ controls every reduced-cost segment from an endpoint window. -/
 theorem sc_tight_loc_near (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ)
-    (hρ : 0 < ρ) (hρ' : ρ < 1 / 2) (H B D η : ℝ)
-    (hH : 0 < H) (hB : 0 < B) (hD : 0 < D) (hη : 0 < η) :
-    ∃ (L e₀ : ℝ) (n₀ : ℕ), 0 < L ∧ 0 < e₀ ∧ 2 ≤ n₀ ∧
-      ∀ (c : ScStripFrame) (A x : ℝ), n₀ ≤ c.n → 1 ≤ A → 1 ≤ x → |c.t| ≤ 2 →
-        ScRecordTail P μ ρ c.n A → c.Q = envelopeB μ ρ (A * x) c.n c.t →
-        c.width μ ≤ e₀ * c.n →
-      ∀ (o : Vertex 1) (a : ℤ), 0 ≤ a → (a : ℝ) ≤ H * c.n → ∀ rev : Bool,
-      P {ω | ∃ i l k : ℤ, 0 ≤ l ∧ (l : ℝ) ≤ H * c.n ∧
-        (if rev then l ≤ a else a ≤ l) ∧
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
+    (hρ' : ρ < 1 / 2) (H B D η : ℝ) (hH : 0 < H) (hB : 0 < B) (hD : 0 < D) (hη : 0 < η) : ∃
+    (L e₀ : ℝ) (n₀ : ℕ), 0 < L ∧ 0 < e₀ ∧ 2 ≤ n₀ ∧ ∀ (c : ScStripFrame) (A x : ℝ), n₀ ≤ c.n → 1 ≤
+    A → 1 ≤ x → |c.t| ≤ 2 → ScRecordTail P μ ρ c.n A → c.Q = envelopeB μ ρ (A * x) c.n c.t →
+    c.width μ ≤ e₀ * c.n → ∀ (o : Vertex 1) (a : ℤ), 0 ≤ a → (a : ℝ) ≤ H * c.n → ∀ rev : Bool, P
+    {ω | ∃ i l k : ℤ, 0 ≤ l ∧ (l : ℝ) ≤ H * c.n ∧ (if rev then l ≤ a else a ≤ l) ∧
         |scCoordY c.t (c.width μ) (vtx a i)| ≤ B ∧
         L < |scCoordY c.t (c.width μ) (vtx l k)| ∧
         |(k : ℝ) - c.t * l| ≤ c.n / 8 ∧
@@ -304,9 +300,8 @@ theorem sc_tight_loc_near (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     0 ≤ l ∧ (l : ℝ) ≤ H * n ∧ (if rev then l ≤ a else a ≤ l) ∧
       |Z a i| ≤ B ∧ L < |Z l k| ∧ |(k : ℝ) - c.t * l| ≤ n / 8 ∧
       mp.1 = ⌊Rcut l / θ⌋ ∧ mp.2 = ⌊Z a i / θ⌋ ∧ j = ⌊Z l k / θ⌋
-  let E (mp : ℤ × ℤ) (j : ℤ) := {ω | ∃ i l k : ℤ, Gc mp j i l k ∧
-    (if rev then c.reduced μ (o + vtx l k) (o + vtx a i)
-      (passageTime ω (o + vtx l k) (o + vtx a i) : ℝ)
+  let E (mp : ℤ × ℤ) (j : ℤ) := {ω | ∃ i l k : ℤ, Gc mp j i l k ∧ (if rev then c.reduced μ
+    (o + vtx l k) (o + vtx a i) (passageTime ω (o + vtx l k) (o + vtx a i) : ℝ)
     else c.reduced μ (o + vtx a i) (o + vtx l k)
       (passageTime ω (o + vtx a i) (o + vtx l k) : ℝ)) ≤ D}
   have hE (mp : ℤ × ℤ) (j : ℤ) : P (E mp j) ≤ ENNReal.ofReal (β * g j) := by
@@ -318,8 +313,7 @@ theorem sc_tight_loc_near (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       let y₂ := if rev then re mp.2 else Ycut j
       let r := r₂ - r₁ + 2
       let s := |y₂ - y₁|
-      have hr₀ : 0 ≤ r₀ := by
-        exact div_nonneg (by exact_mod_cast ha) hnpos.le
+      have hr₀ : 0 ≤ r₀ := by exact div_nonneg (by exact_mod_cast ha) hnpos.le
       have hr₀' : r₀ ≤ H := (div_le_iff₀ hnpos).2 haH
       have hrl : 0 ≤ Rcut l := div_nonneg (by exact_mod_cast hl) hnpos.le
       have hrl' : Rcut l ≤ H := (div_le_iff₀ hnpos).2 hlH
@@ -356,14 +350,11 @@ theorem sc_tight_loc_near (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         have hrd' : |Rcut l' - re mp.1| ≤ θ := hm'.symm ▸ grid_distance hθ (Rcut l')
         have hpd' : |Z a i' - re mp.2| ≤ θ := hp'.symm ▸ grid_distance hθ (Z a i')
         have hjd' : |Z l' k' - Ycut j| ≤ θ := hj'.symm ▸ grid_distance hθ (Z l' k')
-        have ha' (j' : ℤ) : scCoordR n (o + vtx a j' - o) = r₀ := by
-          rw [add_sub_cancel_left]; rfl
-        have hal' : scCoordR n (o + vtx l' k' - o) = Rcut l' := by
-          rw [add_sub_cancel_left]; rfl
+        have ha' (j' : ℤ) : scCoordR n (o + vtx a j' - o) = r₀ := by rw [add_sub_cancel_left]; rfl
+        have hal' : scCoordR n (o + vtx l' k' - o) = Rcut l' := by rw [add_sub_cancel_left]; rfl
         rw [← hQeq]
-        have hgood : D < r * reducedSlopeCost μ c.t (w / n) ((y₂ - y₁) / r) -
-            C * θ - C * max (v / x) ((v / x) ^ 2) * (1 + scPairWeight ρ r (y₂ - y₁)) - C / c.Q :=
-          hbad
+        have hgood : D < r * reducedSlopeCost μ c.t (w / n) ((y₂ - y₁) / r) - C * θ - C * max
+          (v / x) ((v / x) ^ 2) * (1 + scPairWeight ρ r (y₂ - y₁)) - C / c.Q := hbad
         cases rev
         · refine ⟨o + vtx a i', o + vtx l' k', ?_, ?_, ?_, ?_, ?_⟩
           · change |scCoordR n (o + vtx a i' - o) - r₀| ≤ θ * 1
@@ -392,8 +383,7 @@ theorem sc_tight_loc_near (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             simpa only [mul_one, Real.one_rpow, r, ScStripFrame.reduced, ScStripFrame.secant,
               ScStripFrame.width, w, n] using hcost.trans_lt hgood
       · have ht' := hExp s hsV
-        have hsj2 : ((θ / 2) * |(j : ℝ)|) ^ 2 ≤ s ^ 2 :=
-          pow_le_pow_left₀ (by positivity) hsj 2
+        have hsj2 : ((θ / 2) * |(j : ℝ)|) ^ 2 ≤ s ^ 2 := pow_le_pow_left₀ (by positivity) hsj 2
         have hdiv : ((θ / 2) ^ 2) / s ^ 2 ≤ 1 / |(j : ℝ)| ^ 2 := by
           apply (le_div_iff₀ (sq_pos_of_pos hjpos)).2
           rw [div_mul_eq_mul_div]

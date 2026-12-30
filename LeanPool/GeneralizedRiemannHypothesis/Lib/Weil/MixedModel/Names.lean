@@ -57,7 +57,7 @@ lemma projOn_name_vacElem {T} (hT : Disjoint S.conjClosure T) : V.projOn T (V.na
   V.name S Ψ V.vacElem := by simp (disch := simp; grind [star_star]) [name]
 
 lemma localInner_boxIndicator_mulVec (g : GL n _) : localInner S (boxIndicator n S)
-  (boxIndicator n S <| g.1 *ᵥ ·) = (‖glMultiplier (cutGL (idem_mul_self S) g)‖ ^ 2 :)⁻¹ := by
+  (boxIndicator n S <| g.val *ᵥ ·) = (‖glMultiplier (cutGL (idem_mul_self S) g)‖ ^ 2 :)⁻¹ := by
   erw [← latticeMeasure_inter_eq_glMultiplier, ← integral_indicator_one
     (isOpen_stdLattice.preimage_of_continuous.inter isOpen_stdLattice).measurableSet,
     ← integral_complex_ofReal, localInner, ← integral_indicator isOpen_integralBox.measurableSet]

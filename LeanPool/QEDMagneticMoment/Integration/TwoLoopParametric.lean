@@ -548,9 +548,10 @@ theorem jointEnergyFirstIntegral_prod_inv_lineDenom (hm : 4 ≤ m) (hε : 0 < ε
       unfold symanzikU at hspos ⊢
       have hs0 : ((Real.sqrt (symanzikMatrix α (simplexPoint x)).det : ℝ) : ℂ) ≠ 0 :=
         ofReal_ne_zero.mpr hspos.ne'
+      have hmC : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hm0.ne'
       push_cast
+      rw [add_sub_cancel_right]
       field_simp
-      ring
     have hconst : (m.factorial : ℂ) * (-(π / (m : ℂ)) * ((π : ℂ) ^ 3 *
         (((m : ℂ) - 1) * ((m : ℂ) - 2) * ((m : ℂ) - 3))⁻¹)) =
         -((π : ℂ) ^ 4) * ((m - 4).factorial : ℂ) := by

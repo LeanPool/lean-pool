@@ -77,7 +77,7 @@ theorem integral_columnFluctuationSq_le (hP : IsIIDWeights P F)
 
 theorem boundaryDeviation_le_coordinate_bound (hP : IsIIDWeights P F)
     (hMoment : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.1 x ≤ B * ‖x‖)
+    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.val x ≤ B * ‖x‖)
     (N : ℕ) (ω : Config) :
     boundaryDeviation μ ω N ≤ horizontalCost N ω +
       (2 * (1 + (localSecondMoment P).toReal) + 2 * B) * N +
@@ -101,7 +101,7 @@ theorem boundaryDeviation_le_coordinate_bound (hP : IsIIDWeights P F)
     linarith only [h, hz 0, hz 1]
   have hμ := (hμB (toPlane z)).trans (mul_le_mul_of_nonneg_left hnorm hB)
   have hT0 : 0 ≤ (passageTime ω 0 z : ℝ) := NNReal.coe_nonneg _
-  have hμ0 : 0 ≤ μ.1 (toPlane z) := apply_nonneg _ _
+  have hμ0 : 0 ≤ μ.val (toPlane z) := apply_nonneg _ _
   have ha := le_abs_self (columnCost N z.1 ω - ∫ η, columnCost N z.1 η ∂P)
   apply abs_le.2
   constructor <;> linarith only [ht, hc, hm, hμ, hT0, hμ0, ha,
@@ -113,7 +113,7 @@ theorem sq_three_sum_le (a b c : ℝ) :
 
 theorem boundaryDeviation_sq_le (hP : IsIIDWeights P F)
     (hMoment : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.1 x ≤ B * ‖x‖)
+    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.val x ≤ B * ‖x‖)
     (N : ℕ) (ω : Config) :
     boundaryDeviation μ ω N ^ 2 ≤ 3 * (horizontalCost N ω ^ 2 +
       ((2 * (1 + (localSecondMoment P).toReal) + 2 * B) * N) ^ 2 +
@@ -133,7 +133,7 @@ theorem boundaryDeviation_sq_le (hP : IsIIDWeights P F)
 /-- Uniform quadratic growth of the unnormalized boundary deviation. -/
 theorem integral_boundaryDeviation_sq_le (hP : IsIIDWeights P F)
     (hMoment : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.1 x ≤ B * ‖x‖)
+    (μ : PlaneNorm) {B : ℝ} (hB : 0 ≤ B) (hμB : ∀ x, μ.val x ≤ B * ‖x‖)
     {N : ℕ} (hN : 1 ≤ N) :
     Integrable (fun ω => boundaryDeviation μ ω N ^ 2) P ∧
     (∫ ω, boundaryDeviation μ ω N ^ 2 ∂P) ≤
@@ -174,7 +174,7 @@ theorem exists_uniform_boundaryDeviation_sq (hP : IsIIDWeights P F)
     (hMoment : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) (μ : PlaneNorm) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ N : ℕ,
       ∫⁻ ω, ‖boundaryDeviation μ ω N / (N : ℝ)‖ₑ ^ 2 ∂P ≤ K := by
-  obtain ⟨B, hB, hμB⟩ := Convex.exists_le_mul_norm μ.1
+  obtain ⟨B, hB, hμB⟩ := Convex.exists_le_mul_norm μ.val
   let K : ℝ := 138 * (localSecondMoment P).toReal +
     3 * (2 * (1 + (localSecondMoment P).toReal) + 2 * B) ^ 2
   refine ⟨ENNReal.ofReal K, ENNReal.ofReal_ne_top, fun N => ?_⟩

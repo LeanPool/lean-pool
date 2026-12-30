@@ -67,7 +67,7 @@ theorem inclL_injective : Function.Injective (inclL d0 d1) := fun x y h => by
   exact Prod.ext (incl_injective d0 h1) (incl_injective d1 h2)
 
 theorem algVec_incl {n : ℕ} (x : Fin n → Qb) : AlgVec (incl n x) := fun i =>
-  mem_algebraicClosure_iff.mp (x i).2
+  mem_algebraicClosure_iff.mp (x i).property
 
 /-- Every algebraic vector comes from `Qbar^n`. -/
 theorem exists_incl_of_algVec {n : ℕ} {u : Fin n → ℂ} (hu : AlgVec u) : ∃ x, incl n x = u :=
@@ -141,7 +141,7 @@ theorem PsiC_surjective : Function.Surjective (PsiC h0) := qC_surjective h0
 noncomputable def phiRow (k : Fin (finrank ℚ U)) : Fin d1 → ℚ := (Module.finBasis ℚ U k : Fin d1
   → ℚ)
 
-theorem phiRow_mem (k : Fin (finrank ℚ U)) : phiRow U k ∈ U := (Module.finBasis ℚ U k).2
+theorem phiRow_mem (k : Fin (finrank ℚ U)) : phiRow U k ∈ U := (Module.finBasis ℚ U k).property
 
 theorem phiRow_linearIndependent : LinearIndependent ℚ (phiRow U) :=
   (Module.finBasis ℚ U).linearIndependent.map' U.subtype (Submodule.ker_subtype U)
@@ -312,7 +312,7 @@ theorem sMap_sub_mem_Omega (γ γ' : E d0 d1) (g g' : GPt Qb d0 d1)
       rw [Complex.exp_sum]
       rw [← this]
       refine Finset.prod_congr rfl fun j _ => ?_
-      rw [Complex.exp_int_mul, Complex.exp_sub]
+      rw [Complex.exp_intCast_mul, Complex.exp_sub]
     obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp hC
     refine ⟨n / m, ?_⟩
     have hsum : (∑ j, (z j : ℂ) * (γ.2 j - γ'.2 j)) = (m : ℂ) * PhiC U (γ.2 - γ'.2) k := by

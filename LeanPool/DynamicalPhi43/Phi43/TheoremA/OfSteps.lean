@@ -184,7 +184,7 @@ private theorem assembly_boundedTauClosureEvent_of_gModels
       rw [← norm_toHolderBesov]
       exact hnorm
     have htop : holderBesovENorm η (u n ω t) < ⊤ :=
-      holderBesovENorm_lt_top η.2.le (u n ω t)
+      holderBesovENorm_lt_top η.property.le (u n ω t)
     have hh : holderBesovENorm η (u n ω t) ≤ ENNReal.ofReal (L : ℝ) :=
       (ENNReal.le_ofReal_iff_toReal_le
         (a := holderBesovENorm η (u n ω t))
@@ -210,14 +210,14 @@ private theorem assembly_boundedTauClosureEvent_of_gModels
     funext n
     apply ContinuousMap.ext
     intro t
-    change x n ω t.1 = toHolderBesov η (u n ω t.1)
-    exact hident n ω t.1
+    change x n ω t.val = toHolderBesov η (u n ω t.val)
+    exact hident n ω t.val
   have hnorm : ∀ n, ‖assemblyPathRestriction q x hcont n ω‖ ≤ (L : ℝ) := by
     intro n
     apply (ContinuousMap.norm_le _ (by exact_mod_cast (Nat.zero_le L))).2
     intro t
     rw [assemblyPathRestriction_eval]
-    exact assemblyRationalBoundedPathEvent_bound q L x hcont ω hq n t.1 t.property
+    exact assemblyRationalBoundedPathEvent_bound q L x hcont ω hq n t.val t.property
   exact ⟨hq.1, hnorm, hpath'⟩
 
 private theorem assembly_boundedTauClosurePath_window
@@ -231,7 +231,7 @@ private theorem assembly_boundedTauClosurePath_window
     CauchySeq (fun n =>
       ContinuousMap.mk
         (fun t : Icc (0 : ℝ) T =>
-          assemblyBoundedTauClosurePath x hcont x₀ n ω t.1)
+          assemblyBoundedTauClosurePath x hcont x₀ n ω t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((assemblyBoundedTauClosurePath_continuousOn x hcont x₀ n ω).mono
             Icc_subset_Ici_self))) := by
@@ -240,7 +240,7 @@ private theorem assembly_boundedTauClosurePath_window
   let hxb := assemblyBoundedTauClosurePath_continuousOn x hcont x₀
   let τb := assemblyBoundedTau xb hxb
   change CauchySeq (fun n =>
-    ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xb n ω t.1)
+    ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xb n ω t.val)
       (continuousOn_iff_continuous_domRestrict.mp
         ((hxb n ω).mono Icc_subset_Ici_self)))
   by_cases hE : assemblyBoundedTauClosureEvent x hcont ω
@@ -273,17 +273,17 @@ private theorem assembly_boundedTauClosurePath_window
       ((assemblyTau_lt_iff_of_exists x hcont ω ⟨q, L, hpathEvent⟩ hT).2
         ⟨q, L, hqT, hpathEvent⟩)
     have heq : (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xb n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xb n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hxb n ω).mono Icc_subset_Ici_self))) =
         (fun n =>
-          ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+          ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
             (continuousOn_iff_continuous_domRestrict.mp
               ((hcont n ω).mono Icc_subset_Ici_self))) := by
       funext n
       apply ContinuousMap.ext
       intro t
-      change xb n ω t.1 = x n ω t.1
+      change xb n ω t.val = x n ω t.val
       simp [xb, assemblyBoundedTauClosurePath, hE]
     rw [heq]
     exact hpathWindow
@@ -294,7 +294,7 @@ private theorem assembly_boundedTauClosurePath_window
     refine lt_of_le_of_lt ?_ hε
     apply (ContinuousMap.dist_le_iff_of_nonempty (C := 0)).mpr
     intro t
-    change dist (xb n ω t.1) (xb 0 ω t.1) ≤ 0
+    change dist (xb n ω t.val) (xb 0 ω t.val) ≤ 0
     simp [xb, assemblyBoundedTauClosurePath, hE]
 
 private theorem assembly_boundedTau_congr_at
@@ -349,14 +349,14 @@ private theorem assembly_boundedTau_window_on_event
     (hclcont : ∀ n ω, ContinuousOn (xcl n ω) (Ici (0 : ℝ)))
     (hrawWindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < assemblyBoundedTau xcl hclcont ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xcl n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xcl n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hclcont n ω).mono Icc_subset_Ici_self)))) :
     let xbar : ℕ → Ω → ℝ → HolderBesov η := fun n ω t => if ω ∈ E then xcl n ω t else x₀
     ∀ (hbarcont : ∀ n ω, ContinuousOn (xbar n ω) (Ici (0 : ℝ))) (ω : Ω) (T : ℝ),
       0 ≤ T → ENNReal.ofReal T < assemblyBoundedTau xbar hbarcont ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hbarcont n ω).mono Icc_subset_Ici_self))) := by
   intro xbar hbarcont ω T hT hτω
@@ -381,8 +381,8 @@ private theorem assembly_boundedTau_window_on_event
     refine lt_of_le_of_lt ?_ hε
     apply (ContinuousMap.dist_le_iff_of_nonempty (C := 0)).mpr
     intro t
-    change dist (if ω ∈ E then xcl n ω t.1 else x₀)
-      (if ω ∈ E then xcl 0 ω t.1 else x₀) ≤ 0
+    change dist (if ω ∈ E then xcl n ω t.val else x₀)
+      (if ω ∈ E then xcl 0 ω t.val else x₀) ≤ 0
     simp only [hω, ↓reduceIte, dist_self]
     exact le_rfl
 
@@ -405,7 +405,7 @@ private theorem assembly_norm_le_of_stopped_comparison {X : Type*} [NormedAddCom
 
 private theorem assembly_torus_holderNorm_le {η : NegExponent} (f : C(Torus3, ℝ))
     {R : ℝ} (h : ‖toHolderBesov η f‖ ≤ R) : holderBesovENorm η f ≤ ENNReal.ofReal R := by
-  have htop := holderBesovENorm_lt_top η.2.le f
+  have htop := holderBesovENorm_lt_top η.property.le f
   rw [norm_toHolderBesov] at h
   calc
     holderBesovENorm η f = ENNReal.ofReal (holderBesovENorm η f).toReal :=
@@ -495,7 +495,7 @@ private theorem assembly_stopped_bad_event_subset
     let ψd n ω := ψ (e n) ω
     let A : Set Ω := E ∩ {ω | ENNReal.ofReal T < τ ω}
     let p : ℕ → Ω → C(Icc (0 : ℝ) T, HolderBesov η) := fun n ω =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hbarcont n ω).mono Icc_subset_Ici_self))
     let hEfail : Set Ω := Eᶜ
@@ -618,7 +618,9 @@ private theorem assembly_stopped_bad_event_subset
     simp only [Set.mem_union]
     exact Or.inl (Or.inl (Or.inr hEfailω))
 
-private theorem assembly_stopped_limit_convergence
+section StoppedLimitConvergence
+
+variable
     {Ω : Type u} [MeasurableSpace Ω] {κ : Kappa} {η : NegExponent}
     {u₀ : C(Torus3, ℝ)} {ξ : ℝ → Ω → SpaceTime → ℝ}
     {C : ℝ → RenormalisationConstants} {u : ℝ → Ω → ℝ → C(Torus3, ℝ)}
@@ -636,7 +638,7 @@ private theorem assembly_stopped_limit_convergence
     (hbarmeas : ∀ n t, 0 ≤ t → Measurable (fun ω => xbar n ω t))
     (hbarWindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hbarcont n ω).mono Icc_subset_Ici_self))))
     (heT : Tendsto e atTop (𝓝[>] (0 : ℝ)))
@@ -667,7 +669,11 @@ private theorem assembly_stopped_limit_convergence
             (∀ s ∈ Set.Icc (0 : ℝ) t,
               holderBesovENorm η (u s) ≤ ENNReal.ofReal L ∧
               holderBesovENorm η (v s) ≤ ENNReal.ofReal L) →
-            holderBesovENorm η (u t - v t) ≤ ENNReal.ofReal εSmall) :
+            holderBesovENorm η (u t - v t) ≤ ENNReal.ofReal εSmall)
+
+include hbarcont hclass he hbarIdent hEmeas hEAE hτmeas hbarmeas hbarWindow heT hZ
+    hG10tight hG10cross hStopped in
+private theorem assembly_stopped_limit_convergence :
     ∀ T : ℝ, 0 < T → ∀ δ : ℝ, 0 < δ →
       Tendsto (fun ε => P {ω | ENNReal.ofReal T < τ ω ∧
         ∃ t ∈ Icc (0 : ℝ) T, δ < ‖toHolderBesov η (u ε ω t) -
@@ -712,7 +718,7 @@ private theorem assembly_stopped_limit_convergence
       have hA : MeasurableSet A := by
         exact hEmeas.inter (measurableSet_lt measurable_const hτmeas)
       let p : ℕ → Ω → C(Icc (0 : ℝ) T, HolderBesov η) := fun n ω =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => xbar n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hbarcont n ω).mono Icc_subset_Ici_self))
       have hp : ∀ n, Measurable (p n) := by
@@ -720,7 +726,7 @@ private theorem assembly_stopped_limit_convergence
         apply ContinuousMap.measurable_iff_eval.2
         intro t
         dsimp [p]
-        exact hbarmeas n t.1 t.2.1
+        exact hbarmeas n t.val t.property.1
       have hpCauchy : ∀ ω, ω ∈ A → CauchySeq (fun n => p n ω) := by
         intro ω hω
         dsimp [p]
@@ -862,6 +868,8 @@ private theorem assembly_stopped_limit_convergence
       exact hmeasure.trans_lt
         ((ENNReal.ofReal_mono h4qα.le).trans_lt hαb)
 
+end StoppedLimitConvergence
+
 private theorem assembly_explosion_from_integer_bounds
     {Ω : Type*} {η : NegExponent} {κ : Kappa} {N : ℕ}
     (x : ℕ → Ω → ℝ → HolderBesov η)
@@ -873,7 +881,7 @@ private theorem assembly_explosion_from_integer_bounds
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (hwindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hcont n ω).mono Icc_subset_Ici_self))))
     {ω : Ω}
@@ -933,7 +941,9 @@ private theorem assembly_dyadic_tendsto :
     ⟨?_, Eventually.of_forall (fun n => (assembly_dyadic_mem_Ioc n).1)⟩
   exact tendsto_inv_atTop_zero.comp (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
 
-theorem theoremA_of_steps
+section TheoremASteps
+
+variable
     (hG1 :
       ∀ (N : ℕ) (κ : Kappa)
         (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
@@ -949,10 +959,10 @@ theorem theoremA_of_steps
             Z.diffNormOn Z' (gamma κ) Set.univ = 0)
     (hG4 :
       ∀ (κ : Kappa)
-        (_hκE : κ.1 ∉ Statements.excludedKappa) (N : ℕ)
+        (_hκE : κ.val ∉ Statements.excludedKappa) (N : ℕ)
         (_hN : 5 ≤ N) (η : NegExponent)
         (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
-        (_hκη : κ.1 < -(1 / 2 : ℝ) - η),
+        (_hκη : κ.val < -(1 / 2 : ℝ) - η),
         (∀ L B : ℝ, 1 ≤ L → 1 ≤ B → ∃ t₀ R : ℝ, 0 < t₀ ∧ t₀ ≤ 1 ∧
           ∀ (f : SpaceTime → ℝ)
             (C : RenormalisationConstants)
@@ -1041,10 +1051,10 @@ theorem theoremA_of_steps
                     ENNReal.ofReal (C * max ε ε' ^ (β₀ * p)))
     (hG10 :
       ∀ (κ : Kappa)
-        (_hκE : κ.1 ∉ Statements.excludedKappa) (N : ℕ)
+        (_hκE : κ.val ∉ Statements.excludedKappa) (N : ℕ)
         (_hN : 5 ≤ N) (η : NegExponent)
         (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
-        (_hκη : κ.1 < -(1 / 2 : ℝ) - η)
+        (_hκη : κ.val < -(1 / 2 : ℝ) - η)
         (ρ ρ' : ParabolicSpace → ℝ)
         (_hρ : IsMollifier ρ) (_hρ' : IsMollifier ρ')
         (c : RenormalisationConstants),
@@ -1089,11 +1099,14 @@ theorem theoremA_of_steps
                   Statements.phi43Size κ η T
                     (Z ((2 : ℝ) ^ n)⁻¹ ω) (ψ ((2 : ℝ) ^ n)⁻¹ ω) ≤
                     ENNReal.ofReal B)
-    : ∀ {Ω : Type u} [MeasurableSpace Ω]
+
+include hG1 hG4 hG7 hG10 in
+private theorem theoremA_limit_exists :
+    ∀ {Ω : Type u} [MeasurableSpace Ω]
       (P : Measure Ω) [IsProbabilityMeasure P]
       (W : (SpaceTime → ℝ) → Ω → ℝ)
       (_hW : IsWhiteNoise P W) (a : ℝ)
-      (u₀ : C(Torus3, ℝ)) (_hu₀ : IsSmoothOnTorus u₀)
+      (u₀ : C(Torus3, ℝ))
       (η : NegExponent)
       (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
       (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (_hρ : IsMollifier ρ)
@@ -1105,23 +1118,8 @@ theorem theoremA_of_steps
         IsClassicalSolution
           (a + 3 * wickConstant ρ ε - 9 * sunsetConstant ρ ε)
           (ξ ε ω) u₀ (u ε ω)),
-      ∃ (τ : Ω → ℝ≥0∞) (v : Ω → ℝ → HolderBesov η),
-        IsPhi43Limit P η u₀ u τ v ∧
-        ∀ (ρ' : ℝ × (Fin 3 → ℝ) → ℝ)
-          (ξ' : ℝ → Ω → SpaceTime → ℝ)
-          (u' : ℝ → Ω → ℝ → C(Torus3, ℝ))
-          (τ' : Ω → ℝ≥0∞) (v' : Ω → ℝ → HolderBesov η),
-          IsMollifier ρ' →
-          (∀ ε ∈ Set.Ioc (0 : ℝ) 1,
-            IsRegularisedNoise P W ρ' ε (ξ' ε)) →
-          (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
-            IsClassicalSolution
-              (a + 3 * wickConstant ρ' ε - 9 * sunsetConstant ρ' ε)
-              (ξ' ε ω) u₀ (u' ε ω)) →
-          IsPhi43Limit P η u₀ u' τ' v' →
-          τ' =ᵐ[P] τ ∧ ∀ᵐ ω ∂P, ∀ t, 0 ≤ t →
-            ENNReal.ofReal t < τ ω → v' ω t = v ω t := by
-  intro Ω instΩ P instP W hW a u₀ hu₀ η hη ρ hρ ξ hξ u hu
+      ∃ (τ : Ω → ℝ≥0∞) (v : Ω → ℝ → HolderBesov η), IsPhi43Limit P η u₀ u τ v := by
+  intro Ω instΩ P instP W hW a u₀ η hη ρ hρ ξ hξ u hu
   classical
   obtain ⟨κ, hκE, hκη⟩ := assembly_exists_kappa (η : ℝ) hη.2
   obtain ⟨hG7potential, hG7growth, hG7mom⟩ := hG7 η hη.2
@@ -1280,8 +1278,71 @@ theorem theoremA_of_steps
         (hG4 κ hκE 5 (by norm_num) η hη hκη).2
       filter_upwards [hEae, hGoodAE] with ω hEq hGood
       exact hEq.mpr hGood
-  refine ⟨τ, v, hlimit, ?_⟩
-  intro ρ' ξ' u' τ' v' hρ' hξ' hu' hlimit'
+  exact ⟨τ, v, hlimit⟩
+
+include hG1 hG4 hG7 hG10 in
+private theorem theoremA_limits_unique :
+    ∀ {Ω : Type u} [MeasurableSpace Ω]
+      (P : Measure Ω) [IsProbabilityMeasure P]
+      (W : (SpaceTime → ℝ) → Ω → ℝ)
+      (_hW : IsWhiteNoise P W) (a : ℝ)
+      (u₀ : C(Torus3, ℝ))
+      (η : NegExponent)
+      (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
+      (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (_hρ : IsMollifier ρ)
+      (ξ : ℝ → Ω → SpaceTime → ℝ)
+      (_hξ : ∀ ε ∈ Set.Ioc (0 : ℝ) 1,
+        IsRegularisedNoise P W ρ ε (ξ ε))
+      (u : ℝ → Ω → ℝ → C(Torus3, ℝ))
+      (_hu : ∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
+        IsClassicalSolution
+          (a + 3 * wickConstant ρ ε - 9 * sunsetConstant ρ ε)
+          (ξ ε ω) u₀ (u ε ω)),
+      ∀ (τ : Ω → ℝ≥0∞) (v : Ω → ℝ → HolderBesov η),
+        IsPhi43Limit P η u₀ u τ v →
+        ∀ (ρ' : ℝ × (Fin 3 → ℝ) → ℝ)
+          (ξ' : ℝ → Ω → SpaceTime → ℝ)
+          (u' : ℝ → Ω → ℝ → C(Torus3, ℝ))
+          (τ' : Ω → ℝ≥0∞) (v' : Ω → ℝ → HolderBesov η),
+          IsMollifier ρ' →
+          (∀ ε ∈ Set.Ioc (0 : ℝ) 1,
+            IsRegularisedNoise P W ρ' ε (ξ' ε)) →
+          (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
+            IsClassicalSolution
+              (a + 3 * wickConstant ρ' ε - 9 * sunsetConstant ρ' ε)
+              (ξ' ε ω) u₀ (u' ε ω)) →
+          IsPhi43Limit P η u₀ u' τ' v' →
+          τ' =ᵐ[P] τ ∧ ∀ᵐ ω ∂P, ∀ t, 0 ≤ t →
+            ENNReal.ofReal t < τ ω → v' ω t = v ω t := by
+  intro Ω instΩ P instP W hW a u₀ η hη ρ hρ ξ hξ u hu τ v hlimit ρ' ξ' u' τ' v' hρ' hξ' hu' hlimit'
+  classical
+  obtain ⟨κ, hκE, hκη⟩ := assembly_exists_kappa (η : ℝ) hη.2
+  obtain ⟨hG7potential, hG7growth, hG7mom⟩ := hG7 η hη.2
+  let C : ℝ → RenormalisationConstants :=
+    fun ε => (wickConstant ρ ε + a / 3, sunsetConstant ρ ε + 0)
+  have hclass (ε : ℝ) (hε : ε ∈ Ioc (0 : ℝ) 1) (ω : Ω) :
+      IsClassicalSolution (3 * (C ε).1 - 9 * (C ε).2) (ξ ε ω) u₀ (u ε ω) :=
+    assembly_classical_shift (hu ε hε ω)
+  have hpotential : ∀ f : SpaceTime → ℝ, IsSmoothOnSpaceTime f →
+      Statements.HasPhi43NoiseGrowth f →
+      ∃ ψ : ℝ → C(Torus3, ℝ), RegularityStructures.IsMassivePotential f ψ := by
+    intro f hf hg
+    obtain ⟨ψ, hψ, -, -⟩ := hG7potential f hf hg
+    exact ⟨ψ, hψ⟩
+  have hξsmooth : ∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
+      IsSmoothOnSpaceTime (ξ ε ω) := by
+    intro ε hε ω
+    exact (hξ ε hε).1 ω
+  obtain ⟨Z, ψ, hZgrowth⟩ := assembly_selected_lifts_with_growth
+    (N := 5) (κ := κ) hG1 hξsmooth hpotential (C := C)
+  have hZ : ∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ᵐ ω ∂P,
+      Statements.IsModeratePhi43Lift 5 κ (ξ ε ω) (C ε) (Z ε ω) (ψ ε ω) := by
+    intro ε hε
+    filter_upwards [(hG7growth ρ hρ P W hW ξ hξ ε hε).2] with ω hg
+    exact hZgrowth ε hε ω hg
+  obtain ⟨hG10tight, -, -⟩ :=
+    hG10 κ hκE 5 (by norm_num) η hη hκη ρ ρ hρ hρ
+      (a / 3, 0) P W hW ξ ξ hξ hξ Z Z ψ ψ hZ hZ
   let C' : ℝ → RenormalisationConstants :=
     fun ε => (wickConstant ρ' ε + a / 3, sunsetConstant ρ' ε + 0)
   have hclass' (ε : ℝ) (hε : ε ∈ Ioc (0 : ℝ) 1) (ω : Ω) :
@@ -1315,6 +1376,48 @@ theorem theoremA_of_steps
     (hsize := hG10tight) (hsize' := hG10tight')
     (hcross := hG10cross12) (hLift := hZ) (hLift' := hZsecond)
     (hclass := hclass) (hclass' := hclass') hlimit hlimit'
+
+include hG1 hG4 hG7 hG10 in
+theorem theoremA_of_steps :
+    ∀ {Ω : Type u} [MeasurableSpace Ω]
+      (P : Measure Ω) [IsProbabilityMeasure P]
+      (W : (SpaceTime → ℝ) → Ω → ℝ)
+      (_hW : IsWhiteNoise P W) (a : ℝ)
+      (u₀ : C(Torus3, ℝ)) (_hu₀ : IsSmoothOnTorus u₀)
+      (η : NegExponent)
+      (_hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
+      (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (_hρ : IsMollifier ρ)
+      (ξ : ℝ → Ω → SpaceTime → ℝ)
+      (_hξ : ∀ ε ∈ Set.Ioc (0 : ℝ) 1,
+        IsRegularisedNoise P W ρ ε (ξ ε))
+      (u : ℝ → Ω → ℝ → C(Torus3, ℝ))
+      (_hu : ∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
+        IsClassicalSolution
+          (a + 3 * wickConstant ρ ε - 9 * sunsetConstant ρ ε)
+          (ξ ε ω) u₀ (u ε ω)),
+      ∃ (τ : Ω → ℝ≥0∞) (v : Ω → ℝ → HolderBesov η),
+        IsPhi43Limit P η u₀ u τ v ∧
+        ∀ (ρ' : ℝ × (Fin 3 → ℝ) → ℝ)
+          (ξ' : ℝ → Ω → SpaceTime → ℝ)
+          (u' : ℝ → Ω → ℝ → C(Torus3, ℝ))
+          (τ' : Ω → ℝ≥0∞) (v' : Ω → ℝ → HolderBesov η),
+          IsMollifier ρ' →
+          (∀ ε ∈ Set.Ioc (0 : ℝ) 1,
+            IsRegularisedNoise P W ρ' ε (ξ' ε)) →
+          (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ ω,
+            IsClassicalSolution
+              (a + 3 * wickConstant ρ' ε - 9 * sunsetConstant ρ' ε)
+              (ξ' ε ω) u₀ (u' ε ω)) →
+          IsPhi43Limit P η u₀ u' τ' v' →
+          τ' =ᵐ[P] τ ∧ ∀ᵐ ω ∂P, ∀ t, 0 ≤ t →
+            ENNReal.ofReal t < τ ω → v' ω t = v ω t := by
+  intro Ω instΩ P instP W hW a u₀ hu₀ η hη ρ hρ ξ hξ u hu
+  obtain ⟨τ, v, hlimit⟩ :=
+    theoremA_limit_exists hG1 hG4 hG7 hG10 P W hW a u₀ η hη ρ hρ ξ hξ u hu
+  exact ⟨τ, v, hlimit,
+    theoremA_limits_unique hG1 hG4 hG7 hG10 P W hW a u₀ η hη ρ hρ ξ hξ u hu τ v hlimit⟩
+
+end TheoremASteps
 
 end RegularityStructures.Phi43
 

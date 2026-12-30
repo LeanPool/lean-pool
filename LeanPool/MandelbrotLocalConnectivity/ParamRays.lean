@@ -1741,7 +1741,7 @@ lemma one_ray (b : Bool) : ∃ t : ℝ, (∀ d : ℝ, 2 * (J₀ : ℝ) ≤ d →
           (hEc.mono Icc_subset_Ici_self) (fun d' hd' => ?_) ⟨hd, le_rfl⟩ ⟨le_rfl, hd⟩
     obtain ⟨m, hm⟩ := h2 d' hd'.1 N (Nat.floor_le_floor (by linarith [hd'.2]))
     change _ ^ _ = _
-    rw [hm, exp_two_pi_int, ← exp_nat_mul]
+    rw [hm, exp_two_pi_int, ← exp_natCast_mul]
     congr 1; push_cast; ring
   refine ⟨t (2 * J₀), fun d hd => ?_, ?_⟩
   · rw [h1 d hd, rayPt, rayPt, rayG, rayG, exp_dp, exp_dp, hconst d hd]
@@ -2090,10 +2090,11 @@ lemma var_const {γ : ℝ → ℂ} {g₀ g₁ y : ℝ} (hg : g₀ ≤ g₁) (hγ
     have h2 : Continuous fun x : ℝ => γ (projIcc g₀ g₁ hg x) :=
       (continuousOn_iff_continuous_domRestrict.1 hγ).comp continuous_projIcc
     have h3 : Continuous fun x : ℝ => ((projIcc a b hab x : ℝ) : ℂ) := continuous_ofReal.comp
-        (continuous_subtype_val.comp continuous_projIcc)
+        (continuous_subtypeVal.comp continuous_projIcc)
     exact (h2.comp continuous_fst).sub ((h3.comp continuous_snd).add continuous_const)
-  obtain ⟨q, hq, hqe⟩ := exists_lift hF (fun x => sub_ne_zero.2 (hne _ (projIcc a b hab x.2).2 _
-      (projIcc g₀ g₁ hg x.1).2)) (0, 0)
+  obtain ⟨q, hq, hqe⟩ :=
+      exists_lift hF (fun x => sub_ne_zero.2 (hne _ (projIcc a b hab x.2).property _
+      (projIcc g₀ g₁ hg x.1).property)) (0, 0)
   have hqe' : ∀ s ∈ Icc g₀ g₁, ∀ x ∈ Icc a b, exp (q (s, x)) = γ s - (x + y * I) :=
       fun s hs x hx => by
     rw [hqe]; simp only [projIcc_of_mem hg hs, projIcc_of_mem hab hx]

@@ -107,8 +107,8 @@ theorem prod_vertexFactor_eq_zero (hκ : ∀ t, κ t = .gauge) (e δ₁ δ₂ δ
     (kψ : Wick.FermionVertex κ → Fin 4 → ℝ) (kA : Wick.PhotonSlot κ → Fin 4 → ℝ)
     {s : Wick.FermionVertex κ} (hs : β s = α s) :
     ∏ t, Wick.vertexFactor e δ₁ δ₂ δm δ₃ m α β lor kψ kA t = 0 := by
-  refine Finset.prod_eq_zero (Finset.mem_univ s.1) ?_
-  rw [vertexFactor_of_gauge _ _ _ _ _ _ _ _ _ _ _ (hκ s.1)]
+  refine Finset.prod_eq_zero (Finset.mem_univ s.val) ?_
+  rw [vertexFactor_of_gauge _ _ _ _ _ _ _ _ _ _ _ (hκ s.val)]
   change I * e * Dirac.gamma _ (α s) (β s) = 0
   rw [hs, gamma_apply_self, mul_zero]
 
@@ -116,14 +116,14 @@ theorem prod_vertexFactor_eq_zero (hκ : ∀ t, κ t = .gauge) (e δ₁ δ₂ δ
 `l` from a gauge vertex to itself (all vertices being gauge vertices), the amplitude of every
 flavoring at `ℓ` and at `-ℓ` add to `0`. -/
 theorem contractionAmplitude_add_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .gauge)
-    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.1)
+    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.val)
     (φ : Flavoring κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 4 → ℝ) (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
     contractionAmplitude P C φ pOut pIn kIn ℓ αOut βIn μ +
       contractionAmplitude P C φ pOut pIn kIn (-ℓ) αOut βIn μ = 0 := by
   classical
   have hends : (Line.ends (.inl l : Line C)).1 = (Line.ends (.inl l : Line C)).2 := by
-    change l.tail.1 = l.1.1
+    change l.tail.val = l.val.val
     rw [hself]
   have hm : ∀ (ℓ' : Fin 4 → ℝ) (g : Line C), g ≠ .inl l →
       lineMomentum C pOut pIn kIn ℓ' g = lineMomentum C pOut pIn kIn 0 g := fun ℓ' g hg =>
@@ -132,12 +132,13 @@ theorem contractionAmplitude_add_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t
     lineMomentum_of_isLoopLine hl _ _ _ _
   have hF : ∀ (ℓ' : Fin 4 → ℝ) (α β : Wick.FermionVertex κ → Fin 4),
       ∏ f : FermionLine C, (1 / I) *
-          QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-            (lineMomentum C pOut pIn kIn ℓ' (.inl f)) (β f.1) (α f.tail) =
-        ((1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.1 l.1)) P.ε ℓ' (β l.1) (α l.1)) *
+          QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+            (lineMomentum C pOut pIn kIn ℓ' (.inl f)) (β f.val) (α f.tail) =
+        ((1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.val l.val)) P.ε ℓ' (β l.val)
+            (α l.val)) *
           ∏ f ∈ Finset.univ.erase l, (1 / I) *
-            QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail) := by
+            QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail) := by
     intro ℓ' α β
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ l), hloop, hself]
     refine congrArg₂ (· * ·) rfl (Finset.prod_congr rfl fun f hf => ?_)
@@ -145,10 +146,10 @@ theorem contractionAmplitude_add_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t
   have hG : ∀ (ℓ' : Fin 4 → ℝ) (lor : Wick.PhotonSlot κ → Fin 4),
       ∏ g : PhotonLine C, (1 / I) *
           QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn ℓ' (.inr g))
-            (lor g.1) (lor g.head) =
+            (lor g.val) (lor g.head) =
         ∏ g : PhotonLine C, (1 / I) *
           QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn 0 (.inr g))
-            (lor g.1) (lor g.head) := fun ℓ' lor =>
+            (lor g.val) (lor g.head) := fun ℓ' lor =>
     Finset.prod_congr rfl fun g _ => by rw [hm ℓ' (.inr g) Sum.inr_ne_inl]
   rw [contractionAmplitude, contractionAmplitude, ← Finset.sum_add_distrib]
   refine Finset.sum_eq_zero fun α _ => ?_
@@ -160,28 +161,28 @@ theorem contractionAmplitude_add_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t
     prod_vertexFactor_of_forall_gauge hκ _ _ _ _ _ _ α β lor
       (psiMomentum C pOut pIn kIn (-ℓ)) (psiMomentum C pOut pIn kIn ℓ)
       (photonMomentum C pOut pIn kIn (-ℓ)) (photonMomentum C pOut pIn kIn ℓ)]
-  by_cases hs : β l.1 = α l.1
+  by_cases hs : β l.val = α l.val
   · rw [prod_vertexFactor_eq_zero hκ _ _ _ _ _ _ α β lor _ _ hs]
     ring
-  · have h0 := QED.OneLoop.electronPropagator_add_neg_apply_of_ne (P.mass (φ.1 l.1)) P.ε ℓ hs
+  · have h0 := QED.OneLoop.electronPropagator_add_neg_apply_of_ne (P.mass (φ.val l.val)) P.ε ℓ hs
     linear_combination
-      (((if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-          (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-          (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+      (((if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+          (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+          (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
         (∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor
           (psiMomentum C pOut pIn kIn ℓ) (photonMomentum C pOut pIn kIn ℓ) t) *
         (1 / I) *
         (∏ f ∈ Finset.univ.erase l, (1 / I) *
-            QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail)) *
+            QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail)) *
         ∏ g : PhotonLine C, (1 / I) *
           QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn 0 (.inr g))
-            (lor g.1) (lor g.head)) : ℂ) * h0
+            (lor g.val) (lor g.head)) : ℂ) * h0
 
 open scoped Classical in
 /-- The regulated amplitude of a tadpole is odd in the loop momentum. -/
 theorem regulatedAmplitude_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .gauge)
-    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.1)
+    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.val)
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (ℓ : Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
     regulatedAmplitude P C pOut pIn kIn (-ℓ) αOut βIn μ =
@@ -196,7 +197,7 @@ theorem regulatedAmplitude_neg_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .ga
 line from a gauge vertex to itself (all vertices being gauge vertices), the loop integrand is odd
 and its energy-first integral vanishes. -/
 theorem contractionValue_eq_zero_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .gauge)
-    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.1)
+    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.val)
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (αOut βIn : Fin nf → Fin 4)
     (μ : Fin nA → Fin 4) : contractionValue P C pOut pIn kIn αOut βIn μ = 0 := by
   rw [contractionValue_of_isLoopLine P hl]

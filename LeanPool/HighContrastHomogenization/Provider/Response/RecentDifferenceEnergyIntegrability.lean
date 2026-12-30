@@ -97,7 +97,7 @@ private theorem recent_half_energy_le_two_mul_sum_responseJ
         blockVecDot
           (diagonalWeakChildState hq s w a p r x -
             diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq s w a p r x -
               diagonalWeakState hq t a p r x))) ≤
       2 * ∑ z ∈ alignedIndex q s t,
@@ -108,7 +108,7 @@ private theorem recent_half_energy_le_two_mul_sum_responseJ
     blockVecDot
       (diagonalWeakChildState hq s z a p r x -
         diagonalWeakState hq t a p r x)
-      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
         (diagonalWeakChildState hq s z a p r x -
           diagonalWeakState hq t a p r x)))
   let J := fun z : Fin d → ℤ ↦ responseJ (adaptedDomainAt hq s z)
@@ -151,7 +151,7 @@ theorem profilePrimalRecentEnergy_le_two_mul_sum_responseJ
           (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
             diagonalWeakState hq t (a.subSkew g hg) p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
               diagonalWeakState hq t (a.subSkew g hg) p r x))) ≤
       2 * ∑ z ∈ alignedIndex q s t,
@@ -174,7 +174,7 @@ theorem profilePrimalRecentEnergy_integrable
           (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
             diagonalWeakState hq t (a.subSkew g hg) p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
               diagonalWeakState hq t (a.subSkew g hg) p r x)))
     ∀ w ∈ alignedIndex q s t, Integrable (energy w) P := by
@@ -213,7 +213,7 @@ theorem profileAdjointRecentEnergy_le_two_mul_sum_responseJ
           (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
               diagonalWeakState hq t (a.subSkew g hg).transpose p r x))) ≤
       2 * ∑ z ∈ alignedIndex q s t,
@@ -237,7 +237,7 @@ theorem profileAdjointRecentEnergy_integrable
           (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
               diagonalWeakState hq t (a.subSkew g hg).transpose p r x)))
     ∀ w ∈ alignedIndex q s t, Integrable (energy w) P := by

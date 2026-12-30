@@ -30,7 +30,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 theorem realPart_mem_saContractions {M : VonNeumannAlgebra H}
     {A : H →L[ℂ] H} (hA : A ∈ M) (hAn : ‖A‖ ≤ 1) :
     (realPart A : H →L[ℂ] H) ∈ saContractions M := by
-  refine ⟨?_, (realPart A).2, (realPart.norm_le A).trans hAn⟩
+  refine ⟨?_, (realPart A).property, (realPart.norm_le A).trans hAn⟩
   rw [realPart_apply_coe]
   exact starSubalgebra_real_smul_mem M.toStarSubalgebra
     (M.toStarSubalgebra.add_mem hA (M.toStarSubalgebra.star_mem' hA)) _
@@ -38,7 +38,7 @@ theorem realPart_mem_saContractions {M : VonNeumannAlgebra H}
 theorem imaginaryPart_mem_saContractions {M : VonNeumannAlgebra H}
     {A : H →L[ℂ] H} (hA : A ∈ M) (hAn : ‖A‖ ≤ 1) :
     (imaginaryPart A : H →L[ℂ] H) ∈ saContractions M := by
-  refine ⟨?_, (imaginaryPart A).2, (imaginaryPart.norm_le A).trans hAn⟩
+  refine ⟨?_, (imaginaryPart A).property, (imaginaryPart.norm_le A).trans hAn⟩
   rw [imaginaryPart_apply_coe]
   exact M.toStarSubalgebra.smul_mem
     (starSubalgebra_real_smul_mem M.toStarSubalgebra

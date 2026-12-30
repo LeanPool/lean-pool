@@ -61,7 +61,7 @@ private theorem integrable_piece {n : ℕ} (Q : Opens (Fin n → ℝ))
       (∫ x in (Subtype.val ⁻¹' (B : Set (Fin n → ℝ))), η (x : Q).val * f x.val ∂ν) =
         ∫ x : Q, η x.val * f x.val ∂ν := by
   have hBm : MeasurableSet (Subtype.val ⁻¹' (B : Set (Fin n → ℝ)) : Set Q) :=
-    measurable_subtype_coe B.isOpen.measurableSet
+    measurable_subtypeVal B.isOpen.measurableSet
   have heq : (Subtype.val ⁻¹' (B : Set (Fin n → ℝ)) : Set Q).indicator
       (fun x => η x.val * f x.val) = fun x : Q => η x.val * f x.val := by
     funext x

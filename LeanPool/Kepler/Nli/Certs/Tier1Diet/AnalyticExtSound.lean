@@ -599,11 +599,9 @@ private theorem partial1_delta234 (a0R : ℝ) (i : Fin 6) (x : Fin 6 → ℝ) :
       unfold deltaX; ring)
   unfold partial1; rw [hd.fderiv]; fin_cases i <;> simp [coord] <;> ring
 
-theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
-    AEncl b (fun x => (qrToQ thresh : ℝ) -
-      yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) (x 0) (x 1) (x 2) (x 3) (x 4)
-        (x 5))
-      (evalD234LtAJ thresh (mkSBox56 b)) := by
+theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = true) : AEncl b
+    (fun x => (qrToQ thresh : ℝ) - yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4)
+    (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) (evalD234LtAJ thresh (mkSBox56 b)) := by
   have hb : SBoxOk (mkSBox56 b) b := mkSBox56_ok hv
   set a0R : ℝ := 3969 / 625
   set fD : (Fin 6 → ℝ) → ℝ := fun x => deltaX a0R (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) 4 4
@@ -615,8 +613,7 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
                       (ziInfL (mkSBox56 b |>.c.get k) (mkSBox56 b |>.w.get k))) (x k * x k) :=
     fun k x hx => siMemMul56K (hY k x hx) (hY k x hx)
   have hx : ∀ k : Fin 6, siMem (siMul56K (mkSBox56 b |>.c.get k) (mkSBox56 b |>.c.get k)) (boxMidV2
-    b k * boxMidV2 b k) :=
-    fun k => siMemMul56K (hb.c_mem k) (hb.c_mem k)
+    b k * boxMidV2 b k) := fun k => siMemMul56K (hb.c_mem k) (hb.c_mem k)
   have hd1M : ∀ {X1 X2 X3 : SI} {x1 x2 x3 : ℝ}, siMem X1 x1 → siMem X2 x2 → siMem X3 x3 →
       siMem (siSubK (siAddK (siAddK (siMul56K (siSubK e3969At625 X2) X3) (siDblK (siDblK (siDblK
         X2)))) (siDblK (siDblK X3))) (siDblK (siDblK (siDblK X1))))
@@ -670,8 +667,7 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
   let h21 := siMul56K (siDblK (siDblK (siMul56K Y2 Y1))) (siSubK (siAddK c4 c4) X3)
   let h31 := siMul56K (siDblK (siDblK (siMul56K Y3 Y1))) (siSubK (siAddK a0 c4) X2)
   let h32 := siMul56K (siDblK (siDblK (siMul56K Y3 Y2))) (siSubK (siAddK a0 c4) X1)
-  have hD : AEncl b fD
-      ⟨dv, ⟨.zero, g1, g2, g3, .zero, .zero⟩,
+  have hD : AEncl b fD ⟨dv, ⟨.zero, g1, g2, g3, .zero, .zero⟩,
        ⟨.zero, .zero, h11, .zero, h21, h22, .zero, h31, h32, h33,
         .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩⟩ := by
     refine ⟨hv, fun x _ => by unfold fD deltaX; fun_prop, ?_, ?_, ?_⟩
@@ -682,13 +678,11 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
       have ha1 := siMemSubK (siMemAddK (hx 1) (hx 2)) (hx 3)
       have ha2 := siMemSubK (siMemAddK e3969_625_mem (hx 2)) eFour_mem
       have ha3 := siMemSubK (siMemAddK e3969_625_mem (hx 1)) eFour_mem
-      exact siMem_eq_ext
-        (siMemAddK (siMemSubK (siMemSubK (siMemSubK (siMemDblK (siMemDblK (siMemMul56K
-          e3969_625_mem (siMemMul56K (hx 1) (hx 2)))))
-          (siMemMul56K e3969_625_mem (siMemMul56K ha1 ha1))) (siMemMul56K (hx 1) (siMemMul56K
-            ha2 ha2))) (siMemMul56K (hx 2) (siMemMul56K ha3 ha3)))
-          (siMemMul56K (siMemMul56K ha1 ha2) ha3))
-        (by ring)
+      exact siMem_eq_ext (siMemAddK (siMemSubK (siMemSubK (siMemSubK
+        (siMemDblK (siMemDblK (siMemMul56K e3969_625_mem (siMemMul56K (hx 1) (hx 2)))))
+        (siMemMul56K e3969_625_mem (siMemMul56K ha1 ha1)))
+        (siMemMul56K (hx 1) (siMemMul56K ha2 ha2))) (siMemMul56K (hx 2) (siMemMul56K ha3 ha3)))
+        (siMemMul56K (siMemMul56K ha1 ha2) ha3)) (by ring)
     · intro i; rw [hp1_f i (boxMidV2 b)]
       fin_cases i
       · exact siMem_zero_ext

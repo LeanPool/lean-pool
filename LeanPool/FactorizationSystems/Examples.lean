@@ -6,7 +6,6 @@ Authors: Ivan Kobe
 module
 
 public import LeanPool.FactorizationSystems.Basic
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
 
 /-!
@@ -72,7 +71,7 @@ def leftMapSet {X Y : Type u} (f : X ⟶ Y) : X ⟶ imageSet f :=
 /- Right map of the image factorization of a map -/
 /-- Imported FactorizationSystems declaration. -/
 def rightMapSet {X Y : Type u} (f : X ⟶ Y) : imageSet f ⟶ Y :=
-  TypeCat.ofHom fun y => y.1
+  TypeCat.ofHom fun y => y.val
 
 /- The image factorization of a map -/
 lemma factorization_set {X Y : Type u} (f : X ⟶ Y) :

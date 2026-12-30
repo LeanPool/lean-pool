@@ -245,7 +245,7 @@ theorem detrended_ordered_clock_integral_degree_expansion (s : ℝ)
           exact mul_le_mul_of_nonneg_left (hbound (v i)) (abs_nonneg t)
         linarith only [hi, Real.add_one_le_exp (|t| * M)]
       _ = E v := by
-        rw [Finset.prod_const, ← Real.exp_nat_mul]
+        rw [Finset.prod_const, ← Real.exp_natCast_mul]
         simp only [R, Finset.card_range, E, C, mul_comm]
   have hsumMeas : AEStronglyMeasurable (fun v => ∑' S, ‖A S v‖) μ := by
     exact (Measurable.tsum fun S => (hA S).norm).aestronglyMeasurable

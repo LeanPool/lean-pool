@@ -93,7 +93,7 @@ theorem exists_transversal_mul_eq_smul {P : Matrix ((i : ι) → X i) ((i : ι) 
   -- `Σ Hᵢ` is selfadjoint, of norm less than `π`
   have hsa : Hs ∈ selfAdjoint (Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) := by
     refine sum_mem fun i _ => ?_
-    have : H i ∈ selfAdjoint _ := (argSelfAdjoint (g i)).2
+    have : H i ∈ selfAdjoint _ := (argSelfAdjoint (g i)).property
     rw [selfAdjoint.mem_iff] at this ⊢
     rw [← onSiteHom_apply, ← map_star, this]
   have hnorm : ‖Hs‖ < π := by

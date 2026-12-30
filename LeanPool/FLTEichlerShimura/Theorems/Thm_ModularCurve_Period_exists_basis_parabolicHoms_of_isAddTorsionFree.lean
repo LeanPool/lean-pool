@@ -185,7 +185,7 @@ theorem nonempty_decomp : Nonempty (Decomp Γ) := by
 variable {Γ} (D : Decomp Γ)
 
 noncomputable def coord (i : Fin D.n) : Q Γ →+ ℤ :=
-  (Finsupp.applyAddHom i).comp ((AddMonoidHom.fst _ _).comp D.E.toAddMonoidHom)
+  (FunLike.evalAddMonoidHom (Fin D.n →₀ ℤ) i).comp ((AddMonoidHom.fst _ _).comp D.E.toAddMonoidHom)
 
 omit [Γ.FiniteIndex] in
 @[scoped simp] theorem coord_apply (i : Fin D.n) (q : Q Γ) : coord D i q = (D.E q).1 i := rfl
@@ -280,9 +280,6 @@ theorem exists_coord_eq_single (j : Fin D.n) :
   obtain ⟨γ, hγ⟩ := π_surjective Γ (sect D (Finsupp.single j 1))
   refine ⟨γ, fun i => ?_⟩
   rw [hγ, coord_sect, Finsupp.single_apply]
-  by_cases h : i = j
-  · subst h; simp
-  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 omit [Γ.FiniteIndex] in
 theorem Θ_injective : Function.Injective (Θ D R) := by
@@ -296,11 +293,11 @@ theorem Θ_injective : Function.Injective (Θ D R) := by
 omit [Γ.FiniteIndex] in
 theorem Θ_surjective [IsAddTorsionFree R] : Function.Surjective (Θ D R) := by
   intro φ
-  set ψ : Q Γ →+ R := liftQ (φ : Additive ↥Γ →+ R) φ.2 with hψ
+  set ψ : Q Γ →+ R := liftQ (φ : Additive ↥Γ →+ R) φ.property with hψ
   refine ⟨fun i => ψ (sect D (Finsupp.single i 1)), Subtype.ext ?_⟩
   refine AddMonoidHom.ext fun x => ?_
   obtain ⟨γ, rfl⟩ : ∃ γ, Additive.ofMul γ = x := ⟨Additive.toMul x, rfl⟩
-  rw [Θ_apply_apply, ← liftQ_π (φ : Additive ↥Γ →+ R) φ.2 γ]
+  rw [Θ_apply_apply, ← liftQ_π (φ : Additive ↥Γ →+ R) φ.property γ]
   set q := π Γ γ with hq
   have hkill : ψ (q - sect D (D.E q).1) = 0 :=
     apply_eq_zero_of_isOfFinAddOrder ψ _ (isOfFinAddOrder_sub_sect D q)

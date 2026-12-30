@@ -61,20 +61,20 @@ representatives, each orbit with `N!` elements (no automorphism). -/
 def IsVPChain (n : ℕ) {N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction 1 1 κ) : Prop :=
   ∃ (a b c : Wick.FermionVertex κ) (sb : Wick.PhotonSlot κ)
     (src dst : Fin (n + 1) → Wick.PhotonSlot κ),
-    κ a.1 = .gauge ∧ κ b.1 = .gauge ∧ κ c.1 = .gauge ∧
-    C.1.1 (.inl 0) = .inr a ∧ C.1.1 (.inr a) = .inr b ∧ C.1.1 (.inr b) = .inr c ∧
-    C.1.1 (.inr c) = .inl 0 ∧
-    sb.1 = b.1 ∧ C.1.2 (.inl 0) = .inr sb ∧
-    (src 0).1 = a.1 ∧ (dst (Fin.last n)).1 = c.1 ∧
-    (∀ i, C.1.2 (.inr (src i)) = .inr (dst i)) ∧
+    κ a.val = .gauge ∧ κ b.val = .gauge ∧ κ c.val = .gauge ∧
+    C.val.1 (.inl 0) = .inr a ∧ C.val.1 (.inr a) = .inr b ∧ C.val.1 (.inr b) = .inr c ∧
+    C.val.1 (.inr c) = .inl 0 ∧
+    sb.1 = b.val ∧ C.val.2 (.inl 0) = .inr sb ∧
+    (src 0).1 = a.val ∧ (dst (Fin.last n)).1 = c.val ∧
+    (∀ i, C.val.2 (.inr (src i)) = .inr (dst i)) ∧
     (∀ i : Fin n,
       (κ (dst i.castSucc).1 = .gauge ∧ κ (src i.succ).1 = .gauge ∧
         (dst i.castSucc).1 ≠ (src i.succ).1 ∧
-        ∃ u w : Wick.FermionVertex κ, u.1 = (dst i.castSucc).1 ∧ w.1 = (src i.succ).1 ∧
-          C.1.1 (.inr u) = .inr w ∧ C.1.1 (.inr w) = .inr u) ∨
+        ∃ u w : Wick.FermionVertex κ, u.val = (dst i.castSucc).1 ∧ w.val = (src i.succ).1 ∧
+          C.val.1 (.inr u) = .inr w ∧ C.val.1 (.inr w) = .inr u) ∨
       (κ (dst i.castSucc).1 = .photonCt ∧ (src i.succ).1 = (dst i.castSucc).1 ∧
         src i.succ ≠ dst i.castSucc)) ∧
-    ∀ t : Fin N, t = a.1 ∨ t = b.1 ∨ t = c.1 ∨
+    ∀ t : Fin N, t = a.val ∨ t = b.val ∨ t = c.val ∨
       ∃ i : Fin n, t = (dst i.castSucc).1 ∨ t = (src i.succ).1
 
 end QED.VPChain

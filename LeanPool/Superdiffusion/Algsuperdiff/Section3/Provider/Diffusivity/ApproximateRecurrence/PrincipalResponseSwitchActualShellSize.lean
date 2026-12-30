@@ -205,7 +205,7 @@ theorem w1Infinity_sq_le_of_centering_ae [NeZero d] (M : ABKModel d) {Ccg : ℝ}
         nlinarith)
   have hosc0 : (0 : ℝ) ≤ osc := incrementOscGauge₂_nonneg R lowScale highScale omega
   have hw0 : (0 : ℝ) ≤ w := w1Infinity_nonneg _
-  have hsig0 : (0 : ℝ) < sig := (Algsuperdiff.Section3.Annealed.sigmaBar M (lowScale - 1)).2
+  have hsig0 : (0 : ℝ) < sig := (Algsuperdiff.Section3.Annealed.sigmaBar M (lowScale - 1)).property
   have hCcginv : (0 : ℝ) < Ccg⁻¹ := inv_pos.2 hCcg
   -- the middle leg of `e.good.local.events`
   have hmid : C * osc ≤ (1 / 2 : ℝ) * Ccg⁻¹ * Delta ^ 2 * sig := by

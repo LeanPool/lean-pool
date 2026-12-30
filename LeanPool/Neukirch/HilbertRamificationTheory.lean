@@ -35,8 +35,8 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 def IntermediateField.subgroupEquivAut (H : Subgroup (L ≃ₐ[K] L)) :
     (L ≃ₐ[fixedField H] L) ≃* H where
   toFun ϕ := ⟨ϕ.restrictScalars _, le_of_eq (fixingSubgroup_fixedField H) ϕ.commutes⟩
-  invFun ϕ := { toRingEquiv (ϕ : L ≃ₐ[K] L) with
-    commutes' := (ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem }
+  invFun ϕ := .ofCommutes (toRingEquiv (ϕ : L ≃ₐ[K] L))
+    ((ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem)
   left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -45,20 +45,20 @@ def IntermediateField.subgroupEquivAut (H : Subgroup (L ≃ₐ[K] L)) :
 noncomputable def AlgHom.fieldRangeToAlgEquiv {E : IntermediateField K L} (σ : E →ₐ[K] L) :
     E ≃ₐ[K] σ.fieldRange where
   toFun x := ⟨σ x, by simp only [AlgHom.mem_fieldRange, exists_apply_eq_apply]⟩
-  invFun y := Classical.choose (AlgHom.mem_fieldRange.mp y.2)
+  invFun y := Classical.choose (AlgHom.mem_fieldRange.mp y.property)
   left_inv x := have hs : Function.Injective σ := RingHom.injective σ.toRingHom
     have h : σ x ∈ σ.fieldRange := by simp only [AlgHom.mem_fieldRange, exists_apply_eq_apply]
     hs (Classical.choose_spec (AlgHom.mem_fieldRange.mp h))
-  right_inv y := Subtype.val_inj.mp (Classical.choose_spec (mem_fieldRange.mp y.2))
+  right_inv y := Subtype.val_inj.mp (Classical.choose_spec (mem_fieldRange.mp y.property))
   map_mul' x y := Subtype.val_inj.mp (σ.toRingHom.map_mul x y)
   map_add' x y := Subtype.val_inj.mp (σ.toRingHom.map_add x y)
-  commutes' x := Subtype.val_inj.mp (commutes σ x)
+  map_smul' r x := Subtype.val_inj.mp (_root_.map_smul σ r x)
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {E : IntermediateField K L}
 
 theorem AlgEquiv.liftNormal_intermediateField_commutes [Normal K L] {E F : IntermediateField K L}
     (σ : E ≃ₐ[K] F) (x : E) : (AlgEquiv.liftNormal σ L) x = σ x := by
-  rw [show x.1 = algebraMap E L x from rfl, liftNormal_commutes]
+  rw [show x.val = algebraMap E L x from rfl, liftNormal_commutes]
   rfl
 
 /-- If `H` is a normal Subgroup of `Gal(L/K)`, then `Gal(fixedField H/K)` is isomorphic to
@@ -250,7 +250,7 @@ instance instIsScalarTower_ringOfIntegers (E L : Type*) [Field E] [Field L]
     IsScalarTower (𝓞 K) (𝓞 E) (𝓞 L) := by
   refine IsScalarTower.of_algebraMap_eq (fun x ↦ ?_)
   apply Subtype.val_inj.mp
-  calc _ = algebraMap K L x.1 := rfl
+  calc _ = algebraMap K L x.val := rfl
     _ = _ := by
       rw [IsScalarTower.algebraMap_eq K E L]
       rfl
@@ -351,11 +351,11 @@ theorem primesOver_mem :
     rcases exists_mem_factors_of_dvd (map_isMaximal_ne_bot p L) hir hd with ⟨_, hq, he⟩
     classical rwa [Multiset.mem_toFinset, associated_iff_eq.mp he]
 
-instance primesOver_instIsMaximal (Q : primesOver p L) : IsMaximal Q.1 :=
-  ((primesOver_mem p Q.1).mp Q.2).1
+instance primesOver_instIsMaximal (Q : primesOver p L) : IsMaximal Q.val :=
+  ((primesOver_mem p Q.val).mp Q.property).1
 
-instance primesOver_inst_lies_over (Q : primesOver p L) : Q.1 lies_over p :=
-  ((primesOver_mem p Q.1).mp Q.2).2
+instance primesOver_inst_lies_over (Q : primesOver p L) : Q.val lies_over p :=
+  ((primesOver_mem p Q.val).mp Q.property).2
 
 /-- Given a maximal ideal `P lies_over p` in `𝓞 L`, `primesOverMk` sends `P` to an element of
 the subset `primesOver p L` of `Ideal (𝓞 L)`. -/
@@ -495,11 +495,11 @@ theorem inertiaDeg_pos {K L : Type*} [Field K] [NumberField K] [Field L] [Number
 `f : K → L` (given through a `RingHomClass`) to the rings of integers. -/
 def mapRingHomOfClass {K L F : Type*} [Field K] [Field L] [FunLike F K L]
     [RingHomClass F K L] (f : F) : (𝓞 K) →+* (𝓞 L) where
-  toFun k := ⟨f k, map_isIntegral_int f k.2⟩
+  toFun k := ⟨f k, map_isIntegral_int f k.property⟩
   map_zero' := by ext; simp only [RingOfIntegers.map_mk, map_zero]
   map_one' := by ext; simp only [RingOfIntegers.map_mk, map_one]
-  map_add' x y := SetCoe.ext (map_add f x.1 y.1)
-  map_mul' x y := SetCoe.ext (map_mul f x.1 y.1)
+  map_add' x y := SetCoe.ext (map_add f x.val y.val)
+  map_mul' x y := SetCoe.ext (map_mul f x.val y.val)
 
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` induced by restricting any algebra
 homomorphism `f : K → L` (given through an `AlgHomClass`) to the rings of integers. -/
@@ -514,13 +514,13 @@ def GalAlgEquiv (σ : L ≃ₐ[K] L) : (𝓞 L) ≃ₐ[𝓞 K] (𝓞 L) :=
   AlgEquiv.ofAlgHom (mapAlgHomOfClass σ) (mapAlgHomOfClass σ.symm)
     (by
       ext x
-      exact σ.apply_symm_apply x.1)
+      exact σ.apply_symm_apply x.val)
     (by
       ext x
-      exact σ.symm_apply_apply x.1)
+      exact σ.symm_apply_apply x.val)
 
-theorem GalAlgEquiv_apply (σ : L ≃ₐ[K] L) (x : 𝓞 L) : (GalAlgEquiv σ x).1 = σ x.1 := by
-  change ((mapAlgHomOfClass σ) x).1 = σ x.1
+theorem GalAlgEquiv_apply (σ : L ≃ₐ[K] L) (x : 𝓞 L) : (GalAlgEquiv σ x).val = σ x.val := by
+  change ((mapAlgHomOfClass σ) x).val = σ x.val
   rfl
 
 /-- Consider `GalAlgEquiv σ` as a ring homomorphism. -/
@@ -533,7 +533,7 @@ theorem GalAlgEquiv_toAlgHom_toRingHom_eq_GalRingHom (σ : L ≃ₐ[K] L) :
 theorem GalRingHom_mul (σ τ : L ≃ₐ[K] L) :
   (GalRingHom σ).comp (GalRingHom τ) = GalRingHom (σ * τ) := by
   ext x
-  change σ (τ x.1) = (σ * τ) x.1
+  change σ (τ x.val) = (σ * τ) x.val
   rfl
 
 theorem GalRingHom_one : GalRingHom (1 : L ≃ₐ[K] L) = RingHom.id (𝓞 L) := by
@@ -577,7 +577,7 @@ theorem IsMaximal_conjugates {K L : Type*} [Field K] [NumberField K] [Field L] [
   have hnx : n = (algebraMap (𝓞 K) (𝓞 L)) (RingOfIntegers.norm K x) :=
     Subtype.val_inj.mp <| Eq.trans
       (Submonoid.coe_finsetProd (integralClosure ℤ L).toSubmonoid (fun i ↦ (GalRingHom i) x) s)
-        (Algebra.norm_eq_prod_automorphisms K x.1).symm
+        (Algebra.norm_eq_prod_automorphisms K x.val).symm
   have hnk : RingOfIntegers.norm K x ∈ IdealBelow K P := by
     rw [IdealBelow, ← hp.liesOver_eq, hq.liesOver_eq]
     apply mem_comap.mpr
@@ -647,23 +647,19 @@ variable [Algebra K L] (p : Ideal (𝓞 K)) (P : Ideal (𝓞 L)) [p.IsMaximal]
 
 /-- In the case of Galois extension, all the `ramificationIdx` are the same. -/
 theorem ramificationIdx_eq_of_isGalois (Q : Ideal (𝓞 L)) [hqm : Q.IsMaximal] [Q lies_over p]
-    [IsGalois K L] : ramificationIdx' p P =
-    ramificationIdx' p Q := by
+    [IsGalois K L] : P.ramificationIdx (𝓞 K) = Q.ramificationIdx (𝓞 K) := by
   classical
   rcases IsMaximal_conjugates p P Q with ⟨σ, hs⟩
-  rw [ramificationIdx'_eq_normalizedFactors_count (map_isMaximal_ne_bot p L) inferInstance
-    (ne_bot_ofIsMaximal P), ramificationIdx'_eq_normalizedFactors_count
-      (map_isMaximal_ne_bot p L) (IsMaximal.isPrime hqm) (ne_bot_ofIsMaximal Q), ← hs]
+  rw [ramificationIdx_eq_normalizedFactors_count p P (map_isMaximal_ne_bot p L),
+    ramificationIdx_eq_normalizedFactors_count p Q (map_isMaximal_ne_bot p L), ← hs]
   nth_rw 2 [← Ideal_map_invariant_under_GalRingHom p σ]
   rw [normalizedFactors_map_GalRingHom_commutes (map_isMaximal_ne_bot p L) σ,
     Multiset.count_map_eq_count' _ _ (GalRingHom_IdealMap_injective σ) _]
 
 theorem ramificationIdx_eq_of_isGalois' [IsGalois K L] {P : Ideal (𝓞 L)} [P.IsMaximal]
     {Q : Ideal (𝓞 L)} [hqm : Q.IsMaximal] (h : IdealBelow K P = IdealBelow K Q) :
-    ramificationIdx' (IdealBelow K P) P =
-    ramificationIdx' (IdealBelow K Q) Q := by
+    P.ramificationIdx (𝓞 K) = Q.ramificationIdx (𝓞 K) := by
   let := over_def h
-  rw [← h]
   exact ramificationIdx_eq_of_isGalois (IdealBelow K P) P Q
 
 theorem IdealBelow_invariant_under_GalRingHom {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -684,12 +680,10 @@ instance GalRingHom_map_lies_over (σ : L ≃ₐ[K] L) : (map (GalRingHom σ) P)
 induced by an algebra equiv `σ : L ≃ₐ[K] L`. -/
 def residueFieldGalAlgEquiv {P : Ideal (𝓞 L)} [P lies_over p] {Q : Ideal (𝓞 L)}
     [Q lies_over p] {σ : L ≃ₐ[K] L} (hs : map (GalRingHom σ) P = Q) :
-    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) := {
-  quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl) with
-  commutes' := by
+    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) :=
+  .ofCommutes (quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl)) (by
     rintro ⟨x⟩
-    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x)
-}
+    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x))
 
 omit [p.IsMaximal] in
 /-- In the case of Galois extension, all the `inertiaDeg` are the same. -/
@@ -705,8 +699,7 @@ theorem inertiaDeg_eq_of_isGalois (Q : Ideal (𝓞 L)) [Q.IsMaximal] [Q lies_ove
 `ramificationIdxOfIsGalois`. -/
 noncomputable def ramificationIdxOfIsGalois (p : Ideal (𝓞 K)) [p.IsMaximal]
     (L : Type*) [Field L] [NumberField L] [Algebra K L] : ℕ :=
-  ramificationIdx' p <|
-    Classical.choose (exists_ideal_over_maximal_of_ringOfIntegers p L)
+  Ideal.ramificationIdx (Classical.choose (exists_ideal_over_maximal_of_ringOfIntegers p L)) (𝓞 K)
 
 /-- In the case of Galois extension, it can be seen from the Theorem `inertiaDeg_eq_of_IsGalois`
 that all `inertiaDeg` are the same, which we define as the `inertiaDegOfIsGalois`. -/
@@ -717,7 +710,7 @@ noncomputable def inertiaDegOfIsGalois (p : Ideal (𝓞 K)) [p.IsMaximal]
 /-- In the case of Galois extension, all ramification indices are equal to the
 `ramificationIdxOfIsGalois`. This completes the property mentioned in our previous definition. -/
 theorem ramificationIdx_eq_ramificationIdxOfIsGalois [IsGalois K L] :
-    ramificationIdx' p P = ramificationIdxOfIsGalois p L := by
+    P.ramificationIdx (𝓞 K) = ramificationIdxOfIsGalois p L := by
   rcases Classical.choose_spec (exists_ideal_over_maximal_of_ringOfIntegers p L) with ⟨_, _⟩
   rw [ramificationIdxOfIsGalois]
   exact ramificationIdx_eq_of_isGalois p P _
@@ -735,7 +728,7 @@ in the Galois case. Restates the retired `Ideal.sum_ramification_inertia` via th
 Mathlib form `Ideal.sum_ramification_inertia_eq_card` applied to the Galois group. -/
 private theorem sum_ramification_inertia_of_isGalois (L : Type*) [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] (hp0 : p ≠ ⊥) :
-    ∑ P ∈ primesOver p L, ramificationIdx' p P * P.inertiaDeg (𝓞 K) = Module.finrank K L := by
+    ∑ P ∈ primesOver p L, P.ramificationIdx (𝓞 K) * P.inertiaDeg (𝓞 K) = Module.finrank K L := by
   classical
   have : Fintype (p.primesOver (𝓞 L)) := (Algebra.QuasiFinite.finite_primesOver p).fintype
   rw [← IsGaloisGroup.card_eq_finrank (L ≃ₐ[K] L) K L,
@@ -746,7 +739,6 @@ private theorem sum_ramification_inertia_of_isGalois (L : Type*) [Field L] [Numb
   · obtain ⟨Q, hQ⟩ := Q
     have h1 : Q.IsMaximal := ((primesOver_mem p Q).mp hQ).1
     have h2 : Q lies_over p := ((primesOver_mem p Q).mp hQ).2
-    rw [ramificationIdx'_eq_ramificationIdx p Q hp0]
     rfl
 
 /-- The form of the **fundamental identity** in the case of Galois extension. -/
@@ -760,7 +752,7 @@ theorem ramificationIdx_mul_inertiaDegOfIsGalois (L : Type*) [Field L] [NumberFi
   intro P hp
   let := ((primesOver_mem p P).mp hp).1
   let := ((primesOver_mem p P).mp hp).2
-  rw [ramificationIdx_eq_ramificationIdxOfIsGalois, inertiaDeg_eq_inertiaDegOfIsGalois p P]
+  rw [ramificationIdx_eq_ramificationIdxOfIsGalois p P, inertiaDeg_eq_inertiaDegOfIsGalois p P]
 
 
 
@@ -772,19 +764,19 @@ open MulAction
 given by `σ ↦ (P ↦ σ P)`. -/
 instance GalMulActionPrimes (L : Type*) [Field L] [NumberField L] [Algebra K L] :
     MulAction (L ≃ₐ[K] L) (primesOver p L) where
-  smul σ Q := primesOverMk p (map (GalRingHom σ) Q.1)
+  smul σ Q := primesOverMk p (map (GalRingHom σ) Q.val)
   one_smul Q :=
-    have h : primesOverMk p (map (GalRingHom (1 : L ≃ₐ[K] L)) Q.1) = Q := by
+    have h : primesOverMk p (map (GalRingHom (1 : L ≃ₐ[K] L)) Q.val) = Q := by
       simp only [GalRingHom_one, map_id]
     h
   mul_smul σ τ Q :=
-    have h : primesOverMk p (map (GalRingHom (σ * τ)) Q.1) =
-        primesOverMk p (map (GalRingHom σ) (primesOverMk p (map (GalRingHom τ) Q.1)).1) := by
+    have h : primesOverMk p (map (GalRingHom (σ * τ)) Q.val) =
+        primesOverMk p (map (GalRingHom σ) (primesOverMk p (map (GalRingHom τ) Q.val)).val) := by
       simp only [map_map, GalRingHom_mul]
     h
 
 theorem GalMulActionPrimes_mk_coe (σ : L ≃ₐ[K] L) :
-  (σ • primesOverMk p P).1 = map (GalRingHom σ) P := rfl
+  (σ • primesOverMk p P).val = map (GalRingHom σ) P := rfl
 
 /-- The decomposition group of `P` over `K`, is the stabilizer of `primesOverMk p P`
 under the action `GalMulActionPrimes`. -/
@@ -826,7 +818,7 @@ theorem DecompositionGroup_card_eq_ramificationIdx_mul_inertiaDeg [IsGalois K L]
   have horbit : orbit (L ≃ₐ[K] L) (primesOverMk p P) = Set.univ := by
     apply Set.eq_univ_of_forall
     intro Q
-    obtain ⟨σ, hs⟩ := IsMaximal_conjugates p P Q.1
+    obtain ⟨σ, hs⟩ := IsMaximal_conjugates p P Q.val
     exact ⟨σ, by rw [← Subtype.val_inj, ← hs]; rfl⟩
   apply mul_left_cancel₀ (primesOver_card_ne_zero p L)
   rw [ramificationIdx_mul_inertiaDegOfIsGalois, ← IsGalois.card_aut_eq_finrank,
@@ -847,8 +839,8 @@ theorem isMaximal_lies_over_DecompositionIdeal_unique (Q : Ideal (𝓞 L)) [Q.Is
     [Q lies_over(DecompositionIdeal p P)] [IsGalois K L] : Q = P := by
   rcases IsMaximal_conjugates (DecompositionIdeal p P) P Q with ⟨σ, hs⟩
   let τ := (subgroupEquivAut (DecompositionGroup p P)).toFun σ
-  have h : GalRingHom σ = GalRingHom τ.1 := rfl
-  rw [← hs, h, (DecompositionGroup_mem p P τ.1).mp τ.2]
+  have h : GalRingHom σ = GalRingHom τ.val := rfl
+  rw [← hs, h, (DecompositionGroup_mem p P τ.val).mp τ.property]
 
 /-- The instance form of `isMaximal_lies_over_DecompositionIdeal_unique`. -/
 instance unique_lies_over_DecompositionIdeal [IsGalois K L] :
@@ -872,19 +864,17 @@ theorem ramificationIdx_and_inertiaDeg_of_DecompositionIdeal [IsGalois K L] :
   have h := ramificationIdx_mul_inertiaDegOfIsGalois Pz L
   rw [primesOver_DecompositionIdeal_card_eq_one p P, one_mul,
     Extension_degree_over_DecompositionField_eq_ramificationIdx_mul_inertiaDeg p P] at h
-  have h0 := Nat.pos_of_ne_zero <| IsDedekindDomain.ramificationIdx'_ne_zero
-    (map_isMaximal_ne_bot p L) inferInstance (map_le_of_le_comap (le_of_eq hp.liesOver_eq))
+  have h0 := ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)
   have hr := Nat.le_of_dvd h0 <| Dvd.intro_left _ <| Eq.symm <|
-    ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E) (map_isMaximal_ne_bot Pz L)
-      (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pz) (ne_bot_ofIsMaximal P) rfl
+    ramificationIdx_algebra_tower_of_liesOver p Pz P (map_isMaximal_ne_bot p E)
+      (map_isMaximal_ne_bot p L)
   have h0 : P.inertiaDeg (𝓞 K) > 0 := inertiaDeg_pos p P
   have hi := Nat.le_of_dvd h0 <| Dvd.intro_left _  <| Eq.symm <|
     inertiaDeg_algebra_tower_of_eq (𝓞 K) (IdealBelow_def E P)
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P,
     ramificationIdx_eq_ramificationIdxOfIsGalois p P] at hr
   rw [inertiaDeg_eq_inertiaDegOfIsGalois Pz P, inertiaDeg_eq_inertiaDegOfIsGalois p P] at hi
-  have hr0 := Nat.pos_of_ne_zero <| IsDedekindDomain.ramificationIdx'_ne_zero
-    (map_isMaximal_ne_bot Pz L) inferInstance (map_le_of_le_comap (le_of_eq rfl))
+  have hr0 := ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot Pz L)
   rw [inertiaDeg_eq_inertiaDegOfIsGalois p P] at h0
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P] at hr0
   exact (mul_eq_mul_iff_eq_and_eq_of_pos hr hi hr0 h0).mp h
@@ -898,18 +888,17 @@ theorem inertiaDeg_of_DecompositionIdeal [IsGalois K L] :
     (ramificationIdx_and_inertiaDeg_of_DecompositionIdeal p P).2
 
 theorem ramificationIdx_of_DecompositionIdeal_over_bot_eq_one [IsGalois K L] :
-    ramificationIdx' p (DecompositionIdeal p P) = 1 := by
+    (DecompositionIdeal p P).ramificationIdx (𝓞 K) = 1 := by
   let Pz := IdealBelow (DecompositionField p P) P
   let E := { x // x ∈ DecompositionField p P }
-  have h := ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E)
-    (map_isMaximal_ne_bot Pz L)
-    (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pz) (ne_bot_ofIsMaximal P) rfl
+  have h := ramificationIdx_algebra_tower_of_liesOver p Pz P (map_isMaximal_ne_bot p E)
+    (map_isMaximal_ne_bot p L)
   rw [ramificationIdx_eq_ramificationIdxOfIsGalois Pz P,
     ramificationIdx_of_DecompositionIdeal p P,
     ← ramificationIdx_eq_ramificationIdxOfIsGalois p P] at h
-  nth_rw 1 [← one_mul (ramificationIdx' p P)] at h
-  exact mul_right_cancel₀ (IsDedekindDomain.ramificationIdx'_ne_zero (map_isMaximal_ne_bot p L)
-    inferInstance (map_le_of_le_comap (le_of_eq hp.liesOver_eq))) h.symm
+  nth_rw 1 [← one_mul (P.ramificationIdx (𝓞 K))] at h
+  exact mul_right_cancel₀
+    (ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)).ne' h.symm
 
 /-- The residue class field corresponding to `DecompositionField p P` is isomorphic to
 residue class field corresponding to `p`. -/
@@ -1009,7 +998,7 @@ theorem ResidueGaloisHom_surjective [hn : Normal K L] :
   have hai : IsIntegral (𝓞 K) a := IsIntegral.isIntegral a
   have hm : f.Monic := minpoly.monic hai
   have h0 : (fl.map ϕP) ≠ 0 := map_monic_ne_zero (Monic.map (algebraMap (𝓞 K) (𝓞 L)) hm)
-  have hbr : β.1 ∈ (fl.map ϕP).roots := by
+  have hbr : β.val ∈ (fl.map ϕP).roots := by
     have h : aeval e.gen (f.map ϕp) = ϕP (aeval a f) := by
       rw [← ha]
       exact (@map_aeval_eq_aeval_map _ _ _ F E _ _ _ _ _ ϕp ϕP rfl f a).symm
@@ -1018,16 +1007,16 @@ theorem ResidueGaloisHom_surjective [hn : Normal K L] :
     have hc : fl.map ϕP = (f.map ϕp).map (algebraMap F E) := by
       rw [Polynomial.map_map, Polynomial.map_map]
       rfl
-    have hbz := aeval_eq_zero_of_dvd_aeval_eq_zero (minpoly.dvd F e.gen h) β.2
+    have hbz := aeval_eq_zero_of_dvd_aeval_eq_zero (minpoly.dvd F e.gen h) β.property
     simp only [hc, aeval_map_algebraMap, ← hbz]
-  have hfe : (Polynomial.map (algebraMap (𝓞 K) K) f) = minpoly K a.1 := by
+  have hfe : (Polynomial.map (algebraMap (𝓞 K) K) f) = minpoly K a.val := by
     refine minpoly.eq_of_irreducible_of_monic
       ((Monic.irreducible_iff_irreducible_map_fraction_map (minpoly.monic hai)).mp
         (minpoly.irreducible hai)) ?_ (Monic.map (algebraMap (𝓞 K) K) (minpoly.monic hai))
-    rw [show a.1 = algebraMap (𝓞 L) L a from rfl]
+    rw [show a.val = algebraMap (𝓞 L) L a from rfl]
     simp only [aeval_map_algebraMap, aeval_algebraMap_eq_zero_iff, minpoly.aeval, f]
   have h : fl.roots.map ϕP = (fl.map ϕP).roots := by
-    have h := (hn.splits a.1).natDegree_eq_card_roots.symm
+    have h := (hn.splits a.val).natDegree_eq_card_roots.symm
     have hc : (algebraMap K L).comp (algebraMap (𝓞 K) K) = algebraMap (𝓞 K) L := rfl
     have he := isIntegralClosure_root_card_eq_ofMonic (𝓞 L) L (minpoly.monic hai)
     rw [← hfe, natDegree_map, Monic.natDegree_map (minpoly.monic hai), Polynomial.map_map, hc, ← he,
@@ -1035,12 +1024,12 @@ theorem ResidueGaloisHom_surjective [hn : Normal K L] :
     exact roots_map_of_card_eq_natDegree h0 h
   rw [← h] at hbr
   rcases Multiset.mem_map.mp hbr with ⟨b, ⟨hbr, hb⟩⟩
-  have h : aeval b.1 (minpoly K (AdjoinSimple.gen K a.1)) = 0 := by
-    have he : minpoly K (AdjoinSimple.gen K a.1) = minpoly K a.1 := by apply minpoly_eq
-    have h : b.1 = algebraMap (𝓞 L) L b := rfl
+  have h : aeval b.val (minpoly K (AdjoinSimple.gen K a.val)) = 0 := by
+    have he : minpoly K (AdjoinSimple.gen K a.val) = minpoly K a.val := by apply minpoly_eq
+    have h : b.val = algebraMap (𝓞 L) L b := rfl
     rw [he, ← hfe, h, aeval_map_algebraMap, aeval_algebraMap_eq_zero_iff, aeval_def, ← eval_map,
       ← coe_aeval_eq_eval, (mem_roots_iff_aeval_eq_zero (map_monic_ne_zero hm)).mp hbr]
-  let τ := ((IntermediateField.adjoin.powerBasis (hn.isIntegral a.1)).lift b.1
+  let τ := ((IntermediateField.adjoin.powerBasis (hn.isIntegral a.val)).lift b.val
     h).fieldRangeToAlgEquiv.liftNormal L
   use τ
   apply AlgEquiv.coe_toAlgHom_injective
@@ -1048,12 +1037,12 @@ theorem ResidueGaloisHom_surjective [hn : Normal K L] :
   change ((ResidueGaloisHom p P) τ) e.gen = σ e.gen
   simp only [← ha]
   calc _ = ϕP ((GalAlgEquiv τ) a) := rfl
-    _ = β.1 := by
+    _ = β.val := by
       rw [← hb]
       congr
-      apply Subtype.val_inj.mp
-      have ha : τ a.1 = τ (AdjoinSimple.gen K a.1).1 := rfl
-      rw [← PowerBasis.lift_gen (IntermediateField.adjoin.powerBasis (hn.isIntegral a.1)) b.1 h,
+      apply RingOfIntegers.ext
+      have ha : τ a.val = τ (AdjoinSimple.gen K a.val).val := rfl
+      rw [← PowerBasis.lift_gen (IntermediateField.adjoin.powerBasis (hn.isIntegral a.val)) b.val h,
         GalAlgEquiv_apply, ha, AlgEquiv.liftNormal_intermediateField_commutes]
       rfl
     _ = _ := congrArg σ ha.symm
@@ -1176,8 +1165,8 @@ theorem InertiaGroup_InertiaIdeal_top (K : Type*) {L : Type*} [Field K] [NumberF
     InertiaGroup (InertiaField' K P) P = ⊤ := by
   refine (Subgroup.eq_top_iff' (InertiaGroup (InertiaField' K P) P)).mpr (fun σ x ↦ ?_)
   let τ := (subgroupEquivAut (InertiaGroup K P)).toFun σ
-  have hst : (GalRingHom σ) x = (GalRingHom τ.1) x := rfl
-  rw [hst, τ.2 x]
+  have hst : (GalRingHom σ) x = (GalRingHom τ.val) x := rfl
+  rw [hst, τ.property x]
 
 open Classical in
 theorem inertiaDeg_over_InertiaIdeal_eq_one_of_unique (p : Ideal (𝓞 K)) (P : Ideal (𝓞 L))
@@ -1205,16 +1194,15 @@ theorem ramificationIdx_below_InertiaIdeal_eq_one_of_unique :
   let Pt := IdealBelow (InertiaField' K P) P
   let E := { x // x ∈ InertiaField' K P }
   let := InertiaField_isGalois_of_unique p P
-  have h := ramificationIdx_algebra_tower_of_eq (map_isMaximal_ne_bot p E)
-    (map_isMaximal_ne_bot Pt L)
-    (map_isMaximal_ne_bot p L) (ne_bot_ofIsMaximal Pt) (ne_bot_ofIsMaximal P) rfl
+  have h := ramificationIdx_algebra_tower_of_liesOver p Pt P (map_isMaximal_ne_bot p E)
+    (map_isMaximal_ne_bot p L)
   nth_rw 1 [ramificationIdx_eq_ramificationIdxOfIsGalois Pt P,
     ramificationIdx_over_InertiaIdeal_eq_ramificationIdx_of_unique p P,
     ← ramificationIdx_eq_ramificationIdxOfIsGalois p P,
-    ← one_mul (ramificationIdx' p P),
+    ← one_mul (P.ramificationIdx (𝓞 K)),
     ramificationIdx_eq_ramificationIdxOfIsGalois p Pt] at h
-  exact mul_right_cancel₀ (IsDedekindDomain.ramificationIdx'_ne_zero (map_isMaximal_ne_bot p L)
-    (IsMaximal.isPrime inferInstance) (map_le_of_le_comap (le_of_eq hp.liesOver_eq))) h.symm
+  exact mul_right_cancel₀
+    (ramificationIdx_pos_of_isDedekindDomain P (map_isMaximal_ne_bot p L)).ne' h.symm
 
 theorem InertiaDeg_below_InertiaIdeal_eq_inertiaDeg_of_unique :
     inertiaDegOfIsGalois p (InertiaField' K P) = inertiaDegOfIsGalois p L := by

@@ -34,12 +34,12 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
 
 theorem chι_surj (t : Fin 3) (I : Type u) [LinearOrder I] (z : Ch Hc t I) :
-    ∃ (u : OCol83.Idx I) (p : G Hc t u.1.card.pred), chι Hc t I u p = z :=
+    ∃ (u : OCol83.Idx I) (p : G Hc t u.val.card.pred), chι Hc t I u p = z :=
   OCol83.iota_surj (OCol83.phiH (hG Hc t) I) (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
     (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) z
 
-theorem chι_lift (t : Fin 3) (I : Type u) [LinearOrder I] {u w : OCol83.Idx I} (h : u.1 ⊆ w.1)
-    (p : G Hc t u.1.card.pred) :
+theorem chι_lift (t : Fin 3) (I : Type u) [LinearOrder I] {u w : OCol83.Idx I} (h : u.val ⊆ w.val)
+    (p : G Hc t u.val.card.pred) :
     chι Hc t I w (OCol83.phiH (hG Hc t) I h p) = chι Hc t I u p :=
   OCol83.iota_comp (OCol83.phiH (hG Hc t) I) (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
     (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) h p
@@ -47,23 +47,23 @@ theorem chι_lift (t : Fin 3) (I : Type u) [LinearOrder I] {u w : OCol83.Idx I} 
 /-- The chart position `z` of kind `t` in `EH`. -/
 noncomputable def cH (t : Fin 3) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I ∈ A.T) (z : Ch Hc t I) : A.EH I hI :=
-  Es Hc A I hI (chι_surj Hc t I z).choose (chι_surj Hc t I z).choose_spec.choose.1
+  Es Hc A I hI (chι_surj Hc t I z).choose (chι_surj Hc t I z).choose_spec.choose.val
 
 theorem cH_spec (t : Fin 3) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-    (hI : #I ∈ A.T) (u : OCol83.Idx I) (p : G Hc t u.1.card.pred) :
-    cH Hc A t I hI (chι Hc t I u p) = Es Hc A I hI u p.1 := by
-  have key : ∀ (u' : OCol83.Idx I) (q : G Hc t u'.1.card.pred), chι Hc t I u' q = chι Hc t I u p →
-      Es Hc A I hI u' q.1 = Es Hc A I hI u p.1 := by
+    (hI : #I ∈ A.T) (u : OCol83.Idx I) (p : G Hc t u.val.card.pred) :
+    cH Hc A t I hI (chι Hc t I u p) = Es Hc A I hI u p.val := by
+  have key : ∀ (u' : OCol83.Idx I) (q : G Hc t u'.val.card.pred), chι Hc t I u' q = chι Hc t I u p →
+      Es Hc A I hI u' q.val = Es Hc A I hI u p.val := by
     intro u' q hq
     let w := OCol83.up u' u
-    have h1 : u'.1 ⊆ w.1 := Finset.subset_union_left
-    have h2 : u.1 ⊆ w.1 := Finset.subset_union_right
+    have h1 : u'.val ⊆ w.val := Finset.subset_union_left
+    have h2 : u.val ⊆ w.val := Finset.subset_union_right
     have e : OCol83.phiH (hG Hc t) I h1 q = OCol83.phiH (hG Hc t) I h2 p := by
       apply (chι Hc t I w).injective
       rw [chι_lift, chι_lift]
       exact hq
     rw [← Es_compat Hc A I hI h1, ← Es_compat Hc A I hI h2]
-    exact congrArg (fun r : G Hc t w.1.card.pred => Es Hc A I hI w r.1) e
+    exact congrArg (fun r : G Hc t w.val.card.pred => Es Hc A I hI w r.val) e
   exact key _ _ (chι_surj Hc t I _).choose_spec.choose_spec
 
 end Charts83G

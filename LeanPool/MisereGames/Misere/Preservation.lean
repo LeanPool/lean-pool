@@ -290,7 +290,12 @@ private theorem closedUnderDicoticClosure_add_mem {IsAmbient A : G → Prop}
       · exact not_isEndLike_of_mem_closedUnderDicoticClosure_of_not_mem hg hgA p hEnd.1
       · exact not_isEndLike_of_mem_closedUnderDicoticClosure_of_not_mem hh hhA p hEnd.2
     have hEq : !{moves .left (g + h) | moves .right (g + h)} = g + h := by
-      rw [← ofSets_eq_ofSets_cases (fun p => moves p (g + h))]
+      have hcases : !{fun p => moves p (g + h)} =
+          !{moves .left (g + h) | moves .right (g + h)} := by
+        apply (ofSets_inj').2
+        funext p
+        cases p <;> rfl
+      rw [← hcases]
       exact ofSets_moves_of_not_isEndLike hNo
     -- Rebuild `g + h` from its moves and check the dicotic closure conditions.
     rw [← hEq]
@@ -615,7 +620,11 @@ private theorem mem_universeClosure_endLikePart_of_mem_universe {p : Player}
       -- `g` isn't end-like, so rebuild it from its options and apply dicotic
       -- closure.
       have hEq : !{fun q => moves q g} = g := ofSets_moves_of_not_isEndLike hNo
-      rw [← hEq, ofSets_eq_ofSets_cases (fun q => moves q g)]
+      have hcases : !{fun q => moves q g} = !{moves .left g | moves .right g} := by
+        apply (ofSets_inj').2
+        funext q
+        cases q <;> rfl
+      rw [← hEq, hcases]
       refine ClosedUnderDicotic.closed_dicotic
         (IsAmbient := IsAmbient) (A := U)
         (moves .left g) (moves .right g) ?_ ?_
@@ -623,7 +632,8 @@ private theorem mem_universeClosure_endLikePart_of_mem_universe {p : Player}
         (moves_nonempty_of_not_isEndLike (hNo .right))
         (by
           have hEq' : !{moves .left g | moves .right g} = g := by
-            simpa [ofSets_eq_ofSets_cases (fun q => moves q g)] using hEq
+            rw [← hcases]
+            exact hEq
           simpa [hEq'] using Universe.isAmbient_of_mem (IsAmbient := IsAmbient) (A := A) hg)
       -- Each option lies in the closure by recursion.
       all_goals
@@ -668,8 +678,8 @@ Sending a bounded `p` seed to its universe closure.
 noncomputable def endLikeSeedToUniverse (G : Type (u + 1)) [Form G]
     (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient] (p : Player) :
     AmbientEndLikeSeed G IsAmbient p → AmbientUniverse G IsAmbient :=
-  fun A => ⟨Universe.closure IsAmbient A.1 A.2.2,
-    Universe.closure_universe IsAmbient A.2.2⟩
+  fun A => ⟨Universe.closure IsAmbient A.val A.property.2,
+    Universe.closure_universe IsAmbient A.property.2⟩
 
 /--
 Sending a universe to its `p` end-like part.
@@ -678,8 +688,8 @@ noncomputable def universeToEndLikeSeed (G : Type (u + 1)) [Form G]
     (IsAmbient : G → Prop) (p : Player) :
     AmbientUniverse G IsAmbient → AmbientEndLikeSeed G IsAmbient p :=
   fun A =>
-    haveI : Universe IsAmbient A.1 := A.2
-    ⟨endLikePart p A.1, endLikePart_seed_of_universe (IsAmbient := IsAmbient),
+    haveI : Universe IsAmbient A.val := A.property
+    ⟨endLikePart p A.val, endLikePart_seed_of_universe (IsAmbient := IsAmbient),
       endLikePart_le_ambient p⟩
 
 /--
@@ -692,12 +702,12 @@ noncomputable def endLikeSeedEquivUniverse {IsAmbient : G → Prop}
   toFun := endLikeSeedToUniverse G IsAmbient p
   invFun := universeToEndLikeSeed G IsAmbient p
   left_inv A := by
-    have : EndLikeSeed p A.1 := A.2.1
+    have : EndLikeSeed p A.val := A.property.1
     apply Subtype.ext
     dsimp [universeToEndLikeSeed, endLikeSeedToUniverse]
-    exact endLikePart_universeClosure_eq_of_seed A.2.2
+    exact endLikePart_universeClosure_eq_of_seed A.property.2
   right_inv U := by
-    have : Universe IsAmbient U.1 := U.2
+    have : Universe IsAmbient U.val := U.property
     apply Subtype.ext
     dsimp [universeToEndLikeSeed, endLikeSeedToUniverse]
     exact universeClosure_endLikePart_eq_of_universe

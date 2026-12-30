@@ -73,9 +73,9 @@ theorem copyWindow_local
     ∃ N : ℕ+, ∀ n : ℕ+, N ≤ n → ∀ π : RoadPair P g n, ∀ {Λ : Type} (c : RoadCopy Λ) (lo hi : ℝ),
       letI := worldMeasurableSpace π.U Λ
       let triples : World π.U Λ → Set (Plane × ℝ × ℝ) := fun w =>
-        {q | ∃ u : ℝ, lo ≤ (copyWalk π c w).1.2 u ∧ (copyWalk π c w).1.2 u ≤ hi ∧
-          q = (walkPoint (copyWalk π c w) u, (copyWalk π c w).1.2 u,
-            forwardExcess f.h n w.1 (copyWalk π c w) (copyCut π c w ⌊(copyWalk π c w).1.2 u⌋) u)}
+        {q | ∃ u : ℝ, lo ≤ (copyWalk π c w).val.2 u ∧ (copyWalk π c w).val.2 u ≤ hi ∧
+          q = (walkPoint (copyWalk π c w) u, (copyWalk π c w).val.2 u,
+            forwardExcess f.h n w.1 (copyWalk π c w) (copyCut π c w ⌊(copyWalk π c w).val.2 u⌋) u)}
       ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ᵐ y ∂(worldLaw P π.U Λ),
         (∀ (i : ℤ) (j : ℕ), lo ≤ (i : ℝ) → (i : ℝ) + j ≤ hi →
           copyForward π c

@@ -41,7 +41,7 @@ theorem
       35721 * squareEnvelope d ^ 4 < 8 * p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured
           (puncturedNormalizationEquiv (ZMod p) c)) z) :
@@ -83,7 +83,7 @@ theorem
       35721 * squareEnvelope d ^ 4 < 8 * p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured
           (puncturedNormalizationEquiv (ZMod p) c)) z) :

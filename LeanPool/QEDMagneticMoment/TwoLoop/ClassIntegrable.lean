@@ -106,12 +106,12 @@ theorem refinedBound_amplitudeNumerator (P : Params) {nf nA N m : ℕ}
   simp only [hv, hk]
   have hprod := RefinedBound.prod (α := al) Finset.univ e he.injOn
     (g := fun f ℓ => (1 / I) *
-      electronNumerator (P.mass (φ.1 f.1)) (lineMomentum al p (e f) ℓ) (β f.1) (α f.tail))
+      electronNumerator (P.mass (φ.val f.val)) (lineMomentum al p (e f) ℓ) (β f.val) (α f.tail))
     fun f _ => (refinedBound_electronNumerator al p (e f) _ _ _).const_mul _
   rw [Finset.card_univ] at hprod
   have h := hprod.const_mul ((∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor 0 0 t) *
     ∏ g : PhotonLine C, (1 / I) *
-      ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
+      ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
   convert h using 2 with ℓ
   ring
 

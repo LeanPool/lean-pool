@@ -89,7 +89,7 @@ theorem brownian_bulk_increment_general_tail (A : ℝ) (hA : 0 < A) :
   have ht' : 0 < (t : ℝ) := by exact_mod_cast ht
   let a : ℝ := Real.sqrt ((t : ℝ) / N)
   let H : ℝ≥0 := h / (NNReal.mk a (Real.sqrt_nonneg _)) ^ 2
-  have hs := scaling_arithmetic A N t h hN ht' h.2 hscale
+  have hs := scaling_arithmetic A N t h hN ht' h.val_nonneg hscale
   dsimp only at hs
   change 0 < a ∧ a ^ 2 * N = t ∧ a ^ 2 * ((h : ℝ) / a ^ 2) = h ∧
     a * ((h : ℝ) / a ^ 2) = (h : ℝ) * Real.sqrt (N / t) ∧

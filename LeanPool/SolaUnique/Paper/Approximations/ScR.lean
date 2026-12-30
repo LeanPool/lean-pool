@@ -117,7 +117,8 @@ theorem eq_sc_R.bounded {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       (aestronglyMeasurable_caratheodory_comp hcenter.1 hZ.aestronglyMeasurable)
   let M : (Fin n → ℝ) → ℝ := fun x => ‖H x‖ ^ (p - 1)
   have hM : MemLp M (ENNReal.ofReal q) μ := by
-    have h := hHp.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hHp.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal hr.le, ← ENNReal.ofReal_div_of_pos hr] at h
   have hC : 0 ≤ C_P := zero_le_one.trans hcenter.2.1
   have hmajorant : ∀ᵐ x ∂μ, ‖F x‖ ≤ C_P * M x := by
@@ -159,7 +160,7 @@ theorem eq_sc_R.bounded {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     rw [B.lpPairing_eq_integral, remainderAction]
     exact integral_congr_ae (hpair φ)
   · refine R.opNorm_le_bound (mul_nonneg hC (Real.rpow_nonneg lpNorm_nonneg _)) fun φ => ?_
-    have hgrad : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.1)
+    have hgrad : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.val)
     have hB : ‖B‖ ≤ 1 := norm_innerSL_le ℝ
     calc
       ‖R φ‖ = ‖L1.integral (B.holder 1 f φ.grad)‖ := by

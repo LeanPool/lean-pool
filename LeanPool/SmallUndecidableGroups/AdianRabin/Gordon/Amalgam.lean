@@ -212,19 +212,19 @@ theorem eval_encodedGenerator_witness
           ((aLeft P ^ data.degree i)⁻¹ *
             oldLeft P (PresentedGroup.of i) *
               alphaLeft P ^ data.degree i) =
-        pushRight P data w (rightConjugate (i.1 + 1)) := by
+        pushRight P data w (rightConjugate (i.val + 1)) := by
     simpa [leftBasis, Gordon.rightBasis] using
       identifies_basis P data w (BasisIndex.old i)
   have h' :
       (pushLeft P data w (aLeft P) ^ data.degree i)⁻¹ *
           pushLeft P data w (oldLeft P (PresentedGroup.of i)) *
             pushLeft P data w (alphaLeft P) ^ data.degree i =
-        pushRight P data w (rightConjugate (i.1 + 1)) := by
+        pushRight P data w (rightConjugate (i.val + 1)) := by
     simpa [map_mul, map_inv, map_pow] using h
   calc
     Word.eval (witnessGenerator P data w) (encodedGenerator data i) =
         pushLeft P data w (aLeft P) ^ data.degree i *
-          pushRight P data w (rightConjugate (i.1 + 1)) *
+          pushRight P data w (rightConjugate (i.val + 1)) *
             (pushLeft P data w (alphaLeft P) ^ data.degree i)⁻¹ := by
               simp [encodedGenerator, aWord, eval_alpha_witness,
                 eval_rightConjugateWord_witness, mul_assoc]

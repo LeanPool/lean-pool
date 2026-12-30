@@ -1350,51 +1350,37 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
     (hderiv : HasSpaceTimeWeakDerivs Ω I w Dw D2w Dtw)
     (hcompact : HasCompactSupport w)
     (htsupport : tsupport w ⊆ spaceTimeSet Ω I)
-    (hL2 : (∫⁻ z in spaceTimeSet Ω I,
-      ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
+    (hL2 : (∫⁻ z in spaceTimeSet Ω I, ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
         ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤)
-    {ρ σ τ : Vec3 × ℝ → ℝ}
-    (hρcont : ContinuousOn ρ (Ω ×ˢ I))
-    (hσcont : ContinuousOn σ (Ω ×ˢ I))
+    {ρ σ τ : Vec3 × ℝ → ℝ} (hρcont : ContinuousOn ρ (Ω ×ˢ I)) (hσcont : ContinuousOn σ (Ω ×ˢ I))
     (hτcont : ContinuousOn τ (Ω ×ˢ I))
     {c : ℝ}
-    (hSmooth : ∀ v : Vec3 × ℝ → Vec3,
-      v ∈ spaceTimeTestFunction (V := Vec3) Ω I →
-      (∫ z in Ω ×ˢ I,
-        σ z * vec3EuclideanNorm (v z) ^ 2 +
-          τ z * spatialGradientSq v (spatialGradient v) z
+    (hSmooth : ∀ v : Vec3 × ℝ → Vec3, v ∈ spaceTimeTestFunction (V := Vec3) Ω I → (∫ z in Ω ×ˢ I,
+        σ z * vec3EuclideanNorm (v z) ^ 2 + τ z * spatialGradientSq v (spatialGradient v) z
           ∂(volume : Measure (Vec3 × ℝ))) ≤
-        c * (∫ z in Ω ×ˢ I,
-          ρ z * vec3EuclideanNorm (fun i =>
-            timePartial (fun y => v y i) z +
-              ∑ j, spatialSecondPartial (fun y => v y i) j j z) ^ 2
+        c * (∫ z in Ω ×ˢ I, ρ z * vec3EuclideanNorm (fun i =>
+            timePartial (fun y => v y i) z + ∑ j, spatialSecondPartial (fun y => v y i) j j z) ^ 2
             ∂(volume : Measure (Vec3 × ℝ)))) :
-    (∫ z in Ω ×ˢ I,
-      σ z * vec3EuclideanNorm (w (parabolicHomeomorph.symm z)) ^ 2 +
+    (∫ z in Ω ×ˢ I, σ z * vec3EuclideanNorm (w (parabolicHomeomorph.symm z)) ^ 2 +
         τ z * ∑ i, ∑ j, (Dw (parabolicHomeomorph.symm z) i j) ^ 2
         ∂(volume : Measure (Vec3 × ℝ))) ≤
-      c * (∫ z in Ω ×ˢ I,
-        ρ z * vec3EuclideanNorm (fun i =>
-          Dtw (parabolicHomeomorph.symm z) i +
-            ∑ j, D2w (parabolicHomeomorph.symm z) i j j) ^ 2
+      c * (∫ z in Ω ×ˢ I, ρ z * vec3EuclideanNorm (fun i =>
+          Dtw (parabolicHomeomorph.symm z) i + ∑ j, D2w (parabolicHomeomorph.symm z) i j j) ^ 2
           ∂(volume : Measure (Vec3 × ℝ))) := by
   let U : Set (Vec3 × ℝ) := Ω ×ˢ I
   let K : Set (Vec3 × ℝ) := parabolicHomeomorph '' tsupport w
   let W : Vec3 × ℝ → Vec3 := fun z => w (parabolicHomeomorph.symm z)
-  let G : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ :=
-    fun z i j => Dw (parabolicHomeomorph.symm z) i j
+  let G : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ := fun z i j => Dw (parabolicHomeomorph.symm z) i j
   let H : Vec3 × ℝ → Fin 3 → Fin 3 → Fin 3 → ℝ :=
     fun z i j k => D2w (parabolicHomeomorph.symm z) i j k
-  let T : Vec3 × ℝ → Fin 3 → ℝ :=
-    fun z i => Dtw (parabolicHomeomorph.symm z) i
+  let T : Vec3 × ℝ → Fin 3 → ℝ := fun z i => Dtw (parabolicHomeomorph.symm z) i
   let W0 : Vec3 × ℝ → Vec3 := zeroExtendField U W
   let G0 : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ := zeroExtendField U G
   let H0 : Vec3 × ℝ → Fin 3 → Fin 3 → Fin 3 → ℝ := zeroExtendField U H
   let T0 : Vec3 × ℝ → Fin 3 → ℝ := zeroExtendField U T
   have hUopen : IsOpen U := by exact hΩ.prod hI
   have hUmeas : MeasurableSet U := hUopen.measurableSet
-  let setup := carlemanMollificationSetup_of_compactSupport
-    hΩ hI hderiv hcompact htsupport hL2
+  let setup := carlemanMollificationSetup_of_compactSupport hΩ hI hderiv hcompact htsupport hL2
   let r := setup.radius
   have hr : 0 < r := by simpa [r] using setup.radiusPos
   have hthick : Metric.cthickening r K ⊆ U := by
@@ -1455,8 +1441,7 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
   have hτbound := weightBounds.tauBoundAE
   let Vseq : ℕ → Vec3 × ℝ → Vec3 := fun n =>
     spaceTimeMollifyPi W (δ n) (hδpos n)
-  have hMollifiedZeros := mollified_test_derivatives_zero_off
-    (W := W) (K := K) (K' := K')
+  have hMollifiedZeros := mollified_test_derivatives_zero_off (W := W) (K := K) (K' := K')
     (fun i => product_component_tsupport_subset hcompact i)
     hKcompact (r := r) δ hδpos hK'eq
   have hVzero := hMollifiedZeros.1
@@ -1464,8 +1449,7 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
   have hSecondZero := hMollifiedZeros.2.2.1
   have hTimeZero := hMollifiedZeros.2.2.2
   have hoperatorMollify := familyState.residualMollify
-  have hBridge (n : ℕ) (hn : 4 * δ n ≤ r / 2) (z : Vec3 × ℝ)
-      (hz : z ∈ K') :
+  have hBridge (n : ℕ) (hn : 4 * δ n ≤ r / 2) (z : Vec3 × ℝ) (hz : z ∈ K') :
       (∀ i j, spatialPartial (fun q : ParabolicPoint => Vseq n q i) j z =
         familyState.Gseq n z (i, j)) ∧
       (∀ i j k, spatialSecondPartial (fun q : ParabolicPoint => Vseq n q i) j k z =
@@ -1493,18 +1477,15 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
     (by intro n hn z hz; exact ⟨(hBridge n hn z hz).2.1, (hBridge n hn z hz).2.2⟩)
     (by intro n i z
         change spaceTimeMollify (fun q => T0 q i) (δ n) (hδpos n) z +
-          ∑ j, spaceTimeMollify (fun q => H0 q i j j) (δ n) (hδpos n) z =
-            familyState.Rseq n z i
+          ∑ j, spaceTimeMollify (fun q => H0 q i j j) (δ n) (hδpos n) z = familyState.Rseq n z i
         rw [familyState.RseqMollify n z i]
         exact (congrFun (hoperatorMollify n i) z).symm)
   let weakMassIntegrand (z : Vec3 × ℝ) : ℝ :=
     σ z * vec3EuclideanNorm (w (parabolicHomeomorph.symm z)) ^ 2
   let weakGradientIntegrand (z : Vec3 × ℝ) : ℝ :=
     τ z * ∑ i, ∑ j, Dw (parabolicHomeomorph.symm z) i j ^ 2
-  let weakResidualIntegrand (z : Vec3 × ℝ) : ℝ :=
-    ρ z * vec3EuclideanNorm (fun i =>
-      Dtw (parabolicHomeomorph.symm z) i +
-        ∑ j, D2w (parabolicHomeomorph.symm z) i j j) ^ 2
+  let weakResidualIntegrand (z : Vec3 × ℝ) : ℝ := ρ z * vec3EuclideanNorm (fun i =>
+      Dtw (parabolicHomeomorph.symm z) i + ∑ j, D2w (parabolicHomeomorph.symm z) i j j) ^ 2
   let weightedState := carlemanWeightedMollificationState
     hUmeas hK'meas hK'U r δ hδpos hδtend hδsmall
     hW0mem hGmem hHmem hTmem familyState weightBounds Vseq
@@ -1552,11 +1533,9 @@ theorem compactlySupportedSpaceTimeCarleman_of_smooth
       simp [zeroExtendField, U, hzU])
     (fun z hz i => by simpa [T, H] using hR0target z hz i)
     (by intro z i; rfl)
-  have hfinal := carleman_integral_bound_passes_to_limit
-    hleftLimit hrightLimit hseqIneq
+  have hfinal := carleman_integral_bound_passes_to_limit hleftLimit hrightLimit hseqIneq
   have hweakPass := weakCarlemanIntegralPackage_passes_to_limit
     hUmeas hK'meas hK'U hWeakPackage hfinal
-  simpa [U, W, G, weakMassIntegrand, weakGradientIntegrand,
-    weakResidualIntegrand] using hweakPass
+  simpa [U, W, G, weakMassIntegrand, weakGradientIntegrand, weakResidualIntegrand] using hweakPass
 
 end ESS

@@ -162,9 +162,7 @@ theorem exists_discreteBoundaryRefinement_of_adjoin
   let e : L ≃ₐ[E] F := coordinateLocalFractionEquivAdjoin E x hx
   let : Algebra R F :=
     (e.toRingEquiv.toRingHom.comp (algebraMap R L)).toAlgebra
-  let eR : L ≃ₐ[R] F :=
-    { e.toRingEquiv with
-      commutes' := fun _ => rfl }
+  let eR : L ≃ₐ[R] F := .ofCommutes e.toRingEquiv fun _ => rfl
   let : IsFractionRing R F :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors R) eR
   let : Algebra R K :=

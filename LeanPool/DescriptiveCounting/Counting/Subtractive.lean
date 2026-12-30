@@ -202,14 +202,15 @@ private theorem card_diff_add_card {α : Type} [Finite α] {P Q : α → Prop} (
     Nat.card {a // Q a ∧ ¬P a} + Nat.card {a // P a} = Nat.card {a // Q a} := by
   classical
   have e : {a // Q a ∧ ¬P a} ⊕ {a // P a} ≃ {a // Q a} :=
-    { toFun := Sum.elim (fun a => ⟨a.1, a.2.1⟩) fun a => ⟨a.1, h a.1 a.2⟩
-      invFun := fun a => if hP : P a.1 then Sum.inr ⟨a.1, hP⟩ else Sum.inl ⟨a.1, a.2, hP⟩
+    { toFun := Sum.elim (fun a => ⟨a.val, a.property.1⟩) fun a => ⟨a.val, h a.val a.property⟩
+      invFun := fun a =>
+        if hP : P a.val then Sum.inr ⟨a.val, hP⟩ else Sum.inl ⟨a.val, a.property, hP⟩
       left_inv := by
         rintro (⟨a, h1, h2⟩ | ⟨a, h1⟩)
         · simp [h2]
         · simp [h1]
       right_inv := fun a => by
-        by_cases hP : P a.1 <;> simp [hP] }
+        by_cases hP : P a.val <;> simp [hP] }
   rw [← Nat.card_sum, Nat.card_congr e]
 
 /-- **The source of a strong subtractive reduction is in `#P`**: it counts the

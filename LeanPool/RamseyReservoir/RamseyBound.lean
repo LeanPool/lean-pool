@@ -114,7 +114,7 @@ theorem RamseyBound.exists_isNClique_subset (h : RamseyBound n r s) (G : SimpleG
     fun i j hij => by simpa using Subtype.ext hij⟩
   have he : ∀ t : Finset (Fin n), t.map e ⊆ X := fun t x hx => by
     obtain ⟨i, -, rfl⟩ := mem_map.mp hx
-    exact hYX (Y.equivFin.symm _).2
+    exact hYX (Y.equivFin.symm _).property
   rcases h (G.comap e) with ⟨t, ht⟩ | ⟨t, ht⟩
   · exact .inl ⟨_, he t, isNClique_map_of_comap ht⟩
   · rw [compl_comap_embedding] at ht

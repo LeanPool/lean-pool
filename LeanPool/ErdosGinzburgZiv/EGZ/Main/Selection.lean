@@ -75,7 +75,7 @@ noncomputable def cumulativeBalancedData (hmin : Φ.IsMinimal) (x : Φ.flag.Node
   support := Φ.liftedSupport x
   support_nonempty := Φ.liftedSupport_nonempty x
   weight q := Φ.hat x q
-  weight_pos q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero ((Φ.liftedSupport_spec x q).mp q.2))
+  weight_pos q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero ((Φ.liftedSupport_spec x q).mp q.property))
   center := c
   center_mem_span := Φ.integer_mem_affineSpan_liftedSupport hmin x c
   center_mem_interior := by rwa [← Φ.polytope_eq_liftedSupport]
@@ -165,7 +165,7 @@ noncomputable def data (D : Φ.CumulativeSelection T K δ) :
   support := Φ.liftedSupport D.node
   support_nonempty := Φ.liftedSupport_nonempty D.node
   weight q := Φ.hat D.node q
-  weight_pos q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero ((Φ.liftedSupport_spec _ _).mp q.2))
+  weight_pos q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero ((Φ.liftedSupport_spec _ _).mp q.property))
   center := D.center
   center_mem_span := D.center_mem_span
   center_mem_interior := D.center_mem_interior

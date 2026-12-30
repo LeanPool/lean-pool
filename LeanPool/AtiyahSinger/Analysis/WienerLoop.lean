@@ -53,8 +53,8 @@ omit [NormedAlgebra ℂ A] [CompleteSpace A] in
 theorem memℓp_convolution (f g : WienerLoop A) :
     Memℓp (fun n : ℤ ↦ ∑' k : ℤ, f k * g (n - k)) 1 := by
   -- The change of indices (n, k) ↦ (k, n - k) gives a summable majorant.
-  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
   have hdouble : Summable (fun p : ℤ × ℤ ↦ ‖f p.2 * g (p.1 - p.2)‖) := by
     apply (hf.mul_norm hg).comp_injective
       (i := fun p : ℤ × ℤ ↦ (p.2, p.1 - p.2))
@@ -91,8 +91,8 @@ theorem convolution_ring_laws :
   -- Absolute convergence justifies every coefficientwise distribution and reindexing.
   have hconv (f g : WienerLoop A) (n : ℤ) :
       Summable (fun k : ℤ ↦ f k * g (n - k)) := by
-    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
     exact ((hf.mul_norm hg).comp_injective (i := fun k : ℤ ↦ (k, n - k))
       (fun _ _ h ↦ congrArg Prod.fst h)).of_norm
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -100,8 +100,8 @@ theorem convolution_ring_laws :
     apply lp.ext
     funext n
     -- The double sum is absolutely convergent, bounded by two ℓ¹ factors and ‖h‖.
-    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
     have hmajor : Summable (fun p : ℤ × ℤ ↦ ‖f p.2‖ * ‖g (p.1 - p.2)‖ * ‖h‖) := by
       apply ((hf.mul_of_nonneg hg (fun _ ↦ norm_nonneg _)
         (fun _ ↦ norm_nonneg _)).mul_right ‖h‖).comp_injective
@@ -198,8 +198,8 @@ omit [NormedAlgebra ℂ A] [CompleteSpace A] in
 /-- The ℓ¹ convolution estimate, valid also for noncommutative coefficient algebras. -/
 theorem norm_mul_le (f g : WienerLoop A) : ‖f * g‖ ≤ ‖f‖ * ‖g‖ := by
   -- The coefficientwise majorant is a reindexing of the product of the two ℓ¹ sums.
-  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
   have hmajor : Summable (fun p : ℤ × ℤ ↦ ‖f p.2‖ * ‖g (p.1 - p.2)‖) := by
     apply (hf.mul_of_nonneg hg (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_nonneg _)).comp_injective
       (i := fun p : ℤ × ℤ ↦ (p.2, p.1 - p.2))
@@ -216,7 +216,7 @@ theorem norm_mul_le (f g : WienerLoop A) : ‖f * g‖ ≤ ‖f‖ * ‖g‖ := 
       (hnorm.tsum_le_tsum (fun k ↦ _root_.norm_mul_le _ _) (hmajor.prod_factor n))
   -- Sum the estimate, interchange the nonnegative sums, and translate the inner index.
   have hfg : Summable (fun n : ℤ ↦ ‖(f * g) n‖) := by
-    simpa using (f * g).2.summable
+    simpa using (f * g).memℓp.summable
   calc
     ‖f * g‖ = ∑' n : ℤ, ‖(f * g) n‖ := by
       simpa using lp.norm_eq_tsum_rpow (by simp) (f * g)
@@ -250,8 +250,8 @@ theorem convolution_smul_laws :
   -- For each output index, the coefficient series is absolutely convergent.
   have hconv (f g : WienerLoop A) (n : ℤ) :
       Summable (fun k : ℤ ↦ f k * g (n - k)) := by
-    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
     exact ((hf.mul_norm hg).comp_injective (i := fun k : ℤ ↦ (k, n - k))
       (fun _ _ h ↦ congrArg Prod.fst h)).of_norm
   -- Complex scalars are central in A; no coefficient of A is commuted past another.
@@ -287,7 +287,7 @@ omit [CompleteSpace A] in
 /-- Circle evaluation is bounded by the coefficient ℓ¹ norm. -/
 theorem norm_eval_le (f : WienerLoop A) (z : Circle) : ‖f.eval z‖ ≤ ‖f‖ := by
   -- Circle characters have norm one, so the coefficient norm is the majorant.
-  have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.2.summable
+  have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.memℓp.summable
   have hterm : ∀ n : ℤ, ‖(z : ℂ) ^ n • f n‖ = ‖f n‖ := by
     intro n
     simp only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul]
@@ -300,11 +300,11 @@ theorem norm_eval_le (f : WienerLoop A) (z : Circle) : ‖f.eval z‖ ≤ ‖f�
 /-- The Fourier series defines a continuous loop, by uniform absolute convergence. -/
 theorem continuous_eval (f : WienerLoop A) : Continuous f.eval := by
   -- Each circle character is continuous; one common ℓ¹ bound controls all points.
-  have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.2.summable
+  have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.memℓp.summable
   apply continuous_tsum (fun n ↦ ?_) hf
   · intro n z
     simp only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul, le_refl]
-  · exact ((continuous_subtype_val.zpow₀ _ (fun z ↦ Or.inl (Circle.coe_ne_zero z))).smul
+  · exact ((continuous_subtypeVal.zpow₀ _ (fun z ↦ Or.inl (Circle.coe_ne_zero z))).smul
       continuous_const)
 
 /-- The actual continuous loop attached to a Wiener series. -/
@@ -315,36 +315,36 @@ def toContinuousMap (f : WienerLoop A) : C(Circle, A) :=
 theorem eval_injective : Function.Injective (eval (A := A)) := by
   -- Recover one coefficient by the normalized Fourier integral on R/Z.
   have recover (f : WienerLoop A) (n : ℤ) :
-      fourierCoeff (fun t : UnitAddCircle ↦ f.eval (AddCircle.toCircle t)) n = f n := by
+      AddCircle.fourierCoeff (fun t : UnitAddCircle ↦ f.eval (AddCircle.toCircle t)) n = f n := by
     have hchar (k : ℤ) (t : UnitAddCircle) :
-        ((AddCircle.toCircle t : Circle) : ℂ) ^ k = fourier k t := by
-      simp only [fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
-    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
+        ((AddCircle.toCircle t : Circle) : ℂ) ^ k = AddCircle.fourier k t := by
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
+    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
     have hint (k : ℤ) : Integrable
-        (fun t : UnitAddCircle ↦ fourier (-n) t • (fourier k t • f k))
+        (fun t : UnitAddCircle ↦ AddCircle.fourier (-n) t • (AddCircle.fourier k t • f k))
         AddCircle.haarAddCircle := by
-      exact ((fourier (-n)).continuous.smul
-        ((fourier k).continuous.smul continuous_const)).integrable_of_hasCompactSupport
+      exact ((AddCircle.fourier (-n)).continuous.smul
+        ((AddCircle.fourier k).continuous.smul continuous_const)).integrable_of_hasCompactSupport
           (HasCompactSupport.of_compactSpace _)
     have hnorm : Summable (fun k : ℤ ↦ ∫ t : UnitAddCircle,
-        ‖fourier (-n) t • (fourier k t • f k)‖ ∂AddCircle.haarAddCircle) := by
-      simpa [norm_smul, fourier_apply] using hf
+        ‖AddCircle.fourier (-n) t • (AddCircle.fourier k t • f k)‖ ∂AddCircle.haarAddCircle) := by
+      simpa [norm_smul, AddCircle.fourier_apply] using hf
     calc
       _ = ∫ t : UnitAddCircle, ∑' k : ℤ,
-          fourier (-n) t • (fourier k t • f k) ∂AddCircle.haarAddCircle := by
-        simp only [fourierCoeff, eval, hchar, tsum_const_smul'']
+          AddCircle.fourier (-n) t • (AddCircle.fourier k t • f k) ∂AddCircle.haarAddCircle := by
+        simp only [AddCircle.fourierCoeff, eval, hchar, tsum_const_smul'']
       _ = ∑' k : ℤ, ∫ t : UnitAddCircle,
-          fourier (-n) t • (fourier k t • f k) ∂AddCircle.haarAddCircle :=
+          AddCircle.fourier (-n) t • (AddCircle.fourier k t • f k) ∂AddCircle.haarAddCircle :=
         (integral_tsum_of_summable_integral_norm hint hnorm).symm
       _ = ∑' k : ℤ, (if k = n then f k else 0) := by
         apply tsum_congr
         intro k
-        have hcoeff : (∫ t : UnitAddCircle, (fourier (-n) t) * (fourier k t)
+        have hcoeff : (∫ t : UnitAddCircle, (AddCircle.fourier (-n) t) * (AddCircle.fourier k t)
             ∂AddCircle.haarAddCircle) = (if n = k then (1 : ℂ) else 0) := by
-          simpa only [fourierCoeff, smul_eq_mul, Pi.single_apply] using
-            congrFun (fourierCoeff_fourier (T := (1 : ℝ)) k) n
+          simpa only [AddCircle.fourierCoeff, smul_eq_mul, Pi.single_apply] using
+            congrFun (AddCircle.fourierCoeff_fourier (T := (1 : ℝ)) k) n
         calc
-          _ = (∫ t : UnitAddCircle, (fourier (-n) t) * (fourier k t)
+          _ = (∫ t : UnitAddCircle, (AddCircle.fourier (-n) t) * (AddCircle.fourier k t)
               ∂AddCircle.haarAddCircle) • f k := by
             simp_rw [smul_smul]
             exact integral_smul_const _ _
@@ -363,8 +363,8 @@ theorem eval_injective : Function.Injective (eval (A := A)) := by
 theorem eval_mul (f g : WienerLoop A) (z : Circle) :
     (f * g).eval z = f.eval z * g.eval z := by
   -- Absolute convergence supplies both the coefficientwise and double-sum operations.
-  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+  have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+  have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
   have hmajor : Summable (fun p : ℤ × ℤ ↦ ‖f p.2‖ * ‖g (p.1 - p.2)‖) := by
     apply (hf.mul_of_nonneg hg (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_nonneg _)).comp_injective
       (i := fun p : ℤ × ℤ ↦ (p.2, p.1 - p.2))
@@ -380,7 +380,7 @@ theorem eval_mul (f g : WienerLoop A) (z : Circle) :
     simpa only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul] using
       _root_.norm_mul_le (f p.2) (g (p.1 - p.2))
   have heval (a : WienerLoop A) : Summable (fun k : ℤ ↦ (z : ℂ) ^ k • a k) := by
-    have ha : Summable (fun k : ℤ ↦ ‖a k‖) := by simpa using a.2.summable
+    have ha : Summable (fun k : ℤ ↦ ‖a k‖) := by simpa using a.memℓp.summable
     apply ha.of_norm_bounded
     intro k
     simp only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul, le_refl]
@@ -499,7 +499,7 @@ omit [NormedAlgebra ℂ A] [CompleteSpace A] in
 theorem memℓp_shift (f : WienerLoop A) (k : ℤ) : Memℓp (fun n ↦ f (n - k)) 1 := by
   -- Translation is a bijection of the coefficient indices.
   have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using f.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using f.memℓp.summable (by simp)
   apply memℓp_gen
   simp only [ENNReal.toReal_one, Real.rpow_one]
   exact (Equiv.subRight k).summable_iff.mpr hf
@@ -559,10 +559,10 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
       (fun t : ℝ ↦ f.eval (AddCircle.toCircle (t : UnitAddCircle))) := by
     -- Replace the actual Laurent evaluation by its finite original coefficient sum.
     have hchar (k : ℤ) (t : UnitAddCircle) :
-        ((AddCircle.toCircle t : Circle) : ℂ) ^ k = fourier k t := by
-      simp only [fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
+        ((AddCircle.toCircle t : Circle) : ℂ) ^ k = AddCircle.fourier k t := by
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
     have heq (t : ℝ) : f.eval (AddCircle.toCircle (t : UnitAddCircle)) =
-        ∑ k ∈ hf.toFinset, fourier k (t : UnitAddCircle) • f k := by
+        ∑ k ∈ hf.toFinset, AddCircle.fourier k (t : UnitAddCircle) • f k := by
       unfold WienerLoop.eval
       simp_rw [hchar]
       apply tsum_eq_sum
@@ -574,29 +574,29 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
     -- Each original integer character is smooth; finite support is the only truncation used.
     apply ContDiff.sum
     intro k hk
-    simp only [fourier_coe_apply]
+    simp only [AddCircle.fourier_coe_apply]
     have hcast : ContDiff ℝ 2 (fun t : ℝ ↦ (t : ℂ)) := Complex.ofRealCLM.contDiff
     fun_prop
   -- Integrate once by parts; periodic endpoints cancel for this exact period.
   have hparts (v : ℝ → A) (hv : ContDiff ℝ 1 v)
       (hperiod : v 1 = v 0) (n : ℤ) (hn : n ≠ 0) :
-      (∫ t in (0 : ℝ)..1, fourier (-n) (t : UnitAddCircle) • v t) =
+      (∫ t in (0 : ℝ)..1, AddCircle.fourier (-n) (t : UnitAddCircle) • v t) =
         -(1 / (-2 * Real.pi * Complex.I * n) : ℂ) •
-          ∫ t in (0 : ℝ)..1, fourier (-n) (t : UnitAddCircle) • deriv v t := by
+          ∫ t in (0 : ℝ)..1, AddCircle.fourier (-n) (t : UnitAddCircle) • deriv v t := by
     let c : ℂ := 1 / (-2 * Real.pi * Complex.I * n)
-    let u : ℝ → ℂ := fun t ↦ c * fourier (-n) (t : UnitAddCircle)
-    have hu (t : ℝ) : HasDerivAt u (fourier (-n) (t : UnitAddCircle)) t := by
+    let u : ℝ → ℂ := fun t ↦ c * AddCircle.fourier (-n) (t : UnitAddCircle)
+    have hu (t : ℝ) : HasDerivAt u (AddCircle.fourier (-n) (t : UnitAddCircle)) t := by
       simpa only [u, c, Complex.ofReal_one] using
-        (has_antideriv_at_fourier_neg (T := (1 : ℝ)) inferInstance hn t)
-    have hchar : Continuous (fun t : ℝ ↦ fourier (-n) (t : UnitAddCircle)) :=
-      (map_continuous (fourier (-n))).comp (AddCircle.continuous_mk' 1)
+        (AddCircle.hasDerivAt_div_mul_fourier_neg (T := (1 : ℝ)) inferInstance hn t)
+    have hchar : Continuous (fun t : ℝ ↦ AddCircle.fourier (-n) (t : UnitAddCircle)) :=
+      (map_continuous (AddCircle.fourier (-n))).comp (AddCircle.continuous_mk' 1)
     have h := intervalIntegral.integral_smul_deriv_eq_deriv_smul_of_hasDerivAt
       (fun t _ ↦ (hu t).continuousAt.continuousWithinAt) hv.continuous.continuousOn
       (fun t _ ↦ hu t) (fun t _ ↦ (hv.differentiable one_ne_zero t).hasDerivAt)
       (hchar.intervalIntegrable 0 1) (hv.continuous_deriv_one.intervalIntegrable 0 1)
     have hend : u 1 • v 1 = u 0 • v 0 := by
-      change (c * fourier (-n) ((1 : ℝ) : UnitAddCircle)) • v 1 =
-        (c * fourier (-n) ((0 : ℝ) : UnitAddCircle)) • v 0
+      change (c * AddCircle.fourier (-n) ((1 : ℝ) : UnitAddCircle)) • v 1 =
+        (c * AddCircle.fourier (-n) ((0 : ℝ) : UnitAddCircle)) • v 0
       rw [AddCircle.coe_period, AddCircle.coe_zero, hperiod]
     rw [hend, sub_self, zero_sub] at h
     have hneg := (congrArg (fun x : A ↦ -x) h).symm
@@ -605,7 +605,7 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
   -- Two integrations give inverse-square decay; the zero frequency is kept separately.
   have hcoeffSummable (g : C(UnitAddCircle, A))
       (hg : ContDiff ℝ 2 (fun t : ℝ ↦ g (t : UnitAddCircle))) :
-      Summable (fun n : ℤ ↦ ‖fourierCoeff g n‖) := by
+      Summable (fun n : ℤ ↦ ‖AddCircle.fourierCoeff g n‖) := by
     classical
     let F : ℝ → A := fun t ↦ g (t : UnitAddCircle)
     have hF : ContDiff ℝ 2 F := hg
@@ -619,23 +619,23 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
     obtain ⟨B, hB, hbound⟩ :=
       ((isCompact_Icc : IsCompact (Set.Icc (0 : ℝ) 1)).image hF'').isBounded.exists_pos_norm_le
     have hdecay (n : ℤ) (hn : n ≠ 0) :
-        ‖fourierCoeff g n‖ ≤ (B / (2 * Real.pi) ^ 2) * (1 / (n : ℝ) ^ 2) := by
+        ‖AddCircle.fourierCoeff g n‖ ≤ (B / (2 * Real.pi) ^ 2) * (1 / (n : ℝ) ^ 2) := by
       let c : ℂ := 1 / (-2 * Real.pi * Complex.I * n)
-      have hcoeff : fourierCoeff g n = c • c •
-          ∫ t in (0 : ℝ)..1, fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t := by
-        rw [fourierCoeff_eq_intervalIntegral g n 0]
+      have hcoeff : AddCircle.fourierCoeff g n = c • c •
+          ∫ t in (0 : ℝ)..1, AddCircle.fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t := by
+        rw [AddCircle.fourierCoeff_eq_intervalIntegral g n 0]
         simp only [zero_add, div_one, one_smul]
-        change (∫ t in (0 : ℝ)..1, fourier (-n) (t : UnitAddCircle) • F t) = _
+        change (∫ t in (0 : ℝ)..1, AddCircle.fourier (-n) (t : UnitAddCircle) • F t) = _
         rw [hparts F (hF.of_le (by norm_num)) (by simpa using hperiod 0) n hn]
         rw [hparts (deriv F) hF' (by simpa using hperiod' 0) n hn]
         simp only [c, smul_neg, neg_smul, neg_neg]
       have hI : ‖∫ t in (0 : ℝ)..1,
-          fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t‖ ≤ B := by
+          AddCircle.fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t‖ ≤ B := by
         have hb := intervalIntegral.norm_integral_le_of_norm_le_const
           (a := (0 : ℝ)) (b := 1) (C := B) (f := fun t ↦
-            fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t) (by
+            AddCircle.fourier (-n) (t : UnitAddCircle) • deriv (deriv F) t) (by
             intro t ht
-            rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+            rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
             apply hbound
             exact ⟨t, Set.Ioc_subset_Icc_self
               (by simpa only [Set.uIoc_of_le zero_le_one] using ht), rfl⟩)
@@ -654,8 +654,8 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
     have hp : Summable (fun n : ℤ ↦ (B / (2 * Real.pi) ^ 2) *
         (1 / (n : ℝ) ^ 2)) :=
       (Real.summable_one_div_int_pow.mpr (by norm_num : 1 < (2 : ℕ))).mul_left _
-    have hm := hp.update 0 ‖fourierCoeff g 0‖
-    apply Summable.of_nonneg_of_le (fun n ↦ norm_nonneg (fourierCoeff g n)) _ hm
+    have hm := hp.update 0 ‖AddCircle.fourierCoeff g 0‖
+    apply Summable.of_nonneg_of_le (fun n ↦ norm_nonneg (AddCircle.fourierCoeff g n)) _ hm
     intro n
     by_cases hn : n = 0
     · subst n
@@ -664,32 +664,33 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
       exact hdecay n hn
   -- Continuous complex duals reconstruct the same Banach-valued Fourier series.
   have hfourierReconstruct (g : C(UnitAddCircle, A))
-      (hg : Summable (fun n : ℤ ↦ ‖fourierCoeff g n‖)) (x : UnitAddCircle) :
-      (∑' n : ℤ, fourier n x • fourierCoeff g n) = g x := by
-    have hs : Summable (fun n : ℤ ↦ fourier n x • fourierCoeff g n) := by
+      (hg : Summable (fun n : ℤ ↦ ‖AddCircle.fourierCoeff g n‖)) (x : UnitAddCircle) :
+      (∑' n : ℤ, AddCircle.fourier n x • AddCircle.fourierCoeff g n) = g x := by
+    have hs : Summable (fun n : ℤ ↦ AddCircle.fourier n x • AddCircle.fourierCoeff g n) := by
       apply hg.of_norm_bounded
       intro n
-      simp only [norm_smul, fourier_apply, Circle.norm_coe, one_mul, le_refl]
+      simp only [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul, le_refl]
     apply (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).mpr
     intro L
     let h : C(UnitAddCircle, ℂ) := ⟨fun t ↦ L (g t), L.continuous.comp g.continuous⟩
-    have hcoeff (n : ℤ) : fourierCoeff h n = L (fourierCoeff g n) := by
-      unfold fourierCoeff
-      change (∫ t : UnitAddCircle, fourier (-n) t • L (g t) ∂AddCircle.haarAddCircle) = _
+    have hcoeff (n : ℤ) : AddCircle.fourierCoeff h n = L (AddCircle.fourierCoeff g n) := by
+      unfold AddCircle.fourierCoeff
+      change (∫ t : UnitAddCircle, AddCircle.fourier (-n) t • L (g t) ∂AddCircle.haarAddCircle) = _
       simp_rw [← map_smul]
       exact L.integral_comp_comm
         ((g.continuous.integrable_of_hasCompactSupport
           (HasCompactSupport.of_compactSpace g)).fourier_smul (-n))
-    have hsum : Summable (fourierCoeff h) := by
+    have hsum : Summable (AddCircle.fourierCoeff h) := by
       exact (L.summable hg.of_norm).congr (fun n ↦ (hcoeff n).symm)
     rw [L.map_tsum hs]
     simp_rw [map_smul, ← hcoeff]
-    have hreconstruct := (has_pointwise_sum_fourier_series_of_summable hsum x).tsum_eq
+    have hreconstruct := (AddCircle.hasSum_fourier_series_apply_of_summable hsum x).tsum_eq
     simpa only [h, ContinuousMap.coe_mk, smul_eq_mul, mul_comm] using hreconstruct
   have hFourier (g : C(UnitAddCircle, A))
       (hg : ContDiff ℝ 2 (fun t : ℝ ↦ g (t : UnitAddCircle))) :
-      Summable (fun n : ℤ ↦ ‖fourierCoeff g n‖) ∧
-        ∀ x : UnitAddCircle, (∑' n : ℤ, fourier n x • fourierCoeff g n) = g x := by
+      Summable (fun n : ℤ ↦ ‖AddCircle.fourierCoeff g n‖) ∧
+        ∀ x : UnitAddCircle,
+          (∑' n : ℤ, AddCircle.fourier n x • AddCircle.fourierCoeff g n) = g x := by
     have hs := hcoeffSummable g hg
     exact ⟨hs, hfourierReconstruct g hs⟩
   let p : C(UnitAddCircle, A) :=
@@ -718,12 +719,12 @@ theorem isUnit_of_finiteSupport (f : WienerLoop A)
     exact hinv.comp t hfiniteEval.contDiffAt
   obtain ⟨hcoeff, hreconstruct⟩ := hFourier g hgsmooth
   -- The actual Fourier coefficients give an element of the original bilateral ℓ¹ space.
-  let b : WienerLoop A := ⟨fourierCoeff g, memℓp_gen (by simpa using hcoeff)⟩
+  let b : WienerLoop A := ⟨AddCircle.fourierCoeff g, memℓp_gen (by simpa using hcoeff)⟩
   have hchar (k : ℤ) (t : UnitAddCircle) :
-      ((AddCircle.toCircle t : Circle) : ℂ) ^ k = fourier k t := by
-    simp only [fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
+      ((AddCircle.toCircle t : Circle) : ℂ) ^ k = AddCircle.fourier k t := by
+    simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow]
   have heval (t : UnitAddCircle) : b.eval (AddCircle.toCircle t) = g t := by
-    change (∑' k : ℤ, ((AddCircle.toCircle t : Circle) : ℂ) ^ k • fourierCoeff g k) = g t
+    change (∑' k : ℤ, ((AddCircle.toCircle t : Circle) : ℂ) ^ k • AddCircle.fourierCoeff g k) = g t
     simp_rw [hchar]
     exact hreconstruct t
   have hone (z : Circle) : (1 : WienerLoop A).eval z = 1 := by
@@ -818,7 +819,7 @@ theorem affine_inverse_commute (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
       simpa using ih
   -- Absolute summability sends the coefficients, hence the commutators, to zero.
   have hb : Filter.Tendsto (fun m : ℤ ↦ b m) Filter.cofinite (nhds 0) :=
-    b.2.summable_of_one.tendsto_cofinite_zero
+    b.memℓp.summable_of_one.tendsto_cofinite_zero
   have hc : Filter.Tendsto c Filter.cofinite (nhds 0) := by
     simpa [c] using (hb.const_mul a₀).sub (hb.mul_const a₀)
   have hc' : Filter.Tendsto (fun m : ℤ ↦ c m) Filter.cofinite (nhds 0) := hc
@@ -901,7 +902,7 @@ theorem affine_inverse_cross_coefficients (a₀ a₁ : A) (hbase : a₀ + a₁ =
           hmove (i - r) (j + r) (by omega) (by omega)
     -- Both coefficient tails tend to zero because the bilateral series is absolutely summable.
     have hb : Filter.Tendsto (fun m : ℤ ↦ b m) Filter.cofinite (nhds 0) :=
-      b.2.summable_of_one.tendsto_cofinite_zero
+      b.memℓp.summable_of_one.tendsto_cofinite_zero
     have hneg : Filter.Tendsto (fun r : ℕ ↦ b (i - r)) Filter.atTop (nhds 0) := by
       have hinj : Function.Injective (fun r : ℕ ↦ i - (r : ℤ)) := by
         intro r s hrs

@@ -34,12 +34,12 @@ private theorem measurableSet_predictable_after_stop
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
     (σ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0))) :
-    MeasurableSet[ℱ.predictable] {z : ℝ≥0 × Ω | (σ z.2).1 < z.1} := by
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0))) :
+    MeasurableSet[ℱ.predictable] {z : ℝ≥0 × Ω | (σ z.2).val < z.1} := by
   -- The strict stochastic upper interval is a countable union of generators.
   obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense ℝ≥0
-  have heq : {z : ℝ≥0 × Ω | (σ z.2).1 < z.1} =
-      ⋃ q ∈ D, Set.Ioi q ×ˢ {ω | (σ ω).1 ≤ q} := by
+  have heq : {z : ℝ≥0 × Ω | (σ z.2).val < z.1} =
+      ⋃ q ∈ D, Set.Ioi q ×ˢ {ω | (σ ω).val ≤ q} := by
     ext z
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_prod, Set.mem_Ioi]
     constructor
@@ -63,15 +63,15 @@ theorem isStronglyPredictable_stoppedIntervalIntegrand_provider
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
     {H : ℝ≥0 → Ω → ℝ} (hH : IsStronglyPredictable ℱ H)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) :
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) :
     IsStronglyPredictable ℱ (stoppedIntervalIntegrand H σ τ) := by
   -- Intersect the lower strict interval with the complement of the upper one.
   have hmask : MeasurableSet[ℱ.predictable]
-      {z : ℝ≥0 × Ω | (σ z.2).1 < z.1 ∧ z.1 ≤ (τ z.2).1} := by
-    have heq : {z : ℝ≥0 × Ω | (σ z.2).1 < z.1 ∧ z.1 ≤ (τ z.2).1} =
-        {z : ℝ≥0 × Ω | (σ z.2).1 < z.1} ∩
-          {z : ℝ≥0 × Ω | (τ z.2).1 < z.1}ᶜ := by
+      {z : ℝ≥0 × Ω | (σ z.2).val < z.1 ∧ z.1 ≤ (τ z.2).val} := by
+    have heq : {z : ℝ≥0 × Ω | (σ z.2).val < z.1 ∧ z.1 ≤ (τ z.2).val} =
+        {z : ℝ≥0 × Ω | (σ z.2).val < z.1} ∩
+          {z : ℝ≥0 × Ω | (τ z.2).val < z.1}ᶜ := by
       ext z
       simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_ofPred_eq, not_lt]
     rw [heq]
@@ -79,7 +79,7 @@ theorem isStronglyPredictable_stoppedIntervalIntegrand_provider
       (measurableSet_predictable_after_stop τ hτ).compl
   -- Restrict the predictable input to this predictable set.
   have heq : Function.uncurry (stoppedIntervalIntegrand H σ τ) =
-      {z : ℝ≥0 × Ω | (σ z.2).1 < z.1 ∧ z.1 ≤ (τ z.2).1}.indicator
+      {z : ℝ≥0 × Ω | (σ z.2).val < z.1 ∧ z.1 ≤ (τ z.2).val}.indicator
         (Function.uncurry H) := by
     funext z
     simp only [Function.uncurry, stoppedIntervalIntegrand, Set.indicator_apply,
@@ -119,7 +119,7 @@ private theorem domain_aestronglyMeasurable
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     (f : elementaryIntegralDomain ℱ T P) :
-    AEStronglyMeasurable[ℱ.predictable] f.1 (timeProbabilityMeasure T P) := by
+    AEStronglyMeasurable[ℱ.predictable] f.val (timeProbabilityMeasure T P) := by
   -- Predictably measurable L² classes form a closed subspace.
   let D := lpMeas ℝ ℝ ℱ.predictable 2 (timeProbabilityMeasure T P)
   have hgen : Submodule.span ℝ
@@ -130,7 +130,7 @@ private theorem domain_aestronglyMeasurable
     exact K.isStronglyPredictable_provider.aestronglyMeasurable.congr (Filter.EventuallyEq.symm hK)
   have hclosed : IsClosed (D : Set (Lp ℝ 2 (timeProbabilityMeasure T P))) :=
     isClosed_aestronglyMeasurable (predictable_le_product ℱ)
-  exact (Submodule.topologicalClosure_minimal _ hgen hclosed) f.2
+  exact (Submodule.topologicalClosure_minimal _ hgen hclosed) f.property
 
 private theorem memLp_stopped_predictable
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
@@ -138,8 +138,8 @@ private theorem memLp_stopped_predictable
     (H : ℝ≥0 → Ω → ℝ) (hHp : IsStronglyPredictable ℱ H)
     (hH : MemLp (fun z : ℝ≥0 × Ω => H z.1 z.2) 2 (timeProbabilityMeasure T P))
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) :
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) :
     MemLp (fun z => stoppedIntervalIntegrand H σ τ z.1 z.2) 2
       (timeProbabilityMeasure T P) := by
   have hp := isStronglyPredictable_stoppedIntervalIntegrand_provider hHp σ τ hσ hτ
@@ -164,18 +164,18 @@ theorem stoppedIntervalIntegrand_mem_and_approx_of_continuous_adapted_provider
     (hH : MemLp (fun z : ℝ≥0 × Ω => H z.1 z.2) 2
       (timeProbabilityMeasure T P))
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) :
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) :
     MemLp (fun z => stoppedIntervalIntegrand H σ τ z.1 z.2) 2
         (timeProbabilityMeasure T P) ∧
       ∃ f : elementaryIntegralDomain ℱ T P,
         (∀ᵐ z ∂timeProbabilityMeasure T P,
-          f.1 z = stoppedIntervalIntegrand H σ τ z.1 z.2) ∧
+          f.val z = stoppedIntervalIntegrand H σ τ z.1 z.2) ∧
         ∃ (K : ℕ → PredictableElementary ℱ T P)
           (g : ℕ → Lp ℝ 2 (timeProbabilityMeasure T P)),
           (∀ n, ∀ᵐ z ∂timeProbabilityMeasure T P,
             g n z = (K n).process z.1 z.2) ∧
-          Tendsto g atTop (𝓝 f.1) := by
+          Tendsto g atTop (𝓝 f.val) := by
   -- Left-endpoint approximations supply a predictable representative on the same filtration.
   have hf := aestronglyMeasurable_predictable_of_continuous_adapted hHregular
   let H' := fun v ω => hf.mk (fun z : ℝ≥0 × Ω => H z.1 z.2) (v, ω)
@@ -205,18 +205,18 @@ theorem exists_stoppedIntervalInput_provider
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     [IsProbabilityMeasure P] (f : elementaryIntegralDomain ℱ T P)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) :
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) :
     ∃ g : elementaryIntegralDomain ℱ T P,
       ∀ᵐ z ∂timeProbabilityMeasure T P,
-        g.1 z = stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+        g.val z = stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
           σ τ z.1 z.2 := by
   -- Use a predictable representative of the input class, without changing the literal target.
   have hf := domain_aestronglyMeasurable f
-  let H := fun v ω => hf.mk f.1 (v, ω)
+  let H := fun v ω => hf.mk f.val (v, ω)
   have hHp : IsStronglyPredictable ℱ H := hf.stronglyMeasurable_mk
   have hH : MemLp (fun z : ℝ≥0 × Ω => H z.1 z.2) 2 (timeProbabilityMeasure T P) :=
-    (Lp.memLp f.1).ae_eq hf.ae_eq_mk
+    (Lp.memLp f.val).ae_eq hf.ae_eq_mk
   have hM := memLp_stopped_predictable H hHp hH σ τ hσ hτ
   have hMp := isStronglyPredictable_stoppedIntervalIntegrand_provider hHp σ τ hσ hτ
   have hdom := mem_elementaryIntegralDomain_of_predictable_provider _ hMp hM
@@ -232,10 +232,10 @@ private theorem exists_prefix_input
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} [IsProbabilityMeasure P]
     (f : elementaryIntegralDomain ℱ T P) (τ : Ω → Set.Iic T)
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) :
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) :
     ∃ g : elementaryIntegralDomain ℱ T P, ∀ᵐ z ∂timeProbabilityMeasure T P,
-      g.1 z = if z.1 ≤ (τ z.2).1 then f.1 z else 0 := by
-  obtain ⟨g, hg⟩ := exists_stoppedIntervalInput_provider f (fun _ => ⟨0, T.2⟩) τ
+      g.val z = if z.1 ≤ (τ z.2).val then f.val z else 0 := by
+  obtain ⟨g, hg⟩ := exists_stoppedIntervalInput_provider f (fun _ => ⟨0, T.val_nonneg⟩) τ
     (isStoppingTime_const ℱ 0) hτ
   refine ⟨g, ?_⟩
   filter_upwards [hg, ae_timeProbabilityMeasure_mem_Ioc T P] with z hz ht
@@ -255,12 +255,12 @@ theorem IsContinuousBrownianIntegral.stopped_interval_provider
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     ∃ (g : elementaryIntegralDomain ℱ T P) (J : Set.Iic T → Ω → ℝ),
       (∀ᵐ z ∂timeProbabilityMeasure T P,
-        g.1 z = stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+        g.val z = stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
           σ τ z.1 z.2) ∧
       IsContinuousBrownianIntegral hB i g J ∧
       ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
@@ -273,37 +273,37 @@ theorem IsContinuousBrownianIntegral.stopped_interval_provider
   -- At a deterministic endpoint, apply the prefix identity at both clipped stops.
   have hfixed (u : Set.Iic T) : J u =ᵐ[P]
       (fun ω => I (min u (τ ω)) ω - I (min u (σ ω)) ω) := by
-    have hτu : IsStoppingTime ℱ (fun ω => ((min u (τ ω)).1 : WithTop ℝ≥0)) := by
-      convert hτ.min_const u.1 using 1
+    have hτu : IsStoppingTime ℱ (fun ω => ((min u (τ ω)).val : WithTop ℝ≥0)) := by
+      convert hτ.min_const u.val using 1
       funext ω
-      change ((min u.1 (τ ω).1 : ℝ≥0) : WithTop ℝ≥0) = _
+      change ((min u.val (τ ω).val : ℝ≥0) : WithTop ℝ≥0) = _
       simp only [WithTop.coe_min, min_comm]
-    have hσu : IsStoppingTime ℱ (fun ω => ((min u (σ ω)).1 : WithTop ℝ≥0)) := by
-      convert hσ.min_const u.1 using 1
+    have hσu : IsStoppingTime ℱ (fun ω => ((min u (σ ω)).val : WithTop ℝ≥0)) := by
+      convert hσ.min_const u.val using 1
       funext ω
-      change ((min u.1 (σ ω).1 : ℝ≥0) : WithTop ℝ≥0) = _
+      change ((min u.val (σ ω).val : ℝ≥0) : WithTop ℝ≥0) = _
       simp only [WithTop.coe_min, min_comm]
-    obtain ⟨d, hd⟩ := exists_prefix_input g (fun _ => u) (isStoppingTime_const ℱ u.1)
+    obtain ⟨d, hd⟩ := exists_prefix_input g (fun _ => u) (isStoppingTime_const ℱ u.val)
     obtain ⟨dτ, hdτ⟩ := exists_prefix_input f (fun ω => min u (τ ω)) hτu
     obtain ⟨dσ, hdσ⟩ := exists_prefix_input f (fun ω => min u (σ ω)) hσu
     have heq : d = dτ - dσ := by
       apply Subtype.ext
       apply Lp.ext
-      filter_upwards [hd, hdτ, hdσ, hg, Lp.coeFn_sub dτ.1 dσ.1] with z hd' ht hs hg' hsub
-      change d.1 z = (dτ.1 - dσ.1) z
+      filter_upwards [hd, hdτ, hdσ, hg, Lp.coeFn_sub dτ.val dσ.val] with z hd' ht hs hg' hsub
+      change d.val z = (dτ.val - dσ.val) z
       rw [hd', hsub, Pi.sub_apply, ht, hs, hg']
-      change (if z.1 ≤ u.1 then
-        (if (σ z.2).1 < z.1 ∧ z.1 ≤ (τ z.2).1 then f.1 z else 0) else 0) =
-        (if z.1 ≤ min u.1 (τ z.2).1 then f.1 z else 0) -
-          (if z.1 ≤ min u.1 (σ z.2).1 then f.1 z else 0)
-      by_cases hu : z.1 ≤ u.1 <;> by_cases ht : z.1 ≤ (τ z.2).1 <;>
-        by_cases hs : z.1 ≤ (σ z.2).1
+      change (if z.1 ≤ u.val then
+        (if (σ z.2).val < z.1 ∧ z.1 ≤ (τ z.2).val then f.val z else 0) else 0) =
+        (if z.1 ≤ min u.val (τ z.2).val then f.val z else 0) -
+          (if z.1 ≤ min u.val (σ z.2).val then f.val z else 0)
+      by_cases hu : z.1 ≤ u.val <;> by_cases ht : z.1 ≤ (τ z.2).val <;>
+        by_cases hs : z.1 ≤ (σ z.2).val
       all_goals simp only [le_min_iff, lt_iff_not_ge, hu, ht, hs, not_true_eq_false,
         not_false_eq_true, and_self, false_and, and_false, ite_true, ite_false,
         sub_zero, sub_self]
       exact False.elim (ht (hs.trans (hστ z.2)))
     have hdu := integral_at_stop_of_input hJ (fun _ => u)
-      (isStoppingTime_const ℱ u.1) d hd
+      (isStoppingTime_const ℱ u.val) d hd
     have htu := integral_at_stop_of_input hI (fun ω => min u (τ ω)) hτu dτ hdτ
     have hsu := integral_at_stop_of_input hI (fun ω => min u (σ ω)) hσu dσ hdσ
     rw [heq, map_sub] at hdu
@@ -331,11 +331,11 @@ theorem IsContinuousBrownianIntegral.stopped_interval_zero_provider
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω)
     (hzero : ∀ᵐ z ∂timeProbabilityMeasure T P,
-      stoppedIntervalIntegrand (fun v ω => f.1 (v, ω)) σ τ z.1 z.2 = 0) :
+      stoppedIntervalIntegrand (fun v ω => f.val (v, ω)) σ τ z.1 z.2 = 0) :
     ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
       I (min u (τ ω)) ω - I (min u (σ ω)) ω = 0 := by
   have : IsProbabilityMeasure P := hB.probability
@@ -345,7 +345,7 @@ theorem IsContinuousBrownianIntegral.stopped_interval_zero_provider
     apply Lp.ext
     filter_upwards [hg, hzero, Lp.coeFn_zero (E := ℝ) (p := 2)
       (μ := timeProbabilityMeasure T P)] with z hz hz0 h0
-    change g.1 z = (0 : Lp ℝ 2 (timeProbabilityMeasure T P)) z
+    change g.val z = (0 : Lp ℝ 2 (timeProbabilityMeasure T P)) z
     rw [hz, hz0, h0]
     rfl
   have hJ0 : ∀ᵐ ω ∂P, ∀ u, J u ω = 0 := by
@@ -365,17 +365,17 @@ private theorem stopped_terminal_input
     {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I) (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     ∃ g : elementaryIntegralDomain ℱ T P,
       (∀ᵐ z ∂timeProbabilityMeasure T P,
-        g.1 z = stoppedIntervalIntegrand (fun v ω => f.1 (v, ω)) σ τ z.1 z.2) ∧
+        g.val z = stoppedIntervalIntegrand (fun v ω => f.val (v, ω)) σ τ z.1 z.2) ∧
       (fun ω => I (τ ω) ω - I (σ ω) ω) =ᵐ[P]
         (brownianIntegralL2 hB i ⟨T, le_rfl⟩ g : Ω → ℝ) := by
   obtain ⟨g, J, hg, hJ, hs⟩ := hI.stopped_interval_provider σ τ hσ hτ hστ
   refine ⟨g, hg, ?_⟩
-  have hmin (r : Set.Iic T) : min ⟨T, le_rfl⟩ r = r := min_eq_right r.2
+  have hmin (r : Set.Iic T) : min ⟨T, le_rfl⟩ r = r := min_eq_right r.property
   have ht : J ⟨T, le_rfl⟩ =ᵐ[P] (fun ω => I (τ ω) ω - I (σ ω) ω) :=
     hs.mono (fun ω hω => by simpa only [hmin] using hω ⟨T, le_rfl⟩)
   exact ht.symm.trans (hJ.2.2 _)
@@ -389,17 +389,17 @@ theorem IsContinuousBrownianIntegral.stopped_isometry_provider
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     MemLp (fun ω => I (τ ω) ω - I (σ ω) ω) 2 P ∧
       Integrable (fun ω => (I (τ ω) ω - I (σ ω) ω) ^ 2) P ∧
       Integrable (fun z =>
-        (stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+        (stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
           σ τ z.1 z.2) ^ 2) (timeProbabilityMeasure T P) ∧
       (∫ ω, (I (τ ω) ω - I (σ ω) ω) ^ 2 ∂P) =
         a i i * ∫ z,
-          (stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+          (stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
             σ τ z.1 z.2) ^ 2 ∂timeProbabilityMeasure T P := by
   obtain ⟨g, hg, he⟩ := stopped_terminal_input hI σ τ hσ hτ hστ
   have hi := brownianIntegralL2_isometry_provider hB i ⟨T, le_rfl⟩ g
@@ -408,7 +408,7 @@ theorem IsContinuousBrownianIntegral.stopped_isometry_provider
   calc
     _ = ∫ ω, (brownianIntegralL2 hB i ⟨T, le_rfl⟩ g ω) ^ 2 ∂P :=
       integral_congr_ae (Filter.EventuallyEq.pow_const he 2)
-    _ = a i i * ∫ z, (g.1 z) ^ 2 ∂timeProbabilityMeasure T P := hi.2.2
+    _ = a i i * ∫ z, (g.val z) ^ 2 ∂timeProbabilityMeasure T P := hi.2.2
     _ = _ := congrArg (fun x : ℝ => a i i * x)
       (integral_congr_ae (Filter.EventuallyEq.pow_const hg 2))
 
@@ -424,22 +424,22 @@ theorem IsContinuousBrownianIntegral.stopped_cross_provider
     (hI : IsContinuousBrownianIntegral hB i f I)
     (hJ : IsContinuousBrownianIntegral hB j g J)
     (σ τ σ' τ' : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
-    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).1 : WithTop ℝ≥0)))
-    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
+    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).val : WithTop ℝ≥0)))
+    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) (hστ' : ∀ ω, σ' ω ≤ τ' ω) :
     Integrable (fun ω =>
       (I (τ ω) ω - I (σ ω) ω) * (J (τ' ω) ω - J (σ' ω) ω)) P ∧
       Integrable (fun z =>
-        stoppedIntervalIntegrand (fun v ω => f.1 (v, ω)) σ τ z.1 z.2 *
-        stoppedIntervalIntegrand (fun v ω => g.1 (v, ω)) σ' τ' z.1 z.2)
+        stoppedIntervalIntegrand (fun v ω => f.val (v, ω)) σ τ z.1 z.2 *
+        stoppedIntervalIntegrand (fun v ω => g.val (v, ω)) σ' τ' z.1 z.2)
         (timeProbabilityMeasure T P) ∧
       (∫ ω, (I (τ ω) ω - I (σ ω) ω) *
         (J (τ' ω) ω - J (σ' ω) ω) ∂P) =
         a i j * ∫ z,
-          stoppedIntervalIntegrand (fun v ω => f.1 (v, ω)) σ τ z.1 z.2 *
-          stoppedIntervalIntegrand (fun v ω => g.1 (v, ω)) σ' τ' z.1 z.2
+          stoppedIntervalIntegrand (fun v ω => f.val (v, ω)) σ τ z.1 z.2 *
+          stoppedIntervalIntegrand (fun v ω => g.val (v, ω)) σ' τ' z.1 z.2
           ∂timeProbabilityMeasure T P := by
   obtain ⟨f', hf', hIf⟩ := stopped_terminal_input hI σ τ hσ hτ hστ
   obtain ⟨g', hg', hJg⟩ := stopped_terminal_input hJ σ' τ' hσ' hτ' hστ'
@@ -449,7 +449,7 @@ theorem IsContinuousBrownianIntegral.stopped_cross_provider
   calc
     _ = ∫ ω, brownianIntegralL2 hB i ⟨T, le_rfl⟩ f' ω *
         brownianIntegralL2 hB j ⟨T, le_rfl⟩ g' ω ∂P := integral_congr_ae (hIf.mul hJg)
-    _ = a i j * ∫ z, f'.1 z * g'.1 z ∂timeProbabilityMeasure T P := hi.2.2
+    _ = a i j * ∫ z, f'.val z * g'.val z ∂timeProbabilityMeasure T P := hi.2.2
     _ = _ := congrArg (fun x : ℝ => a i j * x)
       (integral_congr_ae (Filter.EventuallyEq.mul hf' hg'))
 
@@ -462,11 +462,11 @@ private theorem stopped_difference_input
     {f : elementaryIntegralDomain ℱ T P} {I J : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I) (hJ : IsContinuousBrownianIntegral hB j f J)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0))) (hστ : ∀ ω, σ ω ≤ τ ω) :
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0))) (hστ : ∀ ω, σ ω ≤ τ ω) :
     ∃ g : elementaryIntegralDomain ℱ T P,
       (∀ᵐ z ∂timeProbabilityMeasure T P,
-        g.1 z = stoppedIntervalIntegrand (fun v ω => f.1 (v, ω)) σ τ z.1 z.2) ∧
+        g.val z = stoppedIntervalIntegrand (fun v ω => f.val (v, ω)) σ τ z.1 z.2) ∧
       (fun ω => (I (τ ω) ω - I (σ ω) ω) - (J (τ ω) ω - J (σ ω) ω)) =ᵐ[P]
         (fun ω => brownianIntegralL2 hB i ⟨T, le_rfl⟩ g ω -
           brownianIntegralL2 hB j ⟨T, le_rfl⟩ g ω) := by
@@ -488,20 +488,20 @@ theorem stopped_brownian_difference_isometry_provider
     (hI : IsContinuousBrownianIntegral hB i f I)
     (hJ : IsContinuousBrownianIntegral hB j f J)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     MemLp (fun ω => (I (τ ω) ω - I (σ ω) ω) -
       (J (τ ω) ω - J (σ ω) ω)) 2 P ∧
       Integrable (fun ω => ((I (τ ω) ω - I (σ ω) ω) -
         (J (τ ω) ω - J (σ ω) ω)) ^ 2) P ∧
       Integrable (fun z =>
-        (stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+        (stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
           σ τ z.1 z.2) ^ 2) (timeProbabilityMeasure T P) ∧
       (∫ ω, ((I (τ ω) ω - I (σ ω) ω) -
         (J (τ ω) ω - J (σ ω) ω)) ^ 2 ∂P) =
         2 * ∫ z,
-          (stoppedIntervalIntegrand (fun v ω => f.1 (v, ω))
+          (stoppedIntervalIntegrand (fun v ω => f.val (v, ω))
             σ τ z.1 z.2) ^ 2 ∂timeProbabilityMeasure T P := by
   obtain ⟨g, hg, he⟩ := stopped_difference_input hI hJ σ τ hσ hτ hστ
   have hm := ((Lp.memLp (brownianIntegralL2 hB i ⟨T, le_rfl⟩ g)).sub
@@ -510,13 +510,13 @@ theorem stopped_brownian_difference_isometry_provider
     le_rfl⟩ g g).2.2
   simp only [min_self, Matrix.one_apply, hij, Ne.symm hij, ite_false, ite_true,
     sub_zero, one_add_one_eq_two, ← sq] at hi
-  refine ⟨hm, hm.integrable_sq, (Lp.memLp g.1).integrable_sq.congr
+  refine ⟨hm, hm.integrable_sq, (Lp.memLp g.val).integrable_sq.congr
     (Filter.EventuallyEq.pow_const hg 2), ?_⟩
   calc
     _ = ∫ ω, (brownianIntegralL2 hB i ⟨T, le_rfl⟩ g ω -
         brownianIntegralL2 hB j ⟨T, le_rfl⟩ g ω) ^ 2 ∂P :=
       integral_congr_ae (Filter.EventuallyEq.pow_const he 2)
-    _ = 2 * ∫ z, (g.1 z) ^ 2 ∂timeProbabilityMeasure T P := hi
+    _ = 2 * ∫ z, (g.val z) ^ 2 ∂timeProbabilityMeasure T P := hi
     _ = _ := congrArg (fun x : ℝ => 2 * x)
       (integral_congr_ae (Filter.EventuallyEq.pow_const hg 2))
 
@@ -535,10 +535,10 @@ theorem stopped_brownian_disjoint_pair_cross_provider
     (hJ₁ : IsContinuousBrownianIntegral hB k g J₁)
     (hJ₂ : IsContinuousBrownianIntegral hB l g J₂)
     (σ τ σ' τ' : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
-    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).1 : WithTop ℝ≥0)))
-    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
+    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).val : WithTop ℝ≥0)))
+    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) (hστ' : ∀ ω, σ' ω ≤ τ' ω) :
     Integrable (fun ω =>
       ((I₁ (τ ω) ω - I₁ (σ ω) ω) - (I₂ (τ ω) ω - I₂ (σ ω) ω)) *

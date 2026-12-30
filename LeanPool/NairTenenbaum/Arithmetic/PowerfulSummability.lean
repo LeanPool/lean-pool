@@ -26,7 +26,7 @@ namespace NairTenenbaum
 open Real Polynomial
 
 theorem summable_powerful_rpow {s : ℝ} (hs : 1 / 2 < s) :
-    Summable (fun n : {n : ℕ // Powerful n} => (n.1 : ℝ) ^ (-s)) := by
+    Summable (fun n : {n : ℕ // Powerful n} => (n.val : ℝ) ^ (-s)) := by
   have H₂ := Real.summable_nat_rpow.mpr (by linarith : -(2 * s) < -1)
   have H₃ := Real.summable_nat_rpow.mpr (by linarith : -(3 * s) < -1)
   have H := (H₂.mul_of_nonneg H₃
@@ -36,11 +36,12 @@ theorem summable_powerful_rpow {s : ℝ} (hs : 1 / 2 < s) :
   apply H.congr
   intro n
   dsimp only [Function.comp_def]
-  have hn : (n.1 : ℝ) = (powerfulSquareBase n.1 : ℝ) ^ 2 * (powerfulCubeBase n.1 : ℝ) ^ 3 := by
-    exact_mod_cast (powerful_eq_square_mul_cube n.2).symm
+  have hn : (n.val : ℝ) = (powerfulSquareBase n.val : ℝ) ^ 2 *
+      (powerfulCubeBase n.val : ℝ) ^ 3 := by
+    exact_mod_cast (powerful_eq_square_mul_cube n.property).symm
   rw [hn, Real.mul_rpow (by positivity) (by positivity),
-    ← Real.rpow_natCast (powerfulSquareBase n.1 : ℝ) 2,
-    ← Real.rpow_natCast (powerfulCubeBase n.1 : ℝ) 3,
+    ← Real.rpow_natCast (powerfulSquareBase n.val : ℝ) 2,
+    ← Real.rpow_natCast (powerfulCubeBase n.val : ℝ) 3,
     ← Real.rpow_mul (Nat.cast_nonneg _), ← Real.rpow_mul (Nat.cast_nonneg _)]
   norm_num
 
@@ -69,7 +70,7 @@ theorem exists_divisorRootWeight_le_rpow {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor 
 
 /-- The root weight restricted to powerful integers. -/
 noncomputable def powerfulRootWeight (Q : ℤ[X]) (t : ℝ) (n : {n : ℕ // Powerful n}) : ℝ :=
-  (n.1.divisors.card : ℝ) ^ t * (rootCount Q n.1 : ℝ) / n.1
+  (n.val.divisors.card : ℝ) ^ t * (rootCount Q n.val : ℝ) / n.val
 
 theorem powerfulRootWeight_nonneg (Q : ℤ[X]) (t : ℝ) (n : {n : ℕ // Powerful n}) :
     0 ≤ powerfulRootWeight Q t n := by
@@ -83,11 +84,12 @@ theorem summable_powerfulRootWeight {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
   apply Summable.of_nonneg_of_le (powerfulRootWeight_nonneg Q t) _
     ((summable_powerful_rpow (by norm_num : (1 / 2 : ℝ) < 3 / 4)).mul_left C)
   intro n
-  have hn : (0 : ℝ) < n.1 := by exact_mod_cast Nat.pos_of_ne_zero n.2.1
+  have hn : (0 : ℝ) < n.val := by exact_mod_cast Nat.pos_of_ne_zero n.property.1
   unfold powerfulRootWeight
   calc
-    _ ≤ (C * (n.1 : ℝ) ^ (1 / 4 : ℝ)) / n.1 := div_le_div_of_nonneg_right (HC n.1 n.2.1) hn.le
-    _ = C * (n.1 : ℝ) ^ (-(3 / 4 : ℝ)) := by
+    _ ≤ (C * (n.val : ℝ) ^ (1 / 4 : ℝ)) / n.val :=
+        div_le_div_of_nonneg_right (HC n.val n.property.1) hn.le
+    _ = C * (n.val : ℝ) ^ (-(3 / 4 : ℝ)) := by
       rw [div_eq_mul_inv, ← Real.rpow_neg_one, mul_assoc, ← Real.rpow_add hn]
       norm_num
 

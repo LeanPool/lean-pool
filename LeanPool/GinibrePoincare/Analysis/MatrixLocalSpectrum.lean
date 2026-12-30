@@ -52,11 +52,11 @@ theorem matrixEigenbasis_eigenvalue_isRoot {n : ℕ} (G : Matrix (Fin n) (Fin n)
   have hv : Module.End.HasEigenvector G.toLin' (eig i) (b i) := by
     constructor
     · apply Module.End.mem_eigenspace_iff.mpr
-      simpa only [Matrix.toLin'_apply] using hG i
+      simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply] using hG i
     · exact b.ne_zero i
   have hs := (Module.End.hasEigenvalue_iff_mem_spectrum).mp
     (Module.End.hasEigenvalue_of_hasEigenvector hv)
-  rw [Matrix.spectrum_toLin'] at hs
+  rw [Matrix.toLin'_apply', Matrix.spectrum_mulVecLin] at hs
   exact (Matrix.mem_spectrum_iff_isRoot_charpoly.mp hs).eq_zero
 
 /-- An open neighborhood of each simple-spectrum matrix has a genuine C¹

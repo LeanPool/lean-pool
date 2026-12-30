@@ -43,7 +43,7 @@ occurrence edge (Part V, Section 3.1). -/
 noncomputable def occurrencePotential (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p :
 ParametrizedWalk)
     (u : ℝ) : ℝ≥0∞ :=
-  ENNReal.ofReal (1 - (u - ⌊u⌋)) * potential h n ω (p.1.1 ⌊u⌋) +
-    ENNReal.ofReal (u - ⌊u⌋) * potential h n ω (p.1.1 (⌊u⌋ + 1))
+  ENNReal.ofReal (1 - (u - ⌊u⌋)) * potential h n ω (p.val.1 ⌊u⌋) +
+    ENNReal.ofReal (u - ⌊u⌋) * potential h n ω (p.val.1 (⌊u⌋ + 1))
 
 end AhlbergHoffman.Strict.Improvement

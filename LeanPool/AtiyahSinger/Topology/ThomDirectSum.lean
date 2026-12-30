@@ -413,7 +413,8 @@ private theorem exists_unit_tensor_sum {X : Type*} [TopologicalSpace X] {P Q : X
         have h := htensor.prodMk ((continuous_zero_section Z).comp continuous_proj)
         apply continuous_induced_rng.mpr
         exact h.congr (fun z ↦ by simp only [hl, LinearMap.prod_apply,
-          LinearMap.zero_apply, Function.prod_apply, Function.comp_apply, LinearEquiv.coe_coe]) }
+          LinearMap.zero_apply, Function.prod_apply, Function.comp_apply,
+            LinearEquiv.coe_toLinearMap]) }
   have hbij (x : X) : Function.Bijective (F.linearMap x) := by
     constructor
     · intro v w h

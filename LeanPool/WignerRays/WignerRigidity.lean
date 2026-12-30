@@ -2819,8 +2819,7 @@ lemma unitaryOfIsometry_apply
           rw [Matrix.mulVec_single_one, Matrix.col_apply]
     _ = (Matrix.toEuclideanLin (unitaryOfIsometry e)
           (EuclideanSpace.basisFun (Fin N) ℂ j)).ofLp i := by
-          rw [EuclideanSpace.basisFun_apply, Matrix.ofLp_toLpLin, Matrix.toLin'_apply,
-            PiLp.ofLp_single]
+          rw [EuclideanSpace.basisFun_apply, Matrix.ofLp_toLpLin, PiLp.ofLp_single]
     _ = e (EuclideanSpace.basisFun (Fin N) ℂ j) i := by rw [h]
 
 /-- `unitaryOfIsometry e` is a unitary matrix: `star M * M = 1`, because the

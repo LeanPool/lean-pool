@@ -31,7 +31,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 private theorem weakReconPulse_eq_slot (c : WeakPassageInstance plan R) (i : ℕ)
     (hi : c.M < i)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) (k : ℤ) :
     pulsePhysicalLift (ocEll c.D.q c.D.Λ i (c.D.κ c.M) ^ 2) (c.D.eps (i - 1))
         (c.D.eps i) (ocDStar c.D.q c.D.Λ i (c.D.κ c.M) (c.D.κ c.M) / c.D.eps (i - 1))
@@ -70,7 +70,7 @@ private theorem weakReconPulse_eq_slot (c : WeakPassageInstance plan R) (i : ℕ
 pointwise on the open window; its closed endpoints are irrelevant for the integral. -/
 theorem weakReconPartitionField_eq_neg_time (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) {t : ℝ}
     (ht : t ∈ Set.Ioo (r.tq i) (r.a + A.T₀)) :
     weakReconPartitionField c r i Cc f t =
@@ -198,7 +198,8 @@ theorem weakReconPartition (plan : WeakPassagePlan)
     (hkapP.trans hkap.symm)
     (fun slot t ht => by
       rw [hK]
-      exact hflow slot.1 slot.2 (c.D.eps (i - 1)) (slotLifts slot).setting.E_pos le_rfl t ht)
+      exact hflow slot.val slot.property (c.D.eps (i - 1))
+        (slotLifts slot).setting.E_pos le_rfl t ht)
     hquiet (r.tq i) (r.a + A.T₀) f₀ (by rw [hK]; exact hf₀) hp₀ hm₀
   generalize hd₀ : gate.choose_spec.choose = d₀ at hb
   generalize hC₀ : gate.choose = C₀ at hb
@@ -207,15 +208,15 @@ theorem weakReconPartition (plan : WeakPassagePlan)
   have hef : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), f₀ t = f t :=
     fun t ht => by simp only [f₀, ht, ite_true]
   have henergy : classicalStrongEnergy (c.D.eps (i - 1)) (c.D.κ c.M)
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) K f₀ =
       classicalStrongEnergy (c.D.eps (i - 1)) (c.D.κ c.M)
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) K f := by
     unfold classicalStrongEnergy
     apply congrArg (fun z : ℝ≥0∞ => z ^ (1 / 2 : ℝ))
     refine Finset.sum_congr rfl fun v _ => congrArg (fun z => ENNReal.ofReal
-      (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * z) ?_
+      (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * z) ?_
     apply congrArg₂ (· + ·)
     · exact iSup_congr fun t => iSup_congr fun ht => by rw [hef t ht]
     · apply congrArg (fun z => ENNReal.ofReal (c.D.κ c.M) * z)
@@ -225,12 +226,12 @@ theorem weakReconPartition (plan : WeakPassagePlan)
     (weakData_cellScaleSq_pos c.D hΛ hgeo.fast hgeo.band i).ne'
   have heq : (∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
       (∑ j ∈ Finset.range (O.Kmax + 1), ∑ w : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w (weakReconPartitionField c r i Cc f t) x)) ^
           (1 / 2 : ℝ)) =
       ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
       (∑ j ∈ Finset.range (O.Kmax + 1), ∑ w : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w
             (weakResidualGlueTime i A.Nw (A.Jw * A.Rw) (c.stage i) Cc f₀ t) x)) ^
           (1 / 2 : ℝ) := by

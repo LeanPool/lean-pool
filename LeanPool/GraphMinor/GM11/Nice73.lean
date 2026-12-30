@@ -81,12 +81,12 @@ theorem exists_ch_of_path {Y : Set T} {Sm : Set T → Prop} (hflat : ∀ {A : Se
     (hcov : ∀ u : I, ∃ O : Set I, IsOpen O ∧ u ∈ O ∧ Sm (γ '' O)) :
     ∃ l, Ch Y Sm l a b (Cl.mk γ) := by
   let good : Set I → Prop := fun O => IsOpen O ∧ Sm (γ '' O)
-  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.1 := by
+  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.val := by
     intro u _
     obtain ⟨O, h₁, h₂, h₃⟩ := hcov u
     exact mem_iUnion.mpr ⟨⟨O, h₁, h₃⟩, h₂⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htO⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
-    (fun O : {O : Set I // good O} => O.2.1) hcover
+    (fun O : {O : Set I // good O} => O.property.1) hcover
   have key : ∀ n, ∃ l, Ch Y Sm l (γ 0) (γ (t n)) (Cl.mk (γ.subpath 0 (t n))) := by
     intro n
     induction n with
@@ -138,8 +138,8 @@ theorem loop_homotopic_of_oArcs {ι : Type*} (U : ι → Set T) (hU : ∀ i, IsO
   classical
   have hK : CompactSpace (range γ) := isCompact_iff_compactSpace.mp (isCompact_range γ.continuous)
   obtain ⟨R', hR', hN'⟩ := exists_small_rel (fun i => (Subtype.val ⁻¹' U i : Set (range γ)))
-    (fun i => (hU i).preimage continuous_subtype_val) (fun x _ => by
-      obtain ⟨i, hi⟩ := mem_iUnion.mp (hc x.2)
+    (fun i => (hU i).preimage continuous_subtypeVal) (fun x _ => by
+      obtain ⟨i, hi⟩ := mem_iUnion.mp (hc x.property)
       exact mem_iUnion.mpr ⟨i, hi⟩)
   let R : T → T → Prop := fun x y => ∃ (hx : x ∈ range γ) (hy : y ∈ range γ), R' ⟨x, hx⟩ ⟨y, hy⟩
   have hR : ∀ x ∈ range γ, ∃ i, ∀ y, R x y → y ∈ U i ∩ range γ := fun x hx => by
@@ -189,9 +189,9 @@ theorem loop_homotopic_of_oArcs {ι : Type*} (U : ι → Set T) (hU : ∀ i, IsO
 /-- A closed curve in an `O`-arc that is null-homotopic in `W` is null-homotopic in `W`. -/
 theorem homotopic_refl_of_null {S : Type u} [TopologicalSpace S] {W G : Set S}
   (hG : IsNullHomotopicOArcIn W G)
-    {x : W} (p : Path x x) (hp : ∀ u, (p u).1 ∈ G) : p.Homotopic (Path.refl x) := by
+    {x : W} (p : Path x x) (hp : ∀ u, (p u).val ∈ G) : p.Homotopic (Path.refl x) := by
   obtain ⟨ψ, c, hcW, H, hHW, h0, h1⟩ := hG
-  let P : I → G := fun s => ⟨(p s).1, hp s⟩
+  let P : I → G := fun s => ⟨(p s).val, hp s⟩
   have hP : Continuous P := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
@@ -201,7 +201,7 @@ theorem homotopic_refl_of_null {S : Type u} [TopologicalSpace S] {W G : Set S}
       continuous_snd)⟩
   refine loop_homotopic_refl p F (c := ⟨c, hcW⟩) (fun s => Subtype.ext ?_) (fun v => Subtype.ext ?_)
     fun s => Subtype.ext ?_
-  · change H (ψ.symm (P s), 0) = (p s).1
+  · change H (ψ.symm (P s), 0) = (p s).val
     rw [h0]
     change ((ψ (ψ.symm (P s))) : S) = _
     rw [ψ.apply_symm_apply]
@@ -218,27 +218,28 @@ The curve is null-homotopic in `W` if each `O`-arc in the curve is. -/
 theorem loop_homotopic_of_null {S : Type u} [TopologicalSpace S] [T2Space S] [ConnectedSpace S]
     (hS : IsClosedSurface S) {Γ : Drawing S} {Z W : Set S} (hZ : IsClosed Z)
       (hZn : IsGammaNice Γ Z) (hZW : Z ⊆ W)
-    {a : W} (γ : Path a a) (hγ : ∀ u, (γ u).1 ∈ Z)
+    {a : W} (γ : Path a a) (hγ : ∀ u, (γ u).val ∈ Z)
     (hall : ∀ F : Set S, IsOArc F → F ⊆ Subtype.val '' range γ → IsNullHomotopicOArcIn W F) :
     γ.Homotopic (Path.refl a) := by
   let good : Set W → Prop := fun O => IsOpen O ∧ Flat (O ∩ range γ)
-  have hc : range γ ⊆ ⋃ O : {O : Set W // good O}, O.1 := by
+  have hc : range γ ⊆ ⋃ O : {O : Set W // good O}, O.val := by
     rintro _ ⟨u, rfl⟩
     obtain ⟨O, K, hO, hzO, hsub, hK, hsc, -⟩ := isLocalCone hS hZ hZ hZn hZn (Or.inl (hγ u))
     rw [union_self] at hsub hK
-    refine mem_iUnion.mpr ⟨⟨Subtype.val ⁻¹' O, hO.preimage continuous_subtype_val, ?_⟩, hzO⟩
-    have hin : ∀ {x : W}, x ∈ Subtype.val ⁻¹' O ∩ range γ → x.1 ∈ K := by
+    refine mem_iUnion.mpr ⟨⟨Subtype.val ⁻¹' O, hO.preimage continuous_subtypeVal, ?_⟩, hzO⟩
+    have hin : ∀ {x : W}, x ∈ Subtype.val ⁻¹' O ∩ range γ → x.val ∈ K := by
       rintro _ ⟨h₁, v, rfl⟩
       exact hsub ⟨hγ v, h₁⟩
     intro b c p q hp hq
     exact homotopic_of_mem hsc (hK.trans hZW) p q (hin (by simpa using hp 0)) (hin
       (by simpa using hp 1))
       (fun u => hin (hp u)) fun u => hin (hq u)
-  refine loop_homotopic_of_oArcs (fun O : {O : Set W // good O} => O.1) (fun O => O.2.1) γ hc
-    (fun O => O.2.2) ?_
+  refine loop_homotopic_of_oArcs (fun O : {O : Set W // good O} => O.val)
+      (fun O => O.property.1) γ hc
+    (fun O => O.property.2) ?_
   intro F hF hFγ x p hp
   have hG : IsOArc (Subtype.val '' F) :=
-    isOArc_image hF continuous_subtype_val.continuousOn Subtype.val_injective.injOn
+    isOArc_image hF continuous_subtypeVal.continuousOn Subtype.val_injective.injOn
   have hGγ : Subtype.val '' F ⊆ Subtype.val '' range γ := image_mono hFγ
   exact homotopic_refl_of_null (hall _ hG hGγ) p fun u => ⟨_, hp u, rfl⟩
 
@@ -251,12 +252,12 @@ theorem nice_73 : Nice73Statement.{u} := by
   let γ : Path a a := ⟨⟨fun t => ⟨φ (arcParam 1 t), hmem t⟩, by fun_prop⟩, rfl,
     Subtype.ext (by simp [a])⟩
   have hh : γ.Homotopic (Path.refl a) := by
-    refine loop_homotopic_of_null hS hZ hZn subset_rfl γ (fun u => (γ u).2) fun F hF hFγ
+    refine loop_homotopic_of_null hS hZ hZn subset_rfl γ (fun u => (γ u).property) fun F hF hFγ
       => hall F hF ?_
     refine hFγ.trans ?_
     rintro _ ⟨_, ⟨t, rfl⟩, rfl⟩
     exact mem_range_self _
-  exact hnot ⟨a.1, a.2, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.1) γ
+  exact hnot ⟨a.val, a.property, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.val) γ
     (Path.refl a)
     (fun _ => rfl) (fun _ => rfl) hh⟩
 
@@ -280,7 +281,7 @@ theorem flat_of_null_oArcs {S : Type u} [TopologicalSpace S] [T2Space S] [Connec
     Flat (Subtype.val ⁻¹' Z : Set W) := by
   intro a b p q hp hq
   let γ : Path a a := p.trans q.symm
-  have hin : ∀ u, (γ u).1 ∈ Z := by
+  have hin : ∀ u, (γ u).val ∈ Z := by
     intro u
     have hu : γ u ∈ range p ∪ range q.symm := by
       rw [← Path.trans_range]
@@ -316,7 +317,7 @@ theorem theorem_7_4_proof {S : Type u} [TopologicalSpace S] [T2Space S] [Connect
     obtain ⟨ψ⟩ := id hF
     exact ⟨ψ, hs.2 _ (by
       rintro _ ⟨x, rfl⟩
-      exact hFX (ψ x).2)⟩
+      exact hFX (ψ x).property)⟩
   · rintro ⟨harc, hdisc⟩
     obtain ⟨x₀, hx₀⟩ := hne
     refine ⟨⟨x₀, hx₀, fun {y} hy => ?_⟩, fun φ hφ => ?_⟩
@@ -325,8 +326,8 @@ theorem theorem_7_4_proof {S : Type u} [TopologicalSpace S] [T2Space S] [Connect
         exact JoinedIn.refl hx₀
       · obtain ⟨L, hL, hl⟩ := harc x₀ hx₀ y hy hxy
         obtain ⟨f, h0, h1⟩ := hl
-        exact (show JoinedIn L x₀ y from ⟨⟨⟨fun t => (f t).1, by fun_prop⟩, h0, h1⟩,
-          fun t => (f t).2⟩).mono hL
+        exact (show JoinedIn L x₀ y from ⟨⟨⟨fun t => (f t).val, by fun_prop⟩, h0, h1⟩,
+          fun t => (f t).property⟩).mono hL
     · by_contra hnot
       obtain ⟨F, hF, hFφ, hFn⟩ := nice_73 S hS Γ X hc hn φ hφ hnot
       obtain ⟨Δ, hΔX, hΔ, hb⟩ := hdisc F (hFφ.trans hφ) hF
@@ -335,9 +336,9 @@ theorem theorem_7_4_proof {S : Type u} [TopologicalSpace S] [T2Space S] [Connect
         exact (IsClosedDisc.isCompact hΔ).isClosed.frontier_subset
       obtain ⟨ψ⟩ := id hF
       obtain ⟨c, hcΔ, hh⟩ := (IsClosedDisc.isSimplyConnectedSet hΔ).2
-        ⟨fun x => (ψ x).1, continuous_subtype_val.comp ψ.continuous⟩ (by
+        ⟨fun x => (ψ x).val, continuous_subtypeVal.comp ψ.continuous⟩ (by
           rintro _ ⟨x, rfl⟩
-          exact hFΔ (ψ x).2)
+          exact hFΔ (ψ x).property)
       exact hFn ⟨ψ, c, hΔX hcΔ, hh.mono hΔX⟩
 
 end GraphMinor.GM11

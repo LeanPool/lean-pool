@@ -355,7 +355,7 @@ lemma hol_dv {e : ℕ} (he : 0 < e) : Hol (up (dv e)) :=
 
 lemma ee_dv {e : ℕ} (he : 0 < e) (z : ℍ) : ee (dv e z) ^ e = ee z := by
   have : (e : ℂ) ≠ 0 := by exact_mod_cast he.ne'
-  rw [coe_dv he, ee, ee, ← exp_nat_mul]; congr 1; field_simp
+  rw [coe_dv he, ee, ee, ← exp_natCast_mul]; congr 1; field_simp
 
 lemma dv_ii {e : ℕ} (he : 0 < e) {s : ℝ} (hs : 0 < s) : dv e (ii s) = ii (s / e) := by
   have : (0 : ℝ) < e := by exact_mod_cast he

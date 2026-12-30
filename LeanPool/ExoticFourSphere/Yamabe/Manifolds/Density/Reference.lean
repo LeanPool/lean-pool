@@ -101,7 +101,7 @@ omit [BorelSpace X] in
 lemma volume_referenceDensity (hn : Module.finrank ℝ E = n) :
     (referenceDensity X n).volume = referenceMeasure X n := by
   have hr (x) := (ref_goodPosOn X n).positiveOn.ratio_self hn (mem_univ x)
-  rw [volume]
+  rw [volume_def]
   simp [hr, withDensity_const]
 
 end Density

@@ -2509,14 +2509,11 @@ theorem helper_caseContinuation_10866.{u_1, u_2} :
       hterminalInclusion hb2EdgesFromSeed hdeltaPhiJ hterminalSeed hseedN fN hfNEdges hfNterminal
       hphiNProper hphiNOne
   have hboundaryStructure := HkuParallelBoundaryStructure G k ett.rounds
-    e0 input ett.series q fN delta gamma v hqKind hfNEdges hqDelta
-      hqGamma hqVertex
-  have hgammaBoundary : BoundaryColorEdges G
-      (ett.series.data.coloring q.succ)
+    e0 input ett.series q fN delta gamma v hqKind hfNEdges hqDelta hqGamma hqVertex
+  have hgammaBoundary : BoundaryColorEdges G (ett.series.data.coloring q.succ)
       (TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc)) gamma =
         {fN} := hboundaryStructure.1
-  have hdeltaLocation : ∀ f ∈ BoundaryColorEdges G
-      (ett.series.data.coloring q.succ)
+  have hdeltaLocation : ∀ f ∈ BoundaryColorEdges G (ett.series.data.coloring q.succ)
       (TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc)) delta,
       ∃ y ∈ TreeSequenceVertexSet seed, Incident G y f := by
     exact @helper_hdeltaLocation_6440 (@V) (@E) inferInstance inferInstance inferInstance (@G)
@@ -2529,13 +2526,11 @@ theorem helper_caseContinuation_10866.{u_1, u_2} :
       rw [hterminalIntersection, hdeltaLast]
       simp
     exact (Finset.mem_inter.mp hmember).1
-  have hterminalIntersection' :
-      MissingColors G rho1 v ∩ supportColors = {delta} := by
+  have hterminalIntersection' : MissingColors G rho1 v ∩ supportColors = {delta} := by
     simpa [hdeltaLast] using hterminalIntersection
   obtain ⟨hprimeMissingColors, hprimeAppendedEdges⟩ :=
     ExtensionBaseCaseTwoObservation19 rho1 seed TjPrime v supportColors
-      delta hclosure hterminalPrime hcaseTwoPointwise
-        hterminalIntersection'
+      delta hclosure hterminalPrime hcaseTwoPointwise hterminalIntersection'
   let controlled : Finset (Fin k) :=
     TreeMissingColors (ett.series.data.coloring q.succ)
         (ett.series.data.tree q.succ.castSucc) ∪

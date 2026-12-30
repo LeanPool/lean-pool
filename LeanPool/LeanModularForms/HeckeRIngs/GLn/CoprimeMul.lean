@@ -269,7 +269,7 @@ end Scalar
 section Coprime
 
 private def congMod (d : ℕ) (σ : SpecialLinearGroup (Fin n) ℤ) : Prop :=
-  ∀ i j, (d : ℤ) ∣ (σ.1 i j - if i = j then 1 else 0)
+  ∀ i j, (d : ℤ) ∣ (σ.val i j - if i = j then 1 else 0)
 
 private def slTransvec (i j : Fin n) (hij : i ≠ j) (c : ℤ) :
     SpecialLinearGroup (Fin n) ℤ :=
@@ -319,14 +319,14 @@ omit [NeZero n] in
 private lemma congMod_mul (d : ℕ) (a b : SpecialLinearGroup (Fin n) ℤ)
     (ha : congMod n d a) (hb : congMod n d b) : congMod n d (a * b) := by
   intro i j; simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply]
-  have h1 : ∑ k : Fin n, (if i = k then (1 : ℤ) else 0) * b.1 k j = b.1 i j := by
+  have h1 : ∑ k : Fin n, (if i = k then (1 : ℤ) else 0) * b.val k j = b.val i j := by
     simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-  have h2 : ∑ k, (a.1 i k - if i = k then 1 else 0) * b.1 k j =
-      (∑ k, a.1 i k * b.1 k j) - b.1 i j := by
+  have h2 : ∑ k, (a.val i k - if i = k then 1 else 0) * b.val k j =
+      (∑ k, a.val i k * b.val k j) - b.val i j := by
     rw [← h1, ← Finset.sum_sub_distrib]; congr 1; ext k; ring
-  rw [show (∑ k, a.1 i k * b.1 k j) - (if i = j then 1 else 0) =
-      (∑ k, (a.1 i k - if i = k then 1 else 0) * b.1 k j) +
-      (b.1 i j - if i = j then 1 else 0) from by linarith [h2]]
+  rw [show (∑ k, a.val i k * b.val k j) - (if i = j then 1 else 0) =
+      (∑ k, (a.val i k - if i = k then 1 else 0) * b.val k j) +
+      (b.val i j - if i = j then 1 else 0) from by linarith [h2]]
   exact dvd_add (Finset.dvd_sum (fun k _ => dvd_mul_of_dvd_left (ha i k) _)) (hb i j)
 
 omit [NeZero n] in
@@ -335,27 +335,27 @@ private lemma congMod_conj (d : ℕ) (σ τ : SpecialLinearGroup (Fin n) ℤ)
   intro i j
   simp only [show σ⁻¹ * τ * σ = σ⁻¹ * (τ * σ) from by group,
     SpecialLinearGroup.coe_mul, Matrix.mul_apply]
-  have h_inv : ∀ i' j', ∑ k : Fin n, (σ⁻¹).1 i' k * σ.1 k j' =
+  have h_inv : ∀ i' j', ∑ k : Fin n, (σ⁻¹).val i' k * σ.val k j' =
       if i' = j' then 1 else 0 := by
     intro i' j'
     simpa [Matrix.mul_apply, Matrix.one_apply] using
-      congr_fun (congr_fun (show (σ⁻¹).1 * σ.1 = 1 from by
+      congr_fun (congr_fun (show (σ⁻¹).val * σ.val = 1 from by
         rw [← SpecialLinearGroup.coe_mul, ← SpecialLinearGroup.coe_one]
         exact congr_arg Subtype.val (inv_mul_cancel σ)) i') j'
-  have h_inner : ∀ k, ∑ l : Fin n, τ.1 k l * σ.1 l j =
-      (∑ l, (τ.1 k l - if k = l then 1 else 0) * σ.1 l j) + σ.1 k j := by
+  have h_inner : ∀ k, ∑ l : Fin n, τ.val k l * σ.val l j =
+      (∑ l, (τ.val k l - if k = l then 1 else 0) * σ.val l j) + σ.val k j := by
     intro k
-    have h1 : ∑ l : Fin n, (if k = l then (1 : ℤ) else 0) * σ.1 l j = σ.1 k j := by
+    have h1 : ∑ l : Fin n, (if k = l then (1 : ℤ) else 0) * σ.val l j = σ.val k j := by
       simp [Finset.mem_univ]
-    have h2 : ∑ l, (τ.1 k l - if k = l then 1 else 0) * σ.1 l j =
-        (∑ l, τ.1 k l * σ.1 l j) - σ.1 k j := by
+    have h2 : ∑ l, (τ.val k l - if k = l then 1 else 0) * σ.val l j =
+        (∑ l, τ.val k l * σ.val l j) - σ.val k j := by
       rw [← h1, ← Finset.sum_sub_distrib]; congr 1; ext l; ring
     linarith [h2]
-  rw [show (∑ k, (σ⁻¹).1 i k * ∑ l, τ.1 k l * σ.1 l j) - (if i = j then 1 else 0) =
-      ∑ k, (σ⁻¹).1 i k * ∑ l, (τ.1 k l - if k = l then 1 else 0) * σ.1 l j from by
-    have h3 : (∑ k, (σ⁻¹).1 i k * ∑ l, τ.1 k l * σ.1 l j) =
-        (∑ k, (σ⁻¹).1 i k * ∑ l, (τ.1 k l - if k = l then 1 else 0) * σ.1 l j) +
-        (∑ k, (σ⁻¹).1 i k * σ.1 k j) := by
+  rw [show (∑ k, (σ⁻¹).val i k * ∑ l, τ.val k l * σ.val l j) - (if i = j then 1 else 0) =
+      ∑ k, (σ⁻¹).val i k * ∑ l, (τ.val k l - if k = l then 1 else 0) * σ.val l j from by
+    have h3 : (∑ k, (σ⁻¹).val i k * ∑ l, τ.val k l * σ.val l j) =
+        (∑ k, (σ⁻¹).val i k * ∑ l, (τ.val k l - if k = l then 1 else 0) * σ.val l j) +
+        (∑ k, (σ⁻¹).val i k * σ.val k j) := by
       rw [← Finset.sum_add_distrib]; congr 1; ext k; rw [h_inner k]; ring
     rw [h3, h_inv]; ring]
   exact Finset.dvd_sum (fun k _ => dvd_mul_of_dvd_right

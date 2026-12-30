@@ -314,8 +314,8 @@ section LatticeDependence
 variable {L L' : PeriodPair}
 
 def latticeEquivOfEq (h : L.lattice = L'.lattice) : L.lattice ≃ L'.lattice where
-  toFun l := ⟨(l : ℂ), h ▸ l.2⟩
-  invFun l := ⟨(l : ℂ), h.symm ▸ l.2⟩
+  toFun l := ⟨(l : ℂ), h ▸ l.property⟩
+  invFun l := ⟨(l : ℂ), h.symm ▸ l.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

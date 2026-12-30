@@ -83,15 +83,15 @@ theorem readout_representative_eq {hr : ℕ → Type} [∀ r, NormedAddCommGroup
     [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)]
     {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
-    (Y : ∀ c : CompIn S', Sobolev.TorusHk K (hr c.1.root))
-    (aY : ∀ c : CompIn S', Vec 2 → hr c.1.root)
-    (aZ : ∀ v : CompIn S, Vec 2 → hr v.1.root)
+    (Y : ∀ c : CompIn S', Sobolev.TorusHk K (hr c.val.root))
+    (aY : ∀ c : CompIn S', Vec 2 → hr c.val.root)
+    (aZ : ∀ v : CompIn S, Vec 2 → hr v.val.root)
     (hY : ∀ c, IsClassicalRep (Y c) (aY c) K)
     (hZ : ∀ v, IsClassicalRep (succReadout m E η K Y v) (aZ v) K)
     (v : CompIn S) :
-    aZ v = fun x => ∑ c : CompIn S', if h : compParent m c.1 = v.1 then
-      E ^ (η * (compWord m c.1).length) •
-        cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+    aZ v = fun x => ∑ c : CompIn S', if h : compParent m c.val = v.val then
+      E ^ (η * (compWord m c.val).length) •
+        cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
           (aY c x) else 0 := by
   classical
   exact FullLift.classicalRep_unique _ _ _ (hZ v)

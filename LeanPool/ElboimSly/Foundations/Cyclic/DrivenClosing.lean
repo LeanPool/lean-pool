@@ -345,7 +345,7 @@ theorem no_bad (hi : ∀ s ∈ CDisc x, ∀ s' ∈ CDisc x, ∀ k : ℕ, 1 ≤ k
       rw [← hr0eq, hw0, hu0, S.zero]
     have hle : pathTreg β w ≤ (((k : ℝ≥0) * β : ℝ≥0) : ℝ≥0∞) :=
       iInf_le (fun k : {k : ℕ // 1 ≤ k ∧ w ((k : ℝ≥0) * β) = 0} =>
-        ((((k.1 : ℝ≥0) * β : ℝ≥0)) : ℝ≥0∞)) ⟨k, hk1, hw'⟩
+        ((((k.val : ℝ≥0) * β : ℝ≥0)) : ℝ≥0∞)) ⟨k, hk1, hw'⟩
     rw [← hr0eq] at hle
     exact absurd hr0τ (not_lt.2 hle)
   · have hupos : 0 < u := pos_iff_ne_zero.2 hu0

@@ -35,12 +35,12 @@ open QED.Graded
 variable {N N₁ N₂ : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
   {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N} (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
-  (hw : C₂.1.2 (.inl 1) = .inr w₂) (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
-  (hb : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
+  (hw : C₂.val.2 (.inl 1) = .inr w₂) (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
+  (hb : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
   (k₁ : Line C₁ → Fin 4 → ℝ) (k₂ : Line C₂ → Fin 4 → ℝ) {q Pm : Fin 4 → ℝ}
-  (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-    (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q))
+  (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+    (b.val = psSplit κ e (.inr w₂) ∧ Pm = q))
 
 include hw₁ hP in
 /-- **The vertex and line factors of `glueP` at a joined index assignment.** -/
@@ -116,7 +116,7 @@ include hw₁ hP in
 /-- **The amplitude of `glueP` factorizes** over the bridge indices `ν` (the photon index of
 `C₁`) and `ρ` (the second photon index of `C₂`). -/
 theorem contractionAmplitude_glueP {x y : Wick.FermionVertex (leftKinds κ e)}
-    (hx : C₁.1.1 (.inl 0) = .inr x) (hy : C₁.1.1 (.inr y) = .inl 0) (φ : Flavoring F κ)
+    (hx : C₁.val.1 (.inl 0) = .inr x) (hy : C₁.val.1 (.inr y) = .inl 0) (φ : Flavoring F κ)
     (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ) (αOut βIn μ : Fin 1 → Fin 4) :
     contractionAmplitude P Φ D (glueP e C₁ C₂) φ g pIn ![q]
         ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm) αOut βIn μ =
@@ -141,11 +141,11 @@ theorem contractionAmplitude_glueP {x y : Wick.FermionVertex (leftKinds κ e)}
       exact ⟨h 1 w₂ hw, h 0 w₁ hw₁⟩
     · rintro ⟨h1, h0⟩ j s hs
       fin_cases j
-      · have hs' : C₂.1.2 (.inl 0) = .inr s := hs
+      · have hs' : C₂.val.2 (.inl 0) = .inr s := hs
         rw [hw₁] at hs'
         rw [← Sum.inr_injective hs']
         exact h0
-      · have hs' : C₂.1.2 (.inl 1) = .inr s := hs
+      · have hs' : C₂.val.2 (.inl 1) = .inr s := hs
         rw [hw] at hs'
         rw [← Sum.inr_injective hs']
         exact h1
@@ -154,10 +154,10 @@ theorem contractionAmplitude_glueP {x y : Wick.FermionVertex (leftKinds κ e)}
         (v₁.1 x = αOut 0 ∧ v₁.2.1 y = βIn 0) ∧ v₂.2.2 w₁ = μ 0 := by
     intro v₁ v₂
     unfold IndOf
-    have hx' : (glueP e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
+    have hx' : (glueP e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
       rw [glueP_ext_fermion, hx]
       rfl
-    have hy' : (glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 :=
+    have hy' : (glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 :=
       (glueP_inl_iff C₁ C₂ y 0).2 hy
     rw [extOut_iff hx', extIn_iff hy', extPh_iff (glueP_ext_w₁ C₁ C₂ hw₁)]
     simp only [joinT, joinF_inl, joinF_inr]

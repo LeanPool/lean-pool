@@ -82,7 +82,7 @@ variable {T : Type u}
 lemma slice_append (α : FinWord T) (β : InfWord T) :
     (α.append β).slice α.length = α := by
   have hfun : (fun i : Fin α.length => (α.append β) i) = fun i : Fin α.length => α[i] := by
-    funext i; simp [FinWord.append, i.2]
+    funext i; simp [FinWord.append, i.isLt]
   simp [InfWord.slice, hfun]
 
 lemma append_slice_eq_self (σ : InfWord T) (n : ℕ) :

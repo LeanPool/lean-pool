@@ -32,6 +32,6 @@ noncomputable def Algsuperdiff.Frozen.Section24.UnitCubeSkewW2Infinity.w1Infinit
           (h.firstDeriv x)) ∞
         (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))))
     (ENNReal.toReal
-      (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)) ∞
+      (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)) ∞
         (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))))
 -- FROZEN-STATEMENT-END

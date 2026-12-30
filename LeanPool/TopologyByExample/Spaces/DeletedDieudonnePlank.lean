@@ -108,7 +108,7 @@ fortissimo space on an uncountable set is almost discrete, and `[0, ω]` is a on
 compactification of a discrete space. -/
 theorem scatteredSpace : ScatteredSpace DeletedDieudonnePlank :=
   have : AlmostDiscreteSpace (Fortissimo OmegaOne) := Fortissimo.almostDiscreteSpace
-  .of_injective Subtype.val_injective continuous_subtype_val
+  .of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- **The deleted plank is neither normal nor countably paracompact**, by the general argument for
 deleted products: countably many neighbourhoods of the new point of the fortissimo space have a
@@ -130,7 +130,7 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace DeletedDieud
 
 /-- The row of `0` is a closed embedding of the fortissimo space into the deleted plank. -/
 theorem isClosedEmbedding_mkNat_zero : IsClosedEmbedding fun z ↦ mkNat z 0 := by
-  refine ⟨IsEmbedding.of_comp (continuous_mkNat 0) (continuous_fst.comp continuous_subtype_val)
+  refine ⟨IsEmbedding.of_comp (continuous_mkNat 0) (continuous_fst.comp continuous_subtypeVal)
     IsEmbedding.id, ?_⟩
   have : range (fun z ↦ mkNat z 0) =
       {d : DeletedDieudonnePlank | d.val.2 = ((0 : ℕ) : OnePoint ℕ)} := by
@@ -143,7 +143,7 @@ theorem isClosedEmbedding_mkNat_zero : IsClosedEmbedding fun z ↦ mkNat z 0 := 
     · rintro rfl
       exact ⟨z, rfl⟩
   rw [this]
-  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- The fortissimo space on an uncountable set is not weakly locally compact: a compact
 neighbourhood of the new point would be finite, making the new point isolated. -/
@@ -174,7 +174,7 @@ theorem not_countableChainCondition :
       S.PairwiseDisjoint id → S.Countable := fun h ↦ by
   have : AlmostDiscreteSpace (Fortissimo OmegaOne) := Fortissimo.almostDiscreteSpace
   refine Fortissimo.not_countable (X := OmegaOne) (AlmostDiscreteSpace.countable ?_)
-  exact ccc_of_continuous_surjective (continuous_fst.comp continuous_subtype_val)
+  exact ccc_of_continuous_surjective (continuous_fst.comp continuous_subtypeVal)
     (fun z ↦ ⟨mkNat z 0, rfl⟩) h
 
 /-- **The deleted plank is not sequentially discrete**: the points `(x, n)` converge to `(x, ∞)`
@@ -196,10 +196,10 @@ theorem not_sequentialSpace : ¬SequentialSpace DeletedDieudonnePlank := by
     intro u d hu hd
     choose y hy using hu
     have h2 : d.val.2 = ((0 : ℕ) : OnePoint ℕ) :=
-      isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val) |>.mem_of_tendsto
+      isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal) |>.mem_of_tendsto
         hd (Eventually.of_forall fun n ↦ by rw [← hy n]; rfl)
     have h1 := Fortissimo.tendsto_nhds_iff.1
-      (((continuous_fst.comp continuous_subtype_val).tendsto d).comp hd)
+      (((continuous_fst.comp continuous_subtypeVal).tendsto d).comp hd)
     obtain ⟨n, hn⟩ := h1.exists
     refine ⟨y n, Subtype.ext (Prod.ext ?_ h2.symm)⟩
     simp only [Function.comp_apply] at hn
@@ -258,7 +258,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace DeletedDieudonnePlank := b
   intro h
   let f : C(DeletedDieudonnePlank, ℝ) :=
     ⟨fun d ↦ columnValue d.val.1, continuous_columnValue.comp
-      (continuous_fst.comp continuous_subtype_val)⟩
+      (continuous_fst.comp continuous_subtypeVal)⟩
   obtain ⟨b, hb⟩ := (h.bddAbove_and_bddBelow_range f).1
   obtain ⟨m, hm⟩ := exists_nat_gt b
   have := hb ⟨mkSome (Infinite.natEmbedding OmegaOne m) ∞, rfl⟩

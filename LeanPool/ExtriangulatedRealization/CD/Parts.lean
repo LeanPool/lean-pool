@@ -126,7 +126,7 @@ lemma subIncl_subProj (M : Mat_ 𝒞) (p : M.ι → Bool) :
     subIncl M p ≫ subProj M p = 𝟙 _ := by
   classical
   ext i i'
-  rw [Mat_.comp_apply, Finset.sum_eq_single i.1]
+  rw [Mat_.comp_apply, Finset.sum_eq_single i.val]
   · simp only [subIncl, subProj, dite_true]
     by_cases h : i = i'
     · subst h
@@ -142,9 +142,9 @@ lemma subIncl_subProj_of_disjoint (M : Mat_ 𝒞) (p q : M.ι → Bool)
     (hpq : ∀ i, p i = true → q i = true → False) : subIncl M p ≫ subProj M q = 0 := by
   classical
   ext i i'
-  rw [Mat_.comp_apply, Finset.sum_eq_single i.1]
+  rw [Mat_.comp_apply, Finset.sum_eq_single i.val]
   · simp only [subIncl, subProj, dite_true]
-    rw [dite_eq_right (fun h => hpq i.1 i.2 (by rw [h]; exact i'.2)), comp_zero]
+    rw [dite_eq_right (fun h => hpq i.val i.property (by rw [h]; exact i'.property)), comp_zero]
     rfl
   · intro j _ hj
     simp [subIncl, Ne.symm hj]
@@ -165,15 +165,15 @@ lemma subProj_subIncl_apply (M : Mat_ 𝒞) (p : M.ι → Bool) (i j : M.ι) :
         exact eqToHom_trans _ _
       · rw [dite_eq_right h, dite_eq_right h, comp_zero]
     · intro k _ hk
-      change (if h : i = k.1 then _ else 0) ≫ _ = 0
+      change (if h : i = k.val then _ else 0) ≫ _ = 0
       rw [dite_eq_right (fun h => hk (Subtype.ext h.symm)), zero_comp]
     · intro h
       exact absurd (Finset.mem_univ _) h
   · rw [Finset.sum_eq_zero]
     · split_ifs <;> rfl
     · intro k _
-      change (if h : i = k.1 then _ else 0) ≫ _ = 0
-      rw [dite_eq_right (fun h => hp (by rw [h]; exact k.2)), zero_comp]
+      change (if h : i = k.val then _ else 0) ≫ _ = 0
+      rw [dite_eq_right (fun h => hp (by rw [h]; exact k.property)), zero_comp]
 
 open Classical in
 lemma subProj_subIncl_add (M : Mat_ 𝒞) (p q : M.ι → Bool) (hpq : ∀ i, p i = true ∨ q i = true)
@@ -213,7 +213,7 @@ lemma xIncl_eq (M : CD D) : xIncl D M = subIncl M (fun i => (M.X i).isNone) := r
 
 lemma xProj_eq (M : CD D) : xProj D M = subProj M (fun i => (M.X i).isNone) := rfl
 
-lemma xFree_bPart (M : CD D) : XFree D (bPart D M) := fun i => i.2
+lemma xFree_bPart (M : CD D) : XFree D (bPart D M) := fun i => i.property
 
 /-- Morphisms from an object without copies of `X` to an `X`-part vanish. -/
 lemma hom_xFree_xPart_eq_zero {M N : CD D} (hM : XFree D M) (f : M ⟶ xPart D N) : f = 0 := by
@@ -224,7 +224,7 @@ lemma hom_xFree_xPart_eq_zero {M N : CD D} (hM : XFree D M) (f : M ⟶ xPart D N
     · exact absurd hx (by simp)
     · exact Subsingleton.elim (α := PUnit) _ _
     · exact absurd hy (by simp)
-  exact key (M.X i) (N.X j.1) (hM i) j.2 _ _
+  exact key (M.X i) (N.X j.val) (hM i) j.property _ _
 
 lemma bIncl_bProj (M : CD D) : bIncl D M ≫ bProj D M = 𝟙 _ := subIncl_subProj _ _
 
@@ -245,9 +245,9 @@ lemma bProj_bIncl_add (M : CD D) : bProj D M ≫ bIncl D M + xProj D M ≫ xIncl
 lemma isZero_rho_xPart (M : CD D) : IsZero ((rho D).obj (xPart D M)) := by
   have hz : ∀ i : (xPart D M).ι, IsZero ((rho0 D).obj ((xPart D M).X i)) := by
     intro i
-    have h1 : (M.X i.1).isNone = true := i.2
-    change IsZero ((rho0 D).obj (M.X i.1))
-    cases h : M.X i.1 with
+    have h1 : (M.X i.val).isNone = true := i.property
+    change IsZero ((rho0 D).obj (M.X i.val))
+    cases h : M.X i.val with
     | none => exact isZero_zero _
     | some l => simp [h] at h1
   exact ⟨fun Y => ⟨⟨0⟩, fun f => biproduct.hom_ext' _ _ (fun i => (hz i).eq_of_src _ _)⟩,
@@ -267,6 +267,6 @@ noncomputable def rhoBPartIso (M : CD D) : (rho D).obj (bPart D M) ≅ (rho D).o
   inv_hom_id := by rw [← Functor.map_comp, rho_bProj_bIncl]
 
 lemma labelIn_bPart {J : Set I} {M : CD D} (hM : ∀ i, labelIn J (M.X i)) :
-    ∀ i, labelIn J ((bPart D M).X i) := fun i => hM i.1
+    ∀ i, labelIn J ((bPart D M).X i) := fun i => hM i.val
 
 end ExtriangulatedRealization

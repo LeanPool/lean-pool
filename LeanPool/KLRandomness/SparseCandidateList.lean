@@ -72,7 +72,7 @@ theorem exists_goodList (hm2 : 2 ≤ m) (hmM : m ≤ M) (hrm : r + 1 ≤ m)
         have h := Real.add_one_le_exp (1 : ℝ)
         norm_num at h
         exact h
-      _ = Real.exp M := by rw [← Real.exp_nat_mul]; simp
+      _ = Real.exp M := by rw [← Real.exp_natCast_mul]; simp
   have hs : Fintype.card (Finset (Fin M)) * Real.exp (-(θ * J) / 4) +
       Fintype.card (Fin M) * Real.exp (-(((m : ℝ) / M) * J) / 6) < 1 := by
     calc

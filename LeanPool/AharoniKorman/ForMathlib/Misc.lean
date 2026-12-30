@@ -6,7 +6,6 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.Order.Antichain
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Attr.Core
 
 /-!

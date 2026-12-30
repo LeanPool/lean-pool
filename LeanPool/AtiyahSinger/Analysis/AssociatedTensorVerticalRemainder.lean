@@ -94,7 +94,7 @@ private theorem tensorSectionOperator_smul_map_sub_sum
   have hsplit : tensorSectionOperator U sourceSections targetSections (Q - ∑ j, L j) w =
       tensorSectionOperator U sourceSections targetSections Q w -
         ∑ j, tensorSectionOperator U sourceSections targetSections (L j) w := by
-    simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.lTensor_sub, hsum, LinearMap.sub_apply, LinearMap.sum_apply, map_sub, map_sum]
   refine Eq.trans ?_ (congrArg (fun x ↦ c • evaluate x) hsplit).symm
   simp only [map_sub, map_sum, smul_sub, Finset.smul_sum]

@@ -80,7 +80,7 @@ theorem dat5_zero_ent :
 
 /-- The first walk of `𝒫₅` is the cyclic walk of the slice `0`. -/
 theorem pth5_zero_fn_meas (hν : CycGood ν) (s : ℝ≥0) :
-    (pth5 n tn u β' i hlog ν 0).1.fn s = ElboimSly.cycWalk (copyEnv ν 0) 0 0 (s : ℝ) := by
+    (pth5 n tn u β' i hlog ν 0).val.fn s = ElboimSly.cycWalk (copyEnv ν 0) 0 0 (s : ℝ) := by
   have hd := dat5_zero_ent n tn u β' i hlog ν
   have hp : pth5 n tn u β' i hlog ν 0 =
       envPath ν (((0 : ℕ), (0 : EscV k), (0 : ℝ), true) : CycData ℕ (k + 2)) := by
@@ -92,8 +92,8 @@ theorem pth5_zero_fn_meas (hν : CycGood ν) (s : ℝ≥0) :
   rfl
 
 theorem pathTreg_pth5_zero (hν : CycGood ν) :
-    pathTreg β.toNNReal (pth5 n tn u β' i hlog ν 0).1.fn = cycTreg (copyEnv ν 0) := by
-  have hf : (pth5 n tn u β' i hlog ν 0).1.fn =
+    pathTreg β.toNNReal (pth5 n tn u β' i hlog ν 0).val.fn = cycTreg (copyEnv ν 0) := by
+  have hf : (pth5 n tn u β' i hlog ν 0).val.fn =
       fun s : ℝ≥0 => ElboimSly.cycWalk (copyEnv ν 0) 0 0 (s : ℝ) :=
     funext (pth5_zero_fn_meas n tn u β' i hlog ν hν)
   rw [hf]
@@ -101,11 +101,11 @@ theorem pathTreg_pth5_zero (hν : CycGood ν) :
 
 theorem escWalk_eq_pth5_zero (hν : CycGood ν) (t : ℝ≥0)
     (ht : (t : ℝ≥0∞) ≤ cycTreg (copyEnv ν 0)) :
-    escWalk ν (t : ℝ) = (pth5 n tn u β' i hlog ν 0).1.fn t := by
+    escWalk ν (t : ℝ) = (pth5 n tn u β' i hlog ν 0).val.fn t := by
   have hg : ∀ m, Good (copyEnv ν m) := fun m => by rw [copyEnv_eq_cycSlice]; exact hν m
   rw [pth5_zero_fn_meas n tn u β' i hlog ν hν]
   have := Heavy.regenWalk_eq_piece0 (ν := fun m => copyEnv ν m) hg (T := (t : ℝ))
-    (by rw [ENNReal.ofReal_coe_nnreal]; exact ht) (t : ℝ) ⟨t.2, le_rfl⟩
+    (by rw [ENNReal.ofReal_coe_nnreal]; exact ht) (t : ℝ) ⟨t.val_nonneg, le_rfl⟩
   exact this
 
 /-- The event on the first walk of `𝒫₅` that describes `𝒦(β')`. -/
@@ -115,12 +115,12 @@ def EscG0 (β tn : ℝ) (j : ℕ) (Bm : Set (EscV k)) (β' : ℕ) (e : CycEntry 
 
 omit [Fact (0 < β)] in
 theorem pathTreg_le_of_close (p : CycPath (k + 2)) {L : ℝ≥0∞} (j : ℕ) (hj : 1 ≤ j)
-    (h1 : L = ENNReal.ofReal (j * β)) (h2 : p.1.fn L.toNNReal = 0) :
-    pathTreg β.toNNReal p.1.fn ≤ L := by
+    (h1 : L = ENNReal.ofReal (j * β)) (h2 : p.val.fn L.toNNReal = 0) :
+    pathTreg β.toNNReal p.val.fn ≤ L := by
   have h3 : L.toNNReal = (j : ℝ≥0) * β.toNNReal := by
     rw [h1, ofReal_nat_mul, ENNReal.toNNReal_coe]
   have h4 : (((j : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞) = L := by rw [h1, ofReal_nat_mul]
-  exact iInf_le_of_le ⟨j, hj, (congrArg p.1.fn h3).symm.trans h2⟩ (le_of_eq h4)
+  exact iInf_le_of_le ⟨j, hj, (congrArg p.val.fn h3).symm.trans h2⟩ (le_of_eq h4)
 
 /-- **`𝒦(β')` is a function of the first walk of `𝒫₅`.** -/
 theorem escK_iff_G0 (hν : CycGood ν) :
@@ -136,10 +136,10 @@ theorem escK_iff_G0 (hν : CycGood ν) :
   set treg := cycTreg (copyEnv ν 0) with htreg
   have he : ent5 n tn u β' i hlog ν 0 =
       (dat (plan5 n β tn u β' i hlog) ν 0, p.cut Ls) := ent5_eq n tn u β' i hlog ν 0
-  have hTreg : pathTreg β.toNNReal p.1.fn = treg := pathTreg_pth5_zero n tn u β' i hlog ν hν
-  have hLform : Ls = min (min (pathXi0 B p.1) treg) (ENNReal.ofReal tn) := by
+  have hTreg : pathTreg β.toNNReal p.val.fn = treg := pathTreg_pth5_zero n tn u β' i hlog ν hν
+  have hLform : Ls = min (min (pathXi0 B p.val) treg) (ENNReal.ofReal tn) := by
     rw [hLs, stopLen0_eq n tn u β' i hlog, hTreg]
-  have hag : ∀ t : ℝ≥0, (t : ℝ≥0∞) ≤ treg → escWalk ν (t : ℝ) = p.1.fn t :=
+  have hag : ∀ t : ℝ≥0, (t : ℝ≥0∞) ≤ treg → escWalk ν (t : ℝ) = p.val.fn t :=
     fun t ht => escWalk_eq_pth5_zero n tn u β' i hlog ν hν t ht
   have hlen : CycEntry.len (ent5 n tn u β' i hlog ν 0) = Ls := by rw [he]; exact len_cut' _ p Ls
   have hpath : (ent5 n tn u β' i hlog ν 0).2 = p.cut Ls := by rw [he]
@@ -147,10 +147,10 @@ theorem escK_iff_G0 (hν : CycGood ν) :
   rw [hlen, hpath]
   constructor
   · rintro ⟨hξtn, hξT, hW, hphase⟩
-    have hξeq : escXi (escWalk ν) B = pathXi0 B p.1 :=
-      xi_eq_of_lt B (escWalk ν) p.1.fn treg hag (Or.inl hξT)
-    have hξT' : pathXi0 B p.1 < treg := hξeq ▸ hξT
-    have hξtn' : pathXi0 B p.1 ≤ ENNReal.ofReal tn := hξeq ▸ hξtn
+    have hξeq : escXi (escWalk ν) B = pathXi0 B p.val :=
+      xi_eq_of_lt B (escWalk ν) p.val.fn treg hag (Or.inl hξT)
+    have hξT' : pathXi0 B p.val < treg := hξeq ▸ hξT
+    have hξtn' : pathXi0 B p.val ≤ ENNReal.ofReal tn := hξeq ▸ hξtn
     have hLξ : Ls = escXi (escWalk ν) B := by
       rw [hLform, hξeq, min_eq_left hξT'.le, min_eq_left hξtn']
     have hLtop : Ls < ⊤ := hLξ ▸ lt_of_le_of_lt hξtn ENNReal.ofReal_lt_top
@@ -172,18 +172,18 @@ theorem escK_iff_G0 (hν : CycGood ν) :
   · rintro ⟨hLtn, hend, hcl, hphase⟩
     have hLtop : Ls < ⊤ := lt_of_le_of_lt hLtn ENNReal.ofReal_lt_top
     rw [he, entEnd_cut' _ p hLtop] at hend
-    have hξ'le : pathXi0 B p.1 ≤ Ls :=
+    have hξ'le : pathXi0 B p.val ≤ Ls :=
       iInf₂_le_of_le Ls.toNNReal (escBlockMinus_subset_meas _ _ hend)
         (by rw [ENNReal.coe_toNNReal hLtop.ne])
-    have hLle : Ls ≤ pathXi0 B p.1 := by
+    have hLle : Ls ≤ pathXi0 B p.val := by
       rw [hLform]; exact (min_le_left _ _).trans (min_le_left _ _)
-    have hξ' : pathXi0 B p.1 = Ls := le_antisymm hξ'le hLle
+    have hξ' : pathXi0 B p.val = Ls := le_antisymm hξ'le hLle
     have hLT : Ls ≤ treg := by
       rw [hLform]; exact (min_le_left _ _).trans (min_le_right _ _)
     have hlt : Ls < treg := by
       by_contra hnl
       have hteq : treg = Ls := le_antisymm (not_lt.1 hnl) hLT
-      have hfin : pathTreg β.toNNReal p.1.fn < ⊤ := by rw [hTreg, hteq]; exact hLtop
+      have hfin : pathTreg β.toNNReal p.val.fn < ⊤ := by rw [hTreg, hteq]; exact hLtop
       obtain ⟨j, hj, h1, h2⟩ := pathTreg_exists hfin
       have hcl' : closeSt β (p.cut Ls) = true := by
         rw [closeSt_cut_iff p hLtop]
@@ -193,9 +193,9 @@ theorem escK_iff_G0 (hν : CycGood ν) :
         · rw [h5, ENNReal.toNNReal_coe]; exact h2
       rw [hcl] at hcl'
       exact absurd hcl' (by simp)
-    have hξeq : escXi (escWalk ν) B = pathXi0 B p.1 :=
-      xi_eq_of_lt B (escWalk ν) p.1.fn treg hag (Or.inr (by
-        change pathXi0 B p.1 < treg
+    have hξeq : escXi (escWalk ν) B = pathXi0 B p.val :=
+      xi_eq_of_lt B (escWalk ν) p.val.fn treg hag (Or.inr (by
+        change pathXi0 B p.val < treg
         rw [hξ']
         exact hlt))
     have hξL : escXi (escWalk ν) B = Ls := hξeq.trans hξ'

@@ -43,28 +43,28 @@ theorem timeZeroQuarterTurn_local {U : Set (EuclideanSpace ℝ (Fin 3))}
     {u : TimeZeroSource} (hu : u ∈ localizedTimeZeroSources U) :
     timeZeroQuarterTurn u ∈ localizedTimeZeroSources U := by
   refine ⟨?_, hu.1⟩
-  change tsupport (fun x => -(u.2.1 x)) ⊆ U
-  change tsupport (-u.2.1) ⊆ U
+  change tsupport (fun x => -(u.2.val x)) ⊆ U
+  change tsupport (-u.2.val) ⊆ U
   simpa only [tsupport_neg] using hu.2
 
 theorem timeZeroSymplectic_quarterTurn (u : TimeZeroSource) :
     timeZeroSymplectic u (timeZeroQuarterTurn u) =
-      ∫ x : EuclideanSpace ℝ (Fin 3), (u.1.1 x) ^ 2 + (u.2.1 x) ^ 2 := by
+      ∫ x : EuclideanSpace ℝ (Fin 3), (u.1.val x) ^ 2 + (u.2.val x) ^ 2 := by
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
-    change u.1.1 x * u.1.1 x - u.2.1 x * (-(u.2.1 x)) = _
+    change u.1.val x * u.1.val x - u.2.val x * (-(u.2.val x)) = _
     ring
 
 theorem timeZeroSymplectic_quarterTurn_eq_zero_iff (u : TimeZeroSource) :
     timeZeroSymplectic u (timeZeroQuarterTurn u) = 0 ↔ u = 0 := by
   have hint : Integrable (fun x : EuclideanSpace ℝ (Fin 3) =>
-      (u.1.1 x) ^ 2 + (u.2.1 x) ^ 2) := by
+      (u.1.val x) ^ 2 + (u.2.val x) ^ 2) := by
     have he : (fun x : EuclideanSpace ℝ (Fin 3) =>
-        u.1.1 x * (timeZeroQuarterTurn u).2.1 x -
-          u.2.1 x * (timeZeroQuarterTurn u).1.1 x) =
-        (fun x => (u.1.1 x) ^ 2 + (u.2.1 x) ^ 2) := by
+        u.1.val x * (timeZeroQuarterTurn u).2.val x -
+          u.2.val x * (timeZeroQuarterTurn u).1.val x) =
+        (fun x => (u.1.val x) ^ 2 + (u.2.val x) ^ 2) := by
       funext x
-      change u.1.1 x * u.1.1 x - u.2.1 x * (-(u.2.1 x)) = _
+      change u.1.val x * u.1.val x - u.2.val x * (-(u.2.val x)) = _
       ring
     exact he ▸ integrable_timeZeroSymplectic u (timeZeroQuarterTurn u)
   rw [timeZeroSymplectic_quarterTurn]
@@ -72,17 +72,17 @@ theorem timeZeroSymplectic_quarterTurn_eq_zero_iff (u : TimeZeroSource) :
   · intro hz
     have hae := (integral_eq_zero_iff_of_nonneg
       (fun x => add_nonneg (sq_nonneg _) (sq_nonneg _)) hint).mp hz
-    have h₁ : u.1.1 =ᵐ[volume] 0 := hae.mono fun x hx => by
-      have hp := sq_nonneg (u.2.1 x)
+    have h₁ : u.1.val =ᵐ[volume] 0 := hae.mono fun x hx => by
+      have hp := sq_nonneg (u.2.val x)
       dsimp only [Pi.zero_apply] at hx ⊢
-      nlinarith [sq_nonneg (u.1.1 x)]
-    have h₂ : u.2.1 =ᵐ[volume] 0 := hae.mono fun x hx => by
-      have hp := sq_nonneg (u.1.1 x)
+      nlinarith [sq_nonneg (u.1.val x)]
+    have h₂ : u.2.val =ᵐ[volume] 0 := hae.mono fun x hx => by
+      have hp := sq_nonneg (u.1.val x)
       dsimp only [Pi.zero_apply] at hx ⊢
-      nlinarith [sq_nonneg (u.2.1 x)]
+      nlinarith [sq_nonneg (u.2.val x)]
     apply Prod.ext
-    · exact Subtype.ext (Measure.eq_of_ae_eq h₁ u.1.2.1.continuous continuous_const)
-    · exact Subtype.ext (Measure.eq_of_ae_eq h₂ u.2.2.1.continuous continuous_const)
+    · exact Subtype.ext (Measure.eq_of_ae_eq h₁ u.1.property.1.continuous continuous_const)
+    · exact Subtype.ext (Measure.eq_of_ae_eq h₂ u.2.property.1.continuous continuous_const)
   · rintro rfl
     change (∫ x : EuclideanSpace ℝ (Fin 3), (0 : ℝ) ^ 2 + (0 : ℝ) ^ 2) = 0
     simp

@@ -126,8 +126,7 @@ theorem real_triangular_prod_det {E F : Type*} [AddCommGroup E] [AddCommGroup F]
       ((A.comp (LinearMap.fst ℝ E F)).prod
         (C.comp (LinearMap.fst ℝ E F) + LinearMap.snd ℝ E F)) =
       Matrix.fromBlocks (LinearMap.toMatrix b b A) 0 (LinearMap.toMatrix b c C) 1 := by
-    ext (i | i) (j | j) <;> simp [LinearMap.toMatrix, Matrix.one_apply, Finsupp.single_apply,
-        eq_comm]
+    ext (i | i) (j | j) <;> simp [LinearMap.toMatrix, Matrix.one_apply, Finsupp.single_apply]
   rw [← LinearMap.det_toMatrix (b.prod c), hm, Matrix.det_fromBlocks_zero₁₂]
   simp [LinearMap.det_toMatrix]
 

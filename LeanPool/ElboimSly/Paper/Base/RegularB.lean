@@ -85,7 +85,7 @@ theorem lebSet_eq_levelSet {T L : ℝ≥0} (ρ : ℝ) {i j : Fin k} {γ : PathsO
   · rintro ⟨y, hy0, hyL, h⟩
     exact ⟨y.toNNReal, by rwa [← NNReal.coe_le_coe, Real.coe_toNNReal _ hy0], h⟩
   · rintro ⟨s', hs', h⟩
-    exact ⟨s', s'.2, by exact_mod_cast hs', by simpa using h⟩
+    exact ⟨s', s'.val_nonneg, by exact_mod_cast hs', by simpa using h⟩
 
 theorem Phi_eq_lebMeas {T L : ℝ≥0} (ρ : ℝ) {i j : Fin k} {γ : PathsOn d k T}
     (hγ : IsRegularPaths T γ) : Phi T L ρ i j γ = lebMeas T L ρ i j γ := by

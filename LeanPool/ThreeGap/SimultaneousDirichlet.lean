@@ -8,6 +8,7 @@ module
 public import LeanPool.ThreeGap.TorusReduction
 public import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # Simultaneous Dirichlet approximation ⟹ `RecordsContinue` (makes `g_∞ ≤ 2^d+1` unconditional)

@@ -108,7 +108,7 @@ theorem isLCSet_iff [T2Space X] {F : Set X} :
     have : WeaklyLocallyCompactSpace F := ⟨fun y => by
       obtain ⟨U, hU, K, hK, hFK⟩ := hl y y.property
       refine ⟨(↑) ⁻¹' K, ?_, mem_of_superset
-        (continuous_subtype_val.continuousAt.preimage_mem_nhds hU) fun z hz => hFK ⟨z.property, hz⟩⟩
+        (continuous_subtypeVal.continuousAt.preimage_mem_nhds hU) fun z hz => hFK ⟨z.property, hz⟩⟩
       rw [Subtype.isCompact_iff, image_preimage_eq_inter_range, Subtype.range_coe]
       exact hK.inter_right hc⟩
     infer_instance
@@ -116,7 +116,7 @@ theorem isLCSet_iff [T2Space X] {F : Set X} :
     refine ⟨hc, fun x hx => ?_⟩
     obtain ⟨C, hCc, hC⟩ := exists_compact_mem_nhds (⟨x, hx⟩ : F)
     obtain ⟨U, hU, hUC⟩ := (mem_nhds_subtype F ⟨x, hx⟩ C).1 hC
-    exact ⟨U, hU, (↑) '' C, hCc.image continuous_subtype_val,
+    exact ⟨U, hU, (↑) '' C, hCc.image continuous_subtypeVal,
       fun y hy => ⟨⟨y, hy.1⟩, hUC hy.2, rfl⟩⟩
 
 /-- In a Hausdorff space, σ-local compactness of the space is `SigmaLC univ`. -/
@@ -238,7 +238,7 @@ theorem sigmaLC_lcRegion : SigmaLC (lcRegion X) := by
     (hrW y : ∃ F : ℕ → Set X, (∀ n, IsLCSet (F n)) ∧ ⋃ n, F n = closedBall (y : X) (r y))
   obtain ⟨v, -, hvU, hvlf, hvu⟩ := precise_refinement
     (fun y : W => ((↑) : W → X) ⁻¹' ball (y : X) (r y / 2))
-    (fun y => isOpen_ball.preimage continuous_subtype_val)
+    (fun y => isOpen_ball.preimage continuous_subtypeVal)
     (eq_univ_of_forall fun y => mem_iUnion.2 ⟨y, by simp [hr y]⟩)
   set A : W → Set X := fun y => closure (((↑) : W → X) '' v y) with hA
   have hAball : ∀ y, A y ⊆ closedBall (y : X) (r y / 2) := fun y =>

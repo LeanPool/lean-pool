@@ -38,8 +38,8 @@ private theorem density_totalVariation {n : ℕ} (Ω : TopologicalSpace.Opens (F
   have hC : MeasurableSet (Problem.neumann.carrier Ω) := isClosed_closure.measurableSet
   have hi : Integrable (fun x : ↥(Problem.neumann.carrier Ω) => f x)
       (volume.comap Subtype.val) := by
-    apply (MeasurableEmbedding.subtype_coe hC).integrable_map_iff.1
-    rw [map_comap_subtype_coe hC]
+    apply (MeasurableEmbedding.subtypeVal hC).integrable_map_iff.1
+    rw [map_comap_subtypeVal hC]
     exact (hf.integrable_of_hasCompactSupport hfc).restrict
   rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_withDensityᵥ hi,
     MeasureTheory.withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
@@ -127,7 +127,7 @@ theorem prop_neumann.step1 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
         Selects Ω hΩb p hp hpn b U u) :
     let Sequences :=
       ∀ (h : ℕ → ℝ) (hh : ∀ j, 0 < h j), Tendsto h atTop (𝓝 0) →
-        let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 .neumann μ
+        let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val .neumann μ
         let μs (j : ℕ) : SignedMeasure ↥(Problem.neumann.carrier Ω) :=
           (volume.comap (Subtype.val : ↥(Problem.neumann.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
             (fun x => J j (x : Fin n → ℝ))

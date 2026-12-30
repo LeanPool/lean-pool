@@ -64,8 +64,8 @@ theorem MemCubeEuclideanFullWsp.toCubeVectorBesovHRegularity_neg_of_lt
     {d : ℕ} [NeZero d] {Q : TriadicCube d} {s s2 : FractionalOrder}
     {p : FiniteLpExponent} {g : Vec d → Vec d}
     (hg : MemCubeEuclideanFullWsp Q s2 p g)
-    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.1 < s2.1) :
-    CubeVectorBesovHRegularity Q s.1 (fun x => -g x) := by
+    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.val < s2.val) :
+    CubeVectorBesovHRegularity Q s.val (fun x => -g x) := by
   have hneg : MemCubeEuclideanFullWsp Q s2 p (fun x => -g x) :=
     memCubeEuclideanFullWsp_neg hg
   exact

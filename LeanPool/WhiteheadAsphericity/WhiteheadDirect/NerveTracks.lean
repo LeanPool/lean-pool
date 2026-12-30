@@ -36,7 +36,7 @@ private theorem vertexCollar (i : J) :
     le_min (mul_nonneg (by norm_num) (y.property.1 _)) zero_le_one, min_le_right _ _⟩
   have ct : Continuous time := by
     refine Continuous.subtype_mk ?_ _
-    exact (continuous_const.mul ((continuous_apply i).comp continuous_subtype_val)).min
+    exact (continuous_const.mul ((continuous_apply i).comp continuous_subtypeVal)).min
       continuous_const
   let val (y : Nerve U) := blend (time y) y.val v.val
   have support (y : Nerve U) (j : J) (hj : val y j ≠ 0) : y.val j ≠ 0 := by
@@ -56,7 +56,7 @@ private theorem vertexCollar (i : J) :
     ring
   let r : C(Nerve U, Nerve U) :=
     ⟨fun y => ⟨val y, mem y⟩,
-      (blend_continuous ct continuous_subtype_val continuous_const).subtype_mk _⟩
+      (blend_continuous ct continuous_subtypeVal continuous_const).subtype_mk _⟩
   refine ⟨r, homotopic _ _ ?_, ?_, ?_⟩
   · intro y
     obtain ⟨x, hx⟩ := y.property.2.2
@@ -82,13 +82,13 @@ private theorem moveVertex (f : C(Nerve U, Z)) (i : J) (z : Z)
   have ct : Continuous time := by
     refine Continuous.subtype_mk ?_ _
     exact continuous_const.min (continuous_const.max
-      ((continuous_const.mul ((continuous_apply i).comp continuous_subtype_val)).sub
+      ((continuous_const.mul ((continuous_apply i).comp continuous_subtypeVal)).sub
         continuous_const))
   let step (u : I × Nerve U) := if 1 ≤ 2 * u.2.val i then p (u.1 * time u.2) else f (r u.2)
   have hc : Continuous step := by
     refine Continuous.if_le (p.continuous.comp (continuous_fst.mul (ct.comp continuous_snd)))
       (f.continuous.comp (r.continuous.comp continuous_snd)) continuous_const
-      (continuous_const.mul ((continuous_apply i).comp (continuous_subtype_val.comp
+      (continuous_const.mul ((continuous_apply i).comp (continuous_subtypeVal.comp
         continuous_snd)))
       ?_
     intro u hu

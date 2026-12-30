@@ -164,7 +164,8 @@ theorem eLpNorm_six_le {f : ℝ³ → E} (hf : ContDiff ℝ 1 f) (h2 : MemLp f 2
 theorem memLp_six {f : ℝ³ → E} (hf : ContDiff ℝ 1 f)
     (h2 : MemLp f 2 volume) (hD2 : MemLp (fderiv ℝ f) 2 volume) :
     MemLp f 6 volume := by
-  exact (eLpNorm_six_le hf h2).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hD2)
+  rw [memLp_iff_eLpNorm_of_ne_zero (p := 6) (by norm_num)]
+  exact (eLpNorm_six_le hf h2).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hD2.eLpNorm_lt_top)
 
 /-- The real-valued homogeneous Sobolev bound when both `L²` norms are finite. -/
 theorem toReal_eLpNorm_six_le {f : ℝ³ → E} (hf : ContDiff ℝ 1 f)
@@ -172,7 +173,7 @@ theorem toReal_eLpNorm_six_le {f : ℝ³ → E} (hf : ContDiff ℝ 1 f)
     (eLpNorm f 6 volume).toReal ≤
       (sobolevConstant : ℝ) * (eLpNorm (fderiv ℝ f) 2 volume).toReal := by
   have hfinite : (sobolevConstant : ℝ≥0∞) * eLpNorm (fderiv ℝ f) 2 volume ≠ (⊤ : ℝ≥0∞) :=
-    (ENNReal.mul_lt_top ENNReal.coe_lt_top hD2).ne
+    (ENNReal.mul_lt_top ENNReal.coe_lt_top hD2.eLpNorm_lt_top).ne
   simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal] using
     ENNReal.toReal_mono hfinite (eLpNorm_six_le hf h2)
 

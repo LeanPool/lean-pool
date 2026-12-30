@@ -171,14 +171,14 @@ theorem exists_smoothHermitianMetric_extension (U : Opens M)
           (eU.open_baseSet.mem_nhds (show (⟨x, hxU⟩ : U) ∈ eU.baseSet from hx))
         have hH₀ := (H₀.contMDiffOn_gram e i j).contMDiffAt (e.open_baseSet.mem_nhds hx)
         have hχ := χ.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
-          contMDiff_subtype_val.contMDiffAt
+          contMDiff_subtypeVal.contMDiffAt
         have hχc := Complex.ofRealCLM.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U) hχ
         have hχ' := Complex.ofRealCLM.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
           ((contMDiffAt_const (c := (1 : ℝ))).sub hχ)
         have hmul : ContDiff ℝ ∞ (fun p : ℂ × ℂ ↦ p.1 * p.2) := contDiff_mul
         have hs := (hmul.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
           (hχc.prodMk_space hh)).add (hmul.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
-            (hχ'.prodMk_space (hH₀.comp (⟨x, hxU⟩ : U) contMDiff_subtype_val.contMDiffAt)))
+            (hχ'.prodMk_space (hH₀.comp (⟨x, hxU⟩ : U) contMDiff_subtypeVal.contMDiffAt)))
         apply hs.congr_of_eventuallyEq
         filter_upwards [eU.open_baseSet.mem_nhds
           (show (⟨x, hxU⟩ : U) ∈ eU.baseSet from hx)] with y hy
@@ -297,7 +297,7 @@ theorem exists_smoothPositiveMeasure_extension (U : Opens M)
     by_cases hxU : x ∈ U
     · rw [← contMDiffAt_subtype_iff (U := U) (x := ⟨x, hxU⟩)]
       have hχ := χ.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
-        contMDiff_subtype_val.contMDiffAt
+        contMDiff_subtypeVal.contMDiffAt
       have hmul : ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ p.1 * p.2) := contDiff_mul
       have hs := (hmul.contMDiff.contMDiffAt.comp (⟨x, hxU⟩ : U)
         (hχ.prodMk_space (hw ⟨x, hxU⟩))).add
@@ -363,14 +363,14 @@ theorem exists_smoothPositiveMeasure_extension (U : Opens M)
     have hcomap : μ.comap (Subtype.val : U → M) =
         μU.withDensity (fun x ↦ ENNReal.ofReal (f x.val)) := by
       ext A hA
-      have hsub := MeasurableEmbedding.subtype_coe (s := (U : Set M)) U.isOpen.measurableSet
+      have hsub := MeasurableEmbedding.subtypeVal (s := (U : Set M)) U.isOpen.measurableSet
       erw [hsub.comap_apply μ A]
       change (μ₀.withDensity (fun x ↦ ENNReal.ofReal (f x))) _ = _
       rw [withDensity_apply _ (hsub.measurableSet_image.mpr hA), withDensity_apply _ hA]
       exact (setLIntegral_subtype U.isOpen.measurableSet A
         (fun x ↦ ENNReal.ofReal (f x))).symm
     have hV : MeasurableSet ((Subtype.val : U → M) ⁻¹' (V : Set M)) :=
-      V.isOpen.measurableSet.preimage measurable_subtype_coe
+      V.isOpen.measurableSet.preimage measurable_subtypeVal
     rw [hcomap, ← withDensity_smoothDensityRatio (n := n) μU ν,
       restrict_withDensity hV, restrict_withDensity hV]
     apply withDensity_congr_ae

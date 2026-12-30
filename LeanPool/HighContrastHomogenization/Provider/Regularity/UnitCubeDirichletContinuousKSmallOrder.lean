@@ -38,8 +38,8 @@ noncomputable section
 private theorem exists_fractionalOrder_normalizedContinuousKFactor_lt
     {A : ℝ} (hA : 0 < A) :
     ∃ s : FractionalOrder,
-      s.1 < (1 : ℝ) / 12 ∧
-        (ENNReal.ofReal A) ^ (2 * s.1) <
+      s.val < (1 : ℝ) / 12 ∧
+        (ENNReal.ofReal A) ^ (2 * s.val) <
           ENNReal.ofReal ((101 : ℝ) / 100) := by
   let target : ℝ := (101 : ℝ) / 100
   have honeTarget : (1 : ℝ) < target := by
@@ -91,24 +91,24 @@ theorem exists_unitCubeDirichletContinuousKNormalizedEnergySmallOrder
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
           ∀ (h : UnitCubeEuclideanL2Field d)
             (w : H10Function (openCubeSet (originCube d 0))),
             CubeDirichletDivergenceProblem (originCube d 0) w h →
               ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
                     (2 : ℝ≥0∞) (unitCubeGradientEuclideanL2Field w)) ^ 2 +
-                  ENNReal.ofReal (2 * s.1) *
+                  ENNReal.ofReal (2 * s.val) *
                     (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-                      continuousKSeminormIntegrand s.1
+                      continuousKSeminormIntegrand s.val
                         (unitCubeGradientEuclideanL2Field w) t) ≤
-                (ENNReal.ofReal A) ^ (2 * s.1) *
+                (ENNReal.ofReal A) ^ (2 * s.val) *
                   (((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
                         (2 : ℝ≥0∞) h) ^ 2 +
-                    ENNReal.ofReal (2 * s.1) *
+                    ENNReal.ofReal (2 * s.val) *
                       ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-                        continuousKSeminormIntegrand s.1 h t) := by
+                        continuousKSeminormIntegrand s.val h t) := by
   rcases exists_unitCubeDirichletContinuousKNormalizedEnergyBound d with
     ⟨A, honeA, hbound⟩
   rcases exists_fractionalOrder_normalizedContinuousKFactor_lt

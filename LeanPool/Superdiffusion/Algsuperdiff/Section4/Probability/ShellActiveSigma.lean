@@ -158,13 +158,13 @@ private theorem ae_preimage_cutoffSampleLaw (M : ABKModel d) {s t : Set (ShellSe
         =ᵐ[(cutoffSampleLaw M).toMeasure]
       (Subtype.val : CutoffSample d → ShellSeq d) ⁻¹' t := by
   rw [← map_cutoffSampleLaw_val M] at hst
-  exact (Measure.tendsto_ae_map measurable_subtype_coe.aemeasurable).eventually hst
+  exact (Measure.tendsto_ae_map measurable_subtypeVal.aemeasurable).eventually hst
 
 private theorem measure_preimage_cutoffSampleLaw (M : ABKModel d)
     {s : Set (ShellSeq d)} (hs : MeasurableSet s) :
     (cutoffSampleLaw M).toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) ⁻¹' s)
       = M.P.toMeasure s := by
-  rw [← Measure.map_apply_of_aemeasurable measurable_subtype_coe.aemeasurable hs,
+  rw [← Measure.map_apply_of_aemeasurable measurable_subtypeVal.aemeasurable hs,
     map_cutoffSampleLaw_val]
 
 /-! ## Mutual independence at one shell -/

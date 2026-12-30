@@ -48,7 +48,7 @@ theorem exists_controlled_integral_grid (s : ℕ) :
     exact pow_le_pow_left₀ (Nat.cast_nonneg _) hd _
   have hHpow : (H : ℝ) ^ (Fintype.card ι ^ 3) ≤ Real.exp ((p + 1) * p ^ 3) := by
     apply (pow_le_pow_left₀ (Nat.cast_nonneg H) hH _).trans
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     exact (mul_le_mul_of_nonneg_right hn3 (by linarith)).trans_eq (mul_comm _ _)
   have hK : (K : ℝ) ≤ Real.exp (K : ℝ) :=

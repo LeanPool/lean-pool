@@ -341,6 +341,6 @@ theorem topDensity_nonneg_of_mem_spCone {P : RealForm n (2 * n)} (hP : P ∈ spC
   | smul a x _ hx =>
     change 0 ≤ topDensity ((a : ℝ) • x)
     rw [topDensity_smul]
-    exact mul_nonneg a.2 hx
+    exact mul_nonneg a.val_nonneg hx
 
 end SGPT.Foundations.Analysis.Pending.TopDegreeDensity

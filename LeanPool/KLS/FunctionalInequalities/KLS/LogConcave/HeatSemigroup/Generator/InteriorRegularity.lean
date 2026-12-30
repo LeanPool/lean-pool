@@ -915,15 +915,14 @@ The proof follows this order: localize the density-weighted class and its drift;
 mollify their weak equation; apply Caccioppoli to differences; obtain a Cauchy
 sequence of gradients; pass to the closed operator graph. The weighted L² limit
 is supplied by `localized_toLp_tendsto`. -/
-theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
-    (hνU : (ν : Measure V) = m.tilted (-U)) (hU : ContDiff ℝ 1 U) (u : Lp ℝ 2 (ν : Measure V))
-    (horth : ∀ (f : V → ℝ) (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f),
-      ⟪(adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)
-          ⟨_, hν.toLp_mem_adjointComp_domain m hi hνU hU hf hfc⟩ : Lp ℝ 2 (ν : Measure V)), u⟫ +
-        ⟪((memLp_of_contDiff_hasCompactSupport ν hf hfc).toLp f : Lp ℝ 2 (ν : Measure V)), u⟫ = 0)
-    {χ : V → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) :
+theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal (hνU : (ν : Measure V) = m.tilted
+    (-U)) (hU : ContDiff ℝ 1 U) (u : Lp ℝ 2 (ν : Measure V)) (horth : ∀ (f : V → ℝ) (hf : ContDiff
+    ℝ ∞ f) (hfc : HasCompactSupport f), ⟪(adjointComp (hν.closedWeightedOperator m
+    (ContinuousLinearMap.id ℝ V) hi) ⟨_, hν.toLp_mem_adjointComp_domain m hi hνU hU hf hfc⟩ : Lp ℝ
+    2 (ν : Measure V)), u⟫ + ⟪((memLp_of_contDiff_hasCompactSupport ν hf hfc).toLp f : Lp ℝ 2 (ν :
+    Measure V)), u⟫ = 0) {χ : V → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) :
     (memLp_mul_of_contDiff_hasCompactSupport (ν := ν) hχ hχc u).toLp _ ∈
-      (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain := by
+    (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain := by
   classical
   -- the density, its inverse and their regularity
 
@@ -963,8 +962,8 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   obtain ⟨C₁, hC₁⟩ := (η.continuous.mul (η.continuous.mul
     hρc.continuous)).bounded_above_of_compact_support η.hasCompactSupport.mul_right
   have hwL : MemLp w 2 m := by
-    refine lt_of_le_of_lt (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₁ 0)
-      (le_max_right _ _) u hwm fun x => ?_) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt
+      (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₁ 0) (le_max_right _ _) u hwm fun x => ?_) ?_)
     · have h1 : η x * (η x * tiltedDensity m U x) ≤ max C₁ 0 :=
         (le_abs_self _).trans ((hC₁ x).trans (le_max_left _ _))
       have h2 : 0 ≤ tiltedDensity m U x * ‖(u : V → ℝ) x‖ ^ 2 :=
@@ -980,8 +979,8 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   obtain ⟨C₂, hC₂⟩ := ((η.continuous.mul (η.continuous.mul hρc.continuous)).mul
     (hUc.norm.pow 2)).bounded_above_of_compact_support (η.hasCompactSupport.mul_right.mul_right)
   have hGL : MemLp G 2 m := by
-    refine lt_of_le_of_lt (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₂ 0)
-      (le_max_right _ _) u hGm fun x => ?_) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt
+      (eLpNorm_le_tilted_of_sq_le m hνU (C := max C₂ 0) (le_max_right _ _) u hGm fun x => ?_) ?_)
     · have h1 : η x * (η x * tiltedDensity m U x) * ‖gradient U x‖ ^ 2 ≤ max C₂ 0 :=
         (le_abs_self _).trans ((hC₂ x).trans (le_max_left _ _))
       have h2 : 0 ≤ tiltedDensity m U x * ‖(u : V → ℝ) x‖ ^ 2 :=
@@ -1003,10 +1002,9 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   have hGI : Integrable G m := memLp_one_iff_integrable.mp
     (hGL.mono_exponent_of_measure_support_ne_top hGsupp measure_closedBall_lt_top.ne one_le_two)
   -- the weak equation for `W`
-  have hW : ∀ f : V → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →
-      ∫ x, Laplacian.laplacian f x * W x ∂m =
-        ∫ x, ⟪gradient f x, W x • gradient U x⟫ ∂m + ∫ x, f x * W x ∂m :=
-    fun f hf hfc => hν.integral_laplacian_mul_tiltedDensity_mul m hi hνU hU u horth hf hfc
+  have hW : ∀ f : V → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f → ∫ x, Laplacian.laplacian f x * W x
+    ∂m = ∫ x, ⟪gradient f x, W x • gradient U x⟫ ∂m + ∫ x, f x * W x ∂m := fun f hf hfc =>
+    hν.integral_laplacian_mul_tiltedDensity_mul m hi hνU hU u horth hf hfc
   -- the mollified sequence
 
   -- Mollify the localized weak equation.
@@ -1015,9 +1013,8 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   set H : ℕ → V → V := fun n =>
     (mollifier (V := V) n).normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] G with hH_def
   have hvs : ∀ n, ContDiff ℝ ∞ (v n) := fun n =>
-    HasCompactSupport.contDiff_convolution_left _
-      ((mollifier (V := V) n).hasCompactSupport_normed (μ := m))
-      (mollifier (V := V) n).contDiff_normed hwI.locallyIntegrable
+    HasCompactSupport.contDiff_convolution_left _ ((mollifier (V := V) n).hasCompactSupport_normed
+      (μ := m)) (mollifier (V := V) n).contDiff_normed hwI.locallyIntegrable
   have hv1 : ∀ n, ContDiff ℝ 1 (v n) := fun n => (hvs n).of_le (WithTop.coe_le_coe.mpr le_top)
   have hvd : ∀ n, Differentiable ℝ (v n) := fun n => (hv1 n).differentiable one_ne_zero
   have hHc : ∀ n, Continuous (H n) := fun n => continuous_convolution _ hGI.locallyIntegrable
@@ -1028,8 +1025,7 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   have hHconv : Tendsto (fun n => eLpNorm (H n - G) 2 m) atTop (𝓝 0) :=
     tendsto_eLpNorm_convolution_sub tendsto_mollifier_rOut hGL
   -- the mollified weak equation, and its version for differences
-  have hmoll : ∀ n (g : V → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g →
-      tsupport g ⊆ tsupport χ →
+  have hmoll : ∀ n (g : V → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ tsupport χ →
       ∫ x, Laplacian.laplacian g x * v n x ∂m =
         ∫ x, ⟪gradient g x, H n x⟫ ∂m + ∫ x, g x * v n x ∂m := fun n g hg hgc hgs =>
     integral_laplacian_mul_convolution_eq m hW η le_rfl hwI hGI (mollifier (V := V) n)
@@ -1131,8 +1127,7 @@ theorem toLp_mul_mem_closedWeightedOperator_domain_of_orthogonal
   have hxa : Tendsto (fun n => (htest n).memLp.toLp (gfun n)) atTop
       (𝓝 ((memLp_mul_of_contDiff_hasCompactSupport (ν := ν) hχ hχc u).toLp _)) := by
     exact localized_toLp_tendsto m hνU hχ hχc u (fun n => (htest n).memLp) hgu
-      (fun x hx => by rw [image_eq_zero_of_notMem_tsupport hx, zero_mul])
-      hM₅0 hM₅ hρle hvconv
+      (fun x hx => by rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]) hM₅0 hM₅ hρle hvconv
   obtain ⟨hmem', -⟩ := exists_mem_domain_apply_eq_of_tendsto
     (hν.closedWeightedOperator_isClosed m (ContinuousLinearMap.id ℝ V) hi) hmem hxa hb
   exact hmem'

@@ -59,9 +59,9 @@ def IsTypicalBox (μ : PtNorm 1) (τ δ ε : ℝ) (N r₃ r₄ : ℕ) (s : Verte
         (τ + δ) * (l1Dist u w : ℝ) ≤ walkCost ω γ) ∧
   (∀ u ∈ patBox N r₃ s, ∀ w ∈ patBox N r₃ s,
       (∀ γ : (latticeGraph 1).Walk u w, WalkIn (patBox N r₄ s) γ →
-        (1 - ε) * μ.1 (point w - point u) - N ≤ walkCost ω γ) ∧
+        (1 - ε) * μ.val (point w - point u) - N ≤ walkCost ω γ) ∧
       ∃ γ : (latticeGraph 1).Walk u w, WalkIn (patBox N r₄ s) γ ∧
-        (walkCost ω γ : ℝ) ≤ (1 + ε) * μ.1 (point w - point u) + N)
+        (walkCost ω γ : ℝ) ≤ (1 + ε) * μ.val (point w - point u) + N)
 
 /-- Typical box, unbounded case of [Jacquet 2204.02021, §2.1] (items (i)–(iii)), with box-restricted
 times: from the centre every vertex of `B₂` is reached inside `B₃` within `a N`, no vertex of `∂B₃`

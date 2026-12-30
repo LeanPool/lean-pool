@@ -104,7 +104,7 @@ lemma largestKSum_le [Fintype ι] {x : ι → ℝ} {k : ℕ} {c : ℝ} (hk : k �
   obtain ⟨t, _, ht⟩ :=
     Finset.exists_subset_card_eq (show k ≤ (univ : Finset ι).card by simpa using hk)
   have : Nonempty {s : Finset ι // s.card = k} := ⟨t, ht⟩
-  exact ciSup_le fun s => h s s.2
+  exact ciSup_le fun s => h s s.property
 
 /-- Reindexing the entries of `x` along any equivalence `e : κ ≃ ι` leaves the largest sum of `k`
 entries unchanged: the `k`-element subsets of the two index types are in bijection via `e`. -/
@@ -155,8 +155,9 @@ lemma majorize_iff_forall_largestKSum {x y : ι → ℝ} :
     rcases le_or_gt k (Fintype.card ι) with hk | hk
     · exact largestKSum_le hk fun s hs => hs ▸ h s
     · have : IsEmpty {s : Finset ι // s.card = k} := ⟨fun s => by
-        have h1 : s.1.card ≤ Fintype.card ι := by simpa using Finset.card_le_card s.1.subset_univ
-        have h2 : s.1.card = k := s.2
+        have h1 : s.val.card ≤ Fintype.card ι := by
+          simpa using Finset.card_le_card s.val.subset_univ
+        have h2 : s.val.card = k := s.property
         omega⟩
       have hz : ∀ z : ι → ℝ, largestKSum z k = 0 := fun z => Real.iSup_of_isEmpty _
       exact le_of_eq ((hz x).trans (hz y).symm)
@@ -291,7 +292,7 @@ lemma Majorize.card_filter_ne_zero_le {x y : ι → ℝ}
       rw [mem_filter] at hi
       by_contra hit0
       exact hi.2 (hzero i (Finset.mem_compl.mpr hit0))
-    exact (Finset.card_le_card hsub).trans_eq t0.2
+    exact (Finset.card_le_card hsub).trans_eq t0.property
   refine key _ ?_ (le_antisymm ?_ ?_)
   · simpa using Finset.card_filter_le (univ : Finset ι) _
   · -- `largestKSum y |supp x| ≤ ∑ y`: every subset sum of a nonnegative vector is at most the total
@@ -632,7 +633,7 @@ omit [Fintype ι] in
 lemma largestKSum_zero [Finite ι] (x : ι → ℝ) : largestKSum x 0 = 0 := by
   have : Nonempty {s : Finset ι // s.card = 0} := ⟨⟨∅, Finset.card_empty⟩⟩
   refine le_antisymm (ciSup_le fun s => ?_) ?_
-  · rw [Finset.card_eq_zero.mp s.2]; simp
+  · rw [Finset.card_eq_zero.mp s.property]; simp
   · simpa using sum_le_largestKSum x (∅ : Finset ι)
 
 /-- The largest sum of `k` entries is `0` once `k` exceeds the dimension, since no `k`-subset
@@ -640,8 +641,9 @@ exists. -/
 lemma largestKSum_eq_zero (x : ι → ℝ) {k : ℕ} (h : Fintype.card ι < k) :
     largestKSum x k = 0 := by
   have : IsEmpty {s : Finset ι // s.card = k} := ⟨fun s => by
-    have h1 : s.1.card ≤ Fintype.card ι := by simpa using Finset.card_le_card s.1.subset_univ
-    have h2 : s.1.card = k := s.2
+    have h1 : s.val.card ≤ Fintype.card ι := by
+          simpa using Finset.card_le_card s.val.subset_univ
+    have h2 : s.val.card = k := s.property
     omega⟩
   exact Real.iSup_of_isEmpty _
 
@@ -655,7 +657,7 @@ lemma largestKSum_attained (x : ι → ℝ) {k : ℕ} (hk : k ≤ Fintype.card �
   have : Nonempty {s : Finset ι // s.card = k} := ⟨t0, ht0⟩
   obtain ⟨s0, hs0max⟩ :=
     Finite.exists_max (fun s : {s : Finset ι // s.card = k} => ∑ i ∈ (s : Finset ι), x i)
-  exact ⟨s0, s0.2, le_antisymm (ciSup_le fun s => hs0max s)
+  exact ⟨s0, s0.property, le_antisymm (ciSup_le fun s => hs0max s)
     (le_ciSup (bddAbove_range_subtype_sum x k) s0)⟩
 
 /-- The conjugacy is *tight*: for `1 ≤ k ≤ card`, the bound

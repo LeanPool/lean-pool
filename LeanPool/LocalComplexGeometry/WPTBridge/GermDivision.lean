@@ -110,7 +110,6 @@ theorem coe_remainderPolynomialGerm_ofFunction {n d : ℕ}
         apply Finset.sum_congr rfl
         intro i _
         simp only [terms, Filter.Germ.coe_mul, Filter.Germ.coe_pow]
-        congr 1
     _ = ((∑ i : Fin d, terms i) :
         ComplexEuclidean (n + 1) → ℂ) :=
       (functionGerm_coe_fin_sum terms).symm
@@ -243,7 +242,6 @@ theorem exists_preparedGermDivision {n d : ℕ}
   simp only [Filter.Germ.coe_add, Filter.Germ.coe_mul] at hgerm
   rw [hsum] at hgerm
   convert hgerm using 1
-  congr 1
 
 /-- Germ-level uniqueness.  In particular, the quotient and coefficient
 germs do not depend on any analytic representatives used to construct them. -/

@@ -122,7 +122,7 @@ theorem annealedCubeBlockQuadratic_nonneg_actual [NeZero d] (M : ABKModel d)
     rw [blockVecDot_blockDiag_smul_one_vecDot]
     have h1 : (0 : ℝ) ≤ vecDot V.1 V.1 := vecNormSq_nonneg V.1
     have h2 : (0 : ℝ) ≤ vecDot V.2 V.2 := vecNormSq_nonneg V.2
-    have h3 : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+    have h3 : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
     have h4 : (0 : ℝ) ≤ ((Annealed.sigmaBar M L : ℝ))⁻¹ := (inv_pos.2 h3).le
     positivity
   linarith

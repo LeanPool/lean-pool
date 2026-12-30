@@ -36,17 +36,17 @@ theorem continuous_collapse : Continuous (collapse : X × unitInterval → Unifo
       {p | 0 < p.2.val} := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hx : Continuous (fun p : {p : X × unitInterval | 0 < p.2.val} ↦ p.val.1) :=
-      continuous_fst.comp continuous_subtype_val
+      continuous_fst.comp continuous_subtypeVal
     have ht : Continuous (fun p : {p : X × unitInterval | 0 < p.2.val} ↦
         (⟨p.val.2.val, p.property, p.val.2.property.2⟩ : ConeHeight)) :=
-      (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).subtype_mk _
+      (continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)).subtype_mk _
     convert continuous_of.comp (hx.prodMk ht) using 1
     · funext p
       exact dite_eq_left p.property
   rw [continuous_iff_continuousAt]
   intro p
   have hheight : Continuous (fun p : X × unitInterval ↦ p.2.val) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   by_cases hp : 0 < p.2.val
   · exact (hpositive p hp).continuousAt ((isOpen_lt continuous_const hheight).mem_nhds hp)
   · have ht : p.2 = 0 := Subtype.ext (le_antisymm (not_lt.mp hp) p.2.property.1)

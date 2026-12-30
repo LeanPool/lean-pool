@@ -57,19 +57,19 @@ theorem contourIntegral_eq_zero_of_diffContOnCl_smoothJordan
   have hinward_cont : Continuous inward := by
     dsimp only [inward]
     exact
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
         (Omega.boundaryParam_contDiff.continuous.comp
-          (continuous_subtype_val.comp continuous_snd))).add
-        ((continuous_subtype_val.comp continuous_fst).smul continuous_const)
+          (continuous_subtypeVal.comp continuous_snd))).add
+        ((continuous_subtypeVal.comp continuous_fst).smul continuous_const)
   let J : R × T → ℂ := fun x =>
     ((1 - (x.1 : ℝ)) • deriv Omega.boundaryParam x.2) *
       f (inward x)
   have hJ : Continuous J := by
     dsimp only [J]
     apply Continuous.mul
-    · exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+    · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
         ((Omega.boundaryParam_contDiff.continuous_deriv (by norm_num)).comp
-          (continuous_subtype_val.comp continuous_snd))
+          (continuous_subtypeVal.comp continuous_snd))
     · exact hf.continuousOn.comp_continuous hinward_cont hinward_mem
   let H : R → C(T, ℂ) := fun r =>
     ⟨fun t => J (r, t), hJ.comp (continuous_const.prodMk continuous_id)⟩

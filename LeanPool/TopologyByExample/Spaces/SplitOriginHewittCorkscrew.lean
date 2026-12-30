@@ -331,7 +331,7 @@ theorem t2Space : T2Space Space := by
           ext w
           cases b <;> simp [U]
         rw [heq]
-        exact hU₀.preimage continuous_subtype_val
+        exact hU₀.preimage continuous_subtypeVal
       · intro hpos
         cases b
         · simp [U] at hpos
@@ -359,7 +359,7 @@ theorem t2Space : T2Space Space := by
           exact Or.inr ⟨w, hmem, rfl⟩
         · simp [U] at hneg
     have hV_open : IsOpen V :=
-      isOpenEmbedding_old.isOpenMap _ (hV₀.preimage continuous_subtype_val)
+      isOpenEmbedding_old.isOpenMap _ (hV₀.preimage continuous_subtypeVal)
     refine ⟨U, V, hU_open, hV_open, mem_insert _ _, ⟨z, hzV₀, rfl⟩, ?_⟩
     refine disjoint_left.mpr fun w hwU hwV ↦ ?_
     obtain ⟨v, hv, rfl⟩ := hwV
@@ -395,7 +395,7 @@ theorem t2Space : T2Space Space := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
         · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp [U₁]
           rw [heq]
-          exact hV₁.preimage continuous_subtype_val
+          exact hV₁.preimage continuous_subtypeVal
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₁ hw, rfl⟩⟩
         · intro h
@@ -404,7 +404,7 @@ theorem t2Space : T2Space Space := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
         · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp [U₂]
           rw [heq]
-          exact hV₂.preimage continuous_subtype_val
+          exact hV₂.preimage continuous_subtypeVal
         · intro h
           simp [U₂] at h
         · intro _
@@ -430,7 +430,7 @@ theorem t2Space : T2Space Space := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
         · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp [U₁]
           rw [heq]
-          exact hV₁.preimage continuous_subtype_val
+          exact hV₁.preimage continuous_subtypeVal
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₁ hw, rfl⟩⟩
         · intro h
@@ -439,7 +439,7 @@ theorem t2Space : T2Space Space := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
         · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp [U₂]
           rw [heq]
-          exact hV₂.preimage continuous_subtype_val
+          exact hV₂.preimage continuous_subtypeVal
         · intro h
           simp [U₂] at h
         · intro _
@@ -656,14 +656,14 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
     refine continuous_iff_continuousAt.mpr fun t ↦ ?_
     by_cases ht : 0 < (t : ℝ)
     · have hopen_I : IsOpen ({s : unitInterval | 0 < (s : ℝ)}) :=
-        isOpen_lt continuous_const continuous_subtype_val
+        isOpen_lt continuous_const continuous_subtypeVal
       have hcont_on : ContinuousOn γfun {s : unitInterval | 0 < (s : ℝ)} := by
         refine continuousOn_iff_continuous_domRestrict.mpr ?_
         have hplane : Continuous (fun s : {s : unitInterval // 0 < (s : ℝ)} ↦
             (((s.val : ℝ) * x, 2 + (s.val : ℝ) * y) : ℝ × ℝ)) :=
-          ((continuous_subtype_val.comp continuous_subtype_val).mul continuous_const).prodMk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).mul continuous_const).prodMk
             (continuous_const.add
-              ((continuous_subtype_val.comp continuous_subtype_val).mul continuous_const))
+              ((continuous_subtypeVal.comp continuous_subtypeVal).mul continuous_const))
         have hniem : Continuous (fun s : {s : unitInterval // 0 < (s : ℝ)} ↦
             Niemytzki.ofPlane ((s.val : ℝ) * x, 2 + (s.val : ℝ) * y)) := by
           refine continuous_iff_continuousAt.mpr fun s ↦ ?_
@@ -698,7 +698,7 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
       let c : ℝ := min (δ / x) (δ / y)
       have hc : 0 < c := lt_min (div_pos hδ hx0) (div_pos hδ hy0)
       have hopen_small : IsOpen ({s : unitInterval | (s : ℝ) < c}) :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       filter_upwards [hopen_small.mem_nhds (show (t : ℝ) < c by rw [ht0]; exact hc)] with s hs
       change γfun s ∈ W
       dsimp only [γfun]
@@ -779,14 +779,14 @@ private theorem joinedIn_negOrigin_quadNeg {O : Set Space}
     refine continuous_iff_continuousAt.mpr fun t ↦ ?_
     by_cases ht : 0 < (t : ℝ)
     · have hopen_I : IsOpen ({s : unitInterval | 0 < (s : ℝ)}) :=
-        isOpen_lt continuous_const continuous_subtype_val
+        isOpen_lt continuous_const continuous_subtypeVal
       have hcont_on : ContinuousOn γfun {s : unitInterval | 0 < (s : ℝ)} := by
         refine continuousOn_iff_continuous_domRestrict.mpr ?_
         have hplane : Continuous (fun s : {s : unitInterval // 0 < (s : ℝ)} ↦
             (((s.val : ℝ) * x, 2 - (s.val : ℝ) * y) : ℝ × ℝ)) :=
-          ((continuous_subtype_val.comp continuous_subtype_val).mul continuous_const).prodMk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).mul continuous_const).prodMk
             (continuous_const.sub
-              ((continuous_subtype_val.comp continuous_subtype_val).mul continuous_const))
+              ((continuous_subtypeVal.comp continuous_subtypeVal).mul continuous_const))
         have hniem : Continuous (fun s : {s : unitInterval // 0 < (s : ℝ)} ↦
             Niemytzki.ofPlane ((s.val : ℝ) * x, 2 - (s.val : ℝ) * y)) := by
           refine continuous_iff_continuousAt.mpr fun s ↦ ?_
@@ -818,7 +818,7 @@ private theorem joinedIn_negOrigin_quadNeg {O : Set Space}
       let c : ℝ := min (δ / x) (δ / y)
       have hc : 0 < c := lt_min (div_pos hδ hx0) (div_pos hδ hy0)
       have hopen_small : IsOpen ({s : unitInterval | (s : ℝ) < c}) :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       filter_upwards [hopen_small.mem_nhds (show (t : ℝ) < c by rw [ht0]; exact hc)] with s hs
       change γfun s ∈ W
       dsimp only [γfun]
@@ -919,7 +919,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
         { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
             (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
           continuous_toFun := γ.continuous.comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by simp
           target' := by simp }
       exact ⟨δ, fun s ↦ hγ _⟩
@@ -956,7 +956,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
         { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
             (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
           continuous_toFun := γ.continuous.comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by simp
           target' := by simp }
       exact ⟨δ, fun s ↦ hγ _⟩

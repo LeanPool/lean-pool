@@ -435,15 +435,15 @@ theorem finite_parallel_classes_in_similarity_class (hS : IsSurface S) {s t : S}
     choose! α_map hα_map using hsim_to_star
     have hcuff := cuff_statement.{u} S hS
     have : Fintype (cuffs S) := hcuff.2.1.fintype
-    have hφ_ex : ∀ C : cuffs S, ∃ φ : Circle ≃ₜ C.1, True := by
+    have hφ_ex : ∀ C : cuffs S, ∃ φ : Circle ≃ₜ C.val, True := by
       intro C
-      obtain ⟨φ⟩ := hcuff.2.2 C.1 C.2
+      obtain ⟨φ⟩ := hcuff.2.2 C.val C.property
       exact ⟨φ, trivial⟩
     choose φ_cuff _ using hφ_ex
     let cuffImg (α : S ≃ₜ S) (C : cuffs S) : cuffs S :=
-      ⟨α '' C.1, image_cuff_mem_cuffs α C.2⟩
+      ⟨α '' C.val, image_cuff_mem_cuffs α C.property⟩
     let circleAct (α : S ≃ₜ S) (C : cuffs S) : Circle ≃ₜ Circle :=
-      ((φ_cuff C).trans (α.image C.1)).trans (φ_cuff (cuffImg α C)).symm
+      ((φ_cuff C).trans (α.image C.val)).trans (φ_cuff (cuffImg α C)).symm
     let SigType := (cuffs S → cuffs S × Bool) × Bool
     let sig (F : Set S) : SigType :=
       (fun C => (cuffImg (α_map F) C,
@@ -506,37 +506,37 @@ theorem finite_parallel_classes_in_similarity_class (hS : IsSurface S) {s t : S}
             PreservesCircleOrientation ((circleAct α₁ C').trans (circleAct α₂ C').symm) :=
           preservesCircleOrientation_trans_symm_of_iff horient_iff
         set h₀ := (circleAct α₁ C').trans (circleAct α₂ C').symm
-        have hh₀_val : ∀ z : Circle, (φ_cuff C' (h₀ z)).1 = α (φ_cuff C' z).1 := by
+        have hh₀_val : ∀ z : Circle, (φ_cuff C' (h₀ z)).val = α (φ_cuff C' z).val := by
           intro z
-          have h1 : (φ_cuff (cuffImg α₁ C') (circleAct α₁ C' z)).1 = α₁ (φ_cuff C' z).1 := by
+          have h1 : (φ_cuff (cuffImg α₁ C') (circleAct α₁ C' z)).val = α₁ (φ_cuff C' z).val := by
             simp [circleAct, Homeomorph.trans_apply]
           have h2 : ∀ w : Circle,
-              (φ_cuff (cuffImg α₂ C') w).1 = α₂ (φ_cuff C' ((circleAct α₂ C').symm w)).1 := by
+              (φ_cuff (cuffImg α₂ C') w).val = α₂ (φ_cuff C' ((circleAct α₂ C').symm w)).val := by
             intro w
             have hw := (φ_cuff (cuffImg α₂ C')).apply_symm_apply
-              ((α₂.image C'.1) (φ_cuff C' ((circleAct α₂ C').symm w)))
+              ((α₂.image C'.val) (φ_cuff C' ((circleAct α₂ C').symm w)))
             have hact : circleAct α₂ C' ((circleAct α₂ C').symm w) = w :=
               (circleAct α₂ C').apply_symm_apply w
-            have hact' : (φ_cuff (cuffImg α₂ C') (circleAct α₂ C' ((circleAct α₂ C').symm w))).1 =
-                α₂ (φ_cuff C' ((circleAct α₂ C').symm w)).1 := by
+            have hact' : (φ_cuff (cuffImg α₂ C') (circleAct α₂ C' ((circleAct α₂ C').symm w))).val =
+                α₂ (φ_cuff C' ((circleAct α₂ C').symm w)).val := by
               simp [circleAct, Homeomorph.trans_apply]
             rw [hact] at hact'
             exact hact'
           have h_same_φ : ∀ w : Circle,
-              (φ_cuff (cuffImg α₂ C') w).1 = (φ_cuff (cuffImg α₁ C') w).1 := by
+              (φ_cuff (cuffImg α₂ C') w).val = (φ_cuff (cuffImg α₁ C') w).val := by
             intro w
             rw [hD_eq]
           have h3 := h2 (circleAct α₁ C' z)
           rw [h_same_φ, h1] at h3
-          change (φ_cuff C' ((circleAct α₂ C').symm (circleAct α₁ C' z))).1 =
-            α₂.symm (α₁ (φ_cuff C' z).1)
+          change (φ_cuff C' ((circleAct α₂ C').symm (circleAct α₁ C' z))).val =
+            α₂.symm (α₁ (φ_cuff C' z).val)
           exact ((α₂.symm_apply_eq).mpr h3).symm
         let ψ : Circle ≃ₜ Circle := (φ_cuff C').trans φ.symm
         let h_final : Circle ≃ₜ Circle := ψ.symm.trans (h₀.trans ψ)
         refine ⟨h_final, PreservesCircleOrientation.conj h₀_orient ψ, fun x => ?_⟩
-        have hx1 : (φ_cuff C' (ψ.symm x)).1 = (φ x).1 := by
+        have hx1 : (φ_cuff C' (ψ.symm x)).val = (φ x).val := by
           simp [ψ]
-        have hx2 : (φ (h_final x)).1 = (φ_cuff C' (h₀ (ψ.symm x))).1 := by
+        have hx2 : (φ (h_final x)).val = (φ_cuff C' (h₀ (ψ.symm x))).val := by
           simp [h_final, ψ, Homeomorph.trans_apply]
         rw [hx2, hh₀_val, hx1]
       exact theorem_3_2_claim_1 α hS hne hF₀.1 hb hF₀.2.1 hl hα_img h_ends.1 h_ends.2 h_null
@@ -628,8 +628,8 @@ theorem exists_cut_arc_surface (hS : IsSurface S) {F : Set S} {s t : S}
   have hneW : sW ≠ tW := fun h => hne (congrArg Subtype.val h)
   have hbW : FW ∩ bd W = {sW, tW} := by
     ext y
-    have hy_bd : y ∈ bd W ↔ y.1 ∈ bd S := mem_bd_sub hW.2
-    have hy_F := Set.ext_iff.mp hb y.1
+    have hy_bd : y ∈ bd W ↔ y.val ∈ bd S := mem_bd_sub hW.2
+    have hy_F := Set.ext_iff.mp hb y.val
     simp only [FW, mem_inter_iff, mem_insert_iff, mem_singleton_iff, mem_preimage,
       hy_bd, Subtype.ext_iff, sW, tW]
     simpa using hy_F
@@ -644,7 +644,7 @@ theorem exists_cut_arc_surface (hS : IsSurface S) {F : Set S} {s t : S}
   let Y : Type u := YW ⊕ ↥Wᶜ
   let ψ : Y → S := Sum.elim (Subtype.val ∘ ψW) Subtype.val
   refine ⟨Y, inferInstance, ψ, isSurface_sum hYW hWc_surf, ?_⟩
-  refine ⟨continuous_sum_dom.mpr ⟨continuous_subtype_val.comp hψW.1, continuous_subtype_val⟩,
+  refine ⟨continuous_sum_dom.mpr ⟨continuous_subtypeVal.comp hψW.1, continuous_subtypeVal⟩,
     ?_, ?_, ?_, ?_⟩
   · intro x
     by_cases hx : x ∈ W
@@ -655,11 +655,11 @@ theorem exists_cut_arc_surface (hS : IsSurface S) {F : Set S} {s t : S}
     · congr 1
       exact hψW.2.2.1 hy₁ hy₂ (Subtype.ext heq)
     · exfalso
-      change (ψW y₁).1 = y₂.1 at heq
-      exact y₂.2 (heq ▸ (ψW y₁).2)
+      change (ψW y₁).val = y₂.val at heq
+      exact y₂.property (heq ▸ (ψW y₁).property)
     · exfalso
-      change y₁.1 = (ψW y₂).1 at heq
-      exact y₁.2 (heq.symm ▸ (ψW y₂).2)
+      change y₁.val = (ψW y₂).val at heq
+      exact y₁.property (heq.symm ▸ (ψW y₂).property)
     · congr 1
       exact Subtype.ext heq
   · intro x hx
@@ -677,13 +677,13 @@ theorem exists_cut_arc_surface (hS : IsSurface S) {F : Set S} {s t : S}
       · simp only [ψ, Sum.elim_inr, mem_preimage, mem_singleton_iff, mem_image, reduceCtorEq,
           and_false, exists_false, iff_false]
         intro hzx
-        exact z.2 (hzx ▸ hxW)
+        exact z.property (hzx ▸ hxW)
     rw [hpre_eq, ncard_image_of_injective _ Sum.inl_injective]
     exact hψW.2.2.2.1 ⟨x, hxW⟩ hx
   · rintro (y | z) hy
     · exact mem_bd_inl (hψW.2.2.2.2 hy)
     · exfalso
-      exact z.2 (hsub hy)
+      exact z.property (hsub hy)
 
 /-- A compact line `L` disjoint from `F` lifts along a cutting `ψ : Y → S` to a line `ψ ⁻¹' L`
 whose ends map to the ends of `L`. -/
@@ -698,23 +698,23 @@ theorem IsLineWithEnds.preimage_cutting {Y : Type u} [TopologicalSpace Y]
   have hL_cl : IsClosed L := hl.isCompact.isClosed
   have hK_cl : IsClosed (ψ ⁻¹' L) := hL_cl.preimage hψ.1
   have : CompactSpace (ψ ⁻¹' L) := isCompact_iff_compactSpace.mp hK_cl.isCompact
-  let g : (ψ ⁻¹' L) → L := fun y => ⟨ψ y.1, y.2⟩
-  have hg_cont : Continuous g := (hψ.1.comp continuous_subtype_val).subtype_mk _
+  let g : (ψ ⁻¹' L) → L := fun y => ⟨ψ y.val, y.property⟩
+  have hg_cont : Continuous g := (hψ.1.comp continuous_subtypeVal).subtype_mk _
   have hg_inj : Injective g := by
     intro a b hab
     apply Subtype.ext
-    exact hψ.2.2.1 (hLF _ a.2) (hLF _ b.2) (congrArg Subtype.val hab)
+    exact hψ.2.2.1 (hLF _ a.property) (hLF _ b.property) (congrArg Subtype.val hab)
   have hg_surj : Surjective g := by
     rintro ⟨x, hx⟩
     obtain ⟨y, rfl⟩ := hψ.2.1 x
     exact ⟨⟨y, hx⟩, rfl⟩
   let eKL : (ψ ⁻¹' L) ≃ₜ L :=
     hg_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g ⟨hg_inj, hg_surj⟩)
-  have heKL : ∀ y : ψ ⁻¹' L, (eKL y).1 = ψ y.1 := fun _ => rfl
+  have heKL : ∀ y : ψ ⁻¹' L, (eKL y).val = ψ y.val := fun _ => rfl
   obtain ⟨f, hf0, hf1⟩ := hl
   let f' : unitInterval ≃ₜ (ψ ⁻¹' L) := f.trans eKL.symm
-  let u' : Y := (f' 0).1
-  let v' : Y := (f' 1).1
+  let u' : Y := (f' 0).val
+  let v' : Y := (f' 1).val
   have hu' : ψ u' = u := by
     have := heKL (f' 0)
     simp only [f', Homeomorph.trans_apply, Homeomorph.apply_symm_apply] at this
@@ -1232,7 +1232,7 @@ theorem _root_.GraphMinor.Surface.CurveTracesWalk.range_subset_U {Γ : Drawing S
   | cons hlink _ _ φ _ _ hconcat ih =>
     rcases hconcat with ⟨t₀, _, _, _, _, _, hle, hge⟩
     rintro _ ⟨x, rfl⟩
-    rcases le_total x.1 t₀.1 with hx | hx
+    rcases le_total x.val t₀.val with hx | hx
     · exact Γ.closure_subset_U hlink.1 (hle x hx)
     · exact ih (hge x hx)
 
@@ -1248,51 +1248,51 @@ theorem isLink_joinedIn_closure {Γ : Drawing S} {e : Set S} {u v : S}
   rcases Γ.edge_cond e hlink.1 with ⟨a, b, _, _, f, _, _⟩ | ⟨a, _, ⟨f⟩⟩
   · let p0 : Path (f.symm ⟨u, hu⟩) (f.symm ⟨v, hv⟩) :=
       { toContinuousMap :=
-          ⟨fun t => ⟨(1 - t.1) * (f.symm ⟨u, hu⟩).1 + t.1 * (f.symm ⟨v, hv⟩).1,
-            convex_Icc (0 : ℝ) 1 (f.symm ⟨u, hu⟩).2 (f.symm ⟨v, hv⟩).2
-              (sub_nonneg.mpr t.2.2) t.2.1 (sub_add_cancel 1 t.1)⟩, by fun_prop⟩
+          ⟨fun t => ⟨(1 - t.val) * (f.symm ⟨u, hu⟩).val + t.val * (f.symm ⟨v, hv⟩).val,
+            convex_Icc (0 : ℝ) 1 (f.symm ⟨u, hu⟩).property (f.symm ⟨v, hv⟩).property
+              (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel 1 t.val)⟩, by fun_prop⟩
         source' := by ext; simp
         target' := by ext; simp }
     let p : Path u v :=
       { toContinuousMap :=
-          ⟨fun t => (f (p0 t)).1, continuous_subtype_val.comp (f.continuous.comp p0.continuous)⟩
+          ⟨fun t => (f (p0 t)).val, continuous_subtypeVal.comp (f.continuous.comp p0.continuous)⟩
         source' := by
-          change (f (p0 0)).1 = u
+          change (f (p0 0)).val = u
           rw [p0.source, f.apply_symm_apply]
         target' := by
-          change (f (p0 1)).1 = v
+          change (f (p0 1)).val = v
           rw [p0.target, f.apply_symm_apply] }
-    exact ⟨p, fun t => (f (p0 t)).2⟩
+    exact ⟨p, fun t => (f (p0 t)).property⟩
   · have hpc : IsPathConnected (closure e) := by
       have hIcc : IsPathConnected (Icc (0 : ℝ) 1) :=
         (convex_Icc (0 : ℝ) 1).isPathConnected ⟨0, left_mem_Icc.mpr zero_le_one⟩
-      have himg : (fun t : ℝ => (f (ee t)).1) '' Icc 0 1 = closure e := by
+      have himg : (fun t : ℝ => (f (ee t)).val) '' Icc 0 1 = closure e := by
         ext x
         constructor
         · rintro ⟨t, _, rfl⟩
-          exact (f _).2
+          exact (f _).property
         · intro hx
           obtain ⟨t, ht, ht_eq⟩ := exists_param (f.symm ⟨x, hx⟩)
           refine ⟨t, Ico_subset_Icc_self ht, ?_⟩
-          change (f (ee t)).1 = x
+          change (f (ee t)).val = x
           rw [ht_eq, f.apply_symm_apply]
       rw [← himg]
-      exact hIcc.image (continuous_subtype_val.comp (f.continuous.comp continuous_ee))
+      exact hIcc.image (continuous_subtypeVal.comp (f.continuous.comp continuous_ee))
     exact hpc.joinedIn u hu v hv
 
 /-- Concatenation of two curves `φ₁, φ₂ : Curve S` with `φ₁ 1 = φ₂ 0` at `t₀ = 1/2`. -/
 noncomputable def concatCurves (φ₁ φ₂ : Curve S) (h : φ₁ 1 = φ₂ 0) : Curve S where
   toFun x :=
-    if x.1 ≤ 1 / 2 then φ₁ (projIcc 0 1 zero_le_one (2 * x.1))
-    else φ₂ (projIcc 0 1 zero_le_one (2 * x.1 - 1))
+    if x.val ≤ 1 / 2 then φ₁ (projIcc 0 1 zero_le_one (2 * x.val))
+    else φ₂ (projIcc 0 1 zero_le_one (2 * x.val - 1))
   continuous_toFun := by
-    refine Continuous.if_le ?_ ?_ continuous_subtype_val continuous_const (fun x hx => ?_)
+    refine Continuous.if_le ?_ ?_ continuous_subtypeVal continuous_const (fun x hx => ?_)
     · exact φ₁.continuous.comp (continuous_projIcc.comp (by fun_prop))
     · exact φ₂.continuous.comp (continuous_projIcc.comp (by fun_prop))
-    · have hp1 : projIcc 0 1 zero_le_one (2 * x.1) = 1 := by
-        ext; change max (0 : ℝ) (min 1 (2 * x.1)) = 1; rw [hx]; norm_num
-      have hp0 : projIcc 0 1 zero_le_one (2 * x.1 - 1) = 0 := by
-        ext; change max (0 : ℝ) (min 1 (2 * x.1 - 1)) = 0; rw [hx]; norm_num
+    · have hp1 : projIcc 0 1 zero_le_one (2 * x.val) = 1 := by
+        ext; change max (0 : ℝ) (min 1 (2 * x.val)) = 1; rw [hx]; norm_num
+      have hp0 : projIcc 0 1 zero_le_one (2 * x.val - 1) = 0 := by
+        ext; change max (0 : ℝ) (min 1 (2 * x.val - 1)) = 0; rw [hx]; norm_num
       rw [hp1, hp0, h]
 
 /-- Every walk `W : GraphWalk Γ.toGraph u v` is traced by some curve `φ : Curve S` in the sense of
@@ -1335,17 +1335,17 @@ theorem exists_curveTracesWalk {Γ : Drawing S} {u v : S} (W : GraphWalk Γ.toGr
         rw [hp]
         exact hφ₂1
       · intro x hx
-        change (if x.1 ≤ 1 / 2 then _ else _) ∈ closure e
-        have hx' : x.1 ≤ 1 / 2 := hx
+        change (if x.val ≤ 1 / 2 then _ else _) ∈ closure e
+        have hx' : x.val ≤ 1 / 2 := hx
         simp only [hx', ↓reduceIte]
         exact hp₁ _
       · intro x hx
-        change (if x.1 ≤ 1 / 2 then _ else _) ∈ range φ₂
-        by_cases hx' : x.1 ≤ 1 / 2
-        · have h_eq : x.1 = 1 / 2 := le_antisymm hx' hx
+        change (if x.val ≤ 1 / 2 then _ else _) ∈ range φ₂
+        by_cases hx' : x.val ≤ 1 / 2
+        · have h_eq : x.val = 1 / 2 := le_antisymm hx' hx
           simp only [hx', ↓reduceIte]
-          have hp : projIcc 0 1 zero_le_one (2 * x.1) = 1 := by
-            ext; change max (0 : ℝ) (min 1 (2 * x.1)) = 1; rw [h_eq]; norm_num
+          have hp : projIcc 0 1 zero_le_one (2 * x.val) = 1 := by
+            ext; change max (0 : ℝ) (min 1 (2 * x.val)) = 1; rw [h_eq]; norm_num
           rw [hp, h12]
           exact mem_range_self 0
         · simp only [hx', ↓reduceIte]
@@ -1473,24 +1473,24 @@ theorem CurvesHomotopicIn.trans {Z : Set S} {φ₀ φ₁ φ₂ : Curve S}
   rcases h₁ with ⟨ψ₁, hZ₁, h₁0, h₁1, h₁y0, h₁y0', h₁y1, h₁y1'⟩
   rcases h₂ with ⟨ψ₂, hZ₂, h₂0, h₂1, h₂y0, h₂y0', h₂y1, h₂y1'⟩
   let f₁ : C(unitInterval × unitInterval, S) :=
-    ψ₁.comp ⟨fun p => (p.1, projIcc 0 1 zero_le_one (2 * p.2.1)), by fun_prop⟩
+    ψ₁.comp ⟨fun p => (p.1, projIcc 0 1 zero_le_one (2 * p.2.val)), by fun_prop⟩
   let f₂ : C(unitInterval × unitInterval, S) :=
-    ψ₂.comp ⟨fun p => (p.1, projIcc 0 1 zero_le_one (2 * p.2.1 - 1)), by fun_prop⟩
+    ψ₂.comp ⟨fun p => (p.1, projIcc 0 1 zero_le_one (2 * p.2.val - 1)), by fun_prop⟩
   have hcont : Continuous (fun p : unitInterval × unitInterval =>
-      if p.2.1 ≤ 1 / 2 then f₁ p else f₂ p) := by
+      if p.2.val ≤ 1 / 2 then f₁ p else f₂ p) := by
     refine Continuous.if_le f₁.continuous f₂.continuous
-      (continuous_subtype_val.comp continuous_snd) continuous_const (fun p hp => ?_)
-    have hp1 : projIcc 0 1 zero_le_one (2 * p.2.1) = 1 := by
-      ext; change max (0 : ℝ) (min 1 (2 * p.2.1)) = 1; rw [hp]; norm_num
-    have hp0 : projIcc 0 1 zero_le_one (2 * p.2.1 - 1) = 0 := by
-      ext; change max (0 : ℝ) (min 1 (2 * p.2.1 - 1)) = 0; rw [hp]; norm_num
-    change ψ₁ (p.1, projIcc 0 1 zero_le_one (2 * p.2.1)) =
-      ψ₂ (p.1, projIcc 0 1 zero_le_one (2 * p.2.1 - 1))
+      (continuous_subtypeVal.comp continuous_snd) continuous_const (fun p hp => ?_)
+    have hp1 : projIcc 0 1 zero_le_one (2 * p.2.val) = 1 := by
+      ext; change max (0 : ℝ) (min 1 (2 * p.2.val)) = 1; rw [hp]; norm_num
+    have hp0 : projIcc 0 1 zero_le_one (2 * p.2.val - 1) = 0 := by
+      ext; change max (0 : ℝ) (min 1 (2 * p.2.val - 1)) = 0; rw [hp]; norm_num
+    change ψ₁ (p.1, projIcc 0 1 zero_le_one (2 * p.2.val)) =
+      ψ₂ (p.1, projIcc 0 1 zero_le_one (2 * p.2.val - 1))
     rw [hp1, hp0, h₁1 p.1, h₂0 p.1]
-  refine ⟨⟨fun p => if p.2.1 ≤ 1 / 2 then f₁ p else f₂ p, hcont⟩,
+  refine ⟨⟨fun p => if p.2.val ≤ 1 / 2 then f₁ p else f₂ p, hcont⟩,
     fun p => by
-      change (if p.2.1 ≤ 1 / 2 then f₁ p else f₂ p) ∈ Z
-      by_cases hp : p.2.1 ≤ 1 / 2 <;> simp only [hp, ↓reduceIte]
+      change (if p.2.val ≤ 1 / 2 then f₁ p else f₂ p) ∈ Z
+      by_cases hp : p.2.val ≤ 1 / 2 <;> simp only [hp, ↓reduceIte]
       · exact hZ₁ _
       · exact hZ₂ _,
     fun x => ?_, fun x => ?_, fun y => ?_, fun y => ?_, fun y => ?_, fun y => ?_⟩
@@ -1508,20 +1508,20 @@ theorem CurvesHomotopicIn.trans {Z : Set S} {φ₀ φ₁ φ₂ : Curve S}
       ext; change max (0 : ℝ) (min 1 (2 * 1 - 1)) = 1; norm_num
     change ψ₂ (x, projIcc 0 1 zero_le_one (2 * ((1 : unitInterval) : ℝ) - 1)) = φ₂ x
     rw [hp1, h₂1 x]
-  · change (if y.1 ≤ 1 / 2 then f₁ (0, y) else f₂ (0, y)) = φ₀ 0
-    by_cases hy : y.1 ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
+  · change (if y.val ≤ 1 / 2 then f₁ (0, y) else f₂ (0, y)) = φ₀ 0
+    by_cases hy : y.val ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
     · exact h₁y0 _
     · exact (h₂y0 _).trans ((h₁y0' 0).symm.trans (h₁y0 0))
-  · change (if y.1 ≤ 1 / 2 then f₁ (0, y) else f₂ (0, y)) = φ₂ 0
-    by_cases hy : y.1 ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
+  · change (if y.val ≤ 1 / 2 then f₁ (0, y) else f₂ (0, y)) = φ₂ 0
+    by_cases hy : y.val ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
     · exact (h₁y0' _).trans ((h₂y0 0).symm.trans (h₂y0' 0))
     · exact h₂y0' _
-  · change (if y.1 ≤ 1 / 2 then f₁ (1, y) else f₂ (1, y)) = φ₀ 1
-    by_cases hy : y.1 ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
+  · change (if y.val ≤ 1 / 2 then f₁ (1, y) else f₂ (1, y)) = φ₀ 1
+    by_cases hy : y.val ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
     · exact h₁y1 _
     · exact (h₂y1 _).trans ((h₁y1' 0).symm.trans (h₁y1 0))
-  · change (if y.1 ≤ 1 / 2 then f₁ (1, y) else f₂ (1, y)) = φ₂ 1
-    by_cases hy : y.1 ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
+  · change (if y.val ≤ 1 / 2 then f₁ (1, y) else f₂ (1, y)) = φ₂ 1
+    by_cases hy : y.val ≤ 1 / 2 <;> simp only [hy, ↓reduceIte]
     · exact (h₁y1' _).trans ((h₂y1 0).symm.trans (h₂y1' 0))
     · exact h₂y1' _
 
@@ -1551,32 +1551,32 @@ theorem CurvesHomotopic.map_homeo {S' : Type v} [TopologicalSpace S'] (α : S �
 `x ↦ φ (projIcc 0 1 zero_le_one (3 * x.1 - 1))`. -/
 theorem curvesHomotopic_reparam_three (φ : Curve S) :
     CurvesHomotopic φ
-      ⟨fun x => φ (projIcc 0 1 zero_le_one (3 * x.1 - 1)),
+      ⟨fun x => φ (projIcc 0 1 zero_le_one (3 * x.val - 1)),
         φ.continuous.comp (continuous_projIcc.comp (by fun_prop))⟩ := by
-  let m : unitInterval → unitInterval := fun x => projIcc 0 1 zero_le_one (3 * x.1 - 1)
+  let m : unitInterval → unitInterval := fun x => projIcc 0 1 zero_le_one (3 * x.val - 1)
   have hm_cont : Continuous m := continuous_projIcc.comp (by fun_prop)
   have hm0 : m 0 = 0 := by ext; change max (0 : ℝ) (min 1 (3 * 0 - 1)) = 0; norm_num
   have hm1 : m 1 = 1 := by ext; change max (0 : ℝ) (min 1 (3 * 1 - 1)) = 1; norm_num
   let interp : unitInterval × unitInterval → unitInterval :=
-    fun p => projIcc 0 1 zero_le_one ((1 - p.2.1) * p.1.1 + p.2.1 * (m p.1).1)
+    fun p => projIcc 0 1 zero_le_one ((1 - p.2.val) * p.1.val + p.2.val * (m p.1).val)
   have hinterp_cont : Continuous interp := continuous_projIcc.comp (by fun_prop)
   refine ⟨φ.comp ⟨interp, hinterp_cont⟩, fun _ => mem_univ _,
     fun x => ?_, fun x => ?_, fun y => ?_, fun y => ?_, fun y => ?_, fun y => ?_⟩
-  · change φ (projIcc 0 1 zero_le_one ((1 - 0) * x.1 + 0 * (m x).1)) = φ x
-    congr 1; ext; change max (0 : ℝ) (min 1 ((1 - 0) * x.1 + 0 * (m x).1)) = x.1
-    simp [x.2.1, x.2.2]
-  · change φ (projIcc 0 1 zero_le_one ((1 - 1) * x.1 + 1 * (m x).1)) = φ (m x)
-    congr 1; ext; change max (0 : ℝ) (min 1 ((1 - 1) * x.1 + 1 * (m x).1)) = (m x).1
-    simp [(m x).2.1, (m x).2.2]
-  · change φ (projIcc 0 1 zero_le_one ((1 - y.1) * 0 + y.1 * (m 0).1)) = φ 0
-    rw [hm0]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.1) * 0 + y.1 * 0)) = 0; norm_num
-  · change φ (projIcc 0 1 zero_le_one ((1 - y.1) * 0 + y.1 * (m 0).1)) = φ (m 0)
-    rw [hm0]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.1) * 0 + y.1 * 0)) = 0; norm_num
-  · change φ (projIcc 0 1 zero_le_one ((1 - y.1) * 1 + y.1 * (m 1).1)) = φ 1
-    rw [hm1]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.1) * 1 + y.1 * 1))
+  · change φ (projIcc 0 1 zero_le_one ((1 - 0) * x.val + 0 * (m x).val)) = φ x
+    congr 1; ext; change max (0 : ℝ) (min 1 ((1 - 0) * x.val + 0 * (m x).val)) = x.val
+    simp [x.property.1, x.property.2]
+  · change φ (projIcc 0 1 zero_le_one ((1 - 1) * x.val + 1 * (m x).val)) = φ (m x)
+    congr 1; ext; change max (0 : ℝ) (min 1 ((1 - 1) * x.val + 1 * (m x).val)) = (m x).val
+    simp [(m x).property.1, (m x).property.2]
+  · change φ (projIcc 0 1 zero_le_one ((1 - y.val) * 0 + y.val * (m 0).val)) = φ 0
+    rw [hm0]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.val) * 0 + y.val * 0)) = 0; norm_num
+  · change φ (projIcc 0 1 zero_le_one ((1 - y.val) * 0 + y.val * (m 0).val)) = φ (m 0)
+    rw [hm0]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.val) * 0 + y.val * 0)) = 0; norm_num
+  · change φ (projIcc 0 1 zero_le_one ((1 - y.val) * 1 + y.val * (m 1).val)) = φ 1
+    rw [hm1]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.val) * 1 + y.val * 1))
       = 1; ring_nf; norm_num
-  · change φ (projIcc 0 1 zero_le_one ((1 - y.1) * 1 + y.1 * (m 1).1)) = φ (m 1)
-    rw [hm1]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.1) * 1 + y.1 * 1))
+  · change φ (projIcc 0 1 zero_le_one ((1 - y.val) * 1 + y.val * (m 1).val)) = φ (m 1)
+    rw [hm1]; congr 1; ext; change max (0 : ℝ) (min 1 ((1 - y.val) * 1 + y.val * 1))
       = 1; ring_nf; norm_num
 
 /-- In a flat subset `Z ⊆ S` (`IsFlat Z`), any two curves `φ₁, φ₂ : Curve S` with `range φ₁ ⊆ Z`,
@@ -1604,19 +1604,19 @@ theorem IsFlat.curvesHomotopic {Z : Set S} (hZ : IsFlat Z) {φ₁ φ₂ : Curve 
     · rintro _ ⟨x, rfl⟩
       exact hφ₂ (mem_range_self _)
   obtain ⟨c, _, H, _, hH0, hH1⟩ := hZ L hL_range
-  have hH_arc₁ : ∀ t : unitInterval, H (Circle.exp (Real.pi * t.1), 0) = φ₁ t := by
+  have hH_arc₁ : ∀ t : unitInterval, H (Circle.exp (Real.pi * t.val), 0) = φ₁ t := by
     intro t
     have hp := concatLoop_exp_piece htwo γ hmatch 0 t
-    have hexp : 2 * Real.pi * (((0 : Fin 2).1 : ℝ) + t.1) / (2 : ℕ) = Real.pi * t.1 := by
+    have hexp : 2 * Real.pi * (((0 : Fin 2).val : ℝ) + t.val) / (2 : ℕ) = Real.pi * t.val := by
       simp only [Fin.val_zero, Nat.cast_zero, zero_add, Nat.cast_ofNat]
       ring
     rw [hexp] at hp
     exact (hH0 _).trans hp
-  have hH_arc₂ : ∀ t : unitInterval, H (Circle.exp (Real.pi * (2 - t.1)), 0) = φ₂ t := by
+  have hH_arc₂ : ∀ t : unitInterval, H (Circle.exp (Real.pi * (2 - t.val)), 0) = φ₂ t := by
     intro t
     have hp := concatLoop_exp_piece htwo γ hmatch 1 (unitInterval.symm t)
-    have hexp : 2 * Real.pi * (((1 : Fin 2).1 : ℝ) + (unitInterval.symm t).1) / (2 : ℕ) =
-        Real.pi * (2 - t.1) := by
+    have hexp : 2 * Real.pi * (((1 : Fin 2).val : ℝ) + (unitInterval.symm t).val) / (2 : ℕ) =
+        Real.pi * (2 - t.val) := by
       simp only [Fin.val_one, Nat.cast_one, coe_symm_eq, Nat.cast_ofNat]
       ring
     rw [hexp] at hp
@@ -1625,111 +1625,111 @@ theorem IsFlat.curvesHomotopic {Z : Set S} (hZ : IsFlat Z) {φ₁ φ₂ : Curve 
       rw [unitInterval.symm_symm]
     rw [hγ1] at hp
     exact (hH0 _).trans hp
-  let m : unitInterval → unitInterval := fun x => projIcc 0 1 zero_le_one (3 * x.1 - 1)
+  let m : unitInterval → unitInterval := fun x => projIcc 0 1 zero_le_one (3 * x.val - 1)
   have hm_cont : Continuous m := continuous_projIcc.comp (by fun_prop)
   have hm0 : m 0 = 0 := by ext; change max (0 : ℝ) (min 1 (3 * 0 - 1)) = 0; norm_num
   have hm1 : m 1 = 1 := by ext; change max (0 : ℝ) (min 1 (3 * 1 - 1)) = 1; norm_num
-  let k : unitInterval → ℝ := fun x => min (3 * x.1) (min 1 (3 * (1 - x.1)))
+  let k : unitInterval → ℝ := fun x => min (3 * x.val) (min 1 (3 * (1 - x.val)))
   have hk_cont : Continuous k := by fun_prop
   have hk0 : k 0 = 0 := by change min (3 * (0 : ℝ)) (min 1 (3 * (1 - 0))) = 0; norm_num
   have hk1 : k 1 = 0 := by change min (3 * (1 : ℝ)) (min 1 (3 * (1 - 1))) = 0; norm_num
   let τ : unitInterval × unitInterval → unitInterval :=
-    fun p => projIcc 0 1 zero_le_one (k p.1 * p.2.1)
+    fun p => projIcc 0 1 zero_le_one (k p.1 * p.2.val)
   have hτ_cont : Continuous τ := continuous_projIcc.comp (by fun_prop)
   have hτ_y0 : ∀ x : unitInterval, τ (x, 0) = 0 := by
     intro x; ext; change max (0 : ℝ) (min 1 (k x * 0)) = 0; norm_num
   have hτ_0y : ∀ y : unitInterval, τ (0, y) = 0 := by
-    intro y; ext; change max (0 : ℝ) (min 1 (k 0 * y.1)) = 0; rw [hk0]; norm_num
+    intro y; ext; change max (0 : ℝ) (min 1 (k 0 * y.val)) = 0; rw [hk0]; norm_num
   have hτ_1y : ∀ y : unitInterval, τ (1, y) = 0 := by
-    intro y; ext; change max (0 : ℝ) (min 1 (k 1 * y.1)) = 0; rw [hk1]; norm_num
+    intro y; ext; change max (0 : ℝ) (min 1 (k 1 * y.val)) = 0; rw [hk1]; norm_num
   let φ₁' : Curve S := ⟨fun x => φ₁ (m x), φ₁.continuous.comp hm_cont⟩
   let φ₂' : Curve S := ⟨fun x => φ₂ (m x), φ₂.continuous.comp hm_cont⟩
   let midCurve : Curve S :=
-    ⟨fun x => H (Circle.exp (Real.pi * (m x).1), τ (x, 1)),
+    ⟨fun x => H (Circle.exp (Real.pi * (m x).val), τ (x, 1)),
       H.continuous.comp (Continuous.prodMk (by fun_prop) (hτ_cont.comp (by fun_prop)))⟩
   have hmid_eq : ∀ x : unitInterval,
-      H (Circle.exp (Real.pi * (2 - (m x).1)), τ (x, 1)) = midCurve x := by
+      H (Circle.exp (Real.pi * (2 - (m x).val)), τ (x, 1)) = midCurve x := by
     intro x
-    by_cases hx1 : x.1 ≤ 1 / 3
-    · have hmx : (m x).1 = 0 := by
-        change max (0 : ℝ) (min 1 (3 * x.1 - 1)) = 0
-        have : min 1 (3 * x.1 - 1) ≤ 0 := le_trans (min_le_right _ _) (by linarith)
+    by_cases hx1 : x.val ≤ 1 / 3
+    · have hmx : (m x).val = 0 := by
+        change max (0 : ℝ) (min 1 (3 * x.val - 1)) = 0
+        have : min 1 (3 * x.val - 1) ≤ 0 := le_trans (min_le_right _ _) (by linarith)
         exact max_eq_left this
-      change H (Circle.exp (Real.pi * (2 - (m x).1)), τ (x, 1)) =
-        H (Circle.exp (Real.pi * (m x).1), τ (x, 1))
+      change H (Circle.exp (Real.pi * (2 - (m x).val)), τ (x, 1)) =
+        H (Circle.exp (Real.pi * (m x).val), τ (x, 1))
       rw [hmx]
       have hexp : Circle.exp (Real.pi * (2 - 0)) = Circle.exp (Real.pi * 0) := by
         have h2pi : Real.pi * (2 - 0) = 2 * Real.pi := by ring
         rw [h2pi, mul_zero, Circle.exp_two_pi, Circle.exp_zero]
       rw [hexp]
-    · by_cases hx2 : 2 / 3 ≤ x.1
-      · have hmx : (m x).1 = 1 := by
-          change max (0 : ℝ) (min 1 (3 * x.1 - 1)) = 1
-          have hmin : min 1 (3 * x.1 - 1) = 1 := min_eq_left (by linarith)
+    · by_cases hx2 : 2 / 3 ≤ x.val
+      · have hmx : (m x).val = 1 := by
+          change max (0 : ℝ) (min 1 (3 * x.val - 1)) = 1
+          have hmin : min 1 (3 * x.val - 1) = 1 := min_eq_left (by linarith)
           rw [hmin]
           exact max_eq_right zero_le_one
-        change H (Circle.exp (Real.pi * (2 - (m x).1)), τ (x, 1)) =
-          H (Circle.exp (Real.pi * (m x).1), τ (x, 1))
+        change H (Circle.exp (Real.pi * (2 - (m x).val)), τ (x, 1)) =
+          H (Circle.exp (Real.pi * (m x).val), τ (x, 1))
         rw [hmx]
         ring_nf
       · have hkx : k x = 1 := by
-          change min (3 * x.1) (min 1 (3 * (1 - x.1))) = 1
-          have hmin1 : min 1 (3 * (1 - x.1)) = 1 := min_eq_left (by linarith)
+          change min (3 * x.val) (min 1 (3 * (1 - x.val))) = 1
+          have hmin1 : min 1 (3 * (1 - x.val)) = 1 := min_eq_left (by linarith)
           rw [hmin1]
           exact min_eq_right (by linarith)
         have hτ1 : τ (x, 1) = 1 := by
           ext; change max (0 : ℝ) (min 1 (k x * 1)) = 1
           rw [hkx]; norm_num
-        change H (Circle.exp (Real.pi * (2 - (m x).1)), τ (x, 1)) =
-          H (Circle.exp (Real.pi * (m x).1), τ (x, 1))
+        change H (Circle.exp (Real.pi * (2 - (m x).val)), τ (x, 1)) =
+          H (Circle.exp (Real.pi * (m x).val), τ (x, 1))
         rw [hτ1, hH1, hH1]
         rfl
   have hmid0 : midCurve 0 = φ₁ 0 := by
-    change H (Circle.exp (Real.pi * (m 0).1), τ (0, 1)) = φ₁ 0
+    change H (Circle.exp (Real.pi * (m 0).val), τ (0, 1)) = φ₁ 0
     rw [hm0, hτ_0y 1]
     exact hH_arc₁ 0
   have hmid1 : midCurve 1 = φ₁ 1 := by
-    change H (Circle.exp (Real.pi * (m 1).1), τ (1, 1)) = φ₁ 1
+    change H (Circle.exp (Real.pi * (m 1).val), τ (1, 1)) = φ₁ 1
     rw [hm1, hτ_1y 1]
     exact hH_arc₁ 1
   have hhom₁' : CurvesHomotopic φ₁' midCurve := by
-    refine ⟨⟨fun p => H (Circle.exp (Real.pi * (m p.1).1), τ p),
+    refine ⟨⟨fun p => H (Circle.exp (Real.pi * (m p.1).val), τ p),
       H.continuous.comp (Continuous.prodMk (by fun_prop) hτ_cont)⟩,
       fun _ => mem_univ _, fun x => ?_, fun _ => rfl,
       fun y => ?_, fun y => ?_, fun y => ?_, fun y => ?_⟩
-    · change H (Circle.exp (Real.pi * (m x).1), τ (x, 0)) = φ₁ (m x)
+    · change H (Circle.exp (Real.pi * (m x).val), τ (x, 0)) = φ₁ (m x)
       rw [hτ_y0 x]
       exact hH_arc₁ (m x)
-    · change H (Circle.exp (Real.pi * (m 0).1), τ (0, y)) = φ₁ (m 0)
+    · change H (Circle.exp (Real.pi * (m 0).val), τ (0, y)) = φ₁ (m 0)
       rw [hm0, hτ_0y y]
       exact hH_arc₁ 0
-    · change H (Circle.exp (Real.pi * (m 0).1), τ (0, y)) = midCurve 0
+    · change H (Circle.exp (Real.pi * (m 0).val), τ (0, y)) = midCurve 0
       rw [hm0, hτ_0y y, hmid0]
       exact hH_arc₁ 0
-    · change H (Circle.exp (Real.pi * (m 1).1), τ (1, y)) = φ₁ (m 1)
+    · change H (Circle.exp (Real.pi * (m 1).val), τ (1, y)) = φ₁ (m 1)
       rw [hm1, hτ_1y y]
       exact hH_arc₁ 1
-    · change H (Circle.exp (Real.pi * (m 1).1), τ (1, y)) = midCurve 1
+    · change H (Circle.exp (Real.pi * (m 1).val), τ (1, y)) = midCurve 1
       rw [hm1, hτ_1y y, hmid1]
       exact hH_arc₁ 1
   have hhom₂' : CurvesHomotopic φ₂' midCurve := by
-    refine ⟨⟨fun p => H (Circle.exp (Real.pi * (2 - (m p.1).1)), τ p),
+    refine ⟨⟨fun p => H (Circle.exp (Real.pi * (2 - (m p.1).val)), τ p),
       H.continuous.comp (Continuous.prodMk (by fun_prop) hτ_cont)⟩,
       fun _ => mem_univ _, fun x => ?_, fun x => hmid_eq x,
       fun y => ?_, fun y => ?_, fun y => ?_, fun y => ?_⟩
-    · change H (Circle.exp (Real.pi * (2 - (m x).1)), τ (x, 0)) = φ₂ (m x)
+    · change H (Circle.exp (Real.pi * (2 - (m x).val)), τ (x, 0)) = φ₂ (m x)
       rw [hτ_y0 x]
       exact hH_arc₂ (m x)
-    · change H (Circle.exp (Real.pi * (2 - (m 0).1)), τ (0, y)) = φ₂ (m 0)
+    · change H (Circle.exp (Real.pi * (2 - (m 0).val)), τ (0, y)) = φ₂ (m 0)
       rw [hm0, hτ_0y y]
       exact hH_arc₂ 0
-    · change H (Circle.exp (Real.pi * (2 - (m 0).1)), τ (0, y)) = midCurve 0
+    · change H (Circle.exp (Real.pi * (2 - (m 0).val)), τ (0, y)) = midCurve 0
       rw [hm0, hτ_0y y, hmid0, h0]
       exact hH_arc₂ 0
-    · change H (Circle.exp (Real.pi * (2 - (m 1).1)), τ (1, y)) = φ₂ (m 1)
+    · change H (Circle.exp (Real.pi * (2 - (m 1).val)), τ (1, y)) = φ₂ (m 1)
       rw [hm1, hτ_1y y]
       exact hH_arc₂ 1
-    · change H (Circle.exp (Real.pi * (2 - (m 1).1)), τ (1, y)) = midCurve 1
+    · change H (Circle.exp (Real.pi * (2 - (m 1).val)), τ (1, y)) = midCurve 1
       rw [hm1, hτ_1y y, hmid1, h1]
       exact hH_arc₂ 1
   exact CurvesHomotopic.trans (curvesHomotopic_reparam_three φ₁)
@@ -2453,7 +2453,7 @@ theorem bumpMid_fix {a u₀ b z : ℝ} (ha : a < u₀) (hb : u₀ < b) (hz : z �
       simp [bumpMid, h1, h2, h3]
 
 theorem exists_Ico_param_of_mem_cuff {C : Set S} (φ : Circle ≃ₜ C) {x : S} (hx : x ∈ C) :
-    ∃ u ∈ Ico (0 : ℝ) 1, (φ (ee u)).1 = x := by
+    ∃ u ∈ Ico (0 : ℝ) 1, (φ (ee u)).val = x := by
   obtain ⟨r, hr⟩ := ee_surjective (φ.symm ⟨x, hx⟩)
   refine ⟨Int.fract r, ⟨Int.fract_nonneg r, Int.fract_lt_one r⟩, ?_⟩
   have h1 : ee (Int.fract r) = ee r := by
@@ -2469,17 +2469,17 @@ theorem move_one_point_on_cuff (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) 
     (hF : F ⊆ canonParams m) (hF0 : 0 < m → 0 ∈ F) {x₀ : S} (hx₀ : x₀ ∈ C) :
     ∃ (α : S ≃ₜ S) (F' : Set ℝ),
       F ⊆ F' ∧ F' ⊆ canonParams (m + 1) ∧ 0 ∈ F' ∧
-      α x₀ ∈ (fun u => (φ (ee u)).1) '' F' ∧
-      (∀ y ∈ (fun u => (φ (ee u)).1) '' F, α y = y) ∧
+      α x₀ ∈ (fun u => (φ (ee u)).val) '' F' ∧
+      (∀ y ∈ (fun u => (φ (ee u)).val) '' F, α y = y) ∧
       (∀ x ∈ C, α x ∈ C) ∧
       (∀ x ∉ U, α x = x) := by
-  let ψ : ℝ → S := fun u => (φ (ee u)).1
+  let ψ : ℝ → S := fun u => (φ (ee u)).val
   have hC_map : ∀ {τ : ℝ → ℝ} {α : S ≃ₜ S},
       (∀ u ∈ Icc (0 : ℝ) 1, α (ψ u) = ψ (τ u)) → ∀ x ∈ C, α x ∈ C := by
     intro τ α hα x hx
     obtain ⟨u, hu, rfl⟩ := exists_Ico_param_of_mem_cuff φ hx
     rw [hα u (Ico_subset_Icc_self hu)]
-    exact (φ _).2
+    exact (φ _).property
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have hF_empty : F = ∅ := subset_empty_iff.mp hF
     obtain ⟨u₀, hu₀, hψu₀⟩ := exists_Ico_param_of_mem_cuff φ hx₀
@@ -2571,7 +2571,7 @@ theorem move_finite_set_on_cuff (hS : IsSurface S) {C U : Set S} (hC : IsCuff C)
     ∀ (k : ℕ) {Z : Set S}, Z ⊆ C → Z.Finite → Z.ncard ≤ k →
       ∃ (α : S ≃ₜ S) (F : Set ℝ),
         F ⊆ canonParams k ∧ (0 < k → 0 ∈ F) ∧
-        α '' Z ⊆ (fun u => (φ (ee u)).1) '' F ∧
+        α '' Z ⊆ (fun u => (φ (ee u)).val) '' F ∧
         (∀ x ∈ C, α x ∈ C) ∧
         (∀ x ∉ U, α x = x) := by
   intro k
@@ -2612,7 +2612,7 @@ theorem move_finite_set_on_cuff (hS : IsSurface S) {C U : Set S} (hC : IsCuff C)
       · subst hzx₀
         exact hα₂_x₀
       · have hz' : z ∈ Z' := ⟨hz, hzx₀⟩
-        have hα₁z : α₁ z ∈ (fun u => (φ (ee u)).1) '' F₁ := hα₁_Z' (mem_image_of_mem α₁ hz')
+        have hα₁z : α₁ z ∈ (fun u => (φ (ee u)).val) '' F₁ := hα₁_Z' (mem_image_of_mem α₁ hz')
         rw [hα₂_fix (α₁ z) hα₁z]
         exact image_mono hF₁_F' hα₁z
 
@@ -2626,15 +2626,15 @@ theorem isClosed_of_mem_cuffs (hS : IsSurface S) {C : Set S} (hC : C ∈ cuffs S
     · intro hx
       exact ⟨φ.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨z, rfl⟩
-      exact (φ z).2
+      exact (φ z).property
   rw [h_eq]
-  exact (isCompact_range (continuous_subtype_val.comp φ.continuous)).isClosed
+  exact (isCompact_range (continuous_subtypeVal.comp φ.continuous)).isClosed
 
 theorem disjoint_of_mem_cuffs {C₁ C₂ : Set S} (hC₁ : C₁ ∈ cuffs S) (hC₂ : C₂ ∈ cuffs S)
     (hne : C₁ ≠ C₂) : Disjoint C₁ C₂ := by
   rw [disjoint_iff_inter_eq_empty]
   by_contra h
-  obtain ⟨z, hz₁, hz₂⟩ := nonempty_iff_ne_empty.mpr h
+  obtain ⟨z, hz₁, hz₂⟩ := ne_empty_iff_nonempty.mp h
   rcases hC₁ with ⟨x₁, _, rfl⟩
   rcases hC₂ with ⟨x₂, _, rfl⟩
   have e₁ := connectedComponentIn_eq hz₁
@@ -2654,14 +2654,14 @@ theorem exists_canon_bd_homeo (hS : IsSurface S) (M : ℕ) :
   have hcuffs_oarc := hcuffs.2.2
   let cuffCanon (C : Set S) : Set S :=
     if hC : C ∈ cuffs S then
-      (fun u => ((hcuffs_oarc C hC).some (ee u)).1) '' canonParams M
+      (fun u => ((hcuffs_oarc C hC).some (ee u)).val) '' canonParams M
     else ∅
   have hcuffCanon_sub : ∀ C ∈ cuffs S, cuffCanon C ⊆ C := by
     intro C hC
     dsimp [cuffCanon]
     rw [dite_eq_left_of_eq_true (eq_true hC)]
     rintro _ ⟨u, _, rfl⟩
-    exact ((hcuffs_oarc C hC).some (ee u)).2
+    exact ((hcuffs_oarc C hC).some (ee u)).property
   have hcuffCanon_fin : ∀ C, (cuffCanon C).Finite := by
     intro C
     dsimp [cuffCanon]
@@ -2851,19 +2851,19 @@ theorem exists_homeo_type_zero (hS : IsSurface S) :
   have : CompactSpace S := hS.1
   choose U V hU _ hx hφ using hS.2.2
   obtain ⟨t, ht⟩ := isCompact_univ.elim_nhds_subcover U (fun x _ => (hU x).mem_nhds (hx x))
-  have hcov : ∀ s : S, ∃ i : ↥t, s ∈ U i.1 := fun s => by
+  have hcov : ∀ s : S, ∃ i : ↥t, s ∈ U i.val := fun s => by
     obtain ⟨x, hxt, hsx⟩ := mem_iUnion₂.mp (ht.2 (mem_univ s))
     exact ⟨⟨x, hxt⟩, hsx⟩
   choose idx hidx using hcov
   let g : S → Fin t.card × EuclideanHalfSpace 2 := fun s =>
-    (t.equivFin (idx s), ((hφ (idx s).1).some ⟨s, hidx s⟩).1)
+    (t.equivFin (idx s), ((hφ (idx s).val).some ⟨s, hidx s⟩).val)
   have hginj : Function.Injective g := by
     intro s₁ s₂ h
-    have h2 : ∀ (i₁ i₂ : ↥t) (h₁ : s₁ ∈ U i₁.1) (h₂ : s₂ ∈ U i₂.1),
+    have h2 : ∀ (i₁ i₂ : ↥t) (h₁ : s₁ ∈ U i₁.val) (h₂ : s₂ ∈ U i₂.val),
         i₁ = i₂ →
-        ((hφ i₁.1).some ⟨s₁, h₁⟩).1 = ((hφ i₂.1).some ⟨s₂, h₂⟩).1 → s₁ = s₂ := by
+        ((hφ i₁.val).some ⟨s₁, h₁⟩).val = ((hφ i₂.val).some ⟨s₂, h₂⟩).val → s₁ = s₂ := by
       rintro i₁ _ h₁ h₂ rfl heq
-      exact congrArg Subtype.val ((hφ i₁.1).some.injective (Subtype.ext heq))
+      exact congrArg Subtype.val ((hφ i₁.val).some.injective (Subtype.ext heq))
     exact h2 (idx s₁) (idx s₂) (hidx s₁) (hidx s₂)
       (t.equivFin.injective (Prod.ext_iff.mp h).1) (Prod.ext_iff.mp h).2
   let S₀ : Type 0 := Set.range g

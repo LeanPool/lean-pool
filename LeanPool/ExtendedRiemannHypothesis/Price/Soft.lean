@@ -285,7 +285,7 @@ private noncomputable def expIso : WithBot ℝ ≃o NNReal where
   toFun x := ⟨expBot x, expBot_nonneg x⟩
   invFun a := logBot a
   left_inv x := logBot_expBot x
-  right_inv a := NNReal.eq (expBot_logBot a.2)
+  right_inv a := NNReal.eq (expBot_logBot a.val_nonneg)
   map_rel_iff' := expBot_le_expBot
 
 @[fun_prop] lemma continuous_expBot : Continuous expBot :=
@@ -293,7 +293,7 @@ private noncomputable def expIso : WithBot ℝ ≃o NNReal where
 
 @[fun_prop] lemma continuous_logBot : Continuous logBot := by
   have habs : Continuous (fun x : ℝ => (⟨|x|, abs_nonneg _⟩ : NNReal)) :=
-    continuous_id.abs.subtype_mk _
+    continuous_id.abs.nonnegMk _
   refine (expIso.symm.continuous.comp habs).congr (fun x => ?_)
   change logBot |x| = logBot x
   simp [logBot]

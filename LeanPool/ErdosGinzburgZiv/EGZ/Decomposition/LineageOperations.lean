@@ -27,13 +27,13 @@ variable {α : Type*} [SemilatticeSup α]
 
 /-- Forgetting the layer is injective on upper-layer nodes. -/
 theorem projection_injOn_nonzero (anchor : α) :
-    Set.InjOn (projection anchor) {x : Node anchor | x.1.2 ≠ 0} := by
+    Set.InjOn (projection anchor) {x : Node anchor | x.val.2 ≠ 0} := by
   intro x hx y hy hxy
   apply Subtype.ext
   apply Prod.ext
   · exact hxy
-  · have hx1 : x.1.2 = 1 := by have := x.1.2.isLt; change x.1.2 ≠ 0 at hx; omega
-    have hy1 : y.1.2 = 1 := by have := y.1.2.isLt; change y.1.2 ≠ 0 at hy; omega
+  · have hx1 : x.val.2 = 1 := by have := x.val.2.isLt; change x.val.2 ≠ 0 at hx; omega
+    have hy1 : y.val.2 = 1 := by have := y.val.2.isLt; change y.val.2 ≠ 0 at hy; omega
     exact hx1.trans hy1.symm
 
 end TwoLayer
@@ -61,7 +61,7 @@ variable (Φ : FlagDecomposition p d f) (anchor : Φ.flag.Node)
 
 theorem normalized_low_layer_ne_zero (hΓ : Γ ≠ ⊤) (L : ℕ) (hL : L ≤ Φ.level anchor)
     (x : (normalized Φ anchor Γ hp C hmod hcenter).flag.Node)
-    (hx : (normalized Φ anchor Γ hp C hmod hcenter).level x ≤ L) : x.1.1.1.2 ≠ 0 := by
+    (hx : (normalized Φ anchor Γ hp C hmod hcenter).level x ≤ L) : x.val.val.val.2 ≠ 0 := by
   intro hz
   have hproper : Γ.carrier ⊂ (Φ.flag.polytope anchor).carrier :=
     Set.ssubset_iff_subset_ne.mpr ⟨Γ.subset_polytope, fun h ↦ hΓ (RationalPolytope.Face.ext h)⟩
@@ -92,7 +92,7 @@ variable {Φ : FlagDecomposition p d f} {anchor : Φ.flag.Node} {t : ℕ → ℕ
 
 theorem normalized_low_layer_ne_zero (hcount : 0 < D.count) (L : ℕ) (hL : L ≤ Φ.level anchor)
     (x : (D.normalized hp hδ hsmall C hmod hcenter).flag.Node)
-    (hx : (D.normalized hp hδ hsmall C hmod hcenter).level x ≤ L) : x.1.1.1.2 ≠ 0 := by
+    (hx : (D.normalized hp hδ hsmall C hmod hcenter).level x ≤ L) : x.val.val.val.2 ≠ 0 := by
   intro hz
   have hlt := D.normalized_lower_level_lt hp hδ hsmall C hmod hcenter hcount x hz
   omega
@@ -103,8 +103,8 @@ theorem normalized_parent_injOn_low (hcount : 0 < D.count) (L : ℕ) (hL : L ≤
   intro x hx y hy hxy
   have hx0 := D.normalized_low_layer_ne_zero hp hδ hsmall C hmod hcenter hcount L hL x hx
   have hy0 := D.normalized_low_layer_ne_zero hp hδ hsmall C hmod hcenter hcount L hL y hy
-  have hparent : TwoLayer.projection (D.prunedAnchor hp hδ hsmall) x.1.1 =
-      TwoLayer.projection (D.prunedAnchor hp hδ hsmall) y.1.1 := Subtype.ext hxy
+  have hparent : TwoLayer.projection (D.prunedAnchor hp hδ hsmall) x.val.val =
+      TwoLayer.projection (D.prunedAnchor hp hδ hsmall) y.val.val := Subtype.ext hxy
   have h := TwoLayer.projection_injOn_nonzero (D.prunedAnchor hp hδ hsmall) hx0 hy0 hparent
   exact Subtype.ext (Subtype.ext h)
 
@@ -117,7 +117,7 @@ theorem normalized_low_parent_ne_anchor (hcount : 0 < D.count) (L : ℕ)
     (D.normalizedSubdivisionMap hp hδ hsmall C hmod hcenter).node x ≠ anchor := by
   intro heq
   have hx0 := D.normalized_low_layer_ne_zero hp hδ hsmall C hmod hcenter hcount L hL x hx
-  have hx1 : x.1.1.1.2 = 1 := by have := x.1.1.1.2.isLt; omega
+  have hx1 : x.val.val.val.2 = 1 := by have := x.val.val.val.2.isLt; omega
   apply D.normalized_node_ne_upperAnchor hp hδ hsmall C hmod hcenter x
   apply Subtype.ext
   apply Subtype.ext

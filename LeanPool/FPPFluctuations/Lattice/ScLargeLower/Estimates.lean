@@ -28,7 +28,7 @@ open scoped Topology
 theorem scLargeLower_exists_slopeCost_lower (μ : PtNorm 1) :
     ∃ g : ℝ, 0 < g ∧ ∀ t : ℝ, |t| ≤ 2 → g ≤ slopeCost μ t := by
   have hc : Continuous (slopeCost μ) := by
-    apply (LipschitzWith.of_dist_le' (K := μ.1 (pt2 0 1)) _).continuous
+    apply (LipschitzWith.of_dist_le' (K := μ.val (pt2 0 1)) _).continuous
     intro x y
     simpa only [Real.dist_eq] using abs_slopeCost_sub_le μ x y
   obtain ⟨t, _, ht⟩ := isCompact_Icc.exists_isMinOn
@@ -36,12 +36,12 @@ theorem scLargeLower_exists_slopeCost_lower (μ : PtNorm 1) :
   refine ⟨slopeCost μ t, lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_),
     fun s hs => ht (abs_le.mp hs)⟩
   intro h
-  have he := congrArg (fun z : Pt 1 => z.fst) (μ.2 _ h)
+  have he := congrArg (fun z : Pt 1 => z.fst) (μ.property _ h)
   exact one_ne_zero he
 
 theorem scLargeLower_abs_support_le (μ : PtNorm 1) {t b : ℝ}
     (hb : ∀ s, slopeCost μ t + b * (s - t) ≤ slopeCost μ s) :
-    |b| ≤ μ.1 (pt2 0 1) := by
+    |b| ≤ μ.val (pt2 0 1) := by
   have hp := hb (t + 1)
   have hm := hb (t - 1)
   have hp' := (le_abs_self _).trans (abs_slopeCost_sub_le μ (t + 1) t)

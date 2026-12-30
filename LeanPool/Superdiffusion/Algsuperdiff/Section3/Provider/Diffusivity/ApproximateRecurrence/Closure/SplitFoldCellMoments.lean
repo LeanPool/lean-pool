@@ -219,7 +219,7 @@ theorem integrable_comp_val_cutoffSampleLaw (M : ABKModel d) {G : ShellSeq d →
     Integrable (fun omega : CutoffSample d => G omega.val)
       (cutoffSampleLaw M).toMeasure := by
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   rw [← map_cutoffSampleLaw_val M, hemb.integrable_map_iff] at hG
   exact hG
 
@@ -396,7 +396,7 @@ theorem integrable_meshCellBackgroundPotentialEnergy_sq_of_meshEnergyCell [NeZer
   set sinv : ℝ := ((Annealed.sigmaBar M n : ℝ))⁻¹ with hsinv
   set wD : ShellSeq d → H10Function (openCubeSet Q) := closureDirichletAlong M n h K e
     with hwDdef
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hsinv0 : (0 : ℝ) < sinv := inv_pos.2 hsig
   have hsol := isZeroTraceDirichletRhsWeakSolution_closureDirichletAlong M n h K e
   have : IsFiniteMeasure (volumeMeasureOn (openCubeSet Q)) :=
@@ -497,7 +497,7 @@ theorem integrable_meshCellBackgroundPotentialEnergy_sq_of_meshEnergyCell [NeZer
       (cutoffSampleLaw M).toMeasure :=
     (((integrable_const _).add (hAsqInt.const_mul 8)).const_mul _)
   refine hdom.mono' ?_ (Filter.Eventually.of_forall fun omega => ?_)
-  · exact ((measurable_const.mul (hEmeas.comp measurable_subtype_coe)).pow_const
+  · exact ((measurable_const.mul (hEmeas.comp measurable_subtypeVal)).pow_const
       2).aestronglyMeasurable
   · have h1 := hcellBound omega.val
     have h2 := hB0 omega.val
@@ -641,7 +641,7 @@ theorem integrable_meshCellBackgroundFluxEnergy_of_legs [NeZero d]
   set sinv : ℝ := ((sig : ℝ))⁻¹ with hsinv
   set wN : ShellSeq d → H1MeanZeroFunction (openCubeSet Q) :=
     closureNeumannAlong M n h K e' with hwNdef
-  have hsig0 : (0 : ℝ) < (sig : ℝ) := sig.2
+  have hsig0 : (0 : ℝ) < (sig : ℝ) := sig.property
   have hsinv0 : (0 : ℝ) < sinv := inv_pos.2 hsig0
   have hsolN := isMeanZeroNeumannRhsWeakSolution_closureNeumannAlong M n h K e'
   have : IsFiniteMeasure (volumeMeasureOn (openCubeSet Q)) :=
@@ -718,7 +718,7 @@ theorem integrable_meshCellBackgroundFluxEnergy_of_legs [NeZero d]
   have hANint : Integrable (fun omega : CutoffSample d => AN omega.val)
       (cutoffSampleLaw M).toMeasure :=
     integrable_of_sq_integrable (fun omega => hAN0 omega.val)
-      (hANmeas.comp measurable_subtype_coe).aestronglyMeasurable hANsqInt
+      (hANmeas.comp measurable_subtypeVal).aestronglyMeasurable hANsqInt
   -- the forcing's cell energy
   set ratio : ℝ :=
     (MeasureTheory.volume (openCubeSet R)).toReal⁻¹ * cubeVolume Q with hratio
@@ -769,7 +769,7 @@ theorem integrable_meshCellBackgroundFluxEnergy_of_legs [NeZero d]
       exact hLsqInt.const_mul _
     exact (((integrable_const _).add ((hANint.const_mul 4).add (hL2.const_mul 4)))).const_mul _
   refine hdom.mono' ?_ (Filter.Eventually.of_forall fun omega => ?_)
-  · exact (measurable_const.mul (hCmeas.comp measurable_subtype_coe)).aestronglyMeasurable
+  · exact (measurable_const.mul (hCmeas.comp measurable_subtypeVal)).aestronglyMeasurable
   · have hb := hcellBound omega.val
     have hnn : (0 : ℝ) ≤ (sig : ℝ) * C omega.val :=
       mul_nonneg hsig0.le (hC0 omega.val)

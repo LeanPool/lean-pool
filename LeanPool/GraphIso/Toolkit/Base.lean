@@ -50,7 +50,7 @@ theorem basePos_mem {n N : ℕ} (j : Fin (N - n)) : basePos j ∈ baseSet n N :=
 
 /-- The base index of a base position. -/
 theorem lt_of_mem_baseSet {n N : ℕ} {x : Fin N} (_hx : x ∈ baseSet n N) : x.val - n < N - n := by
-  have := x.2
+  have := x.isLt
   have : n ≤ x.val := _hx
   omega
 
@@ -71,19 +71,19 @@ theorem mem_baseSet_apply {N : ℕ} {G : Subgroup (Perm (Fin N))} {n : ℕ}
 def baseHom {N : ℕ} (G : Subgroup (Perm (Fin N))) (n : ℕ) (hG : IsInvariant G (baseSet n N)) :
     ↥G →* Perm (Fin (N - n)) where
   toFun g :=
-    { toFun := fun j => ⟨(g.1 (basePos j)).val - n,
-        lt_of_mem_baseSet (mem_baseSet_apply hG g.2 j)⟩
-      invFun := fun j => ⟨(g.1⁻¹ (basePos j)).val - n,
-        lt_of_mem_baseSet (mem_baseSet_apply hG (G.inv_mem g.2) j)⟩
+    { toFun := fun j => ⟨(g.val (basePos j)).val - n,
+        lt_of_mem_baseSet (mem_baseSet_apply hG g.property j)⟩
+      invFun := fun j => ⟨(g.val⁻¹ (basePos j)).val - n,
+        lt_of_mem_baseSet (mem_baseSet_apply hG (G.inv_mem g.property) j)⟩
       left_inv := fun j => by
         apply Fin.ext
         simp only
-        rw [basePos_sub (mem_baseSet_apply hG g.2 j)]
+        rw [basePos_sub (mem_baseSet_apply hG g.property j)]
         simp [basePos]
       right_inv := fun j => by
         apply Fin.ext
         simp only
-        rw [basePos_sub (mem_baseSet_apply hG (G.inv_mem g.2) j)]
+        rw [basePos_sub (mem_baseSet_apply hG (G.inv_mem g.property) j)]
         simp [basePos] }
   map_one' := by
     ext j
@@ -91,12 +91,12 @@ def baseHom {N : ℕ} (G : Subgroup (Perm (Fin N))) (n : ℕ) (hG : IsInvariant 
   map_mul' g h := by
     ext j
     simp only [Subgroup.coe_mul, Perm.mul_apply, Equiv.coe_fn_mk]
-    rw [basePos_sub (mem_baseSet_apply hG h.2 j)]
+    rw [basePos_sub (mem_baseSet_apply hG h.property j)]
 
 theorem baseHom_apply {N : ℕ} {G : Subgroup (Perm (Fin N))} {n : ℕ}
     {hG : IsInvariant G (baseSet n N)} (g : G) (j : Fin (N - n)) :
-    basePos (baseHom G n hG g j) = g.1 (basePos j) :=
-  basePos_sub (mem_baseSet_apply hG g.2 j)
+    basePos (baseHom G n hG g j) = g.val (basePos j) :=
+  basePos_sub (mem_baseSet_apply hG g.property j)
 
 /-- The positions `[b, N)`, as a list. -/
 def basePts (b N : ℕ) : List ℕ := (List.range (N - b)).map (b + ·)
@@ -146,7 +146,7 @@ theorem mem_labOf {n N : ℕ} {L : LabelData} {u : Fin N} {j : Fin (N - n)} :
     cases h
     exact ha
   · intro h
-    exact ⟨j.val, h, by simp [j.2]⟩
+    exact ⟨j.val, h, by simp [j.isLt]⟩
 
 theorem mem_winFinset {N : ℕ} {w : WinData} {u : Fin N} : u ∈ winFinset N w ↔ u.val ∈ w.1 := by
   simp [winFinset]
@@ -203,7 +203,7 @@ theorem HintValid.isHint {n N : ℕ} {gs : GensData} {w : WinData} {L : LabelDat
       have hxu : (x⁻¹ u).val ∈ w.1 := hinv x⁻¹ (inv_mem hx) u hu
       have := ihx (x⁻¹ u) hxu
       rw [show x (x⁻¹ u) = u from x.apply_symm_apply u] at this
-      have e : ∀ a b : ↥(GensData.denote N gs), a.1 * b.1 = 1 → a * b = 1 :=
+      have e : ∀ a b : ↥(GensData.denote N gs), a.val * b.val = 1 → a * b = 1 :=
         fun a b hab => Subtype.ext hab
       rw [this, ← mul_smul, ← map_mul, e _ _ (inv_mul_cancel x), map_one, one_smul]
   · obtain ⟨i, hi, j, hj, hne⟩ := h.nonconst

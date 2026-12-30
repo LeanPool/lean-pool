@@ -130,6 +130,66 @@ private theorem form_pos_of_injective_mixed_margin
       mul_pos hδpos (pow_pos (norm_pos_iff.mpr hGy) 2)
     linarith [hXGquant y, hzero (G y)]
 
+private theorem form_pos_add_adjoint_of_mixed_margin
+    (W G : E →L[ℂ] E) {δ : ℝ} (hδpos : 0 < δ)
+    (hGnonneg : 0 ≤ G) (hGinj : Function.Injective G)
+    (hGsa : ∀ y z : E, ⟪G y, z⟫_ℂ = ⟪y, G z⟫_ℂ)
+    (hWiso2 : ∀ u z : E, ⟪W u, W z⟫_ℂ = ⟪u, z⟫_ℂ)
+    (hWG : ∀ y : E, δ * ‖G y‖ ^ 2 ≤ RCLike.re ⟪W (G y), y⟫_ℂ) :
+    ∀ y : E, y ≠ 0 → 0 < RCLike.re ⟪(W + ContinuousLinearMap.adjoint W) y, y⟫_ℂ := by
+  -- the Lyapunov hypothesis
+  set X : E →L[ℂ] E := W + ContinuousLinearMap.adjoint W with hXdef
+  have hXsa : IsSelfAdjoint X := by
+    change star X = X
+    rw [hXdef, ← ContinuousLinearMap.star_eq_adjoint, star_add, star_star]
+    abel
+  have hXadj : ∀ y z : E, ⟪X y, z⟫_ℂ = ⟪y, X z⟫_ℂ := by
+    intro y z
+    conv_lhs => rw [← hXsa.star_eq]
+    rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left]
+  -- the two halves of the Lyapunov form are equal
+  have hswap : ∀ y : E, RCLike.re ⟪G (X y), y⟫_ℂ = RCLike.re ⟪X (G y), y⟫_ℂ := by
+    intro y
+    rw [hGsa (X y) y, hXadj y (G y)]
+    exact inner_re_symm y (X (G y))
+  have hXG : ∀ y : E, RCLike.re ⟪X (G y), y⟫_ℂ
+      = RCLike.re ⟪W (G y), y⟫_ℂ + RCLike.re ⟪W (G (W y)), W y⟫_ℂ := by
+    intro y
+    have hXu : X (G y) = W (G y) + ContinuousLinearMap.adjoint W (G y) := rfl
+    rw [hXu, inner_add_left, map_add]
+    congr 1
+    rw [ContinuousLinearMap.adjoint_inner_left, hWiso2 (G (W y)) y, hGsa (W y) y]
+    exact inner_re_symm _ _
+  -- the Lyapunov bound, with the `δ` margin retained rather than discarded
+  have hXGquant : ∀ y : E, δ * ‖G y‖ ^ 2 ≤ RCLike.re ⟪X (G y), y⟫_ℂ := by
+    intro y
+    rw [hXG y]
+    have h1 := hWG y
+    have h2 := hWG (W y)
+    nlinarith [sq_nonneg ‖G (W y)‖, hδpos]
+  have hform : ∀ y : E, RCLike.re ⟪(X * G + G * X) y, y⟫_ℂ
+      = 2 * RCLike.re ⟪X (G y), y⟫_ℂ := by
+    intro y
+    have hsplit : (X * G + G * X) y = X (G y) + G (X y) := rfl
+    rw [hsplit, inner_add_left, map_add, hswap y]
+    ring
+  have hlyap : (0 : E →L[ℂ] E) ≤ X * G + G * X := by
+    rw [ContinuousLinearMap.nonneg_iff_isPositive]
+    constructor
+    · intro y z
+      change ⟪X (G y) + G (X y), z⟫_ℂ = ⟪y, X (G z) + G (X z)⟫_ℂ
+      rw [inner_add_left, inner_add_right, hXadj (G y) z, hGsa y (X z),
+        hGsa (X y) z, hXadj y (G z)]
+      ring
+    · intro y
+      rw [ContinuousLinearMap.reApplyInnerSelf_apply, hform y]
+      nlinarith [hXGquant y, sq_nonneg ‖G y‖, hδpos]
+  have hXnonneg : (0 : E →L[ℂ] E) ≤ X :=
+    TauCeti.ContinuousLinearMap.nonneg_of_lyapunov_nonneg hXsa hGnonneg hGinj hlyap
+  have hXstrict : ∀ y : E, y ≠ 0 → 0 < RCLike.re ⟪X y, y⟫_ℂ :=
+    form_pos_of_injective_mixed_margin X G hδpos hXnonneg hGinj hXadj hXGquant
+  simpa only [hXdef] using hXstrict
+
 /-- **Davis--Kahan 1970, Theorem 8.1's printed angle conclusion, at unbounded
 ambient scope.**
 
@@ -181,7 +241,7 @@ theorem reflectionProduct_form_pos_of_orderedFormGap_unbounded
       δ * ‖(x : E)‖ ^ 2 ≤
         RCLike.re ⟪J (Aop x - ((c : ℝ) : ℂ) • (x : E)), (x : E)⟫_ℂ := by
     intro x
-    have hx : ((x : E)) ∈ A.domain := x.2
+    have hx : ((x : E)) ∈ A.domain := x.property
     have hbase : δ * ‖(x : E)‖ ^ 2 ≤
         RCLike.re ⟪J (A ⟨(x : E), hx⟩ - ((c : ℝ) : ℂ) • (x : E)), (x : E)⟫_ℂ := by
       simpa [hJdef, hcdef, hδdef] using
@@ -212,13 +272,14 @@ theorem reflectionProduct_form_pos_of_orderedFormGap_unbounded
   have hKadj : ∀ y z : E, ⟪K y, z⟫_ℂ = ⟪y, K z⟫_ℂ := by
     simpa only [hKdef] using reflectionOperator_inner_swap V
   have hRI : ReflectionIntertwines A Hop V := ReflectionIntertwines.ofReducesSubspace hV
-  have hKdom : ∀ x : Aop.domain, K (x : E) ∈ Aop.domain := fun x => hRI.mapsDomain ⟨(x : E), x.2⟩
+  have hKdom : ∀ x : Aop.domain, K (x : E) ∈ Aop.domain := fun x =>
+    hRI.mapsDomain ⟨(x : E), x.property⟩
   have hKcomm : ∀ x : Aop.domain, Aop ⟨K (x : E), hKdom x⟩ = K (Aop x) := by
     intro x
-    have hx := hRI.commutes ⟨(x : E), x.2⟩
-    have hl : Aop ⟨K (x : E), hKdom x⟩ = A ⟨K (x : E), hRI.mapsDomain ⟨(x : E), x.2⟩⟩
+    have hx := hRI.commutes ⟨(x : E), x.property⟩
+    have hl : Aop ⟨K (x : E), hKdom x⟩ = A ⟨K (x : E), hRI.mapsDomain ⟨(x : E), x.property⟩⟩
         + Hop (K (x : E)) := rfl
-    have hr : K (Aop x) = K (A ⟨(x : E), x.2⟩ + Hop (x : E)) := rfl
+    have hr : K (Aop x) = K (A ⟨(x : E), x.property⟩ + Hop (x : E)) := rfl
     rw [hl, hr, map_add]
     simpa [hKdef] using hx
   have hsym : TauCeti.LinearPMap.IsSymmetric Aop :=
@@ -301,16 +362,6 @@ theorem reflectionProduct_form_pos_of_orderedFormGap_unbounded
       _ = RCLike.re ⟪K (J (G y)), K (Aop ⟨G y, hGdom y⟩ - ((c : ℝ) : ℂ) • G y)⟫_ℂ := by
           rw [hKiso]
       _ = RCLike.re ⟪W (G y), y⟫_ℂ := by rw [hWu, ← hy]
-  -- the Lyapunov hypothesis
-  set X : E →L[ℂ] E := W + ContinuousLinearMap.adjoint W with hXdef
-  have hXsa : IsSelfAdjoint X := by
-    change star X = X
-    rw [hXdef, ← ContinuousLinearMap.star_eq_adjoint, star_add, star_star]
-    abel
-  have hXadj : ∀ y z : E, ⟪X y, z⟫_ℂ = ⟪y, X z⟫_ℂ := by
-    intro y z
-    conv_lhs => rw [← hXsa.star_eq]
-    rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left]
   have hJiso : ∀ u z : E, ⟪J u, J z⟫_ℂ = ⟪u, z⟫_ℂ := by
     intro u z
     rw [hJadj u (J z), hJK z]
@@ -318,47 +369,9 @@ theorem reflectionProduct_form_pos_of_orderedFormGap_unbounded
     intro u z
     change ⟪K (J u), K (J z)⟫_ℂ = _
     rw [hKiso, hJiso]
-  -- the two halves of the Lyapunov form are equal
-  have hswap : ∀ y : E, RCLike.re ⟪G (X y), y⟫_ℂ = RCLike.re ⟪X (G y), y⟫_ℂ := by
-    intro y
-    rw [hGsa (X y) y, hXadj y (G y)]
-    exact inner_re_symm y (X (G y))
-  have hXG : ∀ y : E, RCLike.re ⟪X (G y), y⟫_ℂ
-      = RCLike.re ⟪W (G y), y⟫_ℂ + RCLike.re ⟪W (G (W y)), W y⟫_ℂ := by
-    intro y
-    have hXu : X (G y) = W (G y) + ContinuousLinearMap.adjoint W (G y) := rfl
-    rw [hXu, inner_add_left, map_add]
-    congr 1
-    rw [ContinuousLinearMap.adjoint_inner_left, hWiso2 (G (W y)) y, hGsa (W y) y]
-    exact inner_re_symm _ _
-  -- the Lyapunov bound, with the `δ` margin retained rather than discarded
-  have hXGquant : ∀ y : E, δ * ‖G y‖ ^ 2 ≤ RCLike.re ⟪X (G y), y⟫_ℂ := by
-    intro y
-    rw [hXG y]
-    have h1 := hWG y
-    have h2 := hWG (W y)
-    nlinarith [sq_nonneg ‖G (W y)‖, hδpos]
-  have hform : ∀ y : E, RCLike.re ⟪(X * G + G * X) y, y⟫_ℂ
-      = 2 * RCLike.re ⟪X (G y), y⟫_ℂ := by
-    intro y
-    have hsplit : (X * G + G * X) y = X (G y) + G (X y) := rfl
-    rw [hsplit, inner_add_left, map_add, hswap y]
-    ring
-  have hlyap : (0 : E →L[ℂ] E) ≤ X * G + G * X := by
-    rw [ContinuousLinearMap.nonneg_iff_isPositive]
-    constructor
-    · intro y z
-      change ⟪X (G y) + G (X y), z⟫_ℂ = ⟪y, X (G z) + G (X z)⟫_ℂ
-      rw [inner_add_left, inner_add_right, hXadj (G y) z, hGsa y (X z),
-        hGsa (X y) z, hXadj y (G z)]
-      ring
-    · intro y
-      rw [ContinuousLinearMap.reApplyInnerSelf_apply, hform y]
-      nlinarith [hXGquant y, sq_nonneg ‖G y‖, hδpos]
-  have hXnonneg : (0 : E →L[ℂ] E) ≤ X :=
-    TauCeti.ContinuousLinearMap.nonneg_of_lyapunov_nonneg hXsa hGnonneg hGinj hlyap
+  set X : E →L[ℂ] E := W + ContinuousLinearMap.adjoint W with hXdef
   have hXstrict : ∀ y : E, y ≠ 0 → 0 < RCLike.re ⟪X y, y⟫_ℂ :=
-    form_pos_of_injective_mixed_margin X G hδpos hXnonneg hGinj hXadj hXGquant
+    form_pos_add_adjoint_of_mixed_margin W G hδpos hGnonneg hGinj hGsa hWiso2 hWG
   intro y hy
   have hXeq : V.reflectionOperator * U.reflectionOperator
       + U.reflectionOperator * V.reflectionOperator = X := by

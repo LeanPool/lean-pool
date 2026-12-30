@@ -31,17 +31,17 @@ namespace PLaplace.Paper.lemSeparation
     (K : Set S) (x : Fin n → ℝ) : ENNReal :=
   ⨅ y ∈ K, ENNReal.ofReal (len (x - (y : Fin n → ℝ)))
 
-/-- The restriction of a continuous test on `Ω̄` to the measure carrier. -/
+/-- The restriction of a continuous test on `Ω‾` to the measure carrier. -/
 @[expose] def closureTest {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) : C(↥(P.carrier Ω), ℝ) :=
-  φ.comp ⟨fun y => ⟨y, carrier_subset_closure P Ω y.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+  φ.comp ⟨fun y => ⟨y, carrier_subset_closure P Ω y.property⟩,
+    continuous_subtypeVal.subtype_mk _⟩
 
 private theorem pieceDistance_eq_at_min {n : ℕ} {S : Set (Fin n → ℝ)}
     {K : Set S} (hK : IsCompact K) (hKn : K.Nonempty) (x : Fin n → ℝ) :
     ∃ y ∈ K, pieceDistance K x = ENNReal.ofReal (len (x - (y : Fin n → ℝ))) := by
   obtain ⟨y, hy, hmin⟩ := hK.exists_isMinOn hKn
-    (A17_continuous_len_sub continuous_const continuous_subtype_val).continuousOn
+    (A17_continuous_len_sub continuous_const continuous_subtypeVal).continuousOn
   exact ⟨y, hy, le_antisymm (iInf₂_le y hy) (le_iInf₂ fun z hz =>
     ENNReal.ofReal_le_ofReal (isMinOn_iff.mp hmin z hz))⟩
 
@@ -75,7 +75,7 @@ private theorem compact_distance_le {n : ℕ} {S : Set (Fin n → ℝ)}
       rw [add_comm, add_sub_cancel_right]
       exact hz
   rw [hh]
-  exact ((hK.image continuous_subtype_val).prod hB).image (continuous_fst.add continuous_snd)
+  exact ((hK.image continuous_subtypeVal).prod hB).image (continuous_fst.add continuous_snd)
 
 private theorem open_distance_lt {n : ℕ} {S : Set (Fin n → ℝ)} (K : Set S) (a : ENNReal) :
     IsOpen {x | pieceDistance K x < a} := by
@@ -352,11 +352,69 @@ private theorem totalVariation_push_finiteMeasure {X Y : Type*} [MeasurableSpace
   rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure,
     Measure.map_apply hincl MeasurableSet.univ, preimage_univ]
 
+/-- The indices whose reciprocal is below a positive gap are exactly those from some index on. -/
+private theorem exists_admissible_threshold {g : ENNReal} (hg : 0 < g) :
+    ∃ l₀ : ℕ, ∀ l : ℕ, (0 < l ∧ ENNReal.ofReal (1 / (l : ℝ)) < g) ↔ l₀ ≤ l := by
+  classical
+  have hpinv : Tendsto (fun l : ℕ => ENNReal.ofReal (1 / (l : ℝ))) atTop (𝓝 0) := by
+    simpa only [ENNReal.ofReal_zero, Function.comp_def] using
+        ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+      inverse_nat_tendsto
+  obtain ⟨l₁, hl₁⟩ := eventually_atTop.mp ((eventually_gt_atTop (0 : ℕ)).and
+    (hpinv.eventually (gt_mem_nhds hg)))
+  have hExists : ∃ l : ℕ, 0 < l ∧ ENNReal.ofReal (1 / (l : ℝ)) < g := ⟨l₁, hl₁ l₁ le_rfl⟩
+  refine ⟨Nat.find hExists, fun l => ⟨Nat.find_min' hExists, fun hl => ?_⟩⟩
+  have h₀ := Nat.find_spec hExists
+  exact ⟨h₀.1.trans_le hl, (ENNReal.ofReal_le_ofReal
+    (one_div_le_one_div_of_le (Nat.cast_pos.mpr h₀.1) (Nat.cast_le.mpr hl))).trans_lt h₀.2⟩
+
+private theorem integrable_cutoff_mul {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {θ g : X → ℝ} (hθm : Measurable θ) (hθ : ∀ x, θ x ∈ Icc (0 : ℝ) 1) (hg : Integrable g μ)
+    (hg0 : ∀ x, 0 ≤ g x) : Integrable (fun x => θ x * g x) μ := by
+  refine hg.mono' (hθm.aestronglyMeasurable.mul hg.1) (Eventually.of_forall fun x => ?_)
+  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hθ x).1 (hg0 x))]
+  exact mul_le_of_le_one_left (hg0 x) (hθ x).2
+
+private theorem integrable_cutoff {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    [IsFiniteMeasure μ] {θ : X → ℝ} (hθm : Measurable θ) (hθ : ∀ x, θ x ∈ Icc (0 : ℝ) 1) :
+    Integrable θ μ :=
+  (integrable_const (1 : ℝ)).mono' hθm.aestronglyMeasurable <| Eventually.of_forall fun x => by
+    rw [Real.norm_eq_abs, abs_of_nonneg (hθ x).1]
+    exact (hθ x).2
+
+private theorem positiveDensity_univ_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {g : X → ℝ} (hg : Integrable g μ) (hn : ∀ x, 0 ≤ g x) {U : NNReal}
+    (hU : (∫ x, g x ∂μ) ≤ U) : (positiveDensity μ g hg : Measure X) univ ≤ (U : ENNReal) := by
+  change (μ.withDensity (fun x => ENNReal.ofReal (g x))) univ ≤ _
+  rw [withDensity_apply _ MeasurableSet.univ, setLIntegral_univ,
+    ← ofReal_integral_eq_lintegral_ofReal hg (Eventually.of_forall hn),
+    ← ENNReal.ofReal_coe_nnreal]
+  exact ENNReal.ofReal_le_ofReal hU
+
+/-- Tests against cutoffs shrinking to a compact set converge to the test on that set. -/
+private theorem integral_closureTest_cutoff_limit {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} [CompactSpace ↥(closure (Ω : Set (Fin n → ℝ)))]
+    (μ : Measure ↥(P.carrier Ω)) [IsFiniteMeasure μ] {K : Set ↥(P.carrier Ω)}
+    (hK : IsCompact K) {θ : ℕ → (Fin n → ℝ) → ℝ} (hθc : ∀ l, Continuous (θ l))
+    (hθ : ∀ l x, θ l x ∈ Icc (0 : ℝ) 1)
+    (hlim : ∀ x : ↥(P.carrier Ω),
+      Tendsto (fun l => θ l x) atTop (𝓝 (K.indicator (fun _ => (1 : ℝ)) x)))
+    (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) :
+    Tendsto (fun l => ∫ x : ↥(P.carrier Ω), closureTest P Ω φ x * θ l x ∂μ) atTop
+      (𝓝 (∫ x in K, closureTest P Ω φ x ∂μ)) := by
+  let ψ := closureTest P Ω φ
+  have hψI : Integrable ψ μ := (integrable_const ‖φ‖).mono'
+    ψ.continuous.measurable.aestronglyMeasurable
+    (Eventually.of_forall fun x => φ.norm_coe_le_norm _)
+  exact integral_mul_cutoff_limit μ ψ hψI (fun l x => θ l x)
+    (fun l => ((hθc l).measurable.comp measurable_subtypeVal).aestronglyMeasurable)
+    (fun l x => hθ l x) hK.isClosed.measurableSet hlim
+
 open Classical in
 /-- `lem:separation#diagonal`: from weak convergence of both Jordan parts
 choose smooth cutoffs and one increasing schedule for all four pieces. On its tail the retained
 densities are dominated, supported in disjoint shrinking neighborhoods, and have the four weak
-limits against continuous tests on `Ω̄`. -/
+limits against continuous tests on `Ω‾`. -/
 theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (K : Fin 4 → Set ↥(P.carrier Ω)) (hK : ∀ i, IsCompact (K i))
@@ -404,7 +462,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
         (∀ α β γ, dist α γ ≤ dist α β + dist β γ) ∧
         (∀ α β, dist α β = 0 → α = β) ∧
         (∀ α β, |α univ - β univ| ≤ dist α β) ∧
-        let incl (x : X) : Y := ⟨x, carrier_subset_closure P Ω x.2⟩
+        let incl (x : X) : Y := ⟨x, carrier_subset_closure P Ω x.property⟩
         ∀ l, admissible l → ∀ j, J l ≤ j → ∀ i,
           dist ((m.withDensityᵥ (fun x : X => θ i l x * pos i j x)).map incl)
             (((jp i).withDensityᵥ (fun x : X => θ i l x)).map incl) ≤ 1 / (l : ℝ) := by
@@ -421,48 +479,28 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
   let admissible (l : ℕ) := 0 < l ∧ ENNReal.ofReal (1 / (l : ℝ)) < gap / 3
   have hgap : 0 < gap / 3 :=
     ENNReal.div_pos_iff.mpr ⟨(separationNbhd_spec P Ω K hK hKd).1.ne', by norm_num⟩
-  have hpinv : Tendsto (fun l : ℕ => ENNReal.ofReal (1 / (l : ℝ))) atTop (𝓝 0) := by
-    simpa only [ENNReal.ofReal_zero, Function.comp_def] using
-        ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-      inverse_nat_tendsto
-  obtain ⟨l₁, hl₁⟩ := eventually_atTop.mp ((eventually_gt_atTop (0 : ℕ)).and
-    (hpinv.eventually (gt_mem_nhds hgap)))
-  have hExists : ∃ l, admissible l := ⟨l₁, hl₁ l₁ le_rfl⟩
-  let l₀ := Nat.find hExists
-  have hadm (l : ℕ) : admissible l ↔ l₀ ≤ l := by
-    refine ⟨Nat.find_min' hExists, fun hl => ?_⟩
-    have h₀ := Nat.find_spec hExists
-    exact ⟨h₀.1.trans_le hl, (ENNReal.ofReal_le_ofReal
-      (one_div_le_one_div_of_le (Nat.cast_pos.mpr h₀.1) (Nat.cast_le.mpr hl))).trans_lt h₀.2⟩
+  obtain ⟨l₀, hadm⟩ : ∃ l₀, ∀ l, admissible l ↔ l₀ ≤ l := exists_admissible_threshold hgap
   choose θ hsmooth hcompact hθ hθone hθzero using
     fun i l => exists_smooth_cutoff (hK i) l
-  let incl : X → Y := fun x => ⟨x, carrier_subset_closure P Ω x.2⟩
-  have hincl : Continuous incl := continuous_subtype_val.subtype_mk _
+  let incl : X → Y := fun x => ⟨x, carrier_subset_closure P Ω x.property⟩
+  have hincl : Continuous incl := continuous_subtypeVal.subtype_mk _
   let : CompactSpace Y := isCompact_iff_compactSpace.mp
     (Metric.isCompact_of_isClosed_isBounded isClosed_closure hΩb.closure)
   have hposInt (i : Fin 4) (j : ℕ) : Integrable (fun x : X => pos i j x) m :=
     ((hf j).const_mul _).sup (by exact integrable_zero _ _ _)
   have hretInt (i : Fin 4) (l j : ℕ) :
-      Integrable (fun x : X => θ i l x * pos i j x) m := by
-    refine (hposInt i j).mono' (((hsmooth i l).continuous.measurable.comp
-      measurable_subtype_coe).aestronglyMeasurable.mul (hposInt i j).1) ?_
-    exact Eventually.of_forall fun x => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hθ i l x).1 (le_max_right _ _))]
-      exact mul_le_of_le_one_left (le_max_right _ _) (hθ i l x).2
+      Integrable (fun x : X => θ i l x * pos i j x) m :=
+    integrable_cutoff_mul ((hsmooth i l).continuous.measurable.comp measurable_subtypeVal)
+      (fun x => hθ i l x) (hposInt i j) (fun _ => le_max_right _ _)
   let A (i : Fin 4) (l j : ℕ) : FiniteMeasure X :=
     positiveDensity m (fun x : X => θ i l x * pos i j x) (hretInt i l j)
-  let Jpart (i : Fin 4) : FiniteMeasure X :=
-    if i = 0 ∨ i = 2 then ⟨lam.toJordanDecomposition.posPart, inferInstance⟩
-    else ⟨lam.toJordanDecomposition.negPart, inferInstance⟩
-  have hJpart (i : Fin 4) : (Jpart i : Measure X) = jp i := by
-    by_cases h : i = 0 ∨ i = 2 <;> simp [Jpart, jp, h]
-  have hθInt (i : Fin 4) (l : ℕ) : Integrable (fun x : X => θ i l x) (Jpart i : Measure X) :=
-    (integrable_const (1 : ℝ)).mono'
-      ((hsmooth i l).continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable
-      (Eventually.of_forall fun x => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (hθ i l x).1]; exact (hθ i l x).2)
+  have hjp (i : Fin 4) : IsFiniteMeasure (jp i) := by
+    by_cases h : i = 0 ∨ i = 2 <;> simp only [jp, h, ite_true, ite_false] <;> infer_instance
+  have hθInt (i : Fin 4) (l : ℕ) : Integrable (fun x : X => θ i l x) (jp i) := by
+    exact integrable_cutoff ((hsmooth i l).continuous.measurable.comp measurable_subtypeVal)
+      (fun x => hθ i l x)
   let B (i : Fin 4) (l : ℕ) : FiniteMeasure X :=
-    positiveDensity (Jpart i : Measure X) (fun x : X => θ i l x) (hθInt i l)
+    positiveDensity (jp i) (fun x : X => θ i l x) (hθInt i l)
   let C (i : Fin 4) : FiniteMeasure X := ⟨(pieces i : Measure X).restrict (K i), inferInstance⟩
   have hAint (i : Fin 4) (l j : ℕ) (φ : C(Y, ℝ)) :
       ∫ x, closureTest P Ω φ x ∂(A i l j : Measure X) =
@@ -471,34 +509,23 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       (fun x => mul_nonneg (hθ i l x).1 (le_max_right _ _)) _
   have hBint (i : Fin 4) (l : ℕ) (φ : C(Y, ℝ)) :
       ∫ x, closureTest P Ω φ x ∂(B i l : Measure X) =
-        ∫ x, closureTest P Ω φ x * θ i l x ∂jp i := by
-    rw [show ∫ x, closureTest P Ω φ x ∂(B i l : Measure X) =
-        ∫ x, closureTest P Ω φ x * θ i l x ∂(Jpart i : Measure X) from
-      integral_positiveDensity (X := X) _ _ (fun x : X => (hθ i l x).1) _, hJpart]
+        ∫ x, closureTest P Ω φ x * θ i l x ∂jp i :=
+    integral_positiveDensity (jp i) (hθInt i l) (fun x => (hθ i l x).1) _
   have hFixed (i : Fin 4) (l : ℕ) (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ x, closureTest P Ω φ x ∂(A i l j : Measure X)) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂(B i l : Measure X))) := by
-    let ψ : C(Y, ℝ) := φ * ⟨fun x => θ i l x, (hsmooth i l).continuous.comp continuous_subtype_val⟩
+    let ψ : C(Y, ℝ) := φ * ⟨fun x => θ i l x, (hsmooth i l).continuous.comp continuous_subtypeVal⟩
     simp_rw [hAint]
     rw [hBint]
-    simpa only [ψ, closureTest, ContinuousMap.comp_apply, ContinuousMap.mul_apply,
+    simpa only [ψ, closureTest, ContinuousMap.comp_apply, mul_apply,
       ContinuousMap.coe_mk, mul_assoc] using hweak i ψ
   have hLimit (i : Fin 4) (φ : C(Y, ℝ)) :
       Tendsto (fun l => ∫ x, closureTest P Ω φ x ∂(B i l : Measure X)) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂(C i : Measure X))) := by
-    have : IsFiniteMeasure (jp i) := hJpart i ▸ inferInstanceAs (IsFiniteMeasure (Jpart i :
-        Measure X))
     simp_rw [hBint]
     rw [show (C i : Measure X) = (jp i).restrict (K i) from (hrest i).symm]
-    let ψ := closureTest P Ω φ
-    have hψI : Integrable ψ (jp i) := (integrable_const ‖φ‖).mono'
-      ψ.continuous.measurable.aestronglyMeasurable
-      (Eventually.of_forall fun x => φ.norm_coe_le_norm _)
-    exact integral_mul_cutoff_limit (jp i) ψ hψI (fun l x => θ i l x)
-      (fun l => ((hsmooth i l).continuous.measurable.comp
-        measurable_subtype_coe).aestronglyMeasurable)
-      (fun l x => hθ i l x) (hK i).isClosed.measurableSet
-      (cutoff_tendsto (hK i) (θ i) (hθone i) (hθzero i))
+    exact integral_closureTest_cutoff_limit (jp i) (hK i) (fun l => (hsmooth i l).continuous)
+      (hθ i) (cutoff_tendsto (hK i) (θ i) (hθone i) (hθzero i)) φ
   let push (ρ : FiniteMeasure X) : SignedMeasure Y :=
     ((ρ : Measure X).map incl).toSignedMeasure
   have hPush (ρ : FiniteMeasure X) (φ : C(Y, ℝ)) :
@@ -508,58 +535,46 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       (push ρ).totalVariation univ = (ρ : Measure X) univ :=
     totalVariation_push_finiteMeasure incl hincl.measurable ρ
   have hBasis (i : Fin 4) :
-      ∃ U : ℝ, 0 ≤ U ∧ (jp i).real univ ≤ U ∧ ∀ j, (∫ x : X, pos i j x ∂m) ≤ U := by
-    apply bounded_positive_mass
-    simpa [closureTest] using hweak i (1 : C(Y, ℝ))
+      ∃ U : ℝ, 0 ≤ U ∧ (jp i).real univ ≤ U ∧ ∀ j, (∫ x : X, pos i j x ∂m) ≤ U :=
+    bounded_positive_mass (by simpa [closureTest] using hweak i (1 : C(Y, ℝ)))
   choose U hU hU₀ hUj using hBasis
   let bound : NNReal := ⟨∑ i, U i, Finset.sum_nonneg fun i _ => hU i⟩
   have hbound (i : Fin 4) : U i ≤ (bound : ℝ) :=
     Finset.single_le_sum (fun k _ => hU k) (Finset.mem_univ i)
   have hMa (i : Fin 4) (l j : ℕ) : (push (A i l j)).totalVariation univ ≤ (bound : ENNReal) := by
     rw [hPushMass]
-    change (m.withDensity (fun x : X => ENNReal.ofReal (θ i l x * pos i j x))) univ ≤ _
-    rw [withDensity_apply _ MeasurableSet.univ, setLIntegral_univ,
-      ← ofReal_integral_eq_lintegral_ofReal (hretInt i l j)
-        (Eventually.of_forall fun x => mul_nonneg (hθ i l x).1 (le_max_right _ _)),
-      ← ENNReal.ofReal_coe_nnreal]
-    apply ENNReal.ofReal_le_ofReal
+    refine positiveDensity_univ_le m (hretInt i l j)
+      (fun x => mul_nonneg (hθ i l x).1 (le_max_right _ _)) ?_
     exact (integral_mono (hretInt i l j) (hposInt i j) fun x =>
       mul_le_of_le_one_left (le_max_right _ _) (hθ i l x).2).trans ((hUj i j).trans (hbound i))
   have hMb (i : Fin 4) (l : ℕ) : (push (B i l)).totalVariation univ ≤ (bound : ENNReal) := by
     rw [hPushMass]
-    have hb : (B i l : Measure X) ≤ jp i := by
-      change (Jpart i : Measure X).withDensity _ ≤ _
-      rw [← hJpart]
-      exact withDensity_mono (μ := (Jpart i : Measure X)) (Eventually.of_forall fun x : X =>
-          ENNReal.ofReal_le_one.mpr (hθ i l x).2)
-        |>.trans_eq withDensity_one
-    exact (hb univ).trans (by
-      rw [← hJpart, ← ENNReal.ofReal_toReal (measure_ne_top _ _), ← ENNReal.ofReal_coe_nnreal]
-      exact ENNReal.ofReal_le_ofReal ((hJpart i ▸ hU₀ i).trans (hbound i)))
+    refine positiveDensity_univ_le (jp i) (hθInt i l) (fun x => (hθ i l x).1) ?_
+    refine (integral_mono (hθInt i l) (integrable_const (1 : ℝ)) fun x => (hθ i l x).2).trans ?_
+    simpa using (hU₀ i).trans (hbound i)
   have hMc (i : Fin 4) : (push (C i)).totalVariation univ ≤ (bound : ENNReal) := by
     rw [hPushMass, show (C i : Measure X) = (jp i).restrict (K i) from (hrest i).symm]
     refine (Measure.restrict_le_self _).trans ?_
-    rw [← hJpart, ← ENNReal.ofReal_toReal (measure_ne_top _ _), ← ENNReal.ofReal_coe_nnreal]
-    exact ENNReal.ofReal_le_ofReal ((hJpart i ▸ hU₀ i).trans (hbound i))
+    rw [← ENNReal.ofReal_toReal (measure_ne_top _ _), ← ENNReal.ofReal_coe_nnreal]
+    exact ENNReal.ofReal_le_ofReal ((hU₀ i).trans (hbound i))
   obtain ⟨dist, hself, hsym, htri, hseparates, hmetric, hmassMetric⟩ := weak_metric Ω hΩb
-  have hdist_nonneg (a b : SignedMeasure Y) : 0 ≤ dist a b :=
-    (abs_nonneg _).trans (hmassMetric a b)
   let Ball := {s : SignedMeasure Y // s.totalVariation univ ≤ (bound : ENNReal)}
   have hcompare (ν : ℕ → Ball) (ν₀ : Ball) :
-      Tendsto (fun j => dist (ν j).1 ν₀.1) atTop (𝓝 0) ↔
-        ∀ φ : C(Y, ℝ), Tendsto (fun j => ∫ᵛ x, φ x ∂<•(ν j).1) atTop
-          (𝓝 (∫ᵛ x, φ x ∂<•ν₀.1)) := hmetric bound ν₀ (map ν atTop)
+      Tendsto (fun j => dist (ν j).val ν₀.val) atTop (𝓝 0) ↔
+        ∀ φ : C(Y, ℝ), Tendsto (fun j => ∫ᵛ x, φ x ∂<•(ν j).val) atTop
+          (𝓝 (∫ᵛ x, φ x ∂<•ν₀.val)) := hmetric bound ν₀ (map ν atTop)
   let a (i : Fin 4) (l j : ℕ) : Ball := ⟨push (A i l j), hMa i l j⟩
   let b (i : Fin 4) (l : ℕ) : Ball := ⟨push (B i l), hMb i l⟩
   let c (i : Fin 4) : Ball := ⟨push (C i), hMc i⟩
   have hDb (i : Fin 4) (l : ℕ) :
-      Tendsto (fun j => dist (a i l j).1 (b i l).1) atTop (𝓝 0) :=
+      Tendsto (fun j => dist (a i l j).val (b i l).val) atTop (𝓝 0) :=
     (hcompare _ _).mpr fun φ => by simpa only [a, b, hPush] using hFixed i l φ
-  have hDc (i : Fin 4) : Tendsto (fun l => dist (b i l).1 (c i).1) atTop (𝓝 0) :=
+  have hDc (i : Fin 4) : Tendsto (fun l => dist (b i l).val (c i).val) atTop (𝓝 0) :=
     (hcompare _ _).mpr fun φ => by simpa only [b, c, hPush] using hLimit i φ
   obtain ⟨J, L, hJ, hLt, hLg, hLimD, hthreshold⟩ :=
-    exists_diagonal_schedule dist hdist_nonneg htri admissible l₀ hadm (fun _ hl => hl.1)
-      (fun i l j => (a i l j).1) (fun i l => (b i l).1) (fun i => (c i).1) hDb hDc
+    exists_diagonal_schedule dist (fun _ _ => (abs_nonneg _).trans (hmassMetric _ _)) htri
+      admissible l₀ hadm (fun _ hl => hl.1)
+      (fun i l j => (a i l j).val) (fun i l => (b i l).val) (fun i => (c i).val) hDb hDc
   let r (j : ℕ) (i : Fin 4) (x : Fin n → ℝ) := θ i (L j) x * pos i j x
   refine ⟨l₀, θ, J, L, r, hadm, ?_, hJ, hLt, ?_, ?_, ?_, ?_, ?_⟩
   · intro i l hl
@@ -584,27 +599,18 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     simp only [hAint, hBint] at h
     exact h
   · intro i
-    have : IsFiniteMeasure (jp i) := hJpart i ▸ inferInstanceAs (IsFiniteMeasure (Jpart i :
-        Measure X))
-    have hh (l : ℕ) : Integrable (fun x : X => θ i l x) (jp i) := hJpart i ▸ hθInt i l
     have h := cutoff_variation_limit (jp i) (hK i).isClosed.measurableSet
-      (fun l (x : X) => θ i l x) hh (fun l x => hθ i l x)
+      (fun l (x : X) => θ i l x) (hθInt i) (fun l x => hθ i l x)
       (cutoff_tendsto (hK i) (θ i) (hθone i) (hθzero i))
-    have heq : (jp i).restrict (K i) = (pieces i : Measure X).restrict (K i) := hrest i
     exact h.congr fun l => by
       congr 1
-      rw [Measure.toSignedMeasure_congr heq]
-  · refine ⟨dist, hself, hsym, htri, hseparates, hmassMetric, ?_⟩
-    intro l hl j hj i
+      rw [Measure.toSignedMeasure_congr (hrest i)]
+  · refine ⟨dist, hself, hsym, htri, hseparates, hmassMetric, fun l hl j hj i => ?_⟩
     have hLeft : push (A i l j) = (m.withDensityᵥ (fun x : X => θ i l x * pos i j x)).map incl :=
       map_positiveDensity m (hretInt i l j)
         (fun x => mul_nonneg (hθ i l x).1 (le_max_right _ _)) hincl.measurable
-    have hRight : push (B i l) = ((jp i).withDensityᵥ (fun x : X => θ i l x)).map incl := by
-      have hh := map_positiveDensity (Jpart i : Measure X) (hθInt i l)
-        (fun x : X => (hθ i l x).1) hincl.measurable
-      exact hh.trans (congrArg (fun μ : Measure X => (μ.withDensityᵥ (fun x : X => θ i l x)).map
-          incl)
-        (hJpart i))
+    have hRight : push (B i l) = ((jp i).withDensityᵥ (fun x : X => θ i l x)).map incl :=
+      map_positiveDensity (jp i) (hθInt i l) (fun x : X => (hθ i l x).1) hincl.measurable
     exact (congrArg₂ dist hLeft.symm hRight.symm).trans_le
       (hthreshold l j hj i hl)
 

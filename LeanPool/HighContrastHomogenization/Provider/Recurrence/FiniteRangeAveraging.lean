@@ -102,7 +102,7 @@ theorem isSymmetricBlockMat_alignedAverage {q : Mat d} {j : ℤ} (Z : Finset (Fi
       ∑ w ∈ Z, toFullBlockMat (coarseBlock (adaptedCellAt q j w) a))) := by
   have hterm : ∀ w : Fin d → ℤ, (toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)).IsSymm :=
     fun w => isSymm_toFullBlockMat
-      (isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAt q j w) (⇑a.1))
+      (isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAt q j w) (⇑a.val))
   refine isSymmetricBlockMat_of_isSymm ?_
   ext γ δ
   simp only [Matrix.transpose_apply, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]

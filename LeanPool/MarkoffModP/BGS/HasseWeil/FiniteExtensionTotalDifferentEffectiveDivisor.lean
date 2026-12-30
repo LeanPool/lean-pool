@@ -111,7 +111,7 @@ def finiteExtensionTotalDifferentEffectiveDivisor :
       (RatFuncFiniteIntegralClosure K L)
       (finiteExtensionFiniteDifferentIdeal_ne_bot K L)).sumElim
     (Finsupp.equivFunOnFinite.symm fun P =>
-      multiplicity P.1
+      multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)))
 
@@ -129,7 +129,7 @@ omit [Finite K] [DecidableEq K] in
 theorem finiteExtensionTotalDifferentEffectiveDivisor_inr
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionTotalDifferentEffectiveDivisor K L (.inr P) =
-      multiplicity P.1
+      multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)) := by
   simp [finiteExtensionTotalDifferentEffectiveDivisor]

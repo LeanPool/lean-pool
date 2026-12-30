@@ -457,7 +457,7 @@ theorem aT_zero_of_mid {n : ℕ} (G : SimpleGraph (Fin n))
     (G.neighborFinset w ∩ bigCleanTwins G).card = 0 := by
   rw [Finset.card_eq_zero]
   by_contra hne
-  obtain ⟨u, hu⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨u, hu⟩ := Finset.ne_empty_iff_nonempty.mp hne
   rw [Finset.mem_inter] at hu
   have hwu : w ∈ G.neighborFinset u := by
     rw [SimpleGraph.mem_neighborFinset] at hu ⊢

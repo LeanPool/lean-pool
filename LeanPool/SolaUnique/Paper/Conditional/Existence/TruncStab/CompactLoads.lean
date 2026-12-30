@@ -64,16 +64,16 @@ theorem A15_valueL_apply (w : SobolevSpace Ω p) : a15ValueL w = w.value := rfl
 
 /-- An element of `W^{1,p}(Ω)` with zero value is zero: its weak gradient vanishes a.e. -/
 theorem A15_eq_zero_of_value_eq_zero (x : SobolevSpace Ω p) (hx : x.value = 0) : x = 0 := by
-  have hweak : HasWeakGradient Ω (⇑(WithLp.ofLp x.1).1)
-      (fun y i => (WithLp.ofLp x.1).2 y i) := x.2
+  have hweak : HasWeakGradient Ω (⇑(WithLp.ofLp x.val).1)
+      (fun y i => (WithLp.ofLp x.val).2 y i) := x.property
   have hcomp : ∀ i : Fin n, ∀ᵐ y ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      (WithLp.ofLp x.1).2 y i = 0 := by
+      (WithLp.ofLp x.val).2 y i = 0 := by
     intro i
-    have hloc : LocallyIntegrableOn (fun y => (WithLp.ofLp x.1).2 y i) (Ω : Set (Fin n → ℝ))
+    have hloc : LocallyIntegrableOn (fun y => (WithLp.ofLp x.val).2 y i) (Ω : Set (Fin n → ℝ))
         (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-      have hm : MemLp (fun y => (WithLp.ofLp x.1).2 y i) (ENNReal.ofReal p)
+      have hm : MemLp (fun y => (WithLp.ofLp x.val).2 y i) (ENNReal.ofReal p)
           (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-        (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp (WithLp.ofLp x.1).2
+        (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp (WithLp.ofLp x.val).2
       have h1 : (1 : ENNReal) ≤ ENNReal.ofReal p := Fact.out
       exact (hm.locallyIntegrable h1).locallyIntegrableOn _
     have hzero := Ω.isOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero hloc ?_
@@ -81,24 +81,24 @@ theorem A15_eq_zero_of_value_eq_zero (x : SobolevSpace Ω p) (hx : x.value = 0) 
       exact hy hyΩ
     · intro φ hφ hc hs
       obtain ⟨-, -, h3⟩ := hweak i φ hφ hc hs
-      have hv : ⇑(WithLp.ofLp x.1).1 =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] 0 := by
-        have : (WithLp.ofLp x.1).1 = 0 := hx
+      have hv : ⇑(WithLp.ofLp x.val).1 =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] 0 := by
+        have : (WithLp.ofLp x.val).1 = 0 := hx
         rw [this]
         exact Lp.coeFn_zero _ _ _
-      have hu : (fun y => (WithLp.ofLp x.1).1 y * fderiv ℝ φ y (Pi.single i 1))
+      have hu : (fun y => (WithLp.ofLp x.val).1 y * fderiv ℝ φ y (Pi.single i 1))
           =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun _ => (0 : ℝ) := by
         filter_upwards [hv] with y hy
         rw [hy]
         simp
       rw [integral_congr_ae hu, integral_zero] at h3
-      have h4 : ∫ y in (Ω : Set (Fin n → ℝ)), (WithLp.ofLp x.1).2 y i * φ y = 0 :=
+      have h4 : ∫ y in (Ω : Set (Fin n → ℝ)), (WithLp.ofLp x.val).2 y i * φ y = 0 :=
         neg_eq_zero.mp h3.symm
       simp_rw [smul_eq_mul, mul_comm (φ _)]
       exact h4
-  have hg : (WithLp.ofLp x.1).2 = 0 := by
+  have hg : (WithLp.ofLp x.val).2 = 0 := by
     apply Lp.ext
     have hall : ∀ᵐ y ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-        ∀ i, (WithLp.ofLp x.1).2 y i = 0 := ae_all_iff.2 hcomp
+        ∀ i, (WithLp.ofLp x.val).2 y i = 0 := ae_all_iff.2 hcomp
     filter_upwards [hall, Lp.coeFn_zero (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p)
       (volume.restrict (Ω : Set (Fin n → ℝ)))] with y hy h0
     rw [h0, Pi.zero_apply, ← WithLp.ofLp_eq_zero]

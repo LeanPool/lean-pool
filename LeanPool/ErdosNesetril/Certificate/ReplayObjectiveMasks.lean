@@ -25,7 +25,7 @@ def orderedMasksWhere {n : Fin 6} (P : ActiveMask n → Prop) [DecidablePred P] 
 theorem orderedMasksWhere_eq {n : Fin 6} (P : ActiveMask n → Prop) [DecidablePred P] :
     orderedMasksWhere P = orderedMasks (Finset.univ.filter P) := by
   unfold orderedMasksWhere orderedMasks
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro m _
   by_cases hp : P m <;> simp [Finset.mem_filter, hp]
 

@@ -29,7 +29,7 @@ open RegularityStructures
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ²) (x)`.** -/
 theorem regPi_iPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -43,8 +43,8 @@ theorem regPi_iPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
             parabolicSemigroup.order)) ^ q := by
   obtain ⟨C₀, hC₀, h⟩ := gammaWickSq_lintegral_enorm_pow_le_all.{u} N hρ hκb0 hκb hq
   have hs : 0 ≤ homogeneity κ .iPsiSq + κbar := by
-    have := κ.2.1
-    have := κ.2.2
+    have := κ.property.1
+    have := κ.property.2
     simp only [homogeneity]; linarith
   obtain ⟨C, hC, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
   refine ⟨C * C₀, mul_nonneg hC hC₀, ?_⟩
@@ -67,7 +67,7 @@ theorem regPi_iPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ³) (x)`.** -/
 theorem regPi_iPsiCube_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -82,8 +82,8 @@ theorem regPi_iPsiCube_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → 
             parabolicSemigroup.order)) ^ q := by
   obtain ⟨C₀, hC₀, h⟩ := gammaWickCube_lintegral_enorm_pow_le_all.{u} N hρ hκb0 hκb hq
   have hs : 0 ≤ homogeneity κ .iPsiCube + κbar := by
-    have := κ.2.1
-    have := κ.2.2
+    have := κ.property.1
+    have := κ.property.2
     simp only [homogeneity]; linarith
   obtain ⟨C, hC, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
   refine ⟨C * C₀, mul_nonneg hC hC₀, ?_⟩
@@ -107,7 +107,7 @@ theorem regPi_iPsiCube_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → 
 /-- **Two-model difference of `Q_t Π_x I(Ψ²) (x)`.** -/
 theorem regPi_iPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -125,8 +125,8 @@ theorem regPi_iPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 
               parabolicSemigroup.order)) ^ q := by
   obtain ⟨C₀, hC₀, h⟩ := gammaWickSq_sub_lintegral_enorm_pow_le_all.{u} N hρ hρ' hκb0 hκb hθ hθκ hq
   have hs : 0 ≤ homogeneity κ .iPsiSq + κbar := by
-    have := κ.2.1
-    have := κ.2.2
+    have := κ.property.1
+    have := κ.property.2
     simp only [homogeneity]; linarith
   obtain ⟨C, hC, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
   refine ⟨C * C₀, mul_nonneg hC hC₀, ?_⟩
@@ -160,7 +160,7 @@ theorem regPi_iPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 
 /-- **Two-model difference of `Q_t Π_x I(Ψ³) (x)`.** -/
 theorem regPi_iPsiCube_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -180,8 +180,8 @@ theorem regPi_iPsiCube_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fi
   obtain ⟨C₀, hC₀, h⟩ := gammaWickCube_sub_lintegral_enorm_pow_le_all.{u} N hρ hρ' hκb0 hκb hθ hθκ
     hq
   have hs : 0 ≤ homogeneity κ .iPsiCube + κbar := by
-    have := κ.2.1
-    have := κ.2.2
+    have := κ.property.1
+    have := κ.property.2
     simp only [homogeneity]; linarith
   obtain ⟨C, hC, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
   refine ⟨C * C₀, mul_nonneg hC hC₀, ?_⟩

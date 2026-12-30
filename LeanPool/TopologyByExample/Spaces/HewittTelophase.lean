@@ -247,7 +247,7 @@ instance compactSpace : CompactSpace TelophaseBase := by
     linarith
   let f : Icc δ 1 → TelophaseBase := fun x ↦ pos ⟨x.val, hδ_pos.trans_le x.property.1, x.property.2⟩
   have hf_cont : Continuous f :=
-    continuous_pos.comp (continuous_subtype_val.subtype_mk _)
+    continuous_pos.comp (continuous_subtypeVal.subtype_mk _)
   have hcomp : IsCompact (range f) := by
     rw [← image_univ]
     exact isCompact_univ.image hf_cont
@@ -304,7 +304,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace TelophaseBase := 
           ⟨(s : ℝ) * t.val, mul_nonneg s.property.1 t.property.1.le,
             (mul_le_of_le_one_left t.property.1.le s.property.2).trans t.property.2⟩
         have hscale_cont : Continuous scale :=
-          (continuous_subtype_val.mul continuous_const).subtype_mk _
+          (continuous_subtypeVal.mul continuous_const).subtype_mk _
         let γ : Path (origin b) (pos t) :=
           { toFun := fun s ↦ fromUnitInterval b (scale s)
             continuous_toFun := (continuous_fromUnitInterval b).comp hscale_cont
@@ -350,8 +350,8 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace TelophaseBase := 
             · nlinarith [t₀.property.1, t.property.1]
           exact ⟨hpos, by nlinarith [t₀.property.2, t.property.2]⟩⟩
       have hseg_cont : Continuous segFun :=
-        (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk _
+        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk _
       let γ : Path (pos t₀) (pos t) :=
         { toFun := fun s ↦ pos (segFun s)
           continuous_toFun := continuous_pos.comp hseg_cont
@@ -388,8 +388,8 @@ theorem exists_disjoint_open_of_ne_origin (b : Bool) {p₁ p₂ : TelophaseBase}
   let m : ℝ := ((proj p₁ : ℝ) + (proj p₂ : ℝ)) / 2
   rcases lt_or_gt_of_ne hproj_ne with hlt | hgt
   · refine ⟨{y | (proj y : ℝ) < m}, {y | m < (proj y : ℝ)},
-      (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const),
-      (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_proj)),
+      (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const),
+      (isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_proj)),
       by change (proj p₁ : ℝ) < m; dsimp only [m]; linarith,
       by change m < (proj p₂ : ℝ); dsimp only [m]; linarith,
       Set.disjoint_left.mpr fun _ h1 h2 ↦ by
@@ -397,8 +397,8 @@ theorem exists_disjoint_open_of_ne_origin (b : Bool) {p₁ p₂ : TelophaseBase}
         have h2' : m < (proj _ : ℝ) := h2
         linarith⟩
   · refine ⟨{y | m < (proj y : ℝ)}, {y | (proj y : ℝ) < m},
-      (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_proj)),
-      (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const),
+      (isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_proj)),
+      (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const),
       by change m < (proj p₁ : ℝ); dsimp only [m]; linarith,
       by change (proj p₂ : ℝ) < m; dsimp only [m]; linarith,
       Set.disjoint_left.mpr fun _ h1 h2 ↦ by
@@ -914,7 +914,7 @@ private theorem t2Space_compl_origin (b : Bool) :
   obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ :=
     t2_separation_of_ne_origin b x.property y.property (fun h ↦ hxy (Subtype.ext h))
   exact ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V,
-    hU.preimage continuous_subtype_val, hV.preimage continuous_subtype_val,
+    hU.preimage continuous_subtypeVal, hV.preimage continuous_subtypeVal,
     hxU, hyV, hUV.preimage Subtype.val⟩
 
 /-- `HewittTelophase` is locally arc connected: the complements of the two origins are open
@@ -939,7 +939,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := b
     let _ : LocallyArcConnectedSpace S := locallyArcConnectedSpace_of_t2_locallyPathConnected
     obtain ⟨V', hV'_open, hxV', hV'U, hV'_arc⟩ :=
       LocallyArcConnectedSpace.exists_open (⟨x, hxb⟩ : S) (Subtype.val ⁻¹' U)
-        (hU.preimage continuous_subtype_val) hxU
+        (hU.preimage continuous_subtypeVal) hxU
     have hval_open : IsOpenEmbedding (Subtype.val : S → HewittTelophase) :=
       hS_open.isOpenEmbedding_subtypeVal
     refine ⟨Subtype.val '' V', hval_open.isOpenMap _ hV'_open, ⟨⟨x, hxb⟩, hxV', rfl⟩,
@@ -952,7 +952,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := b
     refine ⟨{
       toFun := fun t ↦ ⟨(p t).val.val, ⟨(p t).val, (p t).property, rfl⟩⟩
       continuous_toFun :=
-        (continuous_subtype_val.comp (continuous_subtype_val.comp p.continuous)).subtype_mk _
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp p.continuous)).subtype_mk _
       source' := Subtype.ext (by simp [haeq])
       target' := Subtype.ext (by simp [hbeq]) },
       fun s t h ↦ hp (Subtype.ext (Subtype.ext
@@ -1120,11 +1120,11 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
   let L : Set TelophaseBase := {y | (proj y : ℝ) < s.val ∧ y ≠ origin (!b)}
   let R : Set TelophaseBase := {y | s.val < (proj y : ℝ) ∧ (proj y : ℝ) < 1 / 2}
   have hL_open : IsOpen L :=
-    (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   have hR_open : IsOpen R :=
-    (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_proj)).inter
-      (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const)
+    (isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_proj)).inter
+      (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const)
   have hs_ne_anchor : pos s ≠ anchorBase := fun hEq ↦ by
     have : s.val = 1 := congrArg Subtype.val (pos.inj hEq)
     linarith
@@ -1206,10 +1206,10 @@ theorem not_arcConnectedSpace : ¬ArcConnectedSpace HewittTelophase := by
   let U_f : Set TelophaseBase := {y | (proj y : ℝ) < 1 / 2 ∧ y ≠ origin true}
   let U_t : Set TelophaseBase := {y | (proj y : ℝ) < 1 / 2 ∧ y ≠ origin false}
   have hUf_open : IsOpen U_f :=
-    (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   have hUt_open : IsOpen U_t :=
-    (isOpen_lt (continuous_subtype_val.comp continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   let W_f : Set HewittTelophase := starTailGrow U_f
   let W_t : Set HewittTelophase := starTailGrow U_t

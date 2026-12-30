@@ -74,7 +74,7 @@ theorem line_mem (D : RationalFilteredNilmanifold L s d) {U : L} {k : ℕ}
     funext i
     change D.basis.repr (c • U) i = (D.grid : ℚ) * ↑(z * w i)
     have hw' : (k : ℚ) * D.basis.repr U i = w i := hw i
-    rw [map_smul, Finsupp.smul_apply, smul_eq_mul, Int.cast_mul, ← hw']
+    rw [map_smul, smul_apply, smul_eq_mul, Int.cast_mul, ← hw']
     unfold c
     push_cast
     ring

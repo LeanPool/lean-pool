@@ -110,17 +110,17 @@ theorem deg_ofHeightOneSpectrum_eq_one (w : HeightOneSpectrum R)
   obtain ⟨n, d, hd, hnd⟩ : ∃ (n d : R) (_ : d ∈ w.asIdeal.primeCompl),
       (a : F) * algebraMap R F d = algebraMap R F n := by
     obtain ⟨n, d, hcase | hcase⟩ := w.exists_primeCompl_mul_eq_or_mul_eq (K := F) (a : F)
-    · exact ⟨n, d, d.2, hcase⟩
+    · exact ⟨n, d, d.property, hcase⟩
     · refine ⟨(d : R), n, ?_, hcase⟩
       intro hn
-      refine d.2 ?_
+      refine d.property ?_
       replace hn : n ∈ w.asIdeal := hn
       change (d : R) ∈ w.asIdeal
       rw [← w.valuation_lt_one_iff_mem (K := F)] at hn ⊢
       calc w.valuation F (algebraMap R F (d : R))
           = w.valuation F (a : F) * w.valuation F (algebraMap R F n) := by
             rw [← map_mul, hcase]
-        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.2 _
+        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.property _
         _ = w.valuation F (algebraMap R F n) := one_mul _
         _ < 1 := hn
   obtain ⟨cn, hcn⟩ := hw n

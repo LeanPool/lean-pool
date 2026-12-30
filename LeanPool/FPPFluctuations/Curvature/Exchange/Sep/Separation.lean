@@ -148,8 +148,8 @@ private theorem sep_no_shared_edge_before_center {L m : ℕ} (π : Cls → FullW
     (hSuffix : ∀ d ∈ V.walk.darts, left ≤ layerOf L ⟨d.edge, d.edge_mem⟩ →
       d ∈ (π .B).walk.darts)
     (hBefore : right ≤ center) (e : Edge 1)
-    (heA : e.1 ∈ (π .A).walk.darts.map (fun d => d.edge))
-    (heV : e.1 ∈ V.walk.darts.map (fun d => d.edge))
+    (heA : e.val ∈ (π .A).walk.darts.map (fun d => d.edge))
+    (heV : e.val ∈ V.walk.darts.map (fun d => d.edge))
     (hel : left ≤ layerOf L e) (her : layerOf L e < right) : False := by
   obtain ⟨dA, hdA, heA'⟩ := List.mem_map.mp heA
   obtain ⟨dV, hdV, heV'⟩ := List.mem_map.mp heV
@@ -158,6 +158,167 @@ private theorem sep_no_shared_edge_before_center {L m : ℕ} (π : Cls → FullW
   have hBd := hSuffix dV hdV (heV'' ▸ hel)
   have heq : dA.edge = dV.edge := heA'.trans heV'.symm
   exact (not_lt_of_ge (hEarlier dA hdA dV hBd heq)) ((heA'' ▸ her).trans_le hBefore)
+
+private theorem sep_crossing_fails_share {L d j : ℕ} (hL : 0 < L)
+    (μ : PtNorm 1) (t r ξ D₀ : ℝ) (pr : LayerProblem) (o : Site) (w : Config 1)
+    (π : Cls → FullWalk L pr.m) (V : FullWalk L pr.m) (hr : 0 < r)
+    (hmesh : (L : ℝ) / r ≤ 1 / 128) (hrad : r = ((2 ^ j : ℕ) : ℝ) * L)
+    (hshare : RadiusSharesEdges μ t L 0 pr.m (problemInitPrice μ t pr) (problemFinalPrice μ t pr)
+      ξ D₀ (1 / 16) 4 (2 ^ j) (siteVertex L d o) w)
+    (hEarlier : ∀ a ∈ (π .A).walk.darts, ∀ b ∈ (π .B).walk.darts, a.edge = b.edge →
+      (o.1 : ℤ) ≤ layerOf L ⟨a.edge, a.edge_mem⟩)
+    (hf : IsPassTestWalk μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
+      ξ D₀ 4 (2 ^ j) (siteVertex L d o) w (π .A).walk)
+    (hg : IsPassTestWalk μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
+      ξ D₀ 4 (2 ^ j) (siteVertex L d o) w V.walk)
+    (hro : scaledCut L r o (-1 / 8) ≤ (o.1 : ℤ))
+    (hVedge : ∀ e ∈ V.walk.darts, scaledCut L r o (-1 / 4) ≤ layerOf L ⟨e.edge, e.edge_mem⟩ →
+      e ∈ (π .B).walk.darts) : False := by
+  obtain ⟨hleft, hright, hwidth⟩ := sep_cut_sharing_interval hL d o hr hmesh
+  obtain ⟨e, heA, heV, hel, her⟩ := hshare 0 _ _ _ _ _ _ hf hg _ _
+    (by rwa [← hrad]) (by rwa [← hrad]) (by rwa [← hrad])
+  exact sep_no_shared_edge_before_center π V hEarlier hVedge hro e heA heV hel her
+
+private theorem sep_witness_cut_gap {L d : ℕ} (hL : 1 ≤ L) (μ : PtNorm 1) (t r ξ η B C : ℝ)
+    (pr : LayerProblem) (o : Site) (ω : RSample) (π : Cls → FullWalk L pr.m)
+    (a s left : ℤ) (ha : 0 ≤ a) (has : a ≤ s) (hs : s ≤ pr.m)
+    (hsl : s ≤ left) (hso : s ≤ (o.1 : ℤ)) (hη : 0 < η) (hξ : 0 < ξ)
+    (hηone : η ≤ 1) (hηξ : η ≤ ξ / 8) (hr : 0 < r) (hC : 0 < C) (hratio : (L : ℝ) / r ≤ η)
+    (hQ : 0 < scaleR μ r t) (hW : 0 < scaleW μ r t)
+    (hsmall : C * (3 * η) ^ (1 / 20 : ℝ) ≤ ξ / 8)
+    (htangent : ∀ v, kernelPrice μ t v = tangentLine μ t (deriv (slopeCost μ) t) v)
+    (horder : ∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, y < y')
+    (hstart : ∀ K, (π K).y₀ ∈ pr.grp K)
+    (hbot : ∀ K, levelMin μ t L pr K (primaryField ω) ≠ ⊥)
+    (htop : ∀ K, levelMin μ t L pr K (primaryField ω) ≠ ⊤)
+    (hslack : ∀ K, fullValue μ t L pr K (primaryField ω) (π K) ≤
+      levelMin μ t L pr K (primaryField ω) + ((η * scaleR μ r t : ℝ) : EReal))
+    (hpoint : ∀ K, cutPoint L a (π K).walk = cutSite L a (walkCutHeight L a (π K).walk))
+    (hfail : ∀ V : FullWalk L pr.m, V.y₀ = (π .A).y₀ →
+      fullValue μ t L pr .A (primaryField ω) V ≤
+        levelMin μ t L pr .A (primaryField ω) + ((ξ * scaleR μ r t : ℝ) : EReal) →
+      cutPoint L o.1 V.walk = cutPoint L o.1 (π .B).walk →
+      (∀ e ∈ V.walk.darts, left ≤ layerOf L ⟨e.edge, e.edge_mem⟩ → e ∈ (π .B).walk.darts) →
+      False) :
+    let Q := scaleR μ r t
+    let w := primaryField ω
+    let x := siteVertex L d o
+    let y (K : Cls) (c : ℤ) := walkCutHeight L c (π K).walk
+    let InSq (v : Vertex 1) := |scaledU x r v| ≤ B ∧ |scaledY μ t x r v| ≤ B
+    (∀ K, InSq (cutSite L a (y K a))) → (∀ K, InSq (cutSite L s (y K s))) →
+    (∀ y z : ℤ, InSq (cutSite L a y) → InSq (cutSite L s z) →
+      (∃ S : ℝ, cutReduced μ t L w a s y z = (S : EReal) ∧ |S| ≤ C * Q) ∧
+      ∀ y' z' : ℤ, InSq (cutSite L a y') → InSq (cutSite L s z') →
+        ∀ v : ℝ, v ≤ 1 →
+          |scaledY μ t x r (cutSite L a y') - scaledY μ t x r (cutSite L a y)| ≤ v →
+          |scaledY μ t x r (cutSite L s z') - scaledY μ t x r (cutSite L s z)| ≤ v →
+          ∀ S S' : ℝ, cutReduced μ t L w a s y z = (S : EReal) →
+            cutReduced μ t L w a s y' z' = (S' : EReal) →
+            |S' - S| ≤ C * (v + (L : ℝ) / r) ^ (1 / 20 : ℝ) * Q) →
+    η ≤ witY μ t L d pr o r π .B a - witY μ t L d pr o r π .A a := by
+  intro Q w x y InSq hboxA hboxS hcut
+  have hreal (K : Cls) (V : FullWalk L pr.m) (hV : V.y₀ ∈ pr.grp K) :=
+    sep_real_slack hL μ t pr K w V hV (hbot K) (htop K)
+  have hnear (K : Cls) := (hreal K (π K) (hstart K)).2 _ |>.mp (hslack K)
+  by_contra! hgap
+  change witY μ t L d pr o r π .B a - witY μ t L d pr o r π .A a < η at hgap
+  by_cases hrev : y .B a ≤ y .A a
+  · obtain ⟨A', B', hA', hB', hpoint', hedge', hsum⟩ :=
+      sep_exchange_of_reversed_order hL μ t pr w (π .A) (π .B) ha (has.trans hs)
+        (horder _ (hstart .A) _ (hstart .B)) hrev
+    have hA := hreal .A A' (hA' ▸ hstart .A)
+    have hB := (hreal .B B' (hB' ▸ hstart .B)).1
+    have hε := mul_le_mul_of_nonneg_right hηξ hQ.le
+    have hcost := (hA.2 (ξ * Q)).mpr (by
+      nlinarith only [hsum, hB, hnear .A, hnear .B, hε, mul_nonneg hξ.le hQ.le])
+    exact hfail A' hA' hcost (hpoint' _ (has.trans hso))
+      (fun d hd hl => hedge' d hd ((has.trans hsl).trans hl))
+  · have hpos : 0 ≤ witY μ t L d pr o r π .B a - witY μ t L d pr o r π .A a := by
+      rw [witY, witY, hpoint .B, hpoint .A]
+      apply sub_nonneg.mpr
+      unfold scaledY
+      apply div_le_div_of_nonneg_right _ hW.le
+      simp only [lineOffset, cutSite, vtx, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply, Int.cast_sub]
+      have hyy : ((y .A a : ℤ) : ℝ) ≤ (y .B a : ℤ) := by exact_mod_cast (lt_of_not_ge hrev).le
+      dsimp only [y] at hyy
+      exact sub_le_sub_right (sub_le_sub_right (sub_le_sub_right hyy _) _) _
+    have hdist (K K' : Cls) : |scaledY μ t x r (cutSite L a (y K a)) -
+        scaledY μ t x r (cutSite L a (y K' a))| ≤ η := by
+      rw [← hpoint K, ← hpoint K']
+      cases K <;> cases K'
+      · rw [sub_self, abs_zero]; exact hη.le
+      · rw [abs_sub_comm]; exact (abs_of_nonneg hpos).trans_le hgap.le
+      · exact (abs_of_nonneg hpos).trans_le hgap.le
+      · rw [sub_self, abs_zero]; exact hη.le
+    have hex (K K' : Cls) :
+        ∃ V : FullWalk L pr.m, V.y₀ = (π K).y₀ ∧
+          (∀ c : ℤ, s ≤ c → cutPoint L c V.walk = cutPoint L c (π K').walk) ∧
+          (∀ d ∈ V.walk.darts, s ≤ layerOf L ⟨d.edge, d.edge_mem⟩ → d ∈ (π K').walk.darts) ∧
+          sepRealValue μ t pr K w V ≤ sepRealValue μ t pr K w (π K) +
+            witSuffix μ t L pr w (π K') a - witSuffix μ t L pr w (π K) a +
+            ((ξ / 8) * Q + (ξ / 8) * Q) := by
+      have hbase := hcut (y K' a) (y K' s) (hboxA K') (hboxS K')
+      obtain ⟨S, hS, _⟩ := hbase.1
+      obtain ⟨S', hS', _⟩ :=
+        (hcut (y K a) (y K' s) (hboxA K) (hboxS K')).1
+      have hdiff := hbase.2 (y K a) (y K' s) (hboxA K) (hboxS K')
+        η hηone (hdist K K') (by rw [sub_self, abs_zero]; exact hη.le) S S' hS hS'
+      have hE : C * (η + (L : ℝ) / r) ^ (1 / 20 : ℝ) ≤ ξ / 8 := calc
+        _ ≤ C * (3 * η) ^ (1 / 20 : ℝ) :=
+          mul_le_mul_of_nonneg_left
+            (Real.rpow_le_rpow (by positivity) (by linarith only [hη, hratio]) (by norm_num)) hC.le
+        _ ≤ _ := hsmall
+      have hchange : S' - S ≤ ξ / 8 * Q :=
+        (le_abs_self _).trans (hdiff.trans (mul_le_mul_of_nonneg_right hE hQ.le))
+      exact sep_exchange_cut hL μ t pr K w (π K) (π K') ha has hs htangent
+        (by positivity) hS hS' hchange
+    obtain ⟨A', hA', hpoint', hedge', hcostA⟩ := hex .A .B
+    obtain ⟨B', hB', _, _, hcostB⟩ := hex .B .A
+    have hA := hreal .A A' (hA' ▸ hstart .A)
+    have hB := (hreal .B B' (hB' ▸ hstart .B)).1
+    have hε := mul_le_mul_of_nonneg_right hηξ hQ.le
+    have hcost := (hA.2 (ξ * Q)).mpr (by
+      nlinarith only [hcostA, hcostB, hB, hnear .A, hnear .B, hε, mul_nonneg hξ.le hQ.le])
+    exact hfail A' hA' hcost (hpoint' _ hso) (fun d hd hl => hedge' d hd (hsl.trans hl))
+
+private theorem sep_centered_pass_test {L d j : ℕ} (hL : 1 ≤ L)
+    (μ : PtNorm 1) (t r ξ D₀ D₁ : ℝ) (pr : LayerProblem) (o : Site) (ω : RSample)
+    (hr : 0 < r) (hQ : 0 < scaleR μ r t) (hW : 0 < scaleW μ r t) (hξle : ξ ≤ 1)
+    (hrad : r = ((2 ^ j : ℕ) : ℝ) * L) (hD : D₁ ≤ D₀) (hom : o.1 ≤ pr.m)
+    (hCenter : CenterBound μ t L d pr o r D₁ ω)
+    (hprice : ∀ V : FullWalk L pr.m,
+      pricedCost μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
+        (primaryField ω) V.walk = fullValue μ t L pr .A (primaryField ω) V)
+    (hmin : layeredValue μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
+      (primaryField ω) = levelMin μ t L pr .A (primaryField ω))
+    (V : FullWalk L pr.m) (hV : V.y₀ ∈ pr.grp .A)
+    (hcost : fullValue μ t L pr .A (primaryField ω) V ≤
+      levelMin μ t L pr .A (primaryField ω) + ((ξ * scaleR μ r t : ℝ) : EReal))
+    (hheight : |scaledY μ t (siteVertex L d o) r (cutPoint L o.1 V.walk)| ≤ 1) :
+    IsPassTestWalk μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
+      ξ D₀ 4 (2 ^ j) (siteVertex L d o) (primaryField ω) V.walk := by
+  refine sep_pass_test_of_full_walk μ t ξ D₀ r pr _ _ V hV hr hW hrad (hprice V) hmin hcost ?_
+  have hcost' := hcost.trans (add_le_add le_rfl
+    (EReal.coe_le_coe_iff.mpr (mul_le_of_le_one_left hQ.le hξle)))
+  have hCV := (sep_center_visit hL hr μ t pr o ω D₁ hom .A V hCenter hcost' hheight).1
+  exact fun i hi htime => (hCV i hi htime).trans hD
+
+private theorem sep_two_cut_span {L : ℕ} (hL : 0 < L) (o : Site) {r u B : ℝ}
+    (hr : 0 < r) (hB : 16 ≤ B) (hmesh : (L : ℝ) / r ≤ 1 / 128) :
+    let a := scaledCut L r o u
+    let s := scaledCut L r o (u + 1 / 8)
+    1 / B ≤ ((s : ℝ) - (a : ℝ)) * L / r := by
+  intro a s
+  let τ (c : ℤ) := (((c - o.1 : ℤ) : ℝ) * (L : ℝ)) / r
+  have haτ := (sep_scaledCut_bounds hL o hr u).2
+  have hsτ := (sep_scaledCut_bounds hL o hr (u + 1 / 8)).1
+  change τ a ≤ u at haτ
+  change u + 1 / 8 - (L : ℝ) / r < τ s at hsτ
+  have he : τ s - τ a = ((s : ℝ) - (a : ℝ)) * L / r := by
+    simp only [τ, Int.cast_sub, Int.cast_natCast]; ring
+  rw [← he]
+  exact (one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 16) hB).trans
+    (by linarith only [hsτ, haτ, hmesh])
 
 /-- The witness estimates for one original sample. -/
 theorem witness_sep_of_useful_of_inputs
@@ -258,14 +419,8 @@ theorem witness_sep_of_useful_of_inputs
   refine ⟨η, hη, ?_⟩
   have herr := sep_mark_polylog μ h₀ Cpl Bpl η g hh₀ hh₀' hCpl hη hg
     (fun t ht l s hl hls => ⟨(hgrowth t ht l s hl hls).1, (hgrowth t ht l s hl hls).2.2⟩)
-  have he : ∀ᶠ k : ℕ in atTop, kC ≤ k ∧
-      (2 ≤ k ∧ ∀ r ∈ markRadii h₀ k, ((k : ℝ) ^ 19) ≤ r ∧
-        ((k : ℝ) ^ 19) / r ≤ η ∧
-        r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) ∧
-        ∀ (m d : ℕ) (o : Site), o ∈ siteSet h₀ (k ^ 20) (k ^ 19) d m →
-          8 * r ≤ (o.1 : ℝ) * ((k : ℝ) ^ 19) ∧
-          (o.1 : ℝ) * ((k : ℝ) ^ 19) + 8 * r ≤ (m : ℝ) * ((k : ℝ) ^ 19)) ∧ _ :=
-    (eventually_ge_atTop kC).and ((sep_mark_window h₀ B η hh₀ hh₀' (by linarith) hη).and herr)
+  have he := (eventually_ge_atTop kC).and
+    ((sep_mark_window h₀ B η hh₀ hh₀' (by linarith) hη).and herr)
   obtain ⟨k₀, hk₀⟩ := eventually_atTop.mp he
   refine ⟨k₀, ?_⟩
   intro k hk t ht r hr pr _hm _hm' o ho ξ' b ω π horder hInput hπ u hu
@@ -298,13 +453,10 @@ theorem witness_sep_of_useful_of_inputs
   let τ (c : ℤ) := (((c - o.1 : ℤ) : ℝ) * (L : ℝ)) / (r : ℝ)
   let y (K : Cls) (c : ℤ) := walkCutHeight L c (π K).walk
   have htime (c z : ℤ) : scaledU x r (cutSite L c z) = τ c := sep_scaledU_cutSite o r c z
-  have hmesh := hratio.trans hηle
-  have haτ := sep_scaledCut_bounds hL o hrp u
-  have hsτ := sep_scaledCut_bounds hL o hrp (u + 1 / 8)
   have hua : -2 ≤ u := by rcases hu with rfl | rfl <;> norm_num
   have hub : u ≤ -1 / 2 := by rcases hu with rfl | rfl <;> norm_num
-  obtain ⟨has, hsl, hro, hso, ha8, hs8, ho8⟩ := sep_ordered_cuts hL o hrp hmesh hua hub
-  have hal : a ≤ left := has.trans hsl
+  obtain ⟨has, hsl, hro, hso, ha8, hs8, ho8⟩ :=
+    sep_ordered_cuts hL o hrp (hratio.trans hηle) hua hub
   have hin (c : ℤ) (h : |τ c| ≤ 8) := sep_cut_in_problem hL o hrp ha hb h
   have hain := hin a ha8
   have hsin := hin s hs8
@@ -317,9 +469,6 @@ theorem witness_sep_of_useful_of_inputs
     (hπ.1 K).1.trans (add_le_add le_rfl (EReal.coe_le_coe_iff.mpr hεQ))
   have hstart (K : Cls) : (π K).y₀ ∈ pr.grp K :=
     sep_start_mem_of_slack μ t pr K w (π K) _ (hfinite K).2.2 (hslack K)
-  have hreal (K : Cls) (V : FullWalk L pr.m) (hV : V.y₀ ∈ pr.grp K) :=
-    sep_real_slack hL' μ t pr K w V hV (hfinite K).2.1 (hfinite K).2.2
-  have hnear (K : Cls) := (hreal K (π K) (hstart K)).2 _ |>.mp (hslack K)
   have hcentralHeight (K : Cls) : |scaledY μ t x r (cutPoint L o.1 (π K).walk)| ≤ η :=
     sep_center_height μ t o hW ((hπ.1 K).2.trans hεW)
   have hηone : η ≤ 1 := hηle.trans (by norm_num)
@@ -347,98 +496,30 @@ theorem witness_sep_of_useful_of_inputs
         levelMin μ t L pr .A w :=
     layeredValue_eq_levelMin_of_inputs h_kernelPrice_eq_tangentLine F hU P hP μ hμ t ht'
       L hL' pr 0 ⟨_, hstart .A⟩ w
-  have htest (V : FullWalk L pr.m) (hV : V.y₀ ∈ pr.grp .A)
-      (hVcost : fullValue μ t L pr .A w V ≤ levelMin μ t L pr .A w + ((ξ * Q : ℝ) : EReal))
-      (hVheight : |scaledY μ t x r (cutPoint L o.1 V.walk)| ≤ 1) :
-      IsPassTestWalk μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
-        ξ D₀ 4 (2 ^ j) x w V.walk := by
-    refine sep_pass_test_of_full_walk μ t ξ D₀ r pr x w V hV hrp hW hrad (hpval V) hlval hVcost ?_
-    have hVcost' := hVcost.trans (add_le_add le_rfl
-      (EReal.coe_le_coe_iff.mpr (mul_le_of_le_one_left hQ.le hξle)))
-    have hCV := (sep_center_visit hL' hrp μ t pr o ω D₁ hom .A V hCenter hVcost' hVheight).1
-    exact fun i hi htime => (hCV i hi htime).trans hD₀
+  have htest := sep_centered_pass_test hL' μ t r ξ D₀ D₁ pr o ω hrp hQ hW hξle hrad hD₀ hom
+    hCenter hpval hlval
   have hfail (V : FullWalk L pr.m) (hV : V.y₀ = (π .A).y₀)
       (hVcost : fullValue μ t L pr .A w V ≤ levelMin μ t L pr .A w + ((ξ * Q : ℝ) : EReal))
       (hVpoint : cutPoint L o.1 V.walk = cutPoint L o.1 (π .B).walk)
       (hVedge : ∀ d ∈ V.walk.darts, left ≤ layerOf L ⟨d.edge, d.edge_mem⟩ → d ∈ (π .B).walk.darts) :
       False := by
-    have hf : IsPassTestWalk μ t L 0 pr.m (problemInitPrice μ t pr 0) (problemFinalPrice μ t pr 0)
-        ξ D₀ 4 (2 ^ j) x w (π .A).walk :=
-      htest (π .A) (hstart .A) ((hslack .A).trans (add_le_add le_rfl (EReal.coe_le_coe_iff.mpr
+    have hf := htest (π .A) (hstart .A)
+      ((hslack .A).trans (add_le_add le_rfl (EReal.coe_le_coe_iff.mpr
         (mul_le_mul_of_nonneg_right (by linarith only [hηξ, hξ]) hQ.le))))
-        ((hcentralHeight .A).trans hηone)
+      ((hcentralHeight .A).trans hηone)
     have hg' := htest V (hV ▸ hstart .A) hVcost
       (by rw [hVpoint]; exact (hcentralHeight .B).trans hηone)
-    obtain ⟨hleft, hright, hwidth⟩ := sep_cut_sharing_interval hL d o hrp hmesh
-    obtain ⟨e, heA, heV, hel, her⟩ := hshare 0 _ _ _ _ _ _ hf hg' left right
-      (by rwa [← hrad]) (by rwa [← hrad]) (by rwa [← hrad])
-    exact sep_no_shared_edge_before_center π V hπ.2 hVedge hro e heA heV hel her
-  by_contra! hgap
-  change witY μ t L d pr o r π .B a - witY μ t L d pr o r π .A a < η at hgap
-  by_cases hrev : y .B a ≤ y .A a
-  · obtain ⟨A', B', hA', hB', hpoint', hedge', hsum⟩ :=
-      sep_exchange_of_reversed_order hL' μ t pr w (π .A) (π .B) hain.1 hain.2
-        (horder _ (hstart .A) _ (hstart .B)) hrev
-    have hA := hreal .A A' (hA' ▸ hstart .A)
-    have hB := (hreal .B B' (hB' ▸ hstart .B)).1
-    have hε := mul_le_mul_of_nonneg_right hηξ hQ.le
-    have hcost := (hA.2 (ξ * Q)).mpr (by
-      nlinarith only [hsum, hB, hnear .A, hnear .B, hε, mul_nonneg hξ.le hQ.le])
-    exact hfail A' hA' hcost (hpoint' _ (has.trans hso))
-      (fun d hd hl => hedge' d hd (hal.trans hl))
-  · have hpos : 0 ≤ witY μ t L d pr o r π .B a - witY μ t L d pr o r π .A a := by
-      rw [witY, witY, hpoint .B _ ha8, hpoint .A _ ha8]
-      apply sub_nonneg.mpr
-      unfold scaledY
-      apply div_le_div_of_nonneg_right _ hW.le
-      simp only [lineOffset, cutSite, vtx, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply, Int.cast_sub]
-      have hyy : ((y .A a : ℤ) : ℝ) ≤ (y .B a : ℤ) := by exact_mod_cast (lt_of_not_ge hrev).le
-      linarith only [hyy]
-    have hdist (K K' : Cls) : |scaledY μ t x r (cutSite L a (y K a)) -
-        scaledY μ t x r (cutSite L a (y K' a))| ≤ η := by
-      rw [← hpoint K _ ha8, ← hpoint K' _ ha8]
-      cases K <;> cases K'
-      · rw [sub_self, abs_zero]; exact hη.le
-      · rw [abs_sub_comm]; exact (abs_of_nonneg hpos).trans_le hgap.le
-      · exact (abs_of_nonneg hpos).trans_le hgap.le
-      · rw [sub_self, abs_zero]; exact hη.le
-    have htspan : 1 / B ≤ ((s : ℝ) - (a : ℝ)) * (k : ℝ) ^ 19 / r := by
-      have he : τ s - τ a = ((s : ℝ) - (a : ℝ)) * (k : ℝ) ^ 19 / r := by
-        simp only [τ, Int.cast_sub, Int.cast_natCast, hLr']
-        ring
-      rw [← he]
-      exact (one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 16) hB).trans
-        (by linarith only [hsτ.1, haτ.2, hratio, hηle])
-    have hex (K K' : Cls) :
-        ∃ V : FullWalk L pr.m, V.y₀ = (π K).y₀ ∧
-          (∀ c : ℤ, s ≤ c → cutPoint L c V.walk = cutPoint L c (π K').walk) ∧
-          (∀ d ∈ V.walk.darts, s ≤ layerOf L ⟨d.edge, d.edge_mem⟩ → d ∈ (π K').walk.darts) ∧
-          sepRealValue μ t pr K w V ≤ sepRealValue μ t pr K w (π K) +
-            witSuffix μ t L pr w (π K') a - witSuffix μ t L pr w (π K) a +
-            ((ξ / 8) * Q + (ξ / 8) * Q) := by
-      have hbase := hcut a s (y K' a) (y K' s) (hbox K' _ ha8) (hbox K' _ hs8) htspan
-      obtain ⟨S, hS, _⟩ := hbase.1
-      obtain ⟨S', hS', _⟩ :=
-        (hcut a s (y K a) (y K' s) (hbox K _ ha8) (hbox K' _ hs8) htspan).1
-      have hdiff := hbase.2 (y K a) (y K' s) (hbox K _ ha8) (hbox K' _ hs8)
-        η hηone (hdist K K') (by rw [sub_self, abs_zero]; exact hη.le) S S' hS hS'
-      have hE : C * (η + (L : ℝ) / r) ^ (1 / 20 : ℝ) ≤ ξ / 8 := calc
-        _ ≤ C * (3 * η) ^ (1 / 20 : ℝ) := by
-          gcongr
-          linarith only [hη, hratio]
-        _ ≤ _ := hsmall
-      rw [hLr'] at hE
-      have hchange : S' - S ≤ ξ / 8 * Q :=
-        (le_abs_self _).trans (hdiff.trans (mul_le_mul_of_nonneg_right hE hQ.le))
-      exact sep_exchange_cut hL' μ t pr K w (π K) (π K') hain.1 has hsin.2 htangent
-        (by positivity) hS hS' hchange
-    obtain ⟨A', hA', hpoint', hedge', hcostA⟩ := hex .A .B
-    obtain ⟨B', hB', _, _, hcostB⟩ := hex .B .A
-    have hA := hreal .A A' (hA' ▸ hstart .A)
-    have hB := (hreal .B B' (hB' ▸ hstart .B)).1
-    have hε := mul_le_mul_of_nonneg_right hηξ hQ.le
-    have hcost := (hA.2 (ξ * Q)).mpr (by
-      nlinarith only [hcostA, hcostB, hB, hnear .A, hnear .B, hε, mul_nonneg hξ.le hQ.le])
-    exact hfail A' hA' hcost (hpoint' _ hso) (fun d hd hl => hedge' d hd (hsl.trans hl))
+    exact sep_crossing_fails_share hL μ t r ξ D₀ pr o w π V hrp (hratio.trans hηle) hrad hshare hπ.2
+      hf hg' hro hVedge
+  have htspan : 1 / B ≤ ((s : ℝ) - (a : ℝ)) * (k : ℝ) ^ 19 / r :=
+    hLr' ▸ sep_two_cut_span (u := u) hL o hrp hB (hratio.trans hηle)
+  refine sep_witness_cut_gap hL' μ t r ξ η B C pr o ω π a s left hain.1 has hsin.2 hsl hso
+    hη hξ hηone hηξ hrp hC hratio hQ hW hsmall htangent horder hstart
+    (fun K => (hfinite K).2.1) (fun K => (hfinite K).2.2) hslack
+    (fun K => hpoint K a ha8) hfail (fun K => hbox K a ha8) (fun K => hbox K s hs8) ?_
+  intro y z hy hz
+  have hc := hcut a s y z hy hz htspan
+  exact ⟨hc.1, fun y' z' hy' hz' v hv hya hza S S' hS hS' => by
+    simpa only [← hLr'] using hc.2 y' z' hy' hz' v hv hya hza S S' hS hS'⟩
 
 end FPPCurvature

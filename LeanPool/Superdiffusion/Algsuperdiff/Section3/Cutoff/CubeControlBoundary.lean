@@ -60,7 +60,7 @@ theorem matrixOperatorNorm_le_translatedUnitCubeControl_of_mem_cubeSet
       translatedUnitCubeControl (triadicCubeShift R) j := by
   let f : Vec d → ℝ := fun y => HCPolySupport.Book.Ch02.matrixOperatorNorm (j y)
   have hcont : Continuous f :=
-    ShellField.continuous_matrixOperatorNorm.comp j.1.1.continuous
+    ShellField.continuous_matrixOperatorNorm.comp j.val.1.continuous
   have hclosed : IsClosed (f ⁻¹' Set.Iic
       (translatedUnitCubeControl (triadicCubeShift R) j)) :=
     isClosed_Iic.preimage hcont

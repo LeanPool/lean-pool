@@ -69,7 +69,7 @@ theorem infra_85_small_marked_cover [CategoricalUnbounded K]
   rintro ν hν M ⟨⟨hνd, hνr⟩, -⟩ ⟨⟨hMd, hMr⟩, hMa⟩ hle s t hs ht
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
   have hν0 := W.eligible_infinite _ hν
-  have hm := (lt_aleph0_of_finite M.bIdx).trans_le hν0
+  have hm := (mk_lt_aleph0 M.bIdx).trans_le hν0
   obtain ⟨ι, r, hp, hι, hfix⟩ := family ν M.μ hνr hMr hν M.hμ hle M.X M.Y M.incl M.incl_arrow
   obtain ⟨A, V, g, hg, hsq, hA, hV, hR⟩ := exists_retraction_closed_pair (hν := hν)
     hW.2.1 hW.1 hle M.incl M.incl_arrow hι.le r s hs (t ∪ Set.range M.b)

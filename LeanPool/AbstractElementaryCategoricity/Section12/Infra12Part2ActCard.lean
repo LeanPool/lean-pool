@@ -72,14 +72,15 @@ theorem infra_12_2_act_card (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have h0 : (∅ : Finset (Fin (n + 1))) ∈ L := hL.empty_mem
   have hge : μ ≤ #(X.vertex Finset.univ).carrier := by
     rw [← hXu.2 ∅ h0, ← X.piece_card ∅ h0]
-    exact Cardinal.mk_le_of_injective (f := fun z : X.piece ∅ h0 => X.le (Finset.subset_univ ∅) z.1)
+    exact Cardinal.mk_le_of_injective
+      (f := fun z : X.piece ∅ h0 => X.le (Finset.subset_univ ∅) z.val)
       fun z w hzw => Subtype.ext ((X.le (Finset.subset_univ ∅)).injective hzw)
   have hcardQ := hrank M (X.inK _) (hμlam.trans_le hge) Q hQind hQcl
   -- the union of the finitely many pieces has at most µ elements
   have hQle : #Q ≤ μ := by
-    let P := Σ s : ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L}, X.piece s.down.1 s.down.2
-    have hsurj : Function.Surjective (fun p : P => (⟨X.le (Finset.subset_univ p.1.down.1) p.2.1,
-        ⟨p.1.down.1, p.1.down.2, p.2.1, p.2.2, rfl⟩⟩ : Q)) := by
+    let P := Σ s : ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L}, X.piece s.down.val s.down.property
+    have hsurj : Function.Surjective (fun p : P => (⟨X.le (Finset.subset_univ p.1.down.val) p.2.val,
+        ⟨p.1.down.val, p.1.down.property, p.2.val, p.2.property, rfl⟩⟩ : Q)) := by
       rintro ⟨y, s, hs, z, hz, rfl⟩
       exact ⟨⟨⟨⟨s, hs⟩⟩, ⟨z, hz⟩⟩, rfl⟩
     refine (Cardinal.mk_le_of_surjective hsurj).trans ?_
@@ -87,7 +88,7 @@ theorem infra_12_2_act_card (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (Cardinal.mk_lt_aleph0 (α := ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L})).le.trans hμ0
     rw [Cardinal.mk_sigma]
     calc Cardinal.sum (fun s : ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L} =>
-          #(X.piece s.down.1 s.down.2))
+          #(X.piece s.down.val s.down.property))
         = Cardinal.sum (fun _ : ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L} => μ) := by
           congr 1; funext s; rw [X.piece_card, hXu.2]
       _ = #(ULift.{u} {s : Finset (Fin (n + 1)) // s ∈ L}) * μ := Cardinal.sum_const' _ _

@@ -68,7 +68,7 @@ theorem onInteger_shift (f : ℕ → ℝ) (z : ℤ) :
 
 private theorem integer_second_difference_apply (n : ℕ) (p : ℝ) (z : ℤ) :
     diff (diff (integerBinomial n p)) z = onInteger (secondDiff n p) z := by
-  simp only [diff, lp.coeFn_sub, Pi.sub_apply, shift_apply]
+  simp only [diff, FunLike.coe_sub, Pi.sub_apply, shift_apply]
   change (onInteger (binMass n p) (z - 1 - 1) - onInteger (binMass n p) (z - 1)) -
     (onInteger (binMass n p) (z - 1) - onInteger (binMass n p) z) = _
   rw [onInteger_shift, onInteger_shift, onInteger_shift]

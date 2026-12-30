@@ -9,6 +9,10 @@ module
 public import LeanPool.OperatorTheory.Operator.Crouzeix.PalenciaSupport
 public import Mathlib.Topology.Algebra.Polynomial
 
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+
 /-!
 # The separated Crouzeix--Palencia product contour
 

@@ -26,7 +26,7 @@ open MeasureTheory Filter FourierTransform
 open scoped FourierTransform
 
 theorem oneParticle_eq_time_fourier {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (S : ℝ → SpatialSchwartz) (hS : ∀ t x, S t x = (F.1 (t, x) : ℂ))
+    (S : ℝ → SpatialSchwartz) (hS : ∀ t x, S t x = (F.val (t, x) : ℂ))
     (ξ : EuclideanSpace ℝ (Fin 3)) :
     oneParticle m F ((2 * Real.pi) • ξ) =
       ∫ t, massiveEvolutionPhase m t ξ * (𝓕 (S t)) ξ := by

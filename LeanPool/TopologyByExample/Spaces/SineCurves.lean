@@ -212,8 +212,8 @@ theorem not_locallyConnectedSpace_of_subset {X : Set (ℝ × ℝ)} (h0 : ((0 : �
   set p : X := ⟨(0, 0), h0⟩
   set U : Set X := {q | (q : ℝ × ℝ).1 < 1 / 2 ∧ |(q : ℝ × ℝ).2| < 1 / 2} with hU_def
   have hUo : IsOpen U :=
-    (isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-      (isOpen_lt (continuous_abs.comp (continuous_snd.comp continuous_subtype_val))
+    (isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+      (isOpen_lt (continuous_abs.comp (continuous_snd.comp continuous_subtypeVal))
         continuous_const)
   have hU : U ∈ 𝓝 p := hUo.mem_nhds (by simp [hU_def, p])
   obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.1 hlc p U hU
@@ -229,7 +229,7 @@ theorem not_locallyConnectedSpace_of_subset {X : Set (ℝ × ℝ)} (h0 : ((0 : �
     rw [hsin₀, dist_self, Real.dist_eq, sub_zero, abs_of_pos hx₀.1, max_eq_left hx₀.1.le]
     exact hx₀.2.trans_lt ((min_le_left _ _).trans_lt (half_lt_self hε))
   have hpre : IsPreconnected ((fun q : X ↦ (q : ℝ × ℝ).1) '' V) :=
-    hVc.image _ (continuous_fst.comp continuous_subtype_val).continuousOn
+    hVc.image _ (continuous_fst.comp continuous_subtypeVal).continuousOn
   obtain ⟨x₁, hx₁, hsin₁⟩ := exists_mem_Ioc_sin_inv_eq (y := 1) ⟨by norm_num, le_rfl⟩ hx₀.1
   obtain ⟨r, hrV, hr⟩ := hpre.Icc_subset (mem_image_of_mem _ (mem_of_mem_nhds hV))
     (mem_image_of_mem _ hqV) (show x₁ ∈ Icc 0 x₀ from ⟨hx₁.1.le, hx₁.2⟩)
@@ -468,7 +468,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace TopologistsS
   have hyε : y < ε := (min_le_left _ _).trans_lt (half_lt_self hε)
   have hy1 : y ∈ Icc (-1 : ℝ) 1 :=
     ⟨by linarith, (min_le_right _ _).trans (by norm_num)⟩
-  have hK' : IsClosed ((↑) '' K : Set (ℝ × ℝ)) := (hK.image continuous_subtype_val).isClosed
+  have hK' : IsClosed ((↑) '' K : Set (ℝ × ℝ)) := (hK.image continuous_subtypeVal).isClosed
   have hmem : ((0 : ℝ), y) ∈ (↑) '' K := by
     refine hK'.closure_subset (Metric.mem_closure_iff.2 fun δ hδ ↦ ?_)
     obtain ⟨t, ht, hsin⟩ :=

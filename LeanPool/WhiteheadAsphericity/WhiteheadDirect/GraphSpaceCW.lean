@@ -109,7 +109,7 @@ variable {G : GraphSpace.{u} V E v} {a : Attachment X J 2} (m : Atlas G a)
 def diskMap : (n : ℕ) → Cell.{u} V E J n → C(Disk n,X)
   | _, .point i => ContinuousMap.const _ (m.base (G.point i)).val
   | _, .edge e => ⟨fun z => (m.base (G.path e (time z))).val,
-      continuous_subtype_val.comp (m.base.continuous.comp
+      continuous_subtypeVal.comp (m.base.continuous.comp
         ((G.path e).continuous.comp time.continuous))⟩
   | _, .face j => a.chart j
 

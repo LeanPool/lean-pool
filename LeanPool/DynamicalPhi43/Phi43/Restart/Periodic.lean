@@ -240,7 +240,7 @@ theorem canonicalRenormalisedModel_piSpatialPeriodic :
   · exact canonicalRenormalisedModel_regPi_translate N κ noise Cg q hg C n x x i ht
   · have h0 (y : ParabolicSpace) (z : ParabolicSpace) :
         (canonicalRenormalisedModel N κ noise Cg q hg C).regPi y (Pi.single i 1) t z = 0 :=
-      congrFun (((canonicalRenormalisedModel N κ noise Cg q hg C).pi y (Pi.single i 1)).2.1
+      congrFun (((canonicalRenormalisedModel N κ noise Cg q hg C).pi y (Pi.single i 1)).property.1
         (not_lt.1 ht)) z
     rw [h0, h0]
 

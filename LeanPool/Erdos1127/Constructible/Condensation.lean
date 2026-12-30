@@ -1661,9 +1661,9 @@ lemma LModel_models_axChoice : LModel M ⊨ axChoice := by
     BoundedFormula.realize_ex, BoundedFormula.realize_inf, realize_memF, realize_eqF,
     z0, z1, z2, z3, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
   intro A hnonempty
-  have hUA_L : InL (sUnionM A.1) := InL_sUnion A.2
+  have hUA_L : InL (sUnionM A.val) := InL_sUnion A.property
   rcases hUA_L with ⟨α, hα, hUA_in⟩
-  have hUA_sub : sUnionM A.1 ⊆ₘ levelM α := L_M_isTransitive hα _ hUA_in
+  have hUA_sub : sUnionM A.val ⊆ₘ levelM α := L_M_isTransitive hα _ hUA_in
   have hW_L : InL (levelOrderM α) := InL_woL_M hα
   have hWO := woL_M_isWellOrder hα
   -- Separate `C := {(a, x) ∈ A ×ₘ ⋃ A | x ∈ a ∧ ∀ y ∈ a, y = x ∨ (x, y) ∈ levelOrderM α}` via
@@ -1673,10 +1673,10 @@ lemma LModel_models_axChoice : LModel M ⊨ axChoice := by
   have hφ : IsDelta0 φ :=
     isDelta0_bexPairF 1 (IsDelta0.and (IsDelta0.memF 3 2)
       (IsDelta0.ball 2 (IsDelta0.or (IsDelta0.eqF 4 3) (IsDelta0.relabel _ isDelta0_memOpairD))))
-  rcases InL_sep_delta0 (n := 1) hφ (InL_prod A.2 ⟨α, hα, hUA_in⟩) ![levelOrderM α]
+  rcases InL_sep_delta0 (n := 1) hφ (InL_prod A.property ⟨α, hα, hUA_in⟩) ![levelOrderM α]
     (fun i => by match i with | ⟨0, _⟩ => exact hW_L) with ⟨C, hCL, hCspec⟩
   have hmem_C : ∀ a x : M, opairM a x ∈ₘ C ↔
-      a ∈ₘ A.1 ∧ x ∈ₘ a ∧ ∀ y : M, y ∈ₘ a → y = x ∨ opairM x y ∈ₘ levelOrderM α := fun a x => by
+      a ∈ₘ A.val ∧ x ∈ₘ a ∧ ∀ y : M, y ∈ₘ a → y = x ∨ opairM x y ∈ₘ levelOrderM α := fun a x => by
     rw [hCspec, opairM_mem_prodM]
     constructor
     · rintro ⟨⟨haA, _⟩, hreal⟩
@@ -1696,21 +1696,21 @@ lemma LModel_models_axChoice : LModel M ⊨ axChoice := by
       convert (realize_memOpairD (levelOrderM α) x y).mpr hlt using 1; funext k; fin_cases k <;> rfl
   -- Helper: `opairF` and `memOpairF` in `LModel M` agree with `opairM` in `M`!
   have hop_L : ∀ {n : ℕ} (v : Empty → LModel M) (i j k : Fin n) (xs : Fin n → LModel M),
-      (opairF i j k).Realize v xs ↔ (xs i).1 = opairM (xs j).1 (xs k).1 := by
+      (opairF i j k).Realize v xs ↔ (xs i).val = opairM (xs j).val (xs k).val := by
     intro n v i j k xs
     simp only [opairF, pairF, singF, BoundedFormula.realize_ex, BoundedFormula.realize_inf,
       BoundedFormula.realize_all, BoundedFormula.realize_iff, BoundedFormula.realize_sup,
       realize_memF, realize_eqF, z0, z1, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff]
     constructor
     · rintro ⟨s1, s2, ⟨hs1, hs2⟩, hp⟩
-      have hs1_eq : s1.1 = singM (xs j).1 := extM fun z => by
+      have hs1_eq : s1.val = singM (xs j).val := extM fun z => by
         rw [mem_singM]; constructor
-        · intro hz; exact congrArg Subtype.val ((hs1 ⟨z, InL_trans s1.2 hz⟩).mp hz)
+        · intro hz; exact congrArg Subtype.val ((hs1 ⟨z, InL_trans s1.property hz⟩).mp hz)
         · rintro rfl; exact (hs1 (xs j)).mpr rfl
-      have hs2_eq : s2.1 = pairM (xs j).1 (xs k).1 := extM fun z => by
+      have hs2_eq : s2.val = pairM (xs j).val (xs k).val := extM fun z => by
         rw [mem_pairM]; constructor
         · intro hz
-          exact ((hs2 ⟨z, InL_trans s2.2 hz⟩).mp hz).imp (congrArg Subtype.val)
+          exact ((hs2 ⟨z, InL_trans s2.property hz⟩).mp hz).imp (congrArg Subtype.val)
             (congrArg Subtype.val)
         · rintro (rfl | rfl)
           · exact (hs2 (xs j)).mpr (Or.inl rfl)
@@ -1719,38 +1719,38 @@ lemma LModel_models_axChoice : LModel M ⊨ axChoice := by
         rw [opairM, mem_pairM, ← hs1_eq, ← hs2_eq]
         constructor
         · intro hz
-          exact ((hp ⟨z, InL_trans (xs i).2 hz⟩).mp hz).imp (congrArg Subtype.val)
+          exact ((hp ⟨z, InL_trans (xs i).property hz⟩).mp hz).imp (congrArg Subtype.val)
             (congrArg Subtype.val)
         · rintro (rfl | rfl)
           · exact (hp s1).mpr (Or.inl rfl)
           · exact (hp s2).mpr (Or.inr rfl)
     · intro hpeq
-      refine ⟨⟨singM (xs j).1, InL_sing (xs j).2⟩, ⟨pairM (xs j).1 (xs k).1, InL_pair (xs j).2
-        (xs k).2⟩,
+      refine ⟨⟨singM (xs j).val, InL_sing (xs j).property⟩,
+        ⟨pairM (xs j).val (xs k).val, InL_pair (xs j).property (xs k).property⟩,
         ⟨fun z => by rw [mem_singM, Subtype.ext_iff],
          fun z => by rw [mem_pairM, Subtype.ext_iff, Subtype.ext_iff]⟩,
         fun z => by rw [hpeq, opairM, mem_pairM, Subtype.ext_iff, Subtype.ext_iff]⟩
   have hmemOp_L : ∀ {n : ℕ} (v : Empty → LModel M) (i j k : Fin n) (xs : Fin n → LModel M),
-      (memOpairF i j k).Realize v xs ↔ opairM (xs j).1 (xs k).1 ∈ₘ (xs i).1 := by
+      (memOpairF i j k).Realize v xs ↔ opairM (xs j).val (xs k).val ∈ₘ (xs i).val := by
     intro n v i j k xs
     simp only [memOpairF, realize_bexF, LModel_mem_iff, hop_L, z0, Fin.snoc_last, Fin.snoc_castSucc]
-    exact ⟨fun ⟨p, hp, hpeq⟩ => hpeq ▸ hp, fun hm => ⟨⟨opairM (xs j).1 (xs k).1, InL_opair
-      (xs j).2 (xs k).2⟩, hm, rfl⟩⟩
+    exact ⟨fun ⟨p, hp, hpeq⟩ => hpeq ▸ hp, fun hm => ⟨⟨opairM (xs j).val (xs k).val, InL_opair
+      (xs j).property (xs k).property⟩, hm, rfl⟩⟩
   refine ⟨⟨C, hCL⟩, ⟨⟨?_, ?_⟩, ?_⟩⟩
   · -- Totality: every `a ∈ₘ A` has its `levelOrderM α`-least element `m ∈ₘ a` paired in `C`!
     intro a haA
     rcases hnonempty a haA with ⟨x₀, hx₀⟩
-    have ha_sub : a.1 ⊆ₘ levelM α := fun y hy => hUA_sub y (mem_sUnionM.mpr ⟨a.1, haA, hy⟩)
-    obtain ⟨m, hma, hmin⟩ := hWO.2.2.2.2 a.1 ha_sub ⟨x₀.1, hx₀⟩
-    have hmL : InL m := InL_trans a.2 hma
+    have ha_sub : a.val ⊆ₘ levelM α := fun y hy => hUA_sub y (mem_sUnionM.mpr ⟨a.val, haA, hy⟩)
+    obtain ⟨m, hma, hmin⟩ := hWO.2.2.2.2 a.val ha_sub ⟨x₀.val, hx₀⟩
+    have hmL : InL m := InL_trans a.property hma
     refine ⟨⟨m, hmL⟩, hma, ?_⟩
-    rw [hmemOp_L]; exact (hmem_C a.1 m).mpr ⟨haA, hma, hmin⟩
+    rw [hmemOp_L]; exact (hmem_C a.val m).mpr ⟨haA, hma, hmin⟩
   · -- Domain/range: every `p ∈ₘ C` is `opairM a x` with `a ∈ₘ A` and `x ∈ₘ a`!
     intro p hpC
-    rcases (hCspec p.1).mp hpC with ⟨hprod, _⟩
+    rcases (hCspec p.val).mp hpC with ⟨hprod, _⟩
     rcases mem_prodM.mp hprod with ⟨a, haA, x, _, hpeq⟩
-    have haL : InL a := InL_trans A.2 haA
-    have hxL : InL x := InL_trans (InL_trans (hpeq ▸ p.2) (mem_pairM.mpr (Or.inr rfl)))
+    have haL : InL a := InL_trans A.property haA
+    have hxL : InL x := InL_trans (InL_trans (hpeq ▸ p.property) (mem_pairM.mpr (Or.inr rfl)))
       (mem_pairM.mpr (Or.inr rfl))
     have hxa : x ∈ₘ a := ((hmem_C a x).mp (hpeq ▸ hpC)).2.1
     refine ⟨⟨a, haL⟩, haA, ⟨x, hxL⟩, hxa, ?_⟩
@@ -1758,16 +1758,16 @@ lemma LModel_models_axChoice : LModel M ⊨ axChoice := by
   · -- Functionality: `(a, x₁) ∈ C ∧ (a, x₂) ∈ C → x₁ = x₂`!
     intro a _ x1 x2 ⟨h1, h2⟩
     rw [hmemOp_L] at h1 h2
-    obtain ⟨haA, hx1, hmin1⟩ := (hmem_C a.1 x1.1).mp h1
-    obtain ⟨_, hx2, hmin2⟩ := (hmem_C a.1 x2.1).mp h2
+    obtain ⟨haA, hx1, hmin1⟩ := (hmem_C a.val x1.val).mp h1
+    obtain ⟨_, hx2, hmin2⟩ := (hmem_C a.val x2.val).mp h2
     apply Subtype.ext
-    rcases hmin1 x2.1 hx2 with heq | h12
+    rcases hmin1 x2.val hx2 with heq | h12
     · exact heq.symm
-    · rcases hmin2 x1.1 hx1 with heq | h21
+    · rcases hmin2 x1.val hx1 with heq | h21
       · exact heq
-      · have hx1L : x1.1 ∈ₘ levelM α := hUA_sub x1.1 (mem_sUnionM.mpr ⟨a.1, haA, hx1⟩)
-        have hx2L : x2.1 ∈ₘ levelM α := hUA_sub x2.1 (mem_sUnionM.mpr ⟨a.1, haA, hx2⟩)
-        exact (hWO.2.1 x1.1 hx1L (hWO.2.2.1 x1.1 x2.1 x1.1 hx1L hx2L hx1L h12 h21)).elim
+      · have hx1L : x1.val ∈ₘ levelM α := hUA_sub x1.val (mem_sUnionM.mpr ⟨a.val, haA, hx1⟩)
+        have hx2L : x2.val ∈ₘ levelM α := hUA_sub x2.val (mem_sUnionM.mpr ⟨a.val, haA, hx2⟩)
+        exact (hWO.2.1 x1.val hx1L (hWO.2.2.1 x1.val x2.val x1.val hx1L hx2L hx1L h12 h21)).elim
 
 /-- **Gödel's Inner Model Theorem**: for any `M ⊨ ZFC`, the constructible universe `LModel M`
 satisfies all axioms of `ZFC`! -/
@@ -1824,34 +1824,35 @@ variable {M : Type*} [ZFCLanguage.Structure M] [hM : M ⊨ ZFC]
 private lemma realize_LModel_of_delta0 {n : ℕ} {φ : ZFCLanguage.BoundedFormula Empty n} (hd :
   IsDelta0 φ)
     (v : Empty → LModel M) (xs : Fin n → LModel M) :
-    φ.Realize v xs ↔ φ.Realize Empty.elim (fun i => (xs i).1) := by
+    φ.Realize v xs ↔ φ.Realize Empty.elim (fun i => (xs i).val) := by
   have hv : v = Empty.elim := funext fun e => e.elim
   subst hv
   exact (realize_subStructure InL φ xs).trans (hd.abs InL (fun _ _ => InL_trans) _ (fun i =>
-    (xs i).2))
+    (xs i).property))
 
 lemma LModel_models_σ_L_ex : LModel M ⊨ levelExistsSentence := by
   rw [Sentence.Realize, levelExistsSentence, Formula.Realize, BoundedFormula.realize_all]
   intro α
   rw [BoundedFormula.realize_imp]
   intro hα_ord
-  have hα : IsOrdinalM α.1 := by
+  have hα : IsOrdinalM α.val := by
     rw [realize_LModel_of_delta0 (IsDelta0.relabel (![0] : Fin 1 → Fin 1) isDelta0_isOrdinalD)]
       at hα_ord
     rw [realize_relabelVars] at hα_ord
-    exact (realize_isOrdinalD α.1).mp (by convert hα_ord using 1; funext k; fin_cases k; rfl)
+    exact (realize_isOrdinalD α.val).mp (by convert hα_ord using 1; funext k; fin_cases k; rfl)
   obtain ⟨hFL, hRFL, hAL, hRAL⟩ := InL_wolSeq hα
   rw [BoundedFormula.realize_ex]; refine ⟨⟨omegaM M, InL_of_ord omegaM_isOrdinal⟩, ?_⟩
-  rw [BoundedFormula.realize_ex]; refine ⟨⟨wolSeqF α.1, hFL⟩, ?_⟩
-  rw [BoundedFormula.realize_ex]; refine ⟨⟨ranM (wolSeqF α.1), hRFL⟩, ?_⟩
-  rw [BoundedFormula.realize_ex]; refine ⟨⟨wolSeqAux α.1, hAL⟩, ?_⟩
-  rw [BoundedFormula.realize_ex]; refine ⟨⟨ranM (wolSeqAux α.1), hRAL⟩, ?_⟩
+  rw [BoundedFormula.realize_ex]; refine ⟨⟨wolSeqF α.val, hFL⟩, ?_⟩
+  rw [BoundedFormula.realize_ex]; refine ⟨⟨ranM (wolSeqF α.val), hRFL⟩, ?_⟩
+  rw [BoundedFormula.realize_ex]; refine ⟨⟨wolSeqAux α.val, hAL⟩, ?_⟩
+  rw [BoundedFormula.realize_ex]; refine ⟨⟨ranM (wolSeqAux α.val), hRAL⟩, ?_⟩
   rw [realize_LModel_of_delta0 isDelta0_wolSeqWitD]
   have hvec : (fun i : Fin 6 => ((Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc
       (default : Fin 0 → LModel M) α) ⟨omegaM M, InL_of_ord omegaM_isOrdinal⟩)
-      ⟨wolSeqF α.1, hFL⟩) ⟨ranM (wolSeqF α.1), hRFL⟩)
-      ⟨wolSeqAux α.1, hAL⟩) ⟨ranM (wolSeqAux α.1), hRAL⟩ : Fin 6 → LModel M) i).1) =
-      ![α.1, omegaM M, wolSeqF α.1, ranM (wolSeqF α.1), wolSeqAux α.1, ranM (wolSeqAux α.1)] := by
+      ⟨wolSeqF α.val, hFL⟩) ⟨ranM (wolSeqF α.val), hRFL⟩)
+      ⟨wolSeqAux α.val, hAL⟩) ⟨ranM (wolSeqAux α.val), hRAL⟩ : Fin 6 → LModel M) i).val) =
+      ![α.val, omegaM M, wolSeqF α.val, ranM (wolSeqF α.val),
+        wolSeqAux α.val, ranM (wolSeqAux α.val)] := by
     funext k; fin_cases k <;> rfl
   rw [hvec]
   exact wolSeqWitD_realize hα
@@ -1860,7 +1861,7 @@ lemma LModel_models_σ_VeqL : LModel M ⊨ veqLSentence := by
   rw [Sentence.Realize, veqLSentence, Formula.Realize]
   simp only [BoundedFormula.realize_all, BoundedFormula.realize_ex]
   intro x
-  rcases x.2 with ⟨α, hα, hxα⟩
+  rcases x.property with ⟨α, hα, hxα⟩
   obtain ⟨hFL, hRFL, hAL, hRAL⟩ := InL_wolSeq hα
   let xsL : Fin 7 → LModel M :=
     ![x, ⟨α, InL_of_ord hα⟩, ⟨omegaM M, InL_of_ord omegaM_isOrdinal⟩,
@@ -1872,7 +1873,7 @@ lemma LModel_models_σ_VeqL : LModel M ⊨ veqLSentence := by
     IsDelta0.and (IsDelta0.relabel _ isDelta0_wolSeqWitD)
       (IsDelta0.bex 4 (IsDelta0.and (IsDelta0.relabel _ isDelta0_memOpairD) (isDelta0_bexPairF 7
         (IsDelta0.memF 0 8))))
-  have hreal : φ.Realize Empty.elim (fun i => (xsL i).1) := by
+  have hreal : φ.Realize Empty.elim (fun i => (xsL i).val) := by
     simp only [φ, BoundedFormula.realize_inf, realize_relabelVars, realize_bexF, realize_bexPairF,
       realize_memF]
     have hαs : α ∈ₘ succOrdM α := mem_succOrdM.mpr (Or.inl rfl)
@@ -1882,7 +1883,7 @@ lemma LModel_models_σ_VeqL : LModel M ⊨ veqLSentence := by
          funext k; fin_cases k <;> rfl,
       levelM α, levelOrderM α, (wolSeqF_app hαs).trans (LWO_M_eq_opair hα), hxα⟩
   have hsub := (realize_subStructure InL φ xsL).mpr (hφd.abs InL (fun _ _ => InL_trans) _
-    (fun i => (xsL i).2) |>.mpr hreal)
+    (fun i => (xsL i).property) |>.mpr hreal)
   refine ⟨xsL 1, xsL 2, xsL 3, xsL 4, xsL 5, xsL 6, ?_⟩
   convert hsub using 1; funext k; fin_cases k <;> rfl
 
@@ -1890,29 +1891,31 @@ lemma LModel_models_σ_succ : LModel M ⊨ successorExistsSentence := by
   rw [Sentence.Realize, successorExistsSentence, Formula.Realize]
   simp only [BoundedFormula.realize_all, BoundedFormula.realize_imp, BoundedFormula.realize_ex]
   intro α hα_ord
-  have hα : IsOrdinalM α.1 := by
+  have hα : IsOrdinalM α.val := by
     have h1 := (IsDelta0.relabel (![0] : Fin 1 → Fin 1) isDelta0_isOrdinalD).abs InL
-      (fun _ _ => InL_trans) ![α.1] (fun i => by match i with | ⟨0, _⟩ => exact α.2)
+      (fun _ _ => InL_trans) ![α.val] (fun i => by match i with | ⟨0, _⟩ => exact α.property)
     have h2 := realize_subStructure InL (relabelVars (![0] : Fin 1 → Fin 1) isOrdinalD) ![α]
-    have h3 : (relabelVars (![0] : Fin 1 → Fin 1) isOrdinalD).Realize Empty.elim ![α.1] :=
+    have h3 : (relabelVars (![0] : Fin 1 → Fin 1) isOrdinalD).Realize Empty.elim ![α.val] :=
       h1.mp (h2.mp (by convert hα_ord using 1; funext k; fin_cases k; rfl))
     rw [realize_relabelVars] at h3
-    exact (realize_isOrdinalD α.1).mp (by convert h3 using 1; funext k; fin_cases k; rfl)
-  refine ⟨⟨succOrdM α.1, InL_of_ord (isOrdinalM_succ hα)⟩, ?_⟩
+    exact (realize_isOrdinalD α.val).mp (by convert h3 using 1; funext k; fin_cases k; rfl)
+  refine ⟨⟨succOrdM α.val, InL_of_ord (isOrdinalM_succ hα)⟩, ?_⟩
   have hsub := (realize_subStructure InL (relabelVars (![1, 0] : Fin 2 → Fin 2) succOrdD)
-      ![α, ⟨succOrdM α.1, InL_of_ord (isOrdinalM_succ hα)⟩]).mpr
+      ![α, ⟨succOrdM α.val, InL_of_ord (isOrdinalM_succ hα)⟩]).mpr
     ((IsDelta0.relabel (![1, 0] : Fin 2 → Fin 2) isDelta0_succOrdD).abs InL (fun _ _ => InL_trans)
-      ![α.1, succOrdM α.1]
+      ![α.val, succOrdM α.val]
       (fun i => by
         match i with
-        | ⟨0, _⟩ => exact α.2
+        | ⟨0, _⟩ => exact α.property
         | ⟨1, _⟩ => exact InL_of_ord (isOrdinalM_succ hα)) |>.mpr
-      (by rw [realize_relabelVars]; convert (realize_succOrdD (succOrdM α.1) α.1).mpr rfl using 1
-          funext k; fin_cases k <;> rfl))
+      (by
+        rw [realize_relabelVars]
+        convert (realize_succOrdD (succOrdM α.val) α.val).mpr rfl using 1
+        funext k; fin_cases k <;> rfl))
   convert hsub using 1; funext k; fin_cases k <;> rfl
 
 lemma LModel_realize_ltLF (x y : LModel M) :
-    ltLF.Realize Empty.elim ![x, y] ↔ LtL x.1 y.1 := by
+    ltLF.Realize Empty.elim ![x, y] ↔ LtL x.val y.val := by
   let body : ZFCLanguage.BoundedFormula Empty 8 :=
     relabelVars ![2, 3, 4, 5, 6, 7] wolSeqWitD ⊓
       bexF 5 (relabelVars ![4, 2, 8] memOpairD ⊓ bexPairF 8 (relabelVars ![10, 0, 1] memOpairD))
@@ -1924,31 +1927,32 @@ lemma LModel_realize_ltLF (x y : LModel M) :
   constructor
   · rintro ⟨α, ω, F, RF, Aux, RAux, h⟩
     let xsL : Fin 8 → LModel M := ![x, y, α, ω, F, RF, Aux, RAux]
-    have hM_body : body.Realize Empty.elim (fun i => (xsL i).1) :=
-      (hbodyD.abs InL (fun _ _ => InL_trans) _ (fun i => (xsL i).2)).mp
+    have hM_body : body.Realize Empty.elim (fun i => (xsL i).val) :=
+      (hbodyD.abs InL (fun _ _ => InL_trans) _ (fun i => (xsL i).property)).mp
         ((realize_subStructure InL body xsL).mp (by
           convert h using 1; funext k; fin_cases k <;> rfl))
     simp only [body, BoundedFormula.realize_inf, realize_relabelVars, realize_bexF,
       realize_bexPairF] at hM_body
     rcases hM_body with ⟨hw, p, _, hpF, Lα, Wα, hpeq, hxyW⟩
-    have hw' : wolSeqWitD.Realize Empty.elim ![α.1, ω.1, F.1, RF.1, Aux.1, RAux.1] := by
+    have hw' : wolSeqWitD.Realize Empty.elim ![α.val, ω.val, F.val, RF.val, Aux.val, RAux.val] := by
       convert hw using 1; funext k; fin_cases k <;> rfl
     obtain ⟨hα, _, hFeq, _, _, _⟩ := wolSeqWitD_unique hw'
-    have hp_mem : opairM α.1 p ∈ₘ wolSeqF α.1 := hFeq ▸ (realize_memOpairD _ _ _).mp (by
+    have hp_mem : opairM α.val p ∈ₘ wolSeqF α.val := hFeq ▸ (realize_memOpairD _ _ _).mp (by
       convert hpF using 1; funext k; fin_cases k <;> rfl)
-    have hp_val : p = opairM (levelM α.1) (levelOrderM α.1) :=
-      ((appM_eq_of_mem (wolSeqF_isFunc α.1) hp_mem).symm.trans (wolSeqF_app (mem_succOrdM.mpr
+    have hp_val : p = opairM (levelM α.val) (levelOrderM α.val) :=
+      ((appM_eq_of_mem (wolSeqF_isFunc α.val) hp_mem).symm.trans (wolSeqF_app (mem_succOrdM.mpr
         (Or.inl rfl)))).trans (LWO_M_eq_opair hα)
-    have hWα : Wα = levelOrderM α.1 := (opairM_inj (hpeq.symm.trans hp_val)).2
-    have hxy : opairM x.1 y.1 ∈ₘ levelOrderM α.1 := hWα ▸ (realize_memOpairD Wα x.1 y.1).mp (by
-      convert hxyW using 1; funext k; fin_cases k <;> rfl)
-    exact ⟨α.1, hα, hxy⟩
+    have hWα : Wα = levelOrderM α.val := (opairM_inj (hpeq.symm.trans hp_val)).2
+    have hxy : opairM x.val y.val ∈ₘ levelOrderM α.val :=
+      hWα ▸ (realize_memOpairD Wα x.val y.val).mp (by
+        convert hxyW using 1; funext k; fin_cases k <;> rfl)
+    exact ⟨α.val, hα, hxy⟩
   · rintro ⟨α, hα, hxy⟩
     obtain ⟨hFL, hRFL, hAL, hRAL⟩ := InL_wolSeq hα
     let xsL : Fin 8 → LModel M :=
       ![x, y, ⟨α, InL_of_ord hα⟩, ⟨omegaM M, InL_of_ord omegaM_isOrdinal⟩,
         ⟨wolSeqF α, hFL⟩, ⟨ranM (wolSeqF α), hRFL⟩, ⟨wolSeqAux α, hAL⟩, ⟨ranM (wolSeqAux α), hRAL⟩]
-    have hM_body : body.Realize Empty.elim (fun i => (xsL i).1) := by
+    have hM_body : body.Realize Empty.elim (fun i => (xsL i).val) := by
       simp only [body, BoundedFormula.realize_inf, realize_relabelVars, realize_bexF,
         realize_bexPairF]
       have hαs : α ∈ₘ succOrdM α := mem_succOrdM.mpr (Or.inl rfl)
@@ -1957,10 +1961,10 @@ lemma LModel_realize_ltLF (x y : LModel M) :
         by convert (realize_memOpairD _ _ _).mpr (opairM_appM_mem (wolSeqF_isFunc α) hαs) using 1
            funext k; fin_cases k <;> rfl,
         levelM α, levelOrderM α, (wolSeqF_app hαs).trans (LWO_M_eq_opair hα),
-        by convert (realize_memOpairD (levelOrderM α) x.1 y.1).mpr hxy using 1
+        by convert (realize_memOpairD (levelOrderM α) x.val y.val).mpr hxy using 1
            funext k; fin_cases k <;> rfl⟩
     have hsub := (realize_subStructure InL body xsL).mpr
-      ((hbodyD.abs InL (fun _ _ => InL_trans) _ (fun i => (xsL i).2)).mpr hM_body)
+      ((hbodyD.abs InL (fun _ _ => InL_trans) _ (fun i => (xsL i).property)).mpr hM_body)
     refine ⟨xsL 2, xsL 3, xsL 4, xsL 5, xsL 6, xsL 7, ?_⟩
     convert hsub using 1; funext k; fin_cases k <;> rfl
 

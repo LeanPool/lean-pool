@@ -174,7 +174,7 @@ theorem three_rpow_mul_shellW1InfGradNorm_translate_le_shellBlockLatticeReal
     {v : Fin d → ℤ} (hv : v ∈ Support.latticeAnnulusSet d n j (j - 1)) :
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
-          (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+          (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
       ≤ 9 * shellBlockLatticeReal M m omega l := by
   have hg0 : (0 : ℝ) ≤ M.gamma := M.shellPrefix.gamma_pos.le
   have hg1 : M.gamma ≤ 1 := by
@@ -183,10 +183,10 @@ theorem three_rpow_mul_shellW1InfGradNorm_translate_le_shellBlockLatticeReal
   have hnm : n ≤ m := by omega
   have hvm : v ∈ Support.latticeCubeSet d n m :=
     openCubeSet_originCube_subset hjm hv.1
-  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.1 l) :=
-    shellW2InfLatticeMaxOf_nonneg m l (omega.1 l)
+  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.val l) :=
+    shellW2InfLatticeMaxOf_nonneg m l (omega.val l)
   have hgauge :=
-    shellW1InfGradNorm_translate_le_shellW2InfLatticeMaxOf hnm hlm hvm (omega.1 l)
+    shellW1InfGradNorm_translate_le_shellW2InfLatticeMaxOf hnm hlm hvm (omega.val l)
   have hpos : (0 : ℝ) < (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) := by positivity
   have hstep := mul_le_mul_of_nonneg_left hgauge hpos.le
   have hzpow : ((3 : ℝ) ^ (l - n) : ℝ) = (3 : ℝ) ^ (((l : ℝ)) - (n : ℝ)) := by
@@ -199,13 +199,13 @@ theorem three_rpow_mul_shellW1InfGradNorm_translate_le_shellBlockLatticeReal
       linarith only [hz])
   rw [hzpow] at hstep
   have hfinal : (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
-      (max 1 ((3 : ℝ) ^ ((l : ℝ) - (n : ℝ))) * shellW2InfLatticeMaxOf m l (omega.1 l))
+      (max 1 ((3 : ℝ) ^ ((l : ℝ) - (n : ℝ))) * shellW2InfLatticeMaxOf m l (omega.val l))
       ≤ (9 * (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)))
-        * shellW2InfLatticeMaxOf m l (omega.1 l) := by
+        * shellW2InfLatticeMaxOf m l (omega.val l) := by
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hweight hL0
   have hdef : shellBlockLatticeReal M m omega l
-      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.1 l) :=
+      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.val l) :=
     rfl
   refine le_trans hstep (le_trans hfinal (le_of_eq ?_))
   rw [hdef]
@@ -248,7 +248,7 @@ def annularGradBlock (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSample d)
     Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
       fun v => Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
 
 theorem annularGradBlock_nonneg (M : ABKModel d) (m : ℤ)
     (omega : Cutoff.CutoffSample d) (j n : ℤ) :
@@ -263,7 +263,7 @@ theorem three_rpow_mul_fmax_le_sum (M : ABKModel d) {m j n : ℤ} (hjm : j ≤ m
         Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
           (fun v => Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) m)))
+              (Provider.Stream.shellIncrement omega.val (n - 2) m)))
       ≤ 9 * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l := by
   have hpos : (0 : ℝ) < (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) := by positivity
   have hsum0 : 0 ≤ ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l :=
@@ -271,19 +271,19 @@ theorem three_rpow_mul_fmax_le_sum (M : ABKModel d) {m j n : ℤ} (hjm : j ≤ m
   have hbdd : Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
       (fun v => Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m)))
+          (Provider.Stream.shellIncrement omega.val (n - 2) m)))
       ≤ ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)))⁻¹ *
         (9 * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l) := by
     refine Proportion.fmax_le (by positivity) ?_
     intro v hv
     have hvset : v ∈ Support.latticeAnnulusSet d n j (j - 1) :=
       (Proportion.mem_latticeAnnulusFinset_iff (by omega)).mp hv
-    have htri := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.1
+    have htri := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.val
       (n - 2) m
     have hterm : ∀ l ∈ Finset.Ioc (n - 2) m,
         (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
             Support.shellW1InfGradNorm n
-              (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+              (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
           ≤ 9 * shellBlockLatticeReal M m omega l := by
       intro l hl
       rw [Finset.mem_Ioc] at hl
@@ -292,7 +292,7 @@ theorem three_rpow_mul_fmax_le_sum (M : ABKModel d) {m j n : ℤ} (hjm : j ≤ m
     have hsum : (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         ∑ l ∈ Finset.Ioc (n - 2) m,
           Support.shellW1InfGradNorm n
-            (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+            (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
         ≤ 9 * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l := by
       rw [Finset.mul_sum, Finset.mul_sum]
       exact Finset.sum_le_sum hterm
@@ -322,7 +322,7 @@ theorem annularGradBlock_le (M : ABKModel d) (m : ℤ)
       Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
         (fun v => Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))) := by
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))) := by
     have h1 : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) :=
       Real.rpow_nonneg (by norm_num) _
     exact mul_nonneg h1 (Proportion.fmax_nonneg _ _)
@@ -384,16 +384,16 @@ theorem three_rpow_mul_localCubeControl_translate_le_shellBlockLatticeReal
     {v : Fin d → ℤ} (hv : v ∈ Support.latticeAnnulusSet d n j (j - 1)) :
     (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
         Cutoff.localCubeControl n
-          (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+          (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
       ≤ (3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ)) * shellBlockLatticeReal M m omega l := by
   have hg0 : (0 : ℝ) ≤ M.gamma := M.shellPrefix.gamma_pos.le
   have hnm : n ≤ m := by omega
   have hvm : v ∈ Support.latticeCubeSet d n m :=
     openCubeSet_originCube_subset hjm hv.1
-  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.1 l) :=
-    shellW2InfLatticeMaxOf_nonneg m l (omega.1 l)
+  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.val l) :=
+    shellW2InfLatticeMaxOf_nonneg m l (omega.val l)
   have hgauge :=
-    localCubeControl_translate_le_shellW2InfLatticeMaxOf hnm hlm hvm (omega.1 l)
+    localCubeControl_translate_le_shellW2InfLatticeMaxOf hnm hlm hvm (omega.val l)
   have hpos : (0 : ℝ) < (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) := by positivity
   have hstep := mul_le_mul_of_nonneg_left hgauge hpos.le
   have hzpow : ((3 : ℝ) ^ (2 * l) : ℝ) = (3 : ℝ) ^ (2 * (l : ℝ)) := by
@@ -407,14 +407,14 @@ theorem three_rpow_mul_localCubeControl_translate_le_shellBlockLatticeReal
   rw [hcast] at hweight
   rw [hzpow] at hstep
   have hfinal : (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
-      ((3 : ℝ) ^ (2 * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.1 l))
+      ((3 : ℝ) ^ (2 * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.val l))
       ≤ ((3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ)) *
           (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)))
-        * shellW2InfLatticeMaxOf m l (omega.1 l) := by
+        * shellW2InfLatticeMaxOf m l (omega.val l) := by
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hweight hL0
   have hdef : shellBlockLatticeReal M m omega l
-      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.1 l) :=
+      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.val l) :=
     rfl
   refine le_trans hstep (le_trans hfinal (le_of_eq ?_))
   rw [hdef]
@@ -435,7 +435,7 @@ def annularL2Block (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSample d)
     Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
       fun v => Cutoff.localCubeControl n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
 
 theorem annularL2Block_nonneg (M : ABKModel d) (m : ℤ)
     (omega : Cutoff.CutoffSample d) (j n : ℤ) :
@@ -449,14 +449,14 @@ theorem three_rpow_mul_fmax_le_sum_value (M : ABKModel d) {m j n : ℤ} (hjm : j
         Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
           (fun v => Cutoff.localCubeControl n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) m)))
+              (Provider.Stream.shellIncrement omega.val (n - 2) m)))
       ≤ (3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ))
         * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l := by
   have hpos : (0 : ℝ) < (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) := by positivity
   have hbdd : Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
       (fun v => Cutoff.localCubeControl n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m)))
+          (Provider.Stream.shellIncrement omega.val (n - 2) m)))
       ≤ ((3 : ℝ) ^ (-(M.gamma * (n : ℝ))))⁻¹ *
         ((3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ))
           * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l) := by
@@ -467,22 +467,22 @@ theorem three_rpow_mul_fmax_le_sum_value (M : ABKModel d) {m j n : ℤ} (hjm : j
     have hvset : v ∈ Support.latticeAnnulusSet d n j (j - 1) :=
       (Proportion.mem_latticeAnnulusFinset_iff (by omega)).mp hv
     have htrans : ShellField.translate (Support.triadicLatticePoint n v)
-        (Provider.Stream.shellIncrement omega.1 (n - 2) m)
+        (Provider.Stream.shellIncrement omega.val (n - 2) m)
         = ShellField.sum (Finset.Ioc (n - 2) m)
-          fun l => ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l) :=
+          fun l => ShellField.translate (Support.triadicLatticePoint n v) (omega.val l) :=
       ShellField.translate_sum _ _ _
     have htri : Cutoff.localCubeControl n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+          (Provider.Stream.shellIncrement omega.val (n - 2) m))
         ≤ ∑ l ∈ Finset.Ioc (n - 2) m,
             Cutoff.localCubeControl n
-              (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l)) := by
+              (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l)) := by
       rw [htrans]
       exact localCubeControl_sum_le n (Finset.Ioc (n - 2) m) _
     have hterm : ∀ l ∈ Finset.Ioc (n - 2) m,
         (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
             Cutoff.localCubeControl n
-              (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+              (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
           ≤ (3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ))
             * shellBlockLatticeReal M m omega l := by
       intro l hl
@@ -492,7 +492,7 @@ theorem three_rpow_mul_fmax_le_sum_value (M : ABKModel d) {m j n : ℤ} (hjm : j
     have hsum : (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
         ∑ l ∈ Finset.Ioc (n - 2) m,
           Cutoff.localCubeControl n
-            (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+            (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
         ≤ (3 : ℝ) ^ (M.gamma * ((m - n : ℤ) : ℝ))
           * ∑ l ∈ Finset.Ioc (n - 2) m, shellBlockLatticeReal M m omega l := by
       rw [Finset.mul_sum, Finset.mul_sum]
@@ -525,7 +525,7 @@ theorem annularL2Block_le (M : ABKModel d) (m : ℤ)
       Proportion.fmax (Proportion.latticeAnnulusFinset d n j (j - 1))
         (fun v => Cutoff.localCubeControl n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))) := by
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))) := by
     have h1 : (0 : ℝ) ≤ (3 : ℝ) ^ (-(M.gamma * (n : ℝ))) :=
       Real.rpow_nonneg (by norm_num) _
     exact mul_nonneg h1 (Proportion.fmax_nonneg _ _)

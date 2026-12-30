@@ -102,6 +102,10 @@ def blocksP : List (ℕ × ℕ × ℕ × ℚ) :=
     (2598, 2599, 68, (13747 : ℚ) / 1000)]
 
 theorem blocksP_cover : ∀ n < 2600, 4 ≤ n →
-    blocksP.any (fun x => decide (x.1 ≤ n) && decide (n ≤ x.2.1)) = true := by decide +kernel
+    blocksP.any (fun x => decide (x.1 ≤ n) && decide (n ≤ x.2.1)) = true := by
+  have h : (List.range 2600).all (fun n => decide (4 ≤ n →
+      blocksP.any (fun x => decide (x.1 ≤ n) && decide (n ≤ x.2.1)) = true)) = true := by
+    decide +kernel
+  exact fun n hn => of_decide_eq_true (List.all_eq_true.1 h n (List.mem_range.2 hn))
 
 end TernaryGoldbach.MinorArcs

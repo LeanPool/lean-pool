@@ -104,7 +104,7 @@ private theorem adjoint_subtype_eq_orthogonalProjectionOnto
   -- states the inner-product goal against the projection's defining property.
   change ⟪U.starProjection x, (y : E)⟫_𝕜 = ⟪x, (y : E)⟫_𝕜
   rw [U.inner_starProjection_left_eq_right,
-    U.starProjection_eq_self_iff.mpr y.2]
+    U.starProjection_eq_self_iff.mpr y.property]
 
 omit [FiniteDimensional 𝕜 E] in
 /-- The linear map underlying the canonical isometric inclusion is the
@@ -647,7 +647,7 @@ theorem opNorm_sinThetaMap_le_of_intervalGap
     · refine X.toContinuousLinearMap.opNorm_le_bound
         (norm_nonneg (sinThetaMap U V).toContinuousLinearMap) fun x => ?_
       have hxU : U.starProjection (x : E) = (x : E) :=
-        U.starProjection_eq_self_iff.mpr x.2
+        U.starProjection_eq_self_iff.mpr x.property
       have hfull := (sinThetaMap U V).toContinuousLinearMap.le_opNorm (x : E)
       -- states the norm goal against the local definition so the operator-norm bound
       -- applies directly; `simp only` would unfold the composition further than the

@@ -207,7 +207,7 @@ theorem integral_rpow_two_le_rpow_integral_rpow_four {Omega : Type*}
     ∫ omega, X omega ^ (2 : ℝ) ∂mu ≤
       (∫ omega, X omega ^ (4 : ℝ) ∂mu) ^ ((2 : ℝ)⁻¹) := by
   have hsq : MemLp (fun omega => X omega ^ (2 : ℝ)) 2 mu := by
-    have hbase := hXm.norm_rpow_div (2 : ℝ≥0∞)
+    have hbase := hXm.norm_rpow_div (q := (2 : ℝ≥0∞)) (Or.inr two_ne_zero) ENNReal.ofNat_ne_top
     have hdiv : (4 : ℝ≥0∞) / (2 : ℝ≥0∞) = (2 : ℝ≥0∞) := by
       rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num,
         ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)]
@@ -681,7 +681,7 @@ private theorem step5_cross_per_sample (M : ABKModel d) (n : ℤ) (h : ℕ) (K j
         - descendantsAverage (originCube d (K : ℤ)) j (fun R =>
             step5CrossDefect R omega.val n (n + (h : ℤ)) e
           (fun x => (alongIncrementPath n h wD omega.val).toH1Function.grad x)) := by
-  have hsigpos : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).2
+  have hsigpos : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).property
   rw [descendantsAverage_shellPairing_eq (originCube d (K : ℤ)) j omega.val n (n + (h : ℤ)) e
     (fun x => (alongIncrementPath n h wD omega.val).toH1Function.grad x) (hintP omega.val)]
   congr 1
@@ -923,7 +923,7 @@ private theorem step5_fold (M : ABKModel d) (n : ℤ) (h : ℕ)
       -EE + (C1 * C2) * ((h : ℝ)) ^ 2 * (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ *
           (3 : ℝ) ^ (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ))
         + M.gamma ^ (15 : ℕ) := by
-  have hsigpos : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).2
+  have hsigpos : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).property
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hoscfinal := crossOscillationFold hA hcB (inv_pos.2 hsigpos).le hCdef hdefbound hosc
     (pow_nonneg hgamma0.le 15) hgate

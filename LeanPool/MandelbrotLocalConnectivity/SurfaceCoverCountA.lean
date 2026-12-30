@@ -140,34 +140,34 @@ lemma HSurf.slsc {Y : Type} [TopologicalSpace Y] (h : HSurf Y) (y : Y) :
   by
   obtain ⟨e, he⟩ := h y
   obtain ⟨O, hO, hO'⟩ := isOpen_induced_iff.1 e.open_target
-  have h1 : (e y).1 ∈ O := by have := e.map_source he; rw [← hO'] at this; exact this
+  have h1 : (e y).val ∈ O := by have := e.map_source he; rw [← hO'] at this; exact this
   obtain ⟨r, hr, h2⟩ := Metric.isOpen_iff.1 hO _ h1
   let P : ℝ × ℝ → HP := fun z => ⟨(z.1, max z.2 0), le_max_right _ _⟩
   have hP : Continuous P := by fun_prop
-  have hP' : ∀ z : HP, P z.1 = z := fun z => Subtype.ext (Prod.ext rfl (max_eq_left z.2))
-  let K : Set (ℝ × ℝ) := Metric.ball (e y).1 r ∩ {z | 0 ≤ z.2}
+  have hP' : ∀ z : HP, P z.val = z := fun z => Subtype.ext (Prod.ext rfl (max_eq_left z.property))
+  let K : Set (ℝ × ℝ) := Metric.ball (e y).val r ∩ {z | 0 ≤ z.2}
   have hK : Convex ℝ K := (convex_ball _ _).inter convex_HP
   have hKt : MapsTo P K e.target := fun z hz =>
     by
     have : P z = ⟨z, hz.2⟩ := hP' ⟨z, hz.2⟩
     rw [this, ← hO']; exact h2 hz.1
   refine
-    ⟨e.source ∩ e ⁻¹' (Subtype.val ⁻¹' Metric.ball (e y).1 r),
+    ⟨e.source ∩ e ⁻¹' (Subtype.val ⁻¹' Metric.ball (e y).val r),
       (e.isOpen_inter_preimage
-            (Metric.isOpen_ball.preimage continuous_subtype_val)).mem_nhds
-        ⟨he, show (e y).1 ∈ Metric.ball (e y).1 r from Metric.mem_ball_self hr⟩,
+            (Metric.isOpen_ball.preimage continuous_subtypeVal)).mem_nhds
+        ⟨he, show (e y).val ∈ Metric.ball (e y).val r from Metric.mem_ball_self hr⟩,
       fun γ hγ => ?_⟩
   have hs : ∀ t, γ t ∈ e.source := fun t => (hγ ⟨t, rfl⟩).1
-  have hc : Continuous fun t => (e (γ t)).1 :=
-    continuous_subtype_val.comp (e.continuousOn.comp_continuous γ.continuous hs)
+  have hc : Continuous fun t => (e (γ t)).val :=
+    continuous_subtypeVal.comp (e.continuousOn.comp_continuous γ.continuous hs)
   have h3 :=
     hom_convex (S := univ) hK (γ := e.symm ∘ P)
       (e.continuousOn_symm.comp hP.continuousOn hKt) (mapsTo_univ _ _) hc
-      (continuous_const (y := (e y).1)) (fun t => ⟨(hγ ⟨t, rfl⟩).2, (e (γ t)).2⟩)
-      (fun _ => ⟨Metric.mem_ball_self hr, (e y).2⟩) (by simp) (by simp)
-  have e1 : (e.symm ∘ P) ∘ (fun t => (e (γ t)).1) = γ :=
+      (continuous_const (y := (e y).val)) (fun t => ⟨(hγ ⟨t, rfl⟩).2, (e (γ t)).property⟩)
+      (fun _ => ⟨Metric.mem_ball_self hr, (e y).property⟩) (by simp) (by simp)
+  have e1 : (e.symm ∘ P) ∘ (fun t => (e (γ t)).val) = γ :=
     by funext t; simp only [comp_apply, hP']; exact e.left_inv (hs t)
-  have e2 : (e.symm ∘ P) ∘ (fun _ : unitInterval => (e y).1) = Path.refl y := by
+  have e2 : (e.symm ∘ P) ∘ (fun _ : unitInterval => (e y).val) = Path.refl y := by
     funext t
     simp only [comp_apply, hP']
     exact e.left_inv he
@@ -229,7 +229,7 @@ theorem secondCountable_of_loc {Y Z : Type} [TopologicalSpace Y] [TopologicalSpa
     rw [h1]
     refine hUc.biUnion fun W hW => Set.PairwiseDisjoint.countable_of_isOpen (α := V) (s :=
         fun V' => Subtype.val ⁻¹' V') (fun V₁ h1 V₂ h2 hne => ?_) (fun V' h => h.1.1.preimage
-        continuous_subtype_val)
+        continuous_subtypeVal)
       fun V' h => by obtain ⟨z, h3, h4⟩ := h.2; exact ⟨⟨z, h4⟩, h3⟩
     exact disjoint_left.2 fun x hx hx' => hne (huniq W hW _ _ h1.1 h2.1 ⟨x, hx, hx'⟩)
   obtain ⟨z₀⟩ : Nonempty Z := inferInstance
@@ -257,9 +257,9 @@ theorem secondCountable_of_loc {Y Z : Type} [TopologicalSpace Y] [TopologicalSpa
     · obtain ⟨z, hz⟩ := hV₀.2.1
       exact ⟨z, V₀, mem_iUnion.2 ⟨0, rfl⟩, hz⟩
   have := hB.to_subtype
-  have h2 : ∀ V : 𝔅, SecondCountableTopology V.1 :=
-    fun V => by obtain ⟨W, -, h⟩ := hB' V.2; exact hsc _ _ h
-  exact TopologicalSpace.secondCountableTopology_of_countable_cover (U := fun V : 𝔅 => V.1)
-      (fun V => ho _ (hB' V.2)) (by rw [← sUnion_eq_iUnion]; exact hun)
+  have h2 : ∀ V : 𝔅, SecondCountableTopology V.val :=
+    fun V => by obtain ⟨W, -, h⟩ := hB' V.property; exact hsc _ _ h
+  exact TopologicalSpace.secondCountableTopology_of_countable_cover (U := fun V : 𝔅 => V.val)
+      (fun V => ho _ (hB' V.property)) (by rw [← sUnion_eq_iUnion]; exact hun)
 
 end MLC.SCov

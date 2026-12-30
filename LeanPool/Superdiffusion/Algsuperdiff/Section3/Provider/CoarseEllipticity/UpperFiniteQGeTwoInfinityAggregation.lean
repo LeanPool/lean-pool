@@ -42,22 +42,14 @@ noncomputable section
 
 private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Prop :=
     ∀ {d : ℕ} (_ : (1 : ℕ) ≤ d) (M : ABKModel d) (m : ℤ) {s scaling Cblock Krare eps Bexp sigmaExp
-      : ℝ}
-      (_ : (0 : ℝ) < Cblock) (_ : (0 : ℝ) < sigmaExp) (_ : M.gamma ≤ (1 : ℝ))
-      (_ : sigmaExp⁻¹ ≤ (6 : ℝ))
-      (_ :
+      : ℝ} (_ : (0 : ℝ) < Cblock) (_ : (0 : ℝ) < sigmaExp) (_ : M.gamma ≤ (1 : ℝ))
+      (_ : sigmaExp⁻¹ ≤ (6 : ℝ)) (_ :
         foldedBlockPole d sigmaExp (Krare⁻¹ * eps ^ (15 : ℕ)) (1 : ℝ) ((2 : ℝ) * s - M.gamma) ((3
-          : ℝ) ^ ((2 : ℝ) * s))
-            (6 : ℕ) ≤
-          Bexp)
-      (hper :
-        ∀ (k : ℕ),
-          ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
+          : ℝ) ^ ((2 : ℝ) * s)) (6 : ℕ) ≤ Bexp)
+      (hper : ∀ (k : ℕ), ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
             ∃ (Uone : Cutoff.CutoffSample d → ℝ) (Uexp : Cutoff.CutoffSample d → ℝ),
-              (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ Uone omega) ∧
-                Measurable Uone ∧
-                  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ Uexp omega) ∧
-                    Measurable Uexp ∧
+              (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ Uone omega) ∧ Measurable Uone ∧
+                  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ Uexp omega) ∧ Measurable Uexp ∧
                       (∀ (omega : Cutoff.CutoffSample d),
                           cutoffBBlockFamily M m scaling R omega ≤ Cblock + Uone omega + Uexp
                             omega) ∧
@@ -87,48 +79,34 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
           if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
             Classical.choose (Classical.choose_spec (hper k R hR))
           else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ);
-        ∀
-          (_ :
-            ∀ (k : ℕ) (R : TriadicCube d) (omega : Cutoff.CutoffSample d),
-              (0 : ℝ) ≤
+        ∀ (_ : ∀ (k : ℕ) (R : TriadicCube d) (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
                 (fun (k : ℕ) (R : TriadicCube d) =>
                     if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
                       Classical.choose (hper k R hR)
                     else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ))
                   k R omega)
-          (_ :
-            ∀ (k : ℕ) (R : TriadicCube d) (omega : Cutoff.CutoffSample d),
-              (0 : ℝ) ≤
+          (_ : ∀ (k : ℕ) (R : TriadicCube d) (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
                 (fun (k : ℕ) (R : TriadicCube d) =>
                     if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
                       Classical.choose (Classical.choose_spec (hper k R hR))
                     else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ))
                   k R omega)
-          (_ :
-            ∀ (k : ℕ) (R : TriadicCube d),
-              Measurable
-                ((fun (k : ℕ) (R : TriadicCube d) =>
+          (_ : ∀ (k : ℕ) (R : TriadicCube d), Measurable ((fun (k : ℕ) (R : TriadicCube d) =>
                     if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
                       Classical.choose (hper k R hR)
                     else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ))
                   k R))
-          (_ :
-            ∀ (k : ℕ),
-              ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
+          (_ : ∀ (k : ℕ), ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
                 IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
-                  (gammaSigma (1 : ℝ))
-                  ((fun (k : ℕ) (R : TriadicCube d) =>
+                  (gammaSigma (1 : ℝ)) ((fun (k : ℕ) (R : TriadicCube d) =>
                       if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
                         Classical.choose (hper k R hR)
                       else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ))
                     k R)
                   (upperSaturatedPerCubeAmplitude Cblock (Disorder.cstar M) M.gamma k))
-          (_ :
-            ∀ (k : ℕ),
-              ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
+          (_ : ∀ (k : ℕ), ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
                 IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
-                  (gammaSigma sigmaExp)
-                  ((fun (k : ℕ) (R : TriadicCube d) =>
+                  (gammaSigma sigmaExp) ((fun (k : ℕ) (R : TriadicCube d) =>
                       if hR : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)) then
                         Classical.choose (Classical.choose_spec (hper k R hR))
                       else fun (_ : Cutoff.CutoffSample d) => (0 : ℝ))
@@ -142,15 +120,11 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
             (_ : ∀ (k : ℕ), Measurable (Gexp k)),
             let aone : ℕ → ℝ := fun (k : ℕ) => upperSaturatedPerCubeAmplitude Cblock
               (Disorder.cstar M) gamma k;
-            ∀ (_ : ∀ (k : ℕ), (0 : ℝ) < aone k),
-              ∃ (_ :
+            ∀ (_ : ∀ (k : ℕ), (0 : ℝ) < aone k), ∃ (_ :
                 (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ jointGridDepthEnvelope d m UoneCube
-                  aone omega) ∧
-                  Measurable (jointGridDepthEnvelope d m UoneCube aone) ∧
+                  aone omega) ∧ Measurable (jointGridDepthEnvelope d m UoneCube aone) ∧
                     IsBigOWith mu (gammaSigma (1 : ℝ)) (jointGridDepthEnvelope d m UoneCube aone)
-                      (1 : ℝ) ∧
-                      ∀ᵐ (omega : Cutoff.CutoffSample d) ∂mu,
-                        ∀ (k : ℕ),
+                      (1 : ℝ) ∧ ∀ᵐ (omega : Cutoff.CutoffSample d) ∂mu, ∀ (k : ℕ),
                           ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
                             UoneCube k R omega ≤
                               triadicJointDepthEntropyConst d * ((↑k : ℝ) + (1 : ℝ)) * aone k *
@@ -161,8 +135,7 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                     m UoneCube aone omega)
                 (_ : ∀ (k : ℕ), (0 : ℝ) < (fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 :
                   ℝ)))) k) (_ :
-                ∀ (k : ℕ) (omega : Cutoff.CutoffSample d),
-                  (0 : ℝ) ≤
+                ∀ (k : ℕ) (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
                     (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                         ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 : ℝ)))) k)⁻¹ * Gexp k
                           omega)
@@ -176,13 +149,10 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                         k omega =
                     Gexp k omega)
                 (_ :
-                ∀ᵐ (omega : Cutoff.CutoffSample d) ∂mu,
-                  Summable fun (k : ℕ) =>
+                ∀ᵐ (omega : Cutoff.CutoffSample d) ∂mu, Summable fun (k : ℕ) =>
                     (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                        gridWeight rho k *
-                          (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                              ctop *
-                                  (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                        gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                              ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                       ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 : ℝ))))
                                         k)⁻¹ * Gexp k omega)
                                     (0 : ℕ) omega +
@@ -193,14 +163,10 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                             k omega)
                       k omega)
                 (hRrawAE :
-                AEMeasurable
-                  (fun (omega : Cutoff.CutoffSample d) =>
-                    ∑' (k : ℕ),
-                      (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                          gridWeight rho k *
-                            (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                                ctop *
-                                    (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                AEMeasurable (fun (omega : Cutoff.CutoffSample d) =>
+                    ∑' (k : ℕ), (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                          gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                                ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                         ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 : ℝ))))
                                           k)⁻¹ * Gexp k omega)
                                       (0 : ℕ) omega +
@@ -212,15 +178,10 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                         k omega)
                   mu)
                 (_ :
-                Measurable
-                  (AEMeasurable.mk
-                    (fun (omega : Cutoff.CutoffSample d) =>
-                      ∑' (k : ℕ),
-                        (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                            gridWeight rho k *
-                              (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                                  ctop *
-                                      (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                Measurable (AEMeasurable.mk (fun (omega : Cutoff.CutoffSample d) =>
+                      ∑' (k : ℕ), (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                            gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                                  ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                           ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 :
                                             ℝ)))) k)⁻¹ * Gexp k omega)
                                         (0 : ℕ) omega +
@@ -233,12 +194,9 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                     hRrawAE))
                 (_ :
                 (fun (omega : Cutoff.CutoffSample d) =>
-                    ∑' (k : ℕ),
-                      (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                          gridWeight rho k *
-                            (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                                ctop *
-                                    (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                    ∑' (k : ℕ), (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                          gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                                ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                         ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 : ℝ))))
                                           k)⁻¹ * Gexp k omega)
                                       (0 : ℕ) omega +
@@ -248,14 +206,10 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                                     k omega)
                               k omega)
                         k omega) =ᵐ[mu]
-                  AEMeasurable.mk
-                    (fun (omega : Cutoff.CutoffSample d) =>
-                      ∑' (k : ℕ),
-                        (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                            gridWeight rho k *
-                              (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                                  ctop *
-                                      (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                  AEMeasurable.mk (fun (omega : Cutoff.CutoffSample d) =>
+                      ∑' (k : ℕ), (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                            gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                                  ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                           ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 :
                                             ℝ)))) k)⁻¹ * Gexp k omega)
                                         (0 : ℕ) omega +
@@ -266,15 +220,11 @@ private abbrev upperFiniteQGeTwoInfinityAggregation_momentBounds3_statement : Pr
                                 k omega)
                           k omega)
                     hRrawAE),
-                IsBigOWith mu (gammaSigma sigmaExp)
-                  (AEMeasurable.mk
+                IsBigOWith mu (gammaSigma sigmaExp) (AEMeasurable.mk
                     (fun (omega : Cutoff.CutoffSample d) =>
-                      ∑' (k : ℕ),
-                        (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                            gridWeight rho k *
-                              (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
-                                  ctop *
-                                      (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                      ∑' (k : ℕ), (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                            gridWeight rho k * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
+                                  ctop * (fun (k : ℕ) (omega : Cutoff.CutoffSample d) =>
                                           ((fun (k : ℕ) => (3 : ℝ) ^ (gamma * ((↑k : ℝ) + (1 :
                                             ℝ)))) k)⁻¹ * Gexp k omega)
                                         (0 : ℕ) omega +
@@ -1446,74 +1396,49 @@ private theorem upperFiniteQGeTwoInfinityAggregation_momentBounds3 :
     hRrawEqYexp, hYexpO⟩
 
 private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
-    {d : ℕ} [NeZero d] (hd : 1 ≤ d)
-    (M : ABKModel d) (m : ℤ)
+    {d : ℕ} [NeZero d] (hd : 1 ≤ d) (M : ABKModel d) (m : ℤ)
     {s scaling Cblock Krare eps Bexp sigmaExp : ℝ}
     (hs : 0 < s) (hs1 : s ≤ 1) (hscaling : 0 ≤ scaling)
     (hCblock : 0 < Cblock) (hKrare : 0 < Krare) (heps : 0 < eps)
-    (hsigmaExp : 0 < sigmaExp) (hgamma1 : M.gamma ≤ 1)
-    (hgap : 0 < 2 * s - M.gamma)
-    (hp : sigmaExp⁻¹ ≤ (6 : ℝ))
-    (hrareBudget :
-      foldedBlockPole d sigmaExp (Krare⁻¹ * eps ^ 15) 1
+    (hsigmaExp : 0 < sigmaExp) (hgamma1 : M.gamma ≤ 1) (hgap : 0 < 2 * s - M.gamma)
+    (hp : sigmaExp⁻¹ ≤ (6 : ℝ)) (hrareBudget : foldedBlockPole d sigmaExp (Krare⁻¹ * eps ^ 15) 1
           (2 * s - M.gamma) ((3 : ℝ) ^ (2 * s)) 6 ≤ Bexp)
     (hper : ∀ (k : ℕ) (R : TriadicCube d),
       R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)) →
-        ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ,
-          (∀ omega, 0 ≤ Uone omega) ∧
-          Measurable Uone ∧
-          (∀ omega, 0 ≤ Uexp omega) ∧
-          Measurable Uexp ∧
-          (∀ omega,
-            cutoffBBlockFamily M m scaling R omega ≤
-              Cblock + Uone omega + Uexp omega) ∧
-          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-            (gammaSigma 1) Uone
-            (upperSaturatedPerCubeAmplitude Cblock
-              (Disorder.cstar M) M.gamma k) ∧
-          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-            (gammaSigma sigmaExp) Uexp
+        ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ, (∀ omega, 0 ≤ Uone omega) ∧ Measurable Uone ∧
+          (∀ omega, 0 ≤ Uexp omega) ∧ Measurable Uexp ∧
+          (∀ omega, cutoffBBlockFamily M m scaling R omega ≤ Cblock + Uone omega + Uexp omega) ∧
+          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1) Uone
+            (upperSaturatedPerCubeAmplitude Cblock (Disorder.cstar M) M.gamma k) ∧
+          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaExp) Uexp
             (Krare⁻¹ * (3 : ℝ) ^ (M.gamma * ((k : ℝ) + 1)) * eps ^ 15)) :
-    (∀ (r : {r : ℝ // 1 ≤ r}), 2 ≤ (r : ℝ) →
-      ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ,
-        (∀ omega,
-          Observable.cutoffUpperEllipticity M m m s hs
+    (∀ (r : {r : ℝ // 1 ≤ r}), 2 ≤ (r : ℝ) → ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ,
+        (∀ omega, Observable.cutoffUpperEllipticity M m m s hs
                 (CoarseEllipticityExponent.finite r) omega * scaling ≤
             Udet omega + Uone omega + Utail omega) ∧
-        (∀ omega, Udet omega ≤ Cblock) ∧
-        Measurable Uone ∧ Measurable Utail ∧
+        (∀ omega, Udet omega ≤ Cblock) ∧ Measurable Uone ∧ Measurable Utail ∧
         IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1) Uone
-          (384 * upperOrdinaryJointProfileBound d Cblock
-              (Disorder.cstar M) M.gamma * s *
+          (384 * upperOrdinaryJointProfileBound d Cblock (Disorder.cstar M) M.gamma * s *
             (2 * s - M.gamma)⁻¹ ^ 3) ∧
-        IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-          (gammaSigma sigmaExp) Utail Bexp) ∧
-      (∀ q : CoarseEllipticityExponent,
-        q.1 = Book.Ch02.MultiscaleExponent.infinity →
-        ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ,
-          (∀ omega,
+        IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaExp) Utail Bexp) ∧
+      (∀ q : CoarseEllipticityExponent, q.val = Book.Ch02.MultiscaleExponent.infinity →
+        ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ, (∀ omega,
             Observable.cutoffUpperEllipticity M m m s hs q omega * scaling ≤
               Udet omega + Uone omega + Utail omega) ∧
-          (∀ omega, Udet omega ≤ Cblock) ∧
-          Measurable Uone ∧ Measurable Utail ∧
+          (∀ omega, Udet omega ≤ Cblock) ∧ Measurable Uone ∧ Measurable Utail ∧
           IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1) Uone
-            (384 * upperOrdinaryJointProfileBound d Cblock
-                (Disorder.cstar M) M.gamma * s *
+            (384 * upperOrdinaryJointProfileBound d Cblock (Disorder.cstar M) M.gamma * s *
               (2 * s - M.gamma)⁻¹ ^ 3) ∧
-          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-            (gammaSigma sigmaExp) Utail Bexp) := by
+          IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaExp) Utail Bexp) := by
   classical
-  let mu : Measure (Cutoff.CutoffSample d) :=
-    (Cutoff.cutoffSampleLaw M).toMeasure
+  let mu : Measure (Cutoff.CutoffSample d) := (Cutoff.cutoffSampleLaw M).toMeasure
   let gamma : ℝ := M.gamma
   let rho : ℝ := 2 * s - gamma
   let abase : ℝ := Krare⁻¹ * eps ^ 15
   let ctop : ℝ := (3 : ℝ) ^ (2 * s)
-  let A : ℝ := upperOrdinaryJointProfileBound d Cblock
-    (Disorder.cstar M) gamma
+  let A : ℝ := upperOrdinaryJointProfileBound d Cblock (Disorder.cstar M) gamma
   let Bone : ℝ := 384 * A * s * rho⁻¹ ^ 3
-  have hgamma : 0 < gamma := by
-    simpa only [gamma] using M.shellPrefix.gamma_pos
+  have hgamma : 0 < gamma := by simpa only [gamma] using M.shellPrefix.gamma_pos
   have hrho : 0 < rho := by simpa only [rho, gamma] using hgap
   have hcstar : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have habase : 0 < abase := by
@@ -1529,19 +1454,16 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
   have hBone : 0 ≤ Bone := by
     dsimp [Bone]
     positivity
-  let UoneCube : ℕ → TriadicCube d → Cutoff.CutoffSample d → ℝ :=
-    fun k R =>
+  let UoneCube : ℕ → TriadicCube d → Cutoff.CutoffSample d → ℝ := fun k R =>
       if hR : R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)) then
         Classical.choose (hper k R hR)
       else fun _ => 0
-  let UexpCube : ℕ → TriadicCube d → Cutoff.CutoffSample d → ℝ :=
-    fun k R =>
+  let UexpCube : ℕ → TriadicCube d → Cutoff.CutoffSample d → ℝ := fun k R =>
       if hR : R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)) then
         Classical.choose (Classical.choose_spec (hper k R hR))
       else fun _ => 0
   obtain ⟨hUoneCubeNonneg, hUexpCubeNonneg, hUoneCubeMeas, hUexpCubeMeas,
-    hUoneCubeO, hUexpCubeRawO, hblock⟩ :=
-    perDescendantSplit_choice_properties (mu := mu) (m := m)
+    hUoneCubeO, hUexpCubeRawO, hblock⟩ := perDescendantSplit_choice_properties (mu := mu) (m := m)
       (block := cutoffBBlockFamily M m scaling) (deterministicBound := Cblock) (sigma := sigmaExp)
       (fun _ R _ _ => mul_nonneg hscaling (coarseBNormCoeffField_nonneg R _)) hper
   have hUexpCubeO : ∀ (k : ℕ) (R : TriadicCube d),
@@ -1568,16 +1490,14 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
     upperSaturatedPerCubeAmplitude Cblock (Disorder.cstar M) gamma k
   have haone : ∀ k, 0 < aone k := fun k => by
     dsimp [aone, gamma]
-    exact upperSaturatedPerCubeAmplitude_pos hCblock hcstar
-      M.shellPrefix.gamma_pos k
+    exact upperSaturatedPerCubeAmplitude_pos hCblock hcstar M.shellPrefix.gamma_pos k
   obtain ⟨hVspec, hGoneDomAE, hcollar, hWexpNonneg, hGexpEq, hXexpSumAE, hRrawAE, hYexpMeas,
     hRrawEqYexp, hYexpO⟩ :=
     @upperFiniteQGeTwoInfinityAggregation_momentBounds3 (d) (hd) (M) (m) (s) (scaling) (Cblock)
       (Krare) (eps) (Bexp) (sigmaExp) (hCblock) (hsigmaExp) (hgamma1) (hp) (hrareBudget) (hper)
         (hrho) (hcstar) (habase) (hctop) (hUoneCubeNonneg) (hUexpCubeNonneg) (hUoneCubeMeas)
           (hUoneCubeO) (hUexpCubeO) (hGexpNonneg) (hGexpMeas) (haone)
-  let V : Cutoff.CutoffSample d → ℝ :=
-    jointGridDepthEnvelope d m UoneCube aone
+  let V : Cutoff.CutoffSample d → ℝ := jointGridDepthEnvelope d m UoneCube aone
   let collar : ℕ → ℝ := fun k =>
     (3 : ℝ) ^ (gamma * ((k : ℝ) + 1))
   let Wexp : ℕ → Cutoff.CutoffSample d → ℝ := fun k omega =>
@@ -1591,8 +1511,7 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
   let Odepth : ℕ → Cutoff.CutoffSample d → ℝ := fun n => Gone n.pred
   let Edepth : ℕ → Cutoff.CutoffSample d → ℝ := fun n => Gexp n.pred
   let Z : ℕ → Cutoff.CutoffSample d → ℝ := fun n omega =>
-    scaling * Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale
-      (originCube d m) (m - (n : ℤ))
+    scaling * Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale (originCube d m) (m - (n : ℤ))
       (Cutoff.coefficientCutoff M.nu m omega)
   have hOnonneg : ∀ n omega, 0 ≤ Odepth n omega := fun n omega =>
     hGoneNonneg n.pred omega
@@ -1608,14 +1527,12 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
       Z n omega ≤ Cblock + Odepth n omega + Edepth n omega  := @upperGrid_geometricDepthWeight (d)
         (by infer_instance) (M) (m) (scaling) (Cblock) (Krare) (eps) (sigmaExp) (hscaling) (hper)
           (hUoneCubeNonneg) (hUexpCubeNonneg) (hblock)
-  have hODomAE : ∀ᵐ omega ∂mu, ∀ n,
-      Odepth n omega ≤ upperPolyProfile A gamma n * V omega := by
+  have hODomAE : ∀ᵐ omega ∂mu, ∀ n, Odepth n omega ≤ upperPolyProfile A gamma n * V omega := by
     filter_upwards [hGoneDomAE] with omega homega
     intro n
     have hfirst := homega n.pred
     have hprof := upperPolyProfile_pred_le hA hgamma.le n
-    exact hfirst.trans
-      (mul_le_mul_of_nonneg_right hprof (hVspec.1 omega))
+    exact hfirst.trans (mul_le_mul_of_nonneg_right hprof (hVspec.1 omega))
   let Yone : Cutoff.CutoffSample d → ℝ := fun omega => Bone * V omega
   obtain ⟨hYoneMeas, hYoneO, hGood⟩ :=
     @upperFiniteQGeTwoInfinityAggregation_momentBounds1 (d) (M) (m) (s) (scaling) (Cblock) (Krare)
@@ -1637,48 +1554,41 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
       (scaling) (Cblock) (Krare) (eps) (sigmaExp) (hs) (hs1) (hscaling) (hCblock) (hgap) (hper)
         (hgamma) (hA) (hVspec) (hRrawAE) (hOnonneg) (hEnonneg) (hZnonneg) (hdepth) (hGood) (r)
           (hr) (hr0) (ht) (hsr) (hw) (hwsum) (hwtsum)
-    simpa only [mu, Bone, A, rho, gamma] using
-      (exists_pointwise_of_ae_threeTermSplit
+    simpa only [mu, Bone, A, rho, gamma] using (exists_pointwise_of_ae_threeTermSplit
         ((Observable.measurable_cutoffUpperEllipticity M m m s hs
           (CoarseEllipticityExponent.finite r)).mul_const scaling)
         hYoneMeas hYexpMeas hYoneO hYexpO hae)
   · intro q hq
-    have hae : ∀ᵐ omega ∂mu,
-        Observable.cutoffUpperEllipticity M m m s hs q omega * scaling ≤
+    have hae : ∀ᵐ omega ∂mu, Observable.cutoffUpperEllipticity M m m s hs q omega * scaling ≤
           Cblock + Yone omega + Yexp omega := by
       filter_upwards [hGood] with omega hgood
       rw [congrFun (Observable.cutoffUpperEllipticity_eq_literal M m m s hs q) omega]
-      apply cutoffUpperEllipticityLiteral_infinity_mul_le_of_forall
-        M m m s hq hscaling omega
+      apply cutoffUpperEllipticityLiteral_infinity_mul_le_of_forall M m m s hq hscaling omega
       intro n
       have hweight0 : 0 ≤ endpointWeight (2 * s) n := endpointWeight_nonneg _ n
       have hdet : endpointWeight (2 * s) n * Cblock ≤ Cblock := by
-        exact mul_le_of_le_one_left hCblock.le
-          (endpointWeight_le_one (by linarith : 0 < 2 * s) n)
+        exact mul_le_of_le_one_left hCblock.le (endpointWeight_le_one (by linarith : 0 < 2 * s) n)
       have hordinary : endpointWeight (2 * s) n * Odepth n omega ≤
           Yone omega  := @upperFiniteQGeTwoInfinityAggregation_estimate2 (d) (M) (m) (s) (scaling)
             (Cblock) (Krare) (eps) (sigmaExp) (hs) (hs1) (hgap) (hper) (hgamma) (hA) (hVspec)
               (hRrawAE) (omega) (hgood) (n) (hweight0)
       have hrareTerm : endpointWeight (2 * s) n * Edepth n omega ≤ Yexp omega :=
         (hgood.2.1.le_tsum n fun j _ =>
-          mul_nonneg (endpointWeight_nonneg _ j) (hEnonneg j omega)).trans
-            hgood.2.2
+          mul_nonneg (endpointWeight_nonneg _ j) (hEnonneg j omega)).trans hgood.2.2
       have hweighted : endpointWeight (2 * s) n * Z n omega ≤
           Cblock + Yone omega + Yexp omega  := @upperFiniteQGeTwoInfinityAggregation_estimate3 (d)
             (M) (m) (s) (scaling) (Cblock) (Krare) (eps) (sigmaExp) (hper) (hRrawAE) (hdepth)
               (omega) (n) (hweight0) (hdet) (hordinary) (hrareTerm)
       calc
         scaling * (Real.rpow (3 : ℝ) (-2 * s * (n : ℝ)) *
-            Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale
-              (originCube d m) (m - (n : ℤ))
+            Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale (originCube d m) (m - (n : ℤ))
               (Cutoff.coefficientCutoff M.nu m omega)) =
             endpointWeight (2 * s) n * Z n omega := by
           rw [endpointWeight_eq_rpow]
           dsimp [Z]
           ring_nf
         _ ≤ Cblock + Yone omega + Yexp omega := hweighted
-    simpa only [mu, Bone, A, rho, gamma] using
-      (exists_pointwise_of_ae_threeTermSplit
+    simpa only [mu, Bone, A, rho, gamma] using (exists_pointwise_of_ae_threeTermSplit
         ((Observable.measurable_cutoffUpperEllipticity M m m s hs q).mul_const scaling)
         hYoneMeas hYexpMeas hYoneO hYexpO hae)
 
@@ -1830,7 +1740,7 @@ private theorem upper_finite_two_le_and_infinity_of_per_descendant_with_rare_bud
         (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma *
           (2 * s - M.gamma)⁻¹ ^ 3) eps) ∧
       (∀ q : CoarseEllipticityExponent,
-        q.1 = Book.Ch02.MultiscaleExponent.infinity →
+        q.val = Book.Ch02.MultiscaleExponent.infinity →
         Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
           (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1)
           (gammaSigma sigmaExp)
@@ -1935,7 +1845,7 @@ theorem upper_finite_two_le_and_infinity_of_per_descendant
         (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma *
           (2 * s - M.gamma)⁻¹ ^ 3) eps) ∧
       (∀ q : CoarseEllipticityExponent,
-        q.1 = Book.Ch02.MultiscaleExponent.infinity →
+        q.val = Book.Ch02.MultiscaleExponent.infinity →
         Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
           (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1)
           (gammaSigma ((1 - sigma) / 3))

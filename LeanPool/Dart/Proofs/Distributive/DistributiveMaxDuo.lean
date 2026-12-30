@@ -150,7 +150,7 @@ theorem exists_isMaxIn_of_isCoatom {H F : Ideal R} (hHF : H ≤ F) {K : Submodul
 /-- **Tuganbaev 7.27(2) over a left max ring**: left distributive + left max ring ⟹ left duo. -/
 theorem P84_left_of_P148_left (hd : P104.left R) (hmax : P148.left R) : P84.left R := by
   refine P84_left_of_exists_isMaxIn hd fun H F _ hHF => ?_
-  obtain ⟨y, hyF, hyH⟩ := IsConcreteLE.exists_of_lt hHF
+  obtain ⟨y, hyF, hyH⟩ := exists_mem_notMem_of_lt hHF
   have : Nontrivial (F ⧸ Submodule.comap F.subtype H) := ⟨⟨Submodule.Quotient.mk ⟨y, hyF⟩, 0, by
     rw [Ne, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap]
     exact hyH⟩⟩

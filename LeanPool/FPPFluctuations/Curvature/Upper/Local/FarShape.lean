@@ -28,15 +28,15 @@ open CurvatureVariance CurvatureVariance.Infra.FPP FPPLattice
 theorem upper_local_far_norm_form (μ : PtNorm 1) (σ : ℤ) {t p κ s d : ℝ} (hs : 0 ≤ s)
     (hstrict : |upperForm μ t p (point (corVtx σ 0 1))| ≤ corVertical μ σ - κ) :
     κ * |d| - 2 * s * slopeCost μ t ≤
-      μ.1 (pt2 (s - σ * d) (t * s + d)) - upperForm μ t p (pt2 (s - σ * d) (t * s + d)) := by
+      μ.val (pt2 (s - σ * d) (t * s + d)) - upperForm μ t p (pt2 (s - σ * d) (t * s + d)) := by
   let V := pt2 (-(σ : ℝ)) 1
   let A := pt2 1 t
   have hV : point (corVtx σ 0 1) = V := by
     rw [upper_local_point_eq]
     simp [V, corVtx, vtx]
-  have hgap : |upperForm μ t p V| ≤ μ.1 V - κ := by
+  have hgap : |upperForm μ t p V| ≤ μ.val V - κ := by
     simpa only [corVertical, hV] using hstrict
-  have htri := map_add_le_add μ.1 (s • A + d • V) (-(s • A))
+  have htri := map_add_le_add μ.val (s • A + d • V) (-(s • A))
   rw [show s • A + d • V + -(s • A) = d • V by abel, map_neg_eq_map, map_smul_eq_mul,
     map_smul_eq_mul,
     Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hs] at htri
@@ -45,21 +45,21 @@ theorem upper_local_far_norm_form (μ : PtNorm 1) (σ : ℤ) {t p κ s d : ℝ} 
     change (slopeCost μ t - t * p) * (s - σ * d) + p * (t * s + d) =
       s * slopeCost μ t + d * ((slopeCost μ t - t * p) * (-(σ : ℝ)) + p * 1)
     ring
-  have hd : d * upperForm μ t p V ≤ |d| * (μ.1 V - κ) := calc
+  have hd : d * upperForm μ t p V ≤ |d| * (μ.val V - κ) := calc
     _ ≤ |d * upperForm μ t p V| := le_abs_self _
     _ = _ := abs_mul _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left hgap (abs_nonneg _)
   rw [hform, upper_local_pt2_decompose]
-  change |d| * μ.1 V ≤ μ.1 (s • A + d • V) + s * slopeCost μ t at htri
-  change _ ≤ μ.1 (s • A + d • V) - _
-  linarith only [htri, hd, show |d| * (μ.1 V - κ) = |d| * μ.1 V - κ * |d| by ring]
+  change |d| * μ.val V ≤ μ.val (s • A + d • V) + s * slopeCost μ t at htri
+  change _ ≤ μ.val (s • A + d • V) - _
+  linarith only [htri, hd, show |d| * (μ.val V - κ) = |d| * μ.val V - κ * |d| by ring]
 
 private theorem upper_local_slope_bound (μ : PtNorm 1) {t : ℝ} (ht : |t| ≤ 1) :
-    slopeCost μ t ≤ slopeCost μ 0 + μ.1 (pt2 0 1) := by
+    slopeCost μ t ≤ slopeCost μ 0 + μ.val (pt2 0 1) := by
   have h := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans
     (abs_slopeCost_sub_le μ t 0)
   rw [sub_zero] at h
-  linarith only [h, mul_le_mul_of_nonneg_left ht (apply_nonneg μ.1 (pt2 0 1))]
+  linarith only [h, mul_le_mul_of_nonneg_left ht (apply_nonneg μ.val (pt2 0 1))]
 
 theorem upper_local_far_scale (μ : PtNorm 1) {H κ : ℝ} (hH : 0 < H) (hκ : 0 < κ) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ (σ : ℤ) {t p n w : ℝ}, 0 < n → 0 < w →
@@ -72,9 +72,9 @@ theorem upper_local_far_scale (μ : PtNorm 1) {H κ : ℝ} (hH : 0 < H) (hκ : 0
       let d := (w / (1 + σ * t)) *
         (upperAdaptedY σ n t w (q₂ - o) - upperAdaptedY σ n t w (q₁ - o))
       T * n < |d| →
-      κ / 4 * (n + |d|) ≤ μ.1 (point (q₂ - q₁)) - upperForm μ t p (point (q₂ - q₁)) ∧
+      κ / 4 * (n + |d|) ≤ μ.val (point (q₂ - q₁)) - upperForm μ t p (point (q₂ - q₁)) ∧
         ‖point (q₂ - q₁)‖ ≤ (4 * H + 2) * (n + |d|) ∧ q₁ ≠ q₂ := by
-  let M := slopeCost μ 0 + μ.1 (pt2 0 1)
+  let M := slopeCost μ 0 + μ.val (pt2 0 1)
   have hM : 0 ≤ M := add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
   let T := 1 + 8 * H * M / κ
   refine ⟨T, le_add_of_nonneg_right (by positivity), ?_⟩

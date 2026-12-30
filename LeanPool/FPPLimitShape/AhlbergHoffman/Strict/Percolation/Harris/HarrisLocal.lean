@@ -114,7 +114,7 @@ theorem real_cylOf (a : F → Bool) :
   rw [hpre, Measure.infinitePi_pi _ (fun _ _ => MeasurableSet.of_discrete), cylWeight,
     ENNReal.toReal_prod, ← Finset.prod_attach]
   refine Finset.prod_congr rfl fun e _ => ?_
-  simp only [t, dite_eq_left e.2]
+  simp only [t, dite_eq_left e.property]
 
 /-- Cylinder weights are non-negative. [folklore] -/
 theorem cylWeight_nonneg (a : F → Bool) : 0 ≤ cylWeight G p F a :=
@@ -140,8 +140,8 @@ theorem pairwiseDisjoint_cylOf :
   intro ω ha hb
   apply hab
   funext e
-  have h1 := ha e e.2
-  have h2 := hb e e.2
+  have h1 := ha e e.property
+  have h2 := hb e e.property
   simp only [Subtype.coe_eta] at h1 h2
   rw [Bool.eq_iff_iff, ← h1, ← h2]
 

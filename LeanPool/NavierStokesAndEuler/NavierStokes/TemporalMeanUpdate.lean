@@ -80,7 +80,7 @@ theorem coefficient_partialX {f : Plane → ℂ} (hf : ContDiff ℝ ∞ f)
   · have hi (y : ℝ) : SmoothFourierData.unitCoeff
         (fun x => SmoothFourierData.partialX f (x, y)) 0 = 0 := by
       rw [SmoothFourierData.unitCoeff_eq_integral]
-      simp only [neg_zero, fourier_zero, one_mul]
+      simp only [neg_zero, AddCircle.fourier_zero, one_mul]
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
         (fun x _ => SmoothFourierData.hasDerivAt_slice ((hf.differentiable (by simp)) (x, y)))
         (((SmoothFourierData.partialX_smooth hf).continuous.comp

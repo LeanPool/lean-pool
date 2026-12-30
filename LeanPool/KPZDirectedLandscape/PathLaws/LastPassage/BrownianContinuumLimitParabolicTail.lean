@@ -343,20 +343,20 @@ private theorem continuum_readout_scale_congr {Ω : Type*} (B : ℤ → Ω → C
 -- Once the padding threshold is reached, the selected index is the original index.
 private theorem finite_continuum_eq_readout {Ω : Type*}
     (B : ℤ → Ω → C(ℝ, ℝ)) (z : {z : Fin 4 → ℝ // z 2 < z 3}) (n : ℕ)
-    (hn : 1 ≤ (n : ℝ)) (hr : -⌊z.1 3 * (n : ℝ)⌋ ≤ -⌊z.1 2 * (n : ℝ)⌋)
-    (ho : z.1 2 + 2 * z.1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-      z.1 3 + 2 * z.1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3))
+    (hn : 1 ≤ (n : ℝ)) (hr : -⌊z.val 3 * (n : ℝ)⌋ ≤ -⌊z.val 2 * (n : ℝ)⌋)
+    (ho : z.val 2 + 2 * z.val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      z.val 3 + 2 * z.val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3))
     (hstart : brownianSequenceStart (R₀ (finiteEvaluationRectangle z))
       (a₀ (finiteEvaluationRectangle z)) (b₀ (finiteEvaluationRectangle z))
       (c₀ (finiteEvaluationRectangle z)) (d₀ (finiteEvaluationRectangle z))
       (hR₀ _) (hab₀ _) (hbc₀ _) (hcd₀ _) ≤ n) (ω : Ω) :
     brownianFiniteContinuumEvaluation B (fun _ : Fin 1 => z) n ω 0 =
-      brownianPublicContinuumReadout B n (z.1 0) (z.1 1) (z.1 2) (z.1 3)
-        hn z.2 hr ho ω := by
+      brownianPublicContinuumReadout B n (z.val 0) (z.val 1) (z.val 2) (z.val 3)
+        hn z.property hr ho ω := by
   let i := finiteEvaluationRectangle z
   let k := n - brownianSequenceStart (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
     (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i)
-  let p : strictTimeRectangle i := ⟨z.1, mem_finiteEvaluationRectangle z⟩
+  let p : strictTimeRectangle i := ⟨z.val, mem_finiteEvaluationRectangle z⟩
   have he : brownianSequenceIndex (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
       (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) k = (n : ℝ) := by
     rw [brownianSequenceIndex_eq]
@@ -400,8 +400,8 @@ theorem brownian_continuum_limit_one_point_abs_tail :
           atTop (fun g : C({z : Fin 4 → ℝ // z 2 < z 3}, ℝ) => fun j => g (z j))
           (fun _ => μ.completion) P.toMeasure) →
       ∀ (z : {z : Fin 4 → ℝ // z 2 < z 3}) (m : ℝ), 0 ≤ m →
-        P.toMeasure.real {g | 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-          |g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|} ≤
+        P.toMeasure.real {g | 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+          |g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|} ≤
           K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   -- Fix the universal finite-sample constants and retain the common global law.
   obtain ⟨K, c, hK, hc, hfinite⟩ := brownian_continuum_one_point_tail
@@ -414,10 +414,10 @@ theorem brownian_continuum_limit_one_point_abs_tail :
       neg_zero, Real.exp_zero, mul_one] using
       (measureReal_le_one (μ := P.toMeasure)).trans (le_max_right K 1)
   · have hmpos : 0 < m := lt_of_le_of_ne hm (Ne.symm hm0)
-    let x := z.1 0
-    let y := z.1 1
-    let t := z.1 2
-    let s := z.1 3
+    let x := z.val 0
+    let y := z.val 1
+    let t := z.val 2
+    let s := z.val 3
     let H := s - t
     let a := H ^ ((1 : ℝ) / 3)
     let C : ℝ := -(y-x)^2 / H
@@ -426,16 +426,16 @@ theorem brownian_continuum_limit_one_point_abs_tail :
     let center : ℕ → ℝ := fun n => (n : ℝ) ^ ((2 : ℝ)/3) *
       (q n - H - (Real.sqrt (q n) - Real.sqrt (D n))^2)
     let scale : ℕ → ℝ := fun n => Real.sqrt (D n) * (q n) ^ (-(1 : ℝ)/6)
-    have hH : 0 < H := sub_pos.mpr z.2
+    have hH : 0 < H := sub_pos.mpr z.property
     have ha : 0 < a := Real.rpow_pos_of_pos hH _
     have hφtop := hφ.tendsto_atTop
     have hnat : Tendsto (fun n : ℕ => (φ n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp
       hφtop
     -- The literal centers and scales converge along the same subsequence.
     have hcenter : Tendsto (fun n => center (φ n)) atTop (𝓝 C) :=
-      (brownian_continuum_center_tendsto x y t s z.2).comp hφtop
+      (brownian_continuum_center_tendsto x y t s z.property).comp hφtop
     have hscale : Tendsto (fun n => scale (φ n)) atTop (𝓝 a) :=
-      (brownian_continuum_fluctuation_scale_tendsto x y t s z.2).comp hφtop
+      (brownian_continuum_fluctuation_scale_tendsto x y t s z.property).comp hφtop
     have hp : Tendsto (fun n => (φ n : ℝ) ^ (-(1 : ℝ) / 3)) atTop (𝓝 0) := by
       simpa only [neg_div, Function.comp_def] using
         (tendsto_rpow_neg_atTop (show (0 : ℝ) < 1/3 by norm_num)).comp hnat
@@ -469,50 +469,58 @@ theorem brownian_continuum_limit_one_point_abs_tail :
       filter_upwards [hnat.eventually_ge_atTop 1, hmargin, hsmall, hpos, hstart] with n hn hmargin
         hsmall hd hstart
       have hrows : -⌊s * (φ n : ℝ)⌋ ≤ -⌊t * (φ n : ℝ)⌋ := by
-        have hf := Int.floor_mono (mul_le_mul_of_nonneg_right (show t ≤ s from z.2.le) (show (0 : ℝ)
+        have hf := Int.floor_mono (mul_le_mul_of_nonneg_right (show t ≤ s from z.property.le)
+            (show (0 : ℝ)
           ≤ φ n by positivity))
         omega
       have horder : t + 2*x*(φ n : ℝ)^(-(1 : ℝ) / 3) ≤
           s + 2*y*(φ n : ℝ)^(-(1 : ℝ) / 3) := by dsimp [D, H] at hd; linarith
-      have ht := hfinite (φ n : ℝ) x y t s hn z.2 hrows horder hd μ W hW hind m hm
+      have ht := hfinite (φ n : ℝ) x y t s hn z.property hrows horder hd μ W hW hind m hm
       have hre (ω : Ω) := finite_continuum_eq_readout W z (φ n) hn hrows horder hstart ω
       have hsub : {ω : NullMeasurableSpace Ω μ | V n ω ∈ G} ⊆
           {ω : NullMeasurableSpace Ω μ | m * scale (φ n) ≤ |brownianPublicContinuumReadout W (φ n :
             ℝ) x y t s
-            hn z.2 hrows horder ω - center (φ n)|} := by
+            hn z.property hrows horder ω - center (φ n)|} := by
         intro ω hω
         change Ω at ω
         change 3*m*a < |V n ω - C| at hω
         change 3 * m * a <
           |brownianFiniteContinuumEvaluation W (fun _ : Fin 1 => z) (φ n) ω 0 - C| at hω
         rw [hre] at hω
-        change 3*m*a < |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω -
+        change 3*m*a < |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows
+            horder ω -
           C| at hω
-        change m * scale (φ n) ≤ |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows
+        change m * scale (φ n) ≤ |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property
+            hrows
           horder ω - center (φ n)|
         have htri := abs_sub_abs_le_abs_sub
-          (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω - C)
-          (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω - center (φ n))
+          (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows horder ω - C)
+          (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows horder ω - center
+              (φ n))
         have hcb : |center (φ n) - C| < m * a := hmargin
-        have heq : brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω - C -
-            (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω - center (φ
+        have heq : brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows horder ω -
+            C -
+            (brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows horder ω -
+                center (φ
               n)) = center (φ n) - C := by ring
         rw [heq] at htri
-        have hle := le_abs_self (|brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows
+        have hle := le_abs_self (|brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property
+            hrows
           horder ω - C| -
-          |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.2 hrows horder ω - center (φ n)|)
+          |brownianPublicContinuumReadout W (φ n : ℝ) x y t s hn z.property hrows horder ω - center
+              (φ n)|)
         nlinarith [mul_lt_mul_of_pos_left hsmall hmpos]
       change μ.completion.map (V n) G ≤ _
       rw [Measure.map_apply_of_aemeasurable (hdist.forall_aemeasurable n) hG.measurableSet]
       have hmono : μ.completion {ω | V n ω ∈ G} ≤
           μ {ω : NullMeasurableSpace Ω μ | m * scale (φ n) ≤ |brownianPublicContinuumReadout W (φ n
             : ℝ) x y t s
-            hn z.2 hrows horder ω - center (φ n)|} := measure_mono hsub
+            hn z.property hrows horder ω - center (φ n)|} := measure_mono hsub
       apply hmono.trans
       rw [← ofReal_measureReal (measure_ne_top μ _)]
       apply ENNReal.ofReal_le_ofReal
       change μ.real {ω : Ω | m * scale (φ n) ≤ |brownianPublicContinuumReadout W (φ n : ℝ) x y t s
-        hn z.2 hrows horder ω - center (φ n)|} ≤ _
+        hn z.property hrows horder ω - center (φ n)|} ≤ _
       simpa only [scale, center, q, D, H, x, y, t, s, neg_sub_neg] using ht
     -- Portmanteau transfers the uniform bound to the actual limit law.
     have hbound := limit_open_event_bound Q Qn hweak G hG _ hupper
@@ -545,8 +553,8 @@ theorem brownian_continuum_limit_one_point_tail :
           atTop (fun g : C({z : Fin 4 → ℝ // z 2 < z 3}, ℝ) => fun j => g (z j))
           (fun _ => μ.completion) P.toMeasure) ∧
       ∀ (z : {z : Fin 4 → ℝ // z 2 < z 3}) (m : ℝ), 0 ≤ m →
-        P.toMeasure.real {g | 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-          g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)} ≤
+        P.toMeasure.real {g | 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+          g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)} ≤
           K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   -- Obtain the common certified law and apply its absolute tail bound.
   obtain ⟨K, c, hK, hc, habs⟩ := brownian_continuum_limit_one_point_abs_tail
@@ -557,14 +565,15 @@ theorem brownian_continuum_limit_one_point_tail :
   intro z m hm
   -- The upper event is contained in the absolute deviation event.
   have hsub : {g : C({z : Fin 4 → ℝ // z 2 < z 3}, ℝ) |
-     3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-       g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)} ⊆
-     {g | 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-       |g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|} := by
+     3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+       g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)} ⊆
+     {g | 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+       |g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|} := by
     intro g hg
-    change 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-      g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2) at hg
-    change 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) < |g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|
+    change 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+      g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2) at hg
+    change 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) < |g z +
+        (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|
     exact lt_of_lt_of_le hg (le_abs_self _)
   exact (measureReal_mono hsub).trans (habs μ W hW hind P φ hφ hfd z m hm)
 

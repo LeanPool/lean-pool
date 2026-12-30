@@ -56,7 +56,7 @@ theorem infra_79s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   rintro ν l ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ ⟨⟨⟨l1, l2⟩, l3⟩, l4⟩ hν hl hνl X p hp hpν
   have hsmall : #p.idx < ν := by
     rcases hp with hfin | ⟨hlt, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite ν hν)
+    · exact (Cardinal.mk_lt_aleph0 p.idx).trans_le (W.eligible_infinite ν hν)
     · exact hlt
   obtain ⟨B, ι, hι⟩ := H1 ν l n1 l1 hν hl hνl X
   obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H2 ν l n2 l2 hν hl hνl.le ι hι p hpν hsmall

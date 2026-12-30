@@ -273,7 +273,7 @@ lemma covariantExteriorWithin_of1_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
       Alternating.equiv1.toContinuousLinearEquiv.toContinuousLinearMap ∘L diffWithin a' s x :=
     Alternating.equiv1.comp_fderivWithin (f := a' ∘ inverseCoord x) (hs x hx)
   rw [covariantExteriorWithin_def, exteriorDerivativeWithin_def, hd,
-    ContinuousAlternatingMap.add_apply, Alternating.castDegree_rfl,
+    _root_.add_apply (F := Alternating E U 2), Alternating.castDegree_rfl,
       Alternating.wedge_one_one, Alternating.alternatingUncurry_apply, Fin.sum_univ_two]
   simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_smul]
   let d := diffWithin a' s x

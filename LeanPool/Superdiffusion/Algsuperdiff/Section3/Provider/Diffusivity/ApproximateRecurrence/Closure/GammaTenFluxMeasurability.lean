@@ -243,7 +243,7 @@ theorem measurable_meshOscillationCell_neumannFluxField_cutoffSample
       meshOscillationCell n
         (neumannFluxField sigma omega.val lowScale highScale e' (wN omega.val)) R :=
   (measurable_meshOscillationCell_neumannFluxField Q sigma sigmaInv lowScale highScale
-    eN e' R hsc hsub wN hsol hcoord hcoordsq).comp measurable_subtype_coe
+    eN e' R hsc hsub wN hsol hcoord hcoordsq).comp measurable_subtypeVal
 
 /-! ## The flux leg's fourth-power integrability -/
 
@@ -284,7 +284,7 @@ theorem integrable_meshOscillationCell_pow_four_neumannFluxField_cutoffSample
   have hcst0 : (0 : ℝ) ≤ cst := by
     rw [hcst]
     have h3 : (0 : ℝ) < (3 : ℝ) ^ n := zpow_pos (by norm_num) n
-    have hs : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
+    have hs : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
     have := vecNorm_nonneg e'
     positivity
   have hwin : openCubeAtScale (triadicCubeShift R) n = openCubeSet R := by

@@ -50,7 +50,7 @@ private theorem measurable_time_integral {Ω : Type*} [MeasurableSpace Ω]
     refine ⟨?_⟩
     change (Measure.comap (Subtype.val : Ioc a b → ℝ) volume) univ < ⊤
     rw [Measure.comap_apply _ Subtype.val_injective
-      (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image'
+      (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image'
       volume MeasurableSet.univ, image_univ, Subtype.range_coe, Real.volume_Ioc]
     exact ENNReal.ofReal_lt_top
   exact hU.stronglyMeasurable.integral_prod_right'.measurable
@@ -78,7 +78,7 @@ theorem raw_increment_has_past_version {P : Measure Ω} {K : ι → ι → ℝ} 
   have hstate (u : ℝ) (hu : 0 ≤ u) (hub : u ≤ b) : Measurable[path.past b] (X u) :=
     (path.adapted u hu).mono (path.past_mono hu hb.le hub) le_rfl
   have hf (u : Ioc a b) : Measurable[path.past b] (f u) :=
-    hforce.measurable.comp (hstate u (ha.trans u.2.1.le) u.2.2)
+    hforce.measurable.comp (hstate u (ha.trans u.property.1.le) u.property.2)
   obtain ⟨U, hU, hUU⟩ := @joint_version Ω (path.past b) a b ι _ f hf
   let I (w : Ω) := ∫ u : Ioc a b, U (w, u)
   have hI : Measurable[path.past b] I := @measurable_time_integral Ω (path.past b) a b ι _ U hU

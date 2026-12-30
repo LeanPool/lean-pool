@@ -151,7 +151,7 @@ theorem call_eq_mertonCallPrice (h : JumpDiffusionHyp Q Λ Z N J) {k δ : ℝ} (
           Real.coe_toNNReal _ (sq_nonneg δ),
           show (n : ℝ) * (Real.log (1 + k) - δ ^ 2 / 2) + n * δ ^ 2 / 2 = n * Real.log (1 + k)
             by ring,
-          Real.exp_nat_mul, Real.exp_log h1k]
+          Real.exp_natCast_mul, Real.exp_log h1k]
 
 /-- The discounted terminal price at the compensator `kΛ`, with Merton's Gaussian log-jumps, has
 mean `S₀`: `𝔼[e^J] = 1 + k` (`integral_exp_mertonJump`), so the compensator of

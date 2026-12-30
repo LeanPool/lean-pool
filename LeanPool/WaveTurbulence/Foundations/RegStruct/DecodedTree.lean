@@ -45,8 +45,8 @@ theorem decodedTree_pairs_valid (X : RegChain) (ζ : ℤˣ)
 
 /-- Every actual leaf is a listed endpoint or the actual lone leaf. -/
 theorem decodedTree_pairs_cover (X : RegChain) (ζ : ℤˣ) (ℓ : GLeaf (chainTreeForest X ζ)) :
-    ℓ.1 ∈ pairEndpoints (X.pairsAt ζ ((0 : Fin 1),[])) ∨ ℓ = chainLoneLeaf X ζ := by
-  have hm := (leafAddresses_one_root (X.plug ζ .leaf) ℓ.1).mpr ℓ.2
+    ℓ.val ∈ pairEndpoints (X.pairsAt ζ ((0 : Fin 1),[])) ∨ ℓ = chainLoneLeaf X ζ := by
+  have hm := (leafAddresses_one_root (X.plug ζ .leaf) ℓ.val).mpr ℓ.property
   rw [chain_leafAddresses,leafAddresses_leaf] at hm
   rcases Finset.mem_union.mp hm with hp | hp
   · exact Or.inl hp
@@ -83,16 +83,16 @@ theorem decodedTree_decodes (X : RegChain) (ζ : ℤˣ) : X.DecodesTree (decoded
       (decodedTree_pair_card X ζ) (decodedTree_pair_signs X ζ) ℓ
     change (decodedTree X ζ).mark ℓ = _ at hm
     rw [hm]
-    have he : ℓ = chainLoneLeaf X ζ ↔ ℓ.1.2 = X.lonePath := by
+    have he : ℓ = chainLoneLeaf X ζ ↔ ℓ.val.2 = X.lonePath := by
       constructor
-      · intro h; exact congrArg (fun ℓ => ℓ.1.2) h
+      · intro h; exact congrArg (fun ℓ => ℓ.val.2) h
       · intro h; exact Subtype.ext (Prod.ext (Subsingleton.elim _ _) h)
-    by_cases hp : ℓ.1.2 = X.lonePath
+    by_cases hp : ℓ.val.2 = X.lonePath
     · exact (ite_eq_left (he.mpr hp)).trans (ite_eq_left hp).symm
     · exact (ite_eq_right (fun h => hp (he.mp h))).trans (ite_eq_right hp).symm
   · intro ℓ hn
     apply gardenOfPairsAndLone_pair_mem
     intro he
-    exact hn (congrArg (fun ℓ => ℓ.1.2) he)
+    exact hn (congrArg (fun ℓ => ℓ.val.2) he)
 
 end WaveTurbulence.Reg

@@ -248,6 +248,22 @@ theorem step_constants_le {Cj Lθ sq Ca P r t a : ℝ} (Qj Qa : ℕ) (hCj : 0 �
           (pow_nonneg (by linarith) _)) hK
     _ = _ := by rw [pow_add]
 
+/-- The time integration adds one power to the bounds for the step. -/
+theorem step_interval_constants_le {C P t : ℝ} (Qj Qa : ℕ) (hC : 0 ≤ C)
+    (hP : 1 ≤ P) (ht : 0 ≤ t) :
+    C * P ^ Qj * P ^ Qa * (1 + t) ^ (Qj + Qa) * t ≤
+      C * P ^ (Qj + Qa + 1) * (1 + t) ^ (Qj + Qa + 1) := by
+  have ht' : t ≤ 1 + t := by linarith
+  have hP0 : 0 ≤ P := zero_le_one.trans hP
+  have hP' : P ^ Qj * P ^ Qa ≤ P ^ (Qj + Qa + 1) := by
+    rw [← pow_add]
+    exact pow_le_pow_right₀ hP (Nat.le_succ _)
+  calc
+    _ = C * (P ^ Qj * P ^ Qa) * ((1 + t) ^ (Qj + Qa) * t) := by ring
+    _ ≤ _ := by
+      rw [pow_succ (1 + t)]
+      gcongr
+
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The step of the level claim.** -/
 theorem wordChain_level_succ_bound (hD : 2 ≤ D) (π : ι → ℝ) (hπ : ∀ x, 0 < π x)
@@ -361,7 +377,8 @@ theorem wordChain_level_succ_bound (hD : 2 ≤ D) (π : ι → ℝ) (hπ : ∀ x
       ae_restrict_mem measurableSet_Icc] with r hr hrmem
     exact hr _ (hregΨ r hrmem)
   -- the one-step duality
-  have hempty : ∀ x u (o : Finset.Icc 2 D), (letters jj).order < o.1 → (letters jj).edge x u o = []
+  have hempty : ∀ x u (o : Finset.Icc 2 D), (letters jj).order < o.val → (letters jj).edge x u o
+    = []
     :=
     fun x u o ho => (hL jj).edge_order x u o ho
   have hdual := wordChain_letter_step_duality hD G hG letters X₀ (ζ * ϖ) κ a t ht.1 v hv M hb
@@ -384,20 +401,15 @@ theorem wordChain_level_succ_bound (hD : 2 ≤ D) (π : ι → ℝ) (hπ : ∀ x
     mul_nonneg (letterNormConst_nonneg _ _ _ _ _) hθζ
   have hP0 : 0 ≤ P := zero_le_one.trans hP
   have hsq : 0 ≤ Real.sqrt (↑(n + (letters jj).order) + 1) := Real.sqrt_nonneg _
-  have hK0 : 0 ≤ Cj n (p + (letters jj).slow) *
-      (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-        ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-      (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-      P ^ Qj n * P ^ Qa (n + (letters jj).order) := by
-    have := hCj n (p + (letters jj).slow)
-    have := hCa (n + (letters jj).order) p
-    positivity
+  let stepCoefficient := Cj n (p + (letters jj).slow) *
+    (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
+      ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
+    (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)
+  have hstepCoefficient : 0 ≤ stepCoefficient :=
+    mul_nonneg (mul_nonneg (hCj _ _) hLθ) (mul_nonneg hsq (hCa _ _))
   have hsubI : Set.Ioc a t ⊆ Set.Icc a b := Set.Ioc_subset_Icc_self.trans hsub
   refine (ofReal_abs_intervalIntegral_le ht.1 (Bd := ENNReal.ofReal
-      (Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
+      (stepCoefficient *
         P ^ Qj n * P ^ Qa (n + (letters jj).order) *
         (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) ) *
       weightedJetNorm π (-(p : ℝ)) (n + (letters jj).order) ϖ 1
@@ -440,51 +452,15 @@ theorem wordChain_level_succ_bound (hD : 2 ≤ D) (π : ι → ℝ) (hπ : ∀ x
     refine mul_le_mul_left (mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _) _
     rw [letterNorm_eq]
     exact step_constants_le _ _ (hCj _ _) hLθ hsq (hCa _ _) hP0 hrat.1 hrat.2
-  · -- the time integration
-    have hta : 0 ≤ t - a := by linarith [ht.1]
-    have hX : 0 ≤ Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-        P ^ Qj n * P ^ Qa (n + (letters jj).order) *
-        (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) :=
-      mul_nonneg hK0 (pow_nonneg (by linarith) _)
+  · have hta := sub_nonneg.mpr ht.1
+    have hX : 0 ≤ stepCoefficient * P ^ Qj n * P ^ Qa (n + (letters jj).order) *
+        (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) := by positivity
     rw [mul_right_comm, mul_right_comm (ENNReal.ofReal _) _ (ENNReal.ofReal (t - a)),
       ← ENNReal.ofReal_mul hX]
     refine mul_le_mul_left (mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _) _
-    have h1 : (t - a) ≤ 1 + (t - a) := by linarith
-    have hPP : P ^ Qj n * P ^ Qa (n + (letters jj).order) ≤
-        P ^ (Qj n + Qa (n + (letters jj).order) + 1) := by
-      rw [← pow_add]
-      exact pow_le_pow_right₀ hP (Nat.le_succ _)
-    have hC1 : 0 ≤ Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) := by
-      have := hCj n (p + (letters jj).slow)
-      have := hCa (n + (letters jj).order) p
-      positivity
-    calc Cj n (p + (letters jj).slow) *
-          (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-            ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-          (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-          P ^ Qj n * P ^ Qa (n + (letters jj).order) *
-          (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) * (t - a)
-        = (Cj n (p + (letters jj).slow) *
-            (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-              ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-            (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)) *
-          (P ^ Qj n * P ^ Qa (n + (letters jj).order)) *
-          ((1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) * (t - a)) := by ring
-      _ ≤ (Cj n (p + (letters jj).slow) *
-            (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-              ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-            (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)) *
-          P ^ (Qj n + Qa (n + (letters jj).order) + 1) *
-          (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order) + 1) := by
-          rw [pow_succ (1 + (t - a))]
-          gcongr
-      _ = _ := by ring
+    refine (step_interval_constants_le _ _ hstepCoefficient hP hta).trans_eq ?_
+    dsimp only [stepCoefficient]
+    ring
 end
 
 /-! **The level claim of the adjoint word chain**, by induction over the levels (item E of

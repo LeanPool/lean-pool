@@ -29,21 +29,21 @@ namespace LPP.NoThreeGeodesics
 theorem interval_bounds_eq_of_same_set
     (S : Set Direction) (a b c d : Direction)
     (h₁ : ∀ η : Direction,
-      η ∈ S ↔ a.1.1 ≤ η.1.1 ∧ η.1.1 ≤ b.1.1)
+      η ∈ S ↔ a.val.1 ≤ η.val.1 ∧ η.val.1 ≤ b.val.1)
     (h₂ : ∀ η : Direction,
-      η ∈ S ↔ c.1.1 ≤ η.1.1 ∧ η.1.1 ≤ d.1.1)
+      η ∈ S ↔ c.val.1 ≤ η.val.1 ∧ η.val.1 ≤ d.val.1)
     (hne : ∃ η : Direction, η ∈ S) :
-    a.1.1 = c.1.1 ∧ b.1.1 = d.1.1 := by
+    a.val.1 = c.val.1 ∧ b.val.1 = d.val.1 := by
   -- A point of the common interval orders each lower and upper endpoint.
   obtain ⟨η, hη⟩ := hne
   obtain ⟨haη, hηb⟩ := (h₁ η).mp hη
   obtain ⟨hcη, hηd⟩ := (h₂ η).mp hη
-  have hab : a.1.1 ≤ b.1.1 := haη.trans hηb
-  have hcd : c.1.1 ≤ d.1.1 := hcη.trans hηd
-  have ha_c : a.1.1 ≤ c.1.1 := ((h₁ c).mp ((h₂ c).mpr ⟨le_rfl, hcd⟩)).1
-  have hc_a : c.1.1 ≤ a.1.1 := ((h₂ a).mp ((h₁ a).mpr ⟨le_rfl, hab⟩)).1
-  have hb_d : b.1.1 ≤ d.1.1 := ((h₂ b).mp ((h₁ b).mpr ⟨hab, le_rfl⟩)).2
-  have hd_b : d.1.1 ≤ b.1.1 := ((h₁ d).mp ((h₂ d).mpr ⟨hcd, le_rfl⟩)).2
+  have hab : a.val.1 ≤ b.val.1 := haη.trans hηb
+  have hcd : c.val.1 ≤ d.val.1 := hcη.trans hηd
+  have ha_c : a.val.1 ≤ c.val.1 := ((h₁ c).mp ((h₂ c).mpr ⟨le_rfl, hcd⟩)).1
+  have hc_a : c.val.1 ≤ a.val.1 := ((h₂ a).mp ((h₁ a).mpr ⟨le_rfl, hab⟩)).1
+  have hb_d : b.val.1 ≤ d.val.1 := ((h₂ b).mp ((h₁ b).mpr ⟨hab, le_rfl⟩)).2
+  have hd_b : d.val.1 ≤ b.val.1 := ((h₁ d).mp ((h₂ d).mpr ⟨hcd, le_rfl⟩)).2
   exact ⟨le_antisymm ha_c hc_a, le_antisymm hb_d hd_b⟩
 
 /-- A direction outside a gradient face forces strict separation of the endpoint maps
@@ -51,12 +51,12 @@ theorem interval_bounds_eq_of_same_set
 theorem exterior_face_separation
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hInterval : ∀ ξ : Direction,
-      gFace g ξ = {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1})
+      gFace g ξ = {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1})
     (hBounds : ∀ ξ : Direction,
-      (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1)
+      (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1)
     (ξ ζ : Direction) :
-    (ζ.1.1 < (left ξ).1.1 → (right ζ).1.1 < (left ξ).1.1) ∧
-      ((right ξ).1.1 < ζ.1.1 → (right ξ).1.1 < (left ζ).1.1) := by
+    (ζ.val.1 < (left ξ).val.1 → (right ζ).val.1 < (left ξ).val.1) ∧
+      ((right ξ).val.1 < ζ.val.1 → (right ξ).val.1 < (left ζ).val.1) := by
   -- An overlapping endpoint would put the exterior direction in the same face.
   have hLeftMem : left ξ ∈ gFace g ξ := by
     rw [hInterval ξ]

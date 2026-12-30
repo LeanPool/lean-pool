@@ -45,6 +45,6 @@ uses the norm in `e.bigbound` (7017-7021) and 7047-7078 without a formula).  `�
 mean (constants are admissible `φ`), so no junk value. -/
 def hMinusOneNorm (h : Vec 2 → ℝ) : ENNReal :=
   ⨆ φ : {φ : Vec 2 → ℝ // ContDiff ℝ (⊤ : ℕ∞) φ ∧ IsZ2Periodic φ ∧ gradNormSq (spaceGrad φ) ≤ 1},
-    ENNReal.ofReal |∫ x in unitCube, h x * φ.1 x|
+    ENNReal.ofReal |∫ x in unitCube, h x * φ.val x|
 
 end AVenhance

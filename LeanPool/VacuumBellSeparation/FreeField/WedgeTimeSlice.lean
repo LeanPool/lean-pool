@@ -29,27 +29,27 @@ variable {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
 
 theorem exists_spacetimeSourceL2_of_timeZeroSource_leftWedge
     (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ leftWedgeTimeZero ℓ)
-    (hg : tsupport u.2.1 ⊆ leftWedgeTimeZero ℓ) :
-    ∃ F : RealTestFunction, tsupport F.1 ⊆ leftWedge ℓ ∧
+    (hf : tsupport u.1.val ⊆ leftWedgeTimeZero ℓ)
+    (hg : tsupport u.2.val ⊆ leftWedgeTimeZero ℓ) :
+    ∃ F : RealTestFunction, tsupport F.val ⊆ leftWedge ℓ ∧
       oneParticleL2 hm F = timeZeroL2 hm u := by
-  have hK : IsCompact (tsupport u.1.1 ∪ tsupport u.2.1) := u.1.2.2.union u.2.2.2
+  have hK : IsCompact (tsupport u.1.val ∪ tsupport u.2.val) := u.1.property.2.union u.2.property.2
   obtain ⟨L, hL, hs⟩ := IsCompact.exists_tangent_ball hK (Set.union_subset hf hg)
   obtain ⟨F, hF, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hL
     ((ℓ - L) • e₁) u (Set.subset_union_left.trans hs) (Set.subset_union_right.trans hs)
   exact ⟨F, hF.trans (tangent_doubleCone_subset_leftWedge ℓ L), heq⟩
 
 theorem oneParticleL2_mem_sourceRealSpace_leftWedge
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge ℓ) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge ℓ) :
     oneParticleL2 hm F ∈ sourceRealSpace hm (leftWedgeTimeZero ℓ) := by
-  obtain ⟨L, hL, hs⟩ := IsCompact.exists_tangent_doubleCone F.2.2 hF
+  obtain ⟨L, hL, hs⟩ := IsCompact.exists_tangent_doubleCone F.property.2 hF
   exact sourceRealSpace_mono hm (tangent_ball_subset_leftWedgeTimeZero ℓ L)
     (oneParticleL2_mem_sourceRealSpace hm hL ((ℓ - L) • e₁) F hs)
 
 /-- Wedge spacetime test vectors with membership specified by `{z | ∃ F : RealTestFunction,
-tsupport F.1 ⊆ leftWedge ℓ ∧ oneParticleL2 hm F = z}`. -/
+tsupport F.val ⊆ leftWedge ℓ ∧ oneParticleL2 hm F = z}`. -/
 def wedgeSpacetimeTestVectors : Set (Lp ℂ 2 (oneParticleMeasure m)) :=
-  {z | ∃ F : RealTestFunction, tsupport F.1 ⊆ leftWedge ℓ ∧ oneParticleL2 hm F = z}
+  {z | ∃ F : RealTestFunction, tsupport F.val ⊆ leftWedge ℓ ∧ oneParticleL2 hm F = z}
 
 /-- Equality of real closed source sets, with no bounded-wedge hypothesis. -/
 theorem closure_wedgeSpacetimeTestVectors :
@@ -63,6 +63,6 @@ theorem closure_wedgeSpacetimeTestVectors :
     rw [range_sourceEmbedding_eq_closure]
     apply closure_mono
     rintro _ ⟨u, rfl⟩
-    exact exists_spacetimeSourceL2_of_timeZeroSource_leftWedge hm ℓ u.1 u.2.1 u.2.2
+    exact exists_spacetimeSourceL2_of_timeZeroSource_leftWedge hm ℓ u.val u.property.1 u.property.2
 
 end VacuumBellSeparation

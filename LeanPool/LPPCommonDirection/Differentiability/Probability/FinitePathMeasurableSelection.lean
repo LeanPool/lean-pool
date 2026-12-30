@@ -69,7 +69,7 @@ theorem exists_measurable_path_in_region_weight_gt_selector
             pathWeight ω q.2 > b},
         (∀ j : Fin ((σ ω).1.val + (n - (σ ω).1.val) + 1),
           (σ ω).2.vertex j ∈ R) ∧
-          pathWeight ω.1 (σ ω).2 > b) := by
+          pathWeight ω.val (σ ω).2 > b) := by
   classical
   let Q := Σ i : Fin (n + 1), Path u (i.val, n - i.val)
   let verticesInR (q : Q) : Prop :=
@@ -79,14 +79,14 @@ theorem exists_measurable_path_in_region_weight_gt_selector
   let E : Set Environment := {ω | ∃ q : Q, eligible ω q}
   change ∃ σ : {ω : Environment // ω ∈ E} → Q,
     (∀ S : Set Q, MeasurableSet {ω | σ ω ∈ S}) ∧
-    (∀ ω : {ω : Environment // ω ∈ E}, eligible ω.1 (σ ω))
+    (∀ ω : {ω : Environment // ω ∈ E}, eligible ω.val (σ ω))
   let code : Q → ℕ := fun q => (Fintype.equivFin Q q).val
   have hcode : Function.Injective code :=
     Fin.val_injective.comp (Fintype.equivFin Q).injective
   have hleast (ω : {ω : Environment // ω ∈ E}) :
-      ∃ q : Q, eligible ω.1 q ∧
-        ∀ r : Q, eligible ω.1 r → code q ≤ code r := by
-    let candidates := Finset.univ.filter (fun q : Q => eligible ω.1 q)
+      ∃ q : Q, eligible ω.val q ∧
+        ∀ r : Q, eligible ω.val r → code q ≤ code r := by
+    let candidates := Finset.univ.filter (fun q : Q => eligible ω.val q)
     have hne : candidates.Nonempty := by
       rcases ω.property with ⟨q, hq⟩
       exact ⟨q, Finset.mem_filter.mpr ⟨Finset.mem_univ q, hq⟩⟩
@@ -129,8 +129,8 @@ theorem exists_measurable_path_in_region_weight_gt_selector
   have hFiber (q : Q) :
       {ω : {ω : Environment // ω ∈ E} | σ ω = q} =
         {ω : {ω : Environment // ω ∈ E} |
-          eligible ω.1 q ∧
-            ∀ r : Q, eligible ω.1 r → code q ≤ code r} := by
+          eligible ω.val q ∧
+            ∀ r : Q, eligible ω.val r → code q ≤ code r} := by
     ext ω
     constructor
     · intro h
@@ -143,7 +143,7 @@ theorem exists_measurable_path_in_region_weight_gt_selector
   have hFiberMeas (q : Q) :
       MeasurableSet {ω : {ω : Environment // ω ∈ E} | σ ω = q} := by
     rw [hFiber q]
-    exact (hCoreMeas q).preimage measurable_subtype_coe
+    exact (hCoreMeas q).preimage measurable_subtypeVal
   refine ⟨σ, ?_, ?_⟩
   · intro S
     have hUnion :

@@ -76,7 +76,7 @@ theorem regularAsymptotics : WTPrefix fun P =>
       -- (2) regular trees
       (∀ X : RegChain, X.wf = true → X.size = 2 * n → ∀ LG : LayeredGarden 1,
         X.DecodesTree LG.garden → ∀ q' : ℕ, q' ≤ r →
-        (∀ a : GNode LG.garden.tree, LG.layer a = if a.1.2 = X.lonePath then q' else r) →
+        (∀ a : GNode LG.garden.tree, LG.layer a = if a.val.2 = X.lonePath then q' else r) →
         XNormRestr P.η (30 * P.d) 0 (timeBoxGt r q') Set.univ
           (fun ts k => KTstar P.L P.γ P.δ (fun _ => F) LG (ts 0) (ts 1) k -
             X.app P.δ r F (LG.garden.sig 0) (ts 0) (ts 1) k) ≤ regBound P n 1) ∧

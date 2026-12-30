@@ -257,7 +257,7 @@ theorem lintegral_slice_prekopaLeindler (W : Submodule ℝ V) (m : Measure W)
     (∫⁻ z, f ((z : V) + a) ∂m) ^ t * (∫⁻ z, g ((z : V) + b) ∂m) ^ (1 - t) ≤
       ∫⁻ z, h ((z : V) + (t • a + (1 - t) • b)) ∂m := by
   have hs : ∀ (u : V → ℝ≥0∞) (c : V), Measurable u → Measurable fun z : W => u ((z : V) + c) :=
-    fun u c hu => hu.comp (continuous_subtype_val.add continuous_const).measurable
+    fun u c hu => hu.comp (continuous_subtypeVal.add continuous_const).measurable
   refine lintegral_prekopaLeindler m (hs f a hf) (hs g b hg) (hs h _ hh) ht0 ht1 ?_
   intro x y
   have harg : ((t • x + (1 - t) • y : W) : V) + (t • a + (1 - t) • b) =
@@ -362,7 +362,7 @@ theorem volume_rpow_mul_le_volume_combination {S T : Set V} (hS : MeasurableSet 
           volume U =
             ⨆ K : { K : Set V // K ⊆ U ∧ IsCompact K ∧ K.Nonempty }, volume (K : Set V) := by
     intro U hU hUne
-    refine le_antisymm ?_ (iSup_le fun K ↦ measure_mono K.2.1)
+    refine le_antisymm ?_ (iSup_le fun K ↦ measure_mono K.property.1)
     rw [hU.measure_eq_iSup_isCompact volume]
     refine iSup_le fun K ↦ iSup_le fun hKU ↦ iSup_le fun hK ↦ ?_
     obtain ⟨x₀, hx₀⟩ := hUne
@@ -384,7 +384,8 @@ theorem volume_rpow_mul_le_volume_combination {S T : Set V} (hS : MeasurableSet 
     ENNReal.iSup_mul]
   refine iSup_le fun K ↦ ?_
   rw [ENNReal.mul_iSup]
-  exact iSup_le fun L ↦ key (K : Set V) K.2.1 K.2.2.1 (L : Set V) L.2.1 L.2.2.1
+  exact iSup_le fun L ↦ key (K : Set V) K.property.1 K.property.2.1
+      (L : Set V) L.property.1 L.property.2.1
 
 /-- **Brunn–Minkowski inequality** in its additive form for nonempty compact sets in dimension
 `n ≥ 1`: `|S|^{1/n} + |T|^{1/n} ≤ |S + T|^{1/n}`. -/

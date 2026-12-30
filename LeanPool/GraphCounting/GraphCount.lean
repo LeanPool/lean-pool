@@ -79,10 +79,10 @@ noncomputable def numGraphs (α : Type*) : ℕ :=
 omit [Fintype α] in
 /-- Simple graphs on `α` are the same as sets of edges. -/
 def graphEquivEdgeSets : SimpleGraph α ≃ Set (Edge α) where
-  toFun G := {e | e.1 ∈ G.edgeSet}
+  toFun G := {e | e.val ∈ G.edgeSet}
   invFun S := SimpleGraph.fromEdgeSet (Subtype.val '' S)
   left_inv G := by
-    have h : Subtype.val '' {e : Edge α | e.1 ∈ G.edgeSet} = G.edgeSet := by
+    have h : Subtype.val '' {e : Edge α | e.val ∈ G.edgeSet} = G.edgeSet := by
       ext e
       constructor
       · rintro ⟨e', he', rfl⟩
@@ -98,7 +98,7 @@ def graphEquivEdgeSets : SimpleGraph α ≃ Set (Edge α) where
     · rintro ⟨⟨e', he', hee'⟩, -⟩
       rwa [← Subtype.ext hee']
     · intro he
-      exact ⟨⟨e, he, rfl⟩, e.2⟩
+      exact ⟨⟨e, he, rfl⟩, e.property⟩
 
 omit [Fintype α] [DecidableEq α] in
 theorem graphEquivEdgeSets_smul (σ : Perm α) (G : SimpleGraph α) :
@@ -131,7 +131,7 @@ theorem card_invariant_sets {X : Type*} [Finite X] [MulAction (Perm α) X] (σ :
         Quotient.mk _ x :=
     fun g hg x => Quotient.sound (MulAction.mem_orbit x (⟨g, hg⟩ : Subgroup.zpowers σ))
   let e : {S : Set X // σ • S = S} ≃ Set (MulAction.orbitRel.Quotient (Subgroup.zpowers σ) X) :=
-    { toFun := fun S => Quotient.mk _ '' S.1
+    { toFun := fun S => Quotient.mk _ '' S.val
       invFun := fun T => ⟨Quotient.mk _ ⁻¹' T, by
         ext x
         rw [Set.mem_smul_set_iff_inv_smul_mem, Set.mem_preimage, Set.mem_preimage,
@@ -143,7 +143,7 @@ theorem card_invariant_sets {X : Type*} [Finite X] [MulAction (Perm α) X] (σ :
         constructor
         · rintro ⟨y, hy, hxy⟩
           obtain ⟨⟨g, hg⟩, rfl⟩ := Quotient.exact hxy.symm
-          exact hinv S.1 S.2 g hg y hy
+          exact hinv S.val S.property g hg y hy
         · intro hx
           exact ⟨x, hx, rfl⟩
       right_inv := fun T => Set.image_preimage_eq T Quotient.mk_surjective }

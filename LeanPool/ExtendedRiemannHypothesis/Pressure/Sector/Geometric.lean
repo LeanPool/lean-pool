@@ -96,7 +96,7 @@ theorem wire_le_iff {r b z : ℝ} (hr : 0 ≤ r) (hb : b < 0) :
       (r * log (Nat.card (Word n d)) + b * d) / n ≤ z ↔
       Nat.card (Word n d) * exp (b / r) ^ d ≤ exp (z / r) ^ n := by
     have := card_pos hn d
-    rw [← exp_nat_mul _ n, ← log_le_iff_le_exp (by positivity),
+    rw [← exp_natCast_mul n, ← log_le_iff_le_exp (by positivity),
       log_mul (by positivity) (by positivity), log_pow, log_exp]
     field_simp
   constructor

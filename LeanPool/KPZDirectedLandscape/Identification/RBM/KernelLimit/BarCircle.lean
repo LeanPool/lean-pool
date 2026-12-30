@@ -9,6 +9,7 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import LeanPool.KPZDirectedLandscape.Identification.RBM.KernelLimit.StarLine
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import LeanPool.KPZDirectedLandscape.Identification.RBM.KernelLimit.Recurrence
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Tactic.LinearCombination

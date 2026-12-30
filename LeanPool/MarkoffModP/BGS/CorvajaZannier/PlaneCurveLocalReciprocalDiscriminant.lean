@@ -147,7 +147,7 @@ noncomputable def localizationAtPrimeToRatFunc
     (g := algebraMap (Polynomial K) (RatFunc K)) fun
       (y : p.asIdeal.primeCompl) =>
       IsLocalization.map_units (RatFunc K)
-        ⟨y.1, p.asIdeal.primeCompl_le_nonZeroDivisors y.2⟩
+        ⟨y.val, p.asIdeal.primeCompl_le_nonZeroDivisors y.property⟩
 
 /-- The local inclusion extends the standard polynomial inclusion in
 `RatFunc K`. -/

@@ -184,7 +184,7 @@ theorem isSide_out (hT : IsClosedSurface T) {Δ : Set T} {F : Drawing T} (hΔ : 
   have hemp : Δᶜ = ∅ := not_nonempty_iff_eq_empty.mp hn
   rw [hemp, frontier_empty, ← hbd] at hfr
   obtain ⟨φ⟩ := hΔ.isOArc_discBd
-  exact eq_empty_iff_forall_notMem.mp hfr.symm _ (φ 1).2
+  exact eq_empty_iff_forall_notMem.mp hfr.symm _ (φ 1).property
 
 variable {Ω : Set T} {F : Drawing T}
 

@@ -218,7 +218,7 @@ theorem shearRadius_le_exp (s d : ℕ) (M : ℝ≥0) :
     _ ≤ (Real.exp (M : ℝ)) ^ (s * d) := by
       apply pow_le_pow_left₀ (by positivity)
       linarith [Real.add_one_le_exp (M : ℝ)]
-    _ = _ := (Real.exp_nat_mul _ _).symm
+    _ = _ := (Real.exp_natCast_mul _ _).symm
 
 theorem shearDisplacementBound_le_exp (s d : ℕ) (M : ℝ≥0) :
     (polynomialShearDisplacementBound s d ((1 + M) ^ (s * d)) : ℝ) ≤
@@ -235,7 +235,7 @@ theorem shearDisplacementBound_le_exp (s d : ℕ) (M : ℝ≥0) :
     _ ≤ Real.exp (s : ℝ) * (Real.exp J) ^ s *
         (Real.exp ((s * d : ℕ) * (M : ℝ))) ^ s := by gcongr
     _ = _ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
       congr 1
       dsimp [J, shearActionLogBudget]
       push_cast

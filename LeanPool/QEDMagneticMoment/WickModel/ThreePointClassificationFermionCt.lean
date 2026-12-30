@@ -86,7 +86,7 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 /-- The fermion line of `C` runs `Ψ_bar(y) → b → a → Ψ(x)`: the external `Ψ(x)` is contracted with
 `Ψ_bar_a`, `Ψ_a` with `Ψ_bar_b`, and `Ψ_b` with the external `Ψ_bar(y)`. -/
 def IsCtChain (C : Contraction 1 nA κ) (a b : Wick.FermionVertex κ) : Prop :=
-  C.1.1 (.inl 0) = .inr a ∧ C.1.1 (.inr a) = .inr b ∧ C.1.1 (.inr b) = .inl 0
+  C.val.1 (.inl 0) = .inr a ∧ C.val.1 (.inr a) = .inr b ∧ C.val.1 (.inr b) = .inl 0
 
 namespace IsCtChain
 
@@ -94,7 +94,7 @@ variable {C : Contraction 1 nA κ} {a b : Wick.FermionVertex κ}
 
 /-- The fermion pairing of a chain. -/
 theorem fst_eq (hC : IsCtChain C a b) (hab : a ≠ b) (hX : ∀ x, x = a ∨ x = b) :
-    C.1.1 = Equiv.swap (.inl 0) (.inr b) * Equiv.swap (.inl 0) (.inr a) := by
+    C.val.1 = Equiv.swap (.inl 0) (.inr b) * Equiv.swap (.inl 0) (.inr a) := by
   ext1 x
   rcases x with i | t
   · rw [Subsingleton.elim i 0, hC.1, Equiv.Perm.mul_apply, Equiv.swap_apply_left,
@@ -121,15 +121,15 @@ def line (hC : IsCtChain C a b) : FermionLine C := ⟨a, by simp [hC.2.1]⟩
 
 /-- The fermion line is indexed by the `Ψ` of `a`. -/
 @[simp]
-theorem line_val (hC : IsCtChain C a b) : hC.line.1 = a := rfl
+theorem line_val (hC : IsCtChain C a b) : hC.line.val = a := rfl
 
 /-- The fermion line starts at `b`. -/
 @[simp]
 theorem tail_line (hC : IsCtChain C a b) : hC.line.tail = b := FermionLine.tail_eq hC.2.1
 
 /-- The fermion line runs from `b` to `a`. -/
-theorem ends_line (hC : IsCtChain C a b) : Line.ends (.inl hC.line : Line C) = (b.1, a.1) := by
-  change (hC.line.tail.1, hC.line.1.1) = (b.1, a.1)
+theorem ends_line (hC : IsCtChain C a b) : Line.ends (.inl hC.line : Line C) = (b.val, a.val) := by
+  change (hC.line.tail.val, hC.line.val.val) = (b.val, a.val)
   rw [tail_line]
   rfl
 
@@ -152,10 +152,10 @@ theorem prod_fermionLine (hC : IsCtChain C a b) (hX : ∀ x, x = a ∨ x = b) {M
 flavoring that the chain preserves is the all-electron one. -/
 theorem eq_electronFlavoring (hC : IsCtChain C a b) (hX : ∀ x, x = a ∨ x = b)
     {φ : Flavoring κ} (hφ : Preserves C φ) : φ = electronFlavoring κ := by
-  have ha : φ.1 a = 0 := by
+  have ha : φ.val a = 0 := by
     have := hφ (.inl 0)
     rwa [hC.1] at this
-  have hb : φ.1 b = 0 := by
+  have hb : φ.val b = 0 := by
     have := hφ (.inr a)
     rw [hC.2.1] at this
     exact this.trans ha
@@ -166,7 +166,7 @@ theorem eq_electronFlavoring (hC : IsCtChain C a b) (hX : ∀ x, x = a ∨ x = b
   · exact hb
 
 /-- The external `Ψ(x)` is attached to `a`. -/
-theorem fermion_attached (hC : IsCtChain C a b) (i j : Fin 1) : C.1.1 (.inl i) ≠ .inl j := by
+theorem fermion_attached (hC : IsCtChain C a b) (i j : Fin 1) : C.val.1 (.inl i) ≠ .inl j := by
   rw [Subsingleton.elim i 0, hC.1]
   exact Sum.inr_ne_inl
 
@@ -191,7 +191,7 @@ def fermionCtFv (hκh : κ h = .fermionCt) : Wick.FermionVertex κ := ⟨h, by r
 
 /-- The vertex of `gaugeFv`. -/
 @[simp]
-theorem gaugeFv_val (hκg : κ g = .gauge) : (gaugeFv hκg).1 = g := rfl
+theorem gaugeFv_val (hκg : κ g = .gauge) : (gaugeFv hκg).val = g := rfl
 
 /-- The vertex of `gaugePs`. -/
 @[simp]
@@ -199,7 +199,7 @@ theorem gaugePs_fst (hκg : κ g = .gauge) : (gaugePs hκg).1 = g := rfl
 
 /-- The vertex of `fermionCtFv`. -/
 @[simp]
-theorem fermionCtFv_val (hκh : κ h = .fermionCt) : (fermionCtFv hκh).1 = h := rfl
+theorem fermionCtFv_val (hκh : κ h = .fermionCt) : (fermionCtFv hκh).val = h := rfl
 
 variable (hgh : g ≠ h) (hκg : κ g = .gauge) (hκh : κ h = .fermionCt)
 include hgh hκg hκh
@@ -220,10 +220,10 @@ theorem fv_cases_fermionCt (x : Wick.FermionVertex κ) :
 theorem ps_eq_gaugePs_of_fermionCt (s : Wick.PhotonSlot κ) : s = gaugePs hκg := by
   obtain ⟨t, i⟩ := s
   rcases (by omega : t = g ∨ t = h) with rfl | rfl
-  · have hi := i.2
+  · have hi := i.isLt
     simp only [hκg, Wick.VertexKind.photonSlots] at hi
     exact Sigma.ext rfl (heq_of_eq (Fin.ext (by simp [gaugePs]; omega)))
-  · have hi := i.2
+  · have hi := i.isLt
     simp only [hκh, Wick.VertexKind.photonSlots] at hi
     omega
 
@@ -238,10 +238,10 @@ variable {κ : Fin 2 → Wick.VertexKind} {g h : Fin 2} (hgh : g ≠ h) (hκg : 
 include hgh hκg hκh
 
 /-- The external photon is contracted with the photon field of the gauge vertex. -/
-theorem snd_inl_of_fermionCt (C : Contraction 1 1 κ) : C.1.2 (.inl 0) = .inr (gaugePs hκg) := by
-  rcases hC : C.1.2 (.inl 0) with i | s
+theorem snd_inl_of_fermionCt (C : Contraction 1 1 κ) : C.val.2 (.inl 0) = .inr (gaugePs hκg) := by
+  rcases hC : C.val.2 (.inl 0) with i | s
   · rw [Subsingleton.elim i 0] at hC
-    exact absurd hC (C.2 _).2
+    exact absurd hC (C.property _).2
   · rw [ps_eq_gaugePs_of_fermionCt hgh hκg hκh s]
 
 /-- There is no internal photon line. -/
@@ -249,7 +249,7 @@ theorem isEmpty_photonLine_of_fermionCt (C : Contraction 1 1 κ) : IsEmpty (Phot
   ⟨fun l => by
     obtain ⟨s, s', hs, -⟩ := l
     rw [ps_eq_gaugePs_of_fermionCt hgh hκg hκh s, ← snd_inl_of_fermionCt hgh hκg hκh C,
-      (C.2 _).1] at hs
+      (C.property _).1] at hs
     exact Sum.inl_ne_inr hs⟩
 
 /-- **The connected contractions are the chains.** With the externals attached and the vertices
@@ -260,21 +260,21 @@ theorem isCtChain_of_connected {C : Contraction 1 1 κ} (hext : ExternalsAttache
   have hX := fv_cases_fermionCt hgh hκg hκh
   have hne := gaugeFv_ne_fermionCtFv hgh hκg hκh
   have key : ∀ a b : Wick.FermionVertex κ, a ≠ b → (∀ x, x = a ∨ x = b) →
-      C.1.1 (.inl 0) = .inr a → IsCtChain C a b := by
+      C.val.1 (.inl 0) = .inr a → IsCtChain C a b := by
     intro a b hab hX' ha
-    have ha' : C.1.1 (.inr a) ≠ .inr a := fun h' =>
-      Sum.inl_ne_inr (C.1.1.injective (ha.trans h'.symm))
-    rcases hσa : C.1.1 (.inr a) with i | s
+    have ha' : C.val.1 (.inr a) ≠ .inr a := fun h' =>
+      Sum.inl_ne_inr (C.val.1.injective (ha.trans h'.symm))
+    rcases hσa : C.val.1 (.inr a) with i | s
     · exfalso
       rw [Subsingleton.elim i 0] at hσa
-      have hσb : C.1.1 (.inr b) = .inr b := by
-        rcases hσb : C.1.1 (.inr b) with j | s
+      have hσb : C.val.1 (.inr b) = .inr b := by
+        rcases hσb : C.val.1 (.inr b) with j | s
         · rw [Subsingleton.elim j 0] at hσb
-          exact absurd (Sum.inr_injective (C.1.1.injective (hσa.trans hσb.symm))) hab
+          exact absurd (Sum.inr_injective (C.val.1.injective (hσa.trans hσb.symm))) hab
         · rcases hX' s with rfl | rfl
-          · exact absurd (C.1.1.injective (hσb.trans ha.symm)) Sum.inr_ne_inl
+          · exact absurd (C.val.1.injective (hσb.trans ha.symm)) Sum.inr_ne_inl
           · rfl
-      obtain ⟨w, hw⟩ : ∃ w : Fin 2, b.1 ≠ w := ⟨a.1, fun h' => hab (Subtype.ext h'.symm)⟩
+      obtain ⟨w, hw⟩ : ∃ w : Fin 2, b.val ≠ w := ⟨a.val, fun h' => hab (Subtype.ext h'.symm)⟩
       refine not_verticesConnected_of_forall_not_crosses hw
         (forall_not_crosses_of_isolated (fun t s hts => ?_) (fun s s' hss => ?_)) hconn
       · rcases hX' t with rfl | rfl
@@ -283,18 +283,18 @@ theorem isCtChain_of_connected {C : Contraction 1 1 κ} (hext : ExternalsAttache
         · rw [hσb] at hts
           rw [Sum.inr_injective hts]
       · rw [ps_eq_gaugePs_of_fermionCt hgh hκg hκh s, ← snd_inl_of_fermionCt hgh hκg hκh C,
-          (C.2 _).1] at hss
+          (C.property _).1] at hss
         exact absurd hss Sum.inl_ne_inr
     · rcases hX' s with rfl | rfl
       · exact absurd hσa ha'
       refine ⟨ha, hσa, ?_⟩
-      rcases hσb : C.1.1 (.inr s) with j | t
+      rcases hσb : C.val.1 (.inr s) with j | t
       · rw [Subsingleton.elim j 0]
       · exfalso
         rcases hX' t with rfl | rfl
-        · exact Sum.inr_ne_inl (C.1.1.injective (hσb.trans ha.symm))
-        · exact hab (Sum.inr_injective (C.1.1.injective (hσa.trans hσb.symm)))
-  rcases hσx : C.1.1 (.inl 0) with i | t
+        · exact Sum.inr_ne_inl (C.val.1.injective (hσb.trans ha.symm))
+        · exact hab (Sum.inr_injective (C.val.1.injective (hσa.trans hσb.symm)))
+  rcases hσx : C.val.1 (.inl 0) with i | t
   · exact absurd hσx (hext.1 0 i)
   · rcases hX t with rfl | rfl
     · exact Or.inl (key _ _ hne hX hσx)
@@ -522,12 +522,12 @@ theorem IsCtChain.eq_ctChain {C : Contraction 1 1 κ} {a b : Wick.FermionVertex 
   apply Prod.ext
   · exact hC.fst_eq hab hX
   · ext1 x
-    change C.1.2 x = fermionCtPhotonPairing hκg x
+    change C.val.2 x = fermionCtPhotonPairing hκg x
     rcases x with i | s
     · rw [Subsingleton.elim i 0, snd_inl_of_fermionCt hgh hκg hκh C, fermionCtPhotonPairing,
         Equiv.swap_apply_left]
     · rw [ps_eq_gaugePs_of_fermionCt hgh hκg hκh s, ← snd_inl_of_fermionCt hgh hκg hκh C,
-        (C.2 _).1, snd_inl_of_fermionCt hgh hκg hκh C, fermionCtPhotonPairing,
+        (C.property _).1, snd_inl_of_fermionCt hgh hκg hκh C, fermionCtPhotonPairing,
         Equiv.swap_apply_right]
 
 /-- **The connected contractions of a gauge vertex and a fermion counterterm that are not 1PI**:

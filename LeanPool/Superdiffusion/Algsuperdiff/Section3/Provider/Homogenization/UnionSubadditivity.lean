@@ -184,8 +184,9 @@ theorem descendantsAverage_originCube_eq_gridAverage (m n : ℤ) (hnm : n ≤ m)
   classical
   have hinj : Function.Injective (siteCube (d := d) n) := fun u v huv =>
     congrArg TriadicCube.index huv
-  rw [descendantsAverage, descendantsAtDepth_originCube_eq_image_siteCube m n hnm,
-    Finset.card_image_of_injective _ hinj,
+  rw [descendantsAverage, descendantsAtDepth_originCube_eq_image_siteCube m n hnm]
+  dsimp only
+  rw [Finset.card_image_of_injective _ hinj,
     Finset.sum_image fun u _ v _ huv => hinj huv]
 
 /-! ## The deterministic subadditivity step -/

@@ -88,7 +88,7 @@ theorem natPolynomial_eval_le_one_mul_pow (P : Polynomial ℕ) {B : ℕ} (hB : 1
   simp only [one_pow, mul_one, Finset.sum_mul]
   apply Finset.sum_le_sum
   intro i hi
-  exact Nat.mul_le_mul_left _ (pow_le_pow_right' hB (by simpa only [Finset.mem_range,
+  exact Nat.mul_le_mul_left _ (pow_le_pow_right hB (by simpa only [Finset.mem_range,
     Nat.lt_succ_iff] using hi))
 
 theorem weylBudget_polynomial_bound (j : ℕ) :
@@ -101,7 +101,7 @@ theorem weylBudget_polynomial_bound (j : ℕ) :
   · intro B hB
     rw [← weylBudgetPolynomial_eval]
     exact (natPolynomial_eval_le_one_mul_pow P hB).trans
-      (Nat.mul_le_mul_left _ (pow_le_pow_right' hB (by omega)))
+      (Nat.mul_le_mul_left _ (pow_le_pow_right hB (by omega)))
 
 end Erdos3
 

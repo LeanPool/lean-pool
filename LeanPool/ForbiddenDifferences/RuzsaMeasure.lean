@@ -532,8 +532,8 @@ private lemma extendsTo_succ_of_forall {X : Set ℤ} {δ : ℝ} {j : ℕ} {B : F
       (∀ k, j + 1 ≤ k → ExtendsTo X δ (j + 1) k C) := by
   let S := ↥(goodDyadic X δ (j + 1))
   have hstep : ∀ n : ℕ, ∃ C : S,
-      (B = C.1.filter (· ≤ 2 ^ j) ∨ B = (C.1.filter (2 ^ j < ·)).image (· - 2 ^ j)) ∧
-      ExtendsTo X δ (j + 1) (j + 1 + n) C.1 := fun n ↦ by
+      (B = C.val.filter (· ≤ 2 ^ j) ∨ B = (C.val.filter (2 ^ j < ·)).image (· - 2 ^ j)) ∧
+      ExtendsTo X δ (j + 1) (j + 1 + n) C.val := fun n ↦ by
     obtain ⟨C, hCmem, hhalf, hext⟩ := (hB (j + 1 + n) (by omega)).step (by omega)
     exact ⟨⟨C, hCmem⟩, hhalf, hext⟩
   let f : ℕ → S := fun n ↦ Classical.choose (hstep n)
@@ -542,14 +542,14 @@ private lemma extendsTo_succ_of_forall {X : Set ℤ} {δ : ℝ} {j : ℕ} {B : F
   obtain ⟨n₀, hn₀⟩ := hset_inf.nonempty
   have hspec₀ := Classical.choose_spec (hstep n₀)
   have hf₀ : f n₀ = C₀ := hn₀
-  refine ⟨C₀.1, C₀.2, ?_, ?_⟩
+  refine ⟨C₀.val, C₀.property, ?_, ?_⟩
   · rw [← hf₀]
     exact hspec₀.1
   · intro k hk
     obtain ⟨n, hn, hn_gt⟩ := hset_inf.exists_gt (k - (j + 1))
     have hspecn := Classical.choose_spec (hstep n)
     have hfn : f n = C₀ := hn
-    have hext_n : ExtendsTo X δ (j + 1) (j + 1 + n) C₀.1 := by
+    have hext_n : ExtendsTo X δ (j + 1) (j + 1 + n) C₀.val := by
       rw [← hfn]
       exact hspecn.2
     exact hext_n.mono_right hk (by omega)
@@ -583,13 +583,13 @@ theorem exists_dyadic_tower {X : Set ℤ} {δ : ℝ} (hδ_pos : 0 < δ)
     (⟨C, hCspec.2.2⟩, t')
   let tower : ∀ j, ExtAll j × ℤ :=
     Nat.rec (⟨{1}, h0⟩, 0) (fun j prev ↦ stepPair j prev)
-  let B : ℕ → Finset ℕ := fun j ↦ (tower j).1.1
+  let B : ℕ → Finset ℕ := fun j ↦ (tower j).1.val
   let t : ℕ → ℤ := fun j ↦ (tower j).2
   have hB_mem : ∀ j, B j ∈ goodDyadic X δ j := fun j ↦ by
-    have hext := (tower j).1.2 j le_rfl
+    have hext := (tower j).1.property j le_rfl
     rw [extendsTo_def] at hext
     obtain ⟨_, chain, hchain_j, hchain_mem, _⟩ := hext
-    change (tower j).1.1 ∈ goodDyadic X δ j
+    change (tower j).1.val ∈ goodDyadic X δ j
     rw [← hchain_j]
     exact hchain_mem j le_rfl le_rfl
   have hA_step : ∀ j, (B j).image (fun x : ℕ ↦ (x : ℤ) + t j) ⊆
@@ -597,8 +597,8 @@ theorem exists_dyadic_tower {X : Set ℤ} {δ : ℝ} (hδ_pos : 0 < δ)
     intro j z hz
     obtain ⟨x, hxB, rfl⟩ := Finset.mem_image.mp hz
     let prev := tower j
-    have hspec := Classical.choose_spec (extendsTo_succ_of_forall prev.1.2)
-    have hB1_eq : B (j + 1) = Classical.choose (extendsTo_succ_of_forall prev.1.2) := rfl
+    have hspec := Classical.choose_spec (extendsTo_succ_of_forall prev.1.property)
+    have hB1_eq : B (j + 1) = Classical.choose (extendsTo_succ_of_forall prev.1.property) := rfl
     have ht1_eq : t (j + 1) =
         if B j = (B (j + 1)).filter (· ≤ 2 ^ j) then t j else t j - (2 ^ j : ℤ) := rfl
     rw [ht1_eq]

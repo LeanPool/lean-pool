@@ -61,7 +61,7 @@ def splitTruncationCardSuppLTIntegerPart
     rw [show (bNP : R⟦G⟧) =
       (b : CardSuppLTField (G := G) (R := R) (κ := κ)) by
         exact CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom Z b]
-    exact (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp b.2 |>.2
+    exact (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp b.property |>.2
 
 /-- The bounded split integer-part element has the underlying bounded split truncation. -/
 @[simp]

@@ -137,31 +137,31 @@ theorem mem_eventG1_negateCutoffSample_iff (M : ABKModel d) (m : ℤ) (s T : ℝ
   have h1 : (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
           Support.shellW1InfGradNorm m
-            ((Cutoff.negateCutoffSample omega).1 k.1)))
+            ((Cutoff.negateCutoffSample omega).val k.val)))
       = ∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-          Support.shellW1InfGradNorm m (omega.1 k.1)) := by
+          Support.shellW1InfGradNorm m (omega.val k.val)) := by
     refine tsum_congr fun k => ?_
     rw [Cutoff.negateCutoffSample_val, ShellField.negateSequence_apply,
       shellW1InfGradNorm_negate]
   have h2 : (∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-          ∑ k ∈ Finset.Icc (n.1 - 1) m,
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+          ∑ k ∈ Finset.Icc (n.val - 1) m,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
-                      ((Cutoff.negateCutoffSample omega).1 k))) ^ 2)
+                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
+                      ((Cutoff.negateCutoffSample omega).val k))) ^ 2)
       = ∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-          ∑ k ∈ Finset.Icc (n.1 - 1) m,
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+          ∑ k ∈ Finset.Icc (n.val - 1) m,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
-                      (omega.1 k))) ^ 2 := by
+                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
+                      (omega.val k))) ^ 2 := by
     refine tsum_congr fun n => ?_
     refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
     refine congrArg (fun t : ℝ≥0∞ =>
@@ -188,7 +188,7 @@ theorem cutoffLowerEllipticityInvLiteral_negateCutoffSample (M : ABKModel d)
       Observable.cutoffLowerEllipticityInvLiteral M domainScale cutoffScale s q omega := by
   have key : ∀ w : Cutoff.CutoffSample d,
       Observable.cutoffLowerEllipticityInvLiteral M domainScale cutoffScale s q w =
-        (Ch02.lambdaSq (originCube d domainScale) s q.1
+        (Ch02.lambdaSq (originCube d domainScale) s q.val
           (Cutoff.coefficientCutoffTriadicCoeffFamily M cutoffScale w))⁻¹ := by
     intro w
     have h := cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq M
@@ -212,21 +212,21 @@ theorem mem_eventG0_negateCutoffSample_iff (M : ABKModel d) (Ccg : ℝ) (m : ℤ
       cutoffLowerEllipticityInvLiteral_negateCutoffSample]
   have hsup : (⨆ k : {k : ℤ // k ≤ m - 1},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
             ENNReal.ofReal
-              ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                  Support.lambdaAnnulusAtom M k.1
-                    (Support.triadicLatticePoint (k.1 - 2) v.1)
+              ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                  Support.lambdaAnnulusAtom M k.val
+                    (Support.triadicLatticePoint (k.val - 2) v.val)
                     (Cutoff.negateCutoffSample omega) - Ccg))
       = ⨆ k : {k : ℤ // k ≤ m - 1},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
             ENNReal.ofReal
-              ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                  Support.lambdaAnnulusAtom M k.1
-                    (Support.triadicLatticePoint (k.1 - 2) v.1) omega - Ccg) := by
+              ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                  Support.lambdaAnnulusAtom M k.val
+                    (Support.triadicLatticePoint (k.val - 2) v.val) omega - Ccg) := by
     refine iSup_congr fun k => ?_
     refine congrArg _ (iSup_congr fun v => ?_)
     rw [hatom]

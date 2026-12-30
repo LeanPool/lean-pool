@@ -131,7 +131,7 @@ def scalarTensor (M : Matrix D D ℂ) : Operator D A :=
     scalarTensor M f (d, a) = ∑ j, M d j * f (j, a) := by
   classical
   change (∑ i, ∑ j, M i j • matrixUnit (A := A) i j) f (d, a) = _
-  simp only [sum_apply, lp.coeFn_sum, Finset.sum_apply]
+  simp only [sum_apply]
   simp [Finset.sum_ite_irrel]
 
 open scoped Classical in

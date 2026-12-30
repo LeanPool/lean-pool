@@ -197,7 +197,7 @@ theorem flt_catalan_aux
       · apply is_coprime_of_expand chn0; rw [← eq_a, ← eq_b]; exact hab
       · rw [eq_a, eq_b, eq_c, ← expand_C ch u, ← expand_C ch v, ← expand_C ch w] at heq
         simp_rw [← map_pow, ← map_mul, ← map_add] at heq
-        rw [Polynomial.expand_eq_zero (zero_lt_iff.mpr chn0)] at heq
+        rw [Polynomial.expand_eq_zero (pos_iff_ne_zero.mpr chn0)] at heq
         exact heq
       · have hch1 : ch ≠ 1 := by rw [eq_ch]; exact CharP.ringChar_ne_one
         clear eq_ch; clear_value ch

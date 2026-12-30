@@ -254,9 +254,9 @@ noncomputable def collarHomotopy (c E : ℂ → S) (c' : S → ℂ) (q : ℝ × 
 omit [CompactSpace S] in
 theorem continuous_collarHomotopy {c E : ℂ → S} {c' E' : S → ℂ} (h : IsCollarChart c c')
   (hO : IsOpen (c '' collarOpen)) (hE : IsCollarChart E E') (he : ∀ z, ‖z‖ = 2 → E z = c z) :
-    Continuous fun q : unitInterval × S => collarHomotopy c E c' (q.1.1, q.2) := by
-  let p : unitInterval × S → ℝ := fun q => max 0 (min 1 (2 * q.1.1))
-  let p' : unitInterval × S → ℝ := fun q => max 0 (min 1 (2 - 2 * q.1.1))
+    Continuous fun q : unitInterval × S => collarHomotopy c E c' (q.1.val, q.2) := by
+  let p : unitInterval × S → ℝ := fun q => max 0 (min 1 (2 * q.1.val))
+  let p' : unitInterval × S → ℝ := fun q => max 0 (min 1 (2 - 2 * q.1.val))
   have hp : Continuous p := by fun_prop
   have hp' : Continuous p' := by fun_prop
   have hp0 : ∀ q, 0 ≤ p q := fun q => le_max_left _ _
@@ -266,7 +266,7 @@ theorem continuous_collarHomotopy {c E : ℂ → S} {c' E' : S → ℂ} (h : IsC
   have c1 := continuous_chartPush h hO hp continuous_snd hp0 hp1
   have c2 := (continuous_chartSwap h hO hE he).comp (continuous_chartPush h hO hp' continuous_snd
     hp0' hp1')
-  have hmain : Continuous fun q : unitInterval × S => if q.1.1 ≤ 1 / 2 then chartPush c c'
+  have hmain : Continuous fun q : unitInterval × S => if q.1.val ≤ 1 / 2 then chartPush c c'
     (p q) q.2 else (chartSwap c E c' ∘ fun q => chartPush c c' (p' q) q.2) q := by
     refine Continuous.if_le c1 c2 (by fun_prop) continuous_const ?_
     intro q hq
@@ -283,13 +283,13 @@ theorem continuous_collarHomotopy {c E : ℂ → S} {c' E' : S → ℂ} (h : IsC
   convert hmain using 2 with q
   simp only [collarHomotopy, comp_apply]
   split_ifs with hq
-  · have ht0 := q.1.2.1
-    have h1 : p q = 2 * q.1.1 := by
+  · have ht0 := q.1.property.1
+    have h1 : p q = 2 * q.1.val := by
       simp only [p]
       rw [min_eq_right (by linarith), max_eq_right (by linarith)]
     rw [h1]
-  · have ht1 := q.1.2.2
-    have h1 : p' q = 2 - 2 * q.1.1 := by
+  · have ht1 := q.1.property.2
+    have h1 : p' q = 2 - 2 * q.1.val := by
       simp only [p']
       rw [min_eq_right (by linarith), max_eq_right (by linarith)]
     rw [h1]
@@ -438,26 +438,26 @@ private theorem lifted_angle_gives_collar_homotopy
     L.Homotopic R₁' := by
   let κ := θ 1 - θ 0
   let t₁ := c ∘ collarTwist κ
-  let hz : unitInterval × unitInterval → ℂ := fun q => (((1 - q.1.1) * ‖ℓ q.2‖ + q.1.1 *
-    (1 + q.2.1) : ℝ) : ℂ) *
-      Complex.exp ((((1 - q.1.1) * θ q.2 + q.1.1 * (θ 0 + κ * q.2.1) : ℝ) : ℂ) * Complex.I)
+  let hz : unitInterval × unitInterval → ℂ := fun q => (((1 - q.1.val) * ‖ℓ q.2‖ + q.1.val *
+    (1 + q.2.val) : ℝ) : ℂ) *
+      Complex.exp ((((1 - q.1.val) * θ q.2 + q.1.val * (θ 0 + κ * q.2.val) : ℝ) : ℂ) * Complex.I)
   have hzc : Continuous hz := by
     simp only [hz]
     have := θ.continuous
     fun_prop
   have hzA : ∀ q, hz q ∈ collarAnnulus := fun q => by
-    have hn : ‖hz q‖ = (1 - q.1.1) * ‖ℓ q.2‖ + q.1.1 * (1 + q.2.1) := by
-      have h1 := q.1.2.1
-      have h2 := q.1.2.2
-      have h3 := q.2.2.1
+    have hn : ‖hz q‖ = (1 - q.1.val) * ‖ℓ q.2‖ + q.1.val * (1 + q.2.val) := by
+      have h1 := q.1.property.1
+      have h2 := q.1.property.2
+      have h3 := q.2.property.1
       have h4 := (hℓA q.2).1
       simp only [hz]
       rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
         Real.norm_of_nonneg (by nlinarith)]
-    have h1 := q.1.2.1
-    have h2 := q.1.2.2
-    have h3 := q.2.2.1
-    have h4 := q.2.2.2
+    have h1 := q.1.property.1
+    have h2 := q.1.property.2
+    have h3 := q.2.property.1
+    have h4 := q.2.property.2
     have h5 := (hℓA q.2).1
     have h6 := (hℓA q.2).2
     constructor <;> rw [hn] <;> nlinarith
@@ -470,8 +470,8 @@ private theorem lifted_angle_gives_collar_homotopy
     rw [hR₁']
     simp only [comp_apply, collarTwist]
     congr 1
-    have hn : ‖((1 + t.1 : ℝ) : ℂ) * w₀‖ = 1 + t.1 := by
-      have h1 := t.2.1
+    have hn : ‖((1 + t.val : ℝ) : ℂ) * w₀‖ = 1 + t.val := by
+      have h1 := t.property.1
       rw [norm_mul, h₀, mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
     rw [hn]
     rw [← hθ0, mul_assoc, ← Complex.exp_add]
@@ -481,14 +481,14 @@ private theorem lifted_angle_gives_collar_homotopy
     ring
   · simp only [hz, Set.Icc.coe_zero, mul_zero, add_zero, mul_one]
     have hn1 : ‖ℓ 0‖ = 1 := by rw [hℓ0, h₀]
-    rw [hn1, show (1 - w.1) * 1 + w.1 = 1 by ring, show (1 - w.1) * θ 0 + w.1 * θ 0
+    rw [hn1, show (1 - w.val) * 1 + w.val = 1 by ring, show (1 - w.val) * θ 0 + w.val * θ 0
       = θ 0 by ring, hθ0]
     simp
   · simp only [hz, Set.Icc.coe_one]
-    have h3 : ((1 - w.1) * ‖ℓ 1‖ + w.1 * (1 + 1) : ℝ) = 2 := by
+    have h3 : ((1 - w.val) * ‖ℓ 1‖ + w.val * (1 + 1) : ℝ) = 2 := by
       rw [hℓn1]
       ring
-    have h4 : ((1 - w.1) * θ 1 + w.1 * (θ 0 + κ * 1) : ℝ) = θ 1 := by
+    have h4 : ((1 - w.val) * θ 1 + w.val * (θ 0 + κ * 1) : ℝ) = θ 1 := by
       simp only [κ]
       ring
     rw [h3, h4, hθ1, show (((2 : ℝ) : ℂ) * (ℓ 1 / 2)) = ℓ 1 by push_cast; ring, hℓe, L.target]
@@ -508,7 +508,7 @@ private theorem collar_motion_follows_radial_paths
     (hR₁' : ∀ t : unitInterval, R₁' t = t₁ (((1 + (t : ℝ) : ℝ) : ℂ) * w₀))
     (P : Path (c w₀) (e w₁))
     (hP : ∀ t : unitInterval, P t = collarHomotopy t₁ (e ∘ fiberMap (fun w => e' (t₁ (2 * w))))
-      t₁' (t.1, c w₀))
+      t₁' (t.val, c w₀))
     (hunit : ∀ {τ : ℝ}, 0 ≤ τ → τ ≤ 1 → radialPush τ w₀ = ((1 + τ : ℝ) : ℂ) * w₀) :
     P = R₁'.trans R₂.symm := by
   let u := fun w => e' (t₁ (2 * w))
@@ -523,24 +523,24 @@ private theorem collar_motion_follows_radial_paths
     rw [ite_eq_left ⟨w₀, hw1O h₀, rfl⟩, ht.left (hw1A h₀)]
   by_cases hle : (t : ℝ) ≤ 1 / 2
   · rw [ite_eq_left hle, dite_eq_left hle, hR₁', hc1,
-      hunit (by have := t.2.1; linarith) (by linarith)]
+      hunit (by have := t.property.1; linarith) (by linarith)]
   · rw [ite_eq_right hle, dite_eq_right hle, hc1]
-    have h1 := t.2.2
+    have h1 := t.property.2
     have hle' : 1 / 2 < (t : ℝ) := not_le.mp hle
     rw [hunit (by linarith) (by linarith)]
-    have hOm : ((1 + (2 - 2 * t.1) : ℝ) : ℂ) * w₀ ∈ collarOpen := by
-      have : ‖((1 + (2 - 2 * t.1) : ℝ) : ℂ) * w₀‖ = 1 + (2 - 2 * t.1) := by
+    have hOm : ((1 + (2 - 2 * t.val) : ℝ) : ℂ) * w₀ ∈ collarOpen := by
+      have : ‖((1 + (2 - 2 * t.val) : ℝ) : ℂ) * w₀‖ = 1 + (2 - 2 * t.val) := by
         rw [norm_mul, h₀, mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
       constructor <;> rw [this] <;> linarith
-    rw [show chartSwap t₁ E t₁' (t₁ (((1 + (2 - 2 * t.1) : ℝ) : ℂ) * w₀)) = E _ from hht _ hOm]
+    rw [show chartSwap t₁ E t₁' (t₁ (((1 + (2 - 2 * t.val) : ℝ) : ℂ) * w₀)) = E _ from hht _ hOm]
     rw [Path.symm_apply, comp_apply, hR₂]
     simp only [E, comp_apply]
     have hu0 : u w₀ = 2 * w₁ := by
       simp only [u]
       rw [htb, he.left (h2A h₁)]
-    have hn : ‖((1 + (2 - 2 * t.1) : ℝ) : ℂ) * w₀‖ = 1 + (2 - 2 * t.1) := by
+    have hn : ‖((1 + (2 - 2 * t.val) : ℝ) : ℂ) * w₀‖ = 1 + (2 - 2 * t.val) := by
       rw [norm_mul, h₀, mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
-    have hd : dirOf (((1 + (2 - 2 * t.1) : ℝ) : ℂ) * w₀) = w₀ := by
+    have hd : dirOf (((1 + (2 - 2 * t.val) : ℝ) : ℂ) * w₀) = w₀ := by
       rw [dirOf_mul_pos (by linarith) (by rintro rfl; simp at h₀), dirOf_of_norm_one h₀]
     rw [fiberMap, hn, hd, hu0]
     congr 1
@@ -643,14 +643,14 @@ omit [T2Space S] [CompactSpace S] in
 private theorem collar_radial_path {b : ℂ → S} {b' : S → ℂ}
     (hb : IsCollarChart b b') {w : ℂ} (hw : ‖w‖ = 1) :
     ∃ R : Path (b w) (b (2 * w)),
-      ∀ t : unitInterval, R t = b (((1 + t.1 : ℝ) : ℂ) * w) := by
-  have hm : ∀ t : unitInterval, ((1 + t.1 : ℝ) : ℂ) * w ∈ collarAnnulus := fun t => by
-    have h1 := t.2.1
-    have h2 := t.2.2
-    have : ‖((1 + t.1 : ℝ) : ℂ) * w‖ = 1 + t.1 := by
+      ∀ t : unitInterval, R t = b (((1 + t.val : ℝ) : ℂ) * w) := by
+  have hm : ∀ t : unitInterval, ((1 + t.val : ℝ) : ℂ) * w ∈ collarAnnulus := fun t => by
+    have h1 := t.property.1
+    have h2 := t.property.2
+    have : ‖((1 + t.val : ℝ) : ℂ) * w‖ = 1 + t.val := by
       rw [norm_mul, hw, mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
     constructor <;> rw [this] <;> linarith
-  have hcont : Continuous fun t : unitInterval => b (((1 + t.1 : ℝ) : ℂ) * w) :=
+  have hcont : Continuous fun t : unitInterval => b (((1 + t.val : ℝ) : ℂ) * w) :=
     hb.cont.comp_continuous (by fun_prop) hm
   refine ⟨⟨⟨_, hcont⟩, ?_, ?_⟩, fun _ => rfl⟩
   · simp
@@ -662,16 +662,14 @@ omit [CompactSpace S] in
 `h` of `S` onto the part off the first annulus and in the second fixes all points
 off the first annulus. It is homotopic to the identity, by a homotopy that also fixes those points,
 and the path traced by `c w₀` is homotopic to `Q`. -/
-theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarChart c c') (hO : IsOpen
-  (c '' collarOpen)) (he : IsCollarChart e e') (hout : e '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2})
-    (hsub : e '' collarOpen ⊆ c '' collarOpen) {w₀ w₁ : ℂ} (h₀ : ‖w₀‖ = 1) (h₁ : ‖w₁‖ = 1)
-      (Q : Path (c w₀) (e w₁)) (hQ : range Q ⊆ c '' collarAnnulus) :
-    ∃ (h : S → S) (Φ : unitInterval × S → S), Continuous h ∧ Continuous Φ ∧ Injective h ∧
-      (∀ x ∉ c '' collarOpen, h x = x ∧ ∀ t, Φ (t, x) = x) ∧
-      (∀ x, Φ (0, x) = x) ∧ (∀ x, Φ (1, x) = h x) ∧
-      range h = (c '' collarOpen)ᶜ ∪ e '' collarOpen ∧ h '' (c '' {z | ‖z‖ = 1}) = e '' {z | ‖z‖
-        = 1} ∧ h (c w₀) = e w₁ ∧
-      ∃ P : Path (c w₀) (e w₁), (∀ t, P t = Φ (t, c w₀)) ∧ P.Homotopic Q := by
+theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarChart c c') (hO : IsOpen (c
+  '' collarOpen)) (he : IsCollarChart e e') (hout : e '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2}) (hsub
+  : e '' collarOpen ⊆ c '' collarOpen) {w₀ w₁ : ℂ} (h₀ : ‖w₀‖ = 1) (h₁ : ‖w₁‖ = 1) (Q : Path (c
+  w₀) (e w₁)) (hQ : range Q ⊆ c '' collarAnnulus) : ∃ (h : S → S) (Φ : unitInterval × S → S),
+  Continuous h ∧ Continuous Φ ∧ Injective h ∧ (∀ x ∉ c '' collarOpen, h x = x ∧ ∀ t, Φ (t, x) = x)
+  ∧ (∀ x, Φ (0, x) = x) ∧ (∀ x, Φ (1, x) = h x) ∧ range h = (c '' collarOpen)ᶜ ∪ e '' collarOpen ∧
+  h '' (c '' {z | ‖z‖ = 1}) = e '' {z | ‖z‖ = 1} ∧ h (c w₀) = e w₁ ∧ ∃ P : Path (c w₀) (e w₁), (∀
+  t, P t = Φ (t, c w₀)) ∧ P.Homotopic Q := by
   classical
   -- the path `L`: `Q`, then the radial line of `e` at `w₁`
   have hw1A : ∀ {w : ℂ}, ‖w‖ = 1 → w ∈ collarAnnulus := fun {w} hw => ⟨hw.ge, by rw [hw]; norm_num⟩
@@ -691,9 +689,9 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
       rintro _ ⟨t, rfl⟩
       rw [hR₂ t]
       refine heA ⟨_, ?_, rfl⟩
-      have h1 := t.2.1
-      have h2 := t.2.2
-      have : ‖((1 + t.1 : ℝ) : ℂ) * w₁‖ = 1 + t.1 := by
+      have h1 := t.property.1
+      have h2 := t.property.2
+      have : ‖((1 + t.val : ℝ) : ℂ) * w₁‖ = 1 + t.val := by
         rw [norm_mul, h₁, mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
       constructor <;> rw [this] <;> linarith
     exact this (mem_range_self t)
@@ -729,8 +727,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     simp only [comp_apply, Circle.coe_exp] at h2
     exact h2
   let κ : ℝ := θ 1 - θ 0
-  have hθ0 : Complex.exp ((θ 0 : ℂ) * Complex.I) = w₀ := by
-    rw [hθ, hℓ0, dirOf_of_norm_one h₀]
+  have hθ0 : Complex.exp ((θ 0 : ℂ) * Complex.I) = w₀ := by rw [hθ, hℓ0, dirOf_of_norm_one h₀]
   have hθ1 : Complex.exp ((θ 1 : ℂ) * Complex.I) = ℓ 1 / 2 := by
     have h0 : ℓ 1 ≠ 0 := ne_zero_of_mem_collar (hℓA 1)
     have h3 := eq_mul_dirOf h0
@@ -766,8 +763,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     simp only [mem_ofPred_eq, h]
   have ht2 : t₁ '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2} := hbij _ fun z w h => by
     simp only [mem_ofPred_eq, h]
-  have htw₀ : t₁ w₀ = c w₀ := by
-    simp [t₁, collarTwist, h₀]
+  have htw₀ : t₁ w₀ = c w₀ := by simp [t₁, collarTwist, h₀]
   have htb : t₁ (2 * w₀) = e (2 * w₁) := by
     have h1 : collarTwist κ (2 * w₀) = ℓ 1 := by
       rw [collarTwist, h2w h₀, ← hθ0, mul_assoc, ← Complex.exp_add]
@@ -783,7 +779,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
   obtain ⟨E', hE, hEout, hEO, hE1, hEpoints⟩ :=
     exists_aligned_collar_chart he ht (hout.trans ht2.symm)
   let h : S → S := chartSwap t₁ E t₁'
-  let Φ : unitInterval × S → S := fun q => collarHomotopy t₁ E t₁' (q.1.1, q.2)
+  let Φ : unitInterval × S → S := fun q => collarHomotopy t₁ E t₁' (q.1.val, q.2)
   have hOt : IsOpen (t₁ '' collarOpen) := htO ▸ hO
   have hc_h : Continuous h := continuous_chartSwap ht hOt hE hEout
   have hc_Φ : Continuous Φ := continuous_collarHomotopy ht hOt hE hEout
@@ -821,8 +817,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     · rw [chartPush_of_not_mem hx]
       exact chartSwap_of_not_mem hx
   have hE2 : E w₀ = e w₁ := hEpoints w₀ w₁ h₀ h₁ htb
-  have hhw : h (c w₀) = e w₁ := by
-    rw [← htw₀, hht _ (hw1O h₀), hE2]
+  have hhw : h (c w₀) = e w₁ := by rw [← htw₀, hht _ (hw1O h₀), hE2]
   refine ⟨h, Φ, hc_h, hc_Φ, hinj, fun x hx => ?_, hΦ0, hΦ1, ?_, ?_, hhw, ?_⟩
   · rw [← htO] at hx
     exact ⟨chartSwap_of_not_mem hx, hΦoff x hx⟩
@@ -843,7 +838,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     refine image_congr fun z hz => hht z (hw1O hz)
   obtain ⟨R₁, hR₁⟩ := collar_radial_path ht h₀
   let R₁' : Path (c w₀) (e (2 * w₁)) := R₁.cast htw₀.symm htb.symm
-  have hR₁' : ∀ t : unitInterval, R₁' t = t₁ (((1 + t.1 : ℝ) : ℂ) * w₀) := fun t => hR₁ t
+  have hR₁' : ∀ t : unitInterval, R₁' t = t₁ (((1 + t.val : ℝ) : ℂ) * w₀) := fun t => hR₁ t
   have hLR : L.Homotopic R₁' := by
     exact lifted_angle_gives_collar_homotopy (S := S) (c := c) (e := e) (c' := c') hc (w₀ := w₀)
       (w₁ := w₁) h₀ L ℓ hℓc hℓA hℓe hℓ0 hℓn1 θ hθ hθ0 hθ1 R₁' hR₁'
@@ -915,7 +910,7 @@ theorem exists_collar_chart (hman : ∀ x : T, IsManifoldPoint x) [Nonempty S] {
     · rintro ⟨z, hz, rfl⟩
       have h2 : c z = _ := hcp ⟨z, by simpa [Submonoid.unitSphere] using hz⟩
       rw [h2]
-      exact (p _).2
+      exact (p _).property
     · intro hx
       refine ⟨(p.symm ⟨x, hx⟩ : Circle), by simp, ?_⟩
       rw [hcp]

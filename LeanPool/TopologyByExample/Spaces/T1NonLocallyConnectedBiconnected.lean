@@ -469,7 +469,7 @@ theorem continuous_projCompl : Continuous (projCompl (U := U)) := by
     | base u => rfl
     | dup u => rfl
   rw [hpre]
-  exact hOo.preimage continuous_subtype_val
+  exact hOo.preimage continuous_subtypeVal
 
 /-- The closed complement `(range nat)ᶜ` is totally disconnected whenever `U` is `T₁` and totally
 disconnected. -/

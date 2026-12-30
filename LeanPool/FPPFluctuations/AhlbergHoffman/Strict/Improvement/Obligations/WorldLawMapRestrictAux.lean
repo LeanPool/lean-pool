@@ -36,15 +36,12 @@ theorem infinitePi_map_restrict_comp {Λ Λ' X : Type*} [MeasurableSpace X] (μ 
   have hmeas : Measurable (fun (x : Λ' → X) (ℓ : Λ) => x (e ℓ)) :=
     measurable_pi_iff.2 fun ℓ => measurable_pi_apply (e ℓ)
   refine Measure.eq_infinitePi (fun ℓ => μ (e ℓ)) fun s t ht => ?_
-  rw [Measure.map_apply hmeas (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+  rw [Measure.map_apply hmeas (MeasurableSet.pi s.countable_toSet ht)]
   let t' : Λ' → Set X := Function.extend e t (fun _ => Set.univ)
-  have ht' : ∀ j, MeasurableSet (t' j) := by
-    intro j
-    by_cases h : ∃ ℓ, e ℓ = j
-    · obtain ⟨ℓ, rfl⟩ := h
-      simpa [t', he.extend_apply] using ht ℓ
-    · simp only [t', Function.extend_apply' _ _ _ h]
-      exact MeasurableSet.univ
+  have ht' : ∀ j ∈ s.image e, MeasurableSet (t' j) := by
+    intro j hj
+    obtain ⟨ℓ, hℓ, rfl⟩ := Finset.mem_image.mp hj
+    simpa only [t', he.extend_apply] using ht ℓ hℓ
   have hpre : (fun (x : Λ' → X) (ℓ : Λ) => x (e ℓ)) ⁻¹' (↑s : Set Λ).pi t =
       (↑(s.image e) : Set Λ').pi t' := by
     ext x
@@ -54,7 +51,7 @@ theorem infinitePi_map_restrict_comp {Λ Λ' X : Type*} [MeasurableSpace X] (μ 
       simpa [t', he.extend_apply] using h ℓ hℓ
     · intro h ℓ hℓ
       simpa [t', he.extend_apply] using h (e ℓ) ⟨ℓ, hℓ, rfl⟩
-  rw [hpre, Measure.infinitePi_pi μ fun j _ => ht' j, Finset.prod_image fun a _ b _ h => he h]
+  rw [hpre, Measure.infinitePi_pi μ ht', Finset.prod_image fun a _ b _ h => he h]
   refine Finset.prod_congr rfl fun ℓ _ => ?_
   simp [t', he.extend_apply]
 

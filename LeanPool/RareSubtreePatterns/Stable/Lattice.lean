@@ -220,7 +220,7 @@ theorem exists_int_of_norm_stepCF_eq_one {θ : ℝ} (h : ‖stepCF μ θ‖ = 1)
         push_cast; ring, Complex.exp_add, hx, hy, one_mul]
     | smul c x _ hx =>
       rw [smul_eq_mul, show (θ : ℂ) * ((c * x : ℤ) : ℂ) * I = (c : ℂ) * (θ * (x : ℂ) * I) by
-        push_cast; ring, Complex.exp_int_mul, hx, one_zpow]
+        push_cast; ring, Complex.exp_intCast_mul, hx, one_zpow]
   have := hmem _ (latticeSpan_mem_span μ)
   rw [Complex.exp_eq_one_iff] at this
   obtain ⟨n, hn⟩ := this
@@ -264,7 +264,7 @@ lemma fourierIntegrand_add_period (hc : IsCritical μ) (hne : μ 1 ≠ 1) (n : �
     fourierIntegrand μ n k (θ + 2 * Real.pi / latticeSpan μ) =
       cexp (-((2 * Real.pi / latticeSpan μ * (n + k) : ℝ) * I)) * fourierIntegrand μ n k θ := by
   unfold fourierIntegrand
-  rw [stepCF_add_period hc hne, mul_pow, ← Complex.exp_nat_mul]
+  rw [stepCF_add_period hc hne, mul_pow, ← Complex.exp_natCast_mul]
   have : cexp (n * -(((2 * Real.pi / latticeSpan μ : ℝ) : ℂ) * I)) *
       cexp (-(((θ + 2 * Real.pi / latticeSpan μ : ℝ) : ℂ) * k * I)) =
       cexp (-((2 * Real.pi / latticeSpan μ * (n + k) : ℝ) * I)) * cexp (-(θ * k * I)) := by
@@ -290,7 +290,7 @@ lemma fourierIntegrand_periodic (hc : IsCritical μ) (hne : μ 1 ≠ 1) (n : ℕ
   have h := fourierIntegrand_add_nat_mul_period hc hne n k θ (latticeSpan μ)
   rw [show ((latticeSpan μ : ℕ) : ℝ) * (2 * Real.pi / latticeSpan μ) = 2 * Real.pi by
     field_simp] at h
-  rw [h, ← Complex.exp_nat_mul]
+  rw [h, ← Complex.exp_natCast_mul]
   have : (latticeSpan μ : ℂ) * -(((2 * Real.pi / latticeSpan μ * (n + k) : ℝ) : ℂ) * I) =
       ((-(n + k) : ℤ) : ℂ) * (2 * Real.pi * I) := by
     have hdC : (latticeSpan μ : ℂ) ≠ 0 := by exact_mod_cast hd

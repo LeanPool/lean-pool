@@ -70,11 +70,11 @@ private theorem exists_separator
     push Not at hcon
     exact hQ.1 (le_antisymm hcon (hP.2 hQ.2.1 hcon))
   choose s hsQ hsP using hchoice
-  let f := ∏ Q ∈ T.attach, s Q.1 Q.2
+  let f := ∏ Q ∈ T.attach, s Q.val Q.property
   have hfP : f ∉ P := by
     intro hf
     obtain ⟨Q, -, hQ⟩ := (hP.1.1.prod_mem_iff).1 hf
-    exact hsP Q.1 Q.2 hQ
+    exact hsP Q.val Q.property hQ
   refine ⟨f, hfP, ?_⟩
   intro h hp
   rw [← hI.radical, ← Ideal.sInf_minimalPrimes, Ideal.mem_sInf]
@@ -87,7 +87,7 @@ private theorem exists_separator
       exact ⟨hQP, hQ⟩
     refine Ideal.mul_mem_right _ _ ?_
     exact Ideal.mem_of_dvd _
-      (Finset.dvd_prod_of_mem (fun Q : T ↦ s Q.1 Q.2)
+      (Finset.dvd_prod_of_mem (fun Q : T ↦ s Q.val Q.property)
         (Finset.mem_attach _ ⟨Q, hQT⟩))
       (hsQ Q hQT)
 
@@ -97,7 +97,7 @@ theorem equationConormalClosure_minimalPrime_subset_zeroLocus
     (hhom : J.IsHomogeneous (orderDecomposition (k := k) (n := n)))
     (hJpoisson : IsBaseRelativePoisson J)
     (P : Ideal (MvPolynomial (Fin n) k))
-    (hP : P ∈ (J.comap baseLift).minimalPrimes) :
+    (hP : P ∈ (J.comap (baseLift (k := k) (n := n)).toRingHom).minimalPrimes) :
     equationConormalClosure P ⊆ MvPolynomial.zeroLocus k J := by
   let I : Ideal (MvPolynomial (Fin n) k) :=
     J.comap (baseLift (k := k) (n := n)).toRingHom
@@ -164,7 +164,7 @@ theorem smoothConormalClosure_minimalPrime_subset_zeroLocus
     (hhom : J.IsHomogeneous (orderDecomposition (k := k) (n := n)))
     (hJpoisson : IsBaseRelativePoisson J)
     (P : Ideal (MvPolynomial (Fin n) k))
-    (hP : P ∈ (J.comap baseLift).minimalPrimes) :
+    (hP : P ∈ (J.comap (baseLift (k := k) (n := n)).toRingHom).minimalPrimes) :
     MvPolynomial.zeroLocus k
         (MvPolynomial.vanishingIdeal k
           (restrictedEquationConormalLocus P {y | SmoothAffinePoint P y})) ⊆

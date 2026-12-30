@@ -49,7 +49,7 @@ namespace ApollonianSuperharmonic
 
 theorem TilingLatticeCocycleExtension (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hC : q 0 = C.1.1) (g : IntegerLatticeFunction)
+    (hC : q 0 = C.val.val) (g : IntegerLatticeFunction)
     (hgen : ∀ j : Fin 3, ∀ x,
       g (x + BandVectors.1 (q j.succ) (q 0)) = g x +
         x.re * (BandVectors.2 (q j.succ) (q 0)).re +

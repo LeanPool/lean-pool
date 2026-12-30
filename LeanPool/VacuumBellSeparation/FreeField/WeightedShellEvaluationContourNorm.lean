@@ -68,7 +68,7 @@ theorem averaged_complexTestContour_lintegral_le_sourceWeight
     (hU : U ⊆ Metric.ball 0 T) (u v : SourceTestSpace hm U)
     {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     (∫⁻ a, ∫⁻ p, ENNReal.ofReal
-      (complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.1 v.1 p)
+      (complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.val v.val p)
         ∂oneParticleMeasure m ∂ν) ≤
       ENNReal.ofReal (‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -76,12 +76,12 @@ theorem averaged_complexTestContour_lintegral_le_sourceWeight
   obtain ⟨hi, hb⟩ := averaged_complexTestContour_le_sourceWeight ν hm ℓ Λ hΛ hfuture
     hcont hbound hT hU u v hc hc2
   have hin (a : A) : Integrable
-      (complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.1 v.1)
+      (complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.val v.val)
       (oneParticleMeasure m) :=
     integrable_complexTestContour hm (ℓ * T) (Λ a) (hΛ a) (hfuture a) hT hU
       (doubleCone_subset_transformed_leftWedge (Λ a) hT (hbound a)) u v hc.le hc2
   have hnonneg (a : A) : 0 ≤ ∫ p,
-      complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+      complexTestContourIntegrand m (ℓ * T) (2 * Real.pi * c) (Λ a) u.val v.val p
         ∂oneParticleMeasure m :=
     integral_nonneg (complexTestContourIntegrand_nonneg _ _ _ _ _ _)
   have h := ENNReal.ofReal_le_ofReal hb

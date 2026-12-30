@@ -91,17 +91,17 @@ theorem R46IteratesRegularity.r46_flux_contDiff_of_slice {β : ℝ} (I : Ingredi
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
       (fun _ : Vec 2 => I.hatXiML m l t)).smul (hG l)
   have hdefect (k : {k : ℤ // Odd k}) : ContDiff ℝ (⊤ : ℕ∞)
-      (fun x => Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) :=
+      (fun x => Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) :=
     hbar.sub (hG _)
   let D : Vec 2 → Vec 2 := fun x =>
-    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x)
-  have hDsum : D = fun x => ∑ k ∈ U, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x)
+  have hDsum : D = fun x => ∑ k ∈ U, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     funext x
     apply tsum_eq_sum
     intro k hk
-    have hξ : I.xiMK m k.1 t = 0 := by
+    have hξ : I.xiMK m k.val t = 0 := by
       by_contra hξ
       exact hk ((Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hξ)
     simp [hξ]
@@ -110,7 +110,7 @@ theorem R46IteratesRegularity.r46_flux_contDiff_of_slice {β : ℝ} (I : Ingredi
     apply ContDiff.sum
     intro k hk
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _ : Vec 2 => I.xiMK m k.1 t)).smul (hdefect k)
+      (fun _ : Vec 2 => I.xiMK m k.val t)).smul (hdefect k)
   have hlin : ContDiff ℝ (⊤ : ℕ∞)
       (fun v : Vec 2 => (I.flux κm m t).mulVec v) := by
     apply contDiff_pi.2
@@ -143,14 +143,14 @@ theorem R46IteratesRegularity.r46_flux_periodic_of_slice {β : ℝ} (I : Ingredi
     intro l hl
     rw [hG l k x]
   let D : Vec 2 → Vec 2 := fun x =>
-    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x)
-  have hDsum (x : Vec 2) : D x = ∑ k ∈ U, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x)
+  have hDsum (x : Vec 2) : D x = ∑ k ∈ U, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     dsimp [D]
     apply tsum_eq_sum
     intro k hk
-    have hξ : I.xiMK m k.1 t = 0 := by
+    have hξ : I.xiMK m k.val t = 0 := by
       by_contra hξ
       exact hk ((Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hξ)
     simp [hξ]
@@ -159,7 +159,7 @@ theorem R46IteratesRegularity.r46_flux_periodic_of_slice {β : ℝ} (I : Ingredi
     rw [hDsum (x + latticeShift k), hDsum x]
     apply Finset.sum_congr rfl
     intro j hj
-    rw [hbar k x, hG (lIdx β I.Λ m j.1) k x]
+    rw [hbar k x, hG (lIdx β I.Λ m j.val) k x]
   intro k x
   change (I.flux κm m t).mulVec (D (x + latticeShift k)) =
     (I.flux κm m t).mulVec (D x)

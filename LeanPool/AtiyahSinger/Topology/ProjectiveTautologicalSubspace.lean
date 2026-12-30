@@ -63,7 +63,7 @@ def tautologicalSubspaceLineIso (K : Submodule ℂ V) :
         rw [(inducing_pullbackTotalSpaceEmbedding Unit L₀ i).continuous_iff]
         refine hc.fst.prodMk ?_
         apply continuous_induced_rng.mpr
-        exact (i.continuous.comp hc.fst).prodMk (continuous_subtype_val.comp hc.snd) }
+        exact (i.continuous.comp hc.fst).prodMk (continuous_subtypeVal.comp hc.snd) }
   have hf (P : Q) : Function.Bijective (f.linearMap P) := by
     have hi : Function.Injective (f.linearMap P) := by
       intro v w hvw

@@ -402,19 +402,19 @@ private lemma schwartz_timeTranslation_mvt_bound
       _ = |h| * D t := by ring
       _ ≤ |h| * ⨆ s ∈ Set.Icc (0 : ℝ) 1, D s := by
           apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-          have h_bdd : BddAbove (Set.range fun s : ↑(Set.Icc (0 : ℝ) 1) => D s.1) := by
+          have h_bdd : BddAbove (Set.range fun s : ↑(Set.Icc (0 : ℝ) 1) => D s.val) := by
             use (SchwartzMap.seminorm ℝ 0 (n + 1)) f
             rintro _ ⟨⟨s, _⟩, rfl⟩
             have := SchwartzMap.le_seminorm ℝ 0 (n + 1) f (x + s • y)
             simpa only [pow_zero, one_mul] using this
           have : Nonempty ↑(Set.Icc (0 : ℝ) 1) := ⟨⟨0, by simp⟩⟩
-          have h_sSup_le : sSup (∅ : Set ℝ) ≤ ⨆ i : ↑(Set.Icc (0 : ℝ) 1), D i.1 := by
+          have h_sSup_le : sSup (∅ : Set ℝ) ≤ ⨆ i : ↑(Set.Icc (0 : ℝ) 1), D i.val := by
             simp only [Real.sSup_empty]
             apply le_ciSup_of_le h_bdd ⟨0, by simp⟩
             exact norm_nonneg _
           have h_eq :
               (⨆ s ∈ Set.Icc (0 : ℝ) 1, D s) =
-                ⨆ s : ↑(Set.Icc (0 : ℝ) 1), D s.1 :=
+                ⨆ s : ↑(Set.Icc (0 : ℝ) 1), D s.val :=
             cbiSup_eq_ciSup_subtype (p := (· ∈ Set.Icc (0 : ℝ) 1))
               (f := fun s _ => D s) h_bdd h_sSup_le
           rw [h_eq]
@@ -654,14 +654,14 @@ theorem schwartz_timeTranslation_lipschitz_seminorm
             have : Nonempty ↑(Set.Icc (0 : ℝ) 1) := ⟨⟨0, by simp⟩⟩
             -- BddAbove for the original sup
             have h_bdd : BddAbove (Set.range fun t : ↑(Set.Icc (0 : ℝ) 1) =>
-                ‖iteratedFDeriv ℝ (n + 1) f (x + t.1 • y)‖) := by
+                ‖iteratedFDeriv ℝ (n + 1) f (x + t.val • y)‖) := by
               use S_0
               rintro v ⟨⟨t, ht⟩, rfl⟩
               have := SchwartzMap.le_seminorm ℝ 0 (n + 1) f (x + t • y)
               simpa only [pow_zero, one_mul] using this
             -- BddAbove for the product sup
             have h_bdd_prod : BddAbove (Set.range fun t : ↑(Set.Icc (0 : ℝ) 1) =>
-                ‖x‖ ^ k * ‖iteratedFDeriv ℝ (n + 1) f (x + t.1 • y)‖) := by
+                ‖x‖ ^ k * ‖iteratedFDeriv ℝ (n + 1) f (x + t.val • y)‖) := by
               use RHS
               rintro v ⟨⟨t, ht⟩, rfl⟩
               exact h_pointwise t ht
@@ -673,13 +673,14 @@ theorem schwartz_timeTranslation_lipschitz_seminorm
             -- Using Real.mul_iSup_of_nonneg: ‖x‖^k * sup_t A_t = sup_t (‖x‖^k * A_t)
             --
             -- Convert biSup to subtype iSup using cbiSup_eq_ciSup_subtype
-            let F : ↑(Set.Icc (0 : ℝ) 1) → ℝ := fun t => ‖iteratedFDeriv ℝ (n + 1) f (x + t.1 • y)‖
+            let F : ↑(Set.Icc (0 : ℝ) 1) → ℝ := fun t =>
+              ‖iteratedFDeriv ℝ (n + 1) f (x + t.val • y)‖
             have h_biSup_eq : (⨆ t ∈ Set.Icc (0 : ℝ) 1, ‖iteratedFDeriv ℝ (n + 1) f (x + t • y)‖) =
                 ⨆ t : ↑(Set.Icc (0 : ℝ) 1), F t := by
               -- cbiSup_eq_ciSup_subtype converts biSup to subtype iSup
               -- ⨆ i, ⨆ (h : p i), f i h = ⨆ x : Subtype p, f x.1 x.2
               have h_sSup_le : sSup (∅ : Set ℝ) ≤ ⨆ i : ↑(Set.Icc (0 : ℝ) 1),
-                  ‖iteratedFDeriv ℝ (n + 1) f (x + i.1 • y)‖ := by
+                  ‖iteratedFDeriv ℝ (n + 1) f (x + i.val • y)‖ := by
                 simp only [Real.sSup_empty]
                 apply le_ciSup_of_le h_bdd ⟨0, by simp⟩
                 exact norm_nonneg _

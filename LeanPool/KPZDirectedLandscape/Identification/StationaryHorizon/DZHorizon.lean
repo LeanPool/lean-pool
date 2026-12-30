@@ -48,8 +48,8 @@ namespace KPZIdentification.StationaryHorizon
 
 /-- DZ (16): `R_i(x) = B[i → x] - B[i → 0]` for the first `i + 1` paths (`0`-based `i`). -/
 @[expose] noncomputable def dzHorizonFun {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (i : Fin k) (x : ℝ) : ℝ :=
-  dzLPP (fun j : Fin (i + 1) => B (Fin.castLE i.2 j)) x -
-    dzLPP (fun j : Fin (i + 1) => B (Fin.castLE i.2 j)) 0
+  dzLPP (fun j : Fin (i + 1) => B (Fin.castLE i.isLt j)) x -
+    dzLPP (fun j : Fin (i + 1) => B (Fin.castLE i.isLt j)) 0
 
 /-- DZ's stationary-horizon tuple `R = (R_i)` of (16), as continuous paths (junk value `0`
 if `R_i` is not continuous). -/
@@ -182,8 +182,7 @@ theorem dzLPP_eq {k : ℕ} (f : Fin (k + 1) → C(ℝ, ℝ)) (a : Fin (k + 1) �
     (hf : ∀ j, HasSlope (reflectPath (f j)) (a j)) :
     ∃ C : ℝ, ∀ x, dzLPP f x = -iterD k (extSeq fun j => reflectPath (f j)) (-x) + C := by
   obtain ⟨C, hC⟩ := isLUB_dzWeights f a ha hf
-  refine ⟨C, fun x => (hC x).csSup_eq ?_⟩
-  exact ⟨_, fun _ => x, ⟨fun _ _ _ => le_rfl, rfl⟩, rfl⟩
+  exact ⟨C, fun x => (hC x).sSup_eq⟩
 
 /-- **DZ (16) in queueing form**: `R_i = bar(ρ) (D⁽ᵏ⁾(ρB))_i` when the reflected inputs have
 strictly
@@ -191,9 +190,9 @@ increasing slopes. -/
 theorem dzHorizon_eq {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (a : Fin k → ℝ) (ha : StrictMono a)
     (hB : ∀ j, HasSlope (reflectPath (B j)) (a j)) (i : Fin k) :
     dzHorizon B i = reflectCenter (multiclassMap k (fun j => reflectPath (B j)) i) := by
-  set f : Fin (i + 1) → C(ℝ, ℝ) := fun j => B (Fin.castLE i.2 j)
-  obtain ⟨C, hC⟩ := dzLPP_eq f (fun j => a (Fin.castLE i.2 j))
-    (ha.comp (Fin.strictMono_castLE i.2)) fun j => hB _
+  set f : Fin (i + 1) → C(ℝ, ℝ) := fun j => B (Fin.castLE i.isLt j)
+  obtain ⟨C, hC⟩ := dzLPP_eq f (fun j => a (Fin.castLE i.isLt j))
+    (ha.comp (Fin.strictMono_castLE i.isLt)) fun j => hB _
   have hη : iterD i (extSeq fun j => reflectPath (f j)) =
       multiclassMap k (fun j => reflectPath (B j)) i := by
     refine iterD_congr fun j hj => ?_

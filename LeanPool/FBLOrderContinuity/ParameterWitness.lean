@@ -144,7 +144,7 @@ private theorem infinity_compact_majorant [CompleteSpace E] (v : FVL E) :
     have heq : fvlFunction v φ = w (φ.comp M.subtypeL) := by
       rw [← ofFVL_apply Exponent.infinity v φ, ← hw, canonical_map_formulas]
     rw [heq, mul_comm c]
-    exact (hp_apply_abs_le Exponent.infinity w.1 _).trans_eq
+    exact (hp_apply_abs_le Exponent.infinity w.val _).trans_eq
       (congrArg (‖φ.comp M.subtypeL‖ * ·) hwNorm)
   · apply (ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)).mp
     rw [← freeNormExt_eq_norm]
@@ -168,7 +168,7 @@ theorem parameter_compact_majorant [CompleteSpace E]
     ∃ (K : Set E) (h : Free q E), K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K ∧
       (∀ φ, h φ = support K φ) ∧
       (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ < ‖ofFVL q (E := E) v‖ + ε := by
-  rcases lt_or_eq_of_le (le_top : q.1 ≤ ⊤) with hq | hq
+  rcases lt_or_eq_of_le (le_top : q.val ≤ ⊤) with hq | hq
   · exact finite_parameter_compact_majorant q hq v ε hε
   · have heq : q = Exponent.infinity := Subtype.ext hq
     subst q
@@ -191,7 +191,7 @@ private theorem norm_le_of_support_representation (p : Exponent) (K : Set E)
     ‖x‖ = |φ x| := by simpa using (congrArg abs hφx).symm
     _ ≤ support K φ := le_csSup hb (Set.mem_image_of_mem _ hx)
     _ ≤ |h φ| := by rw [← hh]; exact le_abs_self _
-    _ ≤ ‖φ‖ * ‖h‖ := hp_apply_abs_le p h.1 φ
+    _ ≤ ‖φ‖ * ‖h‖ := hp_apply_abs_le p h.val φ
     _ ≤ ‖h‖ := mul_le_of_le_one_left (norm_nonneg _) hφ
 
 /-- Nonsurjectivity of the parameter inclusion yields a nonempty absolutely convex
@@ -343,7 +343,7 @@ theorem compact_support_finite_approximation [CompleteSpace E]
       (∀ n, (B n).Nonempty ∧ (B n : Set E) ⊆ K) ∧
       Tendsto (fun n => ofFVL q (E := E) (finiteSupport (B n))) atTop (𝓝 r) := by
   classical
-  rcases lt_or_eq_of_le (le_top : q.1 ≤ ⊤) with hq | hq
+  rcases lt_or_eq_of_le (le_top : q.val ≤ ⊤) with hq | hq
   · obtain ⟨L, hL, hdom⟩ := summable_global_domination q r
     obtain ⟨hLne, hLa, hLc⟩ := summable_disk_compact q L hL
     have hKL : K ⊆ L := by

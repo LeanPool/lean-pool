@@ -80,7 +80,7 @@ theorem singularCochainCap_mem_subspace_of_small (U A : Set X) (p q : ℕ)
     ((singularSubspaceChains R A).f (p + q) a) = 0 at hzero
   rw [hzero, add_zero]
   -- Ordinary cap naturality supplies a lift of the remaining part on the same subspace.
-  let i : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   refine ⟨singularCochainCap R U p q
     (((singularCochainsFunctor R).map (TopCat.ofHom i).op).f p
       (relativeSingularCochainEquiv R A p φ).val) u, ?_⟩
@@ -93,7 +93,7 @@ def singularLocalizedCap (U A : Set X) (p q : ℕ)
     (relativeSingularCochains R A).X p →ₗ[R] (singularChains R U).X q := by
   let i := (singularSubspaceChains R U).f q
   let : IsSplitMono i := isSplitMono_singularChainsMap_of_injective R
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) Subtype.val_injective q
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) Subtype.val_injective q
   let e := LinearEquiv.ofInjective i.hom ((ModuleCat.mono_iff_injective i).mp inferInstance)
   let cap : (relativeSingularCochains R A).X p →ₗ[R] (singularChains R X).X q :=
     ((LinearMap.applyₗ c).comp (singularCochainCap R X p q)).comp
@@ -110,7 +110,7 @@ theorem singularSubspaceChains_singularLocalizedCap (U A : Set X) (p q : ℕ)
       singularCochainCap R X p q (relativeSingularCochainEquiv R A p φ).val c := by
   let i := (singularSubspaceChains R U).f q
   let : IsSplitMono i := isSplitMono_singularChainsMap_of_injective R
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) Subtype.val_injective q
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) Subtype.val_injective q
   let e := LinearEquiv.ofInjective i.hom ((ModuleCat.mono_iff_injective i).mp inferInstance)
   exact congrArg Subtype.val (e.apply_symm_apply
     ⟨_, singularCochainCap_mem_subspace_of_small R U A p q c hc φ⟩)
@@ -166,7 +166,7 @@ theorem exists_singularLocalizedCap_cycleClass
     (φ : relativeSingularCocycles R A p)
     (w : relativeSingularHomology R ((Subtype.val : U → X) ⁻¹' A) (p + q))
     (hw : relativeSingularHomologyMap R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X))
         (A := (Subtype.val : U → X) ⁻¹' A) (B := A) (fun _ hx ↦ hx) (p + q) w =
       relativeSingularCycleClass R A (p + q) z) :
     ∃ b : singularCycles R U q,
@@ -174,9 +174,9 @@ theorem exists_singularLocalizedCap_cycleClass
       singularCycleClass R U q b = relativeSingularCapProduct R
         ((Subtype.val : U → X) ⁻¹' A) p q
         (relativeSingularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) (fun _ hx ↦ hx) p
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) (fun _ hx ↦ hx) p
           (relativeSingularCocycleClass R A p φ)) w := by
-  let i : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let B := i ⁻¹' A
   let F := relativeSingularChainsMap R i (A := B) (B := A) (fun _ hx ↦ hx)
   let G := (singularCochainDualFunctor R).map F.op

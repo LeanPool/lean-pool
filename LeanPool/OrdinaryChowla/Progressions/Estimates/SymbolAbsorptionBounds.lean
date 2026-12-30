@@ -244,7 +244,7 @@ theorem symbolRationalGrid_inv {σ ι L : Type*} [LieRing L] [LieAlgebra ℚ L] 
   have heq : (fun z => ((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).repr (-g.coord) z) =
       -(fun z => ((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).repr g.coord z) := by
     funext z
-    simp only [map_neg, Finsupp.neg_apply, Pi.neg_apply]
+    simp only [map_neg, neg_apply, Pi.neg_apply]
   rw [heq]
   exact realDenominatorGrid_neg l hg
 
@@ -316,7 +316,7 @@ def SymbolSlowBound {σ ι L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
     (hlayers : ∀ j, F.layer j = Submodule.span ℚ (b '' {i | j ≤ ω i}))
     (w : σ → ℕ) (T : σ → ℝ) (M : ℝ) (g : F.RealPolynomialSymbolGroup w) :
     F.SymbolSlowBound b ω hlayers w T M g⁻¹ ↔ F.SymbolSlowBound b ω hlayers w T M g := by
-  simp only [SymbolSlowBound, NilpotentLieBCHGroup.coord_inv, map_neg, Finsupp.neg_apply, abs_neg]
+  simp only [SymbolSlowBound, NilpotentLieBCHGroup.coord_inv, map_neg, neg_apply, abs_neg]
 
 theorem exists_symbol_slow_product_bound (s a k : ℕ) :
     ∃ C : ℕ, 2 ≤ C ∧
@@ -587,7 +587,7 @@ theorem realPolynomialSymbolBasis_repr_reindex (x : F.RealPolynomialSymbol w)
   | tmul a x =>
     rw [Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul,
       F.polynomialSymbolBasis_repr_reindex b ω hF e hF' w]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem symbolSlowBound_reindex_iff (T : σ → ℝ) (M : ℝ) (g : F.RealPolynomialSymbolGroup w) :
     F.SymbolSlowBound (b.reindex e) (fun k => ω (e.symm k)) hF' w T M g ↔

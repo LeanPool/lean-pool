@@ -40,7 +40,7 @@ theorem norm_le_one_of_latticeAdj {a b : Fin d → ℤ} (h : LatticeAdj d a b) :
 
 theorem norm_le_one_of_edge_mem {e : Edge d} {z z' : Fin d → ℤ} (hz : Edge.Mem z e)
     (hz' : Edge.Mem z' e) : ‖z - z'‖ ≤ 1 := by
-  obtain ⟨a, b, hab, hadj⟩ := e.2
+  obtain ⟨a, b, hab, hadj⟩ := e.property
   unfold Edge.Mem at hz hz'
   rw [hab] at hz hz'
   have hba : LatticeAdj d b a := by

@@ -173,7 +173,7 @@ theorem isGLB_thermalRatio {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
 /-- Lemma 4.3, infimum form: `c_τ = inf_{u > 0} 𝔮_τ(u)` for `0 < τ < 1`. -/
 theorem sInf_thermalRatio {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
     sInf (thermalRatio τ '' Set.Ioi 0) = thermalConst τ :=
-  (isGLB_thermalRatio hτ0 hτ1).csInf_eq (Set.nonempty_Ioi.image _)
+  (isGLB_thermalRatio hτ0 hτ1).sInf_eq
 
 /-- `c_τ ≤ (1 - τ)/τ`, the limit of `𝔮_τ` at `0⁺` (this is the value of `h_τ` at `0`). -/
 theorem thermalConst_le_one_sub_div {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :

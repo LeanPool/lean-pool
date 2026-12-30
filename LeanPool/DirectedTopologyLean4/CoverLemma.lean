@@ -123,7 +123,7 @@ open Set
 lemma mem_unitSquare (t : I × I) : t ∈ UnitSubrectangle zero_lt_one zero_lt_one := by
   unfold UnitSubrectangle
   rw [Fraction.eq_zero, Fraction.eq_one]
-  exact ⟨⟨t.1.2.1, t.1.2.2⟩, ⟨t.2.2.1, t.2.2.2⟩⟩
+  exact ⟨⟨t.1.property.1, t.1.property.2⟩, ⟨t.2.property.1, t.2.property.2⟩⟩
 
 lemma mem_unitSubrectangle {t₀ t₁ : ℝ} {n m i j : ℕ} (hi : i < n.succ) (hj : j < m.succ)
   (ht₀ : t₀ ∈ Icc ((i : ℝ) / ↑(n.succ)) (↑(i + 1) / ↑(n.succ)))

@@ -43,7 +43,8 @@ theorem memLp_one_add_norm_pow_of_gaussian {E : Type*} [NormedAddCommGroup E]
         have hconst : MemLp (fun _ : E => (1 : ℝ)) ((2 * (N + 1) : ℕ) : ENNReal) μ :=
           memLp_const 1
         exact hconst.add hid.norm
-      have hpow := hbase.norm_rpow_div ((N + 1 : ℕ) : ENNReal)
+      have hpow := hbase.norm_rpow_div (q := ((N + 1 : ℕ) : ENNReal))
+        (Or.inr (by positivity)) (ENNReal.natCast_ne_top _)
       have hpow' : MemLp (fun x : E => (1 + ‖x‖) ^ (N + 1 : ℕ)) 2 μ := by
         convert hpow using 1
         · funext x

@@ -343,12 +343,12 @@ theorem sum_of_a_decomp {m : ℤ} {hn : ℕ → ℕ}
   have hsub : ∀ T : ↥(simplexPartition (d := d) m hn),
       ((kuhnCellDomain (T : KuhnCell d)) : Set (Vec d)) ⊆
         ((Book.Ch02.cubeDomain (originCube d m)) : Set (Vec d)) := fun T =>
-    openCarrier_subset_openCubeSet_originCube hstep T.2
+    openCarrier_subset_openCubeSet_originCube hstep T.property
   have hdisj : Pairwise fun T U : ↥(simplexPartition (d := d) m hn) =>
       Disjoint ((kuhnCellDomain (T : KuhnCell d)) : Set (Vec d))
         ((kuhnCellDomain (U : KuhnCell d)) : Set (Vec d)) := by
     intro T U hTU
-    exact ((simplexPartition_pairwiseDisjoint (d := d) (m := m) (hn := hn)) T.2 U.2
+    exact ((simplexPartition_pairwiseDisjoint (d := d) (m := m) (hn := hn)) T.property U.property
       (fun h => hTU (Subtype.ext h))).mono
       (T : KuhnCell d).openCarrier_subset_carrier
       (U : KuhnCell d).openCarrier_subset_carrier

@@ -159,7 +159,7 @@ theorem omitFacetPairs_image_eq_labelledOmitPairs (hX : PolytopeSet X) {σ : Fin
   rw [omitFacetPairs, labelledOmitPairs, ← Nat.card_eq_finsetCard]
   have hf : ∀ p : {p : Face X × Face X // p.1.rank = 4 ∧ p.2.rank = 4 ∧ p.1 ≠ p.2 ∧
       extremePoints ℝ X \ ((p.1 : Set E) ∪ p.2) = σ '' ↑J},
-      (labels σ (p.1.1 : Set E), labels σ (p.1.2 : Set E)) ∈
+      (labels σ (p.val.1 : Set E), labels σ (p.val.2 : Set E)) ∈
         (L ×ˢ L).filter fun st ↦ st.1 ≠ st.2 ∧ Finset.univ \ (st.1 ∪ st.2) = J := by
     rintro ⟨p, h1, h2, hne, hJ⟩
     refine Finset.mem_filter.2 ⟨Finset.mem_product.2

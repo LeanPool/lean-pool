@@ -423,7 +423,7 @@ theorem exists_smoothCosphere_mem [T2Space M] [SecondCountableTopology M] [Compa
     simp only [← eH.continuousLinearMapAt_apply_of_mem ℂ hy, map_sum]
   let hbase : Continuous (fun z : S ↦ z.val.proj) :=
     (FiberBundle.continuous_proj (CotangentModel n) (CotangentFiber (n := n))).comp
-      continuous_subtype_val
+      continuous_subtypeVal
   let R (f : J → C(S, H)) : ContinuousCosphereSymbol (r := r) (q := q) (E := E) (F := F) g :=
     ⟨fun z ↦ ∑ j, (ρ j z.val.proj : ℂ) • inv j z.val.proj (f j z),
       hsum _ hbase (fun j ↦ f j) (fun j ↦ (f j).continuous)⟩
@@ -445,11 +445,11 @@ theorem exists_smoothCosphere_mem [T2Space M] [SecondCountableTopology M] [Compa
       apply continuous_iff_continuousAt.mpr
       intro z
       apply ((eH j).continuousAt ?_).snd.comp
-        (a.property.continuousAt.comp continuous_subtype_val.continuousAt)
+        (a.property.continuousAt.comp continuous_subtypeVal.continuousAt)
       exact (eH j).mem_source.mpr (hρ j z.property)⟩
   choose extension hextension using fun j ↦ extend (incl j) (hincl j) (coords j)
   let original (j : J) : C(S, H) :=
-    (extension j).comp ⟨Subtype.val, continuous_subtype_val⟩
+    (extension j).comp ⟨Subtype.val, continuous_subtypeVal⟩
   -- The partition recovers the very same original dependent section.
   have hRa : R original = a := by
     apply Subtype.ext
@@ -488,7 +488,7 @@ theorem exists_smoothCosphere_mem [T2Space M] [SecondCountableTopology M] [Compa
       (continuous_const : Continuous (fun _ : T ↦ ε)) (fun _ ↦ hε)
   let approx (j : J) : C(S, H) :=
     (⟨smooth j, (smooth j).property.continuous⟩ : C(T, H)).comp
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
   have happrox : R approx ∈ U := by
     apply hball
     rw [Metric.mem_ball, dist_pi_lt_iff hε]

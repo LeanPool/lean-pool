@@ -55,6 +55,82 @@ private theorem linear_variations_agree
   intro t ht
   exact congrArg Prod.snd (heq ht)
 
+private theorem solutionParameterVariation
+    {Q E : Type*}
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Ω : Set (Q × ℝ × E)) (F : Q → ℝ → E → E)
+    (hΩ : IsOpen Ω)
+    (hF : ContDiffOn ℝ ∞ (fun z : Q × ℝ × E ↦ F z.1 z.2.1 z.2.2) Ω)
+    (W : Set (Q × ℝ × E)) (J : Set ℝ) (Φ : (Q × ℝ × E) → ℝ → E)
+    (hJ : IsOpen J)
+    (hinit : ∀ d ∈ W, Φ d d.2.1 = d.2.2)
+    (hmaps : ∀ d ∈ W, ∀ t ∈ J, (d.1, t, Φ d t) ∈ Ω)
+    (hode : ∀ d ∈ W, ∀ t ∈ J, HasDerivAt (Φ d) (F d.1 t (Φ d t)) t)
+    (V : Set (Q × ℝ)) (init : ℝ → Q → E) (hV : IsOpen V)
+    (hVW : ∀ ps ∈ V, (ps.1, ps.2, init ps.2 ps.1) ∈ W)
+    (hψ : ContDiffOn ℝ ∞
+      (fun z : (Q × ℝ) × ℝ ↦ Φ (z.1.1, z.1.2, init z.1.2 z.1.1) z.2) (V ×ˢ J))
+    (ps : Q × ℝ) (hps : ps ∈ V) :
+    let Ψ : Q → ℝ → ℝ → E := fun p s t ↦ Φ (p, s, init s p) t
+    ∀ v : Q,
+      let Z : ℝ → E := fun t ↦ (fderiv ℝ (fun p ↦ Ψ p ps.2 t) ps.1) v
+      Z ps.2 = (fderiv ℝ (init ps.2) ps.1) v ∧
+        ∀ t ∈ J, HasDerivAt Z
+          ((fderiv ℝ (F ps.1 t) (Ψ ps.1 ps.2 t)) (Z t) +
+            (fderiv ℝ (fun p ↦ F p t (Ψ ps.1 ps.2 t)) ps.1) v) t := by
+  dsimp only
+  have hd := hVW ps hps
+  intro v
+  let U : Set Q := {p | (p, ps.2) ∈ V}
+  have hU : IsOpen U := hV.preimage (continuous_id.prodMk continuous_const)
+  have hp : ps.1 ∈ U := hps
+  have hsmooth : ContDiffOn ℝ ∞
+      (fun z : Q × ℝ ↦ Φ (z.1, ps.2, init ps.2 z.1) z.2) (U ×ˢ J) :=
+    hψ.comp ((contDiffOn_fst.prodMk contDiffOn_const).prodMk contDiffOn_snd)
+      (fun z hz ↦ ⟨hz.1, hz.2⟩)
+  constructor
+  · apply congrArg (fun L : Q →L[ℝ] E ↦ L v)
+    apply Filter.EventuallyEq.fderiv_eq
+    filter_upwards [hU.mem_nhds hp] with p hp
+    exact hinit _ (hVW _ hp)
+  · intro t ht
+    let f : Q → E := fun p ↦ Φ (p, ps.2, init ps.2 p) t
+    have hf : DifferentiableAt ℝ f ps.1 := by
+      have htmp := (((hsmooth.contDiffAt (x := (ps.1, t))
+        ((hU.prod hJ).mem_nhds ⟨hp, ht⟩)).differentiableAt (by simp)).hasFDerivAt.comp
+        ps.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) ps.1 t)).differentiableAt
+      exact htmp
+    have hfield := ((hF.contDiffAt (hΩ.mem_nhds (hmaps _ hd t ht))).differentiableAt
+      (by simp)).hasFDerivAt
+    have hDx := hfield.comp (f ps.1)
+      ((hasFDerivAt_const (𝕜 := ℝ) ps.1 (f ps.1)).prodMk
+        ((hasFDerivAt_const (𝕜 := ℝ) t (f ps.1)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (f ps.1))))
+    have hDp := hfield.comp ps.1
+      ((hasFDerivAt_id (𝕜 := ℝ) ps.1).prodMk
+        ((hasFDerivAt_const (𝕜 := ℝ) t ps.1).prodMk (hasFDerivAt_const (𝕜 := ℝ) (f ps.1) ps.1)))
+    have hcomp := hfield.comp ps.1
+      ((hasFDerivAt_id (𝕜 := ℝ) ps.1).prodMk
+        ((hasFDerivAt_const (𝕜 := ℝ) t ps.1).prodMk hf.hasFDerivAt))
+    have hg : HasFDerivAt (fun p ↦ F p t (f p))
+        ((fderiv ℝ (F ps.1 t) (f ps.1)).comp (fderiv ℝ f ps.1) +
+          fderiv ℝ (fun p ↦ F p t (f ps.1)) ps.1) ps.1 := by
+      convert hcomp using 1
+      · rfl
+      ext w
+      dsimp only [Function.comp_def, id_eq] at hDx hDp
+      rw [hDx.fderiv, hDp.fderiv]
+      simp only [add_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.prod_apply, ContinuousLinearMap.id_apply,
+        zero_apply]
+      rw [← map_add]
+      simp
+    have htvar := smoothTimeParameterDerivative U J hU hJ
+      (fun p t ↦ Φ (p, ps.2, init ps.2 p) t)
+      (fun p t ↦ F p t (Φ (p, ps.2, init ps.2 p) t)) hsmooth
+      (fun p hp u hu ↦ hode _ (hVW _ hp) u hu) ps.1 hp t ht _ hg
+    simpa [f] using htvar.clm_apply (hasDerivAt_const t v)
+
 /-- State, parameter and moving-initial-time variations of any supplied smooth solution family.
 
 Source: literature/source/Hilbert16_PowerLowerBound_Proof.tex, §2.4, lines 265–274;
@@ -195,55 +271,8 @@ theorem smoothSolutionVariations
   have hd := hVW ps hps
   have hsJ := htime _ hd
   constructor
-  · intro v
-    let U : Set Q := {p | (p, ps.2) ∈ V}
-    have hU : IsOpen U := hV.preimage (continuous_id.prodMk continuous_const)
-    have hp : ps.1 ∈ U := hps
-    have hsmooth : ContDiffOn ℝ ∞
-        (fun z : Q × ℝ ↦ Φ (z.1, ps.2, init ps.2 z.1) z.2) (U ×ˢ J) :=
-      hψ.comp ((contDiffOn_fst.prodMk contDiffOn_const).prodMk contDiffOn_snd)
-        (fun z hz ↦ ⟨hz.1, hz.2⟩)
-    constructor
-    · apply congrArg (fun L : Q →L[ℝ] E ↦ L v)
-      apply Filter.EventuallyEq.fderiv_eq
-      filter_upwards [hU.mem_nhds hp] with p hp
-      exact hinit _ (hVW _ hp)
-    · intro t ht
-      let f : Q → E := fun p ↦ Φ (p, ps.2, init ps.2 p) t
-      have hf : DifferentiableAt ℝ f ps.1 := by
-        have htmp := (((hsmooth.contDiffAt (x := (ps.1, t))
-          ((hU.prod hJ).mem_nhds ⟨hp, ht⟩)).differentiableAt (by simp)).hasFDerivAt.comp
-          ps.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) ps.1 t)).differentiableAt
-        exact htmp
-      have hfield := ((hF.contDiffAt (hΩ.mem_nhds (hmaps _ hd t ht))).differentiableAt
-        (by simp)).hasFDerivAt
-      have hDx := hfield.comp (f ps.1)
-        ((hasFDerivAt_const (𝕜 := ℝ) ps.1 (f ps.1)).prodMk
-          ((hasFDerivAt_const (𝕜 := ℝ) t (f ps.1)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (f ps.1))))
-      have hDp := hfield.comp ps.1
-        ((hasFDerivAt_id (𝕜 := ℝ) ps.1).prodMk
-          ((hasFDerivAt_const (𝕜 := ℝ) t ps.1).prodMk (hasFDerivAt_const (𝕜 := ℝ) (f ps.1) ps.1)))
-      have hcomp := hfield.comp ps.1
-        ((hasFDerivAt_id (𝕜 := ℝ) ps.1).prodMk
-          ((hasFDerivAt_const (𝕜 := ℝ) t ps.1).prodMk hf.hasFDerivAt))
-      have hg : HasFDerivAt (fun p ↦ F p t (f p))
-          ((fderiv ℝ (F ps.1 t) (f ps.1)).comp (fderiv ℝ f ps.1) +
-            fderiv ℝ (fun p ↦ F p t (f ps.1)) ps.1) ps.1 := by
-        convert hcomp using 1
-        · rfl
-        ext w
-        dsimp only [Function.comp_def, id_eq] at hDx hDp
-        rw [hDx.fderiv, hDp.fderiv]
-        simp only [add_apply, ContinuousLinearMap.comp_apply,
-          ContinuousLinearMap.prod_apply, ContinuousLinearMap.id_apply,
-          zero_apply]
-        rw [← map_add]
-        simp
-      have htvar := smoothTimeParameterDerivative U J hU hJ
-        (fun p t ↦ Φ (p, ps.2, init ps.2 p) t)
-        (fun p t ↦ F p t (Φ (p, ps.2, init ps.2 p) t)) hsmooth
-        (fun p hp u hu ↦ hode _ (hVW _ hp) u hu) ps.1 hp t ht _ hg
-      simpa [f] using htvar.clm_apply (hasDerivAt_const t v)
+  · exact solutionParameterVariation Ω F hΩ hF W J Φ hJ hinit hmaps hode
+      V init hV hVW hψ ps hps
   · let U : Set ℝ := {s | (ps.1, s) ∈ V}
     let ψ : ℝ → ℝ → E := fun s t ↦ Φ (ps.1, s, init s ps.1) t
     let j : ℝ → E := fun s ↦ init s ps.1

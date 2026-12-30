@@ -33,7 +33,7 @@ variable {k : ℕ} {β : ℝ} [Fact (0 < β)] {n : ℕ} {u : Fin (k + 2) → ℤ
   {hlog : 1 < Real.log β}
 
 theorem envWalk_eq_fn {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν)
-    (δ : CycData ℕ (k + 2)) : envWalk ν δ = (envPath ν δ).1.fn := by
+    (δ : CycData ℕ (k + 2)) : envWalk ν δ = (envPath ν δ).val.fn := by
   funext s
   unfold envWalk
   rw [ite_eq_left hν]
@@ -58,19 +58,19 @@ theorem step_A (ν ν' : Measure (CycS ℕ (k + 2) β)) (hν : CycGood ν) (hν'
   set pT := envPath ν δ with hpT
   set pF := envPath ν' δ with hpF
   set A : Set (Fin (k + 2) → ℤ) := {0} ∪ escVisNbr n u b hlog ν m with hA
-  have hyF : envWalk ν' δ = pF.1.fn := envWalk_eq_fn hν' δ
-  have hyT : envWalk ν δ = pT.1.fn := envWalk_eq_fn hν δ
+  have hyF : envWalk ν' δ = pF.val.fn := envWalk_eq_fn hν' δ
+  have hyT : envWalk ν δ = pT.val.fn := envWalk_eq_fn hν δ
   rw [hyF] at hJ hcouple
   rw [hyT] at hcouple
-  have hRC : IsRCPath pF.1.fn := fun t => pF.1.rc t
+  have hRC : IsRCPath pF.val.fn := fun t => pF.val.rc t
   have h4 : (0 : ℝ) ≤ 4 ^ n := by positivity
   have hCr := forall_of_not_exists_qSet hRC (bot_le : (0 : ℝ≥0) ≤ _)
     (P := fun v => v ∈ A) hJ.2.2.1
   have hdisj := disjoint_region ν hm δ pF (tn ((4 : ℝ) ^ n))
     (fun s hs hmem => hCr s bot_le hs (subset_union_right hmem))
   have hag := hcouple _ hdisj
-  have hJT : EsJ n m₁ (escJ n) (escIstar n (escJ n)) u (m + 1) A pT.1.fn := by
-    refine (EsJ_congr hjn (y := pF.1.fn) (y' := pT.1.fn) ?_).1 hJ
+  have hJT : EsJ n m₁ (escJ n) (escIstar n (escJ n)) u (m + 1) A pT.val.fn := by
+    refine (EsJ_congr hjn (y := pF.val.fn) (y' := pT.val.fn) ?_).1 hJ
     intro q hq
     exact hag q (le_tn_of_coe_le h4 hq)
   subst hδ

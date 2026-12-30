@@ -70,7 +70,7 @@ theorem Transducer.next_pos_mono {b ℓ : ℕ} (M : Transducer b ℓ)
     (h : M.next x c = some d) (j : Fin ℓ) :
     c.pos j ≤ d.pos j := by
   unfold Transducer.next at h
-  cases hs : M.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [hs] at h
   | some r =>
@@ -108,7 +108,7 @@ theorem Transducer.next_out_prefix {b ℓ : ℕ} (M : Transducer b ℓ)
     {x : Fin ℓ → ℕ → Fin b} {c d : Config M}
     (h : M.next x c = some d) : c.out <+: d.out := by
   unfold Transducer.next at h
-  cases hs : M.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [hs] at h
   | some r =>
@@ -149,15 +149,15 @@ theorem Transducer.next_primary_suffix_congr {b : ℕ} (M : Transducer b 2)
     (htail : ∀ i, c.pos 0 ≤ i → x i = x' i) :
     M.next (input2 x y) c = M.next (input2 x' y) c := by
   have hread :
-      (fun i : ↥(M.mask c.state) => input2 x y i.1 (c.pos i.1)) =
-        (fun i => input2 x' y i.1 (c.pos i.1)) := by
+      (fun i : ↥(M.mask c.state) => input2 x y i.val (c.pos i.val)) =
+        (fun i => input2 x' y i.val (c.pos i.val)) := by
     funext i
-    have hv : i.1.val = 0 ∨ i.1.val = 1 := by omega
+    have hv : i.val.val = 0 ∨ i.val.val = 1 := by omega
     rcases hv with hv | hv
-    · have hidx : i.1 = (0 : Fin 2) := Fin.ext hv
+    · have hidx : i.val = (0 : Fin 2) := Fin.ext hv
       have hletter := htail (c.pos 0) le_rfl
       simp [input2, hidx, hletter]
-    · have hidx : i.1 = (1 : Fin 2) := Fin.ext hv
+    · have hidx : i.val = (1 : Fin 2) := Fin.ext hv
       simp [input2, hidx]
   unfold Transducer.next
   rw [hread]
@@ -470,15 +470,15 @@ theorem acceptedPrefixRecord_injective {b : ℕ} (C : Transducer b 2)
         M ≤ c.pos 0 → c.pos 1 ≤ K * c.pos 0)
     (hn : M ≤ n) :
     Function.Injective (fun u : {u // u ∈ acceptedPrefixes C y n N} =>
-      acceptedPrefixRecord C y K M n N hn hrate u.1 u.2) := by
+      acceptedPrefixRecord C y K M n N hn hrate u.val u.property) := by
   intro u v hrec
-  let w := chooseAcceptedPrefixData C y n N u.1 u.2
-  let w' := chooseAcceptedPrefixData C y n N v.1 v.2
+  let w := chooseAcceptedPrefixData C y n N u.val u.property
+  let w' := chooseAcceptedPrefixData C y n N v.val v.property
   have hstate : w.config.state = w'.config.state := congrArg Prod.fst hrec
   have hpos₁ : w.config.pos 1 = w'.config.pos 1 :=
     congrArg (fun r => r.2.1.val) hrec
   have hout : w.config.out = w'.config.out :=
-    congrArg (fun r => r.2.2.1) hrec
+    congrArg (fun r => r.2.2.val) hrec
   have hpos₀ : w.config.pos 0 = w'.config.pos 0 :=
     w.primary.trans w'.primary.symm
   have hpos : w.config.pos = w'.config.pos := by
@@ -490,12 +490,12 @@ theorem acceptedPrefixRecord_injective {b : ℕ} (C : Transducer b 2)
     calc w.config = ⟨w.config.state, w.config.pos, w.config.out⟩ := rfl
       _ = ⟨w'.config.state, w'.config.pos, w'.config.out⟩ := by rw [hstate, hpos, hout]
       _ = w'.config := rfl
-  let x'' := splicePrefix v.1 w.stream
+  let x'' := splicePrefix v.val w.stream
   have hpref : ∀ i, i < w.config.pos 0 → w'.stream i = x'' i := by
     intro i hi
     have hi' : i < n := by simpa [w.primary] using hi
     calc
-      w'.stream i = v.1 ⟨i, hi'⟩ := by
+      w'.stream i = v.val ⟨i, hi'⟩ := by
         simpa using w'.prefix_eq (⟨i, hi'⟩ : Fin n)
       _ = x'' i := by simp [x'', hi']
   have htail : ∀ i, w.config.pos 0 ≤ i → w.stream i = x'' i := by
@@ -527,9 +527,9 @@ theorem acceptedPrefixRecord_injective {b : ℕ} (C : Transducer b 2)
   apply Subtype.ext
   funext i
   calc
-    u.1 i = w.stream i := (w.prefix_eq i).symm
+    u.val i = w.stream i := (w.prefix_eq i).symm
     _ = x'' i := congrFun hstream i
-    _ = v.1 i := by simp [x'', i.isLt]
+    _ = v.val i := by simp [x'', i.isLt]
 
 open Classical in
 /-- The accepted primary prefixes inject into the finite record set.
@@ -546,17 +546,17 @@ theorem acceptedPrefixes_ncard_le {b : ℕ} (hb : 2 ≤ b) (C : Transducer b 2)
   let A : Finset (Fin n → Fin b) :=
     Finset.univ.filter (fun u => u ∈ acceptedPrefixes C y n N)
   let f : {u // u ∈ A} → {u // u ∈ acceptedPrefixes C y n N} :=
-    fun u => ⟨u.1, (Finset.mem_filter.mp u.2).2⟩
+    fun u => ⟨u.val, (Finset.mem_filter.mp u.property).2⟩
   let components : {u // u ∈ A} →
       Fin C.size × (Fin (K * n + 1) × ShortOutput b N) :=
-    fun u => acceptedPrefixRecord C y K M n N hn hrate (f u).1 (f u).2
+    fun u => acceptedPrefixRecord C y K M n N hn hrate (f u).val (f u).property
   have hrecinj := acceptedPrefixRecord_injective C hC y K M n N hrate hn
   have hcomp : Function.Injective components := by
     intro u v huv
     apply Subtype.ext
     have hrecord :
-        acceptedPrefixRecord C y K M n N hn hrate (f u).1 (f u).2 =
-          acceptedPrefixRecord C y K M n N hn hrate (f v).1 (f v).2 := by
+        acceptedPrefixRecord C y K M n N hn hrate (f u).val (f u).property =
+          acceptedPrefixRecord C y K M n N hn hrate (f v).val (f v).property := by
       simpa [components] using huv
     have hval := congrArg Subtype.val (hrecinj hrecord)
     exact hval

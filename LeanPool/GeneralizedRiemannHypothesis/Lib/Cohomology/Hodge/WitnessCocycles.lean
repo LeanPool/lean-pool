@@ -29,7 +29,7 @@ noncomputable section
 
 section
 
-open CategoryTheory NatTrans Function FreeAbelianGroup AddCommGrpCat ShortComplex QuotientAddGroup
+open CategoryTheory NatTrans Function FreeAddCommGroup AddCommGrpCat ShortComplex QuotientAddGroup
 variable {C} [Category C] {F M N : C ⥤ Ab} {Y : C ⥤ Type 1} (A : C) (α : M ⟶ N) (U : Subfunctor Y)
 
 /-- For maps s_A: Y(A) → F(A) natural in A, the morphism Z[Y] → F sending [y] to s_A(y). -/
@@ -100,7 +100,7 @@ end
 
 attribute [-simp] zsmul_eq_mul Even.neg_pow map_smul
 
-open CategoryTheory MonoidalCategory Abelian.Ext FreeAbelianGroup QuotientAddGroup Fin ShortComplex
+open CategoryTheory MonoidalCategory Abelian.Ext FreeAddCommGroup QuotientAddGroup Fin ShortComplex
   abCoker H freeAb
 variable {C} [Category C] {m n} {V L : C ⥤ _} (R : Subfunctor (V ⊗ L))
 
@@ -108,24 +108,25 @@ variable {C} [Category C] {m n} {V L : C ⥤ _} (R : Subfunctor (V ⊗ L))
 /-- For R ⊂ V × L, the functor of points with m witnesses: tuples (x, l_1, …, l_m) with every
 (x, l_i) in R. -/
 def witnessed (m : ℕ) : C ⥤ Type _ := .mk ({t : _ × (Fin m → _) // ∀ i, (t.1, t.2 i) ∈ R ·})
-  fun f ↦ ↾fun t ↦ ⟨(V.map f t.1.1, _), (R.map f <| t.2 ·)⟩
+  fun f ↦ ↾fun t ↦ ⟨(V.map f t.val.1, _), (R.map f <| t.property ·)⟩
 
 namespace witnessed
 
 /-- For g: Fin m → Fin n, the natural map (x, l) ↦ (x, l∘g) from points with n witnesses to
 points with m witnesses. -/
 def reindexWitness (g : Fin m → Fin n) :
-  witnessed R n ⟶ witnessed R m where app _ := ↾(⟨(_, _ ∘ g), ·.2 ∘' g⟩)
+  witnessed R n ⟶ witnessed R m where app _ := ↾(⟨(_, _ ∘ g), ·.property ∘' g⟩)
 
 /-- The boundary map from the free abelian group on points with m + 1 witnesses to that on
 points with m: the alternating sum of omissions of one witness. -/
-def boundary m := ∑ j, (-1) ^ j.1 • freeAb.map (reindexWitness R (@succAbove m j))
+def boundary m := ∑ j, (-1) ^ j.val • freeAb.map (reindexWitness R (@succAbove m j))
 
 /-- The map induced by the boundary, from chains with m + 1 witnesses modulo boundaries to
 chains with m witnesses. -/
 def cokerBoundary m := desc (α :=
   boundary ..) (boundary R m) (m.casesOn (by simpa [boundary, add_neg_eq_zero] using freeAb.hom_ext)
-  (AlgebraicTopology.AlternatingFaceMapComplex.d_squared (.mk _ (reindexWitness R ·.1) ⋙ freeAb)))
+  (AlgebraicTopology.AlternatingFaceMapComplex.d_squared
+      (.mk _ (reindexWitness R ·.unop) ⋙ freeAb)))
 
 /-- The natural isomorphism from the functor of points with zero witnesses for R to V that
 forgets the empty tuple of witnesses. -/
@@ -134,16 +135,16 @@ def noWitness : witnessed R 0 ≅ V := NatIso.ofComponents fun _ ↦ Equiv.toIso
 
 variable {R}
 
-lemma proj_boundary_of_eq_zero {A t} : (∃ l, (t.1.1, l) ∈ R A) → π (boundary R 0) A (of t) = 0 :=
+lemma proj_boundary_of_eq_zero {A t} : (∃ l, (t.val.1, l) ∈ R A) → π (boundary R 0) A (of t) = 0 :=
   fun ⟨l, h⟩ ↦ by
-    let witness : (witnessed R 1).obj A := ⟨(t.1.1, fun _ ↦ l), fun _ ↦ h⟩
+    let witness : (witnessed R 1).obj A := ⟨(t.val.1, fun _ ↦ l), fun _ ↦ h⟩
     apply (eq_zero_iff _).2
     refine ⟨of witness, ?_⟩
     change (boundary R 0) A (of witness) = of t
     rw [show boundary R 0 = freeAb.map (reindexWitness R (Fin.succAbove (0 : Fin 1))) by
       simp [boundary]]
     exact (freeAb.map_of _ _ witness).trans
-      (congrArg FreeAbelianGroup.of (Subtype.ext (Prod.ext rfl (Subsingleton.elim _ _))))
+      (congrArg FreeAddCommGroup.of (Subtype.ext (Prod.ext rfl (Subsingleton.elim _ _))))
 
 /-- Write C_m for the functor of free abelian groups on points with m witnesses for R, and ∂ for
 the alternating sum of omissions. Then 0 → C_{m+1}/∂C_{m+2} → C_m → C_m/∂C_{m+1} → 0, with
@@ -152,60 +153,60 @@ lemma shortExact_cokerBoundary : ∃ w, ShortExact ⟨cokerBoundary R m, π (bou
   refine shortExact_of_app ?_ (fun _ _ ↦ (eq_zero_iff _).trans (.symm exists_mk))
     (fun _ ↦ mk_surjective)
   intro A
-  let chains (n : ℕ) := FreeAbelianGroup ((witnessed R n).obj A)
+  let chains (n : ℕ) := FreeAddCommGroup ((witnessed R n).obj A)
   let differential (n : ℕ) : chains (n + 1) →+ chains n := ((boundary R n).app A).hom
   let prepend (n : ℕ) (t : (witnessed R n).obj A)
-      (h : ∃ l, (t.1.1, l) ∈ R A) : (witnessed R (n + 1)).obj A :=
-    ⟨(t.1.1, cons h.choose t.1.2), cases h.choose_spec t.2⟩
+      (h : ∃ l, (t.val.1, l) ∈ R A) : (witnessed R (n + 1)).obj A :=
+    ⟨(t.val.1, cons h.choose t.val.2), cases h.choose_spec t.property⟩
   let c (n : ℕ) : chains n →+ chains (n + 1) :=
     lift fun t : (witnessed R n).obj A ↦ ∑ᶠ h, of (prepend n t h)
-  have prepend_basis (n : ℕ) (t : (witnessed R n).obj A) (h : ∃ l, (t.1.1, l) ∈ R A) :
+  have prepend_basis (n : ℕ) (t : (witnessed R n).obj A) (h : ∃ l, (t.val.1, l) ∈ R A) :
       c n (of t) = of (prepend n t h) := by
     change (lift fun u : (witnessed R n).obj A ↦ ∑ᶠ h, of (prepend n u h)) (of t) = _
-    rw [FreeAbelianGroup.lift_apply_of]
+    rw [FreeAddCommGroup.lift_apply_of]
     exact finsum_eq_single (fun p ↦ of (prepend n t p)) h fun p ne ↦
       (ne (Subsingleton.elim _ _)).elim
   have differential_basis (n : ℕ) (t : (witnessed R (n + 1)).obj A) :
       differential n (of t) =
-        ∑ j : Fin (n + 1), (-1 : ℤ) ^ j.1 • of (reindexWitness R j.succAbove A t) := by
+        ∑ j : Fin (n + 1), (-1 : ℤ) ^ j.val • of (reindexWitness R j.succAbove A t) := by
     change (boundary R n) A (of t) = _
     calc
-      _ = ∑ j : Fin (n + 1), (((-1 : ℤ) ^ j.1) • freeAb.map
+      _ = ∑ j : Fin (n + 1), (((-1 : ℤ) ^ j.val) • freeAb.map
           (reindexWitness R j.succAbove)) A (of t) := sum_app_apply
       _ = _ := by
         apply Finset.sum_congr rfl
         intro j _
         rw [NatTrans.app_zsmul]
-        change ((-1 : ℤ) ^ j.1) • freeAb.map (reindexWitness R j.succAbove) A (of t) = _
-        exact congrArg (((-1 : ℤ) ^ j.1) • ·) (freeAb.map_of (reindexWitness R j.succAbove) A t)
+        change ((-1 : ℤ) ^ j.val) • freeAb.map (reindexWitness R j.succAbove) A (of t) = _
+        exact congrArg (((-1 : ℤ) ^ j.val) • ·) (freeAb.map_of (reindexWitness R j.succAbove) A t)
   let q := QuotientAddGroup.mk' (differential (m + 1)).range
   have identity : q.comp ((c m).comp (differential m)) = q := by
     apply lift_ext
     intro t
     erw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, eq_iff_sub_mem]
     use -c (m + 1) (of t)
-    have hasWitness : ∃ l, (t.1.1, l) ∈ R A := ⟨_, t.2 0⟩
+    have hasWitness : ∃ l, (t.val.1, l) ∈ R A := ⟨_, t.property 0⟩
     let u := prepend (m + 1) t hasWitness
     have zeroFace : reindexWitness R (Fin.succAbove (0 : Fin (m + 2))) A u = t := by
       apply Subtype.ext
       refine Prod.ext rfl (funext fun i ↦ ?_)
-      change @Fin.cons _ (fun _ ↦ L.obj A) hasWitness.choose t.1.2
-          ((0 : Fin (m + 2)).succAbove i) = t.1.2 i
+      change @Fin.cons _ (fun _ ↦ L.obj A) hasWitness.choose t.val.2
+          ((0 : Fin (m + 2)).succAbove i) = t.val.2 i
       simp
     have witnessOfFace (j : Fin (m + 1)) :
-        ∃ l, ((reindexWitness R j.succAbove A t).1.1, l) ∈ R A := hasWitness
+        ∃ l, ((reindexWitness R j.succAbove A t).val.1, l) ∈ R A := hasWitness
     have succFace (j : Fin (m + 1)) : reindexWitness R j.succ.succAbove A u =
         prepend m (reindexWitness R j.succAbove A t) (witnessOfFace j) := by
       apply Subtype.ext
       refine Prod.ext rfl (funext fun i ↦ ?_)
-      change @Fin.cons _ (fun _ ↦ L.obj A) hasWitness.choose t.1.2 (j.succ.succAbove i) =
-        @Fin.cons _ (fun _ ↦ L.obj A) (witnessOfFace j).choose (t.1.2 ∘ j.succAbove) i
+      change @Fin.cons _ (fun _ ↦ L.obj A) hasWitness.choose t.val.2 (j.succ.succAbove i) =
+        @Fin.cons _ (fun _ ↦ L.obj A) (witnessOfFace j).choose (t.val.2 ∘ j.succAbove) i
       refine Fin.cases ?_ (fun i ↦ ?_) i
       · simp only [Fin.succ_succAbove_zero, Fin.cons_zero]
         rfl
       · simp
     rw [map_neg, prepend_basis _ _ hasWitness, differential_basis, differential_basis, map_sum]
-    change -(∑ j : Fin (m + 2), (-1 : ℤ) ^ j.1 • of (reindexWitness R j.succAbove A u)) = _
+    change -(∑ j : Fin (m + 2), (-1 : ℤ) ^ j.val • of (reindexWitness R j.succAbove A u)) = _
     rw [Fin.sum_univ_succ]
     simp only [Fin.val_zero, pow_zero, one_zsmul, zeroFace, Fin.val_succ, pow_succ, mul_neg,
       mul_one, neg_zsmul, succFace, map_zsmul, prepend_basis _ _ (witnessOfFace _)]
@@ -221,7 +222,8 @@ variable {U : Subfunctor V} (hU : ∀ A, ∀ x ∈ U A, ∃ l, (x, l) ∈ R _) {
 /-- If every point of U ⊂ V has a witness, the map x ↦ [x] from ℤ[V]/ℤ[U] to chains with no
 witness modulo boundaries. -/
 def fromRel : relFreeAb U ⟶ abCoker (boundary R 0) :=
-  desc (freeAb.map (noWitness R).2 ≫ π _) (hom_ext (proj_boundary_of_eq_zero <| hU · _ ·.2))
+  desc (freeAb.map (noWitness R).inv ≫ π _) (hom_ext (proj_boundary_of_eq_zero <| hU · _
+      ·.property))
 
 /-- The additive map sending a cocycle, a map to F from chains with n witnesses modulo
 boundaries, to its class in Ext^n(ℤ[V]/ℤ[U], F). -/
@@ -245,13 +247,14 @@ lemma exists_map_extClass_comp {S T} (h : ShortExact S) (k : ShortExact T) (β :
 
 lemma map_cocycleClass Φ [IsExactFunctor Φ] (β : Φ F ⟶ F') {α} (q : ∀ _, _ ⟶ Φ (freeAb _)) (h₀ :
   ∀ A x, (α ≫ Φ.map (fromRel hU)) A (relFreeAb.mk U' x) = (q 0 ≫ Φ.map (π _)) A
-  (of ((noWitness _).2 A x))) (h : ∀ m n g, freeAb.map (reindexWitness R' g) ≫ q m =
+  (of ((noWitness _).inv A x))) (h : ∀ m n g, freeAb.map (reindexWitness R' g) ≫ q m =
   q n ≫ Φ.map (freeAb.map (reindexWitness R g))) y : ∃ y', π _ ≫ y' = q n ≫ Φ.map (π _ ≫ y) ≫ β ∧
   .map _ α n (push _ β n ((cocycleClass hU y).mapExactFunctor Φ)) = cocycleClass hU' y' :=
   have h m := (by simp [boundary, Preadditive.sum_comp, Preadditive.comp_sum, h] :
-    boundary .. ≫ q m = q _ ≫ Φ.map (boundary ..)).trans (_ ≫= Φ.4 (π _) (cokerBoundary ..))
+    boundary .. ≫ q m = q _ ≫ Φ.map (boundary ..)).trans (_ ≫= Φ.map_comp (π _) (cokerBoundary ..))
   let k m :=
-    abCoker.desc (q m ≫ Φ.map (π _)) (by simp [reassoc_of% h, ← Φ.4, shortExact_cokerBoundary.1])
+    abCoker.desc (q m ≫ Φ.map (π _)) (by
+        simp [reassoc_of% h, ← Φ.map_comp, shortExact_cokerBoundary.1])
   ⟨k n ≫ Φ.map y ≫ β, by aesop, by simpa using congrArg (push ..) (n.rec (by simpa using (congrArg
     mk₀ relFreeAb.hom_ext)) fun n _ ↦ by simp_all [← comp_assoc (h₁₂ :=
           n.zero_add), shortExact_cokerBoundary.2.extClass_naturality
@@ -259,11 +262,13 @@ lemma map_cocycleClass Φ [IsExactFunctor Φ] (β : Φ F ⟶ F') {α} (q : ∀ _
     rfl⟩] : .map _ α n ((cocycleClass hU (𝟙 _)).mapExactFunctor Φ) = cocycleClass hU' (k n))⟩
 
 lemma pull_cocycleClass (c : Comparison F F') (u : _ ⟶ _ ⋙ V) (v : _ ⟶ _ ⋙ L) (h : ∀ A, ∀ x ∈ R' A,
-  (u A x.1, v A x) ∈ R _) {y : _ ⟶ F} {y'} (e : ∀ A t, c.coeffHom A ((π _ ≫ y) _ (of ⟨(u A t.1.1,
-  _), h A _ ∘' t.2⟩)) = (π _ ≫ y') A (of t)) {α} (hα : ∀ A x, α A (relFreeAb.mk U' x) = relFreeAb.mk
+  (u A x.1, v A x) ∈ R _) {y : _ ⟶ F} {y'} (e : ∀ A t, c.coeffHom A ((π _ ≫ y) _ (of ⟨(u A t.val.1,
+  _), h A _ ∘' t.property⟩)) = (π _ ≫ y') A (of t)) {α} (hα : ∀ A x, α A (relFreeAb.mk U' x) =
+  relFreeAb.mk
   U (u A x)) : c.pull α n (cocycleClass hU y) = cocycleClass hU' y' := have ⟨_, a, b⟩ :=
     (map_cocycleClass hU hU' (restrictAlong _) c.coeffHom (fun _ ↦ freeAbMap ⟨fun A ↦ ↾fun t ↦ ⟨(u A
-    t.1.1, _), h A _ ∘' t.2⟩, by intros; ext; congrm ⟨($(u.2 _) _, fun _ ↦ $(v.2 _) (_, _)), _⟩⟩)
+    t.val.1, _), h A _ ∘' t.property⟩, by
+    intros; ext; congrm ⟨($(u.naturality _) _, fun _ ↦ $(v.naturality _) (_, _)), _⟩⟩)
     (hα · · |> congrArg _ |>.trans congr(⟦of ⟨⟨_, $(funext nofun)⟩, _⟩⟧)) (fun _ _ _ ↦ hom_ext) y)
   (cancel_epi _).1 (a.trans hom_ext) ▸ b
 

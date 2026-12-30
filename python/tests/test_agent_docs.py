@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import fnmatch
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -118,3 +120,57 @@ def test_python_ci_still_skips_content_only_changes() -> None:
     selector = re.search(r"grep -Eq '([^']+)'", scope).group(1)
     for path in ("LeanPool/Example/Basic.lean", "LeanPool/projects/example.yaml"):
         assert not re.search(selector, path), path
+
+
+@pytest.mark.parametrize(
+    ("answers", "generated", "pushed"),
+    [
+        (["0"], 1, True),
+        (["2", "failed", "1", "0"], 1, True),
+        # Queued while the generators ran.
+        (["0", "1", "0"], 2, True),
+        (["3"], 0, False),
+    ],
+)
+def test_the_daily_refresh_never_interrupts_the_merge_queue(
+    tmp_path: Path, answers: list[str], generated: int, pushed: bool
+) -> None:
+    """Its push restarts every queued group, so a busy queue puts it off."""
+    publisher = yaml.safe_load((WORKFLOWS / "docs-publish.yml").read_text())
+    commit = publisher["jobs"]["metadata"]["steps"][-1]
+    assert commit["name"] == "Commit generated metadata"
+    # Each call takes the next answer; the last one stays.
+    (tmp_path / "answers").write_text("\n".join(answers) + "\n")
+    commands = {
+        "gh": 'answer=$(head -n 1 "$ANSWERS")\n'
+        '[ "$(wc -l < "$ANSWERS")" -eq 1 ] || sed -i.old 1d "$ANSWERS"\n'
+        '[ "$answer" != failed ] || exit 1\n'
+        'echo "$answer"\n',
+        "git": 'echo "$1" >> "$CALLS"\n'
+        'case "$*" in "diff --name-only") echo README.md;; '
+        '"diff --quiet") exit 1;; esac\n',
+        "make": "exit 0\n",
+        "sleep": "exit 0\n",
+        "uv": "exit 0\n",
+    }
+    for name, body in commands.items():
+        (tmp_path / name).write_text(f"#!/bin/sh\n{body}")
+        (tmp_path / name).chmod(0o755)
+    calls = tmp_path / "calls"
+    (tmp_path / "python").mkdir()
+    script = commit["run"].replace("SECONDS + 10800", "SECONDS + 2")
+    assert script != commit["run"]
+    subprocess.run(
+        ["bash", "-c", script],
+        cwd=tmp_path,
+        env={
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "GITHUB_REPOSITORY": "LeanPool/lean-pool",
+            "ANSWERS": str(tmp_path / "answers"),
+            "CALLS": str(calls),
+        },
+        check=True,
+    )
+    made = calls.read_text().splitlines()
+    assert made.count("commit") == generated
+    assert made.count("push") == pushed

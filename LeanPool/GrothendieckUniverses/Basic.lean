@@ -88,7 +88,7 @@ theorem sdiff_mem (hx : x ∈ U) : x \ y ∈ U :=
 
 /-- A universe is closed under unions `⋃₀`. -/
 theorem sUnion_mem (hx : x ∈ U) : ⋃₀ x ∈ U := by
-  have := hU.iUnion_mem x hx (fun i => i.1) fun i => hU.mem_of_mem hx i.2
+  have := hU.iUnion_mem x hx (fun i => i.val) fun i => hU.mem_of_mem hx i.property
   convert this using 1
   ext z
   simp [mem_sUnion, mem_iUnion]
@@ -99,7 +99,7 @@ theorem union_mem (hx : x ∈ U) (hy : y ∈ U) : x ∪ y ∈ U := by
   have hI : powerset {(∅ : ZFSet.{u})} ∈ U :=
     hU.powerset_mem _ (hU.singleton_mem _ hU.empty_mem)
   classical
-  have := hU.iUnion_mem _ hI (fun i => if i.1 = ∅ then x else y) fun i => by
+  have := hU.iUnion_mem _ hI (fun i => if i.val = ∅ then x else y) fun i => by
     split_ifs <;> assumption
   convert this using 1
   ext z

@@ -194,7 +194,7 @@ theorem sum_letter_dist (w : Word) :
       apply Finset.sum_eq_zero
       intro k _
       rw [ite_eq_right]
-      intro e; apply h; rw [e]; exact k.2
+      intro e; apply h; rw [e]; exact k.isLt
 
 /-- The stabilizer decisions, hence the decision of a challenge, agree where the words'
 permutations do. -/

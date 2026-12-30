@@ -38,9 +38,9 @@ theorem powPatch_local_estimates (A a d : ℝ) (hA : 0 < A) (ha : 0 < a) (hd : 0
     ∃ M : ℝ, 1 ≤ M ∧ ∀ {μ : PtNorm 1} {n K : ℕ} {x u v : Vertex 1} {l R : ℝ}
       {ω : Config 1}, InStrip 0 n x → PowRegularFrom μ n x K A a l ω → M ≤ R → l ≤ R →
       ‖point u - point x‖ ≤ R → ‖point v - point x‖ ≤ R →
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ A * d * R ∧
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ A * d * R ∧
       (InStrip 0 n u → InStrip 0 n v → 10 * d * R ≤ n →
-        |(stripTime 0 n ω u v).toReal - μ.1 (point v - point u)| ≤ A * d * R) ∧
+        |(stripTime 0 n ω u v).toReal - μ.val (point v - point u)| ≤ A * d * R) ∧
       (InStrip 0 n u → InStrip 0 n v →
         ∃ p : (latticeGraph 1).Walk u v, IsStripWalk 0 n p ∧
           (walkCost ω p : ℝ) ≤ A * (‖point v - point u‖ + d * R)) := by

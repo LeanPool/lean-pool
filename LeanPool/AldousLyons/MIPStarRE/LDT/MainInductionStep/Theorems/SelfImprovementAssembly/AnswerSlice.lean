@@ -29,7 +29,7 @@ theorem.
 namespace MIPStarRE.LDT.MainInductionStep
 
 open MIPStarRE.LDT
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 universe uι
 

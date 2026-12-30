@@ -55,7 +55,7 @@ private theorem CentralAt.finrank_span_of_facet_join [FiniteDimensional ℝ E] {
       finrank ℝ (Submodule.span ℝ F₂) = finrank ℝ (vectorSpan ℝ F₂) + 1 ∧
       Submodule.span ℝ (F : Set E) = ⊤ := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← F.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← F.rank_eq_zero_iff]
     omega
   have hrF := F.rank_eq_finrank_vectorSpan_add_one hFne
   -- the facet is a proper face, hence a level set `{φ = 1}`
@@ -71,7 +71,7 @@ private theorem CentralAt.finrank_span_of_facet_join [FiniteDimensional ℝ E] {
   have hne : ∀ {S T : Set E}, (S ∪ T = F₁ ∪ F₂) →
       finrank ℝ (vectorSpan ℝ S) + finrank ℝ (vectorSpan ℝ T) + 2 = finrank ℝ E → S.Nonempty :=
     fun {S T} hST hd ↦ by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       rintro rfl
       rw [empty_union] at hST
       rw [hST, ← hvF] at hd
@@ -193,7 +193,7 @@ theorem CentralAt.two_hundred_forty_three_le_faceCount_of_isFullFacet_isPyramid
   have hr := F.rank_eq_finrank_vectorSpan_add_one hFne
   rw [hF.1, h5] at hr
   have hR : R.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [hF12, union_empty, convexHull_singleton, vectorSpan_singleton, finrank_bot] at hr
     omega

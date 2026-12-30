@@ -205,16 +205,16 @@ private theorem upperTheorem_round_slope_error (n : ℕ) (hn : 1 ≤ n) (t : ℝ
 
 private theorem upperTheorem_abs_center_sub_le (μ : PtNorm 1) (n : ℕ) (hn : 1 ≤ n) (t : ℝ) :
     |(n : ℝ) * slopeCost μ ((round ((n : ℝ) * t) : ℝ) / n) - n * slopeCost μ t| ≤
-      μ.1 (pt2 0 1) / 2 := by
+      μ.val (pt2 0 1) / 2 := by
   let s : ℝ := (round ((n : ℝ) * t) : ℝ) / n
   have hn₀ : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
   change |(n : ℝ) * slopeCost μ s - n * slopeCost μ t| ≤ _
   rw [← mul_sub, abs_mul, abs_of_nonneg hn₀]
   calc
-    (n : ℝ) * |slopeCost μ s - slopeCost μ t| ≤ n * (μ.1 (pt2 0 1) * |s - t|) :=
+    (n : ℝ) * |slopeCost μ s - slopeCost μ t| ≤ n * (μ.val (pt2 0 1) * |s - t|) :=
       mul_le_mul_of_nonneg_left (abs_slopeCost_sub_le μ s t) hn₀
-    _ = μ.1 (pt2 0 1) * (n * |s - t|) := by ring
-    _ ≤ μ.1 (pt2 0 1) * (1 / 2) :=
+    _ = μ.val (pt2 0 1) * (n * |s - t|) := by ring
+    _ ≤ μ.val (pt2 0 1) * (1 / 2) :=
       mul_le_mul_of_nonneg_left (upperTheorem_round_slope_error n hn t) (apply_nonneg _ _)
     _ = _ := by ring
 
@@ -250,7 +250,7 @@ theorem measure_abs_passageTime_round_sub_gt_le_envelopeB_of_inputs
     h_upper_large_regime h_upper_bounded_regime F hF P hP μ hμ ρ hρ hρ' (K + 1)
   obtain ⟨D, hD, hshift⟩ := envelopeB_shift μ hρ hρ'.le
   obtain ⟨c, _, hc, _, hbounds⟩ := envelopeB_bounds_of_abs_le μ hρ hρ' K
-  let E := μ.1 (pt2 0 1) / 2
+  let E := μ.val (pt2 0 1) / 2
   have hE : 0 ≤ E := div_nonneg (apply_nonneg _ _) (by norm_num)
   refine ⟨C * (D * (1 + 1 / c)) + E / c, by positivity, ?_⟩
   intro t ht n hn x hx

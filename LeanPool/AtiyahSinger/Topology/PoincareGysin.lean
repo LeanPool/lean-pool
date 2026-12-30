@@ -85,7 +85,7 @@ theorem compactSupportGysin_comp {l : ℕ} {Z : Type u} [TopologicalSpace Z]
     subst k
     apply LinearMap.ext
     intro a
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
     -- The specified middle duality cancels; the remaining maps are functorial pushforwards.
     apply congrArg (compactPoincareDualityEquiv OX s (l - p) (by omega)).symm
@@ -114,7 +114,7 @@ theorem compactSupportCohomologyIntegral_gysin
   rw [compactSupportCohomologyIntegral_eq_duality_augmentation,
     compactSupportCohomologyIntegral_eq_duality_augmentation]
   simp only [compactSupportGysin, dite_eq_left (Nat.le_refl m),
-    LinearMap.comp_apply, LinearEquiv.coe_coe]
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   generalize_proofs at *
   generalize hk : m - m = k at *
   have hk0 : k = 0 := by omega
@@ -152,7 +152,7 @@ theorem compactSupportGysin_eq_openExtension (OX : HomologicalOrientation n X)
     let D := compactPoincareDualityEquiv OX p (n - p) (Nat.add_sub_of_le hp)
     apply D.injective
     simp only [compactSupportGysin, dite_eq_left hp, LinearMap.comp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     change D (D.symm (singularHomologyMap ℚ f (n - p)
       (compactPoincareDuality OU p (n - p) (Nat.add_sub_of_le hp) a))) = _
     rw [LinearEquiv.apply_symm_apply]

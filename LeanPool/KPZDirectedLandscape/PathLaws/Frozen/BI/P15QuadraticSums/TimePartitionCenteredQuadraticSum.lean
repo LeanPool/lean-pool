@@ -29,7 +29,7 @@ noncomputable def TimePartition.centeredQuadraticSum
   ∑ k : Fin p.count, H (p.point k.castSucc) ω *
     ((X (p.point k.succ) ω i - X (p.point k.castSucc) ω i) *
       (X (p.point k.succ) ω j - X (p.point k.castSucc) ω j) -
-      a i j * ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ))
+      a i j * ((p.point k.succ).val - (p.point k.castSucc).val : ℝ))
 
 end PathLaws
 

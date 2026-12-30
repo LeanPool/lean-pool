@@ -93,7 +93,7 @@ theorem exists_hasDerivWithinAt_challengeInductionSemigroup {v : TransverseTorus
   have hdiv : productDivergenceFromH2 Bh = 0 := by
     rw [← productH2Embedding_mem_productSolenoidalSubspace_iff, ← toLiteralC3L2_mem_L2σ_iff,
       hBh]
-    exact B.2
+    exact B.property
   obtain ⟨x, hx, hcoef⟩ :=
     exists_mem_generator_solenoidalInductionSemigroup_domain u hu hε hv Bh hdiv
   have hxB : productSolenoidalEquivL2σ (x : productSolenoidalSubspace) = B :=

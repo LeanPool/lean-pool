@@ -153,7 +153,7 @@ def succAboveStrictMono (k : Fin 3) : StrictMonoFin3 2 :=
 lemma succAboveStrictMono_bijective : Bijective succAboveStrictMono := by
   refine ⟨fun a b h ↦ ?_, fun S ↦ ?_⟩
   · simpa [succAboveStrictMono, Fin.succAbove_left_inj] using congrArg Subtype.val h
-  · obtain ⟨k, hk⟩ := exists_eq_succAbove_of_strictMono S.2
+  · obtain ⟨k, hk⟩ := exists_eq_succAbove_of_strictMono S.property
     exact ⟨k, Subtype.ext hk.symm⟩
 
 /-- All maps `Fin 1 → Fin 3` are strictly monotone (the domain is a
@@ -163,8 +163,8 @@ def constStrictMono (k : Fin 3) : StrictMonoFin3 1 :=
 
 lemma constStrictMono_bijective : Bijective constStrictMono := by
   refine ⟨fun a b h ↦ ?_, fun S ↦ ?_⟩
-  · simpa [constStrictMono] using congrArg (fun t : StrictMonoFin3 1 ↦ t.1 0) h
-  · refine ⟨S.1 0, Subtype.ext (funext fun i ↦ ?_)⟩
+  · simpa [constStrictMono] using congrArg (fun t : StrictMonoFin3 1 ↦ t.val 0) h
+  · refine ⟨S.val 0, Subtype.ext (funext fun i ↦ ?_)⟩
     simp [constStrictMono, Subsingleton.elim i 0]
 
 private lemma succAbove_fin3_zero_zero :
@@ -196,7 +196,7 @@ lemma det_mul_width3_two (P : Matrix (Fin 2) (Fin 3) ℝ)
 lemma det_mul_eq_sum_strictMono_width3 {r : ℕ}
     (P : Matrix (Fin r) (Fin 3) ℝ) (Q : Matrix (Fin 3) (Fin r) ℝ) :
     (P * Q).det =
-      ∑ S : StrictMonoFin3 r, (P.submatrix id S.1).det * (Q.submatrix S.1 id).det := by
+      ∑ S : StrictMonoFin3 r, (P.submatrix id S.val).det * (Q.submatrix S.val id).det := by
   match r with
   | 0 =>
     have : Unique (StrictMonoFin3 0) :=
@@ -205,11 +205,11 @@ lemma det_mul_eq_sum_strictMono_width3 {r : ℕ}
     rw [Fintype.sum_unique, det_fin_zero, det_fin_zero, det_fin_zero, mul_one]
   | 1 =>
     rw [← constStrictMono_bijective.sum_comp fun S ↦
-      (P.submatrix id S.1).det * (Q.submatrix S.1 id).det]
+      (P.submatrix id S.val).det * (Q.submatrix S.val id).det]
     simp [constStrictMono, Matrix.mul_apply, submatrix_apply, Fin.sum_univ_three]
   | 2 =>
     rw [← succAboveStrictMono_bijective.sum_comp fun S ↦
-      (P.submatrix id S.1).det * (Q.submatrix S.1 id).det]
+      (P.submatrix id S.val).det * (Q.submatrix S.val id).det]
     simpa [succAboveStrictMono, Fin.sum_univ_three] using det_mul_width3_two P Q
   | 3 =>
     have : Subsingleton (StrictMonoFin3 3) :=
@@ -249,7 +249,7 @@ lemma det_submatrix_mul_transpose_eq_sum_strictMono {r : ℕ}
     (I : Fin r → ι) (J : Fin r → κ) :
     ((X * Yᵀ).submatrix I J).det =
       ∑ S : StrictMonoFin3 r,
-        (X.submatrix I S.1).det * (Y.submatrix J S.1).det := by
+        (X.submatrix I S.val).det * (Y.submatrix J S.val).det := by
   rw [submatrix_mul_transpose, det_mul_eq_sum_strictMono_width3]
   refine Finset.sum_congr rfl fun S _ ↦ ?_
   rw [submatrix_submatrix, Function.comp_id, ← transpose_submatrix, det_transpose,
@@ -269,6 +269,6 @@ lemma IsTotallyNonneg.mul_transpose [LinearOrder ι] [LinearOrder κ]
   · simp [det_submatrix_mul_transpose_eq_zero_of_lt hr]
   · rw [det_submatrix_mul_transpose_eq_sum_strictMono]
     exact Finset.sum_nonneg fun S _ ↦
-      mul_nonneg (hX r I S.1 hI S.2) (hY r J S.1 hJ S.2)
+      mul_nonneg (hX r I S.val hI S.property) (hY r J S.val hJ S.property)
 
 end BollobasNikiforov

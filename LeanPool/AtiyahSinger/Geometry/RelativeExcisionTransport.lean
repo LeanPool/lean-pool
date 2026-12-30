@@ -173,7 +173,7 @@ theorem exists_relative_excision_data_of_diffeomorph
   have hcU : IsSmoothBundleMap (n := n) (r := EU.rank) (q := FU.rank)
       (fun x ↦ (cU x).toLinearMap) := hc.pullback f e.symm.contMDiff
   let V : Opens U := ⟨(Subtype.val : U → M) ⁻¹' K'ᶜ,
-    hK'.isClosed.isOpen_compl.preimage continuous_subtype_val⟩
+    hK'.isClosed.isOpen_compl.preimage continuous_subtypeVal⟩
   have hVW (x : V) : f x.val ∈ W := by
     intro hxK
     apply x.property
@@ -215,7 +215,7 @@ theorem exists_relative_excision_data_of_diffeomorph
       VectorBundle.pullback ℂ (E := (i : U → M) *ᵖ G.Fiber) p
     let := vectorBundle
     let : IsSmoothComplexBundle (n := n) (r := G.rank) ((i : U → M) *ᵖ G.Fiber) :=
-      isSmoothComplexBundle_pullback G.Fiber i contMDiff_subtype_val
+      isSmoothComplexBundle_pullback G.Fiber i contMDiff_subtypeVal
     let middleSmooth : IsSmoothComplexBundle (n := n) (r := EU.rank) ((p : O → U) *ᵖ EU.Fiber) :=
       isSmoothComplexBundle_pullback EU.Fiber p e.contMDiff
     let targetSmooth : IsSmoothComplexBundle (n := n) (r := G.rank)
@@ -242,7 +242,7 @@ theorem exists_relative_excision_data_of_diffeomorph
       VectorBundle.pullback ℂ (E := (i : U → M) *ᵖ H.Fiber) p
     let := vectorBundle
     let : IsSmoothComplexBundle (n := n) (r := H.rank) ((i : U → M) *ᵖ H.Fiber) :=
-      isSmoothComplexBundle_pullback H.Fiber i contMDiff_subtype_val
+      isSmoothComplexBundle_pullback H.Fiber i contMDiff_subtypeVal
     let middleSmooth : IsSmoothComplexBundle (n := n) (r := FU.rank) ((p : O → U) *ᵖ FU.Fiber) :=
       isSmoothComplexBundle_pullback FU.Fiber p e.contMDiff
     let targetSmooth : IsSmoothComplexBundle (n := n) (r := H.rank)

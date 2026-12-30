@@ -119,7 +119,7 @@ theorem exists_distribution_compact_jet_extension (T : Distr) (K : Compacts Plan
   refine ⟨m, L, fun φ => ?_⟩
   have he := hL (e φ)
   simpa only [e, iK, LinearEquiv.ofInjective_apply, f, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using! he
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] using! he
 
 end Critical2DKPZ
 

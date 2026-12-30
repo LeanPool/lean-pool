@@ -251,7 +251,7 @@ theorem faceCount_polar_eq (hX : PolytopeSet X) (h0 : ∀ x : E, ∃ t : ℝ, 0 
   have e1 : faceCount (polar X) = Nat.card {G : Face X // G ≠ top} := by
     refine (Nat.card_congr (polarFaceSubtypeEquiv hX h0 fun G ↦ ?_)).symm
     have := rank_add_rank_polarFaceEquiv hX h0 G
-    rw [nonempty_iff_ne_empty, Ne, Ne, ← Face.rank_eq_zero_iff,
+    rw [← ne_empty_iff_nonempty, Ne, Ne, ← Face.rank_eq_zero_iff,
       ← SetLike.coe_set_eq, show ((top : Face X) : Set E) = X from rfl,
       Face.coe_eq_iff_rank_eq hX hXne, hd]
     omega
@@ -262,7 +262,7 @@ theorem faceCount_polar_eq (hX : PolytopeSet X) (h0 : ∀ x : E, ∃ t : ℝ, 0 
   have e3 : Nat.card {G : Face X // G ≠ bot} = faceCount X :=
     Nat.card_congr (Equiv.subtypeEquivRight fun G ↦ by
       rw [Ne, ← SetLike.coe_set_eq, show ((bot : Face X) : Set E) = ∅ from rfl]
-      exact nonempty_iff_ne_empty.symm)
+      exact ne_empty_iff_nonempty)
   rw [e1, e2, e3]
 
 /-- A centred centrally symmetric full-dimensional polytope and its polar have the same number

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Barrelled
 public import Mathlib.Topology.Algebra.ProperConstSMul
+public import Mathlib.Topology.Baire.CompleteMetrizable
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.Construction.FiniteMultiplier
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.Unitary.SpaceBasic
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.MixedModel.AdelicSum
@@ -114,7 +115,8 @@ lattice `Ô^ι`, as an `Ô E`-submodule. The integrand of the cocycle at `(g, s)
 private def cocycleSubmodule {E : Type u_1} [Field E] [CMType E]
     (g s : Gf E ι) : Submodule (Ô E) ((ι → 𝔸f E) × (ι → 𝔸f E)) :=
   (intVectors (Ô E) ι).comap (.coprod 1 1) ⊓
-    ((intVectors (Ô E) ι).comap (s.1.1 • .id)).prod ((intVectors (Ô E) ι).comap ((g * s).1 • .id))
+    ((intVectors (Ô E) ι).comap (s.val.val • .id)).prod ((intVectors (Ô E) ι).comap ((g *
+        s).val • .id))
 
 /-- For the square of the Haar measure `latticeMeasure E ι`, which gives Ô^ι mass one, the pairs
 `(x, y)` in `Ô^ι × Ô^ι` that lie in `cocycleSubmodule g s` (that is, `x + y`, `s x` and `g s y` are
@@ -174,7 +176,8 @@ lemma exists_gauss_sum_finProjAction (g s : Gf E ι) :
   let M : Submodule (Ô E) ((ι → 𝔸f E) × (ι → 𝔸f E)) := cocycleSubmodule g s
   let F (p : (ι → 𝔸f E) × (ι → 𝔸f E)) : 𝔸f E := star traceOneAdele * star p.2 ⬝ᵥ p.1
   have hM : IsCompact (SetLike.coe M.toAddSubgroup) :=
-    ((isCompact_stdLattice.preimage_smul s.1).prod (isCompact_stdLattice.preimage_smul (g * s).1))
+    ((isCompact_stdLattice.preimage_smul s.val).prod (isCompact_stdLattice.preimage_smul (g *
+        s).val))
       |>.inter_left (isCompact_stdLattice.isClosed.preimage continuous_add)
   have hL : IsOpen (SetLike.coe (L.prod L).toAddSubgroup) :=
     isOpen_stdLattice.prod isOpen_stdLattice
@@ -187,7 +190,7 @@ lemma exists_gauss_sum_finProjAction (g s : Gf E ι) :
     congr 1
   -- Invariance: for `x`, `y` in `M` with `y - x` in `L × L`, the difference `F y - F x` is
   -- integral.
-  have h_inv (x y : M.toAddSubgroup) (h : -x.1 + y ∈ (L.prod L).toAddSubgroup) :
+  have h_inv (x y : M.toAddSubgroup) (h : -x.val + y ∈ (L.prod L).toAddSubgroup) :
       (psi₀ E ∘ F) y = (psi₀ E ∘ F) x := by
     obtain ⟨⟨x₁, x₂⟩, hx_sum, hx₁, hx₂⟩ := x
     obtain ⟨⟨y₁, y₂⟩, hy_sum, hy₁, hy₂⟩ := y
@@ -206,7 +209,7 @@ lemma exists_gauss_sum_finProjAction (g s : Gf E ι) :
             ∂latticeMeasure E ι ∂latticeMeasure E ι =
           ν.real ((L.prod L).toAddSubgroup ∩ M.toAddSubgroup) •
             ∑ q : M.toAddSubgroup ⧸ (L.prod L).toAddSubgroup.addSubgroupOf M.toAddSubgroup,
-              psi₀ E (F q.out.1) := by
+              psi₀ E (F q.out.val) := by
       rw [← integral_prod _ (h_int.integrable_indicator hM.measurableSet),
         integral_indicator hM.measurableSet, setIntegral_eq_finsum hM hL h_inv,
         finsum_eq_sum_of_fintype]
@@ -220,12 +223,12 @@ lemma exists_gauss_sum_finProjAction (g s : Gf E ι) :
     have h_sesq (p : (ι → 𝔸f E) × (ι → 𝔸f E)) : F (t • p) = star t.val * t * F p := by
       simp [F, Subring.smul_def]
       ring
-    exact congrArg (psi₀ E) (h_sesq q.out.1)
+    exact congrArg (psi₀ E) (h_sesq q.out.val)
   · -- For `(x₁, x₂)` in `M`, `t • x₁ = (t • s⁻¹) (s x₁)` and `t • (x₁ + x₂)` lie in `L`.
     refine q.inductionOn fun x ht ↦ ?_
-    have h_sx : s.val.val *ᵥ x.1.1 ∈ stdLattice E ι := x.2.2.1
-    have h_fst : (t • x).1.1 ∈ L := by simpa [smul_mulVec] using! IsIntMatrix.mulVec ht h_sx
-    have h_sum : (t • x).1.1 + (t • x).1.2 ∈ L := (t • x).property.1
+    have h_sx : s.val.val *ᵥ x.val.1 ∈ stdLattice E ι := x.property.2.1
+    have h_fst : (t • x).val.1 ∈ L := by simpa [smul_mulVec] using! IsIntMatrix.mulVec ht h_sx
+    have h_sum : (t • x).val.1 + (t • x).val.2 ∈ L := (t • x).property.1
     exact (Submodule.Quotient.mk_eq_zero _).2 ⟨h_fst, (add_mem_cancel_left h_fst).1 h_sum⟩
 
 
@@ -245,7 +248,7 @@ lemma stdLattice.finProjAction_cocycle_eq_one_of_mem (hs : s ∈ Kf E ι) g :
 private lemma stdLattice.norm_finProjAction (g s : Gf E ι) : ‖finProjAction.1 g s‖ = 1 := by
   have triple := congr((fun v ↦ √‖modelInner v v‖) ($(weilOp_triple
     finProjAction.2 g s) isVacuum_finVac.vacElem)).symm
-  simpa [finProjAction_cocycle_eq_one_of_mem, -weilOp, isVacuum_finVac.2] using triple
+  simpa [finProjAction_cocycle_eq_one_of_mem, -weilOp, isVacuum_finVac.apply_zero] using triple
 
 private lemma finMultiplier_div_nonneg_of_isSplit {w : FinPlace E} (hw : w.IsSplit)
     {a s : Gf E ι} (ha : a ∈ supportedOn ι {w}) (hs : s ∈ supportedOn ι {w}) :
@@ -268,13 +271,14 @@ that is, c(g,s) = 1 for all g in G_f. -/
 lemma stdLattice.mem_cocycleRadical :
   s ∈ cocycleRadical finProjAction.2 (finProjAction_cocycle_eq_one_of_mem (by simp)) :=
   s.mem_of_Kf_le_of_supportedOn_le finProjAction_cocycle_eq_one_of_mem fun w s hs ↦ by
-  wlog! h : w.IsSplit → (s⁻¹.atPlace w).1 ∈ (LocInt w).matrix generalizing s
+  wlog! h : w.IsSplit → (s⁻¹.atPlace w).val ∈ (LocInt w).matrix generalizing s
   · exact (mul_mem_cancel_left (this _ (atSplit_mem_supportedOn h.1 _⁻¹)
       (by
         simp_all only [mem_supportedOn, mem_singleton_iff, ne_eq, not_false_eq_true, map_inv,
           coe_units_inv, forall_const, inv_inv, atPlace_atSplit]
-        exact ((saturatingElem s⁻¹.1).2.map_evalAt w).1))).1 (this _
-      (mul_mem (by simp) hs) (by simpa [h] using! ((saturatingElem s⁻¹.1).2.map_evalAt _).2.1))
+        exact ((saturatingElem s⁻¹.val).property.map_evalAt w).1))).1 (this _
+      (mul_mem (by simp) hs) (by
+      simpa [h] using! ((saturatingElem s⁻¹.val).property.map_evalAt _).2.1))
   intro g
   obtain ⟨M, _, γ, sumIdentity, c⟩ := exists_gauss_sum_finProjAction g s
   obtain ⟨a, ha, R, hb, rfl, -⟩ := g.exists_supportedOn_mul_trivialOn {w}
@@ -297,13 +301,13 @@ lemma stdLattice.mem_cocycleRadical :
     · have away : star u ≠ w := fun equality ↦
         hu (Set.mem_singleton_iff.2 (by simpa using congrArg star equality))
       have supported := mem_supportedOn.1 (inv_mem hs) u huw away
-      change Valued.v ((s⁻¹.atPlace u).1 i j) ≤ 1
+      change Valued.v ((s⁻¹.atPlace u).val i j) ≤ 1
       rw [supported]
       by_cases hij : i = j <;> simp [hij]
   by_cases! hw : w.IsSplit
   · apply N ▸ eq_coe_norm_of_nonneg
     have phaseOne (q : M) : psi₀ E (γ q) = 1 := by
-      have complementNorm : (1 - star t.1) * (1 - t) = 0 := by
+      have complementNorm : (1 - star t.val) * (1 - t) = 0 := by
         ext1
         simp [t, idem_apply]
         grind
@@ -316,7 +320,7 @@ lemma stdLattice.mem_cocycleRadical :
   · obtain ⟨⟨r, e', _⟩, i, _, _⟩ := StablyUnram.exists_sq_eq_q_of_inert hw, ‹WeilData E›.exists_i_c₀
     have d t (m : t ∈ supportedOn ι {w}) := by simpa [WeilData.υ_inert, hw, ← e',
       ← finMultiplier.eq_1] using (glMultiplier_eq_pow_of_local
-      (mem_supportedOn.1 m · · (by grind [star_star])) ((saturatingElem _).2.map_evalAt _))
+      (mem_supportedOn.1 m · · (by grind [star_star])) ((saturatingElem _).property.map_evalAt _))
     apply eq_one_of_orbits (algebraMap _ (Ô E) i • ·) (psi₀ E ∘ γ) (-r) (by grind [Int.ModEq])
       (by simpa using c 0) (fun q ↦ ⟨isOfFinOrder_ψf _, ?_⟩) N (by
       simpa [*, IsSelfAdjoint, AddChar.map_neg_eq_inv, inv_eq_conj] using
@@ -327,8 +331,8 @@ lemma stdLattice.mem_cocycleRadical :
       (isUnit_Ô.2 fun u ↦ by
         by_cases u = w <;> norm_num [t, star_injective.eq_iff' hw, *]
         simpa [map_ofNat] using
-          v_algebraMap_eq_one (u.2.notMem_of_isCoprime_of_mem (Odd.coprime_two_right (by
-        grind)).cast u.1.absNorm_mem) : IsUnit (t - 1 - 1)).smul_eq_zero (x := q)
+          v_algebraMap_eq_one (u.isPrime.notMem_of_isCoprime_of_mem (Odd.coprime_two_right (by
+        grind)).cast u.asIdeal.absNorm_mem) : IsUnit (t - 1 - 1)).smul_eq_zero (x := q)
 
 /-- The matrix action of the finite adelic unitary group on the finite Heisenberg datum with
 multiplier Δ_f, packaged with the fact that its cocycle is identically 1. -/
@@ -432,7 +436,7 @@ variable {V ℓ ℓ' θ} (h : V.IsThetaFunctional θ) (h' : V.IsRatInvariant ℓ
 
 lemma isDualFamily_beta_sq : IsDualFamily V.ratVectors fun γ x ↦
   (adelicHeis E s).β x (V.vecAtPoint γ) ^ 2 := by
-  use fun _ ↦ ⟨(adelicHeis E s).6.curry_left.pow 2, ?_⟩, ?_, ?_, ?_, fun x h ↦
+  use fun _ ↦ ⟨(adelicHeis E s).cont.curry_left.pow 2, ?_⟩, ?_, ?_, ?_, fun x h ↦
     V.mem_ratVectors_iff.2 (mem_ratVectors.2 fun i ↦ mem_ratAdeles_of_psi fun a ↦
     cast ?_ (h (V.J⁻¹ *ᵥ Pi.single i (star (j⁻¹ * a))))), fun x h ↦ V.vecAtPoint_injective
     (star_injective (.trans (dotProduct_eq_zero _ fun w ↦ eq_zero_of_forall_stdAddChar_eq_one
@@ -444,7 +448,7 @@ lemma isDualFamily_beta_sq : IsDualFamily V.ratVectors fun γ x ↦
     -mulVec_single, -single_vecMul, Pi.apply_single fun _ ↦ @toAdele E ..]
 
 lemma summable_modelInner : Summable fun γ ↦ modelInner f' (heisOp (V.vecAtPoint γ) f) :=
-  (wiener_bound (modelInner f') (u := vacElem) (by simp [vacuumFn]) (.id _) f'.2.1 id
+  (wiener_bound (modelInner f') (u := vacElem) (by simp [vacuumFn]) (.id _) f'.property.1 id
   (by simp [← conj_modelInner])).elim fun _ ⟨k, _, h⟩ ↦ Summable.of_eNorm
   ((h V.vecAtPoint.toAddMonoidHom f).trans_lt ((isCovolOneLattice_ratVectors.finite_preimage
   (k.preimage_smul V.x⁻¹)).cast_ncard_eq ▸ by tauto)).ne
@@ -495,7 +499,8 @@ namespace IsThetaFunctional
 include h
 
 lemma exists_eq_apply_smul : ∃ u, ∀ ℓ, V.IsRatInvariant ℓ → ℓ = ℓ u • θ :=
-  (θ.1.surjective_of_ne_zero (fun _ ↦ by simp_all [DFunLike.ext_iff, IsThetaFunctional]) 1).imp
+  (θ.toLinearMap.surjective_of_ne_zero (fun _ ↦ by
+      simp_all [DFunLike.ext_iff, IsThetaFunctional]) 1).imp
   fun u _ ℓ hℓ ↦ have k f := ((h.1.hasSum_modelInner hℓ rfl u f).unique
     (by simpa using (h.1.hasSum_modelInner h.1 h.2 ..).mul_left _)); by ext; simp at *; grind
 

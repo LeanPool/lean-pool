@@ -77,7 +77,7 @@ theorem averagedBlock_nonneg (K : Submodule F (Fin n → F))
     (M : Matrix (Fin n → F) (Fin n → F) 𝒜) (hM : 0 ≤ M) (x : Fin n → F) :
     0 ≤ averagedBlock K M x := by
   classical
-  have hsum : 0 ≤ ∑ v : K, M (x + v.1) (x + v.1) :=
+  have hsum : 0 ≤ ∑ v : K, M (x + v.val) (x + v.val) :=
     Finset.sum_nonneg fun v _ => MatrixStar.diag_nonneg hM _
   have hr : (Fintype.card K : ℂ)⁻¹ = (((Fintype.card K : ℝ)⁻¹ : ℝ) : ℂ) := by push_cast; rfl
   rw [averagedBlock, hr]

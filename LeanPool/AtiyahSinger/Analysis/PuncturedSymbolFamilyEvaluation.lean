@@ -55,7 +55,7 @@ theorem isContinuousOffZeroSymbolFamily_iff_continuous_total
       letI := modelTopology (EuclideanSpace ℂ (Fin r)) E
       letI := modelTopology (EuclideanSpace ℂ (Fin q)) F
       let p : C(PuncturedCotangentBundle (n := n) (M := M), M) :=
-        (cotangentProjection (n := n) (M := M)).comp ⟨Subtype.val, continuous_subtype_val⟩
+        (cotangentProjection (n := n) (M := M)).comp ⟨Subtype.val, continuous_subtypeVal⟩
       Continuous (fun z : Z × TotalSpace Unit ((p : _ → M) *ᵖ E) ↦
         (⟨z.2.proj, a z.1 z.2.proj.val.proj z.2.proj.val.snd z.2.snd⟩ :
           TotalSpace Unit ((p : _ → M) *ᵖ F))) := by
@@ -63,7 +63,7 @@ theorem isContinuousOffZeroSymbolFamily_iff_continuous_total
   let := modelTopology (EuclideanSpace ℂ (Fin q)) F
   let W := PuncturedCotangentBundle (n := n) (M := M)
   let p : C(W, M) :=
-    (cotangentProjection (n := n) (M := M)).comp ⟨Subtype.val, continuous_subtype_val⟩
+    (cotangentProjection (n := n) (M := M)).comp ⟨Subtype.val, continuous_subtypeVal⟩
   constructor
   · intro ha
     -- Continuous Hom evaluation is taken in the original target bundle, then lifted back.

@@ -435,7 +435,7 @@ theorem thetaLoc_iUnion [Fact (finrank ℝ E = 3)] {κ : Type} [Fintype κ] (T :
     intro M hdM hM
     have hKM : (ℝ ∙ d) ≤ M := (Submodule.span_singleton_le_iff_mem d M).2 hdM
     have hne : (ℝ ∙ d) ≠ M := fun h ↦ hM (by rw [← h]; exact hK)
-    obtain ⟨w, hwM, hwK⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hKM hne)
+    obtain ⟨w, hwM, hwK⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hKM hne)
     refine ⟨w - (⟪d, w⟫ / ⟪d, d⟫) • d, M.sub_mem hwM (M.smul_mem _ hdM), ?_, ?_⟩
     · intro h
       apply hwK
@@ -509,7 +509,7 @@ theorem thetaLoc_iUnion [Fact (finrank ℝ E = 3)] {κ : Type} [Fintype κ] (T :
         ((↑) : (ℝ ∙ d)ᗮ → E) ⁻¹' (T k) ∩ Metric.ball (0 : (ℝ ∙ d)ᗮ) 1 := by
       ext w; simp [wedgeSet, Metric.mem_ball, dist_zero_right]
     rw [e]
-    exact ((hcl k).preimage continuous_subtype_val).measurableSet.inter
+    exact ((hcl k).preimage continuous_subtypeVal).measurableSet.inter
       Metric.isOpen_ball.measurableSet
   have hae : Pairwise fun i j ↦ volume (wedgeSet (T i) (ℝ ∙ d) ∩ wedgeSet (T j) (ℝ ∙ d)) = 0 := by
     intro i j hij

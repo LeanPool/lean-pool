@@ -34,7 +34,7 @@ theorem sphereMeasure_map_height {u : Space} (hu : ‖u‖ = 1) :
       ENNReal.ofReal (2 * Real.pi) • (volume.restrict (Icc (-1 : ℝ) 1)) := by
   apply Measure.ext_of_Ici
   intro c
-  rw [Measure.map_apply (continuous_const.inner continuous_subtype_val).measurable
+  rw [Measure.map_apply (continuous_const.inner continuous_subtypeVal).measurable
       measurableSet_Ici,
     smul_apply, Measure.restrict_apply measurableSet_Ici, smul_eq_mul]
   change sphereMeasure (sphereCap u c) = _
@@ -69,7 +69,7 @@ theorem integral_sphere_height {u : Space} (hu : ‖u‖ = 1) {f : ℝ → ℝ}
     (hf : StronglyMeasurable f) :
     (∫ v : UnitSphere, f ⟪u, (v : Space)⟫_ℝ ∂sphereMeasure) =
       2 * Real.pi * ∫ z in Icc (-1 : ℝ) 1, f z := by
-  rw [← integral_map (continuous_const.inner continuous_subtype_val).measurable.aemeasurable
+  rw [← integral_map (continuous_const.inner continuous_subtypeVal).measurable.aemeasurable
     hf.aestronglyMeasurable, sphereMeasure_map_height hu, integral_smul_measure,
     ENNReal.toReal_ofReal (by positivity), smul_eq_mul]
 
@@ -80,7 +80,7 @@ theorem integral_sphereCap_height {u : Space} (hu : ‖u‖ = 1) {c : ℝ}
   have hmap := setIntegral_map (μ := sphereMeasure) (s := Ici c)
     (g := fun v : UnitSphere ↦ ⟪u, (v : Space)⟫_ℝ) measurableSet_Ici
     (f := f) hf.aestronglyMeasurable
-    (continuous_const.inner continuous_subtype_val).measurable.aemeasurable
+    (continuous_const.inner continuous_subtypeVal).measurable.aemeasurable
   change (∫ z in Ici c, f z ∂sphereMeasure.map (fun v : UnitSphere ↦ ⟪u, (v : Space)⟫_ℝ)) =
     ∫ v in sphereCap u c, f ⟪u, (v : Space)⟫_ℝ ∂sphereMeasure at hmap
   rw [← hmap, sphereMeasure_map_height hu, Measure.restrict_smul, integral_smul_measure,

@@ -57,7 +57,8 @@ theorem ck [NeZero N] (p : 2 ≤ N) (a : 0 < s) (b : 0 < t) (x y : Point N d) :
 
 theorem applyRow_mem (p : 2 ≤ N) (h : 0 < t) (a : H N d) :
     MemLp (applyRow t a) 2 (μ N d) :=
-  memLp_iff.mpr ((applyRow_bound p h a).trans_lt (by finiteness))
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+    ((applyRow_bound p h a).trans_lt (by finiteness))
 
 end
 end LiYau.Book

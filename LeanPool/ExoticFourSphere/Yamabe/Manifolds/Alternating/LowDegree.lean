@@ -50,7 +50,7 @@ lemma wedge_one_two (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 1) (b :
       B (to1 a (v 1)) (b ![v 0, v 2]) +
       B (to1 a (v 2)) (b ![v 0, v 1]) := by
   rw [eval3, contract_wedge, castDegree_rfl, wedge_deg0_left, castDegree_rfl, to0_contract,
-    ContinuousAlternatingMap.add_apply, map_apply, ContinuousAlternatingMap.smul_apply,
+    add_apply, map_apply, smul_apply,
     wedge_one_one, to1_contract, to1_contract]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [pow_one, neg_one_smul]
@@ -79,7 +79,7 @@ lemma wedge_one_three (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 1) (b
       B (to1 a (v 2)) (b ![v 0, v 1, v 3]) -
       B (to1 a (v 3)) (b ![v 0, v 1, v 2]) := by
   rw [eval4, contract_wedge, castDegree_rfl, wedge_deg0_left, castDegree_rfl, to0_contract,
-    ContinuousAlternatingMap.add_apply, map_apply, ContinuousAlternatingMap.smul_apply,
+    add_apply, map_apply, smul_apply,
     wedge_one_two]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, contract_apply_pair]
   rw [pow_one, neg_one_smul]
@@ -92,7 +92,7 @@ lemma wedge_three_one (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 3) (b
       B (a ![v 0, v 1, v 3]) (to1 b (v 2)) +
       B (a ![v 0, v 2, v 3]) (to1 b (v 1)) -
       B (a ![v 1, v 2, v 3]) (to1 b (v 0)) := by
-  rw [wedge_comm, castDegree_rfl, ContinuousAlternatingMap.smul_apply, wedge_one_three]
+  rw [wedge_comm, castDegree_rfl, smul_apply, wedge_one_three]
   simp only [Nat.mul_one, (by norm_num : (-1:ℝ)^3 = -1), neg_one_smul,
     ContinuousLinearMap.flip_apply]
   abel
@@ -106,7 +106,7 @@ lemma wedge_two_two (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 2) (b :
       B (a ![v 1, v 2]) (b ![v 0, v 3]) -
       B (a ![v 1, v 3]) (b ![v 0, v 2]) +
       B (a ![v 2, v 3]) (b ![v 0, v 1]) := by
-  rw [eval4, contract_wedge, castDegree_rfl, ContinuousAlternatingMap.add_apply,
+  rw [eval4, contract_wedge, castDegree_rfl, add_apply,
     (show (-1:ℝ)^(1 + 1) = 1 from even_two.neg_one_pow), one_smul, wedge_one_two, wedge_two_one]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, to1_contract]
   abel

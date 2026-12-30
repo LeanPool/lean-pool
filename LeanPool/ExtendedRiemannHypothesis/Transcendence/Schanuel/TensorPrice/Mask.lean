@@ -241,7 +241,7 @@ lemma AsymptoticSpan.unbase [Finite S] {x : Obj K S}
   intro c hc ε he
   obtain ⟨D,hD,h,t⟩ := buy.mask (hl.base σ) (receives_base σ) c hc ε he
   have := hD.fintype
-  choose a ha e using fun d : D => h d.2
+  choose a ha e using fun d : D => h d.property
   refine ⟨Set.range a, Set.finite_range _,Set.range_subset_iff.mpr ha,?_⟩
   filter_upwards [t] with n tn
   rw [← map_pow] at tn

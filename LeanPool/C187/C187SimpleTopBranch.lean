@@ -124,7 +124,7 @@ theorem transverse_idem {u : H} (hu : ‖u‖ = 1) (x : H) :
 /-- The full space inverse used for the reduced first-order equation. On the ground
 direction its value is the reciprocal eigenvalue; on the orthogonal complement
 it is the reduced resolvent. -/
-theorem exists_reduced_inverse [CompleteSpace H] [Nontrivial H] {u : H} {R : H →L[ℝ] H}
+theorem exists_reduced_inverse [CompleteSpace H] {u : H} {R : H →L[ℝ] H}
     {lam b : ℝ} (hu : ‖u‖ = 1) (hb0 : 0 ≤ b) (hgap : b < lam)
     (hb : ∀ y : H, ⟪u, y⟫_ℝ = 0 → ‖R y‖ ≤ b * ‖y‖) :
     ∃ G : H →L[ℝ] H, ∀ z, G (lam • z - R (transverse u z)) = z := by

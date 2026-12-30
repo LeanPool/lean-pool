@@ -50,7 +50,7 @@ noncomputable def positiveDimensionalDiscreteToHsTailConstant
     (s : FractionalOrder) (d : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (discreteKOverlapAveragingConstant d ^ 2) *
     ((d : ℝ≥0∞) * (2 * 3 ^ d)) *
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))
 
 /-- The finite constant for the Euclidean-energy to discrete-energy direction,
 apart from the continuous/discrete series bridge factor. -/
@@ -147,7 +147,7 @@ theorem triadicContinuousKSampleEnergy_le_mul_euclideanHsEnergy
   let CK : ℝ≥0∞ := ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2)
   let CD : ℝ≥0∞ := ENNReal.ofReal (discreteKOverlapAveragingConstant d ^ 2)
   let CO : ℝ≥0∞ := (d : ℝ≥0∞) * (2 * 3 ^ d)
-  let CG : ℝ≥0∞ := ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))
+  let CG : ℝ≥0∞ := ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))
   have hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d 0)) :=
     F.memLp_originCube_normalizedCubeMeasure
   calc

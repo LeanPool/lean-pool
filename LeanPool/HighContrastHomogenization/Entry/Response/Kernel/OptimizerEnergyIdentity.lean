@@ -354,7 +354,7 @@ sorry-free
  to `y = 0`. -/
 theorem hasQuadraticMu_adaptedCell [NeZero d] (q : Mat d) (hq : IsUnit q) (j : ℤ)
     (a : CoeffSpace d) :
-    HasQuadraticMu (HighContrast.adaptedCell q j) (⇑a.1 : CoeffField d) := by
+    HasQuadraticMu (HighContrast.adaptedCell q j) (⇑a.val : CoeffField d) := by
   obtain ⟨lam, Lam, f, _, _, hEll, hae⟩ :=
     Annealed.exists_elliptic_representative_adapted q hq j 0 a
   rw [adaptedCellTranslate_zero] at hEll

@@ -23,7 +23,7 @@ namespace PathLaws.DL
 This is the non-atomic increment supplied by `hasGaussianLaw_brownianBridgePath_eval`
 for the rank-one application of Corwin–Hammond Definition 5.3. -/
 theorem ch_freeBridge_two_interior_heights_ne {s t : ℝ} (h : s < t) (x y : ℝ) (u v : Icc s t)
-    (hu : s < u.1) (huv : u.1 < v.1) (hv : v.1 < t) :
+    (hu : s < u.val) (huv : u.val < v.val) (hv : v.val < t) :
     (brownianBridgeLaw h x y standardWienerPathLaw : Measure C(Icc s t, ℝ))
       {p | p u = p v} = 0 := by
   -- Joint Gaussianity and the bridge covariance determine the increment law.
@@ -38,10 +38,10 @@ theorem ch_freeBridge_two_interior_heights_ne {s t : ℝ} (h : s < t) (x y : ℝ
   have hl := (H.2.1 0).1
   have hr := (H.2.1 1).1
   have hvar : Var[fun w => X w 1 - X w 0; P] =
-      (v.1-u.1) * (1 - (v.1-u.1)/(t-s)) := by
+      (v.val-u.val) * (1 - (v.val-u.val)/(t-s)) := by
     rw [variance_fun_sub hr hl, ← covariance_self, ← covariance_self, H.2.2, H.2.2, H.2.2]
     · simp only [τ, Matrix.cons_val_zero, Matrix.cons_val_one, min_self,
-        min_eq_right (show u.1 - s ≤ v.1 - s by linarith)]
+        min_eq_right (show u.val - s ≤ v.val - s by linarith)]
       field_simp
       ring
     · exact hl.aemeasurable
@@ -49,8 +49,8 @@ theorem ch_freeBridge_two_interior_heights_ne {s t : ℝ} (h : s < t) (x y : ℝ
   -- The elapsed time lies strictly between zero and the bridge duration.
   have hp : 0 < Var[fun w => X w 1 - X w 0; P] := by
     rw [hvar]
-    have hd : 0 < v.1-u.1 := by linarith
-    have hlt : v.1-u.1 < t-s := by linarith
+    have hd : 0 < v.val-u.val := by linarith
+    have hlt : v.val-u.val < t-s := by linarith
     exact mul_pos hd (sub_pos.mpr ((div_lt_one (by linarith : 0 < t-s)).2 hlt))
   have hm := hg.map_eq_gaussianReal
   have hv' : (Var[fun w => X w 1 - X w 0; P]).toNNReal ≠ 0 := by
@@ -78,7 +78,7 @@ theorem ch_freeBridge_two_interior_heights_ne {s t : ℝ} (h : s < t) (x y : ℝ
 mass established by `ch_freeBridge_two_interior_heights_ne`; this covers the
 wall-avoidance conditioning in `rescaledMelon_singleton_subwindow_gibbs`. -/
 theorem ch_conditionedBridge_two_interior_heights_ne {s t : ℝ} (h : s < t)
-    (x y : ℝ) (u v : Icc s t) (hu : s < u.1) (huv : u.1 < v.1) (hv : v.1 < t)
+    (x y : ℝ) (u v : Icc s t) (hu : s < u.val) (huv : u.val < v.val) (hv : v.val < t)
     (E : Set C(Icc s t, ℝ)) :
     cond (brownianBridgeLaw h x y standardWienerPathLaw : Measure C(Icc s t, ℝ)) E
       {p | p u = p v} = 0 := by
@@ -118,14 +118,14 @@ theorem ch_rescaledMelon_guarded_rank_one_pins_ne
   let I : Finset (Fin (m + 2)) := {i}
   let J := Icc (-A) A
   let O := rescaledMelonSubwindowObserve I U V (-A) A
-  let s : J → Icc U V := fun t => ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩
+  let s : J → Icc U V := fun t => ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩
   let Y : (Fin (m + 2) → C(Icc U V, ℝ)) → C(J, ℝ) :=
     fun X => ⟨fun t => X i (s t), by fun_prop⟩
   -- The singleton exterior retains the entire row immediately below the top.
   let row : {j // j ∉ I} := ⟨⟨1, by omega⟩, by simp [I, i]⟩
   let Q : RescaledMelonSubwindowObservation I U V (-A) A →
       C(Icc (-(T+2)) (T+2), ℝ) := fun o =>
-    (o.2 row).comp ⟨fun t => ⟨t.1, hU'.trans t.2.1, t.2.2.trans hV'⟩, by fun_prop⟩
+    (o.2 row).comp ⟨fun t => ⟨t.val, hU'.trans t.property.1, t.property.2.trans hV'⟩, by fun_prop⟩
   let l : RescaledMelonSubwindowObservation I U V (-A) A → ℝ := fun o =>
     min (leftSupport (show -(T+2) ≤ T+2 by linarith) (Q o) (4*M) : ℝ)
       (-(T+2) + 1/2) + d
@@ -151,7 +151,8 @@ theorem ch_rescaledMelon_guarded_rank_one_pins_ne
   -- Restriction of the retained row and both support selections are measurable.
   have hQ : Measurable Q :=
     (ContinuousMap.continuous_precomp ⟨fun t : Icc (-(T+2)) (T+2) =>
-      (⟨t.1, hU'.trans t.2.1, t.2.2.trans hV'⟩ : Icc U V), by fun_prop⟩).measurable.comp
+      (⟨t.val, hU'.trans t.property.1, t.property.2.trans hV'⟩ : Icc U V), by
+          fun_prop⟩).measurable.comp
         ((measurable_pi_apply row).comp measurable_snd)
   have hL : Measurable L := by
     apply Measurable.subtype_mk

@@ -73,7 +73,7 @@ lemma profile : PluggedTorus.Profile plugRegion (5/8) := by
       (isClosed_eq continuous_snd continuous_const)
    have i : IsClosed outerShell := (isClosed_Icc.preimage continuous_fst.norm).inter
          (isClosed_le continuous_snd.norm continuous_const)
-   exact ((c.union i).preimage continuous_subtype_val).isCompact
+   exact ((c.union i).preimage continuous_subtypeVal).isCompact
  intro x y b t a d u v
  have s :‖y.val.1‖ ≤‖x.val.1‖ := by
    rw[u, norm_smul_of_nonneg t.prop.1]

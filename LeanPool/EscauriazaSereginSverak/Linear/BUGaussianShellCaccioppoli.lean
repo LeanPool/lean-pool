@@ -239,29 +239,20 @@ private theorem buGaussian_finite_cover_mass_bound
 /-- Caccioppoli on the finitely many collar cells bounds the transition-shell
 gradient by the weighted radial mass. (`eq:bu-gaussian-collar`) -/
 theorem buGaussian_transition_shell_gradient_caccioppoli
-    {ρ a r c : ℝ} (hρ : 4 < ρ) (ha : 0 < a) (hr : 0 < r)
-    (hrle : r ≤ 1 / 16) (hc : 0 ≤ c)
-    {v : ParabolicPoint → Vec3}
-    {Dv : ParabolicPoint → Fin 3 → Vec3}
-    {D2v : ParabolicPoint → Fin 3 → Fin 3 → Vec3}
-    {Dtv : ParabolicPoint → Vec3}
-    (hweak : HasSpaceTimeWeakDerivs (vec3Ball 0 ρ) (Ioo (1 / 6) 2)
-      v Dv D2v Dtv)
+    {ρ a r c : ℝ} (hρ : 4 < ρ) (ha : 0 < a) (hr : 0 < r) (hrle : r ≤ 1 / 16) (hc : 0 ≤ c)
+    {v : ParabolicPoint → Vec3} {Dv : ParabolicPoint → Fin 3 → Vec3}
+    {D2v : ParabolicPoint → Fin 3 → Fin 3 → Vec3} {Dtv : ParabolicPoint → Vec3}
+    (hweak : HasSpaceTimeWeakDerivs (vec3Ball 0 ρ) (Ioo (1 / 6) 2) v Dv D2v Dtv)
     (hcont : ContinuousOn v (vec3Ball 0 ρ ×ˢ Ico (1 / 6) 2))
     (hL2 : (∫⁻ z in spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2),
-      ‖v z‖ₑ ^ (2 : ℝ) + ‖Dv z‖ₑ ^ (2 : ℝ) +
-        ‖D2v z‖ₑ ^ (2 : ℝ) + ‖Dtv z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hineq : ∀ᵐ z ∂(volume.restrict
-      (spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2))),
-      vec3EuclideanNorm (ucWeakHeatVector D2v Dtv z) ≤
-        c * (vec3EuclideanNorm (v z) +
+      ‖v z‖ₑ ^ (2 : ℝ) + ‖Dv z‖ₑ ^ (2 : ℝ) + ‖D2v z‖ₑ ^ (2 : ℝ) + ‖Dtv z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2))),
+      vec3EuclideanNorm (ucWeakHeatVector D2v Dtv z) ≤ c * (vec3EuclideanNorm (v z) +
           Real.sqrt (spatialGradientSq v Dv z))) :
-    (∫ z in spaceTimeSet
-      {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
+    (∫ z in spaceTimeSet {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
         vec3EuclideanNorm y ≤ 3 * ρ / 4} (Ioo (1 / 6) (23 / 12)),
       ucGaussianWeight a z * spatialGradientSq v Dv z) ≤
-      (Real.exp (2 * (56 * a * (2 * r) ^ 2 + 12 * ρ * (2 * r) +
-        36 * ρ ^ 2 * (2 * r) ^ 2)) *
+      (Real.exp (2 * (56 * a * (2 * r) ^ 2 + 12 * ρ * (2 * r) + 36 * ρ ^ 2 * (2 * r) ^ 2)) *
         (256 * (1 + c ^ 2 + 1 / ((2 * r) / 2) ^ 2))) *
       (8 * Besicovitch.multiplicity BUGaussianSpace ^ 2 : ℝ) *
       (∫ z in spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2),
@@ -270,8 +261,7 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
   let δ : ℝ := r ^ 2
   let T : ℝ := 23 / 12
   let U : Set ParabolicPoint := spaceTimeSet (vec3Ball 0 ρ) (Ioo σ 2)
-  let S : Set ParabolicPoint := spaceTimeSet
-    {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
+  let S : Set ParabolicPoint := spaceTimeSet {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
       vec3EuclideanNorm y ≤ 3 * ρ / 4} (Ioo σ T)
   let W : ParabolicPoint → ℝ := ucGaussianWeight a
   let V : ParabolicPoint → ℝ := fun z => vec3EuclideanNorm (v z) ^ 2
@@ -288,19 +278,16 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
   have hTσ : σ < T := by norm_num [σ, T]
   have hρ_pos : 0 < ρ := by linarith only [hρ]
   have hmargin : T + 5 * δ ≤ 2 := by
-    have hrSq : r ^ 2 ≤ (1 / 16 : ℝ) ^ 2 :=
-      (sq_le_sq₀ (by positivity) (by norm_num)).2 hrle
+    have hrSq : r ^ 2 ≤ (1 / 16 : ℝ) ^ 2 := (sq_le_sq₀ (by positivity) (by norm_num)).2 hrle
     dsimp [T, δ]
     nlinarith only [hrSq]
   have hUopen : IsOpen (vec3Ball 0 ρ) := isOpen_vec3Ball 0 ρ
   have hIopen : IsOpen (Ioo σ 2) := isOpen_Ioo
-  have hShellSpatialMeas : MeasurableSet
-      {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
+  have hShellSpatialMeas : MeasurableSet {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
         vec3EuclideanNorm y ≤ 3 * ρ / 4} := by
     exact (measurableSet_le continuous_const.measurable
       continuous_vec3EuclideanNorm.measurable).inter
-      (measurableSet_le continuous_vec3EuclideanNorm.measurable
-        continuous_const.measurable)
+      (measurableSet_le continuous_vec3EuclideanNorm.measurable continuous_const.measurable)
   have hSmeas : MeasurableSet S := by
     exact hShellSpatialMeas.prod measurableSet_Ioo
   have hSsubsetU : S ⊆ U := by
@@ -322,12 +309,10 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
   have hBmeas : ∀ p ∈ Y, MeasurableSet (vec3Ball p.2 (2 * r)) := by
     intro p hp
     exact vec3Ball_measurable p.2 (2 * r)
-  have hTmeas : ∀ j ∈ J,
-      MeasurableSet (buGaussianTimeGridOuter σ δ j) := by
+  have hTmeas : ∀ j ∈ J, MeasurableSet (buGaussianTimeGridOuter σ δ j) := by
     intro j hj
     exact measurableSet_Ioo
-  have hspacecount : ∀ y : Vec3,
-      (∑ p ∈ Y, if y ∈ vec3Ball p.2 (2 * r) then 1 else 0) ≤
+  have hspacecount : ∀ y : Vec3, (∑ p ∈ Y, if y ∈ vec3Ball p.2 (2 * r) then 1 else 0) ≤
         Besicovitch.multiplicity BUGaussianSpace ^ 2 := by
     intro y
     have hcount : (∑ p ∈ Y, if y ∈ vec3Ball p.2 (2 * r) then 1 else 0) =
@@ -362,12 +347,10 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
     rcases hz with ⟨hy, hs⟩
     refine ⟨vec3Ball_mono (by nlinarith only [hr]) hy, ?_⟩
     have hδnonneg : 0 ≤ δ := hδ.le
-    have htime : buGaussianTimeGridInner σ δ p.2 ⊆
-        buGaussianTimeGridOuter σ δ p.2 := by
+    have htime : buGaussianTimeGridInner σ δ p.2 ⊆ buGaussianTimeGridOuter σ δ p.2 := by
       intro s hs
       rcases hs with ⟨hlo, hhi⟩
-      dsimp [buGaussianTimeGridInner, buGaussianTimeGridOuter,
-        buGaussianTimeGridStart] at *
+      dsimp [buGaussianTimeGridInner, buGaussianTimeGridOuter, buGaussianTimeGridStart] at *
       constructor
       · exact hlo
       · linarith only [hhi, hδnonneg]
@@ -388,21 +371,16 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
     refine ⟨(q, j), Finset.mem_product.mpr ⟨hqY, hjJ⟩, ?_⟩
     exact ⟨hqball, hjtime⟩
   have hgradCover := integral_le_sum_of_finite_cover
-    (μ := volume) (S := S) (I := P) (U := Uinner) (f := fG)
-    hWGglobal hGnonneg hSmeas
+    (μ := volume) (S := S) (I := P) (U := Uinner) (f := fG) hWGglobal hGnonneg hSmeas
     (fun p hp => hUinnerMeas p hp)
     hcover
-  have hgradEq (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ)
-      (hp : p ∈ P) :
-      (∫ z in Uinner p, fG z ∂volume) =
-        (∫ z in Uinner p, W z * G z ∂volume) := by
+  have hgradEq (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ) (hp : p ∈ P) :
+      (∫ z in Uinner p, fG z ∂volume) = (∫ z in Uinner p, W z * G z ∂volume) := by
     apply setIntegral_congr_fun (hUinnerMeas p hp)
     intro z hz
     simp [fG, hUinner p hp hz]
-  have hmassEq (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ)
-      (hp : p ∈ P) :
-      (∫ z in Uouter p, fM z ∂volume) =
-        (∫ z in Uouter p, W z * V z ∂volume) := by
+  have hmassEq (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ) (hp : p ∈ P) :
+      (∫ z in Uouter p, fM z ∂volume) = (∫ z in Uouter p, W z * V z ∂volume) := by
     apply setIntegral_congr_fun (hUouterMeas p hp)
     intro z hz
     have hUz := hUouter p hp hz
@@ -410,10 +388,8 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
       rcases Finset.mem_product.mp hp with ⟨hpY, hpJ⟩
       have hcenter := hY.2.1 p.1 hpY
       have hdist : vec3EuclideanNorm (z.1 - p.1.2) < 2 * r := hz.1
-      have hnormeq : vec3EuclideanNorm (p.1.2 - z.1) =
-          vec3EuclideanNorm (z.1 - p.1.2) := by
-        rw [show p.1.2 - z.1 = -(z.1 - p.1.2) by abel,
-          vec3EuclideanNorm_neg]
+      have hnormeq : vec3EuclideanNorm (p.1.2 - z.1) = vec3EuclideanNorm (z.1 - p.1.2) := by
+        rw [show p.1.2 - z.1 = -(z.1 - p.1.2) by abel, vec3EuclideanNorm_neg]
       have htri := vec3EuclideanNorm_add_le (p.1.2 - z.1) z.1
       have heq : (p.1.2 - z.1) + z.1 = p.1.2 := by module
       rw [heq] at htri
@@ -422,18 +398,14 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
       rw [hnormeq] at htri
       linarith only [hcenter, hdist, htri, hgap]
     simp [fM, buGaussianRadialWeightedMass, W, V, hUz, hradial]
-  have hcell (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ)
-      (hp : p ∈ P) :
+  have hcell (p : (Fin (Besicovitch.multiplicity BUGaussianSpace) × Vec3) × ℕ) (hp : p ∈ P) :
       (∫ z in Uinner p, W z * G z ∂volume) ≤
-        (Real.exp (2 * (56 * a * (2 * r) ^ 2 + 12 * ρ * (2 * r) +
-          36 * ρ ^ 2 * (2 * r) ^ 2)) *
+        (Real.exp (2 * (56 * a * (2 * r) ^ 2 + 12 * ρ * (2 * r) + 36 * ρ ^ 2 * (2 * r) ^ 2)) *
           (256 * (1 + c ^ 2 + 1 / ((2 * r) / 2) ^ 2))) *
           (∫ z in Uouter p, W z * V z ∂volume) := by
     rcases Finset.mem_product.mp hp with ⟨hpY, hpJ⟩
-    have hsp : vec3Ball p.1.2 (2 * r) ⊆ vec3Ball 0 ρ :=
-      hY.2.2.2.1 p.1 hpY
-    have htime :
-        Ioo (buGaussianTimeGridStart σ δ p.2)
+    have hsp : vec3Ball p.1.2 (2 * r) ⊆ vec3Ball 0 ρ := hY.2.2.2.1 p.1 hpY
+    have htime : Ioo (buGaussianTimeGridStart σ δ p.2)
           (buGaussianTimeGridStart σ δ p.2 + (2 * r) ^ 2) ⊆ Ioo σ 2 := by
       have hpJ' : p.2 < buGaussianTimeGridCount σ T δ := Finset.mem_range.mp hpJ
       have ht := buGaussian_time_grid_outer_subset hTσ hδ hmargin p.2 hpJ'
@@ -452,8 +424,7 @@ theorem buGaussian_transition_shell_gradient_caccioppoli
   let Kcell : ℝ := Real.exp (2 * (56 * a * (2 * r) ^ 2 +
       12 * ρ * (2 * r) + 36 * ρ ^ 2 * (2 * r) ^ 2)) *
       (256 * (1 + c ^ 2 + 1 / ((2 * r) / 2) ^ 2))
-  have hSgradient := buGaussian_finite_cover_mass_bound
-    (μ := volume) (P := P) (S := S) (U := U)
+  have hSgradient := buGaussian_finite_cover_mass_bound (μ := volume) (P := P) (S := S) (U := U)
     (A := Uinner) (B := Uouter) (fG := fG) (fM := fM)
     (mass := buGaussianRadialWeightedMass ρ a v) (W := W) (G := G)
     (V := V) (K := Kcell)

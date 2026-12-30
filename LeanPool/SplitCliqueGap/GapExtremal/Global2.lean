@@ -101,7 +101,7 @@ theorem exists_parts {blocks : Finset (Finset V)} (hB : BlockHyp2 B blocks) (Q :
         exact ⟨{Q}, by simp, by simp, by simp only [Finset.mem_singleton, forall_eq]; exact ⟨ℓ,
           hℓ, hsub⟩,
           by simp⟩
-      have hZne : Z.Nonempty := Finset.nonempty_iff_ne_empty.mpr hZ
+      have hZne : Z.Nonempty := Finset.ne_empty_iff_nonempty.mp hZ
       have hZQ : Z ⊂ Q := by
         refine ⟨Finset.sdiff_subset, fun h => ?_⟩
         have := h hu

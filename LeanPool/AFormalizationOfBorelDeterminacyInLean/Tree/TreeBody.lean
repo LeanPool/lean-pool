@@ -38,7 +38,8 @@ def body : Set (Stream' A) := { y | ∀ x, y ∈ principalOpen x → x ∈ T }
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 @[simp] lemma take_mem_body {T : tree A} {x} (h : x ∈ body T) n : x.take n ∈ T := h _ (by simp)
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
-@[simps coe] def body.take {T : tree A} (n : ℕ) (x : body T) : T := ⟨_, take_mem_body x.2 n⟩
+@[simps coe] def body.take {T : tree A} (n : ℕ) (x : body T) : T :=
+  ⟨_, take_mem_body x.property n⟩
 attribute [simp_lengths] body.take_coe
 lemma mem_body_of_take m (T : tree A) (x : Stream' A) (h : ∀ n ≥ m, x.take n ∈ T) :
   x ∈ body T := by
@@ -84,7 +85,7 @@ def body.append {T : tree A} (x : List A) (y : body (subAt T x)) : body T :=
 @[simp] lemma body_append_nil (y : body T) : body.append (T := no_index _) [] y = y := rfl
 lemma body.append_con {T : tree A} (x : List A) : Continuous (@body.append A T x) :=
   Topology.IsInducing.subtypeVal.continuous_iff.mpr <|
-    (Stream'.Discrete.append_con x).comp continuous_subtype_val
+    (Stream'.Discrete.append_con x).comp continuous_subtypeVal
 @[congr] lemma range_body_append (x y : List A) (h : x = y) :
   Set.range (@body.append _ T x) = Set.range (@body.append _ T y) := by congr!
 @[simp] lemma subtype_body_append x :
@@ -96,7 +97,7 @@ lemma body.append_con {T : tree A} (x : List A) : Continuous (@body.append A T x
 /-- Dropping the first elements of a branch lifts as an operation on bodies -/
 @[simps -fullyApplied coe]
 def body.drop {T : tree A} (n : ℕ) (x : body T) : body (subAt T (x.val.take n)) :=
-  ⟨x.1.drop n, by simp⟩
+  ⟨x.val.drop n, by simp⟩
 
 section «Section1»
 variable {T : tree A} (X : Set (body T)) (x : List A)

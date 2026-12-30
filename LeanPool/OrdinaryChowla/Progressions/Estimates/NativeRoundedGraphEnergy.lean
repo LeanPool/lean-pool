@@ -207,7 +207,7 @@ theorem rounded_graph_energy_density [Finite G] (H : Finset G) (S : Finset (G ×
     calc
       _ ≤ (Real.exp 13) ^ Fintype.card I :=
         pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (13 : ℝ)]) _
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   have hlarge : Real.exp (-p) * (H.card : ℝ) ^ 3 ≤
       Real.exp (13 * Fintype.card I) * E := by
     apply hdensity.trans
@@ -406,7 +406,7 @@ theorem variable_graph_energy_density [Finite G] (H : Finset G) (S : Finset (G �
     calc
       _ ≤ (Real.exp 13) ^ Fintype.card I :=
         pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (13 : ℝ)]) _
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   have hlarge : Real.exp (-p) * (H.card : ℝ) ^ 3 ≤
       Real.exp (13 * Fintype.card I) * E := by
     apply hdensity.trans

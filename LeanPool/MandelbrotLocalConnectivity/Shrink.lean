@@ -6,6 +6,8 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
@@ -193,7 +195,7 @@ def center (w : List T.P) : ℂ := T.comp w ⟨0, zero_mem_M⟩
 noncomputable def root (w : List T.P) : ℂ := T.comp w ⟨1 / 4, quarter_mem_M⟩
 
 lemma main_subset_M (w : List T.P) : T.main w ⊆ M := by
-  rintro _ ⟨x, -, rfl⟩; exact x.2
+  rintro _ ⟨x, -, rfl⟩; exact x.property
 
 end TuningData
 

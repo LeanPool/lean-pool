@@ -34,7 +34,7 @@ theorem growth_add (t s : ℝ) (Q : ℕ) : growth (t + s) Q = growth t Q * growt
   rw [growth, growth, growth, add_mul, exp_add]
 
 theorem growth_mul (t : ℝ) (Q k : ℕ) : growth ((k : ℝ) * t) Q = (growth t Q) ^ k := by
-  rw [growth, growth, mul_assoc, exp_nat_mul]
+  rw [growth, growth, mul_assoc, exp_natCast_mul]
 
 theorem log_atTop : Tendsto (fun Q : ℕ => log Q) atTop atTop :=
   Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop

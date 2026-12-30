@@ -178,7 +178,7 @@ public theorem cfgSign_fixed_circle (v : Fixed (cfgSign B m)) (z : Circle) :
     (configurationAction B m).lin (gaugeCircle B (m + 1) z) v = v := by
   apply HilbertSections.ext; intro x
   rw [config_lin]
-  exact Prod.ext rfl (Spinor.fixed_circle z ((cfgSign_fixed_iff B m v.val).mp v.2 x))
+  exact Prod.ext rfl (Spinor.fixed_circle z ((cfgSign_fixed_iff B m v.val).mp v.property x))
 
 public theorem freeLocus_split :
     freeLocus B m = trilinearLocus B m \ (Fixed (cfgSign B m) : Set (ConfigurationSpace B m)) := by
@@ -209,7 +209,7 @@ public theorem eqSign_fixed_circle (v : Fixed (eqSign B m)) (z : Circle) :
     (outputRepresentation B m).lin (gaugeCircle B (m + 2) z) v = v := by
   apply HilbertSections.ext; intro x
   rw [eq_lin]
-  exact Prod.ext rfl (Spinor.fixed_circle z ((eqSign_fixed_iff B m v.val).mp v.2 x))
+  exact Prod.ext rfl (Spinor.fixed_circle z ((eqSign_fixed_iff B m v.val).mp v.property x))
 
 end Yamabe.Continuation.PerturbedEquations.CircleFixed
 

@@ -188,8 +188,8 @@ noncomputable def hardSphereForkPackingMemberIndex {k : Nat} [NeZero k]
     (hT : T ∈ treeUniverse (V := Fin k))
     (hP : hardSphereForkPacking T P) :
     P × Fin 2 → Fin (k - 1) :=
-  fun z => hardSphereForkMemberIndex hT z.1.1 z.2
-    (hardSphereForkMemberEdge_mem hP z.1.2 z.2)
+  fun z => hardSphereForkMemberIndex hT z.1.val z.2
+    (hardSphereForkMemberEdge_mem hP z.1.property z.2)
 
 lemma hardSphereForkPackingMemberIndex_injective {k : Nat} [NeZero k]
     {T : Finset (Sym2 (Fin k))}

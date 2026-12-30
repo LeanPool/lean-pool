@@ -48,11 +48,11 @@ theorem tf_contDiffOn_tsum {ι F : Type*} [NormedAddCommGroup F] [NormedSpace �
 /-- Odd-subtype version of local-in-time finiteness. -/
 theorem tf_active_odd {P : ℤ → ℝ → Prop}
     (h : ∀ t₀ : ℝ, ∃ S : Finset ℤ, ∀ k ∉ S, ∀ t, |t - t₀| < 1 → P k t) :
-    ∀ t₀ : ℝ, ∃ S : Finset {k : ℤ // Odd k}, ∀ k ∉ S, ∀ t, |t - t₀| < 1 → P k.1 t := by
+    ∀ t₀ : ℝ, ∃ S : Finset {k : ℤ // Odd k}, ∀ k ∉ S, ∀ t, |t - t₀| < 1 → P k.val t := by
   classical
   intro t₀
   obtain ⟨S, hS⟩ := h t₀
-  refine ⟨S.subtype _, fun k hk t ht => hS k.1 ?_ t ht⟩
+  refine ⟨S.subtype _, fun k hk t ht => hS k.val ?_ t ht⟩
   intro hmem
   exact hk (Finset.mem_subtype.mpr hmem)
 

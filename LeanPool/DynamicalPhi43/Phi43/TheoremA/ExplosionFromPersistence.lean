@@ -39,7 +39,7 @@ theorem assembly_explosion_of_persistence_eventual
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (hwindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hcont n ω).mono Icc_subset_Ici_self))))
     {ω : Ω} (hτeq : assemblyBoundedTau x hcont ω = τ ω)
@@ -101,7 +101,7 @@ theorem assembly_explosion_of_persistence_eventual
     assemblyPathLimit (fun n => x n ω) (fun n => hcont n ω)
       (hwindow ω s hs hsτ)
   have hlim : Tendsto (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n ω).mono Icc_subset_Ici_self))) atTop (𝓝 y) := by
     simpa only [y] using assembly_path_limit_spec

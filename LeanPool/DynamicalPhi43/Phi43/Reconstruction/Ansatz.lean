@@ -27,8 +27,8 @@ theorem eq_phi43AnsatzF_of_mem (κ : Kappa) {a : SymbolF → ℝ} (hV : a ∈ ph
     (hT : a ∈ lowerSubspace (phi43RegularityStructureF κ).deg (gamma κ)) :
     a = phi43AnsatzF (a (.old .psi)) (a (.old .one)) (a (.old .iPsiCube)) (a (.old .iPsiSq))
       (fun i => a (.old (.x i))) := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hT' := (mem_lowerSubspace).1 hT
   have hV' := mem_phi43SectorV.1 hV
   funext τ

@@ -94,12 +94,12 @@ private theorem measure_eq_of_map_denseTimeTrajectoryPrefix_eq (e : ℕ ≃ D)
       (SubMarkovKernelSemigroup.IsConservative.denseTimeTrajectoryPrefix (α := alpha) e n) :=
     SubMarkovKernelSemigroup.IsConservative.measurable_denseTimeTrajectoryPrefix e n
   have hg : Measurable
-      (fun z : Fin n → alpha ↦ fun d : I ↦ z ⟨e.symm (d : D), hlt (d : D) d.2⟩) := by
+      (fun z : Fin n → alpha ↦ fun d : I ↦ z ⟨e.symm (d : D), hlt (d : D) d.property⟩) := by
     rw [measurable_pi_iff]
     intro d
     exact measurable_pi_apply _
   have hfun :
-      (fun z : Fin n → alpha ↦ fun d : I ↦ z ⟨e.symm (d : D), hlt (d : D) d.2⟩) ∘
+      (fun z : Fin n → alpha ↦ fun d : I ↦ z ⟨e.symm (d : D), hlt (d : D) d.property⟩) ∘
           SubMarkovKernelSemigroup.IsConservative.denseTimeTrajectoryPrefix (α := alpha) e n =
         I.restrict := by
     funext path d

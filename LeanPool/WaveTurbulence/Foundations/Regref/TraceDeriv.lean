@@ -72,7 +72,7 @@ theorem continuous_momentumDerivative {N n : ℕ} (hn : n ≤ N) (ρ : Fin n →
 /-- The supremum of a continuous `ℝ≥0∞`-valued function is attained on a dense set. -/
 theorem iSup_eq_iSup_dense {X : Type*} [TopologicalSpace X] {D : Set X} (hD : Dense D)
     {g : X → ℝ≥0∞} (hg : Continuous g) : (⨆ x, g x) = ⨆ x : D, g x := by
-  refine le_antisymm (iSup_le fun x => ?_) (iSup_le fun x => le_iSup g x.1)
+  refine le_antisymm (iSup_le fun x => ?_) (iSup_le fun x => le_iSup g x.val)
   have hcl : IsClosed {y | g y ≤ ⨆ x : D, g x} := isClosed_le hg continuous_const
   have hsub : D ⊆ {y | g y ≤ ⨆ x : D, g x} := fun y hy => le_iSup (fun x : D => g x) ⟨y, hy⟩
   have := hcl.closure_subset_iff.2 hsub
@@ -93,12 +93,12 @@ theorem measurable_wordEnvelope (hs : ∀ ξ, ContDiff ℝ Λ (Φ ξ)) (hm : ∀
   obtain ⟨D, hDc, hD⟩ := TopologicalSpace.exists_countable_dense (Mom d)
   have : Countable D := hDc.to_subtype
   have he : (fun ξ => ⨆ k, ‖momentumDerivative ρ (Φ ξ) k‖ₑ) =
-      fun ξ => ⨆ q : D, ‖momentumDerivative ρ (Φ ξ) q.1‖ₑ := by
+      fun ξ => ⨆ q : D, ‖momentumDerivative ρ (Φ ξ) q.val‖ₑ := by
     funext ξ
     exact iSup_eq_iSup_dense hD (continuous_eNorm.comp (continuous_momentumDerivative hn ρ (hs ξ)))
   rw [he]
   refine Measurable.iSup fun q => ?_
-  have hsm := stronglyMeasurable_iteratedFDeriv_param_of_le (f := fun k ξ => Φ ξ k) hs hm n hn q.1
+  have hsm := stronglyMeasurable_iteratedFDeriv_param_of_le (f := fun k ξ => Φ ξ k) hs hm n hn q.val
   exact (((continuous_eval_const (fun i => EuclideanSpace.single (ρ i)
     (1 : ℝ))).comp_stronglyMeasurable
     hsm).measurable).eNorm
@@ -145,7 +145,7 @@ theorem norm_synthMult_le (j : Fin r) (c : ℝ) (lam ξ : Fin r → ℝ) :
 
 theorem stronglyMeasurable_synthMult (hχ : ContDiff ℝ ∞ χ) (j : Fin r) (c : ℝ) (lam : Fin r → ℝ) :
     StronglyMeasurable (synthMult χ j c lam) := by
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Continuous (fun ξ : Fin r → ℝ => (Real.fourierChar (c * ξ j) : ℂ)) :=
     hcoe.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hft := stronglyMeasurable_timeFourier_family (K := fun t ξ => frozenModulation χ j t ξ)
@@ -302,7 +302,7 @@ theorem mixedFourierNorm_cutoffTimeTrace_rep_le (hΛ : Λ ≠ 0) (hθ : 0 ≤ θ
   have hK := stronglyMeasurable_frozenModulation hχ j
   have hB := integrable_norm_coordinateCutoff (r := r) hχ hcχ
   have hb := fun t ξ => (norm_frozenModulation χ j t ξ).le
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Continuous (fun ξ : Fin r → ℝ => (Real.fourierChar (c * ξ j) : ℂ)) :=
     hcoe.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hFhat : ∀ k, Integrable fun ξ => mixedTimeFourier G ξ k := fun k => by
@@ -455,7 +455,8 @@ theorem mixedRestrictionNorm_trace_le (hΛ : Λ ≠ 0) (hθ : 0 ≤ θ)
   rcases T.eq_empty_or_nonempty with hTe | ⟨t₀, ht₀⟩
   · subst hTe
     refine le_trans ?_ zero_le
-    refine iInf₂_le (fun _ _ => 0) (fun t => absurd t.2 (Set.notMem_empty _)) |>.trans (le_of_eq ?_)
+    refine iInf₂_le (fun _ _ => 0) (fun t => absurd t.property (Set.notMem_empty _)) |>.trans
+        (le_of_eq ?_)
     have h0 : MixedFourierAdmissible Λ (fun (_ : Fin r → ℝ) (_ : Mom d) => (0 : ℂ)) :=
       ⟨fun _ => integrable_zero _ _ _, Or.inr (ae_of_all _ fun ξ => by
         have : mixedTimeFourier (fun (_ : Fin r → ℝ) (_ : Mom d) => (0 : ℂ)) ξ = fun _ => 0 := by

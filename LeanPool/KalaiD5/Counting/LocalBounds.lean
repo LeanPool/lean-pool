@@ -47,8 +47,8 @@ namespace PolytopeSet
 /-! ### Edges as ordered pairs -/
 
 private theorem exists_ends {P : Set E} (hP : PolytopeSet P) (G : {G : Face P // G.rank = 2}) :
-    ∃ p : E × E, p.1 ≠ p.2 ∧ ((G.1 : Face P) : Set E) = segment ℝ p.1 p.2 := by
-  obtain ⟨v, -, w, -, hvw, hG⟩ := (Face.rank_eq_two_iff hP G.1).1 G.2
+    ∃ p : E × E, p.1 ≠ p.2 ∧ ((G.val : Face P) : Set E) = segment ℝ p.1 p.2 := by
+  obtain ⟨v, -, w, -, hvw, hG⟩ := (Face.rank_eq_two_iff hP G.val).1 G.property
   exact ⟨(v, w), hvw, hG⟩
 
 /-- The chosen endpoints of an edge (a face of rank `2`) of a polytope. -/
@@ -58,7 +58,7 @@ private noncomputable def edgeEnds {P : Set E} (hP : PolytopeSet P)
 
 private theorem edgeEnds_spec {P : Set E} (hP : PolytopeSet P) (G : {G : Face P // G.rank = 2}) :
     (edgeEnds hP G).1 ≠ (edgeEnds hP G).2 ∧
-      ((G.1 : Face P) : Set E) = segment ℝ (edgeEnds hP G).1 (edgeEnds hP G).2 :=
+      ((G.val : Face P) : Set E) = segment ℝ (edgeEnds hP G).1 (edgeEnds hP G).2 :=
   (exists_ends hP G).choose_spec
 
 /-- The two orientations of the chosen endpoints of an edge. -/
@@ -97,7 +97,7 @@ private theorem range_orientedEnds {P : Set E} (hP : PolytopeSet P) :
   constructor
   · rintro ⟨⟨G, b⟩, h⟩
     have hG : IsEdge P (edgeEnds hP G).1 (edgeEnds hP G).2 :=
-      ⟨G.1, G.2, (edgeEnds_spec hP G).2⟩
+      ⟨G.val, G.property, (edgeEnds_spec hP G).2⟩
     unfold orientedEnds at h
     change IsEdge P x y
     cases b <;>
@@ -211,16 +211,17 @@ private theorem ncard_nonEdgePairs_face (hX : PolytopeSet X) (C : Face X) (hC : 
 (`Face.eq_of_not_isEdge`): the dependent pairs `(C, diagonal of C)` inject into the non-edge pairs
 of vertices of `X`. -/
 private theorem sum_ncard_nonEdgePairs_face_le (hX : PolytopeSet X) :
-    ∑ᶠ C : {C : Face X // C.rank = 3}, ((nonEdgePairs X (extremePoints ℝ (C.1 : Set E))).ncard : ℤ)
+    ∑ᶠ C : {C : Face X // C.rank = 3}, ((nonEdgePairs X (extremePoints ℝ (C.val : Set E))).ncard :
+        ℤ)
       ≤ ((nonEdgePairs X (extremePoints ℝ X)).ncard : ℤ) := by
   have := hX.finite_face
   have := Fintype.ofFinite {C : Face X // C.rank = 3}
   have hV := hX.extremePoints_finite
   have hsub : ∀ C : Face X, extremePoints ℝ (C : Set E) ⊆ extremePoints ℝ X := fun C z hz ↦
     (C.isFaceOf.extremePoints_eq ▸ hz : z ∈ (C : Set E) ∩ extremePoints ℝ X).2
-  let f : (Σ C : {C : Face X // C.rank = 3}, nonEdgePairs X (extremePoints ℝ (C.1 : Set E))) →
+  let f : (Σ C : {C : Face X // C.rank = 3}, nonEdgePairs X (extremePoints ℝ (C.val : Set E))) →
       nonEdgePairs X (extremePoints ℝ X) := fun q ↦
-    ⟨q.2.1, hsub _ q.2.2.1, hsub _ q.2.2.2.1, q.2.2.2.2⟩
+    ⟨q.2.val, hsub _ q.2.property.1, hsub _ q.2.property.2.1, q.2.property.2.2⟩
   have hinj : Function.Injective f := by
     rintro ⟨⟨C, hC⟩, p, hp⟩ ⟨⟨C', hC'⟩, p', hp'⟩ h
     have hpp : p = p' := congrArg Subtype.val h
@@ -232,9 +233,9 @@ private theorem sum_ncard_nonEdgePairs_face_le (hX : PolytopeSet X) :
     (hV.prod hV).subset fun p hp ↦ ⟨hp.1, hp.2.1⟩
   have := hfin.to_subtype
   have : ∀ C : {C : Face X // C.rank = 3},
-      Finite (nonEdgePairs X (extremePoints ℝ (C.1 : Set E))) := fun C ↦ by
-    have finiteVertices := hV.subset (hsub C.1)
-    have finitePairs : (nonEdgePairs X (extremePoints ℝ (C.1 : Set E))).Finite :=
+      Finite (nonEdgePairs X (extremePoints ℝ (C.val : Set E))) := fun C ↦ by
+    have finiteVertices := hV.subset (hsub C.val)
+    have finitePairs : (nonEdgePairs X (extremePoints ℝ (C.val : Set E))).Finite :=
       (finiteVertices.prod finiteVertices).subset fun _ hp ↦ ⟨hp.1, hp.2.1⟩
     exact finitePairs.to_subtype
   have hcard := Nat.card_le_card_of_injective f hinj
@@ -252,7 +253,7 @@ theorem twoFaceExcess_nonneg (hX : PolytopeSet X) : 0 ≤ twoFaceExcess X := by
   have := Fintype.ofFinite {C : Face X // C.rank = 3}
   rw [twoFaceExcess, finsum_eq_sum_of_fintype]
   refine Finset.sum_nonneg fun C _ ↦ ?_
-  have := three_le_ncard_extremePoints_twoFace hX C.1 C.2
+  have := three_le_ncard_extremePoints_twoFace hX C.val C.property
   omega
 
 /-- For every polytope `X`, in every dimension,
@@ -274,13 +275,13 @@ theorem four_mul_twoFaceExcess_add_le (hX : PolytopeSet X) :
       ((extremePoints ℝ X).ncard : ℤ) * ((extremePoints ℝ X).ncard : ℤ) := by
     exact_mod_cast hall
   have hterm : ∀ C : {C : Face X // C.rank = 3},
-      4 * (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) ≤
-        ((nonEdgePairs X (extremePoints ℝ (C.1 : Set E))).ncard : ℤ) := fun C ↦ by
-    rw [ncard_nonEdgePairs_face hX C.1 C.2]
-    have : 3 ≤ (extremePoints ℝ (C.1 : Set E)).ncard :=
-      three_le_ncard_extremePoints_twoFace hX C.1 C.2
-    have h3 : (3 : ℤ) ≤ ((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) := by exact_mod_cast this
-    generalize ((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) = r at h3 ⊢
+      4 * (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) ≤
+        ((nonEdgePairs X (extremePoints ℝ (C.val : Set E))).ncard : ℤ) := fun C ↦ by
+    rw [ncard_nonEdgePairs_face hX C.val C.property]
+    have : 3 ≤ (extremePoints ℝ (C.val : Set E)).ncard :=
+      three_le_ncard_extremePoints_twoFace hX C.val C.property
+    have h3 : (3 : ℤ) ≤ ((extremePoints ℝ (C.val : Set E)).ncard : ℤ) := by exact_mod_cast this
+    generalize ((extremePoints ℝ (C.val : Set E)).ncard : ℤ) = r at h3 ⊢
     rcases eq_or_lt_of_le h3 with rfl | h4
     · norm_num
     · nlinarith

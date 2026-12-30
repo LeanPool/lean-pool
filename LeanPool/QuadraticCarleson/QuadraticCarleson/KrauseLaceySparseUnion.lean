@@ -43,58 +43,58 @@ theorem IsSparse.iUnion_of_disjoint_carriers
   have hη1 : η < 1 := (hS i₀).2.1
   have hex : ∀ i, ∃ E : {I : RealInterval // I ∈ F i} → Set ℝ,
       (∀ I, MeasurableSet (E I)) ∧
-        (∀ I, E I ⊆ I.1.carrier) ∧
+        (∀ I, E I ⊆ I.val.carrier) ∧
           (Pairwise fun I J ↦ Disjoint (E I) (E J)) ∧
-            ∀ I, η * I.1.length ≤ (volume (E I)).toReal :=
+            ∀ I, η * I.val.length ≤ (volume (E I)).toReal :=
     fun i ↦ (hS i).2.2
   choose E hEmeas hEsub hEdisj hEmass using hex
   let idx (I : {I : RealInterval // I ∈ ⋃ i, F i}) : ι :=
-    Classical.choose (Set.mem_iUnion.mp I.2)
-  have hidx_mem (I : {I : RealInterval // I ∈ ⋃ i, F i}) : I.1 ∈ F (idx I) :=
-    Classical.choose_spec (Set.mem_iUnion.mp I.2)
+    Classical.choose (Set.mem_iUnion.mp I.property)
+  have hidx_mem (I : {I : RealInterval // I ∈ ⋃ i, F i}) : I.val ∈ F (idx I) :=
+    Classical.choose_spec (Set.mem_iUnion.mp I.property)
   let Eambient (i : ι) (I : RealInterval) : Set ℝ :=
     if hI : I ∈ F i then E i ⟨I, hI⟩ else ∅
   have hEambient (i : ι) (I : RealInterval) (hI : I ∈ F i) :
       Eambient i I = E i ⟨I, hI⟩ := by
     simp only [dite_eq_left hI, Eambient]
   let E' (I : {I : RealInterval // I ∈ ⋃ i, F i}) : Set ℝ :=
-    Eambient (idx I) I.1
+    Eambient (idx I) I.val
   refine ⟨hη, hη1, E', ?_, ?_, ?_, ?_⟩
   · intro I
-    change MeasurableSet (Eambient (idx I) I.1)
-    rw [hEambient (idx I) I.1 (hidx_mem I)]
-    exact hEmeas (idx I) ⟨I.1, hidx_mem I⟩
+    change MeasurableSet (Eambient (idx I) I.val)
+    rw [hEambient (idx I) I.val (hidx_mem I)]
+    exact hEmeas (idx I) ⟨I.val, hidx_mem I⟩
   · intro I
-    change Eambient (idx I) I.1 ⊆ I.1.carrier
-    rw [hEambient (idx I) I.1 (hidx_mem I)]
-    exact hEsub (idx I) ⟨I.1, hidx_mem I⟩
+    change Eambient (idx I) I.val ⊆ I.val.carrier
+    rw [hEambient (idx I) I.val (hidx_mem I)]
+    exact hEsub (idx I) ⟨I.val, hidx_mem I⟩
   · intro I J hIJ
     by_cases hij : idx I = idx J
-    · have hJmem : J.1 ∈ F (idx I) := by simpa only [hij] using hidx_mem J
-      change Disjoint (Eambient (idx I) I.1) (Eambient (idx J) J.1)
-      rw [hEambient (idx I) I.1 (hidx_mem I)]
-      rw [← hij, hEambient (idx I) J.1 hJmem]
+    · have hJmem : J.val ∈ F (idx I) := by simpa only [hij] using hidx_mem J
+      change Disjoint (Eambient (idx I) I.val) (Eambient (idx J) J.val)
+      rw [hEambient (idx I) I.val (hidx_mem I)]
+      rw [← hij, hEambient (idx I) J.val hJmem]
       apply hEdisj (idx I)
       intro hsub
       apply hIJ
       apply Subtype.ext
       exact congrArg
-        (fun K : {K : RealInterval // K ∈ F (idx I)} ↦ K.1) hsub
+        (fun K : {K : RealInterval // K ∈ F (idx I)} ↦ K.val) hsub
     · have hEI : E' I ⊆ U (idx I) := by
-        change Eambient (idx I) I.1 ⊆ U (idx I)
-        rw [hEambient (idx I) I.1 (hidx_mem I)]
-        exact (hEsub (idx I) ⟨I.1, hidx_mem I⟩).trans
-          (hFU (idx I) I.1 (hidx_mem I))
+        change Eambient (idx I) I.val ⊆ U (idx I)
+        rw [hEambient (idx I) I.val (hidx_mem I)]
+        exact (hEsub (idx I) ⟨I.val, hidx_mem I⟩).trans
+          (hFU (idx I) I.val (hidx_mem I))
       have hEJ : E' J ⊆ U (idx J) := by
-        change Eambient (idx J) J.1 ⊆ U (idx J)
-        rw [hEambient (idx J) J.1 (hidx_mem J)]
-        exact (hEsub (idx J) ⟨J.1, hidx_mem J⟩).trans
-          (hFU (idx J) J.1 (hidx_mem J))
+        change Eambient (idx J) J.val ⊆ U (idx J)
+        rw [hEambient (idx J) J.val (hidx_mem J)]
+        exact (hEsub (idx J) ⟨J.val, hidx_mem J⟩).trans
+          (hFU (idx J) J.val (hidx_mem J))
       exact (hU (Set.mem_univ (idx I)) (Set.mem_univ (idx J)) hij).mono hEI hEJ
   · intro I
-    change η * I.1.length ≤ (volume (Eambient (idx I) I.1)).toReal
-    rw [hEambient (idx I) I.1 (hidx_mem I)]
-    exact hEmass (idx I) ⟨I.1, hidx_mem I⟩
+    change η * I.val.length ≤ (volume (Eambient (idx I) I.val)).toReal
+    rw [hEambient (idx I) I.val (hidx_mem I)]
+    exact hEmass (idx I) ⟨I.val, hidx_mem I⟩
 
 
 end QuadraticCarleson

@@ -31,7 +31,7 @@ private theorem hypersurface_projection_equation_degree_le
     (a : Fin (n + 1) → MvPolynomial τ K) (ha : ∀ i, (a i).totalDegree ≤ 1)
     (d : ℕ) (hdimdeg : HasAffineDimensionDegree I n d)
     (f : MvPolynomial (Fin (n + 1)) K) (hf : f ≠ 0) (hfdeg : 0 < f.totalDegree)
-    (hker : RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f}) :
+    (hker : RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f}) :
     f.totalDegree ≤ d := by
   have hp : Ideal.span {f} ≠ ⊤ := by
     rw [← hker]
@@ -57,7 +57,7 @@ theorem exists_hypersurface_projection_equation_degree_le
     (hi : AlgebraicIndependent K (fun i => projectionCoordinateMap I a (b i))) :
     ∃ f : MvPolynomial (Fin (n + 2)) K, Irreducible f ∧
       0 < f.totalDegree ∧ f.totalDegree ≤ d ∧
-      RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f} := by
+      RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f} := by
   obtain ⟨f, hf, hker⟩ := exists_hypersurface_projection_equation I a ha
     (by rw [hdimdeg.natDegree_eq]; omega) b hb hi
   have hfdeg : 0 < f.totalDegree :=

@@ -17,6 +17,8 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
+open scoped ComplexOrder
+
 public theorem problem_physical_ising_sharp_jump_width_minima :
     ∀ {n : ℕ},
       2 ≤ n + 1 →
@@ -251,7 +253,6 @@ public theorem problem_exists_base_bridge_scalar_kernel_and_gap_of_sector_i16.{u
                                                     C113Pilot.bridge A B r).mulVec
                                               ((@CFC.sqrt _ Matrix.instPartialOrder _ _ _ _ _ _
                                                     Matrix.instStarOrderedRing _
-                                                    Matrix.instNonnegSpectrumClass
                                                     (C113Pilot.kmsCoordinateMetric
                                                       (C113Pilot.sectorDiagonal A B))).mulVec
                                                 X.vec) =
@@ -264,7 +265,6 @@ public theorem problem_exists_base_bridge_scalar_kernel_and_gap_of_sector_i16.{u
                                               Star.star
                                                       ((@CFC.sqrt _ Matrix.instPartialOrder _ _ _
                                                             _ _ _ Matrix.instStarOrderedRing _
-                                                            Matrix.instNonnegSpectrumClass
                                                             (C113Pilot.kmsCoordinateMetric
                                                               (C113Pilot.sectorDiagonal A
                                                                 B))).mulVec

@@ -135,8 +135,8 @@ theorem DL1_nonneg_of_tests {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
         _ ≤ δ * δ + 2 * 1 * δ := by gcongr
         _ ≤ 3 * δ := by nlinarith
     have hφc : Continuous fun x : ↥(Problem.dirichlet.carrier Ω) => φ x * φ x :=
-      (hφ.1.continuous.comp continuous_subtype_val).mul
-        (hφ.1.continuous.comp continuous_subtype_val)
+      (hφ.1.continuous.comp continuous_subtypeVal).mul
+        (hφ.1.continuous.comp continuous_subtypeVal)
     have hgb : ∀ x, |g x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hgn x], hg1' x⟩
     have hψb : ∀ x : ↥(Problem.dirichlet.carrier Ω), |φ x * φ x| ≤ 1 + 3 * δ := fun x => by
       have := hdiff x
@@ -256,7 +256,7 @@ theorem DL1_ext_of_tests {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•r = ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•s) → r = s₀ := by
     intro r hr
     refine huniq r fun f => ?_
-    obtain ⟨φ, hφ, hφx⟩ := DL1_span_tests hΩ _ f.2
+    obtain ⟨φ, hφ, hφx⟩ := DL1_span_tests hΩ _ f.property
     have e : (fun x : ↥(Problem.dirichlet.carrier Ω) =>
         (f : C₀(↥(Problem.dirichlet.carrier Ω), ℝ)) x) =
         fun x : ↥(Problem.dirichlet.carrier Ω) => φ x :=

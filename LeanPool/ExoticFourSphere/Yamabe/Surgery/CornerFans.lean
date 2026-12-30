@@ -203,7 +203,7 @@ public theorem exists_quadrant (k : Fin 5) (x : CornerCoord) :
     ∃ p : DevelopedSector, p.fan = k ∧ InQuadrant (p.develop x) := by
   let : Nonempty {p : DevelopedSector // p.fan = k} := ⟨⟨first k, fan_first k⟩⟩
   obtain ⟨⟨p, hp⟩, h⟩ := Finite.exists_max
-    (fun z : {p : DevelopedSector // p.fan = k} => score (z.1.develop x))
+    (fun z : {p : DevelopedSector // p.fan = k} => score (z.val.develop x))
   have hn := h ⟨p.next, by simpa using hp⟩
   have hb := h ⟨p.prev, by simpa using hp⟩
   have D (s : Sector) : (0 : ℝ) < s.edge.twist s.cuff + 2 := by

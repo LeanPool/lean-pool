@@ -195,7 +195,7 @@ private theorem eq_zero_of_forall_eq_zero (hmin : Minimal (IsPosCircuit (depCoor
       LinearMap.ker (Module.Dual.eval ℝ (depDir ν) ⟨t, ht⟩) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨j, rfl⟩
-    exact h0 j j.2.1 j.2.2
+    exact h0 j j.property.1 j.property.2
   have hall : ∀ φ : Module.Dual ℝ (depDir ν), φ ⟨t, ht⟩ = 0 := fun φ ↦ by
     have := hker (hspan ▸ Submodule.mem_top (x := φ))
     simpa using this
@@ -216,7 +216,7 @@ private theorem existsUnique_of_minimal (hmin : Minimal (IsPosCircuit (depCoord 
   have hinj : Function.Injective Φ := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro t ht
-    have := eq_zero_of_forall_eq_zero hmin hcard hk t.2 fun j hj hjk ↦
+    have := eq_zero_of_forall_eq_zero hmin hcard hk t.property fun j hj hjk ↦
       congrFun ht ⟨j, hj, hjk⟩
     exact Subtype.ext this
   have hdim : finrank ℝ (depDir ν) = finrank ℝ (T → ℝ) := by
@@ -226,7 +226,7 @@ private theorem existsUnique_of_minimal (hmin : Minimal (IsPosCircuit (depCoord 
   obtain ⟨t, ht⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj
     fun j : T ↦ -p j
   refine ⟨p + t, ⟨?_, fun j hj hjk ↦ ?_⟩, fun z ⟨hz, hz0⟩ ↦ ?_⟩
-  · rw [map_add, hp, (mem_depDir_iff.1 t.2 |> fun h ↦ (by simpa [Prod.ext_iff] using h :
+  · rw [map_add, hp, (mem_depDir_iff.1 t.property |> fun h ↦ (by simpa [Prod.ext_iff] using h :
     depMap ν t = 0)),
       add_zero]
   · have := congrFun ht ⟨j, hj, hjk⟩
@@ -234,7 +234,7 @@ private theorem existsUnique_of_minimal (hmin : Minimal (IsPosCircuit (depCoord 
     simp [this]
   · have hzp : z - p ∈ depDir ν := by
       rw [depDir, LinearMap.mem_ker, map_sub, hz, hp, sub_self]
-    have htp : t.1 ∈ depDir ν := t.2
+    have htp : t.val ∈ depDir ν := t.property
     have h := eq_zero_of_forall_eq_zero hmin hcard hk (sub_mem hzp htp) fun j hj hjk ↦ by
       have := congrFun ht ⟨j, hj, hjk⟩
       simp only [hΦ, LinearMap.pi_apply, depCoord_apply] at this
@@ -349,8 +349,8 @@ private theorem exists_mem_depBody_zeroSet_aux (hmin : Minimal (IsPosCircuit (de
     rw [hzi] at hzi0
     have := (mul_eq_zero.1 hzi0).resolve_left (inv_pos.2 hc).ne'
     exact fun k hk ↦ (Finset.sum_eq_zero_iff_of_nonneg fun k hk ↦ hlnn k hk i).1 this k hk
-  have hmap : depMap ν (zb + t.1) = (0, 1) := by
-    rw [map_add, (mem_depBody_iff.1 hzmem).2, LinearMap.mem_ker.1 t.2, add_zero]
+  have hmap : depMap ν (zb + t.val) = (0, 1) := by
+    rw [map_add, (mem_depBody_iff.1 hzmem).2, LinearMap.mem_ker.1 t.property, add_zero]
   have hid := congrFun (eq_sum_smul_of_forall hmin hcard ha0 hsum hl hmap) i
   rw [Finset.sum_apply, Finset.sum_eq_zero] at hid
   · simpa [(mem_depBody_iff.1 hzmem), hzi0] using hid
@@ -379,7 +379,7 @@ omit [Fintype ι] in
 private theorem mem_facet_iff_eq_one (hF : PolytopeSet F)
     (h0 : ∀ x : W, ∃ t : ℝ, 0 < t ∧ t • x ∈ F) {x : W} (hx : x ∈ F) (i : ι) :
     x ∈ ((e i : Face F) : Set W) ↔ facetNormal F ((e i : Face F) : Set W) x = 1 := by
-  have hG := coe_eq_setOf_facetNormal hF h0 (e i).2
+  have hG := coe_eq_setOf_facetNormal hF h0 (e i).property
   exact ⟨fun h ↦ (hG.subset h).2, fun h ↦ hG.superset ⟨hx, h⟩⟩
 
 /-- If `x ∈ F` lies in every facet except possibly `G i` and the
@@ -402,7 +402,7 @@ theorem pos_of_missing_subset (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ,
       · exact absurd h hji
       · rw [hzJ j h, mul_zero]
   rw [Finset.sum_eq_single i hterm fun h ↦ absurd (Finset.mem_univ i) h] at hsum
-  have hle := facetNormal_le_one hF h0 (e i).2 x hx
+  have hle := facetNormal_le_one hF h0 (e i).property x hx
   by_contra hneg
   have := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hle) (not_lt.1 hneg)
   linarith
@@ -430,7 +430,7 @@ private theorem missing_data (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 
     omega
   · have : v ∈ ((e j : Face F) : Set W) := not_not.1 hj
     rw [(mem_facet_iff_eq_one e hF h0 hvF j).1 this, sub_self]
-  · have h1 := facetNormal_le_one hF h0 (e j).2 v hvF
+  · have h1 := facetNormal_le_one hF h0 (e j).property v hvF
     have h2 : facetNormal F ((e j : Face F) : Set W) v ≠ 1 := fun h ↦
       hj ((mem_facet_iff_eq_one e hF h0 hvF j).2 h)
     linarith [h1.lt_of_ne h2]

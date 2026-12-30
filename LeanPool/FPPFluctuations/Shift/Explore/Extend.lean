@@ -73,11 +73,12 @@ theorem explorationJoin_measurePreserving (s : Set I) (ν : Measure Ξ) [IsProba
       · simpa only [mem_preimage, explorationJoin, dite_eq_right hs] using hR ⟨i,
         hs⟩ (Finset.mem_preimage.mpr hi)
   rw [Measure.map_apply (explorationJoin_measurable s)
-    (MeasurableSet.pi t.countable_toSet fun i _ => hU i), he, Measure.prod_prod]
+    (MeasurableSet.pi t.countable_toSet hU), he, Measure.prod_prod]
   dsimp only [UL, UR]
-  rw [Measure.infinitePi_pi (fun _ : s => ν) (s := L) (t := fun i => U i.val) (fun i _ => hU i),
+  rw [Measure.infinitePi_pi (fun _ : s => ν) (s := L) (t := fun i => U i.val)
+      (fun i hi => hU i (Finset.mem_preimage.mp hi)),
     Measure.infinitePi_pi (fun _ : (sᶜ : Set I) => ν) (s := R) (t := fun i => U i.val)
-      (fun i _ => hU i)]
+      (fun i hi => hU i (Finset.mem_preimage.mp hi))]
   have hL : range (Subtype.val : s → I) = s := Subtype.range_coe
   have hR : range (Subtype.val : (sᶜ : Set I) → I) = sᶜ := Subtype.range_coe
   dsimp only [L, R]

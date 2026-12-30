@@ -92,7 +92,7 @@ theorem match_profile_mean_untruncated_of_useful (F : Measure ℝ≥0) [IsProbab
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (k m : ℕ) (t x tq κ : ℝ) (hκ : 0 < κ)
     (hq : deriv (slopeCost μ) tq = respTilt μ k t x)
-    (hgap : |deriv (slopeCost μ) tq| ≤ μ.1 (pt2 0 1) - κ)
+    (hgap : |deriv (slopeCost μ) tq| ≤ μ.val (pt2 0 1) - κ)
     (hn : 2 ≤ k ^ 20) (hN : 2 ≤ m * k ^ 19) (hQ : 0 < scaleR μ ((k : ℝ) ^ 20) t)
     (hV : Integrable (fun z => ⨅ y : ℤ, matchJoinedAt (k ^ 20) (m * k ^ 19) (respTilt μ k t x) z y)
     (P.prod P))

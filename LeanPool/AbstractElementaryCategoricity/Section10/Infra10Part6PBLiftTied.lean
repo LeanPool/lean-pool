@@ -60,32 +60,26 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
       General.IsTiedFreeMixed f q q' e := by
   classical
   intro μ ν hμ hν B B' f hf q q' e hsing hqν hq'ν hq hq' hqx hq'x seq ι Z Z0 hκ hιτ hιμ hmove
-  have hPS0 := hPS
-  have hBD := hPS.realizesDiagram B
+  have hPS0 := hPS; have hBD := hPS.realizesDiagram B
   obtain ⟨hcl, hperm, honto, hdg⟩ := hPS
   set P := singleModelDataOfCategorical K with hPdef
-  have hμc : LamClosedLevel K μ := hcl μ hμ
-  have hμP : μ ∈ P.eligible := hμc.mem_eligible
+  have hμc : LamClosedLevel K μ := hcl μ hμ; have hμP : μ ∈ P.eligible := hμc.mem_eligible
   have hνP : ν ∈ P.eligible := (hcl ν hν).mem_eligible
   have hinf : ℵ₀ ≤ μ := hμc.1.le
   have hls : ls K ≤ μ := hμc.closedLevel.ls_lt.le
   -- vertices and maps
-  set Bv := (W.asSystem hμ B).obj PUnit.unit
-  set B'v := (W.asSystem hν B').obj PUnit.unit
+  set Bv := (W.asSystem hμ B).obj PUnit.unit; set B'v := (W.asSystem hν B').obj PUnit.unit
   set H1 := (W.asSystem q.hν q.host).obj PUnit.unit
   set H2 := (W.asSystem q'.hν q'.host).obj PUnit.unit
   have hBm : K.Mem Bv := (W.asSystem hμ B).inK PUnit.unit
   have hB'm : K.Mem B'v := (W.asSystem hν B').inK PUnit.unit
-  have hH1 : K.Mem H1 := (W.asSystem q.hν q.host).inK PUnit.unit
   have hH2 : K.Mem H2 := (W.asSystem q'.hν q'.host).inK PUnit.unit
   have hBc : Model.card Bv = μ := W.vertex_card hμ B PUnit.unit
   have hB'c : Model.card B'v = ν := W.vertex_card hν B' PUnit.unit
   have hH1c : Model.card H1 = μ := (W.vertex_card q.hν q.host PUnit.unit).trans hqν
   have hH2c : Model.card H2 = ν := (W.vertex_card q'.hν q'.host PUnit.unit).trans hq'ν
-  let fv := f.onVertex PUnit.unit
-  let ι1 := q.incl.onVertex PUnit.unit
-  let ι2 := q'.incl.onVertex PUnit.unit
-  have hfv : K.Strong fv := f.onVertex_strong _
+  let fv := f.onVertex PUnit.unit; let ι1 := q.incl.onVertex PUnit.unit
+  let ι2 := q'.incl.onVertex PUnit.unit; have hfv : K.Strong fv := f.onVertex_strong _
   have hι2 : K.Strong ι2 := q'.incl.onVertex_strong _
   have hμν : μ ≤ ν := by rw [← hBc, ← hB'c]; exact Cardinal.mk_le_of_injective fv.injective
   have hM0 : #D.M0.carrier < μ := by
@@ -102,15 +96,13 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
     exact Cardinal.add_lt_of_lt hinf hM0 (Cardinal.add_lt_of_lt hinf hidxμ hιμ)
   -- Step 1: the move gives equal diagrams of `mBar₀ Z₀` in `B` and `mBar₀ Z` in `B'` (clause 4)
   have hne : Nonempty seq.κIndex := by
-    rw [← Cardinal.mk_ne_zero_iff]
-    intro h0; rw [h0] at hκ; simp at hκ
+    rw [← Cardinal.mk_ne_zero_iff]; intro h0; rw [h0] at hκ; simp at hκ
   obtain ⟨i0⟩ := hne
   have hsj : ∀ {X : SystemObject K oneVertexShape} {a b : Type u} (v : a →
     Occurrence K oneVertexShape X)
       (w : b → Occurrence K oneVertexShape X), seqJoint v w = Sum.elim v w := by
     intro X a b v w; funext x; cases x <;> rfl
-  have hm := hmove i0
-  rw [hsj, hsj] at hm
+  have hm := hmove i0; rw [hsj, hsj] at hm
   have hZZ : W.DiagramEq (X := B) (Y := B') Z0 Z := (W.diagram_restrict B B' _ _ _ _ hm).2
   have S0 : P.D.SameD Bv B'v (C.pointedList B Z0) (C.pointedList B' Z) :=
     (hdg μ ν hμ hν B B' Z0 Z hιμ (hιμ.trans_le hμν)).mp hZZ
@@ -178,15 +170,12 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hg2 : W.permitted (X := B) (Y := X2) g2 := (hperm _ _ hμ hμ B X2 g2).mpr fun a => hee a
   let r : TupleOver K oneVertexShape.{u} W hμ B :=
     ⟨μ, hμ, X2, g2, hg2, q'.idx, fun j => ⟨PUnit.unit, ee (bj j)⟩⟩
-  have hcopyB' : ∀ a, fv (C.copy B a) = C.copy B' a := C.arrow B B' f hf
   have hcopyH : ∀ a, ι2 (C.copy B' a) = C.copy q'.host a := C.arrow B' q'.host q'.incl q'.incl_arrow
-  have hcopyH1 : ∀ a, ι1 (C.copy B a) = C.copy q.host a := C.arrow B q.host q.incl q.incl_arrow
   have hr : r.NonAlg := by
     intro j x hx
     have hx' : ee (m x) = ee (bj j) := hx
     have h1 := congrArg h'' (ee.injective hx')
-    rw [hbj] at h1
-    have h2 : h'' (m x) = ι2 (b'' (τ x)) := hkc _
+    rw [hbj] at h1; have h2 : h'' (m x) = ι2 (b'' (τ x)) := hkc _
     exact hq' j (b'' (τ x)) (h2.symm.trans h1)
   have hrx : r.ExtendsP0 D C := by
     intro j
@@ -222,8 +211,7 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
     intro i
     have h' := eq_of_heq (Sigma.mk.inj_iff.mp (hpts (e i))).2
     have hk : e.symm (e i) = i := e.symm_apply_apply i
-    rw [hk] at h'
-    exact h'
+    rw [hk] at h'; exact h'
   have hc1 : ∀ a, f1v (C.copy q.host a) = C.copy top a := C.arrow q.host top f1 hf1
   have hc2 : ∀ a, f2v (C.copy X2 a) = C.copy top a := C.arrow X2 top f2 hf2
   -- Step 5: the diagram chain `L1 ~ f1 L1 = f2 LX ~ LX ~ LH ~ L2`

@@ -89,7 +89,7 @@ theorem int_support_two_point_nonneg
       ⟨ENNReal.pow_pos (ENNReal.ofReal_pos.mpr hp₁) A,
         ENNReal.pow_pos (ENNReal.ofReal_pos.mpr hp₂) B⟩, by norm_num⟩
   have hbig := hqT.eventually_ge_atTop ((A : ℝ) + B + 1)
-  have hscale := hqT.eventually_ge_atTop (μ.1 (pt2 0 1) / 2)
+  have hscale := hqT.eventually_ge_atTop (μ.val (pt2 0 1) / 2)
   have hprob : ∀ᶠ j in atTop, p ≤ P (intCheapEvent μ (n j) (t j) T 1) := by
     filter_upwards [hjoin₁, hjoin₂, hwidth, hcmp, hbig, hscale,
       hn.eventually_ge_atTop (A + B + 1)] with j hj₁ hj₂ hjw hjcmp hjq hjscale hjn

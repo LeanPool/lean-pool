@@ -28,7 +28,7 @@ noncomputable def assemblyPathLimit
     (x : ℕ → ℝ → HolderBesov η)
     (hcont : ∀ n, ContinuousOn (x n) (Ici (0 : ℝ)))
     (hCauchy : CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self)))) :
     C(Icc (0 : ℝ) T, HolderBesov η) :=
@@ -39,11 +39,11 @@ theorem assembly_path_limit_spec
     (x : ℕ → ℝ → HolderBesov η)
     (hcont : ∀ n, ContinuousOn (x n) (Ici (0 : ℝ)))
     (hCauchy : CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self)))) :
     Tendsto (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self))) atTop
       (𝓝 (assemblyPathLimit x hcont hCauchy)) :=
@@ -54,11 +54,11 @@ theorem assembly_path_limit_pointwise
     (x : ℕ → ℝ → HolderBesov η)
     (hcont : ∀ n, ContinuousOn (x n) (Ici (0 : ℝ)))
     (hCauchy : CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self))))
     (t : Icc (0 : ℝ) T) :
-    Tendsto (fun n => x n t.1) atTop
+    Tendsto (fun n => x n t.val) atTop
       (𝓝 (assemblyPathLimit x hcont hCauchy t)) := by
   exact (continuous_eval_const t).continuousAt.tendsto.comp
     (assembly_path_limit_spec x hcont hCauchy)

@@ -51,7 +51,7 @@ variable {F : Type*}
 theorem weightedExpD_meas
     {μ : Measure E} {g : E → F} (hg : AEStronglyMeasurable g μ) :
     AEStronglyMeasurable (weightedExpD g) μ := by
-  exact (ContinuousLinearMap.smulRightL ℝ E F).continuous₂.comp_aestronglyMeasurable
+  exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F).continuous₂.comp_aestronglyMeasurable
     ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).continuous.aestronglyMeasurable.prodMk hg)
 
 private theorem weightedExpD_integrable {μ : Measure E} {g : E → F}
@@ -426,7 +426,7 @@ private theorem tiltExp_memLp_two (μ : Measure E)
     (by fun_prop : Continuous (fun x : E => Real.exp (r * ‖x‖))).aestronglyMeasurable).2
   convert hexp (2 * r) using 1
   funext x
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 
@@ -470,7 +470,7 @@ private theorem tiltMoment_product_bound (d : ℕ) (h : Fin d → E) (x : E) :
           (mul_le_mul_of_nonneg_right hx (norm_nonneg _))
     _ = Real.exp ((d : ℝ) * ‖x‖) * ∏ j, ‖h j‖ := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
-        ← Real.exp_nat_mul]
+        ← Real.exp_natCast_mul]
 
 private theorem tiltNumerator_deriv_bound (μ : Measure E)
     (hexp : ∀ r : ℝ, Integrable (fun x => Real.exp (r * ‖x‖)) μ)
@@ -624,7 +624,7 @@ theorem memLp_exp_inner (μ : Measure E)
   have hc : Continuous fun x : E => Real.exp ⟪z, x⟫ := by fun_prop
   refine (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 ?_
   refine (hexp (2 * ‖z‖)).mono' (hc.pow 2).aestronglyMeasurable (ae_of_all _ fun x => ?_)
-  rw [Real.norm_of_nonneg (by positivity), ← Real.exp_nat_mul]
+  rw [Real.norm_of_nonneg (by positivity), ← Real.exp_natCast_mul]
   apply Real.exp_le_exp.2
   have := real_inner_le_norm z x
   push_cast

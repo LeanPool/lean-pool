@@ -24,19 +24,19 @@ namespace LeanPool.PoincareThreeBody
 def resonantInteriorPositiveActions (eccentricity : ℝ) :
     Set (InteriorPositiveAction eccentricity) :=
   {action | ∃ p q : ℕ, 0 < p ∧ 0 < q ∧
-    action.1.1 = resonantFirstAction p q}
+    action.val.val = resonantFirstAction p q}
 
 /-- Rational Kepler resonances are dense even after imposing the open apoapsis constraint. -/
 theorem resonantInteriorPositiveActions_dense (eccentricity : ℝ) :
     Dense (resonantInteriorPositiveActions eccentricity) := by
   refine (Subtype.dense_iff
-    (s := {candidate : PositiveAction | candidate.1 ^ 2 * (1 + eccentricity) < 1})
+    (s := {candidate : PositiveAction | candidate.val ^ 2 * (1 + eccentricity) < 1})
     (t := resonantInteriorPositiveActions eccentricity)).mpr ?_
   intro action haction
   have hopen : IsOpen
       {candidate : PositiveAction |
-        candidate.1 ^ 2 * (1 + eccentricity) < 1} := by
-    exact isOpen_lt ((continuous_subtype_val.pow 2).mul continuous_const)
+        candidate.val ^ 2 * (1 + eccentricity) < 1} := by
+    exact isOpen_lt ((continuous_subtypeVal.pow 2).mul continuous_const)
       continuous_const
   have hclosure :=
     resonantPositiveActions_dense.open_subset_closure_inter hopen haction
@@ -44,12 +44,12 @@ theorem resonantInteriorPositiveActions_dense (eccentricity : ℝ) :
       ((↑) : InteriorPositiveAction eccentricity → PositiveAction) ''
           resonantInteriorPositiveActions eccentricity =
         {candidate : PositiveAction |
-            candidate.1 ^ 2 * (1 + eccentricity) < 1} ∩
+            candidate.val ^ 2 * (1 + eccentricity) < 1} ∩
           resonantPositiveActions := by
     ext candidate
     constructor
     · rintro ⟨interiorAction, hresonant, rfl⟩
-      exact ⟨interiorAction.2, hresonant⟩
+      exact ⟨interiorAction.property, hresonant⟩
     · rintro ⟨hinterior, hresonant⟩
       exact ⟨⟨candidate, hinterior⟩, hresonant, rfl⟩
   have hclosures := congrArg closure himage
@@ -68,21 +68,21 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferentialAtEccentricity_eq_z
       ∃ orientation,
         deriv (resonantDisturbingAverage p q eccentricity) orientation ≠ 0)
     (action : InteriorPositiveAction eccentricity) :
-    wedge (delaunayFrequency action.1.1)
+    wedge (delaunayFrequency action.val.val)
       (leadingActionDifferentialAtEccentricity F eccentricity action) = 0 := by
   apply wedge_eq_zero_of_dense_resonances
     (resonantInteriorPositiveActions_dense eccentricity)
-    (continuous_delaunayFrequencyOnPositive.comp continuous_subtype_val)
+    (continuous_delaunayFrequencyOnPositive.comp continuous_subtypeVal)
     (IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
       hδ hanalytic heccentricity heccentricityOne)
   intro resonant hresonant
   rcases hresonant with ⟨p, q, hp, hq, heq⟩
   have hapoapsis : resonantFirstAction p q ^ 2 * (1 + eccentricity) < 1 := by
     rw [← heq]
-    exact resonant.2
+    exact resonant.property
   have hsubtype : resonant =
       ⟨⟨resonantFirstAction p q, resonantFirstAction_pos hp hq⟩, by
-        simpa [heq] using resonant.2⟩ := by
+        simpa [heq] using resonant.property⟩ := by
     apply Subtype.ext
     apply Subtype.ext
     exact heq
@@ -111,7 +111,7 @@ theorem IsFirstIntegralFamily.leadingActionDifferentialAtEccentricity_obstructio
         deriv (resonantDisturbingAverage p q eccentricity) orientation ≠ 0)
     (action : InteriorPositiveAction eccentricity) :
     ¬LinearIndependent ℝ
-      ![delaunayFrequency action.1.1,
+      ![delaunayFrequency action.val.val,
         leadingActionDifferentialAtEccentricity F eccentricity action] := by
   apply not_linearIndependent_of_wedge_eq_zero
   exact IsFirstIntegralFamily.wedge_leadingActionDifferentialAtEccentricity_eq_zero

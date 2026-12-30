@@ -34,10 +34,10 @@ open KPZFixedPoint (positiveAtZero)
 /-- `δ = √ε`. -/
 @[expose] noncomputable def klDelta (ε : TASEP.Positive) : ℝ := Real.sqrt ε.val
 
-theorem klDelta_pos (ε : TASEP.Positive) : 0 < klDelta ε := Real.sqrt_pos.mpr ε.2
+theorem klDelta_pos (ε : TASEP.Positive) : 0 < klDelta ε := Real.sqrt_pos.mpr ε.property
 
 theorem klDelta_sq (ε : TASEP.Positive) : klDelta ε ^ 2 = ε.val :=
-  Real.sq_sqrt (le_of_lt ε.2)
+  Real.sq_sqrt (le_of_lt ε.property)
 
 theorem tendsto_klDelta : Tendsto klDelta positiveAtZero (𝓝[>] 0) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall klDelta_pos⟩
@@ -54,12 +54,12 @@ instance : positiveAtZero.IsCountablyGenerated := by
 theorem kl_inv_eq (ε : TASEP.Positive) : ε.val⁻¹ = (klDelta ε ^ 2)⁻¹ := by rw [klDelta_sq]
 
 theorem kl_rpow_half (ε : TASEP.Positive) : ε.val ^ (-(1 / 2) : ℝ) = (klDelta ε)⁻¹ := by
-  rw [Real.rpow_neg (le_of_lt ε.2), klDelta, Real.sqrt_eq_rpow]
+  rw [Real.rpow_neg (le_of_lt ε.property), klDelta, Real.sqrt_eq_rpow]
 
 theorem kl_rpow_three_half (ε : TASEP.Positive) (t : ℝ) :
     ε.val ^ (-(3 / 2) : ℝ) * t = t / klDelta ε ^ 3 := by
-  rw [Real.rpow_neg (le_of_lt ε.2), klDelta, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
-    ← Real.rpow_mul (le_of_lt ε.2)]
+  rw [Real.rpow_neg (le_of_lt ε.property), klDelta, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
+    ← Real.rpow_mul (le_of_lt ε.property)]
   norm_num
   exact (div_eq_inv_mul _ _).symm
 
@@ -93,7 +93,7 @@ theorem klWedgeRow_antitone (ε : TASEP.Positive) {s s' : ℝ} (h : s' ≤ s) :
     nqrWedgeRow ε s ≤ nqrWedgeRow ε s' := by
   rw [klWedgeRow_eq, klWedgeRow_eq]
   refine Int.toNat_le_toNat (Int.ceil_mono ?_)
-  have hε : 0 ≤ ε.val⁻¹ := (inv_pos.mpr ε.2).le
+  have hε : 0 ≤ ε.val⁻¹ := (inv_pos.mpr ε.property).le
   have := mul_le_mul_of_nonneg_left h hε
   linarith
 
@@ -101,7 +101,7 @@ private theorem klWedgeRow_bounds (ε : TASEP.Positive) {s : ℝ} (hs : s ≤ 0)
     -2 * ε.val⁻¹ * s ≤ nqrWedgeRow ε s ∧ (nqrWedgeRow ε s : ℝ) < -2 * ε.val⁻¹ * s + 1 := by
   rw [klWedgeRow_eq]
   refine kl_toNat_ceil ?_
-  have := mul_nonneg (inv_pos.mpr ε.2).le (neg_nonneg.mpr hs)
+  have := mul_nonneg (inv_pos.mpr ε.property).le (neg_nonneg.mpr hs)
   linarith
 
 private theorem klActiveSite_eq_of {h : FiniteWedge} {ε : TASEP.Positive} {i : ℕ} {s : ℝ}
@@ -244,7 +244,7 @@ private theorem klWedgeRows_close {k : ℕ} (h : FiniteWedge) (hh : ∀ y : h.si
   have hy : -2 * ε.val⁻¹ * nqrRightmostSite h ≤
       t.val / klDelta ε ^ 3 - 2 * ε.val⁻¹ * x i := by linarith
   have hr0 : 0 ≤ -2 * ε.val⁻¹ * nqrRightmostSite h := by
-    have := mul_nonneg (inv_pos.mpr ε.2).le (neg_nonneg.mpr hs0)
+    have := mul_nonneg (inv_pos.mpr ε.property).le (neg_nonneg.mpr hs0)
     linarith
   have hc := kl_toNat_ceil (hr0.trans hy)
   have hle : nqrWedgeRow ε (nqrRightmostSite h) ≤
@@ -264,7 +264,7 @@ theorem tendsto_klWedgeRows {k : ℕ} (h : FiniteWedge) (hh : ∀ y : h.sites, y
   rw [zero_add] at h1
   refine h1.congr fun ε => ?_
   have h2 := klDelta_sq ε
-  have h3 : ε.val * ε.val⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt ε.2)
+  have h3 : ε.val * ε.val⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt ε.property)
   rw [h2]
   linear_combination (2 * (x i - nqrRightmostSite h)) * h3
 
@@ -329,7 +329,7 @@ theorem klWedgeRows_antitone {k : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x 
     nqrWedgeRows h t x ε j ≤ nqrWedgeRows h t x ε i := by
   rw [klWedgeRows_eq, klWedgeRows_eq]
   refine Nat.sub_le_sub_right (Nat.add_le_add_right (Int.toNat_le_toNat (Int.ceil_mono ?_)) 1) _
-  have := mul_le_mul_of_nonneg_left hij (inv_pos.mpr ε.2).le
+  have := mul_le_mul_of_nonneg_left hij (inv_pos.mpr ε.property).le
   linarith
 
 end KPZIdentification.RBM.KernelLimit

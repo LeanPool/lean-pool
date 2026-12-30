@@ -31,7 +31,7 @@ private theorem bulk_le_rectangle (n : ℕ+) (a : ℝ) (T : ℝ≥0)
     (eg : (Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ)))
     (he : 0 ≤ eg.1 ⟨0, n.pos⟩) :
     lastPassage (rateOneVerticalProfiles n eg.2 ⟨n.val - 1, by omega⟩)
-      (horizontalInterval T T.2) ≤ rateRectangleValue n a T eg := by
+      (horizontalInterval T T.val_nonneg) ≤ rateRectangleValue n a T eg := by
   classical
   let q : {q : Fin (n.val + 1) // q < Fin.last n.val} :=
     ⟨⟨n.val - 1, by omega⟩, by simp only [Fin.lt_def, Fin.val_last]; have := n.pos; omega⟩
@@ -58,11 +58,11 @@ private theorem bulk_le_rectangle (n : ℕ+) (a : ℝ) (T : ℝ≥0)
       exact (hi (Finset.mem_univ _)).elim
   have hb : BddAbove (insert
       (lastPassage (rateOneHorizontalProfiles n (rectangleDriftInputs n a eg.2))
-        (horizontalInterval T T.2))
+        (horizontalInterval T T.val_nonneg))
       (Set.range (fun q : {q : Fin (n.val + 1) // q < Fin.last n.val} =>
         (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
           lastPassage (rateOneVerticalProfiles n (rectangleDriftInputs n a eg.2) q.val)
-            (horizontalInterval T T.2)))) := by
+            (horizontalInterval T T.val_nonneg)))) := by
     exact (Set.finite_range _).insert _ |>.bddAbove
   have hbranch := le_csSup hb (Set.mem_insert_of_mem _ (Set.mem_range_self q))
   change _ ≤ rateOneRectangleValue n T (eg.1, rectangleDriftInputs n a eg.2)
@@ -79,7 +79,7 @@ theorem brownian_bulk_upper_tail (n : ℕ+) (T : ℝ≥0) (hT : 0 < T)
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel n.val => M.val i) P) :
     let ν := rectangleBrownianInputLaw n P
     let L := fun g => lastPassage
-      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.2)
+      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.val_nonneg)
     IntervalIntegrable (fun v : ℝ => Real.sqrt (v * (v + 4 * Real.sqrt ((n.val : ℝ) * T))))
       volume 0 x ∧
     ν.real {g | 2 * Real.sqrt ((n.val : ℝ) * T) + x ≤ L g} ≤
@@ -92,10 +92,10 @@ theorem brownian_bulk_upper_tail (n : ℕ+) (T : ℝ≥0) (hT : 0 < T)
   · subst x
     exact PathLaws.LastPassage.brownian_balanced_upper_tail_zero (μ := ν)
       (n.val : ℝ) T (fun g => lastPassage
-        (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.2))
+        (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.val_nonneg))
   -- Choose the characteristic rates for the positive-displacement calculation.
   let q : Fin (n.val + 1) := ⟨n.val - 1, by omega⟩
-  let L := fun g => lastPassage (rateOneVerticalProfiles n g q) (horizontalInterval T T.2)
+  let L := fun g => lastPassage (rateOneVerticalProfiles n g q) (horizontalInterval T T.val_nonneg)
   have hn : 0 < (n.val : ℝ) := by exact_mod_cast n.pos
   have hTr : 0 < (T : ℝ) := hT
   let θ := Real.sqrt (x * (x + 4 * Real.sqrt ((n.val : ℝ) * T))) / T
@@ -162,7 +162,7 @@ theorem brownian_bulk_upper_tail_quadratic (n : ℕ+) (T : ℝ≥0) (hT : 0 < T)
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel n.val => M.val i) P) :
     (rectangleBrownianInputLaw n P).real {g | 2 * Real.sqrt ((n.val : ℝ) * T) + x ≤
       lastPassage (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩)
-        (horizontalInterval T T.2)} ≤ Real.exp (-(x ^ 2 / (2 * (T : ℝ)))) := by
+        (horizontalInterval T T.val_nonneg)} ≤ Real.exp (-(x ^ 2 / (2 * (T : ℝ)))) := by
   have hn : 0 < (n.val : ℝ) := by exact_mod_cast n.pos
   have hTr : 0 < (T : ℝ) := hT
   -- Compare the exact integral exponent with the explicit rate bound.
@@ -179,7 +179,7 @@ theorem brownian_bulk_upper_tail_three_halves (n : ℕ+) (T : ℝ≥0) (hT : 0 <
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel n.val => M.val i) P) :
     (rectangleBrownianInputLaw n P).real {g | 2 * Real.sqrt ((n.val : ℝ) * T) + x ≤
       lastPassage (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩)
-        (horizontalInterval T T.2)} ≤
+        (horizontalInterval T T.val_nonneg)} ≤
       Real.exp (-((4 / 3 : ℝ) * (n.val : ℝ) ^ ((1 : ℝ) / 4) *
         (T : ℝ) ^ (-(3 : ℝ) / 4) * x ^ ((3 : ℝ) / 2))) := by
   have hn : 0 < (n.val : ℝ) := by exact_mod_cast n.pos

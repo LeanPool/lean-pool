@@ -75,19 +75,19 @@ theorem idealNormCount_prime_pow_le {p k : ℕ} (hp : p.Prime) :
     have H := primeIdeals_fiber_card_le S (fun P hP => (hS P hP).1) hp
     rwa [filter_eq_self.mpr (fun P hP => (hS P hP).2)] at H
   let f : {I : Ideal (𝓞 K) // absNorm I = p ^ k} → (S → Fin (k + 1)) :=
-    fun I P => ⟨(normalizedFactors I.1).count P.1,
-      Nat.lt_succ_of_le (ideal_factor_count_le_primePowerNorm hp I.2)⟩
+    fun I P => ⟨(normalizedFactors I.val).count P.val,
+      Nat.lt_succ_of_le (ideal_factor_count_le_primePowerNorm hp I.property)⟩
   have hf : Function.Injective f := by
     intro I J hij
-    have hnonzero (L : {I : Ideal (𝓞 K) // absNorm I = p ^ k}) : L.1 ≠ ⊥ := by
+    have hnonzero (L : {I : Ideal (𝓞 K) // absNorm I = p ^ k}) : L.val ≠ ⊥ := by
       intro h
-      have H := L.2
+      have H := L.property
       rw [h, absNorm_bot] at H
       exact (pow_ne_zero _ hp.ne_zero) H.symm
     have hsupport (L : {I : Ideal (𝓞 K) // absNorm I = p ^ k}) :
-        (normalizedFactors L.1).toFinset ⊆ S := by
+        (normalizedFactors L.val).toFinset ⊆ S := by
       intro P hP
-      exact mem_biUnion.mpr ⟨L.1, (hT L.1).mpr L.2, hP⟩
+      exact mem_biUnion.mpr ⟨L.val, (hT L.val).mpr L.property, hP⟩
     apply Subtype.ext
     rw [ideal_eq_prod_factor_counts (hnonzero I) S (hsupport I),
       ideal_eq_prod_factor_counts (hnonzero J) S (hsupport J)]

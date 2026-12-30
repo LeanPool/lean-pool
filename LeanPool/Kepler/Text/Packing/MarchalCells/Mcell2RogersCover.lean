@@ -326,7 +326,7 @@ private theorem p13u_k3Case (V : Set V3) (u0 u1 u2 u3 v : V3)
   set L := [u0, u1, u2, u3]
   have ht2 : truncateSimplex 2 L = [u0, u1, u2] := (TRUNCATE_SIMPLEX_EXPLICIT_2 u0 u1 u2 u3).2
   have hset3 : ([u0, u1, u2].toFinset : Set V3) = ({u0, u1, u2} : Set V3) := by simp
-  have hcap3 := LEPJBDJ V L 3 hs hp hb (by omega) (by omega) (Set.nonempty_iff_ne_empty.mp ⟨v,
+  have hcap3 := LEPJBDJ V L 3 hs hp hb (by omega) (by omega) (Set.ne_empty_iff_nonempty.mpr ⟨v,
     hvin⟩)
   rw [show (3 : ℕ) - 1 = 2 from rfl, ht2] at hcap3
   have hv3 : v ∈ ({u0, u1, u2} : Set V3) := hset3 ▸ hcap3 ▸ ⟨hv, hvin⟩
@@ -375,7 +375,7 @@ private theorem p13u_k2Case (V : Set V3) (u0 u1 u2 u3 v : V3)
   set L := [u0, u1, u2, u3]
   have ht1 : truncateSimplex 1 L = [u0, u1] := (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u3).2.2
   have hset2 : ([u0, u1].toFinset : Set V3) = ({u0, u1} : Set V3) := by simp
-  have hcap2 := LEPJBDJ V L 2 hs hp hb (by omega) (by omega) (Set.nonempty_iff_ne_empty.mp ⟨v,
+  have hcap2 := LEPJBDJ V L 2 hs hp hb (by omega) (by omega) (Set.ne_empty_iff_nonempty.mpr ⟨v,
     hvin⟩)
   rw [show (2 : ℕ) - 1 = 1 from rfl, ht1] at hcap2
   have hv2 : v ∈ ({u0, u1} : Set V3) := hset2 ▸ hcap2 ▸ ⟨hv, hvin⟩

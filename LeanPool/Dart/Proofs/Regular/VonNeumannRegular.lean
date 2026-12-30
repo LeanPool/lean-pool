@@ -582,7 +582,7 @@ theorem exists_isCoatom_of_isVonNeumannRegularOn (hcomm : ∀ a b : R, a * b = b
     · have hmem : z ∈ LinearMap.range (LinearMap.toSpanSingleton R (M ⧸ N) z) := ⟨1, by simp⟩
       have hmemset : LinearMap.range (LinearMap.toSpanSingleton R (M ⧸ N) z) ∈
           { p : Submodule R (M ⧸ N) | IsSimpleModule R p } := hsimple z hz
-      exact IsConcreteLE.le_iff.mp (le_sSup hmemset) hmem
+      exact IsMemLE.le_iff_mem_imp_mem.mp (le_sSup hmemset) hmem
   have hnt : Nontrivial (M ⧸ N) := Submodule.Quotient.nontrivial_iff.mpr hNtop
   refine exists_isCoatom_of_quotient (K := N) ?_
   obtain htop | ⟨P, hP, -⟩ :=
@@ -669,7 +669,7 @@ theorem exists_isCoatom_notMem_of_notMem_smul_top {x : M} {m : Ideal R} (hm : m.
         · exact Submodule.mem_sup_left (Submodule.smul_mem _ _ hn)
         · exact Submodule.mem_sup_left hmu
       intro N' hN'
-      obtain ⟨z, hzN', hzN⟩ := IsConcreteLE.exists_of_lt hN'
+      obtain ⟨z, hzN', hzN⟩ := exists_mem_notMem_of_lt hN'
       have hxN' : x ∈ N' := by
         refine (sup_le hN'.le ?_ : N ⊔ Submodule.span R {z} ≤ N') (key z hzN)
         rw [Submodule.span_le, Set.singleton_subset_iff]

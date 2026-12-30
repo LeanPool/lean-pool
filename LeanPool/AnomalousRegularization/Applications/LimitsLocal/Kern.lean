@@ -216,38 +216,40 @@ open AVRegularity.Applications
 theorem ae_lt_of_left_limits {φ : ℝ → ℝ} {J : Set ℝ} {ε : ℝ} (hε : 0 < ε)
     (hlim : ∀ t ∈ J, Tendsto φ (𝓝[<] t ⊓ ae (volume : Measure ℝ)) (𝓝 0)) :
     ∀ᵐ r ∂(volume : Measure ℝ), r ∈ J → φ r < ε := by
-  have h1 : ∀ t : J, ∃ δ : ℝ, 0 < δ ∧ ∀ᵐ r ∂(volume : Measure ℝ), r ∈ Ioo (t.1 - δ) t.1 → φ r < ε :=
-    fun t => exists_Ioo_of_eventually ((hlim t.1 t.2).eventually (gt_mem_nhds hε))
+  have h1 : ∀ t : J, ∃ δ : ℝ, 0 < δ ∧
+      ∀ᵐ r ∂(volume : Measure ℝ), r ∈ Ioo (t.val - δ) t.val → φ r < ε :=
+    fun t => exists_Ioo_of_eventually ((hlim t.val t.property).eventually (gt_mem_nhds hε))
   choose δ hδ hδae using h1
-  set U : J → Set ℝ := fun t => Ioo (t.1 - δ t) t.1 with hU
+  set U : J → Set ℝ := fun t => Ioo (t.val - δ t) t.val with hU
   obtain ⟨S, hS, hSU⟩ := TopologicalSpace.isOpen_iUnion_countable U (fun t => isOpen_Ioo)
   have hae1 : ∀ᵐ r ∂(volume : Measure ℝ), ∀ t ∈ S, r ∈ U t → φ r < ε :=
     (ae_ball_iff hS).2 fun t _ => hδae t
   -- the uncovered part is countable
   have hcount : (J \ ⋃ t : J, U t).Countable := by
-    have hq : ∀ c : ↥(J \ ⋃ t : J, U t), ∃ q : ℚ, c.1 - δ ⟨c.1, c.2.1⟩ < q ∧ (q : ℝ) < c.1 :=
-      fun c => exists_rat_btwn (by linarith [hδ ⟨c.1, c.2.1⟩])
+    have hq : ∀ c : ↥(J \ ⋃ t : J, U t), ∃ q : ℚ,
+        c.val - δ ⟨c.val, c.property.1⟩ < q ∧ (q : ℝ) < c.val :=
+      fun c => exists_rat_btwn (by linarith [hδ ⟨c.val, c.property.1⟩])
     choose q hq1 hq2 using hq
     have hinj : Function.Injective q := by
       intro c c' hcc
       by_contra hne
-      have hne' : c.1 ≠ c'.1 := fun h => hne (Subtype.ext h)
+      have hne' : c.val ≠ c'.val := fun h => hne (Subtype.ext h)
       rcases lt_or_gt_of_ne hne' with hlt | hlt
       · -- c < c' and q c = q c'
-        have : c.1 ∈ U ⟨c'.1, c'.2.1⟩ := by
+        have : c.val ∈ U ⟨c'.val, c'.property.1⟩ := by
           refine ⟨?_, hlt⟩
           have h1 := hq1 c'
           have h2 := hq2 c
           rw [← hcc] at h1
           linarith
-        exact c.2.2 (mem_iUnion.2 ⟨_, this⟩)
-      · have : c'.1 ∈ U ⟨c.1, c.2.1⟩ := by
+        exact c.property.2 (mem_iUnion.2 ⟨_, this⟩)
+      · have : c'.val ∈ U ⟨c.val, c.property.1⟩ := by
           refine ⟨?_, hlt⟩
           have h1 := hq1 c
           have h2 := hq2 c'
           rw [hcc] at h1
           linarith
-        exact c'.2.2 (mem_iUnion.2 ⟨_, this⟩)
+        exact c'.property.2 (mem_iUnion.2 ⟨_, this⟩)
     have : Countable ↥(J \ ⋃ t : J, U t) := hinj.countable
     exact Set.countable_coe_iff.1 this
   have hnull : volume (J \ ⋃ t : J, U t) = 0 := hcount.measure_zero _

@@ -56,42 +56,43 @@ theorem exists_disc_star {D : Set S} (hD : IsClosedDisc D) :
   classical
   obtain ⟨φ⟩ := id hD
   have hbd := disc_boundary D φ
-  let g : ClosedUnitDisc → I → S := fun z t => (φ (scaleDisc t z)).1
+  let g : ClosedUnitDisc → I → S := fun z t => (φ (scaleDisc t z)).val
   have hgc : ∀ z, Continuous (g z) := fun z =>
-    continuous_subtype_val.comp (φ.continuous.comp (continuous_scaleDisc z))
-  have hbdiff : ∀ z : ClosedUnitDisc, ‖z.1‖ < 1 → (φ z).1 ∉ discBd D := by
+    continuous_subtypeVal.comp (φ.continuous.comp (continuous_scaleDisc z))
+  have hbdiff : ∀ z : ClosedUnitDisc, ‖z.val‖ < 1 → (φ z).val ∉ discBd D := by
     intro z hz h
     rw [hbd] at h
     obtain ⟨w, hw, he⟩ := h
     obtain rfl : w = z := φ.injective (Subtype.ext he)
-    have hw' : ‖w.1‖ = 1 := by simpa [UnitCircle] using hw
+    have hw' : ‖w.val‖ = 1 := by simpa [UnitCircle] using hw
     linarith
-  have hsplit : ∀ b ∈ discBd D, ∃ z : ClosedUnitDisc, ‖z.1‖ = 1 ∧ (φ z).1 = b := by
+  have hsplit : ∀ b ∈ discBd D, ∃ z : ClosedUnitDisc, ‖z.val‖ = 1 ∧ (φ z).val = b := by
     intro b hb
     rw [hbd] at hb
     obtain ⟨z, hz, rfl⟩ := hb
     exact ⟨z, by simpa [UnitCircle] using hz, rfl⟩
   have : Nonempty ClosedUnitDisc := ⟨discCentre⟩
   choose! z hz1 hzb using hsplit
-  let c : S := (φ discCentre).1
-  have hg1 : ∀ w, g w 1 = (φ w).1 := fun w => by simp only [g, scaleDisc_one]
+  let c : S := (φ discCentre).val
+  have hg1 : ∀ w, g w 1 = (φ w).val := fun w => by simp only [g, scaleDisc_one]
   have hg0 : ∀ w, g w 0 = c := fun w => by simp only [g, c, scaleDisc_zero_eq]
-  have hnorm : ∀ b ∈ discBd D, ∀ t : I, ‖(scaleDisc t (z b)).1‖ = t := fun b hb t => by
+  have hnorm : ∀ b ∈ discBd D, ∀ t : I, ‖(scaleDisc t (z b)).val‖ = t := fun b hb t => by
     rw [norm_scaleDisc, hz1 b hb, mul_one]
   have hinj : ∀ b ∈ discBd D, Function.Injective (g (z b)) := by
     intro b hb s t h
     have h' := φ.injective (Subtype.ext h)
-    have := congrArg (fun w : ClosedUnitDisc => ‖w.1‖) h'
+    have := congrArg (fun w : ClosedUnitDisc => ‖w.val‖) h'
     simp only [hnorm b hb] at this
     exact Subtype.ext this
-  refine ⟨c, fun b => range (g (z b)), ⟨(φ _).2, hbdiff _ (by simp [discCentre])⟩, ?_, ?_, ?_⟩
+  refine ⟨c, fun b => range (g (z b)), ⟨(φ _).property, hbdiff _ (by simp [discCentre])⟩, ?_, ?_,
+      ?_⟩
   · intro b hb
     have := isLine_range (hgc (z b)) (hinj b hb)
     rwa [hg0, hg1, hzb b hb] at this
   · rintro b hb _ ⟨⟨t, rfl⟩, hn⟩
-    refine ⟨(φ _).2, hbdiff _ ?_⟩
+    refine ⟨(φ _).property, hbdiff _ ?_⟩
     rw [hnorm b hb]
-    refine lt_of_le_of_ne t.2.2 fun h => hn ?_
+    refine lt_of_le_of_ne t.property.2 fun h => hn ?_
     have ht : t = 1 := Subtype.ext h
     rw [ht, hg1, hzb b hb]
     rfl
@@ -99,7 +100,7 @@ theorem exists_disc_star {D : Set S} (hD : IsClosedDisc D) :
     apply subset_antisymm
     · rintro _ ⟨⟨t, rfl⟩, ⟨t', ht'⟩⟩
       have h' := φ.injective (Subtype.ext ht')
-      have hn := congrArg (fun w : ClosedUnitDisc => ‖w.1‖) h'
+      have hn := congrArg (fun w : ClosedUnitDisc => ‖w.val‖) h'
       simp only [hnorm b hb, hnorm b' hb'] at hn
       have htt : t' = t := Subtype.ext hn
       subst htt
@@ -108,8 +109,8 @@ theorem exists_disc_star {D : Set S} (hD : IsClosedDisc D) :
         rfl
       · exfalso
         have hpos : (t' : ℝ) ≠ 0 := fun h => h0 (Subtype.ext h)
-        have hv := congrArg (fun w : ClosedUnitDisc => w.1) h'
-        have hzz : (z b').1 = (z b).1 := smul_right_injective _ hpos hv
+        have hv := congrArg (fun w : ClosedUnitDisc => w.val) h'
+        have hzz : (z b').val = (z b).val := smul_right_injective _ hpos hv
         exact hne (by rw [← hzb b hb, ← hzb b' hb', Subtype.ext hzz])
     · rintro _ rfl
       exact ⟨⟨0, hg0 _⟩, ⟨0, hg0 _⟩⟩

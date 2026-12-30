@@ -173,7 +173,7 @@ theorem finite : CWComplex.Finite stage.{u}.carrier where
 /-- Send a point of the coordinate disk to its folded image in the sphere. -/
 def quotient : C(Disk 2, stage.{u}.carrier) :=
   ⟨fun x => ⟨fold x.val, x.val, x.property, rfl⟩,
-    (fold_continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (fold_continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 theorem quotient_map : IsQuotientMap quotient.{u} := by
   refine IsQuotientMap.of_surjective_continuous ?_ quotient.continuous
@@ -209,7 +209,7 @@ abbrev Rim := sphere (0 : V) 1
 /-- View a point of the boundary sphere as a point of the disk. -/
 def rimMap : C(Rim, Disk 2) :=
   ⟨fun x => ⟨x.val, sphere_subset_closedBall x.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 theorem rim_connected : PathConnectedSpace Rim := by
   apply isPathConnected_iff_pathConnectedSpace.mp

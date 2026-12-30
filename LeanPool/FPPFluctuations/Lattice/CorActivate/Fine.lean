@@ -35,7 +35,7 @@ theorem corActivate_fine_lower_walk {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
     (htest : corFineLower μ k N x r s h A ω) {u v : Vertex 1}
     (hu : u ∈ corBox k x r) (hv : v ∈ corBox k x r)
     {γ : (latticeGraph 1).Walk u v} (hγ : corWalkIn (corStripEdges k 0 N \ A) γ) :
-    μ.1 (point (v - u)) - h ≤ (walkCost ω γ : ℝ) := by
+    μ.val (point (v - u)) - h ≤ (walkCost ω γ : ℝ) := by
   by_cases hstay : ∀ w ∈ γ.support, w ∈ corBox k x s
   · have hγ' : corWalkIn (corFillEdges k N x s \ A) γ := by
       intro d hd
@@ -57,7 +57,7 @@ theorem corActivate_fine_lower_walk {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
       intro d hd
       exact ⟨⟨(htake d hd).1, corTube_walkIn_of_support_subset (δ.take i) hbox d hd⟩,
         (htake d hd).2⟩
-    have hmin : μ.1 (point (v - u)) ≤ (walkCost ω (δ.take i) : ℝ) :=
+    have hmin : μ.val (point (v - u)) ≤ (walkCost ω (δ.take i) : ℝ) :=
       EReal.coe_le_coe_iff.mp ((htest.2 u hu (δ.getVert i) hi u hu v hv).trans
         (EReal.coe_ennreal_le_coe_ennreal_iff.mpr (corTimeIn_le_walkCost ω htake')))
     have h₁ : walkCost ω (δ.take i) ≤ walkCost ω δ := by
@@ -130,7 +130,7 @@ theorem corActivate_time_le_of_upper {μ : PtNorm 1} {k N : ℤ}
     {x : Vertex 1} {r : ℕ} {u err : ℝ} (he : 0 ≤ err) {ω ξ : Config 1}
     (hout : ∀ e ∈ corStripEdges k 0 N \ corInternalEdges (corBox k x r), ω e = ξ e)
     (hU : corFineUpper μ k N x r u ξ)
-    (hB : ∀ v ∈ corBox k x r, ∀ w ∈ corBox k x r, μ.1 (point (w - v)) + u ≤ err)
+    (hB : ∀ v ∈ corBox k x r, ∀ w ∈ corBox k x r, μ.val (point (w - v)) + u ≤ err)
     {v w : Vertex 1} (hv : corInStrip k 0 N v) :
     corTime k 0 N ξ v w ≤ corTime k 0 N ω v w + ENNReal.ofReal err := by
   change _ ≤ (⨅ (γ : (latticeGraph 1).Walk v w) (_ : corWalkIn (corStripEdges k 0 N) γ),

@@ -37,6 +37,7 @@ theorem cubicFull_of_initialCheck {q r D u v : ℕ} (hq : 1 ≤ q) (hr : r ≤ q
     (check : initialCheck q r D u v 0 r = true) : cubicFull q r D u v = true := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
   rw [cubicFull, search]
+  dsimp only
   split
   · rfl
   have he : 2 * (n + 1) - 2 + 1 - n - (n + 1 - r) = r := by omega

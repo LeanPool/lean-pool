@@ -53,12 +53,12 @@ include hw hbs hG
 /-- The block action of a transitive group is transitive. -/
 theorem exists_blockHom_eq (htr : ∀ p ∈ w.1, ∀ q ∈ w.1, SameOrbit G p q)
     (t t' : Fin bs.length) : ∃ g : G, blockHom hw hbs hG g t = t' := by
-  have hp := blockReps_mem hbs t.2
-  have hq := blockReps_mem hbs t'.2
-  obtain ⟨hp', hq', g, hg, e⟩ := htr _ (mem_of_block hbs t.2 hp) _ (mem_of_block hbs t'.2 hq)
+  have hp := blockReps_mem hbs t.isLt
+  have hq := blockReps_mem hbs t'.isLt
+  obtain ⟨hp', hq', g, hg, e⟩ := htr _ (mem_of_block hbs t.isLt hp) _ (mem_of_block hbs t'.isLt hq)
   refine ⟨⟨g, hg⟩, Fin.ext ?_⟩
-  rw [blockHom_apply, ← blockMap_eq hw hbs hG hg t.2 (u := ⟨_, hp'⟩) hp, e]
-  exact get_blockIdx hw hbs t'.2 hq
+  rw [blockHom_apply, ← blockMap_eq hw hbs hG hg t.isLt (u := ⟨_, hp'⟩) hp, e]
+  exact get_blockIdx hw hbs t'.isLt hq
 
 omit hG in
 theorem nodup_of_mem_blocks {b : List ℕ} (hb : b ∈ bs) : b.Nodup :=
@@ -70,26 +70,26 @@ theorem lt_of_mem_block {t : ℕ} (ht : t < bs.length) {p : ℕ} (hp : p ∈ bs[
 
 /-- Blocks of a transitive group have the same size. -/
 theorem length_block_le (htr : ∀ p ∈ w.1, ∀ q ∈ w.1, SameOrbit G p q)
-    (t t' : Fin bs.length) : bs[t.1].length ≤ bs[t'.1].length := by
+    (t t' : Fin bs.length) : bs[t.val].length ≤ bs[t'.val].length := by
   obtain ⟨g, hg⟩ := exists_blockHom_eq hw hbs hG htr t t'
-  obtain ⟨_, himg⟩ := blockMap_spec hw hbs hG g.2 t.2
+  obtain ⟨_, himg⟩ := blockMap_spec hw hbs hG g.property t.isLt
   let f : ℕ → ℕ := fun p => if h : p < n then ((g : Perm (Fin n)) ⟨p, h⟩).val else p
-  have hmap : ∀ p ∈ bs[t.1], f p ∈ bs[t'.1] := by
+  have hmap : ∀ p ∈ bs[t.val], f p ∈ bs[t'.val] := by
     intro p hp
-    have hpn := lt_of_mem_block hw hbs t.2 hp
+    have hpn := lt_of_mem_block hw hbs t.isLt hp
     have := himg ⟨p, hpn⟩ hp
     have e : blockMap n bs g t = t' := by
       rw [← blockHom_apply hw hbs hG g t, hg]
     simp only [f, hpn, ↓reduceDIte]
     exact mem_getElem_congr e this
-  have hinj : ∀ p ∈ bs[t.1], ∀ q ∈ bs[t.1], f p = f q → p = q := by
+  have hinj : ∀ p ∈ bs[t.val], ∀ q ∈ bs[t.val], f p = f q → p = q := by
     intro p hp q hq hpq
-    have hpn := lt_of_mem_block hw hbs t.2 hp
-    have hqn := lt_of_mem_block hw hbs t.2 hq
+    have hpn := lt_of_mem_block hw hbs t.isLt hp
+    have hqn := lt_of_mem_block hw hbs t.isLt hq
     simp only [f, hpn, hqn, ↓reduceDIte] at hpq
     have := (g : Perm (Fin n)).injective (Fin.ext hpq)
     exact congrArg Fin.val this
-  have hnd := (nodup_of_mem_blocks hw hbs (List.getElem_mem t.2)).map_on hinj
+  have hnd := (nodup_of_mem_blocks hw hbs (List.getElem_mem t.isLt)).map_on hinj
   have := (List.subperm_of_subset hnd fun x hx => by
     obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hx
     exact hmap p hp).length_le
@@ -112,9 +112,9 @@ theorem blockHom_eq_one_iff (g : G) : blockHom hw hbs hG g = 1 ↔ (g : Perm (Fi
     blockKernel G bs := by
   constructor
   · intro h
-    refine ⟨g.2, fun b hb u hu => ?_⟩
+    refine ⟨g.property, fun b hb u hu => ?_⟩
     obtain ⟨t, ht, rfl⟩ := List.getElem_of_mem hb
-    obtain ⟨_, himg⟩ := blockMap_spec hw hbs hG g.2 ht
+    obtain ⟨_, himg⟩ := blockMap_spec hw hbs hG g.property ht
     have e : blockMap n bs g t = t := by
       have := congrArg (fun π : Perm (Fin bs.length) => (π ⟨t, ht⟩).val) h
       simpa [blockHom_apply] using this
@@ -122,7 +122,7 @@ theorem blockHom_eq_one_iff (g : G) : blockHom hw hbs hG g = 1 ↔ (g : Perm (Fi
   · intro h
     ext t
     rw [blockHom_apply]
-    exact blockMap_of_mem_blockKernel hw hbs h t.2
+    exact blockMap_of_mem_blockKernel hw hbs h t.isLt
 
 /-- **The order of the image of the block action times the order of the block kernel is
 `|G|`.** -/
@@ -130,9 +130,9 @@ theorem card_range_mul_card_blockKernel :
     Nat.card (blockHom hw hbs hG).range * Nat.card (blockKernel G bs) = Nat.card G := by
   have hker : Nat.card (blockHom hw hbs hG).ker = Nat.card (blockKernel G bs) := by
     refine Nat.card_congr
-      { toFun := fun g => ⟨(g : G), (blockHom_eq_one_iff hw hbs hG g).1 g.2⟩
-        invFun := fun g => ⟨⟨g, (blockKernel_le G bs) g.2⟩,
-          (blockHom_eq_one_iff hw hbs hG ⟨g, _⟩).2 g.2⟩
+      { toFun := fun g => ⟨(g : G), (blockHom_eq_one_iff hw hbs hG g).1 g.property⟩
+        invFun := fun g => ⟨⟨g, (blockKernel_le G bs) g.property⟩,
+          (blockHom_eq_one_iff hw hbs hG ⟨g, _⟩).2 g.property⟩
         left_inv := fun g => rfl
         right_inv := fun g => rfl }
   rw [← hker, ← Nat.card_congr (QuotientGroup.quotientKerEquivRange (blockHom hw hbs hG)).toEquiv,
@@ -189,15 +189,15 @@ theorem isPreprimitive_blocksOf (hW : Win n gs pts) (hgs : GensData.AllValid n g
     rw [this, hall, Set.smul_set_univ]
   -- the relation given by translates of `B₁`
   let F : ℕ → ℕ → Prop := fun a b => a = b ∨ ∃ (h : φ.range) (t t' : Fin bs.length),
-    t ∈ h • B₁ ∧ t' ∈ h • B₁ ∧ a ∈ bs[t.1] ∧ b ∈ bs[t'.1]
+    t ∈ h • B₁ ∧ t' ∈ h • B₁ ∧ a ∈ bs[t.val] ∧ b ∈ bs[t'.val]
   -- translates sharing a block index are equal
   have hsame : ∀ (h h' : φ.range) (t : Fin bs.length), t ∈ h • B₁ → t ∈ h' • B₁ →
       h • B₁ = h' • B₁ := by
     intro h h' t ht ht'
     by_contra hne
     exact Set.disjoint_left.1 (hB₁blk hne) ht ht'
-  have huniq : ∀ (t t' : Fin bs.length) (p : ℕ), p ∈ bs[t.1] → p ∈ bs[t'.1] → t = t' :=
-    fun t t' p hp hp' => Fin.ext (block_unique hw hbs t.2 t'.2 hp hp')
+  have huniq : ∀ (t t' : Fin bs.length) (p : ℕ), p ∈ bs[t.val] → p ∈ bs[t'.val] → t = t' :=
+    fun t t' p hp hp' => Fin.ext (block_unique hw hbs t.isLt t'.isLt hp hp')
   have hFeq : Equivalence F := by
     refine ⟨fun _ => Or.inl rfl, fun {a b} hab => ?_, fun {a b c} hab hbc => ?_⟩
     · rcases hab with rfl | ⟨h, t, t', ht, ht', ha, hb⟩
@@ -224,11 +224,11 @@ theorem isPreprimitive_blocksOf (hW : Win n gs pts) (hgs : GensData.AllValid n g
     have hπ : PermData.denote n g ∈ GensData.denote n gs :=
       Subgroup.subset_closure ⟨g, hg, rfl⟩
     set π : GensData.denote n gs := ⟨PermData.denote n g, hπ⟩
-    have himg : ∀ (s : Fin bs.length) (p : ℕ), p ∈ bs[s.1] →
-        get g.1 p ∈ bs[(φ π s).1] := by
+    have himg : ∀ (s : Fin bs.length) (p : ℕ), p ∈ bs[s.val] →
+        get g.1 p ∈ bs[(φ π s).val] := by
       intro s p hp
-      have hpn := lt_of_mem_block hw hbs s.2 hp
-      obtain ⟨_, him⟩ := blockMap_spec hw hbs hG hπ s.2
+      have hpn := lt_of_mem_block hw hbs s.isLt hp
+      obtain ⟨_, him⟩ := blockMap_spec hw hbs hG hπ s.isLt
       have := him ⟨p, hpn⟩ hp
       rw [PermData.val_denote_apply hgv] at this
       exact mem_getElem_congr (blockHom_apply hw hbs hG π s).symm this
@@ -246,9 +246,9 @@ theorem isPreprimitive_blocksOf (hW : Win n gs pts) (hgs : GensData.AllValid n g
     exact Or.inr ⟨h, ⟨t, ht⟩, ⟨t, ht⟩, hh, hh, hab₀, hbb₀⟩
   -- a point of the second block
   set T₂ := h₁ • t₂
-  have hv := blockReps_mem hbs T₂.2
-  set v := (blockReps bs).getD T₂.1 0
-  have hvp : v ∈ pts := mem_of_block hbs T₂.2 hv
+  have hv := blockReps_mem hbs T₂.isLt
+  set v := (blockReps bs).getD T₂.val 0
+  have hvp : v ∈ pts := mem_of_block hbs T₂.isLt hv
   have hFuv : F u v := Or.inr ⟨1, Tu, T₂, by rw [one_smul]; exact hTu,
     by rw [one_smul]; exact ht₂', hutu, hv⟩
   have hvu : get cl v ≠ get cl u := by
@@ -264,8 +264,8 @@ theorem isPreprimitive_blocksOf (hW : Win n gs pts) (hgs : GensData.AllValid n g
   rw [oneClass_iff] at hone
   -- every block lies in `B₁`
   refine Set.eq_univ_of_forall fun t => ?_
-  have hp := blockReps_mem hbs t.2
-  have hpp : (blockReps bs).getD t.1 0 ∈ pts := mem_of_block hbs t.2 hp
+  have hp := blockReps_mem hbs t.isLt
+  have hpp : (blockReps bs).getD t.val 0 ∈ pts := mem_of_block hbs t.isLt hp
   rcases hR _ hpp u hu (hone _ hpp) with e | ⟨h, t', t'', ht', ht'', hp', hu'⟩
   · rw [huniq t Tu u (e ▸ hp) hutu]
     exact hTu

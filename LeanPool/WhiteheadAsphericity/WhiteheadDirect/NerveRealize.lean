@@ -37,7 +37,7 @@ private theorem bottom_pair (a : Face V φ) (s : I) :
   obtain ⟨⟨j, k⟩, rfl⟩ := C.plan.face.surjective a
   let a := C.plan.face ⟨j, k⟩
   rcases le_total ((s : ℝ) * 3) 1 with h|h
-  · let t : I := ⟨s * (3 : ℝ), by linarith [s.2.1], h⟩
+  · let t : I := ⟨s * (3 : ℝ), by linarith [s.property.1], h⟩
     refine ⟨a.ab, t, ?_, tri_ab _ _ _ rfl⟩
     have eq := S.bottom j k (j, 0) [(j, 2), (j, 1)] [] rfl t s (by
       change (s : ℝ) * (↑(3 : ℕ) : ℝ) = ↑(0 : ℕ) + (t : ℝ)
@@ -53,7 +53,7 @@ private theorem bottom_pair (a : Face V φ) (s : I) :
       simpa using time)
     rw [C.plan_bc] at eq
     exact eq
-  · let t : I := ⟨(s : ℝ) * 3 - 2, by constructor <;> linarith [s.2.2]⟩
+  · let t : I := ⟨(s : ℝ) * 3 - 2, by constructor <;> linarith [s.property.2]⟩
     have time : (s : ℝ) * 3 = 2 + (t : ℝ) := by dsimp [t]; ring
     refine ⟨a.ac, unitInterval.symm t, ?_, tri_ca _ _ _ time⟩
     have eq := S.bottom j k (j, 2) [] [(j, 1), (j, 0)] rfl t s (by

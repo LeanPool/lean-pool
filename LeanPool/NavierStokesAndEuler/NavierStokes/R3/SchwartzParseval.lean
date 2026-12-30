@@ -72,7 +72,8 @@ theorem integral_conj_fourier_mul (f g : ComplexTest) :
 /-- A Schwartz function has a finite squared `L²` norm. -/
 theorem integrable_norm_sq (f : ComplexTest) :
     Integrable (fun x : Space => ‖f x‖ ^ 2) :=
-  (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp (f.memLp 2 volume)
+  (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp
+    (f.memLp 2 (by norm_num) volume)
 
 /-- The Fourier transform of a Schwartz function has a finite squared `L²` norm. -/
 theorem integrable_norm_sq_fourier (f : ComplexTest) :

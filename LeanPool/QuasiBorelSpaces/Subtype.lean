@@ -40,7 +40,7 @@ instance
       exact h.subtype_mk
     · intro h
       simp only [isHom_def, isHom_iff_measurable]
-      apply h.subtype_val
+      apply h.subtypeVal
 
 @[fun_prop]
 lemma isHom_mk {P : B → Prop}

@@ -54,7 +54,7 @@ theorem regR12_regularised_unconditional (ρ : RegMollifierProfile) :
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           CKN.Leray.realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           CKN.Leray.regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -131,7 +131,7 @@ theorem regR12_regularised_unconditional (ρ : RegMollifierProfile) :
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
       ∀ t : RegularizedMildTimeInterval T,
         regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1) :=
+          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val) :=
     fun a ha ε hε T hT => regUniformMollifiedInitial_global_bessel_path ρ ε hε a ha 2 T hT
   exact regR12_regularised ρ hPath
     (fun a ha ε hε => regR12Pressure_regularity ρ ε hε a ha (hPath a ha ε hε))

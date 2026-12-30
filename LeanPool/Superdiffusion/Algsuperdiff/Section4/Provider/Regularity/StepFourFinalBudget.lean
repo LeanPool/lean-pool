@@ -188,7 +188,7 @@ theorem edFinalDataG_nonneg {d : ℕ} {M : ABKModel d} (hgamma : M.gamma < 1 / 2
     rw [edFinalKgTop]
     exact mul_nonneg (mul_nonneg (by linarith only [hC])
       (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
-        (inv_nonneg.mpr (Annealed.sigmaBar M m).2.le))) hK
+        (inv_nonneg.mpr (Annealed.sigmaBar M m).property.le))) hK
   exact div_nonneg h2 h1.le
 
 theorem edFinalDelta_le_zpow {d : ℕ} {M : ABKModel d} {m0 : ℤ}

@@ -227,7 +227,7 @@ theorem find {p} (hp : p ∈ E.slice) (x : X) :
       ∀ b, q x < b → ∀ᶠ n in atTop, p ((E.act x)^[n] E.e) < b ^ n := by
   classical
   let B := {r : ℝ // 0 < r ∧ E.growth p x r}
-  let target := ⋂ b : B, E.half x b.1 1
+  let target := ⋂ b : B, E.half x b.val 1
   have nt : (E.slice ∩ target).Nonempty := by
     refine E.compact.inter_iInter_nonempty _ (fun _ => E.closed_half ..) (fun s => ?_)
     rcases s.eq_empty_or_nonempty with rfl|hne
@@ -235,12 +235,12 @@ theorem find {p} (hp : p ∈ E.slice) (x : X) :
     let b := s.max' hne
     obtain ⟨q,hq,_,_,h⟩ := E.step hp x b.property.1
     refine ⟨q,hq,Set.mem_iInter₂.mpr fun a ha z => ?_⟩
-    exact (mul_le_mul_of_nonneg_right (show a.1 ≤ b.1 from s.le_max' a ha)
+    exact (mul_le_mul_of_nonneg_right (show a.val ≤ b.val from s.le_max' a ha)
       (E.nonneg hq.1 _)).trans (h b.property.2 z)
   have ct : IsCompact (E.slice ∩ target) :=
     E.compact.inter_right (isClosed_iInter fun _ => E.closed_half ..)
   refine Exists.elim (ct.inter_iInter_nonempty
-    (fun a : X × {r : ℝ // 0 < r} => E.split a.1 a.2.1) (fun _ => E.closed_split ..) ?_) ?_
+    (fun a : X × {r : ℝ // 0 < r} => E.split a.1 a.2.val) (fun _ => E.closed_split ..) ?_) ?_
   swap
   · rintro q ⟨⟨hq,ht⟩,hs⟩
     refine ⟨q,hq,E.split_to_mul hq (fun y a ha => Set.mem_iInter.mp hs ⟨y,a,ha⟩), ?_⟩
@@ -255,7 +255,7 @@ theorem find {p} (hp : p ∈ E.slice) (x : X) :
     | empty => simpa using nt
     | @insert a s _ ih =>
       obtain ⟨q', ⟨hq',ht'⟩, hs'⟩ := ih
-      obtain ⟨q,hq,hk,hs,_⟩ := E.step hq' a.1 a.2.2
+      obtain ⟨q,hq,hk,hs,_⟩ := E.step hq' a.1 a.2.property
       refine ⟨q, ⟨hq, Set.mem_iInter.mpr fun b => hk _ _ _ (Set.mem_iInter.mp ht' b)⟩,
         Set.mem_iInter₂.mpr fun z hz => ?_⟩
       rcases Finset.mem_insert.mp hz with rfl|hz

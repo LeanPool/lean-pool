@@ -44,7 +44,7 @@ theorem regularisedBesselGlobalGridPath
         regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
           (by positivity) (v t) =
           complexifyVectorL2
-            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1) := by
+            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val) := by
   dsimp only
   let δ := regularisedBesselUniformEnergyStep ρ ε hε k ‖b₀‖
   have hδ : 0 ≤ δ :=
@@ -56,7 +56,7 @@ theorem regularisedBesselGlobalGridPath
         regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
           (by positivity) (v t) =
           complexifyVectorL2
-            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1)
+            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val)
   induction n with
   | zero =>
       have hzero : ((0 : ℕ) : ℝ) * δ = 0 := by norm_num
@@ -66,13 +66,13 @@ theorem regularisedBesselGlobalGridPath
         ⟨fun _ => b, continuous_const⟩
       refine ⟨v, ?_⟩
       intro t
-      have ht0 : t.1 = 0 := by
-        have htle : t.1 ≤ 0 := t.2.2
-        exact le_antisymm htle t.2.1
+      have ht0 : t.val = 0 := by
+        have htle : t.val ≤ 0 := t.property.2
+        exact le_antisymm htle t.property.1
       change regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
         (by positivity) b =
           complexifyVectorL2
-            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1)
+            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val)
       rw [ht0, regularizedGlobalMildCurve_zero]
       exact hb
   | succ n ih =>
@@ -96,14 +96,14 @@ theorem regularisedBesselGlobalGridPath
           regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
             (by positivity) (z t) =
             complexifyVectorL2
-              (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1) := by
-        by_cases ht : t.1 ≤ a
+              (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val) := by
+        by_cases ht : t.val ≤ a
         · rw [regularisedBesselAppendPath_left k a δ ha hδ v w hmatch t ht]
-          exact hv ⟨t.1, t.2.1, ht⟩
-        · have ht' : a ≤ t.1 := le_of_not_ge ht
+          exact hv ⟨t.val, t.property.1, ht⟩
+        · have ht' : a ≤ t.val := le_of_not_ge ht
           rw [regularisedBesselAppendPath_right k a δ ha hδ v w hmatch t ht']
-          have hwt := hw ⟨t.1 - a, sub_nonneg.mpr ht',
-            by linarith only [t.2.2]⟩
+          have hwt := hw ⟨t.val - a, sub_nonneg.mpr ht',
+            by linarith only [t.property.2]⟩
           convert hwt using 1
           congr 1
           ring_nf

@@ -44,9 +44,9 @@ theorem existsUnique_cstar_raw
             P
             (zeroShellRegLaw_stationary_of_zeroShellLaw_stationary
                 P hJ1.stationary)
-            e.1
+            e.val
             (Algsuperdiff.Frozen.Assumptions.ShellField.memLp_originForcing_of_j2_tail
-              P hJ2.gaussian_tail e.1 e.2)‖ ^ 2 =
+              P hJ2.gaussian_tail e.val e.property)‖ ^ 2 =
           value * Real.log 3 := by
   obtain ⟨value, hvalue_pos, hvalue⟩ := hJ4.nondegenerate
   refine ⟨value, ⟨hvalue_pos, hvalue⟩, ?_⟩
@@ -84,9 +84,9 @@ theorem cstar_characterization (M : ABKModel d) :
             M.P
             (zeroShellRegLaw_stationary_of_zeroShellLaw_stationary
                 M.P M.J1.stationary)
-            e.1
+            e.val
             (Algsuperdiff.Frozen.Assumptions.ShellField.memLp_originForcing_of_j2_tail
-              M.P M.J2.gaussian_tail e.1 e.2)‖ ^ 2 =
+              M.P M.J2.gaussian_tail e.val e.property)‖ ^ 2 =
           cstar M * Real.log 3) ∧
       ∀ other : ℝ,
         0 < other →
@@ -95,9 +95,9 @@ theorem cstar_characterization (M : ABKModel d) :
               M.P
               (zeroShellRegLaw_stationary_of_zeroShellLaw_stationary
                   M.P M.J1.stationary)
-              e.1
+              e.val
               (Algsuperdiff.Frozen.Assumptions.ShellField.memLp_originForcing_of_j2_tail
-                M.P M.J2.gaussian_tail e.1 e.2)‖ ^ 2 =
+                M.P M.J2.gaussian_tail e.val e.property)‖ ^ 2 =
             other * Real.log 3) →
           other = cstar M := by
   have hspec := Classical.choose_spec

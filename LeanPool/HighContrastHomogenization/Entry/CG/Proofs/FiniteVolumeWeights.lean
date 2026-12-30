@@ -59,9 +59,9 @@ theorem volume_piece_ne_top_of_subset {d : ℕ} {W V : Set (Vec d)}
 
 private theorem pairwiseDisjoint_subtype_finset {d : ℕ} {ι : Type*} {s : Set ι}
     {U : ι → Set (Vec d)} (hdisj : s.PairwiseDisjoint U) (F : Finset s) :
-    (F : Set s).PairwiseDisjoint fun i : s => U i.1 := by
+    (F : Set s).PairwiseDisjoint fun i : s => U i.val := by
   intro i _hi j _hj hij
-  exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+  exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
 
 theorem sum_volumeRatio_le_one {d : ℕ} {ι : Type*} {s : Set ι}
     {W : Set (Vec d)} {U : ι → Set (Vec d)}
@@ -81,35 +81,35 @@ theorem sum_volumeRatio_le_one {d : ℕ} {ι : Type*} {s : Set ι}
     have hterm_zero :
         ∀ i : s, (volume (U i)).toReal / (volume W).toReal = 0 := by
       intro i
-      have hUi_null : volume (U i.1) = 0 :=
-        MeasureTheory.measure_mono_null (hsub i.1 i.2) hWnull
+      have hUi_null : volume (U i.val) = 0 :=
+        MeasureTheory.measure_mono_null (hsub i.val i.property) hWnull
       simp [hWzero, hUi_null]
     simp [hterm_zero]
   · have hWpos : 0 < (volume W).toReal :=
       lt_of_le_of_ne ENNReal.toReal_nonneg (Ne.symm hWzero)
     have hfinite :
-        ∀ i ∈ F, volume (U i.1) ≠ ⊤ := by
+        ∀ i ∈ F, volume (U i.val) ≠ ⊤ := by
       intro i _hi
-      exact volume_piece_ne_top_of_subset (W := W) (V := U i.1) (hsub i.1 i.2)
+      exact volume_piece_ne_top_of_subset (W := W) (V := U i.val) (hsub i.val i.property)
     have hmeasF :
-        ∀ i ∈ F, MeasurableSet (U i.1) := by
+        ∀ i ∈ F, MeasurableSet (U i.val) := by
       intro i _hi
-      exact hmeas i.1 i.2
+      exact hmeas i.val i.property
     have hsum_eq :
-        volume.real (⋃ i ∈ F, U i.1) =
-          ∑ i ∈ F, volume.real (U i.1) :=
+        volume.real (⋃ i ∈ F, U i.val) =
+          ∑ i ∈ F, volume.real (U i.val) :=
       MeasureTheory.measureReal_biUnion_finset
         (pairwiseDisjoint_subtype_finset hdisj F) hmeasF hfinite
-    have hUnionSub : (⋃ i ∈ F, U i.1) ⊆ W := by
+    have hUnionSub : (⋃ i ∈ F, U i.val) ⊆ W := by
       intro x hx
       rcases Set.mem_iUnion.mp hx with ⟨i, hx⟩
       rcases Set.mem_iUnion.mp hx with ⟨hiF, hxUi⟩
-      exact hsub i.1 i.2 hxUi
+      exact hsub i.val i.property hxUi
     have hsum_le :
-        ∑ i ∈ F, (volume (U i.1)).toReal ≤ (volume W).toReal := by
+        ∑ i ∈ F, (volume (U i.val)).toReal ≤ (volume W).toReal := by
       calc
-        ∑ i ∈ F, (volume (U i.1)).toReal
-            = volume.real (⋃ i ∈ F, U i.1) := by
+        ∑ i ∈ F, (volume (U i.val)).toReal
+            = volume.real (⋃ i ∈ F, U i.val) := by
               simpa [Measure.real] using hsum_eq.symm
         _ ≤ volume.real W :=
               MeasureTheory.measureReal_mono hUnionSub hWfin

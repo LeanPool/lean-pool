@@ -810,6 +810,34 @@ private theorem comp_symm_eq_zero_on_frontier_image {v : E → ℝ} {S : Set E}
   rw [e.symm_apply_apply]
   exact hvfront z hz
 
+omit [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] in
+/-- The supporting hyperplane bounds the contact width and every small slab has a second point. -/
+private theorem contact_exposed_width_and_small_section
+    {C : Set E} {w : E → ℝ} {xe θ : E} {h : ℝ}
+    (hxe : xe ∈ C) (hnot : C ≠ {xe})
+    (hexp : ∀ x ∈ C, x ≠ xe → ⟪x - xe, θ⟫ < 0) (hh : 0 < h)
+    (hwconv : ConvexOn ℝ univ w) (hw_nonneg : ∀ x, 0 ≤ w x)
+    (hw_zero_iff : ∀ x, w x = 0 ↔ x ∈ C) :
+    (∀ x ∈ C, ⟪x - xe, θ⟫ ≤ 0) ∧
+      ∃ y ∈ C, 0 < -⟪y - xe, θ⟫ ∧ -⟪y - xe, θ⟫ ≤ h / 2 := by
+  classical
+  obtain ⟨x₁, hx₁, hx₁ne⟩ : ∃ x₁ ∈ C, x₁ ≠ xe := by
+    by_contra hn
+    apply hnot
+    apply Set.eq_singleton_iff_unique_mem.mpr
+    refine ⟨hxe, ?_⟩
+    intro x hx
+    by_contra hne
+    exact hn ⟨x, hx, hne⟩
+  have hx₁pair : ⟪x₁ - xe, θ⟫ < 0 := hexp x₁ hx₁ hx₁ne
+  have hcontactWidth (x : E) (hx : x ∈ C) : ⟪x - xe, θ⟫ ≤ 0 := by
+    by_cases he : x = xe
+    · simp only [he, sub_self, inner_zero_left, le_refl]
+    · exact (hexp x hx he).le
+  exact ⟨hcontactWidth,
+    exists_contact_with_small_width hwconv hw_nonneg hw_zero_iff
+      ((hw_zero_iff xe).mpr hxe) ((hw_zero_iff x₁).mpr hx₁) hx₁pair hh⟩
+
 /-- **Caffarelli's contact-set lemma, localised form**: let `C` be the
 compact contact set of a supporting affine function of the convex `u`, `z ∈ C` strictly exposed in
 the unit
@@ -841,19 +869,6 @@ theorem contactSet_eq_singleton_of_exposed_of_local_bounds {u : E → ℝ}
   let C : Set E := {x | u x = u x₀ + ⟪p, x - x₀⟫}
   let xe : E := z
   have hxe : xe ∈ C := hz
-  obtain ⟨x₁, hx₁, hx₁ne⟩ : ∃ x₁ ∈ C, x₁ ≠ xe := by
-    by_contra hn
-    apply hnot
-    apply Set.eq_singleton_iff_unique_mem.mpr
-    refine ⟨hz, ?_⟩
-    intro x hx
-    by_contra hne
-    exact hn ⟨x, hx, hne⟩
-  have hx₁pair : ⟪x₁ - xe, θ⟫ < 0 := hexp x₁ hx₁ hx₁ne
-  have hcontactWidth (x : E) (hx : x ∈ C) : ⟪x - xe, θ⟫ ≤ 0 := by
-    by_cases he : x = xe
-    · simp only [he, sub_self, inner_zero_left, le_refl]
-    · exact (hexp x hx he).le
   -- Subtract the supporting affine function and locate a second contact point.
   let c₀ : ℝ := u x₀ - ⟪p, x₀⟫
   let w : E → ℝ := fun x => u x - (c₀ + ⟪p, x⟫)
@@ -868,10 +883,9 @@ theorem contactSet_eq_singleton_of_exposed_of_local_bounds {u : E → ℝ}
     rw [hw_eq]
     exact sub_eq_zero
   have hwxe : w xe = 0 := (hw_zero_iff xe).mpr hxe
-  have hwx₁ : w x₁ = 0 := (hw_zero_iff x₁).mpr hx₁
   have hwconv : ConvexOn ℝ univ w := contact_sub_affine_convex hconv c₀ p
-  obtain ⟨y, hyC, hβ, hβhalf⟩ :=
-    exists_contact_with_small_width hwconv hw_nonneg hw_zero_iff hwxe hwx₁ hx₁pair hh
+  obtain ⟨hcontactWidth, y, hyC, hβ, hβhalf⟩ :=
+    contact_exposed_width_and_small_section hxe hnot hexp hh hwconv hw_nonneg hw_zero_iff
   let β : ℝ := -⟪y - xe, θ⟫
   change 0 < β at hβ
   change β ≤ h / 2 at hβhalf

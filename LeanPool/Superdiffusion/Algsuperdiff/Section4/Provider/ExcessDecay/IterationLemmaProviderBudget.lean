@@ -66,7 +66,7 @@ Every numeric closure here is an `exp`/`log` statement, so no numeric tactic is 
 applied to a transcendental atom: the polynomial content is isolated in the private
 abstract-real lemma `budget_arith` (opaque variables only), the transcendental content is
 `Real.log_le_iff_le_exp`, `Real.log_mul`, `Real.log_pow`, `Real.log_le_sub_one_of_pos` and
-`Real.exp_nat_mul`, and no `nlinarith` occurs anywhere.
+`Real.exp_natCast_mul`, and no `nlinarith` occurs anywhere.
 
 ## References
 
@@ -336,7 +336,7 @@ private theorem pow_succ_mul_le {X Z Y : ℝ} (p : ℕ) (hX0 : 0 ≤ X) (hZ : 1 
 /-- `exp(x)^{c+1} = exp(x·(c+1))`, in the orientation the budgets need. -/
 private theorem exp_pow_eq {x : ℝ} (c : ℕ) :
     Real.exp x ^ (c + 1) = Real.exp (x * ((c : ℝ) + 1)) := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   push_cast
   rw [mul_comm]
 

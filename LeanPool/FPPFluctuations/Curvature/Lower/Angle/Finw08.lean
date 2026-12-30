@@ -31,7 +31,7 @@ theorem strictConvex_timeConstant_of_useful
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} := by
   exact @strictConvex_timeConstant_of_useful_of_inputs
     @windowWidth_initial_of_useful
     @windowWidth_bounds_of_useful
@@ -44,7 +44,7 @@ theorem exists_abs_deriv_slopeCost_le_of_useful
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (T : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ := by
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ := by
   exact @exists_abs_deriv_slopeCost_le_of_useful_of_inputs
     @windowWidth_initial_of_useful
     @windowWidth_bounds_of_useful
@@ -58,7 +58,7 @@ theorem direction_le_log_of_useful
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
   exact @direction_le_log_of_useful_of_inputs
     @windowWidth_initial_of_useful
     @windowWidth_bounds_of_useful

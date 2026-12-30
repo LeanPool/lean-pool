@@ -39,6 +39,9 @@ variable (C S N : Type*) [Field C] [Field S] [Field N]
   [Algebra (RatFunc C) N] [Algebra C S]
   [FiniteDimensional C S] [IsGalois C S]
 
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 /-- Decidable equality on `C` used in the exact constant extension infinity normalization
     construction. -/
 local instance infinityDecidableEqBase : DecidableEq C := Classical.decEq C

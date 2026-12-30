@@ -37,7 +37,7 @@ def jointProjectedSourceTests (i : ι) : Fin 2 → SourceTestSpace hμ (jointSou
 
 omit [FiniteDimensional ℝ S] in
 theorem jointProjectedSourceTests_localized (i : ι) (a : Fin 2) :
-    (jointProjectedSourceTests hμ S b L R hLR hLA hRB i a).1 ∈
+    (jointProjectedSourceTests hμ S b L R hLR hLA hRB i a).val ∈
       localizedTimeZeroSources (Metric.ball (jointCenterIndex s a) 1) := by
   fin_cases a
   · exact hLA _ (Submodule.projection_apply_mem hLR _)
@@ -55,14 +55,14 @@ theorem jointProjectedSourceTests_sum
   have hsum : L.projection R hLR (Pi.single i 1) + R.projection L hLR.symm (Pi.single i 1) =
       (Pi.single i 1 : ι → ℝ) := by
     simpa only [LinearMap.add_apply, LinearMap.id_apply] using hp
-  have he : (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 0).1 +
-      (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 1).1 = (b i).1 := by
-    calc (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 0).1 +
-          (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 1).1
+  have he : (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 0).val +
+      (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 1).val = (b i).val := by
+    calc (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 0).val +
+          (jointProjectedSourceTests hμ S b L R hLR hLA hRB i 1).val
         = finiteSourceCoordinates hμ S b (L.projection R hLR (Pi.single i 1)) +
           finiteSourceCoordinates hμ S b (R.projection L hLR.symm (Pi.single i 1)) := rfl
       _ = finiteSourceCoordinates hμ S b (Pi.single i 1) := by rw [← map_add, hsum]
-      _ = (b i).1 := by
+      _ = (b i).val := by
         have hb : b.equivFun.symm (Pi.single i 1) = b i := by
           apply b.equivFun.injective
           rw [LinearEquiv.apply_symm_apply]
@@ -72,7 +72,7 @@ theorem jointProjectedSourceTests_sum
           · subst h
             simp
           · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
-        change (b.equivFun.symm (Pi.single i 1)).1 = (b i).1
+        change (b.equivFun.symm (Pi.single i 1)).val = (b i).val
         exact congrArg Subtype.val hb
   change _ = (finiteSourceTestInclusion hμ S hSU (b i) : SourceHilbert hμ (jointSourceRegion s))
   rw [← UniformSpace.Completion.coe_add]

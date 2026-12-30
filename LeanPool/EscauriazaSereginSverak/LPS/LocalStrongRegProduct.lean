@@ -59,7 +59,7 @@ theorem lps_smooth_mul_memLp_two_norm_le {V d : Vec3 → ℝ}
   have hVdfin : eLpNorm (fun x => V x * d x) 2 volume ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.mul_ne_top hV6.eLpNorm_ne_top hd3fin) hVd2
   have hVdmem : MemLp (fun x => V x * d x) 2 volume :=
-    lt_top_iff_ne_top.mpr hVdfin
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_top_iff_ne_top.mpr hVdfin)
   refine ⟨hVdmem, ?_⟩
   have h1 : (eLpNorm (fun x => V x * d x) 2 volume).toReal ≤
       (eLpNorm V 6 volume).toReal * ((eLpNorm d 2 volume).toReal ^ (1 / 2 : ℝ) *

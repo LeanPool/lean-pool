@@ -68,7 +68,7 @@ private theorem measurable_finiteLowerCutoff_on_cutoffSample_local
     (M : ABKModel d) (m : ℤ) (q : ℕ) (U : Set (Vec d)) :
     @Measurable (CutoffSample d) (RegCoeffField d)
       (cutoffSampleLocalSigma M m U) (LocalSigmaR U)
-      (fun omega => finiteLowerCutoff m q omega.1) := by
+      (fun omega => finiteLowerCutoff m q omega.val) := by
   have hfinite : @Measurable (ShellSeq d) (RegCoeffField d)
       (lowerShellLocalCompletion M m U) (LocalSigmaR U)
       (finiteLowerCutoff m q) :=
@@ -146,13 +146,13 @@ private theorem tendsto_entryTestR_finiteLowerCutoff_cutoff (m : ℤ)
     (omega : CutoffSample d) (i j : Fin d) (phi : Vec d → ℝ)
     (hphi : IsProbeR phi) :
     Tendsto
-      (fun q : ℕ => entryTestR i j phi (finiteLowerCutoff m q omega.1))
+      (fun q : ℕ => entryTestR i j phi (finiteLowerCutoff m q omega.val))
       atTop (𝓝 (entryTestR i j phi (cutoff m omega))) := by
   obtain ⟨ell, hell⟩ := exists_openOriginCube_of_isCompact (d := d) hphi.hasCompactSupport
   exact tendsto_entryTestR_of_tendstoUniformlyOn
-    (fun q => finiteLowerCutoff m q omega.1) (cutoff m omega) i j phi hphi
+    (fun q => finiteLowerCutoff m q omega.val) (cutoff m omega) i j phi hphi
     (openCubeSet (originCube d ell))
-    (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.2 ell m i j)
+    (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.property ell m i j)
     (continuous_cutoff_entry m omega i j) hell
 
 /-- Every supported integral observation of the genuine lower-infinite cutoff
@@ -163,10 +163,10 @@ theorem measurable_entryTestR_cutoff_local (M : ABKModel d) (m : ℤ)
     @Measurable (CutoffSample d) ℝ (cutoffSampleLocalSigma M m U) (borel ℝ)
       (fun omega => entryTestR i j phi (cutoff m omega)) := by
   let g : CutoffSample d → ℝ := fun omega => limsup
-    (fun q : ℕ => entryTestR i j phi (finiteLowerCutoff m q omega.1)) atTop
+    (fun q : ℕ => entryTestR i j phi (finiteLowerCutoff m q omega.val)) atTop
   have hfinite : ∀ q : ℕ,
       @Measurable (CutoffSample d) ℝ (cutoffSampleLocalSigma M m U) (borel ℝ)
-        (fun omega => entryTestR i j phi (finiteLowerCutoff m q omega.1)) := by
+        (fun omega => entryTestR i j phi (finiteLowerCutoff m q omega.val)) := by
     intro q
     exact (measurable_entryTestR_from_LocalSigmaR U i j hphi hphiSupport).comp
       (measurable_finiteLowerCutoff_on_cutoffSample_local M m q U)

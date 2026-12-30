@@ -50,11 +50,11 @@ theorem cor3_native_half_mean_width_support {d : ℕ} (hd : 0 < d)
   let e : PhysicalSpace d ≃ₗᵢ[ℝ] PhysicalSpace d := LinearIsometryEquiv.neg ℝ
   have hC := (cor3_native_support_lipschitz A hA nA).choose_spec.continuous
   have h₁ : Integrable f (cor3NativeSphereLaw d) :=
-    (hC.comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (hC.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace f)
   have h₂ : Integrable (fun y : Cor3NativeSphere d => cor3NativeBodySupport A (-y.val))
       (cor3NativeSphereLaw d) :=
-    (hC.comp continuous_subtype_val.neg).integrable_of_hasCompactSupport
+    (hC.comp continuous_subtypeVal.neg).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have antif := cor3_native_support_spherical_integral_isometry A e
   change (∫ y : Cor3NativeSphere d, cor3NativeBodySupport A (-y.val) ∂cor3NativeSphereLaw d) = _

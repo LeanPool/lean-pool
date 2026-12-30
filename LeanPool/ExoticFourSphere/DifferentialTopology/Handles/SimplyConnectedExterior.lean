@@ -86,7 +86,7 @@ lemma AbelianHolonomy.exists_abelian_transport (a : IsPathConnected U)
  obtain ⟨x, i⟩ := a.nonempty
  let S := h.holonomySubgroup i
  let : CommGroup S := { (inferInstance : Group S) with
-     mul_comm := fun n m => Subtype.ext ((w.commute n.2 m.2).eq)}
+     mul_comm := fun n m => Subtype.ext ((w.commute n.property m.property).eq)}
  obtain ⟨q, j⟩ := exists_transport_values (H := H) a i
  obtain ⟨J, k, p⟩ := (h.gauge_transform (p := q)).exists_subgroup_transport (S := S) (fun {_} l =>
      h.chain (h.chain (j _ (l.mapsInto _)) l.leads) (h.inv_mem (j _ (l.mapsInto _))))

@@ -109,7 +109,7 @@ theorem integral_eq_integral_Ioi_sphere [NeZero d] {G : 𝔼 → ℝ} (hG : Inte
     rw [integral_withDensity_eq_integral_smul
       (show Measurable fun r : Ioi (0 : ℝ) =>
           Real.toNNReal ((r : ℝ) ^ (Module.finrank ℝ 𝔼 - 1)) from
-        (measurable_subtype_coe.pow_const _).real_toNNReal)]
+        (measurable_subtypeVal.pow_const _).real_toNNReal)]
     rw [integral_subtype_comap measurableSet_Ioi
       (fun t : ℝ => Real.toNNReal (t ^ (Module.finrank ℝ 𝔼 - 1)) •
         ∫ ω, G (t • (ω : 𝔼)) ∂(sphereMeasure d))]
@@ -149,7 +149,7 @@ theorem continuousAt_sphereFlux {u : EuclideanSpace ℝ (Fin d) → ℝ}
         x + r • (ω : EuclideanSpace ℝ (Fin d))) :=
     fun r => continuous_const.add
       ((continuous_const : Continuous (fun _ : sphere (0 : EuclideanSpace ℝ (Fin d)) 1 => r)).smul
-        (continuous_subtype_val : Continuous (fun ω : sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
+        (continuous_subtypeVal : Continuous (fun ω : sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
           (ω : EuclideanSpace ℝ (Fin d)))))
   -- Local gradient bound on the compact ball.
   obtain ⟨M, hM⟩ := (isCompact_closedBall x (|r₀| + 1)).exists_bound_of_continuousOn
@@ -158,7 +158,7 @@ theorem continuousAt_sphereFlux {u : EuclideanSpace ℝ (Fin d) → ℝ}
   have hmem : ∀ r ∈ ball r₀ 1, ∀ ω : sphere (0 : EuclideanSpace ℝ (Fin d)) 1,
       x + r • (ω : EuclideanSpace ℝ (Fin d)) ∈ closedBall x (|r₀| + 1) := by
     intro r hr ω
-    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.2
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.property
     have hrle : |r| ≤ |r₀| + 1 := by
       have hlt : |r - r₀| < 1 := by
         have := Metric.mem_ball.mp hr; rwa [Real.dist_eq] at this
@@ -169,11 +169,11 @@ theorem continuousAt_sphereFlux {u : EuclideanSpace ℝ (Fin d) → ℝ}
   refine continuousAt_of_dominated (bound := fun _ => M) ?_ ?_ (integrable_const M) ?_
   · -- a.e.-strong measurability of `F r` for `r` near `r₀`
     refine Filter.Eventually.of_forall fun r => ?_
-    exact ((hcont_fderiv.comp (hgcont r)).clm_apply continuous_subtype_val).aestronglyMeasurable
+    exact ((hcont_fderiv.comp (hgcont r)).clm_apply continuous_subtypeVal).aestronglyMeasurable
   · -- domination
     filter_upwards [Metric.ball_mem_nhds r₀ one_pos] with r hr
     refine Filter.Eventually.of_forall fun ω => ?_
-    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.2
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.property
     calc ‖F r ω‖
         ≤ ‖fderiv ℝ u (x + r • (ω : EuclideanSpace ℝ (Fin d)))‖
             * ‖(ω : EuclideanSpace ℝ (Fin d))‖ := ContinuousLinearMap.le_opNorm _ _

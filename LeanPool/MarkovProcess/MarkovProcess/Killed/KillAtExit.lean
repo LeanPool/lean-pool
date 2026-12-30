@@ -63,7 +63,7 @@ def killAtExit (U : Set alpha) (omega : ContinuousPath alpha) : LifetimePath U w
   livePath := fun t ↦ ⟨omega (t : NNReal), mem_of_lt_exitTime U omega (t : NNReal) t.property⟩
   continuous_livePath := by
     apply Continuous.subtype_mk
-    exact omega.continuous.comp continuous_subtype_val
+    exact omega.continuous.comp continuous_subtypeVal
 
 @[simp]
 theorem lifetime_killAtExit (U : Set alpha) (omega : ContinuousPath alpha) :
@@ -177,7 +177,7 @@ theorem measurable_coordinate_killAtExit (U : Set alpha) (hU : IsOpen U) (t : NN
       LifetimePath.coordinate t (killAtExit U omega) := by
   intro S hS
   have hC : MeasurableSet (Subtype.val '' (Cemetery.alive ⁻¹' S)) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr
       (measurable_inl hS)
   have hlive : MeasurableSet {omega : ContinuousPath alpha |
       (t : ℝ≥0∞) < exitTime U omega ∧ omega t ∈ Subtype.val '' (Cemetery.alive ⁻¹' S)} :=

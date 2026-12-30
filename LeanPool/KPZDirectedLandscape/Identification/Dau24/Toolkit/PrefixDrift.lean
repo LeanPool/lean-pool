@@ -38,7 +38,7 @@ open PathLaws PathLaws.DL
 /-- The linear drift path `u ↦ m * u` on `[0, a]`. -/
 @[expose] noncomputable def dau24DriftPath (a : ℝ≥0) (m : ℝ) :
     C(Set.Icc (0 : ℝ) (a : ℝ), ℝ) :=
-  ⟨fun u => m * u.1, by fun_prop⟩
+  ⟨fun u => m * u.val, by fun_prop⟩
 
 private theorem prefix_add {T a : ℝ≥0} (ha : a ≤ T)
     (X Y : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
@@ -85,9 +85,9 @@ theorem dau24_bridge_prefix_le_drifted
   simp only [G]
   congr 1
   ext u
-  change 0 + w _ + brownianBridgePath hT x y 0 _ = x + w _ + (y - x) / T * u.1
+  change 0 + w _ + brownianBridgePath hT x y 0 _ = x + w _ + (y - x) / T * u.val
   rw [dau24_brownianBridgePath_zero_apply]
-  change 0 + w _ + (x + (u.1 - 0) / ((T : ℝ) - 0) * (y - x)) = x + w _ + (y - x) / T * u.1
+  change 0 + w _ + (x + (u.val - 0) / ((T : ℝ) - 0) * (y - x)) = x + w _ + (y - x) / T * u.val
   ring
 
 end KPZIdentification.Dau24.Toolkit

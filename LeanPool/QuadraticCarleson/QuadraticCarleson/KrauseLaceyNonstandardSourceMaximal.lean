@@ -30,7 +30,7 @@ attribute [local instance] Classical.propDecidable
 noncomputable def nonstandardSourceTailMaximal
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ s : ℤ)
     (scale : RealInterval → ℤ) (N : Finset RealInterval) (x : ℝ) : ℝ :=
-  ⨆ ell : {ell : ℤ // k₀ + s ≤ ell}, ‖badLengthTailAction S f I₀ k₀ s scale N ell.1 x‖
+  ⨆ ell : {ell : ℤ // k₀ + s ≤ ell}, ‖badLengthTailAction S f I₀ k₀ s scale N ell.val x‖
 
 theorem badLengthTailAction_eq_at_max_lower_endpoint_of_geometry
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ s : ℤ)
@@ -75,12 +75,13 @@ theorem nonstandardSourceTailMaximal_eq_badLengthTailMaximal_of_geometry
     rintro _ ⟨ell, rfl⟩
     exact norm_badLengthTailAction_le_prefix_of_geometry f I₀ k₀ s scale hlam N hN ell x
   have hbr : BddAbove (Set.range fun ell : {ell : ℤ // k₀ + s ≤ ell} ↦
-      ‖badLengthTailAction S f I₀ k₀ s scale N ell.1 x‖) := by
+      ‖badLengthTailAction S f I₀ k₀ s scale N ell.val x‖) := by
     refine ⟨2 * badSubcollectionPrefixMaximal S f I₀ k₀ s scale N N.card x, ?_⟩
     rintro _ ⟨ell, rfl⟩
-    exact norm_badLengthTailAction_le_prefix_of_geometry f I₀ k₀ s scale hlam N hN ell.1 x
+    exact norm_badLengthTailAction_le_prefix_of_geometry f I₀ k₀ s scale hlam N hN ell.val x
+  have : Nonempty {ell : ℤ // k₀ + s ≤ ell} := ⟨⟨k₀ + s, le_rfl⟩⟩
   apply le_antisymm
-  · exact ciSup_le fun ell ↦ le_ciSup hb ell.1
+  · exact ciSup_le fun ell ↦ le_ciSup hb ell.val
   · apply ciSup_le
     intro ell
     rw [badLengthTailAction_eq_at_max_lower_endpoint_of_geometry S f I₀ k₀ s scale N hN ell x]

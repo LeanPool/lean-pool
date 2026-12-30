@@ -96,7 +96,7 @@ theorem ShiftedPiAtoms.momGsum (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci 
       shiftedPiReg N κ (shiftedPiHairerConst N ρ ε) (ξ ω) x t (.psiSqX k))
       (Cg * C2 * t ^ e) := fun k =>
     A.momGradReg (σ := .psiSqX k) (by simp) (by simp)
-      (by simp only [homogeneity, gamma]; linarith [κ.2.1]) hW hε hξ hgr ht x k
+      (by simp only [homogeneity, gamma]; linarith [κ.property.1]) hW hε hξ hgr ht x k
       (by simpa only [homogeneity] using he)
   have s := ((g 0).add hq (m 0) (m 1) (g 1) (by positivity) (by positivity)).add hq
     ((m 0).add (m 1)) (m 2) (g 2) (by positivity) (by positivity)
@@ -157,7 +157,8 @@ theorem ShiftedPiSubAtoms.momGsumSub
       shiftedPiReg N κ (shiftedPiHairerConst N ρ' ε') (ξ' ω) x t (.psiSqX k))
       ((Sg * C2 + Cg * S2) * D * t ^ e) := fun k =>
     SA.momGradRegSub hq (σ := .psiSqX k) (by simp) (by simp)
-      (by simp only [homogeneity, gamma]; linarith [κ.2.1]) hW hε hε' hξ hξ' hgr hgr' ht x k D hD
+      (by simp only [homogeneity, gamma]; linarith [κ.property.1])
+      hW hε hε' hξ hξ' hgr hgr' ht x k D hD
       (by simpa only [homogeneity] using he)
   have s := ((g 0).add hq (m 0) (m 1) (g 1) (by positivity) (by positivity)).add hq
     ((m 0).add (m 1)) (m 2) (g 2) (by positivity) (by positivity)

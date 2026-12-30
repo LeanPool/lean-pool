@@ -84,7 +84,7 @@ theorem progression_mem (t k p : ℕ) (b : Fin p) (g : Orbit F)
   apply Submodule.smul_mem
   have h := translated_lower a b.val g.log (A.cut t k (deg a))
     (fun β hb => A.nested _ _ hb.le (A.mem_flag.mp hg β))
-  rw [map_sub, Finsupp.sub_apply] at h
+  rw [map_sub, sub_apply] at h
   simpa only [sub_add_cancel] using (A.cut t k (deg a)).add_mem h (A.mem_flag.mp hg a)
 
 theorem homogeneous (t k p : ℕ) (b : Fin p) (g : Orbit F)
@@ -93,7 +93,7 @@ theorem homogeneous (t k p : ℕ) (b : Fin p) (g : Orbit F)
       (p : ℚ) ^ k • coefficients g.log (monoIndex k) ∈ A.cut t k k := by
   have h := translated_lower (monoIndex k) b.val g.log (A.cut t k k)
     (fun β hb => A.higher (by simpa only [deg_monoIndex] using hb) t (A.mem_flag.mp hg β))
-  rw [map_sub, Finsupp.sub_apply] at h
+  rw [map_sub, sub_apply] at h
   rw [progression_log, coefficients_weightedDilation,
     show Finsupp.weight (fun _ : Unit => (1 : ℕ)) (monoIndex k) = k from deg_monoIndex k,
     ← smul_sub]

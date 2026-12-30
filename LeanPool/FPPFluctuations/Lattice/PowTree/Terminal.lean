@@ -59,7 +59,7 @@ theorem powTree_exists_terminal_envelope
   obtain ⟨K, hK, hmax⟩ := powTree_exists_maximum_envelope P
   obtain ⟨b, hb, hi⟩ := hexp
   have hF := integrable_coe_of_exp hb hi
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   refine ⟨K * D * 16 + 46 * A + 60 * M, by positivity, ?_⟩
   intro n J hn hs₀ hs₁ t w ht hw hwn k

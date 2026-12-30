@@ -180,7 +180,7 @@ def cycleColoringOfFixedByColoring (g : G) (f : MulAction.fixedBy (X → Y) g) :
     (CyclesOfGroup X g) → Y :=
   Quotient.lift f (by
     intro a b hab
-    exact (f_mem_fixedBy_iff_forall_eq_to_eq g f.1).1 f.2 a b (Quotient.sound hab))
+    exact (f_mem_fixedBy_iff_forall_eq_to_eq g f.val).1 f.property a b (Quotient.sound hab))
 
 /-- A function that maps a coloring of cycles to a coloring in fixed points of `g`. We color each
     element with the color of its cycle. The resulting function is in fixed points of `g` because
@@ -262,12 +262,12 @@ theorem numDistinctColorings_mul_card_group_eq_sum_numGroupOfNumCycles_mul_card_
       (@instHasEquivOfSetoid X (Equiv.Perm.SameCycle.setoid (MulAction.toPerm g))))] :
     (numDistinctColorings X Y G) * (Fintype.card G) =
       ∑ i : Fin (Fintype.card X + 1),
-        (numGroupOfNumCycles X G i.1) * (Fintype.card Y) ^ i.1 := by
+        (numGroupOfNumCycles X G i.val) * (Fintype.card Y) ^ i.val := by
   rw [numDistinctColorings_mul_card_group_eq_sum_card_pow_numCyclesOfGroup]
   let cycleCount (g : G) : Fin (Fintype.card X + 1) :=
     ⟨numCyclesOfGroup X g, Nat.lt_succ_of_le (Fintype.card_quotient_le _)⟩
   rw [← Finset.sum_fiberwise' Finset.univ cycleCount
-    (fun i ↦ Fintype.card Y ^ i.1)]
+    (fun i ↦ Fintype.card Y ^ i.val)]
   apply Finset.sum_congr rfl
   intro i _
   simp only [cycleCount, Fin.ext_iff, numGroupOfNumCycles,

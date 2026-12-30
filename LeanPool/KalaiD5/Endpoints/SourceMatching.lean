@@ -71,17 +71,17 @@ namespace CentralAt
 /-- Two facets in the same antipodal pair that both contain a nonempty set `C` are equal, since
 `H ∩ -H = ∅`. -/
 private theorem eq_of_mk_eq (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
-    {C : Set E} (hC : C.Nonempty) {H H' : {F : Face X // F.rank = 5}} (hH : C ⊆ H.1)
-    (hH' : C ⊆ H'.1) (h : Quotient.mk (antipodalSetoid X 5) H = Quotient.mk _ H') : H = H' := by
-  have h' : (H'.1 : Set E) = H.1 ∨ (H'.1 : Set E) = -(H.1 : Set E) := Quotient.exact h
+    {C : Set E} (hC : C.Nonempty) {H H' : {F : Face X // F.rank = 5}} (hH : C ⊆ H.val)
+    (hH' : C ⊆ H'.val) (h : Quotient.mk (antipodalSetoid X 5) H = Quotient.mk _ H') : H = H' := by
+  have h' : (H'.val : Set E) = H.val ∨ (H'.val : Set E) = -(H.val : Set E) := Quotient.exact h
   rcases h' with h' | h'
   · exact Subtype.ext (SetLike.coe_injective h'.symm)
   · obtain ⟨x, hx⟩ := hC
-    have hx' : x ∈ (H.1 : Set E) ∩ -(H.1 : Set E) := ⟨hH hx, by rw [← h']; exact hH' hx⟩
+    have hx' : x ∈ (H.val : Set E) ∩ -(H.val : Set E) := ⟨hH hx, by rw [← h']; exact hH' hx⟩
     have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
       rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-    exact (eq_empty_iff_forall_notMem.1 (hc.inter_neg_eq_empty H.1.isFaceOf
-      (H.1.coe_ne_of_rank_eq_finrank (H.2.trans hd.symm) (by omega))) x hx').elim
+    exact (eq_empty_iff_forall_notMem.1 (hc.inter_neg_eq_empty H.val.isFaceOf
+      (H.val.coe_ne_of_rank_eq_finrank (H.property.trans hd.symm) (by omega))) x hx').elim
 
 /-- In `ZMod q`, `i + k ≠ i` for `0 < k < q`. -/
 private theorem add_ne_self_of_lt {q : ℕ} (i : ZMod q) {k : ℕ} (hk : 0 < k)
@@ -111,16 +111,16 @@ theorem squareMult_le_of_isSourceMatching (hX : PolytopeSet X) (hfull : FullDim 
   obtain ⟨-, -, C, -, rfl, -, hC4, -⟩ := hσ
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  obtain ⟨-, -, e, he⟩ := hX.exists_polygonLink hd (C := C.1) (by rw [C.2])
+  obtain ⟨-, -, e, he⟩ := hX.exists_polygonLink hd (C := C.val) (by rw [C.property])
   rw [orbitFacetMult_mk hc, facetMult_coe] at hq ⊢
-  generalize Nat.card {H : Face X // C.1 ≤ H ∧ H.rank = 5} = q at e he hq ⊢
+  generalize Nat.card {H : Face X // C.val ≤ H ∧ H.rank = 5} = q at e he hq ⊢
   have : NeZero q := ⟨by omega⟩
-  have hCne : (C.1 : Set E).Nonempty := C.1.nonempty_of_rank_eq_add_one (k := 2) C.2
+  have hCne : (C.val : Set E).Nonempty := C.val.nonempty_of_rank_eq_add_one (k := 2) C.property
   -- the facet `H i` of the cyclic labelling, and its node
-  let H : ZMod q → {F : Face X // F.rank = 5} := fun i ↦ ⟨(e i).1, (e i).2.2⟩
-  have hCH : ∀ i, (C.1 : Set E) ⊆ (H i).1 := fun i ↦ (e i).2.1
+  let H : ZMod q → {F : Face X // F.rank = 5} := fun i ↦ ⟨(e i).val, (e i).property.2⟩
+  have hCH : ∀ i, (C.val : Set E) ⊆ (H i).val := fun i ↦ (e i).property.1
   have hinj : ∀ i j, Quotient.mk (antipodalSetoid X 5) (H i) = Quotient.mk _ (H j) → i = j :=
-    fun i j h ↦ e.injective (Subtype.ext (congrArg (fun G : {F : Face X // F.rank = 5} ↦ G.1)
+    fun i j h ↦ e.injective (Subtype.ext (congrArg (fun G : {F : Face X // F.rank = 5} ↦ G.val)
       (eq_of_mk_eq hfull hc h5 hCne (hCH i) (hCH j) h)))
   -- the marks: the selected nodes
   let S : Finset (ZMod q) := Finset.univ.filter fun i ↦ Quotient.mk _ (H i) ∈ 𝒜
@@ -133,18 +133,19 @@ theorem squareMult_le_of_isSourceMatching (hX : PolytopeSet X) (hfull : FullDim 
       · rintro ⟨hπ, C', F', hC', rfl, -, hC'F'⟩
         -- a facet of the pair `π` contains `C`
         obtain ⟨G, hG, hCG⟩ : ∃ G : {F : Face X // F.rank = 5},
-            Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ F' ∧ (C.1 : Set E) ⊆ G.1 := by
-          have h' : (C.1 : Set E) = C'.1 ∨ (C.1 : Set E) = -(C'.1 : Set E) := Quotient.exact hC'
+            Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ F' ∧ (C.val : Set E) ⊆ G.val := by
+          have h' : (C.val : Set E) = C'.val ∨ (C.val : Set E) = -(C'.val : Set E) :=
+              Quotient.exact hC'
           rcases h' with h' | h'
           · exact ⟨F', rfl, h' ▸ hC'F'⟩
-          · refine ⟨⟨⟨-(F'.1 : Set E), hc.isFaceOf_neg F'.1.isFaceOf⟩,
-              (Face.rank_eq_of_coe_eq_neg rfl).trans F'.2⟩,
+          · refine ⟨⟨⟨-(F'.val : Set E), hc.isFaceOf_neg F'.val.isFaceOf⟩,
+              (Face.rank_eq_of_coe_eq_neg rfl).trans F'.property⟩,
               Quotient.sound (Or.inr (neg_neg _).symm), ?_⟩
             rw [h']
             exact Set.neg_subset_neg.2 hC'F'
-        obtain ⟨i, hi⟩ := e.surjective ⟨G.1, hCG, G.2⟩
+        obtain ⟨i, hi⟩ := e.surjective ⟨G.val, hCG, G.property⟩
         have hHi : H i = G :=
-          Subtype.ext (congrArg (fun G : {H : Face X // C.1 ≤ H ∧ H.rank = 5} ↦ G.1) hi)
+          Subtype.ext (congrArg (fun G : {H : Face X // C.val ≤ H ∧ H.rank = 5} ↦ G.val) hi)
         refine ⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, by simp only [hHi, hG]⟩
         show Quotient.mk _ (H i) ∈ 𝒜
         rw [hHi, hG]
@@ -161,14 +162,15 @@ theorem squareMult_le_of_isSourceMatching (hX : PolytopeSet X) (hfull : FullDim 
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at h0 h1 h2
     rw [← one_add_one_eq_two, ← add_assoc] at h2
     have hA := (isSourcePair_mk_iff (H (i + 1))).1 (h𝒜 _ h1)
-    have hpF : PolytopeSet ((H (i + 1)).1 : Set E) := (H (i + 1)).1.isFaceOf.polytopeSet hX
+    have hpF : PolytopeSet ((H (i + 1)).val : Set E) := (H (i + 1)).val.isFaceOf.polytopeSet hX
     -- a ridge of the source `H (i + 1)` through the square `C` has six vertices
-    have h6 : ∀ R : Face X, C.1 ≤ R → R.rank + 1 = 5 → (R : Set E) ⊆ (H (i + 1)).1 →
+    have h6 : ∀ R : Face X, C.val ≤ R → R.rank + 1 = 5 → (R : Set E) ⊆ (H (i + 1)).val →
         (extremePoints ℝ (R : Set E)).ncard = 6 := by
       intro R hCR hR hRH
-      obtain ⟨C', hC'⟩ := Face.exists_ofFace_eq (H (i + 1)).1 C.1 (hCR.trans hRH)
-      obtain ⟨R', hR'⟩ := Face.exists_ofFace_eq (H (i + 1)).1 R hRH
-      have := (CombEquiv.typeA_ridges hpF hA).2.2.1 C' R' (by rw [← Face.rank_ofFace, hC', C.2])
+      obtain ⟨C', hC'⟩ := Face.exists_ofFace_eq (H (i + 1)).val C.val (hCR.trans hRH)
+      obtain ⟨R', hR'⟩ := Face.exists_ofFace_eq (H (i + 1)).val R hRH
+      have := (CombEquiv.typeA_ridges hpF hA).2.2.1 C' R' (by rw [← Face.rank_ofFace, hC',
+                                                                C.property])
         (by rw [← Face.coe_ofFace, hC', hC4])
         (fun x hx ↦ by
           have hx' : x ∈ (R : Set E) := hCR (by rw [← hC']; exact hx)

@@ -128,7 +128,7 @@ theorem truncDiagOpLp_eq_sum (c : ℕ → 𝕜) (N : ℕ) {K : ℝ} (hK : 0 ≤ 
       ∑ i ∈ Finset.range N, (c i * x i) • lp.single 2 i (1 : 𝕜) := by
   classical
   refine lp.ext (funext fun j => ?_)
-  simp only [lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply,
+  simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
     lp.coeFn_single, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
     truncDiagOpLp_apply]
   rw [Finset.sum_ite_eq (Finset.range N) j fun i => c i * x i]
@@ -179,7 +179,7 @@ theorem norm_sub_truncDiagOpLp_le (c : ℕ → 𝕜) (N : ℕ) {K : ℝ} (hK : 0
         c i * x i - (if i < N then c i * x i else 0) := by
       simp
     have hrhs : ‖(((ε : 𝕜) • x : lp (fun _ : ℕ => 𝕜) 2)) i‖ = ε * ‖x i‖ := by
-      rw [lp.coeFn_smul]
+      rw [FunLike.coe_smul]
       simp [abs_of_nonneg hε]
     rw [hsub, hrhs]
     by_cases h : i < N
@@ -277,8 +277,8 @@ theorem le_approximationNumber_diagOpLp (c : ℕ → 𝕜) {K : ℝ} (hK : 0 ≤
   · -- The basis vectors are linearly independent: they have disjoint supports.
     refine linearIndependent_iff'.2 fun s g hg j hj => ?_
     have hcoord := congrArg (fun y : lp (fun _ : ℕ => 𝕜) 2 => y (j : ℕ)) hg
-    simp only [lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply,
-      smul_eq_mul, lp.coeFn_zero, Pi.zero_apply] at hcoord
+    simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
+      smul_eq_mul, FunLike.coe_zero, Pi.zero_apply] at hcoord
     rw [Finset.sum_eq_single j] at hcoord
     · simpa using hcoord
     · intro k _ hkj
@@ -288,7 +288,7 @@ theorem le_approximationNumber_diagOpLp (c : ℕ → 𝕜) {K : ℝ} (hK : 0 ≤
   · intro x hx hx1
     have hpt : ∀ i, ‖(((‖c n‖ : 𝕜)) • x) i‖ ≤ ‖(diagOpLp c hK hc x) i‖ := by
       intro i
-      rw [lp.coeFn_smul]
+      rw [FunLike.coe_smul]
       simp only [Pi.smul_apply, smul_eq_mul, diagOpLp_apply, norm_mul,
         RCLike.norm_ofReal, abs_of_nonneg (norm_nonneg (c n))]
       by_cases hi : i ≤ n

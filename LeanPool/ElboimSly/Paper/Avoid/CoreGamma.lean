@@ -45,7 +45,7 @@ def cylGamma (d : ℕ) (L1 b1 : ℝ) (b3 b4 : ℝ≥0) : Set (HistE d × (ℝ≥
 theorem ratSet_countable : {s : ℝ≥0 | ∃ r : ℚ, (s : ℝ) = r}.Countable := by
   refine (Set.countable_range (fun r : ℚ => Real.toNNReal r)).mono ?_
   rintro q ⟨r, hr⟩
-  exact ⟨r, by rw [← NNReal.coe_inj, Real.coe_toNNReal _ (by rw [← hr]; exact q.2), hr]⟩
+  exact ⟨r, by rw [← NNReal.coe_inj, Real.coe_toNNReal _ (by rw [← hr]; exact q.val_nonneg), hr]⟩
 
 theorem measurableSet_cylGamma (L1 b1 : ℝ) (b3 b4 : ℝ≥0) :
     MeasurableSet (cylGamma d L1 b1 b3 b4) := by

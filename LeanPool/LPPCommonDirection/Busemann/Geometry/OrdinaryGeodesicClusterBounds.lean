@@ -138,12 +138,12 @@ theorem ordinary_ray_frequently_west_of_barrier
       ρ n = u + (((d n).1 : ℤ), ((d n).2 : ℤ)))
     (left right : InteriorDirection)
     (hFace : approachesFaceInterval d left right)
-    (hGap : liminf a atTop < (left.1.1 : ℝ)) :
+    (hGap : liminf a atTop < (left.val.1 : ℝ)) :
     ∃ᶠ n : ℕ in atTop, (γ n).1 < (ρ n).1 := by
   let ratio (n : ℕ) : ℝ := ((d n).1 : ℝ) / (n : ℝ)
-  let θ : ℝ := (liminf a atTop + (left.1.1 : ℝ)) / 2
+  let θ : ℝ := (liminf a atTop + (left.val.1 : ℝ)) / 2
   have hbθ : liminf a atTop < θ := by dsimp only [θ]; linarith only [hGap]
-  have hθleft : θ < (left.1.1 : ℝ) := by dsimp only [θ]; linarith only [hGap]
+  have hθleft : θ < (left.val.1 : ℝ) := by dsimp only [θ]; linarith only [hGap]
   have hABelow : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) a :=
     isBoundedUnder_of_eventually_ge (Filter.Eventually.of_forall fun n => (hABounds n).1)
   have hAAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) a :=
@@ -155,7 +155,7 @@ theorem ordinary_ray_frequently_west_of_barrier
   have hRatioBounded : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) ratio :=
     isBoundedUnder_of_eventually_ge (Filter.Eventually.of_forall hRatioNonneg)
   have hLen (n : ℕ) : (d n).1 + (d n).2 = n := (hEnd n).1
-  have hRatioLiminf : (left.1.1 : ℝ) ≤ liminf ratio atTop := by
+  have hRatioLiminf : (left.val.1 : ℝ) ≤ liminf ratio atTop := by
     simpa only [ratio, hLen] using hFace.2.1
   have hBarrier : ∀ᶠ n : ℕ in atTop, θ < ratio n :=
     eventually_lt_of_lt_liminf (hθleft.trans_le hRatioLiminf) hRatioBounded

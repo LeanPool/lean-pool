@@ -66,7 +66,7 @@ private theorem compact_scaleR_le_of_scaleU_gt (μ : PtNorm 1) {t s ε δ : ℝ}
   convert hineq using 1; ring
 
 private theorem compact_scaleU_eventually (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (ε : ℝ) (hε : 0 < ε) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (ε : ℝ) (hε : 0 < ε) :
     ∃ S : ℝ, 2 ≤ S ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, S ≤ s → scaleU μ s t ≤ ε := by
   obtain ⟨δ, hδ, hd⟩ := exists_le_secondDiff_of_strictConvex μ hS (5 / 4) ε hε
   refine ⟨max 2 ((ε / δ) ^ 2 / ε), le_max_left .., fun t ht s hs => ?_⟩
@@ -77,7 +77,7 @@ private theorem compact_scaleU_eventually (μ : PtNorm 1)
   have hs' := (div_le_iff₀ hε).mp ((le_max_right 2 _).trans hs)
   exact hU.not_ge ((div_le_iff₀ hs₀).2 (hsq.trans (by rwa [mul_comm])))
 
-private theorem compact_scaleW_bounded (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+private theorem compact_scaleW_bounded (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (S : ℝ) :
     ∃ W : ℝ, 0 ≤ W ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 0 < s → s ≤ S → scaleW μ s t ≤ W := by
   obtain ⟨δ, hδ, hd⟩ := exists_le_secondDiff_of_strictConvex μ hS (5 / 4) 1 one_pos
@@ -173,7 +173,7 @@ private theorem compact_small_crossing (F : Measure ℝ≥0) [IsProbabilityMeasu
         ENNReal.ofReal (C * Real.exp (-(c * v))) := by
   classical
   obtain ⟨C₀, c₀, hC₀, hc₀, hpath⟩ := measure_walkCost_gt_le F hU.exp_moment
-  let J := slopeCost μ 0 + 4 * μ.1 (pt2 0 1)
+  let J := slopeCost μ 0 + 4 * μ.val (pt2 0 1)
   have hJ : 0 ≤ J := add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) (apply_nonneg _ _))
   let D := (1 + 5 / 4) * S + 2 * B * W
   let M := C₀ * (D + 2) + J * D
@@ -340,7 +340,7 @@ theorem profile_compact_of_useful_of_inputs
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_scaleR_growth :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P

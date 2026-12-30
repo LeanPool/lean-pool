@@ -294,7 +294,7 @@ theorem juliaInputsW {κ εF : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hεF :
   have hv := hw m
   have hvj : ∀ h ∈ v ++ [j], T.satellite h := hwe ▸ hw (m + 1)
   have hcM : c ∈ M := by obtain ⟨x, -, rfl⟩ := hcm.1; exact
-      x.2
+      x.property
         -- the point is on the chart of `H`
   have hcψ : c = ψ (v ++ [j]) (μ (v ++ [j]) i c) :=
     by

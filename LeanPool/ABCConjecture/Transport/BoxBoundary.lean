@@ -59,7 +59,7 @@ theorem card_bound (sc : Scales s L d) :
     _ ≤ ∏ _r : Root s, exp (1 + s * L) :=
       Finset.prod_le_prod₀ (by intros; positivity) (fun r _ => width_le hL r)
     _ ≤ _ := by
-      rw [Finset.prod_const, Finset.card_univ, ← exp_nat_mul, exp_le_exp]
+      rw [Finset.prod_const, Finset.card_univ, ← exp_natCast_mul, exp_le_exp]
       exact le_trans
         (mul_le_mul_of_nonneg_right (by exact_mod_cast root_card_aux s) (by positivity))
         (budget_card sc.s_ge sc.L_one)

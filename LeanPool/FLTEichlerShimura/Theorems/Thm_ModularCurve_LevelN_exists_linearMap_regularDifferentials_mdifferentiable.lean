@@ -279,8 +279,8 @@ theorem real_eventuallyEq {k : K} {a b : ring N} (hb : (b : ℍ → ℂ) ≠ 0)
     (h : algebraMap (ring N) K a / algebraMap (ring N) K b = k) :
     real N K k =ᶠ[𝓕] fun z => up (a : ℍ → ℂ) z / up (b : ℍ → ℂ) z := by
   have hx := cross_mul_eq N K (den_ne_zero N K k) hb ((num_div_den N K k).trans h.symm)
-  filter_upwards [eventually_ne_zero N (den N K k).2 (den_ne_zero N K k),
-    eventually_ne_zero N b.2 hb] with z h1 h2
+  filter_upwards [eventually_ne_zero N (den N K k).property (den_ne_zero N K k),
+    eventually_ne_zero N b.property hb] with z h1 h2
   have := congrFun (congrArg up hx) z
   simp only [up_mul, Pi.mul_apply] at this
   simp only [real]
@@ -301,7 +301,7 @@ theorem real_const (c : ℂ) : real N K (algebraMap ℂ K c) =ᶠ[𝓕] fun _ =>
 
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem real_mul (k l : K) : real N K (k * l) =ᶠ[𝓕] fun z => real N K k z * real N K l z := by
-  have hb := mul_ne_zero_of_mem N (den N K k).2 (den N K l).2 (den_ne_zero N K k)
+  have hb := mul_ne_zero_of_mem N (den N K k).property (den N K l).property (den_ne_zero N K k)
     (den_ne_zero N K l)
   have h : algebraMap (ring N) K (num N K k * num N K l) /
       algebraMap (ring N) K (den N K k * den N K l) = k * l := by
@@ -314,7 +314,7 @@ theorem real_mul (k l : K) : real N K (k * l) =ᶠ[𝓕] fun z => real N K k z *
 
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem real_add (k l : K) : real N K (k + l) =ᶠ[𝓕] fun z => real N K k z + real N K l z := by
-  have hb := mul_ne_zero_of_mem N (den N K k).2 (den N K l).2 (den_ne_zero N K k)
+  have hb := mul_ne_zero_of_mem N (den N K k).property (den N K l).property (den_ne_zero N K k)
     (den_ne_zero N K l)
   have hk := algebraMap_ne_zero N K (den_ne_zero N K k)
   have hl := algebraMap_ne_zero N K (den_ne_zero N K l)
@@ -327,8 +327,9 @@ theorem real_add (k l : K) : real N K (k + l) =ᶠ[𝓕] fun z => real N K k z +
     rw [hadd, map_mul, map_mul, map_mul]
     field_simp
   filter_upwards [real_eventuallyEq N K (a := num N K k * den N K l + num N K l * den N K k)
-    (b := den N K k * den N K l) hb h, eventually_ne_zero N (den N K k).2 (den_ne_zero N K k),
-    eventually_ne_zero N (den N K l).2 (den_ne_zero N K l)] with z hz h1 h2
+    (b := den N K k * den N K l) hb h, eventually_ne_zero N (den N K k).property
+        (den_ne_zero N K k),
+    eventually_ne_zero N (den N K l).property (den_ne_zero N K l)] with z hz h1 h2
   rw [hz]
   simp only [real, Subalgebra.coe_mul, Subalgebra.coe_add, up_mul, up_add, Pi.mul_apply,
     Pi.add_apply]
@@ -337,13 +338,15 @@ theorem real_add (k l : K) : real N K (k + l) =ᶠ[𝓕] fun z => real N K k z +
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem eventually_differentiableAt_real (k : K) :
     ∀ᶠ z in 𝓕, DifferentiableAt ℂ (real N K k) z := by
-  filter_upwards [eventually_ne_zero N (den N K k).2 (den_ne_zero N K k), 𝕌_mem_𝓕] with z hz hzU
-  exact (differentiableAt_up N (num N K k).2 hzU).div (differentiableAt_up N (den N K k).2 hzU) hz
+  filter_upwards [eventually_ne_zero N (den N K k).property (den_ne_zero N K k),
+      𝕌_mem_𝓕] with z hz hzU
+  exact (differentiableAt_up N (num N K k).property hzU).div (differentiableAt_up N
+      (den N K k).property hzU) hz
 
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem meromorphicAt_real (k : K) {z : ℂ} (hz : z ∈ 𝕌) : MeromorphicAt (real N K k) z :=
-  ((analyticAt_up N (num N K k).2 hz).meromorphicAt).div
-    ((analyticAt_up N (den N K k).2 hz).meromorphicAt)
+  ((analyticAt_up N (num N K k).property hz).meromorphicAt).div
+    ((analyticAt_up N (den N K k).property hz).meromorphicAt)
 
 end Real
 
@@ -508,13 +511,15 @@ theorem ν_eq_top_iff (x : K) : ν N K τ₀ x = ⊤ ↔ x = 0 := by
   constructor
   · intro h
     rw [ν, meromorphicOrderAt_eq_top_iff] at h
-    have hden := eventually_nhdsNE_of_𝓕 (eventually_ne_zero N (den N K x).2 (den_ne_zero N K x))
+    have hden := eventually_nhdsNE_of_𝓕 (eventually_ne_zero N (den N K x).property
+        (den_ne_zero N K x))
       (coe_mem_𝕌 τ₀)
     have hnum : ∀ᶠ z in 𝓝[≠] ((τ₀ : ℍ) : ℂ), up (num N K x : ℍ → ℂ) z = 0 := by
       filter_upwards [h, hden] with z hz hd
       simp only [real, div_eq_zero_iff] at hz
       exact hz.resolve_right hd
-    have hz := (analyticOnNhd_up N (num N K x).2).eqOn_zero_of_preconnected_of_frequently_eq_zero
+    have hz := (analyticOnNhd_up N
+        (num N K x).property).eqOn_zero_of_preconnected_of_frequently_eq_zero
       isPreconnected_𝕌 (coe_mem_𝕌 τ₀) hnum.frequently
     have hnum0 : ((num N K x : ring N) : ℍ → ℂ) = 0 :=
       (up_eq_zero_iff _).mp fun z hzU => hz hzU
@@ -549,7 +554,7 @@ theorem jSub_ne_zero : ((jSub N τ₀ : ring N) : ℍ → ℂ) ≠ 0 := by
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem ν_jSub_pos : 0 < ν N K τ₀ (algebraMap (ring N) K (jSub N τ₀)) := by
   rw [ν_congr N K τ₀ (real_algebraMap N K (jSub N τ₀))]
-  have han := analyticAt_up N (jSub N τ₀).2 (coe_mem_𝕌 τ₀)
+  have han := analyticAt_up N (jSub N τ₀).property (coe_mem_𝕌 τ₀)
   apply (tendsto_zero_iff_meromorphicOrderAt_pos han.meromorphicAt).mp
   have h0 : up ((jSub N τ₀ : ring N) : ℍ → ℂ) τ₀ = 0 := by
     rw [up_apply_coe, coe_jSub]; simp
@@ -750,12 +755,13 @@ def Ψ : AlgebraicCurve.regularDifferentials ℂ K →ₗ[ℂ] (ℍ → ℂ) whe
   map_add' ω₁ ω₂ := by
     funext τ
     simp only [Ψfun, Submodule.coe_add, map_add, Pi.add_apply]
-    exact (glue_add N K (locAnalytic_Φ₀ N K ω₁.2) (locAnalytic_Φ₀ N K ω₂.2) (coe_mem_𝕌 τ)).symm
+    exact (glue_add N K (locAnalytic_Φ₀ N K ω₁.property) (locAnalytic_Φ₀ N K ω₂.property)
+        (coe_mem_𝕌 τ)).symm
   map_smul' c ω := by
     funext τ
     simp only [Ψfun, Submodule.coe_smul, RingHom.id_apply, Pi.smul_apply, smul_eq_mul]
     rw [Φ₀_smul_C]
-    exact (glue_smul N K c (locAnalytic_Φ₀ N K ω.2) (coe_mem_𝕌 τ)).symm
+    exact (glue_smul N K c (locAnalytic_Φ₀ N K ω.property) (coe_mem_𝕌 τ)).symm
 
 theorem up_Ψ_eqOn (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     Set.EqOn (up (Ψ N K ω)) (glue N K (Φ₀ N K (ω : Ω[K⁄ℂ]))) 𝕌 := by
@@ -765,7 +771,7 @@ theorem up_Ψ_eqOn (ω : AlgebraicCurve.regularDifferentials ℂ K) :
 
 theorem analyticOnNhd_up_Ψ (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     AnalyticOnNhd ℂ (up (Ψ N K ω)) 𝕌 :=
-  (analyticOnNhd_glue N K (locAnalytic_Φ₀ N K ω.2)).congr isOpen_𝕌 (up_Ψ_eqOn N K ω).symm
+  (analyticOnNhd_glue N K (locAnalytic_Φ₀ N K ω.property)).congr isOpen_𝕌 (up_Ψ_eqOn N K ω).symm
 
 theorem mdifferentiable_Ψ (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Ψ N K ω) :=
@@ -773,7 +779,7 @@ theorem mdifferentiable_Ψ (ω : AlgebraicCurve.regularDifferentials ℂ K) :
 
 theorem germ_up_Ψ (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     germ N K (up (Ψ N K ω)) = Φ₀ N K (ω : Ω[K⁄ℂ]) := by
-  rw [← germ_glue N K (locAnalytic_Φ₀ N K ω.2), germ_eq_iff]
+  rw [← germ_glue N K (locAnalytic_Φ₀ N K ω.property), germ_eq_iff]
   filter_upwards [𝕌_mem_𝓕] with z hz using up_Ψ_eqOn N K ω hz
 
 end Glue
@@ -826,8 +832,9 @@ theorem exists_rep_of_mem (ω : Ω[K⁄ℂ]) (hω : ω ∈ AlgebraicCurve.regula
         KaehlerDifferential.D ℂ K (algebraMap (ring N) K ⟨c, hc⟩ / algebraMap (ring N) K ⟨e, he⟩)
           := by
   obtain ⟨f, π, hω', -, -, -⟩ := exists_smul_D_of_mem N K UpperHalfPlane.I hω
-  refine ⟨num N K f, den N K f, num N K π, den N K π, (num N K f).2, (den N K f).2, (num N K π).2,
-    (den N K π).2, den_ne_zero N K f, den_ne_zero N K π, ?_⟩
+  refine ⟨num N K f, den N K f, num N K π, den N K π, (num N K f).property, (den N K f).property,
+      (num N K π).property,
+    (den N K π).property, den_ne_zero N K f, den_ne_zero N K π, ?_⟩
   rw [hω', num_div_den, num_div_den]
 
 theorem Ψ_injective : Function.Injective (Ψ N K) := by
@@ -836,7 +843,7 @@ theorem Ψ_injective : Function.Injective (Ψ N K) := by
   have hΦ0 : Φ₀ N K (ω : Ω[K⁄ℂ]) = 0 := by
     rw [← germ_up_Ψ, hΨ, up_zero, germ_zero']
   set τ₀ : ℍ := UpperHalfPlane.I
-  obtain ⟨f, π, hω', hπ0, -, n, hn1, hn⟩ := exists_smul_D_of_mem N K τ₀ ω.2
+  obtain ⟨f, π, hω', hπ0, -, n, hn1, hn⟩ := exists_smul_D_of_mem N K τ₀ ω.property
   by_cases hf0 : f = 0
   · apply Subtype.ext
     rw [hω', hf0, zero_smul]

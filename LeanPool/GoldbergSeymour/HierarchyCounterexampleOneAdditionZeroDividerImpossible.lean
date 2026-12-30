@@ -1371,26 +1371,21 @@ theorem HierarchyCounterexampleOneAdditionZeroDividerImpossible
     (hproper : IsProperEdgeColoring G phi)
     (hone : IsOneEdgeUncolored phi e0)
     (hlower : LowerRoundInductionHypothesis G k e0 ett.rounds)
-    (_ : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
+    (_ : ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
       {generating' : PartialEdgeColoring E k}
       (other : ExtendedTashkinovTree G k e0 input' T' generating'),
       other.rounds = ett.rounds → MaximumProperty other →
-      ∀ (base' : HierarchyBase other generating')
-        (K : TashkinovHierarchy other base'),
+      ∀ (base' : HierarchyBase other generating') (K : TashkinovHierarchy other base'),
         GoodHierarchy K → K.dividerCount < C.hierarchy.dividerCount →
-        ColoredVertexSetElementary G generating'
-          (TreeSequenceVertexSet T'))
-    (_ : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
+        ColoredVertexSetElementary G generating' (TreeSequenceVertexSet T'))
+    (_ : ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
       {generating' : PartialEdgeColoring E k}
       {other : ExtendedTashkinovTree G k e0 input' T' generating'}
       {base' : HierarchyBase other generating'}
       (C' : HierarchyCounterexample base'),
       other.rounds = ett.rounds →
       C'.hierarchy.dividerCount = C.hierarchy.dividerCount →
-      ¬ HierarchyCounterexampleLess
-        (HierarchyCounterexampleMeasure C')
+      ¬ HierarchyCounterexampleLess (HierarchyCounterexampleMeasure C')
         (HierarchyCounterexampleMeasure C))
     (_ :
       let n : Fin (ett.rounds + 1) := Fin.last ett.rounds
@@ -1404,8 +1399,7 @@ theorem HierarchyCounterexampleOneAdditionZeroDividerImpossible
       let H := C.hierarchy
       let A := HierarchyStarredStage H (Fin.last H.dividerCount)
       let ell := T.length - A.length
-      let Ty := TreeSequencePrefix T
-        (min (A.length + (ell - 1)) T.length)
+      let Ty := TreeSequencePrefix T (min (A.length + (ell - 1)) T.length)
         (by have hA := A.positive; have hT := T.positive; omega)
         (Nat.min_le_right _ _)
       ColoredVertexSetElementary G phi (TreeSequenceVertexSet Ty))
@@ -1442,8 +1436,7 @@ theorem HierarchyCounterexampleOneAdditionZeroDividerImpossible
   obtain ⟨alpha, hAlphaA, hAlphaY⟩ : ∃ alpha : Fin k,
       alpha ∈ TreeMissingColors phi A ∧ alpha ∈ MissingColors G phi y := by
     by_contra hnone
-    have hn : ∀ alpha, alpha ∈ TreeMissingColors phi A →
-        alpha ∉ MissingColors G phi y := by
+    have hn : ∀ alpha, alpha ∈ TreeMissingColors phi A → alpha ∉ MissingColors G phi y := by
       intro alpha ha hy
       exact hnone ⟨alpha, ha, hy⟩
     apply C.notElementary
@@ -1463,8 +1456,7 @@ theorem HierarchyCounterexampleOneAdditionZeroDividerImpossible
     exact @helper_outsideEndpoint_233 (@V) (@E) inferInstance inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@base) (@C) (@hzero) (@hlen)
         (@hyNot) (@f) (@u) (@v) (@hu) (@hends) (@hf)
-  have commonPrefix {X Y Z : TreeSequence G e0}
-      (hXZ : TreeSequenceInitialSegment X Z)
+  have commonPrefix {X Y Z : TreeSequence G e0} (hXZ : TreeSequenceInitialSegment X Z)
       (hYZ : TreeSequenceInitialSegment Y Z) (hXY : X.length ≤ Y.length) :
       TreeSequenceInitialSegment X Y := by
     exact hYZ.of_common_extension hXZ hXY
@@ -1499,28 +1491,24 @@ theorem HierarchyCounterexampleOneAdditionZeroDividerImpossible
       (hi : TreeInterchangeable G A psi a b)
       (ha : a ∈ TreeMissingColors psi A) (hb : b ∈ TreeMissingColors psi A)
       (hym : a ∈ MissingColors G psi y ∨ b ∈ MissingColors G psi y) :
-      ∀ v ∈ TreeSequenceVertexSet A,
-        Sum.inl v ∉ TwoColorComponent G psi a b (Sum.inl y) := by
+      ∀ v ∈ TreeSequenceVertexSet A, Sum.inl v ∉ TwoColorComponent G psi a b (Sum.inl y) := by
     exact @helper_outsideCommon_352 (@V) (@E) inferInstance inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@base) (@C) (by
         assumption) (@hzero) (@hyNot) (@leaf) (@selfMem) (@psi) (@a) (@b) (@hab) (@hp) (@hi)
             (@ha) (@hb) (@hym)
-  have outsideSwap (a b : Fin k) (hab : a ≠ b)
-      (havoid : ∀ v ∈ TreeSequenceVertexSet A,
+  have outsideSwap (a b : Fin k) (hab : a ≠ b) (havoid : ∀ v ∈ TreeSequenceVertexSet A,
         Sum.inl v ∉ TwoColorComponent G phi a b (Sum.inl y)) :
       let sigma := TwoColorComponentSwap G phi a b (Sum.inl y)
       IsProperEdgeColoring G sigma ∧ IsOneEdgeUncolored sigma e0 ∧
         (∀ f, TreeIncidentEdge A f → sigma f = phi f) ∧
-        (∀ v ∈ TreeSequenceVertexSet A,
-          MissingColors G sigma v = MissingColors G phi v) := by
+        (∀ v ∈ TreeSequenceVertexSet A, MissingColors G sigma v = MissingColors G phi v) := by
     dsimp only
     have hfixed (f : E) (hf : TreeIncidentEdge A f) :
         TwoColorComponentSwap G phi a b (Sum.inl y) f = phi f := by
       exact @helper_hfixed_432 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
           (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@base) (@C) (@hzero) (@a) (@b) (@havoid)
           (@f) (@hf)
-    refine ⟨TwoColorComponentSwapProper G phi a b hab hproper (Sum.inl y), ?_,
-      hfixed, ?_⟩
+    refine ⟨TwoColorComponentSwapProper G phi a b hab hproper (Sum.inl y), ?_, hfixed, ?_⟩
     · exact @helper_branch_448 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@base) (@C) (@hone) (@hzero) (@a) (@b) (@hab)
     · intro v hv

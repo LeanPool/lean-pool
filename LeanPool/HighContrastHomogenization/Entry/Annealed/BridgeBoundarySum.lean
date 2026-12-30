@@ -398,7 +398,7 @@ theorem bridge_drift_advance_pair (d : ℕ) (hd : 2 ≤ d)
   have hδ1 : δ ≤ 1 := by linarith only [hδx, hxhalf]
   have hδε : δ ≤ 2 * ε := by linarith only [hδx, hxε]
   have hpower : (1 + δ) ^ d = Real.exp Δ := by
-    rw [show 1 + δ = Real.exp x by dsimp [δ, x]; ring, ← Real.exp_nat_mul]
+    rw [show 1 + δ = Real.exp x by dsimp [δ, x]; ring, ← Real.exp_natCast_mul]
     congr 1
     dsimp only [x]
     rw [← mul_assoc, mul_inv_cancel₀ hd0.ne', one_mul]

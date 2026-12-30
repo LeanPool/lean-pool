@@ -121,9 +121,7 @@ private theorem blowupLimitAssembly_badPoint_contradiction
 
 /-- The blow-up limit at a point that is not good (`prop:blowup-limit`),
 under the hypotheses of `thm:ess-local`. -/
-theorem blowupLimit_projection
-    {u : ParabolicPoint → Vec3}
-    {Du : ParabolicPoint → Fin 3 → Vec3}
+theorem blowupLimit_projection {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3}
     {p : ParabolicPoint → ℝ}
     (hu : AEStronglyMeasurable u
       (volume.restrict
@@ -178,9 +176,7 @@ theorem blowupLimit_projection
           (∀ (R a : ℝ), 0 < R → a < 0 →
             IsSuitableWeakSolution (vec3Ball 0 R) (Ioo a 0) 3
               U DU q (0 : ParabolicPoint → Vec3)) ∧
-          (∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)),
-            ∀ i : Fin 3,
-              HasWeakGradientOn Set.univ
+          (∀ᵐ t ∂(volume.restrict (Ioo (-2 : ℝ) 0)), ∀ i : Fin 3, HasWeakGradientOn Set.univ
                 (fun x : Vec3 => U (x, t) i)
                 (fun x : Vec3 => DU (x, t) i)) ∧
           (∀ T : ℝ, 0 < T →
@@ -188,14 +184,10 @@ theorem blowupLimit_projection
               (fun x : Vec3 => vec3EuclideanNorm (U (x, t)))
               (3 : ℝ≥0∞) volume)
               (volume.restrict (Ioo (-T) 0)) < ⊤) ∧
-          (∀ T : ℝ, 0 < T →
-            MemLp q (3 / 2 : ℝ≥0∞)
-              (volume.restrict
+          (∀ T : ℝ, 0 < T → MemLp q (3 / 2 : ℝ≥0∞) (volume.restrict
                 (spaceTimeSet Set.univ (Ioo (-T) 0)))) ∧
           HasZeroDistributionalVelocityTrace U ∧
-          (U =ᵐ[volume.restrict
-              (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 →
-            Tendsto (fun k =>
+          (U =ᵐ[volume.restrict (spaceTimeSet Set.univ (Ioo (-2 : ℝ) 0))] 0 → Tendsto (fun k =>
               goodPointEnergy (blowupVelocity x₀ t₀ (r k) u)
                 (blowupPressure x₀ t₀ (r k) p) 0 0 1)
               atTop (nhds 0)) := by

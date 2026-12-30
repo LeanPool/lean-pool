@@ -93,7 +93,7 @@ theorem compatible_sInf (S : Set (InverseLimit D P)) :
   rw [sInf_apply_eq_sInf_image, sInf_apply_eq_sInf_image, retr_sInf]
   congr 1
   rw [Set.image_image]
-  exact Set.image_congr (by rintro _ ⟨x, _, rfl⟩; exact x.2 n)
+  exact Set.image_congr (by rintro _ ⟨x, _, rfl⟩; exact x.property n)
 
 noncomputable instance : InfSet (InverseLimit D P) :=
   ⟨fun S => ⟨sInf (Subtype.val '' S), compatible_sInf D P S⟩⟩
@@ -133,11 +133,11 @@ theorem coe_sSup_of_directed (S : Set (InverseLimit D P)) (hSne : S.Nonempty)
     have hAdir : DirectedOn (· ≤ ·) A := by
       rintro _ ⟨_, ⟨x, hxS, rfl⟩, rfl⟩ _ ⟨_, ⟨y, hyS, rfl⟩, rfl⟩
       obtain ⟨z, hzS, hxz, hyz⟩ := hSdir x hxS y hyS
-      exact ⟨z.1 (n + 1), ⟨z.1, ⟨z, hzS, rfl⟩, rfl⟩, hxz (n + 1), hyz (n + 1)⟩
+      exact ⟨z.val (n + 1), ⟨z.val, ⟨z, hzS, rfl⟩, rfl⟩, hxz (n + 1), hyz (n + 1)⟩
     rw [(P n).retr.preservesDirectedSup_coe A hAne hAdir]
     congr 1
     rw [hA, Set.image_image]
-    exact Set.image_congr (by rintro _ ⟨x, _, rfl⟩; exact x.2 n)
+    exact Set.image_congr (by rintro _ ⟨x, _, rfl⟩; exact x.property n)
   set p : InverseLimit D P := ⟨sSup (Subtype.val '' S), hcompat⟩ with hp
   have hlub : IsLUB S p := by
     constructor
@@ -161,9 +161,9 @@ theorem incl_preservesDirectedSup :
 inclusion:
 `r y = ⊓ { x ∈ D_∞ : y ⊑ x }`, the least compatible sequence above `y`. -/
 noncomputable def invLimRetr (y : ∀ n, D n) : InverseLimit D P :=
-  sInf {x : InverseLimit D P | y ≤ x.1}
+  sInf {x : InverseLimit D P | y ≤ x.val}
 
-theorem le_coe_invLimRetr (y : ∀ n, D n) : y ≤ (invLimRetr D P y).1 := by
+theorem le_coe_invLimRetr (y : ∀ n, D n) : y ≤ (invLimRetr D P y).val := by
   rw [invLimRetr, coe_sInf]
   simp_all only [le_sInf_iff, mem_image, mem_ofPred_eq, Subtype.exists, exists_and_left,
     exists_prop, exists_eq_right_right, implies_true]
@@ -176,7 +176,7 @@ theorem invLimRetr_galoisConnection :
   · intro h
     exact le_trans (le_coe_invLimRetr D P y) (Subtype.coe_le_coe.mpr h)
   · intro h
-    exact sInf_le (show x ∈ {x' : InverseLimit D P | y ≤ x'.1} from h)
+    exact sInf_le (show x ∈ {x' : InverseLimit D P | y ≤ x'.val} from h)
 
 /-- The retraction preserves directed suprema (a left adjoint preserves all
 suprema). -/
@@ -186,9 +186,10 @@ theorem invLimRetr_preservesDirectedSup :
   rw [(invLimRetr_galoisConnection D P).l_sSup, sSup_image]
 
 /-- `r ∘ incl = id`: the retraction fixes `D_∞`. -/
-theorem invLimRetr_incl (x : InverseLimit D P) : invLimRetr D P x.1 = x := by
+theorem invLimRetr_incl (x : InverseLimit D P) : invLimRetr D P x.val = x := by
   refine le_antisymm ?_ ?_
-  · exact sInf_le (show x ∈ {x' : InverseLimit D P | (x.1 : ∀ n, D n) ≤ x'.1} from le_refl x.1)
+  · exact sInf_le (show x ∈ {x' : InverseLimit D P | (x.val : ∀ n, D n) ≤ x'.val} from
+      le_refl x.val)
   · refine le_sInf ?_
     simp_all only [Subtype.coe_le_coe, mem_ofPred_eq, implies_true]
 
@@ -317,28 +318,28 @@ theorem iComp_compatible (n : ℕ) (x : D n) : Compatible D P (iComp D P n x) :=
 /-- For a compatible sequence `y`, descending from level `n` to `m ≤ n` recovers
 `yₘ`. -/
 theorem projLE_compatible {m : ℕ} (y : InverseLimit D P) :
-    ∀ {n : ℕ} (h : m ≤ n), projLE D P h (y.1 n) = y.1 m := by
+    ∀ {n : ℕ} (h : m ≤ n), projLE D P h (y.val n) = y.val m := by
   intro n h
   induction n, h using Nat.le_induction with
   | base => rw [projLE_self]
-  | succ k hk ih => rw [projLE_succ D P hk (Nat.le_succ_of_le hk), y.2 k, ih]
+  | succ k hk ih => rw [projLE_succ D P hk (Nat.le_succ_of_le hk), y.property k, ih]
 
 /-- For a compatible sequence `y`, climbing `yₙ` up to level `m ≥ n` stays below
 `yₘ`. -/
 theorem embLE_le {n : ℕ} (y : InverseLimit D P) {m : ℕ} (h : n ≤ m) :
-    embLE D P h (y.1 n) ≤ y.1 m := by
+    embLE D P h (y.val n) ≤ y.val m := by
   induction m, h using Nat.le_induction with
   | base => exact le_of_eq (embLE_self D P _ _)
   | succ k hk ih =>
       rw [embLE_succ D P hk (Nat.le_succ_of_le hk)]
-      calc (P k).incl (embLE D P hk (y.1 n))
-          ≤ (P k).incl (y.1 k) := (P k).incl.monotone ih
-        _ = (P k).incl ((P k).retr (y.1 (k + 1))) := by rw [y.2 k]
-        _ ≤ y.1 (k + 1) := (P k).incl_retr_le _
+      calc (P k).incl (embLE D P hk (y.val n))
+          ≤ (P k).incl (y.val k) := (P k).incl.monotone ih
+        _ = (P k).incl ((P k).retr (y.val (k + 1))) := by rw [y.property k]
+        _ ≤ y.val (k + 1) := (P k).incl_retr_le _
 
 /-- `i_{n∞}(yₙ) ⊑ y` coordinatewise (the heart of `incl_retr_le` for `j_{∞n}`). -/
 theorem iComp_incl_le (n : ℕ) (y : InverseLimit D P) (m : ℕ) :
-    iComp D P n (y.1 n) m ≤ y.1 m := by
+    iComp D P n (y.val n) m ≤ y.val m := by
   by_cases h : n ≤ m
   · rw [iComp_of_le D P h]; exact embLE_le D P y h
   · rw [iComp_of_ge D P h]
@@ -390,7 +391,7 @@ theorem iComp_monotone (n m : ℕ) : Monotone (fun x : D n => iComp D P n x m) :
 /-- The embedding `i_{n∞} : Dₙ → D_∞` as a bare function into the inverse limit. -/
 def embInfFun (n : ℕ) (x : D n) : InverseLimit D P := ⟨iComp D P n x, iComp_compatible D P n x⟩
 
-@[simp] theorem embInfFun_coe (n : ℕ) (x : D n) : (embInfFun D P n x).1 = iComp D P n x := rfl
+@[simp] theorem embInfFun_coe (n : ℕ) (x : D n) : (embInfFun D P n x).val = iComp D P n x := rfl
 
 theorem embInf_monotone (n : ℕ) : Monotone (embInfFun D P n) := by
   intro x x' hxx
@@ -416,11 +417,12 @@ theorem embInf_preservesDirectedSup (n : ℕ) : PreservesDirectedSup (embInfFun 
   exact iComp_preservesDirectedSup D P n m hS hSdir
 
 /-- The projection `j_{∞n} : D_∞ → Dₙ` as a bare function. -/
-def projInfFun (n : ℕ) (y : InverseLimit D P) : D n := y.1 n
+def projInfFun (n : ℕ) (y : InverseLimit D P) : D n := y.val n
 
 theorem eval_preservesDirectedSup (n : ℕ) : PreservesDirectedSup (projInfFun D P n) := by
   intro S hS hSdir
-  have hL : (sSup S : InverseLimit D P).1 n = sSup ((fun y : InverseLimit D P => y.1 n) '' S) := by
+  have hL : (sSup S : InverseLimit D P).val n =
+      sSup ((fun y : InverseLimit D P => y.val n) '' S) := by
     rw [coe_sSup_of_directed D P S hS hSdir, sSup_apply_eq_sSup_image]
     congr 1
     rw [Set.image_image]
@@ -468,35 +470,35 @@ theorem embInf_succ (n : ℕ) (x : D n) :
 
 /-- The family `n ↦ i_{n∞}(xₙ)` is monotone (the lub defining `x` is monotone). -/
 theorem embInf_le_succ (x : InverseLimit D P) (n : ℕ) :
-    embInf D P n (x.1 n) ≤ embInf D P (n + 1) (x.1 (n + 1)) := by
-  rw [← embInf_succ D P n (x.1 n)]
+    embInf D P n (x.val n) ≤ embInf D P (n + 1) (x.val (n + 1)) := by
+  rw [← embInf_succ D P n (x.val n)]
   exact embInf_monotone D P (n + 1)
-    (by calc (P n).incl (x.1 n) = (P n).incl ((P n).retr (x.1 (n + 1))) := by rw [x.2 n]
-          _ ≤ x.1 (n + 1) := (P n).incl_retr_le _)
+    (by calc (P n).incl (x.val n) = (P n).incl ((P n).retr (x.val (n + 1))) := by rw [x.property n]
+          _ ≤ x.val (n + 1) := (P n).incl_retr_le _)
 
 theorem embInf_family_directed (x : InverseLimit D P) :
-    DirectedOn (· ≤ ·) (Set.range (fun n => embInf D P n (x.1 n))) :=
+    DirectedOn (· ≤ ·) (Set.range (fun n => embInf D P n (x.val n))) :=
   directedOn_range.2 (monotone_nat_of_le_succ (embInf_le_succ D P x)).directed_le
 
 /-- **Scott 1972, §4.** Each `x ∈ D_∞` is the (monotone) lub of its projections:
 `x = ⨆ₙ i_{n∞}(xₙ)`. -/
 theorem inverseLimit_eq_iSup (x : InverseLimit D P) :
-    x = ⨆ n, embInf D P n (x.1 n) := by
+    x = ⨆ n, embInf D P n (x.val n) := by
   have hdir := embInf_family_directed D P x
-  have hne : (Set.range (fun n => embInf D P n (x.1 n))).Nonempty := Set.range_nonempty _
+  have hne : (Set.range (fun n => embInf D P n (x.val n))).Nonempty := Set.range_nonempty _
   refine le_antisymm ?_ ?_
   · rw [← Subtype.coe_le_coe]
-    have hcoe : ((⨆ n, embInf D P n (x.1 n) : InverseLimit D P)).1
-        = sSup (Subtype.val '' Set.range (fun n => embInf D P n (x.1 n))) := by
+    have hcoe : ((⨆ n, embInf D P n (x.val n) : InverseLimit D P)).val
+        = sSup (Subtype.val '' Set.range (fun n => embInf D P n (x.val n))) := by
       rw [← sSup_range]
       exact coe_sSup_of_directed D P _ hne hdir
     rw [hcoe]
     intro m
-    have hmem : (embInf D P m (x.1 m)).1
-        ∈ Subtype.val '' Set.range (fun n => embInf D P n (x.1 n)) :=
-      ⟨embInf D P m (x.1 m), ⟨m, rfl⟩, rfl⟩
+    have hmem : (embInf D P m (x.val m)).val
+        ∈ Subtype.val '' Set.range (fun n => embInf D P n (x.val n)) :=
+      ⟨embInf D P m (x.val m), ⟨m, rfl⟩, rfl⟩
     have hle := (le_sSup hmem) m
-    rwa [show (embInf D P m (x.1 m)).1 m = x.1 m from iComp_self D P m (x.1 m)] at hle
+    rwa [show (embInf D P m (x.val m)).val m = x.val m from iComp_self D P m (x.val m)] at hle
   · exact iSup_le fun n => by
       rw [← Subtype.coe_le_coe]; intro m; exact iComp_incl_le D P n x m
 
@@ -530,7 +532,7 @@ not change the lub (`Monotone.iSup_nat_add`), so `u_∞ = ⨆ₖ i_{k∞}(w_k) =
 Hence `j_{∞(n+1)}(u_∞) = w_{n+1} = uₙ`. -/
 theorem lemma_4_5 (u : ∀ n, D (n + 1))
     (hu : ∀ n, (P (n + 1)).retr (u (n + 1)) = u n) (n : ℕ) :
-    (⨆ k, embInf D P (k + 1) (u k) : InverseLimit D P).1 (n + 1) = u n := by
+    (⨆ k, embInf D P (k + 1) (u k) : InverseLimit D P).val (n + 1) = u n := by
   have hw : Compatible D P (fun k => Nat.casesOn k ((P 0).retr (u 0)) (fun m => u m)) := by
     intro k
     cases k with
@@ -538,11 +540,11 @@ theorem lemma_4_5 (u : ∀ n, D (n + 1))
     | succ m => exact hu m
   set wlim : InverseLimit D P :=
     ⟨fun k => Nat.casesOn k ((P 0).retr (u 0)) (fun m => u m), hw⟩ with hwlim
-  have hGmono : Monotone (fun k => embInf D P k (wlim.1 k)) :=
+  have hGmono : Monotone (fun k => embInf D P k (wlim.val k)) :=
     monotone_nat_of_le_succ (embInf_le_succ D P wlim)
   have hsup : (⨆ k, embInf D P (k + 1) (u k) : InverseLimit D P) = wlim := by
     have h1 : (⨆ k, embInf D P (k + 1) (u k) : InverseLimit D P)
-        = ⨆ k, embInf D P (k + 1) (wlim.1 (k + 1)) := rfl
+        = ⨆ k, embInf D P (k + 1) (wlim.val (k + 1)) := rfl
     rw [h1, Monotone.iSup_nat_add hGmono 1, ← inverseLimit_eq_iSup D P wlim]
   rw [hsup]
 
@@ -557,10 +559,10 @@ variable {D' : Type*} [CompleteLattice D']
 
 /-- The mediating map of Corollary 4.3: `f∞(x) = ⨆ₙ fₙ(xₙ)`. -/
 def coconeInf (f : ∀ n, ScottMap (D n) D') (x : InverseLimit D P) : D' :=
-  ⨆ n, f n (x.1 n)
+  ⨆ n, f n (x.val n)
 
 theorem coconeInf_apply (f : ∀ n, ScottMap (D n) D') (x : InverseLimit D P) :
-    coconeInf D P f x = ⨆ n, f n (x.1 n) := rfl
+    coconeInf D P f x = ⨆ n, f n (x.val n) := rfl
 
 /-- Climbing then applying `f` is constant: `f_m(i_{m-1}…iₙ x) = fₙ(x)`. -/
 theorem coconeInf_climb (f : ∀ n, ScottMap (D n) D')
@@ -590,14 +592,14 @@ theorem coconeInf_comp_embInf (f : ∀ n, ScottMap (D n) D')
     (hf : ∀ n x, f n x = f (n + 1) ((P n).incl x)) (n : ℕ) (x : D n) :
     coconeInf D P f (embInf D P n x) = f n x := by
   apply le_antisymm
-  · change (⨆ m, f m ((embInf D P n x).1 m)) ≤ f n x
+  · change (⨆ m, f m ((embInf D P n x).val m)) ≤ f n x
     refine iSup_le fun m => ?_
     change f m (iComp D P n x m) ≤ f n x
     by_cases h : n ≤ m
     · rw [iComp_of_le D P h]; exact le_of_eq (coconeInf_climb D P f hf x h)
     · rw [iComp_of_ge D P h]; exact coconeInf_descend D P f hf (le_of_lt (not_le.mp h)) x
-  · refine le_trans (le_of_eq ?_) (le_iSup (fun m => f m ((embInf D P n x).1 m)) n)
-    rw [show (embInf D P n x).1 n = x from iComp_self D P n x]
+  · refine le_trans (le_of_eq ?_) (le_iSup (fun m => f m ((embInf D P n x).val m)) n)
+    rw [show (embInf D P n x).val n = x from iComp_self D P n x]
 
 /-- `f∞` is Scott-continuous: `f∞(⊔S) = ⊔ f∞(S)` for directed `S` (each `fₙ` is
 continuous and a
@@ -605,17 +607,18 @@ double `⨆` over `ℕ × S` commutes). -/
 theorem coconeInf_preservesDirectedSup (f : ∀ n, ScottMap (D n) D') :
     PreservesDirectedSup (coconeInf D P f) := by
   intro S hS hSdir
-  have hev : ∀ n, DirectedOn (· ≤ ·) ((fun s : InverseLimit D P => s.1 n) '' S) := by
+  have hev : ∀ n, DirectedOn (· ≤ ·) ((fun s : InverseLimit D P => s.val n) '' S) := by
     intro n
     rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
     obtain ⟨c, hc, hac, hbc⟩ := hSdir a ha b hb
-    exact ⟨c.1 n, ⟨c, hc, rfl⟩, hac n, hbc n⟩
-  have key : ∀ n, f n ((sSup S).1 n) = sSup ((fun s : InverseLimit D P => f n (s.1 n)) '' S) := by
+    exact ⟨c.val n, ⟨c, hc, rfl⟩, hac n, hbc n⟩
+  have key : ∀ n, f n ((sSup S).val n) =
+      sSup ((fun s : InverseLimit D P => f n (s.val n)) '' S) := by
     intro n
-    have h1 : (sSup S).1 n = sSup ((fun s : InverseLimit D P => s.1 n) '' S) :=
+    have h1 : (sSup S).val n = sSup ((fun s : InverseLimit D P => s.val n) '' S) :=
       eval_preservesDirectedSup D P n hS hSdir
     rw [h1, (f n).preservesDirectedSup_coe _ (hS.image _) (hev n), Set.image_image]
-  change (⨆ n, f n ((sSup S).1 n)) = sSup (coconeInf D P f '' S)
+  change (⨆ n, f n ((sSup S).val n)) = sSup (coconeInf D P f '' S)
   simp_rw [key, sSup_image', coconeInf_apply]
   rw [iSup_comm]
 
@@ -636,10 +639,10 @@ theorem corollary_4_3 (f : ∀ n, ScottMap (D n) D')
     ext x
     -- `g x = f∞ x`, since `x = ⨆ₙ i_{n∞}(xₙ)` and `g` is continuous on this
     -- directed family
-    calc g x = g (⨆ n, embInf D P n (x.1 n)) := by rw [← inverseLimit_eq_iSup D P x]
-      _ = ⨆ n, g (embInf D P n (x.1 n)) :=
+    calc g x = g (⨆ n, embInf D P n (x.val n)) := by rw [← inverseLimit_eq_iSup D P x]
+      _ = ⨆ n, g (embInf D P n (x.val n)) :=
           g.map_iSup_of_directed _ (directedOn_range.mp (embInf_family_directed D P x))
-      _ = ⨆ n, f n (x.1 n) := by simp_rw [← hg]
+      _ = ⨆ n, f n (x.val n) := by simp_rw [← hg]
 
 end InverseLimit
 

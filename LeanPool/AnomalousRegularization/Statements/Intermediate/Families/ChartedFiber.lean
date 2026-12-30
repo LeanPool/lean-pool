@@ -33,11 +33,11 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)] [∀ 
 /-- The chart-frame edge family of the piece `p` in the context `c`. -/
 def fiber (F : ChartedFamily ι h D P Ctx) (p : P) (c : Ctx p) : ConstituentEdges D h :=
   fun v u d => (Finset.univ.toList : List (F.Γ v u)).filterMap fun γ =>
-    if hd : d.1 ≤ (F.identity v u γ).maxOrder then
+    if hd : d.val ≤ (F.identity v u γ).maxOrder then
       some
         { map := (F.identity v u γ).map
-          coeff := F.flux p c v u γ d.1
-          periodic := F.flux_periodic p c v u γ d.1
+          coeff := F.flux p c v u γ d.val
+          periodic := F.flux_periodic p c v u γ d.val
           record := (F.identity v u γ).record
           birthExcess_ge := le_trans hd (F.identity v u γ).le_birth }
     else none

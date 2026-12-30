@@ -165,9 +165,7 @@ private theorem wave_mul (hS : LargePrimes S K) (hT : LargePrimes T K) (hg : 0 <
     (hg' : (g : ℝ) ≤ K) (j : ℕ) (τ : ℝ) (n : ℕ) :
     wave S T j τ (g * n) = factor g τ * wave S T j τ n := by
   have he : L (g * n) = L g * L n := by simp [L, ArithmeticFunction.liouville_apply_mul]
-  have hp := Complex.mul_cpow_ofReal_nonneg (Nat.cast_nonneg (α := ℝ) g)
-    (Nat.cast_nonneg (α := ℝ) n) ((τ : ℂ) * Complex.I)
-  simp only [Complex.ofReal_natCast] at hp
+  have hp := Complex.natCast_mul_cpow g (n : ℂ) ((τ : ℂ) * Complex.I)
   simp only [wave, factor, tagged, he, hS.nu_eq hg hg', hT.mark_eq hg hg',
     Complex.ofReal_mul, Nat.cast_mul, hp]
   ring

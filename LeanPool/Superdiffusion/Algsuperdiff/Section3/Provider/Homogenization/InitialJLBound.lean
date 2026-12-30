@@ -513,50 +513,28 @@ replaced by the proved corrected Step-4 bad-event bound, and with the `+ C
 delta_1^2` mandated.  Every deviation is listed in the module docstring.
 
 This is a local Provider theorem and makes no source-node status claim. -/
-theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZero d] :
-    ∃ Chom C Cbad : ℝ, 64 ≤ Chom ∧ 1 ≤ C ∧ 1 ≤ Cbad ∧
-      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
-        15 * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
-        M.gamma ≤ ((E : ℝ)⁻¹) ^ 10 →
-        (∀ k : ℤ, k ≤ m - 1 →
-          ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1,
-            Probability.IsTwoTermBigOWith
-              (Cutoff.cutoffSampleLaw M).toMeasure
-              (IndependentSums.gammaSigma 2) (IndependentSums.gammaSigma (1 / 2))
-              (Observable.cutoffHomogenizationError M k
-                ⟨s,
-                  (mul_pos (by norm_num : (0 : ℝ) < 8)
-                    M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩)
-              ((E : ℝ) * s⁻¹ * Real.sqrt M.gamma)
-              ((s⁻¹) ^ 2 *
-                Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) →
-        ∀ epsilon : ℝ, epsilon ∈ Set.Ioc 0 (1 / 2) →
-          M.gamma ≤ Chom⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon →
-          ∀ L : ℤ, L ≤ m - 2 →
-            C * (3 : ℝ) ^ (-(3 / 4 : ℝ) * ((m - L : ℤ) : ℝ)) ≤ 1 / 4 →
-            ∀ e : Vec d, Ch02.vecNorm e = 1 →
-              ∀ sMoment : ℝ, ∀ hsMoment : 0 < sMoment, ∀ delta1 : ℝ,
-                delta1 ∈ Set.Ioc (0 : ℝ) (1 / 2) →
-                ∫⁻ omega, ENNReal.ofReal
-                    (Observable.cutoffHomogenizationErrorRepresentative M L L sMoment
-                      (Annealed.sigmaBar M L) omega ^ 4)
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal (delta1 ^ 2) →
-                ∫ omega, Observable.cutoffResponseJ M m L e omega
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
-                  C * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                      ((∫ omega, Observable.cutoffResponseJ M n L e omega
-                          ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
-                        ∫ omega, Observable.cutoffResponseJ M m L e omega
-                          ∂(Cutoff.cutoffSampleLaw M).toMeasure)) +
-                    C * ((Annealed.sigmaBar M L : ℝ) ^ 2 *
-                      ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                        (starInverseVarianceAtScale M L n +
-                          (annealedSigmaStarInvScalarAtScale M L m -
-                            annealedSigmaStarInvScalarAtScale M L n) ^ 2)) +
-                    C * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                      starInverseKappaVarianceAtScale M L n) +
-                    C * delta1 ^ 2 +
-                    Cbad * (10 ^ 9 * (E : ℝ) ^ 2 * M.gamma) ^ 2 := by
+theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZero d] : ∃ Chom C
+    Cbad : ℝ, 64 ≤ Chom ∧ 1 ≤ C ∧ 1 ≤ Cbad ∧ ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}), 15
+    * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) → M.gamma ≤ ((E : ℝ)⁻¹) ^ 10 → (∀ k : ℤ, k ≤ m - 1 → ∀ s : ℝ,
+    ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1, Probability.IsTwoTermBigOWith
+    (Cutoff.cutoffSampleLaw M).toMeasure (IndependentSums.gammaSigma 2)
+    (IndependentSums.gammaSigma (1 / 2)) (Observable.cutoffHomogenizationError M k ⟨s, (mul_pos
+    (by norm_num : (0 : ℝ) < 8) M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩) ((E : ℝ) * s⁻¹ *
+    Real.sqrt M.gamma) ((s⁻¹) ^ 2 * Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) → ∀ epsilon : ℝ,
+    epsilon ∈ Set.Ioc 0 (1 / 2) → M.gamma ≤ Chom⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon → ∀ L : ℤ, L ≤ m -
+    2 → C * (3 : ℝ) ^ (-(3 / 4 : ℝ) * ((m - L : ℤ) : ℝ)) ≤ 1 / 4 → ∀ e : Vec d, Ch02.vecNorm e = 1
+    → ∀ sMoment : ℝ, ∀ hsMoment : 0 < sMoment, ∀ delta1 : ℝ, delta1 ∈ Set.Ioc (0 : ℝ) (1 / 2) → ∫⁻
+    omega, ENNReal.ofReal (Observable.cutoffHomogenizationErrorRepresentative M L L sMoment
+    (Annealed.sigmaBar M L) omega ^ 4) ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal
+    (delta1 ^ 2) → ∫ omega, Observable.cutoffResponseJ M m L e omega ∂(Cutoff.cutoffSampleLaw
+    M).toMeasure ≤ C * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) * ((∫ omega,
+    Observable.cutoffResponseJ M n L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) - ∫ omega,
+    Observable.cutoffResponseJ M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure)) + C *
+    ((Annealed.sigmaBar M L : ℝ) ^ 2 * ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
+    (starInverseVarianceAtScale M L n + (annealedSigmaStarInvScalarAtScale M L m -
+    annealedSigmaStarInvScalarAtScale M L n) ^ 2)) + C * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m -
+    n : ℤ) : ℝ)) * starInverseKappaVarianceAtScale M L n) + C * delta1 ^ 2 + Cbad * (10 ^ 9 * (E :
+    ℝ) ^ 2 * M.gamma) ^ 2 := by
   obtain ⟨Chom, Cbase, Cbad, hChom, hCbase, hCbad, hendpoint⟩ :=
     exists_integral_cutoffResponseJ_le_reabsorbedExpectationDisplay d
   refine ⟨Chom, 36 * Cbase, 2 * Cbad, hChom, by linarith only [hCbase],
@@ -571,8 +549,7 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
   have hgateBase : Cbase * (3 : ℝ) ^ (-(3 / 4 : ℝ) * ((m - L : ℤ) : ℝ)) ≤ 1 / 4 := by
     nlinarith only [hgateC, hrpow, hCbasePos]
   have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
-  have hevs : vecNormSq e = 1 := by
-    rw [← Ch02.vecNorm_sq_eq_vecNormSq, he]; norm_num
+  have hevs : vecNormSq e = 1 := by rw [← Ch02.vecNorm_sq_eq_vecNormSq, he]; norm_num
   have hstep : ∫ omega, Observable.cutoffResponseJ M m L e omega
         ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
       2 * (Cbase * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
@@ -580,36 +557,28 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
                 ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
               ∫ omega, Observable.cutoffResponseJ M m L e omega
                 ∂(Cutoff.cutoffSampleLaw M).toMeasure)) +
-          Cbase * ((Annealed.sigmaBar M L : ℝ) *
-            ∫ omega in (observationScaleBadEvent M L m)ᶜ,
-              coarseMatrixVariationBlock M m L e omega
-              ∂(Cutoff.cutoffSampleLaw M).toMeasure) +
-          Cbase * ((Annealed.sigmaBar M L : ℝ) *
-            ∫ omega in (observationScaleBadEvent M L m)ᶜ,
-              coarseScaleSeparationBlock M m L e omega
-              ∂(Cutoff.cutoffSampleLaw M).toMeasure) +
+          Cbase * ((Annealed.sigmaBar M L : ℝ) * ∫ omega in (observationScaleBadEvent M L m)ᶜ,
+              coarseMatrixVariationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) +
+          Cbase * ((Annealed.sigmaBar M L : ℝ) * ∫ omega in (observationScaleBadEvent M L m)ᶜ,
+              coarseScaleSeparationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) +
           Cbad * (10 ^ 9 * (E : ℝ) ^ 2 * M.gamma) ^ 2) :=
-    hendpoint M m E hEfloor hregime hLower epsilon hepsilon hgate L hsep
-      hgateBase e he
+    hendpoint M m E hEfloor hregime hLower epsilon hepsilon hgate L hsep hgateBase e he
       (integrableOn_coarseMatrixVariationBlock_compl_observationScaleBadEvent M m L e)
       (integrableOn_coarseScaleSeparationBlock_compl_observationScaleBadEvent M m L e)
   -- pass from the set integrals over the good event to the global integrals
   have hvarset : ∫ omega in (observationScaleBadEvent M L m)ᶜ,
       coarseMatrixVariationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
-      ∫ omega, coarseMatrixVariationBlock M m L e omega
-        ∂(Cutoff.cutoffSampleLaw M).toMeasure :=
+      ∫ omega, coarseMatrixVariationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure :=
     setIntegral_le_integral (integrable_coarseMatrixVariationBlock M m L e)
       (Filter.Eventually.of_forall (coarseMatrixVariationBlock_nonneg M m L e))
   have hsepset : ∫ omega in (observationScaleBadEvent M L m)ᶜ,
       coarseScaleSeparationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
-      ∫ omega, coarseScaleSeparationBlock M m L e omega
-        ∂(Cutoff.cutoffSampleLaw M).toMeasure :=
+      ∫ omega, coarseScaleSeparationBlock M m L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure :=
     setIntegral_le_integral (integrable_coarseScaleSeparationBlock M m L e)
       (Filter.Eventually.of_forall (coarseScaleSeparationBlock_nonneg M m L e))
   -- the two corridor sums of the printed display
   set S : ℝ := ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-    (starInverseVarianceAtScale M L n +
-      (annealedSigmaStarInvScalarAtScale M L m -
+    (starInverseVarianceAtScale M L n + (annealedSigmaStarInvScalarAtScale M L m -
         annealedSigmaStarInvScalarAtScale M L n) ^ 2) with hS
   set K : ℝ := ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
     starInverseKappaVarianceAtScale M L n with hK
@@ -628,8 +597,7 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
     rw [hS]
     refine le_trans (le_of_eq ?_)
       (Finset.single_le_sum (f := fun n => (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-        (starInverseVarianceAtScale M L n +
-          (annealedSigmaStarInvScalarAtScale M L m -
+        (starInverseVarianceAtScale M L n + (annealedSigmaStarInvScalarAtScale M L m -
             annealedSigmaStarInvScalarAtScale M L n) ^ 2))
         (fun n _ => mul_nonneg (hAnn n)
           (add_nonneg (starInverseVarianceAtScale_nonneg M L n) (sq_nonneg _))) hmem)
@@ -643,30 +611,23 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
     simp
   -- second block
   have hW := sum_Icc_three_neg_le (L := L) (m := m) hLm
-  have hvarblock :
-      (Annealed.sigmaBar M L : ℝ) *
-        ∫ omega, coarseMatrixVariationBlock M m L e omega
+  have hvarblock : (Annealed.sigmaBar M L : ℝ) * ∫ omega, coarseMatrixVariationBlock M m L e omega
           ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
         15 * (Annealed.sigmaBar M L : ℝ) ^ 2 * S + 15 * K := by
     refine (sigmaBar_mul_integral_coarseMatrixVariationBlock_le M m L hevs).trans ?_
-    have htermwise : ∀ n ∈ Finset.Icc L m,
-        (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-            (6 * (Annealed.sigmaBar M L : ℝ) ^ 2 *
-                (starInverseVarianceAtScale M L m +
+    have htermwise : ∀ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
+            (6 * (Annealed.sigmaBar M L : ℝ) ^ 2 * (starInverseVarianceAtScale M L m +
                   (annealedSigmaStarInvScalarAtScale M L m -
                     annealedSigmaStarInvScalarAtScale M L n) ^ 2 +
                   starInverseVarianceAtScale M L n) +
               6 * (starInverseKappaVarianceAtScale M L m +
                 starInverseKappaVarianceAtScale M L n)) ≤
           (6 * (Annealed.sigmaBar M L : ℝ) ^ 2 * S) * (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) +
-            (6 * (Annealed.sigmaBar M L : ℝ) ^ 2) *
-              ((3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                (starInverseVarianceAtScale M L n +
-                  (annealedSigmaStarInvScalarAtScale M L m -
+            (6 * (Annealed.sigmaBar M L : ℝ) ^ 2) * ((3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
+                (starInverseVarianceAtScale M L n + (annealedSigmaStarInvScalarAtScale M L m -
                     annealedSigmaStarInvScalarAtScale M L n) ^ 2)) +
             (6 * K) * (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) +
-            6 * ((3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-              starInverseKappaVarianceAtScale M L n) := by
+            6 * ((3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) * starInverseKappaVarianceAtScale M L n) := by
       intro n _hn
       have hA := hAnn n
       nlinarith only [hA, mul_nonneg (mul_nonneg hA (sq_nonneg (Annealed.sigmaBar M L : ℝ)))
@@ -678,8 +639,7 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
     nlinarith only [hW, hSnn, hKnn, sq_nonneg (Annealed.sigmaBar M L : ℝ),
       mul_nonneg (sq_nonneg (Annealed.sigmaBar M L : ℝ)) hSnn]
   -- third block, with the anchor residual
-  have hpq : Observable.sqrtLoad (Annealed.sigmaBar M L) e =
-      (Annealed.sigmaBar M L : ℝ) •
+  have hpq : Observable.sqrtLoad (Annealed.sigmaBar M L) e = (Annealed.sigmaBar M L : ℝ) •
         Observable.inverseSqrtLoad (Annealed.sigmaBar M L) e := by
     rw [Observable.sqrtLoad, Observable.inverseSqrtLoad, smul_smul]
     congr 1
@@ -688,12 +648,9 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
   have hqnorm : vecNormSq (Observable.sqrtLoad (Annealed.sigmaBar M L) e) =
       (Annealed.sigmaBar M L : ℝ) := by
     rw [Observable.sqrtLoad, vecNormSq_smul, Real.sq_sqrt hsigpos.le, hevs, mul_one]
-  have hres :=
-    coefficientCutoffLaw_sq_sigmaBar_mul_annealedSigmaStarInvScalarAtScale_sub_one_le
+  have hres := coefficientCutoffLaw_sq_sigmaBar_mul_annealedSigmaStarInvScalarAtScale_sub_one_le
       M hLm hsMoment hdelta1 hmoment hpq hqnorm
-  have hsepblock :
-      (Annealed.sigmaBar M L : ℝ) *
-        ∫ omega, coarseScaleSeparationBlock M m L e omega
+  have hsepblock : (Annealed.sigmaBar M L : ℝ) * ∫ omega, coarseScaleSeparationBlock M m L e omega
           ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
         3 * (Annealed.sigmaBar M L : ℝ) ^ 2 * S + 12 * delta1 ^ 2 + 3 * K := by
     refine (sigmaBar_mul_integral_coarseScaleSeparationBlock_le M m L hevs).trans ?_
@@ -719,20 +676,17 @@ theorem exists_integral_cutoffResponseJ_le_initialJLBoundDisplay (d : ℕ) [NeZe
     linarith only [hfull, hval, hgate]
   have hwindow : (1 / 16 : ℝ) ∈ Set.Icc (8 * M.gamma) 1 :=
     ⟨by linarith only [hgamma128], by norm_num⟩
-  have hJ : ∀ n : ℤ, L ≤ n → n ≤ m →
-      Integrable (Observable.cutoffResponseJ M n L e)
+  have hJ : ∀ n : ℤ, L ≤ n → n ≤ m → Integrable (Observable.cutoffResponseJ M n L e)
         (Cutoff.cutoffSampleLaw M).toMeasure := fun n hn1 hn2 =>
     integrable_cutoffResponseJ_of_precedingError M m L hLm1 E hLower hwindow he n hn1 hn2
   have hdefect : (0 : ℝ) ≤ ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-      ((∫ omega, Observable.cutoffResponseJ M n L e omega
-          ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
+      ((∫ omega, Observable.cutoffResponseJ M n L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
         ∫ omega, Observable.cutoffResponseJ M m L e omega
           ∂(Cutoff.cutoffSampleLaw M).toMeasure) := by
     rw [← integral_responseDefectBlock_eq M m L hLm hJ]
     exact integral_nonneg fun omega => responseDefectBlock_nonneg M m L e omega
   set D : ℝ := ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-      ((∫ omega, Observable.cutoffResponseJ M n L e omega
-          ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
+      ((∫ omega, Observable.cutoffResponseJ M n L e omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) -
         ∫ omega, Observable.cutoffResponseJ M m L e omega
           ∂(Cutoff.cutoffSampleLaw M).toMeasure) with hDdef
   set X : ℝ := ∫ omega in (observationScaleBadEvent M L m)ᶜ,

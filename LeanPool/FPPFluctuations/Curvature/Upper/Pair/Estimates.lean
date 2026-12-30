@@ -169,8 +169,8 @@ private theorem upperPair_record_factor_le {α L s n H : ℝ} (hα : 0 ≤ α) (
           (Real.rpow_nonneg (div_nonneg hs hn.le) _) (zero_le_one.trans hH)
 
 private theorem upperPair_envelope_steep (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {ρ H : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) (hH : 1 ≤ H) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (n s Z u : ℝ), 0 < n → 1 ≤ s → 0 < Z → 1 ≤ |u| → |u| ≤ H →
       envelopeB μ ρ (Z * max 1 ((s * |u| / n) ^ ((1 - ρ) / 4))) (s * |u|) (1 / |u|) ≤
@@ -351,7 +351,7 @@ private theorem upperPair_normalize {F : Measure ℝ≥0} [IsProbabilityMeasure 
     ∃ (s : ℕ) (k : ℤ), 1 ≤ s ∧ |(k : ℝ)| ≤ s ∧
       (s : ℝ) = max |(z.1 : ℝ)| |(z.2 0 : ℝ)| ∧
       IdentDistrib (fun ω => passageTime ω 0 (vtx s k)) (fun ω => passageTime ω 0 z) P P ∧
-      μ.1 (point z) = s * slopeCost μ ((k : ℝ) / s) := by
+      μ.val (point z) = s * slopeCost μ ((k : ℝ) / s) := by
   let a := z.1
   let b := z.2 0
   have hzv : z = vtx a b := by
@@ -456,7 +456,7 @@ theorem measure_pair_error_gt_le_all (F : Measure ℝ≥0) [IsProbabilityMeasure
       cw * n ≤ scWidth μ n t (envelopeB μ ρ Z n t) →
       ∀ (o z : Vertex 1), z ≠ 0 → |(z.1 : ℝ)| ≤ M * n → |(z.2 0 : ℝ)| ≤ M * n → ∀ v : ℝ, 1 ≤ v →
         P {ω | C * M ^ (1 - ρ / 2) * max (v / x) ((v / x) ^ 2) * envelopeB μ ρ Z n t <
-            |(passageTime ω o (o + z) : ℝ) - μ.1 (point z)|} ≤
+            |(passageTime ω o (o + z) : ℝ) - μ.val (point z)|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨c, E, hc, hE, hbounds⟩ := envelopeB_bounds_of_abs_le μ hρ hρ' 1
   let B := c⁻¹ + (Real.sqrt cw)⁻¹

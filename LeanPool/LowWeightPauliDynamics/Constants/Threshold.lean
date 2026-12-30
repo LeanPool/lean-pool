@@ -77,7 +77,7 @@ theorem norm_majorant_tendsto_zero {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (c M 
     intro m
     dsimp only
     have hp : q ^ (m + 1) = Real.exp (Real.log q * (((m + 1 : ℕ) : ℝ))) := by
-      rw [mul_comm, Real.exp_nat_mul, Real.exp_log hqpos]
+      rw [mul_comm, Real.exp_natCast_mul, Real.exp_log hqpos]
     rw [hp, Real.mul_rpow (by positivity) (by positivity), Real.exp_one_rpow]
     simp only [Nat.cast_add, Nat.cast_one]
     ring

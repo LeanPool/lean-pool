@@ -127,7 +127,7 @@ canonical exact-overlap full norm on every centered cube. -/
 theorem centeredCubeRootWeight_mul_normalizedEuclideanLpENorm_le_exactOverlapNormTwo
     {d : ℕ} {m : ℤ} (s : FractionalOrder)
     (F : CenteredCubeEuclideanL2Field d m) :
-    exactOverlapRootWeight (originCube d m) s.1 *
+    exactOverlapRootWeight (originCube d m) s.val *
         (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F ≤
       centeredCubeExactOverlapEuclideanNormTwo s F := by
   have hmem : MemLp (fun x => HilbertVec.ofVec (F x)) (2 : ℝ≥0∞)
@@ -175,14 +175,14 @@ theorem centeredCubeExactOverlapEuclideanNormTwo_le_mul_centeredCubeEuclideanHsF
     calc
       centeredCubeExactOverlapEuclideanSeminormTwo s F ≤
           (((2 * 3 ^ d : ℝ≥0∞) *
-            ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹)) *
+            ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹)) *
             centeredCubeEuclideanHsESeminorm s F :=
         exactOverlapEuclideanSeminormTwo_le_mul_centeredCubeEuclideanHsESeminorm s F
       _ ≤ K * centeredCubeEuclideanHsESeminorm s F := by
         exact mul_le_mul_left
           (le_max_right (Gagliardo.gagliardoBesovLowerConstant d)
             (((2 * 3 ^ d : ℝ≥0∞) *
-              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹))) _
+              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹))) _
   have hmean :=
     centeredCubeExactOverlapEuclideanRootMeanENorm_le_normalizedEuclideanLpENorm F
   have hKleC : K ≤ C := by
@@ -192,31 +192,31 @@ theorem centeredCubeExactOverlapEuclideanNormTwo_le_mul_centeredCubeEuclideanHsF
   rw [centeredCubeExactOverlapEuclideanNormTwo_eq, exactOverlapEuclideanNormTwo_eq,
     centeredCubeEuclideanHsFullENorm_eq]
   change centeredCubeExactOverlapEuclideanSeminormTwo s F +
-      exactOverlapRootWeight (originCube d m) s.1 *
+      exactOverlapRootWeight (originCube d m) s.val *
         exactOverlapEuclideanRootMeanENorm (originCube d m) F
           F.exactOverlapEuclideanIntegrable ≤
-    C * (exactOverlapRootWeight (originCube d m) s.1 *
+    C * (exactOverlapRootWeight (originCube d m) s.val *
       (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F +
         centeredCubeEuclideanHsESeminorm s F)
   calc
     centeredCubeExactOverlapEuclideanSeminormTwo s F +
-        exactOverlapRootWeight (originCube d m) s.1 *
+        exactOverlapRootWeight (originCube d m) s.val *
           exactOverlapEuclideanRootMeanENorm (originCube d m) F
             F.exactOverlapEuclideanIntegrable ≤
       K * centeredCubeEuclideanHsESeminorm s F +
-        exactOverlapRootWeight (originCube d m) s.1 *
+        exactOverlapRootWeight (originCube d m) s.val *
           (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F := by
       exact add_le_add hseminorm (mul_le_mul_right hmean _)
     _ ≤ C * centeredCubeEuclideanHsESeminorm s F +
-        C * (exactOverlapRootWeight (originCube d m) s.1 *
+        C * (exactOverlapRootWeight (originCube d m) s.val *
           (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F) := by
       exact add_le_add (mul_le_mul_left hKleC _)
         (by
           simpa only [one_mul] using
             (mul_le_mul_left honeleC
-              (exactOverlapRootWeight (originCube d m) s.1 *
+              (exactOverlapRootWeight (originCube d m) s.val *
                 (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F)))
-    _ = C * (exactOverlapRootWeight (originCube d m) s.1 *
+    _ = C * (exactOverlapRootWeight (originCube d m) s.val *
         (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F +
           centeredCubeEuclideanHsESeminorm s F) := by
       simp only [C, centeredCubeExactOverlapEuclideanFullComparisonConstant]
@@ -243,7 +243,7 @@ theorem centeredCubeEuclideanHsFullENorm_le_mul_centeredCubeExactOverlapEuclidea
         exact mul_le_mul_left
           (le_max_left (Gagliardo.gagliardoBesovLowerConstant d)
             (((2 * 3 ^ d : ℝ≥0∞) *
-              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹))) _
+              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹))) _
   have hroot :=
     centeredCubeRootWeight_mul_normalizedEuclideanLpENorm_le_exactOverlapNormTwo
       s F
@@ -252,12 +252,12 @@ theorem centeredCubeEuclideanHsFullENorm_le_mul_centeredCubeExactOverlapEuclidea
     rw [centeredCubeExactOverlapEuclideanNormTwo_eq, exactOverlapEuclideanNormTwo_eq]
     exact le_add_right le_rfl
   rw [centeredCubeEuclideanHsFullENorm_eq]
-  change exactOverlapRootWeight (originCube d m) s.1 *
+  change exactOverlapRootWeight (originCube d m) s.val *
       (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F +
         centeredCubeEuclideanHsESeminorm s F ≤
     C * centeredCubeExactOverlapEuclideanNormTwo s F
   calc
-    exactOverlapRootWeight (originCube d m) s.1 *
+    exactOverlapRootWeight (originCube d m) s.val *
         (centeredCubeDomain d m).normalizedEuclideanLpENorm 2 F +
           centeredCubeEuclideanHsESeminorm s F ≤
       centeredCubeExactOverlapEuclideanNormTwo s F +

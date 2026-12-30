@@ -149,10 +149,10 @@ theorem heatDerivativeTorusContinuous_apply_toUnitTorus {s : ℝ} (hs : 0 < s)
     intro k
     simp [g, norm_smul, UnitAddTorus.mFourier_norm]
   change (∑' k : Frequency, g k) (toUnitTorus 2 x) = _
-  rw [← ContinuousMap.tsum_apply hg]
+  rw [tsum_apply hg]
   apply tsum_congr
   intro k
-  simp only [g, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [g, smul_apply, smul_eq_mul]
   rw [mFourierCoeff_heatDerivativeTorusL2]
   have hchar : UnitAddTorus.mFourier k (toUnitTorus 2 x) = torusCharacter (-k) x := by
     change UnitAddTorus.mFourier k (toUnitTorus 2 x) =

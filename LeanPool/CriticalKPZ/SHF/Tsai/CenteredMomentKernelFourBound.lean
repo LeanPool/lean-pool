@@ -295,14 +295,14 @@ theorem measurable_tailKernel_joint {n : ℕ} (θ : ℝ) (β : CollisionPair n) 
   classical
   change Measurable (fun q : ℝ × FusedConfiguration β × Configuration n =>
     ∑' m : ℕ, ∑ w : CollisionWord n m,
-      if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-        tailWordKernel θ β (List.ofFn w.1) q.1 q.2.1 q.2.2 else 0)
+      if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+        tailWordKernel θ β (List.ofFn w.val) q.1 q.2.1 q.2.2 else 0)
   apply Measurable.tsum
   intro m
   apply Finset.measurable_sum
   intro w hw
-  by_cases hfirst : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
-  · let word := List.ofFn w.1
+  by_cases hfirst : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
+  · let word := List.ofFn w.val
     have hJ : Measurable (causalKernel (collisionTimeKernel β θ)) :=
       measurable_causalKernel (measurable_collisionTimeKernel β θ)
     have hR : Measurable (causalKernel
@@ -315,7 +315,7 @@ theorem measurable_tailKernel_joint {n : ℕ} (θ : ℝ) (β : CollisionPair n) 
         (causalKernel (pathTimeKernel θ word (collisionEmbedding β) id)))
       exact measurable_timeKernelComp volume hJ hR
     have heq : (fun q : ℝ × FusedConfiguration β × Configuration n =>
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
           tailWordKernel θ β word q.1 q.2.1 q.2.2 else 0) =
         fun q => tailWordTimeKernel θ β word (q.1, q.2.1, q.2.2) := by
       funext q
@@ -324,8 +324,8 @@ theorem measurable_tailKernel_joint {n : ℕ} (θ : ℝ) (β : CollisionPair n) 
     rw [heq]
     exact hWord.comp (by fun_prop)
   · have heq : (fun q : ℝ × FusedConfiguration β × Configuration n =>
-        if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
-          tailWordKernel θ β (List.ofFn w.1) q.1 q.2.1 q.2.2 else 0) =
+        if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
+          tailWordKernel θ β (List.ofFn w.val) q.1 q.2.1 q.2.2 else 0) =
         fun _ => 0 := by
       funext q
       simp only [ite_eq_right hfirst]
@@ -341,12 +341,12 @@ theorem measurable_coveringKernel_four (θ t : ℝ) :
   intro m
   apply Finset.measurable_sum
   intro w hw
-  by_cases hcover : wordSupport w.1 = Finset.univ
+  by_cases hcover : wordSupport w.val = Finset.univ
   · have hmap : Measurable
         (fun xy : Configuration 4 × Configuration 4 => ((θ, t), xy.1, xy.2)) := by
       fun_prop
     simp only [ite_eq_left hcover]
-    have hdiag := (measurable_diagramKernel (List.ofFn w.1)).comp hmap
+    have hdiag := (measurable_diagramKernel (List.ofFn w.val)).comp hmap
     convert hdiag using 1
     funext xy
     rfl
@@ -409,16 +409,14 @@ private theorem sum_ofReal_mul {ι κ : Type*} [Fintype ι] [Fintype κ]
 /-- Uniform weighted bound for the positive four-particle covering kernel. -/
 theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
     (hp : 2 < p) (hp' : p ≠ ⊤) {a : ℝ} (ha : 0 < a) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 < t → t ≤ T →
-      WeightedFormBound volume volume
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 < t → t ≤ T → WeightedFormBound volume volume
         (fun x : Configuration 4 => a * configL1Norm x)
         (fun y : Configuration 4 => a * configL1Norm y) p.toReal p.toReal
         (coveringKernel 4 θ t)
         (ENNReal.ofReal (C * t ^ ((3 / 2 : ℝ) * (1 - 2 / p.toReal)))) := by
   classical
   let r : ℝ := p.toReal
-  have hr : 2 < r :=
-    (ENNReal.toReal_lt_toReal (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hp').mpr hp
+  have hr : 2 < r := (ENNReal.toReal_lt_toReal (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hp').mpr hp
   have hr0 : 0 < r := lt_trans (by norm_num) hr
   have htwoDiv : 2 / r < 1 := (div_lt_iff₀ hr0).2 (by linarith)
   have honeDiv : 1 / r < 1 := (div_lt_iff₀ hr0).2 (by linarith)
@@ -437,13 +435,11 @@ theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
   have hb1 : 0 < b + 1 := by linarith
   have hb'1 : 0 < b' + 1 := by linarith
   have hb2 : 0 < b + b' + 2 := by linarith
-  let betaFactor : ℝ :=
-    Real.Gamma (b + 1) * Real.Gamma (b' + 1) / Real.Gamma (b + b' + 2)
+  let betaFactor : ℝ := Real.Gamma (b + 1) * Real.Gamma (b' + 1) / Real.Gamma (b + b' + 2)
   have hBetaFactor : 0 < betaFactor := by
     dsimp [betaFactor]
     positivity
-  let headConst : CollisionPair 4 → CollisionPair 4 → ℝ :=
-    fun α β => if h : α = β then 0 else
+  let headConst : CollisionPair 4 → CollisionPair 4 → ℝ := fun α β => if h : α = β then 0 else
       Classical.choose (weightedFormBound_headKernel θ T hr ha α β h)
   have hHeadSpec (α β : CollisionPair 4) (hneq : α ≠ β) :
       0 < headConst α β ∧ ∀ s : ℝ, 0 < s → s ≤ T →
@@ -602,9 +598,7 @@ theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
         (fun x : Configuration 4 => a * configurationOneNorm x)
         (fun y : Configuration 4 => a * configurationOneNorm y) r r
         (coveringKernel 4 θ t) (ENNReal.ofReal (C * t ^ e)) :=
-    hLongForm.mono
-      (fun x y => coveringKernel_four_le_longWordKernel θ t x y)
-      le_rfl
+    hLongForm.mono (fun x y => coveringKernel_four_le_longWordKernel θ t x y) le_rfl
   have hCovMeas : Measurable (Function.uncurry
       (fun x y : Configuration 4 => coveringKernel 4 θ t x y)) :=
     measurable_coveringKernel_four θ t

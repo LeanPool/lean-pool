@@ -77,7 +77,7 @@ lemma coefficient_count_exp {n k M : ℕ} (hk : 1 ≤ k) {C : ℝ} (hC : 1 ≤ C
   calc
     _ ≤ (3 * Real.exp V) ^ N := card_coefficientBox_le (Real.one_le_exp hV)
     _ = Real.exp ((N : ℝ) * (Real.log 3 + V)) := by
-      rw [Real.exp_nat_mul, Real.exp_add, Real.exp_log (by norm_num : (0 : ℝ)<3)]
+      rw [Real.exp_natCast_mul, Real.exp_add, Real.exp_log (by norm_num : (0 : ℝ)<3)]
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       have hn : (N : ℝ) ≤ (2 : ℝ) ^ (2 * n) * (M : ℝ) := by exact_mod_cast hN

@@ -155,7 +155,7 @@ theorem tendsto_nice (f : 𝒩) :
       := by
   refine ModularCurve.tendsto_atImInfty_of_hasSum_qParam 1 one_pos (f : ℍ → ℂ)
     (fun m => PowerSeries.coeff m (qExpansion 1 (f : ℍ → ℂ))) fun τ => ?_
-  have := UpperHalfPlane.hasSum_qExpansion one_pos f.2.1 f.2.2.1 f.2.2.2 τ
+  have := UpperHalfPlane.hasSum_qExpansion one_pos f.property.1 f.property.2.1 f.property.2.2 τ
   simpa [smul_eq_mul] using this
 
 theorem norm_le_of_monic_relation {n : ℕ} {u : ℂ} {κ : ℕ → ℂ} {B : ℝ} (hB : 0 ≤ B)
@@ -229,7 +229,7 @@ theorem coreC (𝔤 𝔥 : 𝒩) (X : LaurentSeries ℂ) (hX : X * ψ 𝔥 = ψ 
       ((𝐉)⁻¹)).range :=
       by
       rw [← Algebra.adjoin_singleton_eq_range_aeval]
-      exact (p.coeff i).2
+      exact (p.coeff i).property
     exact hi'
   choose c hc using hmem
   set m := ∑ i ∈ Finset.range n, (c i).natDegree with hm
@@ -345,6 +345,19 @@ private theorem le_mul_of_power_relation (m M : ℕ) (P Q a u d C η₀ ε : ℝ
       exact le_of_mul_le_mul_right this hhalf
     exact (pow_le_pow_iff_left₀ hPnn (by positivity) h2M).mp hpow
 
+private theorem mul_threshold_le (m M : ℕ) {ε C η₀ : ℝ} (hε : 0 < ε) (hC0 : 0 ≤ C)
+    (hη₀def : η₀ = ε ^ (2 * M) / (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M)) * (C + 1))) :
+    C * η₀ * (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M))) ≤ ε ^ (2 * M) := by
+  have e1 : C * η₀ * (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M))) =
+      ε ^ (2 * M) * (C / (C + 1)) := by
+    rw [hη₀def]
+    field_simp
+  rw [e1]
+  have h1 : C / (C + 1) ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
+  calc ε ^ (2 * M) * (C / (C + 1)) ≤ ε ^ (2 * M) * 1 := by
+        exact mul_le_mul_of_nonneg_left h1 (by positivity)
+    _ = ε ^ (2 * M) := mul_one _
+
 open ANb in
 theorem solution (N : ℕ) {k : ℤ} (m : ℕ)
     (g h : ModularForm (CongruenceSubgroup.Gamma0 N) k) (X : LaurentSeries ℂ)
@@ -379,16 +392,8 @@ theorem solution (N : ℕ) {k : ℤ} (m : ℕ)
     1)) :=
     ⟨_, rfl⟩
   have hη₀ : 0 < η₀ := by rw [hη₀def]; positivity
-  have hCη : C * η₀ * (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M))) ≤ ε ^ (2 * M) := by
-    have e1 : C * η₀ * (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M))) = ε ^ (2 * M) * (C / (C + 1)) :=
-      by
-      rw [hη₀def]
-      field_simp
-    rw [e1]
-    have h1 : C / (C + 1) ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
-    calc ε ^ (2 * M) * (C / (C + 1)) ≤ ε ^ (2 * M) * 1 := by
-          exact mul_le_mul_of_nonneg_left h1 (by positivity)
-      _ = ε ^ (2 * M) := mul_one _
+  have hCη : C * η₀ * (2 ^ (3 * (m * M) + 3) * 2 ^ (4 * (m * M))) ≤ ε ^ (2 * M) :=
+    mul_threshold_le m M hε hC0 hη₀def
   have t4 : Filter.Tendsto (fun τ : ℍ => ModularForm.E₄ τ) atImInfty (nhds 1) := by
     have := ANb.tendsto_nice 𝔞
     rwa [show PowerSeries.coeff 0 (qExpansion 1 ((𝔞 : ℍ → ℂ))) = 1 from qA0] at this

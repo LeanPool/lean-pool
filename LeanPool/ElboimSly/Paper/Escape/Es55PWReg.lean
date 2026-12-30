@@ -63,8 +63,8 @@ theorem pw_ringSet_ent5 (hν : CycGood ν) {m : ℕ} {x : CycS ℕ (k + 2) β}
 
 variable {n tn u β' i hlog ν}
 
-theorem pw_mem_edge_of_ring {a b z : EscV k} {e : Edge (k + 2)} (he : e.1 = s(a, b))
-    (hz : z ∈ e.1) : z = a ∨ z = b := by
+theorem pw_mem_edge_of_ring {a b z : EscV k} {e : Edge (k + 2)} (he : e.val = s(a, b))
+    (hz : z ∈ e.val) : z = a ∨ z = b := by
   rw [he] at hz
   exact Sym2.mem_iff.1 hz
 
@@ -114,7 +114,7 @@ theorem pw_reg_of_ent5 (hν : CycGood ν) (hj : 3 ≤ escJ n) (_hi : 1 ≤ i ∧
     · -- walk 1: the entrance ring
       have hza := ent5_walk1_left n tn u β' i hlog ν hr hl
       have hzb : z = (ent5 n tn u β' i hlog ν 0).path.fn r := by
-        rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.1) with h | h
+        rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.val) with h | h
         · exact absurd (h ▸ blockMinus_subset_block hj1 hz) hza
         · exact h
       have hge : (ent5 n tn u β' i hlog ν 0).len ≤ r := by
@@ -130,9 +130,9 @@ theorem pw_reg_of_ent5 (hν : CycGood ν) (hj : 3 ≤ escJ n) (_hi : 1 ≤ i ∧
     · by_cases hmI : m ≤ escIstar n (escJ n)
       · exfalso
         have hfar := ent5_mid_far n tn u β' i hlog ν hm0 hmI hr hl hz
-        have ha : (ent5 n tn u β' i hlog ν m).path.left r ∈ x.2.1.1 := by rw [h3]; simp
-        have hb : (ent5 n tn u β' i hlog ν m).path.fn r ∈ x.2.1.1 := by rw [h3]; simp
-        rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.1) with h | h
+        have ha : (ent5 n tn u β' i hlog ν m).path.left r ∈ x.2.1.val := by rw [h3]; simp
+        have hb : (ent5 n tn u β' i hlog ν m).path.fn r ∈ x.2.1.val := by rw [h3]; simp
+        rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.val) with h | h
         · rw [← h, sub_self, norm_zero] at hfar
           have : (0 : ℝ) < (2 : ℝ) ^ escJ n / 8 := by positivity
           linarith
@@ -143,7 +143,7 @@ theorem pw_reg_of_ent5 (hν : CycGood ν) (hj : 3 ≤ escJ n) (_hi : 1 ≤ i ∧
         subst hmB
         have hza := ent5_back_left_mem n tn u β' i hlog ν hν hpQ hr hl
         have hzb : z = (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).path.fn r := by
-          rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.1) with h | h
+          rcases pw_mem_edge_of_ring h3 (hzm : z ∈ x.2.1.val) with h | h
           · exact absurd hz (h ▸ escQ_not_mem_blockMinus hj1 hza)
           · exact h
         have hge : (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).len ≤ r := by

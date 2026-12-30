@@ -81,13 +81,8 @@ theorem toLp_norm_sq {n : Type*} [Fintype n] (v : n → ℝ) :
 theorem vecSq_mulVec_le {n : Type*} [Fintype n] [DecidableEq n]
     (P : Matrix n n ℝ) (v : n → ℝ) :
     (P *ᵥ v) ⬝ᵥ (P *ᵥ v) ≤ ‖P‖ ^ 2 * (v ⬝ᵥ v) := by
-  have h := P.l2_opNorm_mulVec (WithLp.toLp 2 v)
-  have h1 : ‖(EuclideanSpace.equiv n ℝ).symm
-      (P *ᵥ (WithLp.toLp 2 v : EuclideanSpace ℝ n).ofLp)‖ ^ 2 = (P *ᵥ v) ⬝ᵥ (P *ᵥ v) :=
-    toLp_norm_sq (P *ᵥ v)
-  have h3 := pow_le_pow_left₀ (norm_nonneg _) h 2
-  rw [h1, mul_pow, toLp_norm_sq v] at h3
-  exact h3
+  have h := pow_le_pow_left₀ (norm_nonneg _) (P.l2_opNorm_mulVec v) 2
+  rwa [mul_pow, toLp_norm_sq, toLp_norm_sq] at h
 
 /-- Conversely, a uniform bound `(P v). (P v) ≤ K² (v. v)` for all `v` bounds the operator
 norm `‖P‖ ≤ K`. -/

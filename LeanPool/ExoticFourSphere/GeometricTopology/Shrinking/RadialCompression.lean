@@ -158,7 +158,7 @@ theorem exists_nestedCompression {x : Ball E} {A U : Set (Ball E)} (hU : U ∈ �
       (ball_bound z)).trans b1.le)⟩
   let τ := ⇑p ∘ t ∘ F
   have embed : IsClosedEmbedding τ := (show Continuous τ from p.continuous.comp
-    (((continuous_pin a0 h b1).comp continuous_subtype_val).subtype_mk (fun _ => (t _).prop) |>.comp
+    (((continuous_pin a0 h b1).comp continuous_subtypeVal).subtype_mk (fun _ => (t _).prop) |>.comp
       F.continuous)).isClosedEmbedding (Injective.comp p.injective (Injective.comp (fun z y H =>
       Subtype.ext (inject_pin a0 h b1 (congrArg Subtype.val (show t z = t y from H)))) F.injective))
   let B := cut ⁻¹' Iic b

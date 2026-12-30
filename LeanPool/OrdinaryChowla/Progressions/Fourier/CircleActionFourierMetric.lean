@@ -9,6 +9,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.OrdinaryChowla.Progressions.Estimates.CircleFejerAverage
+public import Mathlib.MeasureTheory.Group.Integral
 
 /-! # Circle Action Fourier Metric -/
 
@@ -62,7 +63,7 @@ variable [TopologicalSpace X] [ContinuousVAdd Circle X]
 theorem integrable_circleFourierComponent (n : ℤ) {f : X → ℂ} (hf : Continuous f) (x : X) :
     Integrable (fun t : Circle => character ((-n) • t) * f (t +ᵥ x)) circleHaar := by
   exact circle_integrable_of_continuous
-    ((fourier (-n)).continuous.mul (hf.comp (continuous_id.vadd continuous_const)))
+    ((AddCircle.fourier (-n)).continuous.mul (hf.comp (continuous_id.vadd continuous_const)))
 
 omit [TopologicalSpace X] [ContinuousVAdd Circle X] in
 theorem circleFourierComponent_inherits_character (n : ℤ) {f : X → ℂ}

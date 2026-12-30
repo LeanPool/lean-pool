@@ -17,7 +17,7 @@ open TTree
 variable {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤˣ)
   (P : List ((Fin w × Path) × (Fin w × Path)))
   (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-  (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P ∨ ℓ = L)
+  (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P ∨ ℓ = L)
   (hn : P.length * 2 + 1 = Fintype.card (GLeaf tree))
   (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1)
 
@@ -26,7 +26,7 @@ theorem gardenOfPairsAndLone_mark (ℓ : GLeaf tree) :
     (gardenOfPairsAndLone tree σ P hv L hc hn hs).mark ℓ =
       if ℓ = L then some MarkTag.lower else none := by
   let E := endpointWithLoneEquiv tree P hv L hc hn
-  change (pairSlotsWithLone P.length (nodeSign σ L.1)).mark (E.symm ℓ) = _
+  change (pairSlotsWithLone P.length (nodeSign σ L.val)).mark (E.symm ℓ) = _
   have hL : E.symm L = Sum.inr () := by
     have he : E (Sum.inr ()) = L := rfl
     rw [← he]
@@ -51,16 +51,17 @@ theorem gardenOfPairsAndLone_mark (ℓ : GLeaf tree) :
 
 /-- Every nonlone leaf has precisely its listed source partner. -/
 theorem gardenOfPairsAndLone_pair_mem (ℓ : GLeaf tree) (hne : ℓ ≠ L) :
-    (ℓ.1,((gardenOfPairsAndLone tree σ P hv L hc hn hs).pair ℓ).1) ∈ symmPairs P := by
+    (ℓ.val,((gardenOfPairsAndLone tree σ P hv L hc hn hs).pair ℓ).val) ∈ symmPairs P := by
   let E := endpointWithLoneEquiv tree P hv L hc hn
-  change (ℓ.1,(E ((pairSlotsWithLone P.length (nodeSign σ L.1)).pair (E.symm ℓ))).1) ∈ symmPairs P
+  change (ℓ.val,(E ((pairSlotsWithLone P.length (nodeSign σ L.val)).pair (E.symm ℓ))).val) ∈
+      symmPairs P
   generalize hx : E.symm ℓ = x
   have he : ℓ = E x := by rw [← hx]; exact (E.apply_symm_apply ℓ).symm
   cases x with
   | inl x =>
     rw [he]
-    change ((endpointLeaf tree P hv x).1,
-      (endpointLeaf tree P hv ((pairSlots P.length).pair x)).1) ∈ symmPairs P
+    change ((endpointLeaf tree P hv x).val,
+      (endpointLeaf tree P hv ((pairSlots P.length).pair x)).val) ∈ symmPairs P
     obtain ⟨i,j⟩ := x
     fin_cases j
     · apply (mem_symmPairs_iff P _).mpr

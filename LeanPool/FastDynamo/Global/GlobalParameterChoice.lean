@@ -146,7 +146,7 @@ abbrev profileSupportRadius : ℝ := 1 + (S.smoothingWidth : ℝ)
 
 /-- `1 + h > 0`. -/
 theorem profileSupportRadius_pos : 0 < S.profileSupportRadius := by
-  have := S.smoothingWidth.2.1
+  have := S.smoothingWidth.property.1
   simp only [profileSupportRadius]
   linarith
 

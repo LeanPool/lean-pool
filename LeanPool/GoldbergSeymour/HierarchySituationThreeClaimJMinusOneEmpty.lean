@@ -88,14 +88,7 @@ private abbrev helperBranch291Conditions.{u_1, u_2} : Prop :=
        {
         coloring := phi, corresponding := selfCorr, maximum := C.maximum, replacementBase := base,
         counterexample := C,
-        sameGood :=
-         (⟨(⟨rfl,
-             (⟨rfl,
-               (⟨HEq.rfl,
-                 (⟨HEq.rfl,
-                   (⟨Iff.rfl,
-                     fun
-                      (_ :
+        sameGood := (⟨(⟨rfl, (⟨rfl, (⟨HEq.rfl, (⟨HEq.rfl, (⟨Iff.rfl, fun (_ :
                        ett.series.data.kind (Fin.last ett.rounds) =
                         some TashkinovExtensionKind.PE) =>
                      rfl⟩ :
@@ -243,11 +236,9 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
   (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C),
   (2 : ℕ) ≤ HierarchyPathNumber C.hierarchy →
    HierarchyPathNumber C.hierarchy < HierarchyFullTailLength C →
-    (∀ (mu : PartialEdgeColoring E k),
-      IsProperEdgeColoring G mu →
+    (∀ (mu : PartialEdgeColoring E k), IsProperEdgeColoring G mu →
        IsOneEdgeUncolored mu e0 → ∀ (v : V), (MissingColors G mu v).Nonempty) →
-     (∀ {X Y Z : TreeSequence G e0},
-       TreeSequenceInitialSegment X Z →
+     (∀ {X Y Z : TreeSequence G e0}, TreeSequenceInitialSegment X Z →
         TreeSequenceInitialSegment Y Z → X.length ≤ Y.length → TreeSequenceInitialSegment X Y) →
       ∀
        (seriesProper :
@@ -265,9 +256,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
          extensionKindsAgree := fun (_ : Fin (ett.rounds + (1 : ℕ))) => rfl,
          replacementProper := seriesProper, replacementOneUncolored := seriesOne,
          replacementStable := fun (x : Fin ett.rounds) =>
-          (⟨fun (x_1 : E) (_ : TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) x_1)
-             (_ :
-              ∃
+          (⟨fun (x_1 : E) (_ : TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) x_1) (_ : ∃
                c ∈
                 TreeMissingColors (ett.series.data.coloring x.succ)
                   (ett.series.data.tree x.succ.castSucc) ∪
@@ -277,10 +266,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
             fun (x_1 : V)
              (_ : x_1 ∈ TreeSequenceVertexSet (ett.series.data.tree x.succ.castSucc)) =>
             rfl⟩ :
-           (∀ (f : E),
-             TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f →
-              (∃
-                c ∈
+           (∀ (f : E), TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f → (∃ c ∈
                  TreeMissingColors (ett.series.data.coloring x.succ)
                    (ett.series.data.tree x.succ.castSucc) ∪
                   TashkinovStoredColors ett.series.data x.succ,
@@ -294,14 +280,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
         {
          coloring := phi, corresponding := selfCorr, maximum := C.maximum, replacementBase := base,
          counterexample := C,
-         sameGood :=
-          (⟨(⟨rfl,
-              (⟨rfl,
-                (⟨HEq.rfl,
-                  (⟨HEq.rfl,
-                    (⟨Iff.rfl,
-                      fun
-                       (_ :
+         sameGood := (⟨(⟨rfl, (⟨rfl, (⟨HEq.rfl, (⟨HEq.rfl, (⟨Iff.rfl, fun (_ :
                         ett.series.data.kind (Fin.last ett.rounds) =
                          some TashkinovExtensionKind.PE) =>
                       rfl⟩ :
@@ -354,9 +333,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
                    first
                    | omega))
                   x) ∧
-               ∀ eta ∈ HierarchyStoredColorsAt C.hierarchy x,
-                C.good.gamma x eta =
-                 C.good.gamma
+               ∀ eta ∈ HierarchyStoredColorsAt C.hierarchy x, C.good.gamma x eta = C.good.gamma
                   (Fin.cast
                    ((by
                     first
@@ -366,9 +343,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
            SameHierarchyStages C.hierarchy C.hierarchy ∧
             ∃ (hcount : C.hierarchy.dividerCount = C.hierarchy.dividerCount),
              ∀ (j : Fin (C.hierarchy.dividerCount + (1 : ℕ))),
-              have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) :=
-               Fin.cast
-                ((by
+              have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) := Fin.cast ((by
                  first
                  | omega))
                 j;
@@ -384,9 +359,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
        let B : TreeSequence G e0 := HierarchyFullTailPrefix C (ell - (1 : ℕ));
        let Y : TreeSequence G e0 := HierarchyFullTailPrefix C (j - (2 : ℕ));
        let I : Finset ℕ := HierarchyEligibleCommonMissingIndices G k e0 input T phi ett base C ctx;
-       TreeSequenceInitialSegment A T →
-        (3 : ℕ) ≤ ell →
-         ell = T.length - A.length →
+       TreeSequenceInitialSegment A T → (3 : ℕ) ≤ ell → ell = T.length - A.length →
           (∀ r ≤ ell, (HierarchyFullTailPrefix C r).length = A.length + r) →
            (∀ (r : ℕ), TreeSequenceInitialSegment (HierarchyFullTailPrefix C r) T) →
             B.length = T.length - (1 : ℕ) →
@@ -405,9 +378,7 @@ private abbrev helperBranch326Conditions.{u_1, u_2} : Prop :=
                      c ∈ MissingColors G psi (T.vertex (HierarchyFirstMissingPosition psi T c))) →
                    (∀ (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
                      (c : Fin k) (i : ℕ),
-                     (1 : ℕ) ≤ i ∧ i ≤ ell - (1 : ℕ) →
-                      c ∈
-                        MissingColors G P.coloring
+                     (1 : ℕ) ≤ i ∧ i ≤ ell - (1 : ℕ) → c ∈ MissingColors G P.coloring
                          ((HierarchyFullTailPrefix C i).vertex
                           (Fin.last (HierarchyFullTailPrefix C i).length)) →
                        c ∈ MissingColors G P.coloring (T.vertex (Fin.last T.length)) → I.Nonempty) →

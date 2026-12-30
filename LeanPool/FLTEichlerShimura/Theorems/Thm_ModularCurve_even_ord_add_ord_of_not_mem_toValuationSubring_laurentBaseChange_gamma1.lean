@@ -278,7 +278,7 @@ theorem conj_T_zpow_mem_Gamma1 (M : ℕ) (hM : ¬ M ∣ 4)
 
 theorem qParam_pow_self (h : ℕ) (hh : 0 < h) (z : ℂ) :
     Function.Periodic.qParam (h : ℝ) z ^ h = Function.Periodic.qParam 1 z := by
-  simp only [Function.Periodic.qParam, ← Complex.exp_nat_mul, Complex.ofReal_natCast,
+  simp only [Function.Periodic.qParam, ← Complex.exp_natCast_mul, Complex.ofReal_natCast,
     Complex.ofReal_one, div_one]
   congr 1
   have : (h : ℂ) ≠ 0 := by exact_mod_cast hh.ne'
@@ -377,7 +377,8 @@ theorem levelOne_smul {k : ℤ} {FF : Type*} [FunLike FF ℍ ℂ] [SlashInvarian
 theorem cexp_readout_eq (h : ℕ) (a : ℤ) (τ : ℍ) :
     Complex.exp (-(2 * Real.pi * Complex.I * (a : ℂ) * (τ : ℂ) / (h : ℂ))) =
       (Function.Periodic.qParam (h : ℝ) (τ : ℂ) ^ a)⁻¹ := by
-  rw [Function.Periodic.qParam, ← Complex.exp_int_mul, ← Complex.exp_neg, Complex.ofReal_natCast]
+  rw [Function.Periodic.qParam, ← Complex.exp_intCast_mul, ← Complex.exp_neg,
+    Complex.ofReal_natCast]
   congr 1
   ring
 

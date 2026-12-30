@@ -110,7 +110,7 @@ theorem abs_gaugeScalar_potential_le (M : ABKModel d) (n : ℤ) (h : ℕ)
     |Real.sqrt (Annealed.sigmaBar M (n + (h : ℤ) - 1) : ℝ) *
         (Real.sqrt (Annealed.sigmaBar M n : ℝ))⁻¹| ≤ 4 * (3 : ℝ) ^ (9 : ℕ) := by
   refine abs_sqrt_mul_inv_sqrt_le
-    (le_of_lt (Annealed.sigmaBar M (n + (h : ℤ) - 1)).2) (by norm_num) ?_
+    (le_of_lt (Annealed.sigmaBar M (n + (h : ℤ) - 1)).property) (by norm_num) ?_
   refine le_trans ?_ hgauge
   exact le_max_left _ _
 
@@ -128,7 +128,7 @@ theorem abs_gaugeScalar_flux_le (M : ABKModel d) (n : ℤ) (h : ℕ)
         (Real.sqrt (Annealed.sigmaBar M (n + (h : ℤ) - 1) : ℝ))⁻¹ := by
     ring
   rw [hcomm]
-  refine abs_sqrt_mul_inv_sqrt_le (le_of_lt (Annealed.sigmaBar M n).2) (by norm_num) ?_
+  refine abs_sqrt_mul_inv_sqrt_le (le_of_lt (Annealed.sigmaBar M n).property) (by norm_num) ?_
   refine le_trans ?_ hgauge
   exact le_max_right _ _
 

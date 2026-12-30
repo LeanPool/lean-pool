@@ -46,23 +46,23 @@ private theorem frequently_west_of_calibrated_barrier
     exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   have hBounded : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) ratio :=
     isBoundedUnder_of_eventually_ge (Filter.Eventually.of_forall hNonneg)
-  have hLiminf : (left.1.1 : ℝ) ≤ liminf ratio atTop := by
+  have hLiminf : (left.val.1 : ℝ) ≤ liminf ratio atTop := by
     simpa only [approachesFaceInterval, hLen, ratio] using hFace.2.1
-  have hPositive : (0 : ℝ) < (left.1.1 : ℝ) := by
-    exact_mod_cast left.2.1
-  have hQuarter : (0 : ℝ) < (left.1.1 : ℝ) / 4 := by linarith only [hPositive]
-  have hHalf : (left.1.1 : ℝ) / 2 < liminf ratio atTop := by
+  have hPositive : (0 : ℝ) < (left.val.1 : ℝ) := by
+    exact_mod_cast left.property.1
+  have hQuarter : (0 : ℝ) < (left.val.1 : ℝ) / 4 := by linarith only [hPositive]
+  have hHalf : (left.val.1 : ℝ) / 2 < liminf ratio atTop := by
     linarith only [hPositive, hLiminf]
   have hBarrier : ∀ᶠ n : ℕ in atTop,
-      (left.1.1 : ℝ) / 2 < ratio n :=
+      (left.val.1 : ℝ) / 2 < ratio n :=
     eventually_lt_of_lt_liminf hHalf hBounded
   have hRay : ∀ᶠ n : ℕ in atTop,
-      ((γ n).1 : ℝ) / (n : ℝ) < (left.1.1 : ℝ) / 4 :=
+      ((γ n).1 : ℝ) / (n : ℝ) < (left.val.1 : ℝ) / 4 :=
     Filter.Tendsto.eventually_lt_const hQuarter hγdir
   have hRootLimit : Tendsto (fun n : ℕ => (u.1 : ℝ) / (n : ℝ))
       atTop (𝓝 0) := tendsto_const_div_atTop_nhds_zero_nat (u.1 : ℝ)
   have hRoot : ∀ᶠ n : ℕ in atTop,
-      -((left.1.1 : ℝ) / 4) < (u.1 : ℝ) / (n : ℝ) :=
+      -((left.val.1 : ℝ) / 4) < (u.1 : ℝ) / (n : ℝ) :=
     hRootLimit.eventually (Ioi_mem_nhds (by linarith only [hQuarter]))
   have hGap : ∀ᶠ n : ℕ in atTop, (γ n).1 < (ρ n).1 := by
     filter_upwards [hBarrier, hRay, hRoot, eventually_gt_atTop (0 : ℕ)]
@@ -123,20 +123,20 @@ theorem exists_full_event_north_directed_geodesic_eq_axis
   choose iE hiE using fun n => hDense.exists_dist_lt (ξE n) (hRadiusPos n)
   choose iN hiN using fun n => hDense.exists_dist_lt (ξN n) (hRadiusPos n)
   have hNearE : Tendsto
-      (fun n => dist ((ξE n).1) ((D (iE n)).1)) atTop (𝓝 0) := by
+      (fun n => dist ((ξE n).val) ((D (iE n)).val)) atTop (𝓝 0) := by
     have h := squeeze_zero
       (fun n => (dist_nonneg : 0 ≤ dist (ξE n) (D (iE n))))
       (fun n => (hiE n).le) hRadiusZero
     simpa only [Subtype.dist_eq] using h
   have hNearN : Tendsto
-      (fun n => dist ((ξN n).1) ((D (iN n)).1)) atTop (𝓝 0) := by
+      (fun n => dist ((ξN n).val) ((D (iN n)).val)) atTop (𝓝 0) := by
     have h := squeeze_zero
       (fun n => (dist_nonneg : 0 ≤ dist (ξN n) (D (iN n))))
       (fun n => (hiN n).le) hRadiusZero
     simpa only [Subtype.dist_eq] using h
-  have hApproachE : Tendsto (fun n => (D (iE n)).1)
+  have hApproachE : Tendsto (fun n => (D (iE n)).val)
       atTop (𝓝 ((1, 0) : Quadrant)) := hξE.congr_dist hNearE
-  have hApproachN : Tendsto (fun n => (D (iN n)).1)
+  have hApproachN : Tendsto (fun n => (D (iN n)).val)
       atTop (𝓝 ((0, 1) : Quadrant)) := hξN.congr_dist hNearN
   -- Boundary limits make the actual plus-cocycle rays stabilize on finite
   -- prefixes. Both axis approaches are passed to the bundled theorem.

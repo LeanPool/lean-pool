@@ -139,34 +139,35 @@ coefficient of the description `q` is the symmetrization of the Piola transport 
 theorem firstSourceFlux_coeff_renewal_sym {b : ℝ} {j₀ Dm m : ℕ} {ρ : ℝ} {N pc : ℕ} {s₀ : ℝ}
     {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)} (hm : 1 ≤ m)
     (p q : OddSlot) (Y z : Vec 2) (t : ℝ)
-    (hSq : ∀ ch' w, contextStrain D m q.1 t ch' w = ch'.famStrain D t)
-    (hSp : ∀ ch' w, contextStrain D m p.1 t ch' w = ch'.famStrain D t)
+    (hSq : ∀ ch' w, contextStrain D m q.val t ch' w = ch'.famStrain D t)
+    (hSp : ∀ ch' w, contextStrain D m p.val t ch' w = ch'.famStrain D t)
     (hdiag : ∀ g, (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t
-        ((nativeChain m q.1).recenter D Y) z g x) =ᶠ[𝓝 0]
+        ((nativeChain m q.val).recenter D Y) z g x) =ᶠ[𝓝 0]
       (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z g x))
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z g x))
     (K : ℕ) (Arr : Fin 2 → GenSem.CArr)
     (hArr : ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g → ∀ c,
       firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z g 0 c =
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z g 0 c =
       GenSem.applyArr K (Arr c) g 0 0)
     (n : ℕ) (hvan : ∀ d, n < d → ∀ I : DerivativeWord2 (d - 1),
       fluxCoeff (firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z) d I 0 = 0)
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z) d I 0 = 0)
     {r : ℕ} (hr : r < n) (A : DerivativeWord2 r) :
     fluxCoeff (firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-        ((nativeChain m q.1).recenter D Y) z) (r + 1) A 0 =
+        ((nativeChain m q.val).recenter D Y) z) (r + 1) A 0 =
       CycleComparison.Lift.wordSymmetrize (fun A' => transportedCoeff
         (chartInvJacobian (renewalTransition D m p q)) n
         (fun d I => fluxCoeff (firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-          ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z) d I 0) r A' Y) A := by
+          ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z) d I 0) r A' Y) A := by
   set ψ := renewalTransition D m p q with hψ
-  set ψi : Vec 2 → Vec 2 := fun y => D.flowOf (m - 1) (D.slotAnchor m q.1) y (D.slotAnchor m p.1)
+  set ψi : Vec 2 → Vec 2 := fun y => D.flowOf (m - 1) (D.slotAnchor m q.val) y
+    (D.slotAnchor m p.val)
     with hψi
-  set Lq := firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t ((nativeChain m q.1).recenter D Y) z
+  set Lq := firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t ((nativeChain m q.val).recenter D Y) z
     with hLq
   set Lp := firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-    ((nativeChain m p.1).recenter D (ψ Y)) z with hLp
+    ((nativeChain m p.val).recenter D (ψ Y)) z with hLp
   set B : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 := fun d I => fluxCoeff Lp d I 0 with hB
   set V : Vec 2 → ℝ := fun y => GenSem.mono 0 A (ψi y - Y) with hV
   set g : Vec 2 → ℝ := fun w => V (ψ Y + w) with hg
@@ -308,7 +309,7 @@ theorem flux_native_first (hΛ : 1 ≤ D.Λ) {G : GenStage D hr Dm b j₀} (P : 
     G.fam.flux c (G.actual c) v u γ d I t ((D.eps (G.level - 1))⁻¹ • X) z =
       (lam * (D.κ G.level * D.eps G.level ^ (d - 2))⁻¹) •
         fluxCoeff (firstSourceFlux D b j₀ Dm (G.level + 1) ρ N pc s₀ Cc0 t
-          ((nativeChain G.level c.1).recenter D X) z) d I 0 := by
+          ((nativeChain G.level c.val).recenter D X) z) d I 0 := by
   have hε : D.eps (G.level - 1) ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
   rw [P.represents c (G.actual c) v u γ d I t _ z hd, hsrc, hnat.2.2.1 c, smul_smul,
     mul_inv_cancel₀ hε, one_smul]
@@ -323,11 +324,11 @@ def FirstSourceArrayForm (G : GenStage D hr Dm b j₀) (P : QuietPresentation G)
   ∀ v u (γ : G.fam.Γ v u) (lam ρ s₀ : ℝ) (N pc : ℕ)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)),
     P.source v u γ = .first lam ρ s₀ N pc Cc0 →
-    ∀ (p : OddSlot) (t : ℝ), t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+    ∀ (p : OddSlot) (t : ℝ), t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
     ∀ X z : Vec 2, ∃ (K : ℕ) (Arr : Fin 2 → GenSem.CArr),
       ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g → ∀ c,
         firstSourceFlux D b j₀ Dm (G.level + 1) ρ N pc s₀ Cc0 t
-          ((nativeChain G.level p.1).recenter D X) z g 0 c = GenSem.applyArr K (Arr c) g 0 0
+          ((nativeChain G.level p.val).recenter D X) z g 0 c = GenSem.applyArr K (Arr c) g 0 0
 
 /-- **The symmetrized quiet Piola rule** of a stage presented by transfers and first sources:
 the Piola clause of the quiet transition after symmetrization in the derivative
@@ -338,8 +339,8 @@ theorem quietReanchorSym_of_presentation (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
     (hU : IsHistoryQuiet D Mtop G.level U) (hQC2 : QuietReanchors G P U)
     (hArr : FirstSourceArrayForm G P U) :
     ∀ (p q : OddSlot), p ≠ q → ∀ t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val →
       ∀ Y z : Vec 2, ∀ v u (γ : G.fam.Γ v u) r (A : DerivativeWord2 r),
         CycleComparison.Lift.wordSymmetrize (fun A' =>
           (D.kap G.level * D.eps G.level ^ (r - 1)) •
@@ -388,9 +389,9 @@ theorem quietReanchorSym_of_presentation (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
           ring
       _ = c := by rw [mul_inv_cancel₀ (pow_ne_zero _ hε), mul_one]
   set Lq := firstSourceFlux D b j₀ Dm (G.level + 1) ρ N pc s₀ Cc0 t ((nativeChain G.level
-    q.1).recenter D Y) z
+    q.val).recenter D Y) z
   set Lp := firstSourceFlux D b j₀ Dm (G.level + 1) ρ N pc s₀ Cc0 t
-    ((nativeChain G.level p.1).recenter D (renewalTransition D G.level p q Y)) z
+    ((nativeChain G.level p.val).recenter D (renewalTransition D G.level p q Y)) z
   have hLHS : ∀ A' : DerivativeWord2 r, (D.kap G.level * D.eps G.level ^ (r - 1)) •
       G.fam.flux q (G.actual q) v u γ (r + 1) A' t ((D.eps (G.level - 1))⁻¹ • Y) z =
       c • fluxCoeff Lq (r + 1) A' 0 := by
@@ -442,31 +443,32 @@ theorem quietReanchorSym_of_presentation (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
       (mul_ne_zero hlam (inv_ne_zero (mul_ne_zero hκ (pow_ne_zero _ hε))))
   obtain ⟨K, Arr, hK⟩ := hArr v u γ lam ρ s₀ N pc Cc0 hsrc p t ht htp
     (renewalTransition D G.level p q Y) z
-  have hSq : ∀ ch' w, contextStrain D G.level q.1 t ch' w = ch'.famStrain D t :=
+  have hSq : ∀ ch' w, contextStrain D G.level q.val t ch' w = ch'.famStrain D t :=
     fun ch' w => contextStrain_of_labelShear_zero D
-      (labelShear_eq_zero_of_quiet D hΛ hζ q.2 (hU.1 ht)) ch' w
-  have hSp : ∀ ch' w, contextStrain D G.level p.1 t ch' w = ch'.famStrain D t :=
+      (labelShear_eq_zero_of_quiet D hΛ hζ q.property (hU.1 ht)) ch' w
+  have hSp : ∀ ch' w, contextStrain D G.level p.val t ch' w = ch'.famStrain D t :=
     fun ch' w => contextStrain_of_labelShear_zero D
-      (labelShear_eq_zero_of_quiet D hΛ hζ p.2 (hU.1 ht)) ch' w
+      (labelShear_eq_zero_of_quiet D hΛ hζ p.property (hU.1 ht)) ch' w
   have hrel : ∀ k : ℤ, ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
-      (∀ θ, D.relDisp G.level p.1 (D.slotAnchor (G.level + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp G.level p.1 t (D.slotAnchor (G.level + 1) k) θ = 0) ∧
-      (∀ θ, D.relDisp G.level q.1 (D.slotAnchor (G.level + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp G.level q.1 t (D.slotAnchor (G.level + 1) k) θ = 0) := fun k hkt => by
+      (∀ θ, D.relDisp G.level p.val (D.slotAnchor (G.level + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp G.level p.val t (D.slotAnchor (G.level + 1) k) θ = 0) ∧
+      (∀ θ, D.relDisp G.level q.val (D.slotAnchor (G.level + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp G.level q.val t (D.slotAnchor (G.level + 1) k) θ = 0) := fun k hkt => by
     have hsk := slotAnchor_mem_availInterval D Mtop (G.level + 1) k
     have htk : t ∈ availInterval D Mtop (G.level + 1) k := mem_availInterval_of_ocCutoff D hΛ hkt
-    exact ⟨relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.2 hsk htk,
-      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.2 htk hsk,
-      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt q.2 hsk htk,
-      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt q.2 htk hsk⟩
+    exact ⟨relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.property hsk htk,
+      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.property htk hsk,
+      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt q.property hsk htk,
+      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt q.property htk hsk⟩
   have hL : ∀ n' ∈ insert 2 (Set.Icc 3 (N + 1)), ∀ k : ℤ, Odd k →
       ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 → ∀ f,
       diagLabelFlux D Dm (G.level + 1) ρ Cc0 k
-          (((nativeChain G.level p.1).recenter D (renewalTransition D G.level p q Y)).appendChild D
+          (((nativeChain G.level p.val).recenter D
+            (renewalTransition D G.level p q Y)).appendChild D
             k t z)
           n' t f =ᶠ[𝓝 0]
       diagLabelFlux D Dm (G.level + 1) ρ Cc0 k
-          (((nativeChain G.level q.1).recenter D Y).appendChild D k t z) n' t f := by
+          (((nativeChain G.level q.val).recenter D Y).appendChild D k t z) n' t f := by
     intro n' hn' k hk hkt f
     have h2 := hQC2 v u γ p q hpq t ht htp htq k hk hkt n' (by rw [hsrc]; exact hn') Y z f
     rw [hsrc] at h2
@@ -505,12 +507,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem quietMatching_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (S Q W : Set ℝ)
     (hΛ : 1 ≤ D.Λ) (hnat : G.IsNatural Mtop) (hQo : outputOverlapTimes D G.level ⊆ Q)
     (phase : ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ S ∪ Q →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (Y z z' : Vec 2),
         G.fam.flux p ch v u γ d I t Y z = G.fam.flux p ch v u γ d I t Y z')
     (piola : ∀ (p q : OddSlot), p ≠ q → ∀ t, t ∈ S ∪ Q →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val →
       ∀ Y z : Vec 2, ∀ v u (γ : G.fam.Γ v u) r (A : DerivativeWord2 r),
         (D.kap G.level * D.eps G.level ^ (r - 1)) •
             G.fam.flux q (G.actual q) v u γ (r + 1) A t ((D.eps (G.level - 1))⁻¹ • Y) z =
@@ -520,7 +522,7 @@ theorem quietMatching_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (S Q W
               p (G.actual p) v u γ d I t (renewalTransition D G.level p q Y) z) r A Y)
     (hT : G.IsSlotTransverse) : QuietMatchingOn G S W := by
   have hout (p : OddSlot) :
-      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1 := (hnat.1 p).2.1
+      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val := (hnat.1 p).2.1
   refine ⟨⟨naturalQuietAtlas G hnat W, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩
   · intro p q hpq hlabel hmeet
     exact ⟨hpq, hlabel, hmeet⟩
@@ -530,7 +532,7 @@ theorem quietMatching_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (S Q W
     rcases hctx with ⟨rfl, rfl⟩
     have hU : ∀ tY ∈ (naturalQuietTransition G hnat W p q).overlap, tY.1 ∈ S ∪ Q := by
       intro tY htY
-      exact Or.inr (hQo ⟨p.1, q.1, p.2, q.2, fun h => hpq.1 (Subtype.ext h),
+      exact Or.inr (hQo ⟨p.val, q.val, p.property, q.property, fun h => hpq.1 (Subtype.ext h),
         (hout p) ▸ htY.1.2, (hout q) ▸ htY.2⟩)
     refine ChartedFamily.isQuietTransition_of_wordwise
       (fun tY htY v u γ d I z z' => ?_) (fun tY htY z v u γ r A => ?_)
@@ -548,10 +550,10 @@ theorem quietMatching_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (S Q W
     by_cases hpk : p = k
     · subst p
       exact hT k c v u γ d I t ((hout k) ▸ ht.2) X z s
-    · have hpulse : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1 := by
+    · have hpulse : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val := by
         have hτ := Construction.Stream.ocTau_pos hΛ (α := D.α) (q := D.q) (m := G.level)
         constructor <;> linarith only [ht.1.1.1, ht.1.1.2, hτ]
-      have htQ : t ∈ Q := hQo ⟨p.1, k.1, p.2, k.2,
+      have htQ : t ∈ Q := hQo ⟨p.val, k.val, p.property, k.property,
         fun h => hpk (Subtype.ext h), (hout p) ▸ ht.2, hpulse⟩
       exact phase p c t (Or.inr htQ) ((hout p) ▸ ht.2) v u γ d I X _ _
   · intro p c v u γ d I t ht X z z'
@@ -578,12 +580,12 @@ presentation on the structural set alone (no slot transversality, no fast-indepe
 theorem quietAtlas_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (Q W : Set ℝ)
     (hnat : G.IsNatural Mtop) (hQo : outputOverlapTimes D G.level ⊆ Q)
     (phase : ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ Q →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (Y z z' : Vec 2),
         G.fam.flux p ch v u γ d I t Y z = G.fam.flux p ch v u γ d I t Y z')
     (piola : ∀ (p q : OddSlot), p ≠ q → ∀ t, t ∈ Q →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val →
       ∀ Y z : Vec 2, ∀ v u (γ : G.fam.Γ v u) r (A : DerivativeWord2 r),
         (D.kap G.level * D.eps G.level ^ (r - 1)) •
             G.fam.flux q (G.actual q) v u γ (r + 1) A t ((D.eps (G.level - 1))⁻¹ • Y) z =
@@ -601,7 +603,7 @@ theorem quietAtlas_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (Q W : Se
       (∀ p q (hpq : T.adjacent p q) c c', T.sameCtx p q hpq c c' →
         c = G.actual p ∧ c' = G.actual q) := by
   have hout (p : OddSlot) :
-      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1 := (hnat.1 p).2.1
+      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val := (hnat.1 p).2.1
   refine ⟨naturalQuietAtlas G hnat W, ?_, ?_, ?_, ?_, ?_⟩
   · intro p q hpq hlabel hmeet
     exact ⟨hpq, hlabel, hmeet⟩
@@ -611,7 +613,7 @@ theorem quietAtlas_of_local (G : GenStage D hr Dm b j₀) (Mtop : ℕ) (Q W : Se
     rcases hctx with ⟨rfl, rfl⟩
     have hU : ∀ tY ∈ (naturalQuietTransition G hnat W p q).overlap, tY.1 ∈ Q := by
       intro tY htY
-      exact hQo ⟨p.1, q.1, p.2, q.2, fun h => hpq.1 (Subtype.ext h),
+      exact hQo ⟨p.val, q.val, p.property, q.property, fun h => hpq.1 (Subtype.ext h),
         (hout p) ▸ htY.1.2, (hout q) ▸ htY.2⟩
     refine ChartedFamily.isQuietTransition_of_wordwise
       (fun tY htY v u γ d I z z' => ?_) (fun tY htY z v u γ r A => ?_)
@@ -759,17 +761,19 @@ theorem quietHistoryPreservation_of_allTransfer_core (hΛ : 1 ≤ D.Λ) (hζ : I
   swap
   · rw [G.fam.flux_zero p ch v u γ d I hd, G.fam.flux_zero p ch' v u γ d I hd]
   obtain ⟨lam, order, fop, hsrc⟩ := hall v u γ
-  have hl : ch.1.WellSlotted := ch.2.2.2.1
-  have hl' : ch'.1.WellSlotted := ch'.2.2.2.1
-  have hanc : (ch.1.geom D).2.2 = (ch'.1.geom D).2.2 := by
-    rw [geom_anchor D ch.1 hl, geom_anchor D ch'.1 hl', ch.2.1, ch.2.2.2.2.1, ch'.2.1,
-      ch'.2.2.2.2.1]
-  have hh := (histEq_iff_sameHistory D ch.1 ch'.1 hanc).mpr hsame
+  have hl : ch.val.WellSlotted := ch.property.2.2.1
+  have hl' : ch'.val.WellSlotted := ch'.property.2.2.1
+  have hanc : (ch.val.geom D).2.2 = (ch'.val.geom D).2.2 := by
+    rw [geom_anchor D ch.val hl, geom_anchor D ch'.val hl', ch.property.1,
+      ch.property.2.2.2.1, ch'.property.1,
+      ch'.property.2.2.2.1]
+  have hh := (histEq_iff_sameHistory D ch.val ch'.val hanc).mpr hsame
   have htend : Tendsto (fun Y : Vec 2 => D.eps (G.level - 1) • Y) (𝓝 0) (𝓝 0) := by
     have := (continuous_const_smul (D.eps (G.level - 1))).tendsto (0 : Vec 2)
     rwa [smul_zero] at this
-  have hev := (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.1 ch.2)).and
-    (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.1 ch'.2))
+  have hev := (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.val
+    ch.property)).and
+    (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.val ch'.property))
   have hF' := hF v u γ 0 (by rw [hsrc]; rfl)
   rw [hsrc] at hF'
   simp only [QuietSource.finer] at hF'
@@ -864,13 +868,13 @@ theorem natural_quietTransition_sum_of_presentation
   have sym := quietReanchorSym_of_presentation hΛ hζ hb G P Mtop (S ∪ ocTrimmedQuiet D G.level)
     hi hj hnat (hS.union hQ) hQC2 hArr
   have hout (p : OddSlot) :
-      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1 := (hnat.1 p).2.1
+      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val := (hnat.1 p).2.1
   intro p q hpq c c' hctx
   rcases hctx with ⟨rfl, rfl⟩
   have hU : ∀ tY ∈ (naturalQuietTransition G hnat W p q).overlap,
       tY.1 ∈ S ∪ ocTrimmedQuiet D G.level := by
     intro tY htY
-    exact Or.inr (hQo ⟨p.1, q.1, p.2, q.2, fun h => hpq.1 (Subtype.ext h),
+    exact Or.inr (hQo ⟨p.val, q.val, p.property, q.property, fun h => hpq.1 (Subtype.ext h),
       (hout p) ▸ htY.1.2, (hout q) ▸ htY.2⟩)
   refine ⟨fun tY htY v u γ d I z z' => ⟨phase p (G.actual p) tY.1 (hU tY htY)
       ((hout p) ▸ htY.1.2) v u γ d I _ z z', phase q (G.actual q) tY.1 (hU tY htY)
@@ -895,7 +899,7 @@ theorem quietMatching_of_natural_quiet
   have phase := quietPhaseTransfer_of_source hsource G P Mtop (S ∪ ocTrimmedQuiet D G.level) hΛ hζ
     (hS.union hQ) hQC1
   have hout (p : OddSlot) :
-      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1 := (hnat.1 p).2.1
+      (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val := (hnat.1 p).2.1
   refine ⟨⟨naturalQuietAtlas G hnat W, fun p q hpq hlabel hmeet => ⟨hpq, hlabel, hmeet⟩,
     fun p q hpq t ht Y => ht, hquiet, fun p q hpq hmeet => ⟨rfl, rfl⟩,
     fun p q hpq c c' hctx => hctx⟩, ?_, ?_⟩
@@ -903,10 +907,10 @@ theorem quietMatching_of_natural_quiet
     by_cases hpk : p = k
     · subst p
       exact hT k c v u γ d I t ((hout k) ▸ ht.2) X z s
-    · have hpulse : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1 := by
+    · have hpulse : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val := by
         have hτ := Construction.Stream.ocTau_pos hΛ (α := D.α) (q := D.q) (m := G.level)
         constructor <;> linarith only [ht.1.1.1, ht.1.1.2, hτ]
-      have htQ : t ∈ ocTrimmedQuiet D G.level := hQo ⟨p.1, k.1, p.2, k.2,
+      have htQ : t ∈ ocTrimmedQuiet D G.level := hQo ⟨p.val, k.val, p.property, k.property,
         fun h => hpk (Subtype.ext h), (hout p) ▸ ht.2, hpulse⟩
       exact phase p c t (Or.inr htQ) ((hout p) ▸ ht.2) v u γ d I X _ _
   · intro p c v u γ d I t ht X z z'

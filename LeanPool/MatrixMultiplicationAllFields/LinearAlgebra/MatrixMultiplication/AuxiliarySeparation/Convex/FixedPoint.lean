@@ -71,7 +71,7 @@ theorem exists_approximate_fixedPoint_of_weights
   have hb : Continuous b := by
     apply Continuous.subtype_mk
     exact continuous_finsetSum _ fun j _ =>
-      ((continuous_apply j).comp continuous_subtype_val).smul continuous_const
+      ((continuous_apply j).comp continuous_subtypeVal).smul continuous_const
   let q : K → D := fun x => ⟨fun j => w j x, (fun j => hw0 j x), hw1 x⟩
   have hq : Continuous q := by
     exact (continuous_pi fun j => (w j).continuous).subtype_mk _
@@ -120,7 +120,7 @@ theorem exists_finite_partition_weights {I : Type*} {K : Set (I → ℝ)}
     apply isOpen_biInter_finset
     intro i hi
     exact isOpen_lt
-      (continuous_const.sub ((continuous_apply i).comp continuous_subtype_val)).abs continuous_const
+      (continuous_const.sub ((continuous_apply i).comp continuous_subtypeVal)).abs continuous_const
   have hUc : (univ : Set K) ⊆ ⋃ a, U a := by
     intro x hx
     refine mem_iUnion.mpr ⟨x, ?_⟩
@@ -173,7 +173,7 @@ theorem compact_approx_limit {I : Type*} {K : Set (I → ℝ)}
   have hclosed (p : I × {ε : ℝ // 0 < ε}) : IsClosed (C p) := by
     exact isClosed_le
       (((continuous_apply p.1).comp hf).sub
-        ((continuous_apply p.1).comp continuous_subtype_val)).abs continuous_const
+        ((continuous_apply p.1).comp continuous_subtypeVal)).abs continuous_const
   have hfinite (s : Finset (I × {ε : ℝ // 0 < ε})) :
       (⋂ p ∈ s, C p).Nonempty := by
     let es : Finset ℝ := insert 1 (s.image fun p => p.2.val)
@@ -217,7 +217,7 @@ theorem compact_convex_fixedPoint {I : Type*} {K : Set (I → ℝ)}
       (fun j x => hw0 x j) hw1 s ε
       (fun x j hj i hi => (hwa x j hj i hi).le)
   obtain ⟨x, hx⟩ := compact_approx_limit hKcompact hKne
-    (fun x => (f x).val) (continuous_subtype_val.comp f.continuous) happrox
+    (fun x => (f x).val) (continuous_subtypeVal.comp f.continuous) happrox
   exact ⟨x, Subtype.ext hx⟩
 
 /-- An unbundled form of the product-space fixed-point theorem. -/

@@ -39,12 +39,12 @@ displacement along both prefixes and every bounded outgoing displacement along t
 suffix, and points `a₂ = Q_{k₂}`, `a₁ = γ_{k₁}` on the last approaches from distance `A S` reach
 every point `x` within `R S` of `z` at the cost `q·(x − z)` above their cost to the switch. -/
 theorem exists_common_support_at_switch (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (K : ℕ) (A₀ a κ : ℝ) (hA₀ : 0 < A₀) (ha : 0 < a) (hκ : 0 < κ) :
     ∃ β : ℝ, 0 < β ∧ ∀ R : ℝ, 1 ≤ R → ∃ Cr : ℝ, 0 < Cr ∧ ∀ A θ Λ : ℝ, 2 ≤ A → 0 < θ → 2 ≤ Λ →
     ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧ ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
-      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      2 ≤ n → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -56,16 +56,16 @@ theorem exists_common_support_at_switch (μ : PtNorm 1) (hC1 : IsC1HolderOnCircl
       let z' := Q.getVert (r + 1)
       D₀ * S ≤ (z.1 : ℝ) →
       (∀ x ∈ stripCompareBox z 1, PowRegularFrom μ n x K A₀ a (Real.sqrt S) ω) →
-      ∃ q : Pt 1, (∀ v : Pt 1, inner ℝ q v ≤ μ.1 v) ∧
+      ∃ q : Pt 1, (∀ v : Pt 1, inner ℝ q v ≤ μ.val v) ∧
         ((n : ℝ) - (z.1 : ℝ) ≤ Λ * S → β ≤ q.fst) ∧ ‖q‖ ≤ 1 / β ∧
         (∀ k : ℕ, k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point z - point (Q.getVert k)) - inner ℝ q (point z - point (Q.getVert k)) ≤
+          μ.val (point z - point (Q.getVert k)) - inner ℝ q (point z - point (Q.getVert k)) ≤
             θ * S) ∧
         (∀ k : ℕ, k ≤ γ.length → ‖point (γ.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point z' - point (γ.getVert k)) - inner ℝ q (point z' - point (γ.getVert k)) ≤
+          μ.val (point z' - point (γ.getVert k)) - inner ℝ q (point z' - point (γ.getVert k)) ≤
             θ * S) ∧
         (∀ k : ℕ, k ≤ γ'.length → ‖point (γ'.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point (γ'.getVert k) - point z) - inner ℝ q (point (γ'.getVert k) - point z) ≤
+          μ.val (point (γ'.getVert k) - point z) - inner ℝ q (point (γ'.getVert k) - point z) ≤
             θ * S) ∧
         (∃ k₂ : ℕ, k₂ ≤ r ∧ (A - 1) * S ≤ ‖point (Q.getVert k₂) - point z‖ ∧
           (∀ k : ℕ, k₂ ≤ k → k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ (A + 1) * S) ∧
@@ -152,18 +152,18 @@ theorem exists_common_support_at_switch (μ : PtNorm 1) (hC1 : IsC1HolderOnCircl
   obtain ⟨w, hw, hwfst, hpreQ, hpreP, hpostQ⟩ :
       ∃ w : Pt 1, w ≠ 0 ∧
         ((n : ℝ) - (z.1 : ℝ) ≤ Λ * S → β ≤
-          fderiv ℝ (fun v => μ.1 v) w (pt2 1 0)) ∧
+          fderiv ℝ (fun v => μ.val v) w (pt2 1 0)) ∧
         (∀ k, k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point z - point (Q.getVert k)) -
-            fderiv ℝ (fun v => μ.1 v) w (point z - point (Q.getVert k)) ≤ ε * S) ∧
+          μ.val (point z - point (Q.getVert k)) -
+            fderiv ℝ (fun v => μ.val v) w (point z - point (Q.getVert k)) ≤ ε * S) ∧
         (∀ k, k ≤ s → ‖point (P.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point (P.getVert s) - point (P.getVert k)) -
-            fderiv ℝ (fun v => μ.1 v) w (point (P.getVert s) - point (P.getVert k)) ≤ ε * S) ∧
+          μ.val (point (P.getVert s) - point (P.getVert k)) -
+            fderiv ℝ (fun v => μ.val v) w (point (P.getVert s) - point (P.getVert k)) ≤ ε * S) ∧
         (∀ k, r ≤ k → ‖point (Q.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point (Q.getVert k) - point z) -
-            fderiv ℝ (fun v => μ.1 v) w (point (Q.getVert k) - point z) ≤ ε * S) := by
+          μ.val (point (Q.getVert k) - point z) -
+            fderiv ℝ (fun v => μ.val v) w (point (Q.getVert k) - point z) ≤ ε * S) := by
     by_cases hface : (n : ℝ) - (z.1 : ℝ) ≤ Λ * S
-    · have hp' : |p| ≤ μ.1 (pt2 0 1) - κ := by linarith only [hp, hκ]
+    · have hp' : |p| ≤ μ.val (pt2 0 1) - κ := by linarith only [hp, hκ]
       obtain ⟨⟨t, htp⟩, ht⟩ := hslope p hp'
       have hM : Mt ≤ S := ((le_max_right Mi _).trans (le_max_right Mr _)).trans hMS
       have hN : Nt * S ≤ (n : ℝ) := (mul_le_mul_of_nonneg_right
@@ -186,12 +186,12 @@ theorem exists_common_support_at_switch (μ : PtNorm 1) (hC1 : IsC1HolderOnCircl
       obtain ⟨w, hw, hpreQ, hpreP, hpostQ⟩ := hibound Q P hM hN hr
         ((le_mul_of_one_le_left hS₀ hA₁).trans hAS) hface' hPstep hshared hreg hQnear hPnear
       exact ⟨w, hw, fun hh => (hface hh).elim, hpreQ, hpreP, hpostQ⟩
-  let D := fderiv ℝ (fun v => μ.1 v) w
+  let D := fderiv ℝ (fun v => μ.val v) w
   let q := pt2 (D (pt2 1 0)) (D (pt2 0 1))
   have hD := fderiv_apply_le_norm μ hw (hC1.1 _ hw)
   have he (v : Pt 1) : inner ℝ q v = D v := cone_support_coordinates D v
   have hpreγ (k : ℕ) (hk : k ≤ γ.length) (hkA : ‖point (γ.getVert k) - point z‖ ≤ A * S) :
-      μ.1 (point z' - point (γ.getVert k)) - D (point z' - point (γ.getVert k)) ≤ ε * S := by
+      μ.val (point z' - point (γ.getVert k)) - D (point z' - point (γ.getVert k)) ≤ ε * S := by
     have hh := hpreP k hk (by rwa [hPpre k hk])
     rwa [hPcut, hPpre k hk] at hh
   have hεθ := mul_le_mul_of_nonneg_right (min_le_left θ δ) hS₀

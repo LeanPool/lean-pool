@@ -282,62 +282,6 @@ theorem pressureUTensor_source_data_of_memLp_three
       dsimp [F]
       fun_prop
     exact (hF.measurable.comp_aemeasurable humeas'.aemeasurable).aestronglyMeasurable
-  have hU32 (i j : Fin 3) : MemLp
-      (fun y => pressureUTensor u c (y, s) i j)
-      (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
-    apply hmajor.of_le (hUmeas i j)
-    filter_upwards [] with y
-    have hui : |u (y, s) i| ≤ gu y := by
-      simpa [gu, vec3EuclideanNorm, vecEuclideanNorm, vecNormSq, vecDot, pow_two] using
-        abs_apply_le_vecEuclideanNorm (u (y, s)) i
-    have huj : |u (y, s) j| ≤ gu y := by
-      simpa [gu, vec3EuclideanNorm, vecEuclideanNorm, vecNormSq, vecDot, pow_two] using
-        abs_apply_le_vecEuclideanNorm (u (y, s)) j
-    have hcj : |c s j| ≤ vec3EuclideanNorm (c s) := by
-      simpa [vec3EuclideanNorm, vecEuclideanNorm, vecNormSq, vecDot, pow_two] using
-        abs_apply_le_vecEuclideanNorm (c s) j
-    calc
-      ‖pressureUTensor u c (y, s) i j‖ =
-          |-(u (y, s) i * u (y, s) j) + c s j * u (y, s) i| := by
-        rw [Real.norm_eq_abs]
-        unfold pressureUTensor
-        apply congrArg abs
-        ring
-      _ ≤ |u (y, s) i * u (y, s) j| + |c s j * u (y, s) i| := by
-        simpa only [abs_neg] using
-          (abs_add_le (-(u (y, s) i * u (y, s) j))
-            (c s j * u (y, s) i))
-      _ ≤ gu y * (gu y + vec3EuclideanNorm (c s)) := by
-        rw [abs_mul, abs_mul]
-        nlinarith only [hui, huj, hcj, abs_nonneg (u (y, s) i),
-          abs_nonneg (u (y, s) j), abs_nonneg (c s j)]
-      _ = ‖gu y * (gu y + vec3EuclideanNorm (c s))‖ := by
-        rw [Real.norm_eq_abs, abs_mul,
-          abs_of_nonneg (vec3EuclideanNorm_nonneg _),
-          abs_of_nonneg (add_nonneg (vec3EuclideanNorm_nonneg _)
-            (vec3EuclideanNorm_nonneg _))]
-  have hηmeas' : AEStronglyMeasurable η μ :=
-    hηmeas.mono_measure Measure.restrict_le_self
-  have hGμ (i j : Fin 3) : MemLp
-      (fun y => η y * pressureUTensor u c (y, s) i j)
-      (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
-    apply (hU32 i j).of_le_mul (hηmeas'.mul (hUmeas i j))
-    on_goal 1 => filter_upwards [] with y
-    change |η y * pressureUTensor u c (y, s) i j| ≤
-      1 * ‖pressureUTensor u c (y, s) i j‖
-    rw [abs_mul, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_right (hηbound y) (abs_nonneg _)
-  have hGc : ∀ i j : Fin 3, HasCompactSupport
-      (fun y => η y * pressureUTensor u c (y, s) i j) := by
-    intro i j
-    exact hηc.mul_right
-  have hG : ∀ i j : Fin 3, MemLp
-      (fun y => η y * pressureUTensor u c (y, s) i j)
-      (ENNReal.ofReal (3 / 2 : ℝ)) volume := by
-    intro i j
-    apply CKN.memLp_three_halves_of_restrict_of_tsupport_subset (hGμ i j)
-    exact (tsupport_mul_subset_left (f := η)
-      (g := fun y => pressureUTensor u c (y, s) i j)).trans hηsupport
   have hpnormmeas : AEStronglyMeasurable
       (fun y => pressureUTensorNorm u c s y) μ := by
     let F : Vec3 → ℝ := fun v => Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3,
@@ -369,6 +313,36 @@ theorem pressureUTensor_source_data_of_memLp_three
         rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg
           (vec3EuclideanNorm_nonneg _) (add_nonneg
             (vec3EuclideanNorm_nonneg _) (vec3EuclideanNorm_nonneg _)))]
+  have hU32 (i j : Fin 3) : MemLp
+      (fun y => pressureUTensor u c (y, s) i j)
+      (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
+    apply hUnorm.of_le (hUmeas i j)
+    exact Eventually.of_forall fun y => by
+      have hnorm : 0 ≤ pressureUTensorNorm u c s y := Real.sqrt_nonneg _
+      rw [Real.norm_eq_abs, Real.norm_of_nonneg hnorm]
+      exact pressure_component_abs_le_utensorNorm u c s y i j
+  have hηmeas' : AEStronglyMeasurable η μ :=
+    hηmeas.mono_measure Measure.restrict_le_self
+  have hGμ (i j : Fin 3) : MemLp
+      (fun y => η y * pressureUTensor u c (y, s) i j)
+      (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
+    apply (hU32 i j).of_le_mul (hηmeas'.mul (hUmeas i j))
+    on_goal 1 => filter_upwards [] with y
+    change |η y * pressureUTensor u c (y, s) i j| ≤
+      1 * ‖pressureUTensor u c (y, s) i j‖
+    rw [abs_mul, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_right (hηbound y) (abs_nonneg _)
+  have hGc : ∀ i j : Fin 3, HasCompactSupport
+      (fun y => η y * pressureUTensor u c (y, s) i j) := by
+    intro i j
+    exact hηc.mul_right
+  have hG : ∀ i j : Fin 3, MemLp
+      (fun y => η y * pressureUTensor u c (y, s) i j)
+      (ENNReal.ofReal (3 / 2 : ℝ)) volume := by
+    intro i j
+    apply CKN.memLp_three_halves_of_restrict_of_tsupport_subset (hGμ i j)
+    exact (tsupport_mul_subset_left (f := η)
+      (g := fun y => pressureUTensor u c (y, s) i j)).trans hηsupport
   have hpower : lpNorm (fun y => pressureUTensorNorm u c s y)
       (ENNReal.ofReal (3 / 2 : ℝ)) μ ≤
       (∫ y in B, pressureUTensorNorm u c s y ^ (3 / 2 : ℝ)) ^ (2 / 3 : ℝ) := by

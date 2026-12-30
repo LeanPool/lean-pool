@@ -36,7 +36,7 @@ open CurvatureVariance CurvatureVariance.Infra.FPP
 @[expose] def powRateShape (μ : PtNorm 1) (S : Finset (Vertex 1)) (s : ℝ)
     (ω : Config 1) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, ‖point y - point x‖ ≤ 4 * s →
-    |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ s ^ (3 / 4 : ℝ)
+    |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ s ^ (3 / 4 : ℝ)
 
 /-- The initial event retains an actual minimizer and its finite box tests. -/
 @[expose] def powRateGeodesics (μ : PtNorm 1) (S : Finset (Vertex 1)) (s : ℝ)
@@ -55,7 +55,7 @@ private theorem powRateGeodesics_measurable (μ : PtNorm 1) (S : Finset (Vertex 
       MeasurableSet.iInter fun y => MeasurableSet.iInter fun _ =>
         MeasurableSet.iInter fun _ => measurableSet_le
           (continuous_abs.measurable.comp ((measurable_passageTime x y).coe_nnreal_real.sub
-            (measurable_const (a := μ.1 (point y - point x))))) measurable_const
+            (measurable_const (a := μ.val (point y - point x))))) measurable_const
   have hpaths : MeasurableSet (⋃ γ : (latticeGraph 1).Walk 0 w,
       {ω | γ.IsPath ∧ walkCost ω γ = passageTime ω 0 w ∧ (γ.length : ℝ) ≤ length ∧
         heavy ≤ (heavyCount v ω γ : ℝ) ∧ (walkCost ω γ : ℝ) ≤ cost}) := by
@@ -153,7 +153,7 @@ private theorem powRate_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure
   filter_upwards [powRate_local_threshold A B hA hB] with s hs S
   let Bad (x y : Vertex 1) :=
     {ω : Config 1 | ‖point y - point x‖ ≤ 4 * s ∧ s ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   have hs₀ : 0 < s := by linarith only [hs.1]
   have hs₁ : 1 ≤ s := by linarith only [hs.1]
   have hpair (x y : Vertex 1) : P (Bad x y) ≤ ENNReal.ofReal (Real.exp (-(s ^ (1 / 4 : ℝ)))) := by
@@ -188,7 +188,7 @@ private theorem powRate_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       norm_num
     have hlog : Real.log (2 + d) ≤ Real.log (6 * s) :=
       Real.log_le_log (by dsimp [d]; positivity) (by linarith only [hω.1, hs₁])
-    have hmean' : |(∫ ξ, (passageTime ξ x y : ℝ) ∂P) - μ.1 (point y - point x)| ≤
+    have hmean' : |(∫ ξ, (passageTime ξ x y : ℝ) ∂P) - μ.val (point y - point x)| ≤
         B * (2 * Real.sqrt s) * Real.log (6 * s) := by
       rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
       have hh := mul_le_mul (mul_le_mul_of_nonneg_left hsqrt hB.le) hlog
@@ -196,7 +196,7 @@ private theorem powRate_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure
           2 + d)) (by positivity)
       linarith only [hh, hhi]
     have htri := abs_sub_le (passageTime ω x y : ℝ)
-      (∫ ξ, (passageTime ξ x y : ℝ) ∂P) (μ.1 (point y - point x))
+      (∫ ξ, (passageTime ξ x y : ℝ) ∂P) (μ.val (point y - point x))
     have ht := mul_le_mul_of_nonneg_left (add_le_add_right hsqrt' V) hA.le
     exact lt_of_not_ge (fun hh => (not_lt_of_ge (by
       linarith only [htri, hmean', ht, hs.2, hh] : _ ≤ s ^ (3 / 4 : ℝ))) hω.2)
@@ -257,7 +257,7 @@ theorem powRate_exists_initial_event
         (2 : ℝ≥0∞)⁻¹ ≤
           P (powRateGeodesics μ (stripCompareBox 0 ⌈C * s ^ (5 : ℕ)⌉₊) s w v
             (C * s ^ (5 : ℕ)) (θ * s ^ (5 : ℕ))
-            (μ.1 (point w) + (s ^ (5 : ℕ)) ^ (3 / 5 : ℝ))) := by
+            (μ.val (point w) + (s ^ (5 : ℕ)) ^ (3 / 5 : ℝ))) := by
   have hW := assumptionW_of_atom_lt_half F hexp hatom
   obtain ⟨v, hv, _, θ, c, K, hθ, hc, hK, hsc⟩ :=
     exists_strictComparison_of_atom_lt_half F hexp hatom
@@ -287,7 +287,7 @@ theorem powRate_exists_initial_event
     linarith
   have hB := (hsc P hP).2.2 w hw
   let E := ∫ ω, (passageTime ω 0 w : ℝ) ∂P
-  let τ := μ.1 (point w) + n ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + n ^ (3 / 5 : ℝ)
   let A := {ω | ∃ γ : (latticeGraph 1).Walk 0 w, γ.IsPath ∧
       walkCost ω γ = passageTime ω 0 w ∧
       (K * ‖point w‖ < γ.length ∨ (heavyCount v ω γ : ℝ) < θ * ‖point w‖)}

@@ -52,7 +52,7 @@ local notation "V(" P ")" => (Problem.testSubmodule P Ω p)
 noncomputable abbrev SmoothedMeasure (P : Problem) (μ : SignedMeasure ↥(P.carrier Ω))
     (h : ℝ) (hh : 0 < h) : SignedMeasure ↥(P.carrier Ω) :=
   (volume.comap (Subtype.val : ↥(P.carrier Ω) → X)).withDensityᵥ
-    (fun x => (smoothMeasureDiscretization Ω hΩb h hh).1 P μ (x : X))
+    (fun x => (smoothMeasureDiscretization Ω hΩb h hh).val P μ (x : X))
 
 /-- The prescribed trace or zero mean of an energy solution. -/
 def EnergyNormalized (P : Problem) (g : PrescribedTrace P Ω hΩb hΩL p) (U : W) : Prop :=
@@ -354,7 +354,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
   let : IsFiniteMeasure m := ⟨by
     change (volume.comap (Subtype.val : ↥(P.carrier Ω) → X)) Set.univ < ⊤
     rw [Measure.comap_apply _ Subtype.val_injective
-      (fun s hs => (MeasurableEmbedding.subtype_coe hcarrier).measurableSet_image' hs) _
+      (fun s hs => (MeasurableEmbedding.subtypeVal hcarrier).measurableSet_image' hs) _
           MeasurableSet.univ]
     rw [Set.image_univ, Subtype.range_coe]
     exact (measure_mono (carrier_subset_closure P Ω)).trans_lt hΩb.isCompact_closure.measure_lt_top⟩
@@ -362,7 +362,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
   obtain ⟨B, hB⟩ := hf.continuous.bounded_above_of_compact_support hfc
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   have hfint : Integrable (fun x : P.carrier Ω => f x) m :=
-    Integrable.of_bound (hf.continuous.comp continuous_subtype_val).aestronglyMeasurable
+    Integrable.of_bound (hf.continuous.comp continuous_subtypeVal).aestronglyMeasurable
       B (ae_of_all _ fun x => hB x)
   have hrestrict (ψ : X → ℝ) :
       (∫ x in P.carrier Ω, f x * ψ x) = ∫ x, f x * ψ x ∂mΩ := by
@@ -383,8 +383,8 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
     obtain ⟨Bφ, hBφ⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn
         hφd.continuous.continuousOn
     have hφcm : Measurable (fun x : P.carrier Ω => φ x) :=
-      (hφd.continuous.comp continuous_subtype_val).measurable
-    have hφb (x : P.carrier Ω) : ‖φ x‖ ≤ Bφ := hBφ x (carrier_subset_closure P Ω x.2)
+      (hφd.continuous.comp continuous_subtypeVal).measurable
+    have hφb (x : P.carrier Ω) : ‖φ x‖ ≤ Bφ := hBφ x (carrier_subset_closure P Ω x.property)
     refine ⟨w, hw, Integrable.of_bound hφcm.aestronglyMeasurable Bφ (ae_of_all _ hφb), ?_⟩
     rw [signed_density_integral hfint hφcm hφb]
     have hcomp := integral_subtype_comap (μ := volume) hcarrier (fun x => f x * φ x)
@@ -640,7 +640,7 @@ private theorem weak_difference_limit (hp : 2 < p) (P : Problem)
   obtain ⟨w, k, hk, hweak⟩ := @exists_weakly_convergent_subseq ↥S
     inferInstance inferInstance href v hbound
   let Z : S →L[ℝ] V(P) :=
-    { toLinearMap := Submodule.inclusion hSV, cont := continuous_subtype_val.subtype_mk _ }
+    { toLinearMap := Submodule.inclusion hSV, cont := continuous_subtypeVal.subtype_mk _ }
   have ha₁ := strong_L1_of_representatives
     (by simpa using hmem₁.1 : MemLp u₁ 1 mΩ) (fun j => hA (U₁ j)) hv₁
   have ha₂ := strong_L1_of_representatives
@@ -653,7 +653,7 @@ private theorem weak_difference_limit (hp : 2 < p) (P : Problem)
     (((ha₁.sub ha₂).comp hk.tendsto_atTop).congr fun j => (A.map_sub _ _).symm)
   have hvb := weak_image_eq (B.comp S.subtypeL) hweak
     (((hb₁.sub hb₂).comp hk.tendsto_atTop).congr fun j => (B.map_sub _ _).symm)
-  refine ⟨Z w, k, hk, (hSiff _).1 w.2, ?_, ?_, fun j => Z (v (k j)), fun _ => rfl,
+  refine ⟨Z w, k, hk, (hSiff _).1 w.property, ?_, ?_, fun j => Z (v (k j)), fun _ => rfl,
     fun L => hweak (L.comp Z)⟩
   · refine (hA (w : W)).symm.trans ?_
     rw [show A (w : W) = _ from hva]
@@ -1001,7 +1001,8 @@ theorem step2 (hΩc : IsConnected (Ω : Set X))
         (hx z z₁ z₂).2⟩
   let Z₁ := smoothedEnergyFamily Ω hΩb hΩL p hΩc hp hpn _ _ hνb hνΛb b hb.1 hbg P μ (ℒ + L₁) g hbal₁
   let Z₂ := smoothedEnergyFamily Ω hΩb hΩL p hΩc hp hpn _ _ hνb hνΛb b hb.1 hbg P μ (ℒ + L₂) g hbal₂
-  exact ⟨fun W₁ W₂ hW₁ hW₂ => (hcompare W₁ W₂ hW₁ hW₂).1, (hcompare Z₁.1 Z₂.1 Z₁.2.1 Z₂.2.1).2⟩
+  exact ⟨fun W₁ W₂ hW₁ hW₂ => (hcompare W₁ W₂ hW₁ hW₂).1,
+      (hcompare Z₁.val Z₂.val Z₁.property.1 Z₂.property.1).2⟩
 
 end PLaplace.Paper.mainprop
 

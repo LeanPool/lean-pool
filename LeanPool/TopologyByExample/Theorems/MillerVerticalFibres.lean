@@ -46,8 +46,8 @@ def verticalPoint (x : cantorSet) (y : VerticalHeight) : carrier :=
 theorem continuous_verticalPoint :
     Continuous (fun p : cantorSet × VerticalHeight ↦ verticalPoint p.1 p.2) := by
   apply Continuous.subtype_mk
-  exact (continuous_subtype_val.comp continuous_fst).prodMk
-    (continuous_subtype_val.comp continuous_snd)
+  exact (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp continuous_snd)
 
 /-- Any point of the carrier in the retained vertical band has a Cantor horizontal coordinate. -/
 theorem fst_mem_cantorSet {p : ℝ × ℝ} (hp : p ∈ carrier)
@@ -105,7 +105,7 @@ theorem isOpen_verticalStrip {U : Set cantorSet} (hU : IsOpen U) :
       refine ⟨(⟨p.val.1, hC⟩, ⟨p.val.2, ⟨hy.1.le, hy.2.le⟩⟩), ⟨hx, hy⟩, ?_⟩
       exact Subtype.ext (Prod.eta p.val)
   rw [he]
-  exact (hV.preimage (continuous_fst.comp continuous_subtype_val)).inter
-    (isOpen_Ioo.preimage (continuous_snd.comp continuous_subtype_val))
+  exact (hV.preimage (continuous_fst.comp continuous_subtypeVal)).inter
+    (isOpen_Ioo.preimage (continuous_snd.comp continuous_subtypeVal))
 
 end TopologyByExample.MillerPlane

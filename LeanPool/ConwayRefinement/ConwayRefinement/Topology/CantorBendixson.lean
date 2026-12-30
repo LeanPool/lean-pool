@@ -52,7 +52,7 @@ theorem cantorBendixson_add_one (s : Closeds X) (o : Ordinal.{w}) :
   exact supTransfiniteIterate_succ_of_not_isMax (I := (Closeds X)ᵒᵈ) derived s (not_isMax o)
 
 theorem cantorBendixson_limit (s : Closeds X) (o : Ordinal.{w}) (ho : IsSuccLimit o) :
-    s.cantorBendixson o = ⨅ i : Iio o, s.cantorBendixson i.1 := by
+    s.cantorBendixson o = ⨅ i : Iio o, s.cantorBendixson i.val := by
   exact supTransfiniteIterate_limit (I := (Closeds X)ᵒᵈ) derived s ho
 
 theorem cantorBendixson_mono {s t : Closeds X} (hst : s ≤ t) (o : Ordinal.{w}) :
@@ -64,7 +64,7 @@ theorem cantorBendixson_mono {s t : Closeds X} (hst : s ≤ t) (o : Ordinal.{w})
     exact derivedSet_mono _ _ ih
   | limit o ho ih =>
     rw [cantorBendixson_limit _ _ ho, cantorBendixson_limit _ _ ho]
-    exact iInf_mono fun i ↦ ih i.1 i.2
+    exact iInf_mono fun i ↦ ih i.val i.property
 
 theorem cantorBendixson_antitone (s : Closeds X) :
     Antitone (s.cantorBendixson : Ordinal.{w} → Closeds X) :=
@@ -106,9 +106,9 @@ theorem IsClosedMap.cantorBendixson_image_subset [T1Space X] [T1Space Y]
   | limit o ho ih =>
     intro y hy
     rw [TopologicalSpace.Closeds.cantorBendixson_limit _ _ ho] at hy ⊢
-    have hymem : ∀ i : Iio o, y ∈ f '' (s.cantorBendixson i.1 : Set X) :=
-      fun i ↦ ih i.1 i.2 ((TopologicalSpace.Closeds.mem_iInf.mp hy) i)
-    let t (i : Iio o) : Set X := (f ⁻¹' {y}) ∩ (s.cantorBendixson i.1 : Set X)
+    have hymem : ∀ i : Iio o, y ∈ f '' (s.cantorBendixson i.val : Set X) :=
+      fun i ↦ ih i.val i.property ((TopologicalSpace.Closeds.mem_iInf.mp hy) i)
+    let t (i : Iio o) : Set X := (f ⁻¹' {y}) ∩ (s.cantorBendixson i.val : Set X)
     have htn (i : Iio o) : (t i).Nonempty := by
       obtain ⟨x, hx, hxy⟩ := hymem i
       exact ⟨x, hxy, hx⟩
@@ -173,14 +173,14 @@ theorem cantorBendixson_sup (s t : Closeds X) (o : Ordinal.{w}) :
       have hs : x ∉ s.cantorBendixson o := fun hh ↦ hnot (Or.inl hh)
       have ht : x ∉ t.cantorBendixson o := fun hh ↦ hnot (Or.inr hh)
       rw [cantorBendixson_limit _ _ ho] at hs ht
-      obtain ⟨i, hi⟩ : ∃ i : Iio o, x ∉ s.cantorBendixson i.1 := by
+      obtain ⟨i, hi⟩ : ∃ i : Iio o, x ∉ s.cantorBendixson i.val := by
         by_contra! hn
         exact hs (mem_iInf.mpr hn)
-      obtain ⟨j, hj⟩ : ∃ j : Iio o, x ∉ t.cantorBendixson j.1 := by
+      obtain ⟨j, hj⟩ : ∃ j : Iio o, x ∉ t.cantorBendixson j.val := by
         by_contra! hn
         exact ht (mem_iInf.mpr hn)
-      have hm := ih (max i.1 j.1) (max_lt i.2 j.2)
-        ((s ⊔ t).cantorBendixson_antitone (max_lt i.2 j.2).le hx)
+      have hm := ih (max i.val j.val) (max_lt i.property j.property)
+        ((s ⊔ t).cantorBendixson_antitone (max_lt i.property j.property).le hx)
       rcases hm with hm | hm
       · exact hi (s.cantorBendixson_antitone (le_max_left _ _) hm)
       · exact hj (t.cantorBendixson_antitone (le_max_right _ _) hm)

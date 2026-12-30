@@ -245,7 +245,7 @@ theorem late_bad_of_siteLambda_pos (μ : PtNorm 1) (t tq : ℝ) {L d n : ℕ} (h
     exact late_bad_of_disjoint_prefixes μ tq pr hL o.1 htime config A B pA pB qA qB rfl rfl hqA hqB
       (Set.disjoint_left.mpr fun e heA heB =>
         late_prefixes_edge_disjoint μ t L o.1 pr config b (fun J y => ha J o.1 hi₁ hi.le y)
-          hz hz' pA pB hpA hpB hvA hvB e.1 heA heB)
+          hz hz' pA pB hpA hpB hvA hvB e.val heA heB)
       s (hnear .A A ha' hQA) (hnear .B B hb' hQB)
   · have hy : siteY μ t L d pr ω o ≠ 0 := by
       intro hz

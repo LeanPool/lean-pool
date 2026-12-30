@@ -285,7 +285,7 @@ variable (S : Setup R)
 private theorem le_of_disj {I J : Ideal R} (hdisj : Disjoint (dOpen I) (dOpen J))
     (h : IsPatchAdherent (dOpen J) S.z) : I ≤ S.z.asIdeal := by
   by_contra hle
-  obtain ⟨t, htI, htz⟩ := IsConcreteLE.not_le_iff_exists.1 hle
+  obtain ⟨t, htI, htz⟩ := not_le_iff_exists_mem_notMem.1 hle
   obtain ⟨M, hM, htM⟩ := h.exists_of_notMem htz
   exact Set.disjoint_left.1 hdisj (mem_dOpen.2 fun hc => htM (hc htI)) hM
 
@@ -412,7 +412,7 @@ theorem ev_smul (r : R) (a : S.Mod) : S.ev (r • a) = (algebraMap R S.Res r) �
 /-! ### The generators vanish on their opens -/
 
 theorem vanishesAt_b₁ {M : PrimeSpectrum R} (hM : M ∈ dOpen S.I₁) : VanishesAt S.b₁ M := by
-  obtain ⟨r, hr, hrM⟩ := IsConcreteLE.not_le_iff_exists.1 (mem_dOpen.1 hM)
+  obtain ⟨r, hr, hrM⟩ := not_le_iff_exists_mem_notMem.1 (mem_dOpen.1 hM)
   refine ⟨r, hrM, ?_⟩
   have : r • S.b₁ = 0 := by
     rw [← S.q_smul]
@@ -422,7 +422,7 @@ theorem vanishesAt_b₁ {M : PrimeSpectrum R} (hM : M ∈ dOpen S.I₁) : Vanish
   exact Submodule.zero_mem _
 
 theorem vanishesAt_b₂ {M : PrimeSpectrum R} (hM : M ∈ dOpen S.I₂) : VanishesAt S.b₂ M := by
-  obtain ⟨r, hr, hrM⟩ := IsConcreteLE.not_le_iff_exists.1 (mem_dOpen.1 hM)
+  obtain ⟨r, hr, hrM⟩ := not_le_iff_exists_mem_notMem.1 (mem_dOpen.1 hM)
   refine ⟨r, hrM, ?_⟩
   have : r • S.b₂ = 0 := by
     rw [← S.q_smul]
@@ -433,7 +433,7 @@ theorem vanishesAt_b₂ {M : PrimeSpectrum R} (hM : M ∈ dOpen S.I₂) : Vanish
 
 theorem vanishesAt_b₁_add_b₂ {M : PrimeSpectrum R} (hM : M ∈ dOpen S.I₃) :
     VanishesAt (S.b₁ + S.b₂) M := by
-  obtain ⟨r, hr, hrM⟩ := IsConcreteLE.not_le_iff_exists.1 (mem_dOpen.1 hM)
+  obtain ⟨r, hr, hrM⟩ := not_le_iff_exists_mem_notMem.1 (mem_dOpen.1 hM)
   refine ⟨r, hrM, ?_⟩
   have : r • (S.b₁ + S.b₂) = 0 := by
     rw [smul_add, ← S.q_smul, ← S.q_smul, ← S.q_add]

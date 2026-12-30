@@ -81,7 +81,7 @@ def map : C(D.Space,M.Space) := by
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     unfold extend
     split
-    · exact (continuous_apply _).comp continuous_subtype_val
+    · exact (continuous_apply _).comp continuous_subtypeVal
     · exact continuous_const
   exact (M.continuous_chart t).comp cg
 

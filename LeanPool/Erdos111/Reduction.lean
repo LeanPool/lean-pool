@@ -240,7 +240,7 @@ theorem tendsto_of_isEmpty_coloring
       rw [Finset.disjoint_left]
       intro u hux huw
       obtain ⟨a, _, rfl⟩ := Finset.mem_map.1 huw
-      exact a.2 (Set.mem_biUnion hx hux)
+      exact a.property (Set.mem_biUnion hx hux)
     have hins : insert w 𝓕 ∈ 𝒮 := by
       refine ⟨Set.insert_subset hw h𝓕.1.1, ?_⟩
       rw [Set.pairwise_insert]
@@ -253,9 +253,10 @@ theorem tendsto_of_isEmpty_coloring
     rw [hempty] at hpos
     simp at hpos
   have : Uncountable 𝓕 := ⟨hF⟩
-  exact eventually_lt_h_of_uncountable K (fun x : 𝓕 => x.1.1) (fun x => x.1.2)
-    (fun x y hxy => h𝓕.1.2 x.2 y.2 (Subtype.coe_ne_coe.2 hxy)) (fun x => (h𝓕.1.1 x.2).1)
-    (fun x => (h𝓕.1.1 x.2).2.1) (fun x => (h𝓕.1.1 x.2).2.2)
+  exact eventually_lt_h_of_uncountable K (fun x : 𝓕 => x.val.1) (fun x => x.val.2)
+    (fun x y hxy => h𝓕.1.2 x.property y.property (Subtype.coe_ne_coe.2 hxy))
+    (fun x => (h𝓕.1.1 x.property).1) (fun x => (h𝓕.1.1 x.property).2.1)
+    (fun x => (h𝓕.1.1 x.property).2.2)
 
 /-- A graph of chromatic number `ℵ₁` is not countably colorable. -/
 theorem isEmpty_coloring_of_chromaticCardinal {G : SimpleGraph V}

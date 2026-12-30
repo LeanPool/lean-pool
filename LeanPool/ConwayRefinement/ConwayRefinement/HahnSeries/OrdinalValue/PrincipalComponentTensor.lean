@@ -69,7 +69,7 @@ private def degreeLayerTruncationAtRepresentative (alpha : NatOrdinal) (g : ℝ)
       map_add' := ?_ }
   · rw [wOrder.mem_filtrationLE_iff,
       ordinalValueDegreeValuation_apply]
-    have hbDegree := (wDegree.mem_filtrationLE_iff alpha (b : Series K)).mp b.2
+    have hbDegree := (wDegree.mem_filtrationLE_iff alpha (b : Series K)).mp b.property
     rw [HahnSeries.Nonpositive.degreeValuation_apply] at hbDegree
     exact (ordinalValueDegree_translatedTruncation_le_degree
       ((b : Series K) : K⟦ℝ⟧) g).trans hbDegree
@@ -183,7 +183,7 @@ private theorem residueEquiv_eq_degreeLayerMk (p : FiniteSupportRing (K := K)) :
       degreeLayerMk 0 (p : Series K) (by
         simpa using (HahnSeries.degree_le_zero_iff.mpr
           ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-            (p : Series K)).mp p.2))) := by
+            (p : Series K)).mp p.property))) := by
   let w := HahnSeries.Nonpositive.degreeValuation K
   rw [HahnSeries.Nonpositive.degreeFiniteSupportResidueEquiv_apply,
     w.residueMap_apply, degreeLayerMk_eq_componentMk]
@@ -204,7 +204,7 @@ theorem degreeFiniteSupportResidueEquiv_smul_degreeLayerMk (alpha : NatOrdinal)
         exact (add_le_add (by
           simpa using (HahnSeries.degree_le_zero_iff.mpr
             ((HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
-              (p : Series K)).mp p.2))) hb).trans_eq (zero_add _)) := by
+              (p : Series K)).mp p.property))) hb).trans_eq (zero_add _)) := by
   let w := HahnSeries.Nonpositive.degreeValuation K
   apply DirectSum.of_injective (β := w.Component) alpha
   rw [DirectSum.of_zero_smul, DirectSum.of_mul_of]
@@ -311,7 +311,7 @@ theorem principalComponentTensorMap_principal_monomial (alpha : NatOrdinal)
                   ((HahnSeries.Nonpositive.finiteSupportMonomial (K := K) g :
                     FiniteSupportRing (K := K)) : Series K)).mp
                       (HahnSeries.Nonpositive.finiteSupportMonomial
-                        (K := K) g).2)) hpDegree.le).trans_eq (zero_add _)) := by
+                        (K := K) g).property)) hpDegree.le).trans_eq (zero_add _)) := by
   rw [principalComponentTensorMap_tmul,
     principalComponentToHahnDegreeLayer_mk alpha p hp hpDegree hpBound]
   rw [degreeFiniteSupportResidueEquiv_smul_degreeLayerMk]
@@ -326,7 +326,7 @@ private theorem finiteSupportMonomial_degree (g : HahnSeries.Nonpositive.exponen
   · exact (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
       ((HahnSeries.Nonpositive.finiteSupportMonomial (K := K) g :
         FiniteSupportRing (K := K)) : Series K)).mp
-        (HahnSeries.Nonpositive.finiteSupportMonomial (K := K) g).2
+        (HahnSeries.Nonpositive.finiteSupportMonomial (K := K) g).property
 
 private theorem coe_finiteSupportMonomial_mul (g : HahnSeries.Nonpositive.exponentMonoid ℝ) (p :
   Series K) :
@@ -343,7 +343,7 @@ private def shiftedSeries (g : HahnSeries.Nonpositive.exponentMonoid ℝ) (p : S
   ⟨HahnSeries.translate (g : ℝ) (p : K⟦ℝ⟧), by
     rw [HahnSeries.mem_nonpositiveSubring, HahnSeries.support_translate]
     rintro _ ⟨x, hx, rfl⟩
-    exact add_nonpos g.2 (HahnSeries.Nonpositive.support_subset p hx)⟩
+    exact add_nonpos g.property (HahnSeries.Nonpositive.support_subset p hx)⟩
 
 @[simp]
 private theorem coe_shiftedSeries (g : HahnSeries.Nonpositive.exponentMonoid ℝ) (p : Series K) :
@@ -487,7 +487,7 @@ private theorem principalComponentTensorMap_surjective (alpha : NatOrdinal) :
   | H b =>
       have hbDegree : ((b : Series K) : K⟦ℝ⟧).degree ≤
           (alpha : WithBot NatOrdinal) := by
-        have hbValue := (w.mem_filtrationLE_iff alpha (b : Series K)).mp b.2
+        have hbValue := (w.mem_filtrationLE_iff alpha (b : Series K)).mp b.property
         rw [HahnSeries.Nonpositive.degreeValuation_apply] at hbValue
         exact hbValue
       obtain ⟨terms, hterms⟩ := HahnSeries.exists_isNormalForm (b : Series K)
@@ -718,7 +718,7 @@ private theorem degreeLayerTruncationAt_principalComponentTensorMap (alpha : Nat
       rw [map_add, map_add, ih]
       rw [HahnSeries.Nonpositive.finiteSupportBasis_apply]
       rw [degreeLayerTruncationAt_principalComponentTensorMap_tmul_monomial]
-      rw [Finsupp.add_apply, Finsupp.single_apply]
+      simp only [add_apply, Finsupp.single_apply, eq_comm]
 
 variable (K) in
 private theorem principalComponentTensorMap_injective (alpha : NatOrdinal) :

@@ -58,14 +58,14 @@ def BlockSumStatement : Prop :=
           ∑ i : Fin K, ∑' z : {z : Fin m → ℤ | IsBlockIndex L (o i) z},
               ∫⁻ p, ENNReal.ofReal ((X.F b K (ℓ / K) 0 (p.2 ((i : ℕ), (z : Fin m → ℤ))) -
                   X.F b K (ℓ / K) 0 p.1) ^ 2)
-                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1 ≤
+                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val ≤
             ENNReal.ofReal (2 * Q K A (ℓ / K) ^ 2) *
               ∫⁻ p, ∑ i : Fin K, X.Y b (ℓ / K) (W K A (ℓ / K)) (Q K A (ℓ / K)) i
                   (X.J b K (ℓ / K) (W K A (ℓ / K)) 0 p.1 i.castSucc)
                   (X.J b K (ℓ / K) (W K A (ℓ / K)) 0 p.1 i.succ)
                   {z | IsBlockIndex L (o i) z} Prod.fst
                   (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z)) p
-                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1
+                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val
 
 /-- **Lemma `lem:blocks`, equation `eq:radiusenergy`**:
 `E Σ_{i=1}^K R_i(x_{i−1}, x_i)² ≤ CK` for every `ℓ = Kn ∈ [N/8, N]`, if `N` is large depending on
@@ -95,7 +95,7 @@ def RewardMomentStatement : Prop :=
             ∫⁻ p, X.Y b (ℓ / K) (W K A (ℓ / K)) (Q K A (ℓ / K)) i j k
                 {z | IsBlockIndex L o z} Prod.fst
                 (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 (i, z)) p ^ (16 * (m + 1))
-                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1 ≤
+                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val ≤
               ENNReal.ofReal ((C * (1 + zNorm (j - k))) ^ (16 * (m + 1)))
 
 /-- **Lemma `lem:blocks`, second bound of equation `eq:rewardmoment`**: if
@@ -110,7 +110,7 @@ def BlockReplacementStatement : Prop :=
           ∑ i : Fin K, ∑' z : {z : Fin m → ℤ | IsBlockIndex L (o i) z},
               ∫⁻ p, ENNReal.ofReal ((X.F b K (ℓ / K) 0 (p.2 ((i : ℕ), (z : Fin m → ℤ))) -
                   X.F b K (ℓ / K) 0 p.1) ^ 2)
-                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.1 ≤
+                ∂X.blockResampling (ℓ / K) (W K A (ℓ / K)) L σ.val ≤
             ENNReal.ofReal (C * K * Q K A (ℓ / K) ^ 2)
 
 end IsotropicVariance.Paper.Contracts

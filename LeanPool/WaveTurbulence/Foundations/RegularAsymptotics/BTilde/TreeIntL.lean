@@ -130,7 +130,7 @@ theorem measurableSet_treeDomL (T : TTree) (lp : Option TTree.Path) (s u : ℝ) 
 
 theorem treeDomL_subset : ∀ (T : TTree) (lp : Option TTree.Path) (s u : ℝ),
     treeDomL T lp s u ⊆ {τ | ∀ p, τ p ∈ Icc 0 u}
-  | .leaf, _, _, _ => fun τ _ p => absurd p.2 (not_mem_branching_leaf _)
+  | .leaf, _, _, _ => fun τ _ p => absurd p.property (not_mem_branching_leaf _)
   | .node l m r, lp, s, u => by
     rintro τ ⟨-, h0, hu, hl, hm, hr⟩ p
     have hl' := treeDomL_subset l _ s _ hl
@@ -208,7 +208,7 @@ iterated integral `treeIntL`. -/
 theorem integral_treeDomL : ∀ (T : TTree) (lp : Option TTree.Path) (β : TTree.Path → ℝ) (s u : ℝ),
     0 ≤ u → ∫ τ : TB T → ℝ, (treeDomL T lp s u).indicator (treePhase T β) τ = treeIntL T lp β s u
   | .leaf, lp, β, s, u, _ => by
-    have : IsEmpty (TB TTree.leaf) := ⟨fun p => not_mem_branching_leaf _ p.2⟩
+    have : IsEmpty (TB TTree.leaf) := ⟨fun p => not_mem_branching_leaf _ p.property⟩
     have hvol : (volume : Measure (TB TTree.leaf → ℝ)) Set.univ = 1 := by
       rw [volume_pi, Measure.pi_univ]
       simp

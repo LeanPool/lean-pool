@@ -60,7 +60,7 @@ private theorem norm_coe_le_norm_generator_mul_gauge {X : Type*}
       ≤ ‖OrderIdeal.gaugeNorm e (x : X) • |e|‖ := by
         apply norm_le_norm_of_abs_le_abs
         rw [abs_of_nonneg (smul_nonneg hnonneg (abs_nonneg e))]
-        exact OrderIdeal.abs_le_gaugeNorm_smul_abs e x.2
+        exact OrderIdeal.abs_le_gaugeNorm_smul_abs e x.property
     _ = ‖OrderIdeal.gaugeNorm e (x : X)‖ * ‖|e|‖ := norm_smul _ _
     _ = ‖e‖ * OrderIdeal.gaugeNorm e (x : X) := by
         rw [Real.norm_of_nonneg hnonneg, norm_abs_eq_norm, mul_comm]
@@ -139,7 +139,7 @@ private theorem completeSpace_principal_of_banachLattice {X : Type*}
         |(u n : X) - (u N : X)| ≤ (1 : ℝ) • e := by
       filter_upwards [Filter.eventually_atTop.mpr ⟨N, fun n hn => hn⟩] with n hn
       have hdist := hN n hn N le_rfl
-      exact abs_sub_le_of_gauge_le he.le (u n).2 (u N).2 (le_of_lt (by
+      exact abs_sub_le_of_gauge_le he.le (u n).property (u N).property (le_of_lt (by
         have heq : dist (u n) (u N) =
             OrderIdeal.gaugeNorm e ((u n : X) - (u N : X)) := by
           simpa only using (dist_principal_eq_gauge (u n) (u N))
@@ -162,7 +162,7 @@ private theorem completeSpace_principal_of_banachLattice {X : Type*}
       ⟨1, zero_le_one, by simpa [abs_of_nonneg he.le] using hlim⟩
     have hadd_mem :
         (x - (u N : X)) + (u N : X) ∈ OrderIdeal.principalSubmodule e :=
-      (OrderIdeal.principal e).toSubmodule.add_mem hdiff_mem (u N).2
+      (OrderIdeal.principal e).toSubmodule.add_mem hdiff_mem (u N).property
     simpa using hadd_mem
   refine ⟨⟨x, hx_mem⟩, ?_⟩
   rw [Metric.tendsto_atTop]
@@ -175,7 +175,7 @@ private theorem completeSpace_principal_of_banachLattice {X : Type*}
         |(u m : X) - (u n : X)| ≤ (ε / 2) • e := by
       filter_upwards [Filter.eventually_atTop.mpr ⟨N, fun m hm => hm⟩] with m hm
       have hdist := hN m hm n hn
-      exact abs_sub_le_of_gauge_le he.le (u m).2 (u n).2 (le_of_lt (by
+      exact abs_sub_le_of_gauge_le he.le (u m).property (u n).property (le_of_lt (by
         have heq : dist (u m) (u n) =
             OrderIdeal.gaugeNorm e ((u m : X) - (u n : X)) := by
           simpa only using (dist_principal_eq_gauge (u m) (u n))
@@ -234,7 +234,7 @@ private theorem completeSpace_principal_of_sigmaConditionallyCompleteLattice {X 
   have hstep_abs : ∀ n, |(u n : X) - (u (n + 1) : X)| ≤ b n • e := by
     intro n
     have hdist := hu n n (n + 1) le_rfl (Nat.le_succ n)
-    exact abs_sub_le_of_gauge_le he.le (u n).2 (u (n + 1)).2 (le_of_lt (by
+    exact abs_sub_le_of_gauge_le he.le (u n).property (u (n + 1)).property (le_of_lt (by
         have heq : dist (u n) (u (n + 1)) =
             OrderIdeal.gaugeNorm e ((u n : X) - (u (n + 1) : X)) := by
           simpa only using (dist_principal_eq_gauge (u n) (u (n + 1)))
@@ -316,7 +316,7 @@ private theorem completeSpace_principal_of_sigmaConditionallyCompleteLattice {X 
         _ ≤ r 0 • e := hdist_order 0
     have hadd_mem :
         (x - (u 0 : X)) + (u 0 : X) ∈ OrderIdeal.principalSubmodule e :=
-      (OrderIdeal.principal e).toSubmodule.add_mem hdiff_mem (u 0).2
+      (OrderIdeal.principal e).toSubmodule.add_mem hdiff_mem (u 0).property
     simpa using hadd_mem
   refine ⟨⟨x, hx_mem⟩, ?_⟩
   rw [Metric.tendsto_atTop]

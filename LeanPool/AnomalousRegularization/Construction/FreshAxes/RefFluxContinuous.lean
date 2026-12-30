@@ -37,14 +37,14 @@ theorem ocPulse_ne_zero_near (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {k : ℤ}
 
 theorem continuous_pulseSum (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {ν : ℝ} (hν : 0 < ν) :
     Continuous (fun t => ∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) := by
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) := by
   have hτ : 0 < ocTau α q Λ m := Construction.Stream.ocTau_pos hΛ
   set f : {k : ℤ // Odd k} → ℝ → Matrix (Fin 2) (Fin 2) ℝ := fun k t =>
-    (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k
+    (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k
   have hcont : ∀ k, Continuous (f k) := fun k =>
-    ((CycleReference.ocPulse_continuous hζ k.1).mul
-      (CycleReference.ocPulseMemory_continuous hΛ hζ hν k.1)).smul continuous_const
-  have hsupp : ∀ k t, f k t ≠ 0 → |t - k.1 * ocTau α q Λ m| < 2 / 3 * ocTau α q Λ m := by
+    ((CycleReference.ocPulse_continuous hζ k.val).mul
+      (CycleReference.ocPulseMemory_continuous hΛ hζ hν k.val)).smul continuous_const
+  have hsupp : ∀ k t, f k t ≠ 0 → |t - k.val * ocTau α q Λ m| < 2 / 3 * ocTau α q Λ m := by
     intro k t hne
     apply ocPulse_ne_zero_near hΛ hζ
     intro h0
@@ -60,21 +60,21 @@ theorem continuous_pulseSum (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {ν : ℝ}
     rintro k ⟨t, htk, ht⟩
     have h1 := hsupp k t htk
     rw [abs_lt] at h1
-    have hk1 : (k.1 : ℝ) * ocTau α q Λ m < t₀ + 5 / 3 * ocTau α q Λ m := by linarith [ht.2]
-    have hk2 : t₀ - 5 / 3 * ocTau α q Λ m < (k.1 : ℝ) * ocTau α q Λ m := by linarith [ht.1]
-    have hk1' : (k.1 : ℝ) < t₀ / ocTau α q Λ m + 5 / 3 := by
+    have hk1 : (k.val : ℝ) * ocTau α q Λ m < t₀ + 5 / 3 * ocTau α q Λ m := by linarith [ht.2]
+    have hk2 : t₀ - 5 / 3 * ocTau α q Λ m < (k.val : ℝ) * ocTau α q Λ m := by linarith [ht.1]
+    have hk1' : (k.val : ℝ) < t₀ / ocTau α q Λ m + 5 / 3 := by
       have := (lt_div_iff₀ hτ).2 hk1
       rwa [add_div, mul_div_assoc, div_self hτ.ne', mul_one] at this
-    have hk2' : t₀ / ocTau α q Λ m - 5 / 3 < (k.1 : ℝ) := by
+    have hk2' : t₀ / ocTau α q Λ m - 5 / 3 < (k.val : ℝ) := by
       have := (div_lt_iff₀ hτ).2 hk2
       rwa [sub_div, mul_div_assoc, div_self hτ.ne', mul_one] at this
     have hc := Int.le_ceil (t₀ / ocTau α q Λ m)
     have hf := Int.floor_le (t₀ / ocTau α q Λ m)
     simp only [Set.mem_preimage, Set.mem_Icc]
     constructor
-    · have : ((⌊t₀ / ocTau α q Λ m⌋ - 2 : ℤ) : ℝ) < k.1 := by push_cast; linarith
+    · have : ((⌊t₀ / ocTau α q Λ m⌋ - 2 : ℤ) : ℝ) < k.val := by push_cast; linarith
       exact_mod_cast this.le
-    · have : (k.1 : ℝ) < ((⌈t₀ / ocTau α q Λ m⌉ + 2 : ℤ) : ℝ) := by push_cast; linarith
+    · have : (k.val : ℝ) < ((⌈t₀ / ocTau α q Λ m⌉ + 2 : ℤ) : ℝ) := by push_cast; linarith
       exact_mod_cast this.le
   have hlf : LocallyFinite fun k => Function.support (f k) := by
     intro t₀

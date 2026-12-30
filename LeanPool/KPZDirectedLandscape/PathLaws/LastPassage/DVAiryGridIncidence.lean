@@ -270,7 +270,7 @@ theorem airy_floor_box_incident_tail (x : ℝ) (hx : 0 < x)
     ext z
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, E, S, Finset.filter_filter, and_assoc]
   change (legalObservationLaw k ℓ x (P : Measure LineEnsemble)).real _ ≤ _
-  rw [hevent, ← map_measureReal_apply measurable_subtype_coe hE,
+  rw [hevent, ← map_measureReal_apply measurable_subtypeVal hE,
     map_legalObservationLaw k ℓ x _ (ae_legal_grid_of_rectangle_limit P hrect k ℓ x),
     map_measureReal_apply (measurable_observations (2 * k) ℓ x) hE]
   -- Empty boxes have zero count. Otherwise use the padded window at n + 1.
@@ -355,14 +355,14 @@ theorem airy_floor_box_incident_sum (x : ℝ) (hx : 0 < x)
     (ae_legal_grid_of_rectangle_limit P hrect (k n) (ℓ n) x)
   have hmass (n : ℕ) : (μ n).real (Subtype.val ⁻¹' E n) =
       ((P : Measure LineEnsemble).map (observations (2 * k n) (ℓ n) x)).real (E n) := by
-    rw [← hmap n, map_measureReal_apply measurable_subtype_coe (hE n)]
+    rw [← hmap n, map_measureReal_apply measurable_subtypeVal (hE n)]
   obtain ⟨C, d, _, hd, N, htail⟩ := airy_floor_box_incident_tail x hx P hrect
   let B (n : ℕ) := C * Real.exp (-d * M n) +
     C * Real.exp (-(k n : ℝ) ^ ((1 : ℝ) / 14) / 5)
   have hbound (n : ℕ) (hn : N ≤ n) :
       (μ n).real (Subtype.val ⁻¹' E n) ≤ (ℓ n : ℝ) ^ 2 * B n := by
     let : IsProbabilityMeasure (μ n) :=
-      (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).1
+      (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).1
         (by change IsProbabilityMeasure ((legalObservationLaw _ _ _ _).map Subtype.val)
             rw [hmap n]
             exact (Measure.isProbabilityMeasure_map_iff

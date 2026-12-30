@@ -43,7 +43,7 @@ theorem exists_contDiffAt_ae_eq_of_locally
       ∃ g : E → F, ContDiffOn 𝕜 k g N ∧ g =ᵐ[μ.restrict N] f) :
     ∃ g : E → F, (∀ x ∈ Ω, ContDiffAt 𝕜 k g x) ∧ g =ᵐ[μ.restrict Ω] f := by
   classical
-  choose N hN hxN hNΩ g hg hgf using fun x : Ω ↦ hlocal x x.2
+  choose N hN hxN hNΩ g hg hgf using fun x : Ω ↦ hlocal x x.property
   have hsame (x y : Ω) : EqOn (g x) (g y) (N x ∩ N y) := by
     have hx : g x =ᵐ[μ.restrict (N x ∩ N y)] f :=
       ae_restrict_of_ae_restrict_of_subset inter_subset_left (hgf x)

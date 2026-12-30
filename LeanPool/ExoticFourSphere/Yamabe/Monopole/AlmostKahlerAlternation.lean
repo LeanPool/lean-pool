@@ -154,13 +154,13 @@ open scoped ComplexConjugate
 private theorem cycle_neg (θ : E →L[ℝ] E4) (T : HolonomyTransfer) (ω : Alternating E ℝ 2)
     (x y z : E) :
     cycle θ T (-ω) x y z = -cycle θ T ω x y z := by
-  simp only [cycle, act, ContinuousAlternatingMap.neg_apply]
+  simp only [cycle, act, neg_apply]
   abel
 
 private theorem cycle_phase (θ : E →L[ℝ] E4) (T : HolonomyTransfer) (w : ℂ)
     (β : Alternating E ℂ 2) (x y z : E) :
     cycle θ T (w • β) x y z = w • cycle θ T β x y z := by
-  simp only [cycle, act, ContinuousAlternatingMap.smul_apply, smul_add, smul_sub, smul_neg]
+  simp only [cycle, act, smul_apply, smul_add, smul_sub, smul_neg]
 
 private theorem cycle_bar (θ : E →L[ℝ] E4) (T : HolonomyTransfer) (β : Alternating E ℂ 2)
     (x y z : E) :
@@ -180,10 +180,10 @@ private theorem adjust_eq_of_center {a : TwistedAlmostKahler E} {θ : E →L[ℝ
   obtain ⟨w,_,hm⟩ := hm
   simp only [Prod.mk.injEq] at hm
   rcases hm with ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
-  · rw [ho, cycle_phase, hb, smul_neg, ContinuousAlternatingMap.smul_apply]
+  · rw [ho, cycle_phase, hb, smul_neg, smul_apply]
     exact ⟨rfl,rfl⟩
   · rw [cycle_neg, ho, neg_zero, cycle_phase, cycle_bar, hb, map_neg, smul_neg,
-      ContinuousAlternatingMap.smul_apply, bar_apply]
+      smul_apply, bar_apply]
     exact ⟨rfl,rfl⟩
 
 /-- Positive-spin inclusion. -/
@@ -291,7 +291,7 @@ private theorem first (he : 𝟙.SmoothSolderAt 1 e x) (u v : E) :
       Bundle.SmoothFiberMetricAt.leviCivita_symm he.metric u v]
     simp
   rw [Bundle.covariantExterior, Bundle.covariantExteriorWithin_trivial,
-    Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
+    Alternating.castDegree_rfl, add_apply,
     Alternating.wedge_one_one, Alternating.to1_of1, Alternating.to1_of1] at hz
   have hz' := eq_neg_of_add_eq_zero_left hz
   rw [neg_sub] at hz'
@@ -308,7 +308,7 @@ private theorem cycle_wedge (he : 𝟙.SmoothSolderAt 1 e x)
   have hv : ((1 : VectorBundle X E4).forms 1).SmoothSectionAt 1 (fun y =>
     Alternating.of1 (e y)) x := he.1.alternatingTensors_of1
   rw [exteriorDerivative_wedge hv hv, pow_one, neg_one_smul, Alternating.castDegree_rfl,
-    ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.neg_apply,
+    add_apply, neg_apply,
     Alternating.wedge_two_one, Alternating.wedge_one_two]
   simp only [cycle, act, Alternating.wedge_one_one, Alternating.to1_of1,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, first he,

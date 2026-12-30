@@ -108,7 +108,7 @@ theorem passTime_le_slabMinimum (X : Setting m) (ω : X.Ω) (M : ℕ) {s : ℝ} 
     ⟨straightPoints M s τ, straightPoints_admissible M hs τ⟩
   apply le_ciInf
   intro x
-  exact passTime_le_slabSum X ω hs x.2 hb
+  exact passTime_le_slabSum X ω hs x.property hb
 
 lemma straightPoints_dist (M : ℕ) {s : ℝ} (hs : 0 ≤ s) (τ : Pt m) (i : Fin M) :
     dist (straightPoints M s τ i.castSucc) (straightPoints M s τ i.succ) = s := by

@@ -96,7 +96,7 @@ theorem vectorPhase_pow (U : Operator H) (hU : U ∈ unitary (Operator H)) (n : 
     dsimp [f]
     rw [map_pow, cfcHom_id]
   have hu : cfcHom hN f ∈ unitary (Operator H) := hf ▸ pow_mem hU n
-  simpa only [hf, f, ContinuousMap.pow_apply, ContinuousMap.restrict_apply,
+  simpa only [hf, f, pow_apply, ContinuousMap.restrict_apply,
     ContinuousMap.id_apply] using vectorPhase_cfcHom U f hu ξ
 
 end
@@ -155,7 +155,7 @@ theorem vectorPhase_rotation (U : Operator H) (hU : U ∈ unitary (Operator H))
   have hu : cfcHom hN f ∈ unitary (Operator H) := by
     rw [hf]
     exact Unitary.smul_mem ⟨scalarRotation x, scalarRotation_unitary x⟩ hU
-  simpa only [hf, f, ContinuousMap.smul_apply, ContinuousMap.restrict_apply,
+  simpa only [hf, f, smul_apply, ContinuousMap.restrict_apply,
     ContinuousMap.id_apply, smul_eq_mul] using vectorPhase_cfcHom U f hu ξ
 
 /-- Bounded convergence at the phase cut from the nonnegative-shift side. -/
@@ -170,7 +170,7 @@ theorem tendsto_vectorPhase_rotation (U : Operator H) (hU : U ∈ unitary (Opera
   apply tendsto_integral_of_dominated_convergence (fun _ => 1)
   · intro n
     exact (measurable_phase.comp ((continuous_const.mul
-      continuous_subtype_val).measurable)).aestronglyMeasurable
+      continuous_subtypeVal).measurable)).aestronglyMeasurable
   · exact integrable_const _
   · intro n
     filter_upwards [] with z

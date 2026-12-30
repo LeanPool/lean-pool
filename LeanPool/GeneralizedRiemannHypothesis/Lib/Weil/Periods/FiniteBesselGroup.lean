@@ -35,7 +35,7 @@ def Grading.stringReversal i := Y.indexEquiv ((Y.indexEquiv.symm i).map id .rev)
 /-- The rational matrix 𝐓: V → V' killing X, with e_a ↦ t_a e'_a on strings; for grade > 0, 0, <
 0, t_a = 1, −Nc, c (s odd) or c, none, 1 (s even). -/
 noncomputable def Grading.stringMap := (gradedBlocks Y'.indexEquiv Y.indexEquiv 0 (.of fun b a ↦
-  ite (b.1 = a) (ite (Odd s ↔ 2 * a + 1 < s) 1 ↑Y.c * ite (2 * a + 1 = s) (-N) 1) 0)).map toAdele
+  ite (b.val = a) (ite (Odd s ↔ 2 * a + 1 < s) 1 ↑Y.c * ite (2 * a + 1 = s) (-N) 1) 0)).map toAdele
 
 /-- The condition that the matrix w agrees with 𝐓 (`Grading.stringMap`) at all entries (b, a) where
 a has positive grade and b has grade below that of a. -/
@@ -49,12 +49,13 @@ abbrev Grading.mapDegree (r : _ × _) := d r.1 - Y.gradeOf r.2
 /-- For a grading d of the target indices, the additive group of rational matrices whose entry
 (b, a) vanishes whenever d(b) is less than the grade of a. -/
 def Grading.nonnegMaps : AddSubgroup
-  (ratMatrices E ι' ι) := by use! {w | HasDegreeGe d Y.gradeOf 0 w.1} <;> simp_all [HasDegreeGe]
+  (ratMatrices E ι' ι) := by use! {w | HasDegreeGe d Y.gradeOf 0 w.val} <;> simp_all [HasDegreeGe]
 
 /-- The rational matrix killing X and sending string vector b to c times string vector b + 1,
 with a further factor −N at grade 0 and −Nc at grade 1. -/
 noncomputable def Grading.shift := (gradedBlocks Y.indexEquiv Y.indexEquiv 0 (.of fun a b ↦
-  ite (a.1 = b + 1) (Y.c * ite (2 * b + 1 = s) (-N) (ite (2 * a = s) (-N * Y.c) 1)) 0)).map toAdele
+  ite (a.val = b + 1) (Y.c * ite (2 * b + 1 = s) (-N) (ite (2 * a = s) (-N * Y.c) 1)) 0)).map
+      toAdele
 
 /-- The conditions on P : G → ℂ: continuous, left invariant under rational points of
 `Grading.besselGroup`, and P(ng) = χ(n)P(g) for unipotent n with n − 1 raising grades by at least
@@ -104,14 +105,14 @@ lemma Grading.vecMul_J_apply y : ∀ a, (y ᵥ* V.J.map toAdele) a =
   y (Y.stringReversal a) * gradedGram Y.indexEquiv N (Y.stringReversal a) a := by
   let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
     (Y.indexEquiv.injective.comp Sum.inl_injective)
-  simp [Y.2, gradedGram, vecMul_apply_eq_sum, reindex_equiv Y.indexEquiv, apply_ite toAdele]
+  simp [Y.gram_eq, gradedGram, vecMul_apply_eq_sum, reindex_equiv Y.indexEquiv, apply_ite toAdele]
 
 omit [Fintype X] in
 lemma Grading.J_inv_eq_gradedGram : V.J⁻¹ = gradedGram Y.indexEquiv N⁻¹ := by
   let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   apply inv_eq_left_inv
-  simp [Y.2, gradedGram, entrywise, reindex_equiv Y.indexEquiv]
+  simp [Y.gram_eq, gradedGram, entrywise, reindex_equiv Y.indexEquiv]
   grind [Grading]
 
 omit [Fintype X] [Fintype X'] in
@@ -157,7 +158,7 @@ private lemma Grading.besselBlock_unitary {g : G E ε} (hg : g ∈ Y.besselGroup
       grind -funext [star_zero, sum_eq_zero]
     _ = _ := by
       rw [show (V.ratCoordMatrix g)ᴴ * V.J.map toAdele * V.ratCoordMatrix g = V.J.map toAdele from
-        (V.toRatCoords g).2, Y.submatrix_inl_map_J]
+        (V.toRatCoords g).property, Y.submatrix_inl_map_J]
 
 private lemma Grading.besselBlock_mul {g h : G E ε} (hg : g ∈ Y.besselGroup)
     (hh : h ∈ Y.besselGroup) :
@@ -189,7 +190,7 @@ private lemma Grading.mat_besselProjection (r : Y.besselGroup) :
 
 lemma Grading.exists_besselGroup_proj : ∃ p : Y.besselGroup →* _, Continuous p ∧
   (∀ r, r * (Y.inclX (p r))⁻¹ ∈ Y.unipotent) ∧ (∀ a, p ⟨_, Y.inclX_mem_besselGroup a⟩ = a) ∧
-  (∀ r, ↑r ∈ Y.unipotent ↔ p r = 1) ∧ ∀ r, r.1 ∈ Y.ratBessel → p r ∈ (stdSpace ..).Γ := by
+  (∀ r, ↑r ∈ Y.unipotent ↔ p r = 1) ∧ ∀ r, r.val ∈ Y.ratBessel → p r ∈ (stdSpace ..).Γ := by
   have continuousProjection : Continuous Y.besselProjection := by
     simp only [G.continuous_iff, Function.comp_def, Y.mat_besselProjection]
     fun_prop
@@ -198,7 +199,7 @@ lemma Grading.exists_besselGroup_proj : ∃ p : Y.besselGroup →* _, Continuous
     (stdSpace E X).isEmbedding_ratCoordMatrix.injective <| by
       simp [mat_besselProjection, ← ext_iff, ratCoordMatrix_inclX]
   have kernel (r : Y.besselGroup) : (r : G E ε) ∈ Y.unipotent ↔ Y.besselProjection r = 1 := by
-    have values := Y.mem_besselGroup_iff.1 r.2
+    have values := Y.mem_besselGroup_iff.1 r.property
     rw [← (stdSpace E X).isEmbedding_ratCoordMatrix.injective.eq_iff]
     simp_all [mat_besselProjection, ← ext_iff, reindex_equiv Y.indexEquiv, HasDegreeGe,
       Matrix.one_apply, sub_eq_zero]
@@ -219,7 +220,7 @@ lemma Grading.exists_unipotent_mul_inclX : g ∈ Y.besselGroup → ∃ n ∈ Y.u
 end
 
 /-- For g in G_f, the matrix x_f g x_f⁻¹ of g in rational coordinates. -/
-noncomputable def Space.ratCoordMatrixFin (g : Gf E ι) := V.xFin.1 * g * V.xFin⁻¹
+noncomputable def Space.ratCoordMatrixFin (g : Gf E ι) := V.xFin.val * g * V.xFin⁻¹
 
 lemma Space.ratCoordMatrix_eq g : V.ratCoordMatrix g = V.x * g.mat * V.x⁻¹ := rfl
 
@@ -240,7 +241,7 @@ lemma Space.ratCoordMatrix_inr g a b : V.ratCoordMatrix (1, g) a b = ((1 : Matri
 
 /-- For a hermitian space (J, x), the finite part x_f of x satisfies x_fᴴ J x_f = 1 over the
 finite adeles. -/
-lemma Space.gram_xFin : V.xFin.1ᴴ * V.J.map (↑) * V.xFin.1 = 1 := by
+lemma Space.gram_xFin : V.xFin.valᴴ * V.J.map (↑) * V.xFin.val = 1 := by
   simpa [stdForm, -RingHom.coe_snd] using! congr(map $V.gram_point (RingHom.snd ..))
 
 variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E}
@@ -264,7 +265,7 @@ lemma ratCoordMatrixFin_inclXFin : V.ratCoordMatrixFin (Y₁.inclXFin h) = grade
   Y₁.indexEquiv h 1 := ext (by simp [reindex_equiv Y₁.indexEquiv, apply_ite])
 
 lemma inclX_inr : Y₁.inclX (1, h) = (1, Y₁.inclXFin h) :=
-  V.isEmbedding_ratCoordMatrix.2 (ext (by simp [reindex_equiv Y₁.indexEquiv]; aesop))
+  V.isEmbedding_ratCoordMatrix.injective (ext (by simp [reindex_equiv Y₁.indexEquiv]; aesop))
 
 open MatMul
 

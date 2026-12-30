@@ -49,7 +49,7 @@ def boundaryEquivSphere : SquareBoundary ≃ₜ Metric.sphere (0:Plane) 1 where
   invFun x := ⟨⟨x.val, sphere_subset_closedBall x.prop⟩, mem_sphere_zero_iff_norm.mp x.prop⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by apply Continuous.subtype_mk; apply Continuous.subtype_mk; fun_prop
 
 theorem rank_plane_gt_one : 1 < Module.rank ℝ Plane := by

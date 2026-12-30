@@ -85,7 +85,7 @@ theorem segQ (h1 : CoverFacts.PlaneUnif) (h2 : Annul.ExtRiemann)
         listed := listed }⟩
   obtain ⟨c', d', w, k1, -, k3, k4, k5, k6, k7, k8, k9⟩ := hl ℓ' n' hℓ' hn' e
   refine
-    ⟨c', d', w, fun y => X.F^[8 * X.p] (lp X.D.qh (ℓ'.1, y)), X.vel ℓ'.1, ∅, k1.le, k3, k4,
+    ⟨c', d', w, fun y => X.F^[8 * X.p] (lp X.D.qh (ℓ'.val, y)), X.vel ℓ'.val, ∅, k1.le, k3, k4,
       fun y hy => by rw [k5 y hy], k6, countable_empty, fun y hy =>
       k7 y (Ioo_subset_Icc_self hy.1), k8, fun ρ => (k9 ρ).symm.le⟩
 

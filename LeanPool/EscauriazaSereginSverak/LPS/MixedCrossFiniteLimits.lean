@@ -34,8 +34,7 @@ namespace ESS
 /-- Both oriented cross densities have the required finite-exponent
 integrability and cutoff-mollification limits. The first product is the
 distinguished velocity against the rival's advective convection. -/
-theorem lps_mixed_cross_density_limits_finite
-    {T : ℝ} {a : Vec3 → Vec3}
+theorem lps_mixed_cross_density_limits_finite {T : ℝ} {a : Vec3 → Vec3}
     {u v : ParabolicPoint → Vec3}
     {Du Dv : ParabolicPoint → Fin 3 → Vec3}
     {pu pv : ParabolicPoint → ℝ} {s : ℝ}
@@ -44,12 +43,9 @@ theorem lps_mixed_cross_density_limits_finite
     (hU : IsSerrinWeakSolution T a u Du pu)
     (hV : IsSerrinWeakSolution T a v Dv pv)
     (hs : 3 < s)
-    (hmix : (∫⁻ t in Ioo 0 T,
-      (∫⁻ x : Vec3,
-        ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ s) ^
+    (hmix : (∫⁻ t in Ioo 0 T, (∫⁻ x : Vec3, ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ s) ^
           ((2 * s / (s - 3)) / s)) < ⊤) :
-    (∀ t, t ∈ Ioo (0 : ℝ) T →
-      (∀ᶠ n in atTop, Integrable
+    (∀ t, t ∈ Ioo (0 : ℝ) T → (∀ᶠ n in atTop, Integrable
         (serrinCrossDensity v Dv pv u Du n (serrinCutoff n))
         (volume.restrict (spaceTimeSet Set.univ (Ioo 0 t)))) ∧
       Tendsto (fun n => ∫ q in spaceTimeSet Set.univ (Ioo 0 t),
@@ -58,8 +54,7 @@ theorem lps_mixed_cross_density_limits_finite
             ∑ k : Fin 3, u q k * ∑ j : Fin 3, v q j * Dv q k j)
           - ∫ q in spaceTimeSet Set.univ (Ioo 0 t),
             ∑ k : Fin 3, ∑ j : Fin 3, Du q k j * Dv q k j))) ∧
-    (∀ t, t ∈ Ioo (0 : ℝ) T →
-      (∀ᶠ n in atTop, Integrable
+    (∀ t, t ∈ Ioo (0 : ℝ) T → (∀ᶠ n in atTop, Integrable
         (serrinCrossDensity u Du pu v Dv n (serrinCutoff n))
         (volume.restrict (spaceTimeSet Set.univ (Ioo 0 t)))) ∧
       Tendsto (fun n => ∫ q in spaceTimeSet Set.univ (Ioo 0 t),
@@ -149,10 +144,8 @@ theorem lps_mixed_cross_density_limits_finite
     dsimp [pE, pNS]
     field_simp [ne_of_gt hs0, ne_of_gt h2sminus3]
     ring
-  have hHolderZVspace : s.HolderConjugate qN :=
-    lps_real_holder_pair hs0 hqN0 hZVspace
-  have hHolderZVtime : ell.HolderConjugate pN :=
-    lps_real_holder_pair hell0 hpN0 hZVtime
+  have hHolderZVspace : s.HolderConjugate qN := lps_real_holder_pair hs0 hqN0 hZVspace
+  have hHolderZVtime : ell.HolderConjugate pN := lps_real_holder_pair hell0 hpN0 hZVtime
   have hHolderUVspace : qE.HolderConjugate qNS :=
     lps_real_holder_pair hqE0 hqNS0 hUVspace
   have hHolderUVtime : pE.HolderConjugate pNS :=

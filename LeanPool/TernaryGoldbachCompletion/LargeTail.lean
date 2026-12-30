@@ -35,7 +35,7 @@ theorem large_from_21e23 (rh : RiemannHypothesis)
     TernaryGoldbachFrom (21 * 10 ^ 23) := by
   intro N ho hn
   have he : Real.exp 56 ≤ 21 * (10 : ℝ) ^ 23 := by
-    rw [show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+    rw [show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
     exact (pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_d9.le _).trans (by norm_num)
   exact large_from_log56 rh grh ho (by omega) ((Real.le_log_iff_exp_le
     (by exact_mod_cast (show 0 < N by omega))).mpr (he.trans (by exact_mod_cast hn)))

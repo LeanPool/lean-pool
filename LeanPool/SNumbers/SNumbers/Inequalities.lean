@@ -213,7 +213,7 @@ lemma exists_next_vector (S : X →L[𝕜] Y) {n : ℕ} {γ : ℝ} (hγ : 0 < γ
   have hSu : γ < ‖S u‖ := hξγ
   have hSu_pos : 0 < ‖S u‖ := lt_trans hγ hSu
   have hu_le : ‖u‖ ≤ 1 := le_of_lt hξ1
-  have hΦu0 : Φ u = 0 := LinearMap.mem_ker.mp ξ.2
+  have hΦu0 : Φ u = 0 := LinearMap.mem_ker.mp ξ.property
   set em : X := ((‖S u‖ : 𝕜))⁻¹ • u with hem
   have hSem : ‖S em‖ = 1 := by
     rw [hem, map_smul, norm_smul, norm_inv, RCLike.norm_ofReal, abs_of_pos hSu_pos,
@@ -678,7 +678,7 @@ lemma exists_mem_norm_gt_of_lt_gelfandNumber (S : X →L[𝕜] Y) {k : ℕ} {M :
   have hlt : c < ‖S.comp M.subtypeL‖ :=
     lt_of_lt_of_le hc (gelfandNumber_le_deviation hM_closed hM_rank)
   obtain ⟨w, hw, hwc⟩ := (S.comp M.subtypeL).exists_lt_apply_of_lt_opNorm hlt
-  exact ⟨(w : X), w.2, by simpa using hw.le, by simpa using hwc⟩
+  exact ⟨(w : X), w.property, by simpa using hw.le, by simpa using hwc⟩
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 /-- **Iterative point selection for the Kolmogorov numbers (dual).** If `c < dₖ(S)` and `V` is a

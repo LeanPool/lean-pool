@@ -60,7 +60,7 @@ theorem measurableSet_isOpenEdge (e : Sym2 V) :
     rw [this]; exact MeasurableSet.empty
 
 theorem dependsOn_isOpenEdge (e : Sym2 V) :
-    DependsOn (· ∈ {ω : G.edgeSet → Bool | IsOpenEdge G ω e}) {f : G.edgeSet | f.1 = e} := by
+    DependsOn (· ∈ {ω : G.edgeSet → Bool | IsOpenEdge G ω e}) {f : G.edgeSet | f.val = e} := by
   intro ω ω' h
   simp only [Set.mem_ofPred_eq, IsOpenEdge]
   exact propext ⟨fun ⟨he, hω⟩ => ⟨he, (h ⟨e, he⟩ rfl).symm.trans hω⟩,
@@ -149,7 +149,8 @@ inside `S`, the walk stays in `T`, and is open in every `ω'` that agrees with `
 inside `S` touching `T`. -/
 theorem walk_stays {ω ω' : G.edgeSet → Bool} {S : Finset V} {T : Set V}
     (hT : ∀ a b (h : G.Adj a b), a ∈ T → b ∈ S → ω ⟨s(a, b), h⟩ = true → b ∈ T)
-    (hagree : ∀ e : G.edgeSet, e.1 ∈ edgesWithin (S : Set V) → (∃ z ∈ e.1, z ∈ T) → ω e = ω' e) :
+    (hagree : ∀ e : G.edgeSet, e.val ∈ edgesWithin (S : Set V) →
+      (∃ z ∈ e.val, z ∈ T) → ω e = ω' e) :
     ∀ {a b : V} (p : G.Walk a b), IsOpenIn ω (edgesWithin (S : Set V)) p → a ∈ T →
       b ∈ T ∧ IsOpenIn ω' (edgesWithin (S : Set V)) p
   | _, _, .nil, _, ha => ⟨ha, isOpenIn_nil⟩
@@ -165,7 +166,7 @@ theorem walk_stays {ω ω' : G.edgeSet → Bool} {S : Finset V} {T : Set V}
 /-- The cluster inside `S` is determined by the edges inside `S` that touch it. -/
 theorem clusterIn_eq_of_agree {ω ω' : G.edgeSet → Bool} {S : Finset V} {v : V} (hv : v ∈ S)
     {A : Finset V} (hA : clusterIn G ω S v = A)
-    (hagree : ∀ e : G.edgeSet, e.1 ∈ edgesWithin (S : Set V) → (∃ z ∈ e.1, z ∈ A) →
+    (hagree : ∀ e : G.edgeSet, e.val ∈ edgesWithin (S : Set V) → (∃ z ∈ e.val, z ∈ A) →
       ω e = ω' e) :
     clusterIn G ω' S v = A := by
   have hclosed : ∀ a b (h : G.Adj a b), a ∈ (A : Set V) → b ∈ S → ω ⟨s(a, b), h⟩ = true →
@@ -200,7 +201,7 @@ def clusterEdges (S A : Finset V) : Set (Sym2 V) :=
 
 theorem dependsOn_clusterIn_eq {S : Finset V} {v : V} (hv : v ∈ S) (A : Finset V) :
     DependsOn (· ∈ {ω : G.edgeSet → Bool | clusterIn G ω S v = A})
-      {e : G.edgeSet | e.1 ∈ clusterEdges S A} := by
+      {e : G.edgeSet | e.val ∈ clusterEdges S A} := by
   intro ω ω' h
   simp only [Set.mem_ofPred_eq]
   exact propext ⟨fun hA => clusterIn_eq_of_agree hv hA fun e he hz => h e ⟨he, hz⟩,
@@ -274,22 +275,23 @@ theorem measure_exit_term_le {S A : Finset V} {v x y : V} (hv : v ∈ S) (hx : x
   have h1 := dependsOn_clusterIn_eq (G := G) hv A
   have h2 := dependsOn_isOpenEdge (G := G) s(x, y)
   have h3 := dependsOn_exists_openConnected (G := G) (edgesWithin (A : Set V)ᶜ) y W
-  have hd12 : Disjoint {e : G.edgeSet | e.1 ∈ clusterEdges S A} {f : G.edgeSet | f.1 = s(x, y)}
+  have hd12 : Disjoint {e : G.edgeSet | e.val ∈ clusterEdges S A} {f : G.edgeSet | f.val = s(x, y)}
       := by
     rw [Set.disjoint_left]
     intro e he he'
-    have he1 : e.1 ∈ edgesWithin (S : Set V) := he.1
-    have he2 : e.1 = s(x, y) := he'
+    have he1 : e.val ∈ edgesWithin (S : Set V) := he.1
+    have he2 : e.val = s(x, y) := he'
     rw [he2] at he1
     exact hy (mk_mem_edgesWithin.1 he1).2
-  have hd3 : Disjoint ({e : G.edgeSet | e.1 ∈ clusterEdges S A} ∪ {f : G.edgeSet | f.1 = s(x, y)})
-      {e : G.edgeSet | e.1 ∈ edgesWithin (A : Set V)ᶜ} := by
+  have hd3 : Disjoint
+      ({e : G.edgeSet | e.val ∈ clusterEdges S A} ∪ {f : G.edgeSet | f.val = s(x, y)})
+      {e : G.edgeSet | e.val ∈ edgesWithin (A : Set V)ᶜ} := by
     rw [Set.disjoint_left]
     intro e he he3
-    have he3' : ∀ z ∈ e.1, z ∉ (A : Set V) := he3
+    have he3' : ∀ z ∈ e.val, z ∉ (A : Set V) := he3
     rcases he with ⟨-, z, hz, hzA⟩ | he
     · exact he3' z hz hzA
-    · have he2 : e.1 = s(x, y) := he
+    · have he2 : e.val = s(x, y) := he
       exact he3' x (he2 ▸ Sym2.mem_mk_left x y) hx
   rw [measure_inter_eq_mul_of_dependsOn
       ((measurableSet_clusterIn_eq S v A).inter (measurableSet_isOpenEdge _))
@@ -371,7 +373,7 @@ omit [Countable V] in
 theorem ofReal_phi (p : I) (v : V) (S : Finset V) :
     ENNReal.ofReal (phi G p v S) = ∑ x ∈ S, ∑ _y ∈ (G.neighborFinset x).filter (· ∉ S),
       ENNReal.ofReal p * percolation G p {ω | OpenConnected G ω (edgesWithin (S : Set V)) v x} := by
-  rw [phi, ENNReal.ofReal_mul p.2.1,
+  rw [phi, ENNReal.ofReal_mul p.property.1,
     ENNReal.ofReal_sum_of_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun x _ => ?_

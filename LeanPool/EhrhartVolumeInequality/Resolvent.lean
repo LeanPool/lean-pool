@@ -4850,8 +4850,7 @@ private theorem angularWeightedTorus_compact_scalarRepresentative_L2_tendsto_of_
       atTop (nhds 0) := by
   classical
   let K : Set (LogSpace n) := sourceCompactAngularCoverBox S
-  have hK : IsCompact K :=
-    isCompact_sourceCompactAngularCoverBox hS
+  have hK : IsCompact K := isCompact_sourceCompactAngularCoverBox hS
   obtain ⟨B₀, hB₀⟩ :=
     hS.bddAbove_image
       (continuous_angularWeightedTorusDensity ha).continuousOn
@@ -4872,8 +4871,7 @@ private theorem angularWeightedTorus_compact_scalarRepresentative_L2_tendsto_of_
             ‖F k w - complexTorusCoverLift f w‖ ^ 2)) z
   have htorus (k : ℕ) :
       Continuous (torusScalarRepresentative (F k)) :=
-    continuous_torusScalarRepresentative_of_periodic
-      (hF k) (hFp k)
+    continuous_torusScalarRepresentative_of_periodic (hF k) (hFp k)
   have hbase (k : ℕ) :
       AEStronglyMeasurable
         (fun q : LogTorus n =>
@@ -5422,7 +5420,7 @@ private theorem angularTorusFormCurvatureDensity_eq_conjugatePhysical_inner
           (angularTorusConjugatePhysicalFormVector W q)) := by
   rw [EuclideanSpace.inner_eq_star_dotProduct]
   simp only [angularTorusFormCurvatureDensity, mul_comm, mul_assoc, dotProduct,
-    angularTorusConjugatePhysicalFormVector, toLpLin_toLp, toLin'_apply, mulVec,
+    angularTorusConjugatePhysicalFormVector, toLpLin_toLp, mulVec,
     angularTorusComplexHessianMatrix, Pi.star_apply, RCLike.star_def,
     RingHomCompTriple.comp_apply, RingHom.id_apply, Finset.sum_mul, mul_left_comm]
 
@@ -7747,7 +7745,7 @@ private theorem hasCompactSupport_angularSmoothCompactHessianRootVector
   rw [torusFormRepresentative_cutoffPhysicalField m V q, hzero]
   ext i
   simp only [angularEuclideanConjugation, Complex.ofReal_zero, zero_smul, PiLp.zero_apply,
-    toLpLin_toLp, toLin'_apply, mulVec, dotProduct, Pi.star_apply, star_zero, mul_zero,
+    toLpLin_toLp, mulVec, dotProduct, Pi.star_apply, star_zero, mul_zero,
     Finset.sum_const_zero]
 
 private theorem angularSmoothCompactHessianRootVector_memLp
@@ -8154,8 +8152,8 @@ private theorem angularClosedMollifiedRadialAdjointCommutatorL2_sub_norm_sq_le
           angularWeakSourceCutoffAdjointCommutator W m q‖ ^ 2 ≤ 0
       rw [TorusStrongWeightedCutoffAdjoint.angularClosedMollifiedRadialAdjointCommutator_sub_weak,
         hz]
-      simp only [CStarModule.inner_sub_right, inner_zero_left, sub_self, norm_zero, ne_eq,
-        OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Std.le_refl]
+      simp only [inner_zero_left, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, zero_pow, Std.le_refl]
   change ‖M - R‖ ^ 2 ≤
     A ^ 2 *
       (∫ q in S,

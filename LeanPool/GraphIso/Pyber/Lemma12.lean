@@ -94,7 +94,7 @@ theorem injective_of_surjective_alt {G Ω Λ : Type} [Group G] [Finite G] [MulAc
     exact hf g fun a => isEmptyElim a
   have h1 : (compA H).ncard ≤ 2 * l ^ 2 + l + 1 := ncard_compA_le_of_transitive hHf
   -- `compA H` contains the primes
-  set f : H →* zpowers z := (φ.comp H.subtype).codRestrict _ fun h => h.2
+  set f : H →* zpowers z := (φ.comp H.subtype).codRestrict _ fun h => h.property
   have hsurj : Function.Surjective f := by
     rintro ⟨q, hq⟩
     obtain ⟨g, rfl⟩ := hφ q
@@ -103,7 +103,7 @@ theorem injective_of_surjective_alt {G Ω Λ : Type} [Group G] [Finite G] [MulAc
     intro p hps
     apply compA_subset_of_surjective f hsurj
     apply mem_compA_of_comm
-      (fun a b => Subtype.ext (setLike_mul_comm a.2 b.2)) (hp p hps).1
+      (fun a b => Subtype.ext (setLike_mul_comm a.property b.property)) (hp p hps).1
     rw [Nat.card_zpowers]
     rw [← Subgroup.orderOf_coe z]
     exact hdvd p hps

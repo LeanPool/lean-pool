@@ -123,7 +123,7 @@ theorem coeffMap_mem_laurentBaseChange' {x : LaurentSeries L} (hx : x ∈ lauren
 
 def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F₀) :=
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
-    (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
+    (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.property)
 
 theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
     ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
@@ -156,7 +156,7 @@ theorem adjoin_range_liftRingHom_eq_top :
       exact coeffMap_coeffEmb' τ x
   have hle : Subfield.closure (Set.range (algebraMap Ω (LaurentSeries Ω)) ∪
       (⇑(coeffEmb Ω) '' (F₀ : Set (LaurentSeries ℚ)))) ≤ T' := Subfield.closure_le.mpr hgens
-  obtain ⟨w, hw, hwz⟩ := hle (mem_laurentBaseChange_iff.mp z.2)
+  obtain ⟨w, hw, hwz⟩ := hle (mem_laurentBaseChange_iff.mp z.property)
   have : w = z := Subtype.ext hwz
   rw [← this]
   exact hw

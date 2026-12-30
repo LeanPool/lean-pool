@@ -120,7 +120,7 @@ theorem mem_mapSubmodule {g : GL (Fin n) K} {W : Submodule K (Fin n → K)} {v :
 
 theorem mapSubmodule_mul (g h : GL (Fin n) K) (W : Submodule K (Fin n → K)) :
     mapSubmodule (g * h) W = mapSubmodule g (mapSubmodule h W) := by
-  simp [mapSubmodule, Submodule.map_comp, Matrix.toLin'_mul]
+  simp [mapSubmodule, Submodule.map_comp, Matrix.mulVecLin_mul]
 
 theorem mapSubmodule_one (W : Submodule K (Fin n → K)) : mapSubmodule 1 W = W := by
   simp [mapSubmodule]

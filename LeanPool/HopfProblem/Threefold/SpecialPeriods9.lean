@@ -902,7 +902,7 @@ private def SpecialPeriods.EllipticAttachingMeridians.LinearizationControl.analy
     (D.analyticCircle_continuous A hAr).comp continuous_snd
   have hL : Continuous L := by
     have ht : Continuous (fun tu : unitInterval × unitInterval => (tu.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hu :
       Continuous
         (fun tu : unitInterval × unitInterval =>
@@ -950,9 +950,9 @@ private theorem
   unfold coefficientInterpolation
   exact
     Complex.continuous_exp.comp
-      (((Complex.continuous_ofReal.comp (continuous_const.sub continuous_subtype_val)).mul
+      (((Complex.continuous_ofReal.comp (continuous_const.sub continuous_subtypeVal)).mul
             continuous_const).add
-        ((Complex.continuous_ofReal.comp continuous_subtype_val).mul continuous_const))
+        ((Complex.continuous_ofReal.comp continuous_subtypeVal).mul continuous_const))
 
 @[simp]
 private theorem SpecialPeriods.EllipticAttachingMeridians.coefficientInterpolation_zero (d a : ℂ)

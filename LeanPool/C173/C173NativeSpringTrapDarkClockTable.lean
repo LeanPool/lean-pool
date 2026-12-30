@@ -53,14 +53,14 @@ theorem native_spring_actual_trap_dark_clock_table {H : ℝ≥0}
   let R (t : ℝ) := projIcc 0 (H : ℝ) H.coe_nonneg t
   let s₀ : Horizon (H : ℝ) := ⟨0, le_rfl, H.coe_nonneg⟩
   let sH : Horizon (H : ℝ) := ⟨H, H.coe_nonneg, le_rfl⟩
-  have r₀ : R 0 = s₀ := projIcc_of_mem H.coe_nonneg s₀.2
-  have rH : R (H : ℝ) = sH := projIcc_of_mem H.coe_nonneg sH.2
+  have r₀ : R 0 = s₀ := projIcc_of_mem H.coe_nonneg s₀.property
+  have rH : R (H : ℝ) = sH := projIcc_of_mem H.coe_nonneg sH.property
   have a (s : Horizon (H : ℝ)) :
       (∑ i : Site, nativeSpringDarkFlagWord G α k i [0, 0] s z) =
           ∑ i : Site, (z s i) ^ 2 := by
     have e := (native_spring_dark_action_shapes_as_actual_words G α k s z).1 2
     have ep : nativeSpringExtendedDarkPower z 2 s = ∑ i : Site, (z s i) ^ 2 := by
-      simp only [nativeSpringExtendedDarkPower, extendPath, projIcc_of_mem H.coe_nonneg s.2]
+      simp only [nativeSpringExtendedDarkPower, extendPath, projIcc_of_mem H.coe_nonneg s.property]
     exact e.symm.trans ep
   have b (s : Horizon (H : ℝ)) :
       (∑ i : Site, nativeSpringDarkFlagWord G α k i [0, 1] s z) =
@@ -76,7 +76,7 @@ theorem native_spring_actual_trap_dark_clock_table {H : ℝ≥0}
           z s i * (K *ᵥ z s) i + α * (z s i) ^ 2 := by ring
       change (∑ i : Site, Z s i * ((K *ᵥ Z s) i + α * Z s i)) = _
       have zs : Z s = z s := by
-        simp only [Z, extendPath, projIcc_of_mem H.coe_nonneg s.2]
+        simp only [Z, extendPath, projIcc_of_mem H.coe_nonneg s.property]
       rw [zs]
       simp only [hd, Finset.sum_add_distrib, ← Finset.mul_sum]
     change w [0, 1] = _

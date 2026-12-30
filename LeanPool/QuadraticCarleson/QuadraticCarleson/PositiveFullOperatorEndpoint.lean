@@ -81,7 +81,7 @@ theorem quadraticCarlesonL0_le_oscillatory_add_hilbert_add_maximal
   · apply (quadraticHilbertL0Limsup_le_oscillatory lam hlam f x).trans
     gcongr
     exact le_iSup
-      (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.1 μ.2 f x‖ₑ)
+      (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.val μ.property f x‖ₑ)
       ⟨lam, hlam⟩
 
 /-- The real-valued constant controlling the maximal regularization error. -/

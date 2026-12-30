@@ -135,8 +135,8 @@ def quotientRingHom (J : TwoSidedIdeal C) (f : C →+* T)
     exact sub_eq_zero.mp hz)
   map_zero' := f.map_zero
   map_one' := f.map_one
-  map_add' x y := Quotient.inductionOn₂' x y fun a b => f.map_add a b
-  map_mul' x y := Quotient.inductionOn₂' x y fun a b => f.map_mul a b
+  map_add' x y := Quotient.inductionOn₂ x y fun a b => f.map_add a b
+  map_mul' x y := Quotient.inductionOn₂ x y fun a b => f.map_mul a b
 
 @[simp]
 theorem quotientRingHom_mk (J : TwoSidedIdeal C) (f : C →+* T)

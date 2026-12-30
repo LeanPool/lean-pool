@@ -116,20 +116,20 @@ bounded measurable weight q (`lem:forced-tails`). -/
 theorem forcedTails_weightedEnergy_continuousOn (u : ParabolicPoint → Vec3)
     (hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hcont : Continuous (fun t : Set.Ici (0 : ℝ) =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     {q : Vec3 → ℝ} (hq : Measurable q) {C : ℝ} (hqC : ∀ x, |q x| ≤ C) :
     ContinuousOn (fun τ => ∫ x : Vec3, vec3EuclideanNorm (u (x, τ)) ^ (2 : ℕ) * q x)
       (Ici 0) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let W : Set.Ici (0 : ℝ) → RealVectorL2 := fun t =>
-    realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)
+    realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)
   let Y : Set.Ici (0 : ℝ) → ℝ := fun t =>
-    ∫ x : Vec3, vec3EuclideanNorm (u (x, t.1)) ^ (2 : ℕ) * q x
+    ∫ x : Vec3, vec3EuclideanNorm (u (x, t.val)) ^ (2 : ℕ) * q x
   change Continuous Y
   refine continuous_iff_continuousAt.2 fun t₀ => ?_
   have hbound : ∀ t, |Y t - Y t₀| ≤ ‖W t - W t₀‖ *
       Real.sqrt (2 * C ^ 2 * (‖W t‖ ^ 2 + ‖W t₀‖ ^ 2)) := fun t =>
-    forcedTailsCont_difference_le (hSlice t.1 t.2) (hSlice t₀.1 t₀.2) hq hqC
+    forcedTailsCont_difference_le (hSlice t.val t.property) (hSlice t₀.val t₀.property) hq hqC
   have hlim : Tendsto (fun t => ‖W t - W t₀‖ *
       Real.sqrt (2 * C ^ 2 * (‖W t‖ ^ 2 + ‖W t₀‖ ^ 2))) (𝓝 t₀) (𝓝 0) := by
     have h1 : Tendsto (fun t => ‖W t - W t₀‖) (𝓝 t₀) (𝓝 0) := by

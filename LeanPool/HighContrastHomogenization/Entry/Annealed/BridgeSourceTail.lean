@@ -65,7 +65,7 @@ theorem bridge_fine_weighted_sum {ι : Type*}
   have hρ := bridge_fine_ratio_mem_Ico hγ
   have hf0 (i) : 0 ≤ f i := mul_nonneg (hw0 i) (Real.rpow_nonneg (by norm_num) _)
   have hgen (n : ℕ) (i : F n) : r i = J - 1 - (n : ℤ) := by
-    have hh : ((J - 1 - r i).toNat : ℤ) = (n : ℤ) := by exact_mod_cast i.2
+    have hh : ((J - 1 - r i).toNat : ℤ) = (n : ℤ) := by exact_mod_cast i.property
     rw [Int.toNat_of_nonneg (by have := hr i; omega)] at hh
     omega
   have heq (n : ℕ) (i : F n) : f i =
@@ -85,7 +85,7 @@ theorem bridge_fine_weighted_sum {ι : Type*}
     have hmass : (∑' i : F n, w i) ≤ C * (3 : ℝ) ^ ((J : ℝ) - 1 - n - j) := by
       let e : F n ≃ {i // r i = J - 1 - (n : ℤ)} :=
         { toFun := fun i => ⟨i, hgen n i⟩
-          invFun := fun i => ⟨i, by dsimp [deficit]; rw [i.2]; simp⟩
+          invFun := fun i => ⟨i, by dsimp [deficit]; rw [i.property]; simp⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have he := e.tsum_eq (fun i => w i)
@@ -314,7 +314,7 @@ theorem bridge_fine_source_tail (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     simpa only [max_eq_left hnonneg] using ha.2 m hm (r i) (y i) ((hcell i).trans hW)
   have h := bridge_source_series P (bigQ d γ : ℝ) hQ A E
     hdag.refBlock_isSymm hdag.refBlock_posDef hAm
-    (fun i a => isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+    (fun i a => isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
     (fun i a => blockPosDef_coarseBlock_adapted (explicitRoundedGrid jStar m)
       (isUnit_roundedGrid hjStar hm) (r i) (y i) a)
     w b hw0 hb0 hsum.1 X hX0 hX hEX _ (mul_nonneg hCa.le (Real.sqrt_nonneg _)) ho

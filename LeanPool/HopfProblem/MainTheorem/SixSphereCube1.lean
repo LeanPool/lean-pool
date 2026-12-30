@@ -113,9 +113,9 @@ private theorem
   by_cases hinf : (OnePoint.infty) ∈ s
   · apply isClosed_compl_iff.mp
     rw [collapse_preimage_compl_of_mem F s hinf]
-    exact (((OnePoint.isOpen_def.mp hs).1 hinf).image continuous_subtype_val).isClosed
+    exact (((OnePoint.isOpen_def.mp hs).1 hinf).image continuous_subtypeVal).isClosed
   · rw [collapse_preimage_of_not_mem F s hinf]
-    exact hF.isOpen_compl.isOpenMap_subtype_val _ (OnePoint.isOpen_def.mp hs).2
+    exact hF.isOpen_compl.isOpenMap_subtypeVal _ (OnePoint.isOpen_def.mp hs).2
 
 private def SixSphereCube.collapseMap {K : Type*} [TopologicalSpace K] [T2Space K] (F : Set K)
     (hF : IsClosed F) : C(K, OnePoint ↥Fᶜ) :=

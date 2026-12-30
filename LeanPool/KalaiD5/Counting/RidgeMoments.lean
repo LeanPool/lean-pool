@@ -90,22 +90,22 @@ theorem twoFaceExcess_eq_of_finrank_eq_three {Y : Set E} (hY : PolytopeSet Y)
 
 /-- The faces of rank `k` of a face `F` of `X`, as the faces of `X` of rank `k` below `F`. -/
 private def rankEquivBelow (F : Face X) (k : ℕ) :
-    {K : Face (F : Set E) // K.rank = k} ≃ {C : {C : Face X // C.rank = k} // C.1 ≤ F} where
-  toFun K := ⟨⟨F.ofFace K.1, K.2⟩, K.1.isFaceOf.isExtreme.subset⟩
-  invFun C := ⟨⟨C.1.1, C.1.1.isFaceOf.of_subset F.isFaceOf C.2⟩, C.1.2⟩
+    {K : Face (F : Set E) // K.rank = k} ≃ {C : {C : Face X // C.rank = k} // C.val ≤ F} where
+  toFun K := ⟨⟨F.ofFace K.val, K.property⟩, K.val.isFaceOf.isExtreme.subset⟩
+  invFun C := ⟨⟨C.val.val, C.val.val.isFaceOf.of_subset F.isFaceOf C.property⟩, C.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- The faces `F` of rank `n` of `X` above a face `C` are counted by a `Finset` filter. -/
 private theorem natCard_above_eq_card_filter (n : ℕ) (C : Face X)
     [Fintype {F : Face X // F.rank = n}]
-    [DecidablePred fun F : {F : Face X // F.rank = n} ↦ C ≤ F.1] :
+    [DecidablePred fun F : {F : Face X // F.rank = n} ↦ C ≤ F.val] :
     Nat.card {F : Face X // C ≤ F ∧ F.rank = n} =
-      (Finset.univ.filter fun F : {F : Face X // F.rank = n} ↦ C ≤ F.1).card := by
+      (Finset.univ.filter fun F : {F : Face X // F.rank = n} ↦ C ≤ F.val).card := by
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   exact (Nat.card_congr
-    { toFun := fun F ↦ ⟨F.1.1, F.2, F.1.2⟩
-      invFun := fun F ↦ ⟨⟨F.1, F.2.2⟩, F.2.1⟩
+    { toFun := fun F ↦ ⟨F.val.val, F.property, F.val.property⟩
+      invFun := fun F ↦ ⟨⟨F.val, F.property.2⟩, F.property.1⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }).symm
 
@@ -122,17 +122,18 @@ private theorem finsum_finsum_faces_eq (hX : PolytopeSet X) (n k : ℕ) (h : Set
   have := Fintype.ofFinite {F : Face X // F.rank = n}
   have := Fintype.ofFinite {C : Face X // C.rank = k}
   have hin : ∀ F : {F : Face X // F.rank = n},
-      ∑ᶠ C : {C : Face (F.1 : Set E) // C.rank = k}, h (C : Set E) =
-        ∑ C : {C : Face X // C.rank = k}, if C.1 ≤ F.1 then h (C : Set E) else 0 := by
+      ∑ᶠ C : {C : Face (F.val : Set E) // C.rank = k}, h (C : Set E) =
+        ∑ C : {C : Face X // C.rank = k}, if C.val ≤ F.val then h (C : Set E) else 0 := by
     intro F
-    rw [← finsum_comp_equiv (rankEquivBelow F.1 k).symm, finsum_eq_sum_of_fintype,
+    rw [← finsum_comp_equiv (rankEquivBelow F.val k).symm, finsum_eq_sum_of_fintype,
       ← Finset.sum_filter]
-    exact (Finset.sum_subtype (Finset.univ.filter fun C : {C : Face X // C.rank = k} ↦ C.1 ≤ F.1)
+    exact (Finset.sum_subtype (Finset.univ.filter fun C : {C : Face X // C.rank = k} ↦ C.val ≤
+        F.val)
       (fun C ↦ by simp) fun C ↦ h (C : Set E)).symm
   simp_rw [hin]
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Finset.sum_comm]
   refine Finset.sum_congr rfl fun C _ ↦ ?_
-  rw [← Finset.sum_filter, Finset.sum_const, natCard_above_eq_card_filter n C.1,
+  rw [← Finset.sum_filter, Finset.sum_const, natCard_above_eq_card_filter n C.val,
     nsmul_eq_mul, mul_comm]
 
 /-- `fl[X, i + 1, j + 1] = ∑_G f[G, i + 1]` over the faces `G` of rank `j + 1`, in `ℤ`
@@ -174,7 +175,7 @@ theorem finsum_ncard_extremePoints_ridges (hX : PolytopeSet X)
   have h' : ∑ᶠ R : {R : Face X // R.rank = 4}, ((extremePoints ℝ ((R : Face X) : Set
     E)).ncard : ℤ) =
       ∑ᶠ R : {R : Face X // R.rank = 4}, (f[((R : Face X) : Set E), 1] : ℤ) :=
-    finsum_congr fun R ↦ (natCard_rank_one_face hX R.1).symm
+    finsum_congr fun R ↦ (natCard_rank_one_face hX R.val).symm
   rw [h', ← h]
   ring
 
@@ -220,8 +221,8 @@ theorem flagDefect_le_three_mul_charge (hX : PolytopeSet X)
   have hnn : 0 ≤ ∑ᶠ R : {R : Face X // R.rank = 4},
       (2 * ((f[((R : Face X) : Set E), 3] : ℤ) - 4) -
         (((extremePoints ℝ ((R : Face X) : Set E)).ncard : ℤ) - 4)) :=
-    finsum_nonneg fun R ↦ (R.1.isFaceOf.polytopeSet hX).ridgeMoment_nonneg_of_finrank_eq_three
-      (R.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) R.2)
+    finsum_nonneg fun R ↦ (R.val.isFaceOf.polytopeSet hX).ridgeMoment_nonneg_of_finrank_eq_three
+      (R.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) R.property)
   linarith
 
 /-- `∑_R Δ₂(R) = 2 Δ₂(X)` over the ridges `R` of a
@@ -237,7 +238,7 @@ theorem finsum_twoFaceExcess_ridges (hX : PolytopeSet X)
   simp only [twoFaceExcess] at h ⊢
   rw [h, mul_finsum]
   refine finsum_congr fun C ↦ ?_
-  rw [natCard_facets_ge_ridge hX (k := 2) (by omega) C.1 C.2]
+  rw [natCard_facets_ge_ridge hX (k := 2) (by omega) C.val C.property]
   push_cast
   ring
 

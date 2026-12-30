@@ -164,7 +164,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 windows. -/
 def OldFluxContinuous (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u) (d : ℕ)
-    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
     Continuous fun z => G.fam.flux p c v u γ d I t 0 z
 
 open scoped Classical in
@@ -340,19 +340,19 @@ theorem oldFluxContinuous_of_cert (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) 
   obtain ⟨θ, -, -, hcert'⟩ := hcert v u γ
   obtain ⟨f, F, hfF, -⟩ := hcert' d I c'
   obtain ⟨-, hhol, hval⟩ := hfF p
-  have hsm := contDiffOn_holExtension_recenter hΛ hb hhol c.1 0 ht
-  have hcz : Continuous fun z => f p t c.1 z := by
+  have hsm := contDiffOn_holExtension_recenter hΛ hb hhol c.val 0 ht
+  have hcz : Continuous fun z => f p t c.val z := by
     have h1 := hsm.continuousOn.comp_continuous
       (continuous_const.prodMk continuous_id : Continuous fun z : Vec 2 => ((0 : Vec 2), z))
       (fun z => ⟨by
-        change IsAdmissibleChain D b j₀ G.level p.1 (c.1.recenter D ((0 : ℝ) • (0 : Vec 2)))
+        change IsAdmissibleChain D b j₀ G.level p.val (c.val.recenter D ((0 : ℝ) • (0 : Vec 2)))
         rw [zero_smul, recenter_zero D hζ]
-        exact c.2, trivial⟩)
+        exact c.property, trivial⟩)
     simpa [Function.comp_def, zero_smul, recenter_zero D hζ] using h1
-  have e : (fun z => G.fam.flux p c v u γ d I t 0 z c') = fun z => f p t c.1 z := by
+  have e : (fun z => G.fam.flux p c v u γ d I t 0 z c') = fun z => f p t c.val z := by
     funext z
     rw [hval c t ht 0 z, smul_zero, recenter_zero D hζ]
-    simp [c.2]
+    simp [c.property]
   rw [e]
   exact hcz
 
@@ -408,12 +408,12 @@ theorem isExprFor_nonDiag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (Dγ : ℕ) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level p.1 lam Dγ
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level p.val lam Dγ
           (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0) :
-    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v' u' γ' d I c e := by
+    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v' u' γ' d I c e := by
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ G.level
   have hcont := oldFluxContinuous_of_cert hΛ hζ hb G hcert.oldCert
   refine isExprFor_of_transfer hζ hΛ hb hstart G' hexp γ' d I c lam Dγ
@@ -504,16 +504,16 @@ theorem isExprFor_diag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
     (hflux : 2 ≤ d → ∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (t : ℝ) (X z : Vec 2),
       G'.fam.flux q ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level q.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then C • fluxCoeff (firstSourceFlux D b j₀ Dm m ρ N p s₀ Cc0 t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
         else 0) :
-    ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
+    ∃ e : (q : OddSlot) → Gen .ctx G'.level q.val, G'.IsExprFor v' u' γ' d I c e := by
   subst hm
   classical
   by_cases hd : 2 ≤ d
   swap
-  · refine ⟨fun q => Gen.time (s := .ctx) (i := G'.level) (p := q.1) (.const 0), fun q =>
+  · refine ⟨fun q => Gen.time (s := .ctx) (i := G'.level) (p := q.val) (.const 0), fun q =>
       ⟨.timeConst 0, .time _, GenSort.ofTime .ctx (TimeLetter.eval D (.const 0)), .time _,
         fun ctx t _ X z => ?_⟩⟩
     rw [G'.fam.flux_zero q ctx v' u' γ' d I (fun h => hd h.1)]
@@ -521,40 +521,41 @@ theorem isExprFor_diag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
   set i := G'.level with hi
   have hc : 0 < D.cellScaleSq (i + 1) := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ _
   have hτ : ∀ k, 0 < ocTau D.α D.q D.Λ k := fun _ => Construction.Stream.ocTau_pos hΛ
-  have key : ∀ q : OddSlot, ∃ e : Gen .ctx i q.1, CtxRep D b j₀ 𝒮
-      (fun t ch _ => IsAdmissibleChain D b j₀ i q.1 ch ∧ t ∈ ocPulseWindow D.α D.q D.Λ i q.1)
+  have key : ∀ q : OddSlot, ∃ e : Gen .ctx i q.val, CtxRep D b j₀ 𝒮
+      (fun t ch _ => IsAdmissibleChain D b j₀ i q.val ch ∧ t ∈ ocPulseWindow D.α D.q D.Λ i q.val)
       (fun t ch z => C * fluxCoeff (firstSourceFlux D b j₀ Dm (i + 1) ρ N p s₀ Cc0 t ch z) d I 0 c)
       e := by
     intro q
     set P : ℝ → RealChain → Vec 2 → Prop := fun t ch _ =>
-      IsAdmissibleChain D b j₀ i q.1 ch ∧ t ∈ ocPulseWindow D.α D.q D.Λ i q.1 with hPdef
-    have hfin := scheduledSlots_finite D i q.1 (hτ _)
-    have hS : ∀ k, k ∈ hfin.toFinset ↔ Odd k ∧ IsScheduledIn D i k q.1 := fun k =>
+      IsAdmissibleChain D b j₀ i q.val ch ∧ t ∈ ocPulseWindow D.α D.q D.Λ i q.val with hPdef
+    have hfin := scheduledSlots_finite D i q.val (hτ _)
+    have hS : ∀ k, k ∈ hfin.toFinset ↔ Odd k ∧ IsScheduledIn D i k q.val := fun k =>
       hfin.mem_toFinset
-    obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i q.1
-    have hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = q.1 :=
-      fun l => ⟨l.2.1.2.2.1, l.2.1.1, l.2.1.2.2.2.1⟩
-    have hadm : ∀ l : CtxIdx P, ∀ k ∈ hfin.toFinset, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-        IsAdmissibleChain D b j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) :=
-      fun l k hk hcut => appendChild_admissible D hΛ hζ hb hstart i q.1 l.1.2.1 l.2.1 k
-        ((hS k).1 hk).1 ((hS k).1 hk).2 l.1.1 hcut l.1.2.2
+    obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i q.val
+    have hP : ∀ l : CtxIdx P,
+        l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = q.val :=
+      fun l => ⟨l.property.1.2.2.1, l.property.1.1, l.property.1.2.2.2.1⟩
+    have hadm : ∀ l : CtxIdx P, ∀ k ∈ hfin.toFinset, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+        IsAdmissibleChain D b j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) :=
+      fun l k hk hcut => appendChild_admissible D hΛ hζ hb hstart i q.val l.val.2.1 l.property.1 k
+        ((hS k).1 hk).1 ((hS k).1 hk).2 l.val.1 hcut l.val.2.2
     have hwin : ∀ k t, ocCutoff D.α D.q D.Λ (i + 1) k t ≠ 0 →
         (D.cellScaleSq (i + 1))⁻¹ * t ∈ Icc (D.slotStart (i + 1) k / D.cellScaleSq (i + 1))
           ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ (i + 1)) / D.cellScaleSq (i + 1)) :=
       fun k t hcut => mem_liftWindow_of_mem_ocPulseWindow hc
         (mem_ocPulseWindow_of_ocCutoff_ne_zero (hτ _) hcut)
     have hreg : ∀ l : CtxIdx P, ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ hfin.toFinset,
-        IsAdmissibleChain D b j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) →
-        ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-        LiftRegular (diagQ D Dm (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) ρ)
-          (Cc0 k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)) (0 : Fin 1)
-          ((D.cellScaleSq (i + 1))⁻¹ * l.1.1) 0 n (2 * p + Dm + 2) :=
+        IsAdmissibleChain D b j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) →
+        ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+        LiftRegular (diagQ D Dm (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) ρ)
+          (Cc0 k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)) (0 : Fin 1)
+          ((D.cellScaleSq (i + 1))⁻¹ * l.val.1) 0 n (2 * p + Dm + 2) :=
       fun l n _ _ k hk hA hcut => liftRegular_of_isLiftSequence D (i + 1) k hA.2.2.1 ρ
         (hDL k _ ((hS k).1 hk).1 hA) (R := 2 * p + Dm + 2) (by omega) (by omega) 0 le_rfl n _
         (hwin k _ hcut) 0
     have hchild : ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ hfin.toFinset, ∀ c',
         ArrJetG (famAlg D b j₀ 𝒮 (i + 1) k (childW D i k P)) (2 * p)
-          (fun q' => diagChildArr D Dm (i + 1) ρ Cc0 k n q'.1.1 q'.1.2 c') := by
+          (fun q' => diagChildArr D Dm (i + 1) ρ Cc0 k n q'.val.1 q'.val.2 c') := by
       intro n hn2 hnN k hk c'
       have hkodd := ((hS k).1 hk).1
       have hset := diagLiftGenSetup D hΛ hζ hκ b j₀ 𝒮 (i + 1) k hkodd ρ hρ (Cc0 k) hRX hRZ
@@ -571,7 +572,8 @@ theorem isExprFor_diag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
       exact ⟨hadm ⟨(t, ch, z), hPz⟩ k hk hcut, hwin k t hcut⟩
     obtain ⟨e, he⟩ := firstSource_ctxRep hζ hρ hΛ hN (s₀ := s₀)
       (hκm ▸ kap_pos_of_cellScaleSq_pos D hc) hκm hκm' hfin.toFinset hS hp'
-      hP hadm (fun l a c' => hSreg q.1 l.1.1 l.1.2.1 l.1.2.2 l.2.1 a c') hreg hchild d I c
+      hP hadm (fun l a c' => hSreg q.val l.val.1 l.val.2.1 l.val.2.2 l.property.1 a c')
+      hreg hchild d I c
     exact ⟨_, (CtxRep.const C).mul he⟩
   choose e he using key
   refine ⟨e, fun q => ?_⟩
@@ -640,7 +642,7 @@ theorem successorGeneration_isExprFor_menu (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfi
         ContDiff ℝ ((4 * Mn.p : ℕ) : WithTop ℕ∞) (fun y =>
           contextStrain D G'.level pc t (ch.recenter D y) (z + (D.eps G'.level)⁻¹ • y) a c)) :
     ∀ v' u' (γ' : G'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
+      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.val, G'.IsExprFor v' u' γ' d I c e := by
   obtain ⟨hlev1, hlev', -, -, -, hexpIff, e, Cc, Cc0, hLF, hDL, hfl⟩ := hSucc
   intro v' u' γ' d I c
   have hlevG : G.level = G'.level + 1 := by omega
@@ -657,7 +659,7 @@ theorem successorGeneration_isExprFor_menu (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfi
       (Construction.Stream.ocTauPP_pos hΛ))
   have hε : D.eps (G.level - 1) ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
   obtain ⟨-, -, hnd, hdg⟩ := hfl v' u' γ'
-  by_cases hdiag : (e v' u' γ').1.IsDiag
+  by_cases hdiag : (e v' u' γ').val.IsDiag
   · -- the first source
     have hflux := hdg hdiag
     have hκG' : D.kap G'.level = D.κ G'.level := kap_eq_of_le_term D (by omega)
@@ -667,14 +669,15 @@ theorem successorGeneration_isExprFor_menu (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfi
       (by have : 2 * Mn.p ≤ max nMax (2 * Mn.p) := le_max_right _ _; omega)
       (by have : Mn.N + 1 ≤ max nMax (2 * Mn.p) := le_max_of_le_left hNn; omega)
       Cc0 (fun k A hk hA => hDL k A hk hA) hSreg γ'
-      ((e v' u' γ').1.lam G.level Mn.η0 * (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) d I c
+      ((e v' u' γ').val.lam G.level Mn.η0 * (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) d I c
       (fun hd q ctx t X z => hflux q ctx d I t X z hd)
   · -- a non-diagonal source
     exact isExprFor_nonDiag hΛ hζ hκ hb hstart G G' hlevG hexp hG hT hcert hκm hκm' Mn
       (div_ne_zero (mul_ne_zero hlen hρpos.ne') hε) hsX hsZ hNR
-      (e v' u' γ').1 hdiag (reserve_of_valid_alphabet hA (by omega) _ (e v' u' γ').2.1) (Cc (e v'
-        u' γ').1)
-      (hLF (e v' u' γ').1) γ' _ _ d I c
+      (e v' u' γ').val hdiag (reserve_of_valid_alphabet hA (by omega) _ (e v' u' γ').property.1)
+      (Cc (e v'
+        u' γ').val)
+      (hLF (e v' u' γ').val) γ' _ _ d I c
       (fun hd q ctx t X z => hnd hdiag q ctx d I t X z hd)
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -696,7 +699,7 @@ theorem successorGeneration_isExprFor (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.
         ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
           contextStrain D G'.level pc t (ch.recenter D y) (z + (D.eps G'.level)⁻¹ • y) a c)) :
     ∀ v' u' (γ' : G'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
+      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.val, G'.IsExprFor v' u' γ' d I c e := by
   have hsched1 : 1 ≤ succSchedD D₀ N p H := by
     obtain ⟨g, hg⟩ : ∃ g, H = g + 1 := ⟨H - 1, by omega⟩
     rw [hg]
@@ -749,7 +752,7 @@ theorem terminalSuccessor_generation (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.�
     (hSucc : IsActualSuccessor D Pt
       (termMenu Mt (termAlphabet NT pT DWt dWt) RT NT pT sX sZ η₀ tp cr) Gw Gt') :
     (∀ v' u' (γ' : Gt'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx Gt'.level q.1, Gt'.IsExprFor v' u' γ' d I c e) ∧
+      ∃ e : (q : OddSlot) → Gen .ctx Gt'.level q.val, Gt'.IsExprFor v' u' γ' d I c e) ∧
       Gt'.IsSlotTransverse := by
   obtain ⟨-, -, hlev, -, -, ⟨-, hexpw, -⟩, -, -, -, hinv⟩ := hw
   obtain ⟨-, -, hG, -, hT, hcert, -⟩ := hinv

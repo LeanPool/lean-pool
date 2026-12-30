@@ -206,16 +206,16 @@ theorem pull_area {D : Set ℂ} (hD : IsOpen D) {P : ℂ → ℂ} (hP : Differen
     rintro ⟨x, hx⟩
     have h1 := (hP.analyticAt (hD.mem_nhds hx.1)).hasStrictDerivAt.hasStrictFDerivAt_equiv hx.2
     refine ⟨Subtype.val ⁻¹' (h1.toOpenPartialHomeomorph P).source, ?_, ?_⟩
-    · exact continuous_subtype_val.continuousAt.preimage_mem_nhds ((h1.toOpenPartialHomeomorph
+    · exact continuous_subtypeVal.continuousAt.preimage_mem_nhds ((h1.toOpenPartialHomeomorph
         P).open_source.mem_nhds h1.mem_toOpenPartialHomeomorph_source)
     · intro a ha b hb hab
       exact Subtype.ext ((h1.toOpenPartialHomeomorph P).injOn ha hb hab)
   have : PolishSpace V := hV.polishSpace
   obtain ⟨A', hA'm, hA'd, hA'u, hA'i⟩ := exists_pieces hloc
   let A : ℕ → Set ℂ := fun i => Subtype.val '' A' i
-  have hAm : ∀ i, MeasurableSet (A i) := fun i => (MeasurableEmbedding.subtype_coe
+  have hAm : ∀ i, MeasurableSet (A i) := fun i => (MeasurableEmbedding.subtypeVal
       hV.measurableSet).measurableSet_image.2 (hA'm i)
-  have hAV : ∀ i, A i ⊆ V := fun i => by rintro _ ⟨a, _, rfl⟩; exact a.2
+  have hAV : ∀ i, A i ⊆ V := fun i => by rintro _ ⟨a, _, rfl⟩; exact a.property
   have hAd : Pairwise (Disjoint on A) := fun i j hij => (disjoint_image_iff
       Subtype.val_injective).2 (hA'd hij)
   have hAu : V ⊆ ⋃ i, A i := fun z hz => by
@@ -512,7 +512,7 @@ theorem leaf_lower {W : ℝ} {q : ℂ → ℂ} (hq : DifferentiableOn ℂ q (Bx 
   by_cases h0 : volume Y = 0
   · rw [h0]; exact zero_le
   have h4 : volume Y * volume Y ≤ volume Y * ∫⁻ z, ρ z ^ 2 := by
-    rw [← sq]; exact (pow_le_pow_left' h1 2).trans (h3.trans (mul_le_mul' le_rfl h2))
+    rw [← sq]; exact (pow_le_pow_left h1 2).trans (h3.trans (mul_le_mul' le_rfl h2))
   exact (ENNReal.mul_le_mul_iff_right h0 hYW).1 h4
 
 end MLC.Pw

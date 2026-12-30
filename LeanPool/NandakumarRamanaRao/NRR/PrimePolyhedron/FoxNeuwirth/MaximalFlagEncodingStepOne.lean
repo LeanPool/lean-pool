@@ -78,8 +78,8 @@ theorem retainedBars_last (hp : Nat.Prime p) (z : Code p) :
   constructor
   · intro h
     exfalso
-    have hr := (z.removal.symm r).2
-    have hl : (lastStage hp).1 = p - 1 := rfl
+    have hr := (z.removal.symm r).isLt
+    have hl : (lastStage hp).val = p - 1 := rfl
     omega
   · intro h
     exact absurd h (Finset.notMem_empty r)
@@ -87,18 +87,18 @@ theorem retainedBars_last (hp : Nat.Prime p) (z : Code p) :
 /-- At stage zero the block number is the bottom-permutation rank. -/
 theorem stageBlock_zero
     (hp : Nat.Prime p) (z : Code p) (x : Fin p) :
-    stageBlock z (firstStage hp) x = (z.bottom x).1 := by
+    stageBlock z (firstStage hp) x = (z.bottom x).val := by
   classical
   unfold stageBlock
   rw [retainedBars_zero hp z]
   let q := z.bottom x
-  have hqle : q.1 ≤ p - 1 := by have := q.2; omega
+  have hqle : q.val ≤ p - 1 := by have := q.isLt; omega
   have hcard :
       ((Finset.univ : Finset (Fin (p - 1))).filter
-        (fun r => r.1 < q.1)).card = q.1 := by
-    let e : Fin q.1 ≃ {r : Fin (p - 1) // r.1 < q.1} :=
-      { toFun := fun i => ⟨⟨i.1, lt_of_lt_of_le i.2 hqle⟩, i.2⟩
-        invFun := fun r => ⟨r.1.1, r.2⟩
+        (fun r => r.val < q.val)).card = q.val := by
+    let e : Fin q.val ≃ {r : Fin (p - 1) // r.val < q.val} :=
+      { toFun := fun i => ⟨⟨i.val, lt_of_lt_of_le i.isLt hqle⟩, i.isLt⟩
+        invFun := fun r => ⟨r.val.val, r.property⟩
         left_inv := fun i => by apply Fin.ext; rfl
         right_inv := fun r => by apply Subtype.ext; apply Fin.ext; rfl }
     rw [← Fintype.card_subtype, ← Fintype.card_congr e, Fintype.card_fin]
@@ -204,7 +204,7 @@ theorem removal_mem_retained_castSucc
     (hp : Nat.Prime p) (z : Code p) (q : Fin (p - 1)) :
     z.removal q ∈ retainedBars z (stageIndex hp q.castSucc) := by
   rw [mem_retainedBars_iff, Equiv.symm_apply_apply]
-  have : (stageIndex hp q.castSucc).1 = q.1 := rfl
+  have : (stageIndex hp q.castSucc).val = q.val := rfl
   omega
 
 /-- A bar removed at step `q` is absent immediately after that step. -/
@@ -212,7 +212,7 @@ theorem removal_not_mem_retained_succ
     (hp : Nat.Prime p) (z : Code p) (q : Fin (p - 1)) :
     z.removal q ∉ retainedBars z (stageIndex hp q.succ) := by
   rw [mem_retainedBars_iff, Equiv.symm_apply_apply]
-  have : (stageIndex hp q.succ).1 = q.1 + 1 := rfl
+  have : (stageIndex hp q.succ).val = q.val + 1 := rfl
   omega
 
 /-- Equality of every retained-bar stage determines the removal permutation. -/
@@ -231,11 +231,11 @@ theorem removal_eq_of_retainedBars_eq
     exact removal_not_mem_retained_succ hp z q
   rw [mem_retainedBars_iff] at hr0
   rw [mem_retainedBars_iff] at hr1
-  have hc0 : (stageIndex hp q.castSucc).1 = q.1 := rfl
-  have hc1 : (stageIndex hp q.succ).1 = q.1 + 1 := rfl
+  have hc0 : (stageIndex hp q.castSucc).val = q.val := rfl
+  have hc1 : (stageIndex hp q.succ).val = q.val + 1 := rfl
   have htime : w.removal.symm r = q := by
     apply Fin.ext
-    have hq := (w.removal.symm r).2
+    have hq := (w.removal.symm r).isLt
     rw [hc0] at hr0
     rw [hc1] at hr1
     omega
@@ -281,12 +281,12 @@ noncomputable instance (hp : Nat.Prime p) : DecidableEq (EncodedSimplex hp) :=
 /-- Recover the unique code of an encoded maximal flag. -/
 noncomputable def encodedSimplexToCode
     (hp : Nat.Prime p) (s : EncodedSimplex hp) : Code p :=
-  Classical.choose s.2
+  Classical.choose s.property
 
 @[simp] theorem toSimplex_encodedSimplexToCode
     (hp : Nat.Prime p) (s : EncodedSimplex hp) :
-    toSimplex hp (encodedSimplexToCode hp s) = s.1 :=
-  Classical.choose_spec s.2
+    toSimplex hp (encodedSimplexToCode hp s) = s.val :=
+  Classical.choose_spec s.property
 
 @[simp] theorem encodedSimplexToCode_toSimplex
     (hp : Nat.Prime p) (z : Code p) :

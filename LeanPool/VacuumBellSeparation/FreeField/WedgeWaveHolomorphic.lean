@@ -30,7 +30,7 @@ def openRapidityStrip : Set ℂ := {ζ | 0 < ζ.im ∧ ζ.im < Real.pi}
 
 /-- Wedge wave extended L². -/
 noncomputable def wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (ζ : ℂ) : Lp ℂ 2 (oneParticleMeasure m) := by
+    (hF : tsupport F.val ⊆ leftWedge 0) (ζ : ℂ) : Lp ℂ 2 (oneParticleMeasure m) := by
   classical
   exact if hζ : ζ ∈ closedRapidityStrip then wedgeWaveL2 hm F hF ζ hζ else 0
 
@@ -41,7 +41,7 @@ noncomputable def wedgeWaveExtended (m : ℝ) (F : RealTestFunction) (ζ : ℂ)
   exact if ζ ∈ closedRapidityStrip then wedgeWave m F ζ p else 0
 
 theorem wedgeWaveExtendedL2_ae {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (ζ : ℂ) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (ζ : ℂ) :
     wedgeWaveExtendedL2 hm F hF ζ =ᵐ[oneParticleMeasure m] wedgeWaveExtended m F ζ := by
   classical
   by_cases hζ : ζ ∈ closedRapidityStrip
@@ -61,12 +61,12 @@ theorem wedgeWaveExtendedL2_ae {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
 ℂ)`. -/
 noncomputable def wedgeWaveDerivative (m : ℝ) (F : RealTestFunction) (ζ : ℂ)
     (p : EuclideanSpace ℝ (Fin 3)) : ℂ :=
-  ∫ x : Spacetime, wedgeWavePhaseDerivative m p ζ x * (F.1 x : ℂ)
+  ∫ x : Spacetime, wedgeWavePhaseDerivative m p ζ x * (F.val x : ℂ)
 
 theorem continuous_wedgeWaveDerivative_momentum (m : ℝ) (F : RealTestFunction) (ζ : ℂ) :
     Continuous (wedgeWaveDerivative m F ζ) := by
   have hc : Continuous (fun q : EuclideanSpace ℝ (Fin 3) × Spacetime =>
-      wedgeWavePhaseDerivative m q.1 ζ q.2 * (F.1 q.2 : ℂ)) := by
+      wedgeWavePhaseDerivative m q.1 ζ q.2 * (F.val q.2 : ℂ)) := by
     unfold wedgeWavePhaseDerivative
     exact ((Complex.continuous_exp.comp (continuous_const.mul
       (continuous_boostPhase_comp m (-ζ) continuous_fst continuous_snd))).mul
@@ -74,12 +74,12 @@ theorem continuous_wedgeWaveDerivative_momentum (m : ℝ) (F : RealTestFunction)
         continuous_fst continuous_snd)).neg)).mul
       (Complex.continuous_ofReal.comp ((continuous_testFunction F).comp continuous_snd))
   apply continuousOn_univ.mp
-  exact continuousOn_integral_of_compact_support F.2.2 hc.continuousOn
+  exact continuousOn_integral_of_compact_support F.property.2 hc.continuousOn
     (fun p x _ hx => by simp only [image_eq_zero_of_notMem_tsupport hx,
       Complex.ofReal_zero, mul_zero])
 
 theorem norm_wedgeWaveDerivative_disk_le {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) {ζ₀ : ℂ} {r B : ℝ} (hr : 0 < r)
+    (hF : tsupport F.val ⊆ leftWedge 0) {ζ₀ : ℂ} {r B : ℝ} (hr : 0 < r)
     (hs : Metric.closedBall ζ₀ (3 * r) ⊆ closedRapidityStrip)
     (hB : ∀ ζ ∈ Metric.closedBall ζ₀ (3 * r), |ζ.re| ≤ B)
     {ζ : ℂ} (hζ : ζ ∈ Metric.ball ζ₀ r) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -101,7 +101,7 @@ theorem norm_wedgeWaveDerivative_disk_le {m : ℝ} (hm : 0 < m) (F : RealTestFun
 
 /-- A local disk estimate supplies the actual mass-shell Hilbert derivative. -/
 theorem hasDerivAt_wedgeWaveExtendedL2_on_disk {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0)
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0)
     {ζ₀ : ℂ} {r B : ℝ} (hr : 0 < r)
     (hs : Metric.closedBall ζ₀ (3 * r) ⊆ closedRapidityStrip)
     (hB : ∀ ζ ∈ Metric.closedBall ζ₀ (3 * r), |ζ.re| ≤ B) :
@@ -171,7 +171,7 @@ theorem hasDerivAt_wedgeWaveExtendedL2_on_disk {m : ℝ} (hm : 0 < m)
         _ = 4 * C p := by dsimp [A, C]; ring
 
 theorem differentiableOn_wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0) :
     DifferentiableOn ℂ (wedgeWaveExtendedL2 hm F hF) openRapidityStrip := by
   intro ζ₀ hζ₀
   let r : ℝ := min ζ₀.im (Real.pi - ζ₀.im) / 4

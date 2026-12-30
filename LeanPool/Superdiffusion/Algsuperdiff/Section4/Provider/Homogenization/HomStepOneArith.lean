@@ -121,7 +121,7 @@ theorem exp_four_le : Real.exp 4 ≤ 81 := by
   have h0 : (0 : ℝ) ≤ Real.exp 1 := (Real.exp_pos 1).le
   have hpow : Real.exp 1 ^ (4 : ℕ) ≤ 3 ^ (4 : ℕ) := pow_le_pow_left₀ h0 h3 4
   have heq : Real.exp 4 = Real.exp 1 ^ (4 : ℕ) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     norm_num
   rw [heq]
   calc Real.exp 1 ^ (4 : ℕ) ≤ 3 ^ (4 : ℕ) := hpow

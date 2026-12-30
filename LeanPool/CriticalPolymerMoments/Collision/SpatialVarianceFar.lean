@@ -408,24 +408,11 @@ theorem hatGaussian_bounds :
           (Real.exp (-cG * ‖siteToPlane z‖ ^ 2 / n) +
             Real.exp (-cG * ‖siteToPlane z'‖ ^ 2 / n)) := by
     intro n hn z z' hpar
-    have hbase := hG n hn z z' hpar
-    calc
-      _ ≤ CG * ‖siteToPlane (z - z')‖ ^ 2 / (n : ℝ) ^ 3 *
-          (Real.exp (-cG * ‖siteToPlane z‖ ^ 2 / n) +
-            Real.exp (-cG * ‖siteToPlane z'‖ ^ 2 / n)) := hbase
-      _ ≤ (max CG 0) * ‖siteToPlane (z - z')‖ ^ 2 / (n : ℝ) ^ 3 *
-          (Real.exp (-cG * ‖siteToPlane z‖ ^ 2 / n) +
-            Real.exp (-cG * ‖siteToPlane z'‖ ^ 2 / n)) := by
-        have hcoef : CG * ‖siteToPlane (z - z')‖ ^ 2 / (n : ℝ) ^ 3 ≤
-            (max CG 0) * ‖siteToPlane (z - z')‖ ^ 2 / (n : ℝ) ^ 3 := by
-          calc
-            _ = (CG * ‖siteToPlane (z - z')‖ ^ 2) / (n : ℝ) ^ 3 := by ring
-            _ ≤ ((max CG 0) * ‖siteToPlane (z - z')‖ ^ 2) / (n : ℝ) ^ 3 :=
-              div_le_div_of_nonneg_right
-                (mul_le_mul_of_nonneg_right (le_max_left CG 0) (sq_nonneg _))
-                (by positivity)
-            _ = _ := by ring
-        exact mul_le_mul_of_nonneg_right hcoef (by positivity)
+    exact (hG n hn z z' hpar).trans
+      (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_max_left CG 0) (sq_nonneg _)) (by positivity))
+        (by positivity))
   let A0 : ℝ := 8 * (1 + Real.pi / c)
   let A2 : ℝ := 16 / c * (1 + 2 * Real.pi / c)
   let B2 : ℝ := 2 * A2 + 2 * A0 *

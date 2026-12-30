@@ -231,7 +231,7 @@ theorem LambdaSqCoeffField_infinity_mul_le_of_forall (Q : TriadicCube d)
 centered cube. -/
 theorem cutoffLowerEllipticityInvLiteral_infinity_mul_le_of_forall
     (M : ABKModel d) (m L : ℤ) (s : ℝ) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.infinity) {scaling B : ℝ}
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.infinity) {scaling B : ℝ}
     (hscaling : 0 ≤ scaling) (omega : Cutoff.CutoffSample d)
     (hB : ∀ n : ℕ, scaling * (Real.rpow (3 : ℝ) (-2 * s * (n : ℝ)) *
       Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale (originCube d m)
@@ -245,7 +245,7 @@ theorem cutoffLowerEllipticityInvLiteral_infinity_mul_le_of_forall
 /-- The endpoint upper domination at the Section 3 literal observable. -/
 theorem cutoffUpperEllipticityLiteral_infinity_mul_le_of_forall
     (M : ABKModel d) (m L : ℤ) (s : ℝ) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.infinity) {scaling B : ℝ}
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.infinity) {scaling B : ℝ}
     (hscaling : 0 ≤ scaling) (omega : Cutoff.CutoffSample d)
     (hB : ∀ n : ℕ, scaling * (Real.rpow (3 : ℝ) (-2 * s * (n : ℝ)) *
       Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale (originCube d m)
@@ -269,7 +269,7 @@ frozen endpoint profile `lowerEllipticityProfile Clow gamma s infinity = Clow`.
 No `(2s)^{-1}` appears anywhere, because no series is formed. -/
 theorem cutoffLowerEllipticityInv_infinity_mul_forall_le (M : ABKModel d)
     (m : ℤ) {s : ℝ} (hs : 0 < s) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.infinity) {L0 : ℤ} {scaling : ℝ}
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.infinity) {L0 : ℤ} {scaling : ℝ}
     {V : Cutoff.CutoffSample d → ℝ} (hscaling : 0 ≤ scaling)
     (hV : ∀ (n : ℕ) (omega : Cutoff.CutoffSample d) (L : ℤ), L0 ≤ L →
       scaling * (Real.rpow (3 : ℝ) (-2 * s * (n : ℝ)) *
@@ -288,7 +288,7 @@ leg reads its target at.  Verbatim the domination slot of the upper payload once
 the caller takes `V omega = Udet omega + Uone omega + Utail omega`. -/
 theorem cutoffUpperEllipticity_infinity_mul_le (M : ABKModel d)
     (m L : ℤ) {s : ℝ} (hs : 0 < s) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.infinity) {scaling : ℝ}
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.infinity) {scaling : ℝ}
     {V : Cutoff.CutoffSample d → ℝ} (hscaling : 0 ≤ scaling)
     (hV : ∀ (n : ℕ) (omega : Cutoff.CutoffSample d),
       scaling * (Real.rpow (3 : ℝ) (-2 * s * (n : ℝ)) *

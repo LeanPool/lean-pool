@@ -236,7 +236,7 @@ theorem negOneNorm_eq_of_ae_eq_on {d : ℕ} {U : Set (Vec d)}
   unfold negOneNorm
   apply iSup_congr
   intro psi
-  exact dualPairing_eq_of_ae_eq_on hFG psi.1
+  exact dualPairing_eq_of_ae_eq_on hFG psi.val
 
 /-- The normalized negative first-order Sobolev norm of a local `L²` class. -/
 @[expose]

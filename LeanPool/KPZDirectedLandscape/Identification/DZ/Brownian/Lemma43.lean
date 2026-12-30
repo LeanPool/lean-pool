@@ -193,11 +193,11 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
       intro t ht
       have htI : (-(t : ℝ)) ∈ Icc (-1 : ℝ) 1 :=
         ⟨by have : (t : ℝ) ≤ 1 := by exact_mod_cast ht
-            linarith, by have := t.2; linarith⟩
+            linarith, by have := t.val_nonneg; linarith⟩
       have hlt := mul_lt_mul_of_pos_left (h1 _ htI) hu
       apply lemma43_strictMono_fin2
       rw [r0, r1]
-      simp only [ContinuousMap.neg_apply, negHalf_apply, Matrix.cons_val_zero,
+      simp only [neg_apply, negHalf_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Fin.val_zero, Fin.val_one, Nat.cast_zero, Nat.cast_one,
         div_eq_mul_inv, ← hs_def]
       linarith
@@ -206,8 +206,8 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
           ![a 2 / s, a 1 / s, -(a 0) / s] i * (t : ℝ))
       intro t ht
       have htI : (t : ℝ) ∈ Icc (-1 : ℝ) 1 :=
-        ⟨by have := t.2; linarith, by exact_mod_cast ht⟩
-      have htI' : (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨t.2, by exact_mod_cast ht⟩
+        ⟨by have := t.val_nonneg; linarith, by exact_mod_cast ht⟩
+      have htI' : (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨t.val_nonneg, by exact_mod_cast ht⟩
       have hlt1 := mul_lt_mul_of_pos_left (h1 _ htI) hu
       have hlt2 := mul_lt_mul_of_pos_left (h2 _ htI') hu
       apply lemma43_strictMono_fin3
@@ -216,7 +216,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
           Fin.val_one, Nat.cast_zero, Nat.cast_one, div_eq_mul_inv, ← hs_def]
         linarith
       · rw [r3, r4]
-        simp only [ContinuousMap.neg_apply, posHalf_apply, Matrix.cons_val_one,
+        simp only [neg_apply, posHalf_apply, Matrix.cons_val_one,
           Matrix.cons_val_two, Fin.val_one, Fin.val_two, Nat.cast_one, Nat.cast_ofNat,
           div_eq_mul_inv, ← hs_def, Matrix.vecHead, Matrix.vecTail, Function.comp_apply,
           Matrix.cons_val_succ, Matrix.cons_val_zero]

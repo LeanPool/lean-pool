@@ -86,7 +86,7 @@ theorem physical_ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
   have hB : MeasurableSet B := measurableSet_normalizedBridge_avoiding W
   have hA : A = F ⁻¹' B := by
     ext z
-    simpa [A, B, F, W, ContinuousMap.smul_apply, smul_eq_mul] using
+    simpa [A, B, F, W, smul_apply, smul_eq_mul] using
       (topBlock_physical_event_iff_unit hab wall z)
   -- Pull the exact unit event back to the physical paths.
   change 0 < (Measure.pi fun i => (brownianBridgeLaw hab (x i) (y i)
@@ -107,7 +107,7 @@ theorem gridCellEvent_pos {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
   let wall : C(Icc (AiryBridgeGraph.meshTime t ℓ r.castSucc)
       (AiryBridgeGraph.meshTime t ℓ r.succ), ℝ) :=
     h.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm u).val,
-      continuous_subtype_val.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
+      continuous_subtypeVal.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
   have hn : 0 < 2 * k := by omega
   have hp := physical_ordered_bridge_above_wall_pos hn hab
     (fun i => h.1 i r.castSucc) (fun i => h.1 i r.succ)
@@ -260,10 +260,10 @@ def spliceKernel {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
       ((r : Fin ℓ) → Fin (2 * k) → C(Icc (AiryBridgeGraph.meshTime t ℓ r.castSucc)
         (AiryBridgeGraph.meshTime t ℓ r.succ), ℝ)) :=
   normalizedSectionKernel ((freeGridKernel (k := k) t ht hℓ).comap Subtype.val
-    measurable_subtype_coe)
+    measurable_subtypeVal)
     ((fun p => (p.1.val, p.2)) ⁻¹' DVBridgeSpliceEvents.spliceAcceptance t ht hℓ δ hk)
     ((DVBridgeSpliceEvents.measurableSet_spliceAcceptance t ht hℓ δ hk).preimage
-      (measurable_subtype_coe.comp measurable_fst |>.prodMk measurable_snd))
+      (measurable_subtypeVal.comp measurable_fst |>.prodMk measurable_snd))
 
 /-- Legal splice acceptance has positive free mass, by `physicalAcceptance_pos`
 and `physicalAcceptance_subset_spliceAcceptance` (DV before (64)). -/
@@ -299,7 +299,7 @@ by `gridKernel_eq_cond` and `physicalAcceptance_pos`. -/
 instance legalGridKernel_markov {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (hk : 0 < k) : IsMarkovKernel ((DVAiryActualGridGibbs.gridKernel (k := k) t ht hℓ).comap
       (Subtype.val : {h // h ∈ DVBridgeSpliceEvents.legalObservations k ℓ t ht hℓ hk} → _)
-      measurable_subtype_coe) := by
+      measurable_subtypeVal) := by
   refine ⟨fun h => ?_⟩
   change IsProbabilityMeasure (DVAiryActualGridGibbs.gridKernel t ht hℓ h.val)
   rw [gridKernel_eq_cond t ht hℓ hk h.val h.property]

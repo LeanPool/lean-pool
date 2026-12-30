@@ -74,7 +74,7 @@ theorem dense_window_preimage_interior {B : Set ℝ} (hB : Dense B)
     {U : Set SolomonScattered} (hU : IsOpen U) (hBU : fibres B ⊆ U) :
     Dense (interior (windowIsolated ⁻¹' U)) := by
   apply (dense_window_trace_interior hB hU hBU).mono
-  apply interior_maximal _ (isOpen_interior.preimage continuous_subtype_val)
+  apply interior_maximal _ (isOpen_interior.preimage continuous_subtypeVal)
   intro x hx
   exact mem_trace.mp (interior_subset hx)
 

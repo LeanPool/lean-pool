@@ -61,9 +61,7 @@ theorem integral_jUpperWeakNormPointwiseRHSAtScale_le_expectedRHS
       Integrable
         (fun a : RegCoeffField d => Ch04.canonicalScalarResponseFluxWeakNormCubeSet
           (originCube d m) t p q q0 a.toFun) P)
-    (hProduct :
-      Integrable
-        (fun a : RegCoeffField d =>
+    (hProduct : Integrable (fun a : RegCoeffField d =>
           cutoffProductBridgeRHS (originCube d m) s cutoffGradient
             (Ch04.canonicalScalarResponseFluxWeakNormCubeSet
               (originCube d m) 1 p q q0 a.toFun)
@@ -135,9 +133,7 @@ theorem integral_jUpperWeakNormPointwiseRHSAtScale_le_expectedRHS
     filter_upwards with a
     simpa [childAverage, Q, j] using
       descendantsAverage_restrictionResponseJObservableCubeSet_nonneg Q j p q a
-  have hSqrtProdInt :
-      Integrable
-        (fun a : RegCoeffField d =>
+  have hSqrtProdInt : Integrable (fun a : RegCoeffField d =>
           Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
             Real.sqrt (childAverage a)) P :=
     integrable_sqrt_mul_sqrt_of_integrable_of_ae_nonneg
@@ -171,14 +167,10 @@ theorem integral_jUpperWeakNormPointwiseRHSAtScale_le_expectedRHS
     simp [jUpperWeakNormPointwiseRHSAtScale, addPoint, oscPoint, gradPoint,
       fluxPoint, productPoint, childAverage, gradWeak, fluxWeak, gradCoeff,
       fluxCoeff, Q, j, add_assoc, add_comm, mul_assoc]
-  have hIntegral_eq :
-      ∫ a,
-        jUpperWeakNormPointwiseRHSAtScale m k s t cutoffGradient
+  have hIntegral_eq : ∫ a, jUpperWeakNormPointwiseRHSAtScale m k s t cutoffGradient
           C Cosc scaleSep BφS BφT cutoffCircOne poincareConst cutoffConstant
           centeredCutoffConstant p q p0 q0 a ∂P =
-        ∫ a, addPoint a ∂P +
-          (∫ a, oscPoint a ∂P +
-            ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
+        ∫ a, addPoint a ∂P + (∫ a, oscPoint a ∂P + ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
               ∫ a, productPoint a ∂P)) := by
     rw [hRHS_eq]
     rw [integral_add
@@ -191,46 +183,32 @@ theorem integral_jUpperWeakNormPointwiseRHSAtScale_le_expectedRHS
       (g := productPoint) (hGradInt.add hFluxInt) hProductInt]
     rw [integral_add (f := gradPoint) (g := fluxPoint) hGradInt hFluxInt]
     ring
-  have hSqrtBound :
-      ∫ a,
-          Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
+  have hSqrtBound : ∫ a, Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
             Real.sqrt (childAverage a) ∂P ≤
         Real.sqrt (tauAtScale P m k p q) *
           Real.sqrt (Ch04.expectedResponseJCubeSet P (originCube d k) p q) := by
     simpa [childAverage, Q, j] using
       integral_sqrt_responseJAdditivityDefectAtScale_mul_sqrt_childResponseAverage_le
         hP hstat hk_nonneg hkm p q hParent hDesc
-  have hAddBound :
-      ∫ a, addPoint a ∂P ≤
-        (2 * C) *
-          (Real.sqrt (tauAtScale P m k p q) *
+  have hAddBound : ∫ a, addPoint a ∂P ≤ (2 * C) * (Real.sqrt (tauAtScale P m k p q) *
             Real.sqrt (Ch04.expectedResponseJCubeSet P (originCube d k) p q)) := by
     have htwoC_nonneg : 0 ≤ 2 * C := by nlinarith
     calc
-      ∫ a, addPoint a ∂P =
-          (2 * C) *
-            ∫ a,
-              Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
+      ∫ a, addPoint a ∂P = (2 * C) * ∫ a, Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
                 Real.sqrt (childAverage a) ∂P := by
             simp [addPoint, integral_const_mul]
-      _ ≤
-          (2 * C) *
-            (Real.sqrt (tauAtScale P m k p q) *
+      _ ≤ (2 * C) * (Real.sqrt (tauAtScale P m k p q) *
               Real.sqrt (Ch04.expectedResponseJCubeSet P (originCube d k) p q)) :=
             mul_le_mul_of_nonneg_left hSqrtBound htwoC_nonneg
   have hOscIntegral :
       ∫ a, oscPoint a ∂P =
         Cosc * scaleSep * Ch04.expectedResponseJCubeSet P Q p q := by
     simp [oscPoint, Ch04.expectedResponseJCubeSet, integral_const_mul, mul_assoc]
-  have hGradIntegral :
-      ∫ a, gradPoint a ∂P =
-        (1 / 2 : ℝ) * ‖q0‖ *
+  have hGradIntegral : ∫ a, gradPoint a ∂P = (1 / 2 : ℝ) * ‖q0‖ *
           (((Fintype.card (Fin d) : ℝ) * gradCoeff) *
             ∫ a, gradWeak a ∂P) := by
     simp [gradPoint, integral_const_mul, mul_assoc]
-  have hFluxIntegral :
-      ∫ a, fluxPoint a ∂P =
-        (1 / 2 : ℝ) * ‖p0‖ *
+  have hFluxIntegral : ∫ a, fluxPoint a ∂P = (1 / 2 : ℝ) * ‖p0‖ *
           (((Fintype.card (Fin d) : ℝ) * fluxCoeff) *
             ∫ a, fluxWeak a ∂P) := by
     simp [fluxPoint, integral_const_mul, mul_assoc]
@@ -240,9 +218,7 @@ theorem integral_jUpperWeakNormPointwiseRHSAtScale_le_expectedRHS
           C Cosc scaleSep BφS BφT cutoffCircOne poincareConst cutoffConstant
           centeredCutoffConstant p q p0 q0 a ∂P
         =
-      ∫ a, addPoint a ∂P +
-        (∫ a, oscPoint a ∂P +
-          ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
+      ∫ a, addPoint a ∂P + (∫ a, oscPoint a ∂P + ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
             ∫ a, productPoint a ∂P)) := hIntegral_eq
     _ ≤
       (2 * C) *

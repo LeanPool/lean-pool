@@ -75,7 +75,7 @@ theorem brownian_abs_max_le_two_terminal
         ((fun w : C(ℝ≥0, ℝ) => -w) ⁻¹' A) :=
     (Homeomorph.neg C(ℝ≥0, ℝ)).measurableEmbedding.map_apply _ A
   have hneg := brownian_reflection_principle_provider Wneg hWneg T hT a ha
-  simp only [hnegmap, Set.preimage_ofPred_eq, ContinuousMap.neg_apply] at hneg
+  simp only [hnegmap, Set.preimage_ofPred_eq, neg_apply] at hneg
   have hevent : {w : C(ℝ≥0, ℝ) | a ≤ ‖w.restrict (Icc 0 T)‖} =
       {w | ∃ u ≤ T, a ≤ w u} ∪ {w | ∃ u ≤ T, a ≤ -w u} := by
     ext w

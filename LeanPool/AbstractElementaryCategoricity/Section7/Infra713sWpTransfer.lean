@@ -118,7 +118,7 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
   have hfx : Finite x.idx := Finite.of_equiv _ ex
   have hfy : Finite y.idx := Finite.of_equiv _ ey
   obtain ⟨x0, e0, rx, hx0, hrx, hR⟩ := infra_713s_level_copy hW x
-    ((Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite _ hμ))
+    ((Cardinal.mk_lt_aleph0 _).le.trans (W.eligible_infinite _ hμ))
   rcases x0 with ⟨ν0, hν0, H0, i0, hi0, idx0, v0⟩
   dsimp only at hx0 e0 rx hrx hR
   subst ν0
@@ -133,14 +133,14 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
   -- the lift, restricted to the copy of the realization's host
   have hinc : SystemArrow.comp x0.incl rx = x.incl :=
     SystemArrow.ext (fun v => by ext a; exact hR.1 v a)
-  have hidx : #q.idx < μ := (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
+  have hidx : #q.idx < μ := (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)
   have hT0 : General.IsTiedFreeMixed x0.incl q (y.restrict rx hrx) ey := by
     rw [← hinc] at hT
     exact infra_713s_tiedFreeMixed_restrict x0.incl rx hrx q hidx y ey hT
   let y0 : TupleOver K S W hν0 H0 := y.restrict rx hrx
   have : Finite y0.idx := hfy
   obtain ⟨y1, e1, ry, hy1, hry, hR1⟩ := infra_713s_level_copy hW y0
-    ((Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite _ hν0))
+    ((Cardinal.mk_lt_aleph0 _).le.trans (W.eligible_infinite _ hν0))
   -- tied freeness of the level copy of the lift
   have hT1 : General.IsTiedFreeMixed x0.incl q y1 (ey.trans e1.symm) := by
     intro seq ι Z Z0 hlen hιτ hιν hmove
@@ -212,7 +212,7 @@ theorem infra_713s_wp_transfer (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hfq' : Finite q'.idx := Finite.of_equiv _ eq.symm
   have hfJ : Finite J.idx := Finite.of_equiv _ g
   have hfin : ∀ (α : Type u), Finite α → #α < μ := fun α _ =>
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)
   obtain ⟨x, ex, hx, hSx, y, ey, hy, hT1, hJx⟩ := infra_713s_productTied_level hW hfp0 hfq h
   -- the realization: `p' ~ p ~ x`, middle at the level
   have hX : SameGaloisType p' x (ep.trans ex) (Equiv.refl _) := by

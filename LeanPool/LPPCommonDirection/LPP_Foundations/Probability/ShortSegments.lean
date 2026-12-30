@@ -134,7 +134,7 @@ theorem ae_uniform_short_weight_segments_of_absolute_moment
       let W : Fin 2 → ℝ → ℕ → EReal := fun i δ n =>
         ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
           (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-            |ω (x.1 + (k : ℤ) •
+            |ω (x.val + (k : ℤ) •
               (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
                 (n : ℝ) : ℝ) : EReal)
       ∀ η : ℝ, 0 < η → ∃ δ0 : ℝ, 0 < δ0 ∧ δ0 ≤ 1 ∧
@@ -185,7 +185,7 @@ theorem ae_uniform_short_weight_segments_of_absolute_moment
   let W : Fin 2 → ℝ → ℕ → EReal := fun i δ n =>
     ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
       (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-        |ω (x.1 + (k : ℤ) •
+        |ω (x.val + (k : ℤ) •
           (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
             (n : ℝ) : ℝ) : EReal)
   change ∀ η : ℝ, 0 < η → ∃ δ0 : ℝ, 0 < δ0 ∧ δ0 ≤ 1 ∧
@@ -225,10 +225,10 @@ theorem ae_uniform_short_weight_segments_of_absolute_moment
   intro x
   let m : ℕ := ⌊(n : ℝ) * δ⌋₊
   have hm : m ≤ n := Nat.floor_le_of_le (mul_le_of_le_one_right (Nat.cast_nonneg n) hδOne)
-  have hcapacity : x.1.1.natAbs + x.1.2.natAbs + m + 1 ≤ 4 * (n + 1) := by
-    have hx := x.2
+  have hcapacity : x.val.1.natAbs + x.val.2.natAbs + m + 1 ≤ 4 * (n + 1) := by
+    have hx := x.property
     omega
-  have hseg := abs_segment_le_animal_remainders ω (K : ℝ) x.1 i m (4 * (n + 1)) hcapacity
+  have hseg := abs_segment_le_animal_remainders ω (K : ℝ) x.val i m (4 * (n + 1)) hcapacity
   have hfloor : (m : ℝ) ≤ (n : ℝ) * δ := Nat.floor_le (mul_nonneg (Nat.cast_nonneg n) hδ.le)
   have hm1 : ((m + 1 : ℕ) : ℝ) ≤ (n : ℝ) * δ + 1 := by
     push_cast
@@ -244,7 +244,7 @@ theorem ae_uniform_short_weight_segments_of_absolute_moment
   change _ ≤ ((m + 1 : ℕ) : ℝ) * (K : ℝ) / (n : ℝ) +
     animalMaximum (4 * (n + 1)) (by omega) (rp K ω) / (n : ℝ) +
     animalMaximum (4 * (n + 1)) (by omega) (rn K ω) / (n : ℝ) at hdiv
-  have hreal : (∑ k ∈ Finset.range (m + 1), |ω (x.1 + (k : ℤ) •
+  have hreal : (∑ k ∈ Finset.range (m + 1), |ω (x.val + (k : ℤ) •
       (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) / (n : ℝ) ≤ η := by
     linarith only [hdiv, hconstant, hpr', hnr', hKδ, hkn]
   exact_mod_cast hreal

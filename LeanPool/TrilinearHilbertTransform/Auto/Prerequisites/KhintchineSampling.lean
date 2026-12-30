@@ -15,6 +15,7 @@ public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # Khintchine inequality and empirical sampling

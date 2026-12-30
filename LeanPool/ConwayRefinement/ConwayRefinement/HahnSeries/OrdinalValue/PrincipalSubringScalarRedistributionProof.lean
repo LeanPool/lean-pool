@@ -135,8 +135,8 @@ theorem exists_clearing_scalar
       p * HahnSeries.Nonpositive.finiteSupportScalarHom (G := ℝ) c ∈
         principalSubringFractionCoefficientSubring K := by
   obtain ⟨a, ha⟩ := (mem_principalGradedFractionCoefficientSubring_iff _).mp hpq
-  have hPfin := (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff _).mp p.2
-  have hQfin := (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff _).mp q.2
+  have hPfin := (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff _).mp p.property
+  have hQfin := (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff _).mp q.property
   have hP0 : (((p : HahnSeries.Nonpositive ℝ (PrincipalSubringFractionField K)) :
       HahnSeries ℝ (PrincipalSubringFractionField K))) ≠ 0 := by
     intro h0

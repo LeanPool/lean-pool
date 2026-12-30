@@ -115,7 +115,7 @@ def gamma (f : X → ℝ) (x : X) := slopeD f x ^ 2
 def cross (f g : X → ℝ) (x : X) := slopeD f x * slopeD g x
 
 lemma slopeD_meas (f : X → ℝ) : Measurable (slopeD f) :=
-  ((measurable_deriv _).comp measurable_subtype_coe).indicator (good_open f).measurableSet
+  ((measurable_deriv _).comp measurable_subtypeVal).indicator (good_open f).measurableSet
 
 lemma slopeD_eq (ho : IsOpen U) (hx : x ∈ U) (he : f =ᵐ[volume.restrict U] g) :
     slopeD f x = slopeD g x := by

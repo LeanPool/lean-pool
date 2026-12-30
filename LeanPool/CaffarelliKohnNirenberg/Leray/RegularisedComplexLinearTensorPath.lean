@@ -94,7 +94,7 @@ theorem regularisedComplexLinearTensorPath_sub
     regularisedComplexLinearTensorPath ρ ε hε T hT g (u - v) s =
       regularisedComplexLinearTensorPath ρ ε hε T hT g u s -
         regularisedComplexLinearTensorPath ρ ε hε T hT g v s := by
-  simp only [regularisedComplexLinearTensorPath, ContinuousMap.sub_apply, map_sub]
+  simp only [regularisedComplexLinearTensorPath, sub_apply, map_sub]
 
 end CKN.Leray
 

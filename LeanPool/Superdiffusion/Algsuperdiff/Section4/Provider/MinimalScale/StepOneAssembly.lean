@@ -287,7 +287,7 @@ private theorem stepOneAssembly_momentBounds1 :
   have hCoutdef : Cout = CK + (8 : ℝ) * rho * CK + (2 : ℝ) * ((8 : ℝ) * rho * CK * Ce + (24 : ℝ)
                 * rho * Ct * CK) := rfl
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs4]
   have hs2 : (s : ℝ) ≤ 1 / 2 := by linarith only [hs4]
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0

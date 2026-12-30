@@ -67,7 +67,7 @@ theorem exists_smooth_lip_approx [SigmaCompactSpace M] (hfin : ∀ x y : M, edis
   have hcount : Countable {i : M // (Function.support (ρ i)).Nonempty} := by
     have hlf := (ρ.locallyFinite).comp_injective
       (Subtype.val_injective (p := fun i : M => (Function.support (ρ i)).Nonempty))
-    exact (Set.countable_univ_iff.1 (hlf.countable_univ (fun i => i.2)))
+    exact (Set.countable_univ_iff.1 (hlf.countable_univ (fun i => i.property)))
   classical
   obtain ⟨nn, hnn⟩ := hcount.exists_injective_nat
   let n : M → ℕ := fun i => if h : (Function.support (ρ i)).Nonempty then nn ⟨i, h⟩ else 0

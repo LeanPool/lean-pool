@@ -118,7 +118,8 @@ private theorem ramp_jet (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     memLp_top_of_bound (hK.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)) 1
       (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact abs_ramp hσ N _)
   have hz' : MemSobolev Ω p Fact.out (⇑z.value) (fun x => WithLp.ofLp (z.grad x)) :=
-    ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp z.grad, z.2⟩
+    ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp z.grad,
+      z.property⟩
   obtain ⟨w, hw, hgw⟩ := DMOP.DR1_exists_of_jet
     (lipschitz_comp_jet Fact.out hz' hK (hzb.mono_exponent le_top))
   refine ⟨w, ?_, MemLp.ae_eq hw.symm hzb, ?_⟩

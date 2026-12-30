@@ -25,6 +25,17 @@ open scoped Interval
 
 namespace ESS
 
+/-- Restricting an integrand to the larger interval preserves its integral from zero to a point
+in that interval. -/
+private theorem intervalIntegral_indicator_Icc_eq
+    {T t : ℝ} {f : ℝ → ℝ} (ht : t ∈ Icc 0 T) :
+    (∫ s in (0)..t, (Icc 0 T).indicator f s) = ∫ s in (0)..t, f s := by
+  apply intervalIntegral.integral_congr_ae_restrict
+  filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
+  · have hs' : s ∈ Ioc 0 t := by simpa [uIoc_of_le ht.1] using hs
+    have hsT : s ∈ Icc 0 T := ⟨le_of_lt hs'.1, le_trans hs'.2 ht.2⟩
+    simp [hsT]
+
 /-- Integral Gronwall with an integrable, time dependent coefficient. -/
 theorem serrin_integral_gronwall_zero
     {T C : ℝ} {b q : ℝ → ℝ}
@@ -140,14 +151,8 @@ theorem serrin_integral_gronwall_zero
       ae_restrict_mem measurableSet_Icc] with t hFt hBt hbt hqt hineqt htm
     · have hft : f t = b t * q t := by simp [f, htm]
       have hgt : g t = b t := by simp [g, htm]
-      have hFvalue : F t = ∫ s in (0)..t, b s * q s := by
-        dsimp [F]
-        apply intervalIntegral.integral_congr_ae_restrict
-        filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
-        · have hs' : s ∈ Icc 0 T := by
-            have hs0 : s ∈ Ioc 0 t := by simpa [uIoc_of_le htm.1] using hs
-            exact ⟨le_of_lt hs0.1, le_trans hs0.2 htm.2⟩
-          simp [f, hs']
+      have hFvalue : F t = ∫ s in (0)..t, b s * q s :=
+        intervalIntegral_indicator_Icc_eq (f := fun s => b s * q s) htm
       have hqF : q t ≤ C * F t := by simpa [hFvalue] using hineqt
       have hyderiv : HasDerivAt (fun s => -C * B s) (-C * g t) t := by
         convert (hasDerivAt_const t (-C)).mul hBt using 1
@@ -216,13 +221,8 @@ theorem serrin_integral_gronwall_zero
     simpa [H] using (mul_eq_zero.mp h).resolve_right hEpos.ne'
   filter_upwards [hineq, hqNonneg, ae_restrict_mem measurableSet_Icc]
     with t hineqt hqt ht
-  · have hFvalue : F t = ∫ s in (0)..t, b s * q s := by
-      dsimp [F]
-      apply intervalIntegral.integral_congr_ae_restrict
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
-      · have hs' : s ∈ Ioc 0 t := by simpa [uIoc_of_le ht.1] using hs
-        have hsT : s ∈ Icc 0 T := ⟨le_of_lt hs'.1, le_trans hs'.2 ht.2⟩
-        simp [f, hsT]
+  · have hFvalue : F t = ∫ s in (0)..t, b s * q s :=
+      intervalIntegral_indicator_Icc_eq (f := fun s => b s * q s) ht
     have hqle : q t ≤ 0 := by
       rw [← hFvalue, hFzero t ht] at hineqt
       simpa using hineqt

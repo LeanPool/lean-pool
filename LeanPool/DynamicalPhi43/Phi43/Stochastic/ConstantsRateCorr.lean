@@ -34,7 +34,7 @@ theorem constantsRate_memLp_shift {u : SpaceTime → ℝ} {p : ENNReal} (hu : Me
     measurePreserving_add_left volume z
   have h' : eLpNorm (fun w => u (z + w)) p = eLpNorm u p :=
     eLpNorm_comp_measurePreserving (p := p) hu.aestronglyMeasurable hmp
-  exact ⟨by rw [memLp_iff, h']; exact hu, h'⟩
+  exact ⟨hu.comp_measurePreserving hmp, h'⟩
 
 theorem constantsRate_corr_bound {u v : SpaceTime → ℝ} {p q : ℝ} (hpq : p.HolderConjugate q)
     (hu : MemLp u (ENNReal.ofReal p)) (hv : MemLp v (ENNReal.ofReal q)) (z : SpaceTime) :
@@ -63,7 +63,7 @@ theorem constantsRate_eLpNorm_eq {f : SpaceTime → ℝ} (hf : AEStronglyMeasura
 theorem constantsRate_lintegral_ne_top {f : SpaceTime → ℝ} {p : ℝ} (hp : 0 < p)
     (hf : MemLp f (ENNReal.ofReal p)) : ∫⁻ z, ‖f z‖ₑ ^ p ≠ ⊤ := by
   have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-    (ENNReal.ofReal_pos.mpr hp).ne' ENNReal.ofReal_ne_top hf
+    (ENNReal.ofReal_pos.mpr hp).ne' ENNReal.ofReal_ne_top hf.eLpNorm_lt_top
   rw [ENNReal.toReal_ofReal hp.le] at h
   exact h.ne
 
@@ -123,9 +123,8 @@ theorem constantsRate_corr_young {u v : SpaceTime → ℝ} (hu : Measurable u) (
           ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
         norm_num
   refine ⟨?_, hnorm⟩
-  rw [memLp_iff]
-  refine hnorm.trans_lt ?_
-  exact ENNReal.mul_lt_top hu' hv'
+  rw [memLp_iff_eLpNorm_of_pos (by norm_num : 0 < ENNReal.ofReal 3)]
+  exact hnorm.trans_lt (ENNReal.mul_lt_top hu'.eLpNorm_lt_top hv'.eLpNorm_lt_top)
 
 end RegularityStructures.Phi43
 

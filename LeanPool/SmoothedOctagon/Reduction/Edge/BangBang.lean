@@ -399,7 +399,7 @@ theorem edge_partition {σ : ℝ → ℝ} {Te : ℝ} (hTe : 0 < Te) (hσ : Conti
     have hr := F.range_orderEmbOfFin hk.symm
     have : t ∈ Set.range e := by rw [he, hr]; exact htF
     obtain ⟨j, rfl⟩ := this
-    exact ⟨j.1, j.2, by simp [hE, j.2]⟩
+    exact ⟨j.val, j.isLt, by simp [hE, j.isLt]⟩
   set τ : ℕ → ℝ := fun i ↦ if i = 0 then 0 else E (i - 1) with hτ
   have hτs : ∀ i, τ (i + 1) = E i := fun i ↦ by simp [hτ]
   have hτ0 : τ 0 = 0 := by simp [hτ]

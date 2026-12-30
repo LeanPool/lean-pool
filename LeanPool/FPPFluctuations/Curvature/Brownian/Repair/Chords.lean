@@ -49,7 +49,7 @@ private theorem repair_remainder_le (μ : PtNorm 1) {t b u v : ℝ}
   have hsum := congrArg (fun z : ℝ => slopeCost μ t * z) hac
   nlinarith only [h, hg, hsum]
 
-private theorem repair_slope_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+private theorem repair_slope_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t b : ℝ, |t| ≤ 2 →
       (∀ s, slopeCost μ t + b * (s - t) ≤ slopeCost μ s) →
       ∀ s, 3 ≤ |s| → δ ≤ slopeCost μ s - (slopeCost μ t + b * (s - t)) := by
@@ -89,7 +89,7 @@ private theorem repair_slope_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 
 
 private theorem repair_norm_chord (μ : PtNorm 1) (a a' y w : ℤ)
     (hd : 0 < (a' : ℝ) - a) :
-    μ.1 (point (vtx a' w) - point (vtx a y)) =
+    μ.val (point (vtx a' w) - point (vtx a y)) =
       ((a' : ℝ) - a) * slopeCost μ (((w : ℝ) - y) / ((a' : ℝ) - a)) := by
   rw [powTree_point_vtx_sub]
   generalize (a' : ℝ) - a = d at hd ⊢
@@ -131,7 +131,7 @@ private theorem repair_cast_cut_gap (L : ℕ) (i j : ℤ) :
 /-- On the free-cost tests, each width-L subchord of a geodesic between the cuts
 has slope at most three. The repaired strips can then be concatenated. -/
 theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {L : ℕ} (_hL : 2 ≤ L) {i j y w : ℤ} (_hij : i < j)
       (_hs : |((w - y : ℤ) : ℝ)| ≤ 2 * (((j - i : ℤ) : ℝ) * L))
       (ω : Config 1)
@@ -139,7 +139,7 @@ theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
       (_hp : walkCost ω p = passageTime ω (cutSite L i y) (cutSite L j w))
       (E : ℝ) (_hE : 4 * E < δ * L) (v : ℝ≥0∞)
       (_htest : ∀ x ∈ p.support, ∀ z ∈ p.support,
-        |(passageTime ω x z : ℝ) - μ.1 (point z - point x)| ≤ E)
+        |(passageTime ω x z : ℝ) - μ.val (point z - point x)| ≤ E)
       (_hstrip : ∀ x ∈ p.support, ∀ z ∈ p.support,
         x.1 + (L : ℤ) = z.1 → |((z.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 3 * L →
         stripTime x.1 z.1 ω x z ≤ (passageTime ω x z : ℝ≥0∞) + v),
@@ -161,10 +161,10 @@ theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
   let x := cutSite L i y
   let z := cutSite L j w
   have hsupport (c c' a a' : ℤ) : S (cutSite L c a) (cutSite L c' a') ≤
-      μ.1 (point (cutSite L c' a') - point (cutSite L c a)) :=
+      μ.val (point (cutSite L c' a') - point (cutSite L c a)) :=
     regLinear_le_timeConstant μ t b hb _ _ _ _
-  have hfull : μ.1 (point z - point x) = S x z := by
-    change μ.1 (point (vtx (j * L) w) - point (vtx (i * L) y)) = _
+  have hfull : μ.val (point z - point x) = S x z := by
+    change μ.val (point (vtx (j * L) w) - point (vtx (i * L) y)) = _
     rw [repair_norm_chord μ _ _ _ _ (by rw [repair_cast_cut_gap]; exact hd)]
     change _ = regLinear μ t b (vtx (i * L) y) (vtx (j * L) w)
     rw [regLinear_vtx, repair_cast_cut_gap, ← Int.cast_sub]
@@ -190,7 +190,7 @@ theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
       exact_mod_cast hc
     have hnorm {u₁ u₂ : Vertex 1} (q' : (latticeGraph 1).Walk u₁ u₂)
         (h₁ : u₁ ∈ p.support) (h₂ : u₂ ∈ p.support) :
-        μ.1 (point u₂ - point u₁) ≤ (walkCost ω q' : ℝ) + E := by
+        μ.val (point u₂ - point u₁) ≤ (walkCost ω q' : ℝ) + E := by
       have h := (abs_le.mp (htest _ h₁ _ h₂)).1
       have hc' : (passageTime ω u₁ u₂ : ℝ) ≤ walkCost ω q' := by
         exact_mod_cast passageTime_le_walkCost ω q'
@@ -202,7 +202,7 @@ theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
     have hsum : S x u + S u u' + S u' z = S x z := by
       dsimp only [S]
       rw [regCancel_linear_add μ t b x u u', regCancel_linear_add μ t b x u' z]
-    have hdef : μ.1 (point u' - point u) - S u u' ≤ 4 * E := by
+    have hdef : μ.val (point u' - point u) - S u u' ≤ 4 * E := by
       linarith only [h₁, h₂, h₃, h₄, hfull, hsum, hcost]
     have hwidth : u.1 + (L : ℤ) = u'.1 := by
       change c * (L : ℤ) + L = (c + 1) * L
@@ -216,9 +216,9 @@ theorem exists_layeredTime_repair_bound (μ : PtNorm 1)
       have hs' : 3 ≤ |s| := by
         rw [abs_div, abs_of_pos hLpos, le_div_iff₀ hLpos]
         exact hbad.le
-      have heq : μ.1 (point u' - point u) - S u u' =
+      have heq : μ.val (point u' - point u) - S u u' =
           (L : ℝ) * (slopeCost μ s - (slopeCost μ t + b * (s - t))) := by
-        change μ.1 (point (vtx ((c + 1) * L) a') - point (vtx (c * L) a)) -
+        change μ.val (point (vtx ((c + 1) * L) a') - point (vtx (c * L) a)) -
           regLinear μ t b (vtx (c * L) a) (vtx ((c + 1) * L) a') = _
         rw [repair_norm_chord μ _ _ _ _ (by rw [hwidthR]; exact hLpos), regLinear_vtx,
           hwidthR, ← Int.cast_sub]

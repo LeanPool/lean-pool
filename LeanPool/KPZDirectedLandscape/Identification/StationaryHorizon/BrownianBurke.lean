@@ -50,12 +50,12 @@ private theorem half_add_futurePitman_eq_queueD {Z B : C(ℝ, ℝ)} (hZ : Z 0 = 
     rw [← neg_sub]; exact (futureDecay_iff _).1 hd
   have hneg : Z - B = -(B - Z) := (neg_sub B Z).symm
   ext t
-  simp only [PathLaws.DL.extendedFuturePitman, dite_eq_left hf, ContinuousMap.smul_apply,
-    ContinuousMap.add_apply, smul_eq_mul, queueD_apply]
+  simp only [PathLaws.DL.extendedFuturePitman, dite_eq_left hf, smul_apply,
+    add_apply, smul_eq_mul, queueD_apply]
   change 1 / 2 * (B t + Z t + (2 * PathLaws.DL.futureMin ⟨Z - B, hf⟩ t - (Z - B) t -
     2 * PathLaws.DL.futureMin ⟨Z - B, hf⟩ 0 + (Z - B) 0)) = _
   rw [futureMin_eq_neg_fsup hf hneg hd, futureMin_eq_neg_fsup hf hneg hd]
-  simp only [ContinuousMap.sub_apply, hZ, hB]
+  simp only [sub_apply, hZ, hB]
   ring
 
 /-- On pinned paths with `B - Z → -∞`, the package's dual output is `queueR Z B`. -/
@@ -67,7 +67,7 @@ private theorem half_sub_futurePitman_eq_queueR {Z B : C(ℝ, ℝ)} (hZ : Z 0 = 
   ext t
   have h1 := congrArg (fun f : C(ℝ, ℝ) => f t) h
   have h2 := congrArg (fun f : C(ℝ, ℝ) => f t) hs
-  simp only [ContinuousMap.smul_apply, ContinuousMap.add_apply, ContinuousMap.sub_apply,
+  simp only [smul_apply, add_apply, sub_apply,
     smul_eq_mul] at h1 h2 ⊢
   linarith
 

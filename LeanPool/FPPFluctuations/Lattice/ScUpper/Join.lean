@@ -81,10 +81,10 @@ theorem sc_upper_symm_penalty_nonneg (c : ScStripFrame) (μ : PtNorm 1)
   mul_nonneg hM (Real.sqrt_nonneg _)
 
 theorem sc_upper_asymm_penalty_correction (c : ScStripFrame) (μ : PtNorm 1)
-    {δ : ℝ} (hδ : δ ≤ μ.1 (pt2 0 1)) {w : ℝ} (hw : 0 ≤ w)
+    {δ : ℝ} (hδ : δ ≤ μ.val (pt2 0 1)) {w : ℝ} (hw : 0 ≤ w)
     (hwidth : c.width μ = w) (lam : ℝ) (s r : ℝ) :
-    w / c.Q * (μ.1 (pt2 0 1) * |s| - c.secant μ * s) +
-      w / c.Q * (μ.1 (pt2 0 1) * |r| + c.secant μ * r) ≤
+    w / c.Q * (μ.val (pt2 0 1) * |s| - c.secant μ * s) +
+      w / c.Q * (μ.val (pt2 0 1) * |r| + c.secant μ * r) ≤
       c.penalty μ (.asymm δ) lam 0 s + c.penalty μ (.asymm δ) lam 1 r +
         (δ * (w / c.Q)) * (|s| + |r|) := by
   have h₀ := mul_le_mul_of_nonneg_left (sc_upper_sqrt_ge_abs lam s) (sub_nonneg.mpr hδ)

@@ -26,12 +26,12 @@ private def seriesEquiv (K : Type u) [Field K] :
 private def finiteSupportEquiv (K : Type u) [Field K] :
     FiniteSupport K ≃+*
       HahnSeries.Nonpositive.FiniteSupportRing (G := ℝ) (K := K) where
-  toFun x := ⟨seriesEquiv K x.1, by
+  toFun x := ⟨seriesEquiv K x.val, by
     rw [HahnSeries.Nonpositive.mem_finiteSupportSubring_iff]
-    exact (mem_finiteSupport_iff K x.1).mp x.2⟩
-  invFun x := ⟨(seriesEquiv K).symm x.1, by
+    exact (mem_finiteSupport_iff K x.val).mp x.property⟩
+  invFun x := ⟨(seriesEquiv K).symm x.val, by
     rw [mem_finiteSupport_iff]
-    exact (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff x.1).mp x.2⟩
+    exact (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff x.val).mp x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -51,7 +51,7 @@ theorem of_polynomiality (K : Type u) [Field K] :
       ((Berarducci.polynomialRingEquiv hminimal lifts).toRingEquiv.trans
         (seriesEquiv K).symm)
   let algEquiv : MvPolynomial ι (FiniteSupport K) ≃ₐ[FiniteSupport K] Series K :=
-    AlgEquiv.ofRingEquiv (f := ringEquiv) fun x ↦ by
+    AlgEquiv.ofCommutes ringEquiv fun x ↦ by
       change ringEquiv (MvPolynomial.C x) = (x : Series K)
       simp only [ringEquiv, RingEquiv.trans_apply, MvPolynomial.mapEquiv_apply,
         MvPolynomial.map_C]

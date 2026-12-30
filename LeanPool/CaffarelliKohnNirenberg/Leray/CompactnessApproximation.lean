@@ -52,11 +52,11 @@ theorem exists_finite_rank_average_approximation_of_mixed_bounds
         (∀ p y, 0 ≤ φ p y ∧ φ p y ≤ 1) ∧
         (∀ p : {p : Σ i : Fin N,
           {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t},
-          CKN.euclideanBall p.1.2.1.1 (1 / (m + 1)) ⊆ W) ∧
+          CKN.euclideanBall p.val.2.val.val (1 / (m + 1)) ⊆ W) ∧
         ∀ n,
           (∫⁻ z in K ×ˢ J, ENNReal.ofReal (vec3EuclideanNorm
             (u n z - ∑ p, φ p z.1 • (fun j => average
-              (volume.restrict (CKN.euclideanBall p.1.2.1.1 (1 / (m + 1))))
+              (volume.restrict (CKN.euclideanBall p.val.2.val.val (1 / (m + 1))))
                 (fun y => u n (y,z.2) j))) ^ 2)
             ∂(volume : Measure ParabolicPoint)) ≤ ε := by
   classical
@@ -73,8 +73,8 @@ theorem exists_finite_rank_average_approximation_of_mixed_bounds
     hzero, hdisjoint⟩ := hcover (1 / (m + 1)) hr
   have hball (p : {p : Σ i : Fin N,
       {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t}) :
-      CKN.euclideanBall p.1.2.1.1 (1 / (m + 1)) ⊆ W := by
-    apply Set.Subset.trans ?_ (hballδ p.1.2.1.1 p.1.2.1.2)
+      CKN.euclideanBall p.val.2.val.val (1 / (m + 1)) ⊆ W := by
+    apply Set.Subset.trans ?_ (hballδ p.val.2.val.val p.val.2.val.property)
     rw [CKN.Foundation.Parabolic.euclideanBall_eq_vec3Ball hr,
       CKN.Foundation.Parabolic.euclideanBall_eq_vec3Ball hδ]
     exact CKN.Foundation.Parabolic.vec3Ball_mono (le_of_lt hm.2)
@@ -83,16 +83,16 @@ theorem exists_finite_rank_average_approximation_of_mixed_bounds
   have hsupport' (p : {p : Σ i : Fin N,
       {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t})
       (y : Vec3) (hp : φ p y ≠ 0) :
-      y ∈ CKN.euclideanBall p.1.2.1.1 (1 / (m + 1)) := by
+      y ∈ CKN.euclideanBall p.val.2.val.val (1 / (m + 1)) := by
     by_cases hy : y ∈ K
     · rw [CKN.Foundation.Parabolic.euclideanBall_eq_vec3Ball hr]
       exact hsupport p y hy hp
     · exact False.elim (hp (hzero p y hy))
   have hdisjoint' (p q : {p : Σ i : Fin N,
       {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t})
-      (hpq : p ≠ q) (hcolor : p.1.1 = q.1.1) :
-      Disjoint (CKN.euclideanBall p.1.2.1.1 (1 / (m + 1)))
-        (CKN.euclideanBall q.1.2.1.1 (1 / (m + 1))) := by
+      (hpq : p ≠ q) (hcolor : p.val.1 = q.val.1) :
+      Disjoint (CKN.euclideanBall p.val.2.val.val (1 / (m + 1)))
+        (CKN.euclideanBall q.val.2.val.val (1 / (m + 1))) := by
     rw [CKN.Foundation.Parabolic.euclideanBall_eq_vec3Ball hr,
       CKN.Foundation.Parabolic.euclideanBall_eq_vec3Ball hr]
     exact hdisjoint p q hpq hcolor
@@ -101,12 +101,12 @@ theorem exists_finite_rank_average_approximation_of_mixed_bounds
       (W := W) (Kc := Kc) (K := K) (J := J) hr (u n) (Du n)
       (huMeas n) (hDuMeas n) (hweak n) hJ M G hM hG hWKc
       (huBound n) (hDuBound n) hK.measurableSet
-      (fun p => p.1.2.1.1) (fun p => p.1.1) φ hφ hweight hsum hball
+      (fun p => p.val.2.val.val) (fun p => p.val.1) φ hφ hweight hsum hball
       hsupport' hdisjoint'
   calc
     (∫⁻ z in K ×ˢ J, ENNReal.ofReal (vec3EuclideanNorm
       (u n z - ∑ p, φ p z.1 • (fun j => average
-        (volume.restrict (CKN.euclideanBall p.1.2.1.1 (1 / (m + 1))))
+        (volume.restrict (CKN.euclideanBall p.val.2.val.val (1 / (m + 1))))
           (fun y => u n (y,z.2) j))) ^ 2)
       ∂(volume : Measure ParabolicPoint)) ≤
       3 * (CKN.sobolevPoincareL6Constant *

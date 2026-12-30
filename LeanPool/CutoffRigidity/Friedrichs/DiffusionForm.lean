@@ -34,8 +34,9 @@ omit [MeasurableSpace F] [BorelSpace F] in
 /-- The gradient pairing of smooth compactly supported test functions is integrable. -/
 theorem integrable_carre {μ : Measure M} [IsFiniteMeasureOnCompacts μ] (a b : testSub F M) :
     Integrable (fun x => carre F (a : M → ℝ) (b : M → ℝ) x) μ := by
-  have hs : MSmooth F (carre F (a : M → ℝ) (b : M → ℝ)) := WReg.msmooth_carre a.2.1 b.2.1
-  exact hs.continuous.integrable_of_hasCompactSupport (hasCompactSupport_carre F _ a.2.2)
+  have hs : MSmooth F (carre F (a : M → ℝ) (b : M → ℝ)) :=
+    WReg.msmooth_carre a.property.1 b.property.1
+  exact hs.continuous.integrable_of_hasCompactSupport (hasCompactSupport_carre F _ a.property.2)
 
 variable {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
   (hμ : IsWeightedVolume F μ V)
@@ -49,7 +50,8 @@ theorem diffA_toL2 (a : testSub F M) :
     diffA F hV hμ ⟨testToL2 F μ a, a, rfl⟩ = -(testToL2 F μ (testGen F hV a)) := by
   have : (⟨testToL2 F μ a, a, rfl⟩ : LinearMap.range (testToL2 F μ)) =
       LinearEquiv.ofInjective (testToL2 F μ) (testToL2_injective F hV hμ) a := rfl
-  simp only [diffA, LinearMap.comp_apply, LinearEquiv.coe_coe, this, LinearEquiv.symm_apply_apply,
+  simp only [diffA, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this,
+    LinearEquiv.symm_apply_apply,
     LinearMap.neg_apply]
 
 omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M]

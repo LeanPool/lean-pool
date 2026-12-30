@@ -167,7 +167,7 @@ private theorem replacement_vocab_union {α : Type*} [DecidableEq α]
     simp only [Finset.mem_union, inLeft, inRight, true_or, false_or, ite_true, ite_false,
       Finset.union_empty]
   · rw [← Finset.union_assoc, Finset.union_right_comm (left \ {proposition}) replacement,
-      Finset.union_assoc, Finset.union_idempotent]
+      Finset.union_assoc, Finset.union_self]
   · rw [Finset.union_right_comm (left \ {proposition}) replacement]
   · rw [Finset.union_assoc]
 
@@ -175,7 +175,7 @@ mutual
 lemma repl_in_F_voc_def p φ ψ :
     (replInF p φ ψ).voc = (ψ.voc \ {Sum.inl p}) ∪ (if Sum.inl p ∈ ψ.voc then φ.voc else {}) := by
   cases ψ <;> simp only [replInF, Formula.voc, Finset.empty_sdiff, Finset.notMem_empty,
-    ↓reduceIte, Finset.union_idempotent, beq_iff_eq, Finset.mem_singleton, Sum.inl.injEq,
+    ↓reduceIte, Finset.union_self, beq_iff_eq, Finset.mem_singleton, Sum.inl.injEq,
     Finset.mem_union]
   case atom_prop q => by_cases q = p <;> aesop (rule_sets := [-default])
   case neg => apply repl_in_F_voc_def

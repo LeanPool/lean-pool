@@ -43,7 +43,7 @@ theorem tendsto_wordFirstLetterSpatialIntegrand_of_tail
       ∀ (yN : ℕ → Fin h → Site) (y : Configuration h),
       (∀ i, Tendsto (fun N => latticeRepresentative N (yN N i)) atTop (𝓝 (y i))) →
       (∀ i, ∀ᶠ N : ℕ in atTop, Even (yN N i 0 + yN N i 1 + (kN N : ℤ))) →
-      (∀ β ∈ w.head?, y β.1.1 ≠ y β.1.2) →
+      (∀ β ∈ w.head?, y β.val.1 ≠ y β.val.2) →
       Tendsto (fun N => wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) w (kN N) (yN N)
         (fun z => ∏ i, ψ i (z i))) atTop
         (𝓝 (∫ z : Configuration h, (∏ i, ψ i (z i)) *
@@ -57,7 +57,7 @@ theorem tendsto_wordFirstLetterSpatialIntegrand_of_tail
     (χ : C_c(FusedConfiguration α × FusedConfiguration α, ℝ))
     (hχR : ∀ p, χ p ≠ 0 → ‖p‖ ≤ R)
     (hχsep : ∀ p, χ p ≠ 0 → ∀ β ∈ w.head?,
-      δ ≤ ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖)
+      δ ≤ ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖)
     (M : ℝ) (hM : 0 ≤ M) (hψ : ∀ y : Configuration h, |∏ i, ψ i (y i)| ≤ M)
     (p : FusedConfiguration α × FusedConfiguration α) :
     Tendsto (fun N => wordFirstLetterSpatialIntegrand N (criticalBeta ϑ N) α w (nN N)
@@ -88,7 +88,8 @@ theorem tendsto_wordFirstLetterSpatialIntegrand_of_tail
       apply tendsto_zero_iff_norm_tendsto_zero.mpr
       simpa only [Real.norm_eq_abs] using hnorm
     simpa only [wordContinuumFirstLetterSpatialIntegrand, hp, zero_mul] using hz
-  · have hsep : ∀ β ∈ w.head?, collisionEmbedding α p.2 β.1.1 ≠ collisionEmbedding α p.2 β.1.2 := by
+  · have hsep : ∀ β ∈ w.head?,
+        collisionEmbedding α p.2 β.val.1 ≠ collisionEmbedding α p.2 β.val.2 := by
       intro β hβ he
       have hd := hχsep p hp β hβ
       rw [he, sub_self, norm_zero] at hd

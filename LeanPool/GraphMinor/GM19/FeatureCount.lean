@@ -77,9 +77,9 @@ abbrev LineTag (Φ : Frame S) : Type := Option Φ.sides × Option Φ.V × Option
 /-- The tag `t` is right for the line `b i`. -/
 def IsLineTag (Φ : Frame S) (K : Drawing S) {m : ℕ} (b : Fin m → 𝕀 → S) (inner : Fin m → Prop)
   (i : Fin m) (t : LineTag Φ) : Prop :=
-  (¬ inner i → ∃ s : Φ.sides, t.1 = some s ∧ range (b i) \ Φ.V ⊆ s.1) ∧ (∀ v : Φ.V, b i 0
-    = v.1 ↔ t.2.1 = some v) ∧
-    (∀ v : Φ.V, b i 1 = v.1 ↔ t.2.2.1 = some v) ∧ (t.2.2.2.1 ↔ b i 0 ∈ K.V) ∧
+  (¬ inner i → ∃ s : Φ.sides, t.1 = some s ∧ range (b i) \ Φ.V ⊆ s.val) ∧ (∀ v : Φ.V, b i 0
+    = v.val ↔ t.2.1 = some v) ∧
+    (∀ v : Φ.V, b i 1 = v.val ↔ t.2.2.1 = some v) ∧ (t.2.2.2.1 ↔ b i 0 ∈ K.V) ∧
       (t.2.2.2.2 ↔ b i 1 ∈ K.V)
 
 omit [T2Space S] in
@@ -88,14 +88,14 @@ theorem exists_line_tag {Φ : Frame S} {K : Drawing S} {m : ℕ} {b : Fin m → 
   → Prop}
     (D : FeatureLines Φ K b inner) (i : Fin m) : ∃ t, IsLineTag Φ K b inner i t := by
   classical
-  have hend : ∀ x : S, ∃ o : Option Φ.V, ∀ v : Φ.V, x = v.1 ↔ o = some v := fun x ↦ by
+  have hend : ∀ x : S, ∃ o : Option Φ.V, ∀ v : Φ.V, x = v.val ↔ o = some v := fun x ↦ by
     by_cases hx : x ∈ Φ.V
     · refine ⟨some ⟨x, hx⟩, fun v ↦ ?_⟩
       simp only [Option.some.injEq]
       exact ⟨fun h ↦ Subtype.ext h, fun h ↦ by rw [← h]⟩
     · refine ⟨none, fun v ↦ ?_⟩
       simp only [reduceCtorEq, iff_false]
-      exact fun h ↦ hx (h ▸ v.2)
+      exact fun h ↦ hx (h ▸ v.property)
   obtain ⟨o₀, h₀⟩ := hend (b i 0)
   obtain ⟨o₁, h₁⟩ := hend (b i 1)
   by_cases hi : inner i
@@ -137,7 +137,7 @@ theorem frame_homeo_of_lines {Φ : Frame S} {K K' : Drawing S} {m : ℕ} {b b' :
       obtain ⟨s₂, hs₂, h2⟩ := (ht' i).1 hi
       have e1 : s₁ = s₂ := Option.some.inj (hs₁.symm.trans hs₂)
       subst e1
-      have h3 : s₁.1 = s := GM11.arcComponent_eq s₁.2 hs (h1 ⟨⟨t, rfl⟩, (hsbd hx).2⟩) hx
+      have h3 : s₁.val = s := GM11.arcComponent_eq s₁.property hs (h1 ⟨⟨t, rfl⟩, (hsbd hx).2⟩) hx
       rw [he, ← h3]
       apply h2 ⟨⟨t, rfl⟩, ?_⟩
       rw [← he]
@@ -148,7 +148,7 @@ theorem frame_homeo_of_lines {Φ : Frame S} {K K' : Drawing S} {m : ℕ} {b b' :
       obtain ⟨s₂, hs₂, h2⟩ := (ht' i).1 hi
       have e1 : s₁ = s₂ := Option.some.inj (hs₁.symm.trans hs₂)
       subst e1
-      have h3 : s₁.1 = s := GM11.arcComponent_eq s₁.2 hs (h2 ⟨⟨t, rfl⟩, (hsbd hy).2⟩) hy
+      have h3 : s₁.val = s := GM11.arcComponent_eq s₁.property hs (h2 ⟨⟨t, rfl⟩, (hsbd hy).2⟩) hy
       have hoff : b i t ∉ Φ.V := hnotV' _ (by rw [he]; exact (hsbd hy).2)
       exact ⟨b i t, h3 ▸ h1 ⟨⟨t, rfl⟩, hoff⟩, he i t⟩
   · rw [D.eqU, D'.eqU]
@@ -199,11 +199,11 @@ theorem theorem_5_2_proof : Theorem52Statement := by
   have : Finite Φ.sides := Φ.finite_sides.to_subtype
   have : Finite Φ.V := Φ.finite_V.to_subtype
   have : ∀ m inner, Finite (𝒦 m inner) := fun m inner ↦ (h𝒦 m inner).to_subtype
-  let L : Type := Σ m : Fin (M + 1), Σ inner : Fin m.1 → Prop, (Fin m.1 → LineTag Φ) × Option
-    (𝒦 m.1 inner)
-  let Q : L → Drawing S → Prop := fun l K ↦ ∃ b : Fin l.1.1 → 𝕀 → S, FeatureLines Φ K b l.2.1 ∧
-    (∀ i, IsLineTag Φ K b l.2.1 i (l.2.2.1 i)) ∧ ((IsEmpty (Fin l.1.1) ∧ l.2.2.2 = none)
-      ∨ ∃ κ, l.2.2.2 = some κ ∧ HasCode b l.2.1 κ.1)
+  let L : Type := Σ m : Fin (M + 1), Σ inner : Fin m.val → Prop, (Fin m.val → LineTag Φ) × Option
+    (𝒦 m.val inner)
+  let Q : L → Drawing S → Prop := fun l K ↦ ∃ b : Fin l.1.val → 𝕀 → S, FeatureLines Φ K b l.2.1 ∧
+    (∀ i, IsLineTag Φ K b l.2.1 i (l.2.2.1 i)) ∧ ((IsEmpty (Fin l.1.val) ∧ l.2.2.2 = none)
+      ∨ ∃ κ, l.2.2.2 = some κ ∧ HasCode b l.2.1 κ.val)
   have hsame : ∀ l K K', Q l K → Q l K' → FeatureEquiv Φ K K' ∨ FeatureRev Φ K K' := by
     rintro ⟨m, inner, tag, κo⟩ K K' ⟨b, D, ht, hc⟩ ⟨b', D', ht', hc'⟩
     obtain ⟨e, he⟩ : ∃ e : S ≃ₜ S, ∀ i, ∀ t : 𝕀, e (b i t) = b' i t := by
@@ -217,7 +217,7 @@ theorem theorem_5_2_proof : Theorem52Statement := by
           subst hκ
           obtain ⟨e, he⟩ := homeo_of_code D.family D'.family h2 h4
           refine ⟨e, fun i t ↦ ?_⟩
-          have := he i t t.2
+          have := he i t t.property
           rwa [extI_coe, extI_coe] at this
     obtain ⟨h1, h2, h3, h4⟩ := frame_homeo_of_lines D D' ht ht' e he
     rcases homeo_orientation hS e with h5 | h5

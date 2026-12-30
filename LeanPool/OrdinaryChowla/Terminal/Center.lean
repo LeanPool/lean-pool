@@ -30,7 +30,7 @@ theorem adjoint_apply (e : Basis (Fin d) ℚ L) (x : L) (j k : Fin d) :
   rw [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct]
   conv_rhs => rw [← e.sum_repr x, sum_lie, map_sum]
   simp only [adjoint, Matrix.of_apply, lieStructureConstants, Basis.equivFun_apply,
-    smul_lie, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul,
+    smul_lie, map_smul, FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
       mul_comm]
 
 theorem adjoint_ker (e : Basis (Fin d) ℚ L) (x : L) :

@@ -22,7 +22,7 @@ theorem strip_sinh_scaled (g : ℝ) (n : ℕ) :
   have hinv : Real.exp g * Real.exp (-g) = 1 := by
     rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have h := strip_closed hinv n
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul] at h
+  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul] at h
   rw [show (n : ℝ) * (-g) = -((n : ℝ) * g) by ring] at h
   have hcosh : Real.exp g + Real.exp (-g) = 2 * Real.cosh g := by
     rw [Real.cosh_eq]

@@ -41,7 +41,7 @@ theorem sc_upper_record_limits (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     Tendsto (fun j => (c j).width μ / (c j).Q ^ 2) atTop (𝓝 0) ∧
     (∃ k : ℝ, 0 < k ∧ ∀ j, k * ((c j).n : ℝ) ^ ρ ≤ (c j).Q) ∧
     Tendsto (fun j => (c j).width μ) atTop atTop ∧
-    (∀ j, (c j).Q / (c j).width μ ∈ Icc 0 (μ.1 (pt2 0 1))) := by
+    (∀ j, (c j).Q / (c j).width μ ∈ Icc 0 (μ.val (pt2 0 1))) := by
   have hnpos (j : ℕ) : 0 < ((c j).n : ℝ) :=
     Nat.cast_pos.mpr (zero_lt_one.trans_le (c j).hn)
   have ht₂ (j : ℕ) : |(c j).t| ≤ 2 := by

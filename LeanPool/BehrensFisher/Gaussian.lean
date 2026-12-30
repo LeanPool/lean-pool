@@ -103,7 +103,7 @@ theorem gaussian_concentration' {N : ℝ → ℝ} (hN : PosHom N) (hk : Nonempty
     Finset.sum_pos (fun i _ => hvpos i) ⟨hk.some, Finset.mem_univ _⟩
   set sv := ∑ j, (v j : ℝ) with hsv
   set w : ι → ℝ := fun i => (v i : ℝ) / sv with hw
-  have hw0 : ∀ i, 0 ≤ w i := fun i => div_nonneg (v i).2 hsum_pos.le
+  have hw0 : ∀ i, 0 ≤ w i := fun i => div_nonneg (v i).val_nonneg hsum_pos.le
   have hw1 : ∑ i, w i = 1 := by
     simp only [hw]
     rw [← Finset.sum_div, div_self hsum_pos.ne']

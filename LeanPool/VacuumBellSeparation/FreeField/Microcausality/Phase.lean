@@ -339,7 +339,7 @@ measure on `Spacetime × Spacetime`. -/
 noncomputable def boostPhaseIntegral (m : ℝ) (F G : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) (ζ : ℂ) : ℂ :=
   ∫ z : Spacetime × Spacetime, Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) *
-    ((F.1 z.1 : ℝ) : ℂ) * ((G.1 z.2 : ℝ) : ℂ) ∂((volume : Measure Spacetime).prod volume)
+    ((F.val z.1 : ℝ) : ℂ) * ((G.val z.2 : ℝ) : ℂ) ∂((volume : Measure Spacetime).prod volume)
 
 /-- The phase `w ↦ ψ(ζ, 𝐩, w)` is continuous. -/
 theorem continuous_boostPhase (m : ℝ) (ζ : ℂ) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -360,19 +360,19 @@ vanishes outside `tsupport F × tsupport G`). -/
 theorem integrable_boostPhaseIntegrand (m : ℝ) (F G : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) (ζ : ℂ) :
     Integrable (fun z : Spacetime × Spacetime =>
-      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.1 z.1 : ℝ) : ℂ) *
-        ((G.1 z.2 : ℝ) : ℂ)) ((volume : Measure Spacetime).prod volume) := by
+      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.val z.1 : ℝ) : ℂ) *
+        ((G.val z.2 : ℝ) : ℂ)) ((volume : Measure Spacetime).prod volume) := by
   have hc : Continuous fun z : Spacetime × Spacetime =>
-      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.1 z.1 : ℝ) : ℂ) *
-        ((G.1 z.2 : ℝ) : ℂ) :=
+      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.val z.1 : ℝ) : ℂ) *
+        ((G.val z.2 : ℝ) : ℂ) :=
     ((Complex.continuous_exp.comp (continuous_const.mul
       ((continuous_boostPhase m ζ p).comp (continuous_snd.sub continuous_fst)))).mul
       (Complex.continuous_ofReal.comp ((continuous_testFunction F).comp continuous_fst))).mul
       (Complex.continuous_ofReal.comp ((continuous_testFunction G).comp continuous_snd))
   have hs : HasCompactSupport fun z : Spacetime × Spacetime =>
-      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.1 z.1 : ℝ) : ℂ) *
-        ((G.1 z.2 : ℝ) : ℂ) := by
-    refine HasCompactSupport.intro (IsCompact.prod F.2.2 G.2.2) fun z hz => ?_
+      Complex.exp (Complex.I * boostPhase m ζ p (z.2 - z.1)) * ((F.val z.1 : ℝ) : ℂ) *
+        ((G.val z.2 : ℝ) : ℂ) := by
+    refine HasCompactSupport.intro (IsCompact.prod F.property.2 G.property.2) fun z hz => ?_
     rcases not_and_or.mp (Set.mem_prod.not.mp hz) with h | h
     · simp [image_eq_zero_of_notMem_tsupport h]
     · simp [image_eq_zero_of_notMem_tsupport h]
@@ -387,8 +387,8 @@ theorem integrable_boostPhaseIntegrand (m : ℝ) (F G : RealTestFunction)
 theorem conj_oneParticleIntegrand_mul (m : ℝ) (F G : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) (x y : Spacetime) :
     conj (oneParticleIntegrand m F p x) * oneParticleIntegrand m G p y =
-      Complex.exp (Complex.I * boostPhase m 0 p (y - x)) * ((F.1 x : ℝ) : ℂ) *
-        ((G.1 y : ℝ) : ℂ) := by
+      Complex.exp (Complex.I * boostPhase m 0 p (y - x)) * ((F.val x : ℝ) : ℂ) *
+        ((G.val y : ℝ) : ℂ) := by
   have hphase : Complex.I * boostPhase m 0 p (y - x) =
       conj (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) +
         Complex.I * ((dispersion m p * y.1 - ⟪p, y.2⟫_ℝ : ℝ) : ℂ) := by

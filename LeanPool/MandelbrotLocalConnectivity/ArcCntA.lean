@@ -94,7 +94,8 @@ lemma pushes_cont [T2Space X] [Finite ι] :
   by
   rw [continuous_iff_continuousAt]
   rintro ⟨t, x⟩
-  have hm : ∀ t : I, MapsTo (pf t) (Ioo (-1) 1) (Ioo (-1) 1) := fun t => pf_maps t.2.1 t.2.2
+  have hm : ∀ t : I, MapsTo (pf t) (Ioo (-1) 1) (Ioo (-1) 1) :=
+      fun t => pf_maps t.property.1 t.property.2
   by_cases hx : ∀ i, x ∉ (F.R i).E '' (univ ×ˢ Icc (-(1 / 2)) (1 / 2))
   · have h2 : IsClosed (⋃ i, (F.R i).E '' (univ ×ˢ Icc (-(1 / 2)) (1 / 2))) :=
       isClosed_iUnion_of_finite fun i =>
@@ -128,7 +129,7 @@ lemma pushes_cont [T2Space X] [Finite ι] :
       have hc : Continuous fun z : I × ℝ × ℝ => (z.2.1, pf z.1 z.2.2) :=
         (continuous_fst.comp continuous_snd).prodMk
           (pf_cont.comp
-            ((continuous_subtype_val.comp continuous_fst).prodMk
+            ((continuous_subtypeVal.comp continuous_fst).prodMk
               (continuous_snd.comp continuous_snd)))
       exact
         (E_contAt (F.R i) (z := (s, pf t r)) (hm t hr')).tendsto.comp
@@ -148,7 +149,8 @@ theorem exists_iso [T2Space X] (hS : Surf S) {K : Set X} (hK : IsCompact K) (hKS
               (∀ x ∈ K, G (1, x) ∈ interior S) ∧ ∀ t, Injective fun x => G (t, x) :=
   by
   obtain ⟨ι, _, F, hF⟩ := exists_fam hS hK hKS
-  have hm : ∀ t : I, MapsTo (pf t) (Ioo (-1) 1) (Ioo (-1) 1) := fun t => pf_maps t.2.1 t.2.2
+  have hm : ∀ t : I, MapsTo (pf t) (Ioo (-1) 1) (Ioo (-1) 1) :=
+      fun t => pf_maps t.property.1 t.property.2
   have hout :
     ∀ (t : I) x,
       (¬∃ q : ι × ℝ × ℝ, q.2.2 ∈ Ioo (-1 : ℝ) 1 ∧ x = (F.R q.1).E q.2) →
@@ -163,11 +165,11 @@ theorem exists_iso [T2Space X] (hS : Surf S) {K : Set X} (hK : IsCompact K) (hKS
       have h2 : r ≠ 0 := by rintro rfl; exact (side_bd (F.side i) s).2 hx
       exact
         side_int (F.side i) s
-          ⟨(lt_of_le_of_ne h1 h2.symm).trans_le (le_pf t.2.1 r), (hm t hr).2⟩
+          ⟨(lt_of_le_of_ne h1 h2.symm).trans_le (le_pf t.property.1 r), (hm t hr).2⟩
     · rw [hout t x h]; exact hx
   refine
     ⟨fun z => push F (pf z.1) z.2, pushes_cont F, fun x => ?_, fun t x hx => ?_, hint,
-      fun x hx => ?_, fun t => push_inj F (hm t) (pf_mono t.2.1 t.2.2).injective⟩
+      fun x hx => ?_, fun t => push_inj F (hm t) (pf_mono t.property.1 t.property.2).injective⟩
   · by_cases h : ∃ q : ι × ℝ × ℝ, q.2.2 ∈ Ioo (-1 : ℝ) 1 ∧ x = (F.R q.1).E q.2
     · obtain ⟨⟨i, s, r⟩, hr, rfl⟩ := h
       change push F (pf (0 : I)) _ = _
@@ -177,7 +179,7 @@ theorem exists_iso [T2Space X] (hS : Surf S) {K : Set X} (hK : IsCompact K) (hKS
     · obtain ⟨⟨i, s, r⟩, hr, rfl⟩ := h
       change push F (pf t) _ ∈ S
       rw [push_E F (hm t) i s hr]
-      exact (F.side i s _ (hm t hr)).2 (((F.side i s r hr).1 hx).trans (le_pf t.2.1 r))
+      exact (F.side i s _ (hm t hr)).2 (((F.side i s r hr).1 hx).trans (le_pf t.property.1 r))
     · change push F (pf t) x ∈ S
       rw [hout t x h]; exact hx
   · by_cases h : x ∈ interior S
@@ -208,7 +210,7 @@ structure Inn (Y : Type) [TopologicalSpace Y] (Yo : Set Y) : Prop where
 theorem inn_cover {X : Type} [TopologicalSpace X] [T2Space X] (hX : Sf.Hyp X) {π : X → ℂ}
     (hπ : IsLocalHomeomorph π) {S : Set X} (hS : Surf S) {x₁ : X} {Z : Type} [TopologicalSpace Z]
     {p : Z → pathComponentIn S x₁} (hp : IsCoveringMap p) : Inn Z {z | (p z : X) ∈ interior S} := by
-  have hc : Continuous fun z => (p z : X) := continuous_subtype_val.comp hp.continuous
+  have hc : Continuous fun z => (p z : X) := continuous_subtypeVal.comp hp.continuous
   have hO : IsOpen {z | (p z : X) ∈ interior S} := isOpen_interior.preimage hc
   have hPS : pathComponentIn S x₁ ⊆ S := pathComponentIn_subset
   refine ⟨hO, ?_, fun K hK => ?_⟩
@@ -222,19 +224,19 @@ theorem inn_cover {X : Type} [TopologicalSpace X] [T2Space X] (hX : Sf.Hyp X) {�
       refine ⟨?_, pathComponentIn_subset hy⟩
       rw [← pathComponentIn_congr hx]; exact pathComponentIn_mono interior_subset hy
     let U : Set (pathComponentIn S x₁) := {y | (y : X) ∈ interior S}
-    have hU : IsOpen U := isOpen_interior.preimage continuous_subtype_val
+    have hU : IsOpen U := isOpen_interior.preimage continuous_subtypeVal
     have h2 : IsOpenEmbedding fun y : U => ((y : pathComponentIn S x₁) : X) := by
       refine ⟨IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal, ?_⟩
       convert h1
       ext x; constructor
-      · rintro ⟨y, rfl⟩; exact ⟨y.1.2, y.2⟩
+      · rintro ⟨y, rfl⟩; exact ⟨y.val.property, y.property⟩
       · rintro ⟨h, h'⟩; exact ⟨⟨⟨x, h⟩, h'⟩, rfl⟩
     exact (hX.emb h2).cover (hp.restrictPreimage U)
   · obtain ⟨G, G1, G2, G3, G4, G5, G6⟩ := exists_iso hS (hK.image hc)
-      (by rintro _ ⟨z, -, rfl⟩; exact hPS (p z).2)
+      (by rintro _ ⟨z, -, rfl⟩; exact hPS (p z).property)
     have hG : ∀ t (z : pathComponentIn S x₁), G (t, z) ∈ pathComponentIn S x₁ := fun t z =>
-      stay (a := fun t => G (t, z)) (by fun_prop) (fun t => G3 t _ (hPS z.2)) (y₀ := 0)
-          (by rw [G2]; exact z.2) t
+      stay (a := fun t => G (t, z)) (by fun_prop) (fun t => G3 t _ (hPS z.property)) (y₀ := 0)
+          (by rw [G2]; exact z.property) t
     let H : C(I × Z, pathComponentIn S x₁) := ⟨fun w => ⟨G (w.1, p w.2), hG _ _⟩,
         (G1.comp (continuous_fst.prodMk (hc.comp continuous_snd))).subtype_mk _⟩
     have H0 : ∀ z, H (0, z) = p (ContinuousMap.id Z z) := fun z => Subtype.ext (G2 _)
@@ -296,16 +298,16 @@ lemma Inn.pc [PathConnectedSpace Y] : PathConnectedSpace Yo :=
     exact ⟨⟨_, h4 y rfl⟩⟩
   · let γ := PathConnectedSpace.somePath (x : Y) x'
     obtain ⟨G, h1, h2, h3, h4, -⟩ := h.psh (range γ) (isCompact_range γ.continuous)
-    have j : ∀ x : Yo, Joined x ⟨G (1, x), h3 1 _ x.2⟩ := fun x =>
-      ⟨⟨⟨fun t => ⟨G (t, x), h3 t _ x.2⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
+    have j : ∀ x : Yo, Joined x ⟨G (1, x), h3 1 _ x.property⟩ := fun x =>
+      ⟨⟨⟨fun t => ⟨G (t, x), h3 t _ x.property⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
           Subtype.ext (h2 _), rfl⟩⟩
-    have k : Joined (⟨G (1, x), h3 1 _ x.2⟩ : Yo) ⟨G (1, x'), h3 1 _ x'.2⟩ :=
+    have k : Joined (⟨G (1, x), h3 1 _ x.property⟩ : Yo) ⟨G (1, x'), h3 1 _ x'.property⟩ :=
       ⟨⟨⟨fun t => ⟨G (1, γ t), h4 _ ⟨t, rfl⟩⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
           Subtype.ext (by simp), Subtype.ext (by simp)⟩⟩
     exact ((j x).trans k).trans (j x').symm
 
 /-- the inclusion -/
-def inc (Yo : Set Y) : C(Yo, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+def inc (Yo : Set Y) : C(Yo, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- **The interior has the same fundamental group.** -/
 theorem Inn.bij (x : Yo) : Bijective (FundamentalGroup.map (inc Yo) x) :=
@@ -320,15 +322,15 @@ theorem Inn.bij (x : Yo) : Bijective (FundamentalGroup.map (inc Yo) x) :=
       rw [Path.Homotopic.Quotient.mk_map, hγ]; exact congrArg FundamentalGroup.toPath hg
     obtain ⟨H⟩ := h0
     obtain ⟨G, h1, h2, h3, h4, -⟩ := h.psh (range H) (isCompact_range H.continuous)
-    let τ : Path x ⟨G (1, x), h3 1 _ x.2⟩ :=
-      ⟨⟨fun t => ⟨G (t, x), h3 t _ x.2⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
+    let τ : Path x ⟨G (1, x), h3 1 _ x.property⟩ :=
+      ⟨⟨fun t => ⟨G (t, x), h3 t _ x.property⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
         Subtype.ext (h2 _), rfl⟩
-    let γ₁ : Path (⟨G (1, x), h3 1 _ x.2⟩ : Yo) ⟨G (1, x), h3 1 _ x.2⟩ :=
-      ⟨⟨fun t => ⟨G (1, γ t), h3 1 _ (γ t).2⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
+    let γ₁ : Path (⟨G (1, x), h3 1 _ x.property⟩ : Yo) ⟨G (1, x), h3 1 _ x.property⟩ :=
+      ⟨⟨fun t => ⟨G (1, γ t), h3 1 _ (γ t).property⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
         Subtype.ext (by change G (1, γ 0) = _; rw [γ.source]),
         Subtype.ext (by change G (1, γ 1) = _; rw [γ.target])⟩
     have k1 : (γ.trans τ).Homotopic (τ.trans γ₁) :=
-      square (F := fun z => ⟨G (z.2, γ z.1), h3 _ _ (γ z.1).2⟩)
+      square (F := fun z => ⟨G (z.2, γ z.1), h3 _ _ (γ z.1).property⟩)
         ((h1.comp (by fun_prop)).subtype_mk _) (fun s => Subtype.ext (h2 _))
         (fun s => Subtype.ext (by simp [τ])) (fun s => Subtype.ext (by simp [τ])) fun s =>
         rfl
@@ -366,10 +368,10 @@ theorem Inn.bij (x : Yo) : Bijective (FundamentalGroup.map (inc Yo) x) :=
   · intro g
     obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective g.toPath
     obtain ⟨G, h1, h2, h3, h4, -⟩ := h.psh (range γ) (isCompact_range γ.continuous)
-    let τ : Path x ⟨G (1, x), h3 1 _ x.2⟩ :=
-      ⟨⟨fun t => ⟨G (t, x), h3 t _ x.2⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
+    let τ : Path x ⟨G (1, x), h3 1 _ x.property⟩ :=
+      ⟨⟨fun t => ⟨G (t, x), h3 t _ x.property⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
         Subtype.ext (h2 _), rfl⟩
-    let γ₁ : Path (⟨G (1, x), h3 1 _ x.2⟩ : Yo) ⟨G (1, x), h3 1 _ x.2⟩ :=
+    let γ₁ : Path (⟨G (1, x), h3 1 _ x.property⟩ : Yo) ⟨G (1, x), h3 1 _ x.property⟩ :=
       ⟨⟨fun t => ⟨G (1, γ t), h4 _ ⟨t, rfl⟩⟩, (h1.comp (by fun_prop)).subtype_mk _⟩,
         Subtype.ext (by change G (1, γ 0) = _; rw [γ.source]; rfl),
         Subtype.ext (by change G (1, γ 1) = _; rw [γ.target]; rfl)⟩

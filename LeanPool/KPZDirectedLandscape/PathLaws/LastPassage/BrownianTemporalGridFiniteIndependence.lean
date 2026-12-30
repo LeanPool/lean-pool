@@ -27,13 +27,13 @@ theorem iIndepFun_finset_blocks {I R Ω E : Type*} [Finite I]
     (hind : iIndepFun B μ) (hdis : Pairwise (fun i j => Disjoint (S i) (S j))) :
     iIndepFun (fun i ω (r : S i) => B r ω) μ := by
   classical
-  let sel : (Σ i, S i) → R := fun p => p.2.1
+  let sel : (Σ i, S i) → R := fun p => p.2.val
   have hinj : Function.Injective sel := by
     intro ⟨i, r⟩ ⟨j, s⟩ h
     have hv : (r : R) = (s : R) := h
     have hij : i = j := by
       by_contra hn
-      exact (Finset.disjoint_left.mp (hdis hn) r.2) (hv ▸ s.2)
+      exact (Finset.disjoint_left.mp (hdis hn) r.property) (hv ▸ s.property)
     subst j
     have hrs : r = s := Subtype.ext hv
     subst s

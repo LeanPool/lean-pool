@@ -335,7 +335,8 @@ theorem piLb_ge_pi_sub_pow (n : ℕ) (hn : 0 < n) : Real.pi - 41 * n / 2 ^ n ≤
     push_cast
     linarith
   by_cases hn' : n < 2
-  · interval_cases n
+  · have hn1 : n = 1 := by omega
+    subst n
     norm_num
   clear hn
   push Not at hn'
@@ -362,7 +363,8 @@ theorem piUb_le_pi_add_pow (n : ℕ) (hn : 0 < n) : piUb n ≤ Real.pi + 51 * n 
     push_cast
     linarith
   by_cases hn' : n < 2
-  · interval_cases n
+  · have hn1 : n = 1 := by omega
+    subst n
     norm_num
   clear hn
   push Not at hn'

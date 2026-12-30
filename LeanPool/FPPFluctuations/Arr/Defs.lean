@@ -47,17 +47,17 @@ abbrev TimePair : Type := {p : ℚ × ℚ // p.1 < p.2}
 namespace TimePair
 
 /-- The initial time. -/
-def u (p : TimePair) : ℚ := p.1.1
+def u (p : TimePair) : ℚ := p.val.1
 
 /-- The terminal time. -/
-def v (p : TimePair) : ℚ := p.1.2
+def v (p : TimePair) : ℚ := p.val.2
 
 /-- The duration `v − u`. -/
-def dur (p : TimePair) : ℚ := p.1.2 - p.1.1
+def dur (p : TimePair) : ℚ := p.val.2 - p.val.1
 
-theorem dur_pos (p : TimePair) : 0 < p.dur := sub_pos.mpr p.2
+theorem dur_pos (p : TimePair) : 0 < p.dur := sub_pos.mpr p.property
 
-theorem u_lt_v (p : TimePair) : p.u < p.v := p.2
+theorem u_lt_v (p : TimePair) : p.u < p.v := p.property
 
 /-- Concatenation of consecutive pairs `(u, w)`, `(w, v)` into `(u, v)`. -/
 def join (p q : TimePair) (h : p.v = q.u) : TimePair :=
@@ -97,7 +97,7 @@ def kin (r x y : ℝ) : ℝ := (y - x) ^ 2 / (2 * r)
 
 /-- Time shift by a rational `r` (time stationarity, l.264). -/
 def timeShift (r : ℚ) (ζ : FieldArray) : FieldArray := fun p =>
-  ζ ⟨(p.1.1 + r, p.1.2 + r), add_lt_add_left p.2 r⟩
+  ζ ⟨(p.val.1 + r, p.val.2 + r), add_lt_add_left p.property r⟩
 
 theorem continuous_timeShift (r : ℚ) : Continuous (timeShift r) := by
   exact continuous_pi fun _ => continuous_apply _

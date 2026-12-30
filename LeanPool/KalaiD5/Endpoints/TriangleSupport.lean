@@ -67,7 +67,7 @@ theorem exists_facet_le_le_of_natCard_facets_eq_three {X : Set E} (hX : Polytope
     (hCR' : C ≤ R') (hR : R.rank + 1 = d) (hR' : R'.rank + 1 = d) :
     ∃ H : Face X, H.rank = d ∧ R ≤ H ∧ R' ≤ H := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega

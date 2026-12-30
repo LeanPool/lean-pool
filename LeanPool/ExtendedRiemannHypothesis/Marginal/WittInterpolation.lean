@@ -74,7 +74,7 @@ section Degree
 
 variable [Fintype A] [Fintype I]
 
-omit [Fact q.Prime] [Fintype A] in
+omit [Fintype A] in
 private theorem degree_sel (f : I → W (P R)) :
     totalDegree (∏ i, sel n (f i)) ≤ q ^ n * ∑ i, ∑ j, totalDegree ((f i).coeff j) := by
   refine (totalDegree_finsetProd ..).trans ?_

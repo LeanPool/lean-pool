@@ -11,6 +11,7 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import LeanPool.OrdinaryChowla.Progressions.Dynamics.ConjugationDenominatorBudget
 public import LeanPool.OrdinaryChowla.Progressions.Nilpotent.RealPolynomialBCH
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-! # Uniform Polynomial Period Budget -/
 
@@ -55,7 +56,7 @@ theorem polynomial_period_cost_le_exp (K r s l D Q : ℕ) {p : ℝ} (hp : 0 ≤ 
       _ = t ^ (r + 4) := (pow_succ' _ _).symm
       _ ≤ _ := pow_le_pow_right₀ (by linarith) (by dsimp [C]; omega)
   have hQpow : (Q : ℝ) ^ (s + 1) ≤ Real.exp (((s : ℝ) + 1) * (p + (r + 3)) ^ (r + 3)) := by
-    simpa only [← Real.exp_nat_mul, Nat.cast_add, Nat.cast_one] using
+    simpa only [← Real.exp_natCast_mul, Nat.cast_add, Nat.cast_one] using
       pow_le_pow_left₀ (Nat.cast_nonneg Q) hQ (s + 1)
   push_cast
   calc
@@ -229,7 +230,7 @@ theorem polynomialBCHMap_uniform_inverse_coset_eq (e : Basis ι ℚ L) {s : ℕ}
     simp only [map_neg, ← Pi.neg_def]
   have h := polynomialBCHMap_uniform_coset_eq e hnil Γ r l q (fun i => -(P i))
     (fun i => by simpa only [totalDegree_neg] using hdegree i)
-    (fun i α => by simpa only [coeff_neg, Rat.neg_den] using hden i α)
+    (fun i α => by simpa only [AddMonoidAlgebra.coeff_neg, neg_apply, Rat.neg_den] using hden i α)
     hinner x y hxy
   simpa only [hinv] using h
 
@@ -310,7 +311,7 @@ theorem uniformPolynomialBCHPeriod_le_exp {ι σ L : Type*} [Fintype ι] [Fintyp
     dsimp only [Q]
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg _) hq N).trans
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     exact Real.exp_le_exp.mpr hlength
   exact polynomial_period_cost_le_exp K r s l _ Q hp hl hD hQ
 

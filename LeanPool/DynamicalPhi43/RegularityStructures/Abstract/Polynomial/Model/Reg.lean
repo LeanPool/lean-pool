@@ -55,12 +55,12 @@ theorem polyEval_smul (x : ParabolicSpace) (c : ℝ) (τ : PolyIndex N → ℝ) 
   simp [polyEval]
 
 theorem polyEval_eq_sum (x : ParabolicSpace) (τ : PolyIndex N → ℝ) (z : ParabolicSpace) :
-    polyEval x τ z = ∑ k, τ k * evalParabolic (MvPolynomial.monomial k.1 1) (z - x) := by
+    polyEval x τ z = ∑ k, τ k * evalParabolic (MvPolynomial.monomial k.val 1) (z - x) := by
   simp [polyEval, toPoly_apply, evalParabolic, MvPolynomial.smul_eval]
 
 theorem continuous_polyEval (x : ParabolicSpace) (τ : PolyIndex N → ℝ) :
     Continuous (polyEval x τ) := by
-  have : polyEval x τ = fun z => ∑ k, τ k * evalParabolic (MvPolynomial.monomial k.1 1) (z - x) :=
+  have : polyEval x τ = fun z => ∑ k, τ k * evalParabolic (MvPolynomial.monomial k.val 1) (z - x) :=
     funext (polyEval_eq_sum x τ)
   rw [this]
   exact continuous_finsetSum _ fun k _ =>
@@ -81,21 +81,21 @@ theorem abs_polyEval_le (x : ParabolicSpace) (τ : PolyIndex N → ℝ) (z : Par
     rw [parabolicNorm_neg, ← sub_eq_add_neg] at h
     have := mul_nonneg hx hz
     linarith [mul_add (1 + parabolicNorm x) 1 (parabolicNorm z)]
-  have h2 : ∀ k : PolyIndex N, |evalParabolic (MvPolynomial.monomial k.1 1) (z - x)| ≤
+  have h2 : ∀ k : PolyIndex N, |evalParabolic (MvPolynomial.monomial k.val 1) (z - x)| ≤
       ((1 + parabolicNorm x) * (1 + parabolicNorm z)) ^ N := by
     intro k
     refine (abs_evalParabolic_monomial_le _ _).trans ?_
-    have hk := k.2
+    have hk := k.property
     rw [weight_parabolicWeight] at hk
-    calc parabolicNorm (z - x) ^ (2 * k.1 0 + k.1 1 + k.1 2 + k.1 3)
-        ≤ (1 + parabolicNorm (z - x)) ^ (2 * k.1 0 + k.1 1 + k.1 2 + k.1 3) :=
+    calc parabolicNorm (z - x) ^ (2 * k.val 0 + k.val 1 + k.val 2 + k.val 3)
+        ≤ (1 + parabolicNorm (z - x)) ^ (2 * k.val 0 + k.val 1 + k.val 2 + k.val 3) :=
           pow_le_pow_left₀ hzx (by linarith) _
       _ ≤ (1 + parabolicNorm (z - x)) ^ N :=
           pow_le_pow_right₀ (by linarith) hk.le
       _ ≤ _ := pow_le_pow_left₀ (by linarith) h1 N
   rw [polyEval_eq_sum]
-  calc |∑ k, τ k * evalParabolic (MvPolynomial.monomial k.1 1) (z - x)|
-      ≤ ∑ k, |τ k * evalParabolic (MvPolynomial.monomial k.1 1) (z - x)| :=
+  calc |∑ k, τ k * evalParabolic (MvPolynomial.monomial k.val 1) (z - x)|
+      ≤ ∑ k, |τ k * evalParabolic (MvPolynomial.monomial k.val 1) (z - x)| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ k, |τ k| * ((1 + parabolicNorm x) * (1 + parabolicNorm z)) ^ N := by
         refine Finset.sum_le_sum fun k _ => ?_

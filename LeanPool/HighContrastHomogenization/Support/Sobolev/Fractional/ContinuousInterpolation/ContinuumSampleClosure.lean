@@ -61,11 +61,11 @@ theorem triadicContinuousKShiftedSampleEnergy_le_lowerSeriesConstant_inv_mul_con
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) :
     triadicContinuousKShiftedSampleEnergy s F ≤
       (triadicContinuousKLowerSeriesConstant s)⁻¹ *
-        ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t := by
+        ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t := by
   let C : ℝ≥0∞ := triadicContinuousKLowerSeriesConstant s
   let S : ℝ≥0∞ := triadicContinuousKShiftedSampleEnergy s F
   let I : ℝ≥0∞ := ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-    continuousKSeminormIntegrand s.1 F t
+    continuousKSeminormIntegrand s.val F t
   have hC0 : C ≠ 0 := triadicContinuousKLowerSeriesConstant_ne_zero s
   have hCtop : C ≠ ∞ := triadicContinuousKLowerSeriesConstant_ne_top s
   have hcomparison : C * S ≤ I := by
@@ -83,7 +83,7 @@ theorem
     triadicContinuousKSampleEnergy s F ≤
       ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F) ^ 2 +
         (triadicContinuousKLowerSeriesConstant s)⁻¹ *
-          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t := by
+          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t := by
   calc
     triadicContinuousKSampleEnergy s F ≤
         ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F) ^ 2 +
@@ -91,7 +91,7 @@ theorem
       triadicContinuousKSampleEnergy_le_sq_normalizedEuclideanLpENorm_add_shifted s F
     _ ≤ ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F) ^ 2 +
         (triadicContinuousKLowerSeriesConstant s)⁻¹ *
-          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t :=
+          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t :=
       add_le_add_right
         (triadicContinuousKShiftedSampleEnergy_le_lowerSeriesConstant_inv_mul_continuumEnergy
           s F) _

@@ -280,7 +280,7 @@ theorem measurable_smoothed_model {β : PositiveReal} {n : ℕ}
     mollifiedEnvironment M.val.val φ.toFun (mollifier_domain φ)
       ⟨ε.val, ε.property.1.le⟩)
   exact (continuous_mollifiedEnvironment_input φ.toFun (mollifier_domain φ) _).measurable.comp
-    (measurable_subtype_coe.comp measurable_subtype_coe)
+    (measurable_subtypeVal.comp measurable_subtypeVal)
 
 /-- A continuous bounded primitive gives continuous spatial kernel sections;
 Z, `eq:spatial-TV-continuity`, `eq:covariance-kernel`. -/

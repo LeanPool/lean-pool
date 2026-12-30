@@ -82,7 +82,7 @@ private theorem fh_graph [FunctionallyHausdorffSpace D] :
     FunctionallyHausdorffSpace (RadialGraph basePoint D) := by
   let : FunctionallyHausdorffSpace (UniformCone D) := UniformCone.functionallyHausdorffSpace
   exact FunctionallyHausdorffSpace.of_injective_continuous Subtype.val_injective
-    continuous_subtype_val
+    continuous_subtypeVal
 
 variable [T2Space D] [TotallyDisconnectedSpace D]
 

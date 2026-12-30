@@ -359,8 +359,8 @@ lemma irr_one_le_glpd_of_parallelogram {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk
         exact ⟨![s, t], ⟨⟨hs.1, ht.1⟩, hs.2, ht.2⟩, by simp⟩
       · rintro ⟨y, ⟨⟨h0, h1⟩, h2, h3⟩, rfl⟩
         exact ⟨y 0, y 1, abs_le.2 ⟨h0, h2⟩, abs_le.2 ⟨h1, h3⟩, rfl⟩
-    rw [himg, measureReal_def, Measure.addHaar_image_linearMap, LinearMap.det_toLin',
-      Real.volume_Icc_pi, Matrix.det_fin_two_of]
+    rw [himg, measureReal_def, Measure.addHaar_image_linearMap, Matrix.toLin'_apply',
+      Matrix.det_mulVecLin, Real.volume_Icc_pi, Matrix.det_fin_two_of]
     have : u 0 * v 1 - v 0 * u 1 = cross u v := by simp only [cross]; ring
     rw [this]
     simp only [Pi.one_apply, Pi.neg_apply, sub_neg_eq_add, Fin.prod_univ_two]

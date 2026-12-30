@@ -176,7 +176,7 @@ theorem ppKernel_rangeFn_eq_sum (r k : ℕ) (j : Fin (2 ^ k) × Fin r) (t : ℝ)
   have hQ : ∀ m, Q m ∈ degreeLT ℂ r := fun m => by
     simp only [Q]
     split_ifs
-    · exact comp_affine_mem_degreeLT (dualPoly r j.2).2 _ _
+    · exact comp_affine_mem_degreeLT (dualPoly r j.2).property _ _
     · exact Submodule.zero_mem _
   have h := ppKernel_rangeFn_eq_ppFun r k j
   have hrep : (ppKernel r k).rangeFn j = (ppKernel r (k + 1)).apply ((ppKernel r k).rangeFn j) := by
@@ -223,7 +223,7 @@ theorem IsCubePP.exists_slice_eq_ppFun {r k : ℕ} {g : (Fin d → ℝ) → ℂ}
       (dualPoly r l : ℂ[X]).comp (C ((-(m : ℝ) : ℝ) : ℂ) + C (((2 : ℝ) ^ k : ℝ) : ℂ) * X)
       else 0, fun m => Submodule.sum_mem _ fun l _ => ?_, ?_⟩
   · split_ifs
-    · exact Submodule.smul_mem _ _ (comp_affine_mem_degreeLT (dualPoly r l).2 _ _)
+    · exact Submodule.smul_mem _ _ (comp_affine_mem_degreeLT (dualPoly r l).property _ _)
     · exact Submodule.zero_mem _
   · rw [ha]
     funext t
@@ -296,7 +296,7 @@ omit [Fact (1 ≤ p)] in
 theorem ppKernel_reproduces (r k : ℕ) : (ppKernel r k).Reproduces := fun j => by
   rw [ppKernel_rangeFn_eq_ppFun, ppKernel_apply_ppFun fun m => ?_]
   split_ifs
-  · exact comp_affine_mem_degreeLT (dualPoly r j.2).2 _ _
+  · exact comp_affine_mem_degreeLT (dualPoly r j.2).property _ _
   · exact Submodule.zero_mem _
 
 omit [Fact (1 ≤ p)] in
@@ -328,7 +328,7 @@ theorem isCubePP_iff_mem_span_prod_ppFun {r k : ℕ} (hr : 1 ≤ r) {g : (Fin d 
       fun i n => ?_, ?_⟩
     · dsimp only
       split_ifs
-      · exact comp_affine_mem_degreeLT (dualPoly r (j i).2).2 _ _
+      · exact comp_affine_mem_degreeLT (dualPoly r (j i).2).property _ _
       · exact Submodule.zero_mem _
     · funext x
       exact Finset.prod_congr rfl fun i _ => congrFun (ppKernel_rangeFn_eq_ppFun r k (j i)) (x i)

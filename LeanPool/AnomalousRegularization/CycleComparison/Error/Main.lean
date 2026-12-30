@@ -184,7 +184,7 @@ theorem integrable_sqrt_massNormSq (ρ : ℝ) (π : ι → ℝ) (hπ : ∀ i, 0 
     exact Finset.aestronglyMeasurable_fun_sum
       (f := fun i s => (π i)⁻¹ * factorialNormSq ρ (g i s).val) Finset.univ fun i _ =>
       (((Coarse.continuous_factorialNormSq ρ (K i)).comp
-        continuous_subtype_val).comp_aestronglyMeasurable (hg i).aestronglyMeasurable).const_mul _
+        continuous_subtypeVal).comp_aestronglyMeasurable (hg i).aestronglyMeasurable).const_mul _
   have hbound : Integrable (fun s => ∑ i, Real.sqrt ((π i)⁻¹ * factorialWeightMax ρ (K i)) *
       ‖g i s‖) (volume.restrict (Set.Icc t₀ t₁)) :=
     integrable_finsetSum _ fun i _ => ((hg i).norm).const_mul _
@@ -264,7 +264,7 @@ theorem forced_error_energy (t₀ t₁ : ℝ) (ht : t₀ ≤ t₁) (ρ : ℝ) (h
     (D : ℕ) (hD : 2 ≤ D)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (hK : ∀ i, K i ≤ Kmax)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hA_meas : ∀ i i' d, Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => A i i' d p.1 p.2)
     (hA_smooth : ∀ i i' d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -544,16 +544,16 @@ theorem comparison_error_bound {D : ℕ} {P : Type*} {Ctx : P → Type*}
     a₂ B₂ lam₂ ha₂ hB₂ hlam₂ Kmax hjets hB₂ρ hab D hD π hπ K hK
     (edgeCoefficient F ν e E actual K)
     (fun i i' d => physicalCoefficient_window_measurable α q Λ m φ hφ F ν e E tp t₁ n hs hmeas
-      hwin actual i i' d.1)
+      hwin actual i i' d.val)
     (fun i i' d t ht => by
       change ContDiff ℝ (K i : ℕ) (fun x => ∑ γ : F.Γ i i',
-        constituentPhysical F ν e E actual i i' γ d.1 t x)
-      exact ContDiff.sum fun γ _ => hfwd.1 i i' γ d.1 t ht)
+        constituentPhysical F ν e E actual i i' γ d.val t x)
+      exact ContDiff.sum fun γ _ => hfwd.1 i i' γ d.val t ht)
     (fun i i' d t _ => htorus.edgeCoefficient_periodic ν e he K i i' d t)
     (fun i i' d => (hsch i i').1 d)
     (CycleJointProofs.sourceDepthRank F H) H (CycleJointProofs.sourceDepthRank_le F H)
     (fun i i' hh d => CycleJointProofs.physicalCoefficient_zero_of_rank F H hdepth ν e E actual
-      i i' d.1 hh)
+      i i' d.val hh)
     (fun v u' => Cfw * (Real.sqrt (π u' / π v) * A v u')) (Cfw * Cth) (mul_nonneg hCfw hCth)
     (fun v u' => (hsch v u').2)
     (fun v => by rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left (hrow v) hCfw)

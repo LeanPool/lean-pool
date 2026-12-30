@@ -114,7 +114,7 @@ private theorem energy_eq_rep (hp : 2 < p) (hpn : p < n)
 private theorem cone_closed : IsClosed (positiveCone n p : Set W[n,p]) := by
   have hc : Continuous (fun v : W[n,p] => v.value) :=
     show Continuous (WithLp.fst ∘ (Subtype.val : W[n,p] → _)) from
-      Continuous.comp (WithLp.continuous_fst ..) continuous_subtype_val
+      Continuous.comp (WithLp.continuous_fst ..) continuous_subtypeVal
   have hK : positiveCone n p = (fun v : W[n,p] => v.value) ⁻¹' Ici 0 := by
     ext v
     change (∀ᵐ x ∂volume, 0 ≤ v.value x) ↔ 0 ≤ v.value

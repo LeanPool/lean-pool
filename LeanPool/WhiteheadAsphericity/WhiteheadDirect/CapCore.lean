@@ -37,14 +37,17 @@ theorem diff : U ≠ V := by
   rw [ne_eq,P.ring_inj]
   exact ((P.grid j).apart i).symm
 
+theorem core_mem (r s : I) : ∃ t, wt C₀ (1-r) + wt U ((r : ℝ)*(1-s)) + wt V ((r : ℝ)*s) ∈
+    P.shape.simplex t := by
+  classical
+  refine ⟨.inr (⟨j,i⟩,0),Tile.mem (a := C₀) (b := U) (c := V)
+    ?_ ?_ ?_ (sub_nonneg.mpr r.property.2) (mul_nonneg r.property.1 (sub_nonneg.mpr s.property.2))
+    (mul_nonneg r.property.1 s.property.1) (by ring)⟩ <;> simp [shape,tile]
+
 /-- Parametrize the inner triangle by the radius and the position along its ring edge. -/
 def core (r s : I) : P.shape.Space where
   val := wt C₀ (1-r) + wt U ((r : ℝ)*(1-s)) + wt V ((r : ℝ)*s)
-  property := by
-    classical
-    refine ⟨.inr (⟨j,i⟩,0),Tile.mem (a := C₀) (b := U) (c := V)
-      ?_ ?_ ?_ (sub_nonneg.mpr r.2.2) (mul_nonneg r.2.1 (sub_nonneg.mpr s.2.2))
-      (mul_nonneg r.2.1 s.2.1) (by ring)⟩ <;> simp [shape,tile]
+  property := P.core_mem j i r s
 
 theorem continuous_core : Continuous fun z : I × I => P.core j i z.1 z.2 := by
   classical
@@ -55,8 +58,8 @@ theorem continuous_core : Continuous fun z : I × I => P.core j i z.1 z.2 := by
     obtain ⟨r,s⟩ := z
     exact Tile.mem (a := C₀) (b := U) (c := V)
       (by simp [shape,tile]) (by simp [shape,tile]) (by simp [shape,tile])
-      (sub_nonneg.mpr r.2.2) (mul_nonneg r.2.1 (sub_nonneg.mpr s.2.2))
-      (mul_nonneg r.2.1 s.2.1) (by ring)
+      (sub_nonneg.mpr r.property.2) (mul_nonneg r.property.1 (sub_nonneg.mpr s.property.2))
+      (mul_nonneg r.property.1 s.property.1) (by ring)
 
 theorem core_zero (s : I) : (P.core j i 0 s).val = wt C₀ 1 := by simp [core]
 theorem core_one (s : I) : (P.core j i 1 s).val = wt U (1-s) + wt V s := by simp [core]

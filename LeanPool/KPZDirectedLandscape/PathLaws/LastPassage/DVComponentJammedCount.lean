@@ -74,7 +74,7 @@ theorem component_has_jammed_block {n ℓ m : ℕ} {δ : ℝ}
     ∃ (b : ℕ) (hb : b + m ≤ n) (r : Fin (ℓ + 1)),
       (r.val = v.2.val ∨ r.val = v.2.val + 1) ∧
       (∀ i : Fin m, (⟨b + i.val, by omega⟩ : Fin n) ∈ componentRows a v) ∧
-      m / 2 ≤ coordinateJammed (fun i : Fin m => x.1 ⟨b + i.val, by omega⟩ r) δ := by
+      m / 2 ≤ coordinateJammed (fun i : Fin m => x.val ⟨b + i.val, by omega⟩ r) δ := by
   classical
   let s := componentRows a v
   let hs := componentRows_nonempty a x v
@@ -100,15 +100,15 @@ theorem component_has_jammed_block {n ℓ m : ℕ} {δ : ℝ}
     rw [← hrange, componentRowEnumeration_range] at hset
     exact hset
   -- The extremal walk crosses every adjacent cut in the block.
-  have hwalk : Walk δ x.1 (lo, v.2) (hi, v.2) := by
-    exact (walk_symm δ x.1 (leastComponentRow_walk a x v)).trans
+  have hwalk : Walk δ x.val (lo, v.2) (hi, v.2) := by
+    exact (walk_symm δ x.val (leastComponentRow_walk a x v)).trans
       ((mem_componentRows_iff_walk a v x hi).1 (Finset.max'_mem s hs))
-  have hcuts := (walk_iff_all_cuts δ x.1 v.2 hlohi).1 hwalk
+  have hcuts := (walk_iff_all_cuts δ x.val v.2 hlohi).1 hwalk
   cases m with
   | zero => omega
   | succ k =>
     let y : Fin (k + 1) → Fin 2 → ℝ := fun i t =>
-      x.1 ⟨lo.val + i.val, by omega⟩ ⟨v.2.val + t.val, by omega⟩
+      x.val ⟨lo.val + i.val, by omega⟩ ⟨v.2.val + t.val, by omega⟩
     have hy : ∀ i : Fin k, ∃ t : Fin 2, |y i.castSucc t - y i.succ t| ≤ δ := by
       intro i
       have he := hcuts (lo.val + i.val) (by omega) (by omega)

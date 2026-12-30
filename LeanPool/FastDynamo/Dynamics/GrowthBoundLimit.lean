@@ -113,7 +113,7 @@ theorem exists_norm_operator_le [CompleteSpace X] (S : StronglyContinuousSemigro
     fun x ↦ by
       obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : NNReal)) (b := T)).exists_bound_of_continuousOn
         (S.strong_continuous' x).continuousOn
-      exact ⟨C, fun r ↦ hC r r.2⟩
+      exact ⟨C, fun r ↦ hC r r.property⟩
   exact ⟨max C 1, lt_max_of_lt_right one_pos,
     fun r hr ↦ (hC ⟨r, zero_le, hr⟩).trans (le_max_left _ _)⟩
 

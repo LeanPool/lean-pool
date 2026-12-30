@@ -63,7 +63,7 @@ lemma G2_q_exp (z : ℍ) : G₂ z = (2 * riemannZeta 2) - 8 * π ^ 2 *
           congr 2
           apply tsum_congr
           intro n
-          rw [← Complex.exp_nat_mul]
+          rw [← Complex.exp_natCast_mul]
           ring_nf
 
 lemma G2_periodic : (G₂ ∣[(2 : ℤ)] ModularGroup.T) = G₂ := by
@@ -113,7 +113,7 @@ lemma E₂_S_transform (z : ℍ) :
 
 private lemma cexp_succ_eq_pow (z : ℍ) (n : ℕ) :
     cexp (2 * π * Complex.I * (n + 1) * z) = cexp (2 * π * Complex.I * z) ^ (n + 1) := by
-  rw [← Complex.exp_nat_mul]; congr 1; push_cast; ac_rfl
+  rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ac_rfl
 
 lemma tsum_eq_tsum_sigma (z : ℍ) : ∑' n : ℕ, (n + 1) *
     cexp (2 * π * Complex.I * (n + 1) * z) / (1 - cexp (2 * π * Complex.I * (n + 1) * z)) =
@@ -162,4 +162,4 @@ lemma E₂_eq (z : UpperHalfPlane) : E₂ z =
               tsum_congr fun n => by
                 simp [pow_one, show cexp (2 * π * Complex.I * ↑n * z) =
                     cexp (2 * π * Complex.I * z) ^ (n : ℕ) from
-                  by rw [← Complex.exp_nat_mul]; ring_nf]
+                  by rw [← Complex.exp_natCast_mul]; ring_nf]

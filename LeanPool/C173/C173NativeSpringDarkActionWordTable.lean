@@ -53,7 +53,7 @@ theorem native_spring_dark_action_shapes_as_actual_words {H : ℝ≥0}
   let K := pairStiffness G α κ
   let W (i : Site) (l : List (Fin 2)) := nativeSpringDarkFlagWord G α κ i l s z
   have hZ : extendPath H.coe_nonneg z s = X := by
-    simp only [extendPath, projIcc_of_mem H.coe_nonneg s.2, X]
+    simp only [extendPath, projIcc_of_mem H.coe_nonneg s.property, X]
   have eval (i : Site) (j : Fin 2) (l : List (Fin 2)) :
       W i (j::l) = (if j=0 then X i else (K *ᵥ X) i) * W i l := by
     change pairLabels G α κ id (fun _ => i) (fun _ => s) z j * W i l = _

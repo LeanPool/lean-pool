@@ -59,7 +59,7 @@ every nonempty open set contains an uncountable half-open interval. -/
 theorem sorgenfreyLine_nowhereLocallyCompact : NowhereLocallyCompactSpace SorgenfreyLine where
   out K hK := by
     by_contra hne
-    obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hne
     have hnhds : K ∈ 𝓝 x := mem_interior_iff_mem_nhds.mp hx
     obtain ⟨b, hxb, hIco⟩ := (SorgenfreyLine.nhds_basis_Ico x).mem_iff.mp hnhds
     have hKcnt : K.Countable := SorgenfreyLine.countable_of_isCompact hK
@@ -177,17 +177,17 @@ theorem telophase_hereditarilyParacompactSpace : HereditarilyParacompactSpace Te
                 exact h))
               right_inv := fun w ↦ Subtype.ext w.property.choose_spec.2
               continuous_toFun :=
-                (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+                (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
               continuous_invFun := by
                 refine Continuous.subtype_mk ?_ _
                 refine Continuous.subtype_mk ?_ _
-                convert (continuous_subtype_val (p := (· ∈ A'))) using 1
+                convert (continuous_subtypeVal (p := (· ∈ A'))) using 1
                 funext w
                 exact w.property.choose_spec.2 }
           exact (Homeomorph.paracompactSpace_iff eA).mpr inferInstance
         obtain ⟨β, t, htOpen, htCov, htLF, htSub⟩ :=
           ParacompactSpace.locallyFinite_refinement α (fun a ↦ (Subtype.val : A → S) ⁻¹' s a)
-            (fun a ↦ (hsOpen a).preimage continuous_subtype_val)
+            (fun a ↦ (hsOpen a).preimage continuous_subtypeVal)
             (by
               ext z
               simp only [mem_iUnion, mem_preimage, mem_univ, iff_true]
@@ -197,7 +197,7 @@ theorem telophase_hereditarilyParacompactSpace : HereditarilyParacompactSpace Te
           ((Subtype.val : A → S) '' t b) ∩
             {z : S | ((WithOrigins.proj z.val : unitInterval) : ℝ) < m'}
         have hU'o : ∀ b, IsOpen (U' b) := fun b ↦
-          (hAo.isOpenMap_subtype_val _ (htOpen b)).inter (isOpen_Iio.preimage hproj_cont)
+          (hAo.isOpenMap_subtypeVal _ (htOpen b)).inter (isOpen_Iio.preimage hproj_cont)
         let ι := Option (Option β)
         let W : ι → Set S := fun
           | none => s a0
@@ -224,7 +224,7 @@ theorem telophase_hereditarilyParacompactSpace : HereditarilyParacompactSpace Te
           · obtain ⟨N, hNnhds, hNfin⟩ := htLF ⟨z, hzA⟩
             obtain ⟨O, hON, hOo, hzO⟩ := mem_nhds_iff.mp hNnhds
             refine ⟨(Subtype.val : A → S) '' O,
-              (hAo.isOpenMap_subtype_val _ hOo).mem_nhds ⟨⟨z, hzA⟩, hzO, rfl⟩, ?_⟩
+              (hAo.isOpenMap_subtypeVal _ hOo).mem_nhds ⟨⟨z, hzA⟩, hzO, rfl⟩, ?_⟩
             have hsub_fin : {i : ι | (W i ∩ (Subtype.val : A → S) '' O).Nonempty} ⊆
                 {none, some none} ∪ (fun b ↦ some (some b)) '' {b : β | (t b ∩ N).Nonempty} := by
               rintro (_ | _ | b) ⟨w, hwW, ⟨u, huO, rfl⟩⟩

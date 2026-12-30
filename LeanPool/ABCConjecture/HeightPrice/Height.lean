@@ -73,10 +73,10 @@ public theorem height {H : ColdPrice K} (ho : ArchOnly H)
     ∀ᶠ n : ℕ in atTop, ¬ ∀ v, ∃ Y,
       H.val (L.pow n) Y ≤ ↑((n : ℝ) * h - n * δ) ∧
       Bound v (tpow T n - Y) (n * a v) := by
-  obtain ⟨b, hb, ht, hab⟩ := exists_bound ha.1 hi
+  obtain ⟨b, hb, ht, hab⟩ := exists_bound ha.light hi
   obtain ⟨θ, hθ, hneg⟩ := small hμ (mean b - μ)
   have hf := eventually_cofinite.mp (Place.eventually_iff_fin.mp
-    (light_iff_eventually.mp ha.1))
+    (light_iff_eventually.mp ha.light))
   let S := hf.toFinset
   -- Both mean and gap conditions will hold with room for overhead.
   filter_upwards [large (neg_pos.mpr hneg) 3,

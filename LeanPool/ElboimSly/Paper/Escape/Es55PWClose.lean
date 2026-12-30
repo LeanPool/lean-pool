@@ -81,15 +81,15 @@ theorem pwc_envFn_back (hμ : Good (cycSlice 0 ν)) (p : Fin k → ℤ) (β' : �
 /-- `η^μ_{p,β'}(β' - s) = P(s-)` for the backward environment path `P` and `s > 0`. -/
 theorem pwc_bwd_left (hν : CycGood ν) (p : Fin k → ℤ) (β' : ℝ)
     (hring : ¬ ∃ e : Edge k, e.Mem p ∧ Rings (cycSlice 0 ν) e β') {s : ℝ≥0} (hs : 0 < s) :
-    bwdTraj (hν 0) p β' (β' - s) = (envPath ν ((0 : ℕ), p, β', false)).1.left s := by
+    bwdTraj (hν 0) p β' (β' - s) = (envPath ν ((0 : ℕ), p, β', false)).val.left s := by
   have hgood : Good (cycSlice (CycData.copy (((0 : ℕ), p, β', false) : CycData ℕ k)) ν) := hν 0
   obtain ⟨-, hfn⟩ := envPath_len (ν := ν) (δ := ((0 : ℕ), p, β', false)) hgood
   have h1 : bwdTraj (hν 0) p β' (β' - s) = bwdTrajFn (hν 0) p β' s := by
     simp [bwdTraj, bwdReal]
   rw [h1, pwc_bwdTrajFn_eq (hν 0) p β' hring]
   have hL : IsLeftLimit (envFn ν ((0 : ℕ), p, β', false)) s
-      ((envPath ν ((0 : ℕ), p, β', false)).1.left s) := by
-    rw [← hfn]; exact (envPath ν ((0 : ℕ), p, β', false)).1.eventually_left hs
+      ((envPath ν ((0 : ℕ), p, β', false)).val.left s) := by
+    rw [← hfn]; exact (envPath ν ((0 : ℕ), p, β', false)).val.eventually_left hs
   rw [pwc_envFn_back (hν 0)] at hL
   exact IsLeftLimit.unique hs (fwdLeft_isLeftLimit _ p (-β') hs) hL
 
@@ -97,12 +97,12 @@ theorem pwc_bwd_left (hν : CycGood ν) (p : Fin k → ℤ) (β' : ℝ)
 theorem pwc_bwd_eventually (hν : CycGood ν) (p : Fin k → ℤ) (β' : ℝ)
     (hring : ¬ ∃ e : Edge k, e.Mem p ∧ Rings (cycSlice 0 ν) e β') (r : ℝ≥0) :
     ∃ a0 < β' - r, ∀ τ ∈ Ioo a0 (β' - r),
-      bwdTraj (hν 0) p β' τ = (envPath ν ((0 : ℕ), p, β', false)).1.fn r := by
-  set P := (envPath ν ((0 : ℕ), p, β', false)).1 with hP
+      bwdTraj (hν 0) p β' τ = (envPath ν ((0 : ℕ), p, β', false)).val.fn r := by
+  set P := (envPath ν ((0 : ℕ), p, β', false)).val with hP
   obtain ⟨u1, hu1, hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.1 (P.rc r)
   refine ⟨β' - u1, by have : (r : ℝ) < u1 := by exact_mod_cast hu1
                       linarith, fun τ hτ => ?_⟩
-  have hs : (0 : ℝ) < β' - τ := by linarith [hτ.2, r.2]
+  have hs : (0 : ℝ) < β' - τ := by linarith [hτ.2, r.val_nonneg]
   have hτr : (r : ℝ) < β' - τ := by linarith [hτ.2]
   have hτu : β' - τ < u1 := by linarith [hτ.1]
   set s : ℝ≥0 := (β' - τ).toNNReal with hsdef

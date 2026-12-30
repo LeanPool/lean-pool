@@ -57,13 +57,13 @@ theorem exists_germ_refinement_of_complete_exponent_group
     (a b c d : Nonpositive G K) (habcd : a * b = c * d) :
     ∃ e f g h : Nonpositive G K,
       (∃ r < (0 : G), ∀ q > r,
-        (a : HahnSeries G K).coeff q = (e * f : Nonpositive G K).1.coeff q) ∧
+        (a : HahnSeries G K).coeff q = (e * f : Nonpositive G K).val.coeff q) ∧
       (∃ r < (0 : G), ∀ q > r,
-        (b : HahnSeries G K).coeff q = (g * h : Nonpositive G K).1.coeff q) ∧
+        (b : HahnSeries G K).coeff q = (g * h : Nonpositive G K).val.coeff q) ∧
       (∃ r < (0 : G), ∀ q > r,
-        (c : HahnSeries G K).coeff q = (e * g : Nonpositive G K).1.coeff q) ∧
+        (c : HahnSeries G K).coeff q = (e * g : Nonpositive G K).val.coeff q) ∧
       (∃ r < (0 : G), ∀ q > r,
-        (d : HahnSeries G K).coeff q = (f * h : Nonpositive G K).1.coeff q) := by
+        (d : HahnSeries G K).coeff q = (f * h : Nonpositive G K).val.coeff q) := by
   let J := (cantorBendixsonValuation (G := G) (R := K)).supp
   obtain ⟨ι, ⟨equiv⟩⟩ := exists_mvPolynomial_algEquiv_germ (G := G) (K := K)
   let : DecompositionMonoid (Nonpositive G K ⧸ J) :=

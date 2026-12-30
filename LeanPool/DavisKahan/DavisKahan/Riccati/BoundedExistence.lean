@@ -321,12 +321,12 @@ theorem exists_contractive_riccati_solution_of_spectrum_gap
         (X : E0 →L[ℂ] E1) ∈
           Metric.closedBall (0 : E0 →L[ℂ] E1) 1 := by
       change (X : E0 →L[ℂ] E1) ∈ s
-      exact X.2
+      exact X.property
     have hYball :
         (Y : E0 →L[ℂ] E1) ∈
           Metric.closedBall (0 : E0 →L[ℂ] E1) 1 := by
       change (Y : E0 →L[ℂ] E1) ∈ s
-      exact Y.2
+      exact Y.property
     have hXdist : dist (X : E0 →L[ℂ] E1) 0 ≤ 1 :=
       Metric.mem_closedBall.mp hXball
     have hYdist : dist (Y : E0 →L[ℂ] E1) 0 ≤ 1 :=

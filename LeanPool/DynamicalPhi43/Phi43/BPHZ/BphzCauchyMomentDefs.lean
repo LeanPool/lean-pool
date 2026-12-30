@@ -36,7 +36,7 @@ open RegularityStructures
 
 /-- Single-model `Π`-moment of the canonical model of a lifted noise, for the symbol `i`. -/
 def PiMomentCanonical (N : ℕ) (κ : Kappa) (i : Symbol) : Prop :=
-  ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.1 / 2 →
+  ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.val / 2 →
     ∀ {q : ℕ}, 1 ≤ q →
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -53,7 +53,7 @@ def PiMomentCanonical (N : ℕ) (κ : Kappa) (i : Symbol) : Prop :=
 symbol `i`. -/
 def PiMomentCanonicalSub (N : ℕ) (κ : Kappa) (i : Symbol) : Prop :=
   ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q →
+    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q →
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -74,7 +74,7 @@ def PiMomentCanonicalSub (N : ℕ) (κ : Kappa) (i : Symbol) : Prop :=
 /-- Difference `Π`-moment of two families of `IsPhi43ModelOf` models, for the symbol `i`. -/
 def PiMomentModelSub (N : ℕ) (κ : Kappa) (i : Symbol) : Prop :=
   ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q →
+    0 ≤ κbar → 0 < θ → κbar + θ ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q →
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),

@@ -73,7 +73,7 @@ theorem exists_mem_ideal_degree_le_multiplicity
   refine ⟨aeval a f, ?_, ?_, ?_⟩
   · rw [he]
     exact fun hz => hf.ne_zero ((rename_injective j hj) (by simpa only [map_zero] using hz))
-  · have hmem : f ∈ RingHom.ker (projectionCoordinateMap I a) := by
+  · have hmem : f ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom := by
       rw [hker]
       exact Ideal.subset_span (Set.mem_singleton f)
     exact Ideal.Quotient.eq_zero_iff_mem.mp hmem

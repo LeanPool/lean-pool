@@ -40,7 +40,7 @@ private noncomputable def cutIndexValue (D : Set Direction) (y : Lattice) (east 
     (ω : WeightEnvironment) : ℝ :=
   match i with
   | none => 0
-  | some ζ => cutValue y east q ζ.1 ω
+  | some ζ => cutValue y east q ζ.val ω
 
 private def cutAcceptedCoordinates (D : Set Direction) (y : Lattice)
     (east : Bool) (q : ℚ) (ω : WeightEnvironment) : Set ℝ :=
@@ -97,20 +97,20 @@ theorem jumpCutDirection_isFutureMeasurable
     | none => exact measurable_const
     | some ζ =>
       have hInc : Measurable (fun ω : WeightEnvironment =>
-          forwardIncrement ζ.1 y (y + e₁) ω) := by
-        simpa using hIncMeas ζ.1 false
+          forwardIncrement ζ.val y (y + e₁) ω) := by
+        simpa using hIncMeas ζ.val false
       have hIncNorth : Measurable (fun ω : WeightEnvironment =>
-          forwardIncrement ζ.1 y (y + e₂) ω) := by
-        simpa using hIncMeas ζ.1 true
+          forwardIncrement ζ.val y (y + e₂) ω) := by
+        simpa using hIncMeas ζ.val true
       have hAccepted : MeasurableSet {ω : WeightEnvironment |
-          CutAccepts y east q ζ.1 ω} := by
+          CutAccepts y east q ζ.val ω} := by
         cases east with
         | false =>
           exact measurableSet_lt hIncNorth measurable_const
         | true =>
           exact measurableSet_lt measurable_const hInc
       change Measurable (fun ω : WeightEnvironment =>
-        if CutAccepts y east q ζ.1 ω then directionCoordinate ζ.1 else 0)
+        if CutAccepts y east q ζ.val ω then directionCoordinate ζ.val else 0)
       exact Measurable.ite hAccepted measurable_const measurable_const
   let : Countable {ζ : Direction // ζ ∈ D} := hDcount.to_subtype
   have hSup : Measurable (fun ω : WeightEnvironment =>
@@ -125,12 +125,12 @@ theorem jumpCutDirection_isFutureMeasurable
       cases i with
       | none => simp [values, cutIndexValue]
       | some ζ =>
-        by_cases hAccept : CutAccepts y east q ζ.1 ω
+        by_cases hAccept : CutAccepts y east q ζ.val ω
         · right
           change values (some ζ) ω ∈ S ω
-          rw [show values (some ζ) ω = directionCoordinate ζ.1 by
+          rw [show values (some ζ) ω = directionCoordinate ζ.val by
             simp [values, cutIndexValue, cutValue, hAccept]]
-          exact ⟨ζ.1, ζ.2, rfl, hAccept⟩
+          exact ⟨ζ.val, ζ.property, rfl, hAccept⟩
         · left
           simp [values, cutIndexValue, cutValue, hAccept]
     · intro ht

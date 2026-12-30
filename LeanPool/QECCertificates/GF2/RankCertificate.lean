@@ -212,7 +212,7 @@ theorem length_rowReduce_le (L : List (Vec n)) : (rowReduce L).length ≤ n := b
 /-- `Matrix.rank` of Mathlib is the dimension of the row space. -/
 theorem Matrix.rank_eq_finrank_rowSpace {m : ℕ} (M : Matrix (Fin m) (Fin n) (ZMod 2)) :
     M.rank = Module.finrank (ZMod 2) M.certificateRowSpace := by
-  rw [Matrix.rank_eq_finrank_span_row]
+  rw [← Matrix.finrank_span_range_row]
   rfl
 
 /-- **Rank certificate in matrix form**: reduce the rows of the parity-check matrix and

@@ -48,7 +48,7 @@ theorem T591 : P72.left R ∧ P67.left R → P71.left R := by
   have hrange : LinearMap.range (LinearMap.mulRight R x) = I := by
     rw [hx]
     ext y
-    simp [LinearMap.mem_range, Submodule.mem_span_singleton, eq_comm]
+    simp [Submodule.mem_span_singleton, eq_comm]
   have e1 : (R ⧸ LinearMap.ker (LinearMap.mulRight R x)) ≃ₗ[R] p :=
     Submodule.quotientEquivOfIsCompl _ _ hp
   have e2 : (R ⧸ LinearMap.ker (LinearMap.mulRight R x)) ≃ₗ[R]

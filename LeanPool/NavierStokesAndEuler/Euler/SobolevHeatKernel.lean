@@ -68,7 +68,7 @@ theorem fixed_heatGain_continuous (q : ℕ) (ε : ℝ≥0) (hε : 0 < ε) :
       heatGain period q ε hε (heatOperator period q (z.1.val - ε) z.2)) := by
   have hp : Continuous (fun z : {v : ℝ≥0 // 0 < v} × SobolevSpace period q =>
       (z.1.val - ε, z.2)) :=
-    (((continuous_subtype_val.comp continuous_fst).sub continuous_const).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).sub continuous_const).prodMk continuous_snd)
   have hh : Continuous (fun z : {v : ℝ≥0 // 0 < v} × SobolevSpace period q =>
       heatOperator period q (z.1.val - ε) z.2) :=
     Continuous.comp
@@ -101,7 +101,7 @@ theorem heatGain_joint_continuous (q : ℕ) :
   have hc := fixed_heatGain_continuous period q ε hε
   apply hc.continuousAt.congr_of_eventuallyEq
   have he : ∀ᶠ z : {v : ℝ≥0 // 0 < v} × SobolevSpace period q in 𝓝 p, ε < z.1.val :=
-    ((continuous_subtype_val.comp continuous_fst).tendsto p).eventually (Ioi_mem_nhds hep)
+    ((continuous_subtypeVal.comp continuous_fst).tendsto p).eventually (Ioi_mem_nhds hep)
   filter_upwards [he] with z hz
   exact (heatGain_tsub period ε z.1.val hε hz.le z.2).symm
 

@@ -442,7 +442,7 @@ theorem gradedSymbolPolynomial_block_coefficient [DecidableEq σ]
       exact ite_eq_left hβ
     · rw [F.gradedSymbolPolynomial_coefficient_of_ne b ω hlayers w _ β i hd,
         F.gradedSymbolPolynomial_coefficient_of_ne b ω hlayers w x β i hd]
-  · rw [ite_eq_right hβ, map_zero, Finsupp.zero_apply]
+  · rw [ite_eq_right hβ, map_zero, zero_apply]
     by_cases hd : Finsupp.weight w β = ω i
     · rw [F.gradedSymbolPolynomial_coefficient b ω hlayers w _ ⟨(β, i), hd⟩,
         basisCoordinateProjection_repr]
@@ -619,13 +619,13 @@ theorem symbolPointwiseSubalgebra_eq_ker (U : LieSubalgebra ℚ F.AssociatedGrad
     ext α
     change coefficients (VectorPolynomial.map U.toSubmodule.mkQ
       (F.gradedSymbolPolynomial b ω hlayers w x)) α = _
-    rw [coefficients_map, map_zero, Finsupp.zero_apply]
+    rw [coefficients_map, map_zero, zero_apply]
     exact (Submodule.Quotient.mk_eq_zero U.toSubmodule).mpr (hx α)
   · intro hx α
     have hc := congrArg (fun p => coefficients p α) hx
     change coefficients (VectorPolynomial.map U.toSubmodule.mkQ
       (F.gradedSymbolPolynomial b ω hlayers w x)) α = _ at hc
-    rw [coefficients_map, map_zero, Finsupp.zero_apply] at hc
+    rw [coefficients_map, map_zero, zero_apply] at hc
     exact (Submodule.Quotient.mk_eq_zero U.toSubmodule).mp hc
 
 theorem symbolSubalgebraQuotientMap_real_coefficient

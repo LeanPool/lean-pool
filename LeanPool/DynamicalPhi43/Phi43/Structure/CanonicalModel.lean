@@ -208,17 +208,17 @@ private theorem parabolicCoords_sub (y z : E) (i : Fin 4) :
 
 private theorem iPsi_homogeneity_pos : 0 < homogeneity κ .iPsi := by
   simp [homogeneity]
-  have hk : κ.1 < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
+  have hk : κ.val < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
 private theorem iPsi_homogeneity_gt_one : 1 < homogeneity κ .iPsi := by
   simp [homogeneity]
-  have hk : κ.1 < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
+  have hk : κ.val < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
 private theorem iPsiSq_homogeneity_pos : 0 < homogeneity κ .iPsiSq := by
   simp [homogeneity]
-  have hk : κ.1 < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
+  have hk : κ.val < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
 private theorem iPsiSq_homogeneity_not_gt_one : ¬ 1 < homogeneity κ .iPsiSq := by
@@ -227,7 +227,7 @@ private theorem iPsiSq_homogeneity_not_gt_one : ¬ 1 < homogeneity κ .iPsiSq :=
 
 private theorem iPsiCube_homogeneity_pos : 0 < homogeneity κ .iPsiCube := by
   simp [homogeneity]
-  have hk : κ.1 < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
+  have hk : κ.val < 1 / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
 private theorem iPsiCube_homogeneity_not_gt_one : ¬ 1 < homogeneity κ .iPsiCube := by

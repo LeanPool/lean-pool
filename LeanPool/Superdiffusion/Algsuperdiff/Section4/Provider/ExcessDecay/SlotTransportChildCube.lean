@@ -261,7 +261,7 @@ theorem ae_boundLambdasByEs_descendant_harmonicSlot (d : ℕ) [NeZero d] :
   have hu0 : 0 < u := by linarith only [hs8, hu]
   have hratio := max_ellipticityRatio_le_homogenizationError (d := d) Q
     (Support.fluxCorrectedCoeffFamily M L (n + 2) (originCube d (n + 2))
-      (Cutoff.translateCutoffSample z omega)) hu0 (Annealed.sigmaBar M (n + 2)).2
+      (Cutoff.translateCutoffSample z omega)) hu0 (Annealed.sigmaBar M (n + 2)).property
   have hnonneg : 0 ≤ fluxCorrectedErrorOn M L (n + 2) Q u
       (Cutoff.translateCutoffSample z omega) :=
     homogenizationErrorOnCube_infinity_two_nonneg Q

@@ -56,7 +56,7 @@ theorem row_mem_span (Φ : Fin N → ContinuousMultilinearMap ℂ (fun _ : Fin m
     (hΦ : ∀ l (v : Fin m → Fin n → ℂ) (σ : Equiv.Perm (Fin m)), Φ l (v ∘ σ) = Φ l v)
     (u : Fin m → Fin n → ℂ) :
     (fun l => Φ l u) ∈ Submodule.span ℂ
-      (Set.range fun j : {j : Fin m → Fin n // Monotone j} => fun l => Φ l (fun a => e (j.1 a)))
+      (Set.range fun j : {j : Fin m → Fin n // Monotone j} => fun l => Φ l (fun a => e (j.val a)))
         := by
   classical
   have hexp : (fun l => Φ l u) =
@@ -95,7 +95,7 @@ theorem card_monotone_le (hn : 1 ≤ n) :
     Fintype.card {j : Fin m → Fin n // Monotone j} ≤ (m + 1) ^ (n - 1) := by
   classical
   let f : {j : Fin m → Fin n // Monotone j} → Sym (Fin n) m :=
-    fun j => ⟨(List.ofFn j.1 : Multiset (Fin n)), by simp⟩
+    fun j => ⟨(List.ofFn j.val : Multiset (Fin n)), by simp⟩
   have hf : Function.Injective f := by
     rintro ⟨j, hj⟩ ⟨j', hj'⟩ h
     have hp : List.Perm (List.ofFn j) (List.ofFn j') := by
@@ -118,7 +118,7 @@ theorem card_fiber_le {ι : Type*} [Fintype ι] {R : ι → Fin N → ℂ}
     (univ.filter fun i => key i = k).card ≤ Fintype.card β := by
   classical
   let S := Submodule.span ℂ (Set.range b)
-  let R' : {i // key i = k} → S := fun i => ⟨R i, hb i i.2⟩
+  let R' : {i // key i = k} → S := fun i => ⟨R i, hb i i.property⟩
   have hR' : LinearIndependent ℂ R' := by
     apply LinearIndependent.of_comp S.subtype
     exact hR.comp Subtype.val Subtype.val_injective

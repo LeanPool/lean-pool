@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.ExtendFrom
 public import LeanPool.MandelbrotLocalConnectivity.HypJB
 public import LeanPool.MandelbrotLocalConnectivity.ArmWire
 public import LeanPool.MandelbrotLocalConnectivity.CenterShort
@@ -149,7 +150,7 @@ theorem boe_holder (hΦ : Boettcher c Φ) {L : Set ℂ} {η : ℝ} (T : Trap c L
       rw [sub_add_cancel] at this
       calc
         _ ≤ Real.exp (‖ζ‖ - 1) ^ 2 ^ (k + 1) := pow_le_pow_left₀ (by linarith) this _
-        _ = _ := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+        _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have e2 : (‖ζ‖ - 1) * 2 ^ (k + 1) ≤ 1 := by rw [pow_succ]; linarith
     have e3 := Real.exp_le_exp.2 e2
     linarith [Real.exp_one_lt_three]

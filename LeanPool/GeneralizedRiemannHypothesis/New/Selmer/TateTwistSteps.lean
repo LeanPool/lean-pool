@@ -48,16 +48,17 @@ plus length `shaOdd`, `HasTriangleCost` holds with ℓ^h, b. -/
 lemma hasTriangleCost_tateTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c} {e : Fin t} {ty : J →o
   _} (tri : IsPrimeTriangle ν w τ φ γ t ty h c) {Z : Submodule O _} (N : Z ≤ selmerModule (tateTwist
   ℓ E O e) (placesDividing E ℓ ∪ .conjClosure (.range w)) ∅ (QuotSpan (ℓ ^ ν : ↑O))) (H : ∀ c ∈ Z,
-  ∀ m, (∀ g, c g = (cycInv ℓ E O g ^ e.1 - 1) • m) → ∀ g, (cycInv ℓ E O γ ^ e.1 - 1) • c g = 0) {b}
+  ∀ m, (∀ g, c g = (cycInv ℓ E O g ^ e.val - 1) • m) → ∀ g, (cycInv ℓ E O γ ^ e.val - 1) • c g =
+  0) {b}
   (hb : relLength Z (obeying (crysRels (tateTwist ℓ E O e)) _) + length O (shaOdd ℓ E O e ν) ≤ b) :
-  HasTriangleCost Z (withConjInv τ) (withConjInv φ) {j | (ty j).1 = e}
+  HasTriangleCost Z (withConjInv τ) (withConjInv φ) {j | (ty j).val = e}
   (ℓ ^ h) b := have C {z} k := (mem_selmerModule_iff.1 (@N z k)).1
   have F j := by simpa using
     (tri.isNewPlaces.cycInv_withConjInv O (j, false)).imp_right (smul_quot_eq_zero_of_dvd <| · e)
   ⟨shaLocalSet ℓ E e, fun j hj z k ↦ by
     cases (mem_filter.1 hj).2
     simpa [F, cocycle_apply_inv (C k.1), ← Nat.cast_smul_eq_nsmul O] using
-      tri.step O j _ (add_conjGal_mem_evenClasses (ty j).2.ne' ⟨N k.1, k.2⟩), fun S hS a ↦
+      tri.step O j _ (add_conjGal_mem_evenClasses (ty j).property.ne' ⟨N k.1, k.2⟩), fun S hS a ↦
   have K {z} k := tri.isNewPlaces.mem_selmerModule_of_tame_eq_zero (N (hS k).1) (a z k).1 .rfl
   hb.trans' (add_le_add (relLength_le_of_inj 1 (by simp) fun _ k l g ⟨_, h, a⟩ ↦ by
     let ⟨v, p⟩ := exists_isPlaceOver_of_val_ne_one E NeZero.out h.ne
@@ -68,7 +69,7 @@ lemma hasTriangleCost_tateTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c
       _) (tateTwist_smul e) y (s := ⟨_, d⟩) (ext (by simp [*])) fun c ↦
       (localChart ..).isWeilPair_zero_iff.2 (n ▸ IsFrob.conj (by tauto) x :)], rfl⟩] using
       C k x⁻¹ (x * g * x⁻¹)) ((relLength_bot _).le.trans' (if n :
-    e.1 = 0 then relLength_mono (fun z k ↦ ⟨⟨(hS k).2, by simp [n]⟩,
+    e.val = 0 then relLength_mono (fun z k ↦ ⟨⟨(hS k).2, by simp [n]⟩,
     K k⟩) bot_le else have A {z} k :=
       add_conjGal_mem_evenClasses (S := ∅) n ⟨selmerModule_mono (@K z k) .rfl, (hS k).2⟩
     (tri.coboundary O ⟨e, by omega⟩).elim fun D L ↦ D.elim fun q t ↦
@@ -79,7 +80,7 @@ lemma hasTriangleCost_tateTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c
       have conj : z ∘ conjGal = z := sub_eq_zero.1 v
       have at_frobenius : ∀ j, ty j = ⟨e, by omega⟩ → (z + z ∘ conjGal) (φ j) = 0 := by
         simpa [cocycle_apply_inv (C (hS k).1), F, Subtype.ext_iff] using (a z k).2
-      let d (g : Gal(Ω/E)) := cycInv ℓ E O g ^ e.1 - 1
+      let d (g : Gal(Ω/E)) := cycInv ℓ E O g ^ e.val - 1
       let four := (z + z) + (z + z)
       have coboundary (g : Gal(Ω/E)) : d γ • four g = d g • four γ := by
         simpa only [conj] using L _ (A k) at_frobenius g

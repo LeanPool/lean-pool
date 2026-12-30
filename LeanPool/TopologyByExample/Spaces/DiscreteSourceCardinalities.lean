@@ -73,7 +73,7 @@ instance ordinalSpace_discrete : DiscreteTopology OrdinalSpace := by
     simp only [mem_singleton_iff, mem_preimage]
     exact ⟨fun h => h ▸ ha, fun h => Subtype.ext (h.trans ha.symm)⟩
   rw [he]
-  exact (isOpen_singleton_succ a).preimage continuous_subtype_val
+  exact (isOpen_singleton_succ a).preimage continuous_subtypeVal
 
 /-- Limit countable ordinals occur above every countable ordinal. -/
 theorem exists_limit_above (b : OmegaOne) : ∃ a, IsSuccLimit a ∧ b < a := by

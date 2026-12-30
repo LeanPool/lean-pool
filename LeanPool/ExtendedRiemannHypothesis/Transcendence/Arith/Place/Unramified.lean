@@ -52,7 +52,7 @@ local instance fintResInst : Finite (𝓞 L ⧸ w.asIdeal) := by
 lemma exists_isArithFrobAt : ∃ g : Gal(L/K), IsArithFrobAt (𝓞 K) g w.asIdeal := by
   let invariant := Algebra.isInvariant_of_isGalois (𝓞 K) K L (𝓞 L)
   let : Algebra.IsInvariant (𝓞 K) (𝓞 L) Gal(L/K) := ⟨fun b hb =>
-    invariant.1 b fun g => by
+    invariant.isInvariant b fun g => by
       apply RingOfIntegers.coe_injective
       exact (algebraMap_galRestrict_apply (𝓞 K) g b).trans
         (congrArg (fun z : 𝓞 L => (z : L)) (hb g))⟩

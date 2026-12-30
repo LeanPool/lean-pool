@@ -368,72 +368,37 @@ theorem meshGradient_integrability_of_memLp_eight {d : ℕ} {K : ℤ} {Omega : T
 
 /-- A uniform depth budget for any gradient satisfying the cell and envelope estimates.
 The boundary condition enters only through the three supplied lower-level estimates. -/
-theorem exists_gamma0_meshOscillationDepth_of_estimates
-    (d : ℕ) (Cdisp Chead gcell genv : ℝ)
-    (hCdisp0 : 0 ≤ Cdisp) (hgcell0 : 0 < gcell) (hgenv0 : 0 < genv) :
-    ∃ gamma0 : ℝ, 0 < gamma0 ∧ gamma0 ≤ 1 / 4 ∧
-      ∀ (M : ABKModel d), M.gamma ≤ gamma0 →
-        ∀ (m0 : ℤ) (Eind : {E : ℝ // 1 ≤ E}),
-          Algsuperdiff.Frozen.Section3.inductionState M m0 Eind →
-          ∀ (m K : ℤ) (h : ℕ), 0 < h → m - (h : ℤ) ≤ m0 →
-            (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ →
-            (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (K : ℝ) - (m : ℝ) →
-            ∀ (direction z₀ : Vec d) (grad : Cutoff.ShellSeq d → Vec d → Vec d),
-              Book.Ch02.vecNorm direction ≤ 1 →
-              (M.gamma ≤ gcell → ∀ (ell : ℤ) (R : TriadicCube d),
-                HCPolySupport.Book.Ch03.openCubeAtScale (triadicCubeShift R) ell ⊆
-                  openCubeSet (originCube d K) →
-                Integrable (fun omega => meshEnergyCell ell (grad omega) R ^ (4 : ℝ))
-                  M.P.toMeasure) →
-              (M.gamma ≤ genv → ∀ (n : ℤ) (N : ℕ), n ≤ K - 1 → n + (N : ℤ) ≤ K - 1 →
-                gridFourthMoment M.P.toMeasure
-                  (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1))
-                  (fun R omega => meshEnergyCell (n + (N : ℤ)) (grad omega) R) ≤
-                    (3 : ℝ) ^ d * freshShellFourthEnergyConst Chead (M.gamma ^ (100 : ℕ))) →
-              (∀ (n : ℤ) (N : ℕ), d + 3 ≤ N → n + (N : ℤ) < m →
-                n + (N : ℤ) = m - (h : ℤ) →
-                ∀ W : ℝ, 0 ≤ W →
-                gridFourthMoment M.P.toMeasure
-                  (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1))
-                  (fun R omega => meshEnergyCell (n + (N : ℤ)) (grad omega) R) ≤
-                    W ^ (4 : ℕ) →
-                (∀ R ∈ interiorMesoCubeGrid d K n (n + (N : ℤ) - 1),
-                  Integrable (fun omega => meshEnergyCell (n + (N : ℤ))
-                    (grad omega) R ^ (4 : ℝ)) M.P.toMeasure) →
-                gridFourthMomentRoot M.P.toMeasure
-                  (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1))
-                  (fun R omega => meshOscillationCell n (grad omega) R) +
-                  ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ *
-                    ((3 : ℝ) ^ (n : ℝ) *
-                      (∫ omega : Cutoff.ShellSeq d,
-                        shellDerivNormSum (n + (N : ℤ)) m z₀ omega ^ (4 : ℝ)
-                          ∂M.P.toMeasure) ^ ((4 : ℝ)⁻¹)) ≤
-                    Cdisp * ((3 : ℝ) ^ (-(N : ℝ)) * W) +
-                      Cdisp * ((N : ℝ) *
-                        (((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ *
-                          Real.sqrt (d : ℝ) * Book.Ch02.vecNorm direction)) *
-                        ((3 : ℝ) ^ (-(N : ℝ)) *
-                          (3 : ℝ) ^ (M.gamma * ((n : ℝ) + (N : ℝ)))) +
-                      Cdisp * ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ *
-                        ((3 : ℝ) ^ (-(N : ℝ)) *
-                          (3 : ℝ) ^ (M.gamma * ((n : ℝ) + (N : ℝ))))) →
-                  ∀ i : ℕ,
-                    gridFourthMomentRoot M.P.toMeasure
-                        (interiorMesoCubeGrid d K
-                          (recurrenceMesoScale recurrenceGapMultiplier M.gamma m (h : ℤ) -
-                            (i : ℤ))
-                          (m - (h : ℤ) - 1))
-                        (fun R omega => meshOscillationCell
-                          (recurrenceMesoScale recurrenceGapMultiplier M.gamma m (h : ℤ) -
-                            (i : ℤ))
-                          (grad omega) R) +
-                        ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ *
-                          ((3 : ℝ) ^ ((recurrenceMesoScale recurrenceGapMultiplier M.gamma
-                              m (h : ℤ) - (i : ℤ) : ℤ) : ℝ) *
-                            (∫ omega : Cutoff.ShellSeq d,
-                              shellDerivNormSum (m - (h : ℤ)) m z₀ omega ^ (4 : ℝ)
-                                ∂M.P.toMeasure) ^ ((4 : ℝ)⁻¹)) ≤
-                      M.gamma ^ (16 : ℕ) * ((1 + (i : ℝ)) * (3 : ℝ) ^ (-(i : ℝ))) := by
+theorem exists_gamma0_meshOscillationDepth_of_estimates (d : ℕ) (Cdisp Chead gcell genv : ℝ)
+    (hCdisp0 : 0 ≤ Cdisp) (hgcell0 : 0 < gcell) (hgenv0 : 0 < genv) : ∃ gamma0 : ℝ, 0 < gamma0 ∧
+    gamma0 ≤ 1 / 4 ∧ ∀ (M : ABKModel d), M.gamma ≤ gamma0 → ∀ (m0 : ℤ) (Eind : {E : ℝ // 1 ≤ E}),
+    Algsuperdiff.Frozen.Section3.inductionState M m0 Eind → ∀ (m K : ℤ) (h : ℕ), 0 < h → m - (h :
+    ℤ) ≤ m0 → (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ → (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (K :
+    ℝ) - (m : ℝ) → ∀ (direction z₀ : Vec d) (grad : Cutoff.ShellSeq d → Vec d → Vec d),
+    Book.Ch02.vecNorm direction ≤ 1 → (M.gamma ≤ gcell → ∀ (ell : ℤ) (R : TriadicCube d),
+    HCPolySupport.Book.Ch03.openCubeAtScale (triadicCubeShift R) ell ⊆ openCubeSet (originCube d
+    K) → Integrable (fun omega => meshEnergyCell ell (grad omega) R ^ (4 : ℝ)) M.P.toMeasure) →
+    (M.gamma ≤ genv → ∀ (n : ℤ) (N : ℕ), n ≤ K - 1 → n + (N : ℤ) ≤ K - 1 → gridFourthMoment
+    M.P.toMeasure (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1)) (fun R omega => meshEnergyCell (n
+    + (N : ℤ)) (grad omega) R) ≤ (3 : ℝ) ^ d * freshShellFourthEnergyConst Chead (M.gamma ^ (100 :
+    ℕ))) → (∀ (n : ℤ) (N : ℕ), d + 3 ≤ N → n + (N : ℤ) < m → n + (N : ℤ) = m - (h : ℤ) → ∀ W : ℝ,
+    0 ≤ W → gridFourthMoment M.P.toMeasure (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1)) (fun R
+    omega => meshEnergyCell (n + (N : ℤ)) (grad omega) R) ≤ W ^ (4 : ℕ) → (∀ R ∈
+    interiorMesoCubeGrid d K n (n + (N : ℤ) - 1), Integrable (fun omega => meshEnergyCell (n + (N
+    : ℤ)) (grad omega) R ^ (4 : ℝ)) M.P.toMeasure) → gridFourthMomentRoot M.P.toMeasure
+    (interiorMesoCubeGrid d K n (n + (N : ℤ) - 1)) (fun R omega => meshOscillationCell n (grad
+    omega) R) + ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ * ((3 : ℝ) ^ (n : ℝ) * (∫ omega :
+    Cutoff.ShellSeq d, shellDerivNormSum (n + (N : ℤ)) m z₀ omega ^ (4 : ℝ) ∂M.P.toMeasure) ^ ((4
+    : ℝ)⁻¹)) ≤ Cdisp * ((3 : ℝ) ^ (-(N : ℝ)) * W) + Cdisp * ((N : ℝ) * (((Annealed.sigmaBar M (m -
+    (h : ℤ)) : ℝ))⁻¹ * Real.sqrt (d : ℝ) * Book.Ch02.vecNorm direction)) * ((3 : ℝ) ^ (-(N : ℝ)) *
+    (3 : ℝ) ^ (M.gamma * ((n : ℝ) + (N : ℝ)))) + Cdisp * ((Annealed.sigmaBar M (m - (h : ℤ)) :
+    ℝ))⁻¹ * ((3 : ℝ) ^ (-(N : ℝ)) * (3 : ℝ) ^ (M.gamma * ((n : ℝ) + (N : ℝ))))) → ∀ i : ℕ,
+    gridFourthMomentRoot M.P.toMeasure (interiorMesoCubeGrid d K (recurrenceMesoScale
+    recurrenceGapMultiplier M.gamma m (h : ℤ) - (i : ℤ)) (m - (h : ℤ) - 1)) (fun R omega =>
+    meshOscillationCell (recurrenceMesoScale recurrenceGapMultiplier M.gamma m (h : ℤ) - (i : ℤ))
+    (grad omega) R) + ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ * ((3 : ℝ) ^
+    ((recurrenceMesoScale recurrenceGapMultiplier M.gamma m (h : ℤ) - (i : ℤ) : ℤ) : ℝ) * (∫ omega
+    : Cutoff.ShellSeq d, shellDerivNormSum (m - (h : ℤ)) m z₀ omega ^ (4 : ℝ) ∂M.P.toMeasure) ^
+    ((4 : ℝ)⁻¹)) ≤ M.gamma ^ (16 : ℕ) * ((1 + (i : ℝ)) * (3 : ℝ) ^ (-(i : ℝ))) := by
   classical
   obtain ⟨W0, hW0⟩ : ∃ W0 : ℝ,
       W0 = ((3 : ℝ) ^ d * freshShellFourthEnergyConst Chead 1) ^ ((4 : ℝ)⁻¹) := ⟨_, rfl⟩
@@ -452,32 +417,27 @@ theorem exists_gamma0_meshOscillationDepth_of_estimates
     have hb3 : (0 : ℝ) ≤ Cdisp * shellNormalizationConst := mul_nonneg hCdisp0 hsn
     rw [hCtot]
     linarith
-  refine ⟨min gcell
-      (min (1 / 4) (min genv (min ((3 : ℝ) ^ (-((d : ℝ) + 3))) (1 / (1 + Ctot))))),
+  refine ⟨min gcell (min (1 / 4) (min genv (min ((3 : ℝ) ^ (-((d : ℝ) + 3))) (1 / (1 + Ctot))))),
     ?_, le_trans (min_le_right _ _) (min_le_left _ _), ?_⟩
   · refine lt_min hgcell0 (lt_min (by norm_num) (lt_min hgenv0 (lt_min ?_ ?_)))
     · exact Real.rpow_pos_of_pos (by norm_num) _
     · exact div_pos one_pos (by linarith)
   intro M hMgamma m0 Eind hstate m K h hhpos hm0 hcstar hK direction z₀ grad he hcell henv hdisp
   have hgcellle : M.gamma ≤ gcell := le_trans hMgamma (min_le_left _ _)
-  have hq : M.gamma ≤ 1 / 4 :=
-    le_trans hMgamma (le_trans (min_le_right _ _) (min_le_left _ _))
-  have hgenvle : M.gamma ≤ genv :=
-    le_trans hMgamma
+  have hq : M.gamma ≤ 1 / 4 := le_trans hMgamma (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hgenvle : M.gamma ≤ genv := le_trans hMgamma
       (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
   have hdimgate : M.gamma ≤ (3 : ℝ) ^ (-((d : ℝ) + 3)) :=
     le_trans hMgamma (le_trans (min_le_right _ _)
       (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _))))
-  have hCgate : M.gamma ≤ 1 / (1 + Ctot) :=
-    le_trans hMgamma (le_trans (min_le_right _ _)
+  have hCgate : M.gamma ≤ 1 / (1 + Ctot) := le_trans hMgamma (le_trans (min_le_right _ _)
       (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_right _ _))))
   clear hMgamma
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hgamma1 : M.gamma ≤ 1 := le_trans hq (by norm_num)
   obtain ⟨nbuf, hnbuf⟩ : ∃ n : ℤ,
       n = recurrenceMesoScale recurrenceGapMultiplier M.gamma m (h : ℤ) := ⟨_, rfl⟩
-  obtain ⟨Ngap, hNgap⟩ : ∃ N : ℕ,
-      N = recurrenceGap recurrenceGapMultiplier M.gamma := ⟨_, rfl⟩
+  obtain ⟨Ngap, hNgap⟩ : ∃ N : ℕ, N = recurrenceGap recurrenceGapMultiplier M.gamma := ⟨_, rfl⟩
   have hsum : nbuf + (Ngap : ℤ) = m - (h : ℤ) := by
     rw [hnbuf, hNgap]
     exact recurrenceMesoScale_add_recurrenceGap _ _ _ _
@@ -518,8 +478,7 @@ theorem exists_gamma0_meshOscillationDepth_of_estimates
       simp only [freshShellFourthEnergyConst]
       have h1 : M.gamma ^ (100 : ℕ) ≤ 1 := pow_le_one₀ hgamma0.le hgamma1
       have h0 : (0 : ℝ) ≤ M.gamma ^ (100 : ℕ) := by positivity
-      have hsq2 : (M.gamma ^ (100 : ℕ)) ^ (2 : ℕ) ≤ (1 : ℝ) ^ (2 : ℕ) :=
-        pow_le_pow_left₀ h0 h1 2
+      have hsq2 : (M.gamma ^ (100 : ℕ)) ^ (2 : ℕ) ≤ (1 : ℝ) ^ (2 : ℕ) := pow_le_pow_left₀ h0 h1 2
       have hcoef : (0 : ℝ) ≤ 32 * Real.exp 1 ^ (2 : ℕ) := by positivity
       exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hsq2 hcoef)
     have h3d : (0 : ℝ) ≤ (3 : ℝ) ^ d := by positivity
@@ -545,27 +504,22 @@ theorem exists_gamma0_meshOscillationDepth_of_estimates
     have h0 : (0 : ℤ) ≤ (i : ℤ) := Int.natCast_nonneg i
     have hNg : (0 : ℤ) ≤ (Ngap : ℤ) := Int.natCast_nonneg Ngap
     omega
-  have hnNlei : (nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ) ≤ K - 1 := by
-    rw [hsumi]; omega
+  have hnNlei : (nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ) ≤ K - 1 := by rw [hsumi]; omega
   have hcellInt : ∀ R ∈ interiorMesoCubeGrid d K (nbuf - (i : ℤ))
-      ((nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ) - 1),
-      Integrable (fun omega : Cutoff.ShellSeq d =>
+      ((nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ) - 1), Integrable (fun omega : Cutoff.ShellSeq d =>
         meshEnergyCell ((nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ))
           (grad omega) R ^ (4 : ℝ)) M.P.toMeasure := by
     intro R hR
-    exact hcell hgcellle _ R
-      (openCubeAtScale_subset_openCubeSet_of_mem_interiorMesoCubeGrid hR)
+    exact hcell hgcellle _ R (openCubeAtScale_subset_openCubeSet_of_mem_interiorMesoCubeGrid hR)
   have henvD := henv hgenvle (nbuf - (i : ℤ)) (Ngap + i) hnlei hnNlei
   rw [← hAenv] at henvD
-  have hcoarse : gridFourthMoment M.P.toMeasure
-      (interiorMesoCubeGrid d K (nbuf - (i : ℤ))
+  have hcoarse : gridFourthMoment M.P.toMeasure (interiorMesoCubeGrid d K (nbuf - (i : ℤ))
         ((nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ) - 1))
       (fun R omega => meshEnergyCell ((nbuf - (i : ℤ)) + ((Ngap + i : ℕ) : ℤ))
         (grad omega) R) ≤ W ^ (4 : ℕ) := by
     rw [hWpow]
     exact henvD
-  have hmain := hdisp (nbuf - (i : ℤ)) (Ngap + i) hdimNi hlti hsumi
-    W hW0nn hcoarse hcellInt
+  have hmain := hdisp (nbuf - (i : ℤ)) (Ngap + i) hdimNi hlti hsumi W hW0nn hcoarse hcellInt
   clear hcoarse hcellInt henvD hcell hdisp henv
   -- the decay factor
   have hthree0 : (0 : ℝ) < (3 : ℝ) ^ (-(i : ℝ)) := Real.rpow_pos_of_pos (by norm_num) _
@@ -667,7 +621,7 @@ theorem exists_gamma0_freshShellDirichlet_meshOscillationDepth_le_gamma_pow_sixt
   · intro n N hdim hlt hsame W hW hcoarse hcellInt
     exact hdisp M K n N hdim m hlt
       ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹
-      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).2.le)
+      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).property.le)
       e z₀ wD (by rw [hsame]; exact hsol) W hW hcoarse hcellInt
 
 /-- The shared depth budget for the Neumann corrector. -/
@@ -740,7 +694,7 @@ theorem exists_gamma0_freshShellNeumann_meshOscillationDepth_le_gamma_pow_sixtee
   · intro n N hdim hlt hsame W hW hcoarse hcellInt
     exact hdisp M K n N hdim m hlt
       ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹
-      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).2.le)
+      (inv_nonneg.mpr (Annealed.sigmaBar M (m - (h : ℤ))).property.le)
       e' z₀ wN (by rw [hsame]; exact hsol) W hW hcoarse hcellInt
 
 end

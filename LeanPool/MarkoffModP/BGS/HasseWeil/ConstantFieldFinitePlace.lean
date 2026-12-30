@@ -44,8 +44,8 @@ def integralClosureRingEquivOfIntegralTower
     [Algebra R S] [Algebra R L] [Algebra S L] [IsScalarTower R S L]
     [Algebra.IsIntegral R S] :
     integralClosure R L ≃+* integralClosure S L where
-  toFun x := ⟨x.1, x.2.tower_top⟩
-  invFun x := ⟨x.1, isIntegral_trans (R := R) (x : L) x.2⟩
+  toFun x := ⟨x.val, x.property.tower_top⟩
+  invFun x := ⟨x.val, isIntegral_trans (R := R) (x : L) x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -57,8 +57,7 @@ def integralClosureAlgEquivOfIntegralTower
     [Algebra R S] [Algebra R L] [Algebra S L] [IsScalarTower R S L]
     [Algebra.IsIntegral R S] :
     integralClosure R L ≃ₐ[R] integralClosure S L :=
-  { integralClosureRingEquivOfIntegralTower R S L with
-    commutes' := fun _ => rfl }
+  AlgEquiv.ofCommutes (integralClosureRingEquivOfIntegralTower R S L) fun _ => rfl
 
 @[simp]
 theorem integralClosureRingEquivOfIntegralTower_coe

@@ -174,7 +174,7 @@ theorem joinedVelocity_continuous
     funext t
     exact map_join U.velocity V.velocity (fun A : SmoothL2Field Space => A.jetLp n) t
   rw [he]
-  exact hc.comp continuous_subtype_val
+  exact hc.comp continuous_subtypeVal
 
 theorem velocity_toLp_hasDerivWithinAt_projected (hpos : 0 < T) (t : Icc (0 : ℝ) T) :
     HasDerivWithinAt (fun r => (U.velocity (projIcc 0 T hT r)).toLp)

@@ -81,9 +81,9 @@ theorem ginibreHamiltonianOU_reference_compact_stopped_exists {Ω : Type*} [mAmb
   have hVA : StronglyAdapted (ginibreBrownianAugmentedFiltration B P (fun i => (hB
       i).toIsPreBrownianReal)) V :=
     fun t => (hUA t).sub stronglyMeasurable_const
-  let θ := hittingBtwn V {x | r ≤ ‖x‖} 0 T
+  let θ := fun ω => Function.hittingBtwn (V · ω) {x | r ≤ ‖x‖} 0 T
   have hStop := ginibreContinuous_norm_exit_isStoppingTime _ V hVA hVC r T
-  have hθT (ω : Ω) : θ ω ≤ T := hittingBtwn_le ω
+  have hθT (ω : Ω) : θ ω ≤ T := Function.hittingBtwn_le _ _ _ _
   have hθpos (ω : Ω) : 0 < θ ω :=
     drivenContinuous_closed_hitting_pos V _ (isClosed_le continuous_const continuous_norm) T hT ω
       (hVC ω) (by simpa [V, U, ginibreHamiltonianOUReferenceProcess_zero] using not_le_of_gt hr)
@@ -122,7 +122,7 @@ theorem ginibreHamiltonianOU_reference_compact_stopped_exists {Ω : Type*} [mAmb
     apply intervalIntegral.integral_congr
     intro s hs
     have hsI : s ∈ Icc (0 : ℝ) (t : ℝ) := by
-      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.property)] using hs
+      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.val_nonneg)] using hs
     have hst : s.toNNReal ≤ t := Real.toNNReal_le_iff_le_coe.mpr hsI.2
     change (-2*α/(n : ℝ)) • U s.toNNReal ω = (-2*α/(n : ℝ)) • U (min s.toNNReal (θ ω)) ω
     rw [min_eq_left (hst.trans ht)]

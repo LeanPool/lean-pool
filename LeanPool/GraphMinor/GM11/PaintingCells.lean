@@ -37,13 +37,13 @@ variable {S : Type u} [TopologicalSpace S]
 
 /-- The point `t z` of the closed unit disc. -/
 def scaleDisc (t : I) (z : ClosedUnitDisc) : ClosedUnitDisc :=
-  ⟨(t : ℝ) • z.1, by
-    have hz : ‖z.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using z.2
-    have ht : (t : ℝ) ≤ 1 := t.2.2
-    have h0 : (0 : ℝ) ≤ t := t.2.1
-    have : ‖(t : ℝ) • z.1‖ ≤ 1 := by
+  ⟨(t : ℝ) • z.val, by
+    have hz : ‖z.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using z.property
+    have ht : (t : ℝ) ≤ 1 := t.property.2
+    have h0 : (0 : ℝ) ≤ t := t.property.1
+    have : ‖(t : ℝ) • z.val‖ ≤ 1 := by
       rw [norm_smul, Real.norm_of_nonneg h0]
-      nlinarith [norm_nonneg z.1]
+      nlinarith [norm_nonneg z.val]
     simpa [ClosedUnitDisc] using this⟩
 
 theorem continuous_scaleDisc (z : ClosedUnitDisc) : Continuous fun t : I => scaleDisc t z :=
@@ -57,12 +57,12 @@ theorem scaleDisc_zero (z w : ClosedUnitDisc) : scaleDisc 0 z = scaleDisc 0 w :=
   apply Subtype.ext
   simp [scaleDisc]
 
-theorem norm_scaleDisc (t : I) (z : ClosedUnitDisc) : ‖(scaleDisc t z).1‖ = t * ‖z.1‖ := by
+theorem norm_scaleDisc (t : I) (z : ClosedUnitDisc) : ‖(scaleDisc t z).val‖ = t * ‖z.val‖ := by
   simp only [scaleDisc, norm_smul]
-  rw [Real.norm_of_nonneg t.2.1]
+  rw [Real.norm_of_nonneg t.property.1]
 
-theorem norm_le_one_disc (z : ClosedUnitDisc) : ‖z.1‖ ≤ 1 := by
-  simpa [ClosedUnitDisc] using z.2
+theorem norm_le_one_disc (z : ClosedUnitDisc) : ‖z.val‖ ≤ 1 := by
+  simpa [ClosedUnitDisc] using z.property
 
 /-- The centre of the closed unit disc. -/
 def discCentre : ClosedUnitDisc := ⟨0, by simp [ClosedUnitDisc]⟩
@@ -76,35 +76,35 @@ theorem isPathConnected_disc_sdiff {D A : Set S} (hD : IsClosedDisc D) (hA : A �
     IsPathConnected (D \ A) := by
   obtain ⟨φ⟩ := id hD
   have hb := disc_boundary D φ
-  let c : S := (φ discCentre).1
-  have hbd : ∀ z : ClosedUnitDisc, ‖z.1‖ < 1 → (φ z).1 ∉ A := by
+  let c : S := (φ discCentre).val
+  have hbd : ∀ z : ClosedUnitDisc, ‖z.val‖ < 1 → (φ z).val ∉ A := by
     intro z hz hzA
-    have : (φ z).1 ∈ discBd D := hA ⟨hzA, (φ z).2⟩
+    have : (φ z).val ∈ discBd D := hA ⟨hzA, (φ z).property⟩
     rw [hb] at this
     obtain ⟨w, hw, he⟩ := this
     have : w = z := φ.injective (Subtype.ext he)
     subst this
-    have hw' : ‖w.1‖ = 1 := by simpa [UnitCircle] using hw
+    have hw' : ‖w.val‖ = 1 := by simpa [UnitCircle] using hw
     linarith
-  have hcA : c ∈ D \ A := ⟨(φ _).2, hbd _ (by simp [discCentre])⟩
+  have hcA : c ∈ D \ A := ⟨(φ _).property, hbd _ (by simp [discCentre])⟩
   refine ⟨c, hcA, fun {y} hy => ?_⟩
   obtain ⟨z, hz⟩ := φ.surjective ⟨y, hy.1⟩
-  have hzy : (φ z).1 = y := by rw [hz]
-  let g : I → S := fun t => (φ (scaleDisc t z)).1
+  have hzy : (φ z).val = y := by rw [hz]
+  let g : I → S := fun t => (φ (scaleDisc t z)).val
   have hg : Continuous g :=
-    continuous_subtype_val.comp (φ.continuous.comp (continuous_scaleDisc z))
+    continuous_subtypeVal.comp (φ.continuous.comp (continuous_scaleDisc z))
   have h0 : g 0 = c := by simp only [g, c, scaleDisc_zero_eq]
   have h1 : g 1 = y := by simp only [g, scaleDisc_one, hzy]
-  refine ⟨⟨⟨g, hg⟩, h0, h1⟩, fun t => ⟨(φ _).2, ?_⟩⟩
+  refine ⟨⟨⟨g, hg⟩, h0, h1⟩, fun t => ⟨(φ _).property, ?_⟩⟩
   change g t ∉ A
   have hle := norm_le_one_disc z
   by_cases ht : t = 1
   · rw [ht, h1]
     exact hy.2
-  · have ht' : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => ht (Subtype.ext h)
+  · have ht' : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => ht (Subtype.ext h)
     refine hbd _ ?_
     rw [norm_scaleDisc]
-    nlinarith [t.2.1, norm_nonneg z.1]
+    nlinarith [t.property.1, norm_nonneg z.val]
 
 theorem interior_eq_sdiff_discBd (hS : IsClosedSurface S) {D : Set S} (hD : IsClosedDisc D) :
     interior D = D \ discBd D := by
@@ -125,7 +125,7 @@ theorem isOpenDisc_interior (hS : IsClosedSurface S) {D : Set S} (hD : IsClosedD
   refine ⟨interior_eq_sdiff_discBd hS hD ▸ isOpen_interior, ?_⟩
   obtain ⟨φ⟩ := id hD
   have hsub : OpenUnitDisc ⊆ ClosedUnitDisc := Metric.ball_subset_closedBall
-  let m : OpenUnitDisc → S := fun z => (φ (inclusion hsub z)).1
+  let m : OpenUnitDisc → S := fun z => (φ (inclusion hsub z)).val
   have hm : IsEmbedding m :=
     IsEmbedding.subtypeVal.comp (φ.isEmbedding.comp (IsEmbedding.inclusion hsub))
   have hr : range m = D \ discBd D := by
@@ -133,19 +133,19 @@ theorem isOpenDisc_interior (hS : IsClosedSurface S) {D : Set S} (hD : IsClosedD
     ext y
     constructor
     · rintro ⟨z, rfl⟩
-      refine ⟨(φ _).2, ?_⟩
+      refine ⟨(φ _).property, ?_⟩
       rintro ⟨w, hw, he⟩
       have hw' : w = inclusion hsub z := φ.injective (Subtype.ext he)
       subst hw'
-      have h₁ : ‖z.1‖ < 1 := by simpa [OpenUnitDisc] using z.2
-      have h₂ : ‖z.1‖ = 1 := by simpa [UnitCircle] using hw
+      have h₁ : ‖z.val‖ < 1 := by simpa [OpenUnitDisc] using z.property
+      have h₂ : ‖z.val‖ = 1 := by simpa [UnitCircle] using hw
       linarith
     · rintro ⟨hy, hn⟩
       obtain ⟨w, hw⟩ := φ.surjective ⟨y, hy⟩
       have hle := norm_le_one_disc w
-      have hlt : ‖w.1‖ < 1 := by
+      have hlt : ‖w.val‖ < 1 := by
         refine lt_of_le_of_ne hle fun h => hn ⟨w, by simpa [UnitCircle] using h, by simp [hw]⟩
-      refine ⟨⟨w.1, by simpa [OpenUnitDisc] using hlt⟩, ?_⟩
+      refine ⟨⟨w.val, by simpa [OpenUnitDisc] using hlt⟩, ?_⟩
       simp [m, inclusion, hw]
   exact ⟨hm.toHomeomorph.trans (Homeomorph.setCongr hr)⟩
 

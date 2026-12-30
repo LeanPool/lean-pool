@@ -75,7 +75,7 @@ theorem universal_R434 (η : ℝ) (hη : 0 < η) :
       exp (-c * (j : ℝ)) * (m : ℝ)^(4*j) := by
     rw [mul_pow, show ρ^j = exp (-c * (j : ℝ)) by
       change exp (-c) ^ j = _
-      rw [← exp_nat_mul, mul_comm (j : ℝ) (-c)]]
+      rw [← exp_natCast_mul, mul_comm (j : ℝ) (-c)]]
     rw [mul_assoc, ← pow_add, ← pow_mul]
     congr 2
     omega

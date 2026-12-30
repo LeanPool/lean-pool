@@ -81,7 +81,7 @@ theorem one_add_inv_pow_le_exp (κ : ℕ) : (1 + 1 / (κ : ℝ)) ^ κ ≤ exp 1 
   have hκ' : (0 : ℝ) < κ := by exact_mod_cast hκ
   calc (1 + 1 / (κ : ℝ)) ^ κ ≤ (exp (1 / κ)) ^ κ :=
         pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp (1 / (κ : ℝ))]) κ
-    _ = exp 1 := by rw [← exp_nat_mul]; field_simp
+    _ = exp 1 := by rw [← exp_natCast_mul]; field_simp
 
 /-- **Spacing**: `N` primes of `P_κ` in `(l, Y]` whose ratio is below
 `1 + 1/κ` spread more than `T₀`. -/
@@ -128,7 +128,7 @@ theorem exists_spacing_gt_threshold {m l κ r0 r1 : ℕ} {Y : ℝ} (hl : 2 ≤ l
           pow_le_pow_right₀ hq1 (by rw [mul_comm]; exact Nat.mul_le_mul_right _ (by omega))
       _ = ((1 + 1 / (κ : ℝ)) ^ κ) ^ r0 := pow_mul _ _ _
       _ ≤ (exp 1) ^ r0 := pow_le_pow_left₀ (by positivity) (one_add_inv_pow_le_exp κ) _
-      _ = exp r0 := by rw [← exp_nat_mul, mul_one]
+      _ = exp r0 := by rw [← exp_natCast_mul, mul_one]
   have hNV' : (1 + ((vhi : ℝ) / vlo) ^ (r0 * (κ - r1))) * r1 * ((N : ℕ) : ℝ) *
       ((N - 1 : ℕ) : ℝ) ^ (r1 - 1) * ((l - 1 : ℕ) : ℝ) * (vhi : ℝ) ^ (N - 1) < m := by
     have hl1 : ((l - 1 : ℕ) : ℝ) = (l : ℝ) - 1 := by

@@ -124,7 +124,7 @@ theorem glueH_isLUB_lppValue : ∀ (n : ℕ) (f : ℕ → C(ℝ, ℝ)),
 theorem glueH_dzLPP_eq_lppValue (n : ℕ) (f : ℕ → C(ℝ, ℝ))
     (hb : ∀ x, BddAbove (dzWeights (fun j : Fin (n + 1) => f j) x)) (x : ℝ) :
     dzLPP (fun j : Fin (n + 1) => f j) x = lppValue n f x :=
-  (glueH_isLUB_lppValue n f hb x).csSup_eq ⟨_, fun _ => x, ⟨fun _ _ _ => le_rfl, rfl⟩, rfl⟩
+  (glueH_isLUB_lppValue n f hb x).sSup_eq
 
 /-- Deterministic agreement of the two horizon maps when the reflected inputs have strictly
 increasing slopes. -/
@@ -132,14 +132,14 @@ theorem glueH_horizon_eq_dzHorizon {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (a : Fi
     (ha : StrictMono a) (hB : ∀ j, HasSlope (reflectPath (B j)) (a j)) :
     horizon B = dzHorizon B := by
   funext i
-  have hpre : (fun j : Fin (i + 1) => natExtend B j) = fun j => B (Fin.castLE i.2 j) := by
+  have hpre : (fun j : Fin (i + 1) => natExtend B j) = fun j => B (Fin.castLE i.isLt j) := by
     funext j
-    simp only [natExtend, lt_of_lt_of_le j.2 i.2, ↓reduceDIte]
+    simp only [natExtend, lt_of_lt_of_le j.isLt i.isLt, ↓reduceDIte]
     rfl
   have hb : ∀ x, BddAbove (dzWeights (fun j : Fin (i + 1) => natExtend B j) x) := by
     rw [hpre]
-    obtain ⟨C, hC⟩ := isLUB_dzWeights (fun j : Fin (i + 1) => B (Fin.castLE i.2 j))
-      (fun j => a (Fin.castLE i.2 j)) (ha.comp (Fin.strictMono_castLE i.2)) fun j => hB _
+    obtain ⟨C, hC⟩ := isLUB_dzWeights (fun j : Fin (i + 1) => B (Fin.castLE i.isLt j))
+      (fun j => a (Fin.castLE i.isLt j)) (ha.comp (Fin.strictMono_castLE i.isLt)) fun j => hB _
     exact fun x => (hC x).bddAbove
   have hfun : dzHorizonFun B i = horizon B i := by
     funext x

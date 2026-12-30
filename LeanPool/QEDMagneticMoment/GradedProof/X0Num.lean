@@ -48,22 +48,22 @@ theorem vertexFactor_eq_of_gauge (e δ₁ δ₂ δm δ₃ m : ℝ) (α β : Wick
 theorem lineMomentum₂_offLoop (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 2 → Fin 4 → ℝ)
     (f : {f : FermionLine C // ¬ edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true}) :
-    lineMomentum₂ C pOut pIn kIn ℓ (.inl f.1) = extPart C pOut pIn kIn (.inl f.1) :=
-  lineMomentum₂_eq_extPart _ _ _ _ _ (by simpa using f.2)
+    lineMomentum₂ C pOut pIn kIn ℓ (.inl f.val) = extPart C pOut pIn kIn (.inl f.val) :=
+  lineMomentum₂_eq_extPart _ _ _ _ _ (by simpa using f.property)
 
 /-- The fermion lines on the loops, numbered by `ι`. -/
 theorem lineMomentum₂_loopFermion {m : ℕ} (ι : LoopLine C ≃ Fin (m + 1))
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (ℓ : Fin 2 → Fin 4 → ℝ)
     (f : LoopFermion C) :
-    lineMomentum₂ C pOut pIn kIn ℓ (.inl f.1) =
+    lineMomentum₂ C pOut pIn kIn ℓ (.inl f.val) =
       lineMomentum (castLoopMatrix (pMat ι)) (pVec ι pOut pIn kIn) (ι f.toLoopLine) ℓ :=
   lineMomentum₂_eq_lineMomentum ι pOut pIn kIn ℓ f.toLoopLine
 
 /-- The product of the fermion factors, split into the lines on and off the loops. -/
 theorem prod_fermion_split (F : FermionLine C → ℂ) :
-    ∏ f : FermionLine C, F f = (∏ f : LoopFermion C, F f.1) *
+    ∏ f : FermionLine C, F f = (∏ f : LoopFermion C, F f.val) *
       ∏ f : {f : FermionLine C // ¬ edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true},
-        F f.1 :=
+        F f.val :=
   (Fintype.prod_subtype_mul_prod_subtype _ F).symm
 
 /-- **The numerator is bounded by the line weights of the fermion lines on the loops.** -/
@@ -88,18 +88,18 @@ theorem refinedBound_amplitudeNumerator_loop (P : Params) (hκ : ∀ t, κ t = .
     (fun f : LoopFermion C => ι f.toLoopLine)
     (fun a _ b _ hab => Subtype.ext (Sum.inl_injective
       (congrArg Subtype.val (ι.injective hab))))
-    (g := fun f ℓ => (1 / I) * electronNumerator (P.mass (φ.1 f.1.1))
+    (g := fun f ℓ => (1 / I) * electronNumerator (P.mass (φ.val f.val.val))
       (lineMomentum (castLoopMatrix (pMat ι)) (pVec ι pOut pIn kIn) (ι f.toLoopLine) ℓ)
-      (β f.1.1) (α f.1.tail))
+      (β f.val.val) (α f.val.tail))
     fun f _ => (QED.TwoLoop.ClassIntegrable.refinedBound_electronNumerator _ _ _ _ _
       _).const_mul _
   rw [Finset.card_univ] at hprod
   have h := hprod.const_mul ((∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor 0 0 t) *
     (∏ f : {f : FermionLine C // ¬ edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true},
-      (1 / I) * electronNumerator (P.mass (φ.1 f.1.1)) (extPart C pOut pIn kIn (.inl f.1))
-        (β f.1.1) (α f.1.tail)) *
+      (1 / I) * electronNumerator (P.mass (φ.val f.val.val)) (extPart C pOut pIn kIn (.inl f.val))
+        (β f.val.val) (α f.val.tail)) *
     ∏ g : PhotonLine C, (1 / I) *
-      ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
+      ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
   convert h using 2 with ℓ
   ring
 
@@ -121,9 +121,9 @@ theorem isLoopPoly_amplitudeNumerator_loop (P : Params) (hκ : ∀ t, κ t = .ga
     Finset.prod_congr rfl fun t _ => vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ _ _ t (hκ t)
   simp only [hv, prod_fermion_split, lineMomentum₂_offLoop, lineMomentum₂_loopFermion ι]
   have hfer := IsLoopPoly.prod (L := 2) (Finset.univ : Finset (LoopFermion C)) (fun _ => 1)
-    (F := fun f ℓ => (1 / I) * electronNumerator (P.mass (φ.1 f.1.1))
+    (F := fun f ℓ => (1 / I) * electronNumerator (P.mass (φ.val f.val.val))
       (lineMomentum (castLoopMatrix (pMat ι)) (pVec ι pOut pIn kIn) (ι f.toLoopLine) ℓ)
-      (β f.1.1) (α f.1.tail))
+      (β f.val.val) (α f.val.tail))
     fun f _ => ((isLoopAffine_lineMomentum _ _ _).isLoopPoly_electronNumerator _ _ _).const_mul _
   have hcard : (∑ _f ∈ (Finset.univ : Finset (LoopFermion C)), 1) =
       Fintype.card (LoopFermion C) := by
@@ -132,10 +132,10 @@ theorem isLoopPoly_amplitudeNumerator_loop (P : Params) (hκ : ∀ t, κ t = .ga
   have h := (((IsLoopPoly.const (L := 2) (n := 0) (∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃
     P.m α β lor 0 0 t)).mul hfer).mul (IsLoopPoly.const (L := 2) (n := 0)
       (∏ f : {f : FermionLine C // ¬ edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true},
-        (1 / I) * electronNumerator (P.mass (φ.1 f.1.1)) (extPart C pOut pIn kIn (.inl f.1))
-          (β f.1.1) (α f.1.tail)))).mul (IsLoopPoly.const (L := 2) (n := 0)
+        (1 / I) * electronNumerator (P.mass (φ.val f.val.val)) (extPart C pOut pIn kIn (.inl f.val))
+          (β f.val.val) (α f.val.tail)))).mul (IsLoopPoly.const (L := 2) (n := 0)
       (∏ g : PhotonLine C, (1 / I) *
-        ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
+        ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
   simp only [add_zero, zero_add] at h
   convert h using 2 with ℓ
   ring

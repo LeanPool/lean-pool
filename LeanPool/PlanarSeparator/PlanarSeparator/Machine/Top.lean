@@ -119,7 +119,7 @@ theorem sepOut_of {n : ℕ} (vi : V ≃ Fin n) (w : V → ℕ) (wN : ℕ → ℕ
       if Sx v then 0 else gpart (∑ v, w v) pwf (pc v) := by
     intro v
     unfold outList
-    rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range (vi v).2]
+    rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range (vi v).isLt]
     simp only [Option.map_some, Option.getD_some]
     by_cases hs : Sx v
     · rw [ite_eq_left hs, ite_eq_right (by rw [(hS4 v).2 hs]; omega)]
@@ -154,7 +154,7 @@ theorem back_sepOut {R : Kasteleyn.RotationSystem G} (hR : R.IsPlane) (w : V →
   have hm2 : 2 ≤ m := by
     obtain ⟨d, -⟩ := Enc.exists_dart (di := di) hm1
     have h1 : di d ≠ di d.symm := fun e => d.symm_ne (di.injective e).symm
-    have := (di d).2; have := (di d.symm).2
+    have := (di d).isLt; have := (di d.symm).isLt
     have : (di d : ℕ) ≠ di d.symm := fun e => h1 (Fin.ext e)
     omega
   have hpar := hF.par
@@ -228,10 +228,10 @@ theorem back_sepOut {R : Kasteleyn.RotationSystem G} (hR : R.IsPlane) (w : V →
     simp only [L']
     rw [gtree_parent hE hpar hn h0]
     have := vi_pdart_snd hE hpar v h0
-    rw [this]; exact (hpar _ (vi v).2 h0).2.2
+    rw [this]; exact (hpar _ (vi v).isLt h0).2.2
   have hadjL : ∀ u v, G.Adj u v → L' v ≤ L' u + 1 := by
     intro u v huv
-    have := hF.adj (di ⟨(u, v), huv⟩) (di _).2
+    have := hF.adj (di ⟨(u, v), huv⟩) (di _).isLt
     rw [hE.rv_eq, hE.tl_eq, hE.tl_eq] at this
     exact this
   have hlow : 2 * ∑ v with L' v < l₁, w v ≤ ∑ v, w v := by
@@ -308,7 +308,7 @@ theorem sepProg_sepOut {R : Kasteleyn.RotationSystem G} (hR : R.IsPlane) (w : V 
   have hN := hE.nwf
   have hn : 0 < n := by
     obtain ⟨v⟩ := hR.connected.nonempty
-    exact lt_of_le_of_lt (Nat.zero_le _) (vi v).2
+    exact lt_of_le_of_lt (Nat.zero_le _) (vi v).isLt
   rcases Nat.eq_zero_or_pos m with hm | hm
   · -- no darts: a single vertex, printed `0`
     have hn1 : n = 1 := by
@@ -320,10 +320,10 @@ theorem sepProg_sepOut {R : Kasteleyn.RotationSystem G} (hR : R.IsPlane) (w : V 
         (hR.connected.preconnected (vi.symm ⟨0, hn⟩) (vi.symm ⟨1, h1⟩))
       rcases hr.cases_head with h | ⟨z, hz, -⟩
       · exact hne' h
-      · exact absurd (di ⟨(_, z), hz⟩).2 (by omega)
+      · exact absurd (di ⟨(_, z), hz⟩).isLt (by omega)
     subst hn1
     refine ⟨[0], runsWithin_mono (sepProg_zero hIn hW hm) (by omega), ?_⟩
-    have hv : ∀ v : V, (vi v : ℕ) = 0 := fun v => by have := (vi v).2; omega
+    have hv : ∀ v : V, (vi v : ℕ) = 0 := fun v => by have := (vi v).isLt; omega
     have hc : Fintype.card V = 1 := by rw [Fintype.card_congr vi, Fintype.card_fin]
     unfold SepOut
     simp only [hv, List.getD_cons_zero]

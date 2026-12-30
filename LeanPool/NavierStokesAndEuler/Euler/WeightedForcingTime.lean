@@ -158,7 +158,7 @@ def weightedForcingPath (T : ℝ) (w : A → C(Icc (0 : ℝ) T, ℝ))
 theorem weightedForcingPath_apply (T : ℝ) (w : A → C(Icc (0 : ℝ) T, ℝ))
     (F : A → C(Icc (0 : ℝ) T, I → H)) (t : Icc (0 : ℝ) T) :
     weightedForcingPath T w F t = ∑ i, w i t * familyNorm (F i t) := by
-  simp only [weightedForcingPath, ContinuousMap.sum_apply, ContinuousMap.mul_apply,
+  simp only [weightedForcingPath, sum_apply, mul_apply,
       ContinuousMap.coe_mk]
 
 /-- Continuous forcing paths have exactly the same weighted norm in the genuine Bochner

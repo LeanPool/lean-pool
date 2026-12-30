@@ -44,7 +44,7 @@ private theorem triangular :
   linarith [ha', hb', hs']
 
 private theorem circle_formula :
-    ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.1.1.1 = 1) → ((C.1.1.2 = 1 + 2 * z) →
+    ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.val.val.1 = 1) → ((C.val.val.2 = 1 + 2 * z) →
         (CircleMatrix C = ![![((1 + z.re : ℤ) : ℝ), (z.im : ℝ)], ![(z.im : ℝ), (-z.re : ℝ)]])) := by
   classical
   intro C z hradius hcenter
@@ -116,13 +116,13 @@ private theorem difference :
 end CurvatureOneProof
 
 theorem CurvatureOnePeriodicOdometer (C : BandCircle)
-    (z : GaussianInt) (hC : C.1.1 = (1, 1 + 2 * z)) :
+    (z : GaussianInt) (hC : C.val.val = (1, 1 + 2 * z)) :
     let g : IntegerLatticeFunction := fun x =>
       (1 + z.re) * (x.re * (x.re - 1) / 2) -
         z.re * (x.im * (x.im - 1) / 2) + z.im * x.re * x.im
     let T : ProtoTile := ⟨{0}, 0⟩
     let h : PartialOdometer := CurvatureOneOdometer z
-    BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h ∧
+    BandPrototile C.val.val T ∧ TileOdometer C.val.val T h ∧
       (h.domain : Set GaussianInt) = FootprintVertices T ∧
       (∀ x, x ∈ h.domain → g x = h.value x) ∧
       GlobalOdometerExtends g h ∧
@@ -146,9 +146,9 @@ theorem CurvatureOnePeriodicOdometer (C : BandCircle)
   have triangular (a b : ℤ) :
       (a + b) * (a + b - 1) / 2 = a * (a - 1) / 2 + b * (b - 1) / 2 + a * b :=
           CurvatureOneProof.triangular a b
-  have hcoord : C.1.1 = (1, 1 + 2 * z) := hC
-  have hradius : C.1.1.1 = 1 := by rw [hcoord]
-  have hcenter : C.1.1.2 = 1 + 2 * z := by rw [hcoord]
+  have hcoord : C.val.val = (1, 1 + 2 * z) := hC
+  have hradius : C.val.val.1 = 1 := by rw [hcoord]
+  have hcenter : C.val.val.2 = 1 + 2 * z := by rw [hcoord]
   have hne0 : (0 : GaussianInt) ≠ 1 + ⟨0, 1⟩ := by
     intro hbad
     have him := congrArg (fun q : GaussianInt => q.im) hbad

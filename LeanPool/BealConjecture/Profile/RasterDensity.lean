@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 public import LeanPool.BealConjecture.Profile.RasterInverse
 public import LeanPool.BealConjecture.Bose.Existence
+import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
 
 /-! # Raster Density in the Profile development -/
 

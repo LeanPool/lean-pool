@@ -62,8 +62,22 @@ theorem pvStokes_slab_measurableSet (τ : ℝ) :
     MeasurableSet (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)) :=
   MeasurableSet.univ.prod measurableSet_Ioo
 
-/-- The zero extension of a slab tensor. -/
+/-- Zero extension preserves the slab tensor's finite seminorm at every exponent. -/
 theorem pvStokes_ext_memLp {r : ℝ≥0∞}
+    (hF : ∀ i j, AEStronglyMeasurable (F i j)
+      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
+      eLpNorm (F i j) r (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) < ⊤)
+    (i j : Fin 3) :
+    AEStronglyMeasurable ((spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)).indicator (F i j))
+      volume ∧
+    eLpNorm ((spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)).indicator (F i j)) r volume < ⊤ := by
+  have hs := pvStokes_slab_measurableSet τ
+  refine ⟨(aestronglyMeasurable_indicator_iff hs).2 (hF i j).1, ?_⟩
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
+  exact (hF i j).2
+
+/-- The zero extension of a slab tensor. -/
+theorem pvStokes_ext_memLp_of_memLp {r : ℝ≥0∞}
     (hF : ∀ i j, MemLp (F i j) r (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))))
     (i j : Fin 3) :
     MemLp ((spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)).indicator (F i j)) r volume :=
@@ -202,7 +216,8 @@ theorem pvStokesForce_memLp {r : ℝ} (hr : 1 < r)
     (hr' : ∀ i j, MemLp (F i j) (ENNReal.ofReal r)
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))))
     (i j : Fin 3) : MemLp (pvStokesForce τ F i j) (ENNReal.ofReal r) volume := by
-  have hq := (pvStokesPressureSlab_memLp hr (pvStokes_ext_memLp h2) (pvStokes_ext_memLp hr')).1
+  have hq := (pvStokesPressureSlab_memLp hr
+    (pvStokes_ext_memLp_of_memLp h2) (pvStokes_ext_memLp_of_memLp hr')).1
   have heq : pvStokesForce τ F i j =
       (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)).indicator (F j i) -
         if i = j then pvStokesPressureSlab τ F else 0 := by
@@ -216,7 +231,7 @@ theorem pvStokesForce_memLp {r : ℝ} (hr : 1 < r)
       · rw [pvStokesPressureSlab_eq_zero hz, sub_zero]
       · simp
   rw [heq]
-  refine (pvStokes_ext_memLp hr' j i).sub ?_
+  refine (pvStokes_ext_memLp_of_memLp hr' j i).sub ?_
   split_ifs
   · exact hq
   · exact MemLp.zero
@@ -238,7 +253,8 @@ theorem pvStokesForce_eLpNorm_le {r : ℝ} (hr : 1 < r)
   set q := pvStokesPressureSlab τ F
   set K := ENNReal.ofReal (CKN.Leray.rieszPressureOperatorBound r hr)
   have hr1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal r := one_le_ofReal_of_one_le hr.le
-  obtain ⟨hq, hqb⟩ := pvStokesPressureSlab_memLp hr (pvStokes_ext_memLp h2) (pvStokes_ext_memLp hr')
+  obtain ⟨hq, hqb⟩ := pvStokesPressureSlab_memLp hr
+    (pvStokes_ext_memLp_of_memLp h2) (pvStokes_ext_memLp_of_memLp hr')
   have hFm : AEStronglyMeasurable (fun z => fun i j => F i j z) μQ :=
     (memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hr' i j).aestronglyMeasurable
   have hGm : AEStronglyMeasurable (fun z => fun i j => pvStokesForce τ F i j z) μQ :=
@@ -282,7 +298,7 @@ theorem pvStokesForce_doubleDiv
         CKN.mixedSecond φ i j y = 0 := by
   set Q := spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)
   set Ft : Fin 3 → Fin 3 → ParabolicPoint → ℝ := fun i j => Q.indicator (F i j)
-  have hFt := pvStokes_ext_memLp h2
+  have hFt := pvStokes_ext_memLp_of_memLp h2
   set R := CKN.Leray.rieszPressureSpaceTime 2 (by norm_num) Ft hFt
   set q := pvStokesPressureSlab τ F
   have e2 : ENNReal.ofReal 2 = 2 := by simp

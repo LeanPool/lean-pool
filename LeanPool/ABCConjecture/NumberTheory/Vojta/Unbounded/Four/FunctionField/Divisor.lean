@@ -171,7 +171,7 @@ theorem poles_add_le (x y : F) : poles (x + y) ≤ poles x ⊔ poles y := by
   · simpa [hxy]
   rw [poles_le_iff h]
   intro P
-  rw [Finsupp.neg_apply, divs_apply, Finsupp.sup_apply, poles_apply, poles_apply]
+  rw [neg_apply, divs_apply, Finsupp.sup_apply, poles_apply, poles_apply]
   have := P.min_ord_le hxy
   omega
 
@@ -201,7 +201,7 @@ theorem poles_C_mul {a : K} (ha : a ≠ 0) (x : F) :
 
 theorem poles_pow (x : F) (n : ℕ) : poles (x ^ n) = n • poles x :=
   Finsupp.ext fun P => by
-    rw [poles_apply, P.ord_pow, Finsupp.smul_apply, poles_apply, nsmul_eq_mul,
+    rw [poles_apply, P.ord_pow, smul_apply, poles_apply, nsmul_eq_mul,
       mul_max_of_nonneg _ _ (Int.natCast_nonneg n), mul_zero, mul_neg]
 
 end OAI.NumberTheory.Vojta.Unbounded.Four

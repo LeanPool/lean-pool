@@ -64,14 +64,14 @@ theorem pathTfast_sub_const {d : ℕ} (w : ℝ → Fin d → ℤ) (c : Fin d →
 theorem EscStopCond_imp_Cany {m : ℕ} (n : ℕ) (β : ℝ) (u : Fin (k + 2) → ℤ)
     (W : ℕ → ℝ → Fin (k + 2) → ℤ) (τ : ℕ → ℝ) (ρ : CycRecN ℕ (k + 2) m)
     (hag : EscAgree W τ ρ) (δ : CycData ℕ (k + 2)) (p : CycPath (k + 2))
-    (hWi : ∀ s : ℝ, 0 ≤ s → W (m + 1) s = p.1.fn s.toNNReal)
+    (hWi : ∀ s : ℝ, 0 ≤ s → W (m + 1) s = p.val.fn s.toNNReal)
     (hlog : 1 < Real.log β)
     {t : ℝ≥0} (_ht : 0 < t)
     (hc : EscStopCond n (escJ n) β (escIstar n (escJ n)) (escPoint n (escJ n) u) W
       (escBlockMinus (escJ n) u) (fun ℓ => if ℓ < m + 1 then τ ℓ else 0) (m + 1) (t : ℝ)) :
     (escRP n β u 0).Cany (m + 1) (CycRec.snoc ρ (δ, p.cut (t : ℝ≥0∞))) := by
-  have hWt : W (m + 1) (t : ℝ) = p.1.fn t := by
-    have := hWi (t : ℝ) t.2
+  have hWt : W (m + 1) (t : ℝ) = p.val.fn t := by
+    have := hWi (t : ℝ) t.val_nonneg
     rwa [Real.toNNReal_coe] at this
   unfold EscStopCond at hc
   unfold EscRP.Cany EscRP.Cpos
@@ -89,8 +89,8 @@ theorem EscStopCond_imp_Cany {m : ℕ} (n : ℕ) (β : ℝ) (u : Fin (k + 2) →
     have hL := escL_pos hlog (t : ℝ)
     have hwc := isCyclicPath_shift (p.cut (t : ℝ≥0∞))
     have hwp := isCyclicPath_shift p
-    have hagree : ∀ s ∈ Icc (0 : ℝ) t, (fun s : ℝ => p.1.fn s.toNNReal - p.1.fn 0) s =
-        (fun s : ℝ => (p.cut (t : ℝ≥0∞)).1.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).1.fn 0) s := by
+    have hagree : ∀ s ∈ Icc (0 : ℝ) t, (fun s : ℝ => p.val.fn s.toNNReal - p.val.fn 0) s =
+        (fun s : ℝ => (p.cut (t : ℝ≥0∞)).val.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).val.fn 0) s := by
       intro s hs
       have e1 := cut_fn_apply δ p t s.toNNReal
       have e2 := cut_fn_apply δ p t 0
@@ -98,14 +98,15 @@ theorem EscStopCond_imp_Cany {m : ℕ} (n : ℕ) (β : ℝ) (u : Fin (k + 2) →
       simp only at e1 e2
       have hs' : s.toNNReal ≤ t := by
         rw [← Real.toNNReal_coe (r := t)]; exact Real.toNNReal_le_toNNReal hs.2
-      change _ = (p.cut (t : ℝ≥0∞)).1.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).1.fn 0
+      change _ = (p.cut (t : ℝ≥0∞)).val.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).val.fn 0
       rw [e1, e2, min_eq_left hs', min_eq_left (zero_le : (0 : ℝ≥0) ≤ t)]
-    change pathTfast (fun s : ℝ => (p.cut (t : ℝ≥0∞)).1.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).1.fn 0)
+    change pathTfast (fun s : ℝ =>
+        (p.cut (t : ℝ≥0∞)).val.fn s.toNNReal - (p.cut (t : ℝ≥0∞)).val.fn 0)
       (escL β (t : ℝ)) ≤ ENNReal.ofReal t
-    rw [← pathTfast_le_iff_of_agree hwp hwc hL (T := (t : ℝ)) t.2 hagree]
-    rw [pathTfast_eq_of_nonneg (w' := fun s : ℝ => p.1.fn s.toNNReal)
+    rw [← pathTfast_le_iff_of_agree hwp hwc hL (T := (t : ℝ)) t.val_nonneg hagree]
+    rw [pathTfast_eq_of_nonneg (w' := fun s : ℝ => p.val.fn s.toNNReal)
       (fun s hs => by rw [hWi s hs]) _] at h3
-    rw [pathTfast_sub_const (fun s : ℝ => p.1.fn s.toNNReal)]
+    rw [pathTfast_sub_const (fun s : ℝ => p.val.fn s.toNNReal)]
     exact h3
   · refine Or.inl (Or.inr (Or.inl ?_))
     unfold EscRP.C4
@@ -119,10 +120,10 @@ theorem EscStopCond_imp_Cany {m : ℕ} (n : ℕ) (β : ℝ) (u : Fin (k + 2) →
       simp only [ite_eq_left hℓ2]
     rw [hℓτ] at hsτ
     refine ⟨(ℓ : ℕ) + 1, hℓ1, hℓ2, ?_, ?_⟩
-    · have := ℓ.2
+    · have := ℓ.isLt
       simp [EscRP.idx, escRP]
     · have hidx : (escRP n β u 0).idx ((ℓ : ℕ) + 1) = ℓ := by simp [EscRP.idx, escRP]
-      have hlt : ((escRP n β u 0).idx ((ℓ : ℕ) + 1)) < m := by rw [hidx]; exact ℓ.2
+      have hlt : ((escRP n β u 0).idx ((ℓ : ℕ) + 1)) < m := by rw [hidx]; exact ℓ.isLt
       have hh : (escRP n β u 0).idx ((ℓ : ℕ) + 1) < m + 1 := by omega
       rw [snoc_castSucc' ρ _ hlt hh]
       have e : (⟨(escRP n β u 0).idx ((ℓ : ℕ) + 1), hlt⟩ : Fin m) = ℓ := Fin.ext hidx

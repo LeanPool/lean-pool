@@ -337,8 +337,9 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv_one {p r : ℝ≥0∞} [Fact (1 �
     (hr : r ≠ ∞) (hs : nikolskiiExponent (finrank ℝ V) p r = 1)
     {f : Lp ℂ p (volume : Measure V)} {g : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V)}
     (hfg : ∀ k, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V k) f (g k)) :
-    ∃ u : Lp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
-      ‖u‖ₑ ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal * ∑ k, ‖g k‖ₑ := by
+    ∃ u : SeminormLp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
+      eLpNorm u r volume ≤
+        eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal * ∑ k, ‖g k‖ₑ := by
   obtain ⟨hn, hp, hinv⟩ := toReal_inv_eq_of_nikolskiiExponent_eq_one (Nat.cast_nonneg _) hs
   have hp1 : (1 : ℝ≥0) ≤ p.toNNReal := by
     have h := ENNReal.toNNReal_mono hp (Fact.out : 1 ≤ p)
@@ -347,9 +348,10 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv_one {p r : ℝ≥0∞} [Fact (1 �
     (by rw [ENNReal.coe_toNNReal hp]; exact Lp.memLp f) hfg
   rw [ENNReal.coe_toNNReal hp, ENNReal.coe_toNNReal hr, ENNReal.coe_toNNReal_eq_toReal] at hbound
   simp only [← Lp.eNorm_def] at hbound
-  have hmem : MemLp (f : V → ℂ) r volume := memLp_iff.2 (hbound.trans_lt
-    (ENNReal.mul_lt_top ENNReal.coe_lt_top (ENNReal.sum_lt_top.2 fun k _ => eNorm_lt_top)))
-  exact ⟨hmem.toLp f, hmem.coeFn_toLp, by rw [Lp.eNorm_toLp]; exact hbound⟩
+  have hfin := hbound.trans_lt
+    (ENNReal.mul_lt_top ENNReal.coe_lt_top (ENNReal.sum_lt_top.2 fun k _ => eNorm_lt_top))
+  have hae := SeminormLp.coeFn_mkOfNorm f hfin
+  exact ⟨SeminormLp.mkOfNorm f hfin, hae, (eLpNorm_congr_ae hae).trans_le hbound⟩
 
 /-- **`W^1_p ↪ L_r` for `1/r = 1/p - 1/n`** (Gagliardo 1958 and Nirenberg 1959, independently,
 for `p = 1`; `1 < p < n` follows by applying it to `|u|^γ`): for `1 ≤ p`, `r < ∞` and
@@ -359,14 +361,14 @@ along the orthonormal basis `e` of `Rd.gridBasis` and a representative `u ∈ L_
 `p = 1`, where `W^1_1` is larger than `F^1_{1,2}`. -/
 theorem exists_memLp_ae_eq_of_memSobolev_one {p r : ℝ≥0∞} [Fact (1 ≤ p)]
     (hr : r ≠ ∞) (hs : nikolskiiExponent (finrank ℝ V) p r = 1)
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev 1 f) :
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev 1 (SeminormLp.ofLp f)) :
     ∃ G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V),
       (∀ k, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V k) f (G k)) ∧
-      ∃ u : Lp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
-        ‖u‖ₑ ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal *
+      ∃ u : SeminormLp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
+        eLpNorm u r volume ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal *
           ∑ k, ‖G k‖ₑ := by
   choose G hG using fun k : Fin (finrank ℝ V) =>
-    (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf 1 le_rfl (fun _ => gridBasis V k)
+    (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf 1 le_rfl (fun _ => gridBasis V k)
   exact ⟨G, hG, exists_memLp_ae_eq_of_hasWeakLineDeriv_one hr hs hG⟩
 
 /-- **`W^1_p ↪ L_r` with the exponents `1/r + 1/n = 1/p`**, the form of TauCeti's
@@ -376,11 +378,11 @@ of `Rd.gridBasis` and a representative `u ∈ L_r(V)` with `‖u‖_r ≤ C_{V,p
 (`nikolskiiExponent_eq_one_of_inv_add_inv`, `Rd.exists_memLp_ae_eq_of_memSobolev_one`). -/
 theorem exists_memLp_ae_eq_of_memSobolev_one_of_inv_add_inv {p r : ℝ≥0∞} [Fact (1 ≤ p)]
     (hr : r ≠ ∞) (hexp : r⁻¹ + (finrank ℝ V : ℝ≥0∞)⁻¹ = p⁻¹)
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev 1 f) :
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev 1 (SeminormLp.ofLp f)) :
     ∃ G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V),
       (∀ k, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V k) f (G k)) ∧
-      ∃ u : Lp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
-        ‖u‖ₑ ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal *
+      ∃ u : SeminormLp ℂ r (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧
+        eLpNorm u r volume ≤ eLpNormLESNormFDerivOfEqInnerConst (volume : Measure V) p.toReal *
           ∑ k, ‖G k‖ₑ :=
   exists_memLp_ae_eq_of_memSobolev_one hr (nikolskiiExponent_eq_one_of_inv_add_inv Fact.out hexp).2
     hf
@@ -393,10 +395,10 @@ weak derivatives `∂^{(e_j, v)} f ∈ L_1(V)` along the orthonormal basis `e` o
 (`Rd.HasWeakLineDeriv.of_cons`), so it has a representative in `L_q(V)`
 (`Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv_one` with `p = 1`). -/
 theorem exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt {m : ℕ}
-    {f : Lp ℂ 1 (volume : Measure V)} (hf : MemSobolev m f) {q : ℝ≥0∞}
+    {f : Lp ℂ 1 (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) {q : ℝ≥0∞}
     (hq : q ≠ ∞) (hs : nikolskiiExponent (finrank ℝ V) 1 q = 1) {k : ℕ} (hk : k < m)
-    (v : Fin k → V) : ∃ u : Lp ℂ q (volume : Measure V), HasWeakLineDeriv ⊤ v f u := by
-  have hder := (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf
+    (v : Fin k → V) : ∃ u : SeminormLp ℂ q (volume : Measure V), HasWeakLineDeriv ⊤ v f u := by
+  have hder := (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf
   obtain ⟨G, hG⟩ := hder k hk.le v
   choose H hH using fun j : Fin (finrank ℝ V) => hder (k + 1) hk (Fin.cons (gridBasis V j) v)
   obtain ⟨u, hu, -⟩ := exists_memLp_ae_eq_of_hasWeakLineDeriv_one hq hs
@@ -414,8 +416,8 @@ has a representative in `W^{m-1}_q(V)`, and the critical Sobolev embedding for `
 (`Rd.exists_memLp_ae_eq_of_memSobolev_of_eq`) applies. -/
 theorem exists_memLp_ae_eq_of_memSobolev_one_of_eq {m : ℕ} (hm : 1 ≤ m) {r : ℝ≥0∞}
     (hr : r ≠ ∞) (hs : nikolskiiExponent (finrank ℝ V) 1 r = m)
-    {f : Lp ℂ 1 (volume : Measure V)} (hf : MemSobolev m f) :
-    ∃ g : Lp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
+    {f : Lp ℂ 1 (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) :
+    ∃ g : SeminormLp ℂ r (volume : Measure V), (g : V → ℂ) =ᵐ[volume] f := by
   rcases hm.eq_or_lt with rfl | hm2
   · obtain ⟨-, -, u, hu, -⟩ :=
       exists_memLp_ae_eq_of_memSobolev_one hr (by exact_mod_cast hs) hf
@@ -425,15 +427,18 @@ theorem exists_memLp_ae_eq_of_memSobolev_one_of_eq {m : ℕ} (hm : 1 ≤ m) {r :
   have : Fact (1 ≤ q) := ⟨hq1.le⟩
   have : Nontrivial V := Module.nontrivial_of_finrank_pos
     (Nat.cast_pos.1 (toReal_inv_eq_of_nikolskiiExponent_eq_one (Nat.cast_nonneg _) hq1s).1)
-  obtain ⟨f', hf'⟩ := exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt hf hq hq1s
+  obtain ⟨F, hf'⟩ := exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt hf hq hq1s
     (by omega : 0 < m) Fin.elim0
+  have hq0 : q ≠ 0 := (zero_lt_one.trans hq1).ne'
+  let f' := F.toLp hq0
   have hff' : (f' : V → ℂ) =ᵐ[volume] f := by
-    have h := hf'.unique (hasWeakLineDeriv_fin_zero _ hf'.1)
+    have h := hf'.unique (hasWeakLineDeriv_fin_zero _ hf'.locallyIntegrableOn)
     rwa [volume_restrict_top] at h
-  have hS : MemSobolev (m - 1) f' := (memSobolev_iff_exists_hasWeakLineDeriv f').2 fun k hk v => by
+  have hS : MemSobolev (m - 1) (SeminormLp.ofLp f') := by
+    refine (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f').2 fun k hk v => ?_
     obtain ⟨u, hu⟩ := exists_hasWeakLineDeriv_memLp_of_memSobolev_of_lt hf hq hq1s
       (by omega : k < m) v
-    refine ⟨u, hu.congr_ae ?_ EventuallyEq.rfl⟩
+    refine ⟨u.toLp hq0, hu.congr_ae ?_ EventuallyEq.rfl⟩
     rw [volume_restrict_top]
     exact hff'.symm
   obtain ⟨g, hg⟩ := exists_memLp_ae_eq_of_memSobolev_of_eq hq1 hq hr hqr hS

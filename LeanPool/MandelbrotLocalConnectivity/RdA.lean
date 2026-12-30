@@ -208,7 +208,7 @@ theorem sc {ρ r : ℝ} (hρ : 0 < ρ) (h : ρ < r) {c : ℂ} (hc : c ≠ 0) (hc
           (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hle)).trans hw
   obtain ⟨S, a1, a2, a3⟩ := it n
   refine ⟨S, a1, fun w hw => ?_, a3⟩
-  rw [a2 w hw, ← exp_nat_mul, mul_div_cancel₀ _ hn', exp_log hc]
+  rw [a2 w hw, ← exp_natCast_mul, mul_div_cancel₀ _ hn', exp_log hc]
 
 /-! ## 3. A quasiconformal map becomes linear near a fixed point -/
 

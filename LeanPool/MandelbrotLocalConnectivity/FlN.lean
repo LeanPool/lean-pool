@@ -67,20 +67,20 @@ theorem comp_onto {g : ℂ → ℂ} (hg : IsOpenMap g) (hp : IsProperMap g) {A :
           mem_image_of_mem _ hz, hz'⟩
   rw [connectedComponent_eq_iInter_isClopen] at h1
   have h2 : IsCompact {z : Z | g z = w} :=
-    (isClosed_singleton.preimage (hc.comp continuous_subtype_val)).isCompact
+    (isClosed_singleton.preimage (hc.comp continuous_subtypeVal)).isCompact
   obtain ⟨F, hFc, hFx, hF⟩ :
     ∃ F : Set Z, IsClopen F ∧ (⟨x, hx⟩ : Z) ∈ F ∧ ∀ z ∈ F, g z ≠ w :=
     by
     obtain ⟨T, hT⟩ :=
       h2.elim_finite_subfamily_closed
         (fun s : { s : Set Z // IsClopen s ∧ (⟨x, hx⟩ : Z) ∈ s } => (s : Set Z))
-        (fun s => s.2.1.isClosed) h1.symm
+        (fun s => s.property.1.isClosed) h1.symm
     exact
-      ⟨⋂ s ∈ T, (s : Set Z), isClopen_biInter_finset fun s _ => s.2.1,
-        mem_iInter₂.2 fun s _ => s.2.2, fun z hz hzN => disjoint_left.1 hT hzN hz⟩
+      ⟨⋂ s ∈ T, (s : Set Z), isClopen_biInter_finset fun s _ => s.property.1,
+        mem_iInter₂.2 fun s _ => s.property.2, fun z hz hzN => disjoint_left.1 hT hzN hz⟩
   obtain ⟨O, hO, rfl⟩ := isOpen_induced_iff.1 hFc.2
   have h3 : IsClosed (g '' (Subtype.val '' (Subtype.val ⁻¹' O : Set Z))) :=
-    ((hFc.1.isCompact.image continuous_subtype_val).image hc).isClosed
+    ((hFc.1.isCompact.image continuous_subtypeVal).image hc).isClosed
   obtain ⟨u, hu, ⟨v, hv, rfl⟩, hu'⟩ :=
     isPreconnected_connectedComponentIn (F := A) (x := g x) _ _ (hg O hO) h3.isOpen_compl
       (fun u hu =>

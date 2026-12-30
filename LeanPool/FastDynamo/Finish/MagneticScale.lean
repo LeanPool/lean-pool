@@ -357,7 +357,7 @@ theorem complexifyProductR3L2_phaseAxialGradientL2 (K : ℤ) (phase : ℝ) (b : 
       productAxialDerivFromH2_axialLiftH2, axialDerivFromH2_apply,
       phaseAxialFieldL2, complexifyProductR3L2_realPartL2,
       show axialLiftL2 K (axialMultiplier K • transverseH2Embedding b) =
-        axialMultiplier K • axialLiftL2 K b.1.1 from map_smul _ _ _]
+        axialMultiplier K • axialLiftL2 K b.val.1 from map_smul _ _ _]
 
 /-- Every derivative of a nonzero axial mode obeys the same half-norm law as
 the field itself. Thus the full real gradient has exactly half the squared

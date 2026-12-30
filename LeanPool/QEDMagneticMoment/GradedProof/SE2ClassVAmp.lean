@@ -55,23 +55,23 @@ def ps4 (t : Fin 4) : PS4 := ⟨t, ⟨0, by rw [k_gggg_slots]; norm_num⟩⟩
 
 /-- The flavoring with the open line of flavour `0` and the loop `2, 3` of flavour `f`. -/
 def flavSE (f : Fin 3) : Flavoring kindsGggg :=
-  ⟨fun t => if 2 ≤ t.1.val then f else 0, fun t h => absurd (k_gggg_gauge t.1) h⟩
+  ⟨fun t => if 2 ≤ t.val.val then f else 0, fun t h => absurd (k_gggg_gauge t.val) h⟩
 
-theorem flavSE_apply (f : Fin 3) : (flavSE f).1 (fv4 0) = 0 ∧ (flavSE f).1 (fv4 1) = 0 ∧
-    (flavSE f).1 (fv4 2) = f ∧ (flavSE f).1 (fv4 3) = f := by
+theorem flavSE_apply (f : Fin 3) : (flavSE f).val (fv4 0) = 0 ∧ (flavSE f).val (fv4 1) = 0 ∧
+    (flavSE f).val (fv4 2) = f ∧ (flavSE f).val (fv4 3) = f := by
   simp [flavSE, fv4]
 
 theorem preserves_flavSE : ∀ f : Fin 3, Preserves repV (flavSE f) := by
   unfold Preserves
   decide +kernel
 
-theorem fermionPerm_repV : repV.1.1 (.inl 0) = .inr (fv4 1) ∧
-    repV.1.1 (.inr (fv4 1)) = .inr (fv4 0) ∧ repV.1.1 (.inr (fv4 3)) = .inr (fv4 2) := by
+theorem fermionPerm_repV : repV.val.1 (.inl 0) = .inr (fv4 1) ∧
+    repV.val.1 (.inr (fv4 1)) = .inr (fv4 0) ∧ repV.val.1 (.inr (fv4 3)) = .inr (fv4 2) := by
   decide +kernel
 
 /-- **The preserved flavorings**: the open line has flavour `0`, the loop one flavour. -/
 theorem preserves_iff_V (φ : Flavoring kindsGggg) :
-    Preserves repV φ ↔ φ = flavSE (φ.1 (fv4 2)) := by
+    Preserves repV φ ↔ φ = flavSE (φ.val (fv4 2)) := by
   refine ⟨fun hφ => ?_, fun h => h ▸ preserves_flavSE _⟩
   obtain ⟨s0, s1, s3⟩ := fermionPerm_repV
   have h0 := hφ (.inl 0)
@@ -84,7 +84,7 @@ theorem preserves_iff_V (φ : Flavoring kindsGggg) :
   apply Subtype.ext
   funext t
   obtain ⟨j, hj⟩ := t
-  change φ.1 (fv4 j) = (flavSE (φ.1 (fv4 2))).1 (fv4 j)
+  change φ.val (fv4 j) = (flavSE (φ.val (fv4 2))).val (fv4 j)
   fin_cases j
   · exact (h1.trans h0).trans (flavSE_apply _).1.symm
   · exact h0.trans (flavSE_apply _).2.1.symm
@@ -96,20 +96,20 @@ theorem sum_preserves_V {M : Type*} [AddCommMonoid M]
     [DecidablePred (Preserves repV)] (F : Flavoring kindsGggg → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring kindsGggg)).filter (Preserves repV), F φ =
       ∑ f : Fin 3, F (flavSE f) :=
-  Finset.sum_nbij' (fun φ => φ.1 (fv4 2)) flavSE (fun _ _ => Finset.mem_univ _)
+  Finset.sum_nbij' (fun φ => φ.val (fv4 2)) flavSE (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, preserves_flavSE f⟩)
     (fun φ hφ => ((preserves_iff_V φ).mp (Finset.mem_filter.mp hφ).2).symm)
     (fun f _ => (flavSE_apply f).2.2.1)
     (fun φ hφ => by rw [← (preserves_iff_V φ).mp (Finset.mem_filter.mp hφ).2])
 
-theorem repV_pow_six : repV.1.1 ^ 6 = 1 := by decide +kernel
+theorem repV_pow_six : repV.val.1 ^ 6 = 1 := by decide +kernel
 
-theorem not_sameCycle_ext_loop_V : ¬ Equiv.Perm.SameCycle repV.1.1 (.inl 0) (.inr (fv4 2)) := by
+theorem not_sameCycle_ext_loop_V : ¬ Equiv.Perm.SameCycle repV.val.1 (.inl 0) (.inr (fv4 2)) := by
   rw [QED.TwoLoop.NestedVP.sameCycle_iff_of_pow (by norm_num) repV_pow_six]
   decide +kernel
 
-theorem sameCycle_ext_or_loop_V : ∀ x : Fin 1 ⊕ FV4, Equiv.Perm.SameCycle repV.1.1 x (.inl 0) ∨
-    Equiv.Perm.SameCycle repV.1.1 x (.inr (fv4 2)) := by
+theorem sameCycle_ext_or_loop_V : ∀ x : Fin 1 ⊕ FV4, Equiv.Perm.SameCycle repV.val.1 x (.inl 0) ∨
+    Equiv.Perm.SameCycle repV.val.1 x (.inr (fv4 2)) := by
   simp only [QED.TwoLoop.NestedVP.sameCycle_iff_of_pow (by norm_num : 0 < 6) repV_pow_six]
   decide +kernel
 
@@ -132,9 +132,9 @@ open scoped Classical in
 theorem loopWeight_flavSE (P : Params) (f : Fin 3) :
     loopWeight P repV (flavSE f) = P.loopCoeff f := by
   rw [loopWeight, Fintype.prod_eq_single loopSE fun q hq => absurd (eq_loopSE q) hq]
-  have hq : (Quotient.mk _ loopSE.1.out : Quotient (Equiv.Perm.SameCycle.setoid repV.1.1)) =
+  have hq : (Quotient.mk _ loopSE.val.out : Quotient (Equiv.Perm.SameCycle.setoid repV.val.1)) =
       Quotient.mk _ (.inr (fv4 2)) := Quotient.out_eq _
-  have hsc : Equiv.Perm.SameCycle repV.1.1 loopSE.1.out (.inr (fv4 2)) := Quotient.exact hq
+  have hsc : Equiv.Perm.SameCycle repV.val.1 loopSE.val.out (.inr (fv4 2)) := Quotient.exact hq
   rw [QED.TwoLoop.Relabel.fermionFlavor_eq_of_sameCycle (preserves_flavSE f) hsc]
   simp only [fermionFlavor, (flavSE_apply f).2.2.1]
 
@@ -162,7 +162,7 @@ theorem sum_ps4 {R M : Type*} [Fintype R] [AddCommMonoid M] (g : (PS4 → R) →
         funext s
         obtain ⟨j, b⟩ := s
         fin_cases j <;>
-        · have hb : b = ⟨0, by decide⟩ := Fin.ext (Nat.lt_one_iff.mp b.2)
+        · have hb : b = ⟨0, by decide⟩ := Fin.ext (Nat.lt_one_iff.mp b.isLt)
           subst hb
           rfl }
   exact (e.sum_comp g).symm
@@ -173,7 +173,7 @@ def spinEquiv4 :
     (Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4) ≃
       (FV4 → Fin 4) × (FV4 → Fin 4) where
   toFun := fun ⟨a2, b3, a3, b2, a0, b1, a1, b0⟩ =>
-    (fun t => ![a0, a1, a2, a3] t.1, fun t => ![b0, b1, b2, b3] t.1)
+    (fun t => ![a0, a1, a2, a3] t.val, fun t => ![b0, b1, b2, b3] t.val)
   invFun p := (p.1 (fv4 2), p.2 (fv4 3), p.1 (fv4 3), p.2 (fv4 2), p.1 (fv4 0), p.2 (fv4 1),
     p.1 (fv4 1), p.2 (fv4 0))
   left_inv x := by
@@ -243,8 +243,8 @@ theorem v_photonLine_cases : ∀ g : PhotonLine repV, g = vg1 ∨ g = vg2 := by 
 
 theorem v_ne : vf1 ≠ vf2 ∧ vf1 ≠ vf3 ∧ vf2 ≠ vf3 ∧ vg1 ≠ vg2 := by decide +kernel
 
-theorem v_tails : vf1.1 = fv4 1 ∧ vf2.1 = fv4 2 ∧ vf3.1 = fv4 3 ∧ vf1.tail = fv4 0 ∧
-    vf2.tail = fv4 3 ∧ vf3.tail = fv4 2 ∧ vg1.1 = ps4 0 ∧ vg2.1 = ps4 1 ∧ vg1.head = ps4 2 ∧
+theorem v_tails : vf1.val = fv4 1 ∧ vf2.val = fv4 2 ∧ vf3.val = fv4 3 ∧ vf1.tail = fv4 0 ∧
+    vf2.tail = fv4 3 ∧ vf3.tail = fv4 2 ∧ vg1.val = ps4 0 ∧ vg2.val = ps4 1 ∧ vg1.head = ps4 2 ∧
     vg2.head = ps4 3 := by
   decide +kernel
 
@@ -259,10 +259,10 @@ theorem ps4_eval {R : Type*} (l0 l1 l2 l3 : R) :
       ![l0, l1, l2, l3] (ps4 2).1 = l2 ∧ ![l0, l1, l2, l3] (ps4 3).1 = l3 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-theorem repV_inl : ∀ (i : Fin 1) (t : FV4), repV.1.1 (.inl i) = .inr t ↔ t = fv4 1 := by
+theorem repV_inl : ∀ (i : Fin 1) (t : FV4), repV.val.1 (.inl i) = .inr t ↔ t = fv4 1 := by
   decide +kernel
 
-theorem repV_inr_inl : ∀ (t : FV4) (i : Fin 1), repV.1.1 (.inr t) = .inl i ↔ t = fv4 0 := by
+theorem repV_inr_inl : ∀ (t : FV4) (i : Fin 1), repV.val.1 (.inr t) = .inl i ↔ t = fv4 0 := by
   decide +kernel
 
 /-- **The amplitude** (T₇) of `repV` for the loop flavour `f`, at arbitrary line momenta: the

@@ -43,7 +43,7 @@ theorem norm_complexSourceMap_le_sqrt_two : ‖complexSourceMap hm U‖ ≤ Real
 
 theorem complexSourceMap_ofReal_test (u : SourceTestSpace hm U) :
     complexSourceMap hm U
-      (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U)) = timeZeroL2 hm u.1 := by
+      (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U)) = timeZeroL2 hm u.val := by
   erw [complexSourceMap, Gaussian.sourceMap_ofReal, sourceEmbedding_coe]
 
 variable {U} {V : Set (EuclideanSpace ℝ (Fin 3))} (hUV : U ⊆ V)

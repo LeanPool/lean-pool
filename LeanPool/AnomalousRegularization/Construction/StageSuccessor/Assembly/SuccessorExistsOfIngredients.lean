@@ -81,15 +81,15 @@ def sourceTransferredFlux (G : GenStage D hr Dm b j₀) (P : ProvParams) (Mn : S
     (p : OddSlot) (c : StageCtx D b j₀ (G.level - 1) p) (s : SuccSource G)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) : Vec 2 := by
   classical
-  exact if IsAdmissibleChain D b j₀ (G.level - 1) p.1
-      (c.1.recenter D (D.eps (G.level - 1 - 1) • X)) then
+  exact if IsAdmissibleChain D b j₀ (G.level - 1) p.val
+      (c.val.recenter D (D.eps (G.level - 1 - 1) • X)) then
     if s.IsDiag then
       (s.lam G.level Mn.η0 * (D.κ (G.level - 1) * D.eps (G.level - 1) ^ (d - 2))⁻¹) •
         fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
-          Mn.N Mn.p Mn.anchor Cc0 t (c.1.recenter D (D.eps (G.level - 1 - 1) • X)) z) d I 0
-    else transferAt D G.level p.1 (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
+          Mn.N Mn.p Mn.anchor Cc0 t (c.val.recenter D (D.eps (G.level - 1 - 1) • X)) z) d I 0
+    else transferAt D G.level p.val (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
       (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (Cc s)) t
-      (c.1.recenter D (D.eps (G.level - 1 - 1) • X)) z d I
+      (c.val.recenter D (D.eps (G.level - 1 - 1) • X)) z d I
   else 0
 
 /-- Witnesses of the actual lift clauses with periodic, correctly supported coefficient fields.

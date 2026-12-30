@@ -22,9 +22,9 @@ and `u` is an absolute renormalized solution for `(B, λ, ℒ)` (Definition
 `defsol`), in the Dirichlet problem with some trace `g`, in the Neumann problem without one. The
 problem `P` is an argument, and the hypothesis on `u` is the solution notion of `P`.
 
-The objects of Definition `defsol` that the clauses read — `Du`, `ũ` of (R2) and the capacitary
+The objects of Definition `defsol` that the clauses read — `Du`, `u~` of (R2) and the capacitary
 decomposition `λ = λ_d + λ_c⁺ − λ_c⁻` — are quantified over: every weak gradient `G` of `u`
-(`u ∈ W^{1,1}(Ω)` by (R1)), every function `ũ` with the property of (R2), and the decomposition.
+(`u ∈ W^{1,1}(Ω)` by (R1)), every function `u~` with the property of (R2), and the decomposition.
 `e = B(x, Du) · Du`.
 
 * (i) One `C_u` for all `N ≥ 1` and `t > 0`:
@@ -41,8 +41,8 @@ decomposition `λ = λ_d + λ_c⁺ − λ_c⁻` — are quantified over: every w
   `λ_c^{-1} = λ_c⁻`. Each identity states the integrability of its Lebesgue integrands and the
   `λ_d`-integrability of its diffuse integrand. `Dφ` is the classical gradient; `D[h(u)φ]` the
   gradient of the Sobolev class.
-* (iii) In the Neumann problem: `λ(closure Ω) + ℒ(1) = 0`, and `u + c̃` is an absolute
-  renormalized solution for `(B, λ, ℒ)` for every `c̃ ∈ ℝ`.
+* (iii) In the Neumann problem: `λ(closure Ω) + ℒ(1) = 0`, and `u + c~` is an absolute
+  renormalized solution for `(B, λ, ℒ)` for every `c~ ∈ ℝ`.
 -/
 
 @[expose] public section

@@ -63,7 +63,7 @@ theorem exists_small {V : Set I} (hV : V ∈ 𝓝 (0 : I)) : ∃ ε : I, 0 < ε 
     have h₂ : (t : ℝ) ≤ δ / 2 := h₁.trans (min_le_left _ _)
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
     change |(t : ℝ) - 0| < δ
-    rw [sub_zero, abs_of_nonneg t.2.1]
+    rw [sub_zero, abs_of_nonneg t.property.1]
     linarith
 
 variable {X : Set S}
@@ -76,7 +76,7 @@ theorem collarInv_continuousWithinAt (hinj : InjOn h {p | 0 < p.2})
   rw [ContinuousWithinAt, collarInv_apply hinj hp₀]
   have hp₀' : (0 : I) < p₀.2 := hp₀
   have hp₀r : (0 : ℝ) < p₀.2 := hp₀'
-  let ε : I := ⟨(p₀.2 : ℝ) / 2, by positivity, by have := p₀.2.2.2; linarith⟩
+  let ε : I := ⟨(p₀.2 : ℝ) / 2, by positivity, by have := p₀.2.property.2; linarith⟩
   have hε : ε < p₀.2 := by
     change (p₀.2 : ℝ) / 2 < p₀.2
     linarith

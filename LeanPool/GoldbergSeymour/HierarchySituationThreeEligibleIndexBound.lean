@@ -1016,33 +1016,26 @@ private theorem helper_elementary_3419.{u_1, u_2} :
 theorem HierarchySituationThreeEligibleIndexBound {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (phi : PartialEdgeColoring E k)
-    (ett : ExtendedTashkinovTree G k e0 input T phi)
-    (base : HierarchyBase ett phi)
+    (input : PartialEdgeColoring E k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
     (C : HierarchyCounterexample base)
-    (ctx : HierarchyMinimumCounterexampleContext
-      G k e0 input T phi ett base C)
+    (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C)
     (hpathLower : 2 ≤ HierarchyPathNumber C.hierarchy)
-    (hpathUpper :
-      HierarchyPathNumber C.hierarchy < HierarchyFullTailLength C)
+    (hpathUpper : HierarchyPathNumber C.hierarchy < HierarchyFullTailLength C)
     (hvertexMissing : ∀ (mu : PartialEdgeColoring E k),
       IsProperEdgeColoring G mu → IsOneEdgeUncolored mu e0 →
         ∀ v : V, (MissingColors G mu v).Nonempty) :
-    ∀ i ∈ HierarchyEligibleCommonMissingIndices
-        G k e0 input T phi ett base C ctx,
+    ∀ i ∈ HierarchyEligibleCommonMissingIndices G k e0 input T phi ett base C ctx,
       i < HierarchyPathNumber C.hierarchy := by
   classical
-  have shortening (hlast : HierarchyFullTailLength C - 1 ∈
-      HierarchyEligibleCommonMissingIndices
+  have shortening (hlast : HierarchyFullTailLength C - 1 ∈ HierarchyEligibleCommonMissingIndices
         G k e0 input T phi ett base C ctx) : False := by
     exact helper_shortening_124 G k e0 input T phi ett base C ctx hpathLower hpathUpper hlast
   classical
   have componentData (psi : PartialEdgeColoring E k) (a b : Fin k)
       (hne : a ≠ b) (hproper : IsProperEdgeColoring G psi)
       (B : Finset V) (helem : ColoredVertexSetElementary G psi B)
-      (u v w : V) (hu : u ∈ B) (hv : v ∈ B) (huv : u ≠ v)
-      (hwu : w ≠ u) (hwv : w ≠ v)
+      (u v w : V) (hu : u ∈ B) (hv : v ∈ B) (huv : u ≠ v) (hwu : w ≠ u) (hwv : w ≠ v)
       (hau : a ∈ MissingColors G psi u) (hbv : b ∈ MissingColors G psi v)
       (hw : a ∈ MissingColors G psi w ∨ b ∈ MissingColors G psi w)
       (hsame : TwoColorComponent G psi a b (Sum.inl u) =
@@ -1050,20 +1043,17 @@ theorem HierarchySituationThreeEligibleIndexBound {V E : Type*}
       Disjoint (TwoColorComponent G psi a b (Sum.inl w))
           (TwoColorComponent G psi a b (Sum.inl u)) ∧
         TwoColorPathComponent G psi a b (Sum.inl w) ∧
-        (∀ x ∈ B,
-          MissingColors G (TwoColorComponentSwap G psi a b (Sum.inl w)) x =
+        (∀ x ∈ B, MissingColors G (TwoColorComponentSwap G psi a b (Sum.inl w)) x =
             MissingColors G psi x) := by
     exact P2905_T2_ElementaryTerminalComponent G psi a b hne hproper
       B helem u v w hu hv hwu hwv hau hbv hw hsame
   classical
   open scoped Sym2 in
-    have trans {X Y Z : TreeSequence G e0}
-        (hXY : TreeSequenceInitialSegment X Y)
+    have trans {X Y Z : TreeSequence G e0} (hXY : TreeSequenceInitialSegment X Y)
         (hYZ : TreeSequenceInitialSegment Y Z) :
         TreeSequenceInitialSegment X Z := by
       exact SharedFacts.ShorteningTransport.trans (@G) (@e0) (@hXY) (@hYZ)
-    have common {X Y Z : TreeSequence G e0}
-        (hXZ : TreeSequenceInitialSegment X Z)
+    have common {X Y Z : TreeSequence G e0} (hXZ : TreeSequenceInitialSegment X Z)
         (hYZ : TreeSequenceInitialSegment Y Z) (hXY : X.length ≤ Y.length) :
         TreeSequenceInitialSegment X Y := by
       exact hYZ.of_common_extension hXZ hXY
@@ -1118,8 +1108,7 @@ theorem HierarchySituationThreeEligibleIndexBound {V E : Type*}
         c ∈ MissingColors G psi (T.vertex (HierarchyFirstMissingPosition psi T c)) := by
       exact TreeSequenceFirstMissingPositionMem hlt
     have firstAt (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
-        (c : Fin k) (j : Fin (B.length + 1))
-        (hc : c ∈ MissingColors G R.coloring (B.vertex j)) :
+        (c : Fin k) (j : Fin (B.length + 1)) (hc : c ∈ MissingColors G R.coloring (B.vertex j)) :
         (HierarchyFirstMissingPosition R.coloring T c).val = j.val := by
       exact TreeSequenceFirstMissingPositionEqCast hBT (elementary R) hc
     have stageSwitch := P2963_T1_TerminalKempeStageSwitch G k e0 input T phi ett base C ctx
@@ -1134,8 +1123,7 @@ theorem HierarchySituationThreeEligibleIndexBound {V E : Type*}
       exact SharedFacts.OutsideAdvancement.lastData (@G) (@k) (@e0) (@input) (@T) (@phi)
           (@ett) (@base) (@C) (@ctx)
           (@R)
-    have gammaTransport
-        (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
+    have gammaTransport (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
         (eta : Fin k)
         (heta : eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy
           (Fin.last R.counterexample.hierarchy.dividerCount)) :

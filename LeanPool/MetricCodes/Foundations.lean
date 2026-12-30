@@ -1515,13 +1515,8 @@ theorem layerUp_matrix_rank {k : ℕ} (hk : 2 * k < n) :
       (LinearMap.toMatrix' (layerUp n k)).mulVecLin =
         layerUp n k := by
     simpa only [Matrix.toLin'_apply'] using
-      Matrix.toLin'_toMatrix' (layerUp n k)
-  change
-    Module.finrank ℝ
-      (LinearMap.range
-        (LinearMap.toMatrix' (layerUp n k)).mulVecLin) =
-      n.choose k
-  rw [hlin]
+      LinearMap.mulVecLin_toMatrix' (layerUp n k)
+  rw [← Matrix.finrank_range_mulVecLin, hlin]
   exact hrange
 
 theorem layerDown_matrix_rank {k : ℕ} (hk : 2 * k < n) :
@@ -1545,16 +1540,11 @@ theorem layerDown_surjective {k : ℕ} (hk : 2 * k < n) :
       (LinearMap.toMatrix' (layerDown n k)).mulVecLin =
         layerDown n k := by
     simpa only [Matrix.toLin'_apply'] using
-      Matrix.toLin'_toMatrix' (layerDown n k)
+      LinearMap.mulVecLin_toMatrix' (layerDown n k)
   calc
     Module.finrank ℝ (LinearMap.range (layerDown n k)) =
         (LinearMap.toMatrix' (layerDown n k)).rank := by
-      change
-        Module.finrank ℝ (LinearMap.range (layerDown n k)) =
-          Module.finrank ℝ
-            (LinearMap.range
-              (LinearMap.toMatrix' (layerDown n k)).mulVecLin)
-      rw [hlin]
+      rw [← Matrix.finrank_range_mulVecLin, hlin]
     _ = n.choose k := layerDown_matrix_rank hk
 
 theorem finrank_ker_layerDown {k : ℕ} (hk : 2 * k < n) :
@@ -1929,7 +1919,7 @@ theorem harmonicBasisFunction_isHarmonic
   have hcoef : WithLp.ofLp b.val = g := by
     have h := congrArg
       (fun z : EuclideanLayer n k => WithLp.ofLp z) heq.symm
-    simpa only [LinearEquiv.coe_coe, WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe,
+    simpa only [LinearEquiv.coe_toLinearMap, WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe,
       Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm, WithLp.addEquiv_symm_apply] using h
   change IsHarmonic k (layerExtend (WithLp.ofLp b.val))
   apply (mem_harmonicLayer_iff (WithLp.ofLp b.val)).mp

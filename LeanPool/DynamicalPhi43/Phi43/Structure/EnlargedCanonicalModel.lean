@@ -106,40 +106,40 @@ private theorem phi43Source_degree_bounds (κ : Kappa) {j : Symbol}
   · subst j
     dsimp [homogeneity, gamma]
     constructor
-    · linarith [κ.2.1, κ.2.2]
-    · constructor <;> linarith [κ.2.1, κ.2.2]
+    · linarith [κ.property.1, κ.property.2]
+    · constructor <;> linarith [κ.property.1, κ.property.2]
   · subst j
     dsimp [homogeneity, gamma]
     constructor
-    · linarith [κ.2.1, κ.2.2]
-    · constructor <;> linarith [κ.2.1, κ.2.2]
+    · linarith [κ.property.1, κ.property.2]
+    · constructor <;> linarith [κ.property.1, κ.property.2]
   · subst j
     dsimp [homogeneity, gamma]
     constructor
-    · linarith [κ.2.1, κ.2.2]
-    · constructor <;> linarith [κ.2.1, κ.2.2]
+    · linarith [κ.property.1, κ.property.2]
+    · constructor <;> linarith [κ.property.1, κ.property.2]
 
 private theorem phi43PlantSource_degree_bounds (κ : Kappa) (τ : Phi43PlantSource) :
     -2 < homogeneity κ τ.symbol ∧ homogeneity κ τ.symbol < gamma κ ∧
       homogeneity κ τ.symbol < 1 := by
   cases τ <;> simp only [Phi43PlantSource.symbol, homogeneity, gamma] <;>
     constructor
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
-  · linarith [κ.2.1, κ.2.2]
-  · constructor <;> linarith [κ.2.1, κ.2.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
+  · linarith [κ.property.1, κ.property.2]
+  · constructor <;> linarith [κ.property.1, κ.property.2]
 
 private theorem phi43Source_or_plant_degree_bounds (κ : Kappa) {j : Symbol}
     (hj : (Pi.single j 1 : Symbol → ℝ) ∈ phi43SourceSectorSpace ∨

@@ -266,11 +266,11 @@ theorem side_manifold [ConnectedSpace S] (hS : IsSurface S) {T Z C D : Set S} (h
     rcases hN₁s y hy.1 with h | h
     · exact h.1
     · exact hCT h
-  let ρ : P → T := fun y => ⟨ψ y, hPT y y.2⟩
+  let ρ : P → T := fun y => ⟨ψ y, hPT y y.property⟩
   have hρ : IsOpenEmbedding ρ := by
-    have c1 : Continuous ρ := (hc.comp continuous_subtype_val).subtype_mk _
+    have c1 : Continuous ρ := (hc.comp continuous_subtypeVal).subtype_mk _
     have i1 : Function.Injective ρ := fun a b he =>
-      Subtype.ext (hinj a.2.1 b.2.1 (congrArg Subtype.val he))
+      Subtype.ext (hinj a.property.1 b.property.1 (congrArg Subtype.val he))
     refine (IsOpenEmbedding.of_continuous_injective_isOpenMap c1 i1 ?_)
     intro U hU
     obtain ⟨U', hU', rfl⟩ := isOpen_induced_iff.mp hU
@@ -279,20 +279,20 @@ theorem side_manifold [ConnectedSpace S] (hS : IsSurface S) {T Z C D : Set S} (h
       ext t
       constructor
       · rintro ⟨y, hy, rfl⟩
-        refine ⟨y.2.2, ?_⟩
+        refine ⟨y.property.2, ?_⟩
         rintro ⟨y', hy', he⟩
-        rcases hWN y' (he.symm ▸ y.2.2) with h | h
-        · have : y' = y.1 := hinj h y.2.1 he
-          exact hy' (.inl ⟨this ▸ hy, this ▸ y.2⟩)
+        rcases hWN y' (he.symm ▸ y.property.2) with h | h
+        · have : y' = y.val := hinj h y.property.1 he
+          exact hy' (.inl ⟨this ▸ hy, this ▸ y.property⟩)
         · exact hy' (.inr h)
       · rintro ⟨h3, h4⟩
-        obtain ⟨y, hy, he⟩ := hTW t.1 t.2 h3
+        obtain ⟨y, hy, he⟩ := hTW t.val t.property h3
         have hyP : y ∈ P := ⟨hy, by rw [mem_preimage, he]; exact h3⟩
         by_cases hyU : y ∈ U'
         · exact ⟨⟨y, hyP⟩, hyU, Subtype.ext he⟩
         · exact absurd ⟨y, fun h => h.elim (fun h' => hyU h'.1) (fun h' => hNd y hy h'), he⟩ h4
     rw [this]
-    exact (hWo.inter (hcl _ hc').isOpen_compl).preimage continuous_subtype_val
+    exact (hWo.inter (hcl _ hc').isOpen_compl).preimage continuous_subtypeVal
   obtain ⟨y, hy, rfl⟩ := hex₁ x hx
   have hyP : y ∈ P := ⟨hy, hCW hx⟩
   have hyC : y ∈ ψ ⁻¹' C := hx

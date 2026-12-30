@@ -398,7 +398,7 @@ theorem forcingPath_zero_of_source_zero (k : Frequency) (p : P) (Y : Plane)
         (p, Y) := by
     apply pathFamily_congr_slice
     intro s
-    simp only [forcingAlong, hf s s.2, map_zero]
+    simp only [forcingAlong, hf s s.property, map_zero]
   rw [h]
   ext t
   rw [SmoothPathFamily.pathFamily_apply _ _ continuous_const]
@@ -694,7 +694,7 @@ noncomputable def firstDescent {W : Type} (f : Plane → W) (hf : LatticePeriodi
 theorem firstDescent_periodic {W : Type} (f : Plane → W) (hf : LatticePeriodic f)
     (z : UnitAddCircle) : Function.Periodic (firstDescent f hf z) 1 := by
   intro y
-  refine Quotient.inductionOn' z (fun x => ?_)
+  refine Quotient.inductionOn z (fun x => ?_)
   change f (x, y + 1) = f (x, y)
   exact latticePeriodic_second hf x y
 
@@ -1008,7 +1008,7 @@ theorem LinearData.anchoredSolve_jets_le_polynomial
     (d.forcingAlong_contDiffOn g k hB hf) ⟨hp, mem_univ _⟩
     rate W hμ hW hdW henergy hC hS hK hw hslot m N hAj _ hfj n hn t
   intro j _
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  simp only [iteratedFDeriv_fun_zero, norm_zero]
   have hS0 : 0 ≤ S := zero_le_one.trans hS
   have hK0 : 0 ≤ K := zero_le_one.trans hK
   exact mul_nonneg (mul_nonneg (mul_nonneg hw hK0) (pow_nonneg hS0 m)) (hW a).le

@@ -227,8 +227,7 @@ private theorem corrected_source_squared_decay_bounds (d : ℕ)
   -- assemble
   exact ⟨hxsq, hysq⟩
 /-- **The corrected three-channel pricing of the entry-slot source.** -/
-theorem corrected_source_pricing (d : ℕ) (hd : 2 ≤ d)
-    {Cpre Mabs L Csub Msc delta conv K R : ℝ}
+theorem corrected_source_pricing (d : ℕ) (hd : 2 ≤ d) {Cpre Mabs L Csub Msc delta conv K R : ℝ}
     (hCpre : 0 ≤ Cpre) (hM0 : 0 ≤ Mabs)
     (hCsub : 0 ≤ Csub) (hMsc : 0 ≤ Msc) (hdelta : 0 ≤ delta)
     (hconv : 0 ≤ conv) (hR : 1 ≤ R)
@@ -237,24 +236,18 @@ theorem corrected_source_pricing (d : ℕ) (hd : 2 ≤ d)
     {ns n m : ℕ} (hm : ns ≤ m) (hmn : m ≤ n)
     {Delta : ℤ} (hD0 : 0 ≤ Delta)
     (hDrate : beta2 * ((n - ns : ℕ) : ℝ) ≤ (1 / 2 : ℝ) * (Delta : ℝ)) :
-    3 * weakCoefficient d Cpre *
-      weakSourceGroupSummed Mabs L (contrastRho g)
+    3 * weakCoefficient d Cpre * weakSourceGroupSummed Mabs L (contrastRho g)
         (slotVsumSharp d Csub Msc delta (n - m))
         (conv * slotSourceSeq d Csub Msc delta (n - m) 0)
         (Real.sqrt 2 * Real.sqrt (L + 1) *
-            Response.profileBadMajorantAt 4 (R ^ 4 * badMomentMajorant K Delta)
-              (R / 2) R +
-          Real.sqrt 2 *
-              (3 : ℝ) ^ (-((1 - contrastRho g) / 2) * ((n - ns : ℕ) : ℝ)) *
+            Response.profileBadMajorantAt 4 (R ^ 4 * badMomentMajorant K Delta) (R / 2) R +
+          Real.sqrt 2 * (3 : ℝ) ^ (-((1 - contrastRho g) / 2) * ((n - ns : ℕ) : ℝ)) *
             Real.sqrt (L + 1)) ^ 2 ≤
-      1 * (3 : ℝ) ^ (-(1 * (m : ℝ))) +
-        (1 + 6 * weakCoefficient d Cpre *
-            weakSourceGroupSummed Mabs L (contrastRho g)
-              (vsumSourceConstant d Csub Msc delta)
+      1 * (3 : ℝ) ^ (-(1 * (m : ℝ))) + (1 + 6 * weakCoefficient d Cpre *
+            weakSourceGroupSummed Mabs L (contrastRho g) (vsumSourceConstant d Csub Msc delta)
               (conv * vsumSourceConstant d Csub Msc delta) 0 ^ 2) *
           (3 : ℝ) ^ (-(1 * ((n - m : ℕ) : ℝ))) +
-        (1 + 6 * weakCoefficient d Cpre *
-            weakSourceGroupSummed Mabs L (contrastRho g) 0 0
+        (1 + 6 * weakCoefficient d Cpre * weakSourceGroupSummed Mabs L (contrastRho g) 0 0
               (badSourceLegConstantAtLevel L K R) ^ 2 *
             (3 : ℝ) ^ (2 * beta2 * (ns : ℝ))) *
           (3 : ℝ) ^ (-(2 * beta2 * (n : ℝ))) := by
@@ -263,11 +256,9 @@ theorem corrected_source_pricing (d : ℕ) (hd : 2 ≤ d)
   have hsL : (0 : ℝ) ≤ Real.sqrt L := Real.sqrt_nonneg _
   have hsL1 : (0 : ℝ) ≤ Real.sqrt (L + 1) := Real.sqrt_nonneg _
   have hs2 : (0 : ℝ) ≤ Real.sqrt 2 := Real.sqrt_nonneg _
-  have ha1 : (0 : ℝ) ≤ 16 * Mabs * Real.sqrt L :=
-    mul_nonneg (by linarith only [hM0]) hsL
+  have ha1 : (0 : ℝ) ≤ 16 * Mabs * Real.sqrt L := mul_nonneg (by linarith only [hM0]) hsL
   have ha2 : (0 : ℝ) ≤ Response.constantSeminormCoefficient * Mabs * Real.sqrt 7 :=
-    mul_nonneg (mul_nonneg constantSeminormCoefficient_nonneg hM0)
-      (Real.sqrt_nonneg _)
+    mul_nonneg (mul_nonneg constantSeminormCoefficient_nonneg hM0) (Real.sqrt_nonneg _)
   have hden : (0 : ℝ) < 2 * ((1 - contrastRho g) / 2) := by
     linarith only [hrho1]
   have ha3 : (0 : ℝ) ≤ 16 * Mabs / (2 * ((1 - contrastRho g) / 2)) :=
@@ -389,9 +380,7 @@ theorem corrected_source_pricing (d : ℕ) (hd : 2 ≤ d)
           (Real.sqrt 2 * Real.sqrt (L + 1) *
               Response.profileBadMajorantAt 4 (R ^ 4 * badMomentMajorant K Delta)
                 (R / 2) R +
-            Real.sqrt 2 *
-                (3 : ℝ) ^ (-((1 - contrastRho g) / 2) *
-                  ((n - ns : ℕ) : ℝ)) *
+            Real.sqrt 2 * (3 : ℝ) ^ (-((1 - contrastRho g) / 2) * ((n - ns : ℕ) : ℝ)) *
               Real.sqrt (L + 1))) ^ 2 ≤
       6 * weakCoefficient d Cpre * X ^ 2 *
           (3 : ℝ) ^ (-(1 * ((n - m : ℕ) : ℝ))) +

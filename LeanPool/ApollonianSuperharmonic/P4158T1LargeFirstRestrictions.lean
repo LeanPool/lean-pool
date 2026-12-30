@@ -72,7 +72,7 @@ private theorem hATU :
       exact
         ∀ (P : FordFareyParameter), (ProperBandQuadruple (FordRecursiveQuadruple P)) → (∀ (C0 :
             BandCircle), ∀ (Ci : BandCircle), (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) =
-            C0.1.1) → ((FordRecursiveQuadruple P (1 : Fin (4 : ℕ)) = Ci.1.1) → (∀ (T :
+            C0.val.val) → ((FordRecursiveQuadruple P (1 : Fin (4 : ℕ)) = Ci.val.val) → (∀ (T :
             ProtoTile), ∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool →
             PartialOdometer), (BandPrototile (FordRecursiveQuadruple P (0 : Fin (4 : ℕ))) T) →
             ((∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), FootprintVertices (S i s) ⊆ FootprintVertices T)
@@ -86,7 +86,7 @@ private theorem hATU :
             + (1 : Fin (3 : ℕ))).succ))).1))) → (
         let U := S 0 false
         let g := gS 0 false
-        (TileOdometer Ci.1.1 U g) → (AncestorTile Ci.1.1 C0.1.1 U T))))))) ) := by
+        (TileOdometer Ci.val.val U g) → (AncestorTile Ci.val.val C0.val.val U T))))))) ) := by
   classical
   intro P hq C0 Ci hC0 hCi T S gS hbandT hfoot hcent U g hUg
   unfold AncestorTile
@@ -104,7 +104,7 @@ private theorem hATV :
       exact
         ∀ (P : FordFareyParameter), (ProperBandQuadruple (FordRecursiveQuadruple P)) → (∀ (C0 :
             BandCircle), ∀ (Ci : BandCircle), (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) =
-            C0.1.1) → ((FordRecursiveQuadruple P (1 : Fin (4 : ℕ)) = Ci.1.1) → (∀ (T' :
+            C0.val.val) → ((FordRecursiveQuadruple P (1 : Fin (4 : ℕ)) = Ci.val.val) → (∀ (T' :
             ProtoTile), ∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (kS : Fin (3 : ℕ) → Bool →
             PartialOdometer), (BandPrototile (FordRecursiveQuadruple P (0 : Fin (4 : ℕ))) T') →
             ((∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), FootprintVertices (S' i s) ⊆ FootprintVertices
@@ -118,7 +118,7 @@ private theorem hATV :
             (FordRecursiveQuadruple P (i + (1 : Fin (3 : ℕ))).succ))).1))) → (
         let V := S' 0 true
         let k := kS 0 true
-        (TileOdometer Ci.1.1 V k) → (AncestorTile Ci.1.1 C0.1.1 V T'))))))) ) := by
+        (TileOdometer Ci.val.val V k) → (AncestorTile Ci.val.val C0.val.val V T'))))))) ) := by
   classical
   intro P hq C0 Ci hC0 hCi T' S' kS hbandT' hfoot' hcent' V k hVk
   unfold AncestorTile
@@ -135,19 +135,20 @@ private theorem hAncU :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T : ProtoTile), ∀ (h :
-            PartialOdometer), (TileOdometer C0.1.1 T h) → (∀ (S : Fin (3 : ℕ) → Bool →
+            (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) = C0.val.val) → (∀ (T : ProtoTile), ∀ (h :
+            PartialOdometer), (TileOdometer C0.val.val T h) → (∀ (S : Fin (3 : ℕ) → Bool →
             ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (x : GaussianInt), x ∈
             h.domain ↔ ∃ (i : Fin (3 : ℕ)) (s : Bool), x ∈ (gS i s).domain) → ((∀ (i : Fin (3 :
             ℕ)), ∀ (s : Bool), ∀ x ∈ (gS i s).domain, h.value x = (gS i s).value x) → (
         let U := S 0 false
         let g := gS 0 false
-        (TileOdometer Ci.1.1 U g) → ((0 < Ci.1.1.1) → ((AncestorTile Ci.1.1 C0.1.1 U T) →
-            (AncestorOdometer Ci.1.1 C0.1.1 U T g h))))))) ) := by
+        (TileOdometer Ci.val.val U g) → ((0 < Ci.val.val.1) →
+        ((AncestorTile Ci.val.val C0.val.val U T) →
+            (AncestorOdometer Ci.val.val C0.val.val U T g h))))))) ) := by
   classical
   intro P C0 Ci hC0 T h hO S gS hdom hvalue U g hUg hCiPos hATU
   refine ⟨by simpa only [← hC0] using hO, hATU, ?_, ?_, ?_⟩
-  · exact PositiveCurvatureTileOdometerDomain Ci.1.1 U g hCiPos hUg
+  · exact PositiveCurvatureTileOdometerDomain Ci.val.val U g hCiPos hUg
   · intro y hy
     exact (hdom y).mpr ⟨0, false, hy⟩
   · intro y hy
@@ -158,19 +159,20 @@ private theorem hAncV :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T' : ProtoTile), ∀ (h' :
-            PartialOdometer), (TileOdometer C0.1.1 T' h') → (∀ (S' : Fin (3 : ℕ) → Bool →
+            (FordRecursiveQuadruple P (0 : Fin (4 : ℕ)) = C0.val.val) → (∀ (T' : ProtoTile), ∀ (h' :
+            PartialOdometer), (TileOdometer C0.val.val T' h') → (∀ (S' : Fin (3 : ℕ) → Bool →
             ProtoTile), ∀ (kS : Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (x : GaussianInt), x ∈
             h'.domain ↔ ∃ (i : Fin (3 : ℕ)) (s : Bool), x ∈ (kS i s).domain) → ((∀ (i : Fin (3 :
             ℕ)), ∀ (s : Bool), ∀ x ∈ (kS i s).domain, h'.value x = (kS i s).value x) → (
         let V := S' 0 true
         let k := kS 0 true
-        (TileOdometer Ci.1.1 V k) → ((0 < Ci.1.1.1) → ((AncestorTile Ci.1.1 C0.1.1 V T') →
-            (AncestorOdometer Ci.1.1 C0.1.1 V T' k h'))))))) ) := by
+        (TileOdometer Ci.val.val V k) → ((0 < Ci.val.val.1) →
+        ((AncestorTile Ci.val.val C0.val.val V T') →
+            (AncestorOdometer Ci.val.val C0.val.val V T' k h'))))))) ) := by
   classical
   intro P C0 Ci hC0 T' h' hO' S' kS hdom' hvalue' V k hVk hCiPos hATV
   refine ⟨by simpa only [← hC0] using hO', hATV, ?_, ?_, ?_⟩
-  · exact PositiveCurvatureTileOdometerDomain Ci.1.1 V k hCiPos hVk
+  · exact PositiveCurvatureTileOdometerDomain Ci.val.val V k hCiPos hVk
   · intro y hy
     exact (hdom' y).mpr ⟨0, true, hy⟩
   · intro y hy
@@ -207,7 +209,7 @@ private theorem hQchild :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (Ci : BandCircle), (FordRecursiveQuadruple P (1 :
-            Fin (4 : ℕ)) = Ci.1.1) → (∀ (horder : P.q₂ < P.q₁), ∀ (hq1 : 1 < P.q₁), ∀ (hcross :
+            Fin (4 : ℕ)) = Ci.val.val) → (∀ (horder : P.q₂ < P.q₁), ∀ (hq1 : 1 < P.q₁), ∀ (hcross :
                 P.p₁ * (P.q₂ : Int) - (P.q₁ : Int) * P.p₂ = 1), ∀ (hcop : Nat.Coprime P.q₁
                 P.p₁.natAbs),
         let Q : FordFareyParameter := {
@@ -233,7 +235,7 @@ private theorem hQchild :
             intro hu
             change P.q₁ = 1 at hu
             omega }
-        FordRecursiveQuadruple Q 0 = Ci.1.1)) := by
+        FordRecursiveQuadruple Q 0 = Ci.val.val)) := by
   classical
   intro P Ci hCi horder hq1 hcross hcop Q
   rw [← hCi]
@@ -270,8 +272,8 @@ private theorem hQbandCi :
             intro hu
             change P.q₁ = 1 at hu
             omega }
-        (FordRecursiveQuadruple Q 0 = Ci.1.1) → ((BandPrototile (FordCircleCoordinate Q.p Q.q)
-            (FordTile Q.q)) → (BandPrototile Ci.1.1 (FordTile P.q₁))) ) := by
+        (FordRecursiveQuadruple Q 0 = Ci.val.val) → ((BandPrototile (FordCircleCoordinate Q.p Q.q)
+            (FordTile Q.q)) → (BandPrototile Ci.val.val (FordTile P.q₁))) ) := by
   classical
   intro P Ci horder hq1 hcross hcop Q hQchild hQband
   rw [← hQchild]
@@ -779,11 +781,11 @@ end LargeFirstRestrictions
 theorem P4158T1LargeFirstRestrictions
     (P : FordFareyParameter) (hq : ProperBandQuadruple (FordRecursiveQuadruple P))
     (C0 Ci : BandCircle)
-    (hC0 : FordRecursiveQuadruple P 0 = C0.1.1)
-    (hCi : FordRecursiveQuadruple P 1 = Ci.1.1)
-    (hlarge : 1 < Ci.1.1.1) (horder : P.q₂ < P.q₁)
+    (hC0 : FordRecursiveQuadruple P 0 = C0.val.val)
+    (hCi : FordRecursiveQuadruple P 1 = Ci.val.val)
+    (hlarge : 1 < Ci.val.val.1) (horder : P.q₂ < P.q₁)
     (T T' : ProtoTile) (h h' : PartialOdometer)
-    (hO : TileOdometer C0.1.1 T h) (hO' : TileOdometer C0.1.1 T' h')
+    (hO : TileOdometer C0.val.val T h) (hO' : TileOdometer C0.val.val T' h')
     (p p' : Real × Real)
     (hs : PartialOdometerSlope h = some p)
     (hs' : PartialOdometerSlope h' = some p')
@@ -794,16 +796,16 @@ theorem P4158T1LargeFirstRestrictions
     (hc' : T'.cells = (TileTranslation (FordTile P.q) (u + ⟨P.q, P.q₁⟩)).cells) :
     ∃ (U V : ProtoTile) (g k : PartialOdometer) (s t : Real × Real)
       (Q : FordFareyParameter),
-      AncestorOdometer Ci.1.1 C0.1.1 U T g h ∧
-      AncestorOdometer Ci.1.1 C0.1.1 V T' k h' ∧
-      TileOdometer Ci.1.1 U g ∧ TileOdometer Ci.1.1 V k ∧
+      AncestorOdometer Ci.val.val C0.val.val U T g h ∧
+      AncestorOdometer Ci.val.val C0.val.val V T' k h' ∧
+      TileOdometer Ci.val.val U g ∧ TileOdometer Ci.val.val V k ∧
       PartialOdometerSlope g = some s ∧ PartialOdometerSlope k = some t ∧
       U.cells = (TileTranslation (FordTile P.q₁) (u + ⟨P.q₂, P.q₂⟩)).cells ∧
       V.cells = (TileTranslation (FordTile P.q₁) (u + ⟨P.q, P.q₁⟩)).cells ∧
       TileCentroid V - TileCentroid U = GaussianRealPoint ⟨P.q₁, (P.q₁ : Int) - P.q₂⟩ ∧
       t - s = GaussianRealPoint ⟨P.p₁ - P.p₂, P.p₁⟩ ∧
       Q.q = P.q₁ ∧ Q.q₁ = P.q₁ - P.q₂ ∧ Q.p = P.p₁ ∧ Q.p₁ = P.p₁ - P.p₂ ∧
-      FordRecursiveQuadruple Q 0 = Ci.1.1 ∧ 1 < Q.q := by
+      FordRecursiveQuadruple Q 0 = Ci.val.val ∧ 1 < Q.q := by
 -- BODY
   classical
   have hq1 : 1 < P.q₁ := LargeFirstRestrictions.hq1 P horder
@@ -821,11 +823,11 @@ theorem P4158T1LargeFirstRestrictions
   let V := S' 0 true
   let g := gS 0 false
   let k := kS 0 true
-  have hUg : TileOdometer Ci.1.1 U g := by
+  have hUg : TileOdometer Ci.val.val U g := by
     simpa [U, g, ← hCi] using hsub 0 false
-  have hVk : TileOdometer Ci.1.1 V k := by
+  have hVk : TileOdometer Ci.val.val V k := by
     simpa [V, k, ← hCi] using hsub' 0 true
-  have hCiPos : 0 < Ci.1.1.1 := by omega
+  have hCiPos : 0 < Ci.val.val.1 := by omega
   have hATU := LargeFirstRestrictions.hATU P hq C0 Ci hC0 hCi T S gS hbandT hfoot hcent hUg
   have hATV := LargeFirstRestrictions.hATV P hq C0 Ci hC0 hCi T' S' kS hbandT' hfoot' hcent' hVk
   have hAncU := LargeFirstRestrictions.hAncU P C0 Ci hC0 T h hO S gS hdom hvalue hUg hCiPos hATU
@@ -878,11 +880,11 @@ theorem P4158T1LargeFirstRestrictions
   have fordCentroid (n : Nat) (hn : 0 < n) := LargeFirstRestrictions.fordCentroid n hn
   let Uc := TileTranslation (FordTile P.q₁) (u + ⟨P.q₂, P.q₂⟩)
   let Vc := TileTranslation (FordTile P.q₁) (u + ⟨P.q, P.q₁⟩)
-  have hUcBand : BandPrototile Ci.1.1 Uc :=
-    BandPrototileTranslation Ci.1.1 (FordTile P.q₁)
+  have hUcBand : BandPrototile Ci.val.val Uc :=
+    BandPrototileTranslation Ci.val.val (FordTile P.q₁)
       (u + ⟨P.q₂, P.q₂⟩) hQbandCi
-  have hVcBand : BandPrototile Ci.1.1 Vc :=
-    BandPrototileTranslation Ci.1.1 (FordTile P.q₁)
+  have hVcBand : BandPrototile Ci.val.val Vc :=
+    BandPrototileTranslation Ci.val.val (FordTile P.q₁)
       (u + ⟨P.q, P.q₁⟩) hQbandCi
   have rootNonempty (n : Nat) (hn : 0 < n) (z : GaussianInt) :=
       LargeFirstRestrictions.rootNonempty n hn z
@@ -895,11 +897,11 @@ theorem P4158T1LargeFirstRestrictions
   have hVCcent := LargeFirstRestrictions.hVCcent P T' u hq1 S' fordCentroid
       hrootCent' hVoffset
   have hUcells : U.cells = Uc.cells :=
-    (BandPrototileCentroidUnique Ci.1.1 U Uc
-      (TileOdometerBandPrototile Ci.1.1 U g hUg) hUcBand hUCcent).1
+    (BandPrototileCentroidUnique Ci.val.val U Uc
+      (TileOdometerBandPrototile Ci.val.val U g hUg) hUcBand hUCcent).1
   have hVcells : V.cells = Vc.cells :=
-    (BandPrototileCentroidUnique Ci.1.1 V Vc
-      (TileOdometerBandPrototile Ci.1.1 V k hVk) hVcBand hVCcent).1
+    (BandPrototileCentroidUnique Ci.val.val V Vc
+      (TileOdometerBandPrototile Ci.val.val V k hVk) hVcBand hVCcent).1
   have hcentUV := LargeFirstRestrictions.hcentUV P u hq1 S S' fordCentroid
       hUCcent hVCcent
   have hnonzero := LargeFirstRestrictions.hnonzero P hq1

@@ -124,10 +124,10 @@ theorem Provider.evariance_passageTime_rpow_bounds_of_atom_lt_half_of_inputs
           (∀ z : Vertex 1, z ≠ 0 →
             (∀ x : ℝ, 1 ≤ x →
               P {ω | C * x ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2)) <
-                  |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-x))) ∧
+                  |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-x))) ∧
             evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
               ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2))) ^ 2) ∧
-            (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤
+            (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤
               C * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2))))
     (h_exists_reg_scaleR_gt_quarter_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]

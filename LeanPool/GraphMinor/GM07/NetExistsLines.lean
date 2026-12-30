@@ -234,7 +234,7 @@ private theorem extended_arcs_meet_vertices_at_ends
         | exact .inl (h5.trans h3.symm)
         | exact .inr (h5.trans h4.symm)
         | exact absurd (h3.trans h4.symm) (hAends i)
-  · have h3 : y ∈ r.1 ∩ V := by
+  · have h3 : y ∈ r.val ∩ V := by
       have h4 : y ∈ range (B r) ∩ V := hy
       rwa [hBr r] at h4
     rw [hBc r] at h3
@@ -255,11 +255,11 @@ private theorem extended_arc_ranges_injective
   let b := Sum.elim A B
   rintro (i | r) (j | r') he
   · rw [hrinj i j he]
-  · have h2 : range (A i) = r'.1 := (show range (A i) = range (B r') from he).trans (hBr r')
-    exact absurd ⟨i, h2⟩ r'.2.2
-  · have h2 : range (A j) = r.1 := (show range (A j) = range (B r) from he.symm).trans (hBr r)
-    exact absurd ⟨j, h2⟩ r.2.2
-  · have h2 : r.1 = r'.1 := (hBr r).symm.trans ((show range (B r) = range (B r') from he).trans
+  · have h2 : range (A i) = r'.val := (show range (A i) = range (B r') from he).trans (hBr r')
+    exact absurd ⟨i, h2⟩ r'.property.2
+  · have h2 : range (A j) = r.val := (show range (A j) = range (B r) from he.symm).trans (hBr r)
+    exact absurd ⟨j, h2⟩ r.property.2
+  · have h2 : r.val = r'.val := (hBr r).symm.trans ((show range (B r) = range (B r') from he).trans
       (hBr r'))
     rw [Subtype.ext h2]
 
@@ -587,7 +587,7 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
     · right
       refine Subtype.ext ?_
       by_contra h3
-      exact hx ⟨lt_of_le_of_ne x.2.1 (Ne.symm h2), lt_of_le_of_ne x.2.2 h3⟩
+      exact hx ⟨lt_of_le_of_ne x.property.1 (Ne.symm h2), lt_of_le_of_ne x.property.2 h3⟩
   have hN1 : ∀ i (x : 𝕀), (x : ℝ) ∉ Ioo (0 : ℝ) 1 → A i x ∈ N := by
     exact half_arc_ends_are_marked (S := S) (E := E) (c := c) w0t w1t w0f w1f A hA N hmemN hend
   have hN2 : ∀ i (x : 𝕀), (x : ℝ) ∈ Ioo (0 : ℝ) 1 → A i x ∉ N := by
@@ -643,8 +643,9 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
   set R := {L : Set S // L ∈ E' ∧ L ∉ 𝓔} with hR
   have hfinite : {L ∈ E' | L ∉ 𝓔}.Finite := hg.fine.subset fun _ hL => hL.1
   have : Finite R := hfinite.to_subtype
-  have hrep : ∀ r : R, ∃ a : 𝕀 → S, IsArcMap a ∧ range a = r.1 ∧ r.1 ∩ V = {a 0, a 1} := fun r => by
-    obtain ⟨u, v, -, hl, hcap⟩ := hg.edge r.1 r.2.1
+  have hrep : ∀ r : R, ∃ a : 𝕀 → S, IsArcMap a ∧ range a = r.val ∧ r.val ∩ V = {a 0, a 1} :=
+      fun r => by
+    obtain ⟨u, v, -, hl, hcap⟩ := hg.edge r.val r.property.1
     obtain ⟨a, ha, h2, rfl, rfl⟩ := hl.exists_arc
     exact ⟨a, ha, h2, hcap⟩
   choose B hBa hBr hBc using hrep
@@ -658,7 +659,7 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
     · exact hsub ⟨i, rfl⟩
     · change range (B r) ∈ E'
       rw [hBr r]
-      exact r.2.1
+      exact r.property.1
   have hbcap : ∀ k, ∀ y ∈ range (b k) ∩ V, y = b k 0 ∨ y = b k 1 := by
     exact extended_arcs_meet_vertices_at_ends (S := S) (E := E) A N hN1 hAends V E' hNV hg B hBr
       hBc hbE
@@ -668,8 +669,8 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
     rintro (i | r)
     · exact ⟨hNV (hN1 i 0 (by simp)), hNV (hN1 i 1 (by simp))⟩
     · have h2 := hBc r
-      have h3 : B r 0 ∈ r.1 ∩ V := by rw [h2]; simp
-      have h4 : B r 1 ∈ r.1 ∩ V := by rw [h2]; simp
+      have h3 : B r 0 ∈ r.val ∩ V := by rw [h2]; simp
+      have h4 : B r 1 ∈ r.val ∩ V := by rw [h2]; simp
       exact ⟨h3.2, h4.2⟩
   have hinter : ∀ k (x : 𝕀), (x : ℝ) ∈ Ioo (0 : ℝ) 1 → b k x ∉ V := by
     intro k x hx hV
@@ -687,7 +688,7 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
     intro r
     refine GM19.mem_of_Ioo (isClosed_bd S) (continuous_extI (hBa r).1).continuousOn fun u hu => ?_
     have hu' : u ∈ Icc (0 : ℝ) 1 := ⟨hu.1.le, hu.2.le⟩
-    have h2 : B r ⟨u, hu'⟩ ∈ ⋃₀ E' := ⟨r.1, r.2.1, hBr r ▸ mem_range_self _⟩
+    have h2 : B r ⟨u, hu'⟩ ∈ ⋃₀ E' := ⟨r.val, r.property.1, hBr r ▸ mem_range_self _⟩
     rw [hU] at h2
     rcases h2 with h2 | ⟨_, ⟨i, rfl⟩, ⟨x, hx⟩⟩
     · rw [extI_of_mem _ hu']
@@ -732,13 +733,13 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
   by_cases h3 : L ∈ 𝓔
   · obtain ⟨⟨e, b'⟩, rfl⟩ := h3
     obtain ⟨y, rfl⟩ := hxL
-    exact ⟨.inl e, halfW b' y, halfW_mem b' y.2, rfl⟩
+    exact ⟨.inl e, halfW b' y, halfW_mem b' y.property, rfl⟩
   · have hr : L ∈ E' ∧ L ∉ 𝓔 := ⟨hL, h3⟩
     have h4 : x ∈ range (B ⟨L, hr⟩) := by
       rw [hBr]
       exact hxL
     obtain ⟨y, rfl⟩ := h4
-    exact ⟨.inr ⟨L, hr⟩, y, y.2, extI_of_mem _ y.2⟩
+    exact ⟨.inr ⟨L, hr⟩, y, y.property, extI_of_mem _ y.property⟩
 
 /-- **The cut along a family of paths.** Let `c e` be paths with ends in `P`, with insides off `P`,
 off the boundary and disjoint. Then the

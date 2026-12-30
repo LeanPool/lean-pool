@@ -51,7 +51,7 @@ theorem heavyEntSeq_eq_entrance (hw : IsCyclicPath w) (hjm : j ≤ m) :
     have hS : {x ∈ heavyEntrances w j m ι | heavyEntSeq w j m D ι i + D ≤ x}.Finite :=
       (heavyEntrances_finite w j m ι).subset fun x hx => hx.1
     have hne : {x ∈ heavyEntrances w j m ι | heavyEntSeq w j m D ι i + D ≤ x}.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hemp
       have : heavyEntSeq w j m D ι (i + 1) = ⊤ := by
         change sInf _ = _

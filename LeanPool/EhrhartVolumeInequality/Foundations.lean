@@ -1162,7 +1162,7 @@ private theorem weightedTorusMeasure_eq_withDensity {n : ℕ} (k : ℕ)
 private theorem angularCharacter_norm {n : ℕ} (m : Fin n → ℤ)
     (θ : TorusCharacters.AngularTorus n) :
     ‖UnitAddTorus.mFourier m θ‖ = 1 := by
-  simp only [UnitAddTorus.mFourier, fourier_apply, ContinuousMap.coe_mk, norm_prod]
+  simp only [UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod]
   apply Finset.prod_eq_one
   intro b _
   exact (AddCircle.toCircle (m b • θ b)).norm_coe
@@ -3970,7 +3970,7 @@ private theorem continuous_jointLogTime (n : ℕ) :
   unfold jointLogTime
   have hτ : Continuous
       (fun q : PositiveJointLogSpace n => q.val.2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   apply (Complex.continuous_normSq.comp hτ).log
   intro q
   exact ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 1) q.property)

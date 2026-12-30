@@ -71,7 +71,7 @@ theorem isClosedDisc_image_of_injOn {A B : Type*} [TopologicalSpace A] [Topologi
     IsClosedDisc (f '' Δ) ∧ discBd (f '' Δ) = f '' discBd Δ := by
   have : Nonempty A := by
     obtain ⟨h⟩ := id hΔ
-    exact ⟨(h ⟨0, mem_closedBall_self zero_le_one⟩).1⟩
+    exact ⟨(h ⟨0, mem_closedBall_self zero_le_one⟩).val⟩
   obtain ⟨g, hgc, hgl⟩ := exists_inv_of_compactOn hΔ.isCompact hf.continuousOn hi
   exact hΔ.image hf.continuousOn hgc hgl
 
@@ -115,13 +115,13 @@ theorem isSolid_preimage_of_injOn [CompactSpace Y] [T2Space S] {f : Y → S} (hf
   rintro a ⟨ha, haV, -⟩ b ⟨hb, hbV, -⟩ hab
   obtain ⟨L, hLs, l, h0, h1⟩ := harc (f a) ⟨ha, haV⟩ (f b) ⟨hb, hbV⟩ fun h => hab (hi ha hb h)
   have hLc : IsClosed L := by
-    have h := isCompact_range (continuous_subtype_val.comp l.continuous)
+    have h := isCompact_range (continuous_subtypeVal.comp l.continuous)
     rw [range_comp, l.surjective.range_eq, image_univ, Subtype.range_coe] at h
     exact h.isClosed
   have : CompactSpace (f ⁻¹' L) := isCompact_iff_compactSpace.mp (hLc.preimage hf).isCompact
-  let k : f ⁻¹' L → L := fun p => ⟨f p.1, p.2⟩
-  have hkc : Continuous k := Continuous.subtype_mk (hf.comp continuous_subtype_val) _
-  have hinL : ∀ p : f ⁻¹' L, p.1 ∈ f ⁻¹' Z := fun p => (hLs p.2).1
+  let k : f ⁻¹' L → L := fun p => ⟨f p.val, p.property⟩
+  have hkc : Continuous k := Continuous.subtype_mk (hf.comp continuous_subtypeVal) _
+  have hinL : ∀ p : f ⁻¹' L, p.val ∈ f ⁻¹' Z := fun p => (hLs p.property).1
   have hkb : Function.Bijective k := by
     constructor
     · intro p p' he
@@ -130,11 +130,11 @@ theorem isSolid_preimage_of_injOn [CompactSpace Y] [T2Space S] {f : Y → S} (hf
       obtain ⟨p, rfl⟩ := hs s
       exact ⟨⟨p, hs'⟩, rfl⟩
   let kh : f ⁻¹' L ≃ₜ L := Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective k hkb) hkc
-  have hlift : ∀ {p z}, p ∈ f ⁻¹' Z → f p = z → ∀ q : L, q.1 = z → (kh.symm q).1 = p
+  have hlift : ∀ {p z}, p ∈ f ⁻¹' Z → f p = z → ∀ q : L, q.val = z → (kh.symm q).val = p
     := fun {p z} hp hz q hq => by
     apply hi (hinL _) hp
     have h5 : k (kh.symm q) = q := kh.apply_symm_apply q
-    have h6 : f (kh.symm q).1 = q.1 := congrArg Subtype.val h5
+    have h6 : f (kh.symm q).val = q.val := congrArg Subtype.val h5
     rw [h6, hq, hz]
   refine ⟨f ⁻¹' L, ?_, l.trans kh.symm, ?_, ?_⟩
   · intro p hp
@@ -530,11 +530,11 @@ theorem IsCutAlongEdge.boundaryLinked (hc : IsCutAlongEdge G e a b c Y φ G') (h
       obtain ⟨ι, E, H', hcap', hH', h0', h1'⟩ := hc.uncut
       obtain ⟨Δ, hΔ, hsub⟩ := hsur₁.2.1.2.2 S ι E hcap'
       refine ⟨e₂, ?_⟩
-      have hfc : Continuous fun w => (f w).1 := continuous_subtype_val.comp f.continuous
+      have hfc : Continuous fun w => (f w).val := continuous_subtypeVal.comp f.continuous
       have h2 := null_of_homotopy_into_disc (H := fun q : 𝕀 × Y => H' (unitInterval.symm q.1, q.2))
         (hH'.comp ((unitInterval.continuous_symm.comp continuous_fst).prodMk continuous_snd)) hfc
           hΔ fun w => by
-          simpa [h0'] using hsub (mem_image_of_mem ι (f w).2)
+          simpa [h0'] using hsub (mem_image_of_mem ι (f w).property)
       convert h2 using 2
       ext w
       simp [he₂, h1']

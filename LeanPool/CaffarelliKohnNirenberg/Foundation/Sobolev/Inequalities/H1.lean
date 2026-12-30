@@ -635,8 +635,8 @@ private theorem h1_global_sobolev_bound
       (mollifier_integral_one (hεpos n))
       (mollifier_contDiff (hεpos n) (n := 0)).continuous.measurable
       (hG_i i).aestronglyMeasurable.aemeasurable
-    rw [memLp_iff]
-    simpa only [mollify] using hconv.trans_lt (hG_i i)
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
+    simpa only [mollify] using hconv.trans_lt (hG_i i).eLpNorm_lt_top
   have hDmemVec (n : ℕ) : MemLp (D n) 2 volume := (memLp_pi_iff).2 (hDmem n)
   have hDerr := @h1_global_sobolev_bound_hDmemVec_2 x₀ r u hG hεpos hGApprox hD_i hDmemVec
   obtain ⟨ns, hns_mono, hns_ae⟩ :=

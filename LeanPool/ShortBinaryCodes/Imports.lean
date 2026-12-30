@@ -48,6 +48,9 @@ public import LeanPool.ShortBinaryCodes.DualIncidence
 public import LeanPool.ShortBinaryCodes.DualMacWilliams
 public import LeanPool.ShortBinaryCodes.DualProfiles
 public import LeanPool.ShortBinaryCodes.DualRadius
+public import LeanPool.ShortBinaryCodes.Edge32
+public import LeanPool.ShortBinaryCodes.Edge32Hit3
+public import LeanPool.ShortBinaryCodes.Edge32Hit5
 public import LeanPool.ShortBinaryCodes.Equiv32
 public import LeanPool.ShortBinaryCodes.ExactRange
 public import LeanPool.ShortBinaryCodes.Example19

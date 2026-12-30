@@ -38,7 +38,7 @@ def signedWeight (sign : ℤ) (d : Fin 2 →₀ ℕ) : ℤ := sign * ((d 1 : ℤ
 
 lemma signedWeight_add (sign : ℤ) (d e : Fin 2 →₀ ℕ) :
     signedWeight sign (d + e) = signedWeight sign d + signedWeight sign e := by
-  simp only [signedWeight, Finsupp.add_apply, Nat.cast_add]
+  simp only [signedWeight, add_apply, Nat.cast_add]
   ring
 
 /-- Expectation kills any polynomial with no weight-zero monomials. -/

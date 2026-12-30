@@ -305,9 +305,15 @@ lemma inner_sqrt_inv (hS : S.PosDef) (y : E d) :
 
 /-- `√Σ` as a continuous linear equivalence. -/
 noncomputable def sqrtEquiv (hS : S.PosDef) : E d ≃L[ℝ] E d :=
-  ContinuousLinearEquiv.equivOfInverse (𝓛 (CFC.sqrt S)) (𝓛 (CFC.sqrt S)⁻¹)
-    (fun y => by rw [Elliptic.toEuclideanCLM_apply_apply, inv_mul_sqrt hS, map_one]; rfl)
-    (fun y => by rw [Elliptic.toEuclideanCLM_apply_apply, sqrt_mul_inv hS, map_one]; rfl)
+  ContinuousLinearEquiv.ofContinuousLinearMap (𝓛 (CFC.sqrt S)) (𝓛 (CFC.sqrt S)⁻¹)
+    (ContinuousLinearMap.ext fun y => by
+      rw [ContinuousLinearMap.comp_apply, Elliptic.toEuclideanCLM_apply_apply, sqrt_mul_inv hS,
+        map_one]
+      rfl)
+    (ContinuousLinearMap.ext fun y => by
+      rw [ContinuousLinearMap.comp_apply, Elliptic.toEuclideanCLM_apply_apply, inv_mul_sqrt hS,
+        map_one]
+      rfl)
 
 /-- The affine map `y ↦ x₀ + √Σ y` as a measurable equivalence. -/
 noncomputable def affEquiv (x₀ : E d) (hS : S.PosDef) : E d ≃ᵐ E d :=

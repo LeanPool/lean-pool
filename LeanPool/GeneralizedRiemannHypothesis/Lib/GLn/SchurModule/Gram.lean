@@ -53,9 +53,9 @@ lemma ext_weylEval [IsDomain R] {M} [AddCommGroup M] [Module R M] [Free R M] {L 
     imp_iff_or_not] using (congrArg φ <| pi_eq_sum_univ' (weylEval n κ y) ▸ h y k · :)) i)
 
 lemma map_weylKernel : map φ (weylKernel n κ y) =
-  weylKernel n κ (φ ∘ y) := by simp [weylKernel, rowSubst, map_bind₁, ← C_mul']
+  weylKernel n κ (φ ∘ y) := by simp [weylKernel, rowSubst, map_aeval_eq_aeval_map_map, ← C_mul']
 
-lemma rowSubst_highestPoly : rowSubst (fun τ ↦ of fun i a ↦ y (⟨τ, a⟩, i.1)) (highestPoly R κ N) =
+lemma rowSubst_highestPoly : rowSubst (fun τ ↦ of fun i a ↦ y (⟨τ, a⟩, i.val)) (highestPoly R κ N) =
   ∏ τ, ∏ h ∈ range (N τ), (of fun s t : Fin h ↦ ∑ a,
   y (⟨τ, a⟩, s) • X (⟨τ, a⟩, ↑t)).det ^ κ τ h := by simp [highestPoly, prod_range, rowSubst]
 
@@ -135,7 +135,7 @@ lemma PolyRep.weylGram_eq_submatrix {Ψ} [Fintype Ψ] κ (p : Φ ≃ Ψ) : weylG
 include h
 
 lemma PolyRep.vecMul_schur_eq_iff {c x} : c ᵥ* schur κ z = x ↔ rowSubst z (nablaCombination κ c) =
-  nablaCombination κ x * detPow R n (schurDetExp n n' κ) := (isRegular_detPow.2.comp
+  nablaCombination κ x * detPow R n (schurDetExp n n' κ) := (isRegular_detPow.right.comp
   nablaCombination_injective).eq_iff.symm.trans (by simp [h, vecMul_eq_sum, sum_mul]; rfl)
 
 variable [IsDomain R] [CharZero R]
@@ -146,9 +146,9 @@ det_τ^{d_τ} with d given by `schurDetExp`. -/
 @[simp] lemma toPoly_schur z ξ : toPoly n' κ (schur κ z *ᵥ ξ) = rowSubst (fun τ ↦ (z τ)ᵀ) (toPoly n
   κ ξ * detPow R n (schurDetExp n n' κ)) := congr($((ext_weylEval (schurDetExp n n' κ) fun y _ k ↦
   (smul_right_inj k).1 (by
-  simp only [LinearMap.coe_comp, Function.comp_apply, toLin'_apply, ← map_smul,
-    schur_mulVec_weylEval h, mul_comm (z ..), toPoly_weylEval, weylKernel, AlgHom.coe_toLinearMap,
-    comp_def, LinearMap.mulRight_apply]
+  simp only [LinearMap.coe_comp, Function.comp_apply, toLin'_apply', mulVecLin_apply,
+    ← map_smul, schur_mulVec_weylEval h, mul_comm (z ..), toPoly_weylEval, weylKernel,
+    AlgHom.coe_toLinearMap, comp_def, LinearMap.mulRight_apply]
   erw [← rowSubst_rowSubst, rowSubst_highestPoly]; congr
   simp only [← C_mul', detPow, minor, map_prod, map_pow, RingHom.map_det, RingHom.mapMatrix_apply,
     Matrix.map, of_apply, eval_X, rowSubst_highestPoly, ← prod_mul_distrib]
@@ -173,8 +173,8 @@ the Gram matrix, with the basis element b_k equals the hook number times the coo
   erw [fockPairing_rowSubst, rowSubst_rowSubst] at H
   simp only [rowSubst, permArray, Fin.val_inj, ← eq_symm_apply, transpose_of, Matrix.mul_apply,
     of_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', mem_univ, ↓reduceIte,
-    EmbeddingLike.apply_eq_iff_eq, ite_smul, one_smul, zero_smul, eta, Prod.mk.eta, aeval_eq_bind₁,
-    bind₁_X_left, AlgHom.coe_id, id_eq, weylEval] at H
+    EmbeddingLike.apply_eq_iff_eq, ite_smul, one_smul, zero_smul, eta, Prod.mk.eta,
+    aeval_X_left, AlgHom.coe_id, id_eq, weylEval] at H
   exact congr($((ext_weylEval 0 fun y _ ↦ schur_squarePart_mulVec (rowPos n)
     y ▸ by simp [fockPairing_rowSubst, H, hookNumber, map_fockPairing, -eq_intCast, mul_left_comm] :
     (fockPairing _).flip _ ∘ₗ toPoly .. = algebraMap ℤ R _ • .proj k)) ξ)

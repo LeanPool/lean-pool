@@ -70,14 +70,14 @@ theorem EMP.normalizedWeight_isEqualArea
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane)
     (hn : 0 < n) (hs : Function.Injective s) :
     EMP.IsEqualAreaWeight K s (EMP.normalizedWeight K s hn hs) :=
-  (Classical.choice (EMP.exists_normalized_equalArea_weight K s hn hs)).2.1
+  (Classical.choice (EMP.exists_normalized_equalArea_weight K s hn hs)).property.1
 
 /-- The selected normalized weight is normalized (`∑ i, w i = 0`). -/
 theorem EMP.normalizedWeight_normalized
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane)
     (hn : 0 < n) (hs : Function.Injective s) :
     EMP.WeightNormalized (EMP.normalizedWeight K s hn hs) :=
-  (Classical.choice (EMP.exists_normalized_equalArea_weight K s hn hs)).2.2
+  (Classical.choice (EMP.exists_normalized_equalArea_weight K s hn hs)).property.2
 
 /-- **Canonicity.** Any equal‑area normalized weight equals the selected normalized weight,
 by the subsingleton property of normalized equal‑area weights. -/

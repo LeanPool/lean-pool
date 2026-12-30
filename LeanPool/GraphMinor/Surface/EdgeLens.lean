@@ -182,25 +182,25 @@ theorem IsClosedDisc.image_injOn {X Y : Type} [TopologicalSpace X] [TopologicalS
     exact e.compactSpace
   obtain ⟨e₀⟩ := id hΔ
   let x₀ : Δ := e₀ ⟨0, by simp [ClosedUnitDisc]⟩
-  let g : Δ → f '' Δ := fun x => ⟨f x.1, x.1, x.2, rfl⟩
+  let g : Δ → f '' Δ := fun x => ⟨f x.val, x.val, x.property, rfl⟩
   have hg : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hf).subtype_mk _
-  have hb : Function.Bijective g := ⟨fun x y h => Subtype.ext (hi x.2 y.2
+  have hb : Function.Bijective g := ⟨fun x y h => Subtype.ext (hi x.property y.property
     (congrArg Subtype.val h)), fun ⟨_, x, hx, rfl⟩ => ⟨⟨x, hx⟩, rfl⟩⟩
   let e : Δ ≃ₜ f '' Δ := Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g hb) hg
-  let f' : Y → X := fun y => if h : y ∈ f '' Δ then (e.symm ⟨y, h⟩).1 else x₀.1
+  let f' : Y → X := fun y => if h : y ∈ f '' Δ then (e.symm ⟨y, h⟩).val else x₀.val
   have hf' : ContinuousOn f' (f '' Δ) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have he : (f '' Δ).domRestrict f' = fun y => (e.symm y).1 := by
+    have he : (f '' Δ).domRestrict f' = fun y => (e.symm y).val := by
       funext y
-      exact dite_eq_left y.2
+      exact dite_eq_left y.property
     rw [he]
-    exact continuous_subtype_val.comp e.symm.continuous
+    exact continuous_subtypeVal.comp e.symm.continuous
   refine hΔ.image hf hf' fun x hx => ?_
   have h1 : f x ∈ f '' Δ := ⟨x, hx, rfl⟩
   have h2 : e ⟨x, hx⟩ = ⟨f x, h1⟩ := rfl
   have h3 : e.symm ⟨f x, h1⟩ = ⟨x, hx⟩ := by rw [← h2, e.symm_apply_apply]
   change f' (f x) = x
-  rw [show f' (f x) = (e.symm ⟨f x, h1⟩).1 from dite_eq_left h1, h3]
+  rw [show f' (f x) = (e.symm ⟨f x, h1⟩).val from dite_eq_left h1, h3]
 
 theorem lensMap_real {w : ℝ → ℝ} (s : ℝ) : lensMap w s = s := by
   apply Complex.ext
@@ -216,17 +216,18 @@ private theorem lens_side_path {Φ : ℂ → T} {u v : T}
       ∀ t : 𝕀, 0 < t → t < 1 →
       p t ∈ Φ '' {z | z ∈ closedBall (0 : ℂ) 1 ∧ 0 < c * z.im} := by
   have hcc : c * c = 1 := by rw [← abs_mul_self, abs_mul, hc', one_mul]
-  let z : 𝕀 → ℂ := fun t => ((2 * t.1 - 1 : ℝ) : ℂ) + ((2 * c * t.1 * (1 - t.1) : ℝ) : ℂ) * I
-  have hzre : ∀ t, (z t).re = 2 * t.1 - 1 := fun t => by simp [z]
-  have hzim : ∀ t, (z t).im = 2 * c * t.1 * (1 - t.1) := fun t => by simp [z]
+  let z : 𝕀 → ℂ := fun t => ((2 * t.val - 1 : ℝ) : ℂ) + ((2 * c * t.val * (1 - t.val) : ℝ) : ℂ) * I
+  have hzre : ∀ t, (z t).re = 2 * t.val - 1 := fun t => by simp [z]
+  have hzim : ∀ t, (z t).im = 2 * c * t.val * (1 - t.val) := fun t => by simp [z]
   have hzb : ∀ t, z t ∈ closedBall (0 : ℂ) 1 := fun t => by
-    have h0 := t.2.1
-    have h1 := t.2.2
-    have hp : 0 ≤ t.1 * (1 - t.1) := mul_nonneg h0 (by linarith)
-    have hq : t.1 * (1 - t.1) ≤ 1 := by nlinarith
+    have h0 := t.property.1
+    have h1 := t.property.2
+    have hp : 0 ≤ t.val * (1 - t.val) := mul_nonneg h0 (by linarith)
+    have hq : t.val * (1 - t.val) ≤ 1 := by nlinarith
     have hsq : (z t).re ^ 2 + (z t).im ^ 2 ≤ 1 := by
       rw [hzre, hzim]
-      have e : (2 * c * t.1 * (1 - t.1)) ^ 2 = 4 * (c * c) * (t.1 * (1 - t.1)) ^ 2 := by ring
+      have e : (2 * c * t.val * (1 - t.val)) ^ 2 = 4 * (c * c) * (t.val * (1 - t.val)) ^ 2 := by
+          ring
       rw [e, hcc]
       nlinarith
     have h3 := Complex.sq_norm (z t)
@@ -234,7 +235,8 @@ private theorem lens_side_path {Φ : ℂ → T} {u v : T}
     rw [mem_closedBall_zero_iff]
     nlinarith [norm_nonneg (z t)]
   have hzc : Continuous z := by
-    change Continuous fun t : 𝕀 => ((2 * t.1 - 1 : ℝ) : ℂ) + ((2 * c * t.1 * (1 - t.1) : ℝ) : ℂ) * I
+    change Continuous fun t : 𝕀 => ((2 * t.val - 1 : ℝ) : ℂ) + ((2 * c * t.val *
+        (1 - t.val) : ℝ) : ℂ) * I
     fun_prop
   have hz0 : z 0 = -1 := by
     apply Complex.ext
@@ -254,10 +256,10 @@ private theorem lens_side_path {Φ : ℂ → T} {u v : T}
     exact ⟨z t, hzb t, rfl⟩
   · intro t h0 h1
     refine ⟨z t, ⟨hzb t, ?_⟩, rfl⟩
-    have h0' : 0 < t.1 := h0
-    have h1' : t.1 < 1 := h1
+    have h0' : 0 < t.val := h0
+    have h1' : t.val < 1 := h1
     rw [hzim]
-    have e : c * (2 * c * t.1 * (1 - t.1)) = 2 * (c * c) * t.1 * (1 - t.1) := by ring
+    have e : c * (2 * c * t.val * (1 - t.val)) = 2 * (c * c) * t.val * (1 - t.val) := by ring
     rw [e, hcc]
     have := mul_pos h0' (sub_pos.mpr h1')
     nlinarith

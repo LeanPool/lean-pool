@@ -67,8 +67,8 @@ theorem contMDiff_integral_mul_smul_of_hasCompactSupport
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let ν : Measure K := μ.comap Subtype.val
   let : IsFiniteMeasureOnCompacts ν :=
-    IsFiniteMeasureOnCompacts.comap' μ continuous_subtype_val
-      (MeasurableEmbedding.subtype_coe hK.measurableSet)
+    IsFiniteMeasureOnCompacts.comap' μ continuous_subtypeVal
+      (MeasurableEmbedding.subtypeVal hK.measurableSet)
   let : IsFiniteMeasure ν := inferInstance
   let c := chartAt V x₀
   let s := c.target ∩ c.symm ⁻¹' interior C
@@ -115,11 +115,11 @@ theorem contMDiff_integral_mul_smul_of_hasCompactSupport
       (fun p : K × V ↦ iteratedFDeriv ℝ k (d p.1) p.2) (univ ×ˢ c.target) := by
     have hj : ContinuousOn (fun p : K × V ↦
         iteratedFDeriv ℝ k (fun y ↦ b (p.1.val, y)) p.2) (univ ×ˢ c.target) := (hjb k).comp
-      (continuous_subtype_val.prodMap continuous_id).continuousOn
+      (continuous_subtypeVal.prodMap continuous_id).continuousOn
       (fun p hp ↦ ⟨mem_univ p.1.val, hp.2⟩)
     let S := ContinuousMultilinearMap.smulRightL ℝ (fun _ : Fin k ↦ V) F
     have hc := (S.continuous.comp_continuousOn hj).clm_apply
-      ((ha.comp (continuous_subtype_val.comp continuous_fst)).continuousOn)
+      ((ha.comp (continuous_subtypeVal.comp continuous_fst)).continuousOn)
     apply hc.congr
     intro p hp
     have hsmul := iteratedFDeriv_smul_const_apply (v := a p.1.val)

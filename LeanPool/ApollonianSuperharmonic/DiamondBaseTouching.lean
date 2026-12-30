@@ -29,7 +29,7 @@ namespace ApollonianSuperharmonic
 
 theorem DiamondBaseTouching (K : DiamondParameter) :
     let q := DiamondRecursiveQuadruple K
-    let T := DiamondTile K.1
+    let T := DiamondTile K.val
     (∀ i : Fin 3,
       TouchingTriple T
         (TileTranslation T (BandVectors.1 (q i.succ) (q 0)))
@@ -57,7 +57,7 @@ theorem DiamondBaseTouching (K : DiamondParameter) :
   classical
   dsimp only
   let q := DiamondRecursiveQuadruple K
-  let D := DiamondTile K.1
+  let D := DiamondTile K.val
   have touching_ext (A A' B B' : ProtoTile)
       (hA : A.cells = A'.cells ∧ (A.cells = ∅ → A.anchor = A'.anchor))
       (hB : B.cells = B'.cells ∧ (B.cells = ∅ → B.anchor = B'.anchor)) :
@@ -69,7 +69,7 @@ theorem DiamondBaseTouching (K : DiamondParameter) :
     have hvB := oB.2.1
     have heB := oB.2.2.1
     by_cases ha : A.cells = ∅ <;> by_cases hb : B.cells = ∅ <;>
-      simp_all [TileTouching, Finset.nonempty_iff_ne_empty]
+      simp_all [TileTouching]
   have triple_ext (A B B' C C' : ProtoTile)
       (hB : B.cells = B'.cells ∧ (B.cells = ∅ → B.anchor = B'.anchor))
       (hC : C.cells = C'.cells ∧ (C.cells = ∅ → C.anchor = C'.anchor)) :
@@ -82,43 +82,43 @@ theorem DiamondBaseTouching (K : DiamondParameter) :
       touching_ext B B' C C' hB hC, touching_ext C C' A A hC hA,
       oB.2.1, oC.2.1]
   obtain ⟨_, hq, hv0, hv1, hv2, _⟩ := DiamondCoordinateConfiguration K
-  obtain ⟨t0, t1, t2⟩ := P5124T1TranslatedDiamonds K.1 K.2
-  obtain ⟨u0, u1, u2⟩ := P5124T1UnitParents K.1 K.2
+  obtain ⟨t0, t1, t2⟩ := P5124T1TranslatedDiamonds K.val K.property
+  obtain ⟨u0, u1, u2⟩ := P5124T1UnitParents K.val K.property
   have more :
-      TouchingTriple D (TileTranslation D ⟨0, -(2 * (K.1 : Int))⟩)
-        (P5124T1ParentModel K.1 2 true) ∧
-      TouchingTriple D (P5124T1ParentModel K.1 1 true)
-        (P5124T1ParentModel K.1 2 false) ∧
-      TouchingTriple D (P5124T1ParentModel K.1 2 true)
-        (P5124T1ParentModel K.1 0 false) := by
-    by_cases hk : 1 < K.1
-    · exact P5124T1SmallerParents K.1 hk
-    · have hk1 : K.1 = 1 := by have := K.2; omega
+      TouchingTriple D (TileTranslation D ⟨0, -(2 * (K.val : Int))⟩)
+        (P5124T1ParentModel K.val 2 true) ∧
+      TouchingTriple D (P5124T1ParentModel K.val 1 true)
+        (P5124T1ParentModel K.val 2 false) ∧
+      TouchingTriple D (P5124T1ParentModel K.val 2 true)
+        (P5124T1ParentModel K.val 0 false) := by
+    by_cases hk : 1 < K.val
+    · exact P5124T1SmallerParents K.val hk
+    · have hk1 : K.val = 1 := by have := K.property; omega
       simpa [D, hk1] using P5124T1EmptyParents
   have t4 (i : Fin 3) :
       TouchingTriple D (TileTranslation D (BandVectors.1 (q i.succ) (q 0)))
-        (P5124T1ParentModel K.1 i true) := by
+        (P5124T1ParentModel K.val i true) := by
     fin_cases i
     · simpa [q, hv0] using u0
     · simpa [q, hv1] using u1
     · simpa [q, hv2] using more.1
   have t5 (i : Fin 3) :
-      TouchingTriple D (P5124T1ParentModel K.1 i true)
-        (P5124T1ParentModel K.1 (i + 1) false) := by
+      TouchingTriple D (P5124T1ParentModel K.val i true)
+        (P5124T1ParentModel K.val (i + 1) false) := by
     fin_cases i
     · exact u2
     · exact more.2.1
     · exact more.2.2
   refine ⟨?_, ?_, ?_⟩
   · intro i
-    have hn0 : -(⟨(K.1 : Int) + 1, (K.1 : Int)⟩ : GaussianInt) =
-        ⟨-(K.1 : Int) - 1, -(K.1 : Int)⟩ := by
+    have hn0 : -(⟨(K.val : Int) + 1, (K.val : Int)⟩ : GaussianInt) =
+        ⟨-(K.val : Int) - 1, -(K.val : Int)⟩ := by
       ext <;> simp; ring
-    have hn1 : -(⟨-(K.1 : Int) - 1, (K.1 : Int)⟩ : GaussianInt) =
-        ⟨(K.1 : Int) + 1, -(K.1 : Int)⟩ := by
+    have hn1 : -(⟨-(K.val : Int) - 1, (K.val : Int)⟩ : GaussianInt) =
+        ⟨(K.val : Int) + 1, -(K.val : Int)⟩ := by
       ext <;> simp; ring
-    have hn2 : -(⟨0, -(2 * (K.1 : Int))⟩ : GaussianInt) =
-        ⟨0, 2 * (K.1 : Int)⟩ := by
+    have hn2 : -(⟨0, -(2 * (K.val : Int))⟩ : GaussianInt) =
+        ⟨0, 2 * (K.val : Int)⟩ := by
       ext <;> simp
     fin_cases i
     · simpa [hv0, hv1, hn1] using t0
@@ -126,17 +126,17 @@ theorem DiamondBaseTouching (K : DiamondParameter) :
     · simpa [hv2, hv0, hn0] using t2
   · intro i U hU hc
     obtain ⟨hp, hpc⟩ := P5124T1ParentPlacement K i true
-    have hcent : TileCentroid U = TileCentroid (P5124T1ParentModel K.1 i true) := by
+    have hcent : TileCentroid U = TileCentroid (P5124T1ParentModel K.val i true) := by
       exact sub_left_inj.mp (hc.trans hpc.symm)
     have hobs := BandPrototileCentroidUnique _ _ _ hU hp hcent
     exact (triple_ext D _ _ U _ ⟨rfl, fun _ => rfl⟩ hobs).mpr (t4 i)
   · intro i U V hU hV hcU hcV
     obtain ⟨hp, hpc⟩ := P5124T1ParentPlacement K i true
     obtain ⟨hr, hrc⟩ := P5124T1ParentPlacement K (i + 1) false
-    have hcentU : TileCentroid U = TileCentroid (P5124T1ParentModel K.1 i true) := by
+    have hcentU : TileCentroid U = TileCentroid (P5124T1ParentModel K.val i true) := by
       exact sub_left_inj.mp (hcU.trans hpc.symm)
     have hcentV : TileCentroid V =
-        TileCentroid (P5124T1ParentModel K.1 (i + 1) false) := by
+        TileCentroid (P5124T1ParentModel K.val (i + 1) false) := by
       apply sub_left_inj.mp
       exact hcV.trans (by simpa only [Bool.false_eq_true, ite_false, sub_eq_add_neg]
         using hrc.symm)

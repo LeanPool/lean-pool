@@ -61,7 +61,7 @@ theorem unscale (n : ℕ+) (z : Plane) : (n : ℝ) • ((1 / (n : ℝ)) • z) =
   rw [smul_smul, mul_one_div_cancel (show (n : ℝ) ≠ 0 by positivity), one_smul]
 
 theorem norm_unscale (n : ℕ+) (z : Plane) :
-    μ.1 z = (n : ℝ) * μ.1 ((1 / (n : ℝ)) • z) := by
+    μ.val z = (n : ℝ) * μ.val ((1 / (n : ℝ)) • z) := by
   conv_lhs => rw [← unscale n z]
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (show (0 : ℝ) < n by positivity)]
 
@@ -73,8 +73,8 @@ theorem form_unscale (n : ℕ+) (z : Plane) :
 /-- The bounded diameter controls the microscopic norm uniformly in the world. -/
 theorem displacement_bound (g : RoadGeometry f) (K : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ+) (u v : ℤ × ℤ), abDist g n u v ≤ 2 * (K : ℝ) →
-      μ.1 (toPlane v - toPlane u) ≤ C * (n : ℝ) := by
-  obtain ⟨A, hA, hbound⟩ := Convex.exists_le_mul_norm μ.1
+      μ.val (toPlane v - toPlane u) ≤ C * (n : ℝ) := by
+  obtain ⟨A, hA, hbound⟩ := Convex.exists_le_mul_norm μ.val
   refine ⟨A * (‖g.frame.symm.toContinuousLinearMap‖ * (4 * (K : ℝ))), by positivity, ?_⟩
   intro n u v huv
   have hb : ‖abCoord g ((1 / (n : ℝ)) • (toPlane v - toPlane u))‖ ≤ 2 * (K : ℝ) := by
@@ -85,16 +85,16 @@ theorem displacement_bound (g : RoadGeometry f) (K : ℕ) :
     (mul_le_mul_of_nonneg_left hn hA)
   rw [norm_unscale n (toPlane v - toPlane u)]
   calc
-    (n : ℝ) * μ.1 ((1 / (n : ℝ)) • (toPlane v - toPlane u)) ≤
+    (n : ℝ) * μ.val ((1 / (n : ℝ)) • (toPlane v - toPlane u)) ≤
         (n : ℝ) * (A * (‖g.frame.symm.toContinuousLinearMap‖ * (2 * (2 * (K : ℝ))))) :=
       mul_le_mul_of_nonneg_left hm (by positivity)
     _ = _ := by ring
 
 /-- The norm defect has a positive minimum on the normalized bad annulus. -/
 theorem annulus_gap (g : RoadGeometry f) (K : ℕ) (hK : 1 ≤ K) (C₁ : Set Plane)
-    (hC₁ : ∀ z : Plane, z ≠ 0 → μ.1 z = f.h z → z ∈ interior C₁) :
+    (hC₁ : ∀ z : Plane, z ≠ 0 → μ.val z = f.h z → z ∈ interior C₁) :
     ∃ d : ℝ, 0 < d ∧ ∀ z : Plane, (K : ℝ) / 2 ≤ ‖abCoord g z‖ →
-      ‖abCoord g z‖ ≤ 2 * (K : ℝ) → z ∉ interior C₁ → d ≤ μ.1 z - f.h z := by
+      ‖abCoord g z‖ ≤ 2 * (K : ℝ) → z ∉ interior C₁ → d ≤ μ.val z - f.h z := by
   let S : Set Plane := {z | (K : ℝ) / 2 ≤ ‖abCoord g z‖ ∧
     ‖abCoord g z‖ ≤ 2 * (K : ℝ) ∧ z ∉ interior C₁}
   have hc : IsClosed S :=
@@ -108,7 +108,7 @@ theorem annulus_gap (g : RoadGeometry f) (K : ℕ) (hK : 1 ≤ K) (C₁ : Set Pl
     rw [Metric.mem_closedBall, dist_zero_right]
     simpa only [mul_assoc, show (2 : ℝ) * (2 * (K : ℝ)) = 4 * (K : ℝ) by ring] using
       norm_le_of_abCoord g z hz.2.1
-  have hpos : ∀ z ∈ S, 0 < μ.1 z - f.h z := by
+  have hpos : ∀ z ∈ S, 0 < μ.val z - f.h z := by
     intro z hz
     have hne : z ≠ 0 := by
       intro he
@@ -123,13 +123,13 @@ theorem annulus_gap (g : RoadGeometry f) (K : ℕ) (hK : 1 ≤ K) (C₁ : Set Pl
       (fun he => hz.2.2 (hC₁ z hne he.symm)))
   by_cases hne : S.Nonempty
   · obtain ⟨z, hz, hmin⟩ := hcompact.exists_isMinOn hne
-      ((Convex.continuous_seminorm μ.1).sub f.h.continuous).continuousOn
-    exact ⟨μ.1 z - f.h z, hpos z hz, fun w hl hu hn => hmin ⟨hl, hu, hn⟩⟩
+      ((Convex.continuous_seminorm μ.val).sub f.h.continuous).continuousOn
+    exact ⟨μ.val z - f.h z, hpos z hz, fun w hl hu hn => hmin ⟨hl, hu, hn⟩⟩
   · exact ⟨1, zero_lt_one, fun z hl hu hn => False.elim (hne ⟨z, hl, hu, hn⟩)⟩
 
 /-- A fixed fraction of the norm defect survives every tilt in the family. -/
 theorem half_gap_le (n : ℕ+) (z : Plane) :
-    (μ.1 z - f.h z) / 2 ≤ μ.1 z - tilt n * f.h z := by
+    (μ.val z - f.h z) / 2 ≤ μ.val z - tilt n * f.h z := by
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast n.pos
   have ht : (1 / 2 : ℝ) ≤ tilt n := by
     have hden : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith only [hn]
@@ -140,7 +140,7 @@ theorem half_gap_le (n : ℕ+) (z : Plane) :
     unfold tilt
     linarith only [hh]
   have ht1 := tilt_le_one n
-  have hμ := apply_nonneg μ.1 z
+  have hμ := apply_nonneg μ.val z
   have hh := f.dominated z
   nlinarith only [ht, ht1, hμ, hh]
 

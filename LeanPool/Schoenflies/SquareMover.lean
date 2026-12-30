@@ -603,10 +603,10 @@ theorem IsSquareMover.eqOn_frontier {M N : Plane → Plane} (h : IsSquareMover c
 /-- A mover of the square, packaged as a self-homeomorphism of the closed square. -/
 noncomputable def IsSquareMover.homeomorph {M N : Plane → Plane} (h : IsSquareMover c r M N) :
     closedSquare c r ≃ₜ closedSquare c r where
-  toFun z := ⟨M z, h.mapsTo z.2⟩
-  invFun z := ⟨N z, h.mapsTo_inv z.2⟩
-  left_inv z := Subtype.ext (h.invOn.1 z.2)
-  right_inv z := Subtype.ext (h.invOn.2 z.2)
+  toFun z := ⟨M z, h.mapsTo z.property⟩
+  invFun z := ⟨N z, h.mapsTo_inv z.property⟩
+  left_inv z := Subtype.ext (h.invOn.1 z.property)
+  right_inv z := Subtype.ext (h.invOn.2 z.property)
   continuous_toFun := h.continuousOn.domRestrict.subtype_mk _
   continuous_invFun := h.continuousOn_inv.domRestrict.subtype_mk _
 

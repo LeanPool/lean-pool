@@ -113,7 +113,7 @@ theorem repr_truncate (n : ℕ) (f : H) (i : ι) :
 /-- The coefficients of `f - truncate n f` are those of `f` at levels `≥ n`. -/
 theorem repr_sub_truncate (n : ℕ) (f : H) (i : ι) :
     S.basis.repr (f - S.truncate n f) i = if S.level i < n then 0 else S.basis.repr f i := by
-  rw [map_sub, lp.coeFn_sub, Pi.sub_apply, repr_truncate]
+  rw [map_sub, FunLike.coe_sub, Pi.sub_apply, repr_truncate]
   split_ifs <;> simp
 
 /-- The **weight** `(1 + lvl i)^s`. -/
@@ -164,11 +164,11 @@ noncomputable def diagInvWeight (s : ℝ) (hs : 0 ≤ s) : ℓ²(ι, ℂ) →L[�
         ext i
         change ((S.weight s i)⁻¹ : ℂ) * (c + c') i =
           ((S.weight s i)⁻¹ : ℂ) * c i + ((S.weight s i)⁻¹ : ℂ) * c' i
-        rw [lp.coeFn_add, Pi.add_apply, mul_add]
+        rw [FunLike.coe_add, Pi.add_apply, mul_add]
       map_smul' := fun a c => by
         ext i
         change ((S.weight s i)⁻¹ : ℂ) * (a • c) i = a * (((S.weight s i)⁻¹ : ℂ) * c i)
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         ring }
     1 fun c => by
       rw [one_mul]
@@ -231,7 +231,7 @@ theorem norm_sub_truncate_le (s : ℝ) (hs : 0 ≤ s) {n : ℕ} (hn : 1 ≤ n) (
   rw [← S.basis.repr.norm_map]
   calc ‖S.basis.repr (f - S.truncate n f)‖ ≤ ‖(((n : ℝ) ^ (-s) : ℝ) : ℂ) • c‖ := by
         refine lp.norm_mono (by norm_num) fun i => ?_
-        rw [repr_sub_truncate, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+        rw [repr_sub_truncate, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         split_ifs with hi
         · simp only [norm_zero]; positivity
         · rw [repr_sobolevEmbed, norm_mul, norm_mul, S.norm_ofReal_inv_weight, Complex.norm_real,
@@ -271,7 +271,7 @@ theorem liftBound (s : ℝ) (hs : 0 ≤ s) :
         change ‖(S.weight s i : ℂ) * S.basis.repr a i‖ ≤
           ‖((((n : ℝ) ^ s : ℝ) : ℂ) • S.basis.repr a) i‖
         have hn0 : (0 : ℝ) < (n : ℝ) ^ s := Real.rpow_pos_of_pos (by exact_mod_cast hn) s
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, norm_mul (((n : ℝ) ^ s : ℝ) : ℂ),
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, norm_mul (((n : ℝ) ^ s : ℝ) : ℂ),
           Complex.norm_real, Real.norm_eq_abs, abs_of_pos hn0]
         exact hle i
     _ = (n : ℝ) ^ s * ‖S.basis.repr a‖ := by

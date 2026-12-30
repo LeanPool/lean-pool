@@ -51,7 +51,7 @@ theorem lps_regR12Velocity_wordDeriv_continuous_L2
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   let G := lpsRegR12HighLiftFreq n T hT v
@@ -86,7 +86,7 @@ theorem lps_regR12Velocity_all_word_memLp_slab
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   exact lps_regR12Velocity_wordDeriv_memLp_slab

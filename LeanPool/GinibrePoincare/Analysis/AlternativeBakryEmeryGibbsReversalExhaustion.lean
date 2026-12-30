@@ -63,21 +63,21 @@ theorem bakryEmeryGibbs_full_reverse_of_killed_reversals (n : ℕ) (T : ℝ≥0)
     (μ : Measure C(Icc (0 : ℝ) (T : ℝ), Configuration n))
     (hKilled : ∀ k : ℕ,
       (μ.restrict (bakryEmeryGibbsCompactSurvival n T (k : ℝ))).map
-        (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.property)) =
+        (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg)) =
       μ.restrict (bakryEmeryGibbsCompactSurvival n T (k : ℝ))) :
-    μ.map (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.property)) = μ := by
+    μ.map (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg)) = μ := by
   let r : C(Icc (0 : ℝ) (T : ℝ), Configuration n) → C(Icc (0 : ℝ) (T : ℝ), Configuration n) :=
-    fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.property)
+    fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg)
   have hr : Measurable r :=
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime T
-        T.property)).measurable
+        T.val_nonneg)).measurable
   have hi : Function.Involutive r := by
     intro x
     ext t j
-    change x ((ginibreHamiltonianCompactReverseTime T T.property)
-      ((ginibreHamiltonianCompactReverseTime T T.property) t)) j = x t j
-    have he : (ginibreHamiltonianCompactReverseTime T T.property)
-        ((ginibreHamiltonianCompactReverseTime T T.property) t) = t := by
+    change x ((ginibreHamiltonianCompactReverseTime T T.val_nonneg)
+      ((ginibreHamiltonianCompactReverseTime T T.val_nonneg) t)) j = x t j
+    have he : (ginibreHamiltonianCompactReverseTime T T.val_nonneg)
+        ((ginibreHamiltonianCompactReverseTime T T.val_nonneg) t) = t := by
       apply Subtype.ext
       change (T : ℝ)-((T : ℝ)-t.val)=t.val
       ring

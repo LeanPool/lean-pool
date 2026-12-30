@@ -226,7 +226,7 @@ theorem localizedError_origin_le_of_renormalization {d : ℕ} (M : ABKModel d)
     change eLpNorm ((t - 1) • v.toFun) ⊤ (volume.restrict (cubeSetAt 0 n)) = _
     rw [eLpNorm_const_smul, ← ofReal_norm, Real.norm_eq_abs]
   have hcanon := hcomp g hg v hv
-  have hsigCanon : 0 < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsigCanon : 0 < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have ht : 0 < t := div_pos hsigCanon hsigma
   have hcoeff :
       ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) =
@@ -329,7 +329,7 @@ theorem exists_localizedError_origin_bound (d : ℕ) (cstar : ℝ)
   have hq0 : 0 ≤ K * (Real.sqrt M.gamma * |Real.log M.gamma|) := by positivity
   have hq := hsmall M.gamma M.shellPrefix.gamma_pos hgSmall
   obtain ⟨hratio, hratioDefect⟩ := ratio_bounds_of_symmetric_error
-    (Annealed.sigmaBar M n).2 hsigma hq0 hq (by simpa only [K, mul_assoc] using hclose)
+    (Annealed.sigmaBar M n).property hsigma hq0 hq (by simpa only [K, mul_assoc] using hclose)
   refine ⟨sigma, EB, hsigma, hEBnn, hEBmeas, hEBmom, hratio,
     by simpa only [mul_assoc] using hratioDefect, ?_⟩
   filter_upwards [hdir] with omega homega
@@ -456,7 +456,7 @@ theorem localizedError_moment_bound (d : ℕ) (cstar : ℝ) (hdim : 2 ≤ d)
   have hR : 0 ≤ R := by unfold R S; positivity
   have hD : 0 ≤ D := by unfold D; positivity
   have ht : 0 ≤ (Annealed.sigmaBar M n : ℝ) / sigma :=
-    (div_pos (Annealed.sigmaBar M n).2 hsigma).le
+    (div_pos (Annealed.sigmaBar M n).property hsigma).le
   have horigin := lintegral_localizedError_rpow_le_of_rescaled_bound M n hp ht hD hR
     hEBmeas hEBnn hpoint (hEBmom p hp hrangeC)
   rw [lintegral_localizedError_rpow_eq_origin M n y p]

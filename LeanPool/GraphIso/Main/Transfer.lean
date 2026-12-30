@@ -87,34 +87,34 @@ variable (θ : ↥K ≃* ↥G')
 `θ g` matches the child strings, which agree with `x` and `y` on `[0, n)`. -/
 theorem tr_matches (hn : n ≤ N) (hn' : n ≤ N') (hK : IsInvariant K (strSet n N))
     (hθ : ∀ (g : ↥K) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     {pts : List ℕ} (hpts : ∀ i ∈ pts, i < n) {x y : Fin N → ℕ} {x' y' : Fin N' → ℕ}
     (hx : ∀ j (hj : j < N) (hj' : j < N'), j < n → x' ⟨j, hj'⟩ = x ⟨j, hj⟩)
     (hy : ∀ j (hj : j < N) (hj' : j < N'), j < n → y' ⟨j, hj'⟩ = y ⟨j, hj⟩) (g : ↥K) :
-    Matches (ptsSet N pts) g.1 x y ↔ Matches (ptsSet N' pts) (θ g : Perm (Fin N')) x' y' := by
-  have hgn : ∀ u : Fin N, u.val < n → (g.1 u).val < n := fun u hu => hK g.1 g.2 u hu
+    Matches (ptsSet N pts) g.val x y ↔ Matches (ptsSet N' pts) (θ g : Perm (Fin N')) x' y' := by
+  have hgn : ∀ u : Fin N, u.val < n → (g.val u).val < n := fun u hu => hK g.val g.property u hu
   constructor
   · intro h u hu
     have hun : u.val < n := hpts _ hu
     have hu0 : (⟨u.val, by omega⟩ : Fin N).val ∈ pts := hu
     have hm := h ⟨u.val, by omega⟩ hu0
-    have hval : ((θ g : Perm (Fin N')) u).val = (g.1 ⟨u.val, by omega⟩).val := by
-      have := hθ g u.val (by omega) u.2 hun
+    have hval : ((θ g : Perm (Fin N')) u).val = (g.val ⟨u.val, by omega⟩).val := by
+      have := hθ g u.val (by omega) u.isLt hun
       simpa using this
     rw [tr_agree hx (b := ⟨u.val, by omega⟩) rfl hun, hm,
-      tr_agree hy (b := g.1 ⟨u.val, by omega⟩) hval (hgn _ hun)]
+      tr_agree hy (b := g.val ⟨u.val, by omega⟩) hval (hgn _ hun)]
   · intro h u hu
     have hun : u.val < n := hpts _ hu
     have hu' : u.val < N' := by omega
     have hm := h ⟨u.val, hu'⟩ hu
-    have hval : ((θ g : Perm (Fin N')) ⟨u.val, hu'⟩).val = (g.1 u).val :=
-      hθ g u.val u.2 hu' hun
+    have hval : ((θ g : Perm (Fin N')) ⟨u.val, hu'⟩).val = (g.val u).val :=
+      hθ g u.val u.isLt hu' hun
     rw [← tr_agree hx (a := ⟨u.val, hu'⟩) rfl hun, hm,
-      tr_agree hy (b := g.1 u) hval (hgn _ hun)]
+      tr_agree hy (b := g.val u) hval (hgn _ hun)]
 
 variable {θ} (hn : n ≤ N) (hn' : n ≤ N') (hK : IsInvariant K (strSet n N))
   (hθ : ∀ (g : ↥K) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-    ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+    ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
   {pts : List ℕ} (hpts : ∀ i ∈ pts, i < n) {x y : Fin N → ℕ} {x' y' : Fin N' → ℕ}
   (hx : ∀ j (hj : j < N) (hj' : j < N'), j < n → x' ⟨j, hj'⟩ = x ⟨j, hj⟩)
   (hy : ∀ j (hj : j < N) (hj' : j < N'), j < n → y' ⟨j, hj'⟩ = y ⟨j, hj⟩)
@@ -127,7 +127,7 @@ theorem tr_mem_iso {g : Perm (Fin N)} :
   rw [mem_iso_one]
   constructor
   · rintro ⟨hg, hm⟩
-    exact ⟨hg, mem_iso_one.2 ⟨(θ ⟨g, hg⟩).2,
+    exact ⟨hg, mem_iso_one.2 ⟨(θ ⟨g, hg⟩).property,
       (tr_matches θ hn hn' hK hθ hpts hx hy ⟨g, hg⟩).1 hm⟩⟩
   · rintro ⟨hg, h⟩
     exact ⟨hg, (tr_matches θ hn hn' hK hθ hpts hx hy ⟨g, hg⟩).2 (mem_iso_one.1 h).2⟩
@@ -159,7 +159,7 @@ theorem tr_iso_eq {τ' : Perm (Fin N')} {H' : Subgroup (Perm (Fin N'))}
     ext π
     constructor
     · rintro ⟨g, hg, rfl⟩
-      exact ⟨g, g.2, hg, rfl⟩
+      exact ⟨g, g.property, hg, rfl⟩
     · rintro ⟨l, hl, hlL, rfl⟩
       exact ⟨⟨l, hl⟩, hlL, rfl⟩
   have hH' : H' = (Subgroup.closure LK).map φ := by
@@ -192,7 +192,7 @@ theorem tr_iso_eq {τ' : Perm (Fin N')} {H' : Subgroup (Perm (Fin N'))}
       group
     have hg : g ∈ K := by
       rw [hgeq]
-      exact mul_mem hr g'.2
+      exact mul_mem hr g'.property
     refine ⟨hg, ?_⟩
     rw [mem_leftCoset_iff, SetLike.mem_coe]
     have he : (⟨r, hr⟩⁻¹ * ⟨g, hg⟩ : ↥K) = g' := Subtype.ext (by simp [hgeq])
@@ -284,7 +284,7 @@ variable {N N' n : ℕ} {K : Subgroup (Perm (Fin N))} {G' : Subgroup (Perm (Fin 
 theorem tr_lift_eq (hn : n ≤ N) (hn' : n ≤ N') (hG' : IsInvariant G' (strSet n N'))
     (hf : ∀ g ∈ G', (∀ j : Fin N', j.val < n → g j = j) → g = 1)
     (hθ : ∀ (g : ↥K) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     {τ' : PermData} (hτ' : τ'.Valid N') (hτG : PermData.denote N' τ' ∈ G') {r : PermData}
     (hr : r.Valid N) (hrK : PermData.denote N r ∈ K)
     (hmw : MapsWindowBy (strWin N n) r (strRestrict N' n τ')) :
@@ -292,26 +292,27 @@ theorem tr_lift_eq (hn : n ≤ N) (hn' : n ≤ N') (hG' : IsInvariant G' (strSet
   have hmaps := tr_maps_of_mem hn' hG' hτ' hτG
   have hv := tr_valid_strRestrict hn' hG' hτ' hτG
   have hagr := (tr_mapsWindowBy_iff hv).1 hmw
-  apply tr_eq_of_agree hf (θ _).2 hτG
+  apply tr_eq_of_agree hf (θ _).property hτG
   intro j hj
-  rw [hθ _ j.val (by omega) j.2 hj, PermData.val_denote_apply hr, PermData.val_denote_apply hτ',
+  rw [hθ _ j.val (by omega) j.isLt hj, PermData.val_denote_apply hr, PermData.val_denote_apply hτ',
     hagr _ hj, tr_get_strRestrict hn' hmaps hj]
 
 /-- **The precondition of `lift`**: the `θ`-preimage of `τ'` restricts to `τ'`. -/
 theorem tr_lift_exists (hn' : n ≤ N') (hG' : IsInvariant G' (strSet n N'))
     (hθ : ∀ (g : ↥K) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val) (hn : n ≤ N)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val) (hn : n ≤ N)
     {τ' : PermData} (hτ' : τ'.Valid N') (hτG : PermData.denote N' τ' ∈ G') :
     ∃ r, PermData.Valid N r ∧ PermData.denote N r ∈ K ∧
       MapsWindowBy (strWin N n) r (strRestrict N' n τ') := by
   have hmaps := tr_maps_of_mem hn' hG' hτ' hτG
   have hv := tr_valid_strRestrict hn' hG' hτ' hτG
   set g := θ.symm ⟨PermData.denote N' τ', hτG⟩
-  refine ⟨PermData.ofPerm g.1, PermData.valid_ofPerm _, by rw [PermData.denote_ofPerm]; exact g.2,
+  refine ⟨PermData.ofPerm g.val, PermData.valid_ofPerm _,
+      by rw [PermData.denote_ofPerm]; exact g.property,
     (tr_mapsWindowBy_iff hv).2 fun j hj => ?_⟩
   have h1 := hθ g j (by omega) (by omega) hj
   rw [show θ g = ⟨PermData.denote N' τ', hτG⟩ from θ.apply_symm_apply _] at h1
-  rw [tr_get_strRestrict hn' hmaps hj, ← PermData.val_denote_apply (PermData.valid_ofPerm g.1)
+  rw [tr_get_strRestrict hn' hmaps hj, ← PermData.val_denote_apply (PermData.valid_ofPerm g.val)
     ⟨j, by omega⟩, PermData.denote_ofPerm, ← h1, PermData.val_denote_apply hτ']
 
 end Lifts
@@ -496,7 +497,7 @@ structure ChildRel (DV : ℕ → GensData → D.denote → Prop) (n N : ℕ) (gs
   faithful : ∀ g ∈ GensData.denote N' gs', (∀ j : Fin N', j.val < n → g j = j) → g = 1
   iso : ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote N' gs'),
     ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val
 
 /-- `ChildOK` gives the relation. -/
 theorem ChildOK.rel {n N : ℕ} {gs : GensData} {N' : ℕ} {gs' : GensData} {d' : D.denote}
@@ -647,7 +648,7 @@ theorem RunsWithin.transferProg (hO : MeetsContractOn DV transferOps X.O)
     (hG'f : ∀ g ∈ GensData.denote N' gs', (∀ j : Fin N', j.val < n → g j = j) → g = 1)
     {θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote N' gs')}
     (hθ : ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     {pts : List ℕ} (hpts : ∀ i ∈ pts, i < n)
     (hinv' : IsInvariant (GensData.denote N' gs') (ptsSet N' pts))
     {σd : PermData} (hσ : σd.Valid N) {x y x' y' : StrData}

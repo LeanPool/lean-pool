@@ -403,7 +403,7 @@ structure PlaneKernelOperator (t₀ t₁ ρ ν : ℝ) (k D : ℕ)
   hπ : ∀ i, 0 < π i
   /-- The flux coefficient for each source, destination, constituent and derivative order. -/
   B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))
   hB_meas : ∀ i j α d, Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => B i j α d p.1 p.2
   hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t)
@@ -459,9 +459,9 @@ theorem lift_value (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.un
 def rawFlux (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.univ (k + 1) (h i))
     (i : ι) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h i) :=
   ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (P.lift t ht V i j α).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)
 
 theorem exists_flux (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.univ (k + 1) (h i)) :
     ∃ Q : ∀ i, PlaneHk Set.univ k (PiLp 2 (fun _ : Fin 2 => h i)),
@@ -545,15 +545,15 @@ theorem rawFlux_add_ae (t : ℝ) (ht : t ∈ Set.Icc a b)
   filter_upwards [hj] with x hx
   unfold rawFlux
   have he (j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
-      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht (U + V) i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) =
-      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) =
+      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht U i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) +
-      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) +
+      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht V i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
     rw [← (P.B i j α d t x).map_add]
     congr 1
     apply PiLp.ext
@@ -580,12 +580,12 @@ theorem rawFlux_smul_ae (t : ℝ) (ht : t ∈ Set.Icc a b) (q : ℝ)
   filter_upwards [hj] with x hx
   unfold rawFlux
   have he (j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
-      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht (fun i => q • U i) i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) =
-      q • P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) =
+      q • P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht U i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
     rw [← (P.B i j α d t x).map_smul]
     congr 1
     apply PiLp.ext
@@ -638,28 +638,28 @@ variable (P : PlaneKernelOperator (h := h) (Γ := Γ) (G := G) a b ρ ν k D)
 def fluxTerm (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.univ (k + 1) (h i))
     (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) : PlaneHk Set.univ k (PiLp 2 (fun _ : Fin 2 => h
       i)) :=
-  planeKernelFluxTerm (m := d.1 - 2) (r := d.1 - 1)
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+  planeKernelFluxTerm (m := d.val - 2) (r := d.val - 1)
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
-    (truncatePlaneHk (by have := Finset.mem_Icc.1 d.2; omega) (P.lift t ht V i j α))
+    (truncatePlaneHk (by have := Finset.mem_Icc.1 d.property; omega) (P.lift t ht V i j α))
 
 theorem fluxTerm_raw (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.univ (k + 1) (h i))
     (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
     (P.fluxTerm t ht V i j α d).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict (Set.univ : Set
       (Vec 2))]
-      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.lift t ht V i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-  have hd := Finset.mem_Icc.1 d.2
-  have hr : d.1 - 1 = (d.1 - 2) + 1 := by omega
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + D - 1 := by omega
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
+  have hd := Finset.mem_Icc.1 d.property
+  have hr : d.val - 1 = (d.val - 2) + 1 := by omega
+  have hlow : k + ((d.val - 2) + 1) ≤ k + D - 1 := by omega
   have hb := planeKernelFluxTerm_base_ae hr ρ P.radius_pos a b (P.B i j α d)
     (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
     (truncatePlaneHk hlow (P.lift t ht V i j α))
-  have hj : ∀ᵐ x ∂volume.restrict (Set.univ : Set (Vec 2)), ∀ word : DerivativeWord2 (d.1 - 1),
+  have hj : ∀ᵐ x ∂volume.restrict (Set.univ : Set (Vec 2)), ∀ word : DerivativeWord2 (d.val - 1),
       (truncatePlaneHk hlow (P.lift t ht V i j α)).toFunction.jet
-        ⟨⟨d.1 - 1, by omega⟩, word⟩ x =
-      (P.lift t ht V i j α).toFunction.jet ⟨⟨d.1 - 1, by omega⟩, word⟩ x := by
+        ⟨⟨d.val - 1, by omega⟩, word⟩ x =
+      (P.lift t ht V i j α).toFunction.jet ⟨⟨d.val - 1, by omega⟩, word⟩ x := by
     apply ae_all_iff.mpr
     intro word
     exact truncatePlaneHk_toFunction_jet_ae hlow (P.lift t ht V i j α) _

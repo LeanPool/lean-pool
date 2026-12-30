@@ -60,10 +60,10 @@ private def integerCoordinate (i : Fin 2) : (Fin 2 → ℤ) →+ ℤ where
 private def integerCoordinateOnLine (d : Fin 2 → ℤ) (i : Fin 2) :
     integerVectorLine d →+ (integerVectorLine d).map (integerCoordinate i) where
   toFun w := by
-    refine ⟨integerCoordinate i w.1, ?_⟩
+    refine ⟨integerCoordinate i w.val, ?_⟩
     change ∃ x, x ∈ integerVectorLine d ∧
-      integerCoordinate i x = integerCoordinate i w.1
-    exact ⟨w.1, w.2, rfl⟩
+      integerCoordinate i x = integerCoordinate i w.val
+    exact ⟨w.val, w.property, rfl⟩
   map_zero' := by apply Subtype.ext; rfl
   map_add' _ _ := by apply Subtype.ext; rfl
 
@@ -81,14 +81,14 @@ private theorem integerCoordinate_zero_injectiveOn_integerVectorLine
   · exact huv
   · have hu := u.property
     have hv := v.property
-    change d 0 * u.1 1 - d 1 * u.1 0 = 0 at hu
-    change d 0 * v.1 1 - d 1 * v.1 0 = 0 at hv
+    change d 0 * u.val 1 - d 1 * u.val 0 = 0 at hu
+    change d 0 * v.val 1 - d 1 * v.val 0 = 0 at hv
     dsimp [integerCoordinate] at huv
-    have hmul : d 0 * u.1 1 = d 0 * v.1 1 := by
+    have hmul : d 0 * u.val 1 = d 0 * v.val 1 := by
       calc
-        d 0 * u.1 1 = d 1 * u.1 0 := by omega
-        _ = d 1 * v.1 0 := by rw [huv]
-        _ = d 0 * v.1 1 := by omega
+        d 0 * u.val 1 = d 1 * u.val 0 := by omega
+        _ = d 1 * v.val 0 := by rw [huv]
+        _ = d 0 * v.val 1 := by omega
     exact (mul_left_cancel₀ hi hmul)
 
 private theorem integerCoordinate_one_injectiveOn_integerVectorLine
@@ -104,14 +104,14 @@ private theorem integerCoordinate_one_injectiveOn_integerVectorLine
   rcases hj with rfl | rfl
   · have hu := u.property
     have hv := v.property
-    change d 0 * u.1 1 - d 1 * u.1 0 = 0 at hu
-    change d 0 * v.1 1 - d 1 * v.1 0 = 0 at hv
+    change d 0 * u.val 1 - d 1 * u.val 0 = 0 at hu
+    change d 0 * v.val 1 - d 1 * v.val 0 = 0 at hv
     dsimp [integerCoordinate] at huv
-    have hmul : d 1 * u.1 0 = d 1 * v.1 0 := by
+    have hmul : d 1 * u.val 0 = d 1 * v.val 0 := by
       calc
-        d 1 * u.1 0 = d 0 * u.1 1 := by omega
-        _ = d 0 * v.1 1 := by rw [huv]
-        _ = d 1 * v.1 0 := by omega
+        d 1 * u.val 0 = d 0 * u.val 1 := by omega
+        _ = d 0 * v.val 1 := by rw [huv]
+        _ = d 1 * v.val 0 := by omega
     exact (mul_left_cancel₀ hi hmul)
   · exact huv
 
@@ -160,7 +160,7 @@ private theorem integerVectorLine_cyclic {d : Fin 2 → ℤ} (hd : d ≠ 0) :
     rw [ha]
     exact AddSubgroup.subset_closure (Set.mem_singleton a)
   let vL : L := e.symm ⟨a, ha_mem⟩
-  refine ⟨vL.1, ?_⟩
+  refine ⟨vL.val, ?_⟩
   intro w hw
   have wmem : w ∈ L := hw
   let wL : L := ⟨w, wmem⟩
@@ -340,16 +340,16 @@ private theorem directionalHomogenization_not_isUnit
         split_ifs with heq
         · have hcoord := congrArg (fun d : Fin 2 →₀ ℕ => d i) heq
           dsimp [e] at hcoord
-          simp only [directionalExponent, Finsupp.add_apply, Finsupp.smul_apply,
+          simp only [directionalExponent, add_apply, smul_apply,
             nsmul_eq_mul] at hcoord
           rw [hneg] at hcoord
           simp only [mul_zero, add_zero] at hcoord
-          exact (hkN (Nat.eq_of_mul_eq_mul_right hpos hcoord)).elim
+          exact (hkN (Nat.eq_of_mul_eq_mul_right hpos hcoord.symm)).elim
         · rfl
       · simp
     have he_mem : e ∈ H.support := MvPolynomial.mem_support_iff.mpr (hcoeff ▸ htop)
     have hei : 0 < e i := by
-      simp only [e, Finsupp.smul_apply, nsmul_eq_mul]
+      simp only [e, smul_apply, nsmul_eq_mul]
       exact Nat.mul_pos hN hpos
     have htotal : 0 < H.totalDegree :=
       lt_of_lt_of_le hei <| (MvPolynomial.le_degreeOf_of_mem_support i he_mem).trans
@@ -378,19 +378,19 @@ private theorem directionalHomogenization_not_isUnit
         split_ifs with heq
         · have hcoord := congrArg (fun d : Fin 2 →₀ ℕ => d i) heq
           dsimp [e] at hcoord
-          simp only [directionalExponent, Finsupp.add_apply, Finsupp.smul_apply,
+          simp only [directionalExponent, add_apply, smul_apply,
             nsmul_eq_mul] at hcoord
           rw [hpos] at hcoord
           simp only [mul_zero, zero_add] at hcoord
           have hk_le : k ≤ N := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
-          have hsub : N - k = N := Nat.eq_of_mul_eq_mul_right hneg hcoord
+          have hsub : N - k = N := Nat.eq_of_mul_eq_mul_right hneg hcoord.symm
           have hkzero : k = 0 := by omega
           exact (hk0 hkzero).elim
         · rfl
       · simp
     have he_mem : e ∈ H.support := MvPolynomial.mem_support_iff.mpr (hcoeff ▸ hq0)
     have hei : 0 < e i := by
-      simp only [e, Finsupp.smul_apply, nsmul_eq_mul]
+      simp only [e, smul_apply, nsmul_eq_mul]
       exact Nat.mul_pos hN hneg
     have htotal : 0 < H.totalDegree :=
       lt_of_lt_of_le hei <| (MvPolynomial.le_degreeOf_of_mem_support i he_mem).trans
@@ -405,17 +405,14 @@ private theorem exists_directionalPolynomial_representation
     {A : Type*} [Field A] {F : MvPolynomial (Fin 2) A}
     {r : Fin 2 →₀ ℕ} (hr : r ∈ F.support)
     {v : Fin 2 → ℤ} (_hvne : v ≠ 0)
-    (hparam : ∀ s ∈ F.support, ∃ k : ℤ,
-      planeExponentDifference r s = k • v)
+    (hparam : ∀ s ∈ F.support, ∃ k : ℤ, planeExponentDifference r s = k • v)
     (hnonsingleton : ∃ s ∈ F.support, s ≠ r) :
-    ∃ (q : Polynomial A) (N : ℕ) (w : Fin 2 →₀ ℕ),
-      0 < N ∧ q.natDegree = N ∧ q.coeff 0 ≠ 0 ∧
+    ∃ (q : Polynomial A) (N : ℕ) (w : Fin 2 →₀ ℕ), 0 < N ∧ q.natDegree = N ∧ q.coeff 0 ≠ 0 ∧
         F = MvPolynomial.monomial w 1 *
           directionalHomogenization v q N := by
   let parameter : (Fin 2 →₀ ℕ) → ℤ := fun s =>
     if hs : s ∈ F.support then Classical.choose (hparam s hs) else 0
-  have parameter_spec : ∀ s ∈ F.support,
-      planeExponentDifference r s = parameter s • v := by
+  have parameter_spec : ∀ s ∈ F.support, planeExponentDifference r s = parameter s • v := by
     intro s hs
     simp only [parameter, dite_eq_left hs]
     exact Classical.choose_spec (hparam s hs)
@@ -462,8 +459,7 @@ private theorem exists_directionalPolynomial_representation
       rw [index_cast s hs, N_cast]
       exact sub_le_sub_right (parameter_bounds s hs).2 lo
     exact_mod_cast hcast
-  have index_inj : ∀ {s t}, s ∈ F.support → t ∈ F.support →
-      index s = index t → s = t := by
+  have index_inj : ∀ {s t}, s ∈ F.support → t ∈ F.support → index s = index t → s = t := by
     intro s t hs ht heq
     apply parameter_inj hs ht
     have := congrArg (fun n : ℕ => (n : ℤ)) heq
@@ -484,8 +480,7 @@ private theorem exists_directionalPolynomial_representation
       · exact (parameter_bounds s hs).2.trans hhile |>.trans (parameter_bounds r hr).1
       · exact (parameter_bounds r hr).2.trans hhile |>.trans (parameter_bounds s hs).1
     exact hsr (parameter_inj hs hr hparam_eq)
-  let q : Polynomial A :=
-    ∑ s ∈ F.support, Polynomial.monomial (index s) (F.coeff s)
+  let q : Polynomial A := ∑ s ∈ F.support, Polynomial.monomial (index s) (F.coeff s)
   have coeff_finset_sum (n : ℕ) (S : Finset (Fin 2 →₀ ℕ))
       (g : (Fin 2 →₀ ℕ) → Polynomial A) :
       (∑ s ∈ S, g s).coeff n = ∑ s ∈ S, (g s).coeff n :=
@@ -504,7 +499,7 @@ private theorem exists_directionalPolynomial_representation
       simp only [ite_eq_right_iff]
       intro hit
       exfalso
-      exact hts (index_inj ht hs hit)
+      exact hts (index_inj ht hs hit.symm)
     · intro hnot
       exact (hnot hs).elim
   have hNpos : 0 < N := by
@@ -519,9 +514,7 @@ private theorem exists_directionalPolynomial_representation
   have hqdeg_le : q.natDegree ≤ N := by
     rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
     intro n hn
-    rw [show q.coeff n =
-        ∑ s ∈ F.support,
-          (Polynomial.monomial (index s) (F.coeff s)).coeff n by
+    rw [show q.coeff n = ∑ s ∈ F.support, (Polynomial.monomial (index s) (F.coeff s)).coeff n by
       simp [q]]
     simp only [Polynomial.coeff_monomial_apply]
     apply Finset.sum_eq_zero
@@ -566,9 +559,7 @@ private theorem exists_directionalPolynomial_representation
         have hshi_nonneg : (0 : ℤ) ≤ (shi i : ℤ) := by positivity
         nlinarith
       exact_mod_cast hcast
-  let w : Fin 2 →₀ ℕ :=
-    Finsupp.equivFunOnFinite.symm
-      (fun i => slo i - N * intVectorNegative v i)
+  let w : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun i => slo i - N * intVectorNegative v i)
   have w_apply (i : Fin 2) :
       w i = slo i - N * intVectorNegative v i := by
     simp [w]
@@ -594,9 +585,7 @@ private theorem exists_directionalPolynomial_representation
     exact_mod_cast hcast
   refine ⟨q, N, w, hNpos, hqdeg, hq0, ?_⟩
   rw [← F.support_sum_monomial_coeff]
-  have hhomog : directionalHomogenization v q N =
-      ∑ s ∈ F.support,
-        directionalHomogenization v
+  have hhomog : directionalHomogenization v q N = ∑ s ∈ F.support, directionalHomogenization v
           (Polynomial.monomial (index s) (F.coeff s)) N := by
     simp only [q, directionalHomogenization,
       Polynomial.homogenize_finsetSum, map_sum]

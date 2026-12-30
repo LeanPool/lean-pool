@@ -65,10 +65,10 @@ theorem regularisedBesselLocalRealFixedPoint_isTrajectory
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * k : ℕ) : ℝ) 2) => w t) hfix
   have heq : complexifyVectorL2 (v t) =
       complexifyVectorL2
-        (realHeatOperator t.1 t.2.1 b₀ -
+        (realHeatOperator t.val t.property.1 b₀ -
           ∫ τ in (0 : ℝ)..T,
             mildShiftedStokesIntegrand
-              (regularizedMildClampedTensorTrajectory ρ ε hε T hT v) t.1 τ) := by
+              (regularizedMildClampedTensorTrajectory ρ ε hε T hT v) t.val τ) := by
     calc
       complexifyVectorL2 (v t) =
           regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)

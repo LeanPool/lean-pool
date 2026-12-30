@@ -51,7 +51,7 @@ instance : ConnectedSpace (Height L) :=
 instance : LocallyConnectedSpace (Height L) := locallyConnectedSpace_of_orderTopology
 
 instance : TotallyPathDisconnectedSpace (Height L) :=
-  TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtype_val
+  TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- The compact interval remains nonseparable. -/
 theorem height_not_separable : ¬SeparableSpace (Height L) := by

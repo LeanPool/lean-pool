@@ -151,7 +151,7 @@ which is almost discrete). -/
 theorem scatteredSpace : ScatteredSpace ThomasPlank :=
   have : AlmostDiscreteSpace (OnePoint (WithDiscreteTopology ℝ)) := FortSpaces.almostDiscreteSpace
   have : AlmostDiscreteSpace (OnePoint ℕ) := FortSpaces.almostDiscreteSpace
-  .of_injective Subtype.val_injective continuous_subtype_val
+  .of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- Each column `k ↦ (x, k)`, for a real `x`, is continuous. -/
 theorem continuous_mkCoe (x : WithDiscreteTopology ℝ) :
@@ -161,7 +161,7 @@ theorem continuous_mkCoe (x : WithDiscreteTopology ℝ) :
 
 /-- Each row is an open embedding of the Fort space on `ℝ` into the plank. -/
 theorem isOpenEmbedding_mkNat (n : ℕ) : IsOpenEmbedding fun z ↦ mkNat z n := by
-  refine ⟨IsEmbedding.of_comp (continuous_mkNat n) (continuous_fst.comp continuous_subtype_val)
+  refine ⟨IsEmbedding.of_comp (continuous_mkNat n) (continuous_fst.comp continuous_subtypeVal)
     IsEmbedding.id, ?_⟩
   have : range (fun z ↦ mkNat z n) = {d : ThomasPlank | d.val.2 = (n : OnePoint ℕ)} := by
     ext ⟨⟨z, k⟩, hp⟩
@@ -173,13 +173,13 @@ theorem isOpenEmbedding_mkNat (n : ℕ) : IsOpenEmbedding fun z ↦ mkNat z n :=
     · rintro rfl
       exact ⟨z, rfl⟩
   rw [this]
-  exact (FortSpaces.isOpen_singleton_coe n).preimage (continuous_snd.comp continuous_subtype_val)
+  exact (FortSpaces.isOpen_singleton_coe n).preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- Each column over a real `x` is an open embedding of `[0, ω]` into the plank. -/
 theorem isOpenEmbedding_mkCoe (x : WithDiscreteTopology ℝ) :
     IsOpenEmbedding fun k : OnePoint ℕ ↦
       (⟨((x : OnePoint (WithDiscreteTopology ℝ)), k), by simp⟩ : ThomasPlank) := by
-  refine ⟨IsEmbedding.of_comp (continuous_mkCoe x) (continuous_snd.comp continuous_subtype_val)
+  refine ⟨IsEmbedding.of_comp (continuous_mkCoe x) (continuous_snd.comp continuous_subtypeVal)
     IsEmbedding.id, ?_⟩
   have : range (fun k : OnePoint ℕ ↦
       (⟨((x : OnePoint (WithDiscreteTopology ℝ)), k), by simp⟩ : ThomasPlank)) =
@@ -193,7 +193,7 @@ theorem isOpenEmbedding_mkCoe (x : WithDiscreteTopology ℝ) :
     · rintro rfl
       exact ⟨k, rfl⟩
   rw [this]
-  exact (FortSpaces.isOpen_singleton_coe x).preimage (continuous_fst.comp continuous_subtype_val)
+  exact (FortSpaces.isOpen_singleton_coe x).preimage (continuous_fst.comp continuous_subtypeVal)
 
 /-- **The plank is Fréchet–Urysohn.** Every point lies in an open row, a copy of the Fort space on
 `ℝ`, or (on the top edge) in an open column, a copy of `[0, ω]`; both are Fréchet–Urysohn. -/
@@ -211,7 +211,7 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace ThomasPlank := by
 
 /-- The row of `0` is an embedding of the Fort space into the plank. -/
 theorem isEmbedding_mkNat_zero : IsEmbedding fun z ↦ mkNat z 0 :=
-  IsEmbedding.of_comp (continuous_mkNat 0) (continuous_fst.comp continuous_subtype_val)
+  IsEmbedding.of_comp (continuous_mkNat 0) (continuous_fst.comp continuous_subtypeVal)
     IsEmbedding.id
 
 /-- **The plank is not first countable**: its row of `0` is a copy of the Fort space on `ℝ`, which
@@ -226,7 +226,7 @@ theorem not_countableChainCondition :
     ¬∀ S : Set (Set ThomasPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
       S.PairwiseDisjoint id → S.Countable := fun h ↦
   FortSpaces.not_countableChainCondition (X := WithDiscreteTopology ℝ)
-    (ccc_of_continuous_surjective (continuous_fst.comp continuous_subtype_val)
+    (ccc_of_continuous_surjective (continuous_fst.comp continuous_subtypeVal)
       (fun z ↦ ⟨mkNat z 0, rfl⟩) h)
 
 /-- **The plank is neither normal nor countably paracompact**, by the general argument for deleted
@@ -260,7 +260,7 @@ theorem isOpen_singleton_diag (m : ℕ) : IsOpen ({diag m} : Set ThomasPlank) :=
       OnePoint (WithDiscreteTopology ℝ))} : Set (OnePoint (WithDiscreteTopology ℝ))) ×ˢ
       ({(m : OnePoint ℕ)} : Set (OnePoint ℕ))) :=
     (FortSpaces.isOpen_singleton_coe _).prod (FortSpaces.isOpen_singleton_coe _)
-  convert h.preimage continuous_subtype_val using 1
+  convert h.preimage continuous_subtypeVal using 1
   ext d
   simp only [mem_singleton_iff, mem_preimage, mem_prod]
   constructor
@@ -279,7 +279,7 @@ theorem isClosed_range_diag : IsClosed (range diag) := by
   | coe n =>
     refine ⟨{d' : ThomasPlank | d'.val.2 = (n : OnePoint ℕ)},
       ((FortSpaces.isOpen_singleton_coe n).preimage
-        (continuous_snd.comp continuous_subtype_val)).mem_nhds rfl, ?_⟩
+        (continuous_snd.comp continuous_subtypeVal)).mem_nhds rfl, ?_⟩
     refine (finite_singleton n).subset fun m ⟨_, hm, hm'⟩ ↦ ?_
     rw [mem_singleton_iff.1 hm] at hm'
     exact coe_injective hm'
@@ -289,7 +289,7 @@ theorem isClosed_range_diag : IsClosed (range diag) := by
     | coe r =>
       refine ⟨{d' : ThomasPlank | d'.val.1 = (r : OnePoint (WithDiscreteTopology ℝ))},
         ((FortSpaces.isOpen_singleton_coe r).preimage
-          (continuous_fst.comp continuous_subtype_val)).mem_nhds rfl, ?_⟩
+          (continuous_fst.comp continuous_subtypeVal)).mem_nhds rfl, ?_⟩
       refine Subsingleton.finite fun m ⟨_, hm, hm'⟩ m' ⟨_, hm₂, hm₂'⟩ ↦ ?_
       rw [mem_singleton_iff.1 hm] at hm'
       rw [mem_singleton_iff.1 hm₂] at hm₂'

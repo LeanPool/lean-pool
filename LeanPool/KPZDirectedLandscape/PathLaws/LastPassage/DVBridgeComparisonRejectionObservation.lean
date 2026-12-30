@@ -78,7 +78,7 @@ theorem measurableSet_dvBridgeGood {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 
     (MeasurableSet.of_discrete (s := {a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool |
       ∀ v, (AiryBridgeRepresentationLaw.componentRows a v).card ≤ Nat.floor U})).preimage
         ((measurable_adjacency _).comp measurable_fst)
-  exact (hw.measurableSet.inter (hm.measurableSet.inter hc)).preimage measurable_subtype_coe
+  exact (hw.measurableSet.inter (hm.measurableSet.inter hc)).preimage measurable_subtypeVal
 
 /-- A cell of the observation graph inherits its component caps from the full
 mesh. This Lean derivation supplies the transfer needed for DV (63). -/
@@ -223,7 +223,7 @@ theorem dv_bridge_clearance_cell_failure {k ℓ : ℕ} (hk : 3 ≤ k) (t : ℝ) 
   let e := (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm
   let w : BridgePath T :=
     ⟨fun u => h.val.2 (e (dvSuffixCellTime t ℓ r u)).val,
-      h.val.2.continuous.comp (continuous_subtype_val.comp
+      h.val.2.continuous.comp (continuous_subtypeVal.comp
         (e.continuous.comp (dvSuffixCellTime t ℓ r).continuous))⟩
   let W := w + pinChord T (s 0) (s 1)
   let L : ℝ → ℝ := fun u => W (Set.projIcc 0 (T : ℝ) hT.le u)
@@ -376,10 +376,8 @@ local macro "AiryRectangularLimit(" P:term ")" : term =>
 
 /-- The exterior probability estimate and scale choice of DV Lemma 7.3,
 Step 4, yield the error bound for (63) on the same padded Airy limit. -/
-theorem dv_bridge_good_exterior_probability :
-    ∃ c d₀ : ℝ, 0 < c ∧ 0 < d₀ ∧
-    ∀ (Q : ℕ → ProbabilityMeasure LineEnsemble)
-      (_ : ∀ n, (Q n : Measure LineEnsemble) =
+theorem dv_bridge_good_exterior_probability : ∃ c d₀ : ℝ, 0 < c ∧ 0 < d₀ ∧
+    ∀ (Q : ℕ → ProbabilityMeasure LineEnsemble) (_ : ∀ n, (Q n : Measure LineEnsemble) =
         (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
           (fun L i => if h : i < n + 1 then L ⟨i, h⟩ else 0))
       (P : ProbabilityMeasure LineEnsemble) (_ : Tendsto Q atTop (𝓝 P))
@@ -410,11 +408,9 @@ theorem dv_bridge_good_exterior_probability :
   have hk0 : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
   have hk1 : (1 : ℝ) < k := by exact_mod_cast (by omega : 1 < k)
   have hklog : 1 < Real.log (k : ℝ) := by
-    have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2
-      Real.exp_one_lt_three
+    have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2 Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
-  have htransfer {a : ℝ} (ha : a ≤ c) :
-      a * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=
+  have htransfer {a : ℝ} (ha : a ≤ c) : a * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right ha (Real.log_pos hklog).le)
       (Real.log_pos hk1).le).trans_lt hcut
   have hγ0 : 0 < γ := (div_pos (mul_pos hc₁ (Real.log_pos hklog)) (Real.log_pos hk1)).trans
@@ -434,8 +430,7 @@ theorem dv_bridge_good_exterior_probability :
   let W : Set LineEnsemble := {L | ∃ q ∈ Icc 0 t,
     U ^ 2 * (w.val : ℝ) ^ (-(1 : ℝ) / 3) < |L (w.val - 1) q + q ^ 2 + κ * (w.val : ℝ) ^ ((2 : ℝ) /
       3)|}
-  let M (r : Fin (ℓ + 1)) : Set LineEnsemble := {L |
-    U ^ 2 * (p.val : ℝ) ^ (-(1 : ℝ) / 3) ≤
+  let M (r : Fin (ℓ + 1)) : Set LineEnsemble := {L | U ^ 2 * (p.val : ℝ) ^ (-(1 : ℝ) / 3) ≤
       |L (p.val - 1) (meshTime t ℓ r) + meshTime t ℓ r ^ 2 + κ * (p.val : ℝ) ^ ((2 : ℝ) / 3)|}
   let G : Set LineEnsemble := {L | ∃ v : Vertex (2 * k) ℓ,
     m ≤ (componentRows (adjacency (5 * δ) (observations (2 * k) ℓ t L)) v).card}
@@ -461,8 +456,7 @@ theorem dv_bridge_good_exterior_probability :
       b * Real.log ((j.val : ℝ) + 1) < U ^ 2 :=
     (calc
       _ ≤ b * (3 * Real.log (k : ℝ)) := mul_le_mul_of_nonneg_left hj hb0
-      _ ≤ B * (3 * Real.log (k : ℝ)) :=
-        mul_le_mul_of_nonneg_right hbB (by positivity)
+      _ ≤ B * (3 * Real.log (k : ℝ)) := mul_le_mul_of_nonneg_right hbB (by positivity)
       _ = _ := by ring).trans_lt hb
   -- Apply the actual Airy estimates to the wall, midpoint and component events.
   have hW : μ.real W ≤ (t + 1) * Cw * Real.exp (-(U ^ 2) / 10) := by
@@ -471,8 +465,7 @@ theorem dv_bridge_good_exterior_probability :
     rw [zero_add] at hwt
     exact hwt
   have hM (r : Fin (ℓ + 1)) : μ.real (M r) ≤ Cp * Real.exp (-(U ^ 2) / 5) := by
-    exact hp P hrect (meshTime t ℓ r) p (U ^ 2)
-      (hthreshold hβp.le (le_max_right _ _) p hp'.2)
+    exact hp P hrect (meshTime t ℓ r) p (U ^ 2) (hthreshold hβp.le (le_max_right _ _) p hp'.2)
   have hG : μ.real G ≤ (ℓ : ℝ) * (2 * (k : ℝ) *
       (C * m * Real.log (2 * (k : ℝ) / ε)) ^ m * ε ^ (3 * (m / 6 : ℕ))) := by
     have hεphys : ε * ((2 * k : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) = 5 * δ := by
@@ -508,8 +501,7 @@ theorem dv_bridge_good_exterior_probability :
       rw [he] at hbad
       change (-κ) * (w.val : ℝ) ^ ((2 : ℝ) / 3) - u.val ^ 2 +
         U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) < L (w.val - 1) u.val at hbad
-      have hf : U ^ 2 * (w.val : ℝ) ^ (-(1 : ℝ) / 3) ≤
-          U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) :=
+      have hf : U ^ 2 * (w.val : ℝ) ^ (-(1 : ℝ) / 3) ≤ U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) :=
         mul_le_mul_of_nonneg_left hw'.1 (sq_nonneg U)
       exact hf.trans_lt ((by linarith only [hbad] : _ < L (w.val - 1) u.val + _ + _).trans_le
         (le_abs_self _))
@@ -519,8 +511,7 @@ theorem dv_bridge_good_exterior_probability :
       rw [he] at hbad
       change L (p.val - 1) (meshTime t ℓ r) < (-κ) * (p.val : ℝ) ^ ((2 : ℝ) / 3) -
         meshTime t ℓ r ^ 2 - U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) at hbad
-      have hf : U ^ 2 * (p.val : ℝ) ^ (-(1 : ℝ) / 3) ≤
-          U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) :=
+      have hf : U ^ 2 * (p.val : ℝ) ^ (-(1 : ℝ) / 3) ≤ U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) :=
         mul_le_mul_of_nonneg_left hp'.1 (sq_nonneg U)
       exact hf.trans ((by linarith only [hbad] : _ ≤ -(L (p.val - 1) (meshTime t ℓ r) + _ +
         _)).trans (neg_le_abs _))
@@ -530,8 +521,7 @@ theorem dv_bridge_good_exterior_probability :
       refine ⟨v, ?_⟩
       rw [he] at hbad
       exact hbad.le
-  have hT1 : t / (ℓ : ℝ) ≤ 1 :=
-    (dv_bridge_cell_time hk ht hmesh).trans
+  have hT1 : t / (ℓ : ℝ) ≤ 1 := (dv_bridge_cell_time hk ht hmesh).trans
       (Real.rpow_le_one_of_one_le_of_nonpos hk1.le (by linarith only [hγ0]))
   have hℓpos : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
   have hℓ1 : (1 : ℝ) ≤ ℓ := by exact_mod_cast (by omega : 1 ≤ ℓ)
@@ -557,8 +547,7 @@ theorem dv_bridge_good_exterior_probability :
       _ = (ℓ : ℝ) * ((2 * Cw + 2 * Cp) * Real.exp (-(U ^ 2) / 10)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hCpC (Real.exp_pos _).le)
         hℓpos.le
-  have hmass := (measureReal_mono hcover).trans
-    ((measureReal_union_le _ _).trans (add_le_add
+  have hmass := (measureReal_mono hcover).trans ((measureReal_union_le _ _).trans (add_le_add
       ((measureReal_union_le _ _).trans hWM) hG))
   -- Absorb the component and confinement prefactors into the exterior rate.
   have hnum : (ℓ : ℝ) * (C * Real.exp (-(U ^ 2) / 10)) +
@@ -580,7 +569,7 @@ theorem dv_bridge_good_exterior_probability :
     rw [mul_add, mul_add] at hbnd
     linarith only [hbnd, mul_nonneg hℓpos.le hnon, hcl, hch]
   have hsmeas := DVBridgeSpliceEvents.measurableSet_legalObservations k ℓ t ht hℓ (by omega)
-  have he := MeasurableEmbedding.subtype_coe hsmeas
+  have he := MeasurableEmbedding.subtypeVal hsmeas
   have hbad := (measurableSet_dvBridgeGood t ht hℓ (by omega : 0 < k) γ).compl
   change (μ.map H).comap Subtype.val _ ≤ _
   rw [he.comap_apply, Measure.map_apply (measurable_gridObservation k ℓ t)

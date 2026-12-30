@@ -350,7 +350,7 @@ theorem jacMatrix_mul_toContinuousLinearMap (f : Vec 2 → Vec 2) (y : Vec 2)
   apply ContinuousLinearMap.ext
   intro x
   change Matrix.toLin' (jacMatrix f y * A) x = fderiv ℝ f y (Matrix.toLin' A x)
-  rw [Matrix.toLin'_mul_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply]
   exact congrArg (fun L : Vec 2 →L[ℝ] Vec 2 => L (Matrix.toLin' A x))
     (jacMatrix_toContinuousLinearMap f y)
 
@@ -500,7 +500,7 @@ theorem kernelSchurMatrix_order_mono {a b R ν : ℝ} {L K D : ℕ}
   apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
   apply Finset.sum_le_sum
   intro d _
-  have hc : 0 ≤ P.c (d.1 - 2) := (P.hS i j α).2.2.1 _
+  have hc : 0 ≤ P.c (d.val - 2) := (P.hS i j α).2.2.1 _
     (by have hd := Finset.mem_Icc.mp d.property; omega)
   apply div_le_div_of_nonneg_right _
     (mul_nonneg P.diffusivity_pos.le (pow_nonneg (P.hr i j α).le _))

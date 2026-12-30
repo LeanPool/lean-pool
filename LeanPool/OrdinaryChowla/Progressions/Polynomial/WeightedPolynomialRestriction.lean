@@ -32,13 +32,14 @@ theorem substitute_update_add (f : σ → MvPolynomial τ R) (i : σ)
       substitute (Function.update f i 0) p := by
   apply coefficients.injective
   ext b
-  simp only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply, coefficients_substitute]
+  simp only [map_sub, map_add, sub_apply, add_apply, coefficients_substitute]
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro a _
   by_cases ha : a i ≤ 1
   · rw [aeval_monomial_update_add (R := R) f i u v a ha,
-      MvPolynomial.coeff_sub, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, sub_smul, add_smul]
+      AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add, sub_apply, add_apply, sub_smul,
+      add_smul]
   · simp only [hp a (Nat.lt_of_not_ge ha), smul_zero, add_zero, sub_zero]
 
 theorem coefficients_substitute_update_sub_mem (P : Submodule R V)
@@ -48,7 +49,7 @@ theorem coefficients_substitute_update_sub_mem (P : Submodule R V)
     coefficients (substitute (Function.update f i u) p - substitute (Function.update f i v) p) b
       ∈ P := by
   classical
-  simp only [map_sub, Finsupp.sub_apply, coefficients_substitute]
+  simp only [map_sub, sub_apply, coefficients_substitute]
   rw [← Finset.sum_sub_distrib]
   apply P.sum_mem
   intro a _
@@ -79,13 +80,13 @@ def Adapted (p : VectorPolynomial σ ℚ L) : Prop :=
 /-- Submodule of vector polynomials adapted to the multidegree filtration. -/
 noncomputable def adaptedSubmodule : Submodule ℚ (VectorPolynomial σ ℚ L) where
   carrier := {p | F.Adapted p}
-  zero_mem' := by intro a; simp only [map_zero, Finsupp.zero_apply, Submodule.zero_mem]
+  zero_mem' := by intro a; simp only [map_zero, zero_apply, Submodule.zero_mem]
   add_mem' hp hq := by
     intro a
-    simpa only [map_add, Finsupp.add_apply] using (F.layer _).add_mem (hp a) (hq a)
+    simpa only [map_add, add_apply] using (F.layer _).add_mem (hp a) (hq a)
   smul_mem' c p hp := by
     intro a
-    simpa only [map_smul, Finsupp.smul_apply] using (F.layer _).smul_mem c (hp a)
+    simpa only [map_smul, smul_apply] using (F.layer _).smul_mem c (hp a)
 
 theorem monomial_mem_adaptedSubmodule (a : σ →₀ ℕ) {x : L} (hx : x ∈ F.layer (fun i => a i)) :
     monomial (R := ℚ) a x ∈ F.adaptedSubmodule := by
@@ -185,14 +186,14 @@ def WeightedAdapted (c : σ → ℕ) (v : τ → ℕ) (p : VectorPolynomial τ �
 noncomputable def weightedAdaptedSubmodule (c : σ → ℕ) (v : τ → ℕ) :
     Submodule ℚ (VectorPolynomial τ ℚ L) where
   carrier := {p | F.WeightedAdapted c v p}
-  zero_mem' := by intro a; simp only [map_zero, Finsupp.zero_apply, LieSubmodule.zero_mem]
+  zero_mem' := by intro a; simp only [map_zero, zero_apply, LieSubmodule.zero_mem]
   add_mem' hp hq := by
     intro a
-    rw [map_add, Finsupp.add_apply]
+    rw [map_add, add_apply]
     exact (F.weightedLayer c _).add_mem (hp a) (hq a)
   smul_mem' r p hp := by
     intro a
-    rw [map_smul, Finsupp.smul_apply]
+    rw [map_smul, smul_apply]
     exact (F.weightedLayer c _).smul_mem r (hp a)
 
 theorem weightedAdapted_monomial (c : σ → ℕ) (v : τ → ℕ) (a : τ →₀ ℕ) {x : L}

@@ -57,30 +57,30 @@ noncomputable section
 /-- Linear head/tail coordinates on a real finite tuple. -/
 def gaussianFinConsEquiv (n : ℕ) :
     (ℝ × (Fin n → ℝ)) ≃L[ℝ] (Fin (n + 1) → ℝ) :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     (ContinuousLinearMap.pi (Fin.cases
       (ContinuousLinearMap.fst ℝ ℝ (Fin n → ℝ))
       (fun j => (ContinuousLinearMap.proj j).comp
         (ContinuousLinearMap.snd ℝ ℝ (Fin n → ℝ)))))
     ((ContinuousLinearMap.proj (0 : Fin (n + 1))).prod
       (ContinuousLinearMap.pi (fun j : Fin n => ContinuousLinearMap.proj j.succ)))
-    (by intro p; ext <;> simp [Fin.cases])
-    (by intro p; funext i; refine Fin.cases ?_ (fun j => ?_) i <;>
-      simp [ContinuousLinearMap.pi_apply, Fin.cases])
+    (ContinuousLinearMap.ext fun p => by
+      funext i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp [ContinuousLinearMap.pi_apply, Fin.cases])
+    (ContinuousLinearMap.ext fun p => by ext <;> simp [Fin.cases])
 
 /-- Recursive product coordinates as an ordinary finite real tuple. -/
 def gaussianProductCoordinates : (n : ℕ) →
     GaussianProductSpace n ≃L[ℝ] (Fin (n + 1) → ℝ)
-  | 0 => ContinuousLinearEquiv.equivOfInverse
+  | 0 => ContinuousLinearEquiv.ofContinuousLinearMap
       (ContinuousLinearMap.pi (fun _ : Fin 1 => ContinuousLinearMap.id ℝ ℝ))
       (ContinuousLinearMap.proj (0 : Fin 1))
-      (by intro x; rfl)
-      (by
-        intro p
+      (ContinuousLinearMap.ext fun p => by
         funext i
         have hi : i = 0 := by omega
         subst i
         rfl)
+      (ContinuousLinearMap.ext fun _ => rfl)
   | n + 1 =>
       ((gaussianProductCoordinates n).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)).trans
         ((ContinuousLinearEquiv.prodComm ℝ (Fin (n + 1) → ℝ) ℝ).trans

@@ -76,7 +76,8 @@ private lemma exists_stdExchange_removing_plane
   have hyperbolicRank := X.card_eq
   obtain ⟨β, z, h, C, H⟩ := exists_constant_term_thetaLarge A X σ' σ hn μ
   refine ⟨_, fun _ y ⟨_, k, D, R⟩ ↦ ⟨by simp [integrable_coneIntegrand, *],
-    isRapidDatum_slice _ _ k, D * C / ‖(vacuumFactor (isAdapted_homSource A U)).1‖ ^ 2, fun 𝔠 ↦ ?_⟩,
+    isRapidDatum_slice _ _ k, D * C / ‖(vacuumFactor (isAdapted_homSource A U)).val‖ ^ 2,
+    fun 𝔠 ↦ ?_⟩,
     fun _ m a ↦ a ▸ surjOn_cone_integral_detVectors A X β z h m⟩
   obtain ⟨⟨γ, o, _, H⟩, ⟨a, M⟩, c, hc, R⟩ := H 𝔠, thetaLarge_move W' W' V₁ V' 1 1 (by simp) 𝔠, R 𝔠
   use c * vacuumFactor (isAdapted_homSource A U) * a / γ,
@@ -98,10 +99,12 @@ private lemma exists_stdExchange_removing_plane
   congr with h; erw [tsum_eq_single 0 fun x o ↦ by_contra fun H ↦ ?_, constTermAt_zero]
   swap
   · obtain ⟨_, _, _, X, _⟩ := exists_splitting U (.of_ne_zero o) (ite_ne_right_iff.1 H).1
-    rcases (constTermAt_smul_k A X one_ne_zero (f := ·)), (name_eq_zero_of_invariant r.1 (hΨ :=
+    rcases (constTermAt_smul_k A X one_ne_zero (f := ·)),
+        (name_eq_zero_of_invariant r.disjoint_star (hΨ :=
       r.isSchwartzBruhat m) (h⁻¹.mat * X.kAdelic) 1
       (ℓ := θ _ ∘L (X.homTarget W).zeroTerm ∘L pairWeil _ _ · · (g, h)) (fun z f ↦ by
-        simp [← zeroTerm_rho_kAdelic (matToVec (vecToMat z * stdForm E s * g⁻¹.mat * W.dualFrame.2))
+        simp [← zeroTerm_rho_kAdelic (matToVec (vecToMat z * stdForm E s * g⁻¹.mat *
+            W.dualFrame.inv))
       (pairWeil _ _ _ _ _ f), varrho_pairWeil,
       homTarget_kAdelic, kronecker_mulVec_eq_matToVec, G.mat])
       fun _ ↦ (U.coordMatrix_mul_ne_zero (by aesop) 1 <| m.2.2 ·))
@@ -194,7 +197,7 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
     (exists_stdExchange_removing_planes _ _ _ μ 0 0 V σ _
     (by simp; grind [negCount_neg_add]) hn).choose_spec.1 _ _ H
   refine ⟨C, _, rv, fun 𝔠 ↦ ?_⟩
-  let t := normNegOne.map ((evalPlaces 𝔠.S).restrict _ _ evalPlaces_mem_O).1
+  let t := normNegOne.map ((evalPlaces 𝔠.S).restrict _ _ evalPlaces_mem_O).toMonoidHom
   obtain ⟨⟨d, _, H⟩, r, _, 𝒟, h, R⟩ := exists_pairTheta_flip star_normNegOne_mul_self rfl U W
     (flipSpace U) 1 (by simp [flipSpace, ← ext_iff]) _, 𝔠.readsAt,
     exists_isEquivariantLift W V (flipSpace U) 𝔠 σ hn rv this (c 𝔠)
@@ -203,7 +206,7 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
   rw [mul_assoc, ← integral_const_mul, ← funext fun l ↦ H _ _ l _ l.neg (by simp)]
   have : localDatum W (flipSpace U) (f.realMap y) (Ψ ·ᵀ) r.star =
     𝔠.χ t ^ card b • f.map (localDatum U W y Ψ r) := by
-    rw [map_integrated, map_name _ _ _ r.1 r.star.1 (hΨ :=
+    rw [map_integrated, map_name _ _ _ r.disjoint_star r.star.disjoint_star (hΨ :=
       r.isSchwartzBruhat (h.le_schwartzBruhat (R m P).1)), ← map_smul, Space.smul_name]
     all_goals
       congr!
@@ -212,7 +215,7 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
       try unfold f flipCoords starCoordEquiv
       simp [vecToMat, funext_iff, mul_left_comm, star_idem, starRingEnd_apply,
         Set.conjClosure, star_star, ← ext_iff, field, t]
-  convert congr((rankTwist 𝔠.ν⁻¹ n).1 g.det * $(sub_eq_zero.1
+  convert congr((rankTwist 𝔠.ν⁻¹ n).val g.det * $(sub_eq_zero.1
     ((R m P).2.symm.trans ((isPrimitiveMatrix_firstCols σ (one_mem _)).rec fun j ⟨s, i, e⟩ ↦
     (partner_mem_of_stdColDatum h.comp_mul_mem_ker (inf_le_left.trans h.le_schwartzBruhat) m P ((R
     (stdColDatum_mem_schwartzBruhat _ i).1 (isPartner_stdRowDatum_stdColDatum σ i)).imp_right
@@ -220,17 +223,17 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
     g) using 1
   · simp only [thetaIntegral, pairTheta, pairWeil, rankTwist, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, mul_div_cancel_left₀, pairChar_apply, Subgroup.coe_mul,
-      InvMemClass.coe_inv, SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply,
-      circleChar_inv_apply, ContinuousMonoidHom.pow_apply, Circle.coe_mul, Circle.coe_inv,
-      Circle.coe_pow, OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one,
+      InvMemClass.coe_inv, SubmonoidClass.coe_pow, _root_.mul_apply,
+      circleChar_inv_apply, _root_.pow_apply, Circle.coe_mul, Circle.coe_inv,
+      Circle.coe_pow, OneMemClass.coe_one, _root_.one_apply, Circle.coe_one,
       inv_one, mul_one, MonoidHom.coe_mk, OneHom.coe_mk, Int.cast_ofNat_Int, Pi.zero_apply,
       Int.reduceAdd, smul_apply, map_smul, Space.θ_apply, smul_eq_mul, _root_.mul_inv_rev,
       inv_inv, ← integral_const_mul, k]
     repeat congr with; field
   · simp only [pairTheta, pairWeil, rankTwist, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
       mul_div_cancel_left₀, _root_.mul_inv_rev, inv_inv, pairChar_apply, Subgroup.coe_mul,
-      InvMemClass.coe_inv, SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply,
-      circleChar_inv_apply, ContinuousMonoidHom.pow_apply, Circle.coe_mul, Circle.coe_inv,
+      InvMemClass.coe_inv, SubmonoidClass.coe_pow, _root_.mul_apply,
+      circleChar_inv_apply, _root_.pow_apply, Circle.coe_mul, Circle.coe_inv,
       Circle.coe_pow, MonoidHom.coe_mk, OneHom.coe_mk, G.det_neg, smul_apply, map_smul,
       Space.θ_apply, smul_eq_mul, ← integral_const_mul, Pi.smul_apply, thetaIntegral, ↓this,
       isForm_neg_iff_and_integral_neg U (flipSpace U), k]
@@ -243,7 +246,7 @@ variable {E n} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (W : Space E n 
 lemma name_vacElem_of_isEmpty [IsEmpty n] (𝔠 : SplitTameChar E μ) Φ : W.name 𝔠.S Φ W.vacElem =
   Φ 0 • W.vacElem := by
   nth_rw 1 [(funext (by simp [eq_zero ·]) : Φ = Φ 0 • boxIndicator _ 𝔠.S)]
-  simp [name_boxIndicator 𝔠.readsAt.1]
+  simp [name_boxIndicator 𝔠.readsAt.disjoint_star]
 
 attribute [local simp] name_vacElem_of_isEmpty localDatum stdColDatum pairTheta pairWeil_apply
   funext_iff vacElem_apply_eq_prod_lineTheta measureReal_univ_ne_zero
@@ -284,7 +287,7 @@ private lemma equalRankThetaRatio_constant_of_nonzero {m p : Type} [Fintype m] [
     _ _⁻¹, mul_one, one_mul, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp,
     MonoidHom.coe_ofClass, MulEquiv.coe_prodComm, Function.comp_apply, Prod.swap_prod_mk,
     integral_mul_const, fieldEq, Subtype.forall, thetaIntegral, pairTheta, localDatum,
-    OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one, @eq_one (G ..),
+    OneMemClass.coe_one, _root_.one_apply, Circle.coe_one, inv_one, @eq_one (G ..),
     name_vacElem_of_isEmpty, stdColDatum, IsIntMatrix, map_apply, IsEmpty.forall_iff,
     implies_true, ↓reduceIte, invOnUnits, ↓isIntegralUnit_iff_v_eq_one, Matrix.zero_mul,
     coe_det_isEmpty, Function.const_apply, Pi.one_apply, map_one, one_smul,
@@ -294,7 +297,7 @@ private lemma equalRankThetaRatio_constant_of_nonzero {m p : Type} [Fintype m] [
     Complex.norm_real, Real.norm_eq_abs, integral_const_mul] at T K this
   simp only [ne_eq, fieldEq, Nat.reduceAdd, Fintype.card_eq_zero, CharP.cast_eq_zero, zero_sub,
     thetaIntegral, pairTheta, localDatum, name_vacElem_of_isEmpty, map_smul, pairWeil_apply,
-    pairChar_apply, OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one,
+    pairChar_apply, OneMemClass.coe_one, _root_.one_apply, Circle.coe_one, inv_one,
     mul_one, θ_apply, smul_eq_mul, integral_const_mul, Prod.forall, SetLike.coe_mem, Prod.mk.eta,
     Circle.coe_ne_zero, not_false_eq_true, mul_inv_cancel_right₀, integral_const,
     Complex.real_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs, T, K] at *

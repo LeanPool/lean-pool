@@ -64,16 +64,16 @@ theorem timeZeroFourierCovariance_self_eq_jointEnergies (μ : ℝ) (u : TimeZero
 
 theorem jointFieldEnergy_le_sourceTest_norm_sq {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (u : SourceTestSpace hμ U) :
-    jointFieldEnergy μ u.1.1 ≤ 2 * ‖u‖ ^ 2 := by
+    jointFieldEnergy μ u.val.1 ≤ 2 * ‖u‖ ^ 2 := by
   rw [sourceTestSpace_norm_sq, timeZeroFourierCovariance_self_eq_jointEnergies]
-  have h := jointMomentumEnergy_nonneg μ u.1.2
+  have h := jointMomentumEnergy_nonneg μ u.val.2
   linarith
 
 theorem jointMomentumEnergy_le_sourceTest_norm_sq {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (u : SourceTestSpace hμ U) :
-    jointMomentumEnergy μ u.1.2 ≤ 2 * ‖u‖ ^ 2 := by
+    jointMomentumEnergy μ u.val.2 ≤ 2 * ‖u‖ ^ 2 := by
   rw [sourceTestSpace_norm_sq, timeZeroFourierCovariance_self_eq_jointEnergies]
-  have h := jointFieldEnergy_nonneg μ u.1.1
+  have h := jointFieldEnergy_nonneg μ u.val.1
   linarith
 
 theorem jointTestFrequencyWeight_le_inverse_dispersion (p : EuclideanSpace ℝ (Fin 3)) :
@@ -121,11 +121,11 @@ theorem integral_jointTestWeight_le_fieldEnergy {μ : ℝ} (hμ : 0 < μ)
 
 theorem integral_jointTestWeight_le_position_L2 (f : SpatialTestFunction) :
     (∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz f)) p‖ ^ 2) ≤
-      ∫ x, (f.1 x) ^ 2 := by
+      ∫ x, (f.val x) ^ 2 := by
   calc
     _ ≤ ∫ p, ‖(𝓕 (spatialSchwartz f)) p‖ ^ 2 := by
       apply integral_mono_ae (integrable_jointTestFrequencyWeight f)
-        (((𝓕 (spatialSchwartz f)).memLp 2).norm.integrable_sq)
+        (((𝓕 (spatialSchwartz f)).memLp 2 two_ne_zero).norm.integrable_sq)
       exact Filter.Eventually.of_forall fun p =>
         mul_le_of_le_one_left (sq_nonneg _) (jointTestFrequencyWeight_le_one p)
     _ = _ := by
@@ -135,9 +135,9 @@ theorem integral_jointTestWeight_le_position_L2 (f : SpatialTestFunction) :
 /-- Uniform field-test estimate in the actual total-source covariance norm. -/
 theorem jointTestWeight_first_le_source_norm {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (u : SourceTestSpace hμ U) :
-    (∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz u.1.1)) p‖ ^ 2) ≤
+    (∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz u.val.1)) p‖ ^ 2) ≤
       (2 * max 1 μ) * ‖u‖ ^ 2 := by
-  apply (integral_jointTestWeight_le_fieldEnergy hμ u.1.1).trans
+  apply (integral_jointTestWeight_le_fieldEnergy hμ u.val.1).trans
   have h := mul_le_mul_of_nonneg_left (jointFieldEnergy_le_sourceTest_norm_sq hμ U u)
     (show 0 ≤ max 1 μ by positivity)
   simpa only [← mul_assoc, mul_comm (max 1 μ) 2] using h
@@ -147,12 +147,12 @@ bound and the original low-frequency absorption on the two-ball union. -/
 theorem jointTestWeight_second_le_source_norm {μ : ℝ} (hμ : 0 < μ)
     (a b : EuclideanSpace ℝ (Fin 3))
     (u : SourceTestSpace hμ (Metric.ball a 1 ∪ Metric.ball b 1)) :
-    (∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz u.1.2)) p‖ ^ 2) ≤
+    (∫ p, jointTestFrequencyWeight p * ‖(𝓕 (spatialSchwartz u.val.2)) p‖ ^ 2) ≤
       4 * ‖u‖ ^ 2 := by
-  apply (integral_jointTestWeight_le_position_L2 u.1.2).trans
-  have h := joint_position_L2_le_weighted_fourier hμ.le u.1.2 a b
-    ((subset_tsupport u.1.2.1).trans u.2.2)
-  have he : (∫ x, (u.1.2.1 x) ^ 2) ≤ 2 * jointMomentumEnergy μ u.1.2 := by
+  apply (integral_jointTestWeight_le_position_L2 u.val.2).trans
+  have h := joint_position_L2_le_weighted_fourier hμ.le u.val.2 a b
+    ((subset_tsupport u.val.2.val).trans u.property.2)
+  have he : (∫ x, (u.val.2.val x) ^ 2) ≤ 2 * jointMomentumEnergy μ u.val.2 := by
     simpa only [jointMomentumEnergy, div_eq_mul_inv, mul_assoc] using h
   exact he.trans (by nlinarith [jointMomentumEnergy_le_sourceTest_norm_sq hμ _ u])
 

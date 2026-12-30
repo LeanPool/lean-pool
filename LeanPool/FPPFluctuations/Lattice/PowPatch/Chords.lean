@@ -34,9 +34,9 @@ theorem powPatch_triangle_of_regularFrom (μ : PtNorm 1) (A a d : ℝ)
       PowNearTerminal n ω f i y q 3 → u ≤ v → v ≤ w →
       ‖point (q.getVert u) - point z‖ ≤ R → ‖point (q.getVert v) - point z‖ ≤ R →
       ‖point (q.getVert w) - point z‖ ≤ R →
-      μ.1 (point (q.getVert v) - point (q.getVert u)) +
-        μ.1 (point (q.getVert w) - point (q.getVert v)) -
-        μ.1 (point (q.getVert w) - point (q.getVert u)) ≤ 3 * (A * d * R) + 3 := by
+      μ.val (point (q.getVert v) - point (q.getVert u)) +
+        μ.val (point (q.getVert w) - point (q.getVert v)) -
+        μ.val (point (q.getVert w) - point (q.getVert u)) ≤ 3 * (A * d * R) + 3 := by
   obtain ⟨M, hM, hlocal⟩ := powPatch_local_estimates A a d hA ha hd
   refine ⟨M, hM, ?_⟩
   intro n K z l R ω f i y q u v w hz hreg hMR hl hwidth hnear huv hvw hu hv hw
@@ -68,13 +68,14 @@ excess of its first chord. Both passage errors come from free lower comparisons.
 theorem powPatch_support_gap_of_suffix {μ : PtNorm 1} {z : Vertex 1}
     {A d R E : ℝ} {ω : Config 1} {u v : Vertex 1}
     (hlocal : ∀ {x y : Vertex 1}, ‖point x - point z‖ ≤ R → ‖point y - point z‖ ≤ R →
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ A * d * R)
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ A * d * R)
     (p : (latticeGraph 1).Walk u v) {i j : ℕ} (hij : i ≤ j)
     (hu : ‖point (p.getVert i) - point z‖ ≤ R)
     (hv : ‖point (p.getVert j) - point z‖ ≤ R) (hw : ‖point v - point z‖ ≤ R)
-    (L : Pt 1 →L[ℝ] ℝ) (hL : ∀ w, L w ≤ μ.1 w)
+    (L : Pt 1 →L[ℝ] ℝ) (hL : ∀ w, L w ≤ μ.val w)
     (hcost : (walkCost ω (p.drop i) : ℝ) - L (point v - point (p.getVert i)) ≤ E) :
-    μ.1 (point (p.getVert j) - point (p.getVert i)) - L (point (p.getVert j) - point (p.getVert i))
+    μ.val (point (p.getVert j) - point (p.getVert i)) - L (point (p.getVert j) - point
+        (p.getVert i))
     ≤
       E + 2 * (A * d * R) := by
   obtain ⟨mid, hmid⟩ := powPatch_exists_suffix_cut p hij

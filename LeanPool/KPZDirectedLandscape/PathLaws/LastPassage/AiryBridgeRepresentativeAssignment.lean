@@ -57,7 +57,7 @@ def leastComponentRow {n ℓ : ℕ} {δ : ℝ}
 theorem leastComponentRow_walk {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (v : Vertex n ℓ) :
-    Walk δ x.1 v (leastComponentRow a x v, v.2) := by
+    Walk δ x.val v (leastComponentRow a x v, v.2) := by
   -- The minimum belongs to the nonempty component row set.
   exact (mem_componentRows_iff_walk a v x _).1
     (Finset.min'_mem _ _)
@@ -66,25 +66,25 @@ theorem leastComponentRow_walk {n ℓ : ℕ} {δ : ℝ}
 `walk_symm` and walk transitivity (DOV Definition D:bridge-graph). -/
 theorem componentRows_eq_of_walk {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
-    {u v : Vertex n ℓ} (h : Walk δ x.1 u v) :
+    {u v : Vertex n ℓ} (h : Walk δ x.val u v) :
     componentRows a u = componentRows a v := by
-  have hc : u.2 = v.2 := walk_same_cell δ x.1 h
+  have hc : u.2 = v.2 := walk_same_cell δ x.val h
   -- Concatenate the walk or its reverse with each component membership walk.
   ext i
   rw [mem_componentRows_iff_walk a u x, mem_componentRows_iff_walk a v x]
   constructor
   · intro hi
-    have hv : Walk δ x.1 v (i, u.2) := (walk_symm δ x.1 h).trans hi
+    have hv : Walk δ x.val v (i, u.2) := (walk_symm δ x.val h).trans hi
     simpa only [hc] using hv
   · intro hi
-    have hu : Walk δ x.1 u (i, v.2) := h.trans hi
+    have hu : Walk δ x.val u (i, v.2) := h.trans hi
     simpa only [hc] using hu
 
 /-- The least row is unchanged along a walk, by `componentRows_eq_of_walk`
 (DOV Definition D:bridge-rep). -/
 theorem leastComponentRow_eq_of_walk {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
-    {u v : Vertex n ℓ} (h : Walk δ x.1 u v) :
+    {u v : Vertex n ℓ} (h : Walk δ x.val u v) :
     leastComponentRow a x u = leastComponentRow a x v := by
   -- Equal finite row sets have equal minima.
   unfold leastComponentRow
@@ -104,9 +104,9 @@ theorem leastComponentRow_representative {n ℓ : ℕ} {δ : ℝ}
     (v : Vertex n ℓ) : ComponentRepresentative a (leastComponentRow a x v, v.2) := by
   intro j hj h
   -- A smaller reachable row would contradict minimality.
-  have hwalk : Walk δ x.1 (leastComponentRow a x v, v.2) (j, v.2) := by
-    change Relation.ReflTransGen (fun p q => adjacency δ x.1 p q = true) _ _
-    rw [x.2.1]
+  have hwalk : Walk δ x.val (leastComponentRow a x v, v.2) (j, v.2) := by
+    change Relation.ReflTransGen (fun p q => adjacency δ x.val p q = true) _ _
+    rw [x.property.1]
     exact h
   have hm : j ∈ componentRows a v := (mem_componentRows_iff_walk a v x j).2
     ((leastComponentRow_walk a x v).trans hwalk)
@@ -117,7 +117,7 @@ theorem leastComponentRow_representative {n ℓ : ℕ} {δ : ℝ}
 theorem representative_unique {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (v : Vertex n ℓ) (j : Fin n)
-    (h : Walk δ x.1 v (j, v.2)) (hj : ComponentRepresentative a (j, v.2)) :
+    (h : Walk δ x.val v (j, v.2)) (hj : ComponentRepresentative a (j, v.2)) :
     j = leastComponentRow a x v := by
   -- Minimality gives one inequality; the representative condition gives the other.
   have hle : leastComponentRow a x v ≤ j := Finset.min'_le _ _
@@ -126,9 +126,9 @@ theorem representative_unique {n ℓ : ℕ} {δ : ℝ}
   · by_contra hn
     have hlt : leastComponentRow a x v < j := lt_of_not_ge hn
     apply hj _ hlt
-    have hw := (walk_symm δ x.1 h).trans (leastComponentRow_walk a x v)
+    have hw := (walk_symm δ x.val h).trans (leastComponentRow_walk a x v)
     change Relation.ReflTransGen (fun p q => a p q = true) _ _
-    simpa only [Walk, x.2.1] using hw
+    simpa only [Walk, x.property.1] using hw
   · exact hle
 
 /-- The unique least-row label of a vertex on a legal fiber, by
@@ -159,24 +159,24 @@ theorem componentRowEnumeration_range_eq_Icc {n ℓ : ℕ} {δ : ℝ}
     exact ⟨Finset.min'_le s i hi_mem, Finset.le_max' s i hi_mem⟩
   · intro hi_bounds
     -- Connect the extremal ranks through the original vertex and shorten the walk.
-    have hlo := walk_symm δ x.1 (leastComponentRow_walk a x v)
-    have hhi : Walk δ x.1 v (hi, v.2) :=
+    have hlo := walk_symm δ x.val (leastComponentRow_walk a x v)
+    have hhi : Walk δ x.val v (hi, v.2) :=
       (mem_componentRows_iff_walk a v x hi).1 (Finset.max'_mem s hs)
     exact (mem_componentRows_iff_walk a v x i).2
       ((leastComponentRow_walk a x v).trans
-        (component_interval δ x.1 v.2 hi_bounds.1 hi_bounds.2 (hlo.trans hhi)))
+        (component_interval δ x.val v.2 hi_bounds.1 hi_bounds.2 (hlo.trans hhi)))
 
 /-- Each row occurs in the reversed enumeration of its representative's
 component, by `componentRowEnumeration_range_eq_Icc` (DOV Definition D:bridge-rep). -/
 theorem vertex_mem_enumeration {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (v : Vertex n ℓ) :
-    ∃ i, componentRowEnumeration a (vertexLabel a x v).1 i = v.1 := by
+    ∃ i, componentRowEnumeration a (vertexLabel a x v).val i = v.1 := by
   -- The walk back from the representative places the row between its extremal ranks.
-  let w := (vertexLabel a x v).1
+  let w := (vertexLabel a x v).val
   have hv : v.1 ∈ componentRows a w :=
     (mem_componentRows_iff_walk a w x v.1).2
-      (walk_symm δ x.1 (leastComponentRow_walk a x v))
+      (walk_symm δ x.val (leastComponentRow_walk a x v))
   apply (Set.mem_range).1
   rw [componentRowEnumeration_range_eq_Icc a x w]
   exact ⟨Finset.min'_le _ _ hv, Finset.le_max' _ _ hv⟩
@@ -185,7 +185,7 @@ theorem vertex_mem_enumeration {n ℓ : ℕ} {δ : ℝ}
 (DOV Definition D:bridge-rep). -/
 def vertexIndex {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
-    (v : Vertex n ℓ) : Fin (componentRows a (vertexLabel a x v).1).card :=
+    (v : Vertex n ℓ) : Fin (componentRows a (vertexLabel a x v).val).card :=
   Classical.choose (vertex_mem_enumeration a x v)
 
 /-- The chosen enumeration index recovers the original row, by
@@ -193,7 +193,7 @@ def vertexIndex {n ℓ : ℕ} {δ : ℝ}
 theorem vertexIndex_row {n ℓ : ℕ} {δ : ℝ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (v : Vertex n ℓ) :
-    componentRowEnumeration a (vertexLabel a x v).1 (vertexIndex a x v) = v.1 := by
+    componentRowEnumeration a (vertexLabel a x v).val (vertexIndex a x v) = v.1 := by
   -- The choice is made from the established enumeration membership.
   exact Classical.choose_spec (vertex_mem_enumeration a x v)
 
@@ -202,7 +202,7 @@ theorem vertexIndex_row {n ℓ : ℕ} {δ : ℝ}
 def assignRows {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
     Vertex n ℓ → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) :=
   fun v => X (vertexLabel a x v) (vertexIndex a x v)
 
@@ -225,8 +225,8 @@ theorem ae_assignRows_endpoints {n ℓ : ℕ} {δ : ℝ}
     (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     ∀ᵐ X ∂componentProductLaw T hT a x, ∀ v : Vertex n ℓ,
-      (assignRows T a x X v) ⟨0, le_rfl, hT.le⟩ = x.1 v.1 v.2.castSucc ∧
-      (assignRows T a x X v) ⟨T, T.2, le_rfl⟩ = x.1 v.1 v.2.succ := by
+      (assignRows T a x X v) ⟨0, le_rfl, hT.le⟩ = x.val v.1 v.2.castSucc ∧
+      (assignRows T a x X v) ⟨T, T.val_nonneg, le_rfl⟩ = x.val v.1 v.2.succ := by
   -- The selected component coordinate has the corresponding grid endpoints.
   filter_upwards [ae_componentProductLaw_endpoints T hT a x] with X hX
   intro v

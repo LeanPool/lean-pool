@@ -58,7 +58,7 @@ theorem quasiMeasurePreserving_smul_vec {c : ℝ} (hc : c ≠ 0) :
 weak flux pairing estimates. -/
 theorem aestronglyMeasurable_scaledCoeff {ε : ℝ} (hε : 0 < ε) (a : CoeffSpace d) :
     AEStronglyMeasurable (scaledCoeff ε a) volume :=
-  a.1.aestronglyMeasurable.comp_quasiMeasurePreserving
+  a.val.aestronglyMeasurable.comp_quasiMeasurePreserving
     (quasiMeasurePreserving_smul_vec (inv_ne_zero hε.ne'))
 
 /-- The entries of the rescaled field are a.e. strongly measurable. -/
@@ -75,7 +75,7 @@ theorem isAELocallyUniformlyElliptic_scaledCoeff {ε : ℝ} (hε : 0 < ε)
     (a : CoeffSpace d) :
     IsAELocallyUniformlyElliptic (scaledCoeff ε a) := by
   intro R hR
-  obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.2 (ε⁻¹ * R) (by positivity)
+  obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.property (ε⁻¹ * R) (by positivity)
   refine ⟨lam, Lam, hlam, hle, ?_⟩
   filter_upwards [(quasiMeasurePreserving_smul_vec (d := d)
     (inv_ne_zero hε.ne')).tendsto_ae hell] with x hx hxb

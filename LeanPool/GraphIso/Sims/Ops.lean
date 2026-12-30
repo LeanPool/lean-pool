@@ -209,7 +209,7 @@ theorem kernelModel_spec (hgs : GensData.AllValid n gs) {w : WinData} (hw : w.Va
   · obtain ⟨i, hi, hiu⟩ := List.getElem_of_mem (show u.val ∈ w.1 from hu)
     have := h i hi
     rw [get_frontBase hi, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
-      Option.getD_some, hiu, act_of_lt _ u.2] at this
+      Option.getD_some, hiu, act_of_lt _ u.isLt] at this
     exact Fin.ext this
   · rw [get_frontBase hi, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
       Option.getD_some]

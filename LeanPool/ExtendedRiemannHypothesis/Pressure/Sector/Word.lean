@@ -80,10 +80,10 @@ def prodEquiv {D' : Type*} [AddCommMonoid D'] (n : ℕ) (d : D × D') :
 /-- Word on a Finsupp resolved into one word per axis. -/
 def axesEquiv {I : Type*} [Finite I] (n : ℕ) (d : I →₀ D) :
     Word n d ≃ ((j : I) → Word n (d j)) where
-  toFun a j := ⟨fun i => a i j, by rw [← Finsupp.finsetSum_apply, sum_eq]⟩
+  toFun a j := ⟨fun i => a i j, by rw [← sum_apply, sum_eq]⟩
   invFun p :=
     ⟨fun i => Finsupp.equivFunOnFinite.symm (fun j => p j i), Finsupp.ext fun j =>
-      by simp [Finsupp.finsetSum_apply]⟩
+      by simp [sum_apply]⟩
   left_inv a := ext fun i => by simp
   right_inv p := by ext; simp
 

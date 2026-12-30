@@ -23,6 +23,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Energy integrals by analytic continuation (obligation O-7)

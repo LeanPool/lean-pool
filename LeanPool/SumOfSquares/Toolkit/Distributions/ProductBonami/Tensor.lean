@@ -106,7 +106,7 @@ private theorem bonamiOn_empty [Fintype ι] {m : ι → ℕ → ℝ} {s : ℕ} (
     rw [coeff_C]
     split_ifs with h
     · rw [h]
-    · exact notMem_support_iff.1 fun hβ ↦ h (hz j β hβ).symm
+    · exact notMem_support_iff.1 fun hβ ↦ h (hz j β hβ)
   have hW : ∀ j, weightedSqNorm c (F j) = (F j).coeff 0 ^ 2 := fun j ↦ by
     rw [weightedSqNorm_eq_of_support_subset c fun β hβ ↦ mem_singleton.2 (hz j β hβ),
       sum_singleton, map_zero, pow_zero, C_1, one_mul]
@@ -163,7 +163,7 @@ private theorem bonamiOn_insert [Fintype ι] [DecidableEq ι] {m : ι → ℕ �
   have hAm : ∀ j, ∀ β ∈ (A j).support, ∀ i, β i ≤ 1 := fun j β hβ ↦ hF j β (hA j β hβ).2
   have hBm : ∀ j, ∀ β ∈ (B j).support, ∀ i, β i ≤ 1 := fun j β hβ i ↦ by
     have := hF j _ (hB j β hβ).2 i
-    rw [Finsupp.add_apply] at this
+    rw [add_apply] at this
     omega
   have hAD : ∀ j, ∀ β ∈ (A j).support, ∀ i ∉ D, β i = 0 := fun j β hβ i hi ↦ by
     by_cases hie : i = e
@@ -173,7 +173,7 @@ private theorem bonamiOn_insert [Fintype ι] [DecidableEq ι] {m : ι → ℕ �
     by_cases hie : i = e
     · exact hie ▸ (hB j β hβ).1
     · have := hD j _ (hB j β hβ).2 i (by simp [hie, hi])
-      rw [Finsupp.add_apply] at this
+      rw [add_apply] at this
       omega
   set G : Finset (Fin s) → Fin s → MvPolynomial ι (MvPolynomial σ ℝ) :=
     fun J j ↦ if j ∈ J then B j else A j

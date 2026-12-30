@@ -104,7 +104,7 @@ namespace Modes
 /-- Whole spatial gradient. -/
 def spatial (hle : t + 1 ≤ s) :
     Modes ι E s →L[ℝ] Modes ι ((ι → ℝ) →L[ℝ] E) t :=
-  ∑ i, (map (ContinuousLinearMap.smulRightL ℝ _ E
+  ∑ i, (map (ContinuousLinearMap.smulRightL ℝ ℝ ℝ _ E
     (ContinuousLinearMap.proj i))).comp (derivative hle i)
 
 lemma coef_spatial (hle : t + 1 ≤ s) (a : Modes ι E s) (n : ι → ℤ) :

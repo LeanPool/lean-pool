@@ -107,16 +107,9 @@ def standardSymplecticAlgEquivOfInverse {n : ℕ}
     (hMN : M * N = 1) (hNM : N * M = 1) :
     FreeWeyl k (Fin n ⊕ Fin n) (standardForm k n) ≃ₐ[k]
       FreeWeyl k (Fin n ⊕ Fin n) (standardForm k n) :=
-  AlgEquiv.mk
-    { toFun := standardSymplecticAlgHom k M hM
-      invFun := standardSymplecticAlgHom k N hN
-      left_inv := fun x => DFunLike.congr_fun
-        (standardSymplecticAlgHom_comp_eq_id k N M hN hM hMN) x
-      right_inv := fun x => DFunLike.congr_fun
-        (standardSymplecticAlgHom_comp_eq_id k M N hM hN hNM) x }
-    (standardSymplecticAlgHom k M hM).map_mul
-    (standardSymplecticAlgHom k M hM).map_add
-    (standardSymplecticAlgHom k M hM).commutes
+  AlgEquiv.ofAlgHom (standardSymplecticAlgHom k M hM) (standardSymplecticAlgHom k N hN)
+    (standardSymplecticAlgHom_comp_eq_id k M N hM hN hNM)
+    (standardSymplecticAlgHom_comp_eq_id k N M hN hM hMN)
 
 @[simp]
 theorem standardSymplecticAlgEquivOfInverse_generator {n : ℕ}

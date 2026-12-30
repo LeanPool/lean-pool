@@ -77,7 +77,7 @@ end Transport
 
 /-- The positive-determinant open subset of the original orthogonal group. -/
 def specialOrthogonalOpen (r : ℕ) : Opens (Matrix.orthogonalGroup (Fin r) ℝ) :=
-  ⟨{A | 0 < A.val.det}, isOpen_lt continuous_const continuous_subtype_val.matrix_det⟩
+  ⟨{A | 0 < A.val.det}, isOpen_lt continuous_const continuous_subtypeVal.matrix_det⟩
 
 /-- The native special orthogonal matrices are precisely this actual open subgroup. -/
 def specialOrthogonalOpenHomeomorph (r : ℕ) :
@@ -98,7 +98,7 @@ def specialOrthogonalOpenHomeomorph (r : ℕ) :
   right_inv B := rfl
   continuous_toFun := (specialOrthogonalGroupInclusion r).continuous.subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 /-- Restrict the original Cayley atlas to the native special orthogonal group. -/
 instance specialOrthogonalGroupChartedSpace (r : ℕ) :
@@ -117,7 +117,7 @@ theorem contMDiff_specialOrthogonalGroupInclusion (r : ℕ) :
   let := lieGroup_orthogonalGroup r
   let e := transportedDiffeomorph (E := OrthogonalGroupModel r)
     (specialOrthogonalOpenHomeomorph r)
-  exact contMDiff_subtype_val.comp e.contMDiff
+  exact contMDiff_subtypeVal.comp e.contMDiff
 
 /-- The same original special orthogonal matrix operations are smooth. -/
 theorem lieGroup_specialOrthogonalGroup (r : ℕ) :

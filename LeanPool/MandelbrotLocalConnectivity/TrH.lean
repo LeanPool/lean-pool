@@ -163,7 +163,7 @@ theorem pair_sides {d : M} (Bs : Base Θ W α) (R : Root Θ W α n₀ t₀ t₀'
             (mem_iInter.2 fun m => mem_connectedComponentIn ⟨hdW, off Bs hd hdW m⟩)))
   have hdr : (d : ℂ) ≠ r₀ := fun h => Tn.root_not R.po (h ▸ R.wp hdW)
   obtain ⟨θ, θ', v, hv, l1, l2, o1, o2, c1, c2, c3⟩ :=
-    sep_pair Bs R hW d.2 (inf_of hd) hdr e.2 hei her hm
+    sep_pair Bs R hW d.property (inf_of hd) hdr e.property hei her hm
   have n1 : d ≠ ⟨v, hv⟩ := fun h => c1 (Or.inr (congrArg Subtype.val h))
   have n2 : e ≠ ⟨v, hv⟩ := fun h => c2 (Or.inr (congrArg Subtype.val h))
   have hsymm : cut Phi θ' θ v = cut Phi θ θ' v := by rw [cut_eq, cut_eq, union_comm]
@@ -197,7 +197,7 @@ theorem trans_tuned {d : M} (hd : (d : ℂ) ∈ Mrep)
         _)
   refine
     (Bd.cik_iff (τ d)).1
-      (cik_of_cuts Btt.conn_M.isPreconnected isCompact_M (τ d).2 hF fun y hy hyF hyd => ?_)
+      (cik_of_cuts Btt.conn_M.isPreconnected isCompact_M (τ d).property hF fun y hy hyF hyd => ?_)
   by_cases hyT : y ∈ Co n t t' r
   swap;
   · exact
@@ -216,11 +216,11 @@ theorem trans_tuned {d : M} (hd : (d : ℂ) ∈ Mrep)
     h (H.inj (Subtype.ext e))
   have s1 := sides P E H ha hb l1 l2 l1' l2' hlt n1
   have s2 := sides P E H ha hb l1 l2 l1' l2' hlt n2
-  have cd := cut_M v.2 l1 l2 d.2 (hne n1)
-  have ce := cut_M v.2 l1 l2 e.2 (hne n2)
+  have cd := cut_M v.property l1 l2 d.property (hne n1)
+  have ce := cut_M v.property l1 l2 e.property (hne n2)
   refine
-    cut_pair (τ v).2 l1' l2' (cut_M (τ v).2 l1' l2' (τ d).2 (hne' n1))
-      (cut_M (τ v).2 l1' l2' (τ e).2 (hne' n2)) fun h' =>
+    cut_pair (τ v).property l1' l2' (cut_M (τ v).property l1' l2' (τ d).property (hne' n1))
+      (cut_M (τ v).property l1' l2' (τ e).property (hne' n2)) fun h' =>
       h
         ?_
           -- the images are on one side, so `d` and `e` are
@@ -233,7 +233,7 @@ theorem trans_tuned {d : M} (hd : (d : ℂ) ∈ Mrep)
     rw [← connectedComponentIn_eq hdO]; exact heO
   · have heO : (e : ℂ) ∉ WP Phi (S 1 0 1 a) (S 1 0 1 b) v := fun h1 =>
       hdO (s1.2 (hiff.1 (s2.1 h1)))
-    exact two_sides v.2 l1 l2 hlt (by linarith [ha.unit.1, hb.unit.2]) cd ce hdO heO
+    exact two_sides v.property l1 l2 hlt (by linarith [ha.unit.1, hb.unit.2]) cd ce hdO heO
 
 /--
 **The parameters of `Mrep` that are not infinitely renormalizable**, for the constructed tuning

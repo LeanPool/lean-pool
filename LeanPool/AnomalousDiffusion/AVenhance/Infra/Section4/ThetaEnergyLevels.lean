@@ -42,13 +42,13 @@ as the supremum of the actual classical energy values. -/
 noncomputable def thetaWordSpatialEnergySup
     (θ : ℝ → Homogenization.Vec 2 → ℝ) (w : List (Fin 2)) : ℝ :=
   sSup (Set.range fun t : {t : ℝ // t ∈ Set.Icc (0 : ℝ) 1} =>
-    thetaWordSpatialEnergy θ w t.1)
+    thetaWordSpatialEnergy θ w t.val)
 
 theorem thetaWordSpatialEnergy_le_sup
     (θ : ℝ → Homogenization.Vec 2 → ℝ) (w : List (Fin 2))
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
     (hbounded : BddAbove (Set.range fun s : {s : ℝ // s ∈ Set.Icc (0 : ℝ) 1} =>
-      thetaWordSpatialEnergy θ w s.1)) :
+      thetaWordSpatialEnergy θ w s.val)) :
     thetaWordSpatialEnergy θ w t ≤ thetaWordSpatialEnergySup θ w := by
   exact le_csSup hbounded ⟨⟨t, ht⟩, rfl⟩
 
