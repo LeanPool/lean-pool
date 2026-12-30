@@ -258,7 +258,7 @@ def test_the_planner_sees_the_results_that_the_validating_job_will_find() -> Non
         "Identify the checkers",
         "Restore project validation",
         "Recover saved validation when caches were evicted",
-        "Reuse successful queued PR validation",
+        "Reuse successful queued validation",
         "Plan the build",
     ]
     positions = [names.index(name) for name in sources]

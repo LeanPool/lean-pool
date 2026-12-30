@@ -661,6 +661,41 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                     assert "github.ref == 'refs/heads/main'" in step["if"]
 
 
+def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
+    """A queue run reuses its PRs' files and results, and main those of the queue."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
+    names = list(steps)
+    queued = "github.event_name == 'merge_group'"
+    for name, before in (
+        ("Reuse successful queued PR builds", "Build the affected projects"),
+        ("Reuse successful queued validation", "Lint"),
+    ):
+        assert queued in steps[name]["if"]
+        assert names.index(name) < names.index(before)
+    # Its base and head must be the queue group's, or main cannot find the build.
+    package = steps["Package PR project build"]["env"]
+    assert "merge_group.base_sha" in package["BASE_SHA"]
+    assert "merge_group.head_sha" in package["HEAD_SHA"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}["Plan the build"]
+    assert "lean_pool.main_status passed" in plan["run"]
+    assert 'MAIN_PASSED="$main_passed"' in plan["run"]
+    # Main starts from its last success. The planner counts the same results as the
+    # jobs, or it would shard the pool for results that they then find.
+    checkers = {step.get("id"): step for step in jobs["plan"]["steps"]}["checkers"]
+    assert "lean_pool.main_status last-passed" in checkers["run"]
+    for name, output in (
+        ("plan", "steps.checkers"),
+        ("build", "needs.plan"),
+        ("finalize", "needs.plan"),
+    ):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        reuse = steps["Reuse successful queued validation"]
+        assert "github.event_name == 'push'" in reuse["if"]
+        assert reuse["env"]["BASE_SHA"] == f"${{{{ {output}.outputs.receipts_base }}}}"
+        assert '--event "$BUILD_EVENT"' in reuse["run"]
+
+
 def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
     """Failed batches save verified siblings; immutable retry keys can gain work."""
     for workflow, job in (
